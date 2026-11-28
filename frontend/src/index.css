@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "@fontsource-variable/gabarito";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --color-blue: #3478f6;
+  --color-blue-deep: #2563eb;
+  --color-navy: #101c38;
+  --color-sky: #f0f6ff;
+  --color-slate: #64748b;
+  --color-line: #e2e8f0;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Gabarito Variable", "Inter Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body { @apply bg-white font-sans text-navy antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 2px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .section { @apply py-20 sm:py-28; }
+  .h2 { @apply text-4xl font-bold leading-[1.05] tracking-[-0.02em] sm:text-5xl; }
+  .lead { @apply text-lg leading-relaxed text-slate; }
+  .btn { @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 font-display text-[1.02rem] font-semibold transition duration-150 active:translate-y-px disabled:cursor-wait disabled:opacity-70; }
+  .btn-primary { @apply bg-blue-deep text-white shadow-[0_3px_0_#1b46a8] hover:bg-[#1d54d0] active:shadow-[0_1px_0_#1b46a8]; }
+  .btn-secondary { @apply border border-line bg-white text-navy hover:border-blue hover:text-blue-deep; }
+  .input { @apply h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-navy outline-none transition placeholder:text-slate-400 focus:border-blue focus:ring-4 focus:ring-blue/20 aria-[invalid=true]:border-red-500; }
+  .chip { @apply cursor-pointer rounded-lg border border-line bg-white px-2.5 py-1.5 sm:px-3 text-sm font-medium text-slate transition has-checked:border-blue has-checked:bg-sky has-checked:text-blue-deep has-focus-visible:ring-2 has-focus-visible:ring-blue; }
+  .card { @apply rounded-2xl border border-line bg-white; box-shadow: 0 18px 40px -24px rgb(37 99 235 / 0.28); }
+}
+
+/* Logo: legs slide in, then the check swipes across. */
+.logo-animate .logo-left { animation: leg-left 0.5s ease-out both; }
+.logo-animate .logo-right { animation: leg-right 0.5s ease-out both; }
+.logo-animate .logo-check { animation: swipe 0.6s 0.35s cubic-bezier(0.6, 0, 0.2, 1) both; }
+a:hover > .logo-animate .logo-check, .logo-hover:hover .logo-check { animation-name: tick; animation-delay: 0s; }
+@keyframes leg-left { from { opacity: 0; transform: translate(-60px, 90px); } }
+@keyframes leg-right { from { opacity: 0; transform: translate(60px, 90px); } }
+@keyframes swipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes tick { 40% { transform: translate(12px, -34px); } }
+
+/* Ace */
+.ace { overflow: visible; }
+.ace-body { animation: float 3.6s ease-in-out infinite; }
+.ace-shadow { animation: shadow 3.6s ease-in-out infinite; transform-origin: 120px 210px; }
+.ace-eyes { transition: transform 0.12s ease-out; }
+.ace-eye { animation: blink 4.4s infinite; transform-box: fill-box; transform-origin: center; }
+.ace-arm-left, .ace-arm-right { transform-box: fill-box; transform-origin: 50% 18%; transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.ace-check { stroke-dasharray: 1; animation: draw 0.7s 0.4s ease-out both; }
+.ace-wave .ace-arm-right { animation: wave 2.8s ease-in-out infinite; }
+.ace-think .ace-arm-right { transform: rotate(-35deg); }
+.ace-cheer .ace-body { animation: hop 0.9s cubic-bezier(0.3, 0, 0.3, 1) 3, float 3.6s 2.7s ease-in-out infinite; }
+.ace-cheer .ace-arm-left { transform: rotate(145deg); }
+.ace-cheer .ace-arm-right { transform: rotate(-145deg); }
+@keyframes float { 50% { transform: translateY(-9px); } }
+@keyframes shadow { 50% { transform: scale(0.84); } }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+@keyframes wave { 0%, 45%, 100% { transform: rotate(0); } 55%, 75% { transform: rotate(-150deg); } 65%, 85% { transform: rotate(-118deg); } }
+@keyframes hop { 40% { transform: translateY(-30px); } 70% { transform: translateY(3px); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Hero */
+.rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.underline-check path { stroke-dasharray: 1; animation: draw 0.9s 0.65s cubic-bezier(0.6, 0, 0.2, 1) both; }
+/* Faint dot grid, like an answer sheet. */
+.sheet { background-image: radial-gradient(rgb(52 120 246 / 0.16) 1.5px, transparent 1.5px); background-size: 26px 26px; }
+
+/* Illustrations that explain the three problems */
+.scrap { animation: scatter 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes scatter { 50% { transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
+.wander { stroke-dasharray: 5 7; animation: march 1.6s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -24; } }
+.fog { animation: fog 3.2s ease-in-out infinite; }
+@keyframes fog { 50% { opacity: 0.25; } }
+
+/* Bars grow when their section is reached. */
+.grow:not(.in) .bar-fill { width: 0 !important; }
+.bar-fill { transition: width 1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+.pop { animation: pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes pop { from { opacity: 0; transform: scale(0.96); } }
+
+.success { animation: pop 0.45s both; }
+.success-check { animation: pop 0.5s 0.15s both; }
+.success-check path { stroke-dasharray: 1; animation: draw 0.5s 0.45s ease-out both; }
+.confetti i { position: absolute; top: -10px; width: 7px; height: 12px; border-radius: 2px; background: #3478f6; animation: fall 1.8s ease-in forwards; opacity: 0; }
+.confetti i:nth-child(3n) { background: #16a34a; }
+.confetti i:nth-child(3n + 1) { background: #93c5fd; }
+@keyframes fall { 0% { opacity: 1; } 100% { opacity: 0; transform: translateY(240px) rotate(420deg); } }
+
+.faq-body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.3s ease, visibility 0.3s; }
+.faq-body.open { grid-template-rows: 1fr; visibility: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .confetti { display: none; }
+}

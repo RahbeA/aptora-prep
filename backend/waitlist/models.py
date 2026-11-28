@@ -1,0 +1,28 @@
+from django.db import models
+
+
+class WaitlistSignup(models.Model):
+    class Role(models.TextChoices):
+        STUDENT = "student", "Student"
+        PARENT = "parent", "Parent"
+        EDUCATOR = "educator", "Educator"
+
+    first_name = models.CharField(max_length=80)
+    email = models.EmailField(unique=True)  # always stored lowercase
+    role = models.CharField(max_length=16, choices=Role.choices, blank=True)
+
+    # Attribution. `referred_by_code` is the raw ?ref= value, ready for a referral program.
+    signup_location = models.CharField(max_length=40, blank=True)
+    utm_source = models.CharField(max_length=100, blank=True)
+    utm_medium = models.CharField(max_length=100, blank=True)
+    utm_campaign = models.CharField(max_length=100, blank=True)
+    referrer = models.CharField(max_length=300, blank=True)
+    referred_by_code = models.CharField(max_length=64, blank=True)
+
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return self.email

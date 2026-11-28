@@ -1,0 +1,38 @@
+import { CoursesSection } from "./components/CoursesSection";
+import { FAQSection } from "./components/FAQSection";
+import { FinalCTA } from "./components/FinalCTA";
+import { Footer } from "./components/Footer";
+import { HeroSection } from "./components/HeroSection";
+import { HowItWorks } from "./components/HowItWorks";
+import { Navbar } from "./components/Navbar";
+import { ParentSection } from "./components/ParentSection";
+import { ProblemSection } from "./components/ProblemSection";
+import { ProductPreview } from "./components/ProductPreview";
+import { SolutionSection } from "./components/SolutionSection";
+import { StickyCta } from "./components/StickyCta";
+import { StudentSection } from "./components/StudentSection";
+import { WaitlistSection } from "./components/WaitlistSection";
+
+export default function App() {
+  return (
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">Skip to content</a>
+      <Navbar />
+      <main id="main">
+        <HeroSection />
+        <ProblemSection />
+        <SolutionSection />
+        <CoursesSection />
+        <ProductPreview />
+        <StudentSection />
+        <ParentSection />
+        <HowItWorks />
+        <WaitlistSection />
+        <FAQSection />
+        <FinalCTA />
+      </main>
+      <Footer />
+      <StickyCta />
+    </>
+  );
+}

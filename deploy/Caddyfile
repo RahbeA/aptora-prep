@@ -1,0 +1,24 @@
+# One domain for the site and the API, with automatic HTTPS.
+# Adjust /srv/aptora to wherever you put the project.
+aptoraprep.com {
+	encode gzip zstd
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8000
+	}
+	handle /admin* {
+		reverse_proxy 127.0.0.1:8000
+	}
+	handle_path /static/* {
+		root * /srv/aptora/backend/staticfiles
+		file_server
+	}
+	handle {
+		root * /srv/aptora/frontend/dist
+		file_server
+	}
+}
+
+www.aptoraprep.com {
+	redir https://aptoraprep.com{uri} permanent
+}
