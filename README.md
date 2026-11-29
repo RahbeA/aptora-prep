@@ -23,21 +23,42 @@ npm run dev          # http://localhost:5173, /api is proxied to Django
 Signups: http://localhost:8000/admin/ (select rows, then "Export selected signups as CSV").
 Tests: `DJANGO_DEBUG=1 python manage.py test waitlist`
 
-## Deploy
+## Deploy on Railway
 
-1. You need a server with a persistent disk. SQLite loses data on hosts with temporary filesystems.
-2. Front end: `npm ci && npm run build`, which produces `frontend/dist`.
-3. Back end: set the variables in `backend/.env.example`, then
-   ```bash
-   pip install -r requirements.txt
-   python manage.py migrate
-   python manage.py collectstatic --noinput
-   gunicorn config.wsgi --bind 127.0.0.1:8000
-   ```
-   Run gunicorn under systemd or similar so it restarts.
-4. Serve with `deploy/Caddyfile`.
-5. Submit one real signup on the live site and confirm it appears in the admin.
-6. Back up the database daily: `sqlite3 $SQLITE_PATH ".backup /backups/aptora-$(date +%F).sqlite3"`
+The repo deploys as **one Railway service**: the `Dockerfile` builds the React site, and Django
+serves it (via WhiteNoise) alongside `/api` and `/admin` on the same domain. No CORS, no Caddy.
+`railway.json` tells Railway to use the Dockerfile and to healthcheck `/healthz`.
+
+1. Push this repo to GitHub, then in Railway: **New Project → Deploy from GitHub repo**.
+2. **Add a volume** to the service (right-click the service → Attach volume), mount path `/data`.
+   Without it, every redeploy wipes the SQLite database and all signups.
+3. **Variables** (service → Variables):
+
+   | Variable | Value |
+   | --- | --- |
+   | `DJANGO_SECRET_KEY` | a long random string (`python -c "import secrets; print(secrets.token_urlsafe(50))"`) |
+   | `SQLITE_PATH` | `/data/db.sqlite3` |
+   | `NUM_PROXIES` | `1` |
+   | `DJANGO_SUPERUSER_USERNAME` | your admin username (first deploy only) |
+   | `DJANGO_SUPERUSER_EMAIL` | your email (first deploy only) |
+   | `DJANGO_SUPERUSER_PASSWORD` | a strong password (delete this variable after the first deploy) |
+
+4. **Settings → Networking → Generate Domain.** The `*.up.railway.app` domain is trusted
+   automatically (`RAILWAY_PUBLIC_DOMAIN`). Redeploy once after generating it.
+5. **Custom domain:** add `aptoraprep.com` (and `www`) under Networking, create the DNS records
+   Railway shows, then set
+   `DJANGO_ALLOWED_HOSTS=aptoraprep.com,www.aptoraprep.com` and
+   `DJANGO_CSRF_TRUSTED_ORIGINS=https://aptoraprep.com,https://www.aptoraprep.com`.
+6. Submit one real signup on the live site and confirm it appears at `/admin/`.
+7. Back up: enable volume backups in Railway, or periodically download signups as CSV from the admin.
+
+Migrations run on every boot (`deploy/start.sh`). Keep the service at **one replica**; SQLite on a
+volume can't be shared between replicas.
+
+### Other hosts
+
+`deploy/Caddyfile` is still here for a plain VPS: build `frontend/dist`, run
+`deploy/start.sh` (or `gunicorn config.wsgi`), and point Caddy at it.
 
 ## API
 
