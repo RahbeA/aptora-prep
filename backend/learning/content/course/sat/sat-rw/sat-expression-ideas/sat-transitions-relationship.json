@@ -1,0 +1,130 @@
+{
+  "slug": "sat-transitions-relationship",
+  "title": "Name the relationship first",
+  "minutes": 8,
+  "chapter": "sat-transitions",
+  "skills": [
+    "sat-transitions"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Transitions are signposts.",
+      "body": [
+        "Before reading the choices, decide how the second sentence relates to the first. Then pick the transition that signals exactly that."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Relationship",
+            "Signals"
+          ],
+          "rows": [
+            [
+              "Contrast",
+              "However, Nevertheless, In contrast"
+            ],
+            [
+              "Cause and effect",
+              "Therefore, As a result, Consequently"
+            ],
+            [
+              "Addition",
+              "Moreover, In addition, Furthermore"
+            ],
+            [
+              "Example",
+              "For example, For instance"
+            ],
+            [
+              "Sequence",
+              "Then, Later, Finally"
+            ]
+          ]
+        }
+      },
+      "aside": "**Two choices that mean the same thing** (like Therefore and Consequently) can't both be right, so neither is usually the answer.",
+      "after": []
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Read both sentences, then decide.",
+      "setup": {
+        "quote": "Honeybees can see ultraviolet light. ______, many flowers have ultraviolet patterns that guide bees toward their nectar."
+      },
+      "steps": [
+        {
+          "t": "What does the second sentence do?",
+          "m": "It shows a consequence of bees seeing UV light."
+        },
+        {
+          "t": "Name the relationship.",
+          "m": "Cause and effect"
+        },
+        {
+          "t": "Pick the signal.",
+          "m": "Accordingly ✓   (not: However, For example, Similarly)"
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "label": "Try it",
+      "title": "Which transition fits?",
+      "setup": {
+        "quote": "Coral reefs cover less than 1 percent of the ocean floor. ______, they support about a quarter of all known marine species."
+      },
+      "choices": [
+        {
+          "label": "Nevertheless,",
+          "correct": true,
+          "feedback": "Yes. Small area, huge share of species: that's a contrast."
+        },
+        {
+          "label": "Therefore,",
+          "correct": false,
+          "feedback": "Covering a small area doesn't cause reefs to support many species. It's a surprise, not a result."
+        },
+        {
+          "label": "For example,",
+          "correct": false,
+          "feedback": "The second sentence isn't an example of the first. It contrasts with it."
+        },
+        {
+          "label": "Similarly,",
+          "correct": false,
+          "feedback": "Similarly signals a comparison. These two facts pull in opposite directions."
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-lesson-transitions-check"
+    }
+  ],
+  "questions": [
+    {
+      "slug": "sat-lesson-transitions-check",
+      "skill": "sat-transitions",
+      "difficulty": "medium",
+      "passage": "A city added 40 miles of protected bike lanes in a single year. ______, the number of residents who commuted by bicycle rose sharply the following year.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        "However,",
+        "As a result,",
+        "In comparison,",
+        "For instance,"
+      ],
+      "answer": 1,
+      "explanation": "The second sentence presents what followed from the new bike lanes: cause and effect.",
+      "feedback": {
+        "0": "However signals a contrast, but more bike lanes and more cyclists point the same way.",
+        "2": "In comparison sets up two things side by side. This is one thing leading to another.",
+        "3": "The rise in cycling isn't an example of adding lanes. It's a result."
+      }
+    }
+  ]
+}

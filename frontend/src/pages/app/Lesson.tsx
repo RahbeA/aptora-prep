@@ -1,0 +1,290 @@
+import { ArrowLeft, ArrowRight, Bookmark, CircleCheck, CirclePlay, Circle, NotebookPen, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Link, useParams } from "react-router";
+import { Ace } from "../../components/Ace";
+import { Guard } from "../../components/app/AppShell";
+import { CardSkeleton, ErrorState, LockedCard } from "../../components/ds/feedback";
+import { blockFor } from "../../components/learn/blocks/registry";
+import { Segs, useMinWidth, useTitle } from "../../components/learn/bits";
+import { ApiError } from "../../lib/api";
+import { courses, levelName, useLoad, type Completion, type Lesson } from "../../lib/courses";
+import { loadSummary } from "../../lib/learning";
+import { paths } from "../../routes";
+import NotFound from "../NotFound";
+
+export default function LessonPage() {
+  return <Guard role="student">{() => <LessonLoader />}</Guard>;
+}
+
+function LessonLoader() {
+  const { lesson: slug } = useParams();
+  const { data, error, notFound, reload } = useLoad(slug ?? null, () => courses.lesson(slug!));
+  useTitle(data?.title);
+  if (notFound) return <NotFound />;
+  if (error) return <div className="grid min-h-svh place-items-center p-6"><ErrorState title="Couldn't load this lesson" onRetry={reload} /></div>;
+  if (!data) return <div className="mx-auto flex min-h-svh max-w-xl flex-col justify-center p-6"><CardSkeleton /></div>;
+  if (data.locked) {
+    return (
+      <div className="mx-auto flex min-h-svh max-w-md flex-col justify-center gap-4 p-6">
+        <LockedCard
+          title={data.title}
+          prereqs={data.blocking.map((b) => ({ name: b.name, status: levelName(b.level), done: b.level > 0 }))}
+          action={data.blocking[0] ? { label: `Go to ${data.blocking[0].name}`, to: paths.skill(data.blocking[0].slug) } : undefined}
+        />
+        <Link to={paths.chapter(data.chapter.slug)} className="text-sm font-semibold">Back to chapter</Link>
+      </div>
+    );
+  }
+  return <Player key={data.slug} lesson={data} />;
+}
+
+const LEVELS = ["Not started", "Familiar", "Proficient", "Mastered"];
+
+function Player({ lesson }: { lesson: Lesson }) {
+  const N = lesson.steps.length;
+  const p = lesson.progress;
+  const [step, setStep] = useState(p.completed ? 0 : Math.min(p.step, N - 1));
+  const [furthest, setFurthest] = useState(p.completed ? N - 1 : Math.min(p.step, N - 1));
+  const [passed, setPassed] = useState(p.check_passed);
+  // Each step's own scratch state (revealed lines, picks, check results), kept while moving between steps.
+  const [blockState, setBlockState] = useState<Record<number, unknown>>({});
+  const [done, setDone] = useState<Completion | null>(null);
+  const [finishing, setFinishing] = useState(false);
+  const [finishError, setFinishError] = useState("");
+  const [bookmarked, setBookmarked] = useState(p.bookmarked);
+  const [notesOpen, setNotesOpen] = useState(false);
+  const wide = useMinWidth(1000);
+  const notesWide = useMinWidth(760);
+  const main = useRef<HTMLElement>(null);
+
+  // Study time: count seconds while the tab is visible, and send them with each save.
+  const last = useRef(Date.now());
+  const take = useCallback(() => {
+    const now = Date.now();
+    const s = document.visibilityState === "visible" ? Math.round((now - last.current) / 1000) : 0;
+    last.current = now;
+    return s;
+  }, []);
+  const save = useCallback((data: { step?: number; bookmarked?: boolean; notes?: string } = {}) => courses.progress(lesson.slug, { ...data, elapsed: take() }).catch(() => {}), [lesson.slug, take]);
+
+  useEffect(() => {
+    const beat = setInterval(() => save(), 60_000);
+    const vis = () => (document.visibilityState === "hidden" ? save() : (last.current = Date.now()));
+    document.addEventListener("visibilitychange", vis);
+    return () => {
+      clearInterval(beat);
+      document.removeEventListener("visibilitychange", vis);
+      save();
+    };
+  }, [save]);
+
+  const showComplete = step === N;
+  const go = (i: number) => {
+    const next = Math.max(0, Math.min(i, done ? N : N - 1));
+    setStep(next);
+    setFurthest((f) => Math.max(f, next));
+    if (next < N) void save({ step: next });
+    main.current?.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0 });
+  };
+
+  const cur = lesson.steps[step];
+  const block = cur ? blockFor(cur.kind) : undefined;
+  const gate = !!block?.gates && !passed;
+  const last_ = step === N - 1;
+
+  const finish = async () => {
+    setFinishing(true);
+    setFinishError("");
+    try {
+      const c = await courses.complete(lesson.slug);
+      setDone(c);
+      void loadSummary(true);
+      setFurthest(N);
+      setStep(N);
+      window.scrollTo({ top: 0 });
+    } catch (e) {
+      setFinishError(e instanceof ApiError ? e.message : "Couldn't save. Check your connection and try again.");
+    } finally {
+      setFinishing(false);
+    }
+  };
+
+  const toggleBookmark = () => {
+    const v = !bookmarked;
+    setBookmarked(v);
+    void save({ bookmarked: v });
+  };
+
+  const labels = [...lesson.steps.map((s) => s.label), "Complete"];
+  const chapterLabel = `${lesson.unit.name} ${lesson.chapter.n}`;
+
+  return (
+    <div className="flex min-h-svh flex-col bg-white">
+      <header className="sticky top-0 z-20 flex h-[60px] items-center gap-3.5 border-b border-line bg-white px-4">
+        <Link to={paths.chapter(lesson.chapter.slug)} aria-label="Close lesson" className="grid size-[38px] shrink-0 place-items-center rounded-[10px] border border-line text-slate-600 hover:border-slate-300">
+          <X className="size-[18px]" aria-hidden="true" />
+        </Link>
+        <div className="flex min-w-0 flex-1 flex-col gap-[5px]">
+          <span className="truncate text-[13px] font-semibold">
+            {lesson.title} <span className="font-medium text-slate-400">· {lesson.course.title} · {chapterLabel}</span>
+          </span>
+          <span className="grid max-w-[420px] gap-1" style={{ gridTemplateColumns: `repeat(${N + 1}, 1fr)` }} role="progressbar" aria-label="Lesson progress" aria-valuemin={1} aria-valuemax={N + 1} aria-valuenow={step + 1}>
+            {labels.map((_, i) => <span key={i} className={`h-[5px] rounded ${i < step ? "bg-blue-deep" : i === step ? "bg-[#93c5fd]" : "bg-line"}`} />)}
+          </span>
+        </div>
+        <button type="button" onClick={toggleBookmark} aria-label={bookmarked ? "Remove bookmark" : "Bookmark this lesson"} aria-pressed={bookmarked}
+          className={`grid size-[38px] shrink-0 cursor-pointer place-items-center rounded-[10px] border border-line bg-white ${bookmarked ? "text-blue-deep" : "text-slate-600"}`}>
+          <Bookmark className="size-[18px]" fill={bookmarked ? "currentColor" : "none"} aria-hidden="true" />
+        </button>
+        <button type="button" onClick={() => setNotesOpen((o) => !o)} aria-label="My notes" aria-expanded={notesOpen}
+          className={`grid size-[38px] shrink-0 cursor-pointer place-items-center rounded-[10px] border border-line text-slate-600 ${notesOpen ? "bg-sky" : "bg-white"}`}>
+          <NotebookPen className="size-[18px]" aria-hidden="true" />
+        </button>
+      </header>
+
+      <div className="flex min-h-0 flex-1">
+        {wide && (
+          <nav aria-label="Lesson outline" className="flex w-[260px] shrink-0 flex-col gap-1 border-r border-line bg-canvas px-3.5 py-5">
+            <p className="mx-2 mb-2 text-[11px] font-bold tracking-[0.07em] text-slate-400">CHAPTER {lesson.chapter.n}</p>
+            {lesson.outline.map((o) =>
+              o.slug === lesson.slug ? (
+                <div key={o.slug} className="flex flex-col gap-0.5 rounded-xl border border-line bg-white p-2">
+                  <span className="flex items-center gap-2.5 pb-1.5 text-[13px] font-bold"><CirclePlay className="size-4 text-blue-deep" aria-hidden="true" />{o.title}</span>
+                  {labels.map((l, i) => {
+                    const reachable = i <= furthest && (i < N || !!done);
+                    return (
+                      <button key={i} type="button" disabled={!reachable} onClick={() => go(i)} aria-current={i === step ? "step" : undefined}
+                        className={`rounded-[7px] py-1.5 pl-[26px] pr-2 text-left text-[13px] ${reachable ? "cursor-pointer" : "cursor-default"} ${i === step ? "bg-sky font-bold" : "font-medium"} ${i <= furthest ? "text-navy" : "text-slate-400"}`}>
+                        {l}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <Link key={o.slug} to={paths.lesson(o.slug)} className="flex items-center gap-2.5 rounded-[9px] p-2 text-[13px] text-slate hover:bg-white">
+                  {o.status === "done" ? <CircleCheck className="size-4 text-green-600" aria-hidden="true" /> : <Circle className="size-4 text-slate-300" aria-hidden="true" />}
+                  {o.title}
+                </Link>
+              ),
+            )}
+            <div className="mt-auto flex flex-col gap-2 rounded-xl border border-line bg-white p-3">
+              <span className="text-[11px] font-bold tracking-[0.07em] text-slate-400">SKILLS IN THIS LESSON</span>
+              {lesson.skills.map((s) => (
+                <Link key={s.slug} to={paths.skill(s.slug)} className="flex items-center justify-between gap-2 text-xs font-semibold text-navy">
+                  {s.name}<Segs level={Math.max(s.level, LEVELS.indexOf(done?.skills.find((x) => x.slug === s.slug)?.to ?? ""))} size="xs" />
+                </Link>
+              ))}
+            </div>
+          </nav>
+        )}
+
+        <main ref={main} id="main" className="flex min-w-0 flex-1 flex-col items-center px-5 pb-[120px] pt-9">
+          {notesOpen && !notesWide && <Notes lesson={lesson} save={save} className="mb-6 w-full max-w-[720px] rounded-2xl border" />}
+          <article className="flex w-full max-w-[720px] flex-col gap-[22px]">
+            {showComplete ? (
+              <Complete lesson={lesson} result={done} />
+            ) : (
+              <>
+                <p className="text-xs font-bold tracking-[0.07em] text-blue-deep">{step + 1} · {cur.label.toUpperCase()}</p>
+                {block ? (
+                  <block.Player step={cur} index={step} lesson={lesson} passed={passed} onPassed={() => setPassed(true)}
+                    state={blockState[step]} setState={(v: unknown) => setBlockState((b) => ({ ...b, [step]: v }))} />
+                ) : (
+                  <p className="rounded-xl bg-canvas p-4 text-slate-600">This step can't be shown in this version of the app. Continue to the next one.</p>
+                )}
+              </>
+            )}
+          </article>
+        </main>
+
+        {notesOpen && notesWide && <Notes lesson={lesson} save={save} className="w-[300px] shrink-0 border-l" />}
+      </div>
+
+      {!showComplete && (
+        <footer className="sticky bottom-0 z-20 flex items-center justify-between gap-3 border-t border-line bg-white px-5 py-3">
+          <button type="button" onClick={() => go(step - 1)} disabled={step === 0}
+            className="flex min-h-[46px] cursor-pointer items-center gap-1.5 rounded-xl border border-line bg-white px-[18px] font-semibold text-navy disabled:cursor-default disabled:opacity-40">
+            <ArrowLeft className="size-4" aria-hidden="true" /><span className="max-sm:sr-only">Previous</span>
+          </button>
+          <span className="text-center text-[13px] text-slate" aria-live="polite">
+            {finishError ? <span className="text-red-600">{finishError}</span> : <>Step {step + 1} of {N + 1}<span className="max-sm:hidden"> · {labels[step]}</span></>}
+          </span>
+          <button type="button" disabled={gate || finishing} aria-busy={finishing}
+            onClick={() => (last_ ? finish() : go(step + 1))}
+            className="btn btn-primary min-h-[46px] px-[22px] text-[15px]">
+            {gate ? "Answer to continue" : last_ ? (finishing ? "Saving…" : "Finish lesson") : "Continue"}
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </button>
+        </footer>
+      )}
+    </div>
+  );
+}
+
+function Complete({ lesson, result }: { lesson: Lesson; result: Completion | null }) {
+  const skill = lesson.skills[0];
+  return (
+    <div className="flex flex-col items-center gap-4 py-6 text-center">
+      <Ace mood="proud" intro="celebrate" className="size-[120px] shrink-0" />
+      <h1 className="text-4xl font-extrabold tracking-[-0.02em]">Lesson complete</h1>
+      <p className="max-w-[460px] text-[17px] text-slate">
+        {skill ? `Next comes practice: medium and hard questions are what move ${skill.name} toward Proficient.` : "Nice work."}
+      </p>
+      {result && (
+        <div className="flex flex-wrap justify-center gap-2.5">
+          {result.skills.map((s) => (
+            <span key={s.slug} className="rounded-xl bg-sky px-3.5 py-2.5 text-sm font-semibold text-blue-deep">{s.name} → {s.to}</span>
+          ))}
+          {result.minutes > 0 && <span className="rounded-xl bg-[#fffaf0] px-3.5 py-2.5 text-sm font-semibold text-amber-700">+{result.minutes} min toward today's goal</span>}
+          {result.xp > 0 && <span className="rounded-xl bg-[#fffaf0] px-3.5 py-2.5 text-sm font-semibold text-amber-700">+{result.xp} XP</span>}
+        </div>
+      )}
+      <div className="mt-2 flex flex-wrap justify-center gap-2.5">
+        {lesson.next ? (
+          <Link to={paths.lesson(lesson.next.slug)} className="btn btn-primary min-h-[50px] px-[22px]">Next lesson: {lesson.next.title}</Link>
+        ) : (
+          <Link to={`${paths.courses}?course=${lesson.course.slug}`} className="btn btn-primary min-h-[50px] px-[22px]">Back to your path</Link>
+        )}
+        <Link to={paths.chapter(lesson.chapter.slug)} className="btn btn-secondary min-h-[50px] px-5">Back to chapter</Link>
+      </div>
+    </div>
+  );
+}
+
+function Notes({ lesson, save, className }: { lesson: Lesson; save: (d: { notes: string }) => Promise<unknown>; className: string }) {
+  const [text, setText] = useState(lesson.progress.notes);
+  const [status, setStatus] = useState<"saved" | "saving" | "unsaved">("saved");
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const latest = useRef(text);
+  const dirty = useRef(false);
+  useEffect(() => () => {
+    clearTimeout(timer.current);
+    if (dirty.current) void save({ notes: latest.current });
+  }, [save]);
+  const change = (v: string) => {
+    setText(v);
+    latest.current = v;
+    dirty.current = true;
+    setStatus("unsaved");
+    clearTimeout(timer.current);
+    timer.current = setTimeout(async () => {
+      setStatus("saving");
+      await save({ notes: v });
+      dirty.current = false;
+      setStatus("saved");
+    }, 800);
+  };
+  return (
+    <aside className={`flex flex-col gap-3 border-line bg-[#fffdf7] p-5 ${className}`} aria-label="My notes">
+      <div className="flex items-center justify-between">
+        <h2 className="text-[17px] font-bold">My notes</h2>
+        <span className="text-xs text-slate-400" aria-live="polite">Private · {status === "saved" ? "saved" : status === "saving" ? "saving…" : "editing"}</span>
+      </div>
+      <textarea value={text} onChange={(e) => change(e.target.value)} rows={10} maxLength={5000} aria-label="Notes for this lesson"
+        placeholder="Jot down a rule or a trap to remember."
+        className="resize-y rounded-xl border border-line bg-white p-3 text-sm leading-relaxed outline-none focus:border-blue focus:ring-4 focus:ring-blue/20" />
+      <p className="text-xs text-slate-400">Notes are never shared with connected parents.</p>
+    </aside>
+  );
+}

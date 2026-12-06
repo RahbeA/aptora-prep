@@ -1,0 +1,106 @@
+{
+  "slug": "sat-boundaries-paired-commas",
+  "title": "Paired commas and extra information",
+  "minutes": 8,
+  "chapter": "sat-boundaries",
+  "skills": [
+    "sat-boundaries"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Extra information gets a comma on both sides.",
+      "body": [
+        "When a phrase adds extra information that the sentence could do without, set it off with **a pair** of matching punctuation: two commas, two dashes or two parentheses.",
+        "Test it: remove the phrase. If the sentence still works, the phrase needs a pair."
+      ],
+      "example": {
+        "quote": "My sister[[,]] a nurse in Denver[[,]] flew home for the holiday."
+      },
+      "aside": "**Remove \"a nurse in Denver\"** and you get \"My sister flew home for the holiday.\" Still a sentence, so it takes a comma on each side.",
+      "after": [
+        "Don't mix them. A comma at the start needs a comma at the end, not a dash."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Find where the extra phrase ends.",
+      "setup": {
+        "quote": "The museum's newest exhibit, a collection of maps from the 1700s ______ opens in May."
+      },
+      "steps": [
+        {
+          "t": "Find the start of the extra phrase.",
+          "m": "a comma after \"exhibit\""
+        },
+        {
+          "t": "Find where it ends.",
+          "m": "after \"1700s\""
+        },
+        {
+          "t": "Match the opening punctuation.",
+          "m": "…from the 1700s, opens in May. ✓"
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "label": "Try it",
+      "title": "Which choice completes the sentence correctly?",
+      "setup": {
+        "quote": "Lake Superior ______ holds about 10 percent of the world's fresh surface water."
+      },
+      "choices": [
+        {
+          "label": ", the largest of the Great Lakes,",
+          "correct": true,
+          "feedback": "Yes. The phrase is extra information, so it gets a comma on both sides."
+        },
+        {
+          "label": ", the largest of the Great Lakes",
+          "correct": false,
+          "feedback": "There's an opening comma but no closing one. The pair isn't complete."
+        },
+        {
+          "label": " the largest of the Great Lakes,",
+          "correct": false,
+          "feedback": "There's a closing comma with no opening one. That splits the subject from its verb."
+        },
+        {
+          "label": "; the largest of the Great Lakes,",
+          "correct": false,
+          "feedback": "A semicolon joins two full sentences. \"Lake Superior\" alone isn't one."
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-lesson-boundaries-check"
+    }
+  ],
+  "questions": [
+    {
+      "slug": "sat-lesson-boundaries-check",
+      "skill": "sat-boundaries",
+      "difficulty": "medium",
+      "passage": "Mei Lin ______ performed the concerto from memory at her debut.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        ", a violinist who trained in Vienna,",
+        ", a violinist who trained in Vienna",
+        " a violinist who trained in Vienna,",
+        "—a violinist who trained in Vienna,"
+      ],
+      "answer": 0,
+      "explanation": "The phrase is extra information about Mei Lin, so it needs a comma on both sides.",
+      "feedback": {
+        "1": "The opening comma has no partner. Close the extra phrase with a second comma.",
+        "2": "A single comma splits the subject from its verb. Extra information needs a pair.",
+        "3": "A dash and a comma don't make a pair. Use two commas or two dashes."
+      }
+    }
+  ]
+}

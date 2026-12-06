@@ -1,0 +1,119 @@
+from django.contrib import admin
+
+from .models import (
+    Answer,
+    Attempt,
+    Chapter,
+    DailyActivity,
+    DiagnosticForm,
+    DiagnosticModule,
+    Domain,
+    Lesson,
+    LessonProgress,
+    Passage,
+    PracticeForm,
+    PracticeFormSection,
+    Question,
+    ScoreTable,
+    Section,
+    Skill,
+    SkillMastery,
+    StudyProfile,
+    TrapCode,
+)
+
+
+class PracticeFormSectionInline(admin.TabularInline):
+    model = PracticeFormSection
+    extra = 0
+
+
+@admin.register(PracticeForm)
+class PracticeFormAdmin(admin.ModelAdmin):
+    list_display = ["code", "exam", "content_hash"]
+    list_filter = ["exam"]
+    search_fields = ["code"]
+    inlines = [PracticeFormSectionInline]
+
+
+class FormQuestionInline(admin.TabularInline):
+    model = Question
+    fk_name = "form_passage"
+    extra = 0
+    fields = ["num", "slug", "skill", "difficulty", "answer"]
+    readonly_fields = ["slug"]
+    show_change_link = True
+
+
+@admin.register(Passage)
+class PassageAdmin(admin.ModelAdmin):
+    list_display = ["ref", "title", "form_section", "position"]
+    list_filter = ["form_section__form", "form_section__section"]
+    search_fields = ["title", "ref"]
+    inlines = [FormQuestionInline]
+
+
+@admin.register(ScoreTable)
+class ScoreTableAdmin(admin.ModelAdmin):
+    list_display = ["form_section", "version", "is_active", "is_estimated", "created_at"]
+    list_filter = ["is_active", "is_estimated", "form_section__form"]
+
+
+class DiagnosticModuleInline(admin.TabularInline):
+    model = DiagnosticModule
+    extra = 0
+
+
+@admin.register(DiagnosticForm)
+class DiagnosticFormAdmin(admin.ModelAdmin):
+    list_display = ["code", "exam", "version", "is_active"]
+    list_filter = ["exam", "is_active"]
+    inlines = [DiagnosticModuleInline]
+
+
+admin.site.register(TrapCode, list_display=["code", "description"])
+
+
+@admin.register(Question)
+class QuestionAdmin(admin.ModelAdmin):
+    list_display = ["slug", "skill", "difficulty", "diagnostic", "form_section", "subskill_code"]
+    list_filter = ["skill__domain__section", "difficulty", "diagnostic", "form_section", "subskill_code"]
+    search_fields = ["slug", "prompt", "passage", "source_id", "subskill_code"]
+
+
+@admin.register(StudyProfile)
+class StudyProfileAdmin(admin.ModelAdmin):
+    list_display = ["user", "exam", "test_date", "target_score", "daily_minutes", "xp", "onboarded"]
+    list_filter = ["exam", "onboarded"]
+    search_fields = ["user__email"]
+    raw_id_fields = ["user"]
+
+
+@admin.register(Attempt)
+class AttemptAdmin(admin.ModelAdmin):
+    list_display = ["user", "kind", "exam", "status", "started_at", "submitted_at"]
+    list_filter = ["kind", "exam", "status"]
+    search_fields = ["user__email"]
+    raw_id_fields = ["user"]
+
+
+admin.site.register([Section, Domain, Chapter])
+
+
+@admin.register(Skill)
+class SkillAdmin(admin.ModelAdmin):
+    list_display = ["name", "slug", "domain", "chapter"]
+    list_filter = ["domain__section"]
+    filter_horizontal = ["prerequisites"]
+
+
+@admin.register(Lesson)
+class LessonAdmin(admin.ModelAdmin):
+    list_display = ["title", "slug", "chapter", "minutes"]
+    list_filter = ["chapter__domain__section"]
+
+
+admin.site.register(LessonProgress, list_display=["user", "lesson", "step", "check_passed", "completed_at", "bookmarked"], raw_id_fields=["user"])
+admin.site.register(Answer, list_display=["user", "question", "correct", "source", "created_at"], list_filter=["source", "correct"], raw_id_fields=["user"])
+admin.site.register(SkillMastery, list_display=["user", "skill", "level", "correct", "attempted"], raw_id_fields=["user"])
+admin.site.register(DailyActivity, list_display=["user", "date", "seconds"], raw_id_fields=["user"])

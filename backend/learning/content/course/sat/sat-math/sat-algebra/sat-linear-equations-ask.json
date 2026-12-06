@@ -1,0 +1,113 @@
+{
+  "slug": "sat-linear-equations-ask",
+  "title": "Solve for what they ask",
+  "minutes": 8,
+  "chapter": "sat-linear-equations",
+  "skills": [
+    "sat-linear-equations"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Keep it balanced, and read the last line.",
+      "body": [
+        "An equation is a balance. Whatever you do to one side, do to the other: add, subtract, multiply or divide by the same nonzero number, and the solution doesn't change.",
+        "The SAT often asks for an **expression**, like x + 2 or 2x − 3, instead of x. Sometimes you can get it in one move without ever finding x."
+      ],
+      "example": {
+        "lines": [
+          "3(x + 2) = 21",
+          "÷3:  [[x + 2]] = 7"
+        ]
+      },
+      "aside": "**They asked for x + 2.** Divide both sides by 3 and you're done. Solving for x first (x = 5) works too, but it's an extra step and an extra chance to slip.",
+      "after": [
+        "Before you start solving, circle what the question actually asks for."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Spot the shortcut.",
+      "setup": {
+        "lines": [
+          "4x + 6 = 30",
+          "What is the value of 2x + 3?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Compare what you have with what they want.",
+          "m": "4x + 6 = 2(2x + 3)"
+        },
+        {
+          "t": "So the left side is twice the expression they asked for.",
+          "m": "2(2x + 3) = 30"
+        },
+        {
+          "t": "Divide both sides by 2.",
+          "m": "2x + 3 = 15"
+        },
+        {
+          "t": "Check by solving for x: 4x = 24, so x = 6.",
+          "m": "2(6) + 3 = 15  ✓"
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "label": "Try it",
+      "title": "If 5(n − 3) = 40, what is n − 3?",
+      "prompt": "Pick an answer. You can try more than one.",
+      "choices": [
+        {
+          "label": "8",
+          "correct": true,
+          "feedback": "That's it. Divide both sides by 5 and n − 3 = 8. No need to find n."
+        },
+        {
+          "label": "11",
+          "correct": false,
+          "feedback": "11 is n. The question asks for n − 3, which is 8. Read the last line again."
+        },
+        {
+          "label": "37",
+          "correct": false,
+          "feedback": "That subtracts 3 from 40 instead of dividing by 5. Undo the multiplication first."
+        },
+        {
+          "label": "200",
+          "correct": false,
+          "feedback": "That multiplies by 5 instead of dividing. To undo × 5, divide both sides by 5."
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-lesson-linear-check"
+    }
+  ],
+  "questions": [
+    {
+      "slug": "sat-lesson-linear-check",
+      "skill": "sat-linear-equations",
+      "difficulty": "medium",
+      "prompt": "If 2x − 9 = 7, what is the value of x − 4?",
+      "choices": [
+        "4",
+        "8",
+        "12",
+        "16"
+      ],
+      "answer": 0,
+      "explanation": "2x = 16, so x = 8 and x − 4 = 4.",
+      "feedback": {
+        "1": "8 is x. The question asks for x − 4.",
+        "2": "12 is x + 4. Subtract 4 from x instead.",
+        "3": "16 is 2x. Divide by 2 to get x, then subtract 4."
+      }
+    }
+  ]
+}

@@ -1,0 +1,706 @@
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
+from rest_framework import serializers, status
+from rest_framework.authentication import SessionAuthentication
+from rest_framework.permissions import BasePermission, IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from . import courses, services
+from .content.test_dates import upcoming
+from .models import Answer, Attempt, Chapter, Domain, Exam, Lesson, Section, Skill, StudyProfile
+
+
+class IsStudent(BasePermission):
+    message = "This area is for student accounts."
+
+    def has_permission(self, request, view):
+        profile = getattr(request.user, "profile", None)
+        return not profile or profile.role != "parent"
+
+
+class StudentView(APIView):
+    authentication_classes = [SessionAuthentication]  # enforces CSRF on writes for signed-in users
+    permission_classes = [IsAuthenticated, IsStudent]
+
+
+class SummaryView(StudentView):
+    def get(self, request):
+        return Response(services.summary(request.user))
+
+
+class ProfileSerializer(serializers.ModelSerializer):
+    finish = serializers.BooleanField(write_only=True, required=False, default=False)
+
+    class Meta:
+        model = StudyProfile
+        fields = ["exam", "lead_exam", "test_date", "target_score", "study_days", "daily_minutes", "onboarded", "finish"]
+        read_only_fields = ["onboarded"]
+
+    def validate_test_date(self, value):
+        if value and value < timezone.localdate():
+            raise serializers.ValidationError("Choose a test date that hasn't passed.")
+        return value
+
+    def validate_study_days(self, value):
+        if len(value) != 7 or set(value) - {"0", "1"} or "1" not in value:
+            raise serializers.ValidationError("Pick at least one study day.")
+        return value
+
+    def validate_daily_minutes(self, value):
+        if value not in (15, 30, 45, 60):
+            raise serializers.ValidationError("Choose 15, 30, 45 or 60 minutes.")
+        return value
+
+    def validate(self, data):
+        exam = data.get("exam", getattr(self.instance, "exam", "sat"))
+        lead = data.get("lead_exam", getattr(self.instance, "lead_exam", ""))
+        score = data.get("target_score")
+        if score is not None:
+            act = exam == "act" or (exam == "both" and lead == "act")
+            lo, hi = (1, 36) if act else (400, 1600)
+            if not lo <= score <= hi:
+                raise serializers.ValidationError({"target_score": f"Choose a target between {lo} and {hi}."})
+        return data
+
+    def update(self, instance, data):
+        finish = data.pop("finish", False)
+        instance = super().update(instance, data)
+        if finish and not instance.onboarded:
+            instance.onboarded = True
+            instance.save(update_fields=["onboarded"])
+        return instance
+
+
+class ProfileView(StudentView):
+    def get(self, request):
+        today = timezone.localdate()
+        return Response({
+            "profile": ProfileSerializer(services.get_profile(request.user)).data,
+            "test_dates": {e: [d.isoformat() for d in upcoming(e, today)] for e in ("sat", "act")},
+            "diagnostic": {e: services.diagnostic_overview(e) for e in (Exam.SAT, Exam.ACT)},
+        })
+
+    def post(self, request):
+        ser = ProfileSerializer(services.get_profile(request.user), data=request.data, partial=True)
+        ser.is_valid(raise_exception=True)
+        ser.save()
+        return Response({"profile": ser.data})
+
+
+class StartDiagnosticView(StudentView):
+    def post(self, request):
+        attempt = services.start_diagnostic(request.user, request.data.get("exam"))
+        return Response({"id": attempt.id}, status=status.HTTP_201_CREATED)
+
+
+def own_attempt(request, pk):
+    return get_object_or_404(Attempt, pk=pk, user=request.user)
+
+
+class AttemptView(StudentView):
+    def get(self, request, pk):
+        return Response(services.runner_payload(own_attempt(request, pk)))
+
+
+class AnswerValueField(serializers.Field):
+    """A choice index, or typed text (up to 6 characters) for a typed-answer question."""
+
+    def to_internal_value(self, data):
+        if isinstance(data, bool):
+            raise serializers.ValidationError("Not a valid answer.")
+        if isinstance(data, int):
+            if data < 0:
+                raise serializers.ValidationError("Not a valid answer.")
+            return data
+        if isinstance(data, str) and len(data.strip()) <= 6:
+            return data.strip()
+        raise serializers.ValidationError("Not a valid answer.")
+
+    def to_representation(self, value):
+        return value
+
+
+class SaveSerializer(serializers.Serializer):
+    answers = serializers.DictField(child=AnswerValueField(), required=False)
+    begin = serializers.BooleanField(required=False, default=False)
+    marked = serializers.ListField(child=serializers.IntegerField(), required=False)
+    current = serializers.IntegerField(min_value=0, required=False)
+    time_left = serializers.IntegerField(min_value=0, required=False)
+    elapsed = serializers.IntegerField(min_value=0, required=False, default=0)
+
+
+class SaveAttemptView(StudentView):
+    """Autosave. Answers are only accepted for this attempt's questions; the clock only runs down."""
+
+    def post(self, request, pk):
+        attempt = own_attempt(request, pk)
+        if attempt.status != Attempt.Status.IN_PROGRESS:
+            return Response({"detail": "This test has already been submitted."}, status=status.HTTP_409_CONFLICT)
+        ser = SaveSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        data = ser.validated_data
+        from learning import sat_dx
+
+        adaptive = sat_dx.is_sat_dx(attempt)
+        # An adaptive sitting only takes answers for the open module; earlier modules are locked.
+        open_ids = sat_dx.current_ids(attempt) if adaptive else attempt.question_ids
+        ids = set(open_ids)
+        if adaptive and data["begin"]:
+            sat_dx.begin(attempt)
+        if "answers" in data:
+            spr = set(QuestionModel.objects.filter(id__in=ids, spr_answers__isnull=False).exclude(spr_answers=[])
+                      .values_list("id", flat=True))
+            kept = {k: v for k, v in (attempt.answers or {}).items() if not (k.isdigit() and int(k) in ids)}
+            for k, v in data["answers"].items():
+                if not (k.isdigit() and int(k) in ids):
+                    continue
+                if int(k) in spr and isinstance(v, str) and v:
+                    kept[k] = v
+                elif int(k) not in spr and isinstance(v, int) and v < 6:
+                    kept[k] = v
+            attempt.answers = kept
+        if "marked" in data:
+            others = [q for q in attempt.marked if q not in ids]
+            attempt.marked = others + [q for q in data["marked"] if q in ids]
+        if "current" in data:
+            # len(question_ids) means "on the review page", so a reload resumes there.
+            attempt.current = min(data["current"], len(open_ids))
+        if "time_left" in data:
+            attempt.time_left = min(attempt.time_left, data["time_left"])
+        attempt.save()
+        services.record_study(request.user, data["elapsed"])
+        return Response({"ok": True, "time_left": attempt.time_left})
+
+
+class SubmitAttemptView(StudentView):
+    def post(self, request, pk):
+        attempt = own_attempt(request, pk)
+        from learning import sat_dx
+
+        if attempt.status == Attempt.Status.IN_PROGRESS and sat_dx.is_sat_dx(attempt):
+            # Submitting an adaptive SAT module opens the next one; the last one grades the sitting.
+            done = sat_dx.submit_module(attempt)
+            return Response({"id": attempt.id, "done": done})
+        if attempt.status == Attempt.Status.IN_PROGRESS:
+            services.grade(attempt)
+        return Response({"id": attempt.id, "done": True})
+
+
+class ResultsView(StudentView):
+    def get(self, request, pk):
+        attempt = own_attempt(request, pk)
+        if attempt.status != Attempt.Status.SUBMITTED:
+            return Response({"detail": "This test hasn't been submitted yet."}, status=status.HTTP_409_CONFLICT)
+        return Response(services.results_payload(attempt))
+
+
+# ---------- Courses, lessons and skills ----------
+
+
+class CoursesView(StudentView):
+    def get(self, request):
+        return Response(courses.courses_index(request.user, services.get_profile(request.user)))
+
+
+class CourseView(StudentView):
+    def get(self, request, slug):
+        return Response(courses.course_payload(request.user, get_object_or_404(Section, slug=slug)))
+
+
+class UnitView(StudentView):
+    def get(self, request, slug):
+        return Response(courses.unit_payload(request.user, get_object_or_404(Domain.objects.select_related("section"), slug=slug)))
+
+
+class ChapterView(StudentView):
+    def get(self, request, slug):
+        chapter = get_object_or_404(Chapter.objects.select_related("domain__section"), slug=slug)
+        return Response(courses.chapter_payload(request.user, chapter))
+
+
+def get_lesson(slug):
+    return get_object_or_404(Lesson.objects.select_related("chapter__domain__section"), slug=slug)
+
+
+class LessonView(StudentView):
+    def get(self, request, slug):
+        return Response(courses.lesson_payload(request.user, get_lesson(slug)))
+
+
+class LessonProgressSerializer(serializers.Serializer):
+    step = serializers.IntegerField(min_value=0, required=False)
+    elapsed = serializers.IntegerField(min_value=0, required=False, default=0)
+    bookmarked = serializers.BooleanField(required=False)
+    notes = serializers.CharField(required=False, allow_blank=True, max_length=courses.MAX_NOTES, trim_whitespace=False)
+
+
+class LessonProgressView(StudentView):
+    def post(self, request, slug):
+        ser = LessonProgressSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        p = courses.save_progress(request.user, get_lesson(slug), **ser.validated_data)
+        return Response({"ok": True, "step": p.step, "bookmarked": p.bookmarked})
+
+
+class LessonCheckSerializer(serializers.Serializer):
+    step = serializers.IntegerField(min_value=0)
+    choice = serializers.IntegerField(min_value=0, required=False)
+    response = serializers.JSONField(required=False)  # structured response for any question kind
+    confidence = serializers.IntegerField(min_value=1, max_value=3, required=False)
+
+    def validate(self, data):
+        if "choice" not in data and not isinstance(data.get("response"), dict):
+            raise serializers.ValidationError("Send a choice or a response.")
+        return data
+
+
+class LessonCheckView(StudentView):
+    def post(self, request, slug):
+        ser = LessonCheckSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        d = ser.validated_data
+        result = courses.check_answer(request.user, get_lesson(slug), d["step"], d.get("choice"), d.get("response"), d.get("confidence"))
+        if result is None:
+            return Response({"detail": "That isn't a knowledge check in this lesson."}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(result)
+
+
+class LessonCompleteView(StudentView):
+    def post(self, request, slug):
+        result = courses.complete_lesson(request.user, get_lesson(slug))
+        if result is None:
+            return Response({"detail": "Answer the knowledge check correctly to finish the lesson."}, status=status.HTTP_409_CONFLICT)
+        return Response(result)
+
+
+class SkillMapView(StudentView):
+    def get(self, request):
+        slug = request.query_params.get("course")
+        section = Section.objects.filter(slug=slug).first() if slug else None
+        if not section:
+            section = Section.objects.filter(exam=services.get_profile(request.user).primary_exam).order_by("order").first()
+        if not section:
+            return Response({"detail": "No courses yet."}, status=status.HTTP_404_NOT_FOUND)
+        index = courses.courses_index(request.user, services.get_profile(request.user))
+        return Response({**courses.skill_map(request.user, section), "courses": index["courses"]})
+
+
+class SkillView(StudentView):
+    def get(self, request, slug):
+        skill = get_object_or_404(Skill.objects.select_related("domain__section", "chapter"), slug=slug)
+        return Response(courses.skill_payload(request.user, skill))
+
+
+# ---------- Practice, review and tutor ----------
+
+from rest_framework.throttling import ScopedRateThrottle  # noqa: E402
+
+from . import practice, tutor  # noqa: E402
+from .models import PracticeSession, Question as QuestionModel, TutorConversation, TutorMessage  # noqa: E402
+
+
+class PracticeHomeView(StudentView):
+    def get(self, request):
+        return Response(practice.home_payload(request.user, services.get_profile(request.user)))
+
+
+class QuestionSearchView(StudentView):
+    def get(self, request):
+        q = request.query_params.get("q", "")[:80]
+        return Response({"results": practice.search(request.user, services.get_profile(request.user), q)})
+
+
+class SaveQuestionView(StudentView):
+    def post(self, request, pk):
+        q = get_object_or_404(QuestionModel, pk=pk)
+        practice.toggle_saved(request.user, q, bool(request.data.get("saved", True)))
+        return Response({"ok": True})
+
+
+class StartSessionSerializer(serializers.Serializer):
+    mode = serializers.ChoiceField(choices=PracticeSession.Mode.values, default="pick")
+    skill = serializers.SlugField(required=False)
+    question = serializers.IntegerField(required=False)
+    subject = serializers.CharField(required=False, max_length=40)
+    focus = serializers.ChoiceField(choices=["weak", "mistakes", "new", "any"], required=False)
+    length = serializers.IntegerField(required=False)
+    level = serializers.ChoiceField(choices=["mixed", "easy", "medium", "hard"], required=False)
+
+
+class StartSessionView(StudentView):
+    def post(self, request):
+        ser = StartSessionSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        session, error = practice.start_session(request.user, services.get_profile(request.user), ser.validated_data)
+        if error:
+            return Response({"detail": error}, status=status.HTTP_400_BAD_REQUEST)
+        return Response({"id": session.id}, status=status.HTTP_201_CREATED)
+
+
+def own_session(request, pk):
+    return get_object_or_404(PracticeSession, pk=pk, user=request.user)
+
+
+class SessionView(StudentView):
+    def get(self, request, pk):
+        return Response(practice.session_payload(own_session(request, pk)))
+
+
+class SessionAnswerSerializer(serializers.Serializer):
+    question = serializers.IntegerField()
+    choice = serializers.IntegerField(min_value=0, required=False, allow_null=True)
+    text = serializers.CharField(required=False, allow_blank=True, max_length=40)
+    elapsed = serializers.IntegerField(min_value=0, required=False, default=0)
+    current = serializers.IntegerField(min_value=0, required=False)
+
+
+class SessionAnswerView(StudentView):
+    def post(self, request, pk):
+        ser = SessionAnswerSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        d = ser.validated_data
+        result = practice.answer(request.user, own_session(request, pk), d["question"], d.get("choice"), d.get("text", ""), d["elapsed"], d.get("current"))
+        if result is None:
+            return Response({"detail": "That answer doesn't fit this question."}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(result)
+
+
+class SessionFlagView(StudentView):
+    def post(self, request, pk):
+        s = own_session(request, pk)
+        qid = request.data.get("question")
+        if qid not in s.question_ids:
+            return Response({"detail": "That question isn't in this session."}, status=status.HTTP_400_BAD_REQUEST)
+        on = bool(request.data.get("flagged", True))
+        s.flagged = sorted(set(s.flagged) | {qid}) if on else [f for f in s.flagged if f != qid]
+        s.save(update_fields=["flagged"])
+        practice.toggle_saved(request.user, QuestionModel.objects.get(id=qid), on)
+        return Response({"flagged": s.flagged})
+
+
+class SessionFinishView(StudentView):
+    def post(self, request, pk):
+        elapsed = int(request.data.get("elapsed") or 0) if str(request.data.get("elapsed", "0")).isdigit() else 0
+        return Response(practice.finish(request.user, own_session(request, pk), elapsed))
+
+
+class ReviewView(StudentView):
+    def get(self, request):
+        return Response(practice.review_payload(request.user))
+
+
+class TutorThrottle(ScopedRateThrottle):
+    scope = "tutor"
+
+
+class TutorLobbyView(StudentView):
+    def get(self, request):
+        services.get_profile(request.user)
+        return Response(tutor.lobby(request.user))
+
+
+class TutorStartView(StudentView):
+    def post(self, request):
+        kind = request.data.get("kind", "free")
+        if kind not in ("mistake", "concept", "plan", "free"):
+            return Response({"detail": "Unknown kind of chat."}, status=status.HTTP_400_BAD_REQUEST)
+        services.get_profile(request.user)
+        qid = request.data.get("question")
+        convo = tutor.start(request.user, kind, qid if isinstance(qid, int) else None, str(request.data.get("text", ""))[:200])
+        if not convo:
+            return Response({"detail": "There's no missed question to explain yet."}, status=status.HTTP_400_BAD_REQUEST)
+        return Response({"id": convo.id}, status=status.HTTP_201_CREATED)
+
+
+def own_convo(request, pk):
+    return get_object_or_404(TutorConversation.objects.select_related("question__skill__domain__section"), pk=pk, user=request.user)
+
+
+class TutorConversationView(StudentView):
+    def get(self, request, pk):
+        return Response(tutor.convo_payload(own_convo(request, pk)))
+
+
+UNAVAILABLE = {"detail": "Ace's chat isn't connected yet. Hints from saved explanations and similar problems still work.",
+               "code": "tutor_unavailable"}
+
+
+class TutorMessageView(StudentView):
+    throttle_classes = [TutorThrottle]
+
+    def post(self, request, pk):
+        convo = own_convo(request, pk)
+        text = str(request.data.get("text", "")).strip()[:2000]
+        kind = request.data.get("kind")
+        if not text:
+            return Response({"detail": "Type a message first."}, status=status.HTTP_400_BAD_REQUEST)
+        if not tutor.configured():
+            return Response(UNAVAILABLE, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+        TutorMessage.objects.create(conversation=convo, role="user", text=text)
+        try:
+            answer = tutor.reply(convo)
+        except tutor.NotConfigured:
+            convo.messages.filter(role="user").order_by("-id").first().delete()
+            return Response(UNAVAILABLE, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+        TutorMessage.objects.create(conversation=convo, role="assistant", text=answer)
+        if kind == "hint":
+            convo.hints += 1
+        convo.save()
+        return Response(tutor.convo_payload(convo))
+
+
+class TutorActionView(StudentView):
+    """Things Ace can do without AI: show the stored answer, or serve a similar problem."""
+
+    def post(self, request, pk, action):
+        convo = own_convo(request, pk)
+        msg = tutor.show_answer(convo) if action == "answer" else tutor.similar_problem(convo) if action == "similar" else None
+        if not msg:
+            return Response({"detail": "Nothing more to show for this one."}, status=status.HTTP_400_BAD_REQUEST)
+        convo.save()
+        return Response(tutor.convo_payload(convo))
+
+
+class TutorCheckView(StudentView):
+    """Grade a 'try one' problem shown in a chat."""
+
+    def post(self, request, pk):
+        convo = own_convo(request, pk)
+        qid = request.data.get("question")
+        if not convo.messages.filter(problem_id=qid).exists():
+            return Response({"detail": "That problem isn't in this chat."}, status=status.HTTP_400_BAD_REQUEST)
+        q = QuestionModel.objects.select_related("skill__domain__section").get(id=qid)
+        choice = request.data.get("choice")
+        if not q.is_spr and not (isinstance(choice, int) and 0 <= choice < len(q.choices)):
+            return Response({"detail": "Pick an answer."}, status=status.HTTP_400_BAD_REQUEST)
+        text = str(request.data.get("text", ""))[:40]
+        first = not Answer.objects.filter(user=request.user, question=q, source="practice", created_at__gte=convo.created_at).exists()
+        if first:
+            correct, _ = practice.record(request.user, q, choice, text, "practice")
+            if correct:
+                p = services.get_profile(request.user)
+                p.xp += practice.XP_PER_CORRECT
+                p.save(update_fields=["xp"])
+                convo.xp += practice.XP_PER_CORRECT
+                convo.save(update_fields=["xp"])
+        else:
+            correct = practice.is_correct(q, choice, text)
+        return Response({"correct": correct, "xp": convo.xp, "reveal": practice.reveal(q, choice, text)})
+
+
+# ---------- Assessments, progress, goals, achievements, flashcards, games ----------
+
+from . import progress  # noqa: E402
+from .models import PersonalGoal  # noqa: E402
+
+
+class AssessmentsView(StudentView):
+    def get(self, request):
+        return Response(progress.assessments(request.user, services.get_profile(request.user)))
+
+
+class ProgressView(StudentView):
+    def get(self, request):
+        profile = services.get_profile(request.user)
+        exam = request.query_params.get("exam")
+        exam = exam if exam in ("sat", "act") else profile.primary_exam
+        return Response(progress.progress_payload(request.user, profile, exam))
+
+
+class GoalsView(StudentView):
+    def get(self, request):
+        return Response(progress.goals_payload(request.user, services.get_profile(request.user)))
+
+
+class PersonalGoalsView(StudentView):
+    def post(self, request):
+        text = str(request.data.get("text", "")).strip()[:140]
+        if not text:
+            return Response({"text": "Write a goal first."}, status=status.HTTP_400_BAD_REQUEST)
+        if PersonalGoal.objects.filter(user=request.user).count() >= 20:
+            return Response({"text": "You can keep up to 20 goals. Remove one first."}, status=status.HTTP_400_BAD_REQUEST)
+        g = PersonalGoal.objects.create(user=request.user, text=text)
+        return Response({"id": g.id, "text": g.text, "done": g.done}, status=status.HTTP_201_CREATED)
+
+
+class PersonalGoalView(StudentView):
+    def post(self, request, pk):
+        g = get_object_or_404(PersonalGoal, pk=pk, user=request.user)
+        if request.data.get("delete"):
+            g.delete()
+            return Response({"deleted": True})
+        g.done = bool(request.data.get("done"))
+        g.save(update_fields=["done"])
+        return Response({"id": g.id, "text": g.text, "done": g.done})
+
+
+class AchievementsView(StudentView):
+    def get(self, request):
+        return Response(progress.achievements_payload(request.user, services.get_profile(request.user)))
+
+
+class FlashcardsView(StudentView):
+    def get(self, request):
+        return Response(progress.flashcards_payload(request.user, request.query_params.get("deck") or None))
+
+
+class RateCardView(StudentView):
+    def post(self, request):
+        elapsed = request.data.get("elapsed", 0)
+        r = progress.rate_card(request.user, str(request.data.get("card", "")), request.data.get("rating"), elapsed if isinstance(elapsed, int) else 0)
+        if r is None:
+            return Response({"detail": "Unknown card or rating."}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(r)
+
+
+class GamesView(StudentView):
+    def get(self, request):
+        return Response(progress.games_payload(request.user))
+
+
+class GameItemsView(StudentView):
+    def get(self, request, slug):
+        return Response({"items": progress.game_items(slug)})
+
+
+class GameRoundView(StudentView):
+    def post(self, request, slug):
+        try:
+            r = progress.record_round(request.user, slug, request.data)
+        except (TypeError, ValueError):
+            return Response({"detail": "Bad round data."}, status=status.HTTP_400_BAD_REQUEST)
+        if r is None:
+            return Response({"detail": "Unknown game."}, status=status.HTTP_404_NOT_FOUND)
+        return Response(r)
+
+
+class SearchView(StudentView):
+    def get(self, request):
+        from .search import site_search
+
+        return Response(site_search(request.user, services.get_profile(request.user), request.query_params.get("q", "")))
+
+
+# ---------- ACT-DX1 diagnostic ----------
+
+from rest_framework.throttling import ScopedRateThrottle as _Scoped  # noqa: E402
+
+from . import act_dx  # noqa: E402
+
+
+class ActDxView(StudentView):
+    throttle_classes = [_Scoped]
+    throttle_scope = "learning"
+
+
+def _own_act(request, pk):
+    return get_object_or_404(Attempt, pk=pk, user=request.user, kind=Attempt.Kind.DIAGNOSTIC, exam=Exam.ACT)
+
+
+class ActDxStartView(ActDxView):
+    def post(self, request):
+        attempt, existed = act_dx.start(request.user)
+        if attempt.status == Attempt.Status.SUBMITTED:
+            return Response(act_dx.results_payload(attempt))
+        return Response({"id": attempt.id, "status": attempt.status, "resumed": existed}, status=status.HTTP_201_CREATED)
+
+
+class ActDxStateView(ActDxView):
+    def get(self, request, pk):
+        attempt = act_dx.maybe_autosubmit(_own_act(request, pk))
+        if attempt.status == Attempt.Status.SUBMITTED:
+            return Response({"id": attempt.id, "exam": "act", "status": "submitted", "phase": "done"})
+        return Response(act_dx.state_payload(attempt))
+
+
+class ActDxBeginView(ActDxView):
+    """Start the open module's clock once the student leaves its intro screen."""
+
+    def post(self, request, pk):
+        attempt = act_dx.maybe_autosubmit(_own_act(request, pk))
+        if attempt.status == Attempt.Status.SUBMITTED:
+            return Response({"id": attempt.id, "exam": "act", "status": "submitted", "phase": "done"})
+        attempt = act_dx.begin_module(attempt)
+        return Response(act_dx.state_payload(attempt))
+
+
+class ActDxAnswerSerializer(serializers.Serializer):
+    question = serializers.IntegerField()
+    choice = serializers.IntegerField(allow_null=True, required=False, default=None)
+    guessed = serializers.BooleanField(required=False, default=False)
+    flagged = serializers.BooleanField(required=False, default=False)
+    time_ms = serializers.IntegerField(allow_null=True, required=False, min_value=0, default=None)
+
+
+class ActDxAnswerView(ActDxView):
+    def put(self, request, pk):
+        attempt = _own_act(request, pk)
+        ser = ActDxAnswerSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        d = ser.validated_data
+        act_dx.save_answer(attempt, d["question"], d.get("choice"), d["guessed"], d["flagged"], d.get("time_ms"))
+        return Response({"ok": True})
+
+
+class ActDxSubmitModuleView(ActDxView):
+    def post(self, request, pk):
+        attempt = act_dx.maybe_autosubmit(_own_act(request, pk))
+        if attempt.status == Attempt.Status.SUBMITTED:
+            return Response({"id": attempt.id, "status": "submitted", "phase": "done"})
+        include = request.data.get("include_science")
+        if include is not None:
+            include = bool(include)
+        attempt = act_dx.submit_module(attempt, include_science=include)
+        if attempt.status == Attempt.Status.SUBMITTED:
+            return Response({"id": attempt.id, "status": "submitted", "phase": "done"})
+        return Response(act_dx.state_payload(attempt))
+
+
+class ActDxResultsView(ActDxView):
+    def get(self, request, pk):
+        attempt = _own_act(request, pk)
+        if attempt.status != Attempt.Status.SUBMITTED:
+            return Response({"detail": "This test hasn't been submitted yet."}, status=status.HTTP_409_CONFLICT)
+        return Response(act_dx.results_payload(attempt))
+
+
+class ActDxResetDemoView(ActDxView):
+    throttle_classes = []
+
+    def post(self, request):
+        from django.conf import settings
+
+        if not settings.DEBUG:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        Attempt.objects.filter(user=request.user, kind=Attempt.Kind.DIAGNOSTIC).delete()
+        return Response({"ok": True})
+
+
+class ActDxDebugView(ActDxView):
+    """Answers and expire helpers. 404 when DEBUG is off."""
+
+    throttle_classes = []
+
+    def get(self, request, pk):
+        from django.conf import settings
+
+        if not settings.DEBUG:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        attempt = _own_act(request, pk)
+        if not attempt.current_module:
+            return Response({"module": "", "questions": []})
+        module = act_dx._module(act_dx.active_dx(), attempt.current_module)
+        rows = [
+            {"id": q.id, "num": q.num, "origin": q.origin, "answer": q.answer, "n_choices": len(q.choices)}
+            for q in act_dx._questions(module)
+        ]
+        return Response({"module": module.code, "questions": rows})
+
+    def post(self, request, pk):
+        from django.conf import settings
+
+        if not settings.DEBUG:
+            return Response(status=status.HTTP_404_NOT_FOUND)
+        attempt = act_dx.expire_open_module(_own_act(request, pk))
+        return Response({"ok": True, "module": attempt.current_module})

@@ -1,0 +1,749 @@
+{
+ "section": "math",
+ "form": "A03",
+ "time_minutes": 50,
+ "directions": "Work each problem and pick the best answer. If a problem is taking too long, move on and come back to it. A calculator is allowed for the whole section. Unless a problem says otherwise, figures may not be drawn to scale, all figures lie in a plane, \"line\" means a straight line, and \"average\" means the arithmetic mean.",
+ "items": [
+  {
+   "num": 1,
+   "skill": "ies.ratio_rate",
+   "difficulty": 1,
+   "stem": "A cheetah moves at a constant speed of 72 kilometers per hour. What is this speed in meters per second? (Note: 1 kilometer = 1,000 meters)",
+   "choices": [
+    "6/5",
+    "18",
+    "20",
+    "40"
+   ],
+   "answer": 2,
+   "explanation": "72 × 1,000 ÷ 3,600 = 20 meters per second: multiply by meters per kilometer and divide by seconds per hour.",
+   "template": "unit_convert_metric",
+   "verified": true
+  },
+  {
+   "num": 2,
+   "skill": "fun.trig",
+   "difficulty": 1,
+   "stem": "What is the radian measure of an angle of 225° ?",
+   "choices": [
+    "π",
+    "13π/12",
+    "5π/4",
+    "3π/2"
+   ],
+   "answer": 2,
+   "explanation": "Multiply by π/180: 225 × π/180 = 5π/4.",
+   "template": "deg_to_rad",
+   "verified": true
+  },
+  {
+   "num": 3,
+   "skill": "ies.ratio_rate",
+   "difficulty": 1,
+   "stem": "A recipe that serves 6 people uses 2 cups of flour. At this rate, how many cups of flour are needed to serve 9 people?",
+   "choices": [
+    "3",
+    "7/2",
+    "5",
+    "18"
+   ],
+   "answer": 0,
+   "explanation": "Scale by 9/6: 2 × 9/6 = 3. Adding 3 instead of scaling is a common trap.",
+   "template": "recipe_scale",
+   "verified": true
+  },
+  {
+   "num": 4,
+   "skill": "sp.stats",
+   "difficulty": 1,
+   "stem": "What is the median of the data set below?\n\n20, 3, 3, 5, 14, 18",
+   "choices": [
+    "4",
+    "5",
+    "9.5",
+    "14"
+   ],
+   "answer": 2,
+   "explanation": "In order: 3, 3, 5, 14, 18, 20. The two middle values are 5 and 14, so the median is 9.5. The mean (10.5) and the middle of the unsorted list are traps.",
+   "template": "median_even",
+   "verified": true
+  },
+  {
+   "num": 5,
+   "skill": "sp.probability",
+   "difficulty": 1,
+   "stem": "An integer from 1 through 36, inclusive, is chosen at random. What is the probability that the integer is a perfect square?",
+   "choices": [
+    "5/36",
+    "1/6",
+    "7/36",
+    "1/5"
+   ],
+   "answer": 1,
+   "explanation": "There are 6 such integers from 1 to 36, so the probability is 6/36 = 1/6.",
+   "template": "prob_property",
+   "verified": true
+  },
+  {
+   "num": 6,
+   "skill": "ies.percent",
+   "difficulty": 1,
+   "stem": "Jamal earns a weekly salary of $500 plus a 4% commission on sales. Last week Jamal had $6,000 in sales. What were Jamal's total earnings for the week?",
+   "choices": [
+    "$240",
+    "$740",
+    "$840",
+    "$2,900"
+   ],
+   "answer": 1,
+   "explanation": "Commission = 4% of $6,000 = $240. Adding the $500 salary gives $740.",
+   "template": "commission",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 7,
+   "skill": "alg.expressions",
+   "difficulty": 1,
+   "stem": "Which of the following is equivalent to (4x² − 2x − 4) − (x² + 2x + 8) ?",
+   "choices": [
+    "3x² − 4x + 4",
+    "3x² + 4",
+    "3x² − 4x − 12",
+    "3x² − 12"
+   ],
+   "answer": 2,
+   "explanation": "Distribute the negative to every term of the second expression, then combine like terms: 3x² − 4x − 12.",
+   "template": "poly_subtract",
+   "verified": true
+  },
+  {
+   "num": 8,
+   "skill": "nq.matrix",
+   "difficulty": 1,
+   "stem": "Matrix M is shown below. Which of the following matrices is equal to −2M ?\n\nM = [ 2  −2 ; 3  0 ]",
+   "choices": [
+    "[ −4  4 ; 3  0 ]",
+    "[ 0  −4 ; 1  −2 ]",
+    "[ −4  −2 ; 3  0 ]",
+    "[ −4  4 ; −6  0 ]"
+   ],
+   "answer": 3,
+   "explanation": "Multiplying a matrix by a number multiplies every entry by it, so each entry of M is multiplied by −2. Adding −2 to each entry is a common mix-up.",
+   "template": "matrix_scalar",
+   "verified": true
+  },
+  {
+   "num": 9,
+   "skill": "geo.coordinate",
+   "difficulty": 1,
+   "stem": "In the standard (x,y) coordinate plane, what is the midpoint of the segment with endpoints (8, −2) and (0, −4) ?",
+   "choices": [
+    "(−3, 4)",
+    "(−4, −1)",
+    "(4, −3)",
+    "(8, −6)"
+   ],
+   "answer": 2,
+   "explanation": "Average the coordinates: ((8 + 0)/2, (−2 + −4)/2) = (4, −3).",
+   "template": "midpoint",
+   "verified": true
+  },
+  {
+   "num": 10,
+   "skill": "geo.triangles",
+   "difficulty": 1,
+   "stem": "In △ABC, AB = AC and the measure of ∠A is 70°. What is the measure of ∠B ?",
+   "choices": [
+    "40°",
+    "55°",
+    "65°",
+    "70°"
+   ],
+   "answer": 1,
+   "explanation": "∠B and ∠C are the base angles opposite the equal sides, so they're equal. Each one is (180° − 70°) ÷ 2 = 55°.",
+   "template": "isosceles",
+   "verified": true
+  },
+  {
+   "num": 11,
+   "skill": "geo.triangles",
+   "difficulty": 1,
+   "stem": "The measures of the three angles of a triangle are 2x°, 3x°, and 5x°. What is the measure of the smallest angle?",
+   "choices": [
+    "18°",
+    "28°",
+    "32°",
+    "36°"
+   ],
+   "answer": 3,
+   "explanation": "10x = 180, so x = 18. The smallest angle is 2 × 18 = 36°. Stopping at x is a common trap.",
+   "template": "angle_algebra",
+   "verified": true
+  },
+  {
+   "num": 12,
+   "skill": "nq.radicals_exponents",
+   "difficulty": 1,
+   "stem": "Which of the following is equal to √18 + √50 ?",
+   "choices": [
+    "2√2",
+    "8√2",
+    "8√4",
+    "15√2"
+   ],
+   "answer": 1,
+   "explanation": "√18 = 3√2 and √50 = 5√2, so the sum is 8√2. Adding under the radical (√68) is not allowed.",
+   "template": "radicals_sum",
+   "verified": true
+  },
+  {
+   "num": 13,
+   "skill": "fun.evaluate",
+   "difficulty": 1,
+   "stem": "If f(x) = 3x² − 3x + 7, what is the value of f(−3) ?",
+   "choices": [
+    "29",
+    "43",
+    "47",
+    "97"
+   ],
+   "answer": 1,
+   "explanation": "Substitute carefully: 3(−3)²  − 3(−3) + 7 = 27 + 9 + 7 = 43. Remember that (−3)² is positive.",
+   "template": "eval_quadratic",
+   "verified": true
+  },
+  {
+   "num": 14,
+   "skill": "ies.mean",
+   "difficulty": 1,
+   "stem": "Hana's scores on the first 3 tests in a class were 92, 98, and 89. What score must Hana earn on test 4 so that the average of all 4 scores is exactly 87 ?",
+   "choices": [
+    "63",
+    "69",
+    "73",
+    "81"
+   ],
+   "answer": 1,
+   "explanation": "An average of 87 on 4 tests requires a total of 4 × 87 = 348 points. The first 3 scores total 279, so the last score must be 348 − 279 = 69.",
+   "template": "mean_missing",
+   "verified": true
+  },
+  {
+   "num": 15,
+   "skill": "alg.linear",
+   "difficulty": 1,
+   "stem": "What value of x satisfies the equation 2(x − 4) = x + 4 ?",
+   "choices": [
+    "12",
+    "13",
+    "14",
+    "15"
+   ],
+   "answer": 0,
+   "explanation": "Distribute: 2x − 8 = x + 4. Then x = 12, so x = 12. Forgetting to multiply 4 by 2 gives a different value.",
+   "template": "linear_distribute",
+   "verified": true
+  },
+  {
+   "num": 16,
+   "skill": "alg.linear",
+   "difficulty": 2,
+   "stem": "Which of the following is the solution set of −5x + 7 ≥ −18 ?",
+   "choices": [
+    "x ≤ 5",
+    "x ≥ −5",
+    "x ≥ 5",
+    "x ≤ −5"
+   ],
+   "answer": 0,
+   "explanation": "Subtract 7: −5x ≥ −25. Dividing by a negative number flips the inequality: x ≤ 5.",
+   "template": "neg_inequality",
+   "verified": true
+  },
+  {
+   "num": 17,
+   "skill": "ies.percent",
+   "difficulty": 2,
+   "stem": "Hana deposits $2,000 in an account that earns 6% simple annual interest. No other deposits or withdrawals are made. What is the account balance after 2 years?",
+   "choices": [
+    "$240.00",
+    "$2,120.00",
+    "$2,240.00",
+    "$2,480.00"
+   ],
+   "answer": 2,
+   "explanation": "Simple interest = 2,000 × 0.06 × 2 = 240. Adding it to the deposit gives $2,240. Compounding gives a slightly different amount, and forgetting to add the original deposit is also a trap.",
+   "template": "simple_interest",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 18,
+   "skill": "fun.sequences",
+   "difficulty": 2,
+   "stem": "A sequence is defined by a₁ = 1 and aₙ = 2aₙ₋₁ + 1 for n ≥ 2. What is the value of a₅ ?",
+   "choices": [
+    "15",
+    "28",
+    "30",
+    "31"
+   ],
+   "answer": 3,
+   "explanation": "Generate the terms in order: 1, 3, 7, 15, 31. Stopping one term early is a common slip.",
+   "template": "recursive_seq",
+   "verified": true
+  },
+  {
+   "num": 19,
+   "skill": "sp.counting",
+   "difficulty": 2,
+   "stem": "A club with 7 members will choose a committee of 2. Order does not matter. How many different groups of 2 are possible?",
+   "choices": [
+    "7",
+    "14",
+    "19",
+    "21"
+   ],
+   "answer": 3,
+   "explanation": "Since order doesn't matter, use combinations: C(7,2) = 21. Counting ordered selections (42) counts each group 2 times.",
+   "template": "combinations",
+   "verified": true
+  },
+  {
+   "num": 20,
+   "skill": "geo.coordinate",
+   "difficulty": 2,
+   "stem": "What is the distance between the points (−6, −5) and (−9, −1) in the standard (x,y) coordinate plane?",
+   "choices": [
+    "√13",
+    "5",
+    "6",
+    "√241"
+   ],
+   "answer": 1,
+   "explanation": "√((−9 − −6)² + (−1 − −5)²) = √(9 + 16) = 5.",
+   "template": "distance",
+   "verified": true
+  },
+  {
+   "num": 21,
+   "skill": "ies.arith",
+   "difficulty": 2,
+   "stem": "Printer A can print a batch of flyers in 15 hours. Printer B can print a batch of flyers in 30 hours. Working together at these rates, how many hours will it take to print a batch of flyers?",
+   "choices": [
+    "7.5",
+    "8",
+    "9",
+    "10"
+   ],
+   "answer": 3,
+   "explanation": "Add rates: 1/15 + 1/30 = 1/10 of the job per hour, so the time is 10 hours. Averaging the times ignores that they work at once.",
+   "template": "work_rate",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 22,
+   "skill": "alg.expressions",
+   "difficulty": 2,
+   "stem": "What is the sum of the solutions to the equation |x − 6| = 6 ?",
+   "choices": [
+    "0",
+    "12",
+    "13",
+    "14"
+   ],
+   "answer": 1,
+   "explanation": "Split into two equations: x − 6 = 6 or x − 6 = −6, giving x = 12 and x = 0. Their sum is 12.",
+   "template": "abs_value_eq",
+   "verified": true
+  },
+  {
+   "num": 23,
+   "skill": "fun.sequences",
+   "difficulty": 2,
+   "stem": "The first term of a geometric sequence is 5, and each term after the first is 3 times the previous term. What is the 7th term?",
+   "choices": [
+    "23",
+    "90",
+    "3,645",
+    "11,390,625"
+   ],
+   "answer": 2,
+   "explanation": "aₙ = a₁·r^(n−1) = 5·3^6 = 3,645.",
+   "template": "geo_seq",
+   "verified": true
+  },
+  {
+   "num": 24,
+   "skill": "fun.graphs",
+   "difficulty": 2,
+   "stem": "The graph of y = x² is shifted 4 units to the left and 5 units down. Which equation describes the new graph?",
+   "choices": [
+    "y = (x + 4)² − 5",
+    "y = (x − 4)² + 5",
+    "y = (x + 5)² − 4",
+    "y = (x − 4)² − 5"
+   ],
+   "answer": 0,
+   "explanation": "A horizontal shift of -4 replaces x with (x + 4). The sign inside the parentheses is the opposite of the direction you might expect. A vertical shift of -5 is added outside: y = (x + 4)² − 5.",
+   "template": "parabola_shift",
+   "verified": true
+  },
+  {
+   "num": 25,
+   "skill": "geo.circles",
+   "difficulty": 2,
+   "stem": "A circle in the standard (x,y) coordinate plane has center (−1, −1) and passes through the point (−7, −9). Which of the following is an equation of the circle?",
+   "choices": [
+    "(x − 1)² + (y + 1)² = 100",
+    "(x + 1)² + (y + 1)² = 10",
+    "(x − 1)² + (y − 1)² = 100",
+    "(x + 1)² + (y + 1)² = 100"
+   ],
+   "answer": 3,
+   "explanation": "The radius is the distance from the center to the point: √(6² + 8²) = 10. So r² = 100, and the center gives (x + 1)² + (y + 1)² = 100. Forgetting to square the radius is a common trap.",
+   "template": "circle_eq",
+   "verified": true
+  },
+  {
+   "num": 26,
+   "skill": "fun.exp_log",
+   "difficulty": 2,
+   "stem": "The number of fish in a lake is 3,500 and decreases by 8% each year. To the nearest whole number, what will it be after 6 years?",
+   "choices": [
+    "1,540",
+    "2,122",
+    "2,307",
+    "3,220"
+   ],
+   "answer": 1,
+   "explanation": "Each year multiplies the amount by 0.92, so after 6 years: 3,500 × 0.92^6 ≈ 2,122. Adding 8% of the original each year (linear change) is a trap.",
+   "template": "exp_growth",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 27,
+   "skill": "ies.ratio_rate",
+   "difficulty": 2,
+   "stem": "A store sells a 12-pack of pencils for $3.48 and a 18-pack for $5.04. How many cents less per item does the 18-pack cost than the 12-pack?",
+   "choices": [
+    "1",
+    "2",
+    "28.5",
+    "156"
+   ],
+   "answer": 0,
+   "explanation": "Unit prices: $3.48 ÷ 12 = 29¢ and $5.04 ÷ 18 = 28¢. The difference is 1¢. Comparing the pack prices directly is a trap.",
+   "template": "better_buy",
+   "verified": true
+  },
+  {
+   "num": 28,
+   "skill": "geo.circles",
+   "difficulty": 2,
+   "stem": "A circle has a radius of 10 inches. What is the area, in square inches, of a sector of the circle with a central angle of 72° ?",
+   "choices": [
+    "4π",
+    "20π",
+    "40π",
+    "80π"
+   ],
+   "answer": 1,
+   "explanation": "Sector area = (72/360)·πr² = (1/5)·100π = 20π. Using 2πr gives the arc length instead.",
+   "template": "sector_area",
+   "verified": true
+  },
+  {
+   "num": 29,
+   "skill": "geo.triangles",
+   "difficulty": 2,
+   "stem": "At the same time of day, a person 5 feet tall casts a shadow 3 feet long, and a light pole casts a shadow 12 feet long. Assuming level ground, how tall is the light pole, in feet?",
+   "choices": [
+    "36/5",
+    "14",
+    "20",
+    "25"
+   ],
+   "answer": 2,
+   "explanation": "Similar triangles: 5/3 = h/12, so h = 20. Setting up the ratio upside down is the usual mistake.",
+   "template": "shadows",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 30,
+   "skill": "nq.complex",
+   "difficulty": 2,
+   "stem": "For i = √−1, what is the product (3 + 5i)(5 + 3i) ?",
+   "choices": [
+    "0 + 34i",
+    "30 + 35i",
+    "15 + 15i",
+    "30 − 16i"
+   ],
+   "answer": 0,
+   "explanation": "FOIL: 15 + 9i + 25i + 15i². Since i² = −1, the i² term becomes −15, giving 0 + 34i. Treating i² as +1 is the main trap.",
+   "template": "complex_product",
+   "verified": true
+  },
+  {
+   "num": 31,
+   "skill": "alg.linear",
+   "difficulty": 2,
+   "stem": "In the standard (x,y) coordinate plane, which equation describes the line that passes through (−2, 0) and is parallel to y = 2x − 1 ?",
+   "choices": [
+    "y = 2x + 4",
+    "y = 2x − 4",
+    "y = (−1/2)x − 1",
+    "y = 2x − 1"
+   ],
+   "answer": 0,
+   "explanation": "Parallel lines have the same slope, 2. Substitute the point: 0 = 2(−2) + b, so b = 4.",
+   "template": "parallel_line",
+   "verified": true
+  },
+  {
+   "num": 32,
+   "skill": "geo.trig_right",
+   "difficulty": 2,
+   "stem": "In right triangle △PQR, ∠Q is the right angle and cos P = 15/17. What is tan P ?",
+   "choices": [
+    "1/3",
+    "2/5",
+    "7/15",
+    "8/15"
+   ],
+   "answer": 3,
+   "explanation": "Sketch the triangle. The sides opposite, adjacent and hypotenuse are 8, 15, 17, so tan P = 8/15. The reciprocal is a common trap.",
+   "template": "trig_ratio",
+   "verified": true
+  },
+  {
+   "num": 33,
+   "skill": "alg.systems",
+   "difficulty": 2,
+   "stem": "How many solutions (x,y) does the system of equations below have?\n\nx − 4y = 8\n2x − 8y = 17",
+   "choices": [
+    "0",
+    "1",
+    "2",
+    "Infinitely many"
+   ],
+   "answer": 0,
+   "explanation": "Multiplying the first equation by 2 gives the same left side with a different constant, so the lines are parallel: no solution.",
+   "template": "system_count",
+   "verified": true
+  },
+  {
+   "num": 34,
+   "skill": "sp.probability",
+   "difficulty": 2,
+   "stem": "A bag holds 3 red marbles and 5 blue marbles. Two marbles are drawn at random without replacement. What is the probability that both are red?",
+   "choices": [
+    "3/32",
+    "3/28",
+    "9/64",
+    "3/8"
+   ],
+   "answer": 1,
+   "explanation": "(3/8)(2/7) = 3/28. After the first red is drawn, there are 2 red out of 7 left. Squaring 3/8 assumes replacement.",
+   "template": "draws_no_replace",
+   "verified": true
+  },
+  {
+   "num": 35,
+   "skill": "ies.ratio_rate",
+   "difficulty": 2,
+   "stem": "Wren drives 120 miles to a lake at an average speed of 40 miles per hour and returns along the same route at an average speed of 60 miles per hour. What is Wren's average speed, in miles per hour, for the entire round trip?",
+   "choices": [
+    "20",
+    "38",
+    "43",
+    "48"
+   ],
+   "answer": 3,
+   "explanation": "Average speed = total distance ÷ total time = 240 ÷ (3 + 2) = 48. Averaging the two speeds ignores that more time is spent at the slower speed.",
+   "template": "avg_speed_round_trip",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 36,
+   "skill": "fun.graphs",
+   "difficulty": 2,
+   "stem": "What is the vertex of the parabola y = x² − 8x + 14 in the standard (x,y) coordinate plane?",
+   "choices": [
+    "(4, 14)",
+    "(−2, 4)",
+    "(−4, 46)",
+    "(4, −2)"
+   ],
+   "answer": 3,
+   "explanation": "x = −b/(2a) = 8/2 = 4. Substituting gives y = −2, so the vertex is (4, −2).",
+   "template": "vertex",
+   "verified": true
+  },
+  {
+   "num": 37,
+   "skill": "nq.complex",
+   "difficulty": 3,
+   "stem": "For i = √−1, what is the value of i^30 ?",
+   "choices": [
+    "1",
+    "i",
+    "−1",
+    "−i"
+   ],
+   "answer": 2,
+   "explanation": "The powers of i repeat every 4. 30 = 4·7 + 2, so i^30 = i^2 = −1.",
+   "template": "i_power",
+   "verified": true
+  },
+  {
+   "num": 38,
+   "skill": "sp.probability",
+   "difficulty": 3,
+   "stem": "The probability that the first light is green tomorrow is 0.3, and the probability that the second, unrelated light is green tomorrow is 0.4. The events are independent. What is the probability that at least one of the two events happens?",
+   "choices": [
+    "0.58",
+    "0.6",
+    "0.7",
+    "0.88"
+   ],
+   "answer": 0,
+   "explanation": "P(A or B) = P(A) + P(B) − P(A)P(B) = 0.3 + 0.4 − 0.12 = 0.58. Simply adding double-counts the overlap.",
+   "template": "prob_or",
+   "verified": true
+  },
+  {
+   "num": 39,
+   "skill": "alg.expressions",
+   "difficulty": 3,
+   "stem": "For all x ≠ −4, which of the following is equivalent to (x² + x − 12) / (x + 4) ?",
+   "choices": [
+    "x − 3",
+    "x + 12",
+    "x + 3",
+    "x + 4"
+   ],
+   "answer": 0,
+   "explanation": "Factor the numerator: (x + 4)(x − 3). Cancel the common factor (x + 4) to get x − 3.",
+   "template": "rational_simplify",
+   "verified": true
+  },
+  {
+   "num": 40,
+   "skill": "fun.inverse",
+   "difficulty": 3,
+   "stem": "If f(x) = 4x − 4, which of the following is f⁻¹(x) ?",
+   "choices": [
+    "x/4 + 4",
+    "4x + 4",
+    "(x + 4)/4",
+    "(x − 4)/4"
+   ],
+   "answer": 2,
+   "explanation": "Swap x and y in y = f(x) and solve for y. Undo the operations in reverse order.",
+   "template": "inverse_fn",
+   "verified": true
+  },
+  {
+   "num": 41,
+   "skill": "sp.probability",
+   "difficulty": 3,
+   "stem": "A game costs $5 to play. A player has a 1/8 chance of winning $10, a 1/2 chance of winning $2, and otherwise wins nothing. What is the expected net gain, in dollars, for one play?",
+   "choices": [
+    "−7.75",
+    "−5",
+    "−2.75",
+    "1"
+   ],
+   "answer": 2,
+   "explanation": "Expected winnings = 10(1/8) + 2(1/2) = 2.25. Subtracting the $5 cost gives −2.75. Forgetting the cost is the main trap.",
+   "template": "expected_value",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 42,
+   "skill": "nq.vectors",
+   "difficulty": 3,
+   "stem": "Vectors u = ⟨3, 1⟩ and v = ⟨5, 14⟩ are given. What is the magnitude of u + v ?",
+   "choices": [
+    "17",
+    "18",
+    "18.03",
+    "23"
+   ],
+   "answer": 0,
+   "explanation": "u + v = ⟨8, 15⟩. Its magnitude is √(8² + 15²) = 17. Adding the separate magnitudes is a trap, since vectors don't add that way unless they point the same direction.",
+   "template": "vector_mag",
+   "verified": true
+  },
+  {
+   "num": 43,
+   "skill": "alg.expressions",
+   "difficulty": 3,
+   "stem": "What is the solution set of the equation √(x + 12) = x ?",
+   "choices": [
+    "{4}",
+    "The empty set",
+    "{−3, 4}",
+    "{−3}"
+   ],
+   "answer": 0,
+   "explanation": "Squaring gives x² − x − 12 = 0, so x = 4 or x = -3. A square root can't be negative, so -3 is extraneous. Only 4 checks.",
+   "template": "radical_eq",
+   "verified": true
+  },
+  {
+   "num": 44,
+   "skill": "alg.systems",
+   "difficulty": 3,
+   "stem": "In the standard (x,y) coordinate plane, the graphs of y = x² − 4x + 5 and y = 2x − 3 intersect at two points. Which of the following is one of those points?",
+   "choices": [
+    "(4, 5)",
+    "(4, 7)",
+    "(6, 17)",
+    "(−2, −7)"
+   ],
+   "answer": 0,
+   "explanation": "Set the expressions equal: x² − 6x + 8 = 0, so x = 2 or x = 4. Substituting into the line gives the points, including (4, 5). A point must lie on both graphs.",
+   "template": "line_parabola",
+   "verified": true
+  },
+  {
+   "num": 45,
+   "skill": "fun.exp_log",
+   "difficulty": 3,
+   "stem": "What is the value of log_2(8·2^2) ?",
+   "choices": [
+    "3",
+    "5",
+    "6",
+    "10"
+   ],
+   "answer": 1,
+   "explanation": "8 = 2^3, so the product is 2^3·2^2 = 2^5, and log_2 of that is 5.",
+   "template": "log_eval",
+   "verified": true
+  }
+ ]
+}

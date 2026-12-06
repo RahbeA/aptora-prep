@@ -1,0 +1,118 @@
+{
+  "slug": "sat-quadratics-factoring",
+  "title": "Solve quadratics by factoring",
+  "minutes": 10,
+  "chapter": "sat-quadratics",
+  "skills": [
+    "sat-quadratics"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Find two numbers, then set each factor to zero.",
+      "body": [
+        "To factor x² + bx + c, look for two numbers that **multiply to c** and **add to b**. Then x² + bx + c = (x + p)(x + q).",
+        "If a product is zero, one of the factors must be zero. So once it's factored, set each factor equal to 0 and solve."
+      ],
+      "example": {
+        "lines": [
+          "x² + 5x + 6 = 0",
+          "(x + [[2]])(x + [[3]]) = 0",
+          "x = −2  or  x = −3"
+        ]
+      },
+      "aside": "**2 × 3 = 6 and 2 + 3 = 5.** The solutions have the opposite signs of the numbers in the factors.",
+      "after": [
+        "Always get the equation equal to zero first. Factoring x² + 5x = −6 as it stands won't work."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Watch the signs.",
+      "setup": {
+        "lines": [
+          "x² + 2x − 15 = 0"
+        ]
+      },
+      "steps": [
+        {
+          "t": "You need two numbers that multiply to −15 and add to 2.",
+          "m": "5 × (−3) = −15,  5 + (−3) = 2"
+        },
+        {
+          "t": "Write the factors.",
+          "m": "(x + 5)(x − 3) = 0"
+        },
+        {
+          "t": "Set each factor equal to zero.",
+          "m": "x + 5 = 0  or  x − 3 = 0"
+        },
+        {
+          "t": "Solve and check one.",
+          "m": "x = −5 or x = 3   ✓ 3² + 2(3) − 15 = 0"
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "label": "Try it",
+      "title": "Which pair factors x² − 7x + 12?",
+      "setup": {
+        "lines": [
+          "x² − 7x + 12 = 0"
+        ]
+      },
+      "prompt": "Pick the two numbers that multiply to 12 and add to −7.",
+      "choices": [
+        {
+          "label": "3 and 4",
+          "correct": false,
+          "feedback": "They multiply to 12 but add to 7, not −7. Make both negative."
+        },
+        {
+          "label": "−3 and −4",
+          "correct": true,
+          "feedback": "Yes. (x − 3)(x − 4) = 0, so x = 3 or x = 4."
+        },
+        {
+          "label": "−2 and −6",
+          "correct": false,
+          "feedback": "They multiply to 12 but add to −8. Try a pair closer together."
+        },
+        {
+          "label": "−1 and −12",
+          "correct": false,
+          "feedback": "They add to −13. You need a sum of −7."
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-lesson-quadratics-check"
+    }
+  ],
+  "questions": [
+    {
+      "slug": "sat-lesson-quadratics-check",
+      "skill": "sat-quadratics",
+      "difficulty": "medium",
+      "prompt": "What are the solutions to x² − x − 12 = 0?",
+      "choices": [
+        "x = 4 and x = −3",
+        "x = −4 and x = 3",
+        "x = 4 and x = 3",
+        "x = 12 and x = −1"
+      ],
+      "answer": 0,
+      "explanation": "−4 and 3 multiply to −12 and add to −1, so (x − 4)(x + 3) = 0 and x = 4 or x = −3.",
+      "feedback": {
+        "1": "Those are the numbers in the factors, (x − 4)(x + 3). Flip their signs to get the solutions.",
+        "2": "4 and 3 multiply to 12, not −12. One of the numbers has to be negative.",
+        "3": "12 and −1 multiply to −12, but add to 11. You need a sum of −1."
+      }
+    }
+  ]
+}

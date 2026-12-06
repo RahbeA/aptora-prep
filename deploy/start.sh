@@ -1,14 +1,14 @@
 #!/bin/sh
-# Container entrypoint on Railway. Runs at start (not build) because the
-# SQLite volume is only mounted while the service is running.
+# Container entrypoint on Railway. Runs at start (not build) so migrate can
+# reach the database (Postgres is only available while the service is running).
 set -e
 cd /app/backend
 
-if [ -n "$SQLITE_PATH" ]; then
-  mkdir -p "$(dirname "$SQLITE_PATH")"
-fi
-
 python manage.py migrate --noinput
+python manage.py load_content
+python manage.py load_act_forms
+python manage.py load_act_diagnostic
+python manage.py load_sat_diagnostic
 
 # Optional: create the admin user on first boot. Set DJANGO_SUPERUSER_USERNAME,
 # DJANGO_SUPERUSER_EMAIL and DJANGO_SUPERUSER_PASSWORD, deploy once, then remove
@@ -23,10 +23,9 @@ if [ -n "$DJANGO_SUPERUSER_USERNAME" ] && [ -n "$DJANGO_SUPERUSER_PASSWORD" ]; t
   fi
 fi
 
-# SQLite allows one writer at a time, so keep workers low and use threads.
 exec gunicorn config.wsgi \
   --bind "0.0.0.0:${PORT:-8000}" \
-  --workers "${WEB_CONCURRENCY:-2}" \
+  --workers "${WEB_CONCURRENCY:-3}" \
   --threads 4 \
   --access-logfile - \
   --forwarded-allow-ips "*"

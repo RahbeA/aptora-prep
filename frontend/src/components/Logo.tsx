@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+import { paths } from "../routes";
 import { CHECK, LEFT, RIGHT } from "./logoPaths";
 
 export function LogoMark({ className = "", animate = false }: { className?: string; animate?: boolean }) {
@@ -12,11 +14,11 @@ export function LogoMark({ className = "", animate = false }: { className?: stri
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <a href="#top" className="inline-flex items-center gap-2" aria-label="Aptora home">
+    <Link to={paths.home} className="inline-flex items-center gap-2" aria-label="Aptora home">
       <LogoMark animate className={`h-8 w-auto ${light ? "text-white" : "text-blue"}`} />
       <span className={`font-display text-[1.6rem] font-bold leading-none tracking-tight ${light ? "text-white" : "text-navy"}`}>
         Aptora
       </span>
-    </a>
+    </Link>
   );
 }

@@ -27,7 +27,7 @@ COPY deploy/start.sh deploy/start.sh
 RUN chmod +x deploy/start.sh
 
 # collectstatic needs a key to import settings; this one is only used at build time.
-RUN cd backend && DJANGO_SECRET_KEY=build-only python manage.py collectstatic --noinput \
+RUN cd backend && DJANGO_SECRET_KEY=build-only DJANGO_DEBUG=1 python manage.py collectstatic --noinput \
     && python -m whitenoise.compress /app/frontend/dist
 
 WORKDIR /app/backend

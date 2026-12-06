@@ -1,0 +1,174 @@
+{
+  "slug": "act-read-trends-describe",
+  "title": "Describe a trend in one sentence",
+  "minutes": 8,
+  "chapter": "act-read-trends",
+  "skills": [
+    "act-read-trends"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "As one goes up, what does the other do?",
+      "body": [
+        "A trend question asks how one variable changes as another changes. Read down the columns and say it in one sentence: **as X increases, Y increases, decreases, or stays the same.**",
+        "Check every step, not just the first and last rows. Some trends change direction partway through."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Altitude (m)",
+            "Boiling point of water (°C)"
+          ],
+          "rows": [
+            [
+              "0",
+              "100.0"
+            ],
+            [
+              "1,000",
+              "96.7"
+            ],
+            [
+              "2,000",
+              "93.4"
+            ],
+            [
+              "3,000",
+              "90.0"
+            ]
+          ]
+        }
+      },
+      "aside": "**As altitude increases, the boiling point decreases,** by about 3.3°C every 1,000 m.",
+      "after": []
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Estimate a value between rows.",
+      "setup": {
+        "text": "Using the table, about what is the boiling point of water at 1,500 m?"
+      },
+      "steps": [
+        {
+          "t": "Find the rows on either side.",
+          "m": "1,000 m → 96.7°C   2,000 m → 93.4°C"
+        },
+        {
+          "t": "1,500 m is halfway between them, so take the value halfway between.",
+          "m": "(96.7 + 93.4) ÷ 2 ≈ 95°C"
+        },
+        {
+          "t": "Sanity check against the trend.",
+          "m": "Between 96.7 and 93.4, and lower than at 1,000 m ✓"
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "label": "Try it",
+      "title": "At about what altitude would water boil at 98°C?",
+      "setup": {
+        "table": {
+          "headers": [
+            "Altitude (m)",
+            "Boiling point of water (°C)"
+          ],
+          "rows": [
+            [
+              "0",
+              "100.0"
+            ],
+            [
+              "1,000",
+              "96.7"
+            ],
+            [
+              "2,000",
+              "93.4"
+            ],
+            [
+              "3,000",
+              "90.0"
+            ]
+          ]
+        }
+      },
+      "choices": [
+        {
+          "label": "About 600 m",
+          "correct": true,
+          "feedback": "Yes. 98°C is between 100.0 and 96.7, a bit past the middle, so somewhere between 0 and 1,000 m."
+        },
+        {
+          "label": "About 1,500 m",
+          "correct": false,
+          "feedback": "At 1,500 m the boiling point is about 95°C, lower than 98°C."
+        },
+        {
+          "label": "About 2,500 m",
+          "correct": false,
+          "feedback": "That's between 93.4 and 90.0°C. 98°C is much closer to sea level."
+        },
+        {
+          "label": "Below sea level",
+          "correct": false,
+          "feedback": "Water boils at 100°C at sea level, so 98°C has to be above it."
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-lesson-trends-check"
+    }
+  ],
+  "questions": [
+    {
+      "slug": "act-lesson-trends-check",
+      "skill": "act-read-trends",
+      "difficulty": "medium",
+      "passage": "A student grew bean plants under different amounts of light per day. After three weeks she measured each plant's height. All other conditions were kept the same.",
+      "table": {
+        "headers": [
+          "Light per day (hours)",
+          "Plant height (cm)"
+        ],
+        "rows": [
+          [
+            "4",
+            "12"
+          ],
+          [
+            "8",
+            "18"
+          ],
+          [
+            "12",
+            "18"
+          ],
+          [
+            "16",
+            "18"
+          ]
+        ]
+      },
+      "prompt": "As light per day increased from 8 hours to 16 hours, plant height:",
+      "choices": [
+        "increased only.",
+        "decreased only.",
+        "stayed the same.",
+        "increased, then decreased."
+      ],
+      "answer": 2,
+      "explanation": "From 8 to 16 hours the height is 18 cm every time, so it stayed the same.",
+      "feedback": {
+        "0": "Height did rise from 4 to 8 hours, but the question starts at 8 hours. From there it's 18 cm each time.",
+        "1": "No value goes down. Check each row from 8 to 16 hours.",
+        "3": "There's no decrease anywhere in the table."
+      }
+    }
+  ]
+}

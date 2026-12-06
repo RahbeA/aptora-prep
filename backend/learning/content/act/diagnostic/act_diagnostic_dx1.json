@@ -1,0 +1,640 @@
+{
+ "diagnostic": "ACT-DX1",
+ "version": 1,
+ "test": "ACT",
+ "time_minutes_core": 30,
+ "time_minutes_optional": 6,
+ "notes": "Original questions written for the Aptora diagnostic. None appear in practice forms A01-A20. Explanations name choices by their content, not by letter, because adaptive routing changes question numbers. Every wrong choice carries a trap code from trap_codes. trap_codes is the shared list for the diagnostic and practice forms, so it also includes the codes forms A01-A20 use.",
+ "flow": ["E", "M1", "M2", "R", "S"],
+ "optional_modules": ["S"],
+ "routing": {
+  "M2": {
+   "after": "M1",
+   "hard": "M2H",
+   "easy": "M2E",
+   "hard_if_score_at_least": 4,
+   "guessed_correct_counts_as": 0.5
+  }
+ },
+ "categories": {
+  "english": {
+   "usage": {"label": "Usage: verbs, pronouns, agreement", "act_category": "Conventions of Standard English"},
+   "punct": {"label": "Punctuation", "act_category": "Conventions of Standard English"},
+   "sent": {"label": "Sentence structure", "act_category": "Conventions of Standard English"},
+   "lang": {"label": "Word choice and concision", "act_category": "Knowledge of Language"},
+   "rhet": {"label": "Writing strategy", "act_category": "Production of Writing"},
+   "trans": {"label": "Transitions", "act_category": "Production of Writing"}
+  },
+  "math": {
+   "ies": {"label": "Essential skills: rates, percents, area", "act_category": "Integrating Essential Skills"},
+   "alg": {"label": "Algebra", "act_category": "Preparing for Higher Math"},
+   "fun": {"label": "Functions", "act_category": "Preparing for Higher Math"},
+   "geo": {"label": "Geometry", "act_category": "Preparing for Higher Math"},
+   "nq": {"label": "Number and quantity", "act_category": "Preparing for Higher Math"},
+   "sp": {"label": "Statistics and probability", "act_category": "Preparing for Higher Math"}
+  },
+  "reading": {
+   "kid": {"label": "Key ideas and details", "act_category": "Key Ideas and Details"},
+   "cs": {"label": "Craft and structure", "act_category": "Craft and Structure"},
+   "iki": {"label": "Using evidence and data", "act_category": "Integration of Knowledge and Ideas"}
+  },
+  "science": {
+   "iod": {"label": "Reading data", "act_category": "Interpretation of Data"},
+   "sin": {"label": "Experimental design", "act_category": "Scientific Investigation"},
+   "emi": {"label": "Evaluating results", "act_category": "Evaluation of Models, Inferences, and Experimental Results"}
+  }
+ },
+ "trap_codes": {
+  "partial_step": "Stopped one step early or skipped a step",
+  "sign_error": "Lost or flipped a negative sign",
+  "wrong_operation": "Used the wrong operation for the situation",
+  "wrong_quantity": "Solved for something other than what was asked",
+  "wrong_order": "Applied steps or functions in the wrong order",
+  "dropped_term": "Left out a term or constant",
+  "combined_percents": "Added or subtracted percents instead of applying them one after another",
+  "wrong_direction": "Worked forward when the problem required working backward",
+  "substitution_error": "Substituted a value incorrectly",
+  "forgot_root": "Gave a squared value instead of taking the root",
+  "exponent_rule": "Misapplied an exponent rule",
+  "wrong_table_value": "Pulled the wrong number from a table",
+  "wrong_condition": "Divided by the wrong group in a conditional probability",
+  "reversed_ratio": "Flipped a ratio",
+  "additive_reasoning": "Added a difference where the situation called for scaling",
+  "distribution_error": "Distributed to only part of the parentheses",
+  "arithmetic_error": "Made a basic calculation slip",
+  "wrong_total": "Used the wrong total, such as 360 degrees for a triangle",
+  "off_by_one": "Counted one too many or one too few",
+  "absolute_value_error": "Treated absolute value as ordinary parentheses",
+  "wrong_statistic": "Confused mean, median, and mode",
+  "formula_error": "Misremembered or misapplied a formula",
+  "extraneous_root": "Kept a solution that does not check",
+  "log_rule": "Misapplied a logarithm rule",
+  "trig_identity_error": "Used an invalid trig relationship",
+  "wrong_ratio": "Used the wrong trig ratio or side",
+  "wrong_base": "Took a percent of the wrong base amount",
+  "with_replacement": "Treated choices as if they could repeat",
+  "order_matters": "Counted arrangements when order does not matter",
+  "agreement_intervening": "Matched the verb to a nearby noun instead of the subject",
+  "wrong_case": "Used the wrong pronoun case, such as whom for who",
+  "which_for_person": "Used which to refer to a person",
+  "unneeded_comma": "Added a comma that breaks up the sentence",
+  "semicolon_misuse": "Used a semicolon where a full sentence does not follow",
+  "redundant_conjunction": "Used two connecting words where one belongs",
+  "fragment": "Created a sentence fragment",
+  "redundant": "Said the same thing twice",
+  "wrong_transition": "Chose a transition with the wrong logical relationship",
+  "dangling_modifier": "Left an opening phrase attached to the wrong noun",
+  "off_topic_kept": "Kept a sentence that does not fit the paragraph's focus",
+  "wrong_reason": "Picked the right yes or no for the wrong reason, or a reason the passage does not support",
+  "apostrophe_error": "Misused an apostrophe",
+  "not_in_passage": "Claimed the passage does something it never does",
+  "misread_focus": "Misjudged what the passage is mainly about",
+  "extreme": "Picked a choice that goes further than the passage",
+  "out_of_scope": "Picked a choice the passage never discusses",
+  "too_narrow": "Picked a detail instead of the main point",
+  "wrong_part": "Picked something true of a different part of the passage",
+  "literal_meaning": "Used a word's common meaning instead of its meaning in context",
+  "wrong_meaning": "Picked an unrelated meaning of the word",
+  "overgeneralize": "Applied a general claim to a case the passage excludes",
+  "wrong_row": "Read the wrong row or data point",
+  "wrong_column": "Read the wrong column",
+  "wrong_claim": "Picked evidence that supports a different claim",
+  "wrong_comparison": "Compared the wrong pair of values",
+  "assumes_trend": "Assumed more of a variable always means more of the result",
+  "misread_trend": "Misdescribed the pattern in the data",
+  "control_confusion": "Mixed up which variables were changed and which were held constant",
+  "interpolation_error": "Estimated outside the right interval",
+  "partial_data": "Used only part of the data",
+  "misread_data": "Misread what the data show",
+  "extreme_value": "Assumed the most extreme condition gives the most extreme result",
+  "forgot_square": "Used a value where its square was needed",
+  "forgot_pi": "Left out pi",
+  "forgot_double": "Forgot to double, such as using pi times r for a circumference",
+  "linear_vs_exponential": "Treated repeated percent growth as simple growth",
+  "partial_check": "Checked only one of the conditions the answer has to meet",
+  "radical_error": "Combined numbers under different radicals",
+  "unweighted_mean": "Averaged values without weighting them by how often they occur",
+  "wrong_angle": "Used the wrong angle",
+  "wrong_axis": "Used the wrong axis or direction",
+  "wrong_feature": "Gave a different feature of the graph, such as a vertex instead of a focus"
+ },
+ "modules": [
+  {
+   "id": "E",
+   "section": "english",
+   "title": "English",
+   "time_minutes": 7,
+   "target_seconds_per_item": 42,
+   "directions": "Parts of the passage are underlined and numbered, and each number matches a question. For most questions, pick the version of the underlined part that is clearest, correct in standard written English, and best suited to the passage's style. If the original is best, pick NO CHANGE. Some questions ask about the passage as a whole; their numbers appear in a box in the text.",
+   "passages": [
+    {
+     "id": "DX-E1",
+     "title": "The Firefly Census",
+     "genre": "community science profile",
+     "source": "Written for Aptora practice materials. The people, town, and project are fictional.",
+     "paragraphs": [
+      "Every June, just after sunset, a few dozen volunteers walk slowly into the fields outside the small town of Millbrook. Each one carries a clipboard, a stopwatch, and a flashlight covered with red plastic, which lets them read their notes without startling the insects they have come to count. The project, along with several similar efforts in other states, {{1|have begun}} to change what scientists know about fireflies.",
+      "The idea came from Dolores Pratt, a retired science teacher {{2|whom}} noticed that the fireflies in her backyard seemed to {{3|grow scarcer, each}} summer. She wanted to know whether her impression was accurate, but she found that almost no one had counted fireflies in a consistent way. So she designed a simple method. Volunteers walk a fixed path, stop every twenty steps, and count the flashes they see in one minute. Because fireflies of different species flash in different {{4|patterns, so volunteers also}} record the color and rhythm of each flash.",
+      "The method is not perfect. Counts can vary with the weather, and a volunteer who {{5|arrives late, after the counting has already started,}} may miss the evening's busiest flashing. {{6|Therefore,}} Pratt argues that a simple method followed by many people is more useful than a perfect method followed by a few. Collected by hundreds of volunteers over several years, {{7|Pratt believes that errors in individual counts cancel out.}}",
+      "Early results have already surprised researchers. In fields that are mowed only a few times a year, volunteers counted nearly twice as many flashes as in fields that are mowed every week.{{8}} Firefly larvae spend up to two years living in soil and fallen leaves, where they hunt snails and worms, so frequent mowing and leaf removal may destroy the places where they grow. Several Millbrook {{9|residents}} have since agreed to leave part of their lawns unmowed.{{10}}"
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": "E01", "num": 1, "passage": "DX-E1", "skill": "usage.sv_agreement", "difficulty": 3, "stem": null,
+     "choices": ["NO CHANGE", "has begun", "are beginning", "begin"],
+     "answer": 1,
+     "explanation": "The subject is the singular \"project.\" The phrase \"along with several similar efforts in other states\" sits between commas and does not make the subject plural, so the verb is \"has begun.\" The other choices are plural verbs that agree with \"efforts\" instead.",
+     "distractors": {"0": "agreement_intervening", "2": "agreement_intervening", "3": "agreement_intervening"}
+    },
+    {
+     "id": "E02", "num": 2, "passage": "DX-E1", "skill": "usage.pronoun", "difficulty": 1, "stem": null,
+     "choices": ["NO CHANGE", "which", "whose", "who"],
+     "answer": 3,
+     "explanation": "The pronoun is the subject of \"noticed,\" so it takes the subject form \"who.\" \"Whom\" is the object form, \"which\" refers to things, and \"whose\" shows possession.",
+     "distractors": {"0": "wrong_case", "1": "which_for_person", "2": "wrong_case"}
+    },
+    {
+     "id": "E03", "num": 3, "passage": "DX-E1", "skill": "punct.comma", "difficulty": 1, "stem": null,
+     "choices": ["NO CHANGE", "grow, scarcer each", "grow scarcer each", "grow scarcer; each"],
+     "answer": 2,
+     "explanation": "\"Grow scarcer each summer\" is one phrase and needs no punctuation. A comma or semicolon splits it, and a semicolon needs a full sentence on each side.",
+     "distractors": {"0": "unneeded_comma", "1": "unneeded_comma", "3": "semicolon_misuse"}
+    },
+    {
+     "id": "E04", "num": 4, "passage": "DX-E1", "skill": "sent.boundaries", "difficulty": 2, "stem": null,
+     "choices": ["NO CHANGE", "patterns; volunteers also", "patterns, volunteers also", "patterns. Volunteers also"],
+     "answer": 2,
+     "explanation": "The sentence opens with \"Because,\" which already links the two parts, so adding \"so\" doubles the connection. A semicolon or period would leave the \"Because\" clause standing alone as a fragment.",
+     "distractors": {"0": "redundant_conjunction", "1": "fragment", "3": "fragment"}
+    },
+    {
+     "id": "E05", "num": 5, "passage": "DX-E1", "skill": "lang.concision", "difficulty": 2, "stem": null,
+     "choices": ["NO CHANGE", "arrives late, after the start time,", "arrives late and behind schedule", "arrives late"],
+     "answer": 3,
+     "explanation": "Arriving late already means arriving after the counting has started. Every other choice says the same thing twice.",
+     "distractors": {"0": "redundant", "1": "redundant", "2": "redundant"}
+    },
+    {
+     "id": "E06", "num": 6, "passage": "DX-E1", "skill": "trans.logic", "difficulty": 2, "stem": null,
+     "choices": ["NO CHANGE", "For example,", "Even so,", "Similarly,"],
+     "answer": 2,
+     "explanation": "The paragraph first admits the method's flaws, then says Pratt still prefers it. That is a concession, so \"Even so\" fits. \"Therefore\" signals a result, \"For example\" an illustration, and \"Similarly\" a likeness.",
+     "distractors": {"0": "wrong_transition", "1": "wrong_transition", "3": "wrong_transition"}
+    },
+    {
+     "id": "E07", "num": 7, "passage": "DX-E1", "skill": "sent.modifiers", "difficulty": 3, "stem": null,
+     "choices": [
+      "NO CHANGE",
+      "the counts, Pratt believes, become reliable even when individual ones contain errors.",
+      "Pratt believes the counts become reliable even when individual ones contain errors.",
+      "errors in individual counts, Pratt believes, cancel out."
+     ],
+     "answer": 1,
+     "explanation": "The opening phrase \"Collected by hundreds of volunteers\" describes the counts, so \"the counts\" must come right after the comma. The other choices make Pratt or the errors the things that were collected.",
+     "distractors": {"0": "dangling_modifier", "2": "dangling_modifier", "3": "dangling_modifier"}
+    },
+    {
+     "id": "E08", "num": 8, "passage": "DX-E1", "skill": "rhet.add_delete", "difficulty": 2,
+     "stem": "At this point, the writer is considering adding the following sentence:\n\n\"Many homeowners prefer the neat look of a freshly mowed lawn.\"\n\nShould the writer make this addition here?",
+     "choices": [
+      "Yes, because it explains why most lawns are mowed every week.",
+      "Yes, because it supports the finding that mowing reduces the number of fireflies.",
+      "No, because it contradicts the volunteers' findings.",
+      "No, because it interrupts the paragraph's explanation of how mowing affects fireflies."
+     ],
+     "answer": 3,
+     "explanation": "The next sentence explains why mowing hurts fireflies. A remark about how lawns look breaks that link. The sentence neither supports nor contradicts the findings.",
+     "distractors": {"0": "off_topic_kept", "1": "wrong_reason", "2": "wrong_reason"}
+    },
+    {
+     "id": "E09", "num": 9, "passage": "DX-E1", "skill": "punct.apostrophe", "difficulty": 1, "stem": null,
+     "choices": ["NO CHANGE", "residents'", "resident's", "residents's"],
+     "answer": 0,
+     "explanation": "\"Residents\" is a plain plural here, and nothing belongs to them, so it takes no apostrophe.",
+     "distractors": {"1": "apostrophe_error", "2": "apostrophe_error", "3": "apostrophe_error"}
+    },
+    {
+     "id": "E10", "num": 10, "passage": "DX-E1", "skill": "rhet.purpose", "difficulty": 3, "boxed": true,
+     "stem": "Question 10 asks about the preceding passage as a whole.\n\nSuppose the writer's goal had been to show how ordinary people can gather information that is useful to scientists. Would this essay accomplish that goal?",
+     "choices": [
+      "Yes, because it describes how volunteers collect firefly counts and what those counts have revealed.",
+      "Yes, because it explains in detail how fireflies produce light.",
+      "No, because it focuses mainly on Pratt's career as a science teacher.",
+      "No, because it admits that the counting method is not perfect."
+     ],
+     "answer": 0,
+     "explanation": "The essay explains the volunteers' method and the mowing finding researchers took note of. It never explains how fireflies make light, it mentions Pratt's teaching only in passing, and admitting a flaw does not undo the goal.",
+     "distractors": {"1": "not_in_passage", "2": "misread_focus", "3": "wrong_reason"}
+    }
+   ]
+  },
+  {
+   "id": "M1",
+   "section": "math",
+   "stage": 1,
+   "title": "Math, part 1",
+   "time_minutes": 7,
+   "target_seconds_per_item": 70,
+   "directions": "Work each problem and pick the best answer. A calculator is allowed. Unless a problem says otherwise, figures may not be drawn to scale and \"average\" means the arithmetic mean.",
+   "items": [
+    {
+     "id": "M1-1", "num": 1, "skill": "ies.percent", "difficulty": 2, "tags": ["MOD"],
+     "stem": "A store marks up the wholesale price of a lamp by 40%. Later, the store discounts that marked price by 25%, and the lamp sells for $84.00. What was the wholesale price of the lamp?",
+     "choices": ["$71.40", "$73.04", "$80.00", "$88.20"],
+     "answer": 2,
+     "explanation": "The sale price is the wholesale price times 1.40 times 0.75, which is 1.05 times the wholesale price. So the wholesale price is 84 ÷ 1.05 = $80.00. Treating the changes as a single 15% markup gives $73.04, subtracting 15% from $84 gives $71.40, and adding 5% to $84 gives $88.20.",
+     "distractors": {"0": "wrong_operation", "1": "combined_percents", "3": "wrong_direction"}
+    },
+    {
+     "id": "M1-2", "num": 2, "skill": "alg.systems", "difficulty": 2,
+     "stem": "If 5x − 2y = 16 and 3x + 2y = 8, what is the value of x − y ?",
+     "choices": ["0.5", "2.5", "3", "3.5"],
+     "answer": 3,
+     "explanation": "Adding the equations gives 8x = 24, so x = 3. Then 9 + 2y = 8, so y = −0.5, and x − y = 3.5. The value 3 is x alone, 2.5 is x + y, and 0.5 comes from substituting 3 for 3x instead of for x.",
+     "distractors": {"0": "substitution_error", "1": "sign_error", "2": "wrong_quantity"}
+    },
+    {
+     "id": "M1-3", "num": 3, "skill": "fun.evaluate", "difficulty": 2,
+     "stem": "If f(x) = 3x − 5 and g(x) = x² + 1, what is the value of g(f(−1)) ?",
+     "choices": ["1", "5", "64", "65"],
+     "answer": 3,
+     "explanation": "f(−1) = −3 − 5 = −8, and g(−8) = 64 + 1 = 65. Working in the other order, f(g(−1)) = f(2) = 1. Getting f(−1) = 2 leads to 5, and forgetting the + 1 gives 64.",
+     "distractors": {"0": "wrong_order", "1": "sign_error", "2": "dropped_term"}
+    },
+    {
+     "id": "M1-4", "num": 4, "skill": "geo.circles", "difficulty": 2,
+     "stem": "In the standard (x,y) coordinate plane, what is the radius of the circle with equation x² + y² − 6x + 4y = 12 ?",
+     "choices": ["2√3", "√13", "5", "25"],
+     "answer": 2,
+     "explanation": "Completing the square gives (x − 3)² + (y + 2)² = 12 + 9 + 4 = 25, so the radius is 5. Using 12 as r² gives 2√3, leaving out the 12 gives √13, and 25 is r², not r.",
+     "distractors": {"0": "partial_step", "1": "dropped_term", "3": "forgot_root"}
+    },
+    {
+     "id": "M1-5", "num": 5, "skill": "nq.radicals_exponents", "difficulty": 2,
+     "stem": "For all x ≠ 0, which of the following is equivalent to (3x²)³ / (9x⁴) ?",
+     "choices": ["x²", "3x", "3x²", "3x¹⁰"],
+     "answer": 2,
+     "explanation": "(3x²)³ = 27x⁶, and 27x⁶ ÷ 9x⁴ = 3x². Cubing 3 as 9 gives x², adding the exponents 2 + 3 gives 3x, and adding the exponents when dividing gives 3x¹⁰.",
+     "distractors": {"0": "exponent_rule", "1": "exponent_rule", "3": "exponent_rule"}
+    },
+    {
+     "id": "M1-6", "num": 6, "skill": "sp.probability", "difficulty": 2, "tags": ["MOD"],
+     "stem": "The table below shows the lunch preferences of 120 students. If a student who prefers salad is chosen at random, what is the probability that the student is in Grade 11?",
+     "table": {
+      "headers": ["", "Pizza", "Salad", "Total"],
+      "rows": [
+       ["Grade 10", "34", "16", "50"],
+       ["Grade 11", "46", "24", "70"],
+       ["Total", "80", "40", "120"]
+      ]
+     },
+     "choices": ["1/5", "12/35", "7/12", "3/5"],
+     "answer": 3,
+     "explanation": "Only the 40 salad students count, and 24 of them are in Grade 11, so the probability is 24/40 = 3/5. Dividing by all 120 students gives 1/5, dividing by the 70 Grade 11 students gives 12/35, and 7/12 is the chance that any student is in Grade 11.",
+     "distractors": {"0": "wrong_table_value", "1": "wrong_condition", "2": "wrong_quantity"}
+    }
+   ]
+  },
+  {
+   "id": "M2E",
+   "section": "math",
+   "stage": 2,
+   "route": "easy",
+   "title": "Math, part 2",
+   "time_minutes": 7,
+   "target_seconds_per_item": 70,
+   "directions": "Work each problem and pick the best answer. A calculator is allowed.",
+   "items": [
+    {
+     "id": "M2E-1", "num": 7, "skill": "ies.ratio_rate", "difficulty": 1, "tags": ["MOD"],
+     "stem": "A recipe uses 3 cups of flour for every 2 cups of sugar. How many cups of flour are needed if 7 cups of sugar are used?",
+     "choices": ["4⅔", "8", "10½", "14"],
+     "answer": 2,
+     "explanation": "Flour is 3/2 times the sugar, so 7 × 3/2 = 10½. Flipping the ratio gives 4⅔, adding the 1-cup difference gives 8, and doubling 7 gives 14.",
+     "distractors": {"0": "reversed_ratio", "1": "additive_reasoning", "3": "wrong_operation"}
+    },
+    {
+     "id": "M2E-2", "num": 8, "skill": "alg.linear", "difficulty": 1,
+     "stem": "What value of x satisfies the equation 4(x + 3) − 2x = 20 ?",
+     "choices": ["4", "8", "8.5", "16"],
+     "answer": 0,
+     "explanation": "Distributing gives 4x + 12 − 2x = 20, so 2x = 8 and x = 4. Stopping at 2x = 8 gives 8, distributing the 4 only to x gives 8.5, and adding 12 instead of subtracting it gives 16.",
+     "distractors": {"1": "partial_step", "2": "distribution_error", "3": "sign_error"}
+    },
+    {
+     "id": "M2E-3", "num": 9, "skill": "geo.triangles", "difficulty": 1,
+     "stem": "Two angles of a triangle measure 48° and 67°. What is the measure of the third angle?",
+     "choices": ["65°", "75°", "115°", "245°"],
+     "answer": 0,
+     "explanation": "A triangle's angles add to 180°, so the third angle is 180° − 115° = 65°. The value 115° is the sum of the two given angles, and 245° uses 360° as the total.",
+     "distractors": {"1": "arithmetic_error", "2": "partial_step", "3": "wrong_total"}
+    },
+    {
+     "id": "M2E-4", "num": 10, "skill": "fun.sequences", "difficulty": 2,
+     "stem": "The first three terms of an arithmetic sequence are 5, 9, and 13. What is the 10th term of the sequence?",
+     "choices": ["37", "40", "41", "45"],
+     "answer": 2,
+     "explanation": "The common difference is 4, and the 10th term is 5 + 9 × 4 = 41. Using 8 or 10 differences gives 37 or 45, and 10 × 4 = 40 leaves out the first term.",
+     "distractors": {"0": "off_by_one", "1": "partial_step", "3": "off_by_one"}
+    },
+    {
+     "id": "M2E-5", "num": 11, "skill": "nq.number", "difficulty": 1,
+     "stem": "What is the value of |3 − 8| − |−4| ?",
+     "choices": ["−9", "−1", "1", "9"],
+     "answer": 2,
+     "explanation": "|3 − 8| = 5 and |−4| = 4, so the value is 5 − 4 = 1. Ignoring the absolute values gives −5 − (−4) = −1 or −5 − 4 = −9, and 9 comes from subtracting −4 instead of 4.",
+     "distractors": {"0": "absolute_value_error", "1": "absolute_value_error", "3": "sign_error"}
+    },
+    {
+     "id": "M2E-6", "num": 12, "skill": "sp.stats", "difficulty": 2,
+     "stem": "The data set 4, 7, 7, 9, 13 is changed by replacing 13 with 23. Of the mean, median, and mode, which statistics change?",
+     "choices": ["The mean only", "The median only", "The mean and median only", "The mean, median, and mode"],
+     "answer": 0,
+     "explanation": "The total rises by 10, so the mean rises from 8 to 10. The middle value is still 7 and the most common value is still 7, so the median and mode stay the same.",
+     "distractors": {"1": "wrong_statistic", "2": "wrong_statistic", "3": "wrong_statistic"}
+    }
+   ]
+  },
+  {
+   "id": "M2H",
+   "section": "math",
+   "stage": 2,
+   "route": "hard",
+   "title": "Math, part 2",
+   "time_minutes": 7,
+   "target_seconds_per_item": 70,
+   "directions": "Work each problem and pick the best answer. A calculator is allowed.",
+   "items": [
+    {
+     "id": "M2H-1", "num": 7, "skill": "alg.quadratic", "difficulty": 3,
+     "stem": "For what positive value of k does the equation x² + kx + 16 = 0 have exactly one real solution?",
+     "choices": ["4", "8", "16", "32"],
+     "answer": 1,
+     "explanation": "One real solution means the discriminant is zero: k² − 4(16) = 0, so k² = 64 and k = 8. The value 4 is √16, and 32 doubles 16 instead of multiplying it by 4.",
+     "distractors": {"0": "partial_step", "2": "wrong_quantity", "3": "formula_error"}
+    },
+    {
+     "id": "M2H-2", "num": 8, "skill": "fun.exp_log", "difficulty": 3,
+     "stem": "What is the solution set of the equation log₂(x) + log₂(x − 2) = 3 ?",
+     "choices": ["{−2}", "{4}", "{5}", "{−2, 4}"],
+     "answer": 1,
+     "explanation": "Combining the logs gives log₂(x(x − 2)) = 3, so x² − 2x = 8 and x = 4 or x = −2. The log of a negative number is undefined, so −2 does not work. Adding x and x − 2 instead of multiplying them gives 5.",
+     "distractors": {"0": "extraneous_root", "2": "log_rule", "3": "extraneous_root"}
+    },
+    {
+     "id": "M2H-3", "num": 9, "skill": "geo.trig_right", "difficulty": 2,
+     "stem": "In right triangle △ABC, ∠C is the right angle, AB = 15, and cos A = 0.6. What is the length of BC ?",
+     "choices": ["6", "9", "12", "25"],
+     "answer": 2,
+     "explanation": "cos A = AC/AB, so AC = 0.6 × 15 = 9. Then BC = √(15² − 9²) = 12. The value 9 is AC, 25 divides 15 by 0.6, and 6 uses 1 − 0.6 as the sine.",
+     "distractors": {"0": "trig_identity_error", "1": "wrong_ratio", "3": "reversed_ratio"}
+    },
+    {
+     "id": "M2H-4", "num": 10, "skill": "ies.percent", "difficulty": 3, "tags": ["MOD"],
+     "stem": "A 40-liter solution is 15% salt. How many liters of pure water must be added so that the solution is 12% salt?",
+     "choices": ["1.2", "8", "10", "50"],
+     "answer": 2,
+     "explanation": "The solution holds 0.15 × 40 = 6 liters of salt. For 6 liters to be 12% of the total, the total must be 50 liters, so 10 liters of water are added. The value 50 is the new total, 1.2 is 3% of 40, and 8 takes 20% of the 40 liters, treating the 3-point drop as a share of the original 15%.",
+     "distractors": {"0": "wrong_operation", "1": "wrong_base", "3": "wrong_quantity"}
+    },
+    {
+     "id": "M2H-5", "num": 11, "skill": "nq.complex", "difficulty": 3,
+     "stem": "For i = √−1, which of the following is equal to (5 + i)/(1 − i) ?",
+     "choices": ["2 + 3i", "3 + 3i", "4 + 6i", "5 − i"],
+     "answer": 0,
+     "explanation": "Multiply the top and bottom by 1 + i. The top becomes 5 + 6i + i² = 4 + 6i, and the bottom becomes 1 − i² = 2, so the result is 2 + 3i. Forgetting to divide by 2 gives 4 + 6i, treating i² as +1 on top gives 3 + 3i, and dividing the real and imaginary parts separately gives 5 − i.",
+     "distractors": {"1": "sign_error", "2": "partial_step", "3": "wrong_operation"}
+    },
+    {
+     "id": "M2H-6", "num": 12, "skill": "sp.counting", "difficulty": 2,
+     "stem": "A club with 7 members will choose a 3-person committee. How many different committees are possible?",
+     "choices": ["21", "35", "210", "343"],
+     "answer": 1,
+     "explanation": "Order does not matter on a committee, so the count is 7C3 = (7 × 6 × 5)/(3 × 2 × 1) = 35. The value 210 counts ordered arrangements, 343 lets members repeat, and 21 is 7C2.",
+     "distractors": {"0": "off_by_one", "2": "order_matters", "3": "with_replacement"}
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "section": "reading",
+   "title": "Reading",
+   "time_minutes": 9,
+   "target_seconds_per_item": 67,
+   "directions": "Read the passage, then answer the questions that follow it. Look back at the passage as often as you like. Paragraph numbers are used for reference.",
+   "passages": [
+    {
+     "id": "DX-R1",
+     "label": "PASSAGE",
+     "genre": "Informational: Social Science",
+     "title": "Built It Myself",
+     "source": "Written for Aptora practice materials. The table's values are illustrative and were created for this diagnostic.",
+     "paragraphs": [
+      "Anyone who has spent an afternoon assembling a bookshelf from a flat cardboard box knows the feeling. The shelf may lean slightly, and one screw may never have found its hole, yet its builder often prefers it to a sturdier shelf that arrived fully assembled. Researchers who study how people assign value have found that this preference is not limited to furniture. People tend to value objects more highly when they have put their own effort into making them, even when the result is plainly imperfect.",
+      "In a typical experiment, participants are divided into two groups. One group assembles a simple product, such as a small storage box or a folded paper crane, by following printed instructions. The other group receives the same product already finished. Both groups are then asked how much they would be willing to pay to keep it. Again and again, the builders name higher prices than the receivers do, and they often value their own clumsy work about as highly as professionally made versions.",
+      "The table below shows illustrative results from a study of this kind, including two additional groups: participants who started building but did not finish, and participants who built the product and then were asked to take it apart before stating a price.",
+      "Why should effort raise value? One explanation is that building something lets people feel competent. Finishing a task, even a small one, is evidence that a person is capable, and the finished object serves as a lasting reminder of that evidence. Supporting this idea, the effect tends to disappear when participants fail to complete the task or when they take apart what they built before rating it. In those cases, the object is no longer proof of success.",
+      "Businesses have noticed. Meal-kit companies ship ingredients rather than finished dinners, and some toy makers sell kits instead of completed models. Customers do more of the work, yet many report greater satisfaction. The strategy has limits, though. When a task is too hard, people tend to give up, and an unfinished project can feel like a reminder of failure rather than success. The most effective products seem to ask for just enough effort to make success feel earned, but not so much that success feels unlikely.",
+      "The finding also carries a warning. Because people overvalue their own creations, they may assume that others will value those creations just as much. A homeowner who spent a summer building a backyard deck might be disappointed when buyers offer no more for the house than they would for one without it. The builder sees the effort; the buyer sees only the deck."
+     ],
+     "table": {
+      "after_paragraph": 3,
+      "caption": "Table 1: Average amount participants were willing to pay, in dollars (illustrative data)",
+      "headers": ["Group", "Storage box", "Paper crane"],
+      "rows": [
+       ["Received finished product", "2.40", "0.35"],
+       ["Built and completed it", "4.10", "0.80"],
+       ["Started but did not finish", "2.30", "0.30"],
+       ["Built it, then took it apart", "2.50", "0.40"]
+      ]
+     }
+    }
+   ],
+   "items": [
+    {
+     "id": "R01", "num": 1, "passage": "DX-R1", "skill": "kid.main_idea", "difficulty": 1,
+     "stem": "The main purpose of the passage is to:",
+     "choices": [
+      "describe a tendency to value one's own work, consider why it happens, and note its effects.",
+      "argue that companies should stop selling products that arrive fully assembled.",
+      "explain how to assemble furniture more efficiently.",
+      "compare the value of storage boxes with the value of paper cranes."
+     ],
+     "answer": 0,
+     "explanation": "The passage defines the tendency, offers an explanation, and discusses its uses and risks. It never argues against assembled products, gives no assembly advice, and the box and crane are only examples.",
+     "distractors": {"1": "extreme", "2": "out_of_scope", "3": "too_narrow"}
+    },
+    {
+     "id": "R02", "num": 2, "passage": "DX-R1", "skill": "kid.detail", "difficulty": 1,
+     "stem": "According to the passage, in a typical experiment, the participants who receive a finished product:",
+     "choices": [
+      "are asked to take the product apart before rating it.",
+      "value it about as highly as professionally made versions.",
+      "name lower prices than the participants who assemble the product.",
+      "are not allowed to keep the product."
+     ],
+     "answer": 2,
+     "explanation": "Paragraph 2 says the builders name higher prices than the receivers. Taking the product apart describes a different group, and valuing it like a professional version describes the builders.",
+     "distractors": {"0": "wrong_part", "1": "wrong_part", "3": "out_of_scope"}
+    },
+    {
+     "id": "R03", "num": 3, "passage": "DX-R1", "skill": "cs.vocab", "difficulty": 2,
+     "stem": "As it is used in paragraph 2, the word \"clumsy\" most nearly means:",
+     "choices": ["slow-moving.", "rude.", "fragile.", "unpolished."],
+     "answer": 3,
+     "explanation": "\"Clumsy work\" is work that looks amateurish, which is why the passage contrasts it with professionally made versions. \"Slow-moving\" fits a clumsy person, not a clumsy object.",
+     "distractors": {"0": "literal_meaning", "1": "wrong_meaning", "2": "wrong_meaning"}
+    },
+    {
+     "id": "R04", "num": 4, "passage": "DX-R1", "skill": "kid.sequence_cause", "difficulty": 2,
+     "stem": "According to the passage, one explanation for why effort raises the value of an object is that:",
+     "choices": [
+      "objects that require assembly are usually made from better materials.",
+      "building something lets people feel competent, and the object reminds them of that success.",
+      "people forget how much the finished product cost.",
+      "companies charge more for products that require assembly."
+     ],
+     "answer": 1,
+     "explanation": "Paragraph 4 offers this explanation directly. The passage never discusses materials, forgotten costs, or higher prices for kits.",
+     "distractors": {"0": "out_of_scope", "2": "out_of_scope", "3": "out_of_scope"}
+    },
+    {
+     "id": "R05", "num": 5, "passage": "DX-R1", "skill": "kid.inference", "difficulty": 3,
+     "stem": "Based on the passage, a person who starts building a model kit but gives up halfway would most likely:",
+     "choices": [
+      "value the unfinished model more than a similar finished model, because of the effort already spent.",
+      "be more likely to finish the next kit.",
+      "place no more value on it than on a similar model that arrived finished.",
+      "value it as highly as a professionally made model."
+     ],
+     "answer": 2,
+     "explanation": "Paragraph 4 says the effect tends to disappear when people fail to finish, and the table shows unfinished builders valuing the box about the same as receivers. The effort alone does not raise the value, which is the trap in the first choice.",
+     "distractors": {"0": "overgeneralize", "1": "out_of_scope", "3": "wrong_part"}
+    },
+    {
+     "id": "R06", "num": 6, "passage": "DX-R1", "skill": "cs.function", "difficulty": 2,
+     "stem": "The example of the homeowner and the backyard deck (paragraph 6) mainly serves to:",
+     "choices": [
+      "show that decks are a poor investment for most homeowners.",
+      "explain why builders give up on difficult projects.",
+      "support the idea that businesses should sell more kits.",
+      "illustrate the claim that people may expect others to value their creations as much as they do."
+     ],
+     "answer": 3,
+     "explanation": "The deck example follows the claim that people assume others will share their high valuation. It says nothing general about decks as investments, and giving up and kits belong to paragraph 5.",
+     "distractors": {"0": "extreme", "1": "wrong_part", "2": "wrong_part"}
+    },
+    {
+     "id": "R07", "num": 7, "passage": "DX-R1", "skill": "iki.graphic", "difficulty": 2,
+     "stem": "According to Table 1, for the paper crane, how much more did participants who built and completed it offer, on average, than participants who received it finished?",
+     "choices": ["$0.05", "$0.45", "$0.50", "$1.70"],
+     "answer": 1,
+     "explanation": "$0.80 − $0.35 = $0.45. The value $1.70 uses the storage box column, $0.50 compares completed builders with those who did not finish, and $0.05 compares the took-it-apart group with receivers.",
+     "distractors": {"0": "wrong_row", "2": "wrong_row", "3": "wrong_column"}
+    },
+    {
+     "id": "R08", "num": 8, "passage": "DX-R1", "skill": "iki.claims_evidence", "difficulty": 3,
+     "stem": "Which pair of values from Table 1 best supports the passage's claim that the effect \"tends to disappear\" when participants take apart what they built?",
+     "choices": ["$2.50 and $2.40", "$4.10 and $2.40", "$2.30 and $2.40", "$4.10 and $0.80"],
+     "answer": 0,
+     "explanation": "For the storage box, the took-it-apart group ($2.50) offered about the same as the receivers ($2.40), so the extra value from building is gone. $4.10 and $2.40 show the effect itself, $2.30 and $2.40 concern not finishing, and $4.10 and $0.80 compare two different products.",
+     "distractors": {"1": "wrong_claim", "2": "wrong_row", "3": "wrong_comparison"}
+    }
+   ]
+  },
+  {
+   "id": "S",
+   "section": "science",
+   "optional": true,
+   "title": "Science (optional)",
+   "time_minutes": 6,
+   "target_seconds_per_item": 60,
+   "directions": "Read the passage, then answer the questions. You may refer to the passage as often as you like. Calculators are allowed.",
+   "passages": [
+    {
+     "id": "DX-S1",
+     "label": "PASSAGE",
+     "genre": "Research Summaries",
+     "title": "Yeast and Gas Production",
+     "source": "Written for Aptora practice materials. The data are illustrative.",
+     "paragraphs": [
+      "Yeast are single-celled fungi that break down sugar for energy. In the process, they release carbon dioxide (CO₂) gas. Students performed two experiments to study how sugar and temperature affect the amount of CO₂ yeast produce.",
+      "Experiment 1: Five flasks were each filled with 100 mL of water at 35°C and 7 g of dry yeast. A different mass of table sugar was added to each flask. Each flask was sealed with a stopper connected to a gas syringe, and the volume of gas collected after 30 minutes was recorded (Table 1).",
+      "Experiment 2: Five more flasks were prepared as in Experiment 1, except that every flask received 10 g of sugar and the water in each flask was held at a different temperature. The volume of gas collected after 30 minutes was recorded (Table 2)."
+     ],
+     "tables": [
+      {
+       "after_paragraph": 2,
+       "caption": "Table 1: Experiment 1, water at 35°C",
+       "headers": ["Sugar mass (g)", "Gas collected (mL)"],
+       "rows": [["0", "3"], ["5", "28"], ["10", "46"], ["20", "61"], ["40", "52"]]
+      },
+      {
+       "after_paragraph": 3,
+       "caption": "Table 2: Experiment 2, 10 g of sugar",
+       "headers": ["Water temperature (°C)", "Gas collected (mL)"],
+       "rows": [["15", "9"], ["25", "27"], ["35", "46"], ["45", "38"], ["55", "4"]]
+      }
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": "S01", "num": 1, "passage": "DX-S1", "skill": "iod.read", "difficulty": 1,
+     "stem": "In Experiment 1, which mass of sugar produced the greatest volume of gas?",
+     "choices": ["5 g", "10 g", "20 g", "40 g"],
+     "answer": 2,
+     "explanation": "Table 1 shows the most gas, 61 mL, at 20 g. Gas production drops at 40 g, so more sugar is not always better.",
+     "distractors": {"0": "wrong_row", "1": "wrong_row", "3": "assumes_trend"}
+    },
+    {
+     "id": "S02", "num": 2, "passage": "DX-S1", "skill": "iod.trend", "difficulty": 2,
+     "stem": "According to Table 2, as the water temperature increased from 15°C to 55°C, the volume of gas collected:",
+     "choices": ["increased only.", "increased and then decreased.", "decreased only.", "decreased and then increased."],
+     "answer": 1,
+     "explanation": "Gas rose from 9 mL to a peak of 46 mL at 35°C, then fell to 4 mL at 55°C.",
+     "distractors": {"0": "misread_trend", "2": "misread_trend", "3": "misread_trend"}
+    },
+    {
+     "id": "S03", "num": 3, "passage": "DX-S1", "skill": "sin.design", "difficulty": 2,
+     "stem": "Which of the following was held constant in Experiment 1 but varied in Experiment 2?",
+     "choices": ["Mass of yeast", "Mass of sugar", "Time gas was collected", "Water temperature"],
+     "answer": 3,
+     "explanation": "Experiment 1 kept every flask at 35°C, and Experiment 2 changed the temperature. Sugar mass is the reverse, varied in Experiment 1 and fixed in Experiment 2, and yeast mass and collection time stayed the same in both.",
+     "distractors": {"0": "control_confusion", "1": "control_confusion", "2": "control_confusion"}
+    },
+    {
+     "id": "S04", "num": 4, "passage": "DX-S1", "skill": "iod.interpolate", "difficulty": 2,
+     "stem": "If Experiment 1 had included a flask with 15 g of sugar, the volume of gas collected would most likely have been:",
+     "choices": ["less than 28 mL.", "between 28 mL and 46 mL.", "between 46 mL and 61 mL.", "greater than 61 mL."],
+     "answer": 2,
+     "explanation": "15 g falls between 10 g (46 mL) and 20 g (61 mL), and gas rose steadily across that range, so the volume would most likely fall between those values.",
+     "distractors": {"0": "interpolation_error", "1": "interpolation_error", "3": "interpolation_error"}
+    },
+    {
+     "id": "S05", "num": 5, "passage": "DX-S1", "skill": "emi.hypothesis", "difficulty": 3,
+     "stem": "A student predicted that yeast produce the most gas when both the sugar mass and the temperature are as high as possible. Do the results support this prediction?",
+     "choices": [
+      "No; gas volume decreased at 40 g of sugar and at temperatures above 35°C.",
+      "Yes; gas volume increased with sugar mass in Experiment 1.",
+      "Yes; the highest temperature tested produced the most gas.",
+      "No; temperature had no effect on the volume of gas collected."
+     ],
+     "answer": 0,
+     "explanation": "Both tables peak in the middle: 20 g of sugar and 35°C. The highest sugar mass and the highest temperatures both produced less gas. Gas did rise with sugar at first, but only up to 20 g.",
+     "distractors": {"1": "partial_data", "2": "misread_data", "3": "misread_data"}
+    },
+    {
+     "id": "S06", "num": 6, "passage": "DX-S1", "skill": "emi.combine", "difficulty": 3,
+     "stem": "Based on both experiments, which of the following combinations would most likely produce the greatest volume of gas in 30 minutes?",
+     "choices": ["10 g of sugar at 35°C", "20 g of sugar at 35°C", "40 g of sugar at 35°C", "20 g of sugar at 55°C"],
+     "answer": 1,
+     "explanation": "20 g gave the most gas at 35°C (61 mL), and 35°C was the best temperature tested. At 55°C, gas production nearly stopped.",
+     "distractors": {"0": "wrong_row", "2": "assumes_trend", "3": "extreme_value"}
+    }
+   ]
+  }
+ ]
+}

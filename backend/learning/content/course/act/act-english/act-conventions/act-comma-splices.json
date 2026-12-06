@@ -1,0 +1,101 @@
+{
+  "slug": "act-comma-splices",
+  "title": "Fix comma splices",
+  "minutes": 8,
+  "chapter": "act-sentence-boundaries",
+  "skills": [
+    "act-sentence-boundaries"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "A comma can't hold two sentences together.",
+      "body": [
+        "Two complete sentences joined by only a comma is a **comma splice**. The ACT tests it constantly.",
+        "There are three standard fixes: a **period**, a **semicolon**, or a comma plus a **FANBOYS** word (for, and, nor, but, or, yet, so)."
+      ],
+      "example": {
+        "quote": "The storm knocked out the power[[,]] we read by candlelight."
+      },
+      "aside": "**Both halves are full sentences,** so the comma alone is wrong. \"power; we\" or \"power, so we\" fixes it.",
+      "after": []
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Test each half.",
+      "setup": {
+        "quote": "The museum opened at noon, the line had formed by ten."
+      },
+      "steps": [
+        {
+          "t": "Could the first half stand alone?",
+          "m": "\"The museum opened at noon.\" Yes."
+        },
+        {
+          "t": "Could the second half stand alone?",
+          "m": "\"The line had formed by ten.\" Yes."
+        },
+        {
+          "t": "Two sentences with only a comma: a splice. Fix it.",
+          "m": "noon, but the line had formed by ten ✓"
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "label": "Try it",
+      "title": "Which one is a comma splice?",
+      "choices": [
+        {
+          "label": "Marcus studied all night, he still felt unready.",
+          "correct": true,
+          "feedback": "Yes. Both halves are full sentences joined by just a comma."
+        },
+        {
+          "label": "Marcus studied all night, but he still felt unready.",
+          "correct": false,
+          "feedback": "The comma plus \"but\" joins the sentences correctly."
+        },
+        {
+          "label": "Although Marcus studied all night, he still felt unready.",
+          "correct": false,
+          "feedback": "\"Although Marcus studied all night\" can't stand alone, so the comma is fine."
+        },
+        {
+          "label": "Marcus studied all night; he still felt unready.",
+          "correct": false,
+          "feedback": "A semicolon correctly joins two full sentences."
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-lesson-splice-check"
+    }
+  ],
+  "questions": [
+    {
+      "slug": "act-lesson-splice-check",
+      "skill": "act-sentence-boundaries",
+      "difficulty": "medium",
+      "passage": "Rosa left the party [[early, she]] had to catch the last train home.",
+      "prompt": "Which choice is best for the highlighted portion?",
+      "choices": [
+        "NO CHANGE",
+        "early; she",
+        "early she",
+        "early, and, she"
+      ],
+      "answer": 1,
+      "explanation": "Both halves are complete sentences, and a semicolon can join two complete sentences.",
+      "feedback": {
+        "0": "Two complete sentences joined by only a comma is a comma splice.",
+        "2": "With no punctuation at all, it's a run-on.",
+        "3": "The comma after \"and\" is extra. It would be \"early, and she.\""
+      }
+    }
+  ]
+}

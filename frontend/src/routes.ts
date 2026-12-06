@@ -1,0 +1,126 @@
+/** Every URL in the app, so links never drift from the router. */
+export const paths = {
+  home: "/",
+  sat: "/sat",
+  act: "/act",
+  parents: "/parents",
+  pricing: "/pricing",
+  about: "/about",
+  faq: "/faq",
+  blog: "/blog",
+  blogPost: (slug: string) => `/blog/${slug}`,
+  contact: "/contact",
+  terms: "/terms",
+  privacy: "/privacy",
+  login: "/login",
+  signup: "/signup",
+  forgot: "/forgot-password",
+  reset: "/reset-password",
+  verify: "/verify-email",
+  // Student app
+  dashboard: "/app/dashboard",
+  onboarding: "/app/onboarding",
+  courses: "/app/courses",
+  course: (slug: string) => `/app/courses/${slug}`,
+  unit: (course: string, unit: string) => `/app/courses/${course}/units/${unit}`,
+  chapter: (slug: string) => `/app/chapters/${slug}`,
+  lesson: (slug: string) => `/app/lessons/${slug}`,
+  practice: "/app/practice",
+  review: "/app/review",
+  flashcards: "/app/flashcards",
+  assessments: "/app/assessments",
+  actDiagnostic: "/app/act-diagnostic",
+  games: "/app/games",
+  tutor: "/app/tutor",
+  progress: "/app/progress",
+  skills: "/app/skills",
+  skill: (slug: string) => `/app/skills/${slug}`,
+  goals: "/app/goals",
+  achievements: "/app/achievements",
+  profile: "/app/profile",
+  settings: "/app/settings",
+  notifications: "/app/notifications",
+  search: "/app/search",
+  aceCustomize: "/app/ace",
+  // Parent app
+  parentDashboard: "/parent/dashboard",
+  parentOnboarding: "/parent/onboarding",
+  parentStudents: "/parent/students",
+  parentReports: "/parent/reports",
+  parentSettings: "/parent/settings",
+  parentNotifications: "/parent/notifications",
+  // System
+  maintenance: "/maintenance",
+  designSystem: "/dev/design-system",
+  states: "/dev/states",
+  waitlist: "/waitlist",
+} as const;
+
+const titles: Record<string, string> = {
+  [paths.home]: "Aptora | SAT and ACT prep built on mastery",
+  [paths.about]: "About | Aptora",
+  [paths.blog]: "Blog | Aptora",
+  [paths.login]: "Log in | Aptora",
+  [paths.signup]: "Create your account | Aptora",
+  [paths.forgot]: "Reset your password | Aptora",
+  [paths.reset]: "Choose a new password | Aptora",
+  [paths.verify]: "Verify your email | Aptora",
+  [paths.sat]: "SAT prep | Aptora",
+  [paths.act]: "ACT prep | Aptora",
+  [paths.pricing]: "Pricing | Aptora",
+  [paths.parents]: "For parents | Aptora",
+  [paths.faq]: "FAQ | Aptora",
+  [paths.terms]: "Terms of Service | Aptora",
+  [paths.privacy]: "Privacy Policy | Aptora",
+  [paths.contact]: "Contact | Aptora",
+  [paths.waitlist]: "Aptora | Join the waitlist",
+  [paths.maintenance]: "Down for maintenance | Aptora",
+  [paths.dashboard]: "Home | Aptora",
+  [paths.onboarding]: "Get started | Aptora",
+  [paths.courses]: "Learn | Aptora",
+  [paths.practice]: "Practice | Aptora",
+  [paths.review]: "Mistake review | Aptora",
+  [paths.flashcards]: "Flashcards | Aptora",
+  [paths.assessments]: "Tests | Aptora",
+  [paths.actDiagnostic]: "Diagnostic | Aptora",
+  [paths.games]: "Games | Aptora",
+  [paths.tutor]: "Ask Ace | Aptora",
+  [paths.progress]: "Progress | Aptora",
+  [paths.skills]: "Skill map | Aptora",
+  [paths.goals]: "Goals | Aptora",
+  [paths.achievements]: "Achievements | Aptora",
+  [paths.profile]: "Account | Aptora",
+  [paths.settings]: "Settings | Aptora",
+  [paths.notifications]: "Notifications | Aptora",
+  [paths.search]: "Search | Aptora",
+  [paths.aceCustomize]: "Customize Ace | Aptora",
+  [paths.parentDashboard]: "Overview | Aptora",
+  [paths.parentOnboarding]: "Connect your student | Aptora",
+  [paths.parentStudents]: "My student | Aptora",
+  [paths.parentReports]: "Reports | Aptora",
+  [paths.parentSettings]: "Settings | Aptora",
+  [paths.parentNotifications]: "Notifications | Aptora",
+  [paths.designSystem]: "Design system | Aptora",
+  [paths.states]: "States | Aptora",
+};
+export const defaultTitle = titles[paths.home];
+
+/** Tab title for a path. Blog posts register theirs via `postTitle`. */
+export function titleFor(pathname: string, postTitle?: (slug: string) => string | undefined) {
+  const path = pathname.replace(/(.)\/$/, "$1");
+  if (titles[path]) return titles[path];
+  const app = (
+    [[/^\/app\/(courses|chapters)\//, "Learn"], [/^\/app\/lessons\//, "Lesson"], [/^\/app\/skills\//, "Skill"], [/^\/app\/(assessments|act-diagnostic)\//, "Diagnostic"], [/^\/app\/results\//, "Results"], [/^\/app\/practice\//, "Practice"], [/^\/app\/tutor\//, "Ask Ace"], [/^\/app\/games\//, "Games"]] as const
+  ).find(([re]) => re.test(path));
+  if (app) return `${app[1]} | Aptora`;
+  const post = path.match(/^\/blog\/([^/]+)$/);
+  const t = post && postTitle?.(post[1]);
+  return t ? `${t} | Aptora` : defaultTitle;
+}
+
+/** Where a signed-in user's app starts, by role. */
+export const homeFor = (role: string | null | undefined) => (role === "parent" ? paths.parentDashboard : paths.dashboard);
+export const onboardingFor = (role: string | null | undefined) => (role === "parent" ? paths.parentOnboarding : paths.onboarding);
+
+/** Only same-site paths are allowed as a post-login destination. */
+export const safeNext = (next: string | null) => (next && next.startsWith("/") && !next.startsWith("//") ? next : null);

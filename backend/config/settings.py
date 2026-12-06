@@ -1,9 +1,34 @@
 import os
+import sys
+import warnings
 from pathlib import Path
+from urllib.parse import urlparse
 
+import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+def _load_dotenv(path):
+    """Local development: read KEY=value lines from backend/.env. Variables already set in the real
+    environment win, so hosts like Railway (which set them directly and have no .env) are unaffected.
+    Skipped under `manage.py test`, so tests never depend on someone's local keys."""
+    if not path.is_file() or "test" in sys.argv[1:2]:
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key, value = key.removeprefix("export ").strip(), value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        if key and value:
+            os.environ.setdefault(key, value)
+
+
+_load_dotenv(BASE_DIR / ".env")
 
 
 def env_list(name, default=""):
@@ -19,6 +44,12 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
 CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
+# Vite (and Cursor's Simple Browser) run on :5173 and POST to /api, which is
+# proxied to Django. Origin is then http://localhost:5173, not Django's host.
+if DEBUG:
+    for origin in ("http://localhost:5173", "http://127.0.0.1:5173"):
+        if origin not in CSRF_TRUSTED_ORIGINS:
+            CSRF_TRUSTED_ORIGINS.append(origin)
 
 # Railway: trust the service's generated domain automatically, and let the
 # deploy healthcheck (which calls from healthcheck.railway.app) through.
@@ -39,10 +70,17 @@ INSTALLED_APPS = [
     "corsheaders",
     "rest_framework",
     "waitlist",
+    "accounts",
+    "contact",
+    "learning",
+    "family",
+    "ops",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "config.maintenance.MaintenanceMiddleware",
+    "ops.middleware.ErrorCaptureMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -71,18 +109,44 @@ TEMPLATES = [
     }
 ]
 
-# SQLite. Point SQLITE_PATH at persistent disk in production, and back it up.
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": os.environ.get("SQLITE_PATH", BASE_DIR / "db.sqlite3"),
-        "OPTIONS": {
-            "timeout": 20,
-            "transaction_mode": "IMMEDIATE",
-            "init_command": "PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;",
-        },
+def _ssl_required(database_url):
+    """Require TLS for hosted Postgres; skip it for local Docker / loopback."""
+    host = (urlparse(database_url).hostname or "").lower()
+    return host not in {"localhost", "127.0.0.1", "::1", "postgres", "db"}
+
+
+def _databases():
+    url = os.environ.get("DATABASE_URL", "").strip()
+    if url:
+        return {
+            "default": dj_database_url.parse(
+                url,
+                conn_max_age=60,
+                conn_health_checks=True,
+                ssl_require=_ssl_required(url),
+            )
+        }
+    if not DEBUG:
+        raise ImproperlyConfigured(
+            "Set DATABASE_URL to a Postgres connection string. SQLite is not allowed when DJANGO_DEBUG=0."
+        )
+    path = os.environ.get("SQLITE_PATH", BASE_DIR / "db.sqlite3")
+    warnings.warn(
+        f"DATABASE_URL is unset; using SQLite at {path}. "
+        "Start Postgres (`docker compose up -d`) and set DATABASE_URL so local matches production.",
+        RuntimeWarning,
+        stacklevel=2,
+    )
+    return {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": path,
+            "OPTIONS": {"timeout": 20, "transaction_mode": "IMMEDIATE"},
+        }
     }
-}
+
+
+DATABASES = _databases()
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": f"django.contrib.auth.password_validation.{name}"}
@@ -123,12 +187,77 @@ REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
     # Generous on purpose: a whole school can share one IP address.
-    "DEFAULT_THROTTLE_RATES": {"waitlist": os.environ.get("WAITLIST_THROTTLE", "60/hour")},
+    "DEFAULT_THROTTLE_RATES": {
+        "waitlist": os.environ.get("WAITLIST_THROTTLE", "60/hour"),
+        "auth_login": "20/min",
+        "auth_google": "20/min",
+        "auth_signup": "20/hour",
+        "auth_verify": "30/hour",
+        "auth_email": "6/hour",
+        "auth_account": "30/hour",
+        "family_invite": "20/hour",
+        "ops_login": "20/hour",
+        "contact": "10/hour",
+        "tutor": "60/hour",
+        "learning": "10000/min" if DEBUG or "test" in sys.argv else "120/min",
+    },
     # Number of reverse proxies in front of Django, so throttling sees the real client IP.
     "NUM_PROXIES": int(os.environ.get("NUM_PROXIES", "0")),
 }
 
 DATA_UPLOAD_MAX_MEMORY_SIZE = 16 * 1024
+
+# Accounts
+PASSWORD_RESET_TIMEOUT = 30 * 60  # Reset links expire after 30 minutes.
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 30  # "Keep me logged in" lasts 30 days.
+
+# Maintenance mode (see config/maintenance.py). MAINTENANCE_UNTIL is free text, e.g. "6:00 AM ET".
+MAINTENANCE_MODE = os.environ.get("MAINTENANCE_MODE", "0") == "1"
+MAINTENANCE_UNTIL = os.environ.get("MAINTENANCE_UNTIL", "")
+MAINTENANCE_MESSAGE = os.environ.get("MAINTENANCE_MESSAGE", "")
+
+# Ask Ace (AI tutor). Leave AI_API_KEY empty until a provider is chosen: the tutor then says it isn't
+# connected yet, and everything that doesn't need AI keeps working. See learning/tutor.py.
+AI_PROVIDER = os.environ.get("AI_PROVIDER", "")
+AI_API_KEY = os.environ.get("AI_API_KEY", "")
+AI_MODEL = os.environ.get("AI_MODEL", "")
+
+# Where Contact page messages are emailed (they are always saved in the admin too).
+CONTACT_NOTIFY_EMAIL = os.environ.get("CONTACT_NOTIFY_EMAIL", "")
+
+# Email. Set RESEND_API_KEY (recommended on Railway) or EMAIL_HOST for SMTP (Railway Pro only).
+# With neither, messages (verification codes, reset links) print to the server console / Railway logs.
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Aptora <no-reply@aptoraprep.com>")
+# Shown as a badge in the admin console: production, staging or development.
+APP_ENV = os.environ.get("APP_ENV", "development" if DEBUG else "production")
+# Absolute links in emails sent outside a request (scheduled digests).
+SITE_URL = os.environ.get("SITE_URL", "https://aptoraprep.com").rstrip("/")
+RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "")
+if RESEND_API_KEY:
+    # HTTPS API: works on every Railway plan (Hobby blocks SMTP).
+    EMAIL_BACKEND = "config.resend_email.ResendBackend"
+elif os.environ.get("EMAIL_HOST"):
+    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+    EMAIL_HOST = os.environ["EMAIL_HOST"]
+    EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+    EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+    EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+    EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "1") == "1"
+else:
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+# Every message goes through the admin console's on/off switch, then to the real backend.
+EMAIL_BACKEND_REAL = EMAIL_BACKEND
+EMAIL_BACKEND = "ops.mail.SwitchableBackend"
+
+# Google sign-in through Firebase Authentication. Firebase only proves the Google identity;
+# the backend verifies its ID token and starts a normal Django session. The web config values
+# are public by design (they ship to every browser) and are served from /api/auth/providers/.
+FIREBASE_PROJECT_ID = os.environ.get("FIREBASE_PROJECT_ID", "")
+FIREBASE_API_KEY = os.environ.get("FIREBASE_API_KEY", "")
+FIREBASE_AUTH_DOMAIN = os.environ.get("FIREBASE_AUTH_DOMAIN", "")
+FIREBASE_APP_ID = os.environ.get("FIREBASE_APP_ID", "")
+# The Google popup reports back to this window; "same-origin" (Django's default) would cut it off.
+SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin-allow-popups"
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

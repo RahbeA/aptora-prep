@@ -1,0 +1,231 @@
+import { useEffect, useSyncExternalStore } from "react";
+import { api } from "./api";
+
+export type ExamGoal = "sat" | "act" | "both" | "unsure";
+export type StudyProfile = {
+  exam: ExamGoal;
+  test_date: string | null;
+  target_score: number | null;
+  study_days: string;
+  daily_minutes: number;
+  lead_exam?: "sat" | "act" | "";
+  onboarded: boolean;
+};
+export type ProfileResponse = {
+  profile: StudyProfile;
+  test_dates: Record<"sat" | "act", string[]>;
+  diagnostic: Record<"sat" | "act", { questions: number; minutes: number; domains: number; optional_minutes?: number }>;
+};
+
+export type PlanItem = { kind: "lesson" | "practice" | "review"; title: string; meta: string; to: string };
+export type Summary = {
+  onboarded: boolean;
+  exam: ExamGoal;
+  exam_label: string;
+  test_date: string | null;
+  days_left: number | null;
+  target_score: number | null;
+  goal_minutes: number;
+  today_minutes: number;
+  streak: number;
+  best_streak: number;
+  week: { date: string; day: string; met: boolean; today: boolean }[];
+  xp: number;
+  level: number;
+  level_floor: number;
+  level_ceiling: number;
+  diagnostic: { status: "none" } | { status: "in_progress"; id: number; exam?: string; done?: number; total?: number; unit?: "questions" | "sections"; time_left?: number | null } | { status: "submitted"; id: number; exam?: string; low: number; high: number; score?: number };
+  path: { label: string; mastered_pct: number; learning_pct: number; skills: number };
+  plan: PlanItem[];
+  unread: number;
+};
+
+export type Table = { headers: string[]; rows: string[][]; caption?: string } | null;
+export type RunnerQuestion = { id: number; section: string; passage: string; table: Table; prompt: string; choices: string[]; math: boolean; spr?: boolean };
+/** The open module of an adaptive SAT sitting. */
+export type RunnerModule = { code: string; section: string; title: string; index: number; of: number; last: boolean; time_minutes: number; directions: string; started: boolean };
+export type Runner = {
+  id: number;
+  kind: string;
+  exam: string;
+  exam_label: string;
+  status: "in_progress" | "submitted";
+  questions: RunnerQuestion[];
+  module: RunnerModule | null;
+  answers: Record<string, number | string>;
+  marked: number[];
+  current: number;
+  time_limit: number;
+  time_left: number;
+};
+
+export type Results = {
+  id: number;
+  kind: string;
+  exam: "sat" | "act";
+  exam_label: string;
+  date: string;
+  low: number;
+  high: number;
+  mid: number;
+  correct: number;
+  total: number;
+  seconds_used: number;
+  skills_moved: number;
+  sections: { name: string; score: number; domains: { name: string; correct: number; total: number }[] }[];
+  strengths: { name: string; correct: number; total: number }[];
+  needs_work: { name: string; correct: number; total: number }[];
+  missed: {
+    n: number; skill: string; passage: string; table: Table; prompt: string; choices: string[]; answer: number | null; yours: number | null; explanation: string;
+    spr?: boolean; answer_text?: string; yours_text?: string | null; trap?: string | null;
+  }[];
+  result?: ActDxResultBody;
+  review?: ActDxReviewItem[];
+  history: { id: number; date: string; mid: number; label: string }[];
+  goal: number | null;
+  test_date: string | null;
+  plan: PlanItem[];
+};
+
+export type ActDxQuestion = {
+  id: number;
+  num: number;
+  letters: string[];
+  stem: string;
+  choices: string[];
+  table: Table;
+  boxed: boolean;
+  passage_ref: string | null;
+  choice: number | null;
+  guessed: boolean;
+  flagged: boolean;
+  time_ms: number | null;
+};
+export type ActDxPassage = {
+  ref: string;
+  label: string;
+  title: string;
+  genre: string;
+  source: string;
+  paragraphs: string[];
+  parts: { label?: string; paragraphs: string[] }[];
+  table: { headers: string[]; rows: string[][] } | null;
+  tables: { headers: string[]; rows: string[][] }[] | null;
+};
+export type ActDxResultBody = {
+  scorer_version?: string;
+  low: number;
+  high: number;
+  mid: number;
+  composite?: { estimate: number; range: [number, number] };
+  sections?: Record<string, { questions: number; correct: number; estimate?: number; range?: [number, number]; band?: string }>;
+  categories?: { section: string; category: string; label: string; status: string; questions: number; est_section_gain: number }[];
+  priorities?: { focus_first: { section: string; label: string; est_section_gain: number }[] };
+  traps?: { habits: { description: string; count: number }[] };
+  pacing?: { summary?: string; modules?: { module: string; flags: string[] }[] };
+};
+export type ActDxReviewItem = {
+  section: string;
+  section_key: "english" | "math" | "reading" | "science" | string;
+  id: number;
+  num: number;
+  stem: string;
+  choices: string[];
+  letters: string[];
+  yours: string | null;
+  answer: string;
+  correct: boolean;
+  guessed: boolean;
+  explanation: string;
+  trap: string | null;
+  category: string;
+  passage: ActDxPassage | null;
+  table: Table;
+};
+export type ActDxState = {
+  id: number;
+  exam: string;
+  status: string;
+  phase: "module" | "science_optional" | "done";
+  module?: { code: string; section: string; stage: string; route: string; optional: boolean; time_minutes: number; directions: string };
+  passages?: ActDxPassage[];
+  questions?: ActDxQuestion[];
+  remaining_seconds?: number;
+  started?: boolean;
+  expired?: boolean;
+  served_modules?: string[];
+  flow?: string[];
+  progress?: { done: number; current: string };
+};
+export type ActDxResults = {
+  id: number;
+  exam: string;
+  kind: string;
+  status: string;
+  served_modules?: string[];
+  result: ActDxResultBody;
+  review: ActDxReviewItem[];
+};
+
+let actDxStartInflight: Promise<ActDxResults & { resumed?: boolean; status?: string }> | null = null;
+
+export const learning = {
+  profile: () => api<ProfileResponse>("learning/profile/"),
+  saveProfile: (data: Partial<StudyProfile> & { finish?: boolean }) => api<{ profile: StudyProfile }>("learning/profile/", data),
+  startDiagnostic: (exam?: "sat" | "act") => api<{ id: number }>("learning/diagnostic/start/", exam ? { exam } : {}),
+  startActDiagnostic: () => {
+    actDxStartInflight ??= api<ActDxResults & { resumed?: boolean; status?: string }>("learning/act-diagnostic/start/", {}).finally(
+      () => { actDxStartInflight = null; },
+    );
+    return actDxStartInflight;
+  },
+  actDxState: (id: number | string) => api<ActDxState>(`learning/act-diagnostic/${id}/`),
+  actDxBegin: (id: number) => api<ActDxState>(`learning/act-diagnostic/${id}/begin/`, {}),
+  actDxAnswer: (id: number, data: { question: number; choice: number | null; guessed: boolean; flagged: boolean; time_ms: number | null }) =>
+    api<{ ok: true }>(`learning/act-diagnostic/${id}/answer/`, data, "PUT"),
+  actDxSubmitModule: (id: number, data: { include_science?: boolean } = {}) =>
+    api<ActDxState>(`learning/act-diagnostic/${id}/submit-module/`, data),
+  actDxResults: (id: number | string) => api<ActDxResults>(`learning/act-diagnostic/${id}/results/`),
+  attempt: (id: number | string) => api<Runner>(`learning/attempts/${id}/`),
+  save: (id: number, data: { answers?: Record<string, number | string>; marked?: number[]; current?: number; time_left?: number; elapsed?: number; begin?: boolean }) =>
+    api<{ ok: true; time_left: number }>(`learning/attempts/${id}/save/`, data),
+  submit: (id: number) => api<{ id: number; done: boolean }>(`learning/attempts/${id}/submit/`, {}),
+  results: (id: number | string) => api<Results>(`learning/attempts/${id}/results/`),
+};
+
+// ---- Shared summary store (nav + dashboard) ----
+type State = { status: "idle" | "loading" | "ready" | "error"; data: Summary | null };
+let state: State = { status: "idle", data: null };
+const listeners = new Set<() => void>();
+const set = (s: State) => {
+  state = s;
+  listeners.forEach((l) => l());
+};
+let inflight: Promise<void> | null = null;
+
+/** Fetch (or refetch with force) the student summary. */
+export function loadSummary(force = false) {
+  if (inflight && !force) return inflight;
+  if (state.status === "ready" && !force) return Promise.resolve();
+  if (state.status !== "ready") set({ ...state, status: "loading" });
+  inflight = api<Summary>("learning/summary/")
+    .then((data) => set({ status: "ready", data }))
+    .catch(() => set({ status: "error", data: state.data }))
+    .finally(() => (inflight = null));
+  return inflight;
+}
+
+if (typeof window !== "undefined") window.addEventListener("aptora:session", () => set({ status: "idle", data: null }));
+
+const SERVER: State = { status: "idle", data: null };
+
+export function useSummary(enabled = true) {
+  const s = useSyncExternalStore((l) => (listeners.add(l), () => listeners.delete(l)), () => state, () => SERVER);
+  useEffect(() => {
+    if (enabled) void loadSummary();
+  }, [enabled]);
+  return { ...s, reload: () => loadSummary(true) };
+}
+
+export const fmtDate = (iso: string, opts: Intl.DateTimeFormatOptions = { month: "long", day: "numeric", year: "numeric" }) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", opts);

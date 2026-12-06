@@ -9,8 +9,15 @@
   --color-sky: #f0f6ff;
   --color-slate: #64748b;
   --color-line: #e2e8f0;
+  --color-canvas: #f8fafc;
+  --color-press: #1b46a8;
+  --color-correct: #16a34a;
+  --color-incorrect: #dc2626;
+  --color-streak: #f59e0b;
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-display: "Gabarito Variable", "Inter Variable", system-ui, sans-serif;
+  /* Reading passages, like printed test booklets. */
+  --font-passage: Georgia, "Times New Roman", serif;
 }
 
 @layer base {
@@ -29,6 +36,12 @@
   .btn { @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 font-display text-[1.02rem] font-semibold transition duration-150 active:translate-y-px disabled:cursor-wait disabled:opacity-70; }
   .btn-primary { @apply bg-blue-deep text-white shadow-[0_3px_0_#1b46a8] hover:bg-[#1d54d0] active:shadow-[0_1px_0_#1b46a8]; }
   .btn-secondary { @apply border border-line bg-white text-navy hover:border-blue hover:text-blue-deep; }
+  .btn-dark { @apply bg-navy text-white hover:bg-[#1a2a4f]; }
+  .btn-danger { @apply bg-red-600 text-white shadow-[0_3px_0_#991b1b] hover:bg-red-700 active:shadow-[0_1px_0_#991b1b]; }
+  .btn-sm { @apply min-h-10 rounded-[10px] px-3.5 text-sm; }
+  .btn:disabled:not([aria-busy="true"]) { @apply cursor-not-allowed opacity-100 bg-slate-400 text-white shadow-[0_3px_0_#64748b] border-transparent; }
+  .input-valid { @apply border-green-600 focus:border-green-600 focus:ring-green-600/20; }
+  .input:disabled { @apply cursor-not-allowed border-line bg-slate-50 text-slate-400; }
   .input { @apply h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-navy outline-none transition placeholder:text-slate-400 focus:border-blue focus:ring-4 focus:ring-blue/20 aria-[invalid=true]:border-red-500; }
   .chip { @apply cursor-pointer rounded-lg border border-line bg-white px-2.5 py-1.5 sm:px-3 text-sm font-medium text-slate transition has-checked:border-blue has-checked:bg-sky has-checked:text-blue-deep has-focus-visible:ring-2 has-focus-visible:ring-blue; }
   .card { @apply rounded-2xl border border-line bg-white; box-shadow: 0 18px 40px -24px rgb(37 99 235 / 0.28); }
@@ -44,24 +57,6 @@ a:hover > .logo-animate .logo-check, .logo-hover:hover .logo-check { animation-n
 @keyframes swipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes tick { 40% { transform: translate(12px, -34px); } }
 
-/* Ace */
-.ace { overflow: visible; }
-.ace-body { animation: float 3.6s ease-in-out infinite; }
-.ace-shadow { animation: shadow 3.6s ease-in-out infinite; transform-origin: 120px 210px; }
-.ace-eyes { transition: transform 0.12s ease-out; }
-.ace-eye { animation: blink 4.4s infinite; transform-box: fill-box; transform-origin: center; }
-.ace-arm-left, .ace-arm-right { transform-box: fill-box; transform-origin: 50% 18%; transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); }
-.ace-check { stroke-dasharray: 1; animation: draw 0.7s 0.4s ease-out both; }
-.ace-wave .ace-arm-right { animation: wave 2.8s ease-in-out infinite; }
-.ace-think .ace-arm-right { transform: rotate(-35deg); }
-.ace-cheer .ace-body { animation: hop 0.9s cubic-bezier(0.3, 0, 0.3, 1) 3, float 3.6s 2.7s ease-in-out infinite; }
-.ace-cheer .ace-arm-left { transform: rotate(145deg); }
-.ace-cheer .ace-arm-right { transform: rotate(-145deg); }
-@keyframes float { 50% { transform: translateY(-9px); } }
-@keyframes shadow { 50% { transform: scale(0.84); } }
-@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
-@keyframes wave { 0%, 45%, 100% { transform: rotate(0); } 55%, 75% { transform: rotate(-150deg); } 65%, 85% { transform: rotate(-118deg); } }
-@keyframes hop { 40% { transform: translateY(-30px); } 70% { transform: translateY(3px); } }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 /* Hero */
@@ -69,6 +64,8 @@ a:hover > .logo-animate .logo-check, .logo-hover:hover .logo-check { animation-n
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 .underline-check path { stroke-dasharray: 1; animation: draw 0.9s 0.65s cubic-bezier(0.6, 0, 0.2, 1) both; }
 /* Faint dot grid, like an answer sheet. */
+.sheet-dark { background-image: radial-gradient(rgb(147 197 253 / 0.13) 1.5px, transparent 1.5px); background-size: 26px 26px; }
+.sheet-light { background-image: radial-gradient(rgb(255 255 255 / 0.14) 1.5px, transparent 1.5px); background-size: 26px 26px; }
 .sheet { background-image: radial-gradient(rgb(52 120 246 / 0.16) 1.5px, transparent 1.5px); background-size: 26px 26px; }
 
 /* Illustrations that explain the three problems */
@@ -102,3 +99,18 @@ a:hover > .logo-animate .logo-check, .logo-hover:hover .logo-check { animation-n
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .confetti { display: none; }
 }
+
+/* Account settings (Settings > Accessibility). Classes are set on <html> by PrefsEffects. */
+html.reduce-motion { scroll-behavior: auto; }
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after { animation: none !important; transition: none !important; }
+html.reduce-motion .confetti { display: none; }
+html.a11y-large body { zoom: 1.125; }
+html.a11y-dyslexia .font-passage { font-family: Verdana, Tahoma, "Segoe UI", sans-serif !important; letter-spacing: 0.04em; word-spacing: 0.16em; line-height: 2 !important; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}
+
+/* Admin console table density (Settings > Preferences) */
+.ops-compact .ops-table td { padding-top: 4px; padding-bottom: 4px; }

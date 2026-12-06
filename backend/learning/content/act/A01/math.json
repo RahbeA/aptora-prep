@@ -1,0 +1,876 @@
+{
+ "section": "math",
+ "form": "A01",
+ "time_minutes": 50,
+ "directions": "Work each problem and pick the best answer. If a problem is taking too long, move on and come back to it. A calculator is allowed for the whole section. Unless a problem says otherwise, figures may not be drawn to scale, all figures lie in a plane, \"line\" means a straight line, and \"average\" means the arithmetic mean.",
+ "items": [
+  {
+   "num": 1,
+   "skill": "ies.mean",
+   "difficulty": 1,
+   "stem": "Priya's scores on her first 4 quizzes were 84, 91, 77, and 88. What score must she earn on her 5th quiz so that the average of all 5 scores is exactly 85 ?",
+   "choices": [
+    "80",
+    "83",
+    "85",
+    "88"
+   ],
+   "answer": 2,
+   "explanation": "An average of 85 over 5 quizzes means a total of 5 × 85 = 425 points. Her first four scores add up to 340, so she needs 425 − 340 = 85.",
+   "distractors": {
+    "1": "partial_step"
+   }
+  },
+  {
+   "num": 2,
+   "skill": "ies.percent",
+   "difficulty": 1,
+   "tags": [
+    "MOD"
+   ],
+   "stem": "A jacket originally priced at $64.00 is on sale for 25% off. A 6% sales tax is applied to the sale price. What is the total cost of the jacket, including tax?",
+   "choices": [
+    "$48.00",
+    "$50.88",
+    "$51.84",
+    "$67.84"
+   ],
+   "answer": 1,
+   "explanation": "The sale price is 64 × 0.75 = 48.00. Adding tax gives 48 × 1.06 = 50.88. Choice H comes from combining the percents into 81%, and J skips the discount.",
+   "distractors": {
+    "0": "partial_step",
+    "2": "partial_step"
+   }
+  },
+  {
+   "num": 3,
+   "skill": "alg.linear",
+   "difficulty": 1,
+   "stem": "What value of x satisfies the equation 3(x − 4) = 2x + 5 ?",
+   "choices": [
+    "−7",
+    "1",
+    "9",
+    "17"
+   ],
+   "answer": 3,
+   "explanation": "Distribute to get 3x − 12 = 2x + 5, so x = 17. Choice C comes from distributing the 3 only to x.",
+   "distractors": {
+    "0": "sign_error",
+    "2": "partial_step"
+   }
+  },
+  {
+   "num": 4,
+   "skill": "alg.quadratic",
+   "difficulty": 1,
+   "stem": "Which of the following is equivalent to x² − 5x − 24 ?",
+   "choices": [
+    "(x − 8)(x + 3)",
+    "(x + 8)(x − 3)",
+    "(x − 6)(x + 4)",
+    "(x − 12)(x + 2)"
+   ],
+   "answer": 0,
+   "explanation": "You need two numbers whose product is −24 and whose sum is −5: −8 and 3.",
+   "distractors": {
+    "1": "sign_error"
+   }
+  },
+  {
+   "num": 5,
+   "skill": "nq.matrix",
+   "difficulty": 1,
+   "stem": "Matrix M is shown below. Which of the following matrices is equal to 3M ?\n\nM = [ 2  −1 ]\n    [ 0   4 ]",
+   "choices": [
+    "[ 5  2 ; 3  7 ]",
+    "[ 6  −3 ; 0  12 ]",
+    "[ 6  −1 ; 0  4 ]",
+    "[ 6  −3 ; 3  12 ]"
+   ],
+   "answer": 1,
+   "explanation": "Multiplying a matrix by a number multiplies every entry by that number, so 3M has entries 6, −3, 0, and 12. Choice A adds 3 to each entry instead.",
+   "distractors": {
+    "0": "wrong_operation"
+   }
+  },
+  {
+   "num": 6,
+   "skill": "ies.ratio_rate",
+   "difficulty": 1,
+   "stem": "A cyclist travels at a constant speed of 45 miles per hour. What is this speed in feet per second? (Note: 1 mile = 5,280 feet)",
+   "choices": [
+    "44",
+    "55",
+    "66",
+    "75"
+   ],
+   "answer": 2,
+   "explanation": "45 × 5,280 ÷ 3,600 = 66 feet per second.",
+   "distractors": {}
+  },
+  {
+   "num": 7,
+   "skill": "fun.evaluate",
+   "difficulty": 1,
+   "stem": "If f(x) = 2x² − 3x + 1, what is the value of f(−2) ?",
+   "choices": [
+    "−1",
+    "3",
+    "11",
+    "15"
+   ],
+   "answer": 3,
+   "explanation": "2(4) − 3(−2) + 1 = 8 + 6 + 1 = 15. Choice B comes from subtracting 6 instead of adding it.",
+   "distractors": {
+    "1": "sign_error"
+   }
+  },
+  {
+   "num": 8,
+   "skill": "geo.triangles",
+   "difficulty": 1,
+   "stem": "In isosceles triangle △ABC, AB = AC and the measure of ∠A is 40°. What is the measure of ∠B ?",
+   "choices": [
+    "20°",
+    "40°",
+    "55°",
+    "70°"
+   ],
+   "answer": 3,
+   "explanation": "The angles opposite the equal sides, ∠B and ∠C, are equal. Each one is (180° − 40°) ÷ 2 = 70°.",
+   "distractors": {
+    "1": "wrong_angle"
+   }
+  },
+  {
+   "num": 9,
+   "skill": "sp.probability",
+   "difficulty": 1,
+   "stem": "An integer from 1 through 20, inclusive, is chosen at random. What is the probability that the integer is prime?",
+   "choices": [
+    "1/4",
+    "3/10",
+    "7/20",
+    "2/5"
+   ],
+   "answer": 3,
+   "explanation": "The primes up to 20 are 2, 3, 5, 7, 11, 13, 17, and 19. That's 8 out of 20, or 2/5. Choice C comes from leaving out 2.",
+   "distractors": {
+    "2": "partial_step"
+   }
+  },
+  {
+   "num": 10,
+   "skill": "ies.area_perimeter",
+   "difficulty": 1,
+   "stem": "A rectangular garden measures 18 feet by 12 feet. A path 3 feet wide surrounds the garden on all sides. What is the area, in square feet, of the path alone?",
+   "choices": [
+    "108",
+    "180",
+    "216",
+    "432"
+   ],
+   "answer": 2,
+   "explanation": "With the path, the outer rectangle is 24 by 18, which is 432 square feet. Subtracting the garden's 216 square feet leaves 216 for the path. Choice G multiplies the garden's perimeter by the path's width and misses the corners.",
+   "distractors": {
+    "1": "partial_step",
+    "3": "partial_step"
+   }
+  },
+  {
+   "num": 11,
+   "skill": "alg.systems",
+   "difficulty": 1,
+   "tags": [
+    "MOD"
+   ],
+   "stem": "A theater sold 220 tickets for one show. Adult tickets cost $12 each, and student tickets cost $8 each. Total ticket sales were $2,240. How many adult tickets were sold?",
+   "choices": [
+    "80",
+    "100",
+    "110",
+    "120"
+   ],
+   "answer": 3,
+   "explanation": "Let a + s = 220 and 12a + 8s = 2,240. Substituting s = 220 − a gives 4a + 1,760 = 2,240, so a = 120. Choice B is the number of student tickets.",
+   "distractors": {
+    "1": "wrong_quantity"
+   }
+  },
+  {
+   "num": 12,
+   "skill": "fun.evaluate",
+   "difficulty": 1,
+   "tags": [
+    "MOD"
+   ],
+   "stem": "The height h, in feet, of a ball t seconds after it is thrown upward is modeled by h(t) = −16t² + 64t + 5. What is the height of the ball, in feet, 1.5 seconds after it is thrown?",
+   "choices": [
+    "41",
+    "65",
+    "69",
+    "101"
+   ],
+   "answer": 1,
+   "explanation": "−16(2.25) + 64(1.5) + 5 = −36 + 96 + 5 = 65.",
+   "distractors": {
+    "3": "sign_error"
+   }
+  },
+  {
+   "num": 13,
+   "skill": "nq.radicals_exponents",
+   "difficulty": 1,
+   "stem": "Which of the following is equal to √50 + √18 ?",
+   "choices": [
+    "4√2",
+    "2√17",
+    "8√2",
+    "15√2"
+   ],
+   "answer": 2,
+   "explanation": "√50 = 5√2 and √18 = 3√2, so the sum is 8√2. Choice B adds the numbers under the radicals first: √68 = 2√17.",
+   "distractors": {
+    "1": "radical_error"
+   }
+  },
+  {
+   "num": 14,
+   "skill": "sp.stats",
+   "difficulty": 1,
+   "stem": "What is the median of the data set below?\n\n7, 3, 9, 3, 12, 5, 10, 6",
+   "choices": [
+    "6",
+    "6.5",
+    "6.875",
+    "7"
+   ],
+   "answer": 1,
+   "explanation": "In order the values are 3, 3, 5, 6, 7, 9, 10, 12. The two middle values are 6 and 7, so the median is 6.5. Choice H is the mean.",
+   "distractors": {
+    "2": "wrong_statistic"
+   }
+  },
+  {
+   "num": 15,
+   "skill": "fun.trig",
+   "difficulty": 1,
+   "stem": "What is the radian measure of an angle of 210° ?",
+   "choices": [
+    "2π/3",
+    "5π/6",
+    "7π/6",
+    "4π/3"
+   ],
+   "answer": 2,
+   "explanation": "210 × π/180 = 7π/6.",
+   "distractors": {}
+  },
+  {
+   "num": 16,
+   "skill": "ies.ratio_rate",
+   "difficulty": 2,
+   "stem": "Three friends split $540 in the ratio 2 : 3 : 4. What is the smallest of the three shares?",
+   "choices": [
+    "$60",
+    "$108",
+    "$120",
+    "$180"
+   ],
+   "answer": 2,
+   "explanation": "The ratio has 9 parts in all, so each part is 540 ÷ 9 = 60. The smallest share is 2 parts, or 120. Choice F is one part.",
+   "distractors": {
+    "0": "partial_step"
+   }
+  },
+  {
+   "num": 17,
+   "skill": "geo.coordinate",
+   "difficulty": 2,
+   "stem": "What is the distance between the points (−2, 5) and (4, −3) in the standard (x,y) coordinate plane?",
+   "choices": [
+    "6",
+    "2√10",
+    "8",
+    "10"
+   ],
+   "answer": 3,
+   "explanation": "√(6² + 8²) = √100 = 10. Choice B comes from a sign slip in the y-coordinates: 5 + (−3) = 2 instead of 5 − (−3) = 8, which gives √(36 + 4) = 2√10.",
+   "distractors": {
+    "1": "sign_error"
+   }
+  },
+  {
+   "num": 18,
+   "skill": "fun.sequences",
+   "difficulty": 2,
+   "stem": "The first term of an arithmetic sequence is 7, and the common difference is 4. What is the 30th term of the sequence?",
+   "choices": [
+    "120",
+    "123",
+    "127",
+    "210"
+   ],
+   "answer": 1,
+   "explanation": "a₃₀ = 7 + 29(4) = 123. Choice H uses 30 differences instead of 29.",
+   "distractors": {
+    "2": "off_by_one"
+   }
+  },
+  {
+   "num": 19,
+   "skill": "alg.systems",
+   "difficulty": 2,
+   "stem": "How many solutions (x,y) does the system below have?\n\n2x − 3y = 6\n4x − 6y = 10",
+   "choices": [
+    "0",
+    "1",
+    "2",
+    "Infinitely many"
+   ],
+   "answer": 0,
+   "explanation": "Doubling the first equation gives 4x − 6y = 12, which contradicts 4x − 6y = 10. The lines are parallel, so there's no solution.",
+   "distractors": {
+    "3": "partial_step"
+   }
+  },
+  {
+   "num": 20,
+   "skill": "geo.triangles",
+   "difficulty": 2,
+   "tags": [
+    "MOD"
+   ],
+   "stem": "At the same time of day, a person 6 feet tall casts a shadow 4 feet long, and a tree casts a shadow 30 feet long. Assuming the ground is level, what is the height of the tree, in feet?",
+   "choices": [
+    "20",
+    "30",
+    "36",
+    "45"
+   ],
+   "answer": 3,
+   "explanation": "The triangles are similar, so 6/4 = h/30, which gives h = 45. Choice F flips the ratio.",
+   "distractors": {
+    "0": "reversed_ratio"
+   }
+  },
+  {
+   "num": 21,
+   "skill": "nq.complex",
+   "difficulty": 2,
+   "stem": "For i = √−1, what is the product (3 − 2i)(1 + 4i) ?",
+   "choices": [
+    "−5 + 10i",
+    "3 − 8i",
+    "11 + 14i",
+    "11 + 10i"
+   ],
+   "answer": 3,
+   "explanation": "Multiplying out gives 3 + 12i − 2i − 8i². Since i² = −1, that's 3 + 10i + 8 = 11 + 10i. Choice A treats i² as +1.",
+   "distractors": {
+    "0": "sign_error"
+   }
+  },
+  {
+   "num": 22,
+   "skill": "sp.counting",
+   "difficulty": 2,
+   "stem": "A school surveyed 200 students about whether they play a musical instrument. The results are shown in the table below. If a student who plays an instrument is chosen at random, what is the probability that the student is in Grade 11?",
+   "table": {
+    "headers": [
+     "",
+     "Plays an instrument",
+     "Does not play",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Grade 10",
+      "36",
+      "64",
+      "100"
+     ],
+     [
+      "Grade 11",
+      "54",
+      "46",
+      "100"
+     ],
+     [
+      "Total",
+      "90",
+      "110",
+      "200"
+     ]
+    ]
+   },
+   "choices": [
+    "27/100",
+    "9/20",
+    "27/50",
+    "3/5"
+   ],
+   "answer": 3,
+   "explanation": "Only the 90 instrument players count. Of those, 54 are in Grade 11: 54/90 = 3/5. Choice H divides by the 100 Grade 11 students instead.",
+   "distractors": {
+    "0": "wrong_table_value",
+    "2": "wrong_table_value"
+   }
+  },
+  {
+   "num": 23,
+   "skill": "fun.graphs",
+   "difficulty": 2,
+   "stem": "The graph of y = x² is shifted 3 units to the right and 2 units down. Which equation describes the new graph?",
+   "choices": [
+    "y = (x + 3)² − 2",
+    "y = (x − 3)² − 2",
+    "y = (x − 3)² + 2",
+    "y = (x − 2)² − 3"
+   ],
+   "answer": 1,
+   "explanation": "A shift to the right by h replaces x with x − h, and a shift down subtracts from the whole function. That gives y = (x − 3)² − 2.",
+   "distractors": {
+    "0": "sign_error"
+   }
+  },
+  {
+   "num": 24,
+   "skill": "alg.expressions",
+   "difficulty": 2,
+   "stem": "The formula v = √(2gh) relates the speed v of a falling object to the height h it falls from and the gravitational constant g. Which of the following expresses h in terms of v and g ?",
+   "choices": [
+    "h = v²/(2g)",
+    "h = v/(2g)",
+    "h = 2g/v²",
+    "h = v² − 2g"
+   ],
+   "answer": 0,
+   "explanation": "Squaring both sides gives v² = 2gh, so h = v²/(2g). Choice G forgets to square.",
+   "distractors": {
+    "1": "forgot_square"
+   }
+  },
+  {
+   "num": 25,
+   "skill": "geo.circles",
+   "difficulty": 2,
+   "stem": "A circle in the standard (x,y) coordinate plane has center (3, −1) and passes through the point (6, 3). Which of the following is an equation of the circle?",
+   "choices": [
+    "(x − 3)² + (y + 1)² = 5",
+    "(x + 3)² + (y − 1)² = 25",
+    "(x − 3)² + (y + 1)² = 25",
+    "(x − 3)² + (y − 1)² = 25"
+   ],
+   "answer": 2,
+   "explanation": "The radius is √(3² + 4²) = 5, so r² = 25. The center (3, −1) gives (x − 3) and (y + 1). Choice A forgets to square the radius.",
+   "distractors": {
+    "0": "forgot_square",
+    "1": "sign_error"
+   }
+  },
+  {
+   "num": 26,
+   "skill": "fun.exp_log",
+   "difficulty": 2,
+   "tags": [
+    "MOD"
+   ],
+   "stem": "A town's population is 2,400 and grows by 5% each year. To the nearest whole number, what will the population be after 6 years?",
+   "choices": [
+    "2,520",
+    "2,880",
+    "3,120",
+    "3,216"
+   ],
+   "answer": 3,
+   "explanation": "2,400 × 1.05⁶ ≈ 3,216. Choice H assumes simple growth of 6 × 5% = 30%.",
+   "distractors": {
+    "0": "partial_step",
+    "2": "linear_vs_exponential"
+   }
+  },
+  {
+   "num": 27,
+   "skill": "geo.trig_right",
+   "difficulty": 2,
+   "stem": "In right triangle △PQR, ∠Q is the right angle and sin P = 5/13. What is tan P ?",
+   "choices": [
+    "5/12",
+    "12/13",
+    "12/5",
+    "13/12"
+   ],
+   "answer": 0,
+   "explanation": "The opposite side is 5 and the hypotenuse is 13, so the adjacent side is 12. That makes tan P = 5/12. Choice B is cos P, and choice C flips the ratio.",
+   "distractors": {
+    "1": "wrong_ratio",
+    "2": "reversed_ratio"
+   }
+  },
+  {
+   "num": 28,
+   "skill": "ies.arith",
+   "difficulty": 2,
+   "tags": [
+    "MOD"
+   ],
+   "stem": "Pipe A can fill a tank in 6 hours. Pipe B can fill the same tank in 3 hours. Working together at these rates, how many hours will it take the two pipes to fill the empty tank?",
+   "choices": [
+    "1.5",
+    "2",
+    "4.5",
+    "9"
+   ],
+   "answer": 1,
+   "explanation": "Together the pipes fill 1/6 + 1/3 = 1/2 of the tank per hour, so the job takes 2 hours. Choice H averages the two times.",
+   "distractors": {
+    "2": "wrong_operation",
+    "3": "wrong_operation"
+   }
+  },
+  {
+   "num": 29,
+   "skill": "sp.probability",
+   "difficulty": 2,
+   "stem": "A bag contains 4 red marbles and 6 blue marbles. Two marbles are drawn at random without replacement. What is the probability that both marbles are red?",
+   "choices": [
+    "2/15",
+    "4/25",
+    "1/5",
+    "2/5"
+   ],
+   "answer": 0,
+   "explanation": "(4/10)(3/9) = 12/90 = 2/15. Choice B assumes the first marble is put back.",
+   "distractors": {
+    "1": "with_replacement"
+   }
+  },
+  {
+   "num": 30,
+   "skill": "alg.linear",
+   "difficulty": 2,
+   "stem": "Which of the following is the solution set of −3x + 7 > 19 ?",
+   "choices": [
+    "x < −4",
+    "x > −4",
+    "x < 4",
+    "x > 4"
+   ],
+   "answer": 0,
+   "explanation": "−3x > 12. Dividing by −3 flips the inequality sign, so x < −4.",
+   "distractors": {
+    "1": "sign_error"
+   }
+  },
+  {
+   "num": 31,
+   "skill": "ies.area_perimeter",
+   "difficulty": 2,
+   "stem": "A cylindrical can has a radius of 3 centimeters and a height of 10 centimeters. What is the volume of the can, in cubic centimeters?",
+   "choices": [
+    "30π",
+    "60π",
+    "90π",
+    "300π"
+   ],
+   "answer": 2,
+   "explanation": "V = πr²h = π(9)(10) = 90π. Choice A uses r in place of r².",
+   "distractors": {
+    "0": "forgot_square"
+   }
+  },
+  {
+   "num": 32,
+   "skill": "fun.evaluate",
+   "difficulty": 2,
+   "stem": "Selected values of the functions f and g are given in the table below. What is the value of f(g(2)) ?",
+   "table": {
+    "headers": [
+     "x",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "rows": [
+     [
+      "f(x)",
+      "3",
+      "4",
+      "1",
+      "2"
+     ],
+     [
+      "g(x)",
+      "2",
+      "3",
+      "4",
+      "1"
+     ]
+    ]
+   },
+   "choices": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 0,
+   "explanation": "g(2) = 3, and f(3) = 1. Choice J is g(f(2)), which works the functions in the wrong order.",
+   "distractors": {
+    "3": "wrong_order"
+   }
+  },
+  {
+   "num": 33,
+   "skill": "fun.sequences",
+   "difficulty": 2,
+   "stem": "A sequence is defined by a₁ = 3 and aₙ = 2aₙ₋₁ − 1 for n ≥ 2. What is the value of a₅ ?",
+   "choices": [
+    "17",
+    "25",
+    "31",
+    "33"
+   ],
+   "answer": 3,
+   "explanation": "The terms are 3, 5, 9, 17, 33. Choice A is a₄.",
+   "distractors": {
+    "0": "off_by_one"
+   }
+  },
+  {
+   "num": 34,
+   "skill": "nq.radicals_exponents",
+   "difficulty": 2,
+   "stem": "How many integers are greater than 7/3 and less than 31/4 ?",
+   "choices": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "answer": 1,
+   "explanation": "7/3 ≈ 2.33 and 31/4 = 7.75, so the integers in between are 3, 4, 5, 6, and 7. That's 5 integers.",
+   "distractors": {
+    "2": "off_by_one"
+   }
+  },
+  {
+   "num": 35,
+   "skill": "sp.stats",
+   "difficulty": 2,
+   "stem": "Twenty students reported how many pets they have. The results are shown in the table below. What is the mean number of pets per student?",
+   "table": {
+    "headers": [
+     "Number of pets",
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "rows": [
+     [
+      "Number of students",
+      "5",
+      "8",
+      "4",
+      "3"
+     ]
+    ]
+   },
+   "choices": [
+    "1.25",
+    "1.5",
+    "2",
+    "5"
+   ],
+   "answer": 0,
+   "explanation": "There are (0·5 + 1·8 + 2·4 + 3·3) = 25 pets among 20 students, so the mean is 1.25. Choice B averages the pet values 0 through 3 without weighting them, and choice D averages the student counts.",
+   "distractors": {
+    "1": "unweighted_mean",
+    "3": "wrong_table_value"
+   }
+  },
+  {
+   "num": 36,
+   "skill": "alg.quadratic",
+   "difficulty": 3,
+   "stem": "The polynomial p(x) = x³ − 2x² − 5x + 6 has (x − 1) as a factor. What are the other two zeros of p(x) ?",
+   "choices": [
+    "−3 and 2",
+    "−2 and 3",
+    "−1 and 6",
+    "2 and 3"
+   ],
+   "answer": 1,
+   "explanation": "Dividing by (x − 1) gives x² − x − 6 = (x − 3)(x + 2), so the zeros are 3 and −2. Choice F has the signs reversed.",
+   "distractors": {
+    "0": "sign_error"
+   }
+  },
+  {
+   "num": 37,
+   "skill": "geo.circles",
+   "difficulty": 3,
+   "stem": "A circle has a radius of 9 inches. What is the length, in inches, of an arc of the circle that is cut off by a central angle measuring 80° ?",
+   "choices": [
+    "2π",
+    "4π",
+    "8π",
+    "18π"
+   ],
+   "answer": 1,
+   "explanation": "Arc length = (80/360) × 2π(9) = 4π. Choice A uses πr instead of 2πr, and choice D is the full circumference.",
+   "distractors": {
+    "0": "forgot_double",
+    "3": "partial_step"
+   }
+  },
+  {
+   "num": 38,
+   "skill": "sp.stats",
+   "difficulty": 3,
+   "stem": "Each of the data sets below has a mean of 10. Which data set has the largest standard deviation?",
+   "choices": [
+    "{10, 10, 10, 10, 10}",
+    "{8, 9, 10, 11, 12}",
+    "{2, 6, 10, 14, 18}",
+    "{6, 10, 10, 10, 14}"
+   ],
+   "answer": 2,
+   "explanation": "Standard deviation measures how spread out the values are from the mean. Set C is the most spread out from 10.",
+   "distractors": {}
+  },
+  {
+   "num": 39,
+   "skill": "fun.exp_log",
+   "difficulty": 3,
+   "stem": "What value of x satisfies the equation 2^(x + 3) = 8^(x − 1) ?",
+   "choices": [
+    "−3",
+    "1",
+    "2",
+    "3"
+   ],
+   "answer": 3,
+   "explanation": "8 = 2³, so 2^(x+3) = 2^(3(x−1)) = 2^(3x−3). Setting the exponents equal gives x + 3 = 3x − 3, so x = 3. Choice C comes from forgetting to distribute the 3, which gives 2^(3x−1) and x = 2.",
+   "distractors": {
+    "2": "partial_step"
+   }
+  },
+  {
+   "num": 40,
+   "skill": "fun.inverse",
+   "difficulty": 3,
+   "stem": "If f(x) = ∛(x − 2) + 5, which of the following is f⁻¹(x) ?",
+   "choices": [
+    "(x − 5)³ + 2",
+    "(x + 5)³ − 2",
+    "(x − 2)³ + 5",
+    "∛(x + 2) − 5"
+   ],
+   "answer": 0,
+   "explanation": "Write x = ∛(y − 2) + 5 and solve for y: x − 5 = ∛(y − 2), so y = (x − 5)³ + 2.",
+   "distractors": {
+    "2": "wrong_order",
+    "1": "sign_error"
+   }
+  },
+  {
+   "num": 41,
+   "skill": "geo.conics",
+   "difficulty": 3,
+   "stem": "What are the coordinates of the foci of the ellipse x²/25 + y²/9 = 1 ?",
+   "choices": [
+    "(±3, 0)",
+    "(±4, 0)",
+    "(±5, 0)",
+    "(0, ±4)"
+   ],
+   "answer": 1,
+   "explanation": "c² = a² − b² = 25 − 9 = 16, so c = 4. The major axis is horizontal because 25 > 9, so the foci are at (±4, 0). Choice C gives the vertices.",
+   "distractors": {
+    "2": "wrong_feature",
+    "3": "wrong_axis"
+   }
+  },
+  {
+   "num": 42,
+   "skill": "alg.systems",
+   "difficulty": 3,
+   "stem": "In the standard (x,y) coordinate plane, the graphs of y = x² − 4x + 7 and y = 2x − 1 intersect at two points. Which of the following is one of those points?",
+   "choices": [
+    "(1, 1)",
+    "(2, 3)",
+    "(3, 5)",
+    "(4, 9)"
+   ],
+   "answer": 1,
+   "explanation": "Setting the equations equal gives x² − 6x + 8 = 0, so x = 2 or x = 4. The intersection points are (2, 3) and (4, 7). Choice H is on the line but not on the parabola, and choice J has the wrong y-value.",
+   "distractors": {
+    "2": "partial_check",
+    "3": "partial_step"
+   }
+  },
+  {
+   "num": 43,
+   "skill": "geo.solids",
+   "difficulty": 3,
+   "tags": [
+    "MOD"
+   ],
+   "stem": "A cylindrical tank with an inside radius of 10 centimeters is partly filled with water. When a stone is dropped in and completely submerged, the water level rises 1.8 centimeters. To the nearest cubic centimeter, what is the volume of the stone?",
+   "choices": [
+    "57",
+    "180",
+    "565",
+    "1,131"
+   ],
+   "answer": 2,
+   "explanation": "The stone's volume equals the volume of water it pushed up: π(10²)(1.8) = 180π ≈ 565. Choice B leaves off π, and choice A uses the radius instead of its square.",
+   "distractors": {
+    "1": "forgot_pi",
+    "0": "forgot_square"
+   }
+  },
+  {
+   "num": 44,
+   "skill": "sp.probability",
+   "difficulty": 3,
+   "tags": [
+    "MOD"
+   ],
+   "stem": "A carnival game costs $2 to play. A player has a 1/8 chance of winning $10, a 1/4 chance of winning $4, and otherwise wins nothing. What is the expected net gain, in dollars, for one play of the game?",
+   "choices": [
+    "−0.75",
+    "0",
+    "0.25",
+    "2.25"
+   ],
+   "answer": 2,
+   "explanation": "Expected winnings are 10(1/8) + 4(1/4) = 2.25. Subtracting the $2 cost gives a net gain of 0.25. Choice J forgets the cost.",
+   "distractors": {
+    "3": "partial_step"
+   }
+  },
+  {
+   "num": 45,
+   "skill": "alg.expressions",
+   "difficulty": 3,
+   "stem": "What is the solution set of the equation √(x + 6) = x ?",
+   "choices": [
+    "{−2}",
+    "{3}",
+    "{−2, 3}",
+    "The empty set"
+   ],
+   "answer": 1,
+   "explanation": "Squaring gives x² − x − 6 = 0, so x = 3 or x = −2. A square root can't be negative, so −2 doesn't work. Only 3 checks.",
+   "distractors": {
+    "2": "extraneous_root"
+   }
+  }
+ ]
+}

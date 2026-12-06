@@ -1,0 +1,110 @@
+{
+  "slug": "sat-words-in-context-predict",
+  "title": "Predict the word before you look",
+  "minutes": 8,
+  "chapter": "sat-words-in-context",
+  "skills": [
+    "sat-words-in-context"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Cover the choices. Fill the blank yourself.",
+      "body": [
+        "The passage always contains a **clue** that tells you what the blank must mean. Find it, put your own simple word in the blank, and only then look for the choice that matches.",
+        "Clues come in a few kinds: a **contrast** (although, but, despite), a **cause** (because, so), or a **restatement** (a colon, or a phrase that explains the blank)."
+      ],
+      "example": {
+        "quote": "Although the first trial was [[disappointing]], the second produced results the team called remarkable."
+      },
+      "aside": "**\"Although\" signals a contrast** with \"remarkable,\" so the blank means something like bad. \"Disappointing\" fits.",
+      "after": [
+        "Predicting first protects you from choices that sound smart but don't fit the clue."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Find the clue, predict, match.",
+      "setup": {
+        "quote": "The novelist's early stories were ______: each one ran barely a page, yet critics praised how much they suggested in so few words."
+      },
+      "steps": [
+        {
+          "t": "Find the clue.",
+          "m": "\"each one ran barely a page\" explains the blank (after the colon)"
+        },
+        {
+          "t": "Predict your own word.",
+          "m": "short"
+        },
+        {
+          "t": "Match it to a choice.",
+          "m": "brief ✓   (not: ambitious, popular, unfinished)"
+        },
+        {
+          "t": "Reread the sentence with your answer to be sure.",
+          "m": "\"The early stories were brief: …\""
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "label": "Try it",
+      "title": "Which word best fills the blank?",
+      "setup": {
+        "quote": "The bridge's designers were famously ______: they tested every bolt twice and rejected any beam with even a hairline flaw."
+      },
+      "choices": [
+        {
+          "label": "exacting",
+          "correct": true,
+          "feedback": "Yes. Testing every bolt twice is the restatement clue: they demanded extreme precision."
+        },
+        {
+          "label": "innovative",
+          "correct": false,
+          "feedback": "Designers can be innovative, but the clue describes care and checking, not new ideas."
+        },
+        {
+          "label": "reluctant",
+          "correct": false,
+          "feedback": "Nothing after the colon shows them hesitating. Match the clue, not the mood."
+        },
+        {
+          "label": "celebrated",
+          "correct": false,
+          "feedback": "\"Famously\" may tempt you, but the clue after the colon is about how careful they were."
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-lesson-words-check"
+    }
+  ],
+  "questions": [
+    {
+      "slug": "sat-lesson-words-check",
+      "skill": "sat-words-in-context",
+      "difficulty": "medium",
+      "passage": "Although the Atacama Desert is often described as ______, researchers have catalogued more than 400 species of plants and lichens living there.",
+      "prompt": "Which choice completes the text with the most logical and precise word?",
+      "choices": [
+        "barren",
+        "fertile",
+        "remote",
+        "uncharted"
+      ],
+      "answer": 0,
+      "explanation": "\"Although\" sets up a contrast with hundreds of species, so the desert is described as lifeless: barren.",
+      "feedback": {
+        "1": "Fertile agrees with the 400 species. \"Although\" needs a contrast.",
+        "2": "The desert may be remote, but distance doesn't contrast with how much lives there.",
+        "3": "Uncharted means unmapped. The contrast is about life, not maps, and researchers clearly studied it."
+      }
+    }
+  ]
+}

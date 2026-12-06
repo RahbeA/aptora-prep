@@ -1,0 +1,1390 @@
+{
+ "diagnostic": "SAT-DX1",
+ "version": 1,
+ "test": "SAT",
+ "time_minutes_core": 36,
+ "notes": "Original questions written for the Aptora SAT diagnostic. None appear in practice forms S01-S20. Explanations name choices by their content, not by letter, because adaptive routing changes question numbers. Every wrong choice carries a trap code from trap_codes; typed-answer (spr) items list likely wrong entries in common_wrong. trap_codes is the shared list for the ACT and SAT diagnostics and practice forms. Each module has 7 questions; module 2 of each section is the easy or hard version depending on module 1.",
+ "flow": [
+  "RW1",
+  "RW2",
+  "M1",
+  "M2"
+ ],
+ "routing": {
+  "RW2": {
+   "after": "RW1",
+   "hard": "RW2H",
+   "easy": "RW2E",
+   "hard_if_score_at_least": 4,
+   "guessed_correct_counts_as": 0.5
+  },
+  "M2": {
+   "after": "M1",
+   "hard": "M2H",
+   "easy": "M2E",
+   "hard_if_score_at_least": 4,
+   "guessed_correct_counts_as": 0.5
+  }
+ },
+ "categories": {
+  "reading_writing": {
+   "craft": {
+    "label": "Words, structure, and paired texts",
+    "sat_category": "Craft and Structure"
+   },
+   "info": {
+    "label": "Main ideas, evidence, and inferences",
+    "sat_category": "Information and Ideas"
+   },
+   "conv": {
+    "label": "Grammar and punctuation",
+    "sat_category": "Standard English Conventions"
+   },
+   "expr": {
+    "label": "Transitions and using notes",
+    "sat_category": "Expression of Ideas"
+   }
+  },
+  "math": {
+   "lin": {
+    "label": "Linear equations, functions, and systems",
+    "sat_category": "Algebra"
+   },
+   "adv": {
+    "label": "Quadratics, exponentials, and expressions",
+    "sat_category": "Advanced Math"
+   },
+   "data": {
+    "label": "Rates, percents, statistics, and probability",
+    "sat_category": "Problem-Solving and Data Analysis"
+   },
+   "geom": {
+    "label": "Geometry and trigonometry",
+    "sat_category": "Geometry and Trigonometry"
+   }
+  }
+ },
+ "trap_codes": {
+  "partial_step": "Stopped one step early or skipped a step",
+  "sign_error": "Lost or flipped a negative sign",
+  "wrong_operation": "Used the wrong operation for the situation",
+  "wrong_quantity": "Solved for something other than what was asked",
+  "wrong_order": "Applied steps or functions in the wrong order",
+  "dropped_term": "Left out a term or constant",
+  "combined_percents": "Added or subtracted percents instead of applying them one after another",
+  "wrong_direction": "Worked forward when the problem required working backward",
+  "substitution_error": "Substituted a value incorrectly",
+  "forgot_root": "Gave a squared value instead of taking the root",
+  "exponent_rule": "Misapplied an exponent rule",
+  "wrong_table_value": "Pulled the wrong number from a table",
+  "wrong_condition": "Divided by the wrong group in a conditional probability",
+  "reversed_ratio": "Flipped a ratio",
+  "additive_reasoning": "Added a difference where the situation called for scaling",
+  "distribution_error": "Distributed to only part of the parentheses",
+  "arithmetic_error": "Made a basic calculation slip",
+  "wrong_total": "Used the wrong total, such as 360 degrees for a triangle",
+  "off_by_one": "Counted one too many or one too few",
+  "absolute_value_error": "Treated absolute value as ordinary parentheses",
+  "wrong_statistic": "Confused mean, median, and mode",
+  "formula_error": "Misremembered or misapplied a formula",
+  "extraneous_root": "Kept a solution that does not check",
+  "log_rule": "Misapplied a logarithm rule",
+  "trig_identity_error": "Used an invalid trig relationship",
+  "wrong_ratio": "Used the wrong trig ratio or side",
+  "wrong_base": "Took a percent of the wrong base amount",
+  "with_replacement": "Treated choices as if they could repeat",
+  "order_matters": "Counted arrangements when order does not matter",
+  "agreement_intervening": "Matched the verb to a nearby noun instead of the subject",
+  "wrong_case": "Used the wrong pronoun case, such as whom for who",
+  "which_for_person": "Used which to refer to a person",
+  "unneeded_comma": "Added a comma that breaks up the sentence",
+  "semicolon_misuse": "Used a semicolon where a full sentence does not follow",
+  "redundant_conjunction": "Used two connecting words where one belongs",
+  "fragment": "Created a sentence fragment",
+  "redundant": "Said the same thing twice",
+  "wrong_transition": "Chose a transition with the wrong logical relationship",
+  "dangling_modifier": "Left an opening phrase attached to the wrong noun",
+  "off_topic_kept": "Kept a sentence that does not fit the paragraph's focus",
+  "wrong_reason": "Picked the right yes or no for the wrong reason, or a reason the passage does not support",
+  "apostrophe_error": "Misused an apostrophe",
+  "not_in_passage": "Claimed the passage does something it never does",
+  "misread_focus": "Misjudged what the passage is mainly about",
+  "extreme": "Picked a choice that goes further than the passage",
+  "out_of_scope": "Picked a choice the passage never discusses",
+  "too_narrow": "Picked a detail instead of the main point",
+  "wrong_part": "Picked something true of a different part of the passage",
+  "literal_meaning": "Used a word's common meaning instead of its meaning in context",
+  "wrong_meaning": "Picked an unrelated meaning of the word",
+  "overgeneralize": "Applied a general claim to a case the passage excludes",
+  "wrong_row": "Read the wrong row or data point",
+  "wrong_column": "Read the wrong column",
+  "wrong_claim": "Picked evidence that supports a different claim",
+  "wrong_comparison": "Compared the wrong pair of values",
+  "assumes_trend": "Assumed more of a variable always means more of the result",
+  "misread_trend": "Misdescribed the pattern in the data",
+  "control_confusion": "Mixed up which variables were changed and which were held constant",
+  "interpolation_error": "Estimated outside the right interval",
+  "partial_data": "Used only part of the data",
+  "misread_data": "Misread what the data show",
+  "extreme_value": "Assumed the most extreme condition gives the most extreme result",
+  "forgot_square": "Used a value where its square was needed",
+  "forgot_pi": "Left out pi",
+  "forgot_double": "Forgot to double, such as using pi times r for a circumference",
+  "linear_vs_exponential": "Treated repeated percent growth as simple growth",
+  "partial_check": "Checked only one of the conditions the answer has to meet",
+  "radical_error": "Combined numbers under different radicals",
+  "unweighted_mean": "Averaged values without weighting them by how often they occur",
+  "wrong_angle": "Used the wrong angle",
+  "wrong_axis": "Used the wrong axis or direction",
+  "wrong_feature": "Gave a different feature of the graph, such as a vertex instead of a focus",
+  "colon_misuse": "Used a colon after words that are not a complete sentence",
+  "comma_splice": "Joined two complete sentences with only a comma",
+  "contradicts_text": "Picked a choice that conflicts with what the text says",
+  "factor_vs_rate": "Confused a growth or decay factor with the percent rate of change",
+  "ignores_margin": "Treated a sample estimate as exact and ignored its margin of error",
+  "ignores_random_assignment": "Refused a cause-and-effect conclusion that random assignment supports",
+  "inequality_flip": "Forgot to reverse the inequality sign after multiplying or dividing by a negative",
+  "list_punctuation": "Mixed commas and semicolons in a list whose items already contain commas",
+  "missed_root": "Found only one solution when the equation has two",
+  "misses_goal": "Picked accurate information that does not accomplish the stated goal",
+  "missing_comma": "Left out a comma the sentence needs, such as between list items or before and joining two sentences",
+  "not_parallel": "Broke a parallel series by changing the form of one item",
+  "opposite_effect": "Picked a finding that would push the claim the other way",
+  "opposite_meaning": "Picked a word that means the reverse of what the context calls for",
+  "partial_support": "Picked evidence that supports only part of the claim or goal",
+  "pronoun_agreement": "Used a pronoun that does not match its noun in number",
+  "reversed_logic": "Picked a conclusion that runs the text's reasoning backward",
+  "rounded_wrong_way": "Rounded in a direction the situation does not allow",
+  "run_on": "Ran two complete sentences together with no punctuation",
+  "slope_rule": "Used the wrong slope relationship for parallel or perpendicular lines",
+  "tense_shift": "Switched to a verb tense that does not fit the text's time frame",
+  "unbalanced_commas": "Opened an interrupting phrase with one mark but closed it with a different one, or not at all",
+  "unsorted_median": "Took the middle value without putting the data in order first",
+  "wrong_inequality": "Wrote the inequality in the wrong direction for the situation",
+  "wrong_population": "Extended a sample's result to a group the sample does not represent",
+  "wrong_text": "Gave one text's view as if it belonged to the other text's author"
+ },
+ "modules": [
+  {
+   "id": "RW1",
+   "section": "reading_writing",
+   "stage": 1,
+   "title": "Reading and Writing, part 1",
+   "time_minutes": 8,
+   "target_seconds_per_item": 69,
+   "directions": "Each question has its own short text, which may include a table, a pair of passages, or a student's notes. Read the text, then choose the best answer.",
+   "passages": [
+    {
+     "id": "DX-RW1-P01",
+     "genre": "Informational: Social Science",
+     "source": "Written for Aptora practice materials. The people, places, and studies described are fictional.",
+     "paragraphs": [
+      "The Hollow Creek farmers market requires every vendor to grow or make what they sell. To enforce the rule, the market manager ______ each vendor's farm at least once a year, walking the fields to confirm that the produce on the tables really came from there."
+     ]
+    },
+    {
+     "id": "DX-RW1-P02",
+     "genre": "Informational: Science",
+     "source": "Written for Aptora practice materials.",
+     "paragraphs": [
+      "Giant sequoias depend on fire in ways that surprise many visitors. The trees' cones can stay closed on the branches for years, and the heat of a fire dries them so that they open and release their seeds. Fire also clears away fallen needles and competing plants, exposing the bare mineral soil that sequoia seedlings need. Without periodic fire, a sequoia grove can go decades with few new trees."
+     ]
+    },
+    {
+     "id": "DX-RW1-P03",
+     "genre": "Informational: Humanities",
+     "source": "Written for Aptora practice materials. The people, places, and studies described are fictional.",
+     "paragraphs": [
+      "Curators at the Lindqvist Museum tested four kinds of wall labels beside the same group of paintings and recorded how visitors responded. Curator Noor Haddad concluded that adding text to a label helps up to a point, but that very long labels may discourage visitors from stopping at all. ______"
+     ],
+     "table": {
+      "after_paragraph": 1,
+      "caption": "Visitor responses to four kinds of wall labels",
+      "headers": [
+       "Label type",
+       "Average words",
+       "Visitors who stopped (%)",
+       "Average time at painting (seconds)"
+      ],
+      "rows": [
+       [
+        "Title only",
+        "8",
+        "41",
+        "12"
+       ],
+       [
+        "Short label",
+        "45",
+        "58",
+        "27"
+       ],
+       [
+        "Medium label",
+        "110",
+        "52",
+        "31"
+       ],
+       [
+        "Long label",
+        "220",
+        "37",
+        "24"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "DX-RW1-P04",
+     "genre": "Informational: Social Science",
+     "source": "Written for Aptora practice materials. Repair cafés are real; the sociologist and survey are fictional.",
+     "paragraphs": [
+      "At repair cafés, volunteers help visitors fix broken items such as toasters and lamps for free. Sociologist Ilse Brandt surveyed visitors at twelve repair cafés and found that most of them returned with a second broken item within a year, even though many said they had not planned to repair anything before their first visit. Brandt suggests that ______"
+     ]
+    },
+    {
+     "id": "DX-RW1-P05",
+     "genre": "Informational: History",
+     "source": "Written for Aptora practice materials.",
+     "paragraphs": [
+      "The Kingdom of Aksum, centered in what is now northern Ethiopia and Eritrea, was a major trading power by the third century ______ merchants traded ivory, gold, and other goods with Rome, Arabia, and India."
+     ]
+    },
+    {
+     "id": "DX-RW1-P06",
+     "genre": "Informational: History",
+     "source": "Written for Aptora practice materials.",
+     "paragraphs": [
+      "Each of the metal letters used in early European printing shops ______ cast in a small hand mold, so a printer could produce many identical copies of a single character."
+     ]
+    },
+    {
+     "id": "DX-RW1-P07",
+     "genre": "Research notes",
+     "source": "Written for Aptora practice materials.",
+     "notes": [
+      "Dinoflagellates are single-celled organisms that live in the ocean.",
+      "Some species give off flashes of blue light when the water around them is disturbed.",
+      "The light comes from a chemical reaction involving a molecule called luciferin.",
+      "Scientists think the flashes may startle predators or attract larger animals that eat those predators.",
+      "This proposed defense is sometimes called the \"burglar alarm\" hypothesis."
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": "DX-RW1-01",
+     "num": 1,
+     "type": "mcq",
+     "passage": "DX-RW1-P01",
+     "skill": "craft.words_in_context",
+     "difficulty": 1,
+     "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+     "choices": [
+      "inspects",
+      "advertises",
+      "avoids",
+      "purchases"
+     ],
+     "answer": 0,
+     "explanation": "Walking a farm's fields to confirm where the produce came from is inspecting it. \"Avoids\" is the opposite of visiting the farm, and nothing in the text involves advertising the farm or buying it.",
+     "distractors": {
+      "1": "wrong_meaning",
+      "2": "opposite_meaning",
+      "3": "wrong_meaning"
+     }
+    },
+    {
+     "id": "DX-RW1-02",
+     "num": 2,
+     "type": "mcq",
+     "passage": "DX-RW1-P02",
+     "skill": "craft.text_structure",
+     "difficulty": 2,
+     "stem": "Which choice best states the main purpose of the text?",
+     "choices": [
+      "To argue that all wildfires in sequoia groves should be allowed to burn",
+      "To explain how a tree species benefits from fire",
+      "To describe how firefighters protect sequoia groves during wildfires",
+      "To compare giant sequoias with other species of large trees"
+     ],
+     "answer": 1,
+     "explanation": "Every sentence explains a way fire helps sequoias: it opens their cones, clears soil for seedlings, and its absence leaves groves with few new trees. The text makes no argument about letting all fires burn, never mentions firefighters, and discusses no other trees.",
+     "distractors": {
+      "0": "extreme",
+      "2": "not_in_passage",
+      "3": "not_in_passage"
+     }
+    },
+    {
+     "id": "DX-RW1-03",
+     "num": 3,
+     "type": "mcq",
+     "passage": "DX-RW1-P03",
+     "skill": "info.quantitative_evidence",
+     "difficulty": 3,
+     "stem": "Which choice most effectively uses data from the table to support Haddad's conclusion?",
+     "choices": [
+      "Visitors spent an average of 31 seconds at paintings with medium labels, longer than with any other label type.",
+      "Long labels averaged 220 words, nearly five times as many words as short labels.",
+      "The share of visitors who stopped rose from 41% with title-only labels to 58% with short labels but fell to 37% with long labels.",
+      "Visitors spent more time at paintings with long labels than at paintings with short labels."
+     ],
+     "answer": 2,
+     "explanation": "Haddad's conclusion has two parts: some added text helps, and very long labels discourage stopping. Only the choice tracing the stopping rate up from 41% to 58% and then down to 37% shows both. The 31-second figure shows that medium labels held attention but says nothing about long labels driving visitors away, the word counts describe the labels rather than visitors, and visitors spent less time with long labels (24 seconds) than with short ones (27).",
+     "distractors": {
+      "0": "partial_support",
+      "1": "wrong_claim",
+      "3": "misread_data"
+     }
+    },
+    {
+     "id": "DX-RW1-04",
+     "num": 4,
+     "type": "mcq",
+     "passage": "DX-RW1-P04",
+     "skill": "info.inferences",
+     "difficulty": 2,
+     "stem": "Which choice most logically completes the text?",
+     "choices": [
+      "most visitors could have fixed their items at home without any help.",
+      "repair cafés will soon replace stores that sell new appliances.",
+      "visitors who return do so mainly because their first repair did not work.",
+      "a first visit can make people more inclined to repair, rather than replace, the things they own."
+     ],
+     "answer": 3,
+     "explanation": "Many visitors hadn't planned to repair anything, yet most came back with another broken item, which suggests the first visit changed their habits toward repairing. The survey says nothing about fixing items at home, gives no basis for predicting the end of appliance stores, and offers no evidence that first repairs failed.",
+     "distractors": {
+      "0": "out_of_scope",
+      "1": "extreme",
+      "2": "out_of_scope"
+     }
+    },
+    {
+     "id": "DX-RW1-05",
+     "num": 5,
+     "type": "mcq",
+     "passage": "DX-RW1-P05",
+     "skill": "conv.boundaries",
+     "difficulty": 1,
+     "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+     "choices": [
+      "CE, its",
+      "CE its",
+      "CE and its",
+      "CE; its"
+     ],
+     "answer": 3,
+     "explanation": "Both parts are complete sentences, so a semicolon can join them. A comma alone creates a comma splice, no punctuation runs them together, and \"and\" joining two complete sentences needs a comma before it.",
+     "distractors": {
+      "0": "comma_splice",
+      "1": "run_on",
+      "2": "missing_comma"
+     }
+    },
+    {
+     "id": "DX-RW1-06",
+     "num": 6,
+     "type": "mcq",
+     "passage": "DX-RW1-P06",
+     "skill": "conv.form_structure",
+     "difficulty": 2,
+     "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+     "choices": [
+      "were",
+      "have been",
+      "was",
+      "being"
+     ],
+     "answer": 2,
+     "explanation": "The subject is \"Each,\" which is singular, so the verb is \"was.\" \"Were\" and \"have been\" agree with the nearby plural \"letters\" or \"shops\" instead, and \"being\" leaves the sentence without a main verb.",
+     "distractors": {
+      "0": "agreement_intervening",
+      "1": "agreement_intervening",
+      "3": "fragment"
+     }
+    },
+    {
+     "id": "DX-RW1-07",
+     "num": 7,
+     "type": "mcq",
+     "passage": "DX-RW1-P07",
+     "skill": "expr.rhetorical_synthesis",
+     "difficulty": 3,
+     "stem": "A student researching this topic took the notes above. The student wants to explain why some dinoflagellates might produce light. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+     "choices": [
+      "Some dinoflagellates may flash blue light when disturbed in order to startle predators or to attract larger animals that eat those predators, an idea called the \"burglar alarm\" hypothesis.",
+      "The blue light of dinoflagellates comes from a chemical reaction involving a molecule called luciferin.",
+      "Dinoflagellates are single-celled ocean organisms, and some species give off flashes of blue light.",
+      "Some species of dinoflagellates give off flashes of blue light when the water around them is disturbed."
+     ],
+     "answer": 0,
+     "explanation": "The goal is why the organisms might glow, so the sentence needs the proposed purpose: startling predators or attracting the animals that eat them. The luciferin choice explains how the light is made, not why, the second choice only describes the organisms, and the last tells when they flash without giving a reason.",
+     "distractors": {
+      "1": "misses_goal",
+      "2": "misses_goal",
+      "3": "partial_support"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RW2E",
+   "section": "reading_writing",
+   "stage": 2,
+   "route": "easy",
+   "title": "Reading and Writing, part 2",
+   "time_minutes": 8,
+   "target_seconds_per_item": 69,
+   "directions": "Each question has its own short text, which may include a table, a pair of passages, or a student's notes. Read the text, then choose the best answer.",
+   "passages": [
+    {
+     "id": "DX-RW2E-P01",
+     "genre": "Informational: Humanities",
+     "source": "Written for Aptora practice materials. The people, places, and studies described are fictional.",
+     "paragraphs": [
+      "Painter Teodora Vásquez works outdoors so that she can observe how the light on a landscape changes over the course of a day. Because the light shifts so quickly, she paints ______, often finishing a small canvas in under an hour."
+     ]
+    },
+    {
+     "id": "DX-RW2E-P02",
+     "genre": "Informational: Social Science",
+     "source": "Written for Aptora practice materials. The people, places, and studies described are fictional.",
+     "parts": [
+      {
+       "label": "Text 1",
+       "paragraphs": [
+        "Agricultural economist Paul Ferreira argues that farmers markets are good for small farms. When farmers sell to wholesalers, he notes, they often keep only a small share of the price shoppers eventually pay; at a market, they keep the full price of each sale."
+       ]
+      },
+      {
+       "label": "Text 2",
+       "paragraphs": [
+        "Researcher Amina Diallo agrees that market sellers keep more of each dollar. But her interviews with vendors show that many sell only modest amounts and spend long hours driving to markets and staffing stalls, so their total earnings can be lower than the higher price per item suggests."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "DX-RW2E-P03",
+     "genre": "Informational: Science",
+     "source": "Written for Aptora practice materials.",
+     "paragraphs": [
+      "When a planet passes in front of its star as seen from Earth, it blocks a tiny fraction of the star's light, and the star appears to dim slightly. By watching thousands of stars for these small, regular dips in brightness, astronomers have discovered many planets orbiting other stars. This approach, called the transit method, works only for planets whose orbits carry them between their star and Earth."
+     ]
+    },
+    {
+     "id": "DX-RW2E-P04",
+     "genre": "Informational: History",
+     "source": "Written for Aptora practice materials. Aksum's coinage is real; the historian is fictional.",
+     "paragraphs": [
+      "The Kingdom of Aksum minted coins in gold, silver, and bronze. Historian Dawit Mekonnen claims that Aksum's rulers used coins not only as money but also to announce their power to foreign trading partners."
+     ]
+    },
+    {
+     "id": "DX-RW2E-P05",
+     "genre": "Informational",
+     "source": "Written for Aptora practice materials. The people, places, and studies described are fictional.",
+     "paragraphs": [
+      "Every spring, the Linden Hills Art Museum lends several of ______ landscape paintings to schools in the region so that students can see original works up close."
+     ]
+    },
+    {
+     "id": "DX-RW2E-P06",
+     "genre": "Informational: Humanities",
+     "source": "Written for Aptora practice materials.",
+     "paragraphs": [
+      "Early European painters usually treated scenery as a backdrop for religious or historical scenes. ______ by the nineteenth century, many artists made the land itself the main subject of their paintings."
+     ]
+    },
+    {
+     "id": "DX-RW2E-P07",
+     "genre": "Research notes",
+     "source": "Written for Aptora practice materials.",
+     "notes": [
+      "Johannes Gutenberg developed a printing system in Mainz, in present-day Germany, around 1450.",
+      "His system combined movable metal type, an oil-based ink, and a press adapted from presses used to make wine.",
+      "The Gutenberg Bible, printed in the mid-1450s, was one of the first major books in Europe printed with movable type.",
+      "About 180 copies of the Gutenberg Bible are thought to have been printed.",
+      "Movable type had been developed earlier in China and Korea."
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": "DX-RW2E-01",
+     "num": 1,
+     "type": "mcq",
+     "passage": "DX-RW2E-P01",
+     "skill": "craft.words_in_context",
+     "difficulty": 1,
+     "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+     "choices": [
+      "reluctantly",
+      "slowly",
+      "privately",
+      "rapidly"
+     ],
+     "answer": 3,
+     "explanation": "Light that shifts quickly and canvases finished in under an hour show that she paints rapidly. \"Slowly\" is the reverse, and nothing suggests she is reluctant or that she hides her work.",
+     "distractors": {
+      "0": "wrong_meaning",
+      "1": "opposite_meaning",
+      "2": "wrong_meaning"
+     }
+    },
+    {
+     "id": "DX-RW2E-02",
+     "num": 2,
+     "type": "mcq",
+     "passage": "DX-RW2E-P02",
+     "skill": "craft.cross_text",
+     "difficulty": 2,
+     "stem": "Based on the texts, how would Diallo (Text 2) most likely respond to Ferreira's argument (Text 1)?",
+     "choices": [
+      "By agreeing that farmers keep more of each sale but cautioning that this may not lead to high overall earnings",
+      "By arguing that wholesalers pay farmers more for each item than market customers do",
+      "By claiming that farmers markets mainly benefit large farms rather than small ones",
+      "By agreeing that selling at markets is the most profitable choice for every small farm"
+     ],
+     "answer": 0,
+     "explanation": "Diallo accepts Ferreira's point that sellers keep more of each dollar, then adds that low sales and long hours can hold total earnings down. She agrees market sellers get more per item, never discusses large farms, and treating markets as always the most profitable choice goes further than Ferreira and against her own caution.",
+     "distractors": {
+      "1": "contradicts_text",
+      "2": "out_of_scope",
+      "3": "extreme"
+     }
+    },
+    {
+     "id": "DX-RW2E-03",
+     "num": 3,
+     "type": "mcq",
+     "passage": "DX-RW2E-P03",
+     "skill": "info.central_ideas",
+     "difficulty": 1,
+     "stem": "Which choice best states the main idea of the text?",
+     "choices": [
+      "Most planets that orbit other stars are larger than Earth.",
+      "The transit method can detect every planet that orbits a distant star.",
+      "Astronomers can find some planets around other stars by looking for small, repeated dips in the stars' brightness.",
+      "Stars appear dimmer from Earth than they really are because of dust in space."
+     ],
+     "answer": 2,
+     "explanation": "The text explains how a passing planet dims its star and how watching for those dips reveals planets. It never compares planet sizes or mentions dust, and it says the method works only for planets whose orbits line up with Earth, not for every planet.",
+     "distractors": {
+      "0": "out_of_scope",
+      "1": "contradicts_text",
+      "3": "out_of_scope"
+     }
+    },
+    {
+     "id": "DX-RW2E-04",
+     "num": 4,
+     "type": "mcq",
+     "passage": "DX-RW2E-P04",
+     "skill": "info.textual_evidence",
+     "difficulty": 2,
+     "stem": "Which finding, if true, would most directly support Mekonnen's claim?",
+     "choices": [
+      "Most Aksumite coins found by archaeologists were discovered within the kingdom's own borders.",
+      "Aksum's gold coins, used mainly in foreign trade, carried the ruler's name and image with inscriptions in Greek, a language widely read by merchants around the Red Sea.",
+      "Aksumite coins were smaller and lighter than most coins minted in Rome.",
+      "Aksum's rulers also built tall carved stone monuments in their capital."
+     ],
+     "answer": 1,
+     "explanation": "The claim is that coins sent a message of power to foreign partners. Coins for foreign trade that displayed the ruler in a language foreign merchants could read would do exactly that. Finding most coins at home points toward local use instead, coin size says nothing about messages to foreigners, and monuments in the capital are not coins.",
+     "distractors": {
+      "0": "opposite_effect",
+      "2": "out_of_scope",
+      "3": "wrong_claim"
+     }
+    },
+    {
+     "id": "DX-RW2E-05",
+     "num": 5,
+     "type": "mcq",
+     "passage": "DX-RW2E-P05",
+     "skill": "conv.form_structure",
+     "difficulty": 1,
+     "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+     "choices": [
+      "their",
+      "it's",
+      "its'",
+      "its"
+     ],
+     "answer": 3,
+     "explanation": "The pronoun refers to the museum, a singular noun, and shows possession, so \"its\" is correct. \"Their\" is plural, \"it's\" means \"it is,\" and \"its'\" is not a word.",
+     "distractors": {
+      "0": "pronoun_agreement",
+      "1": "apostrophe_error",
+      "2": "apostrophe_error"
+     }
+    },
+    {
+     "id": "DX-RW2E-06",
+     "num": 6,
+     "type": "mcq",
+     "passage": "DX-RW2E-P06",
+     "skill": "expr.transitions",
+     "difficulty": 1,
+     "stem": "Which choice completes the text with the most logical transition?",
+     "choices": [
+      "However,",
+      "For example,",
+      "Similarly,",
+      "As a result,"
+     ],
+     "answer": 0,
+     "explanation": "Scenery shifts from backdrop to main subject, a contrast with the first sentence, so \"However\" fits. The second sentence is not an example of the first, not similar to it, and not caused by it.",
+     "distractors": {
+      "1": "wrong_transition",
+      "2": "wrong_transition",
+      "3": "wrong_transition"
+     }
+    },
+    {
+     "id": "DX-RW2E-07",
+     "num": 7,
+     "type": "mcq",
+     "passage": "DX-RW2E-P07",
+     "skill": "expr.rhetorical_synthesis",
+     "difficulty": 2,
+     "stem": "A student researching this topic took the notes above. The student wants to acknowledge that Gutenberg was not the first to print with movable type. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+     "choices": [
+      "Johannes Gutenberg developed a printing system in Mainz around 1450.",
+      "Although Gutenberg's system made movable type central to European printing, movable type had been developed earlier in China and Korea.",
+      "About 180 copies of the Gutenberg Bible, printed in the mid-1450s, are thought to have been made.",
+      "Gutenberg's system combined movable metal type, an oil-based ink, and an adapted wine press."
+     ],
+     "answer": 1,
+     "explanation": "To acknowledge that Gutenberg wasn't first, the sentence has to mention the earlier movable type in China and Korea. Only the correct choice does. The others describe Gutenberg's system, its date, or his Bible without saying anyone came before him.",
+     "distractors": {
+      "0": "misses_goal",
+      "2": "misses_goal",
+      "3": "misses_goal"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RW2H",
+   "section": "reading_writing",
+   "stage": 2,
+   "route": "hard",
+   "title": "Reading and Writing, part 2",
+   "time_minutes": 8,
+   "target_seconds_per_item": 69,
+   "directions": "Each question has its own short text, which may include a table, a pair of passages, or a student's notes. Read the text, then choose the best answer.",
+   "passages": [
+    {
+     "id": "DX-RW2H-P01",
+     "genre": "Informational: Humanities",
+     "source": "Written for Aptora practice materials. The people, places, and studies described are fictional.",
+     "paragraphs": [
+      "The conservators restoring the museum's eighteenth-century landscape had to be ______: they applied each cleaning solvent to a spot no larger than a fingernail and then waited weeks to see whether it affected the original paint before using it more widely."
+     ]
+    },
+    {
+     "id": "DX-RW2H-P02",
+     "genre": "Informational: Humanities",
+     "source": "Written for Aptora practice materials. The people, places, and studies described are fictional.",
+     "paragraphs": [
+      "Most museums display only a small fraction of their collections at any one time; the rest sits in storage. Some critics see this as waste. Curator Imogen Achebe argues that storage is where much of a museum's work happens: researchers study stored objects, conservators repair them, and rotating objects into view lets a museum tell different stories over time. A painting that spends a decade in storage, she notes, may return in an exhibition its original curators never imagined."
+     ]
+    },
+    {
+     "id": "DX-RW2H-P03",
+     "genre": "Literary",
+     "source": "Written for Aptora practice materials. The quotations are from John Milton's Paradise Lost (1667), in a modernized-spelling edition.",
+     "paragraphs": [
+      "At the end of John Milton's Paradise Lost, Adam and Eve are led out of the Garden of Eden. Milton suggests that although the pair grieve at leaving, they also turn toward the future with some hope."
+     ]
+    },
+    {
+     "id": "DX-RW2H-P04",
+     "genre": "Informational: Science",
+     "source": "Written for Aptora practice materials.",
+     "paragraphs": [
+      "The transit method detects a planet only if its orbit carries it directly between its star and Earth. For planets that orbit far from their stars, that alignment is much less likely than for planets that orbit close in, and distant planets also take much longer to complete each orbit, so catching even one of their transits can require years of watching. Given these limits, a transit survey that lasts only a few months would most likely ______"
+     ]
+    },
+    {
+     "id": "DX-RW2H-P05",
+     "genre": "Informational: History",
+     "source": "Written for Aptora practice materials.",
+     "paragraphs": [
+      "Printers in fifteenth-century Europe set each page by hand, placing individual metal letters one at a time in a ______ a single page of a large book could take a skilled worker hours to complete."
+     ]
+    },
+    {
+     "id": "DX-RW2H-P06",
+     "genre": "Informational: History",
+     "source": "Written for Aptora practice materials.",
+     "paragraphs": [
+      "Among the objects that archaeologists recovered from Adulis, the main Red Sea port of the Kingdom of Aksum, ______ fragments of glass vessels made in the Roman Mediterranean."
+     ]
+    },
+    {
+     "id": "DX-RW2H-P07",
+     "genre": "Informational: Science",
+     "source": "Written for Aptora practice materials.",
+     "paragraphs": [
+      "Giant sequoias resist fire better than most trees: their bark can be more than half a meter thick and contains little flammable resin. ______ a mature sequoia can survive flames that would kill the thin-barked firs growing nearby."
+     ]
+    }
+   ],
+   "items": [
+    {
+     "id": "DX-RW2H-01",
+     "num": 1,
+     "type": "mcq",
+     "passage": "DX-RW2H-P01",
+     "skill": "craft.words_in_context",
+     "difficulty": 3,
+     "stem": "Which choice completes the text with the most logical and precise word or phrase?",
+     "choices": [
+      "meticulous",
+      "cavalier",
+      "nostalgic",
+      "prolific"
+     ],
+     "answer": 0,
+     "explanation": "Testing each solvent on a tiny spot and waiting weeks before going further shows extreme care, which is what \"meticulous\" means. \"Cavalier\" means careless, the opposite. Nothing suggests the conservators were longing for the past or producing a great deal of work.",
+     "distractors": {
+      "1": "opposite_meaning",
+      "2": "wrong_meaning",
+      "3": "wrong_meaning"
+     }
+    },
+    {
+     "id": "DX-RW2H-02",
+     "num": 2,
+     "type": "mcq",
+     "passage": "DX-RW2H-P02",
+     "skill": "craft.text_structure",
+     "difficulty": 2,
+     "stem": "Which choice best describes the function of the second sentence in the overall structure of the text?",
+     "choices": [
+      "It states the main conclusion that the rest of the text supports.",
+      "It introduces a view that the curator goes on to challenge.",
+      "It provides evidence that museums display only part of their collections.",
+      "It explains why conservators repair objects while they are in storage."
+     ],
+     "answer": 1,
+     "explanation": "The second sentence presents critics' view that storage is wasteful, and Achebe then argues the opposite: storage is where research, repair, and new exhibitions begin. The fact about displaying a small fraction comes in the first sentence, and the second sentence says nothing about conservators.",
+     "distractors": {
+      "0": "misread_focus",
+      "2": "wrong_part",
+      "3": "not_in_passage"
+     }
+    },
+    {
+     "id": "DX-RW2H-03",
+     "num": 3,
+     "type": "mcq",
+     "passage": "DX-RW2H-P03",
+     "skill": "info.textual_evidence",
+     "difficulty": 3,
+     "stem": "Which quotation from the poem most effectively illustrates the claim?",
+     "choices": [
+      "\"They, looking back, all the eastern side beheld / Of Paradise, so late their happy seat,\"",
+      "\"High in front advanced, / The brandished sword of God before them blazed, / Fierce as a comet;\"",
+      "\"Some natural tears they dropt, but wiped them soon; / The world was all before them, where to choose / Their place of rest, and Providence their guide:\"",
+      "\"In either hand the hastening Angel caught / Our lingering parents, and to the eastern gate / Led them direct,\""
+     ],
+     "answer": 2,
+     "explanation": "The claim has two parts: grief and hope. The lines about tears that are \"wiped … soon\" and a world \"all before them\" with Providence as their guide show both. Looking back at Paradise shows only the grief, and the blazing sword and the Angel leading them out describe their departure without showing how they feel about the future.",
+     "distractors": {
+      "0": "partial_support",
+      "1": "wrong_claim",
+      "3": "wrong_claim"
+     }
+    },
+    {
+     "id": "DX-RW2H-04",
+     "num": 4,
+     "type": "mcq",
+     "passage": "DX-RW2H-P04",
+     "skill": "info.inferences",
+     "difficulty": 3,
+     "stem": "Which choice most logically completes the text?",
+     "choices": [
+      "detect more distant planets than close-in planets.",
+      "fail to detect any planets at all.",
+      "measure the masses of all the planets it detects.",
+      "detect mainly planets that orbit close to their stars and miss many that orbit far away."
+     ],
+     "answer": 3,
+     "explanation": "Both limits work against distant planets: they are less likely to line up with Earth, and their transits come years apart. A short survey would therefore catch mostly close-in planets. Finding more distant planets reverses that reasoning, the text gives no reason to expect zero detections, and it says nothing about measuring mass.",
+     "distractors": {
+      "0": "reversed_logic",
+      "1": "extreme",
+      "2": "out_of_scope"
+     }
+    },
+    {
+     "id": "DX-RW2H-05",
+     "num": 5,
+     "type": "mcq",
+     "passage": "DX-RW2H-P05",
+     "skill": "conv.boundaries",
+     "difficulty": 3,
+     "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+     "choices": [
+      "frame; consequently,",
+      "frame, consequently,",
+      "frame; consequently",
+      "frame consequently,"
+     ],
+     "answer": 0,
+     "explanation": "Two complete sentences are joined here, with \"consequently\" linking them, so a semicolon goes before the word and a comma after it. A comma before \"consequently\" makes a comma splice, leaving out the comma after it skips the punctuation the introductory word needs, and no mark at all runs the sentences together.",
+     "distractors": {
+      "1": "comma_splice",
+      "2": "missing_comma",
+      "3": "run_on"
+     }
+    },
+    {
+     "id": "DX-RW2H-06",
+     "num": 6,
+     "type": "mcq",
+     "passage": "DX-RW2H-P06",
+     "skill": "conv.form_structure",
+     "difficulty": 3,
+     "stem": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+     "choices": [
+      "was",
+      "has been",
+      "were",
+      "being"
+     ],
+     "answer": 2,
+     "explanation": "The sentence is inverted: its subject, \"fragments,\" comes after the verb, and it is plural, so the verb is \"were.\" \"Was\" and \"has been\" agree with singular nouns earlier in the sentence, such as \"Adulis\" or \"port,\" and \"being\" leaves the sentence without a main verb.",
+     "distractors": {
+      "0": "agreement_intervening",
+      "1": "agreement_intervening",
+      "3": "fragment"
+     }
+    },
+    {
+     "id": "DX-RW2H-07",
+     "num": 7,
+     "type": "mcq",
+     "passage": "DX-RW2H-P07",
+     "skill": "expr.transitions",
+     "difficulty": 2,
+     "stem": "Which choice completes the text with the most logical transition?",
+     "choices": [
+      "Nevertheless,",
+      "For instance,",
+      "In contrast,",
+      "As a result,"
+     ],
+     "answer": 3,
+     "explanation": "Thick, resin-poor bark is the reason a sequoia survives fires that kill thinner-barked trees, so the second sentence states a result. \"Nevertheless\" and \"In contrast\" signal a reversal that isn't there, and the second sentence is a consequence, not an example.",
+     "distractors": {
+      "0": "wrong_transition",
+      "1": "wrong_transition",
+      "2": "wrong_transition"
+     }
+    }
+   ]
+  },
+  {
+   "id": "M1",
+   "section": "math",
+   "stage": 1,
+   "title": "Math, part 1",
+   "time_minutes": 10,
+   "target_seconds_per_item": 86,
+   "directions": "Work each problem. A calculator is allowed. For typed-answer questions, enter your answer instead of choosing it: up to 5 characters for a positive answer and 6 for a negative one; use a slash for fractions and no mixed numbers.",
+   "items": [
+    {
+     "id": "DX-M1-01",
+     "num": 1,
+     "type": "mcq",
+     "skill": "lin.one_var",
+     "difficulty": 1,
+     "stem": "If 5x − 7 = 3x + 9, what is the value of x ?",
+     "choices": [
+      "1",
+      "2",
+      "8",
+      "16"
+     ],
+     "answer": 2,
+     "explanation": "Subtract 3x from both sides and add 7 to both sides: 2x = 16, so x = 8. Stopping at 2x = 16 gives 16, subtracting 7 instead of adding it gives 2x = 2 and x = 1, and adding 3x instead of subtracting it gives 8x = 16 and x = 2.",
+     "distractors": {
+      "0": "sign_error",
+      "1": "sign_error",
+      "3": "partial_step"
+     }
+    },
+    {
+     "id": "DX-M1-02",
+     "num": 2,
+     "type": "mcq",
+     "skill": "data.ratios_rates",
+     "difficulty": 1,
+     "stem": "A runner training for a marathon completes a 10-kilometer run in 52 minutes. At this pace, how many minutes does it take the runner to run 1 kilometer?",
+     "choices": [
+      "0.19",
+      "5.2",
+      "42",
+      "520"
+     ],
+     "answer": 1,
+     "explanation": "Minutes per kilometer is 52 ÷ 10 = 5.2. Dividing 10 by 52 gives about 0.19 kilometers per minute, the reversed rate; 42 subtracts instead of dividing; and 520 multiplies.",
+     "distractors": {
+      "0": "reversed_ratio",
+      "2": "wrong_operation",
+      "3": "wrong_operation"
+     },
+     "tags": [
+      "MOD"
+     ]
+    },
+    {
+     "id": "DX-M1-03",
+     "num": 3,
+     "type": "mcq",
+     "skill": "adv.equivalent_expressions",
+     "difficulty": 2,
+     "stem": "Which expression is equivalent to (2x + 3)² ?",
+     "choices": [
+      "4x² + 9",
+      "2x² + 12x + 9",
+      "4x² + 6x + 9",
+      "4x² + 12x + 9"
+     ],
+     "answer": 3,
+     "explanation": "(2x + 3)² = (2x)² + 2(2x)(3) + 3² = 4x² + 12x + 9. Squaring each term separately drops the middle term and gives 4x² + 9, squaring x but not the 2 gives 2x², and leaving out the factor of 2 in the middle term gives 6x.",
+     "distractors": {
+      "0": "dropped_term",
+      "1": "exponent_rule",
+      "2": "forgot_double"
+     }
+    },
+    {
+     "id": "DX-M1-04",
+     "num": 4,
+     "type": "mcq",
+     "skill": "lin.functions",
+     "difficulty": 2,
+     "stem": "A musician earns $0.004 each time a song is streamed, plus a one-time payment of $150 from a distributor. Which expression gives the musician's total earnings, in dollars, from s streams of the song?",
+     "choices": [
+      "0.004s + 150",
+      "150s + 0.004",
+      "0.004(s + 150)",
+      "150 − 0.004s"
+     ],
+     "answer": 0,
+     "explanation": "Each stream adds $0.004, so s streams earn 0.004s, and the one-time $150 is added once: 0.004s + 150. 150s + 0.004 swaps the rate and the fixed payment, 0.004(s + 150) multiplies the $150 by the per-stream rate, and 150 − 0.004s makes earnings go down as streams go up.",
+     "distractors": {
+      "1": "wrong_feature",
+      "2": "wrong_order",
+      "3": "sign_error"
+     },
+     "tags": [
+      "MOD"
+     ]
+    },
+    {
+     "id": "DX-M1-05",
+     "num": 5,
+     "type": "spr",
+     "skill": "data.percentages",
+     "difficulty": 3,
+     "stem": "A savings account earns 4% interest compounded once per year. If $500 is deposited and no other deposits or withdrawals are made, how much money, in dollars, is in the account after 2 years?",
+     "choices": null,
+     "answer": null,
+     "spr_answers": [
+      "540.8"
+     ],
+     "common_wrong": {
+      "540": "linear_vs_exponential",
+      "520": "partial_step"
+     },
+     "explanation": "Each year the balance is multiplied by 1.04: 500 × 1.04 × 1.04 = 540.80. Adding 4% of $500 twice ($20 each year) gives 540, which ignores interest earned on interest, and 520 stops after one year.",
+     "distractors": {},
+     "tags": [
+      "MOD"
+     ]
+    },
+    {
+     "id": "DX-M1-06",
+     "num": 6,
+     "type": "mcq",
+     "skill": "geom.lines_angles_triangles",
+     "difficulty": 2,
+     "stem": "Parallel lines m and n are cut by a transversal. One angle the transversal forms with line m measures (3x + 10)°, and the corresponding angle it forms with line n measures (5x − 30)°. What is the value of x ?",
+     "choices": [
+      "10",
+      "20",
+      "25",
+      "70"
+     ],
+     "answer": 1,
+     "explanation": "Corresponding angles formed by parallel lines are equal, so 3x + 10 = 5x − 30, which gives 2x = 40 and x = 20. Treating the angles as supplementary gives 8x − 20 = 180 and x = 25, 70 is the angle's measure rather than x, and 10 comes from subtracting 10 from 30 instead of adding.",
+     "distractors": {
+      "0": "sign_error",
+      "2": "wrong_angle",
+      "3": "wrong_quantity"
+     }
+    },
+    {
+     "id": "DX-M1-07",
+     "num": 7,
+     "type": "spr",
+     "skill": "adv.nonlinear_functions",
+     "difficulty": 3,
+     "stem": "The function f is defined by f(x) = 2^x + k, where k is a constant. If f(3) = 11, what is the value of f(5) ?",
+     "choices": null,
+     "answer": null,
+     "spr_answers": [
+      "35"
+     ],
+     "common_wrong": {
+      "32": "dropped_term",
+      "43": "substitution_error"
+     },
+     "explanation": "f(3) = 2³ + k = 8 + k = 11, so k = 3. Then f(5) = 2⁵ + 3 = 32 + 3 = 35. Leaving out k gives 32, and adding f(3) = 11 instead of k gives 43.",
+     "distractors": {}
+    }
+   ]
+  },
+  {
+   "id": "M2E",
+   "section": "math",
+   "stage": 2,
+   "route": "easy",
+   "title": "Math, part 2",
+   "time_minutes": 10,
+   "target_seconds_per_item": 86,
+   "directions": "Work each problem. A calculator is allowed. For typed-answer questions, enter your answer instead of choosing it: up to 5 characters for a positive answer and 6 for a negative one; use a slash for fractions and no mixed numbers.",
+   "items": [
+    {
+     "id": "DX-M2E-01",
+     "num": 1,
+     "type": "mcq",
+     "skill": "lin.two_var",
+     "difficulty": 1,
+     "stem": "What is the slope of the line with equation y = −4x + 7 ?",
+     "choices": [
+      "−4",
+      "−1/4",
+      "4",
+      "7"
+     ],
+     "answer": 0,
+     "explanation": "In y = mx + b, the slope is the coefficient of x, so the slope is −4. The value 7 is the y-intercept, 4 drops the negative sign, and −1/4 flips the slope.",
+     "distractors": {
+      "1": "reversed_ratio",
+      "2": "sign_error",
+      "3": "wrong_feature"
+     }
+    },
+    {
+     "id": "DX-M2E-02",
+     "num": 2,
+     "type": "mcq",
+     "skill": "data.one_var_data",
+     "difficulty": 1,
+     "stem": "A runner's weekly training distances, in miles, for five weeks were 22, 26, 30, 26, and 36. What is the mean weekly distance, in miles?",
+     "choices": [
+      "14",
+      "26",
+      "28",
+      "30"
+     ],
+     "answer": 2,
+     "explanation": "The distances add to 140, and 140 ÷ 5 = 28. The value 26 is the median and the mode, 30 is the middle entry of the unsorted list, and 14 is the range.",
+     "distractors": {
+      "0": "wrong_statistic",
+      "1": "wrong_statistic",
+      "3": "unsorted_median"
+     },
+     "tags": [
+      "MOD"
+     ]
+    },
+    {
+     "id": "DX-M2E-03",
+     "num": 3,
+     "type": "spr",
+     "skill": "adv.nonlinear_equations",
+     "difficulty": 1,
+     "stem": "If x² = 81 and x > 0, what is the value of x ?",
+     "choices": null,
+     "answer": null,
+     "spr_answers": [
+      "9"
+     ],
+     "common_wrong": {
+      "40.5": "wrong_operation",
+      "-9": "partial_check"
+     },
+     "explanation": "The numbers whose square is 81 are 9 and −9, and only 9 is positive. Dividing 81 by 2 gives 40.5, and −9 ignores the condition that x is positive.",
+     "distractors": {}
+    },
+    {
+     "id": "DX-M2E-04",
+     "num": 4,
+     "type": "mcq",
+     "skill": "geom.area_volume",
+     "difficulty": 1,
+     "stem": "A rectangular community garden is 12 meters long and 7.5 meters wide. What is the area of the garden, in square meters?",
+     "choices": [
+      "19.5",
+      "39",
+      "45",
+      "90"
+     ],
+     "answer": 3,
+     "explanation": "The area of a rectangle is length times width: 12 × 7.5 = 90. Adding the dimensions gives 19.5, 39 is the perimeter, and 45 uses the triangle formula (half of length times width).",
+     "distractors": {
+      "0": "wrong_operation",
+      "1": "formula_error",
+      "2": "formula_error"
+     },
+     "tags": [
+      "MOD"
+     ]
+    },
+    {
+     "id": "DX-M2E-05",
+     "num": 5,
+     "type": "spr",
+     "skill": "lin.inequalities",
+     "difficulty": 2,
+     "stem": "Maya has $240 saved and adds $35 to her savings each week. What is the least number of whole weeks after which she will have at least $500 saved?",
+     "choices": null,
+     "answer": null,
+     "spr_answers": [
+      "8"
+     ],
+     "common_wrong": {
+      "7": "rounded_wrong_way",
+      "15": "dropped_term"
+     },
+     "explanation": "She needs 240 + 35w ≥ 500, so 35w ≥ 260 and w ≥ 7.43…. After 7 weeks she has only $485, so the least whole number of weeks is 8. Rounding down to 7 falls short, and 15 ignores the $240 she already has.",
+     "distractors": {},
+     "tags": [
+      "MOD"
+     ]
+    },
+    {
+     "id": "DX-M2E-06",
+     "num": 6,
+     "type": "mcq",
+     "skill": "adv.equivalent_expressions",
+     "difficulty": 2,
+     "stem": "Which expression is equivalent to (x + 5)(x − 5) ?",
+     "choices": [
+      "x² + 25",
+      "x² − 25",
+      "x² − 10x − 25",
+      "x² − 5"
+     ],
+     "answer": 1,
+     "explanation": "Multiplying out gives x² − 5x + 5x − 25, and the middle terms cancel, leaving x² − 25. A plus sign on 25 loses the negative from 5 × (−5), −10x comes from treating +5x as −5x, and x² − 5 uses 5 where 5² is needed.",
+     "distractors": {
+      "0": "sign_error",
+      "2": "sign_error",
+      "3": "forgot_square"
+     }
+    },
+    {
+     "id": "DX-M2E-07",
+     "num": 7,
+     "type": "mcq",
+     "skill": "data.probability",
+     "difficulty": 2,
+     "stem": "A box contains 20 tea bags: 8 mint, 7 chamomile, and 5 black tea. If one tea bag is chosen at random, what is the probability that it is not mint?",
+     "choices": [
+      "1/4",
+      "7/20",
+      "2/5",
+      "3/5"
+     ],
+     "answer": 3,
+     "explanation": "There are 7 + 5 = 12 tea bags that are not mint, so the probability is 12/20 = 3/5. The value 2/5 is the probability of mint, 1/4 is the probability of black tea alone, and 7/20 counts only the chamomile bags.",
+     "distractors": {
+      "0": "wrong_quantity",
+      "1": "partial_data",
+      "2": "wrong_quantity"
+     },
+     "tags": [
+      "MOD"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "M2H",
+   "section": "math",
+   "stage": 2,
+   "route": "hard",
+   "title": "Math, part 2",
+   "time_minutes": 10,
+   "target_seconds_per_item": 86,
+   "directions": "Work each problem. A calculator is allowed. For typed-answer questions, enter your answer instead of choosing it: up to 5 characters for a positive answer and 6 for a negative one; use a slash for fractions and no mixed numbers.",
+   "items": [
+    {
+     "id": "DX-M2H-01",
+     "num": 1,
+     "type": "mcq",
+     "skill": "lin.systems",
+     "difficulty": 2,
+     "stem": "A song earned $41 from 10,000 streams on two platforms. Platform A pays $0.003 per stream, and platform B pays $0.005 per stream. How many of the streams were on platform B?",
+     "choices": [
+      "2200",
+      "4500",
+      "5500",
+      "8200"
+     ],
+     "answer": 2,
+     "explanation": "If all 10,000 streams had paid $0.003, the song would have earned $30. The extra $11 comes from platform B streams, each paying $0.002 more, so there were 11 ÷ 0.002 = 5,500. The value 4,500 is the platform A count, 8,200 divides the whole $41 by $0.005 as if every stream were on platform B, and 2,200 divides the extra $11 by $0.005 instead of the $0.002 difference.",
+     "distractors": {
+      "0": "wrong_operation",
+      "1": "wrong_quantity",
+      "3": "dropped_term"
+     },
+     "tags": [
+      "MOD"
+     ]
+    },
+    {
+     "id": "DX-M2H-02",
+     "num": 2,
+     "type": "spr",
+     "skill": "adv.nonlinear_equations",
+     "difficulty": 2,
+     "stem": "What is the positive solution to the equation x² + 4x − 45 = 0 ?",
+     "choices": null,
+     "answer": null,
+     "spr_answers": [
+      "5"
+     ],
+     "common_wrong": {
+      "9": "sign_error",
+      "-9": "wrong_quantity"
+     },
+     "explanation": "Factoring gives (x + 9)(x − 5) = 0, so x = −9 or x = 5. The positive solution is 5. Reversing the signs of the factors gives 9, and −9 is the other solution, which is negative.",
+     "distractors": {}
+    },
+    {
+     "id": "DX-M2H-03",
+     "num": 3,
+     "type": "mcq",
+     "skill": "geom.circles",
+     "difficulty": 3,
+     "stem": "A circle has a radius of 6. What is the area of a sector of the circle with a central angle of 120° ?",
+     "choices": [
+      "4π",
+      "12π",
+      "36π",
+      "48π"
+     ],
+     "answer": 1,
+     "explanation": "The sector is 120/360 = 1/3 of the circle, and the circle's area is π(6²) = 36π, so the sector's area is 12π. The value 4π is the arc length, 36π is the whole circle, and 48π uses the diameter, 12, as the radius.",
+     "distractors": {
+      "0": "formula_error",
+      "2": "partial_step",
+      "3": "formula_error"
+     }
+    },
+    {
+     "id": "DX-M2H-04",
+     "num": 4,
+     "type": "mcq",
+     "skill": "data.two_var_data",
+     "difficulty": 3,
+     "stem": "A coach models the distance d, in kilometers, of a runner's weekly long run in week w of training with the equation d = 1.5w + 12. In week 6, the runner's long run was 19 kilometers. What is the residual (actual value minus predicted value) for week 6?",
+     "choices": [
+      "−2",
+      "2",
+      "7",
+      "21"
+     ],
+     "answer": 0,
+     "explanation": "The model predicts 1.5(6) + 12 = 21 kilometers, and the residual is 19 − 21 = −2. Subtracting in the other order gives 2, 21 is the predicted value, and 7 subtracts only the 12 and drops the 1.5w term.",
+     "distractors": {
+      "1": "sign_error",
+      "2": "dropped_term",
+      "3": "wrong_quantity"
+     },
+     "tags": [
+      "MOD"
+     ]
+    },
+    {
+     "id": "DX-M2H-05",
+     "num": 5,
+     "type": "spr",
+     "skill": "lin.two_var",
+     "difficulty": 3,
+     "stem": "In the xy-plane, a line passes through the points (−2, 13) and (4, −5). What is the x-coordinate of the point where the line crosses the x-axis?",
+     "choices": null,
+     "answer": null,
+     "spr_answers": [
+      "7/3",
+      "2.333"
+     ],
+     "common_wrong": {
+      "7": "wrong_feature",
+      "-7/3": "sign_error"
+     },
+     "explanation": "The slope is (−5 − 13)/(4 − (−2)) = −18/6 = −3, so y = −3x + b, and 13 = −3(−2) + b gives b = 7. Setting y = 0 gives 3x = 7, so x = 7/3. The value 7 is the y-intercept, and −7/3 loses the sign when solving.",
+     "distractors": {}
+    },
+    {
+     "id": "DX-M2H-06",
+     "num": 6,
+     "type": "mcq",
+     "skill": "adv.nonlinear_functions",
+     "difficulty": 3,
+     "stem": "The function f is defined by f(x) = (x − 4)(x + 2). For what value of x does f(x) reach its minimum value?",
+     "choices": [
+      "−9",
+      "−1",
+      "1",
+      "4"
+     ],
+     "answer": 2,
+     "explanation": "The zeros are 4 and −2, and a parabola's vertex lies halfway between its zeros, at x = (4 + (−2))/2 = 1. The value −9 is the minimum value f(1), not the x-value; −1 comes from averaging −4 and 2; and 4 is one of the zeros.",
+     "distractors": {
+      "0": "wrong_quantity",
+      "1": "sign_error",
+      "3": "wrong_feature"
+     }
+    },
+    {
+     "id": "DX-M2H-07",
+     "num": 7,
+     "type": "mcq",
+     "skill": "data.evaluating_claims",
+     "difficulty": 3,
+     "stem": "Researchers recruited 120 volunteers who were training for their first marathon and randomly assigned them to two groups. One group followed a plan with one long run per week, and the other followed a plan with two shorter runs per week covering the same total distance. After 12 weeks, the first group's average race time was 9 minutes faster. Which conclusion is best supported by the study?",
+     "choices": [
+      "The one-long-run plan will make every runner who uses it faster than the other plan would.",
+      "The one-long-run plan causes faster race times for all runners, including experienced marathoners.",
+      "No conclusion about cause and effect can be drawn, because the volunteers were not chosen at random from all runners.",
+      "For first-time marathon runners like those in the study, the one-long-run plan likely causes faster race times than the two-shorter-runs plan."
+     ],
+     "answer": 3,
+     "explanation": "Random assignment to the two plans supports a cause-and-effect conclusion, but because the volunteers weren't randomly sampled from all runners, the conclusion applies to runners like them: first-time marathoners. An average difference doesn't promise that every runner improves, experienced marathoners weren't studied, and the lack of random sampling limits who the result applies to, not whether random assignment shows a cause.",
+     "distractors": {
+      "0": "overgeneralize",
+      "1": "wrong_population",
+      "2": "ignores_random_assignment"
+     },
+     "tags": [
+      "MOD"
+     ]
+    }
+   ]
+  }
+ ]
+}

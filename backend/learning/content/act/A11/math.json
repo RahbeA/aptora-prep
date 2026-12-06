@@ -1,0 +1,803 @@
+{
+ "section": "math",
+ "form": "A11",
+ "time_minutes": 50,
+ "directions": "Work each problem and pick the best answer. If a problem is taking too long, move on and come back to it. A calculator is allowed for the whole section. Unless a problem says otherwise, figures may not be drawn to scale, all figures lie in a plane, \"line\" means a straight line, and \"average\" means the arithmetic mean.",
+ "items": [
+  {
+   "num": 1,
+   "skill": "fun.evaluate",
+   "difficulty": 1,
+   "stem": "The height h, in feet, of a ball t seconds after it is thrown upward is modeled by h(t) = −16t² + 96t + 4. What is the height of the ball, in feet, 1 seconds after it is thrown?",
+   "choices": [
+    "68",
+    "76",
+    "80",
+    "84"
+   ],
+   "answer": 3,
+   "explanation": "−16(1)² + 96(1) + 4 = −16 + 96 + 4 = 84.",
+   "template": "projectile",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 2,
+   "skill": "ies.percent",
+   "difficulty": 1,
+   "stem": "Hana earns a weekly salary of $400 plus a 4% commission on sales. Last week Hana had $4,000 in sales. What were Hana's total earnings for the week?",
+   "choices": [
+    "$160",
+    "$448",
+    "$504",
+    "$560"
+   ],
+   "answer": 3,
+   "explanation": "Commission = 4% of $4,000 = $160. Adding the $400 salary gives $560.",
+   "template": "commission",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 3,
+   "skill": "nq.matrix",
+   "difficulty": 1,
+   "stem": "Matrix M is shown below. Which of the following matrices is equal to 2M ?\n\nM = [ −4  −5 ; −2  −3 ]",
+   "choices": [
+    "[ −4  −6 ; −8  −10 ]",
+    "[ −8  −5 ; −2  −3 ]",
+    "[ −8  −10 ; −4  −6 ]",
+    "[ −2  −3 ; 0  −1 ]"
+   ],
+   "answer": 2,
+   "explanation": "Multiplying a matrix by a number multiplies every entry by it, so each entry of M is multiplied by 2. Adding 2 to each entry is a common mix-up.",
+   "template": "matrix_scalar",
+   "verified": true
+  },
+  {
+   "num": 4,
+   "skill": "alg.linear",
+   "difficulty": 1,
+   "stem": "What is the slope of the line through (−5, 5) and (5, −1) in the standard (x,y) coordinate plane?",
+   "choices": [
+    "−5/3",
+    "−3/5",
+    "2/5",
+    "3/5"
+   ],
+   "answer": 1,
+   "explanation": "Slope = (change in y) ÷ (change in x) = (−1 − 5) ÷ (5 − −5) = −3/5. Flipping the ratio gives run over rise.",
+   "template": "slope_two_points",
+   "verified": true
+  },
+  {
+   "num": 5,
+   "skill": "ies.mean",
+   "difficulty": 1,
+   "stem": "Noah's scores on the first 4 tests in a class were 95, 81, 80, and 91. What score must Noah earn on test 5 so that the average of all 5 scores is exactly 83 ?",
+   "choices": [
+    "63",
+    "68",
+    "73",
+    "79"
+   ],
+   "answer": 1,
+   "explanation": "An average of 83 on 5 tests requires a total of 5 × 83 = 415 points. The first 4 scores total 347, so the last score must be 415 − 347 = 68.",
+   "template": "mean_missing",
+   "verified": true
+  },
+  {
+   "num": 6,
+   "skill": "ies.percent",
+   "difficulty": 1,
+   "stem": "A pair of headphones originally priced at $40.00 is on sale for 20% off. A 5% sales tax is then applied to the sale price. What is the total cost, including tax?",
+   "choices": [
+    "$32.00",
+    "$33.60",
+    "$34.00",
+    "$37.00"
+   ],
+   "answer": 1,
+   "explanation": "Sale price: $40.00 × 0.80 = $32.00. With tax: × 1.05 = $33.60. Combining the percents into one change (20% − 5%) is a common trap.",
+   "template": "discount_tax",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 7,
+   "skill": "geo.triangles",
+   "difficulty": 1,
+   "stem": "The measures of the three angles of a triangle are 3x°, 4x°, and 5x°. What is the measure of the largest angle?",
+   "choices": [
+    "45°",
+    "60°",
+    "75°",
+    "105°"
+   ],
+   "answer": 2,
+   "explanation": "12x = 180, so x = 15. The largest angle is 5 × 15 = 75°. Stopping at x is a common trap.",
+   "template": "angle_algebra",
+   "verified": true
+  },
+  {
+   "num": 8,
+   "skill": "sp.probability",
+   "difficulty": 1,
+   "stem": "An integer from 1 through 25, inclusive, is chosen at random. What is the probability that the integer is a multiple of 3?",
+   "choices": [
+    "1/5",
+    "6/25",
+    "7/25",
+    "8/25"
+   ],
+   "answer": 3,
+   "explanation": "There are 8 such integers from 1 to 25, so the probability is 8/25 = 8/25.",
+   "template": "prob_property",
+   "verified": true
+  },
+  {
+   "num": 9,
+   "skill": "ies.percent",
+   "difficulty": 1,
+   "stem": "The number of students in a coding class increased from 250 to 350. By what percent did the number increase?",
+   "choices": [
+    "28.6%",
+    "40%",
+    "45%",
+    "100%"
+   ],
+   "answer": 1,
+   "explanation": "Percent change = change ÷ original = 100 ÷ 250 = 0.40, or 40%. Dividing by the new value instead is a common mistake.",
+   "template": "percent_change",
+   "verified": true
+  },
+  {
+   "num": 10,
+   "skill": "ies.area_perimeter",
+   "difficulty": 1,
+   "stem": "A rectangular room is 13 feet long and 18 feet wide. Carpet costs $1.50 per square foot. What is the cost to cover the entire floor?",
+   "choices": [
+    "$93.00",
+    "$234.00",
+    "$351.00",
+    "$702.00"
+   ],
+   "answer": 2,
+   "explanation": "Area = 13 × 18 = 234 square feet, and 234 × $1.50 = $351.00. Using the perimeter instead of the area is the trap.",
+   "template": "carpet_cost",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 11,
+   "skill": "nq.radicals_exponents",
+   "difficulty": 1,
+   "stem": "Which of the following is equal to √12 + √48 ?",
+   "choices": [
+    "2√3",
+    "6√3",
+    "8√3",
+    "6√6"
+   ],
+   "answer": 1,
+   "explanation": "√12 = 2√3 and √48 = 4√3, so the sum is 6√3. Adding under the radical (√60) is not allowed.",
+   "template": "radicals_sum",
+   "verified": true
+  },
+  {
+   "num": 12,
+   "skill": "alg.quadratic",
+   "difficulty": 1,
+   "stem": "Which of the following expressions is equivalent to x² − 16x + 63 ?",
+   "choices": [
+    "(x − 9)(x + 7)",
+    "(x + 9)(x + 7)",
+    "(x − 9)(x − 7)",
+    "(x + 9)(x − 7)"
+   ],
+   "answer": 2,
+   "explanation": "Find two numbers whose product is 63 and whose sum is −16: −9 and −7. So the expression factors as (x − 9)(x − 7).",
+   "template": "factor_quadratic",
+   "verified": true
+  },
+  {
+   "num": 13,
+   "skill": "alg.systems",
+   "difficulty": 1,
+   "stem": "A museum sold 180 tickets in one day. Adult tickets cost $15 each, and student tickets cost $10 each. Total ticket sales were $2,105. How many adult tickets were sold?",
+   "choices": [
+    "51",
+    "61",
+    "71",
+    "90"
+   ],
+   "answer": 1,
+   "explanation": "With a + s = 180 and 15a + 10s = 2,105, substitute s = 180 − a: 5a + 1,800 = 2,105, so a = 61. The value 119 is the number of student tickets.",
+   "template": "tickets_system",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 14,
+   "skill": "fun.trig",
+   "difficulty": 1,
+   "stem": "What is the radian measure of an angle of 150° ?",
+   "choices": [
+    "7π/12",
+    "2π/3",
+    "5π/6",
+    "13π/12"
+   ],
+   "answer": 2,
+   "explanation": "Multiply by π/180: 150 × π/180 = 5π/6.",
+   "template": "deg_to_rad",
+   "verified": true
+  },
+  {
+   "num": 15,
+   "skill": "ies.arith",
+   "difficulty": 2,
+   "stem": "Pipe A can fill a tank in 12 hours. Pipe B can fill a tank in 36 hours. Working together at these rates, how many hours will it take to fill a tank?",
+   "choices": [
+    "9",
+    "10",
+    "24",
+    "48"
+   ],
+   "answer": 0,
+   "explanation": "Add rates: 1/12 + 1/36 = 1/9 of the job per hour, so the time is 9 hours. Averaging the times ignores that they work at once.",
+   "template": "work_rate",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 16,
+   "skill": "fun.sequences",
+   "difficulty": 2,
+   "stem": "The first term of an arithmetic sequence is 9, and the common difference is −4. What is the 50th term of the sequence?",
+   "choices": [
+    "−187",
+    "−183",
+    "−168",
+    "446"
+   ],
+   "answer": 0,
+   "explanation": "aₙ = a₁ + (n − 1)d = 9 + 49(−4) = −187. Using n instead of n − 1 is a common slip.",
+   "template": "arith_seq",
+   "verified": true
+  },
+  {
+   "num": 17,
+   "skill": "ies.percent",
+   "difficulty": 2,
+   "stem": "Jamal deposits $2,500 in an account that earns 6% simple annual interest. No other deposits or withdrawals are made. What is the account balance after 2 years?",
+   "choices": [
+    "$300.00",
+    "$2,520.00",
+    "$2,650.00",
+    "$2,800.00"
+   ],
+   "answer": 3,
+   "explanation": "Simple interest = 2,500 × 0.06 × 2 = 300. Adding it to the deposit gives $2,800. Compounding gives a slightly different amount, and forgetting to add the original deposit is also a trap.",
+   "template": "simple_interest",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 18,
+   "skill": "fun.sequences",
+   "difficulty": 2,
+   "stem": "A sequence is defined by a₁ = 4 and aₙ = 2aₙ₋₁ − 1 for n ≥ 2. What is the value of a₅ ?",
+   "choices": [
+    "49",
+    "50",
+    "54",
+    "97"
+   ],
+   "answer": 0,
+   "explanation": "Generate the terms in order: 4, 7, 13, 25, 49. Stopping one term early is a common slip.",
+   "template": "recursive_seq",
+   "verified": true
+  },
+  {
+   "num": 19,
+   "skill": "nq.complex",
+   "difficulty": 2,
+   "stem": "For i = √−1, what is the product (−2 + 2i)(−3 + 5i) ?",
+   "choices": [
+    "16 − 15i",
+    "−4 − 16i",
+    "6 + 10i",
+    "16 − 4i"
+   ],
+   "answer": 1,
+   "explanation": "FOIL: 6 + -10i + -6i + 10i². Since i² = −1, the i² term becomes −10, giving −4 − 16i. Treating i² as +1 is the main trap.",
+   "template": "complex_product",
+   "verified": true
+  },
+  {
+   "num": 20,
+   "skill": "fun.sequences",
+   "difficulty": 2,
+   "stem": "The first term of a geometric sequence is 4, and each term after the first is 2 times the previous term. What is the 7th term?",
+   "choices": [
+    "256",
+    "282",
+    "512",
+    "262,144"
+   ],
+   "answer": 0,
+   "explanation": "aₙ = a₁·r^(n−1) = 4·2^6 = 256.",
+   "template": "geo_seq",
+   "verified": true
+  },
+  {
+   "num": 21,
+   "skill": "geo.trig_right",
+   "difficulty": 2,
+   "stem": "In right triangle △PQR, ∠Q is the right angle and tan P = 8/15. What is cos P ?",
+   "choices": [
+    "8/15",
+    "15/17",
+    "17/15",
+    "15/8"
+   ],
+   "answer": 1,
+   "explanation": "Sketch the triangle. The sides opposite, adjacent and hypotenuse are 8, 15, 17, so cos P = 15/17. The reciprocal is a common trap.",
+   "template": "trig_ratio",
+   "verified": true
+  },
+  {
+   "num": 22,
+   "skill": "geo.circles",
+   "difficulty": 2,
+   "stem": "A circle has a radius of 3 inches. What is the area, in square inches, of a sector of the circle with a central angle of 40° ?",
+   "choices": [
+    "π",
+    "2π",
+    "3π",
+    "8π"
+   ],
+   "answer": 0,
+   "explanation": "Sector area = (40/360)·πr² = (1/9)·9π = π. Using 2πr gives the arc length instead.",
+   "template": "sector_area",
+   "verified": true
+  },
+  {
+   "num": 23,
+   "skill": "geo.circles",
+   "difficulty": 2,
+   "stem": "A circle in the standard (x,y) coordinate plane has center (3, −3) and passes through the point (−3, −11). Which of the following is an equation of the circle?",
+   "choices": [
+    "(x − 3)² + (y + 3)² = 10",
+    "(x + 3)² + (y − 3)² = 100",
+    "(x − 3)² + (y − 3)² = 100",
+    "(x − 3)² + (y + 3)² = 100"
+   ],
+   "answer": 3,
+   "explanation": "The radius is the distance from the center to the point: √(6² + 8²) = 10. So r² = 100, and the center gives (x − 3)² + (y + 3)² = 100. Forgetting to square the radius is a common trap.",
+   "template": "circle_eq",
+   "verified": true
+  },
+  {
+   "num": 24,
+   "skill": "alg.expressions",
+   "difficulty": 2,
+   "stem": "The formula F = (9/5)C + 32 relates temperature in degrees Fahrenheit F and degrees Celsius C. Which of the following expresses C in terms of the other variables?",
+   "choices": [
+    "C = (5/9)(F − 32)",
+    "C = (5/9)F − 32",
+    "C = 5F/9 + 32",
+    "C = (9/5)(F − 32)"
+   ],
+   "answer": 0,
+   "explanation": "Subtract 32 first: F − 32 = (9/5)C. Then multiply by 5/9.",
+   "template": "solve_formula",
+   "verified": true
+  },
+  {
+   "num": 25,
+   "skill": "sp.counting",
+   "difficulty": 2,
+   "stem": "The table below shows survey results from 220 students. If a student who answered \"owns a bike\" is chosen at random, what is the probability that the student is in the Grade 11 group?",
+   "choices": [
+    "53/111",
+    "29/60",
+    "111/220",
+    "58/111"
+   ],
+   "answer": 3,
+   "explanation": "Only the 111 students in that column count. 58 of them are in the Grade 11 group, so the probability is 58/111 = 58/111. Dividing by the row total answers a different question.",
+   "template": "two_way_table",
+   "verified": true,
+   "table": {
+    "headers": [
+     "",
+     "Owns a bike",
+     "Does not",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Grade 10",
+      "53",
+      "47",
+      "100"
+     ],
+     [
+      "Grade 11",
+      "58",
+      "62",
+      "120"
+     ],
+     [
+      "Total",
+      "111",
+      "109",
+      "220"
+     ]
+    ]
+   }
+  },
+  {
+   "num": 26,
+   "skill": "alg.systems",
+   "difficulty": 2,
+   "stem": "How many solutions (x,y) does the system of equations below have?\n\n2x − 3y = 6\n6x − 9y = 19",
+   "choices": [
+    "0",
+    "1",
+    "2",
+    "Infinitely many"
+   ],
+   "answer": 0,
+   "explanation": "Multiplying the first equation by 3 gives the same left side with a different constant, so the lines are parallel: no solution.",
+   "template": "system_count",
+   "verified": true
+  },
+  {
+   "num": 27,
+   "skill": "ies.ratio_rate",
+   "difficulty": 2,
+   "stem": "Three partners divide a profit of $320 in the ratio 1 : 2 : 5. What is the largest share?",
+   "choices": [
+    "$200",
+    "$220",
+    "$240",
+    "$260"
+   ],
+   "answer": 0,
+   "explanation": "There are 8 parts, each worth $320 ÷ 8 = $40. The largest share is 5 parts = $200.",
+   "template": "ratio_split",
+   "verified": true
+  },
+  {
+   "num": 28,
+   "skill": "geo.solids",
+   "difficulty": 2,
+   "stem": "A cylinder has a radius of 6 centimeters and a height of 9 centimeters. What is its volume, in cubic centimeters? (Note: V = πr²h)",
+   "choices": [
+    "324π",
+    "356π",
+    "388π",
+    "648π"
+   ],
+   "answer": 0,
+   "explanation": "Apply the formula: V = πr²h gives 324π cubic centimeters.",
+   "template": "solid_volume",
+   "verified": true
+  },
+  {
+   "num": 29,
+   "skill": "geo.coordinate",
+   "difficulty": 2,
+   "stem": "What is the distance between the points (3, 0) and (−2, −12) in the standard (x,y) coordinate plane?",
+   "choices": [
+    "√37",
+    "12",
+    "13",
+    "17"
+   ],
+   "answer": 2,
+   "explanation": "√((−2 − 3)² + (−12 − 0)²) = √(25 + 144) = 13.",
+   "template": "distance",
+   "verified": true
+  },
+  {
+   "num": 30,
+   "skill": "fun.graphs",
+   "difficulty": 2,
+   "stem": "What is the vertex of the parabola y = 3x² + 6x + 12 in the standard (x,y) coordinate plane?",
+   "choices": [
+    "(1, 18)",
+    "(−1, 9)",
+    "(1, 9)",
+    "(9, −1)"
+   ],
+   "answer": 1,
+   "explanation": "x = −b/(2a) = −6/6 = −1. Substituting gives y = 9, so the vertex is (−1, 9).",
+   "template": "vertex",
+   "verified": true
+  },
+  {
+   "num": 31,
+   "skill": "sp.counting",
+   "difficulty": 2,
+   "stem": "In a group of 60 students, 23 take soccer, 27 take basketball, and 15 take both. How many students take neither soccer nor basketball?",
+   "choices": [
+    "10",
+    "25",
+    "35",
+    "40"
+   ],
+   "answer": 1,
+   "explanation": "Students in at least one = 23 + 27 − 15 = 35 (subtract the overlap once). Neither = 60 − 35 = 25.",
+   "template": "venn",
+   "verified": true
+  },
+  {
+   "num": 32,
+   "skill": "alg.linear",
+   "difficulty": 2,
+   "stem": "Plan A charges a $30 fee plus $5 per visit. Plan B charges a $45 fee plus $4 per visit. For how many visits will the two plans cost the same total amount?",
+   "choices": [
+    "25/3",
+    "45/4",
+    "14",
+    "15"
+   ],
+   "answer": 3,
+   "explanation": "Set 30 + 5n = 45 + 4n, so 1n = 15 and n = 15. Both plans then cost $105.",
+   "template": "plan_compare",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 33,
+   "skill": "sp.counting",
+   "difficulty": 2,
+   "stem": "A pizza shop offers 6 toppings, and a customer will choose 2 different toppings. Order does not matter. How many different groups of 2 are possible?",
+   "choices": [
+    "15",
+    "17",
+    "30",
+    "36"
+   ],
+   "answer": 0,
+   "explanation": "Since order doesn't matter, use combinations: C(6,2) = 15. Counting ordered selections (30) counts each group 2 times.",
+   "template": "combinations",
+   "verified": true
+  },
+  {
+   "num": 34,
+   "skill": "sp.stats",
+   "difficulty": 2,
+   "stem": "A group of 25 students reported how many siblings they have. The results are shown in the table below. What is the mean number of siblings per student?",
+   "choices": [
+    "1.92",
+    "2",
+    "2.42",
+    "5"
+   ],
+   "answer": 0,
+   "explanation": "The total number of siblings is 0·1 + 1·9 + 2·9 + 3·3 + 4·3 = 48. Dividing by 25 students gives 1.92. Averaging 0–4 without weights is a trap.",
+   "template": "freq_mean",
+   "verified": true,
+   "table": {
+    "headers": [
+     "Number of siblings",
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "rows": [
+     [
+      "Number of students",
+      "1",
+      "9",
+      "9",
+      "3",
+      "3"
+     ]
+    ]
+   }
+  },
+  {
+   "num": 35,
+   "skill": "alg.quadratic",
+   "difficulty": 3,
+   "stem": "The polynomial p(x) = x³ − 5x² − 4x + 20 has (x − 5) as a factor. What are the other two zeros of p(x) ?",
+   "choices": [
+    "−2 and 2",
+    "−2 and 5",
+    "−5 and −2",
+    "−4 and 1"
+   ],
+   "answer": 0,
+   "explanation": "Divide by (x − 5) to get a quadratic. It factors to give zeros −2 and 2. Reversing the signs of the factors is the usual slip.",
+   "template": "cubic_other_zeros",
+   "verified": true
+  },
+  {
+   "num": 36,
+   "skill": "alg.systems",
+   "difficulty": 3,
+   "stem": "In the standard (x,y) coordinate plane, the graphs of y = x² − x − 9 and y = −x + 0 intersect at two points. Which of the following is one of those points?",
+   "choices": [
+    "(−3, 1)",
+    "(6, −6)",
+    "(5, 11)",
+    "(−3, 3)"
+   ],
+   "answer": 3,
+   "explanation": "Set the expressions equal: x² − 9 = 0, so x = −3 or x = 3. Substituting into the line gives the points, including (−3, 3). A point must lie on both graphs.",
+   "template": "line_parabola",
+   "verified": true
+  },
+  {
+   "num": 37,
+   "skill": "geo.conics",
+   "difficulty": 3,
+   "stem": "What are the coordinates of the foci of the ellipse x²/100 + y²/36 = 1 in the standard (x,y) coordinate plane?",
+   "choices": [
+    "(±6, 0)",
+    "(±10, 0)",
+    "(0, ±8)",
+    "(±8, 0)"
+   ],
+   "answer": 3,
+   "explanation": "c² = a² − b² = 100 − 36 = 64, so c = 8. The major axis lies along the x-axis (the larger denominator), so the foci are (±8, 0). The points (±10, 0) are the vertices.",
+   "template": "ellipse_foci",
+   "verified": true
+  },
+  {
+   "num": 38,
+   "skill": "geo.conics",
+   "difficulty": 3,
+   "stem": "What is the radius of the circle with equation x² + y² − 8x + 12y + 16 = 0 in the standard (x,y) coordinate plane?",
+   "choices": [
+    "6",
+    "7",
+    "16",
+    "36"
+   ],
+   "answer": 0,
+   "explanation": "Complete the square: (x − 4)² + (y + 6)² = 36, so the radius is √36 = 6. Reporting r² instead of r is the main trap.",
+   "template": "circle_complete_square",
+   "verified": true
+  },
+  {
+   "num": 39,
+   "skill": "alg.expressions",
+   "difficulty": 3,
+   "stem": "For all x ≠ −4, which of the following is equivalent to (x² + 7x + 12) / (x + 4) ?",
+   "choices": [
+    "x − 12",
+    "x − 3",
+    "x + 3",
+    "x + 4"
+   ],
+   "answer": 2,
+   "explanation": "Factor the numerator: (x + 4)(x + 3). Cancel the common factor (x + 4) to get x + 3.",
+   "template": "rational_simplify",
+   "verified": true
+  },
+  {
+   "num": 40,
+   "skill": "fun.trig",
+   "difficulty": 3,
+   "stem": "What is the period of the graph of y = 4 cos(1/2x) ?",
+   "choices": [
+    "π/2",
+    "π",
+    "2π",
+    "4π"
+   ],
+   "answer": 3,
+   "explanation": "For y = a·cos(bx), the amplitude is |a| = 4 and the period is 2π/b = 4π.",
+   "template": "trig_amp_period",
+   "verified": true
+  },
+  {
+   "num": 41,
+   "skill": "nq.vectors",
+   "difficulty": 3,
+   "stem": "Vectors u = ⟨−4, 1⟩ and v = ⟨1, 3⟩ are given. What is the magnitude of u + v ?",
+   "choices": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "answer": 1,
+   "explanation": "u + v = ⟨−3, 4⟩. Its magnitude is √(-3² + 4²) = 5. Adding the separate magnitudes is a trap, since vectors don't add that way unless they point the same direction.",
+   "template": "vector_mag",
+   "verified": true
+  },
+  {
+   "num": 42,
+   "skill": "fun.inverse",
+   "difficulty": 3,
+   "stem": "If f(x) = ∛(x − 3) + 1, which of the following is f⁻¹(x) ?",
+   "choices": [
+    "∛(x + 3) − 1",
+    "(x + 1)³ − 3",
+    "(x − 1)³ + 3",
+    "(x − 3)³ + 1"
+   ],
+   "answer": 2,
+   "explanation": "Swap x and y in y = f(x) and solve for y. Undo the operations in reverse order.",
+   "template": "inverse_fn",
+   "verified": true
+  },
+  {
+   "num": 43,
+   "skill": "nq.complex",
+   "difficulty": 3,
+   "stem": "For i = √−1, what is the value of i^57 ?",
+   "choices": [
+    "1",
+    "i",
+    "−1",
+    "−i"
+   ],
+   "answer": 1,
+   "explanation": "The powers of i repeat every 4. 57 = 4·14 + 1, so i^57 = i^1 = i.",
+   "template": "i_power",
+   "verified": true
+  },
+  {
+   "num": 44,
+   "skill": "fun.evaluate",
+   "difficulty": 3,
+   "stem": "The function f is defined below.\n\nf(x) = 3x + 4  for x < 3\nf(x) = x² + 5  for x ≥ 3\n\nWhat is the value of f(f(2)) ?",
+   "choices": [
+    "20",
+    "34",
+    "105",
+    "115"
+   ],
+   "answer": 2,
+   "explanation": "f(2) uses the first rule because 2 < 3: 10. Then f(10) uses the rule for x ≥ 3: 105.",
+   "template": "piecewise",
+   "verified": true
+  },
+  {
+   "num": 45,
+   "skill": "sp.probability",
+   "difficulty": 3,
+   "stem": "A game costs $3 to play. A player has a 1/6 chance of winning $12, a 1/5 chance of winning $5, and otherwise wins nothing. What is the expected net gain, in dollars, for one play?",
+   "choices": [
+    "−3",
+    "0",
+    "3",
+    "5.5"
+   ],
+   "answer": 1,
+   "explanation": "Expected winnings = 12(1/6) + 5(1/5) = 3. Subtracting the $3 cost gives 0. Forgetting the cost is the main trap.",
+   "template": "expected_value",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,509 @@
+"""Course, unit, chapter, lesson and skill-map payloads, and what to study next.
+
+In the app a Section is a course, a Domain is a unit, and chapters hold skills and lessons.
+"""
+from django.db import transaction
+from django.utils import timezone
+
+from . import mastery
+from .mastery import LEVEL_NAMES, Learner
+from .models import Answer, Attempt, Chapter, Exam, Lesson, LessonProgress, Question, Section, Skill
+
+LESSON_XP = 20
+MAX_NOTES = 5000
+
+
+def exam_label(exam):
+    return dict(Exam.choices).get(exam, exam.upper())
+
+
+def course_title(section):
+    return section.title or f"{exam_label(section.exam)} {section.name}"
+
+
+def ordered_chapters(sections):
+    return list(
+        Chapter.objects.filter(domain__section__in=sections)
+        .select_related("domain__section")
+        .prefetch_related("skills", "lessons")
+        .order_by("domain__section__order", "domain__order", "order")
+    )
+
+
+def chapter_number(ch):
+    return f"{ch.domain.order + 1}.{ch.order + 1}"
+
+
+def latest_diagnostic(user, exam):
+    return Attempt.objects.filter(user=user, kind=Attempt.Kind.DIAGNOSTIC, exam=exam, status=Attempt.Status.SUBMITTED).first()
+
+
+# ---------- What to study next ----------
+
+
+def _chapter_level(learner, ch):
+    skills = list(ch.skills.all())
+    return min((learner.level(s.id) for s in skills), default=0)
+
+
+def _chapter_locked(learner, ch):
+    skills = list(ch.skills.all())
+    return bool(skills) and all(learner.locked(s.id) for s in skills)
+
+
+def up_next(user, sections, learner=None, weak_slugs=()):
+    """The lesson to do next in these courses: one already started, else a weak skill from the diagnostic,
+    else the first unlocked chapter the student isn't yet Familiar with. Returns (lesson, resume) or (None, False)."""
+    chapters = ordered_chapters(sections)
+    learner = learner or Learner(user)
+    lesson_ids = {l.id for ch in chapters for l in ch.lessons.all()}
+    started = (
+        LessonProgress.objects.filter(user=user, lesson_id__in=lesson_ids, completed_at__isnull=True)
+        .select_related("lesson").order_by("-updated_at").first()
+    )
+    if started:
+        return started.lesson, True
+
+    def open_lesson(ch):
+        if _chapter_locked(learner, ch):
+            return None
+        return next((l for l in ch.lessons.all() if learner.lesson_state(l) != "done"), None)
+
+    by_skill = {s.slug: ch for ch in chapters for s in ch.skills.all()}
+    for slug in weak_slugs:
+        ch = by_skill.get(slug)
+        lesson = ch and open_lesson(ch)
+        if lesson:
+            return lesson, False
+    for ch in chapters:
+        if _chapter_level(learner, ch) == 0:
+            lesson = open_lesson(ch)
+            if lesson:
+                return lesson, False
+    for ch in chapters:
+        lesson = open_lesson(ch)
+        if lesson:
+            return lesson, False
+    return None, False
+
+
+def weak_slugs(user, exam):
+    dx = latest_diagnostic(user, exam)
+    return [n["slug"] for n in (dx.results.get("needs_work") or [])] if dx else []
+
+
+def next_payload(user, lesson, resume, learner):
+    ch = lesson.chapter
+    section = ch.domain.section
+    p = learner.progress.get(lesson.id)
+    steps = len(lesson.steps)
+    skill = ch.skills.first()
+    left = lesson.minutes if not p else max(1, round(lesson.minutes * (1 - p.step / max(1, steps))))
+    return {
+        "lesson": lesson.slug, "title": lesson.title, "minutes": lesson.minutes, "minutes_left": left, "resume": resume,
+        "step": p.step if p else 0, "steps": steps,
+        "chapter": ch.slug, "chapter_name": ch.name, "chapter_n": chapter_number(ch),
+        "unit": ch.domain.slug, "unit_name": ch.domain.name, "unit_n": ch.domain.order + 1,
+        "course": section.slug, "course_title": course_title(section), "exam_label": exam_label(section.exam),
+        "skill": skill.name if skill else ch.name, "objective": ch.objective,
+    }
+
+
+# ---------- Courses ----------
+
+
+def course_pct(learner, skill_ids):
+    if not skill_ids:
+        return 0
+    return round(100 * sum(learner.level(s) for s in skill_ids) / (3 * len(skill_ids)))
+
+
+def courses_index(user, profile):
+    learner = Learner(user)
+    sections = list(Section.objects.prefetch_related("domains__skills"))
+    primary = profile.primary_exam
+    other = Exam.ACT if primary == Exam.SAT else Exam.SAT
+    both = profile.exam == "both"
+    out = []
+    for exam in (primary, other):
+        for s in [s for s in sections if s.exam == exam]:
+            ids = [k.id for d in s.domains.all() for k in d.skills.all()]
+            out.append({"slug": s.slug, "title": course_title(s), "exam": s.exam, "exam_label": exam_label(s.exam),
+                        "icon": s.icon, "pct": course_pct(learner, ids), "primary": exam == primary})
+    # Default to the course holding the student's next lesson.
+    lesson, _ = up_next(user, [s for s in sections if s.exam == primary], learner, weak_slugs(user, primary))
+    default = lesson.chapter.domain.section.slug if lesson else next(c["slug"] for c in out)
+    return {"courses": out, "default": default, "primary_exam": primary,
+            "groups": {primary: f"{exam_label(primary)} · {'your exams' if both else 'primary exam'}",
+                       other: f"{exam_label(other)} · {'your exams' if both else 'exploring'}"}}
+
+
+def _chapter_row(learner, ch, current_lesson):
+    skills = list(ch.skills.all())
+    lessons = list(ch.lessons.all())
+    states = [learner.lesson_state(l) for l in lessons]
+    done = states.count("done")
+    level = min((learner.level(s.id) for s in skills), default=0)
+    locked = _chapter_locked(learner, ch)
+    is_current = bool(current_lesson and current_lesson.chapter_id == ch.id)
+    if is_current:
+        status = "current"
+    elif skills and all(learner.level(s.id) == 3 for s in skills):
+        status = "mastered"
+    elif locked:
+        status = "locked"
+    elif level >= 1 or done or "in_progress" in states:
+        status = "in_progress"
+    else:
+        status = "not_started"
+    resume = next((l for l, st in zip(lessons, states) if st == "in_progress"), None)
+    target = (current_lesson if is_current else None) or resume or next((l for l, st in zip(lessons, states) if st != "done"), None)
+    mastered_on = [learner.mastered_on.get(s.id) for s in skills]
+    return {
+        "slug": ch.slug, "n": chapter_number(ch), "name": ch.name, "objective": ch.objective, "status": status,
+        "level": level, "locked": locked, "lessons": len(lessons), "lessons_done": done,
+        "lesson_index": (lessons.index(target) + 1) if target else None,
+        "target": target.slug if target else None, "target_started": bool(target and learner.lesson_state(target) == "in_progress"),
+        "skills": len(skills), "skills_mastered": sum(1 for s in skills if learner.level(s.id) == 3),
+        "mastered_on": max(mastered_on).isoformat() if mastered_on and all(mastered_on) else None,
+        "pct": course_pct(learner, [s.id for s in skills]),
+    }
+
+
+def _diagnostic_ref(user, section):
+    dx = latest_diagnostic(user, section.exam)
+    if not dx:
+        return None
+    raw = dx.results.get("sections") or []
+    if isinstance(raw, dict):  # ACT-DX1 format: {"english": {...}, "math": {...}}
+        sec = raw.get(section.slug.removeprefix("act-"))
+    else:  # SAT diagnostic format: [{"name": ..., ...}]
+        sec = next((s for s in raw if s.get("name") == section.name), None)
+    sec = sec or {}
+    # SAT sections carry "score" and per-domain counts; ACT-DX1 sections carry "estimate" (or only a
+    # "band" for Science) and no domain breakdown.
+    return {"id": dx.id, "date": timezone.localtime(dx.submitted_at).date().isoformat(), "score": sec.get("score", sec.get("estimate")),
+            "domains": {d["name"]: [d["correct"], d["total"]] for d in sec.get("domains", [])}}
+
+
+def course_payload(user, section):
+    learner = Learner(user)
+    lesson, resume = up_next(user, [section], learner, weak_slugs(user, section.exam))
+    units = []
+    all_skills = []
+    lessons_total = lessons_done = minutes_left = 0
+    for d in section.domains.prefetch_related("chapters__skills", "chapters__lessons").order_by("order"):
+        rows = [_chapter_row(learner, ch, lesson) for ch in d.chapters.all()]
+        skill_ids = [s.id for ch in d.chapters.all() for s in ch.skills.all()]
+        all_skills += skill_ids
+        for ch in d.chapters.all():
+            for l in ch.lessons.all():
+                lessons_total += 1
+                if learner.lesson_state(l) == "done":
+                    lessons_done += 1
+                else:
+                    minutes_left += l.minutes
+        units.append({"slug": d.slug, "n": d.order + 1, "name": d.name, "weight": d.weight, "description": d.description,
+                      "pct": course_pct(learner, skill_ids), "current": any(r["status"] == "current" for r in rows),
+                      "chapters": rows})
+    levels = [learner.level(s) for s in all_skills]
+    return {
+        "slug": section.slug, "title": course_title(section), "exam": section.exam, "exam_label": exam_label(section.exam),
+        "icon": section.icon, "description": section.description, "pct": course_pct(learner, all_skills),
+        "counts": {"skills": len(levels), "mastered": levels.count(3), "in_progress": sum(1 for l in levels if 0 < l < 3),
+                   "not_started": levels.count(0)},
+        "mastered_pct": round(100 * levels.count(3) / max(1, len(levels))),
+        "learning_pct": round(100 * sum(1 for l in levels if 0 < l < 3) / max(1, len(levels))),
+        "chapters": sum(len(u["chapters"]) for u in units),
+        "chapters_mastered": sum(1 for u in units for c in u["chapters"] if c["status"] == "mastered"),
+        "lessons_total": lessons_total, "lessons_done": lessons_done, "minutes_left": minutes_left,
+        "units": units,
+        "next": next_payload(user, lesson, resume, learner) if lesson else None,
+        "diagnostic": _diagnostic_ref(user, section),
+    }
+
+
+def unit_payload(user, domain):
+    learner = Learner(user)
+    section = domain.section
+    lesson, _ = up_next(user, [section], learner, weak_slugs(user, section.exam))
+    chapters = list(domain.chapters.prefetch_related("skills", "lessons"))
+    rows = [_chapter_row(learner, ch, lesson) for ch in chapters]
+    skills = [s for ch in chapters for s in ch.skills.all()]
+    ids = {s.id for s in skills}
+    outside = Skill.objects.filter(id__in={p for s in skills for p in learner.prereqs.get(s.id, [])} - ids).select_related("domain__section")
+    lessons = [l for ch in chapters for l in ch.lessons.all()]
+    dx = _diagnostic_ref(user, section)
+    levels = [learner.level(s.id) for s in skills]
+    return {
+        "course": {"slug": section.slug, "title": course_title(section), "exam_label": exam_label(section.exam)},
+        "slug": domain.slug, "n": domain.order + 1, "name": domain.name, "weight": domain.weight, "description": domain.description,
+        "pct": course_pct(learner, list(ids)),
+        "mastered_pct": round(100 * levels.count(3) / max(1, len(levels))),
+        "learning_pct": round(100 * sum(1 for l in levels if 0 < l < 3) / max(1, len(levels))),
+        "skills": len(skills), "skills_mastered": levels.count(3),
+        "lessons_total": len(lessons), "lessons_done": sum(1 for l in lessons if learner.lesson_state(l) == "done"),
+        "chapters": rows,
+        "objectives": [{"text": ch.objective, "level": r["level"]} for ch, r in zip(chapters, rows)],
+        "prerequisites": [{"slug": s.slug, "name": s.name, "course": course_title(s.domain.section), "level": learner.level(s.id)} for s in outside],
+        "diagnostic": {"id": dx["id"], "date": dx["date"], "result": dx["domains"].get(domain.name)} if dx and dx["domains"].get(domain.name) else None,
+    }
+
+
+def chapter_payload(user, chapter):
+    learner = Learner(user)
+    domain, section = chapter.domain, chapter.domain.section
+    skills = list(chapter.skills.all())
+    lessons = list(chapter.lessons.all())
+    blocking = sorted({p for s in skills for p in learner.blocking(s.id)})
+    prereqs = sorted({p for s in skills for p in learner.prereqs.get(s.id, [])})
+    unlocks = sorted({u for s in skills for u in learner.unlocks.get(s.id, [])})
+    names = dict(Skill.objects.filter(id__in=set(prereqs) | set(unlocks)).values_list("id", "name"))
+    slugs = dict(Skill.objects.filter(id__in=set(prereqs) | set(unlocks)).values_list("id", "slug"))
+    lesson_rows = []
+    for l in lessons:
+        p = learner.progress.get(l.id)
+        lesson_rows.append({"slug": l.slug, "title": l.title, "minutes": l.minutes, "status": learner.lesson_state(l),
+                            "step": p.step if p else 0, "steps": len(l.steps), "bookmarked": bool(p and p.bookmarked)})
+    siblings = list(domain.chapters.order_by("order").values_list("slug", "name"))
+    idx = [s for s, _ in siblings].index(chapter.slug)
+    return {
+        "course": {"slug": section.slug, "title": course_title(section), "exam_label": exam_label(section.exam)},
+        "unit": {"slug": domain.slug, "n": domain.order + 1, "name": domain.name},
+        "slug": chapter.slug, "n": chapter_number(chapter), "name": chapter.name, "objective": chapter.objective,
+        "description": skills[0].description if skills else "",
+        "objectives": [o for s in skills for o in s.objectives],
+        "locked": _chapter_locked(learner, chapter),
+        "level": min((learner.level(s.id) for s in skills), default=0),
+        "pct": course_pct(learner, [s.id for s in skills]),
+        "lessons": lesson_rows,
+        "skills": [{"slug": s.slug, "name": s.name, "level": learner.level(s.id), "status": learner.status(s.id)} for s in skills],
+        "prerequisites": [{"slug": slugs[p], "name": names[p], "level": learner.level(p), "blocking": p in blocking} for p in prereqs],
+        "unlocks": [{"slug": slugs[u], "name": names[u]} for u in unlocks],
+        "prev": {"slug": siblings[idx - 1][0], "name": siblings[idx - 1][1]} if idx > 0 else None,
+        "next": {"slug": siblings[idx + 1][0], "name": siblings[idx + 1][1]} if idx + 1 < len(siblings) else None,
+    }
+
+
+# ---------- Lessons ----------
+
+
+def _public_question(q):
+    return {"id": q.id, "passage": q.passage, "table": q.table, "prompt": q.prompt, "choices": q.choices,
+            "math": q.skill.domain.section.slug.endswith("math")}
+
+
+def lesson_payload(user, lesson):
+    learner = Learner(user)
+    ch = lesson.chapter
+    domain, section = ch.domain, ch.domain.section
+    checks = {q.slug: q for q in Question.objects.filter(slug__in=[s["question"] for s in lesson.steps if s["kind"] == "check"]).select_related("skill__domain__section")}
+    steps = []
+    for s in lesson.steps:
+        if s["kind"] == "check":
+            steps.append({"kind": "check", "label": s.get("label", "Knowledge check"), "question": _public_question(checks[s["question"]])})
+        else:
+            steps.append(s)
+    p = learner.progress.get(lesson.id)
+    outline = [{"slug": l.slug, "title": l.title, "status": learner.lesson_state(l)} for l in ch.lessons.all()]
+    later = list(Lesson.objects.filter(chapter__domain__section=section).order_by("chapter__domain__order", "chapter__order", "order"))
+    i = [l.id for l in later].index(lesson.id)
+    nxt = next((l for l in later[i + 1:] if learner.lesson_state(l) != "done" and not _chapter_locked(learner, l.chapter)), None)
+    skills = list(lesson.skills.all())
+    return {
+        "slug": lesson.slug, "title": lesson.title, "minutes": lesson.minutes, "xp": LESSON_XP,
+        "course": {"slug": section.slug, "title": course_title(section)},
+        "unit": {"slug": domain.slug, "name": domain.name},
+        "chapter": {"slug": ch.slug, "n": chapter_number(ch), "name": ch.name},
+        "steps": steps, "outline": outline,
+        "skills": [{"slug": s.slug, "name": s.name, "level": learner.level(s.id)} for s in skills],
+        "locked": _chapter_locked(learner, ch) and not p,
+        "blocking": [{"slug": b.slug, "name": b.name, "level": learner.level(b.id)}
+                     for b in Skill.objects.filter(id__in={x for s in skills for x in learner.blocking(s.id)})],
+        "progress": {"step": p.step if p else 0, "check_passed": bool(p and p.check_passed), "completed": bool(p and p.completed_at),
+                     "bookmarked": bool(p and p.bookmarked), "notes": p.notes if p else ""},
+        "next": {"slug": nxt.slug, "title": nxt.title, "minutes": nxt.minutes} if nxt else None,
+    }
+
+
+def save_progress(user, lesson, step=None, elapsed=0, bookmarked=None, notes=None):
+    from .services import MAX_STUDY_INCREMENT, record_study
+
+    p, _ = LessonProgress.objects.get_or_create(user=user, lesson=lesson)
+    if step is not None:
+        p.step = max(0, min(step, len(lesson.steps)))
+    if bookmarked is not None:
+        p.bookmarked = bookmarked
+    if notes is not None:
+        p.notes = notes[:MAX_NOTES]
+    elapsed = max(0, min(int(elapsed or 0), MAX_STUDY_INCREMENT))
+    p.seconds += elapsed
+    p.save()
+    record_study(user, elapsed)
+    return p
+
+
+def check_answer(user, lesson, step_index, choice=None, response=None, confidence=None):
+    """Grade a knowledge check. Only the first attempt counts toward mastery; retries are for learning.
+    Takes a structured `response` for any question kind, or the older `choice` for multiple choice."""
+    from . import graders
+    from .practice import record, response_of
+
+    step = lesson.steps[step_index] if 0 <= step_index < len(lesson.steps) else None
+    if not step or step["kind"] != "check":
+        return None
+    q = Question.objects.select_related("skill").get(slug=step["question"])
+    resp = response_of(q, choice, "", response)
+    if q.kind == Question.Kind.MCQ and not (isinstance(resp.get("choice"), int) and 0 <= resp["choice"] < len(q.choices)):
+        return None
+    with transaction.atomic():
+        if not Answer.objects.filter(user=user, question=q, source=Answer.Source.LESSON).exists():
+            correct, _ = record(user, q, resp.get("choice"), resp.get("text", ""), Answer.Source.LESSON,
+                                response=resp, confidence=confidence)
+        else:
+            correct = graders.is_correct(q, resp)
+        p, _ = LessonProgress.objects.get_or_create(user=user, lesson=lesson)
+        if correct and not p.check_passed:
+            p.check_passed = True
+            p.save(update_fields=["check_passed", "updated_at"])
+    feedback = (q.choice_feedback or {}).get(str(resp.get("choice")), "") if q.kind == Question.Kind.MCQ else ""
+    return {"correct": correct, "explanation": q.explanation if correct else "", "feedback": "" if correct else feedback}
+
+
+def complete_lesson(user, lesson):
+    from .services import get_profile
+
+    from .blocks import gated
+
+    has_check = gated(lesson.steps)
+    with transaction.atomic():
+        p, _ = LessonProgress.objects.select_for_update().get_or_create(user=user, lesson=lesson)
+        if has_check and not p.check_passed:
+            return None
+        first = p.completed_at is None
+        if first:
+            p.completed_at = timezone.now()
+        p.step = len(lesson.steps)
+        p.save()
+        xp = 0
+        if first:
+            profile = get_profile(user)
+            profile.xp += LESSON_XP
+            profile.save(update_fields=["xp"])
+            xp = LESSON_XP
+        skills = list(lesson.skills.all())
+        moved = mastery.update_mastery(user, [s.id for s in skills])
+    return {
+        "xp": xp, "minutes": round(p.seconds / 60),
+        "skills": [{"slug": s.slug, "name": s.name, "from": LEVEL_NAMES[moved[s.id][0]], "to": LEVEL_NAMES[moved[s.id][1]]}
+                   for s in skills if s.id in moved],
+    }
+
+
+# ---------- Skill map ----------
+
+LANES = 4
+
+
+def _layout(skills, prereqs):
+    """One column per unit (at most four), skills top to bottom. A skill always sits below every
+    prerequisite shown on the map, so lines run downward."""
+    ids = {s.id for s in skills}
+    units = []
+    for s in skills:
+        if s.domain_id not in units:
+            units.append(s.domain_id)
+    lane_of = {u: i % LANES for i, u in enumerate(units)}
+    depth = {}
+
+    def d(sid, seen=()):
+        if sid not in depth:
+            ps = [p for p in prereqs.get(sid, []) if p in ids and p not in seen]
+            depth[sid] = 1 + max((d(p, seen + (sid,)) for p in ps), default=-1)
+        return depth[sid]
+
+    for s in skills:
+        d(s.id)
+    pos, next_row = {}, {lane: 0 for lane in range(LANES)}
+    for s in sorted(skills, key=lambda s: (depth[s.id], units.index(s.domain_id), s.order)):
+        lane = lane_of[s.domain_id]
+        above = [pos[p][0] for p in prereqs.get(s.id, []) if p in pos]
+        row = max([next_row[lane]] + [r + 1 for r in above])
+        pos[s.id] = (row, lane)
+        next_row[lane] = row + 1
+    return pos, (max(r for r, _ in pos.values()) + 1) if pos else 0
+
+
+def skill_map(user, section):
+    learner = Learner(user)
+    skills = list(Skill.objects.filter(domain__section=section).select_related("domain").prefetch_related("lessons").order_by("domain__order", "order"))
+    lesson, _ = up_next(user, [section], learner, weak_slugs(user, section.exam))
+    current_skills = {s.id for s in lesson.skills.all()} if lesson else set()
+    answers, hard_days = mastery.skill_evidence(user, [s.id for s in skills])
+    pos, rows = _layout(skills, learner.prereqs)
+    ids = {s.id for s in skills}
+    by_id = {s.id: s for s in skills}
+    outside = {p for s in skills for p in learner.prereqs.get(s.id, []) + learner.unlocks.get(s.id, []) if p not in ids}
+    by_id.update({s.id: s for s in Skill.objects.filter(id__in=outside)})
+    nodes = []
+    for s in skills:
+        status = learner.status(s.id)
+        lvl = learner.level(s.id)
+        nodes.append({
+            "slug": s.slug, "name": s.name, "unit": s.domain.name, "description": s.description,
+            "level": lvl, "status": status, "current": s.id in current_skills,
+            "pct": mastery.progress_pct(lvl, answers[s.id], hard_days[s.id], learner.lesson_started(s.id)),
+            "row": pos[s.id][0], "lane": pos[s.id][1],
+            "requires": [by_id[p].name for p in learner.prereqs.get(s.id, [])],
+            "unlocks": [by_id[u].name for u in learner.unlocks.get(s.id, [])],
+            "lesson": next((l.slug for l in s.lessons.all()), None),
+        })
+    edges = [{"from": by_id[p].slug, "to": s.slug} for s in skills for p in learner.prereqs.get(s.id, []) if p in ids]
+    counts = {k: sum(1 for n in nodes if n["status"] in v) for k, v in
+              {"mastered": "m", "learning": "fp", "not_started": "n", "locked": "l"}.items()}
+    return {"course": {"slug": section.slug, "title": course_title(section), "exam_label": exam_label(section.exam)},
+            "nodes": nodes, "edges": edges, "rows": rows, "counts": counts,
+            "selected": next((n["slug"] for n in nodes if n["current"]), nodes[0]["slug"] if nodes else None)}
+
+
+def skill_payload(user, skill):
+    learner = Learner(user)
+    section = skill.domain.section
+    level = learner.level(skill.id)
+    answers, hard_days = mastery.skill_evidence(user, [skill.id])
+    all_answers = list(Answer.objects.filter(user=user, question__skill=skill).select_related("question").order_by("created_at", "id"))
+    by_diff = {d: [0, 0] for d in ("easy", "medium", "hard")}
+    for a in all_answers:
+        by_diff[a.question.difficulty][1] += 1
+        by_diff[a.question.difficulty][0] += a.correct
+    lessons = list(skill.lessons.select_related("chapter"))
+    next_name, reqs = mastery.requirements(level, bool(lessons), answers[skill.id], hard_days[skill.id])
+    lesson_rows = [{"slug": l.slug, "title": l.title, "minutes": l.minutes, "status": learner.lesson_state(l)} for l in lessons]
+    related = Skill.objects.filter(id__in=set(learner.prereqs.get(skill.id, [])) | set(learner.unlocks.get(skill.id, [])))
+    rel = {s.id: s for s in related}
+    todo = next((l for l in lesson_rows if l["status"] != "done"), None)
+    steps = []
+    if todo:
+        steps.append({"label": f"{'Finish' if todo['status'] == 'in_progress' else 'Take'} the lesson ({todo['minutes']} min)",
+                      "to": f"/app/lessons/{todo['slug']}"})
+    if level >= 1 or not todo:
+        steps.append({"label": "Practice medium and hard questions", "to": f"/app/practice?skill={skill.slug}"})
+    if level >= 2:
+        steps.append({"label": "Come back for hard questions next week", "to": f"/app/practice?skill={skill.slug}"})
+    return {
+        "slug": skill.slug, "name": skill.name, "description": skill.description, "objectives": skill.objectives,
+        "course": {"slug": section.slug, "title": course_title(section)}, "unit": skill.domain.name,
+        "chapter": skill.chapter.slug if skill.chapter_id else None,
+        "level": level, "status": learner.status(skill.id), "locked": learner.locked(skill.id),
+        "pct": mastery.progress_pct(level, answers[skill.id], hard_days[skill.id], learner.lesson_started(skill.id)),
+        "next_level": next_name, "requirements": reqs,
+        "performance": {
+            "attempts": len(all_answers), "correct": sum(a.correct for a in all_answers),
+            "recent": [a.correct for a in all_answers[-20:]], "by_difficulty": by_diff,
+        },
+        "questions": mastery.questions_answered(user, skill.id),
+        "lessons": lesson_rows,
+        "next_steps": steps,
+        "prerequisites": [{"slug": rel[p].slug, "name": rel[p].name, "level": learner.level(p)} for p in learner.prereqs.get(skill.id, [])],
+        "unlocks": [{"slug": rel[u].slug, "name": rel[u].name, "level": learner.level(u)} for u in learner.unlocks.get(skill.id, [])],
+    }

@@ -1,0 +1,412 @@
+{
+ "diagnostic": "ACT-DX1",
+ "version": 1,
+ "scorer_version": "dx1-scorer-1.2",
+ "route": {
+  "M2H": "hard"
+ },
+ "composite": {
+  "estimate": 23,
+  "range": [
+   19,
+   25
+  ],
+  "reference_form": "A01"
+ },
+ "sections": {
+  "english": {
+   "questions": 10,
+   "correct": 8,
+   "theta": 0.62,
+   "estimate": 21,
+   "range": [
+    16,
+    25
+   ]
+  },
+  "math": {
+   "questions": 12,
+   "correct": 8,
+   "theta": 0.65,
+   "estimate": 25,
+   "range": [
+    20,
+    29
+   ]
+  },
+  "reading": {
+   "questions": 8,
+   "correct": 6,
+   "theta": 0.69,
+   "estimate": 22,
+   "range": [
+    16,
+    27
+   ]
+  }
+ },
+ "categories": [
+  {
+   "section": "english",
+   "category": "usage",
+   "label": "Usage: verbs, pronouns, agreement",
+   "act_category": "Conventions of Standard English",
+   "questions": 2,
+   "correct": 2,
+   "offset": 0.28,
+   "status": "on_track",
+   "confidence": "low",
+   "est_composite_gain": 0.0,
+   "est_section_gain": 0.0
+  },
+  {
+   "section": "english",
+   "category": "punct",
+   "label": "Punctuation",
+   "act_category": "Conventions of Standard English",
+   "questions": 2,
+   "correct": 2,
+   "offset": -0.06,
+   "status": "on_track",
+   "confidence": "low",
+   "est_composite_gain": 0.0,
+   "est_section_gain": 0.0
+  },
+  {
+   "section": "english",
+   "category": "sent",
+   "label": "Sentence structure",
+   "act_category": "Conventions of Standard English",
+   "questions": 2,
+   "correct": 1,
+   "offset": 0.02,
+   "status": "on_track",
+   "confidence": "low",
+   "est_composite_gain": 0.0,
+   "est_section_gain": 0.0
+  },
+  {
+   "section": "english",
+   "category": "lang",
+   "label": "Word choice and concision",
+   "act_category": "Knowledge of Language",
+   "questions": 1,
+   "correct": 1,
+   "offset": -0.06,
+   "status": "on_track",
+   "confidence": "low",
+   "est_composite_gain": 0.23,
+   "est_section_gain": 0.7
+  },
+  {
+   "section": "english",
+   "category": "rhet",
+   "label": "Writing strategy",
+   "act_category": "Production of Writing",
+   "questions": 2,
+   "correct": 1,
+   "offset": 0.02,
+   "status": "on_track",
+   "confidence": "low",
+   "est_composite_gain": 0.3,
+   "est_section_gain": 0.9
+  },
+  {
+   "section": "english",
+   "category": "trans",
+   "label": "Transitions",
+   "act_category": "Production of Writing",
+   "questions": 1,
+   "correct": 1,
+   "offset": 0.17,
+   "status": "on_track",
+   "confidence": "low",
+   "est_composite_gain": 0.0,
+   "est_section_gain": 0.0
+  },
+  {
+   "section": "math",
+   "category": "ies",
+   "label": "Essential skills: rates, percents, area",
+   "act_category": "Integrating Essential Skills",
+   "questions": 2,
+   "correct": 1,
+   "offset": 0.02,
+   "status": "on_track",
+   "confidence": "low",
+   "est_composite_gain": 0.24,
+   "est_section_gain": 0.7
+  },
+  {
+   "section": "math",
+   "category": "alg",
+   "label": "Algebra",
+   "act_category": "Preparing for Higher Math",
+   "questions": 2,
+   "correct": 1,
+   "offset": -0.19,
+   "status": "watch",
+   "confidence": "low",
+   "est_composite_gain": 0.33,
+   "est_section_gain": 1.0
+  },
+  {
+   "section": "math",
+   "category": "fun",
+   "label": "Functions",
+   "act_category": "Preparing for Higher Math",
+   "questions": 2,
+   "correct": 1,
+   "offset": 0.02,
+   "status": "on_track",
+   "confidence": "low",
+   "est_composite_gain": 0.33,
+   "est_section_gain": 1.0
+  },
+  {
+   "section": "math",
+   "category": "geo",
+   "label": "Geometry",
+   "act_category": "Preparing for Higher Math",
+   "questions": 2,
+   "correct": 1,
+   "offset": -0.11,
+   "status": "on_track",
+   "confidence": "low",
+   "est_composite_gain": 0.33,
+   "est_section_gain": 1.0
+  },
+  {
+   "section": "math",
+   "category": "nq",
+   "label": "Number and quantity",
+   "act_category": "Preparing for Higher Math",
+   "questions": 2,
+   "correct": 2,
+   "offset": 0.35,
+   "status": "on_track",
+   "confidence": "low",
+   "est_composite_gain": 0.07,
+   "est_section_gain": 0.2
+  },
+  {
+   "section": "math",
+   "category": "sp",
+   "label": "Statistics and probability",
+   "act_category": "Preparing for Higher Math",
+   "questions": 2,
+   "correct": 2,
+   "offset": 0.32,
+   "status": "on_track",
+   "confidence": "low",
+   "est_composite_gain": 0.15,
+   "est_section_gain": 0.5
+  },
+  {
+   "section": "reading",
+   "category": "kid",
+   "label": "Key ideas and details",
+   "act_category": "Key Ideas and Details",
+   "questions": 4,
+   "correct": 2,
+   "offset": -0.19,
+   "status": "watch",
+   "confidence": "medium",
+   "est_composite_gain": 0.85,
+   "est_section_gain": 2.5
+  },
+  {
+   "section": "reading",
+   "category": "cs",
+   "label": "Craft and structure",
+   "act_category": "Craft and Structure",
+   "questions": 2,
+   "correct": 2,
+   "offset": 0.32,
+   "status": "on_track",
+   "confidence": "low",
+   "est_composite_gain": 0.22,
+   "est_section_gain": 0.7
+  },
+  {
+   "section": "reading",
+   "category": "iki",
+   "label": "Using evidence and data",
+   "act_category": "Integration of Knowledge and Ideas",
+   "questions": 2,
+   "correct": 2,
+   "offset": 0.34,
+   "status": "on_track",
+   "confidence": "low",
+   "est_composite_gain": 0.17,
+   "est_section_gain": 0.5
+  }
+ ],
+ "priorities": {
+  "focus_first": [
+   {
+    "section": "reading",
+    "category": "kid",
+    "label": "Key ideas and details",
+    "status": "watch",
+    "est_composite_gain": 0.85,
+    "est_section_gain": 2.5
+   },
+   {
+    "section": "math",
+    "category": "alg",
+    "label": "Algebra",
+    "status": "watch",
+    "est_composite_gain": 0.33,
+    "est_section_gain": 1.0
+   }
+  ],
+  "combined_est_composite_gain": 1.2
+ },
+ "traps": {
+  "wrong_answers": 8,
+  "habits": [
+   {
+    "code": "wrong_quantity",
+    "description": "Solved for something other than what was asked",
+    "count": 2,
+    "skills": [
+     "alg.quadratic",
+     "ies.percent"
+    ],
+    "items": [
+     "M2H-1",
+     "M2H-4"
+    ]
+   },
+   {
+    "code": "out_of_scope",
+    "description": "Picked a choice the passage never discusses",
+    "count": 2,
+    "skills": [
+     "kid.inference",
+     "kid.sequence_cause"
+    ],
+    "items": [
+     "R04",
+     "R05"
+    ]
+   }
+  ],
+  "all": [
+   {
+    "code": "wrong_quantity",
+    "description": "Solved for something other than what was asked",
+    "count": 2,
+    "skills": [
+     "alg.quadratic",
+     "ies.percent"
+    ],
+    "items": [
+     "M2H-1",
+     "M2H-4"
+    ]
+   },
+   {
+    "code": "out_of_scope",
+    "description": "Picked a choice the passage never discusses",
+    "count": 2,
+    "skills": [
+     "kid.inference",
+     "kid.sequence_cause"
+    ],
+    "items": [
+     "R04",
+     "R05"
+    ]
+   },
+   {
+    "code": "dangling_modifier",
+    "description": "Left an opening phrase attached to the wrong noun",
+    "count": 1,
+    "skills": [
+     "sent.modifiers"
+    ],
+    "items": [
+     "E07"
+    ]
+   },
+   {
+    "code": "wrong_reason",
+    "description": "Picked the right yes or no for the wrong reason, or a reason the passage does not support",
+    "count": 1,
+    "skills": [
+     "rhet.purpose"
+    ],
+    "items": [
+     "E10"
+    ]
+   },
+   {
+    "code": "dropped_term",
+    "description": "Left out a term or constant",
+    "count": 1,
+    "skills": [
+     "geo.circles"
+    ],
+    "items": [
+     "M1-4"
+    ]
+   },
+   {
+    "code": "extraneous_root",
+    "description": "Kept a solution that does not check",
+    "count": 1,
+    "skills": [
+     "fun.exp_log"
+    ],
+    "items": [
+     "M2H-2"
+    ]
+   }
+  ]
+ },
+ "pacing": {
+  "modules": [
+   {
+    "module": "E",
+    "section": "english",
+    "seconds_used": 427,
+    "seconds_allowed": 420,
+    "blank": 0,
+    "rushed_wrong": 0,
+    "flags": []
+   },
+   {
+    "module": "M1",
+    "section": "math",
+    "seconds_used": 351,
+    "seconds_allowed": 420,
+    "blank": 0,
+    "rushed_wrong": 0,
+    "flags": []
+   },
+   {
+    "module": "M2H",
+    "section": "math",
+    "seconds_used": 311,
+    "seconds_allowed": 420,
+    "blank": 0,
+    "rushed_wrong": 0,
+    "flags": []
+   },
+   {
+    "module": "R",
+    "section": "reading",
+    "seconds_used": 374,
+    "seconds_allowed": 540,
+    "blank": 0,
+    "rushed_wrong": 2,
+    "flags": [
+     "rushing"
+    ]
+   }
+  ],
+  "summary": "rushing"
+ }
+}

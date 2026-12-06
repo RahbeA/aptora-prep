@@ -1,0 +1,108 @@
+{
+  "slug": "sat-percentages-backward",
+  "title": "Work backward from a percent change",
+  "minutes": 9,
+  "chapter": "sat-percentages",
+  "skills": [
+    "sat-percentages"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Turn the change into a multiplier.",
+      "body": [
+        "A percent increase of r% multiplies by **(1 + r/100)**. A decrease multiplies by **(1 − r/100)**. So a 15% increase is × 1.15 and a 30% discount is × 0.70.",
+        "To find the original value, write new = multiplier × original, then **divide**."
+      ],
+      "example": {
+        "lines": [
+          "original × 1.15 = new",
+          "original = new ÷ [[1.15]]"
+        ]
+      },
+      "aside": "**The trap:** taking 15% off the new price doesn't undo a 15% increase, because 15% of the new price is a bigger amount.",
+      "after": []
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "The price went up 15%.",
+      "setup": {
+        "text": "After a 15% increase, a used car costs $9,200. What was the price before the increase?"
+      },
+      "steps": [
+        {
+          "t": "Write the increase as a multiplier.",
+          "m": "15% increase  →  × 1.15"
+        },
+        {
+          "t": "Set up the equation with the original price p.",
+          "m": "1.15p = 9,200"
+        },
+        {
+          "t": "Divide both sides by 1.15.",
+          "m": "p = 8,000"
+        },
+        {
+          "t": "Check.",
+          "m": "8,000 × 1.15 = 9,200  ✓"
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "label": "Try it",
+      "title": "Headphones cost $42 after a 30% discount. What was the original price?",
+      "prompt": "Write the multiplier first, then divide.",
+      "choices": [
+        {
+          "label": "$29.40",
+          "correct": false,
+          "feedback": "That took 30% off $42 again. The $42 is already the discounted price."
+        },
+        {
+          "label": "$54.60",
+          "correct": false,
+          "feedback": "That adds 30% of $42. But the discount was 30% of the original, a bigger number."
+        },
+        {
+          "label": "$60",
+          "correct": true,
+          "feedback": "Right. 0.70p = 42, so p = 60. Check: 60 × 0.70 = 42."
+        },
+        {
+          "label": "$72",
+          "correct": false,
+          "feedback": "That adds $30 to $42. Percents aren't dollars."
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-lesson-percentages-check"
+    }
+  ],
+  "questions": [
+    {
+      "slug": "sat-lesson-percentages-check",
+      "skill": "sat-percentages",
+      "difficulty": "medium",
+      "prompt": "After a 25% increase, a concert ticket costs $60. What was the price before the increase?",
+      "choices": [
+        "$45",
+        "$48",
+        "$75",
+        "$35"
+      ],
+      "answer": 1,
+      "explanation": "1.25p = 60, so p = 60 ÷ 1.25 = 48. Check: 48 × 1.25 = 60.",
+      "feedback": {
+        "0": "That takes 25% off $60. But 25% of the original is smaller than 25% of $60. Divide by 1.25.",
+        "2": "That adds another 25%. The $60 is already the increased price, so divide by 1.25.",
+        "3": "That subtracts $25. A percent is a multiplier, not a dollar amount."
+      }
+    }
+  ]
+}

@@ -1,38 +1,169 @@
-import { CoursesSection } from "./components/CoursesSection";
-import { FAQSection } from "./components/FAQSection";
-import { FinalCTA } from "./components/FinalCTA";
-import { Footer } from "./components/Footer";
-import { HeroSection } from "./components/HeroSection";
-import { HowItWorks } from "./components/HowItWorks";
-import { Navbar } from "./components/Navbar";
-import { ParentSection } from "./components/ParentSection";
-import { ProblemSection } from "./components/ProblemSection";
-import { ProductPreview } from "./components/ProductPreview";
-import { SolutionSection } from "./components/SolutionSection";
-import { StickyCta } from "./components/StickyCta";
-import { StudentSection } from "./components/StudentSection";
-import { WaitlistSection } from "./components/WaitlistSection";
+import { lazy, Suspense, useEffect } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router";
+import { ToastProvider } from "./components/ds/feedback";
+import { findPost } from "./content/blog";
+import { PrefsEffects } from "./lib/account";
+import Maintenance from "./pages/Maintenance";
+import About from "./pages/About";
+import Blog from "./pages/Blog";
+import Exam from "./pages/Exam";
+import FAQ from "./pages/FAQ";
+import Home from "./pages/Home";
+import Legal from "./pages/Legal";
+import NotFound from "./pages/NotFound";
+import Parents from "./pages/Parents";
+import Pricing from "./pages/Pricing";
+import Waitlist from "./pages/Waitlist";
+import { paths, titleFor } from "./routes";
+
+const Assessment = lazy(() => import("./pages/app/Assessment"));
+const ActDiagnostic = lazy(() => import("./pages/app/ActDiagnostic"));
+const Dashboard = lazy(() => import("./pages/app/Dashboard"));
+const Onboarding = lazy(() => import("./pages/app/Onboarding"));
+const Results = lazy(() => import("./pages/app/Results"));
+const Lesson = lazy(() => import("./pages/app/Lesson"));
+const Practice = lazy(() => import("./pages/app/Practice"));
+const ReviewPage = lazy(() => import("./pages/app/Practice").then((m) => ({ default: m.ReviewPage })));
+const PracticeSession = lazy(() => import("./pages/app/PracticeSession"));
+const Tutor = lazy(() => import("./pages/app/Tutor"));
+const AssessmentsPage = lazy(() => import("./pages/app/Assessments"));
+const ProgressPage = lazy(() => import("./pages/app/Progress"));
+const GoalsPage = lazy(() => import("./pages/app/Progress").then((m) => ({ default: m.GoalsPage })));
+const FlashcardsPage = lazy(() => import("./pages/app/Flashcards"));
+const GamesPage = lazy(() => import("./pages/app/Games"));
+const GamePage = lazy(() => import("./pages/app/Games").then((m) => ({ default: m.GamePage })));
+const CoursesPage = lazy(() => import("./pages/app/Learn").then((m) => ({ default: m.CoursesPage })));
+const CoursePage = lazy(() => import("./pages/app/Learn").then((m) => ({ default: m.CoursePage })));
+const UnitPage = lazy(() => import("./pages/app/Learn").then((m) => ({ default: m.UnitPage })));
+const ChapterPage = lazy(() => import("./pages/app/Learn").then((m) => ({ default: m.ChapterPage })));
+const SkillsPage = lazy(() => import("./pages/app/Skills").then((m) => ({ default: m.SkillsPage })));
+const SkillPage = lazy(() => import("./pages/app/Skills").then((m) => ({ default: m.SkillPage })));
+const ProfilePage = lazy(() => import("./pages/app/Account").then((m) => ({ default: m.ProfilePage })));
+const SettingsPage = lazy(() => import("./pages/app/Account").then((m) => ({ default: m.SettingsPage })));
+const NotificationsPage = lazy(() => import("./pages/app/Notifications"));
+const SearchPage = lazy(() => import("./pages/app/Search"));
+const AceCustomizePage = lazy(() => import("./pages/app/AceCustomize"));
+const ParentOnboarding = lazy(() => import("./pages/parent/Onboarding"));
+const ParentDashboard = lazy(() => import("./pages/parent/Dashboard"));
+const ParentStudent = lazy(() => import("./pages/parent/Student"));
+const ParentReports = lazy(() => import("./pages/parent/Reports"));
+const ParentSettings = lazy(() => import("./pages/parent/Settings"));
+const OpsLogin = lazy(() => import("./pages/ops/Login").then((m) => ({ default: m.OpsLogin })));
+const OpsAccept = lazy(() => import("./pages/ops/Login").then((m) => ({ default: m.OpsAccept })));
+const OpsAnalytics = lazy(() => import("./pages/ops/Analytics"));
+const OpsDatabase = lazy(() => import("./pages/ops/Database"));
+const OpsUserDetail = lazy(() => import("./pages/ops/UserDetail"));
+const OpsContent = lazy(() => import("./pages/ops/Content"));
+const OpsForms = lazy(() => import("./pages/ops/Forms"));
+const OpsAudit = lazy(() => import("./pages/ops/Audit"));
+const OpsControl = lazy(() => import("./pages/ops/Control"));
+const OpsAdmins = lazy(() => import("./pages/ops/Admins"));
+const OpsSettings = lazy(() => import("./pages/ops/Settings"));
+const Auth = lazy(() => import("./pages/Auth"));
+const DesignSystem = lazy(() => import("./pages/dev/Showcase").then((m) => ({ default: m.DesignSystem })));
+const States = lazy(() => import("./pages/dev/Showcase").then((m) => ({ default: m.States })));
+
+export const pageTitle = (pathname: string) => titleFor(pathname, (slug) => findPost(slug)?.title);
 
 export default function App() {
   return (
-    <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">Skip to content</a>
-      <Navbar />
-      <main id="main">
-        <HeroSection />
-        <ProblemSection />
-        <SolutionSection />
-        <CoursesSection />
-        <ProductPreview />
-        <StudentSection />
-        <ParentSection />
-        <HowItWorks />
-        <WaitlistSection />
-        <FAQSection />
-        <FinalCTA />
-      </main>
-      <Footer />
-      <StickyCta />
-    </>
+    <ToastProvider>
+      <RouteEffects />
+      <PrefsEffects />
+      {/* Signed-in and auth pages load on demand, so public pages stay small. */}
+      <Suspense fallback={<div className="grid min-h-svh place-items-center text-slate" role="status">Loading…</div>}>
+      <Routes>
+        <Route path={paths.home} element={<Home />} />
+        <Route path={paths.sat} element={<Exam exam="sat" />} />
+        <Route path={paths.act} element={<Exam exam="act" />} />
+        <Route path={paths.pricing} element={<Pricing />} />
+        <Route path={paths.parents} element={<Parents />} />
+        <Route path={paths.about} element={<About />} />
+        <Route path={paths.faq} element={<FAQ />} />
+        <Route path={paths.terms} element={<Legal page="terms" />} />
+        <Route path={paths.privacy} element={<Legal page="privacy" />} />
+        <Route path={paths.contact} element={<Legal page="contact" />} />
+        <Route path={paths.blog} element={<Blog />} />
+        <Route path="/blog/:slug" element={<Blog />} />
+        <Route path={paths.login} element={<Auth view="login" />} />
+        <Route path={paths.signup} element={<Auth view="signup" />} />
+        <Route path={paths.forgot} element={<Auth view="forgot" />} />
+        <Route path={paths.reset} element={<Auth view="reset" />} />
+        <Route path={paths.verify} element={<Auth view="verify" />} />
+        <Route path={paths.waitlist} element={<Waitlist />} />
+
+        {/* Student app */}
+        <Route path={paths.dashboard} element={<Dashboard />} />
+        <Route path={paths.onboarding} element={<Onboarding />} />
+        <Route path={`${paths.assessments}/:id`} element={<Assessment />} />
+        <Route path={paths.actDiagnostic} element={<ActDiagnostic />} />
+        <Route path="/app/results/:id" element={<Results />} />
+        <Route path={paths.courses} element={<CoursesPage />} />
+        <Route path="/app/courses/:course" element={<CoursePage />} />
+        <Route path="/app/courses/:course/units/:unit" element={<UnitPage />} />
+        <Route path="/app/chapters/:chapter" element={<ChapterPage />} />
+        <Route path="/app/lessons/:lesson" element={<Lesson />} />
+        <Route path={paths.practice} element={<Practice />} />
+        <Route path="/app/practice/session/:id" element={<PracticeSession />} />
+        <Route path={paths.review} element={<ReviewPage />} />
+        <Route path={paths.flashcards} element={<FlashcardsPage />} />
+        <Route path={paths.assessments} element={<AssessmentsPage />} />
+        <Route path={paths.games} element={<GamesPage />} />
+        <Route path="/app/games/:slug" element={<GamePage />} />
+        <Route path={paths.tutor} element={<Tutor />} />
+        <Route path="/app/tutor/:id" element={<Tutor />} />
+        <Route path={paths.progress} element={<ProgressPage />} />
+        <Route path={paths.skills} element={<SkillsPage />} />
+        <Route path="/app/skills/:skill" element={<SkillPage />} />
+        <Route path={paths.goals} element={<GoalsPage />} />
+        <Route path={paths.achievements} element={<GoalsPage />} />
+        <Route path={paths.profile} element={<ProfilePage />} />
+        <Route path={paths.settings} element={<SettingsPage />} />
+        <Route path={paths.notifications} element={<NotificationsPage role="student" />} />
+        <Route path={paths.search} element={<SearchPage />} />
+        <Route path={paths.aceCustomize} element={<AceCustomizePage />} />
+
+        {/* Parent app */}
+        <Route path={paths.parentDashboard} element={<ParentDashboard />} />
+        <Route path={paths.parentOnboarding} element={<ParentOnboarding />} />
+        <Route path={paths.parentStudents} element={<ParentStudent />} />
+        <Route path={paths.parentReports} element={<ParentReports />} />
+        <Route path={paths.parentSettings} element={<ParentSettings />} />
+        <Route path={paths.parentNotifications} element={<NotificationsPage role="parent" />} />
+
+        {/* System */}
+        <Route path={paths.maintenance} element={<Maintenance />} />
+        <Route path={paths.designSystem} element={<DesignSystem />} />
+        <Route path={paths.states} element={<States />} />
+        {/* Admin console (separate admin accounts with two-factor) */}
+        <Route path="/ops" element={<Navigate to="/ops/analytics" replace />} />
+        <Route path="/ops/login" element={<OpsLogin />} />
+        <Route path="/ops/accept" element={<OpsAccept />} />
+        <Route path="/ops/analytics" element={<OpsAnalytics />} />
+        <Route path="/ops/database" element={<OpsDatabase />} />
+        <Route path="/ops/database/users/:id" element={<OpsUserDetail />} />
+        <Route path="/ops/database/:table" element={<OpsDatabase />} />
+        <Route path="/ops/content" element={<OpsContent />} />
+        <Route path="/ops/forms" element={<OpsForms />} />
+        <Route path="/ops/audit" element={<OpsAudit />} />
+        <Route path="/ops/control" element={<OpsControl />} />
+        <Route path="/ops/admins" element={<OpsAdmins />} />
+        <Route path="/ops/settings" element={<OpsSettings />} />
+
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+      </Suspense>
+    </ToastProvider>
   );
+}
+
+/** On client-side navigation: update the tab title and start at the top (or at #hash). */
+function RouteEffects() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    document.title = pageTitle(pathname);
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
 }

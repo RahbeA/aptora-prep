@@ -57,3 +57,34 @@ export function Bar({ value, className = "" }: { value: number; className?: stri
     </div>
   );
 }
+
+/** Skill-level pips: three segments, `filled` of them colored. Used for mastery everywhere. */
+export function Pips({
+  filled,
+  color = "bg-blue",
+  size = "sm",
+  label,
+}: {
+  filled: number;
+  color?: string;
+  size?: "sm" | "md";
+  label?: string;
+}) {
+  const dim = size === "md" ? "h-[9px] w-[18px]" : "h-2 w-4";
+  return (
+    <span className="flex gap-[3px]" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      {[0, 1, 2].map((i) => (
+        <span key={i} className={`${dim} rounded-[2px] ${i < filled ? color : "bg-line"}`} />
+      ))}
+    </span>
+  );
+}
+
+/** Small uppercase label above a section heading. */
+export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
+  return (
+    <p className={`text-[13px] font-semibold uppercase tracking-[0.07em] ${light ? "text-blue-300" : "text-blue-deep"}`}>
+      {children}
+    </p>
+  );
+}

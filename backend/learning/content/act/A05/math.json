@@ -1,0 +1,797 @@
+{
+ "section": "math",
+ "form": "A05",
+ "time_minutes": 50,
+ "directions": "Work each problem and pick the best answer. If a problem is taking too long, move on and come back to it. A calculator is allowed for the whole section. Unless a problem says otherwise, figures may not be drawn to scale, all figures lie in a plane, \"line\" means a straight line, and \"average\" means the arithmetic mean.",
+ "items": [
+  {
+   "num": 1,
+   "skill": "sp.probability",
+   "difficulty": 1,
+   "stem": "An integer from 1 through 40, inclusive, is chosen at random. What is the probability that the integer is a multiple of 4?",
+   "choices": [
+    "1/4",
+    "11/40",
+    "1/3",
+    "3/4"
+   ],
+   "answer": 0,
+   "explanation": "There are 10 such integers from 1 to 40, so the probability is 10/40 = 1/4.",
+   "template": "prob_property",
+   "verified": true
+  },
+  {
+   "num": 2,
+   "skill": "ies.mean",
+   "difficulty": 1,
+   "stem": "Sofia's scores on the first 4 tests in a class were 92, 74, 95, and 73. What score must Sofia earn on test 5 so that the average of all 5 scores is exactly 82 ?",
+   "choices": [
+    "74",
+    "76",
+    "80",
+    "81"
+   ],
+   "answer": 1,
+   "explanation": "An average of 82 on 5 tests requires a total of 5 × 82 = 410 points. The first 4 scores total 334, so the last score must be 410 − 334 = 76.",
+   "template": "mean_missing",
+   "verified": true
+  },
+  {
+   "num": 3,
+   "skill": "geo.coordinate",
+   "difficulty": 1,
+   "stem": "In the standard (x,y) coordinate plane, what is the midpoint of the segment with endpoints (6, −3) and (−2, 5) ?",
+   "choices": [
+    "(−4, 4)",
+    "(4, 2)",
+    "(2, 1)",
+    "(2, −4)"
+   ],
+   "answer": 2,
+   "explanation": "Average the coordinates: ((6 + −2)/2, (−3 + 5)/2) = (2, 1).",
+   "template": "midpoint",
+   "verified": true
+  },
+  {
+   "num": 4,
+   "skill": "ies.ratio_rate",
+   "difficulty": 1,
+   "stem": "A sailboat travels at a constant speed of 60 miles per hour. What is this speed in feet per second? (Note: 1 mile = 5,280 feet)",
+   "choices": [
+    "450/11",
+    "77",
+    "88",
+    "5,280"
+   ],
+   "answer": 2,
+   "explanation": "60 × 5,280 ÷ 3,600 = 88 feet per second (multiply by feet per mile, divide by seconds per hour).",
+   "template": "unit_convert",
+   "verified": true
+  },
+  {
+   "num": 5,
+   "skill": "ies.area_perimeter",
+   "difficulty": 1,
+   "stem": "A rectangular room is 13 feet long and 18 feet wide. Artificial turf costs $2.50 per square foot. What is the cost to cover the entire floor?",
+   "choices": [
+    "$155.00",
+    "$585.00",
+    "$643.00",
+    "$1,170.00"
+   ],
+   "answer": 1,
+   "explanation": "Area = 13 × 18 = 234 square feet, and 234 × $2.50 = $585.00. Using the perimeter instead of the area is the trap.",
+   "template": "carpet_cost",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 6,
+   "skill": "ies.percent",
+   "difficulty": 1,
+   "stem": "The number of subscribers to a newsletter decreased from 250 to 200. By what percent did the number decrease?",
+   "choices": [
+    "15%",
+    "18%",
+    "20%",
+    "50%"
+   ],
+   "answer": 2,
+   "explanation": "Percent change = change ÷ original = 50 ÷ 250 = 0.20, or 20%. Dividing by the new value instead is a common mistake.",
+   "template": "percent_change",
+   "verified": true
+  },
+  {
+   "num": 7,
+   "skill": "ies.percent",
+   "difficulty": 1,
+   "stem": "Noah earns a weekly salary of $300 plus a 6% commission on sales. Last week Noah had $4,500 in sales. What were Noah's total earnings for the week?",
+   "choices": [
+    "$270",
+    "$513",
+    "$570",
+    "$670"
+   ],
+   "answer": 2,
+   "explanation": "Commission = 6% of $4,500 = $270. Adding the $300 salary gives $570.",
+   "template": "commission",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 8,
+   "skill": "ies.area_perimeter",
+   "difficulty": 1,
+   "stem": "A rectangular lawn measures 20 feet by 14 feet. A walkway 4 feet wide surrounds it on all sides. What is the area, in square feet, of the walkway alone?",
+   "choices": [
+    "272",
+    "280",
+    "336",
+    "616"
+   ],
+   "answer": 2,
+   "explanation": "The outer rectangle is 28 by 22 = 616 square feet. Subtracting the inner 280 leaves 336. Multiplying the perimeter by 4 misses the four corners.",
+   "template": "path_area",
+   "verified": true
+  },
+  {
+   "num": 9,
+   "skill": "alg.linear",
+   "difficulty": 1,
+   "stem": "What is the slope of the line through (4, −5) and (1, 4) in the standard (x,y) coordinate plane?",
+   "choices": [
+    "−6",
+    "−5",
+    "−4",
+    "−3"
+   ],
+   "answer": 3,
+   "explanation": "Slope = (change in y) ÷ (change in x) = (4 − −5) ÷ (1 − 4) = −3. Flipping the ratio gives run over rise.",
+   "template": "slope_two_points",
+   "verified": true
+  },
+  {
+   "num": 10,
+   "skill": "alg.quadratic",
+   "difficulty": 1,
+   "stem": "Which of the following expressions is equivalent to x² − 4x − 21 ?",
+   "choices": [
+    "(x + 3)(x − 7)",
+    "(x + 7)(x − 3)",
+    "(x + 3)(x + 7)",
+    "(x − 3)(x − 7)"
+   ],
+   "answer": 0,
+   "explanation": "Find two numbers whose product is −21 and whose sum is −4: 3 and −7. So the expression factors as (x + 3)(x − 7).",
+   "template": "factor_quadratic",
+   "verified": true
+  },
+  {
+   "num": 11,
+   "skill": "alg.systems",
+   "difficulty": 1,
+   "stem": "A theater sold 240 tickets in one day. Adult tickets cost $15 each, and student tickets cost $10 each. Total ticket sales were $2,870. How many adult tickets were sold?",
+   "choices": [
+    "94",
+    "104",
+    "120",
+    "146"
+   ],
+   "answer": 0,
+   "explanation": "With a + s = 240 and 15a + 10s = 2,870, substitute s = 240 − a: 5a + 2,400 = 2,870, so a = 94. The value 146 is the number of student tickets.",
+   "template": "tickets_system",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 12,
+   "skill": "fun.evaluate",
+   "difficulty": 1,
+   "stem": "The height h, in feet, of a ball t seconds after it is thrown upward is modeled by h(t) = −16t² + 96t + 8. What is the height of the ball, in feet, 1.5 seconds after it is thrown?",
+   "choices": [
+    "80",
+    "108",
+    "116",
+    "188"
+   ],
+   "answer": 2,
+   "explanation": "−16(1.5)² + 96(1.5) + 8 = −36 + 144 + 8 = 116.",
+   "template": "projectile",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 13,
+   "skill": "nq.matrix",
+   "difficulty": 1,
+   "stem": "Matrix M is shown below. Which of the following matrices is equal to 4M ?\n\nM = [ −5  −2 ; 1  −3 ]",
+   "choices": [
+    "[ 4  −12 ; −20  −8 ]",
+    "[ −20  −8 ; 4  −12 ]",
+    "[ −1  2 ; 5  1 ]",
+    "[ −20  −8 ; 1  −3 ]"
+   ],
+   "answer": 1,
+   "explanation": "Multiplying a matrix by a number multiplies every entry by it, so each entry of M is multiplied by 4. Adding 4 to each entry is a common mix-up.",
+   "template": "matrix_scalar",
+   "verified": true
+  },
+  {
+   "num": 14,
+   "skill": "ies.percent",
+   "difficulty": 1,
+   "stem": "In a survey of 120 people, 12 said they bike to work. What percent is that?",
+   "choices": [
+    "5%",
+    "10%",
+    "11.1%",
+    "15%"
+   ],
+   "answer": 1,
+   "explanation": "Percent = part ÷ whole × 100 = 12 ÷ 120 × 100 = 10%.",
+   "template": "percent_of",
+   "verified": true
+  },
+  {
+   "num": 15,
+   "skill": "ies.ratio_rate",
+   "difficulty": 1,
+   "stem": "A recipe that serves 4 people uses 5/2 cups of flour. At this rate, how many cups of flour are needed to serve 6 people?",
+   "choices": [
+    "15/4",
+    "17/4",
+    "9/2",
+    "15"
+   ],
+   "answer": 0,
+   "explanation": "Scale by 6/4: 5/2 × 6/4 = 15/4. Adding 2 instead of scaling is a common trap.",
+   "template": "recipe_scale",
+   "verified": true
+  },
+  {
+   "num": 16,
+   "skill": "fun.evaluate",
+   "difficulty": 2,
+   "stem": "Selected values of the functions f and g are given in the table below. What is the value of f(g(4)) ?",
+   "choices": [
+    "1",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "explanation": "Work from the inside out: g(4) = 1, then f(1) = 3. Evaluating g(f(4)) reverses the order.",
+   "template": "compose_table",
+   "verified": true,
+   "table": {
+    "headers": [
+     "x",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "rows": [
+     [
+      "f(x)",
+      "3",
+      "2",
+      "1",
+      "5",
+      "4"
+     ],
+     [
+      "g(x)",
+      "2",
+      "4",
+      "3",
+      "1",
+      "5"
+     ]
+    ]
+   }
+  },
+  {
+   "num": 17,
+   "skill": "fun.exp_log",
+   "difficulty": 2,
+   "stem": "The population of a town is 1,200 and grows by 5% each year. To the nearest whole number, what will it be after 6 years?",
+   "choices": [
+    "1,532",
+    "1,560",
+    "1,608",
+    "1,620"
+   ],
+   "answer": 2,
+   "explanation": "Each year multiplies the amount by 1.05, so after 6 years: 1,200 × 1.05^6 ≈ 1,608. Adding 5% of the original each year (simple change) is a trap.",
+   "template": "exp_growth",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 18,
+   "skill": "fun.graphs",
+   "difficulty": 2,
+   "stem": "What is the vertex of the parabola y = x² − 4x − 4 in the standard (x,y) coordinate plane?",
+   "choices": [
+    "(−8, 2)",
+    "(2, −8)",
+    "(−2, −8)",
+    "(2, −4)"
+   ],
+   "answer": 1,
+   "explanation": "x = −b/(2a) = 4/2 = 2. Substituting gives y = −8, so the vertex is (2, −8).",
+   "template": "vertex",
+   "verified": true
+  },
+  {
+   "num": 19,
+   "skill": "fun.graphs",
+   "difficulty": 2,
+   "stem": "The graph of y = x² is shifted 4 units to the right and 6 units up. Which equation describes the new graph?",
+   "choices": [
+    "y = (x − 4)² + 6",
+    "y = (x − 4)² − 6",
+    "y = (x + 4)² + 6",
+    "y = (x + 4)² − 6"
+   ],
+   "answer": 0,
+   "explanation": "A horizontal shift of +4 replaces x with (x − 4). The sign inside the parentheses is the opposite of the direction you might expect. A vertical shift of +6 is added outside: y = (x − 4)² + 6.",
+   "template": "parabola_shift",
+   "verified": true
+  },
+  {
+   "num": 20,
+   "skill": "sp.stats",
+   "difficulty": 2,
+   "stem": "A group of 25 students reported how many siblings they have. The results are shown in the table below. What is the mean number of siblings per student?",
+   "choices": [
+    "1.36",
+    "1.4",
+    "1.44",
+    "1.94"
+   ],
+   "answer": 2,
+   "explanation": "The total number of siblings is 0·7 + 1·7 + 2·5 + 3·5 + 4·1 = 36. Dividing by 25 students gives 1.44. Averaging 0–4 without weights is a trap.",
+   "template": "freq_mean",
+   "verified": true,
+   "table": {
+    "headers": [
+     "Number of siblings",
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "rows": [
+     [
+      "Number of students",
+      "7",
+      "7",
+      "5",
+      "5",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "num": 21,
+   "skill": "alg.linear",
+   "difficulty": 2,
+   "stem": "Which of the following is the solution set of −5x + 8 < −2 ?",
+   "choices": [
+    "x > −2",
+    "x < 2",
+    "x < −2",
+    "x > 2"
+   ],
+   "answer": 3,
+   "explanation": "Subtract 8: −5x < −10. Dividing by a negative number flips the inequality: x > 2.",
+   "template": "neg_inequality",
+   "verified": true
+  },
+  {
+   "num": 22,
+   "skill": "nq.radicals_exponents",
+   "difficulty": 2,
+   "stem": "How many integers are greater than 8/7 and less than 248/21 ?",
+   "choices": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "answer": 3,
+   "explanation": "8/7 ≈ 1.14 and 248/21 ≈ 11.81, so the integers run from 2 to 11: that's 10 integers.",
+   "template": "integers_between",
+   "verified": true
+  },
+  {
+   "num": 23,
+   "skill": "nq.complex",
+   "difficulty": 2,
+   "stem": "For i = √−1, what is the product (5 − 3i)(−2 − 3i) ?",
+   "choices": [
+    "−1 − 8i",
+    "−10 + 9i",
+    "−19 − 9i",
+    "−1 − 21i"
+   ],
+   "answer": 2,
+   "explanation": "FOIL: -10 + -15i + 6i + 9i². Since i² = −1, the i² term becomes −9, giving −19 − 9i. Treating i² as +1 is the main trap.",
+   "template": "complex_product",
+   "verified": true
+  },
+  {
+   "num": 24,
+   "skill": "geo.triangles",
+   "difficulty": 2,
+   "stem": "At the same time of day, a person 5 feet tall casts a shadow 2 feet long, and a statue casts a shadow 30 feet long. Assuming level ground, how tall is the statue, in feet?",
+   "choices": [
+    "12",
+    "33",
+    "67",
+    "75"
+   ],
+   "answer": 3,
+   "explanation": "Similar triangles: 5/2 = h/30, so h = 75. Setting up the ratio upside down is the usual mistake.",
+   "template": "shadows",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 25,
+   "skill": "alg.expressions",
+   "difficulty": 2,
+   "stem": "What is the product of the solutions to the equation |2x − 5| = 7 ?",
+   "choices": [
+    "−6",
+    "−1",
+    "5",
+    "6"
+   ],
+   "answer": 0,
+   "explanation": "Split into two equations: 2x − 5 = 7 or 2x − 5 = −7, giving x = 6 and x = −1. Their product is −6.",
+   "template": "abs_value_eq",
+   "verified": true
+  },
+  {
+   "num": 26,
+   "skill": "fun.sequences",
+   "difficulty": 2,
+   "stem": "The first term of an arithmetic sequence is 3, and the common difference is −3. What is the 40th term of the sequence?",
+   "choices": [
+    "−114",
+    "−111",
+    "−103",
+    "117"
+   ],
+   "answer": 0,
+   "explanation": "aₙ = a₁ + (n − 1)d = 3 + 39(−3) = −114. Using n instead of n − 1 is a common slip.",
+   "template": "arith_seq",
+   "verified": true
+  },
+  {
+   "num": 27,
+   "skill": "geo.coordinate",
+   "difficulty": 2,
+   "stem": "What is the distance between the points (−2, −4) and (6, 11) in the standard (x,y) coordinate plane?",
+   "choices": [
+    "√79",
+    "√241",
+    "17",
+    "23"
+   ],
+   "answer": 2,
+   "explanation": "√((6 − −2)² + (11 − −4)²) = √(64 + 225) = 17.",
+   "template": "distance",
+   "verified": true
+  },
+  {
+   "num": 28,
+   "skill": "alg.expressions",
+   "difficulty": 2,
+   "stem": "The formula P = 2(L + W) relates the perimeter P of a rectangle with length L and width W. Which of the following expresses W in terms of the other variables?",
+   "choices": [
+    "W = (P − L)/2",
+    "W = P/(2L)",
+    "W = P/2 − L",
+    "W = P − 2L"
+   ],
+   "answer": 2,
+   "explanation": "Divide by 2: P/2 = L + W, so W = P/2 − L.",
+   "template": "solve_formula",
+   "verified": true
+  },
+  {
+   "num": 29,
+   "skill": "geo.coordinate",
+   "difficulty": 2,
+   "stem": "A line in the standard (x,y) coordinate plane is perpendicular to the line y = (−3/2)x − 1. What is the slope of the line?",
+   "choices": [
+    "−3/2",
+    "−2/3",
+    "1/2",
+    "2/3"
+   ],
+   "answer": 3,
+   "explanation": "Perpendicular slopes are negative reciprocals: −1 ÷ (−3/2) = 2/3.",
+   "template": "perp_slope",
+   "verified": true
+  },
+  {
+   "num": 30,
+   "skill": "fun.sequences",
+   "difficulty": 2,
+   "stem": "The first term of a geometric sequence is 4, and each term after the first is 3 times the previous term. What is the 7th term?",
+   "choices": [
+    "2,916",
+    "3,208",
+    "8,748",
+    "2,985,984"
+   ],
+   "answer": 0,
+   "explanation": "aₙ = a₁·r^(n−1) = 4·3^6 = 2,916.",
+   "template": "geo_seq",
+   "verified": true
+  },
+  {
+   "num": 31,
+   "skill": "geo.circles",
+   "difficulty": 2,
+   "stem": "A circle in the standard (x,y) coordinate plane has center (−4, −6) and passes through the point (−7, −6). Which of the following is an equation of the circle?",
+   "choices": [
+    "(x + 4)² + (y + 6)² = 3",
+    "(x + 4)² + (y + 6)² = 9",
+    "(x − 4)² + (y − 6)² = 9",
+    "(x − 4)² + (y + 6)² = 9"
+   ],
+   "answer": 1,
+   "explanation": "The radius is the distance from the center to the point: √(3² + 0²) = 3. So r² = 9, and the center gives (x + 4)² + (y + 6)² = 9. Forgetting to square the radius is a common trap.",
+   "template": "circle_eq",
+   "verified": true
+  },
+  {
+   "num": 32,
+   "skill": "sp.counting",
+   "difficulty": 2,
+   "stem": "In a group of 50 students, 22 take Spanish, 21 take French, and 10 take both. How many students take neither Spanish nor French?",
+   "choices": [
+    "7",
+    "10",
+    "15",
+    "17"
+   ],
+   "answer": 3,
+   "explanation": "Students in at least one = 22 + 21 − 10 = 33 (subtract the overlap once). Neither = 50 − 33 = 17.",
+   "template": "venn",
+   "verified": true
+  },
+  {
+   "num": 33,
+   "skill": "geo.circles",
+   "difficulty": 2,
+   "stem": "A circle has a radius of 9 inches. What is the area, in square inches, of a sector of the circle with a central angle of 72° ?",
+   "choices": [
+    "18π/5",
+    "81π/5",
+    "162π/5",
+    "324π/5"
+   ],
+   "answer": 1,
+   "explanation": "Sector area = (72/360)·πr² = (1/5)·81π = 81π/5. Using 2πr gives the arc length instead.",
+   "template": "sector_area",
+   "verified": true
+  },
+  {
+   "num": 34,
+   "skill": "alg.quadratic",
+   "difficulty": 2,
+   "stem": "How many distinct real solutions does the equation 3x² + 7x + 8 = 0 have?",
+   "choices": [
+    "0",
+    "1",
+    "2",
+    "Infinitely many"
+   ],
+   "answer": 0,
+   "explanation": "The discriminant b² − 4ac = 49 − 96 = −47 is negative, so there are 0 real solutions.",
+   "template": "discriminant",
+   "verified": true
+  },
+  {
+   "num": 35,
+   "skill": "fun.evaluate",
+   "difficulty": 3,
+   "stem": "The function f is defined below.\n\nf(x) = 4x + 5  for x < 3\nf(x) = 3x² + 4  for x ≥ 3\n\nWhat is the value of f(f(0)) ?",
+   "choices": [
+    "5",
+    "10",
+    "25",
+    "79"
+   ],
+   "answer": 3,
+   "explanation": "f(0) uses the first rule because 0 < 3: 5. Then f(5) uses the rule for x ≥ 3: 79.",
+   "template": "piecewise",
+   "verified": true
+  },
+  {
+   "num": 36,
+   "skill": "alg.quadratic",
+   "difficulty": 3,
+   "stem": "The polynomial p(x) = x³ − 3x² − 13x + 15 has (x − 1) as a factor. What are the other two zeros of p(x) ?",
+   "choices": [
+    "−3 and 5",
+    "−3 and −1",
+    "−5 and 1",
+    "−5 and 3"
+   ],
+   "answer": 0,
+   "explanation": "Divide by (x − 1) to get a quadratic. It factors to give zeros −3 and 5. Reversing the signs of the factors is the usual slip.",
+   "template": "cubic_other_zeros",
+   "verified": true
+  },
+  {
+   "num": 37,
+   "skill": "geo.conics",
+   "difficulty": 3,
+   "stem": "What is the radius of the circle with equation x² + y² − 8y − 20 = 0 in the standard (x,y) coordinate plane?",
+   "choices": [
+    "5",
+    "6",
+    "7",
+    "16"
+   ],
+   "answer": 1,
+   "explanation": "Complete the square: (x + 0)² + (y − 4)² = 36, so the radius is √36 = 6. Reporting r² instead of r is the main trap.",
+   "template": "circle_complete_square",
+   "verified": true
+  },
+  {
+   "num": 38,
+   "skill": "sp.stats",
+   "difficulty": 3,
+   "stem": "Each of the data sets below has a mean of 15. Which data set has the largest standard deviation?",
+   "choices": [
+    "{11, 15, 15, 15, 19}",
+    "{15, 15, 15, 15, 15}",
+    "{14, 15, 15, 15, 16}",
+    "{-1, 7, 15, 23, 31}"
+   ],
+   "answer": 3,
+   "explanation": "Standard deviation measures typical distance from the mean. {-1, 7, 15, 23, 31} has values farthest from 15.",
+   "template": "largest_sd",
+   "verified": true
+  },
+  {
+   "num": 39,
+   "skill": "sp.probability",
+   "difficulty": 3,
+   "stem": "A game costs $3 to play. A player has a 1/20 chance of winning $25, a 1/5 chance of winning $5, and otherwise wins nothing. What is the expected net gain, in dollars, for one play?",
+   "choices": [
+    "−3.75",
+    "−3",
+    "−1",
+    "−0.75"
+   ],
+   "answer": 3,
+   "explanation": "Expected winnings = 25(1/20) + 5(1/5) = 2.25. Subtracting the $3 cost gives −0.75. Forgetting the cost is the main trap.",
+   "template": "expected_value",
+   "verified": true,
+   "tags": [
+    "MOD"
+   ]
+  },
+  {
+   "num": 40,
+   "skill": "sp.probability",
+   "difficulty": 3,
+   "stem": "The probability that the first light is green tomorrow is 0.3, and the probability that the second, unrelated light is green tomorrow is 0.3. The events are independent. What is the probability that at least one of the two events happens?",
+   "choices": [
+    "0.51",
+    "0.52",
+    "0.6",
+    "0.91"
+   ],
+   "answer": 0,
+   "explanation": "P(A or B) = P(A) + P(B) − P(A)P(B) = 0.3 + 0.3 − 0.09 = 0.51. Simply adding double-counts the overlap.",
+   "template": "prob_or",
+   "verified": true
+  },
+  {
+   "num": 41,
+   "skill": "fun.inverse",
+   "difficulty": 3,
+   "stem": "If f(x) = 2x − 3, which of the following is f⁻¹(x) ?",
+   "choices": [
+    "x/2 + 3",
+    "2x + 3",
+    "(x + 3)/2",
+    "(x − 3)/2"
+   ],
+   "answer": 2,
+   "explanation": "Swap x and y in y = f(x) and solve for y. Undo the operations in reverse order.",
+   "template": "inverse_fn",
+   "verified": true
+  },
+  {
+   "num": 42,
+   "skill": "nq.vectors",
+   "difficulty": 3,
+   "stem": "Vectors u = ⟨4, −4⟩ and v = ⟨−1, 0⟩ are given. What is the magnitude of u + v ?",
+   "choices": [
+    "4",
+    "5",
+    "6",
+    "6.66"
+   ],
+   "answer": 1,
+   "explanation": "u + v = ⟨3, −4⟩. Its magnitude is √(3² + -4²) = 5. Adding the separate magnitudes is a trap, since vectors don't add that way unless they point the same direction.",
+   "template": "vector_mag",
+   "verified": true
+  },
+  {
+   "num": 43,
+   "skill": "alg.expressions",
+   "difficulty": 3,
+   "stem": "For all x ≠ 4, which of the following is equivalent to (x² + 2x − 24) / (x − 4) ?",
+   "choices": [
+    "x + 6",
+    "x − 6",
+    "x − 4",
+    "x + 24"
+   ],
+   "answer": 0,
+   "explanation": "Factor the numerator: (x − 4)(x + 6). Cancel the common factor (x − 4) to get x + 6.",
+   "template": "rational_simplify",
+   "verified": true
+  },
+  {
+   "num": 44,
+   "skill": "nq.complex",
+   "difficulty": 3,
+   "stem": "For i = √−1, what is the value of i^73 ?",
+   "choices": [
+    "1",
+    "i",
+    "−1",
+    "−i"
+   ],
+   "answer": 1,
+   "explanation": "The powers of i repeat every 4. 73 = 4·18 + 1, so i^73 = i^1 = i.",
+   "template": "i_power",
+   "verified": true
+  },
+  {
+   "num": 45,
+   "skill": "geo.conics",
+   "difficulty": 3,
+   "stem": "What are the coordinates of the foci of the ellipse x²/625 + y²/576 = 1 in the standard (x,y) coordinate plane?",
+   "choices": [
+    "(±7, 0)",
+    "(0, ±7)",
+    "(±25, 0)",
+    "(±24, 0)"
+   ],
+   "answer": 0,
+   "explanation": "c² = a² − b² = 625 − 576 = 49, so c = 7. The major axis lies along the x-axis (the larger denominator), so the foci are (±7, 0). The points (±25, 0) are the vertices.",
+   "template": "ellipse_foci",
+   "verified": true
+  }
+ ]
+}

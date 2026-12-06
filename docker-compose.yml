@@ -1,0 +1,26 @@
+# Local Postgres 16 — matches production after the SQLite cutover.
+#   docker compose up -d
+#   export DATABASE_URL=postgres://aptora:aptora@127.0.0.1:55432/aptora
+#   export DJANGO_DEBUG=1
+#   python manage.py migrate && python manage.py load_content
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: aptora
+      POSTGRES_PASSWORD: aptora
+      POSTGRES_DB: aptora
+    # Host 55432 avoids Homebrew Postgres on 5432/5433.
+    ports:
+      - "55432:5432"
+    volumes:
+      - aptora_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aptora -d aptora"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  aptora_pgdata:

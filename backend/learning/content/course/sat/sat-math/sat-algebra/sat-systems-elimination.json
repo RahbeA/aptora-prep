@@ -1,0 +1,139 @@
+{
+  "slug": "sat-systems-elimination",
+  "title": "Solving systems by elimination",
+  "minutes": 12,
+  "chapter": "sat-systems",
+  "skills": [
+    "sat-systems"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Make one variable disappear.",
+      "body": [
+        "In a system of two equations, if one variable has **opposite coefficients**, adding the equations cancels it. You're left with one equation and one unknown."
+      ],
+      "example": {
+        "lines": [
+          " 3x + [[2y]] = 16",
+          "+ x − [[2y]] = 0",
+          "———————————",
+          " 4x      = 16"
+        ]
+      },
+      "aside": "**+2y and −2y add to 0.** So 4x = 16 and x = 4. Substitute back into either equation to find y = 2.",
+      "after": [
+        "When the coefficients aren't opposites yet, multiply one equation first. That's the next step."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Scale, then add.",
+      "setup": {
+        "lines": [
+          "2x + 3y = 12",
+          "4x −  y = 10"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Choose y. Its coefficients are 3 and −1, so multiply the second equation by 3.",
+          "m": "3(4x − y) = 3(10)  →  12x − 3y = 30"
+        },
+        {
+          "t": "Add the equations. The y terms cancel.",
+          "m": "(2x + 3y) + (12x − 3y) = 12 + 30  →  14x = 42"
+        },
+        {
+          "t": "Solve for x.",
+          "m": "x = 3"
+        },
+        {
+          "t": "Substitute to find y, then check.",
+          "m": "2(3) + 3y = 12  →  y = 2   ✓ 4(3) − 2 = 10"
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "label": "Try it",
+      "title": "Pick the multiplier that cancels y.",
+      "setup": {
+        "lines": [
+          "2x + 3y = 12"
+        ],
+        "pending": [
+          "+ 4x −  y = 10"
+        ],
+        "pending_result": "?"
+      },
+      "prompt": "Multiply the second equation so the y terms cancel when you add.",
+      "choices": [
+        {
+          "label": "× 1",
+          "lines": [
+            "+ 4x −  y = 10"
+          ],
+          "result": "6x + 2y = 22",
+          "correct": false,
+          "feedback": "y is still there: 3y − y = 2y. Try a bigger multiplier."
+        },
+        {
+          "label": "× 2",
+          "lines": [
+            "+ 8x − 2y = 20"
+          ],
+          "result": "10x + y = 32",
+          "correct": false,
+          "feedback": "Close. 3y − 2y leaves 1y. You need the y coefficients to be 3 and −3."
+        },
+        {
+          "label": "× 3",
+          "lines": [
+            "+ 12x − 3y = 30"
+          ],
+          "result": "14x = 42",
+          "correct": true,
+          "feedback": "That's it. 3y and −3y cancel, so x = 3."
+        },
+        {
+          "label": "× −3",
+          "lines": [
+            "+ −12x + 3y = −30"
+          ],
+          "result": "−10x + 6y = −18",
+          "correct": false,
+          "feedback": "That doubled y instead of canceling it. The signs need to be opposite."
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-lesson-systems-check"
+    }
+  ],
+  "questions": [
+    {
+      "slug": "sat-lesson-systems-check",
+      "skill": "sat-systems",
+      "difficulty": "medium",
+      "prompt": "5x + 2y = 9 and 3x − 2y = 7. What is the value of x?",
+      "choices": [
+        "1",
+        "2",
+        "4",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "2y and −2y cancel, leaving 8x = 16, so x = 2.",
+      "feedback": {
+        "0": "1 is what you get if you subtract the equations instead of adding. Subtracting leaves 4y, not a single variable.",
+        "2": "4 comes from dividing 16 by 4 instead of 8. Add the x coefficients: 5 + 3 = 8.",
+        "3": "8 is the coefficient of x after adding, not the value of x. Divide 16 by 8."
+      }
+    }
+  ]
+}
