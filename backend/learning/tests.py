@@ -1165,7 +1165,7 @@ class BlockRegistryTests(TestCase):
             "Step 5 has no type."])
         self.assertTrue(gated([{"kind": "check", "question": "real"}]))
         self.assertFalse(gated([{"kind": "idea"}]))
-        self.assertEqual(set(BLOCKS), {"idea", "worked", "try", "check", "video", "trap", "cheatsheet", "cards", "mastery"})
+        self.assertEqual(set(BLOCKS), {"idea", "worked", "try", "check", "video", "trap", "cheatsheet", "cards", "mastery", "sim"})
 
     def test_lesson_block_validators(self):
         from learning.blocks import Context, validate_steps
@@ -1616,3 +1616,71 @@ class LessonBlockTests(TestCase):
         r = self.client.post("/api/learning/practice/sessions/", {"mode": "mastery", "lesson": "course-kit-example", "step": 0},
                              content_type="application/json")
         self.assertEqual(r.status_code, 400)
+
+
+class SimStepTests(TestCase):
+    """The sim step: every engine's config shape, unknown fields refused, never gating."""
+
+    def errs(self, engine, config, **extra):
+        from learning.blocks import Context, validate_steps
+
+        return validate_steps([{"kind": "sim", "title": "S", "engine": engine, "config": config, **extra}], Context(lambda s: True))
+
+    def test_example_lesson_has_every_engine(self):
+        import json
+
+        from learning.blocks import gated
+        from learning.sims import ENGINES
+
+        path = Path(__file__).resolve().parents[2] / "docs/examples/course/sat/sat-math/sat-algebra/course-kit-sims.json"
+        steps = json.loads(path.read_text())["steps"]
+        self.assertEqual({s["engine"] for s in steps if s["kind"] == "sim"}, set(ENGINES))
+        self.assertEqual(len(ENGINES), 11)
+        self.assertFalse(gated(steps))
+        for st in steps:
+            if st["kind"] == "sim":
+                self.assertEqual(self.errs(st["engine"], st["config"], prompt=st["prompt"]), [], st["engine"])
+
+    def test_empty_config_is_fine(self):
+        from learning.sims import ENGINES
+
+        for e in ENGINES:
+            self.assertEqual(self.errs(e, {}), [], e)
+
+    def test_refuses_unknown_fields_and_bad_values(self):
+        def joined(*a, **k):
+            return "\n".join(self.errs(*a, **k))
+
+        self.assertIn("needs engine", joined("rocket", {}))
+        self.assertIn("fields it doesn't use: speed", joined("graph", {}, speed=2))
+        self.assertIn("config has fields this engine doesn't use: colour", joined("graph", {"colour": "red"}))
+        self.assertIn("config.modes must be some of", joined("graph", {"modes": ["circle"]}))
+        self.assertIn("config.start has fields this engine doesn't use: z", joined("graph", {"start": {"z": 1}}))
+        self.assertIn("config.start.m must be a number", joined("graph", {"start": {"m": "two"}}))
+        self.assertIn("config.start.mode must be one of line", joined("graph", {"modes": ["line"], "start": {"mode": "parabola"}}))
+        self.assertIn("doesn't report", joined("graph", {"goals": [{"text": "x", "when": {"slope": 2}}]}))
+        self.assertIn("through must be [x, y]", joined("graph", {"goals": [{"text": "x", "when": {"through": 2}}]}))
+        self.assertIn("needs a when", joined("graph", {"goals": [{"text": "x", "when": {}}]}))
+        self.assertIn("goal 1 must be", joined("graph", {"goals": [{"text": "x", "when": {"m": 1}, "hint": "no"}]}))
+        self.assertIn("up to 6", joined("graph", {"goals": [{"text": "x", "when": {"m": 1}}] * 7}))
+        self.assertEqual(joined("data_explorer", {"goals": [{"text": "x", "when": {"gap": {"min": 5}}}]}), "")
+        self.assertIn("gap must be a number", joined("data_explorer", {"goals": [{"text": "x", "when": {"gap": {"least": 5}}}]}))
+        self.assertIn("op must be one of", joined("number_line", {"goals": [{"text": "x", "when": {"op": "=>"}}]}))
+        self.assertIn("one positive whole-number answer", joined("balance", {"problems": [{"left": [2, 0], "right": [0, 3]}]}))
+        self.assertIn("config.secret", joined("function_machine", {"secret": [0, 4]}))
+        self.assertIn("config.segments 1 tag", joined("passage_annotator", {"segments": [{"t": "a", "tag": "idea"}, {"t": "b", "tag": "claim"}]}))
+        self.assertIn("at least one tagged", joined("passage_annotator", {"segments": [{"t": "a"}, {"t": "b"}]}))
+        self.assertIn("config.values", joined("data_explorer", {"values": [1, 2]}))
+        self.assertIn("config.x needs one number per value", joined("data_explorer", {"values": [1, 2, 3], "x": [1, 2]}))
+        self.assertIn("config.clauses", joined("sentence_builder", {"clauses": ["one"]}))
+        self.assertIn("config.start.tiles", joined("sentence_builder", {"start": {"tiles": ["A", "Z"]}}))
+        self.assertIn("config.start.points", joined("geometry", {"start": {"points": [[0, 0], [1, 1], [2, 2]]}}))
+        self.assertIn("config.win", joined("shape", {"win": ""}))
+        self.assertIn("prompt must be text", joined("shape", {}, prompt=3))
+
+    def test_payload_and_never_gates(self):
+        from learning.blocks import gated, gating_steps
+
+        steps = [{"kind": "sim", "title": "S", "engine": "graph", "config": {}}]
+        self.assertFalse(gated(steps))
+        self.assertEqual(gating_steps(steps), [])

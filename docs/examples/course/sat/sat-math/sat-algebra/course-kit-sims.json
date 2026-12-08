@@ -1,0 +1,481 @@
+{
+  "slug": "course-kit-sims",
+  "title": "Course kit example: every simulator",
+  "minutes": 25,
+  "chapter": "sat-linear-equations",
+  "skills": [
+    "sat-linear-equations"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Every simulator in one lesson.",
+      "body": [
+        "This example lesson shows each simulator engine with the goals from its board. Simulators are for exploring: goals are checked in your browser, nothing is graded, and none of them hold up the lesson."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Graphs",
+      "title": "See what each number does to a graph",
+      "engine": "graph",
+      "prompt": "Move a slider and watch the graph change. The equation updates as you go.",
+      "config": {
+        "modes": [
+          "line",
+          "parabola"
+        ],
+        "start": {
+          "mode": "line",
+          "m": 1,
+          "b": 0,
+          "a": 0.5,
+          "h": 0,
+          "k": 0
+        },
+        "goals": [
+          {
+            "text": "Pass through (0, 2)",
+            "when": {
+              "mode": "line",
+              "through": [
+                0,
+                2
+              ]
+            }
+          },
+          {
+            "text": "Pass through (2, 6)",
+            "when": {
+              "mode": "line",
+              "through": [
+                2,
+                6
+              ]
+            }
+          },
+          {
+            "text": "Put the vertex at (1, −4)",
+            "when": {
+              "mode": "parabola",
+              "h": 1,
+              "k": -4
+            }
+          },
+          {
+            "text": "Pass through (3, 0)",
+            "when": {
+              "mode": "parabola",
+              "through": [
+                3,
+                0
+              ]
+            }
+          }
+        ],
+        "win": "That's it. b is where each curve starts, and the other numbers stretch, slide and flip it."
+      }
+    },
+    {
+      "kind": "sim",
+      "label": "Unit circle",
+      "title": "sin, cos and tan, live",
+      "engine": "unit_circle",
+      "prompt": "Drag the point around the circle, or pick an angle.",
+      "config": {
+        "start": {
+          "mode": "circle",
+          "angle": 35
+        },
+        "goals": [
+          {
+            "text": "Make sin and cos equal",
+            "when": {
+              "sin_eq_cos": true
+            }
+          },
+          {
+            "text": "Make the opposite side half the hypotenuse",
+            "when": {
+              "mode": "triangle",
+              "sin": 0.5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sim",
+      "label": "Triangle angles",
+      "title": "Angles in a triangle",
+      "engine": "geometry",
+      "prompt": "Drag a corner, or pick one and use the arrows.",
+      "config": {
+        "goals": [
+          {
+            "text": "Make a right angle (90°)",
+            "when": {
+              "right_angle": true
+            }
+          },
+          {
+            "text": "Make two angles equal",
+            "when": {
+              "two_equal": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sim",
+      "label": "Sentence builder",
+      "title": "Build a sentence",
+      "engine": "sentence_builder",
+      "prompt": "Add tiles to build a sentence. It tells you what you've built as you go.",
+      "config": {
+        "clauses": [
+          "the rain stopped",
+          "we finished the game"
+        ],
+        "joiner": "after",
+        "conjunction": "so",
+        "goals": [
+          {
+            "text": "Build any complete sentence",
+            "when": {
+              "verdict": "complete"
+            }
+          },
+          {
+            "text": "Use “after” and a comma correctly",
+            "when": {
+              "pattern": "dependent_first"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sim",
+      "label": "Argument parts",
+      "title": "Find the parts of an argument",
+      "engine": "passage_annotator",
+      "prompt": "Pick a tag, tap the text it fits, then check your marks.",
+      "config": {
+        "goals": [
+          {
+            "text": "Claim",
+            "when": {
+              "claim": true
+            }
+          },
+          {
+            "text": "Evidence",
+            "when": {
+              "evidence": true
+            }
+          },
+          {
+            "text": "Transitions",
+            "when": {
+              "transition": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sim",
+      "label": "Mean and median",
+      "title": "Mean and median",
+      "engine": "data_explorer",
+      "prompt": "Drag a bar or change a score. Watch the mean and the median move.",
+      "config": {
+        "values": [
+          70,
+          78,
+          80,
+          86,
+          91
+        ],
+        "x": [
+          10,
+          20,
+          25,
+          35,
+          45
+        ],
+        "label": "Quiz",
+        "x_label": "Minutes",
+        "y_label": "Score",
+        "goals": [
+          {
+            "text": "Pull the mean at least 5 below the median",
+            "when": {
+              "gap": {
+                "min": 5
+              }
+            }
+          },
+          {
+            "text": "Make the mean and the median equal",
+            "when": {
+              "gap": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sim",
+      "label": "Number line",
+      "title": "Moves on a number line",
+      "engine": "number_line",
+      "prompt": "Drag on the line or use the sliders.",
+      "config": {
+        "goals": [
+          {
+            "text": "Start at −3 and land on 2",
+            "when": {
+              "mode": "add",
+              "start": -3,
+              "end": 2
+            }
+          },
+          {
+            "text": "Start at 2 and land on −6",
+            "when": {
+              "mode": "add",
+              "start": 2,
+              "end": -6
+            }
+          },
+          {
+            "text": "Show x ≥ −2",
+            "when": {
+              "mode": "inequality",
+              "op": ">=",
+              "edge": -2
+            }
+          },
+          {
+            "text": "Show every number less than 3",
+            "when": {
+              "mode": "inequality",
+              "op": "<",
+              "edge": 3
+            }
+          },
+          {
+            "text": "Show |x| = 4",
+            "when": {
+              "mode": "absolute",
+              "center": 0,
+              "distance": 4
+            }
+          },
+          {
+            "text": "Show |x − 1| = 3",
+            "when": {
+              "mode": "absolute",
+              "center": 1,
+              "distance": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sim",
+      "label": "Balance",
+      "title": "Keep the scale level",
+      "engine": "balance",
+      "prompt": "Do the same thing to both sides until one box is left by itself.",
+      "config": {
+        "problems": [
+          {
+            "left": [
+              1,
+              3
+            ],
+            "right": [
+              0,
+              7
+            ]
+          },
+          {
+            "left": [
+              3,
+              2
+            ],
+            "right": [
+              1,
+              8
+            ]
+          },
+          {
+            "left": [
+              2,
+              -3
+            ],
+            "right": [
+              0,
+              5
+            ]
+          }
+        ],
+        "start": {
+          "problem": 1
+        },
+        "goals": [
+          {
+            "text": "Get the x boxes alone on one side",
+            "when": {
+              "isolated": true
+            }
+          },
+          {
+            "text": "Leave one box by itself",
+            "when": {
+              "solved": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sim",
+      "label": "Percents",
+      "title": "Percents and ratios",
+      "engine": "percent_bar",
+      "prompt": "Drag the bar or use the sliders.",
+      "config": {
+        "goals": [
+          {
+            "text": "Find 15% of 60",
+            "when": {
+              "mode": "percent",
+              "p": 15,
+              "whole": 60
+            }
+          },
+          {
+            "text": "Go up 20%, then down 20%",
+            "when": {
+              "mode": "change",
+              "up": 20,
+              "down": -20
+            }
+          },
+          {
+            "text": "Cancel a 25% rise exactly",
+            "when": {
+              "mode": "change",
+              "up": 25,
+              "final": 100
+            }
+          },
+          {
+            "text": "Split 40 in the ratio 3 to 5",
+            "when": {
+              "mode": "ratio",
+              "blue": 3,
+              "yellow": 5,
+              "total": 40
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sim",
+      "label": "Function machine",
+      "title": "The function machine",
+      "engine": "function_machine",
+      "prompt": "Feed numbers in and watch what comes out.",
+      "config": {
+        "secret": [
+          3,
+          -4
+        ],
+        "goals": [
+          {
+            "text": "Make f(4) = 11",
+            "when": {
+              "mode": "run",
+              "f": [
+                4,
+                11
+              ]
+            }
+          },
+          {
+            "text": "Make f(0) = 5",
+            "when": {
+              "mode": "run",
+              "f": [
+                0,
+                5
+              ]
+            }
+          },
+          {
+            "text": "Crack the rule",
+            "when": {
+              "cracked": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sim",
+      "label": "Shapes",
+      "title": "Perimeter, area and volume",
+      "engine": "shape",
+      "prompt": "Drag the blue handle or use the sliders.",
+      "config": {
+        "goals": [
+          {
+            "text": "Make an area of 24",
+            "when": {
+              "mode": "rectangle",
+              "area": 24
+            }
+          },
+          {
+            "text": "Keep area 24 and get the perimeter down to 20",
+            "when": {
+              "mode": "rectangle",
+              "area": 24,
+              "perimeter": 20
+            }
+          },
+          {
+            "text": "Make a triangle with area 12",
+            "when": {
+              "mode": "triangle",
+              "area": 12
+            }
+          },
+          {
+            "text": "Make a circle with area 9π",
+            "when": {
+              "mode": "circle",
+              "area_pi": 9
+            }
+          },
+          {
+            "text": "Build a box with volume 24",
+            "when": {
+              "mode": "box",
+              "volume": 24
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

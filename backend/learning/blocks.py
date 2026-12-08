@@ -142,6 +142,15 @@ def _mastery(step, ctx):
     return errs
 
 
+def _sim(step, ctx):
+    from .sims import validate_sim
+
+    errs = _extra(step, ("engine", "prompt", "config"))
+    if "prompt" in step and not isinstance(step["prompt"], str):
+        errs.append("prompt must be text.")
+    return errs + validate_sim(step)
+
+
 @dataclass(frozen=True)
 class Block:
     kind: str
@@ -162,6 +171,7 @@ BLOCKS = {b.kind: b for b in (
     Block("cheatsheet", "cheat sheet", _cheatsheet),
     Block("cards", "flashcards", _cards, titled=False),
     Block("mastery", "mastery check", _mastery),
+    Block("sim", "simulator", _sim),
 )}
 STEP_KINDS = tuple(BLOCKS)
 
