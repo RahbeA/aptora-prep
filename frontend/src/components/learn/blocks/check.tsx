@@ -1,14 +1,35 @@
 import type { CheckResult, CheckStep } from "../../../lib/courses";
 import { courses } from "../../../lib/courses";
-import { Ace, AceEngine } from "../../Ace";
-import { AnswerChoice, type ChoiceState } from "../../ds/controls";
-import { DataTable } from "../../ds/table";
+import { ApiError } from "../../../lib/api";
+import type { Confidence, QResponse } from "../../../lib/practice";
+import { playSound } from "../../../lib/sound";
+import { useAskAce } from "../../../pages/app/Practice";
+import { AceEngine } from "../../Ace";
 import { field, inputCls } from "../../ops/ui";
-import { Rich } from "../bits";
-import type { BlockDef } from "./types";
+import { kindFor } from "../questions/registry";
+import { QuestionView } from "../questions/QuestionView";
+import type { BlockDef, PlayerProps } from "./types";
 import { s } from "./util";
 
-type CheckState = { picked: number[]; result: CheckResult | null; busy: boolean };
+/** This step's scratch state, kept by the lesson while the student moves between steps. */
+type CheckState = { value: QResponse | null; conf: Confidence | null; result: CheckResult | null; busy: boolean; error: string };
+const EMPTY: CheckState = { value: null, conf: null, result: null, busy: false, error: "" };
+const get = (raw: unknown) => (raw as CheckState | undefined) ?? EMPTY;
+
+async function submit({ index, lesson, state, setState, onPassed }: PlayerProps<CheckStep>) {
+  const cur = get(state);
+  if (cur.busy || !cur.value) return;
+  setState({ ...cur, busy: true, error: "" });
+  try {
+    const res = await courses.check(lesson.slug, index, cur.value, cur.conf);
+    setState({ ...cur, busy: false, result: res, error: "" });
+    playSound(res.correct ? "correct" : "wrong");
+    if (res.correct) onPassed();
+    setTimeout(() => AceEngine.emit(res.correct ? "correct" : "incorrect", { target: "check" }), 30);
+  } catch (e) {
+    setState({ ...cur, busy: false, error: e instanceof ApiError && e.status < 500 && e.status !== 0 ? e.message : "Couldn't save your answer. Check your connection." });
+  }
+}
 
 export const check: BlockDef<CheckStep> = {
   kind: "check",
@@ -16,51 +37,37 @@ export const check: BlockDef<CheckStep> = {
   titled: false,
   gates: true,
   template: { kind: "check", label: "Knowledge check", question: "" },
-  // Graded on the server. state: the picks so far and the last result.
-  Player: function CheckPlayer({ step, index, lesson, state: raw, setState, passed, onPassed }) {
-    const state = raw as CheckState | undefined;
+  // Graded on the server through the shared question player, so any question kind works here.
+  Player: function CheckPlayer(props) {
+    const { step, index, lesson, state: raw, setState, passed } = props;
+    const st = get(raw);
+    const ask = useAskAce();
     const q = step.question;
-    const r = state?.result;
-    const passedBefore = passed && !r;
-    const pick = async (choice: number) => {
-      const cur = state ?? { picked: [], result: null, busy: false };
-      if (cur.busy || passed || cur.picked.includes(choice)) return;
-      setState({ ...cur, busy: true });
-      try {
-        const res = await courses.check(lesson.slug, index, choice);
-        setState({ picked: [...cur.picked, choice], result: res, busy: false });
-        if (res.correct) onPassed();
-        setTimeout(() => AceEngine.emit(res.correct ? "correct" : "incorrect", { target: "check" }), 30);
-      } catch {
-        setState({ ...cur, busy: false });
-      }
-    };
-    const choiceState = (i: number): ChoiceState => {
-      if (!state?.picked.includes(i)) return "default";
-      const lastPick = state.picked[state.picked.length - 1];
-      return i === lastPick && r?.correct ? "correct" : "incorrect";
-    };
+    const checks = lesson.steps.map((x, i) => [x.kind, i] as const).filter(([k]) => k === "check");
+    const n = checks.findIndex(([, i]) => i === index) + 1;
     return (
       <>
-        {q.passage && <p className="whitespace-pre-line font-passage text-lg leading-[1.85] text-slate-800"><Rich text={q.passage} mark="bg-transparent underline decoration-2 underline-offset-4 px-0" /></p>}
-        {q.table && <DataTable table={q.table} />}
-        <h1 className={`whitespace-pre-line text-[clamp(22px,2.6vw,28px)] font-bold leading-[1.35] ${q.math ? "tabular-nums" : ""}`}>{q.prompt}</h1>
-        {passedBefore && <p className="rounded-xl bg-green-50 p-3.5 text-[15px]">You've already passed this check. Try it again if you like, or continue.</p>}
-        <div className="flex flex-col gap-2.5" role="group" aria-label="Answer choices">
-          {q.choices.map((t, i) => (
-            <AnswerChoice key={i} letter={"ABCD"[i]} state={choiceState(i)} disabled={state?.busy || !!r?.correct} onClick={() => pick(i)}>
-              <span className="text-[17px]">{t}</span>
-            </AnswerChoice>
-          ))}
-        </div>
-        {r && (
-          <div aria-live="polite" className={`flex gap-3 rounded-xl p-4 text-[15px] leading-relaxed ${r.correct ? "bg-green-50" : "bg-red-50"}`}>
-            <Ace mood={r.correct ? "happy" : "encouraging"} name="check" intro={r.correct ? "correct" : "incorrect"} track={false} className="size-10 shrink-0" />
-            <span><strong>{r.correct ? "Correct." : "Not quite."}</strong> {r.correct ? r.explanation : `${r.feedback} Try again.`}</span>
-          </div>
+        {passed && !st.result && (
+          <p className="rounded-xl bg-green-50 p-3.5 text-[15px]">You've already passed this check. Try it again if you like, or continue.</p>
         )}
+        <QuestionView q={q} position={checks.length > 1 ? `Check ${n} of ${checks.length}` : "Knowledge check"}
+          value={st.value} onChange={(v) => setState({ ...st, value: v, error: "" })}
+          confidence={st.conf} onConfidence={(c) => setState({ ...st, conf: c })}
+          reveal={st.result} counted={st.result?.first ?? false} busy={st.busy}
+          error={st.error} onRetry={() => void submit(props)} onAsk={() => ask(q.id)} onSubmit={() => void submit(props)} />
       </>
     );
+  },
+  footer: (props) => {
+    const st = get(props.state);
+    if (!st.result) {
+      if (props.passed && !st.value) return null; // passed before: Next works, Submit appears once they answer again
+      return { primary: { label: "Submit answer", onClick: () => void submit(props), disabled: !kindFor(props.step.question.kind).ready(st.value, props.step.question), busy: st.busy } };
+    }
+    if (!st.result.correct) {
+      return { secondary: { label: "Retry", icon: "retry", onClick: () => props.setState({ ...EMPTY }) } };
+    }
+    return null;
   },
   Editor: ({ st, upd, lists }) => (
     <label className={field}>Question (a non-diagnostic question)<select value={s(st.question)} onChange={(e) => upd({ question: e.target.value })} className={inputCls}>

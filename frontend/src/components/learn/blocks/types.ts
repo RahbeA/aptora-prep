@@ -16,6 +16,11 @@ export type PlayerProps<S> = {
   passed: boolean;
   onPassed: () => void;
 };
+/** A button in the lesson footer. */
+export type FooterAction = { label: string; onClick: () => void; disabled?: boolean; busy?: boolean };
+/** What a step wants in the lesson footer. A missing primary keeps the lesson's own Next / Finish. */
+export type Footer = { primary?: FooterAction; secondary?: FooterAction & { icon?: "retry" } };
+
 export type EditorProps = { st: Data; upd: (p: Data) => void; lists: Lists };
 export type PreviewProps = { st: Data; lists: Lists };
 
@@ -27,6 +32,8 @@ export type BlockDef<S> = {
   gates: boolean; // the student must pass it before continuing
   template: Data; // a new, empty step
   Player: ComponentType<PlayerProps<S>>;
+  /** Optional: buttons this step puts in the lesson footer (e.g. a check's Submit and Retry). */
+  footer?: (props: PlayerProps<S>) => Footer | null;
   Editor: ComponentType<EditorProps>;
   Preview: ComponentType<PreviewProps>;
 };

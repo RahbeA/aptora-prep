@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api, ApiError } from "./api";
 import type { MasteryLevel } from "../components/ds/meters";
 import type { Table } from "./learning";
+import type { Confidence, PQuestion, QResponse, Reveal } from "./practice";
 
 export type ChapterStatus = "mastered" | "current" | "in_progress" | "not_started" | "locked";
 export type SkillStatus = "m" | "p" | "f" | "n" | "l";
@@ -123,7 +124,8 @@ export type IdeaStep = { kind: "idea"; label: string; title: string; body: strin
 export type WorkedStep = { kind: "worked"; label: string; title: string; setup: Box; steps: { t: string; m: string }[] };
 export type TryChoice = { label: string; feedback: string; correct: boolean; lines?: string[]; result?: string };
 export type TryStep = { kind: "try"; label: string; title: string; setup?: Box; prompt?: string; choices: TryChoice[] };
-export type CheckQuestion = { id: number; passage: string; table: Table; prompt: string; choices: string[]; math: boolean };
+/** A knowledge check's question: the same shape practice uses, so one player shows both. */
+export type CheckQuestion = PQuestion;
 export type CheckStep = { kind: "check"; label: string; question: CheckQuestion };
 export type LessonStep = IdeaStep | WorkedStep | TryStep | CheckStep;
 
@@ -140,10 +142,12 @@ export type Lesson = {
   skills: SkillRef[];
   locked: boolean;
   blocking: SkillRef[];
-  progress: { step: number; check_passed: boolean; completed: boolean; bookmarked: boolean; notes: string };
+  progress: { step: number; passed: number[]; completed: boolean; bookmarked: boolean; notes: string };
   next: { slug: string; title: string; minutes: number } | null;
 };
-export type CheckResult = { correct: boolean; explanation: string; feedback: string };
+/** The full reveal, after the first attempt. `first` is whether this attempt was the one that counted;
+ *  `passed` lists every gating step passed so far. */
+export type CheckResult = Reveal & { correct: boolean; first: boolean; feedback: string; passed: number[] };
 export type Completion = { xp: number; minutes: number; skills: { slug: string; name: string; from: string; to: string }[] };
 
 export type MapNode = {
@@ -202,7 +206,8 @@ export const courses = {
   lesson: (slug: string) => api<Lesson>(`${L}/lessons/${slug}/`),
   progress: (slug: string, data: { step?: number; elapsed?: number; bookmarked?: boolean; notes?: string }) =>
     api<{ ok: true; step: number; bookmarked: boolean }>(`${L}/lessons/${slug}/progress/`, data),
-  check: (slug: string, step: number, choice: number) => api<CheckResult>(`${L}/lessons/${slug}/check/`, { step, choice }),
+  check: (slug: string, step: number, response: QResponse, confidence?: Confidence | null) =>
+    api<CheckResult>(`${L}/lessons/${slug}/check/`, { step, response, ...(confidence ? { confidence } : {}) }),
   complete: (slug: string) => api<Completion>(`${L}/lessons/${slug}/complete/`, {}),
   skillMap: (course?: string) => api<SkillMap>(`${L}/skills/${course ? `?course=${encodeURIComponent(course)}` : ""}`),
   skill: (slug: string) => api<SkillDetail>(`${L}/skills/${slug}/`),

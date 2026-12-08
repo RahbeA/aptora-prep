@@ -1,5 +1,6 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { api, ApiError } from "./api";
+import type { PQuestion } from "./practice";
 
 const O = "ops";
 
@@ -69,6 +70,9 @@ export type Item = {
   versions: { number: number; at: string; by: string; note: string; data: Record<string, unknown> }[];
   used_in?: { diagnostic: boolean; lessons: string[]; practice: boolean };
   stats?: { n: number; right: number; n30: number; r30: number; picks: Record<string, number> };
+  /** Structured kinds (spot the mistake, graph, …) live in course files; the editor only previews them. */
+  read_only?: boolean;
+  public?: PQuestion;
 };
 export type Lists = {
   skills: { key: string; label: string; unit: string; exam: string; prereqs: string[] }[]; domains: { key: string; label: string }[];

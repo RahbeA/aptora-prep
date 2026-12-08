@@ -11,6 +11,7 @@ import { levelName, useLoad } from "../../lib/courses";
 import { fmtDate } from "../../lib/learning";
 import { practiceApi, tutorApi, type PracticeHome, type ReviewData, type SearchResult, type StartOptions } from "../../lib/practice";
 import { paths } from "../../routes";
+import { kindFor } from "../../components/learn/questions/registry";
 
 /** Start a practice session and open it. Shows a toast if there's nothing to practice. */
 export function useStartSession() {
@@ -286,6 +287,7 @@ function SearchResults({ q, onClear }: { q: string; onClear: () => void }) {
                     </div>
                   )}
                   {r.spr && <p className="text-sm text-slate">Student-produced response: you type the answer.</p>}
+                  {r.kind !== "mcq" && r.kind !== "spr" && <p className="text-sm text-slate">{kindFor(r.kind).kicker}: answer it to try this one.</p>}
                   <div className="flex gap-2">
                     <button type="button" disabled={busy} onClick={() => start({ mode: "question", question: r.id })} className="btn btn-primary btn-sm">Answer it</button>
                     <button type="button" aria-pressed={isSaved}

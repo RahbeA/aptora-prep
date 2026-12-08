@@ -18,4 +18,4 @@ export const BLOCKS: Record<string, BlockDef<any>> = {
 };
 
 export const blockFor = (kind: unknown) => (typeof kind === "string" ? BLOCKS[kind] : undefined);
-export type { BlockDef, Data, EditorProps, PlayerProps, PreviewProps } from "./types";
+export type { BlockDef, Data, EditorProps, Footer, FooterAction, PlayerProps, PreviewProps } from "./types";

@@ -1,18 +1,18 @@
-import { BookOpen, Check, Flag, MessageCircle, RotateCcw, Timer as TimerIcon, X } from "lucide-react";
+import { Check, Flag, RotateCcw, Timer as TimerIcon, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { Ace } from "../../components/Ace";
 import { Guard } from "../../components/app/AppShell";
-import { AnswerChoice, type ChoiceState } from "../../components/ds/controls";
 import { CardSkeleton, ErrorState } from "../../components/ds/feedback";
-import { DataTable } from "../../components/ds/table";
-import { Rich, useTitle } from "../../components/learn/bits";
+import { useTitle } from "../../components/learn/bits";
+import { QuestionView } from "../../components/learn/questions/QuestionView";
+import { kindFor } from "../../components/learn/questions/registry";
 import { ApiError } from "../../lib/api";
 import { useLoad } from "../../lib/courses";
 import { usePrefs } from "../../lib/account";
 import { loadSummary } from "../../lib/learning";
 import { playSound } from "../../lib/sound";
-import { mmss, practiceApi, type Finish, type Reveal, type Session, type SessionQuestion } from "../../lib/practice";
+import { mmss, practiceApi, type Confidence, type Finish, type QResponse, type Reveal, type Session, type SessionQuestion } from "../../lib/practice";
 import { paths } from "../../routes";
 import NotFound from "../NotFound";
 import { useAskAce, useStartSession } from "./Practice";
@@ -31,11 +31,12 @@ function Loader() {
   return <Runner key={data.id} session={data} />;
 }
 
-type QState = { choice: number | null; text: string; submitted: boolean; correct?: boolean; reveal?: Reveal; retrying?: boolean };
+/** One question's state. `value` is the answer in the server's response shape for its kind. */
+type QState = { value: QResponse | null; conf: Confidence | null; submitted: boolean; correct?: boolean; reveal?: Reveal; retrying?: boolean; counted?: boolean };
 
 function initial(q: SessionQuestion): QState {
-  if (!q.answered) return { choice: null, text: "", submitted: false };
-  return { choice: q.answered.choice, text: q.answered.text, submitted: true, correct: q.answered.correct, reveal: q.reveal };
+  if (!q.answered) return { value: null, conf: null, submitted: false };
+  return { value: q.answered.response, conf: null, submitted: true, correct: q.answered.correct, reveal: q.reveal, counted: true };
 }
 
 function Runner({ session }: { session: Session }) {
@@ -94,7 +95,7 @@ function Runner({ session }: { session: Session }) {
   const q = Q[i];
   const s = st[i];
   const set = (patch: Partial<QState>) => setSt((all) => all.map((x, k) => (k === i ? { ...x, ...patch } : x)));
-  const hasAnswer = q.spr ? !!s.text.trim() : s.choice !== null;
+  const hasAnswer = kindFor(q.kind).ready(s.value, q);
   const showFeedback = s.submitted && !deferred && !s.retrying;
   const isRight = !!s.correct;
   const hideExplanation = isRight && prefs.explain === false && openExp !== i;
@@ -104,15 +105,15 @@ function Runner({ session }: { session: Session }) {
     setBusy(true);
     setErr("");
     try {
-      const r = await practiceApi.answer(session.id, { question: q.id, choice: q.spr ? null : s.choice, text: q.spr ? s.text.trim() : "", elapsed: take(), current: i });
+      const r = await practiceApi.answer(session.id, { question: q.id, response: s.value!, ...(s.conf ? { confidence: s.conf } : {}), elapsed: take(), current: i });
       if ("saved" in r) set({ submitted: true });
       else {
-        set({ submitted: true, retrying: false, correct: r.correct, reveal: r.reveal });
+        set({ submitted: true, retrying: false, correct: r.correct, reveal: r.reveal, counted: r.first });
         playSound(r.correct ? "correct" : "wrong");
         if (r.first) setFirst((f) => f.map((x, k) => (k === i ? r.correct : x)));
       }
     } catch (e) {
-      setErr(e instanceof ApiError ? e.message : "Couldn't save your answer. Try again.");
+      setErr(e instanceof ApiError && e.status >= 400 && e.status < 500 ? e.message : "Couldn't save your answer. Check your connection.");
     } finally {
       setBusy(false);
     }
@@ -131,12 +132,6 @@ function Runner({ session }: { session: Session }) {
     : lastQ || (deferred && answeredAll)
       ? { label: "Finish session", go: finish, disabled: false }
       : { label: "Next question", go: () => go(i + 1), disabled: false };
-
-  const choiceState = (k: number): ChoiceState => {
-    if (showFeedback && s.reveal?.answer === k) return "correct";
-    if (showFeedback && s.choice === k && !isRight) return "incorrect";
-    return s.choice === k ? "selected" : "default";
-  };
 
   return (
     <div className="flex min-h-svh flex-col bg-white">
@@ -164,74 +159,14 @@ function Runner({ session }: { session: Session }) {
         </button>
       </header>
 
-      <main id="main" className="flex flex-1 flex-wrap items-stretch">
-        {(q.passage || q.table) && (
-          <section className="min-w-0 flex-[1_1_420px] border-line bg-[#fbfcfe] px-[clamp(20px,4vw,56px)] py-9 min-[900px]:border-r">
-            {q.passage && <p className="max-w-[560px] whitespace-pre-line font-passage text-[19px] leading-[1.8] text-slate-800"><Rich text={q.passage} mark="bg-transparent underline decoration-2 underline-offset-4 px-0" /></p>}
-            {q.table && <DataTable table={q.table} />}
-          </section>
-        )}
-        <section className="flex min-w-0 flex-[1_1_460px] justify-center px-[clamp(20px,4vw,56px)] pb-[120px] pt-9">
-          <div className="flex w-full max-w-[640px] flex-col gap-[18px]">
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-bold text-blue-deep">Question {i + 1} of {N}</span><span className="text-slate-400">·</span><span className="text-slate">{q.tag}</span>
-            </div>
-            <p className={`whitespace-pre-line font-display text-[clamp(20px,2.2vw,24px)] font-semibold leading-[1.45] ${q.math ? "tabular-nums" : ""}`}>{q.prompt}</p>
-            {q.spr ? (
-              <label className="flex flex-col gap-2 text-[13px] font-semibold text-slate-600">
-                Your answer
-                <input value={s.text} onChange={(e) => set({ text: e.target.value })} disabled={(s.submitted && !s.retrying) || busy} inputMode="decimal" maxLength={12}
-                  onKeyDown={(e) => e.key === "Enter" && void submit()}
-                  className={`h-14 max-w-[220px] rounded-xl border-[1.5px] px-4 font-display text-[22px] font-bold outline-none focus:ring-4 focus:ring-blue/20 ${showFeedback ? (isRight ? "border-green-600 bg-green-50" : "border-red-400 bg-red-50") : "border-slate-300 bg-white focus:border-blue"}`} />
-                <span className="font-medium text-slate-400">Enter a number, a fraction like 7/2, or a decimal.</span>
-              </label>
-            ) : (
-              <div className="flex flex-col gap-2.5" role="radiogroup" aria-label="Answer choices">
-                {q.choices.map((c, k) => (
-                  <AnswerChoice key={k} letter={"ABCD"[k]} state={choiceState(k)} disabled={(s.submitted && !s.retrying) || busy} onClick={() => set({ choice: k })}>
-                    <span className="text-[17px]">{c}</span>
-                  </AnswerChoice>
-                ))}
-              </div>
-            )}
-            {s.submitted && deferred && <p className="rounded-xl bg-sky p-3.5 text-[15px] text-slate-700">Saved. You'll see answers and explanations when you finish.</p>}
-            {showFeedback && s.reveal && (
-              <div className={`overflow-hidden rounded-2xl border ${isRight ? "border-green-200" : "border-red-200"}`} aria-live="polite">
-                <div className={`flex flex-wrap items-center gap-2.5 px-[18px] py-2.5 ${isRight ? "bg-green-50" : "bg-red-50"}`}>
-                  <Ace mood={isRight ? "happy" : "encouraging"} intro={isRight ? "correct" : "incorrect"} track={false} className="size-10 shrink-0" />
-                  <span className="font-display text-lg font-bold">{isRight ? "Correct" : "Incorrect"}</span>
-                  <span className="ml-auto text-[13px] text-slate-600">Answer: <strong>{s.reveal.answer_label}</strong></span>
-                </div>
-                <div className="flex flex-col gap-3.5 p-[18px]">
-                  {hideExplanation ? (
-                    <button type="button" onClick={() => setOpenExp(i)} className="cursor-pointer self-start text-sm font-semibold text-blue-deep">Show explanation</button>
-                  ) : (
-                    <p className="leading-[1.7] text-slate-700">{s.reveal.explanation}</p>
-                  )}
-                  {!hideExplanation && s.reveal.wrongs.length > 0 && (
-                    <div className="flex flex-col gap-2">
-                      <span className="text-xs font-bold tracking-[0.06em] text-slate-400">WHY THE OTHERS ARE WRONG</span>
-                      {s.reveal.wrongs.map((w) => <p key={w.label} className="text-sm leading-normal text-slate-600"><strong className="text-navy">{w.label}</strong> {w.text}</p>)}
-                    </div>
-                  )}
-                  <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3 text-xs font-semibold">
-                    <Link to={paths.skill(q.skill.slug)} className="rounded-[7px] bg-sky px-[9px] py-[5px]">Skill: {q.skill.name}</Link>
-                    <span className="rounded-[7px] bg-slate-100 px-[9px] py-[5px] capitalize text-slate-600">{q.difficulty}</span>
-                    {s.reveal.lesson && (
-                      <Link to={paths.lesson(s.reveal.lesson.slug)} className="flex items-center gap-[5px] rounded-[7px] bg-slate-100 px-[9px] py-[5px] text-slate-600">
-                        <BookOpen className="size-[13px]" aria-hidden="true" />{s.reveal.lesson.title}
-                      </Link>
-                    )}
-                    <button type="button" onClick={() => ask(q.id)} className="flex cursor-pointer items-center gap-[5px] rounded-[7px] bg-navy px-[9px] py-[5px] text-white">
-                      <MessageCircle className="size-[13px]" aria-hidden="true" />Ask Ace
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
-            {err && <p className="text-sm text-red-600" role="alert">{err}</p>}
-          </div>
-        </section>
+      <main id="main" className="flex flex-1 flex-col pb-[100px]">
+        <QuestionView key={q.id} split q={q} position={`Question ${i + 1} of ${N}`}
+          value={s.value} onChange={(v) => { set({ value: v }); setErr(""); }}
+          confidence={s.conf} onConfidence={(c) => set({ conf: c })}
+          reveal={showFeedback && s.reveal ? s.reveal : null} counted={s.counted} busy={busy}
+          error={err} onRetry={err ? () => void submit() : undefined}
+          savedNote={s.submitted && deferred ? <p className="rounded-xl bg-sky p-3.5 text-[15px] text-slate-700">Saved. You'll see answers and explanations when you finish.</p> : undefined}
+          onAsk={() => ask(q.id)} onSubmit={s.submitted ? undefined : () => void submit()} hideExplanation={hideExplanation} onShowExplanation={() => setOpenExp(i)} />
       </main>
 
       <footer className="sticky bottom-0 flex items-center justify-between gap-3 border-t border-line bg-white px-5 py-3">
@@ -239,7 +174,7 @@ function Runner({ session }: { session: Session }) {
           className="min-h-[46px] cursor-pointer rounded-xl border border-line bg-white px-4 font-semibold text-navy disabled:cursor-default disabled:opacity-40">Previous</button>
         <div className="flex gap-2">
           {showFeedback && !isRight && (
-            <button type="button" onClick={() => set({ retrying: true, choice: null, text: "" })} className="btn btn-secondary min-h-[46px]">
+            <button type="button" onClick={() => set({ retrying: true, value: null, conf: null })} className="btn btn-secondary min-h-[46px]">
               <RotateCcw className="size-[15px]" aria-hidden="true" />Retry
             </button>
           )}

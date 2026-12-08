@@ -7,9 +7,12 @@ import { useToast } from "../../components/ds/feedback";
 import { BoxView, Rich } from "../../components/learn/bits";
 import { lines, toLines } from "../../components/learn/blocks/util";
 import { BLOCKS, blockFor } from "../../components/learn/blocks/registry";
+import { QuestionView } from "../../components/learn/questions/QuestionView";
+import { kindFor } from "../../components/learn/questions/registry";
 import { Badge, Empty, Failed, field, inputCls, Loading, OpsShell, Panel, ReasonDialog, Toggle } from "../../components/ops/ui";
 import { ApiError } from "../../lib/api";
 import { useLoad } from "../../lib/courses";
+import type { PQuestion } from "../../lib/practice";
 import { num, ops, when, type ContentNode, type Item, type Kind, type Lists, type Tree } from "../../lib/ops";
 
 type Data = Record<string, unknown>;
@@ -296,7 +299,8 @@ function Editor({ kind, itemKey, lists, onTree, onOpen }: { kind: Kind; itemKey:
       )}
       {history && <Versions item={it} current={work} onRestore={async (n) => { const r = await ops.itemAction(kind, itemKey, "restore", { number: n }); setItem(r); setWork(r.draft as Data); setDirty(false); setErrors(r.errors); onTree(); toast.show({ tone: "dark", text: `Version ${n} copied into the draft. Publish to make it live.` }); }} />}
 
-      {kind === "question" ? <QuestionEditor d={work} set={set} item={it} lists={lists} preview={preview} />
+      {kind === "question" && it.read_only && it.public ? <StructuredPreview q={it.public} d={work} />
+        : kind === "question" ? <QuestionEditor d={work} set={set} item={it} lists={lists} preview={preview} />
           : kind === "lesson" ? <LessonEditor d={work} set={set} lists={lists} preview={preview} isNew={it.new} />
             : kind === "skill" ? <SkillEditor d={work} set={set} lists={lists} self={itemKey} />
               : kind === "section" ? <SimpleEditor d={work} set={set} fields={[["title", "Title"], ["description", "Description", true], ["icon", "Icon (lucide name)"]]} />
@@ -373,6 +377,28 @@ function SimpleEditor({ d, set, fields }: { d: Data; set: (p: Data) => void; fie
         ))}
       </div>
     </Panel>
+  );
+}
+
+/** Structured kinds are edited in their course file. Here: how students see it, and its key. */
+function StructuredPreview({ q, d }: { q: PQuestion; d: Data }) {
+  const def = kindFor(q.kind);
+  return (
+    <div className="grid gap-3 min-[1300px]:grid-cols-[minmax(0,1fr)_400px]">
+      <Panel>
+        <div className="flex flex-col gap-3">
+          <p className="rounded-lg bg-sky p-3 text-[13px] text-slate-700">This is a {def.kicker ? def.kicker.toLowerCase() : q.kind} question. Edit it in its course file under content/course, then run validate_course. This screen shows it read-only.</p>
+          <QuestionView q={q} value={null} onChange={() => {}} confidence={null} onConfidence={() => {}} reveal={null} noConfidence />
+        </div>
+      </Panel>
+      <Panel>
+        <div className="flex flex-col gap-2 text-[13px]">
+          <span className="font-semibold text-slate-600">Key (never sent to students before they answer)</span>
+          <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg bg-slate-50 p-3 font-mono text-[12px]">{JSON.stringify(d.key ?? {}, null, 2)}</pre>
+          {s(d.explanation) && <><span className="font-semibold text-slate-600">Explanation</span><p>{s(d.explanation)}</p></>}
+        </div>
+      </Panel>
+    </div>
   );
 }
 

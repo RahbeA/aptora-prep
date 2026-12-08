@@ -2,8 +2,18 @@ import { api } from "./api";
 import type { Table } from "./learning";
 
 export type Diff = "easy" | "medium" | "hard";
+/** Question kinds, graded on the server (backend/learning/graders.py). */
+export type QKind = "mcq" | "spr" | "spot_mistake" | "highlight" | "tap_fix" | "order" | "graph" | "match";
+/** A student's answer in the server's shape for its kind, e.g. {choice: 2} or {order: [2, 0, 1]}. */
+export type QResponse = Record<string, unknown>;
+/** 1 guessing, 2 fairly sure, 3 certain. */
+export type Confidence = 1 | 2 | 3;
+
+/** What a student sees before answering (practice.public). Never the answer key. */
 export type PQuestion = {
   id: number;
+  kind: QKind;
+  data: Record<string, unknown>;
   passage: string;
   table: Table;
   prompt: string;
@@ -15,7 +25,15 @@ export type PQuestion = {
   exam: string;
   skill: { slug: string; name: string };
 };
+/** Sent only after answering (practice.reveal). */
 export type Reveal = {
+  correct: boolean;
+  kind: QKind;
+  /** The graded response, as the server read it. */
+  response: QResponse;
+  /** The key for structured kinds, so the player can mark the right parts. */
+  solution: Record<string, unknown> | null;
+  trap: { code: string; text: string } | null;
   answer: number | null;
   answer_label: string;
   explanation: string;
@@ -24,7 +42,7 @@ export type Reveal = {
   why: string;
   lesson: { slug: string; title: string } | null;
 };
-export type SessionQuestion = PQuestion & { answered?: { choice: number | null; text: string; correct?: boolean }; reveal?: Reveal };
+export type SessionQuestion = PQuestion & { answered?: { choice: number | null; text: string; response: QResponse; correct?: boolean }; reveal?: Reveal };
 export type Session = {
   id: number;
   mode: string;
@@ -126,7 +144,7 @@ export const practiceApi = {
   save: (id: number, saved: boolean) => api<{ ok: true }>(`${P}/questions/${id}/save/`, { saved }),
   start: (o: StartOptions) => api<{ id: number }>(`${P}/sessions/`, o),
   session: (id: number | string) => api<Session>(`${P}/sessions/${id}/`),
-  answer: (id: number, data: { question: number; choice?: number | null; text?: string; elapsed?: number; current?: number }) =>
+  answer: (id: number, data: { question: number; response: QResponse; confidence?: Confidence; elapsed?: number; current?: number }) =>
     api<AnswerResult>(`${P}/sessions/${id}/answer/`, data),
   flag: (id: number, question: number, flagged: boolean) => api<{ flagged: number[] }>(`${P}/sessions/${id}/flag/`, { question, flagged }),
   finish: (id: number, elapsed: number) => api<Finish>(`${P}/sessions/${id}/finish/`, { elapsed }),

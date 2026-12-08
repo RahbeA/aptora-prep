@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Bookmark, CircleCheck, CirclePlay, Circle, NotebookPen, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, CircleCheck, CirclePlay, Circle, NotebookPen, RotateCcw, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { Ace } from "../../components/Ace";
@@ -45,7 +45,8 @@ function Player({ lesson }: { lesson: Lesson }) {
   const p = lesson.progress;
   const [step, setStep] = useState(p.completed ? 0 : Math.min(p.step, N - 1));
   const [furthest, setFurthest] = useState(p.completed ? N - 1 : Math.min(p.step, N - 1));
-  const [passed, setPassed] = useState(p.check_passed);
+  // Gating steps passed so far, by index. Each check unlocks only itself.
+  const [passed, setPassed] = useState<Set<number>>(() => new Set(p.passed));
   // Each step's own scratch state (revealed lines, picks, check results), kept while moving between steps.
   const [blockState, setBlockState] = useState<Record<number, unknown>>({});
   const [done, setDone] = useState<Completion | null>(null);
@@ -90,7 +91,14 @@ function Player({ lesson }: { lesson: Lesson }) {
 
   const cur = lesson.steps[step];
   const block = cur ? blockFor(cur.kind) : undefined;
-  const gate = !!block?.gates && !passed;
+  const stepPassed = passed.has(step);
+  const gate = !!block?.gates && !stepPassed;
+  const allPassed = lesson.steps.every((s, i) => !blockFor(s.kind)?.gates || passed.has(i));
+  const playerProps = cur && block ? {
+    step: cur, index: step, lesson, passed: stepPassed, onPassed: () => setPassed((ps) => new Set(ps).add(step)),
+    state: blockState[step], setState: (v: unknown) => setBlockState((b) => ({ ...b, [step]: v })),
+  } : null;
+  const footer = block?.footer && playerProps ? block.footer(playerProps) : null;
   const last_ = step === N - 1;
 
   const finish = async () => {
@@ -187,9 +195,8 @@ function Player({ lesson }: { lesson: Lesson }) {
             ) : (
               <>
                 <p className="text-xs font-bold tracking-[0.07em] text-blue-deep">{step + 1} · {cur.label.toUpperCase()}</p>
-                {block ? (
-                  <block.Player step={cur} index={step} lesson={lesson} passed={passed} onPassed={() => setPassed(true)}
-                    state={blockState[step]} setState={(v: unknown) => setBlockState((b) => ({ ...b, [step]: v }))} />
+                {block && playerProps ? (
+                  <block.Player {...playerProps} />
                 ) : (
                   <p className="rounded-xl bg-canvas p-4 text-slate-600">This step can't be shown in this version of the app. Continue to the next one.</p>
                 )}
@@ -207,15 +214,31 @@ function Player({ lesson }: { lesson: Lesson }) {
             className="flex min-h-[46px] cursor-pointer items-center gap-1.5 rounded-xl border border-line bg-white px-[18px] font-semibold text-navy disabled:cursor-default disabled:opacity-40">
             <ArrowLeft className="size-4" aria-hidden="true" /><span className="max-sm:sr-only">Previous</span>
           </button>
-          <span className="text-center text-[13px] text-slate" aria-live="polite">
-            {finishError ? <span className="text-red-600">{finishError}</span> : <>Step {step + 1} of {N + 1}<span className="max-sm:hidden"> · {labels[step]}</span></>}
+          <span className={`text-center text-[13px] text-slate ${footer?.secondary ? "max-sm:hidden" : ""}`} aria-live="polite">
+            {finishError ? <span className="text-red-600">{finishError}</span>
+              : last_ && !gate && !allPassed ? "Pass every knowledge check to finish."
+                : <>Step {step + 1} of {N + 1}<span className="max-sm:hidden"> · {labels[step]}</span></>}
           </span>
-          <button type="button" disabled={gate || finishing} aria-busy={finishing}
-            onClick={() => (last_ ? finish() : go(step + 1))}
-            className="btn btn-primary min-h-[46px] px-[22px] text-[15px]">
-            {gate ? "Answer to continue" : last_ ? (finishing ? "Saving…" : "Finish lesson") : "Continue"}
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </button>
+          <div className="flex gap-2">
+            {footer?.secondary && (
+              <button type="button" onClick={footer.secondary.onClick} disabled={footer.secondary.disabled} className="btn btn-secondary min-h-[46px] px-4 text-[15px]">
+                {footer.secondary.icon === "retry" && <RotateCcw className="size-[15px]" aria-hidden="true" />}{footer.secondary.label}
+              </button>
+            )}
+            {footer?.primary ? (
+              <button type="button" onClick={footer.primary.onClick} disabled={footer.primary.disabled || footer.primary.busy} aria-busy={footer.primary.busy}
+                className="btn btn-primary min-h-[46px] px-[22px] text-[15px]">
+                {footer.primary.busy ? "Saving…" : footer.primary.label}
+              </button>
+            ) : (
+              <button type="button" disabled={gate || finishing || (last_ && !allPassed)} aria-busy={finishing}
+                onClick={() => (last_ ? finish() : go(step + 1))}
+                className="btn btn-primary min-h-[46px] px-[22px] text-[15px]">
+                {gate ? "Answer to continue" : last_ ? (finishing ? "Saving…" : "Finish lesson") : "Continue"}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
         </footer>
       )}
     </div>
