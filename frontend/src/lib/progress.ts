@@ -78,7 +78,7 @@ export const progressApi = {
   rate: (card: string, rating: "again" | "good" | "easy", elapsed: number) => api<{ interval: number; due_on: string }>(`${L}/flashcards/rate/`, { card, rating, elapsed }),
   games: () => api<GamesData>(`${L}/games/`),
   gameItems: (slug: string) => api<{ items: import("../content/games").BankItem[] }>(`${L}/games/${slug}/items/`),
-  round: (slug: string, data: { score: number; correct: number; answered: number; best_streak: number; daily: boolean }) => api<RoundResult>(`${L}/games/${slug}/rounds/`, data),
+  round: (slug: string, data: { score: number; correct: number; answered: number; best_streak: number; daily: boolean; seconds?: number }) => api<RoundResult>(`${L}/games/${slug}/rounds/`, data),
 };
 
 export const days = (n: number) => (n === 1 ? "1 day" : `${n} days`);

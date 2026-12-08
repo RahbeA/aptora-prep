@@ -600,7 +600,7 @@ class ProgressGoalsCardsGamesTests(TestCase):
 
     def test_games(self):
         g = self.client.get("/api/learning/games/").json()
-        self.assertEqual(len(g["games"]), 5)
+        self.assertEqual(len(g["games"]), 9)
         r = self.post("/api/learning/games/comma-splice-sprint/rounds/", score=99999, correct=5, answered=6, best_streak=9).json()
         self.assertEqual(r["best"], 2000)  # capped at 400 per correct answer
         r = self.post("/api/learning/games/comma-splice-sprint/rounds/", score=2400, correct=8, answered=8).json()

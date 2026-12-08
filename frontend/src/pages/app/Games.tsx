@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowRightLeft, BookA, Divide, Percent, Play, Quote, RotateCcw, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowRightLeft, BookA, Castle, Divide, Flag, Percent, Play, Quote, RotateCcw, Sailboat, Swords, type LucideIcon } from "lucide-react";
 import { playSound } from "../../lib/sound";
 import { useCallback, useEffect, useRef, useState, useMemo } from "react";
 import { Link, useParams } from "react-router";
@@ -7,6 +7,7 @@ import { AppShell, Guard } from "../../components/app/AppShell";
 import { SectionTabs } from "../../components/app/SectionTabs";
 import { CardSkeleton, ErrorState } from "../../components/ds/feedback";
 import { useTitle } from "../../components/learn/bits";
+import { ARCADE, ArcadeCover, ArcadeRound } from "../../games/ArcadeRound";
 import { GAME_DEFS, makeNext, type GameItem } from "../../content/games";
 import { useLoad } from "../../lib/courses";
 import { fmtDate, loadSummary } from "../../lib/learning";
@@ -14,7 +15,7 @@ import { progressApi, type Game, type GamesData, type RoundResult } from "../../
 import { paths } from "../../routes";
 import NotFound from "../NotFound";
 
-const ICONS: Record<string, LucideIcon> = { quote: Quote, "arrow-right-left": ArrowRightLeft, "book-a": BookA, percent: Percent, divide: Divide };
+const ICONS: Record<string, LucideIcon> = { quote: Quote, "arrow-right-left": ArrowRightLeft, "book-a": BookA, percent: Percent, divide: Divide, castle: Castle, flag: Flag, sailboat: Sailboat, swords: Swords };
 const TINTS = [["bg-sky", "text-blue-deep"], ["bg-navy", "text-[#93c5fd]"], ["bg-[#fffaf0]", "text-amber-700"], ["bg-green-50", "text-green-700"]];
 const DIFF = ["", "bg-green-600", "bg-amber-600", "bg-red-600"];
 const n = (v: number) => v.toLocaleString("en-US");
@@ -40,7 +41,7 @@ export default function GamesPage() {
           <Ace skin="student" mood="excited" intro="hop" name="page" className="size-[60px] shrink-0" />
           <div>
             <h1 className="text-[34px] font-extrabold tracking-[-0.025em]">Games</h1>
-            <p className="mt-1.5 text-slate">One-minute rounds that build speed on real test skills. Correct answers earn XP and count toward your daily goal.</p>
+            <p className="mt-1.5 text-slate">Quick rounds and arcade games that build speed on real test skills. Correct answers earn XP and count toward your daily goal.</p>
           </div>
         </div>
         <GamesBody />
@@ -58,7 +59,7 @@ function GamesBody() {
   if (!data) return <CardSkeleton />;
   const d: GamesData = data;
   const daily = d.games.find((g) => g.slug === d.daily)!;
-  const cats = ["All", ...d.games.map((g) => g.category)];
+  const cats = ["All", ...new Set(d.games.map((g) => g.category))];
   const games = d.games.filter((g) => cat === "All" || g.category === cat);
   return (
     <>
@@ -111,7 +112,7 @@ function GameCard({ g, i }: { g: Game; i: number }) {
   return (
     <Link to={`/app/games/${g.slug}`} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white text-navy hover:border-[#93c5fd]">
       <span className={`flex h-[92px] items-center justify-between px-[18px] ${bg} ${ink}`}>
-        <Icon className="size-[34px]" strokeWidth={1.75} aria-hidden="true" />
+        {ARCADE[g.slug] ? <ArcadeCover slug={g.slug} /> : <Icon className="size-[34px]" strokeWidth={1.75} aria-hidden="true" />}
         <span className="text-[11px] font-bold uppercase tracking-[0.06em]">{g.category}</span>
       </span>
       <span className="flex flex-1 flex-col gap-2 px-4 py-3.5">
@@ -137,7 +138,9 @@ function GameCard({ g, i }: { g: Game; i: number }) {
 // ============================================================================================
 
 export function GamePage() {
-  return <Guard role="student">{() => <GameLoader />}</Guard>;
+  const { slug = "" } = useParams();
+  const daily = new URLSearchParams(window.location.search).has("daily");
+  return <Guard role="student">{() => (ARCADE[slug] ? <ArcadeRound key={slug} slug={slug} daily={daily} /> : <GameLoader />)}</Guard>;
 }
 
 function GameLoader() {
