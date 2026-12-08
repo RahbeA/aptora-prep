@@ -569,6 +569,7 @@ class LessonProgress(models.Model):
     lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="+")
     step = models.PositiveSmallIntegerField(default=0)
     passed_steps = models.JSONField(default=list, blank=True)  # indexes of gating steps passed (blocks.gated)
+    watched = models.JSONField(default=list, blank=True)  # indexes of video steps watched to the end, or marked watched
     completed_at = models.DateTimeField(null=True, blank=True)
     bookmarked = models.BooleanField(default=False)
     notes = models.TextField(blank=True)  # private to the student, never shown to parents
@@ -617,6 +618,7 @@ class PracticeSession(models.Model):
         TIMED = "timed", "Timed set"
         QUESTION = "question", "Single question"
         DAILY = "daily", "Today's question"
+        MASTERY = "mastery", "Mastery check"
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="practice_sessions")
     mode = models.CharField(max_length=10, choices=Mode.choices)
@@ -627,6 +629,8 @@ class PracticeSession(models.Model):
     flagged = models.JSONField(default=list)
     current = models.PositiveSmallIntegerField(default=0)
     time_limit = models.PositiveIntegerField(null=True, blank=True)  # seconds; timed sets only
+    # Mastery checks: {"lesson": slug, "step": i, "skills": [slugs], "pass_pct": int}. Empty otherwise.
+    config = models.JSONField(default=dict, blank=True)
     seconds = models.PositiveIntegerField(default=0)
     started_at = models.DateTimeField(auto_now_add=True)
     finished_at = models.DateTimeField(null=True, blank=True)

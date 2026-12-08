@@ -21,6 +21,7 @@ urlpatterns = [
     path("courses/", views.CoursesView.as_view()),
     path("courses/<slug:slug>/", views.CourseView.as_view()),
     path("units/<slug:slug>/", views.UnitView.as_view()),
+    path("units/<slug:slug>/cheatsheet/", views.UnitCheatsheetView.as_view()),
     path("chapters/<slug:slug>/", views.ChapterView.as_view()),
     path("lessons/<slug:slug>/", views.LessonView.as_view()),
     path("lessons/<slug:slug>/progress/", views.LessonProgressView.as_view()),

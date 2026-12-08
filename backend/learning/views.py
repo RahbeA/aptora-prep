@@ -213,6 +213,11 @@ class UnitView(StudentView):
         return Response(courses.unit_payload(request.user, get_object_or_404(Domain.objects.select_related("section"), slug=slug)))
 
 
+class UnitCheatsheetView(StudentView):
+    def get(self, request, slug):
+        return Response(courses.unit_cheatsheet(request.user, get_object_or_404(Domain.objects.select_related("section"), slug=slug)))
+
+
 class ChapterView(StudentView):
     def get(self, request, slug):
         chapter = get_object_or_404(Chapter.objects.select_related("domain__section"), slug=slug)
@@ -233,6 +238,7 @@ class LessonProgressSerializer(serializers.Serializer):
     elapsed = serializers.IntegerField(min_value=0, required=False, default=0)
     bookmarked = serializers.BooleanField(required=False)
     notes = serializers.CharField(required=False, allow_blank=True, max_length=courses.MAX_NOTES, trim_whitespace=False)
+    watched = serializers.IntegerField(min_value=0, required=False)  # a video step's index
 
 
 class LessonProgressView(StudentView):
@@ -248,6 +254,7 @@ class LessonCheckSerializer(serializers.Serializer):
     choice = serializers.IntegerField(min_value=0, required=False)
     response = serializers.JSONField(required=False)  # structured response for any question kind
     confidence = serializers.IntegerField(min_value=1, max_value=3, required=False)
+    item = serializers.IntegerField(min_value=0, required=False)  # a practice question inside a video or trap step
 
     def validate(self, data):
         if "choice" not in data and not isinstance(data.get("response"), dict):
@@ -260,7 +267,7 @@ class LessonCheckView(StudentView):
         ser = LessonCheckSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
         d = ser.validated_data
-        result = courses.check_answer(request.user, get_lesson(slug), d["step"], d.get("choice"), d.get("response"), d.get("confidence"))
+        result = courses.check_answer(request.user, get_lesson(slug), d["step"], d.get("choice"), d.get("response"), d.get("confidence"), d.get("item"))
         if result is None:
             return Response({"detail": "That isn't a knowledge check in this lesson."}, status=status.HTTP_400_BAD_REQUEST)
         return Response(result)
@@ -326,6 +333,8 @@ class StartSessionSerializer(serializers.Serializer):
     focus = serializers.ChoiceField(choices=["weak", "mistakes", "new", "any"], required=False)
     length = serializers.IntegerField(required=False)
     level = serializers.ChoiceField(choices=["mixed", "easy", "medium", "hard"], required=False)
+    lesson = serializers.SlugField(required=False)  # mastery: the lesson and step whose settings to use
+    step = serializers.IntegerField(min_value=0, required=False)
 
 
 class StartSessionView(StudentView):

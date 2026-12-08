@@ -134,7 +134,13 @@ def validate(kind, data, key=None, new=False):
         steps = data.get("steps") or []
         if not steps:
             errs.append("Add at least one step.")
-        errs += validate_steps(steps, BlockContext(lambda slug: Question.objects.filter(slug=slug).exists()))
+        from learning.models import FlashDeck, TrapCode
+
+        errs += validate_steps(steps, BlockContext(
+            lambda slug: Question.objects.filter(slug=slug).exists(),
+            trap_exists=lambda c: TrapCode.objects.filter(code=c).exists(),
+            deck_exists=lambda d: FlashDeck.objects.filter(slug=d).exists(),
+            skill_exists=lambda k: Skill.objects.filter(slug=k).exists()))
     elif kind == "question":
         req("prompt", "Prompt")
         req("explanation", "Explanation")

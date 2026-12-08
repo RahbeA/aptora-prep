@@ -345,6 +345,7 @@ def start_session(user, profile, data):
     n = int(data.get("length") or 10)
     n = n if n in LENGTHS else 10
     time_limit = None
+    config = {}
     if mode == "question":
         q = Question.objects.filter(id=data.get("question")).first()
         if not q:
@@ -391,6 +392,19 @@ def start_session(user, profile, data):
         skills = weakest_skills(user, exam, 3, sections) if focus == "weak" else None
         questions = choose(user, sections=sections, skills=skills, n=n, focus=focus, level=data.get("level") or "mixed")
         title = {"weak": "Weak skills mix", "mistakes": "Mistakes", "new": "New material", "any": "Mixed practice"}.get(focus, "Practice")
+    elif mode == "mastery":
+        from .models import Lesson
+
+        lesson = Lesson.objects.filter(slug=data.get("lesson")).first()
+        i = data.get("step")
+        step = lesson.steps[i] if lesson and isinstance(i, int) and 0 <= i < len(lesson.steps) else None
+        if not step or step.get("kind") != "mastery":
+            return None, "That isn't a mastery check."
+        skills = list(Skill.objects.filter(slug__in=step["skills"]).select_related("domain__section"))
+        n = step["count"]
+        questions = choose(user, sections=list({sk.domain.section for sk in skills}), skills=skills, n=n, focus="any")
+        title = step.get("title") or "Mastery check"
+        config = {"lesson": lesson.slug, "step": i, "skills": step["skills"], "pass_pct": step["pass_pct"]}
     else:  # pick
         sections = _sections_for(exam, "both")
         questions = choose(user, sections=sections, skills=weakest_skills(user, exam, 3, sections), n=10)
@@ -398,7 +412,8 @@ def start_session(user, profile, data):
     questions = questions[:MAX_SESSION]
     if not questions:
         return None, "No questions match those settings yet. Try a different mix."
-    s = PracticeSession.objects.create(user=user, mode=mode, title=title, question_ids=[q.id for q in questions], time_limit=time_limit)
+    s = PracticeSession.objects.create(user=user, mode=mode, title=title, question_ids=[q.id for q in questions], time_limit=time_limit,
+                                       config=config)
     return s, None
 
 
@@ -413,7 +428,8 @@ def _response(q, a):
 
 
 def _deferred(s):
-    return s.mode == "timed" and not s.finished_at
+    """Timed sets and mastery checks show no answers until the end."""
+    return s.mode in ("timed", "mastery") and not s.finished_at
 
 
 def session_payload(s):
@@ -434,6 +450,7 @@ def session_payload(s):
     return {
         "id": s.id, "mode": s.mode, "title": s.title, "questions": items, "flagged": s.flagged, "current": s.current,
         "time_limit": s.time_limit, "seconds": s.seconds, "finished": bool(s.finished_at), "deferred": _deferred(s),
+        "mastery": _mastery_head(s),
     }
 
 
@@ -527,7 +544,45 @@ def finish(user, s, elapsed=0):
         "correct": sum(1 for a in answers if a["correct"]), "answered": len(s.answers), "total": len(s.question_ids),
         "seconds": s.seconds, "flagged": len(s.flagged), "missed": sum(1 for a in answers if not a["correct"]),
         "bonus_xp": bonus, "results": results, "mode": s.mode,
+        "mastery": mastery_result(user, s, qs) if s.mode == "mastery" else None,
     }
+
+
+def _mastery_head(s):
+    """What a mastery check shows while it runs: how many right to pass, and the lesson to go back to."""
+    if s.mode != "mastery":
+        return None
+    from .courses import pass_mark
+
+    return {"need": pass_mark(len(s.question_ids), s.config.get("pass_pct", 0)), "lesson": s.config.get("lesson")}
+
+
+def mastery_result(user, s, qs):
+    """Pass or not yet, right answers by skill, the skills' current levels, and lessons to review.
+    Levels come from mastery.update_mastery like any practice answer; this only reports them."""
+    from .courses import pass_mark
+    from .mastery import LEVEL_NAMES
+    from .models import Lesson, SkillMastery
+
+    total = len(s.question_ids)
+    right = sum(1 for a in s.answers.values() if a.get("correct"))
+    need = pass_mark(total, s.config.get("pass_pct", 0))
+    by = {}
+    for qid in s.question_ids:
+        q = qs.get(qid)
+        if q:
+            row = by.setdefault(q.skill_id, {"slug": q.skill.slug, "name": q.skill.name, "right": 0, "total": 0})
+            row["total"] += 1
+            row["right"] += 1 if (s.answers.get(str(qid)) or {}).get("correct") else 0
+    levels = dict(SkillMastery.objects.filter(user=user, skill_id__in=by).values_list("skill_id", "level"))
+    for sid, row in by.items():
+        row["level"] = levels.get(sid, 0)
+        row["level_name"] = LEVEL_NAMES[row["level"]]
+    missed = [sid for sid, r in by.items() if r["right"] < r["total"]]
+    review = [{"slug": l.slug, "title": l.title, "minutes": l.minutes}
+              for l in Lesson.objects.filter(skills__in=missed).distinct().order_by("chapter__order", "order")[:3]]
+    return {"passed": right >= need, "right": right, "total": total, "need": need, "skills": list(by.values()),
+            "review": review, "lesson": s.config.get("lesson"), "weakest": by[missed[0]]["slug"] if missed else None}
 
 
 def toggle_saved(user, q, saved):

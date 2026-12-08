@@ -304,18 +304,83 @@ def _passed(p):
     return sorted({i for i in (p.passed_steps or []) if isinstance(i, int)}) if p else []
 
 
+def trap_examples(step, section=None, n=2, exclude=()):
+    """The questions a trap spotlight practises: its own `examples`, or else up to two bank multiple-choice
+    questions whose wrong choices carry that trap code (same course first). Always the same ones, in order."""
+    from .practice import in_practice_pool
+
+    if step.get("examples"):
+        found = {q.slug: q for q in Question.objects.filter(slug__in=step["examples"]).select_related("skill__domain__section")}
+        return [found[x] for x in step["examples"] if x in found]
+    code = step.get("code")
+    pool = Question.objects.filter(in_practice_pool(), kind=Question.Kind.MCQ).exclude(distractors={}).select_related("skill__domain__section").order_by("id")
+    hits = [q for q in pool if code in (q.distractors or {}).values() and q.slug not in exclude]
+    if section is not None:
+        hits.sort(key=lambda q: q.skill.domain.section_id != section.id)  # stable: same course first
+    return hits[:n]
+
+
+def step_questions(lesson, i):
+    """Practice questions inside a video or trap step (not checks; they never gate)."""
+    s = lesson.steps[i] if 0 <= i < len(lesson.steps) else None
+    if not s:
+        return []
+    if s["kind"] == "video":
+        found = {q.slug: q for q in Question.objects.filter(slug__in=s.get("practice") or []).select_related("skill__domain__section")}
+        return [found[x] for x in s.get("practice") or [] if x in found]
+    if s["kind"] == "trap":
+        from .blocks import question_refs
+
+        return trap_examples(s, lesson.chapter.domain.section, exclude=set(question_refs(lesson.steps)))
+    return []
+
+
+def _mini_seed(user, lesson, i, j):
+    return f"{user.id}:lesson:{lesson.id}:{i}:{j}"
+
+
+def _step_payload(user, lesson, i, s, checks, p):
+    from .models import FlashCard, FlashDeck, PracticeSession, TrapCode
+    from .practice import public
+
+    kind = s["kind"]
+    if kind == "check":
+        return {"kind": "check", "label": s.get("label", "Knowledge check"), "question": _public_question(user, lesson, i, checks[s["question"]])}
+    if kind in ("video", "trap"):
+        out = {k: v for k, v in s.items() if k not in ("practice", "examples")}
+        out["questions"] = [public(q, _mini_seed(user, lesson, i, j)) for j, q in enumerate(step_questions(lesson, i))]
+        if kind == "video":
+            out["watched"] = bool(p and i in (p.watched or []))
+        else:
+            out["trap_text"] = TrapCode.objects.filter(code=s.get("code")).values_list("description", flat=True).first() or ""
+        return out
+    if kind == "cards":
+        deck = FlashDeck.objects.filter(slug=s.get("deck")).first()
+        return {**s, "deck_name": deck.name if deck else "", "count": FlashCard.objects.filter(deck=deck).count() if deck else 0}
+    if kind == "mastery":
+        names = dict(Skill.objects.filter(slug__in=s.get("skills") or []).values_list("slug", "name"))
+        last = (PracticeSession.objects.filter(user=user, mode=PracticeSession.Mode.MASTERY, finished_at__isnull=False,
+                                               config__lesson=lesson.slug, config__step=i).order_by("-finished_at").first())
+        result = None
+        if last:
+            right = sum(1 for a in last.answers.values() if a.get("correct"))
+            result = {"session": last.id, "right": right, "total": len(last.question_ids), "passed": right >= pass_mark(len(last.question_ids), last.config.get("pass_pct", 0))}
+        return {**s, "skill_names": [names.get(x, x) for x in s.get("skills") or []], "need": pass_mark(s.get("count", 0), s.get("pass_pct", 0)), "last": result}
+    return s
+
+
+def pass_mark(count, pct):
+    """Right answers needed to pass: the pass percentage of the count, rounded up."""
+    return -(-count * pct // 100)
+
+
 def lesson_payload(user, lesson):
     learner = Learner(user)
     ch = lesson.chapter
     domain, section = ch.domain, ch.domain.section
     checks = {q.slug: q for q in Question.objects.filter(slug__in=[s["question"] for s in lesson.steps if s["kind"] == "check"]).select_related("skill__domain__section")}
-    steps = []
-    for i, s in enumerate(lesson.steps):
-        if s["kind"] == "check":
-            steps.append({"kind": "check", "label": s.get("label", "Knowledge check"), "question": _public_question(user, lesson, i, checks[s["question"]])})
-        else:
-            steps.append(s)
     p = learner.progress.get(lesson.id)
+    steps = [_step_payload(user, lesson, i, s, checks, p) for i, s in enumerate(lesson.steps)]
     outline = [{"slug": l.slug, "title": l.title, "status": learner.lesson_state(l)} for l in ch.lessons.all()]
     later = list(Lesson.objects.filter(chapter__domain__section=section).order_by("chapter__domain__order", "chapter__order", "order"))
     i = [l.id for l in later].index(lesson.id)
@@ -337,7 +402,7 @@ def lesson_payload(user, lesson):
     }
 
 
-def save_progress(user, lesson, step=None, elapsed=0, bookmarked=None, notes=None):
+def save_progress(user, lesson, step=None, elapsed=0, bookmarked=None, notes=None, watched=None):
     from .services import MAX_STUDY_INCREMENT, record_study
 
     p, _ = LessonProgress.objects.get_or_create(user=user, lesson=lesson)
@@ -347,6 +412,8 @@ def save_progress(user, lesson, step=None, elapsed=0, bookmarked=None, notes=Non
         p.bookmarked = bookmarked
     if notes is not None:
         p.notes = notes[:MAX_NOTES]
+    if watched is not None and 0 <= watched < len(lesson.steps) and lesson.steps[watched].get("kind") == "video":
+        p.watched = sorted(set(p.watched or []) | {watched})
     elapsed = max(0, min(int(elapsed or 0), MAX_STUDY_INCREMENT))
     p.seconds += elapsed
     p.save()
@@ -354,17 +421,26 @@ def save_progress(user, lesson, step=None, elapsed=0, bookmarked=None, notes=Non
     return p
 
 
-def check_answer(user, lesson, step_index, choice=None, response=None, confidence=None):
-    """Grade a knowledge check. Only the first attempt counts toward mastery; retries are for learning.
+def check_answer(user, lesson, step_index, choice=None, response=None, confidence=None, item=None):
+    """Grade a knowledge check, or (with `item`) one practice question inside a video or trap step.
+    Only the first attempt counts toward mastery; retries are for learning. Only checks are passed.
     Takes a structured `response` for any question kind, or the older `choice` for multiple choice.
     Returns None when the step isn't a check or the response can't be read."""
     from . import graders
     from .practice import record, reveal, response_of
 
     step = lesson.steps[step_index] if 0 <= step_index < len(lesson.steps) else None
-    if not step or step["kind"] != "check":
+    if not step:
         return None
-    q = Question.objects.select_related("skill__domain__section").get(slug=step["question"])
+    if item is not None:
+        minis = step_questions(lesson, step_index)
+        if not 0 <= item < len(minis):
+            return None
+        q = minis[item]
+    elif step["kind"] == "check":
+        q = Question.objects.select_related("skill__domain__section").get(slug=step["question"])
+    else:
+        return None
     resp = response_of(q, choice, "", response)
     if not isinstance(resp, dict):
         return None
@@ -378,7 +454,7 @@ def check_answer(user, lesson, step_index, choice=None, response=None, confidenc
         else:
             correct = graders.is_correct(q, resp)
         p, _ = LessonProgress.objects.select_for_update().get_or_create(user=user, lesson=lesson)
-        if correct and step_index not in _passed(p):
+        if correct and item is None and step_index not in _passed(p):
             p.passed_steps = _passed(p) + [step_index]
             p.save(update_fields=["passed_steps", "updated_at"])
     out = reveal(q, response=resp)
@@ -523,3 +599,12 @@ def skill_payload(user, skill):
         "prerequisites": [{"slug": rel[p].slug, "name": rel[p].name, "level": learner.level(p)} for p in learner.prereqs.get(skill.id, [])],
         "unlocks": [{"slug": rel[u].slug, "name": rel[u].name, "level": learner.level(u)} for u in learner.unlocks.get(skill.id, [])],
     }
+
+
+def unit_cheatsheet(user, domain):
+    """Every cheat sheet in a unit's lessons, in course order, for one printable page."""
+    lessons = Lesson.objects.filter(chapter__domain=domain).select_related("chapter").order_by("chapter__order", "order")
+    sheets = [{"lesson": l.slug, "lesson_title": l.title, "title": s.get("title", ""), "sections": s.get("sections") or []}
+              for l in lessons for s in l.steps if isinstance(s, dict) and s.get("kind") == "cheatsheet"]
+    return {"unit": {"slug": domain.slug, "name": domain.name}, "course": {"slug": domain.section.slug, "title": course_title(domain.section)},
+            "sheets": sheets}

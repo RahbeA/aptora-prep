@@ -1165,7 +1165,37 @@ class BlockRegistryTests(TestCase):
             "Step 5 has no type."])
         self.assertTrue(gated([{"kind": "check", "question": "real"}]))
         self.assertFalse(gated([{"kind": "idea"}]))
-        self.assertEqual(set(BLOCKS), {"idea", "worked", "try", "check"})
+        self.assertEqual(set(BLOCKS), {"idea", "worked", "try", "check", "video", "trap", "cheatsheet", "cards", "mastery"})
+
+    def test_lesson_block_validators(self):
+        from learning.blocks import Context, validate_steps
+
+        ctx = Context(lambda slug: slug == "real", trap_exists=lambda c: c == "sign_error",
+                      deck_exists=lambda d: d == "formulas", skill_exists=lambda s: s == "sk")
+        good = [
+            {"kind": "video", "title": "V", "provider": "youtube", "video_id": "", "minutes": 4,
+             "chapters": [{"t": 0, "label": "a"}, {"t": 30, "label": "b"}], "practice": ["real"]},
+            {"kind": "trap", "title": "T", "code": "sign_error", "body": "b", "wrong": [{"m": "1"}, {"m": "2"}], "bad": 1,
+             "right": [{"m": "3"}], "fix": ["x", {"t": "y", "d": "z"}], "examples": ["real"]},
+            {"kind": "cheatsheet", "title": "C", "sections": [{"title": "s", "items": ["a", {"t": "b", "d": "c", "ex": "d"}]}]},
+            {"kind": "cards", "deck": "formulas"},
+            {"kind": "mastery", "title": "M", "skills": ["sk"], "count": 5, "pass_pct": 60},
+        ]
+        self.assertEqual(validate_steps(good, ctx), [])
+        bad = [
+            {"kind": "video", "title": "V", "provider": "vimeo", "video_id": "x y", "minutes": 0,
+             "chapters": [{"t": 30, "label": "a"}, {"t": 0, "label": "b"}], "captions_url": "http://x", "autoplay": True},
+            {"kind": "trap", "title": "T", "code": "nope", "body": "", "wrong": [{"m": "1"}], "bad": 4, "fix": [], "examples": ["gone"]},
+            {"kind": "cheatsheet", "title": "C", "sections": [{"title": "s", "items": []}]},
+            {"kind": "cards", "deck": "nope"},
+            {"kind": "mastery", "title": "M", "skills": ["zz"], "count": 2, "pass_pct": 40},
+        ]
+        errs = "\n".join(validate_steps(bad, ctx))
+        for want in ("fields it doesn't use: autoplay", "needs provider", "video_id", "minutes from 1 to 60", "time order", "https",
+                     "known trap code", "has no body", "bad must index", "fix checklist", "doesn't exist: gone",
+                     "section 1 has no items", "flashcard deck that doesn't exist", "skill that doesn't exist: zz",
+                     "count from 3 to 30", "pass_pct from 50 to 100"):
+            self.assertIn(want, errs)
 
 
 class StructuredCheckTests(TestCase):
@@ -1478,3 +1508,111 @@ class CourseKitValidationTests(TestCase):
         root = Path(__file__).resolve().parents[2] / "docs" / "examples" / "course"
         call_command("validate_course", "--root", str(root), stdout=out)
         self.assertIn("OK", out.getvalue())
+
+
+class LessonBlockTests(TestCase):
+    """Video, trap, cheat sheet, cards and mastery steps in the course-kit example lesson."""
+
+    KEYS = CourseUiGapTests.KEYS
+    _no_keys = CourseUiGapTests._no_keys
+
+    @classmethod
+    def setUpTestData(cls):
+        CourseUiGapTests.setUpTestData.__func__(cls)
+
+    def setUp(self):
+        from learning.models import Lesson
+
+        self.user = make_user("blocks@example.com")
+        self.client.force_login(self.user)
+        self.url = "/api/learning/lessons/course-kit-example/"
+        self.lesson = Lesson.objects.get(slug="course-kit-example")
+        self.kinds = [s["kind"] for s in self.lesson.steps]
+
+    def step(self, kind):
+        i = self.kinds.index(kind)
+        return i, self.client.get(self.url).json()["steps"][i]
+
+    def test_payloads_have_no_keys(self):
+        data = self.client.get(self.url).json()
+        self._no_keys(data["steps"])
+        _, video = self.step("video")
+        self.assertEqual([Question.objects.get(id=q["id"]).slug for q in video["questions"]], ["ex-video-a", "ex-video-b"])
+        self.assertFalse(video["watched"])
+        _, trap = self.step("trap")
+        self.assertEqual(len(trap["questions"]), 2)
+        self.assertTrue(trap["trap_text"])
+        _, cards = self.step("cards")
+        self.assertTrue(cards["deck_name"])
+        _, m = self.step("mastery")
+        self.assertEqual((m["need"], m["last"]), (3, None))
+        self.assertEqual(len(m["skill_names"]), 2)
+
+    def test_item_checks_grade_but_never_pass_the_step(self):
+        i, video = self.step("video")
+        q = Question.objects.get(id=video["questions"][0]["id"])
+        r = self.client.post(self.url + "check/", {"step": i, "item": 0, "response": _right_response(q)}, content_type="application/json").json()
+        self.assertTrue(r["correct"])
+        self.assertEqual(r["passed"], [])
+        wrong = {"choice": (q.answer + 1) % len(q.choices)}
+        self.assertFalse(self.client.post(self.url + "check/", {"step": i, "item": 1, "response": wrong}, content_type="application/json").json()["correct"])
+        self.assertEqual(self.client.post(self.url + "check/", {"step": i, "item": 9, "response": wrong}, content_type="application/json").status_code, 400)
+        self.assertTrue(Answer.objects.filter(user=self.user, question=q, source=Answer.Source.LESSON).exists())
+
+    def test_watched_only_marks_video_steps(self):
+        i, _ = self.step("video")
+        post = lambda w: self.client.post(self.url + "progress/", {"watched": w}, content_type="application/json")
+        post(i)
+        post(self.kinds.index("trap"))
+        post(99)
+        self.assertEqual(self.step("video")[1]["watched"], True)
+        from learning.models import LessonProgress
+
+        self.assertEqual(LessonProgress.objects.get(user=self.user, lesson=self.lesson).watched, [i])
+
+    def test_trap_falls_back_to_bank_questions(self):
+        from learning.courses import trap_examples
+
+        step = {"kind": "trap", "code": "sign_error"}
+        found = trap_examples(step)
+        self.assertLessEqual(len(found), 2)
+        for q in found:
+            self.assertIn("sign_error", q.distractors.values())
+        self.assertEqual(trap_examples(step), found)  # stable
+        self.assertEqual(trap_examples({"kind": "trap", "code": "no_such_code"}), [])
+
+    def test_unit_cheatsheet(self):
+        unit = self.lesson.chapter.domain
+        r = self.client.get(f"/api/learning/units/{unit.slug}/cheatsheet/").json()
+        self.assertEqual(r["unit"]["slug"], unit.slug)
+        self.assertIn("course-kit-example", [s["lesson"] for s in r["sheets"]])
+        self.assertEqual(self.client.get("/api/learning/units/nope/cheatsheet/").status_code, 404)
+
+    def test_mastery_check_hides_answers_until_the_end(self):
+        i, _ = self.step("mastery")
+        r = self.client.post("/api/learning/practice/sessions/", {"mode": "mastery", "lesson": "course-kit-example", "step": i},
+                             content_type="application/json")
+        self.assertEqual(r.status_code, 201, r.content)
+        sid = r.json()["id"]
+        s = self.client.get(f"/api/learning/practice/sessions/{sid}/").json()
+        self.assertEqual(len(s["questions"]), 5)
+        self.assertEqual(s["mastery"]["need"], 3)
+        skills = set(self.lesson.steps[i]["skills"])
+        right = 0
+        for n, pq in enumerate(s["questions"]):
+            q = Question.objects.get(id=pq["id"])
+            self.assertIn(q.skill.slug, skills)
+            resp = _right_response(q) if n < 3 else {"choice": (q.answer + 1) % len(q.choices)} if q.kind == "mcq" else {"text": "zzz"} if q.kind == "spr" else _right_response(q)
+            right += n < 3 or q.kind not in ("mcq", "spr")
+            a = self.client.post(f"/api/learning/practice/sessions/{sid}/answer/", {"question": q.id, "response": resp}, content_type="application/json").json()
+            self.assertNotIn("correct", a)
+        done = self.client.post(f"/api/learning/practice/sessions/{sid}/finish/", content_type="application/json").json()["mastery"]
+        self.assertEqual((done["right"], done["total"], done["need"]), (right, 5, 3))
+        self.assertTrue(done["passed"])
+        self.assertEqual({sk["slug"] for sk in done["skills"]} <= skills, True)
+        self.assertEqual(self.step("mastery")[1]["last"], {"session": sid, "right": right, "total": 5, "passed": True})
+
+    def test_mastery_needs_a_mastery_step(self):
+        r = self.client.post("/api/learning/practice/sessions/", {"mode": "mastery", "lesson": "course-kit-example", "step": 0},
+                             content_type="application/json")
+        self.assertEqual(r.status_code, 400)

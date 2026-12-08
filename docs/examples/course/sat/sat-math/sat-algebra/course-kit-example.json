@@ -16,6 +16,174 @@
       ]
     },
     {
+      "kind": "video",
+      "label": "Video",
+      "title": "Solving equations with variables on both sides",
+      "provider": "youtube",
+      "video_id": "",
+      "minutes": 4,
+      "chapters": [
+        {
+          "t": 0,
+          "label": "Why both sides matter"
+        },
+        {
+          "t": 35,
+          "label": "Move the x terms"
+        },
+        {
+          "t": 100,
+          "label": "Move the numbers"
+        },
+        {
+          "t": 165,
+          "label": "Check your answer"
+        }
+      ],
+      "steps": [
+        "Subtract 3x from both sides: 4x + 4 = −12",
+        "Subtract 4 from both sides: 4x = −16",
+        "Divide by 4: x = −4",
+        "Check it: 7(−4) + 4 = −24 and 3(−4) − 12 = −24"
+      ],
+      "practice": [
+        "ex-video-a",
+        "ex-video-b"
+      ]
+    },
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Trap: sign errors when moving terms",
+      "code": "sign_error",
+      "body": "When a term crosses the equals sign, its sign flips. Forget that and you'll land on an answer choice that looks right.",
+      "wrong": [
+        {
+          "m": "8x − 7 = 3x + 13"
+        },
+        {
+          "m": "5x − 7 = 13",
+          "note": "Subtract 3x"
+        },
+        {
+          "m": "5x = 6",
+          "note": "Moved the 7, kept the minus"
+        },
+        {
+          "m": "x = 1.2",
+          "note": "A tidy wrong answer"
+        }
+      ],
+      "right": [
+        {
+          "m": "8x − 7 = 3x + 13"
+        },
+        {
+          "m": "5x − 7 = 13",
+          "note": "Subtract 3x"
+        },
+        {
+          "m": "5x = 20",
+          "note": "Add 7 to both sides"
+        },
+        {
+          "m": "x = 4",
+          "note": "Check: 25 = 25"
+        }
+      ],
+      "bad": 2,
+      "fix": [
+        {
+          "t": "Say the move.",
+          "d": "“Add 7 to both sides,” not “move the 7.”"
+        },
+        {
+          "t": "Write it on both sides.",
+          "d": "+ 7 under the left, + 7 under the right."
+        },
+        {
+          "t": "Plug your answer back in.",
+          "d": "If the sides don't match, look for a sign first."
+        }
+      ],
+      "examples": [
+        "ex-trap-a",
+        "ex-trap-b"
+      ]
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Linear equations in one variable",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Do the same to both sides",
+              "d": "Whatever you add, subtract, multiply or divide, do it on both sides.",
+              "ex": "x + 5 = 12 → x = 7"
+            },
+            {
+              "t": "Distribute first",
+              "d": "Multiply every term inside the parentheses: a(b + c) = ab + ac.",
+              "ex": "5(x − 2) = 5x − 10"
+            },
+            {
+              "t": "Collect the x terms",
+              "d": "Subtract the smaller x term from both sides.",
+              "ex": "7x + 4 = 3x − 12 → 4x + 4 = −12"
+            },
+            {
+              "t": "Moving a term flips its sign",
+              "d": "A minus becomes a plus on the other side, and the reverse.",
+              "ex": "2x − 10 = 6 → 2x = 16"
+            },
+            {
+              "t": "Check your answer",
+              "d": "Put it back in the original. Both sides should match.",
+              "ex": "x = 8: 5(6) = 30 and 3(8) + 6 = 30"
+            }
+          ]
+        },
+        {
+          "heading": "How many solutions?",
+          "items": [
+            {
+              "t": "One solution",
+              "d": "The x terms are different.",
+              "ex": "3x + 1 = x + 9"
+            },
+            {
+              "t": "No solution",
+              "d": "Same x terms, different numbers.",
+              "ex": "2x + 3 = 2x + 7"
+            },
+            {
+              "t": "Infinitely many",
+              "d": "Both sides are identical.",
+              "ex": "2(x + 3) = 2x + 6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "label": "Quick cards",
+      "deck": "formulas"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Show you've got linear equations",
+      "skills": [
+        "sat-linear-equations",
+        "sat-linear-two-var"
+      ],
+      "count": 5,
+      "pass_pct": 60
+    },
+    {
       "kind": "check",
       "label": "Knowledge check",
       "question": "ex-mcq-move-terms"
@@ -361,6 +529,78 @@
         "trap": "wrong_direction"
       },
       "explanation": "Check two things on each graph. Where does it cross the y-axis? That is b. Does it rise or fall from left to right? That is the sign of m."
+    },
+    {
+      "slug": "ex-video-a",
+      "skill": "sat-linear-equations",
+      "difficulty": "easy",
+      "prompt": "Solve 6x − 5 = 2x + 11.",
+      "choices": [
+        "1.5",
+        "2",
+        "4",
+        "16"
+      ],
+      "answer": 2,
+      "explanation": "Subtract 2x: 4x − 5 = 11. Add 5: 4x = 16, so x = 4.",
+      "distractors": {
+        "0": "sign_error",
+        "3": "partial_step"
+      }
+    },
+    {
+      "slug": "ex-video-b",
+      "skill": "sat-linear-equations",
+      "difficulty": "easy",
+      "prompt": "Solve 3x + 10 = 8x − 5.",
+      "choices": [
+        "−3",
+        "1",
+        "3",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "Subtract 3x: 10 = 5x − 5. Add 5: 15 = 5x, so x = 3.",
+      "distractors": {
+        "0": "sign_error",
+        "1": "sign_error"
+      }
+    },
+    {
+      "slug": "ex-trap-a",
+      "skill": "sat-linear-equations",
+      "difficulty": "easy",
+      "prompt": "Solve 4x − 9 = 11.",
+      "choices": [
+        "0.5",
+        "5",
+        "8",
+        "20"
+      ],
+      "answer": 1,
+      "explanation": "Add 9 to both sides: 4x = 20, so x = 5.",
+      "distractors": {
+        "0": "sign_error",
+        "3": "partial_step"
+      }
+    },
+    {
+      "slug": "ex-trap-b",
+      "skill": "sat-linear-equations",
+      "difficulty": "easy",
+      "prompt": "Solve 2x + 15 = 7x − 10.",
+      "choices": [
+        "−5",
+        "1",
+        "2.5",
+        "5"
+      ],
+      "answer": 3,
+      "explanation": "Subtract 2x: 15 = 5x − 10. Add 10: 25 = 5x, so x = 5.",
+      "distractors": {
+        "0": "sign_error",
+        "1": "sign_error"
+      }
     }
   ]
 }

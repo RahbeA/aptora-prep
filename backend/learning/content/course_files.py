@@ -133,7 +133,14 @@ def validate_lesson(path, lesson, places, known_questions, trap_codes=None, root
     if not isinstance(steps, list) or not steps:
         errs.append("add at least one step.")
     else:
-        errs += validate_steps(steps, Context(lambda s: s in known_questions))
+        from learning.content.flashcards import DECKS
+
+        decks = {d["slug"] for d in DECKS}
+        errs += validate_steps(steps, Context(
+            lambda s: s in known_questions,
+            trap_exists=(lambda c: c in trap_codes) if trap_codes is not None else (lambda c: isinstance(c, str) and bool(c)),
+            deck_exists=lambda d: d in decks,
+            skill_exists=lambda k: k in places))
     for i, q in enumerate(lesson.get("questions") or [], 1):
         errs += [f"question {q.get('slug') if isinstance(q, dict) else i}: {p}" for p in validate_question(q, places, trap_codes)]
     return errs
