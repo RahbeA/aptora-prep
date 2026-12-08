@@ -136,7 +136,7 @@ function Runner({ session }: { session: Session }) {
   return (
     <div className="flex min-h-svh flex-col bg-white">
       <header className="sticky top-0 z-10 flex h-[60px] items-center gap-3.5 border-b border-line bg-white px-4">
-        <Link to={session.mode === "review" ? paths.review : paths.practice} aria-label="End session"
+        <Link to={session.mastery?.lesson ? `/app/lessons/${session.mastery.lesson}` : session.mode === "review" ? paths.review : paths.practice} aria-label="End session"
           className="grid size-[38px] shrink-0 place-items-center rounded-[10px] border border-line text-slate-600"><X className="size-[18px]" aria-hidden="true" /></Link>
         <div className="flex min-w-0 flex-1 flex-col gap-[5px]">
           <span className="truncate text-[13px] font-semibold">{session.title} <span className="font-medium text-slate-400">· {N} question{N === 1 ? "" : "s"}</span></span>
@@ -160,13 +160,13 @@ function Runner({ session }: { session: Session }) {
       </header>
 
       <main id="main" className="flex flex-1 flex-col pb-[100px]">
-        <QuestionView key={q.id} split q={q} position={`Question ${i + 1} of ${N}`}
+        <QuestionView key={q.id} split q={q} position={`Question ${i + 1} of ${N}${session.mastery ? ` · You need ${session.mastery.need} right to pass` : ""}`}
           value={s.value} onChange={(v) => { set({ value: v }); setErr(""); }}
           confidence={s.conf} onConfidence={(c) => set({ conf: c })}
           reveal={showFeedback && s.reveal ? s.reveal : null} counted={s.counted} busy={busy}
           error={err} onRetry={err ? () => void submit() : undefined}
           savedNote={s.submitted && deferred ? <p className="rounded-xl bg-sky p-3.5 text-[15px] text-slate-700">Saved. You'll see answers and explanations when you finish.</p> : undefined}
-          onAsk={() => ask(q.id)} onSubmit={s.submitted ? undefined : () => void submit()} hideExplanation={hideExplanation} onShowExplanation={() => setOpenExp(i)} />
+          onAsk={session.mastery ? undefined : () => ask(q.id)} onSubmit={s.submitted ? undefined : () => void submit()} hideExplanation={hideExplanation} onShowExplanation={() => setOpenExp(i)} />
       </main>
 
       <footer className="sticky bottom-0 flex items-center justify-between gap-3 border-t border-line bg-white px-5 py-3">
@@ -188,13 +188,98 @@ function Runner({ session }: { session: Session }) {
   );
 }
 
+function Answers({ result }: { result: Finish }) {
+  const [open, setOpen] = useState<number | null>(null);
+  return (
+    <ol className="flex w-full flex-col gap-2 text-left">
+      {result.results.map((r, k) => (
+        <li key={r.id} className="rounded-xl border border-line">
+          <button type="button" onClick={() => setOpen(open === k ? null : k)} aria-expanded={open === k} className="flex min-h-11 w-full cursor-pointer items-center gap-3 p-3 text-left text-sm">
+            <span className={`grid size-6 shrink-0 place-items-center rounded-full text-white ${r.correct ? "bg-green-600" : r.correct === false ? "bg-red-500" : "bg-slate-300"}`}>
+              {r.correct ? <Check className="size-3.5" aria-label="Correct" /> : <X className="size-3.5" aria-label={r.correct === false ? "Incorrect" : "Not answered"} />}
+            </span>
+            <span className="min-w-0 flex-1 truncate">{k + 1}. {r.prompt}</span>
+          </button>
+          {open === k && r.reveal && (
+            <div className="flex flex-col gap-1.5 border-t border-slate-100 p-3 text-sm text-slate-700">
+              <span>You: <strong>{r.reveal.yours}</strong> · Answer: <strong>{r.reveal.answer_label}</strong></span>
+              <span>{r.reveal.explanation}</span>
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** A mastery check's result: pass or not yet, by skill, with the skills' current levels and what to review. */
+function MasteryDone({ result }: { result: Finish }) {
+  const m = result.mastery!;
+  const { start, busy } = useStartSession();
+  const [show, setShow] = useState(false);
+  const levelTone = ["bg-slate-100 text-slate-700", "bg-sky text-blue-deep", "bg-blue-100 text-blue-800", "bg-green-100 text-green-800"];
+  return (
+    <main id="main" className="flex min-h-svh justify-center bg-canvas px-4 py-10 sm:py-14">
+      <div className="flex w-full max-w-[640px] flex-col gap-4">
+        <div className="flex flex-col items-center gap-2 rounded-2xl border border-line bg-white p-6 text-center">
+          <Ace skin="student" mood={m.passed ? "proud" : "encouraging"} intro={m.passed ? "celebrate" : undefined} className="size-[96px] shrink-0" />
+          <p className={`flex items-center gap-1.5 text-[15px] font-bold ${m.passed ? "text-green-700" : "text-amber-800"}`} aria-live="polite">
+            {m.passed ? <Check className="size-[18px]" aria-hidden="true" /> : <RotateCcw className="size-[18px]" aria-hidden="true" />}{m.passed ? "Passed" : "Not yet"}
+          </p>
+          <h1 className="font-display text-4xl font-extrabold tabular-nums">{m.right} of {m.total}</h1>
+          <p className="text-[15px] text-slate-600">right · pass at {m.need}</p>
+          <p className="max-w-[440px] text-[15px] text-slate-600">Skill levels below are your current mastery estimates. They update as you practice.</p>
+        </div>
+        <section className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-4 sm:p-5">
+          <h2 className="font-display text-lg font-bold">Skills</h2>
+          <ul className="flex flex-col divide-y divide-line">
+            {m.skills.map((sk) => (
+              <li key={sk.slug} className="flex min-h-12 flex-wrap items-center justify-between gap-2 py-2 text-[15px]">
+                <Link to={`/app/skills/${sk.slug}`} className="font-semibold text-navy underline-offset-2 hover:underline">{sk.name}</Link>
+                <span className="flex items-center gap-2">
+                  <span className="text-[14px] tabular-nums text-slate-600">{sk.right} of {sk.total} right</span>
+                  <span className={`rounded-full px-2.5 py-0.5 text-[13px] font-bold ${levelTone[sk.level] ?? levelTone[0]}`}>{sk.level_name}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        {m.review.length > 0 && (
+          <section className="flex flex-col gap-2 rounded-2xl border border-line bg-white p-4 sm:p-5">
+            <h2 className="font-display text-lg font-bold">What to review</h2>
+            <ul className="flex flex-col gap-2">
+              {m.review.map((l) => (
+                <li key={l.slug}>
+                  <Link to={`/app/lessons/${l.slug}`} className="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-line px-3.5 py-2 text-[15px] hover:bg-canvas">
+                    <span className="font-semibold">{l.title}</span><span className="text-[13px] text-slate-500">Lesson · {l.minutes} min</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <div className="flex flex-wrap gap-2.5">
+          {!m.passed && m.weakest ? (
+            <button type="button" disabled={busy} onClick={() => start({ mode: "skill", skill: m.weakest! })} className="btn btn-primary min-h-[50px] px-[22px]">Practice the skill you missed most</button>
+          ) : m.lesson ? (
+            <Link to={`/app/lessons/${m.lesson}`} className="btn btn-primary min-h-[50px] px-[22px]">Back to the lesson</Link>
+          ) : null}
+          {!m.passed && m.lesson && <Link to={`/app/lessons/${m.lesson}`} className="btn btn-secondary min-h-[50px] px-5">Back to the lesson</Link>}
+          <button type="button" onClick={() => setShow(!show)} aria-expanded={show} className="btn btn-secondary min-h-[50px] px-5">{show ? "Hide my answers" : "See my answers"}</button>
+        </div>
+        {show && <Answers result={result} />}
+      </div>
+    </main>
+  );
+}
+
 function Done({ session, result }: { session: Session; result: Finish }) {
   const { start, busy } = useStartSession();
-  const [open, setOpen] = useState<number | null>(null);
+  if (result.mastery) return <MasteryDone result={result} />;
   return (
     <main id="main" className="flex min-h-svh justify-center bg-white px-5 py-14">
       <div className="flex w-full max-w-[560px] flex-col items-center gap-[18px] text-center">
-        <Ace mood={result.correct >= result.total / 2 ? "proud" : "encouraging"} intro="celebrate" className="size-[110px] shrink-0" />
+        <Ace skin="student" mood={result.correct >= result.total / 2 ? "proud" : "encouraging"} intro="celebrate" className="size-[110px] shrink-0" />
         <h1 className="text-4xl font-extrabold">Session complete</h1>
         <div className="flex w-full gap-2.5">
           {[["Correct", `${result.correct} / ${result.total}`], ["Time", mmss(result.seconds)], ["Flagged", String(result.flagged)]].map(([l, v]) => (
@@ -212,26 +297,7 @@ function Done({ session, result }: { session: Session; result: Finish }) {
               : result.answered ? "No misses this time." : "You didn't answer any questions in this session.",
           ].filter(Boolean).join(" ")}
         </p>
-        {session.deferred || session.mode === "timed" ? (
-          <ol className="flex w-full flex-col gap-2 text-left">
-            {result.results.map((r, k) => (
-              <li key={r.id} className="rounded-xl border border-line">
-                <button type="button" onClick={() => setOpen(open === k ? null : k)} aria-expanded={open === k} className="flex w-full cursor-pointer items-center gap-3 p-3 text-left text-sm">
-                  <span className={`grid size-6 shrink-0 place-items-center rounded-full text-white ${r.correct ? "bg-green-600" : r.correct === false ? "bg-red-500" : "bg-slate-300"}`}>
-                    {r.correct ? <Check className="size-3.5" aria-label="Correct" /> : <X className="size-3.5" aria-label={r.correct === false ? "Incorrect" : "Not answered"} />}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate">{k + 1}. {r.prompt}</span>
-                </button>
-                {open === k && r.reveal && (
-                  <div className="flex flex-col gap-1.5 border-t border-slate-100 p-3 text-sm text-slate-700">
-                    <span>You: <strong>{r.reveal.yours}</strong> · Answer: <strong>{r.reveal.answer_label}</strong></span>
-                    <span>{r.reveal.explanation}</span>
-                  </div>
-                )}
-              </li>
-            ))}
-          </ol>
-        ) : null}
+        {session.deferred || session.mode === "timed" ? <Answers result={result} /> : null}
         <div className="flex flex-wrap justify-center gap-2.5">
           {result.missed ? (
             <Link to={paths.review} className="btn btn-primary min-h-[50px] px-[22px]">Review mistakes</Link>

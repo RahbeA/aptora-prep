@@ -54,6 +54,8 @@ export type Session = {
   seconds: number;
   finished: boolean;
   deferred: boolean;
+  /** Mastery checks only: right answers needed to pass, and the lesson it belongs to. */
+  mastery: { need: number; lesson: string | null } | null;
 };
 export type AnswerResult = { saved: true } | { correct: boolean; first: boolean; reveal: Reveal; moved: { skill: string; to: string }[] };
 export type Finish = {
@@ -66,6 +68,13 @@ export type Finish = {
   bonus_xp: number;
   mode: string;
   results: { id: number; prompt: string; skill: string; correct: boolean | null; reveal: Reveal | null }[];
+  mastery: MasteryResult | null;
+};
+/** A mastery check's result. Levels are the skills' current mastery, updated by the normal answer path. */
+export type MasteryResult = {
+  passed: boolean; right: number; total: number; need: number; lesson: string | null; weakest: string | null;
+  skills: { slug: string; name: string; right: number; total: number; level: number; level_name: string }[];
+  review: { slug: string; title: string; minutes: number }[];
 };
 
 export type PracticeHome = {
@@ -107,8 +116,11 @@ export type ReviewData = {
 };
 
 export type StartOptions = {
-  mode: "pick" | "custom" | "skill" | "review" | "quick" | "timed" | "question" | "daily";
+  mode: "pick" | "custom" | "skill" | "review" | "quick" | "timed" | "question" | "daily" | "mastery";
   skill?: string;
+  /** Mastery checks: the lesson and step whose settings the server uses. */
+  lesson?: string;
+  step?: number;
   question?: number;
   subject?: string;
   focus?: "weak" | "mistakes" | "new" | "any";

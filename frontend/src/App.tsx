@@ -25,6 +25,8 @@ const Lesson = lazy(() => import("./pages/app/Lesson"));
 const Practice = lazy(() => import("./pages/app/Practice"));
 const ReviewPage = lazy(() => import("./pages/app/Practice").then((m) => ({ default: m.ReviewPage })));
 const PracticeSession = lazy(() => import("./pages/app/PracticeSession"));
+const LessonCheatsheetPrint = lazy(() => import("./pages/app/CheatsheetPrint").then((m) => ({ default: m.LessonCheatsheetPrint })));
+const UnitCheatsheetPrint = lazy(() => import("./pages/app/CheatsheetPrint").then((m) => ({ default: m.UnitCheatsheetPrint })));
 const Tutor = lazy(() => import("./pages/app/Tutor"));
 const AssessmentsPage = lazy(() => import("./pages/app/Assessments"));
 const ProgressPage = lazy(() => import("./pages/app/Progress"));
@@ -103,6 +105,8 @@ export default function App() {
         <Route path="/app/courses/:course/units/:unit" element={<UnitPage />} />
         <Route path="/app/chapters/:chapter" element={<ChapterPage />} />
         <Route path="/app/lessons/:lesson" element={<Lesson />} />
+        <Route path="/app/lessons/:lesson/cheatsheet/:step" element={<LessonCheatsheetPrint />} />
+        <Route path="/app/units/:unit/cheatsheet" element={<UnitCheatsheetPrint />} />
         <Route path={paths.practice} element={<Practice />} />
         <Route path="/app/practice/session/:id" element={<PracticeSession />} />
         <Route path={paths.review} element={<ReviewPage />} />

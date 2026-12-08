@@ -127,7 +127,30 @@ export type TryStep = { kind: "try"; label: string; title: string; setup?: Box; 
 /** A knowledge check's question: the same shape practice uses, so one player shows both. */
 export type CheckQuestion = PQuestion;
 export type CheckStep = { kind: "check"; label: string; question: CheckQuestion };
-export type LessonStep = IdeaStep | WorkedStep | TryStep | CheckStep;
+export type VideoStep = {
+  kind: "video"; label: string; title: string; provider: "youtube" | "cloudflare" | "mux"; video_id: string; minutes: number;
+  chapters?: { t: number; label: string }[]; captions_url?: string; steps?: string[];
+  /** Practice after the video, in the public shape. Graded with `courses.check(..., item)`. */
+  questions: PQuestion[]; watched: boolean;
+};
+export type TrapLine = { m: string; note?: string };
+export type TrapStep = {
+  kind: "trap"; label: string; title: string; code: string; trap_text: string; body: string;
+  wrong?: TrapLine[]; right?: TrapLine[]; bad?: number; fix: (string | { t: string; d?: string })[]; questions: PQuestion[];
+};
+export type SheetItem = string | (Box & { t?: string; d?: string; ex?: string | Box });
+export type SheetSection = { heading?: string; items: SheetItem[] };
+export type CheatsheetStep = { kind: "cheatsheet"; label: string; title: string; sections: SheetSection[] };
+export type CardsStep = { kind: "cards"; label: string; title?: string; deck: string; deck_name: string; count: number };
+export type MasteryStep = {
+  kind: "mastery"; label: string; title: string; skills: string[]; skill_names: string[]; count: number; pass_pct: number; need: number;
+  last: { session: number; right: number; total: number; passed: boolean } | null;
+};
+export type LessonStep = IdeaStep | WorkedStep | TryStep | CheckStep | VideoStep | TrapStep | CheatsheetStep | CardsStep | MasteryStep;
+export type UnitCheatsheet = {
+  unit: { slug: string; name: string }; course: { slug: string; title: string };
+  sheets: { lesson: string; lesson_title: string; title: string; sections: SheetSection[] }[];
+};
 
 export type Lesson = {
   slug: string;
@@ -204,10 +227,11 @@ export const courses = {
   unit: (slug: string) => api<Unit>(`${L}/units/${slug}/`),
   chapter: (slug: string) => api<Chapter>(`${L}/chapters/${slug}/`),
   lesson: (slug: string) => api<Lesson>(`${L}/lessons/${slug}/`),
-  progress: (slug: string, data: { step?: number; elapsed?: number; bookmarked?: boolean; notes?: string }) =>
+  progress: (slug: string, data: { step?: number; elapsed?: number; bookmarked?: boolean; notes?: string; watched?: number }) =>
     api<{ ok: true; step: number; bookmarked: boolean }>(`${L}/lessons/${slug}/progress/`, data),
-  check: (slug: string, step: number, response: QResponse, confidence?: Confidence | null) =>
-    api<CheckResult>(`${L}/lessons/${slug}/check/`, { step, response, ...(confidence ? { confidence } : {}) }),
+  check: (slug: string, step: number, response: QResponse, confidence?: Confidence | null, item?: number) =>
+    api<CheckResult>(`${L}/lessons/${slug}/check/`, { step, response, ...(confidence ? { confidence } : {}), ...(item !== undefined ? { item } : {}) }),
+  unitCheatsheet: (slug: string) => api<UnitCheatsheet>(`${L}/units/${slug}/cheatsheet/`),
   complete: (slug: string) => api<Completion>(`${L}/lessons/${slug}/complete/`, {}),
   skillMap: (course?: string) => api<SkillMap>(`${L}/skills/${course ? `?course=${encodeURIComponent(course)}` : ""}`),
   skill: (slug: string) => api<SkillDetail>(`${L}/skills/${slug}/`),

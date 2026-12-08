@@ -3,10 +3,15 @@
  * this map and the admin content editor edits and previews them through it. The server side lives in
  * backend/learning/blocks.py; docs/course-system.md describes every kind's JSON.
  */
+import { cards } from "./cards";
+import { cheatsheet } from "./cheatsheet";
 import { check } from "./check";
 import { idea } from "./idea";
+import { mastery } from "./mastery";
+import { trap } from "./trap";
 import { tryBlock } from "./try";
 import type { BlockDef } from "./types";
+import { video } from "./video";
 import { worked } from "./worked";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -15,6 +20,11 @@ export const BLOCKS: Record<string, BlockDef<any>> = {
   [worked.kind]: worked,
   [tryBlock.kind]: tryBlock,
   [check.kind]: check,
+  [video.kind]: video,
+  [trap.kind]: trap,
+  [cheatsheet.kind]: cheatsheet,
+  [cards.kind]: cards,
+  [mastery.kind]: mastery,
 };
 
 export const blockFor = (kind: unknown) => (typeof kind === "string" ? BLOCKS[kind] : undefined);

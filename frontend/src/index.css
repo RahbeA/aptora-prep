@@ -110,6 +110,9 @@ html.a11y-dyslexia .font-passage { font-family: Verdana, Tahoma, "Segoe UI", san
 @media print {
   .no-print { display: none !important; }
   body { background: #fff; }
+  /* Cheat sheets: one US Letter or A4 page each, ink only where it carries meaning. */
+  @page { margin: 12mm; }
+  .print-sheet { max-width: none; font-size: 10pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
 /* Admin console table density (Settings > Preferences) */

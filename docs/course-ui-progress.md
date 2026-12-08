@@ -1,0 +1,95 @@
+# Course UI progress
+
+Branch `course-ui` (from `prototype`). Build prompt: CLAUDE_CODE_PROMPT.md (kept outside the repo).
+A row is ticked only when it's built, tested, and compared with its boards at 1280 and 375.
+
+Local tryout: `DJANGO_DEBUG=1 .venv/bin/python manage.py load_course_examples` loads the example lesson
+`course-kit-example` (docs/examples/course). It isn't published in any course outline students browse.
+
+## Gaps
+
+- [x] 1. Lesson check public payload (`practice.public` with a per-student seed; no key before answering)
+- [x] 2. Check returns the full reveal plus `trap`
+- [x] 3. `courses.check` sends `{step, response, confidence}`
+- [x] 4. Per-step passes (`LessonProgress.passed_steps`, migration 0014 carries `check_passed` over)
+- [x] 5. Practice accepts every kind
+- [x] 6. Admin shows other kinds read-only (preview plus key)
+- [x] 7. `record_round` takes `seconds` (clamped per game, chunked for `record_study`)
+
+## Phase 1: check shell and question kinds
+
+- [x] Shared pieces: CheckShell, CourseTop (lesson header kept), CheckConfidence, CheckFeedback, CheckBar (lesson footer). MiniCheck is built with the video and trap blocks (Phase 2)
+- [x] `mcq`, `spr` (CheckShell). Enter submits a typed answer.
+- [x] `graph` (CheckGraph): point, line, pick_graph
+- [x] `order` (CheckOrder)
+- [x] `spot_mistake` (CheckSpot)
+- [x] `highlight` (CheckEvidence)
+- [x] `tap_fix` (CheckFix)
+- [x] `match` (CheckMatch)
+
+Checked in a lesson, a practice session (with reload), and mistake review, at 1280 and 375.
+
+## Phase 2: lesson blocks
+
+- [x] `video` (VideoBlock): YouTube, Cloudflare Stream and Mux embeds load only on play; chapters seek; captions on;
+  watched at 90% (YouTube) or "I've watched it"; empty `video_id` shows coming soon with written steps; MiniCheck practice
+- [x] `trap` (TrapSpotlight): trap and fix side by side, checklist, two practice questions (its `examples`, else bank
+  questions whose distractors carry the code, never the lesson's own checks, else none)
+- [x] `cheatsheet` (CheatSheet, CheatSheetPrint) plus per-unit printable page (`/app/units/:unit/cheatsheet`)
+- [x] `cards` (LessonCards): existing decks, `progressApi.rate`
+- [x] `mastery` (MasteryCheck) plus practice mode `mastery`: no feedback until the end, then pass or not yet by skill
+  with review links. Levels still come from `update_mastery`. It never gates the lesson.
+
+Checked in the example lesson at 1280 and 375 (no horizontal scroll). The video player with a real id was not
+played here (it loads a third-party embed); its URL building is plain code shared with `/dev/course-kit`.
+
+## Phase 3: simulators
+
+- [ ] Shared sim frame and `sim` step kind
+- [ ] `graph` (SimGraph)
+- [ ] `unit_circle` (SimTrig)
+- [ ] `geometry` (SimGeometry)
+- [ ] `sentence_builder` (SimSentence)
+- [ ] `passage_annotator` (SimAnnotate)
+- [ ] `data_explorer` (SimData)
+- [ ] `number_line` (SimNumber)
+- [ ] `balance` (SimBalance)
+- [ ] `percent_bar` (SimPercent)
+- [ ] `function_machine` (SimFunction)
+- [ ] `shape` (SimShape)
+
+## Phase 4: arcade games
+
+- [ ] Game kit installed (Tower, Kart, Boat, Boss, Obby), seconds passed through
+- [ ] Obby server gate and ObbyCard on the Games page
+
+## Phase 5: quick games
+
+- [ ] `a-or-b` (GameAorB)
+- [ ] `beat-ace` (GameBeatAce)
+- [ ] `speed-sprint` (GameSprint)
+- [ ] `trap-hunter` (GameTrapHunter)
+- [ ] Wobble trap code (`partial_division`, in trap_codes.json)
+
+## Phase 6
+
+- [ ] `/dev/course-kit`
+- [ ] docs/course-system.md and docs/codebase-brief.md
+- [x] Example course file in docs/examples (passes `validate_course --root`)
+- [ ] Backend tests (gaps and lesson blocks done; engines, obby, games to come)
+- [ ] Playwright at 1280 and 375
+
+## Notes: where the repo and the prompt differ
+
+- Confidence lines on the boards promise a "similar question tomorrow". The backend doesn't schedule that, so the
+  app says what's true: a wrong first try goes to Mistake review.
+- `record_study` takes at most 300 seconds a call, so a round's seconds are sent in pieces.
+- Order feedback marks the longest run already in order as in place, and the rest as out of place.
+- The boards' mastery result shows a per-lesson percent "estimate". The app shows each skill's real mastery level
+  instead, labelled as an estimate, so no new score formula was added.
+- "Most people take about 10 minutes" (mastery start card) was left out: there's no data behind it.
+- "Tell me when it's ready" (video coming soon) was left out: nothing stores or sends that reminder.
+- There's no Content-Security-Policy in the repo (Caddyfile sets none), so the video embeds needed no CSP change.
+- New optional step fields beyond the prompt's shapes: video `steps` (written steps while coming soon), trap `wrong`,
+  `right`, `bad`, and fix items `{t, d}`; cheat sheet items `{t, d, ex}`. The validator refuses any other field.
+- Every Ace inside the app now passes `skin="student"`.
