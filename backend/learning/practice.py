@@ -103,13 +103,35 @@ def public(q, seed=""):
     }
 
 
+def trap_for(q, response, correct):
+    """The named slip behind a wrong answer: the picked choice's distractor for multiple choice, or the
+    question's one `key.trap` for structured kinds. {code, text} or None. Only ever sent with a reveal."""
+    from .models import TrapCode
+
+    if correct:
+        return None
+    if q.kind == Question.Kind.MCQ:
+        c = response.get("choice") if isinstance(response, dict) else None
+        code = (q.distractors or {}).get(str(c)) if isinstance(c, int) else None
+    elif q.kind == Question.Kind.SPR:
+        code = None
+    else:
+        code = (q.key or {}).get("trap") if isinstance(q.key, dict) else None
+    if not code:
+        return None
+    t = TrapCode.objects.filter(code=code).first()
+    return {"code": code, "text": t.description if t else code.replace("_", " ").capitalize()}
+
+
 def reveal(q, choice=None, text="", response=None):
     """The answer and why. Only sent after the student has answered."""
     lesson = q.skill.lessons.first()
     fb = q.choice_feedback or {}
     resp = response_of(q, choice, text, response)
     picked = resp.get("choice") if q.kind == Question.Kind.MCQ and isinstance(resp, dict) else None
+    correct = graders.is_correct(q, resp)
     return {
+        "correct": correct, "response": resp, "trap": trap_for(q, resp, correct),
         "kind": q.kind,
         "answer": q.answer if q.kind == Question.Kind.MCQ else None, "answer_label": answer_label(q),
         # The key for structured kinds, so the player can mark the right parts. Only ever sent here.
@@ -198,7 +220,7 @@ def review_payload(user):
             "recent": bool(it.last_missed_at and it.last_missed_at >= now - timedelta(days=3)),
             "text": text,
             "prompt": prompt if passage else "",
-            "yours": response_label(q, it.last_choice, it.last_text) if missed else None,
+            "yours": response_label(q, it.last_choice, it.last_text, it.last_response) if missed else None,
             "correct": answer_label(q), "why": (q.choice_feedback or {}).get(str(it.last_choice), "") or q.explanation,
             "saved": it.saved, "progress": it.right_count,
         })
@@ -380,6 +402,16 @@ def start_session(user, profile, data):
     return s, None
 
 
+def session_seed(s):
+    """Keeps shuffles (e.g. order items) the same for a session across reloads."""
+    return f"{s.user_id}:practice:{s.id}"
+
+
+def _response(q, a):
+    """A stored session answer as a structured response (older rows only have choice and text)."""
+    return a.get("response") if isinstance(a.get("response"), dict) else response_of(q, a.get("choice"), a.get("text", ""))
+
+
 def _deferred(s):
     return s.mode == "timed" and not s.finished_at
 
@@ -391,13 +423,13 @@ def session_payload(s):
         q = qs.get(qid)
         if not q:
             continue
-        row = public(q)
+        row = public(q, session_seed(s))
         a = s.answers.get(str(qid))
         if a:
-            row["answered"] = {"choice": a.get("choice"), "text": a.get("text", "")}
+            row["answered"] = {"choice": a.get("choice"), "text": a.get("text", ""), "response": _response(q, a)}
             if not _deferred(s):
                 row["answered"]["correct"] = a["correct"]
-                row["reveal"] = reveal(q, a.get("choice"), a.get("text", ""))
+                row["reveal"] = reveal(q, response=_response(q, a))
         items.append(row)
     return {
         "id": s.id, "mode": s.mode, "title": s.title, "questions": items, "flagged": s.flagged, "current": s.current,
@@ -406,16 +438,27 @@ def session_payload(s):
 
 
 @transaction.atomic
-def answer(user, s, qid, choice=None, text="", elapsed=0, current=None):
+def answer(user, s, qid, choice=None, text="", elapsed=0, current=None, response=None, confidence=None):
+    """Grade one answer in a session. Any question kind: `response` is the structured answer, and the older
+    (choice, text) pair still works for multiple choice and typed answers. Returns None if it doesn't fit."""
     from .services import get_profile, record_study
 
     s = PracticeSession.objects.select_for_update().get(pk=s.pk)
     if qid not in s.question_ids:
         return None
     q = Question.objects.select_related("skill__domain__section").get(id=qid)
-    if not q.is_spr and (choice is None or not 0 <= choice < len(q.choices)):
-        return None
     text = (text or "").strip()[:40]
+    resp = response_of(q, choice, text, response)
+    if not isinstance(resp, dict):
+        return None
+    if q.kind == Question.Kind.MCQ:
+        c = resp.get("choice")
+        if not isinstance(c, int) or isinstance(c, bool) or not 0 <= c < len(q.choices):
+            return None
+        choice = c
+    elif q.kind == Question.Kind.SPR:
+        text = str(resp.get("text") or "").strip()[:40]
+        resp = {"text": text}
     record_study(user, elapsed)
     s.seconds += max(0, min(int(elapsed or 0), 300))
     if current is not None:
@@ -424,19 +467,20 @@ def answer(user, s, qid, choice=None, text="", elapsed=0, current=None):
     first = key not in s.answers and not s.finished_at
     moved = {}
     if first:
-        correct, moved = record(user, q, choice, text, Answer.Source.PRACTICE)
-        s.answers[key] = {"choice": choice if not q.is_spr else None, "text": text, "correct": correct}
+        correct, moved = record(user, q, choice, text, Answer.Source.PRACTICE, response=resp, confidence=confidence)
+        s.answers[key] = {"choice": choice if q.kind == Question.Kind.MCQ else None, "text": text if q.kind == Question.Kind.SPR else "",
+                          "response": resp, "correct": correct}
         if correct:
             p = get_profile(user)
             p.xp += XP_PER_CORRECT
             p.save(update_fields=["xp"])
     else:
-        correct = is_correct(q, choice, text)
+        correct = graders.is_correct(q, resp)
     s.save()
     if _deferred(s):
         return {"saved": True}
     return {
-        "correct": correct, "first": first, "reveal": reveal(q, choice, text),
+        "correct": correct, "first": first, "reveal": reveal(q, response=resp),
         "moved": [{"skill": q.skill.name, "to": mastery.LEVEL_NAMES[new]} for _, (old, new) in moved.items()],
     }
 
@@ -478,7 +522,7 @@ def finish(user, s, elapsed=0):
         q = qs.get(qid)
         if q:
             results.append({"id": qid, "prompt": tidy(texts(q)[0] or texts(q)[1], 140).replace("\n", " "), "skill": q.skill.name,
-                            "correct": a["correct"] if a else None, "reveal": reveal(q, a.get("choice"), a.get("text", "")) if a else None})
+                            "correct": a["correct"] if a else None, "reveal": reveal(q, response=_response(q, a)) if a else None})
     return {
         "correct": sum(1 for a in answers if a["correct"]), "answered": len(s.answers), "total": len(s.question_ids),
         "seconds": s.seconds, "flagged": len(s.flagged), "missed": sum(1 for a in answers if not a["correct"]),

@@ -113,7 +113,7 @@ class LessonAdmin(admin.ModelAdmin):
     list_filter = ["chapter__domain__section"]
 
 
-admin.site.register(LessonProgress, list_display=["user", "lesson", "step", "check_passed", "completed_at", "bookmarked"], raw_id_fields=["user"])
+admin.site.register(LessonProgress, list_display=["user", "lesson", "step", "passed_steps", "completed_at", "bookmarked"], raw_id_fields=["user"])
 admin.site.register(Answer, list_display=["user", "question", "correct", "source", "created_at"], list_filter=["source", "correct"], raw_id_fields=["user"])
 admin.site.register(SkillMastery, list_display=["user", "skill", "level", "correct", "attempted"], raw_id_fields=["user"])
 admin.site.register(DailyActivity, list_display=["user", "date", "seconds"], raw_id_fields=["user"])

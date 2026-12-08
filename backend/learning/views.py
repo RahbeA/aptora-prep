@@ -270,7 +270,7 @@ class LessonCompleteView(StudentView):
     def post(self, request, slug):
         result = courses.complete_lesson(request.user, get_lesson(slug))
         if result is None:
-            return Response({"detail": "Answer the knowledge check correctly to finish the lesson."}, status=status.HTTP_409_CONFLICT)
+            return Response({"detail": "Pass every knowledge check in this lesson to finish it."}, status=status.HTTP_409_CONFLICT)
         return Response(result)
 
 
@@ -351,6 +351,8 @@ class SessionAnswerSerializer(serializers.Serializer):
     question = serializers.IntegerField()
     choice = serializers.IntegerField(min_value=0, required=False, allow_null=True)
     text = serializers.CharField(required=False, allow_blank=True, max_length=40)
+    response = serializers.JSONField(required=False)  # structured response for any question kind
+    confidence = serializers.IntegerField(min_value=1, max_value=3, required=False)
     elapsed = serializers.IntegerField(min_value=0, required=False, default=0)
     current = serializers.IntegerField(min_value=0, required=False)
 
@@ -360,7 +362,8 @@ class SessionAnswerView(StudentView):
         ser = SessionAnswerSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
         d = ser.validated_data
-        result = practice.answer(request.user, own_session(request, pk), d["question"], d.get("choice"), d.get("text", ""), d["elapsed"], d.get("current"))
+        result = practice.answer(request.user, own_session(request, pk), d["question"], d.get("choice"), d.get("text", ""), d["elapsed"],
+                                 d.get("current"), response=d.get("response"), confidence=d.get("confidence"))
         if result is None:
             return Response({"detail": "That answer doesn't fit this question."}, status=status.HTTP_400_BAD_REQUEST)
         return Response(result)

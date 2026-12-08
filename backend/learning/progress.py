@@ -446,6 +446,23 @@ def games_payload(user):
     return {"games": games, "daily": daily_game(), "recent": recent}
 
 
+def _round_seconds(slug, seconds):
+    """Study seconds for a round, clamped per game, in pieces record_study accepts. Old clients send nothing: 60."""
+    from .content.games import GAME_MAX_SECONDS, MAX_ROUND_SECONDS, ROUND_SECONDS
+    from .services import MAX_STUDY_INCREMENT
+
+    try:
+        given = None if seconds is None or isinstance(seconds, bool) else int(seconds)
+    except (TypeError, ValueError):
+        given = None
+    total = ROUND_SECONDS if given is None else max(0, min(given, GAME_MAX_SECONDS.get(slug, MAX_ROUND_SECONDS)))
+    out = []
+    while total > 0:
+        out.append(min(total, MAX_STUDY_INCREMENT))
+        total -= out[-1]
+    return out
+
+
 def record_round(user, slug, data):
     from .services import get_profile, record_study
 
@@ -464,7 +481,8 @@ def record_round(user, slug, data):
         p.xp += xp
         p.save(update_fields=["xp"])
     if answered:
-        record_study(user, 60)
+        for chunk in _round_seconds(slug, data.get("seconds")):
+            record_study(user, chunk)
     if prev and score > prev:
         from accounts.models import Notification
         from accounts.notify import notify

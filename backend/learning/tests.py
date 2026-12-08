@@ -302,9 +302,16 @@ class CourseAndLessonTests(TestCase):
         wrong = self.post("/api/learning/lessons/sat-linear-equations-ask/check/", step=check_step, choice=1).json()
         self.assertFalse(wrong["correct"])
         self.assertIn("8 is x", wrong["feedback"])
-        self.assertEqual(wrong["explanation"], "")
+        # After the first attempt the full reveal comes back, like practice.
+        self.assertTrue(wrong["first"])
+        self.assertEqual((wrong["answer"], wrong["response"], wrong["passed"]), (0, {"choice": 1}, []))
+        self.assertTrue(wrong["explanation"] and wrong["answer_label"].startswith("A)"))
+        self.assertIn("trap", wrong)
         right = self.post("/api/learning/lessons/sat-linear-equations-ask/check/", step=check_step, choice=0).json()
         self.assertTrue(right["correct"])
+        self.assertFalse(right["first"])
+        self.assertEqual(right["passed"], [check_step])
+        self.assertIsNone(right["trap"])
         # Only the first attempt is logged.
         self.assertEqual(Answer.objects.filter(user=self.user, source="lesson").count(), 1)
         done = self.post("/api/learning/lessons/sat-linear-equations-ask/complete/").json()
@@ -1304,3 +1311,170 @@ class CourseFileTests(TestCase):
             self.assertIn(expected, text)
         self.assertIn("broken.json", err.getvalue())
         self.assertFalse(Question.objects.filter(slug__startswith="t-file-").exists())
+
+
+class CourseUiGapTests(TestCase):
+    """The course-kit example lesson: every kind's public shape, server grading, per-step passes, practice."""
+
+    KEYS = {"answer", "key", "solution", "explanation", "spr_answers", "distractors", "wrong_step", "correct"}
+
+    @classmethod
+    def setUpTestData(cls):
+        from learning.content.course_files import extra_trap_codes
+        from learning.management.commands.load_course_examples import load_examples
+        from learning.models import TrapCode
+
+        load_content()
+        for code, text in extra_trap_codes().items():
+            TrapCode.objects.update_or_create(code=code, defaults={"description": text})
+        load_examples()
+
+    def setUp(self):
+        self.user = make_user("kit@example.com")
+        self.client.force_login(self.user)
+        self.url = "/api/learning/lessons/course-kit-example/"
+
+    def check(self, step, response, **extra):
+        return self.client.post(self.url + "check/", {"step": step, "response": response, **extra}, content_type="application/json")
+
+    def steps(self):
+        return self.client.get(self.url).json()["steps"]
+
+    def _no_keys(self, value, path=""):
+        if isinstance(value, dict):
+            for k, v in value.items():
+                self.assertNotIn(k, self.KEYS, f"{path}.{k} reached the browser before answering")
+                self._no_keys(v, f"{path}.{k}")
+        elif isinstance(value, list):
+            for i, v in enumerate(value):
+                self._no_keys(v, f"{path}[{i}]")
+
+    def test_public_payload_has_no_keys_for_any_kind(self):
+        steps = self.steps()
+        kinds = {s["question"]["kind"] for s in steps if s["kind"] == "check"}
+        self.assertEqual(kinds, {"mcq", "spr", "spot_mistake", "highlight", "tap_fix", "order", "graph", "match"})
+        for s in steps:
+            if s["kind"] == "check":
+                self._no_keys(s["question"], s["question"]["kind"])
+
+    def test_shuffle_is_stable_per_student(self):
+        order = lambda: [s["question"]["data"].get("items") for s in self.steps() if s["kind"] == "check" and s["question"]["kind"] == "order"]
+        self.assertEqual(order(), order())
+
+    def test_right_wrong_and_malformed_answers(self):
+        steps = self.steps()
+        by = {s["question"]["kind"]: i for i, s in reversed(list(enumerate(steps))) if s["kind"] == "check"}
+        spot = by["spot_mistake"]
+        wrong = self.check(spot, {"step": 0}, confidence=2).json()
+        self.assertFalse(wrong["correct"])
+        self.assertTrue(wrong["first"])
+        self.assertEqual(wrong["response"], {"step": 0})
+        self.assertIn("wrong_step", wrong["solution"])  # the key arrives with the reveal, not before
+        self.assertEqual(wrong["passed"], [])
+        right = self.check(spot, {"step": wrong["solution"]["wrong_step"]}).json()
+        self.assertTrue(right["correct"])
+        self.assertFalse(right["first"])
+        self.assertEqual(right["passed"], [spot])
+        for bad in ([1, 2], "3", None, {"order": "x"}):
+            r = self.check(by["order"], bad)
+            self.assertIn(r.status_code, (200, 400))
+            if r.status_code == 200:
+                self.assertFalse(r.json()["correct"])
+        self.assertEqual(self.check(0, {"choice": 0}).status_code, 400)  # step 0 is an idea, not a check
+
+    def test_structured_trap_comes_from_the_key(self):
+        steps = self.steps()
+        fix = next(i for i, s in enumerate(steps) if s["kind"] == "check" and s["question"]["kind"] == "tap_fix")
+        r = self.check(fix, {"segment": 2, "option": 0}).json()
+        q = Question.objects.get(slug="ex-tapfix-museum")
+        if not r["correct"] and q.key.get("trap"):
+            self.assertEqual(r["trap"]["code"], q.key["trap"])
+            self.assertTrue(r["trap"]["text"])
+
+    def test_every_check_must_pass_to_finish(self):
+        from learning import blocks
+
+        steps = self.steps()
+        self.assertEqual(self.client.post(self.url + "complete/", content_type="application/json").status_code, 409)
+        gating = blocks.gating_steps(steps)
+        self.assertEqual(len(gating), 10)
+        for i in gating[:-1]:
+            q = Question.objects.get(id=steps[i]["question"]["id"])
+            self.assertTrue(self.check(i, _right_response(q)).json()["correct"], q.slug)
+        self.assertEqual(self.client.post(self.url + "complete/", content_type="application/json").status_code, 409)
+        last = Question.objects.get(id=steps[gating[-1]]["question"]["id"])
+        self.assertTrue(self.check(gating[-1], _right_response(last)).json()["correct"])
+        self.assertEqual(self.client.post(self.url + "complete/", content_type="application/json").status_code, 200)
+        self.assertEqual(self.client.get(self.url).json()["progress"]["passed"], gating)
+
+    def test_practice_takes_structured_kinds(self):
+        sid = self.client.post("/api/learning/practice/sessions/", {"mode": "skill", "skill": "sat-linear-two-var"},
+                               content_type="application/json").json()["id"]
+        s = self.client.get(f"/api/learning/practice/sessions/{sid}/").json()
+        graph = next(q for q in s["questions"] if q["kind"] == "graph")
+        self._no_keys({k: v for k, v in graph.items() if k != "answered"})
+        r = self.client.post(f"/api/learning/practice/sessions/{sid}/answer/", {"question": graph["id"], "response": {"points": [[0, 0]]}, "confidence": 1},
+                             content_type="application/json")
+        self.assertEqual(r.status_code, 200)
+        again = next(q for q in self.client.get(f"/api/learning/practice/sessions/{sid}/").json()["questions"] if q["id"] == graph["id"])
+        self.assertEqual(again["answered"]["response"], {"points": [[0, 0]]})
+        a = Answer.objects.get(user=self.user, question_id=graph["id"])
+        self.assertEqual(a.confidence, 1)
+
+    def test_round_seconds(self):
+        from learning.models import DailyActivity
+
+        url = "/api/learning/games/comma-splice-sprint/rounds/"
+        post = lambda **d: self.client.post(url, {"score": 100, "correct": 1, "answered": 1, **d}, content_type="application/json")
+        post(seconds=90)
+        self.assertEqual(DailyActivity.objects.get(user=self.user).seconds, 90)
+        post(seconds=99999)  # clamped to the per-round limit
+        self.assertEqual(DailyActivity.objects.get(user=self.user).seconds, 90 + 240)
+        self.assertEqual(post(seconds="soon").status_code, 200)  # junk falls back to the default
+        self.assertEqual(DailyActivity.objects.get(user=self.user).seconds, 90 + 240 + 60)
+
+
+def _right_response(q):
+    """A correct response for an example question, read from its key (test helper only)."""
+    k, d = q.key or {}, q.data or {}
+    if q.kind == "mcq":
+        return {"choice": q.answer}
+    if q.kind == "spr":
+        return {"text": str((q.spr_answers or [""])[0])}
+    if q.kind == "spot_mistake":
+        return {"step": k["wrong_step"]}
+    if q.kind == "highlight":
+        return {"sentence": k["sentences"][0]}
+    if q.kind == "tap_fix":
+        seg = d["fixable"][0]
+        return {"segment": seg, "option": k["fixes"][str(seg)] if "fixes" in k else k["option"]}
+    if q.kind == "order":
+        return {"order": k["order"]}
+    if q.kind == "graph":
+        if d.get("mode") == "pick_graph":
+            return {"choice": k["choice"]}
+        return {"points": k["points"]}
+    if q.kind == "match":
+        return {"pairs": k["pairs"]}
+    raise AssertionError(q.kind)
+
+
+class CourseKitValidationTests(TestCase):
+    def test_key_trap_rules(self):
+        from learning.content import course_files
+
+        places = course_files.skill_places()
+        base = {"slug": "t", "skill": "sat-linear-equations", "difficulty": "easy", "prompt": "?", "explanation": "."}
+        mcq = {**base, "kind": "mcq", "choices": ["a", "b"], "answer": 0, "key": {"trap": "partial_division"}}
+        self.assertTrue(any("key.trap" in e for e in course_files.validate_question(mcq, places, course_files.trap_codes())))
+        spot = {**base, "kind": "spot_mistake", "data": {"steps": [{"t": "a", "m": "1"}, {"t": "b", "m": "2"}]},
+                "key": {"wrong_step": 1, "trap": "not_a_code"}}
+        self.assertTrue(any("unknown trap code" in e for e in course_files.validate_question(spot, places, course_files.trap_codes())))
+        spot["key"]["trap"] = "partial_division"
+        self.assertFalse([e for e in course_files.validate_question(spot, places, course_files.trap_codes()) if "trap" in e])
+
+    def test_example_course_validates(self):
+        out = StringIO()
+        root = Path(__file__).resolve().parents[2] / "docs" / "examples" / "course"
+        call_command("validate_course", "--root", str(root), stdout=out)
+        self.assertIn("OK", out.getvalue())

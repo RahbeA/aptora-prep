@@ -33,10 +33,16 @@ def trap_codes():
     """Every trap code in the vendored diagnostic files (the shared list), without the database."""
     here = Path(__file__).resolve().parent
     codes = set()
-    for f in (here / "act" / "diagnostic" / "act_diagnostic_dx1.json", here / "sat" / "diagnostic" / "sat_diagnostic_dx1.json"):
+    for f in (here / "act" / "diagnostic" / "act_diagnostic_dx1.json", here / "sat" / "diagnostic" / "sat_diagnostic_dx1.json", here / "trap_codes.json"):
         if f.exists():
             codes |= set(json.loads(f.read_text(encoding="utf-8")).get("trap_codes") or {})
     return codes
+
+
+def extra_trap_codes():
+    """{code: description} for the codes in trap_codes.json (the ones the diagnostics don't ship)."""
+    f = Path(__file__).resolve().parent / "trap_codes.json"
+    return json.loads(f.read_text(encoding="utf-8")).get("trap_codes") or {} if f.exists() else {}
 
 
 def lesson_files(root=COURSE_DIR):
@@ -84,8 +90,11 @@ def validate_question(q, places, trap_codes=None):
         if not str(q.get(f) or "").strip():
             errs.append(f"{f} is empty.")
     errs += graders.validate(question_ns(q))
+    trap = (q.get("key") or {}).get("trap") if isinstance(q.get("key"), dict) else None
+    if trap is not None and question_ns(q).kind in ("mcq", "spr"):
+        errs.append("key.trap is for structured kinds; multiple choice uses distractors.")
     if trap_codes is not None:
-        for tag in (q.get("distractors") or {}).values():
+        for tag in [*(q.get("distractors") or {}).values(), *([trap] if trap is not None else [])]:
             if tag not in trap_codes:
                 errs.append(f"unknown trap code {tag!r}.")
     return errs

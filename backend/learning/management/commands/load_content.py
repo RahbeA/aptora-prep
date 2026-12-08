@@ -6,7 +6,7 @@ from learning.content.catalog import DIAGNOSTIC, PREREQS, SECTIONS
 from learning.content.flashcards import DECKS
 from learning.content.game_items import CLUES, SPLICES, TRANSITIONS
 from learning.content.practice import PRACTICE
-from learning.models import Chapter, Domain, FlashCard, FlashDeck, GameItem, Lesson, Question, Section, Skill
+from learning.models import Chapter, Domain, FlashCard, FlashDeck, GameItem, Lesson, Question, Section, Skill, TrapCode
 
 
 def upsert(model, defaults, **lookup):
@@ -74,6 +74,9 @@ def load_content():
                     "table": rest[0] if rest else None, "order": order,
                 },
             )
+
+        for code, text in course_files.extra_trap_codes().items():
+            TrapCode.objects.update_or_create(code=code, defaults={"description": text})
 
         # Course files (learning/content/course/...): lessons with their own question banks, any question kind.
         # They take the first practice-order numbers, so a lesson's own questions come before the older Python bank.

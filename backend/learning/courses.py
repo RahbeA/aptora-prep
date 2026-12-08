@@ -288,9 +288,20 @@ def chapter_payload(user, chapter):
 # ---------- Lessons ----------
 
 
-def _public_question(q):
-    return {"id": q.id, "passage": q.passage, "table": q.table, "prompt": q.prompt, "choices": q.choices,
-            "math": q.skill.domain.section.slug.endswith("math")}
+def check_seed(user, lesson, step_index):
+    """Keeps a check's shuffles (e.g. order items) the same for this student and step across reloads."""
+    return f"{user.id}:lesson:{lesson.id}:{step_index}"
+
+
+def _public_question(user, lesson, step_index, q):
+    """The same shape as practice.public, so one question player shows both. Never the key."""
+    from .practice import public
+
+    return public(q, check_seed(user, lesson, step_index))
+
+
+def _passed(p):
+    return sorted({i for i in (p.passed_steps or []) if isinstance(i, int)}) if p else []
 
 
 def lesson_payload(user, lesson):
@@ -299,9 +310,9 @@ def lesson_payload(user, lesson):
     domain, section = ch.domain, ch.domain.section
     checks = {q.slug: q for q in Question.objects.filter(slug__in=[s["question"] for s in lesson.steps if s["kind"] == "check"]).select_related("skill__domain__section")}
     steps = []
-    for s in lesson.steps:
+    for i, s in enumerate(lesson.steps):
         if s["kind"] == "check":
-            steps.append({"kind": "check", "label": s.get("label", "Knowledge check"), "question": _public_question(checks[s["question"]])})
+            steps.append({"kind": "check", "label": s.get("label", "Knowledge check"), "question": _public_question(user, lesson, i, checks[s["question"]])})
         else:
             steps.append(s)
     p = learner.progress.get(lesson.id)
@@ -320,7 +331,7 @@ def lesson_payload(user, lesson):
         "locked": _chapter_locked(learner, ch) and not p,
         "blocking": [{"slug": b.slug, "name": b.name, "level": learner.level(b.id)}
                      for b in Skill.objects.filter(id__in={x for s in skills for x in learner.blocking(s.id)})],
-        "progress": {"step": p.step if p else 0, "check_passed": bool(p and p.check_passed), "completed": bool(p and p.completed_at),
+        "progress": {"step": p.step if p else 0, "passed": _passed(p), "completed": bool(p and p.completed_at),
                      "bookmarked": bool(p and p.bookmarked), "notes": p.notes if p else ""},
         "next": {"slug": nxt.slug, "title": nxt.title, "minutes": nxt.minutes} if nxt else None,
     }
@@ -345,40 +356,45 @@ def save_progress(user, lesson, step=None, elapsed=0, bookmarked=None, notes=Non
 
 def check_answer(user, lesson, step_index, choice=None, response=None, confidence=None):
     """Grade a knowledge check. Only the first attempt counts toward mastery; retries are for learning.
-    Takes a structured `response` for any question kind, or the older `choice` for multiple choice."""
+    Takes a structured `response` for any question kind, or the older `choice` for multiple choice.
+    Returns None when the step isn't a check or the response can't be read."""
     from . import graders
-    from .practice import record, response_of
+    from .practice import record, reveal, response_of
 
     step = lesson.steps[step_index] if 0 <= step_index < len(lesson.steps) else None
     if not step or step["kind"] != "check":
         return None
-    q = Question.objects.select_related("skill").get(slug=step["question"])
+    q = Question.objects.select_related("skill__domain__section").get(slug=step["question"])
     resp = response_of(q, choice, "", response)
+    if not isinstance(resp, dict):
+        return None
     if q.kind == Question.Kind.MCQ and not (isinstance(resp.get("choice"), int) and 0 <= resp["choice"] < len(q.choices)):
         return None
     with transaction.atomic():
-        if not Answer.objects.filter(user=user, question=q, source=Answer.Source.LESSON).exists():
+        first = not Answer.objects.filter(user=user, question=q, source=Answer.Source.LESSON).exists()
+        if first:
             correct, _ = record(user, q, resp.get("choice"), resp.get("text", ""), Answer.Source.LESSON,
                                 response=resp, confidence=confidence)
         else:
             correct = graders.is_correct(q, resp)
-        p, _ = LessonProgress.objects.get_or_create(user=user, lesson=lesson)
-        if correct and not p.check_passed:
-            p.check_passed = True
-            p.save(update_fields=["check_passed", "updated_at"])
-    feedback = (q.choice_feedback or {}).get(str(resp.get("choice")), "") if q.kind == Question.Kind.MCQ else ""
-    return {"correct": correct, "explanation": q.explanation if correct else "", "feedback": "" if correct else feedback}
+        p, _ = LessonProgress.objects.select_for_update().get_or_create(user=user, lesson=lesson)
+        if correct and step_index not in _passed(p):
+            p.passed_steps = _passed(p) + [step_index]
+            p.save(update_fields=["passed_steps", "updated_at"])
+    out = reveal(q, response=resp)
+    feedback = out["why"]
+    return {**out, "correct": correct, "first": first, "feedback": "" if correct else feedback, "passed": _passed(p)}
 
 
 def complete_lesson(user, lesson):
     from .services import get_profile
 
-    from .blocks import gated
+    from .blocks import gating_steps
 
-    has_check = gated(lesson.steps)
+    needed = set(gating_steps(lesson.steps))
     with transaction.atomic():
         p, _ = LessonProgress.objects.select_for_update().get_or_create(user=user, lesson=lesson)
-        if has_check and not p.check_passed:
+        if not needed <= set(_passed(p)):
             return None
         first = p.completed_at is None
         if first:

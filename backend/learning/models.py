@@ -568,7 +568,7 @@ class LessonProgress(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="lesson_progress")
     lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="+")
     step = models.PositiveSmallIntegerField(default=0)
-    check_passed = models.BooleanField(default=False)
+    passed_steps = models.JSONField(default=list, blank=True)  # indexes of gating steps passed (blocks.gated)
     completed_at = models.DateTimeField(null=True, blank=True)
     bookmarked = models.BooleanField(default=False)
     notes = models.TextField(blank=True)  # private to the student, never shown to parents

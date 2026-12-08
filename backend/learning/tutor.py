@@ -153,7 +153,9 @@ def similar_problem(convo):
         shown.add(convo.question_id)
     answered = set(Answer.objects.filter(user=user, question__skill=skill).values_list("question_id", flat=True))
     pool = list(
-        Question.objects.filter(skill=skill, diagnostic=False, diagnostic_module__isnull=True, form_section__isnull=True)
+        # The chat's "try one" card is multiple choice or a typed answer only.
+        Question.objects.filter(skill=skill, diagnostic=False, diagnostic_module__isnull=True, form_section__isnull=True,
+                                kind__in=[Question.Kind.MCQ, Question.Kind.SPR])
         .exclude(id__in=shown)
         .order_by("order")
     )

@@ -64,7 +64,8 @@ def serialize(kind, obj):
         return {"skill": obj.skill.slug, "difficulty": obj.difficulty, "passage": obj.passage, "prompt": obj.prompt,
                 "type": "spr" if spr else "choice", "choices": list(obj.choices or []), "answer": obj.answer,
                 "choice_feedback": {str(k): v for k, v in (obj.choice_feedback or {}).items()}, "spr_answers": list(obj.spr_answers or []),
-                "explanation": obj.explanation, "diagnostic": obj.diagnostic, "table": obj.table}
+                "explanation": obj.explanation, "diagnostic": obj.diagnostic, "table": obj.table,
+                **({"kind": obj.kind, "data": obj.data, "key": obj.key} if obj.kind not in STRUCTURED_EDITABLE else {})}
     if kind == "deck":
         return {"name": obj.name, "meta": obj.meta, "icon": obj.icon,
                 "cards": [{"key": c.key, "front": c.front, "back": c.back, "example": c.example} for c in obj.cards.all()]}
@@ -91,8 +92,13 @@ def blank(kind, parent):
 # ---------- Validation ----------
 
 
+STRUCTURED_EDITABLE = ("mcq", "spr")  # kinds this editor can write; other kinds are read-only here
+
+
 def validate(kind, data, key=None, new=False):
     errs = []
+    if kind == "question" and data.get("kind") not in (None, *STRUCTURED_EDITABLE):
+        return ["This question kind can't be edited here yet. Change it in its course file and run load_content."]
     req = lambda field, label: errs.append(f"{label} is empty.") if not str(data.get(field) or "").strip() else None  # noqa: E731
     if new:
         slug = str(data.get("slug") or "")
@@ -225,6 +231,8 @@ def apply(kind, key, data, new=False):
             obj = Question(slug=key, order=2000 + Question.all_objects.count())
         else:
             obj = Question.all_objects.get(slug=key)
+        if obj.kind not in STRUCTURED_EDITABLE or data.get("kind") not in (None, *STRUCTURED_EDITABLE):
+            raise ValueError("This question kind can't be edited in the console yet.")
         spr = data.get("type") == "spr"
         obj.skill, obj.difficulty, obj.passage, obj.prompt, obj.explanation = skill, data["difficulty"], data.get("passage", ""), data["prompt"], data["explanation"]
         obj.choices = [] if spr else [str(c) for c in data["choices"]]
@@ -306,6 +314,11 @@ def item_payload(kind, key):
                                                             r30=Count("id", filter=Q(created_at__gte=since, correct=True)))
         picks = dict(Answer.objects.filter(question=obj, choice__isnull=False).values_list("choice").annotate(n=Count("id")))
         out["stats"] = {**agg, "picks": {str(k): v for k, v in picks.items()}}
+        if obj.kind not in STRUCTURED_EDITABLE:
+            from learning.practice import public
+
+            out["read_only"] = True
+            out["public"] = public(obj)  # what students see, for the read-only preview
     if kind == "game":
         out["mode"] = BANK_GAMES[key]
     return out

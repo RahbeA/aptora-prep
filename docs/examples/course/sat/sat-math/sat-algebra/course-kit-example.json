@@ -1,0 +1,366 @@
+{
+  "slug": "course-kit-example",
+  "title": "Course kit example: every kind",
+  "minutes": 20,
+  "chapter": "sat-linear-equations",
+  "skills": [
+    "sat-linear-equations"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Every kind in one lesson.",
+      "body": [
+        "This example lesson shows every step and question kind. It's for checking the course kit, not for students."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "ex-mcq-move-terms"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "ex-spr-solve"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "ex-spot-distribute"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "ex-highlight-cactus"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "ex-tapfix-museum"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "ex-order-solve"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "ex-graph-intercept"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "ex-graph-line"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "ex-graph-pick"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "ex-match-lines"
+    }
+  ],
+  "questions": [
+    {
+      "slug": "ex-mcq-move-terms",
+      "skill": "sat-linear-equations",
+      "difficulty": "easy",
+      "prompt": "If 7x + 4 = 3x − 12, what is x?",
+      "choices": [
+        "−4",
+        "−2",
+        "2",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "Subtract 3x from both sides: 4x + 4 = −12. Subtract 4: 4x = −16. Divide by 4: x = −4.",
+      "feedback": {
+        "1": "You added 4 to −12 instead of subtracting it, which gives 4x = −8.",
+        "2": "You added 4 and also dropped the negative, which gives 4x = 8.",
+        "3": "You solved 4x = 16. The right side is −16."
+      },
+      "distractors": {
+        "1": "wrong_operation",
+        "2": "sign_error",
+        "3": "sign_error"
+      }
+    },
+    {
+      "slug": "ex-spr-solve",
+      "skill": "sat-linear-equations",
+      "difficulty": "medium",
+      "prompt": "If 3(x + 2) = 2x + 11, what is the value of x?",
+      "spr_answers": [
+        "5"
+      ],
+      "explanation": "Distribute: 3x + 6 = 2x + 11. Subtract 2x: x + 6 = 11. Subtract 6: x = 5."
+    },
+    {
+      "slug": "ex-spot-distribute",
+      "kind": "spot_mistake",
+      "skill": "sat-linear-equations",
+      "difficulty": "medium",
+      "prompt": "One line in this solution is wrong. Pick the first line with a mistake.",
+      "data": {
+        "steps": [
+          {
+            "t": "Start",
+            "m": "5(x − 2) = 3x + 6"
+          },
+          {
+            "t": "Distribute the 5",
+            "m": "5x − 10 = 3x + 6"
+          },
+          {
+            "t": "Subtract 3x",
+            "m": "2x − 10 = 6"
+          },
+          {
+            "t": "Move the 10",
+            "m": "2x = −4"
+          },
+          {
+            "t": "Divide by 2",
+            "m": "x = −2"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 3,
+        "fix": "2x = 16",
+        "trap": "sign_error"
+      },
+      "explanation": "In line 3 the 10 is subtracted. To move it, add 10 to both sides: 2x = 6 + 10 = 16, so x = 8. Line 4 subtracted 10 instead."
+    },
+    {
+      "slug": "ex-highlight-cactus",
+      "kind": "highlight",
+      "skill": "sat-command-of-evidence",
+      "difficulty": "medium",
+      "prompt": "Pick the sentence that best supports the claim that this cactus depends on hawk moths to make fruit.",
+      "data": {
+        "sentences": [
+          "Few visitors to the desert ever see the night-blooming cactus in flower.",
+          "It opens its white petals after sunset and closes them by morning.",
+          "Its scent is strong enough to notice from several yards away on a warm evening.",
+          "When botanist Lena Ortiz covered the flowers with mesh that kept hawk moths out, almost none of the plants made fruit.",
+          "Today many gardens stay open late for the one night a year their cactus blooms."
+        ]
+      },
+      "key": {
+        "sentences": [
+          3
+        ],
+        "trap": "wrong_claim"
+      },
+      "explanation": "Sentence 4 tests the claim directly. Without the moths, the plants made almost no fruit. The others describe the flower but never say what it needs."
+    },
+    {
+      "slug": "ex-tapfix-museum",
+      "kind": "tap_fix",
+      "skill": "sat-boundaries",
+      "difficulty": "medium",
+      "prompt": "This sentence has one error. Tap the broken part, then pick a fix.",
+      "data": {
+        "segments": [
+          "The museum opened",
+          "a new wing",
+          "in May, it",
+          "doubled the number",
+          "of visitors by August."
+        ],
+        "fixable": [
+          2
+        ],
+        "options": {
+          "2": [
+            "in May it",
+            "in May, and it",
+            "in May, however it",
+            "in May, then it"
+          ]
+        },
+        "hint": "Look for two complete sentences held together by only a comma."
+      },
+      "key": {
+        "segment": 2,
+        "option": 1,
+        "trap": "comma_splice"
+      },
+      "explanation": "Both halves are complete sentences. A comma alone can't hold them together, but a comma with “and” can."
+    },
+    {
+      "slug": "ex-order-solve",
+      "kind": "order",
+      "skill": "sat-linear-equations",
+      "difficulty": "medium",
+      "prompt": "Put the steps for solving 5(x − 2) = 3x + 6 in order, from first to last.",
+      "data": {
+        "items": [
+          "5(x − 2) = 3x + 6",
+          "5x − 10 = 3x + 6",
+          "2x − 10 = 6",
+          "2x = 16",
+          "x = 8"
+        ]
+      },
+      "key": {
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "trap": "wrong_order"
+      },
+      "explanation": "Each line follows from the one above it with a single move: distribute, move the x terms, move the numbers, then divide."
+    },
+    {
+      "slug": "ex-graph-intercept",
+      "kind": "graph",
+      "skill": "sat-linear-two-var",
+      "difficulty": "medium",
+      "prompt": "Place the point where y = 2x − 3 crosses the x-axis.",
+      "data": {
+        "mode": "point",
+        "grid": {
+          "xmin": -5,
+          "xmax": 5,
+          "ymin": -5,
+          "ymax": 5,
+          "step": 0.5
+        }
+      },
+      "key": {
+        "points": [
+          [
+            1.5,
+            0
+          ]
+        ],
+        "tolerance": 0,
+        "trap": "wrong_quantity"
+      },
+      "explanation": "On the x-axis, y is 0. Solve 0 = 2x − 3: add 3 to get 3 = 2x, then divide by 2. x = 1.5, so the point is (1.5, 0)."
+    },
+    {
+      "slug": "ex-graph-line",
+      "kind": "graph",
+      "skill": "sat-linear-two-var",
+      "difficulty": "medium",
+      "prompt": "Draw y = −x + 4 by placing two points on it.",
+      "data": {
+        "mode": "line",
+        "grid": {
+          "xmin": -5,
+          "xmax": 5,
+          "ymin": -5,
+          "ymax": 5,
+          "step": 1
+        }
+      },
+      "key": {
+        "points": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "tolerance": 0.1,
+        "trap": "sign_error"
+      },
+      "explanation": "The line starts at (0, 4) and drops 1 for every 1 you move right. That is a slope of −1."
+    },
+    {
+      "slug": "ex-graph-pick",
+      "kind": "graph",
+      "skill": "sat-linear-two-var",
+      "difficulty": "easy",
+      "prompt": "Which graph shows y = 2x + 1?",
+      "data": {
+        "mode": "pick_graph",
+        "grid": {
+          "xmin": -5,
+          "xmax": 5,
+          "ymin": -5,
+          "ymax": 5,
+          "step": 1
+        },
+        "graphs": [
+          {
+            "fn": "x + 2"
+          },
+          {
+            "fn": "2x + 1"
+          },
+          {
+            "fn": "-2x + 1"
+          },
+          {
+            "fn": "2x - 1"
+          }
+        ]
+      },
+      "key": {
+        "choice": 1,
+        "trap": "sign_error"
+      },
+      "explanation": "y = 2x + 1 crosses the y-axis at 1 and rises 2 for every 1 to the right."
+    },
+    {
+      "slug": "ex-match-lines",
+      "kind": "match",
+      "skill": "sat-linear-two-var",
+      "difficulty": "medium",
+      "prompt": "Match each equation to its graph.",
+      "data": {
+        "left": [
+          "y = 2x + 1",
+          "y = −x + 3",
+          "y = ½x − 2",
+          "y = −3"
+        ],
+        "right": [
+          "y = −x + 3",
+          "y = −3",
+          "y = 2x + 1",
+          "y = ½x − 2",
+          "y = x"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "trap": "wrong_direction"
+      },
+      "explanation": "Check two things on each graph. Where does it cross the y-axis? That is b. Does it rise or fall from left to right? That is the sign of m."
+    }
+  ]
+}

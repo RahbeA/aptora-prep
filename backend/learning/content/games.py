@@ -17,5 +17,7 @@ GAMES = [
      "sat-systems", 2, "divide"),
 ]
 
-ROUND_SECONDS = 60
+ROUND_SECONDS = 60  # study time logged for a round when the client doesn't send `seconds`
+MAX_ROUND_SECONDS = 240  # the most study time one round can log, unless the game is listed below
+GAME_MAX_SECONDS = {}  # slug -> a longer limit, for games whose rounds really take longer
 MAX_POINTS_PER_ANSWER = 400  # 100 × the ×4 streak multiplier

@@ -79,9 +79,14 @@ def validate_steps(steps: Iterable, ctx: Context) -> list[str]:
     return errs
 
 
+def gating_steps(steps) -> list[int]:
+    """Indexes of the steps the student must pass before finishing the lesson."""
+    return [i for i, s in enumerate(steps or []) if isinstance(s, dict) and s.get("kind") in BLOCKS and BLOCKS[s["kind"]].gates]
+
+
 def gated(steps) -> bool:
     """Whether the student must pass a step before finishing the lesson."""
-    return any(BLOCKS[s["kind"]].gates for s in steps if s.get("kind") in BLOCKS)
+    return bool(gating_steps(steps))
 
 
 def question_refs(steps) -> list[str]:
