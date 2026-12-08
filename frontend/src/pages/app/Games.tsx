@@ -8,6 +8,8 @@ import { SectionTabs } from "../../components/app/SectionTabs";
 import { CardSkeleton, ErrorState } from "../../components/ds/feedback";
 import { useTitle } from "../../components/learn/bits";
 import { ARCADE, ArcadeCover, ArcadeRound } from "../../games/ArcadeRound";
+import { ObbyCard } from "../../games/ObbyCard";
+import { ObbyRound } from "../../games/ObbyRound";
 import { GAME_DEFS, makeNext, type GameItem } from "../../content/games";
 import { useLoad } from "../../lib/courses";
 import { fmtDate, loadSummary } from "../../lib/learning";
@@ -52,6 +54,7 @@ export default function GamesPage() {
 
 function GamesBody() {
   const { data, error, reload } = useLoad("games", progressApi.games);
+  const obby = useLoad("obby", progressApi.obby);
   const [cat, setCat] = useState("All");
   const ends = useMidnight();
   useTitle("Games");
@@ -63,6 +66,7 @@ function GamesBody() {
   const games = d.games.filter((g) => cat === "All" || g.category === cat);
   return (
     <>
+      {obby.data && <ObbyCard s={obby.data} />}
       <Link to={`/app/games/${daily.slug}?daily=1`} className="flex flex-wrap items-center gap-6 rounded-[20px] bg-blue-deep bg-[radial-gradient(rgba(255,255,255,0.14)_1.5px,transparent_1.5px)] bg-size-[22px_22px] p-6 text-white hover:text-white">
         <div className="flex flex-[1_1_320px] flex-col gap-2">
           <span className="text-xs font-bold tracking-[0.07em] text-blue-100">DAILY CHALLENGE · ENDS IN {ends}</span>
@@ -140,7 +144,7 @@ function GameCard({ g, i }: { g: Game; i: number }) {
 export function GamePage() {
   const { slug = "" } = useParams();
   const daily = new URLSearchParams(window.location.search).has("daily");
-  return <Guard role="student">{() => (ARCADE[slug] ? <ArcadeRound key={slug} slug={slug} daily={daily} /> : <GameLoader />)}</Guard>;
+  return <Guard role="student">{() => (slug === "obby" ? <ObbyRound /> : ARCADE[slug] ? <ArcadeRound key={slug} slug={slug} daily={daily} /> : <GameLoader />)}</Guard>;
 }
 
 function GameLoader() {

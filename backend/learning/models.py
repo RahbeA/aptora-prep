@@ -735,3 +735,17 @@ class GameRound(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+
+
+class ObbyRun(models.Model):
+    """One run of Ace's Obby. A reward: at most one per local day, only after that day's goal is met."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="obby_runs")
+    date = models.DateField()
+    coins = models.PositiveSmallIntegerField(default=0)
+    started_at = models.DateTimeField(default=timezone.now)
+    finished_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user", "date"], name="one_obby_run_per_day")]
+        ordering = ["-date"]

@@ -587,6 +587,36 @@ class GameRoundView(StudentView):
         return Response(r)
 
 
+class ObbyView(StudentView):
+    def get(self, request):
+        from . import obby
+
+        return Response(obby.status(request.user, services.get_profile(request.user)))
+
+
+class ObbyStartView(StudentView):
+    def post(self, request):
+        from . import obby
+
+        r, err = obby.start(request.user, services.get_profile(request.user))
+        if err:
+            return Response({"detail": err}, status=status.HTTP_403_FORBIDDEN)
+        return Response(r)
+
+
+class ObbyFinishView(StudentView):
+    def post(self, request):
+        from . import obby
+
+        try:
+            r = obby.finish(request.user, services.get_profile(request.user), request.data.get("coins", 0))
+        except (TypeError, ValueError):
+            return Response({"detail": "Bad run data."}, status=status.HTTP_400_BAD_REQUEST)
+        if r is None:
+            return Response({"detail": "No open run today."}, status=status.HTTP_409_CONFLICT)
+        return Response(r)
+
+
 class SearchView(StudentView):
     def get(self, request):
         from .search import site_search

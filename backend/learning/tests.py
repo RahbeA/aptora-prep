@@ -607,6 +607,42 @@ class ProgressGoalsCardsGamesTests(TestCase):
         self.assertTrue(r["is_best"])
         self.assertEqual(self.post("/api/learning/games/nope/rounds/", score=1).status_code, 404)
 
+    def test_round_for_every_game(self):
+        from learning.content.games import GAMES
+
+        for slug, *_ in GAMES:
+            r = self.post(f"/api/learning/games/{slug}/rounds/", score=500, correct=3, answered=4, best_streak=3, seconds=90)
+            self.assertEqual(r.status_code, 200, slug)
+            self.assertEqual(r.json()["best"], 500, slug)
+
+    def test_obby_gate(self):
+        from learning.models import DailyActivity, ObbyRun
+        from learning.services import get_profile
+
+        p = get_profile(self.user)
+        p.daily_minutes = 30
+        p.save()
+        url = "/api/learning/obby/"
+        s = self.client.get(url).json()
+        self.assertEqual((s["state"], s["goal_minutes"], s["coins_total"]), ("locked", 30, 0))
+        self.assertEqual(self.post(url + "start/").status_code, 403)
+        self.assertEqual(self.post(url + "finish/", coins=10).status_code, 409)
+        DailyActivity.objects.create(user=self.user, date=timezone.localdate(), seconds=30 * 60)
+        self.assertEqual(self.client.get(url).json()["state"], "open")
+        self.assertEqual(self.post(url + "finish/", coins=10).status_code, 409)  # nothing started
+        self.assertEqual(self.post(url + "start/").json()["state"], "open")
+        self.assertEqual(self.post(url + "start/").status_code, 200)  # a reload picks up the same run
+        r = self.post(url + "finish/", coins=99999).json()
+        self.assertEqual((r["state"], r["coins_today"], r["coins_total"]), ("played", 150, 150))  # capped per run
+        self.assertEqual(self.post(url + "start/").status_code, 403)
+        self.assertEqual(self.post(url + "finish/", coins=5).status_code, 409)
+        self.assertEqual(self.post(url + "finish/", coins="lots").status_code, 400)
+        self.assertEqual(ObbyRun.objects.filter(user=self.user).count(), 1)
+        ObbyRun.objects.filter(user=self.user).update(date=timezone.localdate() - timedelta(days=1))
+        self.assertEqual(self.client.get(url).json()["state"], "open")  # a new day, goal still met today
+        self.post(url + "start/")
+        self.assertEqual(self.post(url + "finish/", coins=-4).json()["coins_total"], 150)
+
 
 class ActFormLoadTests(TestCase):
     @classmethod

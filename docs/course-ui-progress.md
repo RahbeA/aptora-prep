@@ -64,8 +64,12 @@ no horizontal scroll at 375.
 
 ## Phase 4: arcade games
 
-- [ ] Game kit installed (Tower, Kart, Boat, Boss, Obby), seconds passed through
-- [ ] Obby server gate and ObbyCard on the Games page
+- [x] Game kit installed (Tower, Kart, Boat, Boss, Obby), seconds passed through. The patch didn't apply to
+  games.py and Games.tsx, so those edits were made by hand. All five played to the end at /dev/game-kit.
+- [x] Obby server gate and ObbyCard on the Games page. `ObbyRun` (one per user per local day), `GET obby/`,
+  `POST obby/start/` (403 unless today's goal is met and today's run isn't finished; a reload picks up the same
+  run), `POST obby/finish/` (coins capped at `OBBY_MAX_COINS` = 150 per run; 409 without an open run). The card
+  links to Practice when locked, `/app/games/obby` when open and the Ace customizer ("Customize Ace") when played.
 
 ## Phase 5: quick games
 
@@ -80,7 +84,7 @@ no horizontal scroll at 375.
 - [ ] `/dev/course-kit`
 - [ ] docs/course-system.md and docs/codebase-brief.md
 - [x] Example course file in docs/examples (passes `validate_course --root`)
-- [ ] Backend tests (gaps and lesson blocks done; engines, obby, games to come)
+- [ ] Backend tests (gaps, lesson blocks, sim engines, obby gate and a round for every game slug done)
 - [ ] Playwright at 1280 and 375
 
 ## Notes: where the repo and the prompt differ
@@ -104,3 +108,6 @@ no horizontal scroll at 375.
   this wasn't worth a per-engine state format.
 - The boards' sentence and annotator content and the balance equations are the defaults when a config leaves
   them out.
+- The ObbyCard board's played state says "Spend coins on Ace". Nothing in the app sells anything for coins, so the
+  button says "Customize Ace" instead. Coins are stored per run with a total, and nothing spends them yet.
+- An Obby run adds no study time, XP or game round. It's a reward, not practice.

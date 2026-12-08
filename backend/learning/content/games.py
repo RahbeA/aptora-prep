@@ -30,3 +30,6 @@ MAX_ROUND_SECONDS = 240  # the most study time one round can log, unless the gam
 # slug -> a longer limit, for games whose rounds really take longer (arcade games run several minutes)
 GAME_MAX_SECONDS = {"tower-defense": 900, "boss-level": 600, "kart-race": 420, "boat-race": 300}
 MAX_POINTS_PER_ANSWER = 400  # 100 × the ×4 streak multiplier
+
+# Ace's Obby: 29 coins on the course plus 5 per flag, and a 60 second run covers the course about four times.
+OBBY_MAX_COINS = 150

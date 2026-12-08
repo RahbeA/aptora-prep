@@ -57,6 +57,7 @@ export type Flashcards = {
   mistake_cards: number;
 };
 
+export type ObbyStatus = { state: "locked" | "open" | "played"; goal_minutes: number; minutes_today: number; coins_today: number | null; coins_total: number };
 export type Game = { slug: string; name: string; category: string; desc: string; skill: string; skill_name: string; difficulty: number; icon: string; best: number | null; rounds: number };
 export type GamesData = {
   games: Game[];
@@ -77,6 +78,9 @@ export const progressApi = {
   flashcards: (deck?: string | null) => api<Flashcards>(`${L}/flashcards/${deck ? `?deck=${deck}` : ""}`),
   rate: (card: string, rating: "again" | "good" | "easy", elapsed: number) => api<{ interval: number; due_on: string }>(`${L}/flashcards/rate/`, { card, rating, elapsed }),
   games: () => api<GamesData>(`${L}/games/`),
+  obby: () => api<ObbyStatus>(`${L}/obby/`),
+  obbyStart: () => api<ObbyStatus>(`${L}/obby/start/`, {}),
+  obbyFinish: (coins: number) => api<ObbyStatus>(`${L}/obby/finish/`, { coins }),
   gameItems: (slug: string) => api<{ items: import("../content/games").BankItem[] }>(`${L}/games/${slug}/items/`),
   round: (slug: string, data: { score: number; correct: number; answered: number; best_streak: number; daily: boolean; seconds?: number }) => api<RoundResult>(`${L}/games/${slug}/rounds/`, data),
 };
