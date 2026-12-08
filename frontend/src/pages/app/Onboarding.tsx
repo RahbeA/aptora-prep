@@ -137,7 +137,7 @@ function OnboardingFlow() {
           ) : (
             <>
               <div className="flex items-end gap-4">
-                <Ace mood={mood} name="onboard" className="size-16 shrink-0" />
+                <Ace skin="student" mood={mood} name="onboard" className="size-16 shrink-0" />
                 <div className="rounded-[16px_16px_16px_4px] border border-line bg-white px-4 py-3.5 text-[15px] leading-normal" aria-live="polite">{says}</div>
               </div>
               <h1 className="text-[clamp(28px,4vw,38px)] font-extrabold tracking-[-0.02em]">{title}</h1>

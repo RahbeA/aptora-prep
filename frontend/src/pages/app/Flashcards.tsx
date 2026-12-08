@@ -120,7 +120,7 @@ function Review({ data, deck, setDeck, reload }: { data: Flashcards; deck: strin
             </>
           ) : (
             <div className="flex min-h-[300px] flex-col items-center justify-center gap-3 rounded-[20px] border border-line bg-white p-8 text-center">
-              <Ace mood="proud" intro="celebrate" className="size-[90px] shrink-0" />
+              <Ace skin="student" mood="proud" intro="celebrate" className="size-[90px] shrink-0" />
               <h2 className="text-[26px] font-extrabold">{total ? "Today's review is done" : "Nothing due right now"}</h2>
               <p className="text-slate">{total ? `${known} known · ${learning} still learning. More cards come due tomorrow.` : "Pick a deck below to see when its cards come back."}</p>
               {deck && <button type="button" onClick={() => setDeck(null)} className="btn btn-secondary btn-sm">Review all decks</button>}

@@ -72,7 +72,7 @@ function Lobby() {
     <div className="flex flex-1 justify-center px-[clamp(16px,4vw,48px)] pb-[120px] pt-10">
       <div className="flex w-full max-w-[820px] flex-col items-center gap-7">
         <div className="flex flex-col items-center gap-1.5 text-center">
-          <Ace mood="happy" name="tutor" intro="wave" className="size-[clamp(140px,22vh,200px)] shrink-0" />
+          <Ace skin="student" mood="happy" name="tutor" intro="wave" className="size-[clamp(140px,22vh,200px)] shrink-0" />
           <h1 className="mt-1.5 text-[clamp(30px,4vw,44px)] font-extrabold tracking-[-0.025em]">Hey {user?.first_name}, what are we working on?</h1>
           <p className="text-base text-[#93c5fd]">I'll give you a hint first. You can always ask for the full answer.</p>
         </div>
@@ -200,7 +200,7 @@ function Chat({ id }: { id: string }) {
       {wide && (
         <aside className="flex flex-[0_0_260px] flex-col items-center gap-4 pt-5 text-center">
           <Link to={paths.tutor} className="flex items-center gap-1.5 self-start py-1.5 text-sm font-semibold text-[#93c5fd] hover:text-blue-100"><ArrowLeft className="size-4" aria-hidden="true" />All chats</Link>
-          <Ace mood={mood} name="tutor" intro="wave" className="size-[200px] shrink-0" />
+          <Ace skin="student" mood={mood} name="tutor" intro="wave" className="size-[200px] shrink-0" />
           <span className="font-display text-lg font-bold">{LINES[mood] ?? LINES.curious}</span>
           <div className="mt-1.5 grid w-full grid-cols-2 gap-2">
             <div className="rounded-[14px] border border-white/12 bg-white/6 p-3"><p className="font-display text-[22px] font-extrabold">+{c.xp}</p><p className="text-xs text-[#93c5fd]">XP this chat</p></div>
@@ -213,7 +213,7 @@ function Chat({ id }: { id: string }) {
           {!wide && (
             <>
               <Link to={paths.tutor} aria-label="All chats" className="grid size-9 place-items-center rounded-[10px] border border-line text-slate-600"><ArrowLeft className="size-4" aria-hidden="true" /></Link>
-              <Ace mood={mood} name="tutor" className="size-10 shrink-0" />
+              <Ace skin="student" mood={mood} name="tutor" className="size-10 shrink-0" />
             </>
           )}
           <div className="min-w-0 flex-1">

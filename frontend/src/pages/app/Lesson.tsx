@@ -249,7 +249,7 @@ function Complete({ lesson, result }: { lesson: Lesson; result: Completion | nul
   const skill = lesson.skills[0];
   return (
     <div className="flex flex-col items-center gap-4 py-6 text-center">
-      <Ace mood="proud" intro="celebrate" className="size-[120px] shrink-0" />
+      <Ace skin="student" mood="proud" intro="celebrate" className="size-[120px] shrink-0" />
       <h1 className="text-4xl font-extrabold tracking-[-0.02em]">Lesson complete</h1>
       <p className="max-w-[460px] text-[17px] text-slate">
         {skill ? `Next comes practice: medium and hard questions are what move ${skill.name} toward Proficient.` : "Nice work."}

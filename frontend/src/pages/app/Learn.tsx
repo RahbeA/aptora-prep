@@ -173,7 +173,7 @@ function PathView({ index, course, onPick }: { index: CourseIndex; course: Cours
                         <>
                           <div className="absolute bottom-[calc(100%+14px)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-xl border-2 border-line bg-white px-3 py-1.5 font-display text-sm font-extrabold tracking-[0.04em] text-blue-deep">UP NEXT</div>
                           <div className="pointer-events-auto absolute top-1/2" style={{ width: narrow ? 84 : 118, height: narrow ? 84 : 118, marginTop: narrow ? -46 : -64, left: x >= 0 ? (narrow ? -98 : -150) : "calc(100% + 30px)" }}>
-                            <Ace mood="encouraging" name="path" intro="wave" className="size-full" />
+                            <Ace skin="student" mood="encouraging" name="path" intro="wave" className="size-full" />
                           </div>
                         </>
                       )}

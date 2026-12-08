@@ -37,7 +37,7 @@ export default function GamesPage() {
       <div className="flex flex-col gap-[22px]">
         <SectionTabs group="practice" />
         <div className="flex items-center gap-3.5">
-          <Ace mood="excited" intro="hop" name="page" className="size-[60px] shrink-0" />
+          <Ace skin="student" mood="excited" intro="hop" name="page" className="size-[60px] shrink-0" />
           <div>
             <h1 className="text-[34px] font-extrabold tracking-[-0.025em]">Games</h1>
             <p className="mt-1.5 text-slate">One-minute rounds that build speed on real test skills. Correct answers earn XP and count toward your daily goal.</p>
@@ -239,7 +239,7 @@ function Round({ game, daily, next }: { game: Game; daily: boolean; next: () => 
     <div className="flex min-h-svh flex-col bg-navy bg-[radial-gradient(rgba(147,197,253,0.12)_1.5px,transparent_1.5px)] bg-size-[26px_26px] text-white">
       <header className="flex h-16 items-center gap-3.5 px-[18px]">
         <Link to={paths.games} aria-label="Back to games" className="grid size-[38px] place-items-center rounded-[10px] border border-white/18 text-slate-300 hover:text-white"><ArrowLeft className="size-[18px]" aria-hidden="true" /></Link>
-        {phase === "play" && <Ace mood={mood} name="game" track={false} className="size-11 shrink-0" />}
+        {phase === "play" && <Ace skin="student" mood={mood} name="game" track={false} className="size-11 shrink-0" />}
         <span className="min-w-0 flex-1 truncate font-display text-lg font-bold">{game.name}{daily ? <span className="ml-2 text-xs font-semibold text-[#93c5fd]">Daily challenge</span> : null}</span>
         {phase === "play" && (
           <span className="flex items-center gap-[18px] tabular-nums">
@@ -253,7 +253,7 @@ function Round({ game, daily, next }: { game: Game; daily: boolean; next: () => 
       <main id="main" className="flex flex-1 items-center justify-center px-5 pb-12 pt-8">
         {phase === "intro" && (
           <div className="flex w-full max-w-[560px] flex-col items-center gap-5 text-center">
-            <Ace mood="excited" intro="wave" className="size-[110px] shrink-0" />
+            <Ace skin="student" mood="excited" intro="wave" className="size-[110px] shrink-0" />
             <h1 className="text-[40px] font-extrabold tracking-[-0.02em]">How to play</h1>
             <ol className="flex w-full flex-col gap-2.5 text-left">
               {def.rules.map((r, i) => <li key={i} className="flex gap-3.5 rounded-[14px] bg-white/7 p-3.5"><span className="font-display font-extrabold text-[#93c5fd]">{i + 1}</span>{r}</li>)}
@@ -291,7 +291,7 @@ function Round({ game, daily, next }: { game: Game; daily: boolean; next: () => 
         )}
         {phase === "results" && (
           <div className="flex w-full max-w-[560px] flex-col items-center gap-[18px] text-center">
-            <Ace mood={newBest ? "proud" : "happy"} intro={newBest ? "celebrate" : "nod"} className="size-[100px] shrink-0" />
+            <Ace skin="student" mood={newBest ? "proud" : "happy"} intro={newBest ? "celebrate" : "nod"} className="size-[100px] shrink-0" />
             <span className={`text-[13px] font-bold tracking-[0.07em] ${newBest ? "text-amber-400" : "text-[#93c5fd]"}`}>{newBest ? "NEW PERSONAL BEST" : best ? `BEST: ${n(best)}` : "ROUND OVER"}</span>
             <h1 className="text-[64px] font-extrabold leading-none tracking-[-0.03em] tabular-nums">{n(score)}</h1>
             <div className="flex w-full gap-2.5">

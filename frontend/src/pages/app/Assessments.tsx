@@ -17,7 +17,7 @@ export default function AssessmentsPage() {
       <div className="flex flex-col gap-[22px]">
         <SectionTabs group="practice" />
         <div className="flex items-center gap-3.5">
-          <Ace mood="focused" intro="nod" name="page" className="size-[60px] shrink-0" />
+          <Ace skin="student" mood="focused" intro="nod" name="page" className="size-[60px] shrink-0" />
           <div>
             <h1 className="text-[34px] font-extrabold tracking-[-0.025em]">Tests</h1>
             <p className="mt-1.5 text-slate">Diagnostics now, with section tests and full-length practice exams on the way. Scores are practice estimates, not official SAT or ACT scores.</p>

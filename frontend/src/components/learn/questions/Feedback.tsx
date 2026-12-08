@@ -30,7 +30,7 @@ export function Feedback({ q, def, reveal, confidence, counted, onAsk, hideExpla
   return (
     <section aria-live="polite" className={`min-w-0 overflow-hidden rounded-2xl border bg-white ${r ? "border-green-200" : "border-red-200"}`}>
       <div className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 py-2.5 pl-3.5 pr-[18px] ${r ? "bg-green-50" : "bg-red-50"}`}>
-        <Ace mood={r ? "happy" : "encouraging"} intro={r ? "correct" : "incorrect"} track={false} className="size-10 shrink-0" />
+        <Ace skin="student" mood={r ? "happy" : "encouraging"} intro={r ? "correct" : "incorrect"} track={false} className="size-10 shrink-0" />
         <span className={`grid size-6 place-items-center rounded-full text-white ${r ? "bg-green-700" : "bg-red-600"}`} aria-hidden="true">
           {r ? <Check className="size-3.5" strokeWidth={3} /> : <X className="size-3.5" strokeWidth={3} />}
         </span>

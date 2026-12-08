@@ -70,7 +70,7 @@ function DashboardBody() {
       <section className="sheet-dark flex flex-wrap items-center gap-6 rounded-3xl bg-navy p-[clamp(20px,3vw,32px)] text-white" aria-labelledby="next-title" data-testid={dx.status === "none" ? "take-dx-card" : "next-card"}>
         <div className="flex flex-none flex-col items-center gap-2.5">
           <div className="max-w-[190px] rounded-[14px] bg-white px-3.5 py-2.5 text-center text-sm leading-snug text-navy">{aceLine}</div>
-          <Ace mood={minutesPct >= 100 ? "proud" : "encouraging"} intro="wave" name="dash" className="size-[130px] shrink-0" />
+          <Ace skin="student" mood={minutesPct >= 100 ? "proud" : "encouraging"} intro="wave" name="dash" className="size-[130px] shrink-0" />
         </div>
         <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-3.5">
           <p className="text-xs font-bold uppercase tracking-[0.08em] text-blue-300">{next.label}</p>
@@ -221,7 +221,7 @@ function StatChips({ s }: { s: Summary }) {
       {p && open && (
         <div id="stat-panel" role="dialog" aria-label={open} className="pop absolute right-0 top-[calc(100%+10px)] z-40 w-[min(340px,calc(100vw-32px))] overflow-hidden rounded-[20px] border border-line bg-white shadow-[0_28px_56px_-24px_rgba(16,28,56,0.4)]">
           <div className={`flex items-center gap-3.5 px-[18px] pb-4 pt-[18px] ${p.head}`}>
-            <Ace key={open} mood={p.mood} intro={p.intro} track={false} name="stat" className="size-16 shrink-0" />
+            <Ace skin="student" key={open} mood={p.mood} intro={p.intro} track={false} name="stat" className="size-16 shrink-0" />
             <div className="flex flex-col gap-0.5">
               <span className={`text-xs font-bold tracking-[0.07em] ${p.kickInk}`}>{p.kicker}</span>
               <span className="font-display text-[28px] font-extrabold leading-[1.05]">{p.big}</span>

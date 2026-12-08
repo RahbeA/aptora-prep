@@ -42,7 +42,7 @@ function SkillMapBody() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <Ace mood="curious" intro="glance" name="page" className="size-[60px] shrink-0" />
+          <Ace skin="student" mood="curious" intro="glance" name="page" className="size-[60px] shrink-0" />
           <div>
             <h1 className="text-[34px] font-extrabold tracking-[-0.025em]">Skill map</h1>
             <p className="mt-1.5 text-slate">{data.course.title}. Start at the top. Each line leads from a prerequisite down to the skill it unlocks.</p>

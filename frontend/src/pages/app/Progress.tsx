@@ -58,7 +58,7 @@ function ProgressView({ d }: { d: ProgressData }) {
     <>
       {s ? <ScoreTrack d={d} /> : (
         <section className="flex flex-wrap items-center gap-5 rounded-3xl border-[1.5px] border-dashed border-slate-300 bg-white p-8">
-          <Ace mood="curious" intro="glance" className="size-[90px] shrink-0" />
+          <Ace skin="student" mood="curious" intro="glance" className="size-[90px] shrink-0" />
           <div className="flex flex-[1_1_260px] flex-col gap-1.5">
             <span className="font-display text-[22px] font-extrabold">No {d.exam_label} score yet</span>
             <span className="text-sm leading-normal text-slate">Take the {d.exam_label} diagnostic to get a starting score.</span>
@@ -182,7 +182,7 @@ function ScoreTrack({ d }: { d: ProgressData }) {
         )}
       </div>
       <div className="relative pt-[92px]" aria-hidden="true">
-        <div className="absolute top-0 size-[84px] -translate-x-1/2" style={{ left: `${pos(s.now)}%` }}><Ace mood="proud" intro="cheer" name="prog" className="size-full" /></div>
+        <div className="absolute top-0 size-[84px] -translate-x-1/2" style={{ left: `${pos(s.now)}%` }}><Ace skin="student" mood="proud" intro="cheer" name="prog" className="size-full" /></div>
         <div className="relative h-3 rounded-full bg-white/12">
           {s.count > 1 && <div className="absolute inset-y-0 rounded-full bg-blue" style={{ left: `${Math.min(pos(s.start), pos(s.now))}%`, width: `${Math.abs(pos(s.now) - pos(s.start))}%` }} />}
           {s.goal && s.goal > s.now && <div className="absolute top-[5px] h-0.5 bg-[repeating-linear-gradient(90deg,#93c5fd_0_6px,transparent_6px_12px)]" style={{ left: `${pos(s.now)}%`, width: `${pos(s.goal) - pos(s.now)}%` }} />}
@@ -401,7 +401,7 @@ function AchievementsBody() {
   return (
     <>
       <section className="flex flex-wrap items-center gap-4 rounded-[18px] bg-navy p-[22px] text-white">
-        <Ace mood={a.latest ? "proud" : "encouraging"} intro={a.latest ? "celebrate" : "wave"} className="size-[72px] shrink-0" />
+        <Ace skin="student" mood={a.latest ? "proud" : "encouraging"} intro={a.latest ? "celebrate" : "wave"} className="size-[72px] shrink-0" />
         <div className="flex-[1_1_260px]">
           {a.latest ? (
             <>

@@ -132,7 +132,7 @@ function Home({ data, onBrowse }: { data: PracticeHome; onBrowse: () => void }) 
     <>
       <section className="overflow-hidden rounded-3xl bg-navy bg-[radial-gradient(rgba(147,197,253,0.14)_1.5px,transparent_1.5px)] bg-size-[22px_22px] text-white" aria-label="Recommended practice">
         <div className="flex flex-wrap items-center gap-[22px] p-[clamp(20px,3vw,28px)]">
-          <Ace mood="encouraging" name="prac" intro="wave" className="size-[110px] shrink-0" />
+          <Ace skin="student" mood="encouraging" name="prac" intro="wave" className="size-[110px] shrink-0" />
           <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-2">
             <span className="text-xs font-bold tracking-[0.08em] text-[#93c5fd]">{hero.kicker}</span>
             <span className="font-display text-[clamp(22px,2.6vw,28px)] font-extrabold leading-[1.15]">{hero.title}</span>
@@ -303,7 +303,7 @@ function SearchResults({ q, onClear }: { q: string; onClear: () => void }) {
         })}
         {rows.length === 0 && (
           <div className="flex flex-col items-center gap-2.5 rounded-[18px] border border-dashed border-slate-300 bg-white px-5 py-12 text-center">
-            <Ace mood="confused" intro="shake" className="size-16 shrink-0" />
+            <Ace skin="student" mood="confused" intro="shake" className="size-16 shrink-0" />
             <p className="font-display text-lg font-bold">No questions match that search</p>
             <button type="button" onClick={onClear} className="btn btn-secondary btn-sm">Clear search</button>
           </div>
@@ -359,7 +359,7 @@ function ReviewBody() {
     <>
       <section className="flex flex-wrap gap-3.5">
         <div className="flex min-w-0 flex-[2_1_420px] flex-wrap items-center gap-[18px] rounded-2xl bg-navy p-5 text-white">
-          <Ace mood={d.to_review ? "encouraging" : "happy"} name="review" className="size-16 shrink-0" />
+          <Ace skin="student" mood={d.to_review ? "encouraging" : "happy"} name="review" className="size-16 shrink-0" />
           <div className="flex flex-[1_1_240px] flex-col gap-1">
             <span className="text-xs font-semibold text-[#93c5fd]">{n ? `Recommended review · about ${Math.max(2, Math.round(n * 1.3))} min` : "All caught up"}</span>
             <span className="font-display text-xl font-bold leading-[1.25]">
@@ -433,7 +433,7 @@ function ReviewBody() {
           ))}
           {list.length === 0 && (
             <div className="flex flex-col items-center gap-2.5 rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-12 text-center">
-              <Ace mood="happy" intro="hop" className="size-16 shrink-0" />
+              <Ace skin="student" mood="happy" intro="hop" className="size-16 shrink-0" />
               <p className="font-display text-lg font-bold">Nothing to review here</p>
               <p className="text-sm text-slate">{tab === "saved" ? "Save a question from practice and it shows up here." : "No missed questions match this filter. Nice."}</p>
             </div>
