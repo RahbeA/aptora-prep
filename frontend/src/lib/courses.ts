@@ -146,7 +146,9 @@ export type MasteryStep = {
   kind: "mastery"; label: string; title: string; skills: string[]; skill_names: string[]; count: number; pass_pct: number; need: number;
   last: { session: number; right: number; total: number; passed: boolean } | null;
 };
-export type LessonStep = IdeaStep | WorkedStep | TryStep | CheckStep | VideoStep | TrapStep | CheatsheetStep | CardsStep | MasteryStep;
+/** A simulator. `config` is checked per engine on the server (learning/sims.py); goals never gate. */
+export type SimStep = { kind: "sim"; label: string; title: string; engine: string; prompt?: string; config: Record<string, unknown> };
+export type LessonStep = IdeaStep | WorkedStep | TryStep | CheckStep | VideoStep | TrapStep | CheatsheetStep | CardsStep | MasteryStep | SimStep;
 export type UnitCheatsheet = {
   unit: { slug: string; name: string }; course: { slug: string; title: string };
   sheets: { lesson: string; lesson_title: string; title: string; sections: SheetSection[] }[];

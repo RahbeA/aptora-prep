@@ -45,18 +45,22 @@ played here (it loads a third-party embed); its URL building is plain code share
 
 ## Phase 3: simulators
 
-- [ ] Shared sim frame and `sim` step kind
-- [ ] `graph` (SimGraph)
-- [ ] `unit_circle` (SimTrig)
-- [ ] `geometry` (SimGeometry)
-- [ ] `sentence_builder` (SimSentence)
-- [ ] `passage_annotator` (SimAnnotate)
-- [ ] `data_explorer` (SimData)
-- [ ] `number_line` (SimNumber)
-- [ ] `balance` (SimBalance)
-- [ ] `percent_bar` (SimPercent)
-- [ ] `function_machine` (SimFunction)
-- [ ] `shape` (SimShape)
+- [x] Shared sim frame (`sims/frame.tsx`) and `sim` step kind; engines load with `lazy()`; server shapes in `learning/sims.py`
+- [x] `graph` (SimGraph)
+- [x] `unit_circle` (SimTrig)
+- [x] `geometry` (SimGeometry)
+- [x] `sentence_builder` (SimSentence)
+- [x] `passage_annotator` (SimAnnotate)
+- [x] `data_explorer` (SimData)
+- [x] `number_line` (SimNumber)
+- [x] `balance` (SimBalance)
+- [x] `percent_bar` (SimPercent)
+- [x] `function_machine` (SimFunction)
+- [x] `shape` (SimShape)
+
+Math is in `sims/*.math.ts` with tests (`npm run test:unit`, Node's built-in runner, no new dependency).
+Every goal in `docs/examples/.../course-kit-sims.json` was met at 1280 with buttons and keys only; all 11 have
+no horizontal scroll at 375.
 
 ## Phase 4: arcade games
 
@@ -93,3 +97,10 @@ played here (it loads a third-party embed); its URL building is plain code share
 - New optional step fields beyond the prompt's shapes: video `steps` (written steps while coming soon), trap `wrong`,
   `right`, `bad`, and fix items `{t, d}`; cheat sheet items `{t, d, ex}`. The validator refuses any other field.
 - Every Ace inside the app now passes `skin="student"`.
+- Sim goals: `when` names values the engine reports (listed per engine in learning/sims.py). A number can be
+  `{"min": n, "max": n}`, so "at least 5 below" is `{"gap": {"min": 5}}`. Graph's `through` and the function
+  machine's `f` take `[x, y]`.
+- A sim's state resets when the student leaves the step and comes back. Goals are a guide, never graded, so
+  this wasn't worth a per-engine state format.
+- The boards' sentence and annotator content and the balance equations are the defaults when a config leaves
+  them out.

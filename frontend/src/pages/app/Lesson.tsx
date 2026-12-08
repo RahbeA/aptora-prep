@@ -189,7 +189,7 @@ function Player({ lesson }: { lesson: Lesson }) {
 
         <main ref={main} id="main" className="flex min-w-0 flex-1 flex-col items-center px-5 pb-[120px] pt-9">
           {notesOpen && !notesWide && <Notes lesson={lesson} save={save} className="mb-6 w-full max-w-[720px] rounded-2xl border" />}
-          <article className="flex w-full max-w-[720px] flex-col gap-[22px]">
+          <article className={`flex w-full flex-col gap-[22px] ${!showComplete && cur.kind === "sim" ? "max-w-[1080px]" : "max-w-[720px]"}`}>
             {showComplete ? (
               <Complete lesson={lesson} result={done} />
             ) : (
