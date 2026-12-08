@@ -492,6 +492,24 @@ def record_round(user, slug, data):
     return {"best": max(prev, score), "previous_best": prev, "is_best": score > prev and prev > 0, "first": prev == 0, "xp": xp}
 
 
+def game_bank(slug):
+    """Practice questions for an arcade game, with the trap code behind each wrong choice where the bank has one."""
+    from .content.games import BANK_LIMIT, BANK_MAX_PROMPT
+    from .models import Question
+
+    meta = game_meta(slug)
+    qs = (Question.objects.filter(skill__slug=meta["skill"], kind=Question.Kind.MCQ, diagnostic=False, form_section__isnull=True,
+                                  diagnostic_module__isnull=True, passage="", table__isnull=True)
+          .order_by("order", "id")[:BANK_LIMIT * 2])
+    out = []
+    for q in qs:
+        if len(q.prompt) > BANK_MAX_PROMPT or not isinstance(q.choices, list) or len(q.choices) < 2:
+            continue
+        traps = {str(k): v for k, v in (q.distractors or {}).items() if isinstance(v, str)}
+        out.append({"text": q.prompt, "options": q.choices, "answer": q.answer, "why": q.explanation, "level": q.difficulty, "traps": traps})
+    return out[:BANK_LIMIT]
+
+
 def game_items(slug):
     """The bank for a game with fixed content, shaped for the frontend. Empty for generated games."""
     out = []

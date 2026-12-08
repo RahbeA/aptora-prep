@@ -58,5 +58,6 @@ urlpatterns = [
     path("obby/finish/", views.ObbyFinishView.as_view()),
     path("games/<slug:slug>/rounds/", views.GameRoundView.as_view()),
     path("games/<slug:slug>/items/", views.GameItemsView.as_view()),
+    path("games/<slug:slug>/bank/", views.GameBankView.as_view()),
     path("search/", views.SearchView.as_view()),
 ]

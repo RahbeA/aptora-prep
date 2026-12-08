@@ -4,20 +4,31 @@ import { useNavigate } from "react-router";
 import { loadSummary } from "../lib/learning";
 import { progressApi } from "../lib/progress";
 import { paths } from "../routes";
+import { AOrB } from "./AOrB";
+import { BeatAce } from "./BeatAce";
 import { BoatRace } from "./BoatRace";
 import { BossLevel } from "./BossLevel";
 import { KartRace } from "./KartRace";
+import { SpeedSprint } from "./SpeedSprint";
 import { Sprite } from "./sprites";
 import { TowerDefense } from "./TowerDefense";
+import { TrapHunter } from "./TrapHunter";
 import type { GameProps, GameResult } from "./types";
 
-/** Keys are the slugs in backend/learning/content/games.py. The Obby is left out: it's a reward and doesn't record a round. */
+/** Keys are the slugs in backend/learning/content/games.py: four arcade games and four quick games. The Obby is left out: it's a reward and doesn't record a round. */
 export const ARCADE: Record<string, ComponentType<GameProps>> = {
   "tower-defense": TowerDefense,
   "kart-race": KartRace,
   "boat-race": BoatRace,
   "boss-level": BossLevel,
+  "a-or-b": AOrB,
+  "beat-ace": BeatAce,
+  "speed-sprint": SpeedSprint,
+  "trap-hunter": TrapHunter,
 };
+
+/** Games with character art on their card. The quick games keep the line icon. */
+export const COVERED = new Set(["tower-defense", "kart-race", "boat-race", "boss-level"]);
 
 /** Character art for the game cards, in place of the line icon. */
 export function ArcadeCover({ slug }: { slug: string }) {

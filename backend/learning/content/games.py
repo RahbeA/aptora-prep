@@ -23,13 +23,27 @@ GAMES = [
      "sat-linear-equations", 1, "sailboat"),
     ("boss-level", "Boss Level", "Arcade", "Three hearts, six hits. Beat the Sign Snatcher and take your minus signs back.",
      "sat-linear-equations", 3, "swords"),
+    ("a-or-b", "A or B", "Quick", "Two answers, one is right. Get as many as you can in 60 seconds.",
+     "sat-linear-equations", 1, "split"),
+    ("beat-ace", "Beat Ace", "Quick", "Ace shows his work and gets it wrong. Find the answer, then name his mistake.",
+     "sat-linear-equations", 2, "swords"),
+    ("speed-sprint", "Speed Sprint", "Quick", "Questions get harder every three you clear. See how far you get in 90 seconds.",
+     "sat-linear-equations", 2, "zap"),
+    ("trap-hunter", "Trap Hunter", "Quick", "Eight pieces of wrong work. Name the mistake in each one.",
+     "sat-linear-equations", 2, "search"),
 ]
 
 ROUND_SECONDS = 60  # study time logged for a round when the client doesn't send `seconds`
 MAX_ROUND_SECONDS = 240  # the most study time one round can log, unless the game is listed below
 # slug -> a longer limit, for games whose rounds really take longer (arcade games run several minutes)
-GAME_MAX_SECONDS = {"tower-defense": 900, "boss-level": 600, "kart-race": 420, "boat-race": 300}
+GAME_MAX_SECONDS = {"tower-defense": 900, "boss-level": 600, "kart-race": 420, "boat-race": 300, "speed-sprint": 300,
+                    "beat-ace": 600, "trap-hunter": 600}
 MAX_POINTS_PER_ANSWER = 400  # 100 × the ×4 streak multiplier
 
 # Ace's Obby: 29 coins on the course plus 5 per flag, and a 60 second run covers the course about four times.
 OBBY_MAX_COINS = 150
+
+# Practice bank questions a quick game may use: short, plain multiple choice in the game's skill, never from a
+# diagnostic or a full-length form. Game answers are in the browser, so only practice questions qualify.
+BANK_MAX_PROMPT = 90
+BANK_LIMIT = 40

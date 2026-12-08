@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowRightLeft, BookA, Castle, Divide, Flag, Percent, Play, Quote, RotateCcw, Sailboat, Swords, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowRightLeft, BookA, Castle, Divide, Flag, Percent, Play, Quote, RotateCcw, Sailboat, Search, Split, Swords, Zap, type LucideIcon } from "lucide-react";
 import { playSound } from "../../lib/sound";
 import { useCallback, useEffect, useRef, useState, useMemo } from "react";
 import { Link, useParams } from "react-router";
@@ -7,7 +7,7 @@ import { AppShell, Guard } from "../../components/app/AppShell";
 import { SectionTabs } from "../../components/app/SectionTabs";
 import { CardSkeleton, ErrorState } from "../../components/ds/feedback";
 import { useTitle } from "../../components/learn/bits";
-import { ARCADE, ArcadeCover, ArcadeRound } from "../../games/ArcadeRound";
+import { ARCADE, ArcadeCover, ArcadeRound, COVERED } from "../../games/ArcadeRound";
 import { ObbyCard } from "../../games/ObbyCard";
 import { ObbyRound } from "../../games/ObbyRound";
 import { GAME_DEFS, makeNext, type GameItem } from "../../content/games";
@@ -17,7 +17,7 @@ import { progressApi, type Game, type GamesData, type RoundResult } from "../../
 import { paths } from "../../routes";
 import NotFound from "../NotFound";
 
-const ICONS: Record<string, LucideIcon> = { quote: Quote, "arrow-right-left": ArrowRightLeft, "book-a": BookA, percent: Percent, divide: Divide, castle: Castle, flag: Flag, sailboat: Sailboat, swords: Swords };
+const ICONS: Record<string, LucideIcon> = { quote: Quote, "arrow-right-left": ArrowRightLeft, "book-a": BookA, percent: Percent, divide: Divide, castle: Castle, flag: Flag, sailboat: Sailboat, swords: Swords, split: Split, zap: Zap, search: Search };
 const TINTS = [["bg-sky", "text-blue-deep"], ["bg-navy", "text-[#93c5fd]"], ["bg-[#fffaf0]", "text-amber-700"], ["bg-green-50", "text-green-700"]];
 const DIFF = ["", "bg-green-600", "bg-amber-600", "bg-red-600"];
 const n = (v: number) => v.toLocaleString("en-US");
@@ -116,7 +116,7 @@ function GameCard({ g, i }: { g: Game; i: number }) {
   return (
     <Link to={`/app/games/${g.slug}`} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white text-navy hover:border-[#93c5fd]">
       <span className={`flex h-[92px] items-center justify-between px-[18px] ${bg} ${ink}`}>
-        {ARCADE[g.slug] ? <ArcadeCover slug={g.slug} /> : <Icon className="size-[34px]" strokeWidth={1.75} aria-hidden="true" />}
+        {COVERED.has(g.slug) ? <ArcadeCover slug={g.slug} /> : <Icon className="size-[34px]" strokeWidth={1.75} aria-hidden="true" />}
         <span className="text-[11px] font-bold uppercase tracking-[0.06em]">{g.category}</span>
       </span>
       <span className="flex flex-1 flex-col gap-2 px-4 py-3.5">

@@ -600,7 +600,7 @@ class ProgressGoalsCardsGamesTests(TestCase):
 
     def test_games(self):
         g = self.client.get("/api/learning/games/").json()
-        self.assertEqual(len(g["games"]), 9)
+        self.assertEqual(len(g["games"]), 13)
         r = self.post("/api/learning/games/comma-splice-sprint/rounds/", score=99999, correct=5, answered=6, best_streak=9).json()
         self.assertEqual(r["best"], 2000)  # capped at 400 per correct answer
         r = self.post("/api/learning/games/comma-splice-sprint/rounds/", score=2400, correct=8, answered=8).json()
@@ -614,6 +614,22 @@ class ProgressGoalsCardsGamesTests(TestCase):
             r = self.post(f"/api/learning/games/{slug}/rounds/", score=500, correct=3, answered=4, best_streak=3, seconds=90)
             self.assertEqual(r.status_code, 200, slug)
             self.assertEqual(r.json()["best"], 500, slug)
+
+    def test_game_bank_is_practice_only(self):
+        from learning.models import Question
+
+        qs = self.client.get("/api/learning/games/a-or-b/bank/").json()["questions"]
+        self.assertTrue(qs)
+        texts = {q["text"] for q in qs}
+        off = Question.objects.filter(prompt__in=texts).exclude(diagnostic=False, form_section__isnull=True, diagnostic_module__isnull=True)
+        self.assertFalse(off.exists())
+        for q in qs:
+            self.assertLess(q["answer"], len(q["options"]))
+            self.assertLessEqual(len(q["text"]), 90)
+        dx = Question.objects.filter(skill__slug="sat-linear-equations", diagnostic=True).first()
+        if dx:
+            self.assertNotIn(dx.prompt, texts)
+        self.assertEqual(self.client.get("/api/learning/games/nope/bank/").status_code, 404)
 
     def test_obby_gate(self):
         from learning.models import DailyActivity, ObbyRun

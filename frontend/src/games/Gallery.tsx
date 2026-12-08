@@ -1,13 +1,17 @@
-/** Dev page: every character and piece in every pose, and all five games to play. Not for students. */
+/** Dev page: every character and piece in every pose, and every arcade and quick game to play. Not for students. */
 import { useState, type ComponentType } from "react";
+import { AOrB } from "./AOrB";
+import { BeatAce } from "./BeatAce";
 import { BoatRace } from "./BoatRace";
 import { BossLevel } from "./BossLevel";
 import { KartRace } from "./KartRace";
 import { Obby } from "./Obby";
+import { SpeedSprint } from "./SpeedSprint";
 import { Sprite, SPRITES, type SpriteName } from "./sprites";
 import { TowerDefense } from "./TowerDefense";
+import { TrapHunter } from "./TrapHunter";
 
-const GAMES: Record<string, ComponentType<{ onExit?: () => void }>> = { "Tower defense": TowerDefense, "Kart race": KartRace, "Boat race": BoatRace, "Boss level": BossLevel, "Ace’s Obby": Obby };
+const GAMES: Record<string, ComponentType<{ onExit?: () => void }>> = { "Tower defense": TowerDefense, "Kart race": KartRace, "Boat race": BoatRace, "Boss level": BossLevel, "Ace’s Obby": Obby, "A or B": AOrB, "Beat Ace": BeatAce, "Speed sprint": SpeedSprint, "Trap hunter": TrapHunter };
 /** Same component, any sprite and pose: only this page needs to be that loose. */
 const Any = Sprite as unknown as ComponentType<{ name: SpriteName; pose?: string; className?: string; label?: string }>;
 

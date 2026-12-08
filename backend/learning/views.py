@@ -576,6 +576,13 @@ class GameItemsView(StudentView):
         return Response({"items": progress.game_items(slug)})
 
 
+class GameBankView(StudentView):
+    def get(self, request, slug):
+        if not progress.game_meta(slug):
+            return Response({"detail": "Unknown game."}, status=status.HTTP_404_NOT_FOUND)
+        return Response({"questions": progress.game_bank(slug)})
+
+
 class GameRoundView(StudentView):
     def post(self, request, slug):
         try:

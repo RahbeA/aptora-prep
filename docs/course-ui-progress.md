@@ -73,11 +73,14 @@ no horizontal scroll at 375.
 
 ## Phase 5: quick games
 
-- [ ] `a-or-b` (GameAorB)
-- [ ] `beat-ace` (GameBeatAce)
-- [ ] `speed-sprint` (GameSprint)
-- [ ] `trap-hunter` (GameTrapHunter)
-- [ ] Wobble trap code (`partial_division`, in trap_codes.json)
+- [x] `a-or-b` (GameAorB): 60 seconds, A/B keys and left/right arrows, the fix shows on a miss
+- [x] `beat-ace` (GameBeatAce): 5 rounds, answer then trap, both needed to win the round
+- [x] `speed-sprint` (GameSprint): 90 seconds, a level every 3 right, +10 seconds for 5 in a row, accuracy per level
+- [x] `trap-hunter` (GameTrapHunter): 8 cards, the bad line lights up with its fix after the pick
+- [x] Wobble trap code (`partial_division`, in trap_codes.json)
+- [x] `GET games/<slug>/bank/`: practice MCQs in the game's skill (no diagnostic or form questions, no passages
+  or tables, prompts up to 90 characters) with the trap code behind each wrong choice. A or B and Speed Sprint
+  mix these into their starter sets; with no bank (signed out, an error) the starter set runs alone.
 
 ## Phase 6
 
@@ -111,3 +114,14 @@ no horizontal scroll at 375.
 - The ObbyCard board's played state says "Spend coins on Ace". Nothing in the app sells anything for coins, so the
   button says "Customize Ace" instead. Coins are stored per run with a total, and nothing spends them yet.
 - An Obby run adds no study time, XP or game round. It's a reward, not practice.
+- Beat Ace and Trap Hunter need wrong worked steps. Bank questions don't carry those, so both use the hand-checked
+  starter sets in `games/quick.ts`. Of the 9 practice questions in sat-linear-equations, 5 have trap codes and
+  none use `distribution_error` or `partial_division`, so there was nothing to move over yet.
+- The boards give Beat Ace and Trap Hunter different fourth traps, and Trap Hunter's ("Moved a term without
+  changing its sign") overlaps with "Lost a negative sign". Both games use the same four: sign_error,
+  distribution_error, partial_division and wrong_quantity ("Solved for the wrong thing").
+- Board points (10 or 30 a right answer) are replaced by `Tally` points (100 times the streak multiplier), so the
+  screen shows exactly what the server stores.
+- The timed quick games keep time with a wall-clock tick (`games/countdown.ts`), not animation frames: a throttled
+  page kept rAF near 2 frames a second and the clock stalled. Each tick counts at most a second, so a hidden tab
+  still pauses the round.
