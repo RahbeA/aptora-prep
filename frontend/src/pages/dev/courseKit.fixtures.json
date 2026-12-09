@@ -1,0 +1,1720 @@
+{
+ "_about": "Dev fixtures for /dev/course-kit, generated from the example course with practice.public and practice.reveal. Dev builds only.",
+ "questions": [
+  {
+   "label": "mcq",
+   "slug": "ex-mcq-move-terms",
+   "q": {
+    "id": 2778,
+    "kind": "mcq",
+    "data": {},
+    "passage": "",
+    "table": null,
+    "prompt": "If 7x + 4 = 3x − 12, what is x?",
+    "choices": [
+     "−4",
+     "−2",
+     "2",
+     "4"
+    ],
+    "spr": false,
+    "math": true,
+    "difficulty": "easy",
+    "tag": "SAT Math · Algebra · Easy",
+    "exam": "SAT",
+    "skill": {
+     "slug": "sat-linear-equations",
+     "name": "Linear equations in one variable"
+    }
+   },
+   "right": {
+    "choice": 0
+   },
+   "wrong": {
+    "choice": 1
+   },
+   "revealRight": {
+    "correct": true,
+    "response": {
+     "choice": 0
+    },
+    "trap": null,
+    "kind": "mcq",
+    "answer": 0,
+    "answer_label": "A) −4",
+    "solution": null,
+    "explanation": "Subtract 3x from both sides: 4x + 4 = −12. Subtract 4: 4x = −16. Divide by 4: x = −4.",
+    "wrongs": [
+     {
+      "label": "B) −2",
+      "text": "You added 4 to −12 instead of subtracting it, which gives 4x = −8."
+     },
+     {
+      "label": "C) 2",
+      "text": "You added 4 and also dropped the negative, which gives 4x = 8."
+     },
+     {
+      "label": "D) 4",
+      "text": "You solved 4x = 16. The right side is −16."
+     }
+    ],
+    "yours": "A) −4",
+    "why": "",
+    "lesson": null
+   },
+   "revealWrong": {
+    "correct": false,
+    "response": {
+     "choice": 1
+    },
+    "trap": {
+     "code": "wrong_operation",
+     "text": "Used the wrong operation for the situation"
+    },
+    "kind": "mcq",
+    "answer": 0,
+    "answer_label": "A) −4",
+    "solution": null,
+    "explanation": "Subtract 3x from both sides: 4x + 4 = −12. Subtract 4: 4x = −16. Divide by 4: x = −4.",
+    "wrongs": [
+     {
+      "label": "B) −2",
+      "text": "You added 4 to −12 instead of subtracting it, which gives 4x = −8."
+     },
+     {
+      "label": "C) 2",
+      "text": "You added 4 and also dropped the negative, which gives 4x = 8."
+     },
+     {
+      "label": "D) 4",
+      "text": "You solved 4x = 16. The right side is −16."
+     }
+    ],
+    "yours": "B) −2",
+    "why": "You added 4 to −12 instead of subtracting it, which gives 4x = −8.",
+    "lesson": null
+   }
+  },
+  {
+   "label": "spr",
+   "slug": "ex-spr-solve",
+   "q": {
+    "id": 2779,
+    "kind": "spr",
+    "data": {},
+    "passage": "",
+    "table": null,
+    "prompt": "If 3(x + 2) = 2x + 11, what is the value of x?",
+    "choices": [],
+    "spr": true,
+    "math": true,
+    "difficulty": "medium",
+    "tag": "SAT Math · Algebra · Medium · Student-produced response",
+    "exam": "SAT",
+    "skill": {
+     "slug": "sat-linear-equations",
+     "name": "Linear equations in one variable"
+    }
+   },
+   "right": {
+    "text": "5"
+   },
+   "wrong": {
+    "text": "0"
+   },
+   "revealRight": {
+    "correct": true,
+    "response": {
+     "text": "5"
+    },
+    "trap": null,
+    "kind": "spr",
+    "answer": null,
+    "answer_label": "5",
+    "solution": null,
+    "explanation": "Distribute: 3x + 6 = 2x + 11. Subtract 2x: x + 6 = 11. Subtract 6: x = 5.",
+    "wrongs": [],
+    "yours": "5",
+    "why": "",
+    "lesson": null
+   },
+   "revealWrong": {
+    "correct": false,
+    "response": {
+     "text": "0"
+    },
+    "trap": null,
+    "kind": "spr",
+    "answer": null,
+    "answer_label": "5",
+    "solution": null,
+    "explanation": "Distribute: 3x + 6 = 2x + 11. Subtract 2x: x + 6 = 11. Subtract 6: x = 5.",
+    "wrongs": [],
+    "yours": "0",
+    "why": "",
+    "lesson": null
+   }
+  },
+  {
+   "label": "spot_mistake",
+   "slug": "ex-spot-distribute",
+   "q": {
+    "id": 2780,
+    "kind": "spot_mistake",
+    "data": {
+     "steps": [
+      {
+       "t": "Start",
+       "m": "5(x − 2) = 3x + 6"
+      },
+      {
+       "t": "Distribute the 5",
+       "m": "5x − 10 = 3x + 6"
+      },
+      {
+       "t": "Subtract 3x",
+       "m": "2x − 10 = 6"
+      },
+      {
+       "t": "Move the 10",
+       "m": "2x = −4"
+      },
+      {
+       "t": "Divide by 2",
+       "m": "x = −2"
+      }
+     ]
+    },
+    "passage": "",
+    "table": null,
+    "prompt": "One line in this solution is wrong. Pick the first line with a mistake.",
+    "choices": [],
+    "spr": false,
+    "math": true,
+    "difficulty": "medium",
+    "tag": "SAT Math · Algebra · Medium",
+    "exam": "SAT",
+    "skill": {
+     "slug": "sat-linear-equations",
+     "name": "Linear equations in one variable"
+    }
+   },
+   "right": {
+    "step": 3
+   },
+   "wrong": {
+    "step": 4
+   },
+   "revealRight": {
+    "correct": true,
+    "response": {
+     "step": 3
+    },
+    "trap": null,
+    "kind": "spot_mistake",
+    "answer": null,
+    "answer_label": "Step 4: 2x = 16",
+    "solution": {
+     "wrong_step": 3,
+     "fix": "2x = 16",
+     "trap": "sign_error"
+    },
+    "explanation": "In line 3 the 10 is subtracted. To move it, add 10 to both sides: 2x = 6 + 10 = 16, so x = 8. Line 4 subtracted 10 instead.",
+    "wrongs": [],
+    "yours": "Step 4",
+    "why": "",
+    "lesson": null
+   },
+   "revealWrong": {
+    "correct": false,
+    "response": {
+     "step": 4
+    },
+    "trap": {
+     "code": "sign_error",
+     "text": "Lost or flipped a negative sign"
+    },
+    "kind": "spot_mistake",
+    "answer": null,
+    "answer_label": "Step 4: 2x = 16",
+    "solution": {
+     "wrong_step": 3,
+     "fix": "2x = 16",
+     "trap": "sign_error"
+    },
+    "explanation": "In line 3 the 10 is subtracted. To move it, add 10 to both sides: 2x = 6 + 10 = 16, so x = 8. Line 4 subtracted 10 instead.",
+    "wrongs": [],
+    "yours": "Step 5",
+    "why": "",
+    "lesson": null
+   }
+  },
+  {
+   "label": "highlight",
+   "slug": "ex-highlight-cactus",
+   "q": {
+    "id": 2781,
+    "kind": "highlight",
+    "data": {
+     "sentences": [
+      "Few visitors to the desert ever see the night-blooming cactus in flower.",
+      "It opens its white petals after sunset and closes them by morning.",
+      "Its scent is strong enough to notice from several yards away on a warm evening.",
+      "When botanist Lena Ortiz covered the flowers with mesh that kept hawk moths out, almost none of the plants made fruit.",
+      "Today many gardens stay open late for the one night a year their cactus blooms."
+     ]
+    },
+    "passage": "",
+    "table": null,
+    "prompt": "Pick the sentence that best supports the claim that this cactus depends on hawk moths to make fruit.",
+    "choices": [],
+    "spr": false,
+    "math": false,
+    "difficulty": "medium",
+    "tag": "SAT Reading and Writing · Information and Ideas · Medium",
+    "exam": "SAT",
+    "skill": {
+     "slug": "sat-command-of-evidence",
+     "name": "Command of evidence: textual"
+    }
+   },
+   "right": {
+    "sentence": 3
+   },
+   "wrong": {
+    "sentence": 0
+   },
+   "revealRight": {
+    "correct": true,
+    "response": {
+     "sentence": 3
+    },
+    "trap": null,
+    "kind": "highlight",
+    "answer": null,
+    "answer_label": "“When botanist Lena Ortiz covered the flowers with mesh that kept hawk moths out, almost none of the plants made fruit.”",
+    "solution": {
+     "sentences": [
+      3
+     ],
+     "trap": "wrong_claim"
+    },
+    "explanation": "Sentence 4 tests the claim directly. Without the moths, the plants made almost no fruit. The others describe the flower but never say what it needs.",
+    "wrongs": [],
+    "yours": "“When botanist Lena Ortiz covered the flowers with mesh that kept hawk moths out, almost none of the plants made fruit.”",
+    "why": "",
+    "lesson": null
+   },
+   "revealWrong": {
+    "correct": false,
+    "response": {
+     "sentence": 0
+    },
+    "trap": {
+     "code": "wrong_claim",
+     "text": "Picked evidence that supports a different claim"
+    },
+    "kind": "highlight",
+    "answer": null,
+    "answer_label": "“When botanist Lena Ortiz covered the flowers with mesh that kept hawk moths out, almost none of the plants made fruit.”",
+    "solution": {
+     "sentences": [
+      3
+     ],
+     "trap": "wrong_claim"
+    },
+    "explanation": "Sentence 4 tests the claim directly. Without the moths, the plants made almost no fruit. The others describe the flower but never say what it needs.",
+    "wrongs": [],
+    "yours": "“Few visitors to the desert ever see the night-blooming cactus in flower.”",
+    "why": "",
+    "lesson": null
+   }
+  },
+  {
+   "label": "tap_fix",
+   "slug": "ex-tapfix-museum",
+   "q": {
+    "id": 2782,
+    "kind": "tap_fix",
+    "data": {
+     "segments": [
+      "The museum opened",
+      "a new wing",
+      "in May, it",
+      "doubled the number",
+      "of visitors by August."
+     ],
+     "fixable": [
+      2
+     ],
+     "options": {
+      "2": [
+       "in May it",
+       "in May, and it",
+       "in May, however it",
+       "in May, then it"
+      ]
+     },
+     "hint": "Look for two complete sentences held together by only a comma."
+    },
+    "passage": "",
+    "table": null,
+    "prompt": "This sentence has one error. Tap the broken part, then pick a fix.",
+    "choices": [],
+    "spr": false,
+    "math": false,
+    "difficulty": "medium",
+    "tag": "SAT Reading and Writing · Standard English Conventions · Medium",
+    "exam": "SAT",
+    "skill": {
+     "slug": "sat-boundaries",
+     "name": "Boundaries"
+    }
+   },
+   "right": {
+    "segment": 2,
+    "option": 1
+   },
+   "wrong": {
+    "segment": 2,
+    "option": 2
+   },
+   "revealRight": {
+    "correct": true,
+    "response": {
+     "segment": 2,
+     "option": 1
+    },
+    "trap": null,
+    "kind": "tap_fix",
+    "answer": null,
+    "answer_label": "“in May, it” → “in May, and it”",
+    "solution": {
+     "segment": 2,
+     "option": 1,
+     "trap": "comma_splice"
+    },
+    "explanation": "Both halves are complete sentences. A comma alone can't hold them together, but a comma with “and” can.",
+    "wrongs": [],
+    "yours": "“in May, it” → “in May, and it”",
+    "why": "",
+    "lesson": null
+   },
+   "revealWrong": {
+    "correct": false,
+    "response": {
+     "segment": 2,
+     "option": 2
+    },
+    "trap": {
+     "code": "comma_splice",
+     "text": "Joined two complete sentences with only a comma. Use a period, a semicolon, or a comma with a word like and or but."
+    },
+    "kind": "tap_fix",
+    "answer": null,
+    "answer_label": "“in May, it” → “in May, and it”",
+    "solution": {
+     "segment": 2,
+     "option": 1,
+     "trap": "comma_splice"
+    },
+    "explanation": "Both halves are complete sentences. A comma alone can't hold them together, but a comma with “and” can.",
+    "wrongs": [],
+    "yours": "“in May, it” → “in May, however it”",
+    "why": "",
+    "lesson": null
+   }
+  },
+  {
+   "label": "order",
+   "slug": "ex-order-solve",
+   "q": {
+    "id": 2783,
+    "kind": "order",
+    "data": {
+     "items": [
+      {
+       "id": 2,
+       "text": "2x − 10 = 6"
+      },
+      {
+       "id": 3,
+       "text": "2x = 16"
+      },
+      {
+       "id": 4,
+       "text": "x = 8"
+      },
+      {
+       "id": 0,
+       "text": "5(x − 2) = 3x + 6"
+      },
+      {
+       "id": 1,
+       "text": "5x − 10 = 3x + 6"
+      }
+     ]
+    },
+    "passage": "",
+    "table": null,
+    "prompt": "Put the steps for solving 5(x − 2) = 3x + 6 in order, from first to last.",
+    "choices": [],
+    "spr": false,
+    "math": true,
+    "difficulty": "medium",
+    "tag": "SAT Math · Algebra · Medium",
+    "exam": "SAT",
+    "skill": {
+     "slug": "sat-linear-equations",
+     "name": "Linear equations in one variable"
+    }
+   },
+   "right": {
+    "order": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "wrong": {
+    "order": [
+     4,
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   "revealRight": {
+    "correct": true,
+    "response": {
+     "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "trap": null,
+    "kind": "order",
+    "answer": null,
+    "answer_label": "5(x − 2) = 3x + 6 → 5x − 10 = 3x + 6 → 2x − 10 = 6 → 2x = 16 → x = 8",
+    "solution": {
+     "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "trap": "wrong_order"
+    },
+    "explanation": "Each line follows from the one above it with a single move: distribute, move the x terms, move the numbers, then divide.",
+    "wrongs": [],
+    "yours": "5(x − 2) = 3x + 6 → 5x − 10 = 3x + 6 → 2x − 10 = 6 → 2x = 16 → x = 8",
+    "why": "",
+    "lesson": null
+   },
+   "revealWrong": {
+    "correct": false,
+    "response": {
+     "order": [
+      4,
+      3,
+      2,
+      1,
+      0
+     ]
+    },
+    "trap": {
+     "code": "wrong_order",
+     "text": "Applied steps or functions in the wrong order"
+    },
+    "kind": "order",
+    "answer": null,
+    "answer_label": "5(x − 2) = 3x + 6 → 5x − 10 = 3x + 6 → 2x − 10 = 6 → 2x = 16 → x = 8",
+    "solution": {
+     "order": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "trap": "wrong_order"
+    },
+    "explanation": "Each line follows from the one above it with a single move: distribute, move the x terms, move the numbers, then divide.",
+    "wrongs": [],
+    "yours": "x = 8 → 2x = 16 → 2x − 10 = 6 → 5x − 10 = 3x + 6 → 5(x − 2) = 3x + 6",
+    "why": "",
+    "lesson": null
+   }
+  },
+  {
+   "label": "graph_point",
+   "slug": "ex-graph-intercept",
+   "q": {
+    "id": 2784,
+    "kind": "graph",
+    "data": {
+     "mode": "point",
+     "grid": {
+      "xmin": -5,
+      "xmax": 5,
+      "ymin": -5,
+      "ymax": 5,
+      "step": 0.5
+     }
+    },
+    "passage": "",
+    "table": null,
+    "prompt": "Place the point where y = 2x − 3 crosses the x-axis.",
+    "choices": [],
+    "spr": false,
+    "math": true,
+    "difficulty": "medium",
+    "tag": "SAT Math · Algebra · Medium",
+    "exam": "SAT",
+    "skill": {
+     "slug": "sat-linear-two-var",
+     "name": "Linear equations in two variables"
+    }
+   },
+   "right": {
+    "points": [
+     [
+      1.5,
+      0
+     ]
+    ]
+   },
+   "wrong": {
+    "points": [
+     [
+      2.5,
+      0
+     ]
+    ]
+   },
+   "revealRight": {
+    "correct": true,
+    "response": {
+     "points": [
+      [
+       1.5,
+       0
+      ]
+     ]
+    },
+    "trap": null,
+    "kind": "graph",
+    "answer": null,
+    "answer_label": "(1.5, 0)",
+    "solution": {
+     "points": [
+      [
+       1.5,
+       0
+      ]
+     ],
+     "tolerance": 0,
+     "trap": "wrong_quantity"
+    },
+    "explanation": "On the x-axis, y is 0. Solve 0 = 2x − 3: add 3 to get 3 = 2x, then divide by 2. x = 1.5, so the point is (1.5, 0).",
+    "wrongs": [],
+    "yours": "(1.5, 0)",
+    "why": "",
+    "lesson": null
+   },
+   "revealWrong": {
+    "correct": false,
+    "response": {
+     "points": [
+      [
+       2.5,
+       0
+      ]
+     ]
+    },
+    "trap": {
+     "code": "wrong_quantity",
+     "text": "Solved for something other than what was asked"
+    },
+    "kind": "graph",
+    "answer": null,
+    "answer_label": "(1.5, 0)",
+    "solution": {
+     "points": [
+      [
+       1.5,
+       0
+      ]
+     ],
+     "tolerance": 0,
+     "trap": "wrong_quantity"
+    },
+    "explanation": "On the x-axis, y is 0. Solve 0 = 2x − 3: add 3 to get 3 = 2x, then divide by 2. x = 1.5, so the point is (1.5, 0).",
+    "wrongs": [],
+    "yours": "(2.5, 0)",
+    "why": "",
+    "lesson": null
+   }
+  },
+  {
+   "label": "graph_line",
+   "slug": "ex-graph-line",
+   "q": {
+    "id": 2785,
+    "kind": "graph",
+    "data": {
+     "mode": "line",
+     "grid": {
+      "xmin": -5,
+      "xmax": 5,
+      "ymin": -5,
+      "ymax": 5,
+      "step": 1
+     }
+    },
+    "passage": "",
+    "table": null,
+    "prompt": "Draw y = −x + 4 by placing two points on it.",
+    "choices": [],
+    "spr": false,
+    "math": true,
+    "difficulty": "medium",
+    "tag": "SAT Math · Algebra · Medium",
+    "exam": "SAT",
+    "skill": {
+     "slug": "sat-linear-two-var",
+     "name": "Linear equations in two variables"
+    }
+   },
+   "right": {
+    "points": [
+     [
+      0,
+      4
+     ],
+     [
+      4,
+      0
+     ]
+    ]
+   },
+   "wrong": {
+    "points": [
+     [
+      1,
+      4
+     ],
+     [
+      5,
+      0
+     ]
+    ]
+   },
+   "revealRight": {
+    "correct": true,
+    "response": {
+     "points": [
+      [
+       0,
+       4
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    "trap": null,
+    "kind": "graph",
+    "answer": null,
+    "answer_label": "The line through (0, 4) and (4, 0)",
+    "solution": {
+     "points": [
+      [
+       0,
+       4
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "tolerance": 0.1,
+     "trap": "sign_error"
+    },
+    "explanation": "The line starts at (0, 4) and drops 1 for every 1 you move right. That is a slope of −1.",
+    "wrongs": [],
+    "yours": "The line through (0, 4) and (4, 0)",
+    "why": "",
+    "lesson": null
+   },
+   "revealWrong": {
+    "correct": false,
+    "response": {
+     "points": [
+      [
+       1,
+       4
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    },
+    "trap": {
+     "code": "sign_error",
+     "text": "Lost or flipped a negative sign"
+    },
+    "kind": "graph",
+    "answer": null,
+    "answer_label": "The line through (0, 4) and (4, 0)",
+    "solution": {
+     "points": [
+      [
+       0,
+       4
+      ],
+      [
+       4,
+       0
+      ]
+     ],
+     "tolerance": 0.1,
+     "trap": "sign_error"
+    },
+    "explanation": "The line starts at (0, 4) and drops 1 for every 1 you move right. That is a slope of −1.",
+    "wrongs": [],
+    "yours": "The line through (1, 4) and (5, 0)",
+    "why": "",
+    "lesson": null
+   }
+  },
+  {
+   "label": "graph_pick_graph",
+   "slug": "ex-graph-pick",
+   "q": {
+    "id": 2786,
+    "kind": "graph",
+    "data": {
+     "mode": "pick_graph",
+     "grid": {
+      "xmin": -5,
+      "xmax": 5,
+      "ymin": -5,
+      "ymax": 5,
+      "step": 1
+     },
+     "graphs": [
+      {
+       "fn": "x + 2"
+      },
+      {
+       "fn": "2x + 1"
+      },
+      {
+       "fn": "-2x + 1"
+      },
+      {
+       "fn": "2x - 1"
+      }
+     ]
+    },
+    "passage": "",
+    "table": null,
+    "prompt": "Which graph shows y = 2x + 1?",
+    "choices": [],
+    "spr": false,
+    "math": true,
+    "difficulty": "easy",
+    "tag": "SAT Math · Algebra · Easy",
+    "exam": "SAT",
+    "skill": {
+     "slug": "sat-linear-two-var",
+     "name": "Linear equations in two variables"
+    }
+   },
+   "right": {
+    "choice": 1
+   },
+   "wrong": {
+    "choice": 2
+   },
+   "revealRight": {
+    "correct": true,
+    "response": {
+     "choice": 1
+    },
+    "trap": null,
+    "kind": "graph",
+    "answer": null,
+    "answer_label": "Graph B",
+    "solution": {
+     "choice": 1,
+     "trap": "sign_error"
+    },
+    "explanation": "y = 2x + 1 crosses the y-axis at 1 and rises 2 for every 1 to the right.",
+    "wrongs": [],
+    "yours": "Graph B",
+    "why": "",
+    "lesson": null
+   },
+   "revealWrong": {
+    "correct": false,
+    "response": {
+     "choice": 2
+    },
+    "trap": {
+     "code": "sign_error",
+     "text": "Lost or flipped a negative sign"
+    },
+    "kind": "graph",
+    "answer": null,
+    "answer_label": "Graph B",
+    "solution": {
+     "choice": 1,
+     "trap": "sign_error"
+    },
+    "explanation": "y = 2x + 1 crosses the y-axis at 1 and rises 2 for every 1 to the right.",
+    "wrongs": [],
+    "yours": "Graph C",
+    "why": "",
+    "lesson": null
+   }
+  },
+  {
+   "label": "match",
+   "slug": "ex-match-lines",
+   "q": {
+    "id": 2787,
+    "kind": "match",
+    "data": {
+     "left": [
+      "y = 2x + 1",
+      "y = −x + 3",
+      "y = ½x − 2",
+      "y = −3"
+     ],
+     "right": [
+      "y = −x + 3",
+      "y = −3",
+      "y = 2x + 1",
+      "y = ½x − 2",
+      "y = x"
+     ]
+    },
+    "passage": "",
+    "table": null,
+    "prompt": "Match each equation to its graph.",
+    "choices": [],
+    "spr": false,
+    "math": true,
+    "difficulty": "medium",
+    "tag": "SAT Math · Algebra · Medium",
+    "exam": "SAT",
+    "skill": {
+     "slug": "sat-linear-two-var",
+     "name": "Linear equations in two variables"
+    }
+   },
+   "right": {
+    "pairs": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "wrong": {
+    "pairs": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ]
+   },
+   "revealRight": {
+    "correct": true,
+    "response": {
+     "pairs": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       1
+      ]
+     ]
+    },
+    "trap": null,
+    "kind": "match",
+    "answer": null,
+    "answer_label": "y = 2x + 1 – y = 2x + 1; y = −x + 3 – y = −x + 3; y = ½x − 2 – y = ½x − 2; y = −3 – y = −3",
+    "solution": {
+     "pairs": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "trap": "wrong_direction"
+    },
+    "explanation": "Check two things on each graph. Where does it cross the y-axis? That is b. Does it rise or fall from left to right? That is the sign of m.",
+    "wrongs": [],
+    "yours": "y = 2x + 1 – y = 2x + 1; y = −x + 3 – y = −x + 3; y = ½x − 2 – y = ½x − 2; y = −3 – y = −3",
+    "why": "",
+    "lesson": null
+   },
+   "revealWrong": {
+    "correct": false,
+    "response": {
+     "pairs": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ]
+    },
+    "trap": {
+     "code": "wrong_direction",
+     "text": "Worked forward when the problem required working backward"
+    },
+    "kind": "match",
+    "answer": null,
+    "answer_label": "y = 2x + 1 – y = 2x + 1; y = −x + 3 – y = −x + 3; y = ½x − 2 – y = ½x − 2; y = −3 – y = −3",
+    "solution": {
+     "pairs": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "trap": "wrong_direction"
+    },
+    "explanation": "Check two things on each graph. Where does it cross the y-axis? That is b. Does it rise or fall from left to right? That is the sign of m.",
+    "wrongs": [],
+    "yours": "y = 2x + 1 – y = −x + 3; y = −x + 3 – y = ½x − 2; y = ½x − 2 – y = −3; y = −3 – y = 2x + 1",
+    "why": "",
+    "lesson": null
+   }
+  }
+ ],
+ "blocks": [
+  {
+   "kind": "idea",
+   "label": "The idea",
+   "title": "Every kind in one lesson.",
+   "body": [
+    "This example lesson shows every step and question kind. It's for checking the course kit, not for students."
+   ]
+  },
+  {
+   "kind": "video",
+   "label": "Video",
+   "title": "Solving equations with variables on both sides",
+   "provider": "youtube",
+   "video_id": "",
+   "minutes": 4,
+   "chapters": [
+    {
+     "t": 0,
+     "label": "Why both sides matter"
+    },
+    {
+     "t": 35,
+     "label": "Move the x terms"
+    },
+    {
+     "t": 100,
+     "label": "Move the numbers"
+    },
+    {
+     "t": 165,
+     "label": "Check your answer"
+    }
+   ],
+   "steps": [
+    "Subtract 3x from both sides: 4x + 4 = −12",
+    "Subtract 4 from both sides: 4x = −16",
+    "Divide by 4: x = −4",
+    "Check it: 7(−4) + 4 = −24 and 3(−4) − 12 = −24"
+   ],
+   "practice": [
+    "ex-video-a",
+    "ex-video-b"
+   ]
+  },
+  {
+   "kind": "trap",
+   "label": "Trap spotlight",
+   "title": "Trap: sign errors when moving terms",
+   "code": "sign_error",
+   "body": "When a term crosses the equals sign, its sign flips. Forget that and you'll land on an answer choice that looks right.",
+   "wrong": [
+    {
+     "m": "8x − 7 = 3x + 13"
+    },
+    {
+     "m": "5x − 7 = 13",
+     "note": "Subtract 3x"
+    },
+    {
+     "m": "5x = 6",
+     "note": "Moved the 7, kept the minus"
+    },
+    {
+     "m": "x = 1.2",
+     "note": "A tidy wrong answer"
+    }
+   ],
+   "right": [
+    {
+     "m": "8x − 7 = 3x + 13"
+    },
+    {
+     "m": "5x − 7 = 13",
+     "note": "Subtract 3x"
+    },
+    {
+     "m": "5x = 20",
+     "note": "Add 7 to both sides"
+    },
+    {
+     "m": "x = 4",
+     "note": "Check: 25 = 25"
+    }
+   ],
+   "bad": 2,
+   "fix": [
+    {
+     "t": "Say the move.",
+     "d": "“Add 7 to both sides,” not “move the 7.”"
+    },
+    {
+     "t": "Write it on both sides.",
+     "d": "+ 7 under the left, + 7 under the right."
+    },
+    {
+     "t": "Plug your answer back in.",
+     "d": "If the sides don't match, look for a sign first."
+    }
+   ],
+   "examples": [
+    "ex-trap-a",
+    "ex-trap-b"
+   ]
+  },
+  {
+   "kind": "cheatsheet",
+   "label": "Cheat sheet",
+   "title": "Linear equations in one variable",
+   "sections": [
+    {
+     "items": [
+      {
+       "t": "Do the same to both sides",
+       "d": "Whatever you add, subtract, multiply or divide, do it on both sides.",
+       "ex": "x + 5 = 12 → x = 7"
+      },
+      {
+       "t": "Distribute first",
+       "d": "Multiply every term inside the parentheses: a(b + c) = ab + ac.",
+       "ex": "5(x − 2) = 5x − 10"
+      },
+      {
+       "t": "Collect the x terms",
+       "d": "Subtract the smaller x term from both sides.",
+       "ex": "7x + 4 = 3x − 12 → 4x + 4 = −12"
+      },
+      {
+       "t": "Moving a term flips its sign",
+       "d": "A minus becomes a plus on the other side, and the reverse.",
+       "ex": "2x − 10 = 6 → 2x = 16"
+      },
+      {
+       "t": "Check your answer",
+       "d": "Put it back in the original. Both sides should match.",
+       "ex": "x = 8: 5(6) = 30 and 3(8) + 6 = 30"
+      }
+     ]
+    },
+    {
+     "heading": "How many solutions?",
+     "items": [
+      {
+       "t": "One solution",
+       "d": "The x terms are different.",
+       "ex": "3x + 1 = x + 9"
+      },
+      {
+       "t": "No solution",
+       "d": "Same x terms, different numbers.",
+       "ex": "2x + 3 = 2x + 7"
+      },
+      {
+       "t": "Infinitely many",
+       "d": "Both sides are identical.",
+       "ex": "2(x + 3) = 2x + 6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cards",
+   "label": "Quick cards",
+   "deck": "formulas"
+  },
+  {
+   "kind": "mastery",
+   "label": "Mastery check",
+   "title": "Show you've got linear equations",
+   "skills": [
+    "sat-linear-equations",
+    "sat-linear-two-var"
+   ],
+   "count": 5,
+   "pass_pct": 60
+  }
+ ],
+ "sims": [
+  {
+   "kind": "sim",
+   "label": "Graphs",
+   "title": "See what each number does to a graph",
+   "engine": "graph",
+   "prompt": "Move a slider and watch the graph change. The equation updates as you go.",
+   "config": {
+    "modes": [
+     "line",
+     "parabola"
+    ],
+    "start": {
+     "mode": "line",
+     "m": 1,
+     "b": 0,
+     "a": 0.5,
+     "h": 0,
+     "k": 0
+    },
+    "goals": [
+     {
+      "text": "Pass through (0, 2)",
+      "when": {
+       "mode": "line",
+       "through": [
+        0,
+        2
+       ]
+      }
+     },
+     {
+      "text": "Pass through (2, 6)",
+      "when": {
+       "mode": "line",
+       "through": [
+        2,
+        6
+       ]
+      }
+     },
+     {
+      "text": "Put the vertex at (1, −4)",
+      "when": {
+       "mode": "parabola",
+       "h": 1,
+       "k": -4
+      }
+     },
+     {
+      "text": "Pass through (3, 0)",
+      "when": {
+       "mode": "parabola",
+       "through": [
+        3,
+        0
+       ]
+      }
+     }
+    ],
+    "win": "That's it. b is where each curve starts, and the other numbers stretch, slide and flip it."
+   }
+  },
+  {
+   "kind": "sim",
+   "label": "Unit circle",
+   "title": "sin, cos and tan, live",
+   "engine": "unit_circle",
+   "prompt": "Drag the point around the circle, or pick an angle.",
+   "config": {
+    "start": {
+     "mode": "circle",
+     "angle": 35
+    },
+    "goals": [
+     {
+      "text": "Make sin and cos equal",
+      "when": {
+       "sin_eq_cos": true
+      }
+     },
+     {
+      "text": "Make the opposite side half the hypotenuse",
+      "when": {
+       "mode": "triangle",
+       "sin": 0.5
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "sim",
+   "label": "Triangle angles",
+   "title": "Angles in a triangle",
+   "engine": "geometry",
+   "prompt": "Drag a corner, or pick one and use the arrows.",
+   "config": {
+    "goals": [
+     {
+      "text": "Make a right angle (90°)",
+      "when": {
+       "right_angle": true
+      }
+     },
+     {
+      "text": "Make two angles equal",
+      "when": {
+       "two_equal": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "sim",
+   "label": "Sentence builder",
+   "title": "Build a sentence",
+   "engine": "sentence_builder",
+   "prompt": "Add tiles to build a sentence. It tells you what you've built as you go.",
+   "config": {
+    "clauses": [
+     "the rain stopped",
+     "we finished the game"
+    ],
+    "joiner": "after",
+    "conjunction": "so",
+    "goals": [
+     {
+      "text": "Build any complete sentence",
+      "when": {
+       "verdict": "complete"
+      }
+     },
+     {
+      "text": "Use “after” and a comma correctly",
+      "when": {
+       "pattern": "dependent_first"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "sim",
+   "label": "Argument parts",
+   "title": "Find the parts of an argument",
+   "engine": "passage_annotator",
+   "prompt": "Pick a tag, tap the text it fits, then check your marks.",
+   "config": {
+    "goals": [
+     {
+      "text": "Claim",
+      "when": {
+       "claim": true
+      }
+     },
+     {
+      "text": "Evidence",
+      "when": {
+       "evidence": true
+      }
+     },
+     {
+      "text": "Transitions",
+      "when": {
+       "transition": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "sim",
+   "label": "Mean and median",
+   "title": "Mean and median",
+   "engine": "data_explorer",
+   "prompt": "Drag a bar or change a score. Watch the mean and the median move.",
+   "config": {
+    "values": [
+     70,
+     78,
+     80,
+     86,
+     91
+    ],
+    "x": [
+     10,
+     20,
+     25,
+     35,
+     45
+    ],
+    "label": "Quiz",
+    "x_label": "Minutes",
+    "y_label": "Score",
+    "goals": [
+     {
+      "text": "Pull the mean at least 5 below the median",
+      "when": {
+       "gap": {
+        "min": 5
+       }
+      }
+     },
+     {
+      "text": "Make the mean and the median equal",
+      "when": {
+       "gap": 0
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "sim",
+   "label": "Number line",
+   "title": "Moves on a number line",
+   "engine": "number_line",
+   "prompt": "Drag on the line or use the sliders.",
+   "config": {
+    "goals": [
+     {
+      "text": "Start at −3 and land on 2",
+      "when": {
+       "mode": "add",
+       "start": -3,
+       "end": 2
+      }
+     },
+     {
+      "text": "Start at 2 and land on −6",
+      "when": {
+       "mode": "add",
+       "start": 2,
+       "end": -6
+      }
+     },
+     {
+      "text": "Show x ≥ −2",
+      "when": {
+       "mode": "inequality",
+       "op": ">=",
+       "edge": -2
+      }
+     },
+     {
+      "text": "Show every number less than 3",
+      "when": {
+       "mode": "inequality",
+       "op": "<",
+       "edge": 3
+      }
+     },
+     {
+      "text": "Show |x| = 4",
+      "when": {
+       "mode": "absolute",
+       "center": 0,
+       "distance": 4
+      }
+     },
+     {
+      "text": "Show |x − 1| = 3",
+      "when": {
+       "mode": "absolute",
+       "center": 1,
+       "distance": 3
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "sim",
+   "label": "Balance",
+   "title": "Keep the scale level",
+   "engine": "balance",
+   "prompt": "Do the same thing to both sides until one box is left by itself.",
+   "config": {
+    "problems": [
+     {
+      "left": [
+       1,
+       3
+      ],
+      "right": [
+       0,
+       7
+      ]
+     },
+     {
+      "left": [
+       3,
+       2
+      ],
+      "right": [
+       1,
+       8
+      ]
+     },
+     {
+      "left": [
+       2,
+       -3
+      ],
+      "right": [
+       0,
+       5
+      ]
+     }
+    ],
+    "start": {
+     "problem": 1
+    },
+    "goals": [
+     {
+      "text": "Get the x boxes alone on one side",
+      "when": {
+       "isolated": true
+      }
+     },
+     {
+      "text": "Leave one box by itself",
+      "when": {
+       "solved": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "sim",
+   "label": "Percents",
+   "title": "Percents and ratios",
+   "engine": "percent_bar",
+   "prompt": "Drag the bar or use the sliders.",
+   "config": {
+    "goals": [
+     {
+      "text": "Find 15% of 60",
+      "when": {
+       "mode": "percent",
+       "p": 15,
+       "whole": 60
+      }
+     },
+     {
+      "text": "Go up 20%, then down 20%",
+      "when": {
+       "mode": "change",
+       "up": 20,
+       "down": -20
+      }
+     },
+     {
+      "text": "Cancel a 25% rise exactly",
+      "when": {
+       "mode": "change",
+       "up": 25,
+       "final": 100
+      }
+     },
+     {
+      "text": "Split 40 in the ratio 3 to 5",
+      "when": {
+       "mode": "ratio",
+       "blue": 3,
+       "yellow": 5,
+       "total": 40
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "sim",
+   "label": "Function machine",
+   "title": "The function machine",
+   "engine": "function_machine",
+   "prompt": "Feed numbers in and watch what comes out.",
+   "config": {
+    "secret": [
+     3,
+     -4
+    ],
+    "goals": [
+     {
+      "text": "Make f(4) = 11",
+      "when": {
+       "mode": "run",
+       "f": [
+        4,
+        11
+       ]
+      }
+     },
+     {
+      "text": "Make f(0) = 5",
+      "when": {
+       "mode": "run",
+       "f": [
+        0,
+        5
+       ]
+      }
+     },
+     {
+      "text": "Crack the rule",
+      "when": {
+       "cracked": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "sim",
+   "label": "Shapes",
+   "title": "Perimeter, area and volume",
+   "engine": "shape",
+   "prompt": "Drag the blue handle or use the sliders.",
+   "config": {
+    "goals": [
+     {
+      "text": "Make an area of 24",
+      "when": {
+       "mode": "rectangle",
+       "area": 24
+      }
+     },
+     {
+      "text": "Keep area 24 and get the perimeter down to 20",
+      "when": {
+       "mode": "rectangle",
+       "area": 24,
+       "perimeter": 20
+      }
+     },
+     {
+      "text": "Make a triangle with area 12",
+      "when": {
+       "mode": "triangle",
+       "area": 12
+      }
+     },
+     {
+      "text": "Make a circle with area 9π",
+      "when": {
+       "mode": "circle",
+       "area_pi": 9
+      }
+     },
+     {
+      "text": "Build a box with volume 24",
+      "when": {
+       "mode": "box",
+       "volume": 24
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

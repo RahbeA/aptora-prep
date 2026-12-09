@@ -54,6 +54,7 @@ export const paths = {
   designSystem: "/dev/design-system",
   states: "/dev/states",
   gameKit: "/dev/game-kit",
+  courseKit: "/dev/course-kit",
   waitlist: "/waitlist",
 } as const;
 
@@ -104,6 +105,7 @@ const titles: Record<string, string> = {
   [paths.designSystem]: "Design system | Aptora",
   [paths.states]: "States | Aptora",
   [paths.gameKit]: "Game kit | Aptora",
+  [paths.courseKit]: "Course kit | Aptora",
 };
 export const defaultTitle = titles[paths.home];
 

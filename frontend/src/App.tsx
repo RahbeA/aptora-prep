@@ -64,6 +64,8 @@ const OpsSettings = lazy(() => import("./pages/ops/Settings"));
 const Auth = lazy(() => import("./pages/Auth"));
 const DesignSystem = lazy(() => import("./pages/dev/Showcase").then((m) => ({ default: m.DesignSystem })));
 const GameKit = lazy(() => import("./games/Gallery"));
+// Dev builds only: its fixtures carry answer keys for the example questions.
+const CourseKit = import.meta.env.DEV ? lazy(() => import("./pages/dev/CourseKit")) : null;
 const States = lazy(() => import("./pages/dev/Showcase").then((m) => ({ default: m.States })));
 
 export const pageTitle = (pathname: string) => titleFor(pathname, (slug) => findPost(slug)?.title);
@@ -141,6 +143,7 @@ export default function App() {
         <Route path={paths.designSystem} element={<DesignSystem />} />
         <Route path={paths.states} element={<States />} />
         <Route path={paths.gameKit} element={<GameKit />} />
+        {CourseKit && <Route path={paths.courseKit} element={<CourseKit />} />}
         {/* Admin console (separate admin accounts with two-factor) */}
         <Route path="/ops" element={<Navigate to="/ops/analytics" replace />} />
         <Route path="/ops/login" element={<OpsLogin />} />
