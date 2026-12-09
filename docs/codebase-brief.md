@@ -63,6 +63,9 @@ components/
   ds/        controls.tsx, feedback.tsx, meters.tsx, prose.tsx, table.tsx   (design-system primitives)
   app/       AppShell.tsx (Guard + layout + PageHeader), AppNav.tsx, SectionTabs.tsx
   learn/     bits.tsx (Rich text, BoxView, MathLine, Crumbs, Segs, useTitle, useMinWidth)
+             questions/ (QuestionView + one file per question kind, registry.ts)
+             blocks/ (one BlockDef per lesson step kind, registry.ts)
+             sims/ (frame.tsx, one engine per simulator, *.math.ts with unit tests)
   ops/       ui.tsx (admin shell, Panel, ReasonDialog...), charts.tsx (SVG charts)
   ace/       engine.ts (mascot animation loop)        Ace.tsx (mascot component)
   home/, waitlist/, parent/   page sections
@@ -73,7 +76,11 @@ pages/       public pages (Home.tsx, Auth.tsx, ...)
              Assessment (SAT diagnostic), ActDiagnostic, Results, Flashcards, Games, Progress, Skills, Tutor, ...
   parent/    parent app
   ops/       admin console (Content, Forms, Database, Audit, Control, ...)
-  dev/       Showcase.tsx (/dev/design-system, /dev/states: every ds component live)
+  dev/       Showcase.tsx (/dev/design-system, /dev/states: every ds component live),
+             CourseKit.tsx (/dev/course-kit, dev builds only: every question kind, block and simulator from fixtures)
+games/       arcade and quick games (TowerDefense, KartRace, BoatRace, BossLevel, AOrB, BeatAce, SpeedSprint,
+             TrapHunter), the Obby (Obby, ObbyCard, ObbyRound), shared lib.tsx, content.ts/quick.ts starter sets,
+             Gallery.tsx (/dev/game-kit)
 ```
 
 Student lesson routes today: `/app/courses`, `/app/courses/:course`, `/app/courses/:course/units/:unit`, `/app/chapters/:chapter`, `/app/lessons/:lesson`.
@@ -125,7 +132,7 @@ class LessonCheckView(StudentView):
         return Response(result)
 ```
 
-Existing `/api/learning/` endpoints (`backend/learning/urls.py`): `summary/`, `profile/`, `diagnostic/start/`, `act-diagnostic/{start,reset,<id>,<id>/begin,<id>/answer,<id>/submit-module,<id>/results,<id>/debug}/`, `attempts/<id>/{,save,submit,results}/`, `courses/`, `courses/<slug>/`, `units/<slug>/`, `chapters/<slug>/`, `lessons/<slug>/{,progress,check,complete}/`, `skills/`, `skills/<slug>/`, `practice/`, `practice/questions/`, `practice/sessions/{,<id>,<id>/answer,<id>/flag,<id>/finish}/`, `review/`, `tutor/...`, `assessments/`, `progress/`, `goals/...`, `achievements/`, `flashcards/{,rate}/`, `games/`, `games/<slug>/{rounds,items}/`, `search/`.
+Existing `/api/learning/` endpoints (`backend/learning/urls.py`): `summary/`, `profile/`, `diagnostic/start/`, `act-diagnostic/{start,reset,<id>,<id>/begin,<id>/answer,<id>/submit-module,<id>/results,<id>/debug}/`, `attempts/<id>/{,save,submit,results}/`, `courses/`, `courses/<slug>/`, `units/<slug>/`, `chapters/<slug>/`, `lessons/<slug>/{,progress,check,complete}/`, `skills/`, `skills/<slug>/`, `practice/`, `practice/questions/`, `practice/sessions/{,<id>,<id>/answer,<id>/flag,<id>/finish}/`, `review/`, `tutor/...`, `assessments/`, `progress/`, `goals/...`, `achievements/`, `flashcards/{,rate}/`, `games/`, `games/<slug>/{rounds,items}/`, `obby/{,start,finish}/`, `search/`.
 
 ## 3. Database
 
@@ -633,7 +640,8 @@ class LessonProgress(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="lesson_progress")
     lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="+")
     step = models.PositiveSmallIntegerField(default=0)
-    check_passed = models.BooleanField(default=False)
+    passed_steps = models.JSONField(default=list, blank=True)  # indexes of gating steps passed (blocks.gated)
+    watched = models.JSONField(default=list, blank=True)  # indexes of video steps watched to the end, or marked watched
     completed_at = models.DateTimeField(null=True, blank=True)
     bookmarked = models.BooleanField(default=False)
     notes = models.TextField(blank=True)  # private to the student, never shown to parents
@@ -766,7 +774,7 @@ There is no single shared "Question" component. Each runner renders its own layo
 | Surface | File | Answer endpoint | Recorded as |
 |---|---|---|---|
 | Practice sessions (all modes) | `frontend/src/pages/app/PracticeSession.tsx` (`Runner`) | `POST learning/practice/sessions/<id>/answer/` `{question, choice, text, elapsed, current}` | `Answer` (source `practice`), `PracticeSession.answers`, `ReviewItem`, mastery, XP |
-| Lesson knowledge check | `frontend/src/pages/app/Lesson.tsx` (`Check`) | `POST learning/lessons/<slug>/check/` `{step, choice}` | `Answer` (source `lesson`, first try only), `LessonProgress.check_passed` |
+| Lesson knowledge check | `frontend/src/components/learn/blocks/check.tsx` (shared `QuestionView`) | `POST learning/lessons/<slug>/check/` `{step, response, confidence}` | `Answer` (source `lesson`, first try only), `LessonProgress.passed_steps` |
 | SAT diagnostic | `frontend/src/pages/app/Assessment.tsx` (own radio buttons) | autosave `POST learning/attempts/<id>/save/` `{answers, marked, current, time_left, elapsed, begin}` (answers: choice index, or text for typed answers); `submit/` closes the open module and opens the routed next one, and grades after the last | `Attempt.answers`; graded at submit into `Answer` (source `diagnostic`) |
 | ACT diagnostic | `frontend/src/pages/app/ActDiagnostic.tsx` | `PUT learning/act-diagnostic/<id>/answer/` `{question, choice, guessed, flagged, time_ms}` | per-module state on the `Attempt`; `Answer` rows with `time_ms`, `guessed` |
 | Results review | `frontend/src/pages/app/Results.tsx` | read only | n/a |
@@ -830,11 +838,11 @@ The step kinds are declared in four places, and all of them must change together
 3. `frontend/src/lib/courses.ts` types (`IdeaStep | WorkedStep | TryStep | CheckStep`).
 4. `frontend/src/pages/ops/Content.tsx` (`STEP_TEMPLATES`, `StepFields`, `StepPreview`).
 
-The player is `frontend/src/pages/app/Lesson.tsx` (`Player` → `Idea`, `Worked`, `Try`, `Check`, `Complete`, `Notes`). Completing a lesson needs the check to be passed (`courses.complete_lesson`, returns 409 otherwise) and gives `LESSON_XP = 20`.
+The player is `frontend/src/pages/app/Lesson.tsx` (`Player` → `Idea`, `Worked`, `Try`, `Check`, `Complete`, `Notes`). Completing a lesson needs every check step passed (`LessonProgress.passed_steps`; `courses.complete_lesson` returns 409 otherwise) and gives `LESSON_XP = 20`.
 
 **Progress tracking (present).**
 - `SkillMastery` levels 0–3 (Not started / Familiar / Proficient / Mastered), computed from the `Answer` log in `learning/mastery.py`. Levels only go up.
-- `LessonProgress` stores the step, `check_passed`, completion, bookmark, notes and seconds.
+- `LessonProgress` stores the step, `passed_steps` (indexes of passed check steps; migration 0014 carried `check_passed` over), `watched` videos, completion, bookmark, notes and seconds.
 - A prerequisite skill below Familiar locks the skills that depend on it.
 
 **Study time and streaks (present).**
@@ -862,13 +870,14 @@ There are **no levels/ranks** derived from XP.
 - Spaced repetition per user in `CardState`; missed questions become `mistake:<id>` cards automatically.
 - UI: `pages/app/Flashcards.tsx`.
 
-**Games (present, simple).**
-- 5 quick-fire 60-second multiple-choice rounds. The catalog is in `learning/content/games.py`; round logic is in `frontend/src/content/games.ts`; item banks are in `GameItem` (editable in the admin).
-- The runner is `pages/app/Games.tsx` (`Round`); scores go to `GameRound`.
-- There's a streak multiplier and a daily game.
-- **Not present:** boat race, simulated opponent, boss level, platformer, any canvas game.
+**Games.**
+- 13 games in `learning/content/games.py`: the 5 original 60-second rounds (logic in `frontend/src/content/games.ts`, banks in `GameItem`), 4 arcade games (tower-defense, kart-race, boat-race, boss-level) and 4 quick games (a-or-b, beat-ace, speed-sprint, trap-hunter) in `frontend/src/games/`, listed in `ARCADE` (`games/ArcadeRound.tsx`).
+- Every game saves through `record_round` into `GameRound`: at most 400 points a right answer and 120 answers, with play `seconds` clamped per game (`GAME_MAX_SECONDS`) and never more than the time since the student's previous round, so back-to-back posts can't fill the daily goal (which opens the Obby). `Tally` in `games/lib.tsx` scores the same way.
+- Game answers live in the browser, so games never pull keyed questions from the practice bank. The quick games use the hand-checked sets in `games/quick.ts`.
+- Ace's Obby is a reward, not a game round: `learning/obby.py` and `ObbyRun` allow one run a day after the daily goal, and store its coins (capped per run). The `ObbyCard` sits at the top of the Games page.
+- Riley, Nova and Dex are practice racers, never other students.
 
-**Not present:** confidence ratings, spot-the-mistake, highlight-evidence, tap-to-fix, order-steps, graph-it, matching, videos, simulators, cheat sheets, trap spotlights, and mastery checks as a separate step kind. Mastery today is inferred from answers.
+**Course UI (branch `course-ui`):** confidence ratings, eight question kinds (mcq, spr, spot_mistake, highlight, tap_fix, order, graph, match), and the video, trap, cheatsheet, cards, mastery and sim (11 engines) steps. See docs/course-system.md. Mastery levels are still computed from answers only.
 
 ## 7. Media (images and video)
 
@@ -937,8 +946,8 @@ Student prefs also include `sound`, `timer`, `hints`, `explain` and `extended_ti
   - **123 tests**, all passing on the last run. They're spread over `learning/tests.py` (the largest), `ops/tests.py`, `family/tests.py`, `accounts/tests.py`, `accounts/test_google.py`, `waitlist/tests.py`, `contact/tests.py` and `config/tests.py`.
   - Content is loaded in `setUpTestData` (`load_content()`, `call_command("load_act_forms", form="A01")`).
 - **Frontend type check:** `npx tsc --noEmit -p .` (also the first step of `npm run build`).
-- **Frontend unit tests: not present.**
-- **E2E:** Playwright (`frontend/playwright.config.ts`, `frontend/e2e/act-dx.spec.ts` + `helpers.ts`, 13 ACT-diagnostic scenarios, Chromium, base URL `http://localhost:5173`, needs both dev servers). The browser must be installed once with `npx playwright install chromium`. There's also a root `e2e/artifacts/` folder of saved runs.
+- **Frontend unit tests:** `npm run test:unit` (tsc plus Node's built-in test runner over `src/**/*.test.ts`; the simulator math).
+- **E2E:** Playwright (`frontend/playwright.config.ts`, `frontend/e2e/act-dx.spec.ts` + `helpers.ts`, 13 ACT-diagnostic scenarios, Chromium, base URL `http://localhost:5173`, needs both dev servers). The browser must be installed once with `npx playwright install chromium`, or use `--project=chrome` to run in the installed Google Chrome. `e2e/course-ui.spec.ts` covers the course UI at 1280 and 375 (every question kind by mouse and keyboard, a goal per simulator, a round of every game) and needs `E2E_EMAIL`/`E2E_PASSWORD` for a local student. There's also a root `e2e/artifacts/` folder of saved runs.
 - **Linting/formatting: not present.**
   - No ESLint config (`eslint.config.*` missing), no Prettier, no ruff/flake8 config.
   - The code does contain `// eslint-disable-next-line react-hooks/exhaustive-deps` and `# noqa` comments, so keep hooks dependency-correct by hand.

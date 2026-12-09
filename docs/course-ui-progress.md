@@ -78,17 +78,38 @@ no horizontal scroll at 375.
 - [x] `speed-sprint` (GameSprint): 90 seconds, a level every 3 right, +10 seconds for 5 in a row, accuracy per level
 - [x] `trap-hunter` (GameTrapHunter): 8 cards, the bad line lights up with its fix after the pick
 - [x] Wobble trap code (`partial_division`, in trap_codes.json)
-- [x] `GET games/<slug>/bank/`: practice MCQs in the game's skill (no diagnostic or form questions, no passages
-  or tables, prompts up to 90 characters) with the trap code behind each wrong choice. A or B and Speed Sprint
-  mix these into their starter sets; with no bank (signed out, an error) the starter set runs alone.
+- [x] ~~`GET games/<slug>/bank/`~~ removed in review: it sent practice questions with their answers and trap codes
+  to the browser. Every game now keeps its own content (`games/quick.ts`).
 
 ## Phase 6
 
-- [ ] `/dev/course-kit`
-- [ ] docs/course-system.md and docs/codebase-brief.md
+- [x] `/dev/course-kit` (dev builds only): every kind live plus Ready, Answer chosen, Confidence picked, Right,
+  Wrong with the trap, Saving and a failed save; video (ready, watched, coming soon), trap spotlight and cheat sheet
+  players, each block's preview and editor; all 11 sims with a chip per board state that starts the engine there.
+  Transient board states (keyboard focus, dragging, picked up, tipped, doubled) are reached by using the live ones.
+  Cards and mastery need the server, so they're checked in the example lesson.
+- [x] docs/course-system.md and docs/codebase-brief.md
 - [x] Example course file in docs/examples (passes `validate_course --root`)
-- [ ] Backend tests (gaps, lesson blocks, sim engines, obby gate and a round for every game slug done)
-- [ ] Playwright at 1280 and 375
+- [x] Backend tests: every kind right, wrong and malformed in a lesson and in practice, no keys or trap names before
+  answering, per-step gating, a second submit can't replace the first, mastery mode, obby gate, every game slug,
+  round seconds capped by real time
+- [x] Playwright at 1280 and 375 (`e2e/course-ui.spec.ts`): every kind by mouse and by keyboard, one goal per sim,
+  the example lesson start to finish as a student, one round of every game (saved through the real route).
+  Fails on console errors and sideways scroll. Needs a local student in `E2E_EMAIL`/`E2E_PASSWORD`.
+- [x] Migrations 0014 to 0016 run on a copy of a prototype-era database with lesson progress: passed checks carried
+  into `passed_steps`; steps, notes, time, completion, answers and sessions unchanged.
+
+## Review fixes (Phase 6)
+
+- Games bank removed (answer keys reached the browser).
+- `record_round` credits no more study time than has passed since the student's previous round, so posting rounds
+  back to back can't fill the daily goal and open the Obby.
+- Order: after a move to the top or bottom, focus moved in a later animation frame, so a fast key press could
+  land on another card's button. Focus now moves right after the render.
+- Order feedback: a fully reversed list marked the first card as in place. A run of one card no longer counts.
+- Match review text named graphs by their equation ("y = 2x + 1 – y = 2x + 1"). It now says "→ Graph C", as on screen.
+- Mastery card: "Not yet , 1 of 5 right" lost its stray space.
+- Kit page gutter matches the lesson player's 20px (the sim frame bleeds 20px on phones).
 
 ## Notes: where the repo and the prompt differ
 
@@ -122,6 +143,14 @@ no horizontal scroll at 375.
   distribution_error, partial_division and wrong_quantity ("Solved for the wrong thing").
 - Board points (10 or 30 a right answer) are replaced by `Tally` points (100 times the streak multiplier), so the
   screen shows exactly what the server stores.
+- In a lesson, an answer that was submitted is graded and stored on the server, but a reload shows the check fresh
+  (or "already passed"). Practice sessions restore the submitted answer and its feedback.
+- Graph-matching and pick-the-graph questions draw their graphs from data in the browser, so the answer can be
+  worked out from that data. Keys still never reach the browser.
+- Moving pieces in the arcade games and the Obby are the gameplay, so they keep moving with reduced motion on;
+  decorative animation is off (index.css).
+- Speed Sprint's +10 seconds for five in a row has no ceiling, so a very fast player can keep a round going. The
+  server still counts at most 300 seconds and 120 answers per round.
 - The timed quick games keep time with a wall-clock tick (`games/countdown.ts`), not animation frames: a throttled
   page kept rAF near 2 frames a second and the clock stalled. Each tick counts at most a second, so a hidden tab
   still pauses the round.
