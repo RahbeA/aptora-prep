@@ -1,29 +1,10 @@
 import { ArrowDown, ArrowUp, Check, ChevronDown, ChevronUp, GripVertical } from "lucide-react";
-import { useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { inPlace } from "./order.math";
 import { Say } from "./parts";
 import { int, list, obj, str, type KindDef, type KindProps } from "./types";
 
 const items = (q: KindProps["q"]) => list(q.data.items).map((x) => ({ id: int(obj(x).id) ?? -1, text: str(obj(x).text) }));
-
-/** Which cards are already in the right relative order: the longest run that only needs the others moved. */
-export function inPlace(order: number[], solution: number[]) {
-  const pos = order.map((id) => solution.indexOf(id));
-  const len = pos.map(() => 1);
-  const prev = pos.map(() => -1);
-  pos.forEach((p, i) => {
-    for (let j = 0; j < i; j++) if (pos[j] < p && len[j] + 1 > len[i]) {
-      len[i] = len[j] + 1;
-      prev[i] = j;
-    }
-  });
-  const keep = new Set<number>();
-  let k = len.indexOf(Math.max(0, ...len));
-  while (k >= 0) {
-    keep.add(order[k]);
-    k = prev[k];
-  }
-  return keep;
-}
 
 function Order({ q, value, onChange, locked, reveal }: KindProps) {
   const all = items(q);
@@ -37,6 +18,7 @@ function Order({ q, value, onChange, locked, reveal }: KindProps) {
   const [drag, setDrag] = useState<{ id: number; dy: number } | null>(null);
   const grab = useRef<{ y: number; h: number } | null>(null);
   const root = useRef<HTMLDivElement>(null);
+  const refocus = useRef<string | null>(null);
   const n = order.length;
 
   const move = (i: number, d: number) => {
@@ -47,8 +29,14 @@ function Order({ q, value, onChange, locked, reveal }: KindProps) {
     onChange({ order: o });
     setSay(`Moved ${text(order[i])} to position ${j + 1} of ${n}.`);
     // At the top or bottom the pressed button turns off; keep focus on the card's other arrow.
-    if (j === 0 || j === n - 1) requestAnimationFrame(() => root.current?.querySelector<HTMLButtonElement>(`[data-move="${order[i]}:${-d}"]`)?.focus());
+    if (j === 0 || j === n - 1) refocus.current = `[data-move="${order[i]}:${-d}"]`;
   };
+  // Right after the render, not in a later frame, so a quick next key press isn't sent to another button.
+  useEffect(() => {
+    if (!refocus.current) return;
+    root.current?.querySelector<HTMLButtonElement>(refocus.current)?.focus();
+    refocus.current = null;
+  });
   const down = (id: number) => (e: PointerEvent<HTMLSpanElement>) => {
     if (locked || (e.pointerType === "mouse" && e.button !== 0)) return;
     e.preventDefault(); // no text selection while dragging

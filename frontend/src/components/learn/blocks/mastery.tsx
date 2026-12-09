@@ -41,7 +41,7 @@ function Player({ step: m, index, lesson }: { step: MasteryStep; index: number; 
       </div>
       {m.last && (
         <p className="flex flex-wrap items-center gap-x-2 rounded-xl border border-line bg-white p-3.5 text-[15px]">
-          Last try: <strong>{m.last.passed ? "Passed" : "Not yet"}</strong>, {m.last.right} of {m.last.total} right.
+          <span>Last try: <strong>{m.last.passed ? "Passed" : "Not yet"}</strong>, {m.last.right} of {m.last.total} right.</span>
           <Link to={`/app/practice/session/${m.last.session}`} className="font-semibold text-blue-deep underline underline-offset-2">See that result</Link>
         </p>
       )}

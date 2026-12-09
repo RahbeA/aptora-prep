@@ -53,7 +53,7 @@ export function QuestionView(p: QuestionViewProps) {
   ) : null;
   const kicker = [p.position, def.kicker].filter(Boolean).join(" · ");
   const body = (
-    <div className="flex w-full min-w-0 flex-col gap-[18px]">
+    <div className="flex w-full min-w-0 flex-col gap-[18px]" data-question={q.id} data-kind={q.kind}>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]">
         {kicker && <span className="font-bold text-blue-deep">{kicker}</span>}
         {q.tag && <span className="text-slate">{q.tag}</span>}
