@@ -12,5 +12,9 @@ export default defineConfig({
     baseURL: "http://localhost:5173",
     trace: "off",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    // Uses the Google Chrome already installed on this machine, for when Playwright's own browsers aren't.
+    { name: "chrome", use: { ...devices["Desktop Chrome"], channel: "chrome" } },
+  ],
 });
