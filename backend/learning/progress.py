@@ -446,8 +446,11 @@ def games_payload(user):
     return {"games": games, "daily": daily_game(), "recent": recent}
 
 
-def _round_seconds(slug, seconds):
-    """Study seconds for a round, clamped per game, in pieces record_study accepts. Old clients send nothing: 60."""
+def _round_seconds(slug, seconds, since=None):
+    """Study seconds for a round, clamped per game, in pieces record_study accepts. Old clients send nothing: 60.
+
+    `since` is the student's previous round. A round can't count more time than has passed since then, so posting
+    rounds back to back can't fill the daily goal (which also opens Ace's Obby)."""
     from .content.games import GAME_MAX_SECONDS, MAX_ROUND_SECONDS, ROUND_SECONDS
     from .services import MAX_STUDY_INCREMENT
 
@@ -456,6 +459,8 @@ def _round_seconds(slug, seconds):
     except (TypeError, ValueError):
         given = None
     total = ROUND_SECONDS if given is None else max(0, min(given, GAME_MAX_SECONDS.get(slug, MAX_ROUND_SECONDS)))
+    if since is not None:
+        total = min(total, max(0, int((timezone.now() - since).total_seconds())))
     out = []
     while total > 0:
         out.append(min(total, MAX_STUDY_INCREMENT))
@@ -473,6 +478,7 @@ def record_round(user, slug, data):
     score = min(int(data.get("score") or 0), correct * MAX_POINTS_PER_ANSWER)
     streak = min(int(data.get("best_streak") or 0), correct)
     prev = max(GameRound.objects.filter(user=user, game=slug).values_list("score", flat=True), default=0)
+    last_at = GameRound.objects.filter(user=user).values_list("created_at", flat=True).first()  # newest first
     rnd = GameRound.objects.create(user=user, game=slug, score=score, correct=correct, answered=answered, best_streak=streak,
                              daily=bool(data.get("daily")) and slug == daily_game())
     xp = min(correct, 30)
@@ -481,7 +487,7 @@ def record_round(user, slug, data):
         p.xp += xp
         p.save(update_fields=["xp"])
     if answered:
-        for chunk in _round_seconds(slug, data.get("seconds")):
+        for chunk in _round_seconds(slug, data.get("seconds"), last_at):
             record_study(user, chunk)
     if prev and score > prev:
         from accounts.models import Notification
@@ -490,24 +496,6 @@ def record_round(user, slug, data):
         notify(user, f"best:{rnd.id}", Notification.Category.ACHIEVEMENT, "New personal best",
                f"You scored {score:,} in {game_meta(slug)['name']}. Your previous best was {prev:,}.", "/app/games", "trophy")
     return {"best": max(prev, score), "previous_best": prev, "is_best": score > prev and prev > 0, "first": prev == 0, "xp": xp}
-
-
-def game_bank(slug):
-    """Practice questions for an arcade game, with the trap code behind each wrong choice where the bank has one."""
-    from .content.games import BANK_LIMIT, BANK_MAX_PROMPT
-    from .models import Question
-
-    meta = game_meta(slug)
-    qs = (Question.objects.filter(skill__slug=meta["skill"], kind=Question.Kind.MCQ, diagnostic=False, form_section__isnull=True,
-                                  diagnostic_module__isnull=True, passage="", table__isnull=True)
-          .order_by("order", "id")[:BANK_LIMIT * 2])
-    out = []
-    for q in qs:
-        if len(q.prompt) > BANK_MAX_PROMPT or not isinstance(q.choices, list) or len(q.choices) < 2:
-            continue
-        traps = {str(k): v for k, v in (q.distractors or {}).items() if isinstance(v, str)}
-        out.append({"text": q.prompt, "options": q.choices, "answer": q.answer, "why": q.explanation, "level": q.difficulty, "traps": traps})
-    return out[:BANK_LIMIT]
 
 
 def game_items(slug):

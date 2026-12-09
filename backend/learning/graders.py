@@ -20,6 +20,7 @@ from __future__ import annotations
 import hashlib
 import math
 import random
+import re
 from fractions import Fraction
 
 LETTERS = "ABCDEFGH"
@@ -444,7 +445,10 @@ class Match(Grader):
         d, pairs = _data(q), self._pairs(q, v)
         if not pairs:
             return NO_ANSWER
-        return "; ".join(f"{d['left'][l]} – {d['right'][r]}" for l, r in sorted(pairs))
+        # The player draws a right side of "y = …" lines as graphs lettered A, B, C, so name them the same way.
+        graphs = all(re.match(r"\s*y\s*=", str(x), re.I) for x in d["right"])
+        name = (lambda r: f"Graph {'ABCDEFGH'[r]}") if graphs else (lambda r: d["right"][r])
+        return "; ".join(f"{d['left'][l]} → {name(r)}" for l, r in sorted(pairs))
 
     def response_label(self, q, response):
         return self._label(q, _get(response, "pairs"))

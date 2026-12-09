@@ -1,7 +1,6 @@
 /**
  * Starter content for the four quick games. Every answer, wrong line and fix was checked by hand.
- * A or B and Speed Sprint also draw from the practice bank (see bank.ts). Beat Ace and Trap Hunter need worked
- * wrong steps, which bank questions don't carry yet, so they use these sets.
+ * Game answers live in the browser, so games never draw keyed questions from the practice bank.
  */
 import type { Question } from "./types";
 

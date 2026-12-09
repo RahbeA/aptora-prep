@@ -2,9 +2,8 @@ import { Check, Flame, Play, RotateCcw, Star, Timer, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { Ace } from "../components/Ace";
 import { useCountdown } from "./countdown";
-import { sprintPools, useBank } from "./bank";
 import { Answers, BIG, Chip, clock, Header, ROOT, Tally, Tiles, useLater, useNarrow, useRepaint } from "./lib";
-import { LEVELS, sentence, SPRINT } from "./quick";
+import { LEVELS, sentence, shuffle, SPRINT } from "./quick";
 import type { GameProps, Question } from "./types";
 
 export const TUNE = { seconds: 90, perLevel: 3, streakBonus: 5, bonusSeconds: 10, rightMs: 550, missMs: 1500 };
@@ -12,7 +11,6 @@ export const TUNE = { seconds: 90, perLevel: 3, streakBonus: 5, bonusSeconds: 10
 /** 90 seconds. Every three right moves up a level, Easy to Expert. Five in a row adds 10 seconds. */
 export function SpeedSprint({ onFinish, onExit, xp }: GameProps) {
   const [root, phone] = useNarrow();
-  const bank = useBank("speed-sprint");
   const [screen, setScreen] = useState<"ready" | "play" | "over">("ready");
   const [picked, setPicked] = useState<number | null>(null);
   const [banner, setBanner] = useState<number | null>(null);
@@ -43,7 +41,7 @@ export function SpeedSprint({ onFinish, onExit, xp }: GameProps) {
     setQ(next);
   };
   const start = () => {
-    pools.current = sprintPools(SPRINT, bank ?? []);
+    pools.current = SPRINT.map((p) => shuffle(p));
     used.current = [0, 0, 0, 0];
     log.current = [];
     left.current = TUNE.seconds;

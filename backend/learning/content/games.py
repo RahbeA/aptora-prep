@@ -43,7 +43,3 @@ MAX_POINTS_PER_ANSWER = 400  # 100 × the ×4 streak multiplier
 # Ace's Obby: 29 coins on the course plus 5 per flag, and a 60 second run covers the course about four times.
 OBBY_MAX_COINS = 150
 
-# Practice bank questions a quick game may use: short, plain multiple choice in the game's skill, never from a
-# diagnostic or a full-length form. Game answers are in the browser, so only practice questions qualify.
-BANK_MAX_PROMPT = 90
-BANK_LIMIT = 40

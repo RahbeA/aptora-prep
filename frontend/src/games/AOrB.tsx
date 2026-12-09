@@ -2,7 +2,6 @@ import { Check, Flame, Play, RotateCcw, Star, Timer, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Ace } from "../components/Ace";
 import { useCountdown } from "./countdown";
-import { toPair, useBank } from "./bank";
 import { BIG, Chip, clock, Header, ROOT, Tally, Tiles, useLater, useNarrow, useRepaint } from "./lib";
 import { A_OR_B, sentence, shuffle, type Pair } from "./quick";
 import type { GameProps } from "./types";
@@ -13,7 +12,6 @@ const mult = (streak: number) => Math.min(4, 1 + Math.floor(streak / 3));
 /** Two answers, 60 seconds. Three in a row raises the multiplier. A miss shows the fix before the next one loads. */
 export function AOrB({ onFinish, onExit, xp }: GameProps) {
   const [root, phone] = useNarrow();
-  const bank = useBank("a-or-b");
   const [screen, setScreen] = useState<"ready" | "play" | "over">("ready");
   const [deck, setDeck] = useState<Pair[]>(A_OR_B);
   const [n, setN] = useState(0);
@@ -34,7 +32,7 @@ export function AOrB({ onFinish, onExit, xp }: GameProps) {
   });
 
   const start = () => {
-    setDeck(shuffle([...A_OR_B, ...(bank ?? []).map(toPair)]));
+    setDeck(shuffle(A_OR_B));
     left.current = TUNE.seconds;
     tally.current = new Tally();
     setN(0);

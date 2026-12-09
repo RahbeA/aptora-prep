@@ -1,4 +1,5 @@
 import json
+import json
 from datetime import timedelta
 from io import StringIO
 from pathlib import Path
@@ -615,21 +616,9 @@ class ProgressGoalsCardsGamesTests(TestCase):
             self.assertEqual(r.status_code, 200, slug)
             self.assertEqual(r.json()["best"], 500, slug)
 
-    def test_game_bank_is_practice_only(self):
-        from learning.models import Question
-
-        qs = self.client.get("/api/learning/games/a-or-b/bank/").json()["questions"]
-        self.assertTrue(qs)
-        texts = {q["text"] for q in qs}
-        off = Question.objects.filter(prompt__in=texts).exclude(diagnostic=False, form_section__isnull=True, diagnostic_module__isnull=True)
-        self.assertFalse(off.exists())
-        for q in qs:
-            self.assertLess(q["answer"], len(q["options"]))
-            self.assertLessEqual(len(q["text"]), 90)
-        dx = Question.objects.filter(skill__slug="sat-linear-equations", diagnostic=True).first()
-        if dx:
-            self.assertNotIn(dx.prompt, texts)
-        self.assertEqual(self.client.get("/api/learning/games/nope/bank/").status_code, 404)
+    def test_no_game_endpoint_sends_practice_answers(self):
+        # Game answers live in the browser, so games never pull keyed questions from the practice bank.
+        self.assertEqual(self.client.get("/api/learning/games/a-or-b/bank/").status_code, 404)
 
     def test_obby_gate(self):
         from learning.models import DailyActivity, ObbyRun
@@ -1192,6 +1181,14 @@ class GraderTests(TestCase):
                    self.MALFORMED + [{"pairs": [[0, 1], [0, 1]]}, {"pairs": [[0, 9]]}])
         self.assertTrue(self.bad(q, key={"pairs": [[0, 1]]}))
 
+    def test_match_labels_name_graphs_by_letter(self):
+        from learning import graders
+
+        lines = self.q("match", {"left": ["y = 2x", "y = 3"], "right": ["y = 3", "y = 2x"]}, {"pairs": [[0, 1], [1, 0]]})
+        self.assertEqual(graders.answer_label(lines), "y = 2x → Graph B; y = 3 → Graph A")
+        words = self.q("match", {"left": ["cat", "dog"], "right": ["bark", "meow"]}, {"pairs": [[0, 1], [1, 0]]})
+        self.assertEqual(graders.answer_label(words), "cat → meow; dog → bark")
+
     def test_unknown_kind(self):
         from learning import graders
 
@@ -1464,6 +1461,100 @@ class CourseUiGapTests(TestCase):
                 self.assertFalse(r.json()["correct"])
         self.assertEqual(self.check(0, {"choice": 0}).status_code, 400)  # step 0 is an idea, not a check
 
+    def _wrong_response(self, q):
+        """A well-formed but wrong response, built from the key (test helper only)."""
+        k, d = q.key or {}, q.data or {}
+        if q.kind == "mcq":
+            return {"choice": (q.answer + 1) % len(q.choices)}
+        if q.kind == "spr":
+            return {"text": "9999"}
+        if q.kind == "spot_mistake":
+            return {"step": 0 if k["wrong_step"] else 1}
+        if q.kind == "highlight":
+            return {"sentence": next(i for i in range(10) if i not in k["sentences"])}
+        if q.kind == "tap_fix":
+            right = _right_response(q)
+            return {"segment": right["segment"], "option": (right["option"] + 1) % len(d["options"][str(right["segment"])])}
+        if q.kind == "order":
+            return {"order": list(reversed(k["order"]))}
+        if q.kind == "graph":
+            if d.get("mode") == "pick_graph":
+                return {"choice": (k["choice"] + 1) % len(d["graphs"])}
+            return {"points": [[x + 1, y + 1] for x, y in k["points"]]}
+        if q.kind == "match":
+            pairs = k["pairs"]
+            return {"pairs": [[a, pairs[(i + 1) % len(pairs)][1]] for i, (a, _) in enumerate(pairs)]}
+        raise AssertionError(q.kind)
+
+    MALFORMED = (None, "3", 7, [], [1, 2], {}, {"choice": "x"}, {"text": None}, {"step": "x"}, {"sentence": [1]},
+                 {"segment": "a", "option": None}, {"order": "x"}, {"order": [1, 1, 1]}, {"points": "x"}, {"points": [[1]]},
+                 {"choice": 99}, {"pairs": [[0]]}, {"pairs": "x"}, {"text": "x" * 5000})
+
+    def test_every_kind_right_wrong_and_malformed(self):
+        steps = self.steps()
+        checks = [i for i, s in enumerate(steps) if s["kind"] == "check"]
+        seen = set()
+        for i in checks:
+            q = Question.objects.get(id=steps[i]["question"]["id"])
+            seen.add(q.kind if q.kind != "graph" else f"graph:{q.data.get('mode')}")
+            for bad in self.MALFORMED:
+                r = self.check(i, bad)
+                self.assertIn(r.status_code, (200, 400), f"{q.slug} {bad!r}: {r.status_code}")
+                if r.status_code == 200:
+                    self.assertFalse(r.json()["correct"], f"{q.slug} took {bad!r}")
+                    self.assertNotIn(i, r.json()["passed"])
+            wrong = self.check(i, self._wrong_response(q)).json()
+            self.assertFalse(wrong["correct"], q.slug)
+            self.assertNotIn(i, wrong["passed"])
+            right = self.check(i, _right_response(q)).json()
+            self.assertTrue(right["correct"], q.slug)
+            self.assertIn(i, right["passed"])
+        self.assertEqual(seen, {"mcq", "spr", "spot_mistake", "highlight", "tap_fix", "order", "match",
+                                "graph:point", "graph:line", "graph:pick_graph"})
+
+    def test_lesson_payload_has_no_trap_names(self):
+        from learning.models import TrapCode
+
+        codes = set(TrapCode.objects.values_list("code", flat=True))
+        blob = json.dumps([s["question"] for s in self.steps() if s["kind"] == "check"])
+        for code in codes:
+            self.assertNotIn(f'"{code}"', blob, f"trap {code} is in the lesson payload before answering")
+        self.assertNotIn('"trap', blob)
+
+    def test_practice_with_every_kind(self):
+        from learning.models import TrapCode
+
+        codes = set(TrapCode.objects.values_list("code", flat=True))
+        steps = self.steps()
+        for i in [i for i, s in enumerate(steps) if s["kind"] == "check"]:
+            q = Question.objects.get(id=steps[i]["question"]["id"])
+            r = self.client.post("/api/learning/practice/sessions/", {"mode": "question", "question": q.id}, content_type="application/json")
+            self.assertIn(r.status_code, (200, 201), f"{q.slug}: {r.content!r}")
+            sid = r.json()["id"]
+            run = self.client.get(f"/api/learning/practice/sessions/{sid}/").json()
+            pq = run["questions"][0]
+            self.assertEqual(pq["kind"], q.kind)
+            self.assertIsNone(pq.get("answered"))
+            self._no_keys({k: v for k, v in pq.items() if k != "answered"}, q.slug)
+            for code in codes:
+                self.assertNotIn(f'"{code}"', json.dumps(pq), f"{q.slug}: trap {code} before answering")
+            url = f"/api/learning/practice/sessions/{sid}/answer/"
+            for bad in self.MALFORMED:
+                r = self.client.post(url, {"question": q.id, "response": bad}, content_type="application/json")
+                self.assertIn(r.status_code, (200, 400, 409), f"{q.slug} {bad!r}: {r.status_code}")
+                if r.status_code == 200:
+                    break  # a malformed answer that was taken counts as the (wrong) answer
+            else:
+                a = self.client.post(url, {"question": q.id, "response": _right_response(q)}, content_type="application/json")
+                self.assertEqual(a.status_code, 200, q.slug)
+                self.assertTrue(a.json()["correct"], q.slug)
+                again = self.client.post(url, {"question": q.id, "response": self._wrong_response(q)}, content_type="application/json")
+                self.assertIn(again.status_code, (200, 409))
+                kept = self.client.get(f"/api/learning/practice/sessions/{sid}/").json()["questions"][0]["answered"]
+                self.assertTrue(kept["correct"], f"{q.slug}: a second submit replaced the first answer")
+                continue
+            self.assertFalse(r.json()["correct"], f"{q.slug} took {bad!r}")
+
     def test_structured_trap_comes_from_the_key(self):
         steps = self.steps()
         fix = next(i for i, s in enumerate(steps) if s["kind"] == "check" and s["question"]["kind"] == "tap_fix")
@@ -1508,12 +1599,25 @@ class CourseUiGapTests(TestCase):
 
         url = "/api/learning/games/comma-splice-sprint/rounds/"
         post = lambda **d: self.client.post(url, {"score": 100, "correct": 1, "answered": 1, **d}, content_type="application/json")
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        from learning.models import GameRound
+
+        seconds = lambda: DailyActivity.objects.get(user=self.user).seconds  # noqa: E731
+        hour_ago = lambda: GameRound.objects.update(created_at=timezone.now() - timedelta(hours=1))  # noqa: E731
         post(seconds=90)
-        self.assertEqual(DailyActivity.objects.get(user=self.user).seconds, 90)
+        self.assertEqual(seconds(), 90)
+        hour_ago()
         post(seconds=99999)  # clamped to the per-round limit
-        self.assertEqual(DailyActivity.objects.get(user=self.user).seconds, 90 + 240)
+        self.assertEqual(seconds(), 90 + 240)
+        hour_ago()
         self.assertEqual(post(seconds="soon").status_code, 200)  # junk falls back to the default
-        self.assertEqual(DailyActivity.objects.get(user=self.user).seconds, 90 + 240 + 60)
+        self.assertEqual(seconds(), 90 + 240 + 60)
+        for _ in range(5):  # back to back: no more time than has passed since the last round
+            post(seconds=240)
+        self.assertLess(seconds(), 90 + 240 + 60 + 10)
 
 
 def _right_response(q):
