@@ -8,7 +8,7 @@ import { getAttribution } from "./lib/attribution";
 const root = document.getElementById("root")!;
 const app = (
   <StrictMode>
-    <App />
+    <App path={window.location.pathname} />
   </StrictMode>
 );
 if (root.firstElementChild) hydrateRoot(root, app);

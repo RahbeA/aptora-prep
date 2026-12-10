@@ -15,6 +15,8 @@ EXPORT_FIELDS = [
     "utm_campaign",
     "referrer",
     "referred_by_code",
+    "source_content",
+    "source_score",
     "created_at",
 ]
 
@@ -38,7 +40,16 @@ def export_csv(modeladmin, request, queryset):
 
 @admin.register(WaitlistSignup)
 class WaitlistSignupAdmin(admin.ModelAdmin):
-    list_display = ["email", "first_name", "role", "utm_source", "signup_location", "created_at"]
-    list_filter = ["role", "utm_source", "signup_location", "created_at"]
+    list_display = [
+        "email",
+        "first_name",
+        "role",
+        "source_content",
+        "source_score",
+        "utm_source",
+        "signup_location",
+        "created_at",
+    ]
+    list_filter = ["source_content", "role", "utm_source", "signup_location", "created_at"]
     search_fields = ["email", "first_name"]
     actions = [export_csv]

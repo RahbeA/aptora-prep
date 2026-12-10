@@ -1,0 +1,127 @@
+import type { Diagnostic, Table } from "./types";
+
+const plants: Table = {
+  caption: "Study 1: Bean plants grown for 3 weeks under different daily light",
+  headers: ["Hours of light per day", "Average height (cm)"],
+  rows: [
+    [4, 6],
+    [8, 11],
+    [12, 15],
+    [16, 16],
+  ],
+};
+
+const oxygen: Table = {
+  caption: "Study 2: Dissolved oxygen in fresh water at different temperatures",
+  headers: ["Water temperature (°C)", "Dissolved oxygen (mg/L)"],
+  rows: [
+    [0, 14.6],
+    [10, 11.3],
+    [20, 9.1],
+    [30, 7.6],
+  ],
+};
+
+export const science: Diagnostic = {
+  slug: "science",
+  sourceKey: "diagnostic_science",
+  subject: "Science",
+  title: "Science Diagnostic",
+  tagline: "10 questions on data, experiments and scientific reasoning.",
+  blurb: "ACT Science is mostly about reading tables and experiments, not memorizing facts. See how you do.",
+  minutes: 7,
+  rules: ["Most answers are in the data. Read the table before the question.", "You'll see why after each answer.", "Your results split into data, experiments and reasoning."],
+  questions: [
+    {
+      skill: "Reading data",
+      topic: "Trends",
+      table: plants,
+      prompt: "According to Study 1, as daily light increased from 4 to 12 hours, the average plant height:",
+      options: ["increased", "decreased", "stayed the same", "increased, then decreased"],
+      answer: 0,
+      explain: "Height went 6 → 11 → 15 cm as light went 4 → 8 → 12 hours. It rose every time.",
+    },
+    {
+      skill: "Reading data",
+      topic: "Predicting between points",
+      table: plants,
+      prompt: "Based on Study 1, a bean plant given 10 hours of light per day would most likely reach an average height of about:",
+      options: ["9 cm", "13 cm", "17 cm", "20 cm"],
+      answer: 1,
+      explain: "10 hours sits between 8 hours (11 cm) and 12 hours (15 cm), so the height should land between them: about 13 cm.",
+    },
+    {
+      skill: "Experiments",
+      topic: "Variables",
+      table: plants,
+      prompt: "In Study 1, which was the independent variable (the one the researchers changed on purpose)?",
+      options: ["Hours of light per day", "Average plant height", "Number of weeks", "Type of plant"],
+      answer: 0,
+      explain: "The researchers chose the light hours. Height is what they measured (dependent), and weeks and plant type were kept the same.",
+    },
+    {
+      skill: "Reasoning",
+      topic: "Drawing conclusions",
+      table: plants,
+      prompt: "Going from 12 to 16 hours of light, average height rose by only 1 cm. Which conclusion does this best support?",
+      options: ["Plants need at least 16 hours of light to grow", "Beyond about 12 hours, extra light adds little growth", "Light has no effect on plant growth", "Plants grow tallest with 4 hours of light"],
+      answer: 1,
+      explain: "Each extra 4 hours added 4 to 5 cm until 12 hours, then only 1 cm. The benefit levels off.",
+    },
+    {
+      skill: "Reading data",
+      topic: "Relationships",
+      table: oxygen,
+      prompt: "According to Study 2, as water temperature increases, the amount of dissolved oxygen:",
+      options: ["increases", "decreases", "stays the same", "doubles every 10 °C"],
+      answer: 1,
+      explain: "14.6 → 11.3 → 9.1 → 7.6 mg/L. Warmer water holds less dissolved oxygen.",
+    },
+    {
+      skill: "Reading data",
+      topic: "Applying a threshold",
+      table: oxygen,
+      prompt: "A fish species needs at least 8.0 mg/L of dissolved oxygen. Based on Study 2, at which temperature would the water NOT have enough oxygen?",
+      options: ["0 °C", "10 °C", "20 °C", "30 °C"],
+      answer: 3,
+      explain: "Only 30 °C falls below 8.0 mg/L (it's 7.6). Watch for capitalized words like NOT.",
+    },
+    {
+      skill: "Experiments",
+      topic: "Controls",
+      prompt: "A student tests whether a fertilizer helps plants grow. Which should be kept the same for every plant?",
+      options: ["The amount of fertilizer", "The amount of water", "The final plant height", "The number of new leaves"],
+      answer: 1,
+      explain: "Fertilizer is what's being tested, so it changes. Height and leaves are results. Water must stay constant so it can't explain any difference.",
+    },
+    {
+      skill: "Reasoning",
+      topic: "Comparing viewpoints",
+      prompt: "Scientist 1 says an asteroid impact mainly caused the dinosaurs' extinction. Scientist 2 says long-lasting volcanic eruptions mainly caused it. Which finding would most strengthen Scientist 1's view?",
+      options: [
+        "A thin layer of iridium, rare in Earth's crust but common in asteroids, appears worldwide at the extinction layer",
+        "Volcanic lava flows from that era lasted for hundreds of thousands of years",
+        "Some species were already declining millions of years before the extinction",
+        "Volcanic gases can cool Earth's climate",
+      ],
+      answer: 0,
+      explain: "Only the iridium layer points to something arriving from space all at once. The other findings support a slow, volcanic cause.",
+    },
+    {
+      skill: "Reasoning",
+      topic: "Core concepts",
+      prompt: "A sealed container holds 50 g of ice. After the ice fully melts, the mass of the water inside is:",
+      options: ["more than 50 g", "less than 50 g", "exactly 50 g", "impossible to know without the temperature"],
+      answer: 2,
+      explain: "Melting changes the state, not the amount of matter. In a sealed container nothing escapes, so the mass stays 50 g.",
+    },
+    {
+      skill: "Experiments",
+      topic: "Reliability",
+      prompt: "Why do researchers usually repeat each trial of an experiment several times?",
+      options: ["To make the results match their hypothesis", "To reduce the effect of random errors", "To change the independent variable", "To avoid needing a control group"],
+      answer: 1,
+      explain: "Any single measurement can be off by chance. Averaging several trials makes the result more reliable.",
+    },
+  ],
+};

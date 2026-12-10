@@ -1,3 +1,5 @@
+import re
+
 from rest_framework import serializers
 
 from .models import WaitlistSignup
@@ -20,7 +22,16 @@ class WaitlistSignupSerializer(serializers.ModelSerializer):
             "utm_campaign",
             "referrer",
             "referred_by_code",
+            "source_content",
+            "source_score",
         ]
 
     def validate_email(self, value):
         return value.strip().lower()
+
+    def validate_source_content(self, value):
+        # Only a short slug: letters, digits, "_" and "-".
+        value = value.strip().lower()
+        if value and not re.fullmatch(r"[a-z0-9_-]{1,40}", value):
+            raise serializers.ValidationError("Invalid content key.")
+        return value

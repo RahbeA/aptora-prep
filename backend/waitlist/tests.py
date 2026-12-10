@@ -32,6 +32,22 @@ class WaitlistTests(TestCase):
         self.assertEqual(WaitlistSignup.objects.count(), 1)
         self.assertEqual(WaitlistSignup.objects.get().first_name, "Sam")
 
+    def test_records_source_content(self):
+        self.post(first_name="Sam", email="sam@example.com", source_content="diagnostic_math", source_score="7/10")
+        signup = WaitlistSignup.objects.get()
+        self.assertEqual((signup.source_content, signup.source_score), ("diagnostic_math", "7/10"))
+
+    def test_repeat_signup_fills_blank_source_but_keeps_first(self):
+        self.post(first_name="Sam", email="sam@example.com")
+        self.post(first_name="Sam", email="sam@example.com", source_content="diagnostic_reading", source_score="9/10")
+        self.post(first_name="Sam", email="sam@example.com", source_content="diagnostic_english", source_score="3/10")
+        signup = WaitlistSignup.objects.get()
+        self.assertEqual((signup.source_content, signup.source_score), ("diagnostic_reading", "9/10"))
+
+    def test_rejects_bad_source_content(self):
+        res = self.post(first_name="A", email="a@b.co", source_content="<script>")
+        self.assertEqual(res.status_code, 400)
+
     def test_rejects_bad_input(self):
         for data in (
             {"first_name": "", "email": "a@b.co"},
