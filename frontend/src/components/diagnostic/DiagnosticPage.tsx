@@ -9,8 +9,9 @@ import { PageShell } from "../PageShell";
 import { Bar } from "../ui";
 import { WaitlistForm } from "../WaitlistForm";
 import { subjectIcons } from "./DiagnosticCards";
+import { ScoreReveal } from "./ScoreReveal";
 
-type Phase = "intro" | "quiz" | "results";
+type Phase = "intro" | "quiz" | "reveal" | "results";
 const LETTERS = "ABCD";
 
 export function DiagnosticPage({ d }: { d: Diagnostic }) {
@@ -36,7 +37,7 @@ export function DiagnosticPage({ d }: { d: Diagnostic }) {
       const score = picks.filter((p, i) => p === d.questions[i].answer).length;
       recordContentSource(d.sourceKey, `${score}/${d.questions.length}`);
       track("diagnostic_complete", { content: d.sourceKey, score: String(score) });
-      setPhase("results");
+      setPhase("reveal");
     }
     scrollUp();
   }
@@ -53,6 +54,16 @@ export function DiagnosticPage({ d }: { d: Diagnostic }) {
               picks={picks}
               onPick={(choice) => setPicks((prev) => prev.map((p, i) => (i === index && p === null ? choice : p)))}
               onNext={next}
+            />
+          )}
+          {phase === "reveal" && (
+            <ScoreReveal
+              d={d}
+              picks={picks}
+              onDone={() => {
+                setPhase("results");
+                scrollUp();
+              }}
             />
           )}
           {phase === "results" && <Results d={d} picks={picks} onRetake={start} />}
