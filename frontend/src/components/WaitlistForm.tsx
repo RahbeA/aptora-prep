@@ -2,6 +2,7 @@ import { AlertCircle, Loader2 } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { track } from "../lib/analytics";
 import { setJoined, useJoined } from "../lib/hooks";
+import type { ContentSource } from "../lib/source";
 import { joinWaitlist, SignupError, type FieldErrors, type Role } from "../lib/waitlist";
 import { WaitlistSuccess } from "./WaitlistSuccess";
 
@@ -16,8 +17,11 @@ export function WaitlistForm({
   location,
   submitLabel = "Join the Waitlist",
   compact = false,
+  source,
 }: {
   location: string;
+  /** Content this form sits at the end of, stored with the signup. */
+  source?: ContentSource;
   submitLabel?: string;
   /** One row on wide screens, Student or Parent picker on top. Used in the hero. */
   compact?: boolean;
@@ -56,8 +60,8 @@ export function WaitlistForm({
     inFlight.current = true;
     setLoading(true);
     try {
-      await joinWaitlist({ firstName, email, role, location, honeypot });
-      track("waitlist_signup_success", { location, role: role || "unspecified" });
+      await joinWaitlist({ firstName, email, role, location, honeypot, source });
+      track("waitlist_signup_success", { location, role: role || "unspecified", content: source?.content ?? "" });
       setJoined({ firstName: firstName.trim(), role });
     } catch (err) {
       const error = err instanceof SignupError ? err : new SignupError("Something went wrong. Please try again.");

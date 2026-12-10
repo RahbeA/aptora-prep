@@ -19,6 +19,12 @@ class WaitlistSignup(models.Model):
     referrer = models.CharField(max_length=300, blank=True)
     referred_by_code = models.CharField(max_length=64, blank=True)
 
+    # Which piece of content brought them in, e.g. "diagnostic_math" or "simulator_sat".
+    # First touch wins: a repeat signup only fills it in if it was blank.
+    source_content = models.CharField(max_length=40, blank=True, db_index=True)
+    # Their result on that content, e.g. "7/10".
+    source_score = models.CharField(max_length=20, blank=True)
+
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
 
     class Meta:

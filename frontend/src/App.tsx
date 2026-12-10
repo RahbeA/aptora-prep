@@ -1,4 +1,7 @@
 import { CoursesSection } from "./components/CoursesSection";
+import { DiagnosticPage } from "./components/diagnostic/DiagnosticPage";
+import { DiagnosticsHub } from "./components/diagnostic/DiagnosticsHub";
+import { DiagnosticsSection } from "./components/DiagnosticsSection";
 import { FAQSection } from "./components/FAQSection";
 import { FinalCTA } from "./components/FinalCTA";
 import { Footer } from "./components/Footer";
@@ -12,8 +15,15 @@ import { SolutionSection } from "./components/SolutionSection";
 import { StickyCta } from "./components/StickyCta";
 import { StudentSection } from "./components/StudentSection";
 import { WaitlistSection } from "./components/WaitlistSection";
+import { findDiagnostic } from "./diagnostics";
+import { normalizePath } from "./routes";
 
-export default function App() {
+export default function App({ path = "/" }: { path?: string }) {
+  const route = normalizePath(path);
+  if (route === "/diagnostics") return <DiagnosticsHub />;
+  const diagnostic = route.startsWith("/diagnostics/") ? findDiagnostic(route.slice("/diagnostics/".length)) : undefined;
+  if (diagnostic) return <DiagnosticPage key={diagnostic.slug} d={diagnostic} />;
+
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:p-3">Skip to content</a>
@@ -23,6 +33,7 @@ export default function App() {
         <ProblemSection />
         <SolutionSection />
         <CoursesSection />
+        <DiagnosticsSection />
         <ProductPreview />
         <StudentSection />
         <ParentSection />

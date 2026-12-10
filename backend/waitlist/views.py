@@ -42,9 +42,19 @@ class WaitlistSignupView(APIView):
         email = fields.pop("email")
         # get_or_create is safe against double clicks thanks to the unique constraint.
         signup, created = WaitlistSignup.objects.get_or_create(email=email, defaults=fields)
-        if not created and fields.get("role") and not signup.role:
-            signup.role = fields["role"]
-            signup.save(update_fields=["role"])
+        if not created:
+            # Fill in blanks only, so the first role and first content source are kept.
+            changed = [
+                name
+                for name in ("role", "source_content", "source_score")
+                if fields.get(name) and not getattr(signup, name)
+            ]
+            if "source_content" in changed and "source_score" not in changed:
+                changed.append("source_score")  # keep the score paired with its content
+            for name in changed:
+                setattr(signup, name, fields.get(name, ""))
+            if changed:
+                signup.save(update_fields=changed)
 
         # Hook point for confirmation email / email marketing sync (run it when `created`).
         return Response({"ok": True}, status=status.HTTP_200_OK)

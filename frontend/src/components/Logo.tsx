@@ -10,9 +10,9 @@ export function LogoMark({ className = "", animate = false }: { className?: stri
   );
 }
 
-export function Logo({ light = false }: { light?: boolean }) {
+export function Logo({ light = false, href = "#top" }: { light?: boolean; href?: string }) {
   return (
-    <a href="#top" className="inline-flex items-center gap-2" aria-label="Aptora home">
+    <a href={href} className="inline-flex items-center gap-2" aria-label="Aptora home">
       <LogoMark animate className={`h-8 w-auto ${light ? "text-white" : "text-blue"}`} />
       <span className={`font-display text-[1.6rem] font-bold leading-none tracking-tight ${light ? "text-white" : "text-navy"}`}>
         Aptora

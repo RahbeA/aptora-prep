@@ -7,12 +7,12 @@ export function Footer() {
     <footer className="border-t border-line pb-28 pt-14 text-sm text-slate md:pb-10">
       <div className="wrap grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <Logo />
+          <Logo href="/#top" />
           <p className="mt-4 max-w-sm">ACT and SAT preparation built around structured learning, targeted practice and progress tracking. Coming soon to {site.domain}.</p>
         </div>
         <ul className="space-y-2">
           {navLinks.map((l) => (
-            <li key={l.href}><a className="hover:text-navy" href={l.href}>{l.label}</a></li>
+            <li key={l.href}><a className="hover:text-navy" href={l.href.startsWith("#") ? `/${l.href}` : l.href}>{l.label}</a></li>
           ))}
         </ul>
         <ul className="space-y-2">
