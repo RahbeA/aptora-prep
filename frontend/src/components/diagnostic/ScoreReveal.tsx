@@ -1,13 +1,16 @@
 import { ArrowRight, Check, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { Diagnostic } from "../../diagnostics";
+import { useJoined } from "../../lib/hooks";
 import { Ace } from "../Ace";
+import { WaitlistForm } from "../WaitlistForm";
 
 /**
  * The dramatic bit between the last question and the results:
  * 1. grading: each answer tile flips over, one by one, like a drumroll
  * 2. counting: the score ticks up from 0
  * 3. slam: the number lands with a flash and a confetti burst (and, in Beat Ace mode, the verdict stamp)
+ * 4. pitch: the score shrinks to the top and the waitlist card bounces up, front and centre
  * Reduced-motion users go straight to the final state.
  */
 type Stage = "grading" | "counting" | "slam";
@@ -26,7 +29,8 @@ export function ScoreReveal({ d, picks, onDone }: { d: Diagnostic; picks: (numbe
   const [stage, setStage] = useState<Stage>(reduced ? "slam" : "grading");
   const [flipped, setFlipped] = useState(reduced ? total : 0);
   const [shown, setShown] = useState(reduced ? score : 0);
-  const button = useRef<HTMLButtonElement>(null);
+  const [pitch, setPitch] = useState(reduced);
+  const joined = useJoined();
 
   // Stage 1: flip the tiles one at a time.
   useEffect(() => {
@@ -54,9 +58,12 @@ export function ScoreReveal({ d, picks, onDone }: { d: Diagnostic; picks: (numbe
     return () => cancelAnimationFrame(frame);
   }, [stage, score]);
 
+  // Stage 4: let the score land, then bring in the waitlist.
   useEffect(() => {
-    if (stage === "slam") button.current?.focus({ preventScroll: true });
-  }, [stage]);
+    if (stage !== "slam" || pitch) return;
+    const t = setTimeout(() => setPitch(true), 2000);
+    return () => clearTimeout(t);
+  }, [stage, pitch]);
 
   const skip = () => {
     setFlipped(total);
@@ -80,6 +87,10 @@ export function ScoreReveal({ d, picks, onDone }: { d: Diagnostic; picks: (numbe
       {slam && !reduced && <div aria-hidden="true" className="reveal-flash absolute inset-0 -z-10 bg-white" />}
       {slam && !reduced && <Burst big={win} />}
 
+      {pitch ? (
+        <Pitch d={d} score={score} total={total} verdict={verdict} win={win} joined={!!joined} onDone={onDone} />
+      ) : (
+      <>
       <Ace
         key={slam ? "slam" : "wait"}
         mood={slam ? (win ? "cheer" : "wave") : "think"}
@@ -124,18 +135,81 @@ export function ScoreReveal({ d, picks, onDone }: { d: Diagnostic; picks: (numbe
         {verdict}
       </p>
 
-      <div className="mt-8 flex flex-col items-center gap-3">
-        {slam ? (
-          <button ref={button} type="button" onClick={onDone} className="btn btn-primary reveal-rise text-lg" style={{ animationDelay: "0.5s" }}>
-            See my breakdown <ArrowRight className="size-5" aria-hidden="true" />
-          </button>
-        ) : (
+      <div className="mt-8 flex min-h-12 flex-col items-center gap-3">
+        {!slam && (
           <button type="button" onClick={skip} className="text-sm font-semibold text-blue-200 underline-offset-4 hover:underline">
             Skip
           </button>
         )}
       </div>
+      </>
+      )}
     </section>
+  );
+}
+
+/** The waitlist, in their face, right after the score lands. */
+function Pitch({
+  d,
+  score,
+  total,
+  verdict,
+  win,
+  joined,
+  onDone,
+}: {
+  d: Diagnostic;
+  score: number;
+  total: number;
+  verdict: string;
+  win: boolean;
+  joined: boolean;
+  onDone: () => void;
+}) {
+  const pct = score / total;
+  const ace = d.questions.filter((q) => q.ace === q.answer).length;
+  const headline = d.versusAce
+    ? win
+      ? "You beat Ace. Now beat the real test."
+      : score === ace
+        ? "Dead even with Ace. Want the tiebreaker?"
+        : "Ace got you this time. Want the rematch?"
+    : pct === 1
+      ? "Perfect. Let's make it stick on test day."
+      : pct >= 0.7
+        ? "You're close. Let's get you to the top."
+        : `Let's turn ${score}/${total} into ${total}/${total}.`;
+
+  return (
+    <div className="flex w-full max-w-xl flex-col items-center">
+      <p className="pop inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 font-display font-bold">
+        <span className="text-2xl tabular-nums">
+          {score}/{total}
+        </span>
+        <span className="text-blue-200">·</span>
+        <span className="text-blue-100">{verdict}</span>
+      </p>
+      <h2 className="pitch-title mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl">{headline}</h2>
+      <p className="pitch-title mt-3 max-w-md text-blue-100" style={{ animationDelay: "0.15s" }}>
+        Aptora builds your ACT and SAT study plan from results like these. Join the waitlist and be first in line for early access.
+      </p>
+
+      <div className="pitch-card relative mt-8 w-full rounded-3xl bg-white p-5 text-left text-navy sm:p-7">
+        <Ace mood="wave" className="pitch-ace absolute -right-3 -top-16 w-20 sm:-right-8 sm:w-24" label="Ace pointing at the waitlist" />
+        {!joined && <p className="mb-4 pr-16 font-display text-xl font-bold">Save your spot. It takes 10 seconds.</p>}
+        <WaitlistForm location={`diagnostic_${d.slug}_reveal`} submitLabel="Save My Spot" source={{ content: d.sourceKey, score: `${score}/${total}` }} />
+      </div>
+
+      {joined ? (
+        <button type="button" onClick={onDone} className="btn btn-primary pop mt-6 text-lg">
+          See my breakdown <ArrowRight className="size-5" aria-hidden="true" />
+        </button>
+      ) : (
+        <button type="button" onClick={onDone} className="mt-5 text-sm text-blue-200 underline underline-offset-4 hover:text-white">
+          No thanks, just show my breakdown
+        </button>
+      )}
+    </div>
   );
 }
 
