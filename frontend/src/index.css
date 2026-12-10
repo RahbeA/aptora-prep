@@ -157,6 +157,14 @@ a:hover > .logo-animate .logo-check, .logo-hover:hover .logo-check { animation-n
 @keyframes lockin { 0% { transform: scale(1); } 40% { transform: scale(1.25) rotate(-6deg); } 100% { transform: scale(1); } }
 @keyframes ring { from { opacity: 0.8; transform: scale(1); } to { opacity: 0; transform: scale(1.35); } }
 
+
+/* Results page */
+.score-ring { stroke-dashoffset: var(--to); animation: ring-fill 1.35s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes ring-fill { from { stroke-dashoffset: var(--from); } }
+.skill-fill { width: var(--w); animation: skill-fill 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes skill-fill { from { width: 0; } }
+.results-glow { background: radial-gradient(circle, rgb(52 120 246 / 0.18), transparent 65%); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
