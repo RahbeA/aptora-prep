@@ -76,14 +76,15 @@ To use your existing Django project instead, copy the `waitlist` app into it, ad
 ## Free diagnostics and content attribution
 
 `/diagnostics/` lists four free 10-question diagnostics: `/diagnostics/math/` ("Can You Beat Ace?"),
-`/diagnostics/english/`, `/diagnostics/reading/` and `/diagnostics/science/`. Each ends on a results
-screen with a waitlist form.
+`/diagnostics/english/`, `/diagnostics/reading/` and `/diagnostics/science/`, plus the balance-scale
+simulator from the course at `/simulators/balance/` (`frontend/src/components/sims/`, copied from the
+`course-ui` branch). Each ends with a waitlist form.
 
 Every signup records which content brought the person in:
 
 | Column | Example | Meaning |
 | --- | --- | --- |
-| `source_content` | `diagnostic_math` | Last diagnostic (or other content) they finished in that tab. Blank = came straight to the waitlist. |
+| `source_content` | `diagnostic_math`, `simulator_balance` | Last diagnostic (or other content) they finished in that tab. Blank = came straight to the waitlist. |
 | `source_score` | `9/10` | Their result on it. |
 | `signup_location` | `diagnostic_math_results` | Which form they used. |
 

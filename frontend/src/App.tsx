@@ -2,6 +2,7 @@ import { CoursesSection } from "./components/CoursesSection";
 import { DiagnosticPage } from "./components/diagnostic/DiagnosticPage";
 import { DiagnosticsHub } from "./components/diagnostic/DiagnosticsHub";
 import { DiagnosticsSection } from "./components/DiagnosticsSection";
+import { BalancePage } from "./components/sims/BalancePage";
 import { FAQSection } from "./components/FAQSection";
 import { FinalCTA } from "./components/FinalCTA";
 import { Footer } from "./components/Footer";
@@ -21,6 +22,7 @@ import { normalizePath } from "./routes";
 export default function App({ path = "/" }: { path?: string }) {
   const route = normalizePath(path);
   if (route === "/diagnostics") return <DiagnosticsHub />;
+  if (route === "/simulators/balance") return <BalancePage />;
   const diagnostic = route.startsWith("/diagnostics/") ? findDiagnostic(route.slice("/diagnostics/".length)) : undefined;
   if (diagnostic) return <DiagnosticPage key={diagnostic.slug} d={diagnostic} />;
 

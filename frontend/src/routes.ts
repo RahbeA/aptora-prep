@@ -17,6 +17,11 @@ export const pages: PageMeta[] = [
     title: "Free ACT & SAT Diagnostics | Aptora",
     description: "Free 10-question diagnostics in math, English, reading and science. Find your strengths and weak spots in minutes.",
   },
+  {
+    path: "/simulators/balance",
+    title: "The Balance Scale: Free Algebra Simulator | Aptora",
+    description: "Solve equations by keeping a scale level. A free interactive simulator from Aptora's ACT and SAT courses.",
+  },
   ...diagnostics.map((d) => ({
     path: `/diagnostics/${d.slug}`,
     title: `${d.title}: Free ${d.subject} Diagnostic | Aptora`,
