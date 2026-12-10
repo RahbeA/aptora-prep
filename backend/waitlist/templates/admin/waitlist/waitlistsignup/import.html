@@ -1,0 +1,16 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Home</a> ›
+  <a href="{% url 'admin:waitlist_waitlistsignup_changelist' %}">Waitlist signups</a> › Import
+</div>
+{% endblock %}
+{% block content %}
+<p>Upload a CSV made with <strong>Export selected signups as CSV</strong> (from this site or another copy of it).
+Emails already on the list are skipped. Original signup dates are kept.</p>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <p><input type="file" name="csv_file" accept=".csv,text/csv" required></p>
+  <p><input type="submit" value="Import" class="default"></p>
+</form>
+{% endblock %}
