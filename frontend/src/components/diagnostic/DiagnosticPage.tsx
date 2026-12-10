@@ -1,13 +1,13 @@
 import { ArrowRight, Check, Clock, Flame, RotateCcw, Trophy, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { diagnostics, type Diagnostic, type DiagnosticQuestion } from "../../diagnostics";
 import type { Table } from "../../diagnostics/types";
 import { track } from "../../lib/analytics";
 import { recordContentSource } from "../../lib/source";
 import { Ace, type AceMood } from "../Ace";
 import { PageShell } from "../PageShell";
-import { Bar } from "../ui";
 import { WaitlistForm } from "../WaitlistForm";
+import { AceOpponent } from "./AceOpponent";
 import { subjectIcons } from "./DiagnosticCards";
 import { ScoreReveal } from "./ScoreReveal";
 
@@ -131,7 +131,11 @@ function Quiz({
   const nextButton = useRef<HTMLButtonElement>(null);
 
   const score = picks.filter((p, i) => p === d.questions[i].answer).length;
-  const aceSoFar = d.versusAce ? d.questions.slice(0, answered ? index + 1 : index).filter((x) => x.ace === x.answer).length : 0;
+  // Ace's card for this question is face down until he reveals it.
+  const [aceRevealed, setAceRevealed] = useState(-1);
+  const aceShown = d.versusAce && aceRevealed === index;
+  const onAceRevealed = useCallback(() => setAceRevealed(index), [index]);
+  const aceSoFar = d.versusAce ? d.questions.slice(0, aceShown ? index + 1 : index).filter((x) => x.ace === x.answer).length : 0;
   let streak = 0;
   for (let i = answered ? index : index - 1; i >= 0 && picks[i] === d.questions[i].answer; i--) streak++;
 
@@ -153,11 +157,10 @@ function Quiz({
 
   const passage = q.passage ? d.passages?.[q.passage] : undefined;
   const correct = picked === q.answer;
-  const aceCorrect = q.ace === q.answer;
-
+  
   return (
     <section aria-label={`${d.title}, question ${index + 1} of ${d.questions.length}`} className="mx-auto max-w-6xl">
-      <div className="mx-auto max-w-3xl">
+      <div className={`mx-auto ${d.versusAce ? "max-w-5xl" : "max-w-3xl"}`}>
         <div className="flex items-center justify-between gap-3 text-sm font-semibold">
           <span>
             Question {index + 1} <span className="text-slate">of {d.questions.length}</span>
@@ -189,7 +192,14 @@ function Quiz({
         </div>
       </div>
 
-      <div className={`mt-6 grid items-start gap-6 ${passage ? "lg:grid-cols-[1fr_1fr]" : "mx-auto max-w-3xl"}`}>
+      <div
+        className={`mt-6 grid items-start gap-6 ${passage ? "lg:grid-cols-[1fr_1fr]" : d.versusAce ? "mx-auto max-w-5xl lg:grid-cols-[1fr_20rem]" : "mx-auto max-w-3xl"}`}
+      >
+        {d.versusAce && (
+          <div className="lg:sticky lg:top-20 lg:order-last">
+            <AceOpponent key={index} q={q} answered={answered} userCorrect={correct} onRevealed={onAceRevealed} />
+          </div>
+        )}
         {passage && (
           <article className="card p-5 sm:p-7 lg:sticky lg:top-20 lg:max-h-[calc(100svh-6rem)] lg:overflow-auto" aria-label={passage.title}>
             <h2 className="font-display text-lg font-bold">{passage.title}</h2>
@@ -208,22 +218,13 @@ function Quiz({
 
           <div className="mt-5 grid gap-2.5" role="group" aria-label="Answer choices">
             {q.options.map((o, i) => (
-              <Option key={o} q={q} i={i} text={o} picked={picked} versusAce={d.versusAce} onPick={onPick} />
+              <Option key={o} q={q} i={i} text={o} picked={picked} versusAce={aceShown} onPick={onPick} />
             ))}
           </div>
 
           <div aria-live="polite">
             {answered && (
               <div className="pop mt-5 space-y-3">
-                {d.versusAce && (
-                  <div className="flex items-center gap-3 rounded-xl border border-line p-3">
-                    <Ace mood={aceCorrect ? "cheer" : "think"} className="w-12 shrink-0" label={aceCorrect ? "Ace got it right" : "Ace fell for the trap"} />
-                    <p className="text-sm">
-                      <strong>Ace picked {LETTERS[q.ace ?? 0]}.</strong>{" "}
-                      {aceCorrect ? (correct ? "You both got it." : "Ace got this one. Get the next!") : correct ? "He fell for the trap. You didn't!" : "He fell for it too."}
-                    </p>
-                  </div>
-                )}
                 <p className="rounded-xl bg-sky p-4 text-sm leading-relaxed">
                   <strong>{correct ? "Correct. " : `Not quite. The answer is ${LETTERS[q.answer]}. `}</strong>
                   {q.explain}
@@ -348,52 +349,84 @@ function Results({ d, picks, onRetake }: { d: Diagnostic; picks: (number | null)
     return { skill, right, total: qs.length, pct: Math.round((right / qs.length) * 100) };
   });
   const weakest = [...skills].sort((a, b) => a.pct - b.pct)[0];
+  // Topics they missed, for the "your plan would start with" list.
+  const missed = [...new Set(d.questions.filter((q, i) => picks[i] !== q.answer).map((q) => q.topic))];
   const others = diagnostics.filter((x) => x.slug !== d.slug);
 
   return (
     <section className="mx-auto max-w-5xl" aria-labelledby="results-title">
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.1fr]">
-        <div className="card success p-6 text-center sm:p-8">
-          <Ace mood={v.mood} className="mx-auto w-28" />
-          <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-blue-deep">{d.title} results</p>
-          <h1 id="results-title" className="mt-1 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            {v.headline}
-          </h1>
-          <p className="mt-3 font-display text-6xl font-extrabold text-blue">
-            {score}
-            <span className="text-3xl text-slate">/{total}</span>
-          </p>
-          {d.versusAce && (
-            <p className="mt-1 flex items-center justify-center gap-1.5 font-semibold">
-              <Trophy className="size-4 text-amber-500" aria-hidden="true" /> You {score} · Ace {aceScore(d)}
-            </p>
-          )}
-          <p className="mx-auto mt-3 max-w-sm text-slate">{v.body}</p>
+        <div className="card rise relative overflow-hidden p-6 text-center sm:p-8">
+          <div aria-hidden="true" className="results-glow absolute -top-24 left-1/2 -z-0 size-72 -translate-x-1/2 rounded-full" />
+          <div className="relative">
+            <p className="text-sm font-semibold uppercase tracking-wide text-blue-deep">{d.title} results</p>
+            <ScoreRing score={score} total={total} />
+            <h1 id="results-title" className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">
+              {v.headline}
+            </h1>
+            {d.versusAce && (
+              <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 font-semibold text-amber-800">
+                <Trophy className="size-4 text-amber-500" aria-hidden="true" /> You {score} · Ace {aceScore(d)}
+              </p>
+            )}
+            <p className="mx-auto mt-3 max-w-sm text-slate">{v.body}</p>
+          </div>
 
-          <ul className="mt-6 space-y-3 text-left">
-            {skills.map((s) => (
-              <li key={s.skill}>
-                <div className="mb-1 flex justify-between gap-2 text-sm">
-                  <span className="font-medium">{s.skill}</span>
-                  <span className="text-xs font-semibold text-slate">
-                    {s.right}/{s.total}
-                  </span>
-                </div>
-                <Bar value={s.pct} />
-              </li>
-            ))}
+          <ul className="relative mt-7 space-y-2.5 text-left">
+            {skills.map((s, i) => {
+              const level = s.pct >= 80 ? "strong" : s.pct >= 50 ? "mid" : "focus";
+              const chip = { strong: "Strong", mid: "Getting there", focus: "Focus here" }[level];
+              const tone = {
+                strong: { chip: "bg-green-100 text-green-800", bar: "bg-green-500" },
+                mid: { chip: "bg-amber-100 text-amber-800", bar: "bg-amber-400" },
+                focus: { chip: "bg-rose-100 text-rose-700", bar: "bg-rose-400" },
+              }[level];
+              return (
+                <li key={s.skill} className="rise rounded-xl border border-line bg-white p-3" style={{ animationDelay: `${300 + i * 140}ms` }}>
+                  <div className="flex items-center justify-between gap-2 text-sm">
+                    <span className="font-semibold">{s.skill}</span>
+                    <span className="flex items-center gap-2">
+                      <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${tone.chip}`}>{chip}</span>
+                      <span className="w-8 text-right text-xs font-bold tabular-nums text-slate">
+                        {s.right}/{s.total}
+                      </span>
+                    </span>
+                  </div>
+                  <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-slate-100">
+                    <div
+                      className={`skill-fill h-full rounded-full ${tone.bar}`}
+                      style={{ ["--w" as string]: `${Math.max(s.pct, 4)}%`, animationDelay: `${450 + i * 140}ms` }}
+                    />
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </div>
 
-        <div className="rounded-3xl bg-navy p-6 text-white sm:p-8">
-          <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl">
+        <div className="rise relative overflow-hidden rounded-3xl bg-navy p-6 text-white sm:p-8" style={{ animationDelay: "250ms" }}>
+          <div aria-hidden="true" className="reveal-rays absolute left-full top-0 -z-0 size-[60rem] opacity-60" />
+          <h2 className="relative text-3xl font-extrabold leading-tight sm:text-4xl">
             {weakest.pct < 100 ? `Want to turn ${weakest.skill.toLowerCase()} into a strength?` : "Want to keep this momentum going?"}
           </h2>
-          <p className="mt-3 leading-relaxed text-slate-300">
+          <p className="relative mt-3 leading-relaxed text-slate-300">
             Aptora's ACT and SAT courses build a study plan from results like these, then give you targeted practice until the weak spots are gone.
             Join the waitlist for early access.
           </p>
-          <div className="mt-6 rounded-2xl bg-white p-5 text-navy sm:p-6">
+          {missed.length > 0 && (
+            <div className="relative mt-5">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-blue-200">Your plan would start with</p>
+              <ol className="mt-2 space-y-1.5">
+                {missed.slice(0, 3).map((topic, i) => (
+                  <li key={topic} className="rise flex items-center gap-2.5 rounded-xl bg-white/10 px-3 py-2 text-sm" style={{ animationDelay: `${700 + i * 120}ms` }}>
+                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-blue text-xs font-bold">{i + 1}</span>
+                    {topic}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+          <div className="relative mt-6 rounded-2xl bg-white p-5 text-navy sm:p-6">
             <WaitlistForm
               location={`diagnostic_${d.slug}_results`}
               submitLabel="Get Early Access"
@@ -442,5 +475,52 @@ function Results({ d, picks, onRetake }: { d: Diagnostic; picks: (number | null)
         </div>
       </div>
     </section>
+  );
+}
+
+/** The score as a ring that fills up while the number counts. */
+function ScoreRing({ score, total }: { score: number; total: number }) {
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setShown(score);
+    let frame = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start - 250) / 1100);
+      if (t > 0) setShown(Math.round(score * (1 - Math.pow(1 - t, 3))));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [score]);
+  const r = 58;
+  const c = 2 * Math.PI * r;
+  const pct = total ? score / total : 0;
+  const color = pct >= 0.8 ? "#16a34a" : pct >= 0.5 ? "#3478f6" : pct > 0 ? "#f59e0b" : "#f43f5e";
+  return (
+    <div className="relative mx-auto mt-4 size-44">
+      <svg viewBox="0 0 140 140" className="size-full -rotate-90" aria-hidden="true">
+        <circle cx="70" cy="70" r={r} fill="none" stroke="#e2e8f0" strokeWidth="12" />
+        <circle
+          className="score-ring"
+          cx="70"
+          cy="70"
+          r={r}
+          fill="none"
+          stroke={color}
+          strokeWidth="12"
+          strokeLinecap="round"
+          strokeDasharray={c}
+          style={{ ["--from" as string]: `${c}`, ["--to" as string]: `${c * (1 - Math.max(pct, 0.02))}` }}
+        />
+      </svg>
+      <div className="absolute inset-0 grid place-items-center">
+        <p className="font-display font-extrabold leading-none tabular-nums">
+          <span className="text-6xl">{shown}</span>
+          <span className="text-2xl text-slate">/{total}</span>
+        </p>
+      </div>
+      <Ace mood={pct >= 0.6 ? "cheer" : "wave"} className="absolute -bottom-3 -right-6 w-16" label="Ace" />
+    </div>
   );
 }

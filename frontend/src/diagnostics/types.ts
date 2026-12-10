@@ -12,8 +12,14 @@ export type DiagnosticQuestion = {
   /** Key into the diagnostic's passages. */
   passage?: string;
   table?: Table;
-  /** Math only: the option Ace picks. */
+  /** Beat Ace only: the option Ace picks. */
   ace?: number;
+  /** Beat Ace only: what Ace mutters while he works. Must not give his answer away. */
+  aceThoughts?: string[];
+  /** Beat Ace only: Ace's working, shown once his answer is revealed. */
+  aceWork?: string;
+  /** Beat Ace only: how long Ace takes to lock in, in ms. Fast on the traps he falls for. */
+  aceMs?: number;
 };
 
 export type Diagnostic = {
