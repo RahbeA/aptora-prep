@@ -1,5 +1,5 @@
 import { ArrowRight, Check, Clock, Flame, RotateCcw, Trophy, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { diagnostics, type Diagnostic, type DiagnosticQuestion } from "../../diagnostics";
 import type { Table } from "../../diagnostics/types";
 import { track } from "../../lib/analytics";
@@ -8,6 +8,7 @@ import { Ace, type AceMood } from "../Ace";
 import { PageShell } from "../PageShell";
 import { Bar } from "../ui";
 import { WaitlistForm } from "../WaitlistForm";
+import { AceOpponent } from "./AceOpponent";
 import { subjectIcons } from "./DiagnosticCards";
 import { ScoreReveal } from "./ScoreReveal";
 
@@ -131,7 +132,11 @@ function Quiz({
   const nextButton = useRef<HTMLButtonElement>(null);
 
   const score = picks.filter((p, i) => p === d.questions[i].answer).length;
-  const aceSoFar = d.versusAce ? d.questions.slice(0, answered ? index + 1 : index).filter((x) => x.ace === x.answer).length : 0;
+  // Ace's card for this question is face down until he reveals it.
+  const [aceRevealed, setAceRevealed] = useState(-1);
+  const aceShown = d.versusAce && aceRevealed === index;
+  const onAceRevealed = useCallback(() => setAceRevealed(index), [index]);
+  const aceSoFar = d.versusAce ? d.questions.slice(0, aceShown ? index + 1 : index).filter((x) => x.ace === x.answer).length : 0;
   let streak = 0;
   for (let i = answered ? index : index - 1; i >= 0 && picks[i] === d.questions[i].answer; i--) streak++;
 
@@ -153,11 +158,10 @@ function Quiz({
 
   const passage = q.passage ? d.passages?.[q.passage] : undefined;
   const correct = picked === q.answer;
-  const aceCorrect = q.ace === q.answer;
-
+  
   return (
     <section aria-label={`${d.title}, question ${index + 1} of ${d.questions.length}`} className="mx-auto max-w-6xl">
-      <div className="mx-auto max-w-3xl">
+      <div className={`mx-auto ${d.versusAce ? "max-w-5xl" : "max-w-3xl"}`}>
         <div className="flex items-center justify-between gap-3 text-sm font-semibold">
           <span>
             Question {index + 1} <span className="text-slate">of {d.questions.length}</span>
@@ -189,7 +193,14 @@ function Quiz({
         </div>
       </div>
 
-      <div className={`mt-6 grid items-start gap-6 ${passage ? "lg:grid-cols-[1fr_1fr]" : "mx-auto max-w-3xl"}`}>
+      <div
+        className={`mt-6 grid items-start gap-6 ${passage ? "lg:grid-cols-[1fr_1fr]" : d.versusAce ? "mx-auto max-w-5xl lg:grid-cols-[1fr_20rem]" : "mx-auto max-w-3xl"}`}
+      >
+        {d.versusAce && (
+          <div className="lg:sticky lg:top-20 lg:order-last">
+            <AceOpponent key={index} q={q} answered={answered} userCorrect={correct} onRevealed={onAceRevealed} />
+          </div>
+        )}
         {passage && (
           <article className="card p-5 sm:p-7 lg:sticky lg:top-20 lg:max-h-[calc(100svh-6rem)] lg:overflow-auto" aria-label={passage.title}>
             <h2 className="font-display text-lg font-bold">{passage.title}</h2>
@@ -208,22 +219,13 @@ function Quiz({
 
           <div className="mt-5 grid gap-2.5" role="group" aria-label="Answer choices">
             {q.options.map((o, i) => (
-              <Option key={o} q={q} i={i} text={o} picked={picked} versusAce={d.versusAce} onPick={onPick} />
+              <Option key={o} q={q} i={i} text={o} picked={picked} versusAce={aceShown} onPick={onPick} />
             ))}
           </div>
 
           <div aria-live="polite">
             {answered && (
               <div className="pop mt-5 space-y-3">
-                {d.versusAce && (
-                  <div className="flex items-center gap-3 rounded-xl border border-line p-3">
-                    <Ace mood={aceCorrect ? "cheer" : "think"} className="w-12 shrink-0" label={aceCorrect ? "Ace got it right" : "Ace fell for the trap"} />
-                    <p className="text-sm">
-                      <strong>Ace picked {LETTERS[q.ace ?? 0]}.</strong>{" "}
-                      {aceCorrect ? (correct ? "You both got it." : "Ace got this one. Get the next!") : correct ? "He fell for the trap. You didn't!" : "He fell for it too."}
-                    </p>
-                  </div>
-                )}
                 <p className="rounded-xl bg-sky p-4 text-sm leading-relaxed">
                   <strong>{correct ? "Correct. " : `Not quite. The answer is ${LETTERS[q.answer]}. `}</strong>
                   {q.explain}
