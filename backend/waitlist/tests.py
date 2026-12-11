@@ -1,5 +1,7 @@
+from unittest import mock
+
 from django.core.cache import cache
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from rest_framework.test import APIClient
 
 from .admin import spreadsheet_safe
@@ -73,3 +75,62 @@ class WaitlistTests(TestCase):
     def test_csv_cells_cannot_be_formulas(self):
         self.assertEqual(spreadsheet_safe("=1+1"), "'=1+1")
         self.assertEqual(spreadsheet_safe("Sam"), "Sam")
+
+
+@override_settings(
+    WAITLIST_NOTIFY_EMAILS=["team@example.com", "other@example.com"],
+    WAITLIST_NOTIFY_SYNC=True,
+    RESEND_API_KEY="test-key",
+)
+class NotifyTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.client = APIClient()
+
+    def post(self, **extra):
+        data = {"first_name": "Maya", "email": "maya@example.com", **extra}
+        with self.captureOnCommitCallbacks(execute=True):
+            return self.client.post(URL, data, format="json")
+
+    def test_new_signup_emails_the_team(self):
+        with mock.patch("waitlist.notify.deliver") as deliver:
+            response = self.post(source_content="diagnostic_math", source_score="9/10")
+        self.assertEqual(response.status_code, 200)
+        deliver.assert_called_once()
+        subject, body, recipients = deliver.call_args.args
+        self.assertEqual(recipients, ["team@example.com", "other@example.com"])
+        self.assertIn("Maya", subject)
+        self.assertIn("diagnostic_math", subject)
+        self.assertIn("maya@example.com", body)
+        self.assertIn("9/10", body)
+
+    def test_repeat_signup_sends_nothing(self):
+        with mock.patch("waitlist.notify.deliver") as deliver:
+            self.post()
+            self.post()
+        self.assertEqual(deliver.call_count, 1)
+
+    def test_email_failure_does_not_break_signup(self):
+        with mock.patch("waitlist.notify.deliver", side_effect=OSError("down")):
+            response = self.post()
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(WaitlistSignup.objects.filter(email="maya@example.com").exists())
+
+    def test_sends_through_resend(self):
+        with mock.patch("waitlist.notify.urllib.request.urlopen") as urlopen:
+            self.post()
+        request = urlopen.call_args.args[0]
+        self.assertEqual(request.full_url, "https://api.resend.com/emails")
+        self.assertEqual(request.headers["Authorization"], "Bearer test-key")
+
+    @override_settings(WAITLIST_NOTIFY_EMAILS=[])
+    def test_no_recipients_no_email(self):
+        with mock.patch("waitlist.notify.deliver") as deliver:
+            self.post()
+        deliver.assert_not_called()
+
+    def test_newlines_in_name_stay_out_of_subject(self):
+        with mock.patch("waitlist.notify.deliver") as deliver:
+            self.post(first_name="Bad\r\nBcc: x@example.com")
+        if deliver.called:
+            self.assertNotIn("\n", deliver.call_args.args[0])

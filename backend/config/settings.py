@@ -128,6 +128,17 @@ REST_FRAMEWORK = {
     "NUM_PROXIES": int(os.environ.get("NUM_PROXIES", "0")),
 }
 
+# Email alert to the team for every new waitlist signup (see waitlist/notify.py).
+WAITLIST_NOTIFY_EMAILS = env_list("WAITLIST_NOTIFY_EMAILS")
+WAITLIST_NOTIFY_FROM = os.environ.get("WAITLIST_NOTIFY_FROM", "Aptora Waitlist <onboarding@resend.dev>")
+RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "")
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "1") == "1"
+EMAIL_TIMEOUT = 10
+
 DATA_UPLOAD_MAX_MEMORY_SIZE = 16 * 1024
 
 if not DEBUG:

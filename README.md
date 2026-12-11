@@ -97,6 +97,18 @@ To add new content (for example a simulator): give it a page, call
 finishes, and end it with `<WaitlistForm location="simulator_<name>_results" source={{ content: "simulator_<name>", score }} />`.
 Add the page to `frontend/src/routes.ts` so it gets pre-rendered.
 
+## Email alert for every new signup
+
+Each brand-new signup emails the team (repeat signups don't). Set these on Railway:
+
+| Variable | Value |
+| --- | --- |
+| `WAITLIST_NOTIFY_EMAILS` | Comma-separated addresses to alert |
+| `RESEND_API_KEY` | API key from [resend.com](https://resend.com) (Railway blocks SMTP on free plans, so this goes over HTTPS) |
+| `WAITLIST_NOTIFY_FROM` | Sender, e.g. `Aptora <waitlist@aptoraprep.com>`. Its domain must be verified in Resend |
+
+With no `WAITLIST_NOTIFY_EMAILS`, nothing is sent. Without Resend, Django's SMTP settings (`EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_PORT`) are used instead. Sending happens after the signup is saved, on a background thread, so a failing email never blocks a signup. See `backend/waitlist/notify.py`.
+
 ## Where to change things
 
 | What | File |
