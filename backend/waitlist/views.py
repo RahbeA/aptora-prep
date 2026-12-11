@@ -7,6 +7,7 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from .models import WaitlistSignup
+from .notify import notify_new_signup
 from .serializers import WaitlistSignupSerializer
 
 logger = logging.getLogger(__name__)
@@ -42,7 +43,9 @@ class WaitlistSignupView(APIView):
         email = fields.pop("email")
         # get_or_create is safe against double clicks thanks to the unique constraint.
         signup, created = WaitlistSignup.objects.get_or_create(email=email, defaults=fields)
-        if not created:
+        if created:
+            notify_new_signup(signup)
+        else:
             # Fill in blanks only, so the first role and first content source are kept.
             changed = [
                 name
@@ -56,5 +59,4 @@ class WaitlistSignupView(APIView):
             if changed:
                 signup.save(update_fields=changed)
 
-        # Hook point for confirmation email / email marketing sync (run it when `created`).
         return Response({"ok": True}, status=status.HTTP_200_OK)
