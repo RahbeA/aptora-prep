@@ -20,6 +20,7 @@ import urllib.request
 
 from django.conf import settings
 from django.core.mail import send_mail
+from django.template.loader import render_to_string
 from django.db import transaction
 from django.utils import timezone
 
@@ -32,37 +33,81 @@ def _one_line(value, limit=120):
     return " ".join(str(value or "").split())[:limit]
 
 
+SOURCE_LABELS = {
+    "diagnostic_math": "Beat Ace math",
+    "diagnostic_english": "English diagnostic",
+    "diagnostic_reading": "Reading diagnostic",
+    "diagnostic_science": "Science diagnostic",
+    "simulator_balance": "Balance simulator",
+}
+FOUNDING_SPOTS = 100
+
+
+def source_label(source):
+    if not source:
+        return "Direct signup"
+    if source in SOURCE_LABELS:
+        return SOURCE_LABELS[source]
+    return source.replace("_", " ").capitalize()
+
+
 def build_message(signup):
+    """Returns (subject, plain text body, HTML body)."""
     name = _one_line(signup.first_name, 80) or "Someone"
     subject = f"New waitlist signup: {name}"
     if signup.source_content:
-        subject += f" (from {_one_line(signup.source_content, 40)})"
+        subject += f" (from {_one_line(source_label(signup.source_content), 40)})"
 
-    rows = [
-        ("Name", signup.first_name),
-        ("Email", signup.email),
-        ("Role", signup.get_role_display() if signup.role else ""),
-        ("Came from", signup.source_content),
-        ("Score", signup.source_score),
-        ("Signed up on", signup.signup_location),
-        ("UTM", " / ".join(v for v in (signup.utm_source, signup.utm_medium, signup.utm_campaign) if v)),
-        ("Referrer", signup.referrer),
-        ("Referred by code", signup.referred_by_code),
-        ("Time", timezone.localtime(signup.created_at).strftime("%Y-%m-%d %H:%M %Z")),
+    role = signup.get_role_display() if signup.role else ""
+    when = timezone.localtime(signup.created_at).strftime("%b %-d, %Y at %-I:%M %p %Z")
+    details = [
+        (label, _one_line(value, 300))
+        for label, value in [
+            ("Email", signup.email),
+            ("Signed up on", signup.signup_location),
+            ("UTM", " / ".join(v for v in (signup.utm_source, signup.utm_medium, signup.utm_campaign) if v)),
+            ("Referrer", signup.referrer),
+            ("Referred by code", signup.referred_by_code),
+            ("Time", when),
+        ]
+        if value
     ]
-    body = "Someone just joined the Aptora waitlist.\n\n"
-    body += "\n".join(f"{label}: {_one_line(value, 300)}" for label, value in rows if value)
+    tiles = [
+        {"label": "Came from", "value": source_label(signup.source_content)},
+        {"label": "Score", "value": signup.source_score or "\u2014"},
+        {"label": "Role", "value": role or "\u2014"},
+    ]
     total = type(signup).objects.count()
-    body += f"\n\nTotal signups: {total}\n"
-    return subject, body
+    site_url = settings.SITE_URL.rstrip("/")
+
+    text = f"{name} just joined the Aptora waitlist.\n\n"
+    text += "\n".join(f"{t['label']}: {t['value']}" for t in tiles) + "\n"
+    text += "\n".join(f"{label}: {value}" for label, value in details)
+    text += f"\n\nTotal signups: {total}\n{site_url}/admin/waitlist/waitlistsignup/\n"
+
+    html = render_to_string(
+        "waitlist/email/new_signup.html",
+        {
+            "subject": subject,
+            "preheader": f"{tiles[0]['value']} \u00b7 {total} on the waitlist",
+            "name": name,
+            "tiles": tiles,
+            "details": details,
+            "total": total,
+            "remaining": max(FOUNDING_SPOTS - total, 0),
+            "site_url": site_url,
+            "admin_url": f"{site_url}/admin/waitlist/waitlistsignup/{signup.pk}/change/",
+        },
+    )
+    return subject, text, html
 
 
-def deliver(subject, body, recipients):
+def deliver(subject, body, recipients, html=None):
     api_key = getattr(settings, "RESEND_API_KEY", "")
     sender = settings.WAITLIST_NOTIFY_FROM
     if api_key:
         payload = json.dumps(
-            {"from": sender, "to": recipients, "subject": subject, "text": body}
+            {"from": sender, "to": recipients, "subject": subject, "text": body, "html": html}
         ).encode()
         request = urllib.request.Request(
             RESEND_URL,
@@ -77,7 +122,7 @@ def deliver(subject, body, recipients):
         with urllib.request.urlopen(request, timeout=10) as response:
             response.read()
     elif getattr(settings, "EMAIL_HOST", ""):
-        send_mail(subject, body, sender, recipients)
+        send_mail(subject, body, sender, recipients, html_message=html)
     else:
         logger.warning("Waitlist alert not sent: set RESEND_API_KEY or EMAIL_HOST")
 
@@ -87,8 +132,8 @@ def _send(signup_id):
 
     try:
         signup = WaitlistSignup.objects.get(pk=signup_id)
-        subject, body = build_message(signup)
-        deliver(subject, body, settings.WAITLIST_NOTIFY_EMAILS)
+        subject, text, html = build_message(signup)
+        deliver(subject, text, settings.WAITLIST_NOTIFY_EMAILS, html=html)
     except Exception:
         logger.exception("Waitlist alert email failed for signup %s", signup_id)
 

@@ -131,6 +131,7 @@ REST_FRAMEWORK = {
 # Email alert to the team for every new waitlist signup (see waitlist/notify.py).
 WAITLIST_NOTIFY_EMAILS = env_list("WAITLIST_NOTIFY_EMAILS")
 WAITLIST_NOTIFY_FROM = os.environ.get("WAITLIST_NOTIFY_FROM", "Aptora Waitlist <onboarding@resend.dev>")
+SITE_URL = os.environ.get("SITE_URL", "https://www.aptoraprep.com")
 RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "")
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))

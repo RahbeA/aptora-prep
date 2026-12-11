@@ -98,11 +98,21 @@ class NotifyTests(TestCase):
         self.assertEqual(response.status_code, 200)
         deliver.assert_called_once()
         subject, body, recipients = deliver.call_args.args
+        html = deliver.call_args.kwargs["html"]
         self.assertEqual(recipients, ["team@example.com", "other@example.com"])
         self.assertIn("Maya", subject)
-        self.assertIn("diagnostic_math", subject)
-        self.assertIn("maya@example.com", body)
-        self.assertIn("9/10", body)
+        self.assertIn("Beat Ace math", subject)
+        for part in ("maya@example.com", "9/10", "Beat Ace math"):
+            self.assertIn(part, body)
+            self.assertIn(part, html)
+        self.assertIn("/email/ace.png", html)
+
+    def test_html_escapes_signup_fields(self):
+        with mock.patch("waitlist.notify.deliver") as deliver:
+            self.post(first_name="<script>x</script>")
+        html = deliver.call_args.kwargs["html"]
+        self.assertNotIn("<script>x", html)
+        self.assertIn("&lt;script&gt;", html)
 
     def test_repeat_signup_sends_nothing(self):
         with mock.patch("waitlist.notify.deliver") as deliver:
