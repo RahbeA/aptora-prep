@@ -57,6 +57,9 @@ export default function ActillionApp() {
   sr.current = s;
   const set = useCallback((p: Partial<State>) => setS((prev) => ({ ...prev, ...p })), []);
   const [ph, setPh] = useState(() => typeof window !== "undefined" && window.innerWidth < 640);
+  const vp = useVisibleViewport();
+  // Short screens (small phones, or any phone with the keyboard up) get the compact layout.
+  const short = !!vp && vp.h < 700;
   const [, setTick] = useState(0);
   const skew = useRef(0);
   const timer = useRef<number | undefined>(undefined);
@@ -334,18 +337,22 @@ export default function ActillionApp() {
   const scoreT = String(s.v === "rev" ? score : s.v === "fly" ? before + Math.max(0, Math.round((cam.a - alt) / KM)) : before);
   const hudS = ph ? "16px" : "22px";
 
-  const minH: CSSProperties = { minHeight: "100vh" };
+  // Mobile first: game screens are locked to the visible screen, above the keyboard when it's up,
+  // so nothing needs scrolling while you play. Results, boards and invites are pages and scroll.
+  const frame: CSSProperties = isPage
+    ? { minHeight: "100dvh" }
+    : { position: "fixed", left: 0, right: 0, top: vp ? vp.top : 0, height: vp ? vp.h : "100dvh", overflowX: "hidden", overflowY: s.v === "home" ? "auto" : "hidden", overscrollBehavior: "none" };
 
   return (
     <div
       ref={root}
       className="act-root"
-      style={{ width: "100%", display: "flex", flexDirection: "column", position: "relative", overflow: "hidden", background: "#101c38", color: "#fff", fontFamily: BODY, fontSize: 16, lineHeight: 1.5, ...minH }}
+      style={{ width: "100%", display: "flex", flexDirection: "column", position: "relative", overflow: "hidden", background: "#101c38", color: "#fff", fontFamily: BODY, fontSize: 16, lineHeight: 1.5, ...frame }}
     >
       <World cam={cam} vel={s.vel} view={worldView} ph={ph} />
 
       {hud && (
-        <div style={{ position: "relative", zIndex: 3, display: "flex", alignItems: "flex-start", gap: 8, padding: ph ? "12px 12px 0" : "18px 76px 0 32px" }}>
+        <div style={{ position: "relative", zIndex: 3, display: "flex", alignItems: "flex-start", gap: 8, padding: ph ? (short ? "8px 10px 0" : "12px 12px 0") : "18px 76px 0 32px" }}>
           <button type="button" onClick={() => { go("home", { how: false }); load(); }} aria-label="Quit today’s run" style={iconBtn}>
             <Icon i="x" size={18} />
           </button>
@@ -388,15 +395,15 @@ export default function ActillionApp() {
 
       {s.v === "home" && today && (
         <Home
-          s={s} ph={ph} nextIn={nextIn} launch={launch} copy={copy} toggleHow={() => set({ how: !s.how })}
+          s={s} ph={ph} short={short} nextIn={nextIn} launch={launch} copy={copy} toggleHow={() => set({ how: !s.how })}
           goResults={showResults} goBoards={() => go("boards")} goInvite={() => go("invite", { copied: false })}
           inviter={inviter} dismissInviter={() => setInviter(null)}
         />
       )}
 
       {inQ && s.round && (
-        <main style={{ position: "relative", zIndex: 2, flex: 1, display: "flex", flexDirection: "column", padding: ph ? "16px 52px 0 16px" : "28px 76px 0 32px" }}>
-          <PromptCard round={s.round} qi={s.qi} ph={ph} rise={s.v === "count"} />
+        <main style={{ position: "relative", zIndex: 2, flex: 1, display: "flex", flexDirection: "column", padding: ph ? (short ? "10px 46px 0 12px" : "16px 52px 0 16px") : "28px 76px 0 32px" }}>
+          <PromptCard round={s.round} qi={s.qi} ph={ph} short={short} rise={s.v === "count"} />
           <div style={{ flex: 1 }} />
           {s.v === "count" && (
             <div style={{ alignSelf: "center", marginBottom: ph ? 64 : 90, padding: "10px 18px", background: "rgba(11,20,48,0.9)", border: "1px solid rgba(90,169,255,0.4)", fontFamily: MONO, fontSize: 12, letterSpacing: "0.06em", color: "#cfe0ff", whiteSpace: "nowrap" }}>
@@ -412,7 +419,7 @@ export default function ActillionApp() {
           </p>
         </main>
       )}
-      {inQ && (
+      {inQ && !(vp && vp.h < 520) && (
         <div style={{ position: "absolute", zIndex: 2, top: ph ? "46%" : "44%", left: aceL }}>
           <AceMascot
             key={"q" + s.qi}
@@ -422,10 +429,10 @@ export default function ActillionApp() {
           />
         </div>
       )}
-      {s.v === "q" && s.round && <AnswerBar s={s} ph={ph} set={set} submit={submit} />}
+      {s.v === "q" && s.round && <AnswerBar s={s} ph={ph} short={short} set={set} submit={submit} />}
 
       {s.v === "fly" && <Fly s={s} cam={cam} ph={ph} rulerW={rulerW} aceL={aceL} scoreAt={scoreAt} />}
-      {s.v === "rev" && <Reveal s={s} ph={ph} aceL={aceL} next={next} />}
+      {s.v === "rev" && <Reveal s={s} ph={ph} short={short} aceL={aceL} next={next} />}
 
       {isPage && (
         <main style={{ position: "relative", zIndex: 2, flex: 1, display: "flex", justifyContent: "center", padding: ph ? "16px 16px 28px" : "28px 32px 40px", background: "rgba(7,13,31,0.55)" }}>
@@ -456,18 +463,37 @@ export default function ActillionApp() {
 
 }
 
+/** The part of the screen you can actually see: shrinks when the phone keyboard opens. */
+function useVisibleViewport() {
+  const [v, setV] = useState<{ h: number; top: number } | null>(null);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    const up = () => setV({ h: Math.round(vv ? vv.height : window.innerHeight), top: Math.round(vv ? vv.offsetTop : 0) });
+    up();
+    vv?.addEventListener("resize", up);
+    vv?.addEventListener("scroll", up);
+    window.addEventListener("resize", up);
+    return () => {
+      vv?.removeEventListener("resize", up);
+      vv?.removeEventListener("scroll", up);
+      window.removeEventListener("resize", up);
+    };
+  }, []);
+  return v;
+}
+
 // Module level on purpose: a component defined inside ActillionApp remounts on every render,
 // which restarted the rise animation 5 times a second during the countdown.
-function PromptCard({ round, qi, ph, rise }: { round: RoundOpen; qi: number; ph: boolean; rise: boolean }) {
+function PromptCard({ round, qi, ph, short, rise }: { round: RoundOpen; qi: number; ph: boolean; short: boolean; rise: boolean }) {
   const p = round.prompt;
   return (
-    <div style={{ ...card, width: "100%", maxWidth: ph ? "100%" : 640, alignSelf: "center", padding: ph ? "16px 18px" : "24px 28px", display: "flex", flexDirection: "column", gap: 8, animation: rise ? "apt-rise 0.5s both" : undefined }}>
+    <div style={{ ...card, width: "100%", maxWidth: ph ? "100%" : 640, alignSelf: "center", padding: ph ? (short ? "12px 14px" : "16px 18px") : "24px 28px", display: "flex", flexDirection: "column", gap: short ? 6 : 8, animation: rise ? "apt-rise 0.5s both" : undefined }}>
       <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: MONO, fontSize: 12, fontWeight: 700, letterSpacing: "0.18em", color: "#ff8cc0" }}>
         <Icon i={SEC[p.section] || "calculator"} size={14} />
         PROMPT {qi + 1} OF 7 · {p.section.toUpperCase()}
       </span>
       <h2 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, fontSize: ph ? (p.text.length > 40 ? 22 : 24) : 34, lineHeight: 1.2 }}>{nb(p.text)}</h2>
-      <span style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.12em", color: "#a9b6d3" }}>▲ rarer answers fly higher ▲</span>
+      {!short && <span style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.12em", color: "#a9b6d3" }}>▲ rarer answers fly higher ▲</span>}
     </div>
   );
 }
@@ -500,12 +526,12 @@ function InviterBanner({ inv, played, colW, goBoards, close }: { inv: Inviter; p
 }
 
 type HomeProps = {
-  s: State; ph: boolean; nextIn: string; launch: () => void; copy: () => void; toggleHow: () => void;
+  s: State; ph: boolean; short: boolean; nextIn: string; launch: () => void; copy: () => void; toggleHow: () => void;
   goResults: () => void; goBoards: () => void; goInvite: () => void;
   inviter: Inviter | null; dismissInviter: () => void;
 };
 
-function Home({ s, ph, nextIn, launch, copy, toggleHow, goResults, goBoards, goInvite, inviter, dismissInviter }: HomeProps) {
+function Home({ s, ph, short, nextIn, launch, copy, toggleHow, goResults, goBoards, goInvite, inviter, dismissInviter }: HomeProps) {
   const today = s.today!;
   const p = today.player;
   const played = !!p?.finished;
@@ -514,7 +540,7 @@ function Home({ s, ph, nextIn, launch, copy, toggleHow, goResults, goBoards, goI
   const tiles = (p?.tiers || []).map((t) => (t ? { bg: tk(t)!.c, i: tk(t)!.i, ink: "#101c38", l: tk(t)!.n } : { bg: "rgba(255,255,255,0.1)", i: "minus" as const, ink: "#a9b6d3", l: "No answer" }));
   const boardLink = (e: React.MouseEvent) => { e.preventDefault(); goBoards(); };
   return (
-    <main style={{ position: "relative", zIndex: 2, flex: 1, display: "flex", flexDirection: "column", alignItems: "center", padding: ph ? "14px 16px 18px" : "24px 32px 28px" }}>
+    <main style={{ position: "relative", zIndex: 2, flex: 1, display: "flex", flexDirection: "column", alignItems: "center", padding: ph ? (short ? "10px 14px max(12px, env(safe-area-inset-bottom))" : "14px 16px max(18px, env(safe-area-inset-bottom))") : "24px 32px 28px" }}>
       <div style={{ width: "100%", maxWidth: colW, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <a href="#boards" onClick={boardLink} aria-label="Leaderboards" style={iconBtn}>
           <Icon i="trophy" size={18} />
@@ -524,18 +550,18 @@ function Home({ s, ph, nextIn, launch, copy, toggleHow, goResults, goBoards, goI
         </a>
       </div>
       {inviter && <InviterBanner inv={inviter} played={played} colW={colW} goBoards={goBoards} close={dismissInviter} />}
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, marginTop: ph ? 28 : 24, textAlign: "center" }}>
-        <h1 aria-label="Actillion" style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, fontSize: ph ? 52 : 84, lineHeight: 0.95, letterSpacing: "0.02em", color: "#101c38", textShadow: "0 3px 0 rgba(255,255,255,0.75)" }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, marginTop: ph ? (short ? 4 : 28) : 24, textAlign: "center" }}>
+        <h1 aria-label="Actillion" style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, fontSize: ph ? (short ? 44 : 52) : 84, lineHeight: 0.95, letterSpacing: "0.02em", color: "#101c38", textShadow: "0 3px 0 rgba(255,255,255,0.75)" }}>
           <span style={{ color: "#1b46a8" }}>ACT</span>ILLION
         </h1>
-        <p style={{ margin: 0, fontFamily: MONO, fontWeight: 800, fontSize: 15, letterSpacing: "0.32em", color: "#101c38" }}>THE DAILY CLIMB</p>
+        <p style={{ margin: 0, fontFamily: MONO, fontWeight: 800, fontSize: short ? 13 : 15, letterSpacing: "0.32em", color: "#101c38" }}>THE DAILY CLIMB</p>
         <p style={{ margin: "2px 0 0", padding: "2px 10px", background: "rgba(255,255,255,0.78)", color: "#101c38", fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" }}>7 prompts · 25 seconds · rarer answers fly higher</p>
       </div>
       <div style={{ flex: 1, minHeight: 12 }} />
       <div style={{ display: "flex", justifyContent: "center", marginBottom: -6 }}>
-        <AceMascot key={"home" + played} size={ph ? "96px" : "128px"} mood={played ? "happy" : "idle"} intro="look" />
+        <AceMascot key={"home" + played} size={ph ? (short ? "72px" : "96px") : "128px"} mood={played ? "happy" : "idle"} intro="look" />
       </div>
-      <div style={{ width: "100%", maxWidth: colW, display: "flex", flexDirection: "column", gap: 10 }}>
+      <div style={{ width: "100%", maxWidth: colW, display: "flex", flexDirection: "column", gap: short ? 8 : 10 }}>
         <div style={{ ...card, padding: "4px 14px" }}>
           <button type="button" onClick={toggleHow} aria-expanded={s.how} style={{ width: "100%", minHeight: 44, display: "flex", alignItems: "center", gap: 8, background: "none", border: 0, color: "#cfe0ff", cursor: "pointer", padding: 0, fontFamily: MONO, fontSize: 13, fontWeight: 700, letterSpacing: "0.18em" }}>
             {s.how ? "▾" : "▸"} HOW TO PLAY
@@ -548,21 +574,21 @@ function Home({ s, ph, nextIn, launch, copy, toggleHow, goResults, goBoards, goI
             </ol>
           )}
         </div>
-        <div style={{ ...card, padding: "10px 14px", display: "flex", alignItems: "center", gap: 12, color: "#fff", borderColor: "rgba(255,197,61,0.55)" }}>
+        {!short && <div style={{ ...card, padding: "10px 14px", display: "flex", alignItems: "center", gap: 12, color: "#fff", borderColor: "rgba(255,197,61,0.55)" }}>
           <span aria-hidden="true" style={{ width: 44, height: 44, flexShrink: 0, borderRadius: "50%", background: "radial-gradient(circle at 35% 30%,#ffe08a,#ffc53d 55%,#e09b12)", display: "grid", placeItems: "center", color: "#101c38", fontFamily: MONO, fontSize: 9, fontWeight: 800, lineHeight: 1, textAlign: "center" }}>POP<br />QUIZ</span>
           <span style={{ display: "flex", flexDirection: "column", minWidth: 0, flex: 1 }}>
             <span style={{ fontFamily: MONO, fontSize: 10, fontWeight: 700, letterSpacing: "0.16em", color: "#ffc53d" }}>SOON · CLASSROOM MODE</span>
             <span style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 20, lineHeight: 1.15 }}>Pop Quiz Party</span>
           </span>
           <span style={{ fontFamily: MONO, fontSize: 11, color: "#a9b6d3", whiteSpace: "nowrap" }}>2–40 players</span>
-        </div>
+        </div>}
         {!played && (
-          <button type="button" onClick={launch} style={{ ...btnGhost, minHeight: 64, fontSize: 18 }}>
+          <button type="button" onClick={launch} style={{ ...btnGhost, minHeight: short ? 56 : 64, fontSize: 18 }}>
             {resuming ? "▲ RESUME ▲" : "▲ LAUNCH ▲"}
           </button>
         )}
         {played && (
-          <div style={{ ...card, padding: 14, display: "flex", flexDirection: "column", gap: 10 }}>
+          <div style={{ ...card, padding: short ? 12 : 14, display: "flex", flexDirection: "column", gap: short ? 8 : 10 }}>
             <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
               <span style={label}>RUN #{today.number} COMPLETE</span>
               <span style={{ flex: 1 }} />
@@ -570,7 +596,7 @@ function Home({ s, ph, nextIn, launch, copy, toggleHow, goResults, goBoards, goI
             </div>
             <div role="img" aria-label={"Your 7 tiers today: " + tiles.map((t) => t.l).join(", ")} style={{ display: "grid", gridTemplateColumns: "repeat(7,1fr)", gap: 5 }}>
               {tiles.map((t, i) => (
-                <span key={i} title={t.l} style={{ aspectRatio: "1", background: t.bg, color: t.ink, display: "grid", placeItems: "center" }}><Icon i={t.i} size={16} /></span>
+                <span key={i} title={t.l} style={{ aspectRatio: short ? "1.6" : "1", background: t.bg, color: t.ink, display: "grid", placeItems: "center" }}><Icon i={t.i} size={16} /></span>
               ))}
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
@@ -593,7 +619,7 @@ function Home({ s, ph, nextIn, launch, copy, toggleHow, goResults, goBoards, goI
   );
 }
 
-function AnswerBar({ s, ph, set, submit }: { s: State; ph: boolean; set: (p: Partial<State>) => void; submit: () => void }) {
+function AnswerBar({ s, ph, short, set, submit }: { s: State; ph: boolean; short: boolean; set: (p: Partial<State>) => void; submit: () => void }) {
   const round = s.round!;
   const t = s.t, urgent = t <= 5, warn = t <= 10;
   const C = 2 * Math.PI * 22;
@@ -601,7 +627,7 @@ function AnswerBar({ s, ph, set, submit }: { s: State; ph: boolean; set: (p: Par
   const symLabel: Record<string, string> = { "(": "Open bracket", ")": "Close bracket", ",": "Comma", "−": "Minus", ".": "Decimal point", "/": "Fraction bar", x: "x", "+": "Plus", "=": "Equals" };
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    input.current?.focus();
+    input.current?.focus({ preventScroll: true });
   }, []);
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
@@ -614,7 +640,7 @@ function AnswerBar({ s, ph, set, submit }: { s: State; ph: boolean; set: (p: Par
     input.current?.focus();
   };
   return (
-    <div style={{ position: "absolute", zIndex: 3, left: 0, right: 0, bottom: 0, padding: ph ? "24px 52px 14px 16px" : "36px 76px 24px 32px", background: "linear-gradient(180deg,rgba(11,20,48,0) 0,rgba(11,20,48,0.92) 34px)", display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+    <div style={{ position: "absolute", zIndex: 3, left: 0, right: 0, bottom: 0, padding: ph ? (short ? "18px 46px 8px 12px" : "24px 52px max(14px, env(safe-area-inset-bottom)) 16px") : "36px 76px 24px 32px", background: "linear-gradient(180deg,rgba(11,20,48,0) 0,rgba(11,20,48,0.92) 34px)", display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
       <div style={{ width: "100%", maxWidth: ph ? "100%" : 640, display: "flex", flexDirection: "column", gap: 8 }}>
         {s.msg && (
           <p role="status" style={{ margin: 0, textAlign: "center", fontFamily: MONO, fontSize: 12, letterSpacing: "0.04em", lineHeight: 1.4 }}>
@@ -631,7 +657,7 @@ function AnswerBar({ s, ph, set, submit }: { s: State; ph: boolean; set: (p: Par
         {round.prompt.symbols.length > 0 && (
           <div role="group" aria-label="Math symbols" style={{ display: "flex", gap: 6, justifyContent: "center" }}>
             {round.prompt.symbols.map((k) => (
-              <button key={k} type="button" onClick={() => addSym(k)} aria-label={symLabel[k] || k} style={{ minWidth: 44, height: 44, padding: "0 10px", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.22)", color: "#fff", fontFamily: MONO, fontSize: 18, fontWeight: 700, cursor: "pointer" }}>
+              <button key={k} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => addSym(k)} aria-label={symLabel[k] || k} style={{ minWidth: 44, height: short ? 40 : 44, padding: "0 10px", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.22)", color: "#fff", fontFamily: MONO, fontSize: 18, fontWeight: 700, cursor: "pointer" }}>
                 {k}
               </button>
             ))}
@@ -658,7 +684,7 @@ function AnswerBar({ s, ph, set, submit }: { s: State; ph: boolean; set: (p: Par
             placeholder={round.prompt.hint}
             style={{ flex: 1, minWidth: 0, height: 52, padding: "0 14px", background: "rgba(11,20,48,0.95)", border: "1.5px solid #5aa9ff", color: "#fff", fontFamily: MONO, fontSize: 17, fontWeight: 700, outlineOffset: 2 }}
           />
-          <button type="button" onClick={submit} aria-disabled={!s.ans.trim() || s.busy} style={{ ...btnPrimary, height: 52, padding: "0 14px", fontSize: 14, opacity: s.ans.trim() && !s.busy ? 1 : 0.5 }}>
+          <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={submit} aria-disabled={!s.ans.trim() || s.busy} style={{ ...btnPrimary, height: 52, padding: "0 14px", fontSize: 14, opacity: s.ans.trim() && !s.busy ? 1 : 0.5 }}>
             {s.msg && s.msg.k === "fix" ? "CONFIRM" : "LAUNCH"}
           </button>
         </div>
@@ -711,7 +737,7 @@ function Fly({ s, cam, ph, rulerW, aceL, scoreAt }: { s: State; cam: Cam; ph: bo
   );
 }
 
-function Reveal({ s, ph, aceL, next }: { s: State; ph: boolean; aceL: string; next: () => void }) {
+function Reveal({ s, ph, short, aceL, next }: { s: State; ph: boolean; short: boolean; aceL: string; next: () => void }) {
   const x = s.res[s.qi] || { ok: false, points: 0 };
   const t = x.ok ? tk(x.tier)! : null;
   const ace = !!t && t.k === "ace";
@@ -724,23 +750,23 @@ function Reveal({ s, ph, aceL, next }: { s: State; ph: boolean; aceL: string; ne
       : "the clock won that one.";
   const rMood = !x.ok ? "encouraging" : ace ? "proud" : t!.k === "curve" || t!.k === "rare" ? "happy" : t!.k === "over" ? "thinking" : "idle";
   const rIntro = !x.ok ? "nod" : ace ? "celebrate" : t!.p >= 60 ? "cheer" : t!.k === "over" ? "think" : "nod";
-  const medS = ph ? (ace ? 132 : 112) : ace ? 168 : 140;
-  const medI = ph ? (ace ? 60 : 50) : ace ? 76 : 64;
+  const medS = ph ? (short ? (ace ? 96 : 80) : ace ? 132 : 112) : ace ? 168 : 140;
+  const medI = ph ? (short ? (ace ? 46 : 38) : ace ? 60 : 50) : ace ? 76 : 64;
   const btn = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     btn.current?.focus({ preventScroll: true });
   }, []);
   return (
     <>
-      <main style={{ position: "relative", zIndex: 2, flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: ph ? "12px 52px 28px 16px" : "24px 76px 40px 32px" }}>
-        <div role="status" style={{ ...card, width: "100%", maxWidth: ph ? 310 : 480, padding: ph ? "18px 16px" : "26px 28px", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, textAlign: "center" }}>
+      <main style={{ position: "relative", zIndex: 2, flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: ph ? (short ? "8px 46px max(16px, env(safe-area-inset-bottom)) 12px" : "12px 52px max(28px, env(safe-area-inset-bottom)) 16px") : "24px 76px 40px 32px" }}>
+        <div role="status" style={{ ...card, width: "100%", maxWidth: ph ? 310 : 480, padding: ph ? (short ? "12px 14px" : "18px 16px") : "26px 28px", display: "flex", flexDirection: "column", alignItems: "center", gap: short ? 5 : 8, textAlign: "center" }}>
           <div style={{ position: "relative", width: medS, height: medS, display: "grid", placeItems: "center" }}>
             {ace && <div aria-hidden="true" className="act-rays" />}
             <span aria-hidden="true" style={{ position: "relative", width: "100%", height: "100%", borderRadius: "50%", display: "grid", placeItems: "center", color: t ? t.c : "#7d8bab", background: `radial-gradient(circle,${t ? hx(t.c, ace ? 0.75 : 0.45) : "transparent"},rgba(16,28,56,0) 70%)`, animation: ace ? "apt-ace 1.1s both" : t ? "apt-pop 0.55s both" : "apt-drop 0.6s both" }}>
               <Icon i={t ? t.i : "timer-off"} size={medI} />
             </span>
           </div>
-          <p style={{ margin: 0, fontFamily: MONO, fontSize: ph ? (ace ? 40 : 34) : ace ? 56 : 46, fontWeight: 800, letterSpacing: "0.12em", lineHeight: 1.05, color: t ? t.c : "#7d8bab" }}>{t ? t.n.toUpperCase() : "NO ANSWER"}</p>
+          <p style={{ margin: 0, fontFamily: MONO, fontSize: ph ? (short ? (ace ? 32 : 28) : ace ? 40 : 34) : ace ? 56 : 46, fontWeight: 800, letterSpacing: "0.12em", lineHeight: 1.05, color: t ? t.c : "#7d8bab" }}>{t ? t.n.toUpperCase() : "NO ANSWER"}</p>
           <p style={{ margin: 0, fontFamily: MONO, fontSize: 18, fontWeight: 700 }}>{x.ok ? "“" + x.shown + "”" : "—"}</p>
           <p style={{ margin: 0, fontFamily: MONO, fontSize: 16, fontWeight: 700 }}>
             <span style={{ color: t ? t.c : "#7d8bab" }}>{t ? `+${t.p} PTS` : "+0 PTS"}</span> · {t ? "climb " + km(t.p * KM) : "no climb"}
@@ -748,12 +774,12 @@ function Reveal({ s, ph, aceL, next }: { s: State; ph: boolean; aceL: string; ne
           <p style={{ margin: 0, fontSize: 15, color: "#cfe0ff" }}>{t ? t.line : "the clock won that one."}</p>
           <p style={{ margin: 0, fontFamily: MONO, fontSize: 12, letterSpacing: "0.06em", color: "#a9b6d3" }}>{who}</p>
         </div>
-        <div style={{ height: ph ? 16 : 22 }} />
-        <button ref={btn} type="button" onClick={next} style={{ ...btnGhost, minWidth: 200, minHeight: 56 }}>
+        <div style={{ height: ph ? (short ? 10 : 16) : 22 }} />
+        <button ref={btn} type="button" onClick={next} style={{ ...btnGhost, minWidth: 200, minHeight: short ? 50 : 56 }}>
           {s.land ? "LAND ▼" : "CLIMB ▲"}
         </button>
       </main>
-      <div style={{ position: "absolute", zIndex: 2, top: ph ? "84px" : "24%", left: aceL }}>
+      <div style={{ position: "absolute", zIndex: 2, top: ph ? "84px" : "24%", left: aceL, display: ph && short ? "none" : undefined }}>
         <AceMascot key={"rev" + s.qi} size={ph ? "72px" : "96px"} mood={rMood} intro={rIntro} />
       </div>
     </>

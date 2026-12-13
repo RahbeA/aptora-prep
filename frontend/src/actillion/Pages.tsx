@@ -125,7 +125,7 @@ export function ResultsPage({ r, nextIn, copy, goHome, goBoards, goInvite }: Res
           <span style={{ flex: 1 }} />
           <span style={{ padding: "4px 10px", marginBottom: 4, border: "1px solid rgba(255,197,61,0.6)", fontFamily: MONO, fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", color: "#ffc53d" }}>{band.toUpperCase()}</span>
         </div>
-        <div style={{ position: "relative", height: 120, marginTop: 10 }}>
+        <div style={{ position: "relative", height: 84, marginTop: 8 }}>
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%" role="img" aria-label={curveLab}>
             <defs>
               <linearGradient id="actc" x1="0" y1="0" x2="0" y2="1">
@@ -146,8 +146,22 @@ export function ResultsPage({ r, nextIn, copy, goHome, goBoards, goInvite }: Res
           ))}
           <span style={{ position: "absolute", left: curve.youX + "%", top: 14, translate: "-50% 0", fontFamily: MONO, fontSize: 10, fontWeight: 800, color: "#ff8cc0" }}>YOU</span>
         </div>
-        <p style={{ margin: "14px 0 0", fontFamily: MONO, fontSize: 13, fontWeight: 700, letterSpacing: "0.1em", color: "#7cc4ff" }}>{betterT}</p>
+        <p style={{ margin: "12px 0 0", fontFamily: MONO, fontSize: 13, fontWeight: 700, letterSpacing: "0.1em", color: "#7cc4ff" }}>{betterT}</p>
       </div>
+
+      {/* Mobile first: the things you do next sit right under the score, not two screens down. */}
+      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        <button type="button" onClick={copy} style={{ ...btnPrimary, minHeight: 56, fontSize: 15 }}>
+          <Icon i="copy" size={17} />
+          COPY RESULT
+        </button>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+          <button type="button" onClick={goBoards} style={{ ...btnGhost, minHeight: 48, fontSize: 12 }}>LEADERBOARD</button>
+          <button type="button" onClick={goInvite} style={{ ...btnGhost, minHeight: 48, fontSize: 12 }}>INVITE FRIENDS</button>
+        </div>
+      </div>
+
+      <FriendsToday goBoards={goBoards} goInvite={goInvite} />
 
       <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <SectionTitle sub="HIGHER = RARER">CLIMB LOG</SectionTitle>
@@ -187,18 +201,6 @@ export function ResultsPage({ r, nextIn, copy, goHome, goBoards, goInvite }: Res
         </ul>
       </section>
 
-      <FriendsToday goBoards={goBoards} goInvite={goInvite} />
-
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        <button type="button" onClick={copy} style={{ ...btnPrimary, minHeight: 56, fontSize: 15 }}>
-          <Icon i="copy" size={17} />
-          COPY RESULT
-        </button>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-          <button type="button" onClick={goBoards} style={{ ...btnGhost, minHeight: 48, fontSize: 12 }}>LEADERBOARD</button>
-          <button type="button" onClick={goInvite} style={{ ...btnGhost, minHeight: 48, fontSize: 12 }}>INVITE FRIENDS</button>
-        </div>
-      </div>
 
 
       <div style={{ ...card, padding: 14, display: "flex", flexDirection: "column", gap: 6, color: "#fff", borderColor: "rgba(255,197,61,0.55)" }}>
@@ -373,16 +375,12 @@ export function SharePage({ r, ph, copied, copy, back }: { r: Results; ph: boole
           COPIED TO CLIPBOARD
         </p>
       )}
-      <div style={{ alignSelf: "center", width: ph ? "100%" : 380, aspectRatio: "4 / 5", position: "relative", background: "#0a1636", border: "2px solid #5aa9ff", boxShadow: "0 0 30px rgba(90,169,255,0.35)" }}>
+      <div style={{ alignSelf: "center", width: ph ? "min(100%, max(220px, calc((100dvh - 250px) * 0.8)))" : 380, aspectRatio: "4 / 5", position: "relative", background: "#0a1636", border: "2px solid #5aa9ff", boxShadow: "0 0 30px rgba(90,169,255,0.35)" }}>
         {img ? (
           <img src={img} alt={`Share image: Actillion #${r.number}, ${r.score} points, ${r.band.name}. Tiers: ${tiles.map((t) => (t ? t.n : "No answer")).join(", ")}.`} style={{ display: "block", width: "100%", height: "100%" }} />
         ) : (
           <p role="status" style={{ ...label, margin: 0, position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>DRAWING YOUR CARD…</p>
         )}
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-        <h2 style={{ ...label, margin: 0 }}>{copied ? "WHAT GOT COPIED" : "YOUR RESULT"}</h2>
-        <pre style={{ margin: 0, padding: "12px 14px", background: "rgba(11,20,48,0.9)", border: "1px solid rgba(255,255,255,0.14)", fontFamily: MONO, fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{r.shareText}</pre>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         <button type="button" onClick={copy} style={{ ...btnGhost, minHeight: 52, fontSize: 12 }}>COPY AGAIN</button>
@@ -392,6 +390,10 @@ export function SharePage({ r, ph, copied, copy, back }: { r: Results; ph: boole
         </button>
       </div>
       {note && <p role="status" style={{ margin: 0, textAlign: "center", fontSize: 14, color: "#cfe0ff" }}>{note}</p>}
+      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+        <h2 style={{ ...label, margin: 0 }}>{copied ? "WHAT GOT COPIED" : "YOUR RESULT"}</h2>
+        <pre style={{ margin: 0, padding: "12px 14px", background: "rgba(11,20,48,0.9)", border: "1px solid rgba(255,255,255,0.14)", fontFamily: MONO, fontSize: 14, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>{r.shareText}</pre>
+      </div>
     </>
   );
 }
