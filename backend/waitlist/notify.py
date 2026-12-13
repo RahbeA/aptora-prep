@@ -39,6 +39,7 @@ SOURCE_LABELS = {
     "diagnostic_reading": "Reading diagnostic",
     "diagnostic_science": "Science diagnostic",
     "simulator_balance": "Balance simulator",
+    "actillion": "Actillion",
 }
 FOUNDING_SPOTS = 100
 

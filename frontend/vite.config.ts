@@ -10,6 +10,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": "http://127.0.0.1:8000",
+      "/actillion/f/": "http://127.0.0.1:8000",
     },
   },
 
@@ -17,6 +18,7 @@ export default defineConfig({
     allowedHosts: ["aptora-frontend-production.up.railway.app"],
     proxy: {
       "/api": "http://127.0.0.1:8000",
+      "/actillion/f/": "http://127.0.0.1:8000",
     },
   },
 
