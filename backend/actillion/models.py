@@ -178,6 +178,14 @@ class Player(models.Model):
         return self.display_name or f"Player {str(self.id)[:8]}"
 
 
+class PlayerToken(models.Model):
+    """Extra signed-in devices. The first device's token lives on Player.anon_token_hash."""
+
+    player = models.ForeignKey(Player, related_name="tokens", on_delete=models.CASCADE)
+    token_hash = models.CharField(max_length=64, unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
 class Friendship(models.Model):
     a = models.ForeignKey(Player, related_name="+", on_delete=models.CASCADE)
     b = models.ForeignKey(Player, related_name="+", on_delete=models.CASCADE)

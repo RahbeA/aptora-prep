@@ -82,6 +82,8 @@ DATABASES = {
             "transaction_mode": "IMMEDIATE",
             "init_command": "PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;",
         },
+        # A file, not memory, so concurrency tests see real SQLite locking.
+        "TEST": {"NAME": os.environ.get("SQLITE_TEST_PATH", str(BASE_DIR / "test_db.sqlite3"))},
     }
 }
 
@@ -124,10 +126,20 @@ REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
     # Generous on purpose: a whole school can share one IP address.
-    "DEFAULT_THROTTLE_RATES": {"waitlist": os.environ.get("WAITLIST_THROTTLE", "60/hour")},
+    "DEFAULT_THROTTLE_RATES": {
+        "waitlist": os.environ.get("WAITLIST_THROTTLE", "60/hour"),
+        "actillion_burst": "10/second",
+        "actillion_sustained": "200/minute",
+        "actillion_ip": os.environ.get("ACTILLION_IP_THROTTLE", "6000/minute"),
+        "actillion_auth": "10/hour",
+    },
     # Number of reverse proxies in front of Django, so throttling sees the real client IP.
     "NUM_PROXIES": int(os.environ.get("NUM_PROXIES", "0")),
 }
+
+# Actillion: puzzle #1 is played on this ET date. Number = (date - epoch).days + 1.
+ACTILLION_EPOCH = os.environ.get("ACTILLION_EPOCH", "2026-07-24")
+ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 
 # Email alert to the team for every new waitlist signup (see waitlist/notify.py).
 WAITLIST_NOTIFY_EMAILS = env_list("WAITLIST_NOTIFY_EMAILS")
