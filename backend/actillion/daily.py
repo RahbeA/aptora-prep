@@ -97,7 +97,19 @@ def today_puzzle(when: dt.datetime | None = None) -> Puzzle:
         if puzzle.status != Puzzle.Status.LIVE:
             puzzle.status = Puzzle.Status.LIVE
             puzzle.save(update_fields=["status"])
+    _freeze_yesterday(day)
     return puzzle
+
+
+def _freeze_yesterday(day: dt.date) -> None:
+    """Runs once a day, on the first request after midnight ET (SPEC §8: no cron needed).
+    actillion_nightly does the same job if it's scheduled."""
+    try:
+        from .content import freeze_due
+
+        freeze_due(day)
+    except Exception:  # the game must not go down because a snapshot failed
+        logger.exception("ACTILLION: freezing yesterday's snapshot failed")
 
 
 def _fallback_puzzle(day: dt.date) -> Puzzle:

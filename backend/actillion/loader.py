@@ -104,3 +104,20 @@ def load_puzzle(data: dict | None = None, date: dt.date | None = None, number: i
     date = date or dt.date.fromisoformat(data["date"])
     prompts = [create_prompt(p) for p in sorted(data["prompts"], key=lambda p: p["order"])]
     return schedule(prompts, date, number or data["number"])
+
+
+def prompt_data(prompt: Prompt) -> dict:
+    """The stored JSON shape of a saved prompt (for re-checking after admin edits)."""
+    return {
+        "section": prompt.section,
+        "text": prompt.text,
+        "kind": prompt.kind,
+        "rule": prompt.rule,
+        "format": prompt.format,
+        "template": prompt.template_id,
+        "answers": [
+            {"canonical": a.canonical, "display": a.display, "aliases": a.aliases or [], "prior": a.prior}
+            for a in prompt.answers.all()
+        ],
+        "wrong": [{"text": w.text, "message": w.message} for w in prompt.wrong_answers.all()],
+    }
