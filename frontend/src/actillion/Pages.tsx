@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState, type CSSProperties, type MouseEvent } from "react";
-import { WaitlistForm } from "../components/WaitlistForm";
+import { deviceJoined, useJoined } from "../lib/hooks";
 import { recordContentSource } from "../lib/source";
 import { AceMascot } from "./AceMascot";
 import { api, ApiError, type Board, type Results } from "./api";
 import { BANDS, hx, km, KM, SEC, shareLabel, TIERS, tk, type TierKey } from "./data";
 import { Icon } from "./Icon";
+import { WaitlistModal } from "./WaitlistModal";
 import { btnGhost, btnPrimary, card, dashed, DISPLAY, iconBtn, label, MONO, sectionHead } from "./styles";
 
 const head: CSSProperties = { ...label, color: "#cfe0ff" };
@@ -37,6 +38,22 @@ function SectionTitle({ children, sub }: { children: string; sub?: string }) {
 
 // ------------------------------------------------------------------------------------ results
 
+const SEEN_KEY = "actillion_waitlist_seen";
+function seenToday(date: string) {
+  try {
+    return localStorage.getItem(SEEN_KEY) === date;
+  } catch {
+    return false;
+  }
+}
+function markSeen(date: string) {
+  try {
+    localStorage.setItem(SEEN_KEY, date);
+  } catch {
+    // storage off: it may pop up again, that's all
+  }
+}
+
 type ResultsProps = {
   r: Results; nextIn: string; copy: () => void; goHome: () => void; goBoards: () => void; goInvite: () => void;
 };
@@ -44,6 +61,21 @@ type ResultsProps = {
 export function ResultsPage({ r, nextIn, copy, goHome, goBoards, goInvite }: ResultsProps) {
   const score = r.score;
   useEffect(() => recordContentSource("actillion", `${score}/700`), [score]);
+  // The waitlist pops up 3 seconds in, so the score lands first. Never for a device that
+  // already joined, and only once per puzzle day if they closed it.
+  const joinedNow = useJoined();
+  const [onList] = useState(deviceJoined);
+  const [modal, setModal] = useState(false);
+  useEffect(() => {
+    if (onList || seenToday(r.date)) return;
+    const t = window.setTimeout(() => setModal(true), 3000);
+    return () => window.clearTimeout(t);
+  }, [onList, r.date]);
+  const closeModal = () => {
+    setModal(false);
+    markSeen(r.date);
+  };
+  const joined = onList || !!joinedNow;
   const better = Math.round(r.percentile);
   const alone = r.players <= 1;
   // The real score spread of today's finished runs (71 bins of 10 points), lightly smoothed.
@@ -176,20 +208,24 @@ export function ResultsPage({ r, nextIn, copy, goHome, goBoards, goInvite }: Res
       </div>
 
 
-      <section aria-labelledby="act-waitlist" style={{ ...card, padding: 0, display: "flex", flexDirection: "column", borderColor: "rgba(90,169,255,0.7)" }}>
-        <div style={{ padding: "18px 18px 14px", display: "flex", flexDirection: "column", gap: 6 }}>
+      {joined ? (
+        <p role="status" style={{ ...card, margin: 0, padding: "14px 18px", display: "flex", alignItems: "center", gap: 10, fontSize: 14, color: "#cfe0ff" }}>
+          <span style={{ color: "#38e07a", display: "grid" }}><Icon i="check" size={18} /></span>
+          You're on the Aptora waitlist. We'll email you when early access opens.
+        </p>
+      ) : (
+        <section aria-labelledby="act-waitlist" style={{ ...card, padding: 18, display: "flex", flexDirection: "column", gap: 10, borderColor: "rgba(90,169,255,0.7)" }}>
           <span style={{ ...label, color: "#7cc4ff" }}>FROM THE MAKERS OF ACTILLION</span>
-          <h2 id="act-waitlist" style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, fontSize: 26, lineHeight: 1.15 }}>
+          <h2 id="act-waitlist" style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, fontSize: 24, lineHeight: 1.15 }}>
             Want to climb this high on the real ACT or SAT?
           </h2>
-          <p style={{ margin: 0, color: "#cfe0ff" }}>
-            Aptora is a new ACT and SAT prep platform with structured courses, practice and progress tracking. Join the waitlist for early access.
-          </p>
-        </div>
-        <div style={{ margin: "0 10px 10px", padding: 18, background: "#fff", color: "#101c38", fontFamily: "'Inter Variable', Inter, system-ui, sans-serif" }}>
-          <WaitlistForm location="actillion_results" submitLabel="Get Early Access" source={{ content: "actillion", score: `${score}/700` }} />
-        </div>
-      </section>
+          <p style={{ margin: 0, color: "#cfe0ff" }}>Aptora is a new ACT and SAT prep platform. Join the waitlist for early access.</p>
+          <button type="button" onClick={() => setModal(true)} style={{ ...btnPrimary, height: 52, fontSize: 14 }}>
+            GET EARLY ACCESS
+          </button>
+        </section>
+      )}
+      {modal && <WaitlistModal score={score} band={r.band.name} onClose={closeModal} />}
 
       <AnswerKey r={r} />
 

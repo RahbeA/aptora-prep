@@ -41,6 +41,13 @@ test("play a full Actillion run", async ({ page, context }) => {
   await launch.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByText(/the clock starts in/)).toBeVisible();
+  // The prompt card must stay put during the countdown, not be rebuilt (it used to re-run its
+  // rise animation five times a second, which looked like a glitch).
+  const heading = page.getByRole("heading", { name: "Name a fraction equal to 0.75" });
+  await expect(heading).toBeVisible();
+  await heading.evaluate((el) => ((window as unknown as { __card: Element }).__card = el));
+  await page.waitForTimeout(1_000);
+  expect(await heading.evaluate((el) => el === (window as unknown as { __card: Element }).__card)).toBe(true);
   await shot(page, "02-countdown");
 
   // Round 1: a reject, then a rare right answer.
@@ -84,24 +91,41 @@ test("play a full Actillion run", async ({ page, context }) => {
   const total = Number(await page.locator("text=/^\\d{2,3}$/").first().textContent());
   expect(total).toBeGreaterThan(0);
   await expect(page.getByText(/FIRST TO FINISH|BETTER THAN \d+%/)).toBeVisible();
-  await page.waitForTimeout(800);
+  // The score gets the screen to itself first; the waitlist pops up about 3 seconds later.
+  const dialog = page.getByRole("dialog", { name: /test day/ });
+  await expect(dialog).toHaveCount(0);
   await shot(page, "09-results");
+  await expect(dialog).toBeVisible({ timeout: 6_000 });
+  await expect(dialog).toContainText(`${total} / 700`);
+  await page.waitForTimeout(700);
+  await shot(page, "09b-waitlist-modal");
+  await page.getByRole("button", { name: "Close and keep reading my results" }).click();
+  await expect(dialog).toHaveCount(0);
+
+  // Closed once: it doesn't pop up again today on this device.
+  await page.reload();
+  await page.getByRole("button", { name: "SEE RESULTS" }).click();
+  await expect(page.getByText(/RUN #\d+ COMPLETE/)).toBeVisible();
+  await page.waitForTimeout(4_000);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 
   await page.getByRole("button", { name: "Round 1, show every answer" }).click();
   await expect(page.getByText("27/36  · you")).toBeVisible();
   await page.getByLabel("Search every answer").fill("3/4");
   await shot(page, "10-answer-key");
 
-  // The waitlist form at the end of the run.
-  const waitlist = page.getByRole("form", { name: "Join the Aptora waitlist" });
-  await expect(page.getByRole("heading", { name: /climb this high on the real ACT or SAT/ })).toBeVisible();
+  // The button at the end of the results opens it again; joining works from the dialog.
+  await page.getByRole("button", { name: "GET EARLY ACCESS" }).click();
+  await expect(dialog).toBeVisible();
+  const waitlist = dialog.getByRole("form", { name: "Join the Aptora waitlist" });
   await waitlist.getByLabel("First name").fill("Jordan");
   await waitlist.getByLabel("Email address").fill(`jordan-${test.info().project.name}-${Date.now()}@example.com`);
-  await waitlist.scrollIntoViewIfNeeded();
-  await shot(page, "09b-waitlist-form");
   await waitlist.getByRole("button", { name: "Get Early Access" }).click();
   await expect(page.getByText("You're on the list!")).toBeVisible({ timeout: 10_000 });
   await shot(page, "09c-waitlist-joined");
+  await page.getByRole("button", { name: "BACK TO MY RESULTS" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByText("You're on the Aptora waitlist.", { exact: false })).toBeVisible();
 
   // Copy result: the clipboard holds the share text and no answers.
   await page.getByRole("button", { name: "COPY RESULT" }).click();
@@ -130,6 +154,12 @@ test("play a full Actillion run", async ({ page, context }) => {
   await expect(page.getByText(/RUN #\d+ COMPLETE/)).toBeVisible();
   await expect(page.getByRole("button", { name: /LAUNCH/ })).toHaveCount(0);
   await shot(page, "17-already-played");
+
+  // This device joined, so the waitlist never pops up again.
+  await page.getByRole("button", { name: "SEE RESULTS" }).click();
+  await page.waitForTimeout(4_000);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "GET EARLY ACCESS" })).toHaveCount(0);
 
   expect(errors).toEqual([]);
 });

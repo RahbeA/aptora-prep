@@ -445,20 +445,22 @@ export default function ActillionApp() {
     </div>
   );
 
-  // ------------------------------------------------------------------ views
-  function PromptCard({ round, qi, ph, rise }: { round: RoundOpen; qi: number; ph: boolean; rise: boolean }) {
-    const p = round.prompt;
-    return (
-      <div style={{ ...card, width: "100%", maxWidth: ph ? "100%" : 640, alignSelf: "center", padding: ph ? "16px 18px" : "24px 28px", display: "flex", flexDirection: "column", gap: 8, animation: rise ? "apt-rise 0.5s both" : undefined }}>
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: MONO, fontSize: 12, fontWeight: 700, letterSpacing: "0.18em", color: "#ff8cc0" }}>
-          <Icon i={SEC[p.section] || "calculator"} size={14} />
-          PROMPT {qi + 1} OF 7 · {p.section.toUpperCase()}
-        </span>
-        <h2 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, fontSize: ph ? (p.text.length > 40 ? 22 : 24) : 34, lineHeight: 1.2 }}>{nb(p.text)}</h2>
-        <span style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.12em", color: "#a9b6d3" }}>▲ rarer answers fly higher ▲</span>
-      </div>
-    );
-  }
+}
+
+// Module level on purpose: a component defined inside ActillionApp remounts on every render,
+// which restarted the rise animation 5 times a second during the countdown.
+function PromptCard({ round, qi, ph, rise }: { round: RoundOpen; qi: number; ph: boolean; rise: boolean }) {
+  const p = round.prompt;
+  return (
+    <div style={{ ...card, width: "100%", maxWidth: ph ? "100%" : 640, alignSelf: "center", padding: ph ? "16px 18px" : "24px 28px", display: "flex", flexDirection: "column", gap: 8, animation: rise ? "apt-rise 0.5s both" : undefined }}>
+      <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontFamily: MONO, fontSize: 12, fontWeight: 700, letterSpacing: "0.18em", color: "#ff8cc0" }}>
+        <Icon i={SEC[p.section] || "calculator"} size={14} />
+        PROMPT {qi + 1} OF 7 · {p.section.toUpperCase()}
+      </span>
+      <h2 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, fontSize: ph ? (p.text.length > 40 ? 22 : 24) : 34, lineHeight: 1.2 }}>{nb(p.text)}</h2>
+      <span style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.12em", color: "#a9b6d3" }}>▲ rarer answers fly higher ▲</span>
+    </div>
+  );
 }
 
 // ---------------------------------------------------------------------------------------------
