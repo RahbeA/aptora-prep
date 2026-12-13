@@ -20,6 +20,8 @@
 @keyframes apt-rays { to { transform: rotate(360deg) } }
 @keyframes apt-rise { 0% { transform: translateY(24px); opacity: 0 } 100% { transform: none; opacity: 1 } }
 @keyframes apt-pulse { 50% { opacity: .5 } }
+@keyframes act-fade { from { opacity: 0 } }
+@keyframes act-modal-in { from { opacity: 0; top: 32px } to { opacity: 1; top: 0 } }
 @keyframes act-grow { from { height: 0 } }
 @keyframes act-launch { 0% { transform: translateY(240px) scale(.8); opacity: 0 } 100% { transform: translateY(-24px) } }
 @keyframes act-streak { from { background-position-y: 0, 0, 0, 0, 0, 0 } to { background-position-y: 600px, 440px, 760px, 360px, 680px, 520px } }

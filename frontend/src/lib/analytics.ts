@@ -8,7 +8,8 @@ export type AnalyticsEvent =
   | "waitlist_form_start"
   | "waitlist_signup_success"
   | "diagnostic_start"
-  | "diagnostic_complete";
+  | "diagnostic_complete"
+  | "actillion_waitlist_modal";
 
 type Props = Record<string, string>;
 type Provider = (event: AnalyticsEvent, props: Props) => void;
