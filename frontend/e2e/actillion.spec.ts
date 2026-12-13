@@ -92,6 +92,17 @@ test("play a full Actillion run", async ({ page, context }) => {
   await page.getByLabel("Search every answer").fill("3/4");
   await shot(page, "10-answer-key");
 
+  // The waitlist form at the end of the run.
+  const waitlist = page.getByRole("form", { name: "Join the Aptora waitlist" });
+  await expect(page.getByRole("heading", { name: /climb this high on the real ACT or SAT/ })).toBeVisible();
+  await waitlist.getByLabel("First name").fill("Jordan");
+  await waitlist.getByLabel("Email address").fill(`jordan-${test.info().project.name}-${Date.now()}@example.com`);
+  await waitlist.scrollIntoViewIfNeeded();
+  await shot(page, "09b-waitlist-form");
+  await waitlist.getByRole("button", { name: "Get Early Access" }).click();
+  await expect(page.getByText("You're on the list!")).toBeVisible({ timeout: 10_000 });
+  await shot(page, "09c-waitlist-joined");
+
   // Copy result: the clipboard holds the share text and no answers.
   await page.getByRole("button", { name: "COPY RESULT" }).click();
   await expect(page.getByText("COPIED TO CLIPBOARD")).toBeVisible();

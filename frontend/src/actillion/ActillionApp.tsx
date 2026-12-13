@@ -432,7 +432,7 @@ export default function ActillionApp() {
               />
             )}
             {s.v === "share" && s.results && <SharePage r={s.results} ph={ph} copied={s.copied} copy={copy} back={() => go("res")} />}
-            {s.v === "sign" && <SignupPage ph={ph} streak={player?.streak || s.results?.logbook.streak || 0} back={() => go(s.results ? "res" : "home")} done={() => { load(); go("boards"); }} />}
+            {s.v === "sign" && <SignupPage ph={ph} streak={player?.streak || s.results?.logbook.streak || 0} back={() => go(s.results ? "res" : "home")} done={() => load().then(() => go("boards"))} />}
             {s.v === "boards" && <BoardsPage ph={ph} number={today?.number || 0} tab={s.tab} setTab={(tab) => set({ tab })} back={() => go("home")} goInvite={() => go("invite", { copied: false })} goSignup={() => go("sign")} />}
             {s.v === "invite" && <InvitePage back={() => go("boards")} />}
           </div>

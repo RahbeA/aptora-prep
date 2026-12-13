@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { WaitlistForm } from "../components/WaitlistForm";
+import { recordContentSource } from "../lib/source";
 import { AceMascot } from "./AceMascot";
 import { api, ApiError, type Board, type Results } from "./api";
 import { BANDS, hx, km, KM, SEC, shareLabel, TIERS, tk, type TierKey } from "./data";
@@ -41,6 +43,7 @@ type ResultsProps = {
 
 export function ResultsPage({ r, nextIn, copy, goHome, goBoards, goInvite, goSignup }: ResultsProps) {
   const score = r.score;
+  useEffect(() => recordContentSource("actillion", `${score}/700`), [score]);
   const better = Math.round(r.percentile);
   const alone = r.players <= 1;
   // The real score spread of today's finished runs (71 bins of 10 points), lightly smoothed.
@@ -181,6 +184,22 @@ export function ResultsPage({ r, nextIn, copy, goHome, goBoards, goInvite, goSig
         <span style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 24, lineHeight: 1.1 }}>Pop Quiz Party</span>
         <span style={{ fontSize: 14, color: "#cfe0ff" }}>Hot potato with a balloon. Answer and pass it before it pops. Last one standing wins.</span>
       </div>
+
+
+      <section aria-labelledby="act-waitlist" style={{ ...card, padding: 0, display: "flex", flexDirection: "column", borderColor: "rgba(90,169,255,0.7)" }}>
+        <div style={{ padding: "18px 18px 14px", display: "flex", flexDirection: "column", gap: 6 }}>
+          <span style={{ ...label, color: "#7cc4ff" }}>FROM THE MAKERS OF ACTILLION</span>
+          <h2 id="act-waitlist" style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, fontSize: 26, lineHeight: 1.15 }}>
+            Want to climb this high on the real ACT or SAT?
+          </h2>
+          <p style={{ margin: 0, color: "#cfe0ff" }}>
+            Aptora is a new ACT and SAT prep platform with structured courses, practice and progress tracking. Join the waitlist for early access.
+          </p>
+        </div>
+        <div style={{ margin: "0 10px 10px", padding: 18, background: "#fff", color: "#101c38", fontFamily: "'Inter Variable', Inter, system-ui, sans-serif" }}>
+          <WaitlistForm location="actillion_results" submitLabel="Get Early Access" source={{ content: "actillion", score: `${score}/700` }} />
+        </div>
+      </section>
 
       <AnswerKey r={r} />
 
