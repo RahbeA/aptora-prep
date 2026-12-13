@@ -306,16 +306,31 @@ class BoardsAndInvites(ApiBase):
         code = host.post(f"{API}/invite", format="json").json()["code"]
         guest = self.client_for()
         r = guest.get(f"/actillion/f/{code}/")
-        self.assertEqual((r.status_code, r["Location"]), (302, "/actillion/"))
-        self.assertEqual(Friendship.objects.count(), 0)
+        self.assertEqual((r.status_code, r["Location"]), (302, f"/actillion/?from={code}"))
+        self.assertEqual(Friendship.objects.count(), 0)  # a link preview bot stops here
+        guest.get(f"{API}/today")
+        self.assertEqual(Friendship.objects.count(), 0)  # still no player: nothing to connect
         _, play = self.start(guest)
         self.assertEqual(Friendship.objects.count(), 1)
         self.play_all(guest, play, [None] * 7)
-        board = host.get(f"{API}/leaderboards?board=friends").json()
+        board = host.get(f"{API}/leaderboards").json()
         self.assertEqual(board["friends"], 1)
-        self.assertEqual([row["name"] for row in board["rows"]], ["Climber"])
+        self.assertEqual([(r["name"], r["status"]) for r in board["today"]], [("Climber", "done"), ("You", "climbing")])
 
-    def test_friends_board_shows_names_and_only_friends(self):
+    def test_link_connects_someone_who_already_played_today(self):
+        host, hplay = self.start()
+        code = host.post(f"{API}/invite", format="json").json()["code"]
+        guest, gplay = self.start()
+        self.play_all(guest, gplay, [None] * 7)
+        guest.get(f"/actillion/f/{code}/")
+        self.assertEqual(Friendship.objects.count(), 1)
+        self.assertEqual(guest.get(f"{API}/today").json()["player"]["friends"], 1)
+        # Clicking the same link again, or your own link, changes nothing.
+        guest.get(f"/actillion/f/{code}/")
+        host.get(f"/actillion/f/{code}/")
+        self.assertEqual(Friendship.objects.count(), 1)
+
+    def test_friends_board_today_and_week(self):
         host, play = self.start()
         self.assertEqual(host.post(f"{API}/name", {"name": "  Maya  "}, format="json").json()["name"], "Maya")
         self.play_all(host, play, ["3/4"] + [None] * 6)
@@ -324,13 +339,50 @@ class BoardsAndInvites(ApiBase):
         guest.get(f"/actillion/f/{code}/")
         _, gplay = self.start(guest)
         self.play_all(guest, gplay, [None] * 7)
+        late = self.client_for()
+        late.get(f"/actillion/f/{code}/")
+        late.post(f"{API}/name", {"name": "Leo"}, format="json")  # joined, hasn't played yet
         stranger, splay = self.start()
         self.play_all(stranger, splay, ["27/36"] + [None] * 6)
-        board = guest.get(f"{API}/leaderboards").json()
-        self.assertEqual([(r["name"], r["me"]) for r in board["rows"]], [("Maya", False), ("You", True)])
+
+        board = host.get(f"{API}/leaderboards").json()
+        self.assertEqual(board["friends"], 2)
+        self.assertEqual(
+            [(r["rank"], r["name"], r["status"]) for r in board["today"]],
+            [(1, "You", "done"), (2, "Climber", "done"), (None, "Leo", "waiting")],
+        )
+        hscore = board["today"][0]["score"]
+        self.assertEqual([(r["name"], r["score"], r["days"]) for r in board["week"]][0], ("You", hscore, 1))
+        self.assertEqual(board["week"][-1]["rank"], None)  # Leo has no days yet
+        guest_board = guest.get(f"{API}/leaderboards").json()
+        self.assertEqual([r["name"] for r in guest_board["today"] if r["status"] == "done"], ["Maya", "You"])
         alone = stranger.get(f"{API}/leaderboards").json()
-        self.assertEqual((alone["friends"], [r["name"] for r in alone["rows"]]), (0, ["You"]))
+        self.assertEqual((alone["friends"], [r["name"] for r in alone["today"]]), (0, ["You"]))
         self.assertEqual(host.post(f"{API}/name", {"name": " "}, format="json").status_code, 400)
+
+    def test_add_friend_by_code(self):
+        host, _ = self.start()
+        code = host.post(f"{API}/invite", format="json").json()["code"]
+        guest, _ = self.start()
+        r = guest.post(f"{API}/friends", {"code": code.lower()}, format="json")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(host.get(f"{API}/leaderboards").json()["friends"], 1)
+        self.assertEqual(guest.post(f"{API}/friends", {"code": "nope"}, format="json").status_code, 404)
+        self.assertEqual(host.post(f"{API}/friends", {"code": code}, format="json").status_code, 400)
+
+    def test_inviter_card(self):
+        host, play = self.start()
+        host.post(f"{API}/name", {"name": "Maya"}, format="json")
+        code = host.post(f"{API}/invite", format="json").json()["code"]
+        visitor = self.client_for()
+        card = visitor.get(f"{API}/inviter/{code}").json()
+        self.assertEqual((card["name"], card["score"]), ("Maya", None))
+        self.play_all(host, play, ["3/4"] + [None] * 6)
+        card = visitor.get(f"{API}/inviter/{code}").json()
+        self.assertGreater(card["score"], 0)
+        self.assertNotIn("answers", json.dumps(card))
+        self.assertEqual(visitor.get(f"{API}/inviter/NOPE123").status_code, 404)
+        self.assertNotIn("actillion_player", visitor.cookies)  # looking doesn't make a player
 
     def test_no_accounts_or_schools(self):
         c, _ = self.start()

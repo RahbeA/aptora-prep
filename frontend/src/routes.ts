@@ -1,6 +1,6 @@
 import { diagnostics } from "./diagnostics";
 
-export type PageMeta = { path: string; title: string; description: string };
+export type PageMeta = { path: string; title: string; description: string; image?: string; imageAlt?: string };
 
 /** "/diagnostics/math/" -> "/diagnostics/math" */
 export const normalizePath = (path: string) => (path.length > 1 ? path.replace(/\/+$/, "") : path) || "/";
@@ -26,6 +26,8 @@ export const pages: PageMeta[] = [
     path: "/actillion",
     title: "Actillion: The Daily ACT & SAT Climb | Aptora",
     description: "7 prompts a day, 25 seconds each. Name a right answer nobody else thought of and fly higher. A free daily ACT and SAT game from Aptora.",
+    image: "/og-actillion.png",
+    imageAlt: "Actillion: the daily ACT and SAT climb. Ace rides a rocket trail into space.",
   },
   ...diagnostics.map((d) => ({
     path: `/diagnostics/${d.slug}`,

@@ -1,6 +1,7 @@
 import { CoursesSection } from "./components/CoursesSection";
 import { DiagnosticPage } from "./components/diagnostic/DiagnosticPage";
 import { DiagnosticsHub } from "./components/diagnostic/DiagnosticsHub";
+import { ActillionSection } from "./components/ActillionSection";
 import { DiagnosticsSection } from "./components/DiagnosticsSection";
 import { ActillionPage } from "./actillion/ActillionPage";
 import { BalancePage } from "./components/sims/BalancePage";
@@ -34,6 +35,7 @@ export default function App({ path = "/" }: { path?: string }) {
       <Navbar />
       <main id="main">
         <HeroSection />
+        <ActillionSection />
         <ProblemSection />
         <SolutionSection />
         <CoursesSection />

@@ -19,7 +19,14 @@ export function HeroSection() {
         <div className="mt-6 w-full max-w-2xl sm:mt-8">
           <WaitlistForm location="hero" compact />
         </div>
-        <a href="#preview" className="mt-8 text-sm font-semibold text-blue-deep hover:underline">
+        <a
+          href="/actillion"
+          className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy shadow-sm transition hover:border-blue hover:text-blue-deep"
+        >
+          <span className="rounded-full bg-navy px-2 py-0.5 font-mono text-[0.7rem] font-bold tracking-wider text-[#ffc53d]">NEW</span>
+          Play Actillion, the free daily ACT &amp; SAT game <span aria-hidden="true">→</span>
+        </a>
+        <a href="#preview" className="mt-4 text-sm font-semibold text-blue-deep hover:underline">
           See What's Coming
         </a>
       </div>

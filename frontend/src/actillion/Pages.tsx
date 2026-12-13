@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState, type CSSProperties, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { deviceJoined, useJoined } from "../lib/hooks";
 import { recordContentSource } from "../lib/source";
 import { AceMascot } from "./AceMascot";
 import { api, ApiError, type Board, type Results } from "./api";
 import { BANDS, hx, km, KM, SEC, shareLabel, TIERS, tk, type TierKey } from "./data";
 import { Icon } from "./Icon";
+import { drawCard } from "./shareCard";
 import { WaitlistModal } from "./WaitlistModal";
 import { btnGhost, btnPrimary, card, dashed, DISPLAY, iconBtn, label, MONO, sectionHead } from "./styles";
 
@@ -186,6 +187,8 @@ export function ResultsPage({ r, nextIn, copy, goHome, goBoards, goInvite }: Res
         </ul>
       </section>
 
+      <FriendsToday goBoards={goBoards} goInvite={goInvite} />
+
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <button type="button" onClick={copy} style={{ ...btnPrimary, minHeight: 56, fontSize: 15 }}>
           <Icon i="copy" size={17} />
@@ -328,9 +331,22 @@ const chip = (c: string, bg: string): CSSProperties => ({ minHeight: 44, padding
 export function SharePage({ r, ph, copied, copy, back }: { r: Results; ph: boolean; copied: boolean; copy: () => void; back: () => void }) {
   const [note, setNote] = useState("");
   const tiles = r.rounds.map((x) => tk(x.tier));
+  const [img, setImg] = useState("");
+  const blobRef = useRef<Blob | null>(null);
+  useEffect(() => {
+    let url = "";
+    drawCard(r).then((b) => {
+      blobRef.current = b;
+      url = URL.createObjectURL(b);
+      setImg(url);
+    }).catch(() => setNote("Couldn\u2019t draw the image. Copy the text instead."));
+    return () => {
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [r]);
   const shareImage = async () => {
     try {
-      const blob = await drawCard(r);
+      const blob = blobRef.current || (await drawCard(r));
       const file = new File([blob], `actillion-${r.number}.png`, { type: "image/png" });
       const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
       if (nav.share && nav.canShare?.({ files: [file] })) {
@@ -357,21 +373,12 @@ export function SharePage({ r, ph, copied, copy, back }: { r: Results; ph: boole
           COPIED TO CLIPBOARD
         </p>
       )}
-      <div style={{ alignSelf: "center", width: ph ? "100%" : 420, aspectRatio: "1", position: "relative", overflow: "hidden", background: "linear-gradient(180deg,#070d1f 0%,#16285e 55%,#3d8bf5 100%)", border: "2px solid #5aa9ff", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, padding: 20 }}>
-        <div aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(1.4px 1.4px at 14% 20%,#fff 60%,transparent 62%),radial-gradient(1.2px 1.2px at 70% 12%,#fff 60%,transparent 62%),radial-gradient(1.4px 1.4px at 86% 36%,#fff 60%,transparent 62%),radial-gradient(1px 1px at 30% 44%,#fff 60%,transparent 62%)", backgroundSize: "180px 180px", opacity: 0.8 }} />
-        <span style={{ position: "relative", fontFamily: DISPLAY, fontWeight: 900, fontSize: 34, letterSpacing: "0.03em" }}>
-          <span style={{ color: "#7cc4ff" }}>ACT</span>ILLION <span style={{ color: "#ffc53d" }}>#{r.number}</span>
-        </span>
-        <span style={{ position: "relative", fontFamily: MONO, fontSize: 64, fontWeight: 800, lineHeight: 1 }}>{r.score}</span>
-        <span style={{ position: "relative", fontFamily: MONO, fontSize: 14, fontWeight: 700, letterSpacing: "0.1em", color: "#cfe0ff" }}>+{km(r.score * KM)} · {r.band.name.toUpperCase()}</span>
-        <div role="img" aria-label={"Your 7 tiers: " + tiles.map((t) => (t ? t.n : "No answer")).join(", ")} style={{ position: "relative", display: "flex", gap: 6 }}>
-          {tiles.map((t, i) => (
-            <span key={i} style={{ width: 34, height: 34, background: t ? t.c : "rgba(255,255,255,0.1)", color: t ? "#101c38" : "#a9b6d3", display: "grid", placeItems: "center" }}>
-              <Icon i={t ? t.i : "minus"} size={17} />
-            </span>
-          ))}
-        </div>
-        <span style={{ position: "relative", fontFamily: MONO, fontSize: 12, letterSpacing: "0.1em", color: "#fff" }}>aptoraprep.com/actillion</span>
+      <div style={{ alignSelf: "center", width: ph ? "100%" : 380, aspectRatio: "4 / 5", position: "relative", background: "#0a1636", border: "2px solid #5aa9ff", boxShadow: "0 0 30px rgba(90,169,255,0.35)" }}>
+        {img ? (
+          <img src={img} alt={`Share image: Actillion #${r.number}, ${r.score} points, ${r.band.name}. Tiers: ${tiles.map((t) => (t ? t.n : "No answer")).join(", ")}.`} style={{ display: "block", width: "100%", height: "100%" }} />
+        ) : (
+          <p role="status" style={{ ...label, margin: 0, position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>DRAWING YOUR CARD…</p>
+        )}
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         <h2 style={{ ...label, margin: 0 }}>{copied ? "WHAT GOT COPIED" : "YOUR RESULT"}</h2>
@@ -389,111 +396,172 @@ export function SharePage({ r, ph, copied, copy, back }: { r: Results; ph: boole
   );
 }
 
-/** Draws the share card to a 1080×1080 PNG (no emoji fonts needed: tiers are colored squares with a letter). */
-async function drawCard(r: Results): Promise<Blob> {
-  if (document.fonts?.ready) await document.fonts.ready;
-  const S = 1080, c = document.createElement("canvas");
-  c.width = c.height = S;
-  const g = c.getContext("2d")!;
-  const grad = g.createLinearGradient(0, 0, 0, S);
-  grad.addColorStop(0, "#070d1f");
-  grad.addColorStop(0.55, "#16285e");
-  grad.addColorStop(1, "#3d8bf5");
-  g.fillStyle = grad;
-  g.fillRect(0, 0, S, S);
-  g.fillStyle = "#fff";
-  for (let i = 0; i < 60; i++) {
-    const x = (Math.sin(i * 91.7) * 0.5 + 0.5) * S, y = (Math.sin(i * 47.3) * 0.5 + 0.5) * S * 0.6;
-    g.globalAlpha = 0.5 + (i % 5) / 10;
-    g.fillRect(x, y, 3, 3);
-  }
-  g.globalAlpha = 1;
-  g.strokeStyle = "#5aa9ff";
-  g.lineWidth = 6;
-  g.strokeRect(3, 3, S - 6, S - 6);
-  g.textAlign = "center";
-  g.textBaseline = "middle";
-  g.font = "900 88px 'Gabarito Variable', Gabarito, sans-serif";
-  const title = `ACTILLION #${r.number}`;
-  const w = g.measureText(title).width, w1 = g.measureText("ACT").width, w2 = g.measureText("ACTILLION ").width;
-  const x0 = S / 2 - w / 2;
-  g.textAlign = "left";
-  g.fillStyle = "#7cc4ff";
-  g.fillText("ACT", x0, 300);
-  g.fillStyle = "#fff";
-  g.fillText("ILLION", x0 + w1, 300);
-  g.fillStyle = "#ffc53d";
-  g.fillText(`#${r.number}`, x0 + w2, 300);
-  g.textAlign = "center";
-  g.fillStyle = "#fff";
-  g.font = "800 170px 'JetBrains Mono Variable', 'JetBrains Mono', monospace";
-  g.fillText(String(r.score), S / 2, 470);
-  g.fillStyle = "#cfe0ff";
-  g.font = "700 38px 'JetBrains Mono Variable', 'JetBrains Mono', monospace";
-  g.fillText(`+${km(r.score * KM)} · ${r.band.name.toUpperCase()}`, S / 2, 600);
-  const size = 96, gap = 16, total = 7 * size + 6 * gap;
-  r.rounds.forEach((x, i) => {
-    const t = tk(x.tier);
-    const bx = S / 2 - total / 2 + i * (size + gap);
-    g.fillStyle = t ? t.c : "rgba(255,255,255,0.12)";
-    g.fillRect(bx, 680, size, size);
-    g.fillStyle = t ? "#101c38" : "#a9b6d3";
-    g.font = "800 40px 'JetBrains Mono Variable', 'JetBrains Mono', monospace";
-    g.fillText(t ? String(t.p) : "–", bx + size / 2, 680 + size / 2 + 2);
-  });
-  g.fillStyle = "#fff";
-  g.font = "500 34px 'JetBrains Mono Variable', 'JetBrains Mono', monospace";
-  g.fillText("aptoraprep.com/actillion", S / 2, 900);
-  return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error("no image"))), "image/png"));
-}
-
 // ------------------------------------------------------------------------------------ boards
 
 export function BoardsPage({ ph, number, back, goInvite }: { ph: boolean; number: number; back: () => void; goInvite: () => void }) {
   const [b, setB] = useState<Board | null>(null);
   const [err, setErr] = useState("");
+  const [tab, setTab] = useState<"today" | "week">("today");
+  const reload = () => api.board().then(setB).catch(() => setErr("Couldn\u2019t load the board. Try again in a moment."));
   useEffect(() => {
-    let live = true;
-    api.board().then((r) => live && setB(r)).catch(() => live && setErr("Couldn\u2019t load the board. Try again in a moment."));
-    return () => {
-      live = false;
-    };
+    reload();
   }, []);
-  const rankC = (i: number) => ["#ffc53d", "#e2e8f0", "#f0a35e"][i - 1] || "#a9b6d3";
   return (
     <>
-      <Back onClick={back} aria="Actillion home" title={`FRIENDS · #${number}`} />
+      <Back onClick={back} aria="Actillion home" title={`FRIENDS · #${b?.number ?? number}`} />
       {!b && !err && <p role="status" style={{ ...label, margin: 0 }}>LOADING…</p>}
       {err && <p role="alert" style={{ margin: 0, color: "#ffb347" }}>{err}</p>}
+      {b && !b.name && <NameCard onSaved={reload} />}
       {b && b.friends === 0 && (
         <div style={{ ...card, padding: 20, display: "flex", flexDirection: "column", alignItems: "center", gap: 8, textAlign: "center" }}>
           <AceMascot size={ph ? "84px" : "104px"} mood="curious" intro="look" />
           <h2 style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, fontSize: 24 }}>No friends here yet</h2>
-          <p style={{ margin: 0, color: "#cfe0ff" }}>Anyone who joins from your link shows up here, and you show up on theirs.</p>
+          <p style={{ margin: 0, color: "#cfe0ff" }}>Send your link. Anyone who opens it and plays shows up here, and you show up on theirs.</p>
           <button type="button" onClick={goInvite} style={{ ...btnPrimary, minHeight: 50, fontSize: 13, padding: "0 18px", alignSelf: "stretch" }}>INVITE FRIENDS</button>
         </div>
       )}
       {b && b.friends > 0 && (
         <>
-          <h2 style={{ ...label, margin: 0 }}>FRIENDS · TODAY</h2>
-          {b.rows.length === 0 && <p style={{ margin: 0, color: "#cfe0ff" }}>None of your friends has finished today\u2019s climb yet.</p>}
-          <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 5 }}>
-            {b.rows.map((r) => (
-              <li key={r.rank + r.name} aria-current={r.me ? "true" : undefined} style={{ display: "grid", gridTemplateColumns: "30px minmax(0,1fr) auto auto", gap: 10, alignItems: "center", minHeight: 50, padding: "0 12px", background: r.me ? "rgba(52,120,246,0.22)" : "rgba(255,255,255,0.04)", border: `1px solid ${r.me ? "#5aa9ff" : "rgba(255,255,255,0.08)"}` }}>
-                <span style={{ fontFamily: MONO, fontWeight: 800, color: rankC(r.rank) }}>{r.rank}</span>
-                <span style={{ fontWeight: 700 }}>{r.me ? "You" : r.name}</span>
-                <span style={{ fontFamily: MONO, fontSize: 12, color: "#7cc4ff" }}>{km(r.altitudeKm)}</span>
-                <span style={{ fontFamily: MONO, fontWeight: 800, fontSize: 17, minWidth: 36, textAlign: "right" }}>{r.score}</span>
-              </li>
+          <div role="tablist" aria-label="Leaderboard" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
+            {(["today", "week"] as const).map((t) => (
+              <button
+                key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
+                style={{ ...(tab === t ? btnPrimary : btnGhost), minHeight: 46, fontSize: 12, boxShadow: tab === t ? btnPrimary.boxShadow : "none" }}
+              >
+                {t === "today" ? "TODAY" : "THIS WEEK"}
+              </button>
             ))}
+          </div>
+          <p style={{ ...label, margin: 0, fontSize: 11 }}>
+            {b.friends} {b.friends === 1 ? "FRIEND" : "FRIENDS"} · {tab === "today" ? `ACTILLION #${b.number}` : "LAST 7 DAYS, POINTS ADDED UP"}
+          </p>
+          <ol role="tabpanel" style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 5 }}>
+            {tab === "today"
+              ? b.today.map((r, i) => (
+                  <BoardLine key={i} rank={r.rank} name={r.name} me={r.me}
+                    right={r.status === "done" ? String(r.score) : r.status === "climbing" ? "CLIMBING…" : "NOT YET"}
+                    sub={r.status === "done" && r.altitudeKm != null ? km(r.altitudeKm) : undefined} faded={r.status !== "done"} />
+                ))
+              : b.week.map((r, i) => (
+                  <BoardLine key={i} rank={r.rank} name={r.name} me={r.me} right={r.days ? String(r.score) : "–"}
+                    sub={`${r.days} ${r.days === 1 ? "DAY" : "DAYS"}`} faded={!r.days} />
+                ))}
           </ol>
-          <button type="button" onClick={goInvite} style={{ ...btnGhost, minHeight: 50, fontSize: 12 }}>
+          <button type="button" onClick={goInvite} style={{ ...btnGhost, minHeight: 50, fontSize: 13 }}>
             <Icon i="user-plus" size={16} />
-            INVITE FRIENDS
+            INVITE MORE FRIENDS
           </button>
         </>
       )}
+      {b && <AddByCode mine={b.code} onAdded={reload} />}
     </>
+  );
+}
+
+/** Today's Friends board in miniature on the results, so the race is right there. */
+function FriendsToday({ goBoards, goInvite }: { goBoards: () => void; goInvite: () => void }) {
+  const [b, setB] = useState<Board | null>(null);
+  useEffect(() => {
+    let live = true;
+    api.board().then((r) => live && setB(r)).catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+  if (!b) return null;
+  if (b.friends === 0) {
+    return (
+      <button type="button" onClick={goInvite} style={{ ...card, padding: "14px 16px", display: "flex", alignItems: "center", gap: 12, color: "#fff", cursor: "pointer", textAlign: "left" }}>
+        <span aria-hidden="true" style={{ width: 40, height: 40, flexShrink: 0, display: "grid", placeItems: "center", background: "rgba(255,197,61,0.16)", color: "#ffc53d" }}><Icon i="user-plus" size={20} /></span>
+        <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          <span style={{ ...label, fontSize: 11, color: "#ffc53d" }}>RACE YOUR FRIENDS</span>
+          <span style={{ fontSize: 14, color: "#e6efff" }}>Send your link and see who climbs highest, every day.</span>
+        </span>
+      </button>
+    );
+  }
+  const rows = b.today.slice(0, 5);
+  return (
+    <section aria-label="Friends today" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+      <SectionTitle sub={`${b.friends} ${b.friends === 1 ? "FRIEND" : "FRIENDS"}`}>FRIENDS TODAY</SectionTitle>
+      <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 5 }}>
+        {rows.map((r, i) => (
+          <BoardLine key={i} rank={r.rank} name={r.name} me={r.me}
+            right={r.status === "done" ? String(r.score) : r.status === "climbing" ? "CLIMBING…" : "NOT YET"}
+            faded={r.status !== "done"} />
+        ))}
+      </ol>
+      {b.today.length > rows.length && (
+        <button type="button" onClick={goBoards} style={{ background: "none", border: 0, color: "#7cc4ff", fontFamily: MONO, fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", minHeight: 44, cursor: "pointer" }}>
+          SEE ALL {b.today.length} ›
+        </button>
+      )}
+    </section>
+  );
+}
+
+function BoardLine({ rank, name, me, right, sub, faded }: { rank: number | null; name: string; me: boolean; right: string; sub?: string; faded?: boolean }) {
+  const rankC = rank ? ["#ffc53d", "#e2e8f0", "#f0a35e"][rank - 1] || "#a9b6d3" : "#5d6b8a";
+  return (
+    <li aria-current={me ? "true" : undefined} style={{ display: "grid", gridTemplateColumns: "30px minmax(0,1fr) auto", gap: 10, alignItems: "center", minHeight: 52, padding: "0 12px", background: me ? "rgba(23,50,122,0.95)" : "rgba(11,20,48,0.92)", border: `1px solid ${me ? "#5aa9ff" : "rgba(90,169,255,0.25)"}`, color: faded && !me ? "#cfe0ff" : "#fff" }}>
+      <span style={{ fontFamily: MONO, fontWeight: 800, color: rankC }}>{rank ?? "·"}</span>
+      <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontWeight: me ? 800 : 600 }}>{name}</span>
+      <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", lineHeight: 1.15 }}>
+        <span style={{ fontFamily: MONO, fontWeight: 800, fontSize: faded ? 11 : 16, letterSpacing: faded ? "0.12em" : 0, color: faded ? "#a9b6d3" : "#fff" }}>{right}</span>
+        {sub && <span style={{ fontFamily: MONO, fontSize: 10, color: "#7cc4ff", letterSpacing: "0.06em" }}>{sub}</span>}
+      </span>
+    </li>
+  );
+}
+
+function NameCard({ onSaved }: { onSaved: () => void }) {
+  const [name, setName] = useState("");
+  const [err, setErr] = useState("");
+  const save = async () => {
+    try {
+      await api.name(name);
+      onSaved();
+    } catch (e) {
+      setErr(e instanceof ApiError ? e.message.replace(/^./, (c) => c.toUpperCase()) + "." : "Couldn\u2019t save. Try again.");
+    }
+  };
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); save(); }} style={{ ...card, padding: 14, display: "flex", flexDirection: "column", gap: 8, borderColor: "rgba(255,197,61,0.6)" }}>
+      <label htmlFor="act-board-name" style={{ ...label, color: "#ffc53d" }}>FRIENDS SEE YOU AS “CLIMBER”. ADD YOUR FIRST NAME</label>
+      <div style={{ display: "flex", gap: 6 }}>
+        <input id="act-board-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={40} autoComplete="given-name" placeholder="Your first name" aria-invalid={!!err} style={{ flex: 1, minWidth: 0, height: 50, padding: "0 14px", background: "rgba(11,20,48,0.95)", border: "1.5px solid rgba(90,169,255,0.6)", color: "#fff", fontSize: 16 }} />
+        <button type="submit" style={{ ...btnPrimary, height: 50, padding: "0 16px", fontSize: 12 }}>SAVE</button>
+      </div>
+      {err && <p role="alert" style={{ margin: 0, fontSize: 14, color: "#ffb347" }}>{err}</p>}
+    </form>
+  );
+}
+
+function AddByCode({ mine, onAdded }: { mine: string; onAdded: () => void }) {
+  const [code, setCode] = useState("");
+  const [msg, setMsg] = useState<{ ok: boolean; t: string } | null>(null);
+  const add = async () => {
+    try {
+      const r = await api.addFriend(code.trim());
+      setMsg({ ok: true, t: `${r.name} is on your board now.` });
+      setCode("");
+      onAdded();
+    } catch (e) {
+      setMsg({ ok: false, t: e instanceof ApiError ? e.message.replace(/^./, (c) => c.toUpperCase()) + "." : "Couldn\u2019t add them. Try again." });
+    }
+  };
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); add(); }} style={{ display: "flex", flexDirection: "column", gap: 6, marginTop: 6 }}>
+      <label htmlFor="act-friend-code" style={{ ...label, color: "#cfe0ff" }}>GOT A FRIEND’S CODE?</label>
+      <div style={{ display: "flex", gap: 6 }}>
+        <input id="act-friend-code" value={code} onChange={(e) => setCode(e.target.value)} maxLength={16} autoCapitalize="characters" autoComplete="off" spellCheck={false} placeholder="Their code" style={{ flex: 1, minWidth: 0, height: 50, padding: "0 14px", background: "rgba(11,20,48,0.95)", border: "1.5px solid rgba(90,169,255,0.6)", color: "#fff", fontSize: 16, fontFamily: MONO, letterSpacing: "0.1em" }} />
+        <button type="submit" disabled={!code.trim()} style={{ ...btnGhost, height: 50, padding: "0 16px", fontSize: 12 }}>ADD</button>
+      </div>
+      {msg && <p role={msg.ok ? "status" : "alert"} style={{ margin: 0, fontSize: 14, color: msg.ok ? "#4ade80" : "#ffb347" }}>{msg.t}</p>}
+      <p style={{ margin: 0, fontFamily: MONO, fontSize: 12, color: "#a9b6d3", letterSpacing: "0.06em" }}>
+        YOUR CODE: <span style={{ color: "#fff", fontWeight: 800, letterSpacing: "0.14em" }}>{mine}</span>
+      </p>
+    </form>
   );
 }
 

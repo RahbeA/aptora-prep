@@ -8,6 +8,7 @@ export type PlayerSummary = {
   avg: number;
   bestScore: number;
   name: string;
+  friends: number;
   playId: string | null;
   finished?: boolean;
   score?: number;
@@ -71,8 +72,10 @@ export type Results = {
   player: { name: string };
 };
 
-export type BoardRow = { rank: number; name: string; score: number; altitudeKm: number; me: boolean };
-export type Board = { board: "friends"; friends: number; rows: BoardRow[] };
+export type TodayRow = { rank: number | null; name: string; score: number | null; altitudeKm: number | null; me: boolean; status: "done" | "climbing" | "waiting" };
+export type WeekRow = { rank: number | null; name: string; score: number; days: number; me: boolean };
+export type Board = { board: "friends"; number: number; friends: number; name: string; code: string; today: TodayRow[]; week: WeekRow[] };
+export type Inviter = { name: string; number: number; score: number | null; band: string | null };
 
 export class ApiError extends Error {
   status: number;
@@ -111,4 +114,6 @@ export const api = {
   board: () => call<Board>("/leaderboards"),
   invite: () => call<{ code: string; link: string; teaser: string }>("/invite", {}),
   name: (name: string) => call<{ ok: boolean; name: string }>("/name", { name }),
+  addFriend: (code: string) => call<{ ok: boolean; name: string }>("/friends", { code }),
+  inviter: (code: string) => call<Inviter>(`/inviter/${encodeURIComponent(code)}`),
 };
