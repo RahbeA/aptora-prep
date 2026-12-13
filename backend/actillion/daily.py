@@ -525,6 +525,7 @@ def answer_key(slot: PuzzlePrompt, your_key: str | None) -> dict:
         "order": slot.order,
         "section": slot.prompt.section,
         "text": slot.prompt.text,
+        "kind": slot.prompt.kind,
         "answered": answered,
         "answers": [
             {

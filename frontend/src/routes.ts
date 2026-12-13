@@ -22,6 +22,11 @@ export const pages: PageMeta[] = [
     title: "The Balance Scale: Free Algebra Simulator | Aptora",
     description: "Solve equations by keeping a scale level. A free interactive simulator from Aptora's ACT and SAT courses.",
   },
+  {
+    path: "/actillion",
+    title: "Actillion: The Daily ACT & SAT Climb | Aptora",
+    description: "7 prompts a day, 25 seconds each. Name a right answer nobody else thought of and fly higher. A free daily ACT and SAT game from Aptora.",
+  },
   ...diagnostics.map((d) => ({
     path: `/diagnostics/${d.slug}`,
     title: `${d.title}: Free ${d.subject} Diagnostic | Aptora`,
