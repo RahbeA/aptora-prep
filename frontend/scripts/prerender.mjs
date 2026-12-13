@@ -15,6 +15,8 @@ for (const page of pages) {
     .replace(/(<meta property="og:description" content=")[^"]*/, (_, a) => a + esc(page.description))
     .replace(/(<link rel="canonical" href=")[^"]*/, (_, a) => a + url)
     .replace(/(<meta property="og:url" content=")[^"]*/, (_, a) => a + url)
+    .replace(/(<meta property="og:image" content=")[^"]*/, (m, a) => (page.image ? a + `https://aptoraprep.com${page.image}` : m))
+    .replace(/(<meta property="og:image:alt" content=")[^"]*/, (m, a) => (page.imageAlt ? a + esc(page.imageAlt) : m))
     .replace("<!--app-->", () => render(page.path));
   const dir = new URL(page.path === "/" ? "./" : `.${page.path}/`, dist);
   mkdirSync(dir, { recursive: true });

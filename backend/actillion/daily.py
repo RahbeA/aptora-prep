@@ -411,6 +411,7 @@ def player_summary(player: Player, puzzle: Puzzle) -> dict:
         "avg": round(agg["avg"] or 0),
         "bestScore": agg["best"] or 0,
         "name": player.display_name,
+        "friends": len(friend_ids(player)),
         "playId": None,
     }
     if play:
@@ -555,34 +556,85 @@ def results_payload(play: Play) -> dict:
     }
 
 
-def _row(rank, play, me):
-    p = play.player
-    return {
-        "rank": rank,
-        "name": "You" if p.pk == me.pk else (p.display_name or "Climber"),
-        "score": play.score,
-        "altitudeKm": engine.altitude_km(play.score),
-        "me": p.pk == me.pk,
-    }
+MAX_FRIENDS = 200
 
 
-def _board(plays_qs, me: Player, limit=50) -> list[dict]:
-    plays = list(plays_qs.select_related("player").order_by("-score", "finished_at")[:limit])
-    rows = [_row(i + 1, p, me) for i, p in enumerate(plays)]
-    if not any(r["me"] for r in rows):
-        mine = plays_qs.filter(player=me).first()
-        if mine:
-            rank = plays_qs.filter(Q(score__gt=mine.score) | Q(score=mine.score, finished_at__lt=mine.finished_at)).count() + 1
-            rows.append(_row(rank, mine, me))
-    return rows
+def _who(p: Player, me: Player) -> str:
+    return "You" if p.pk == me.pk else (p.display_name or "Climber")
 
 
 def leaderboard(player: Player) -> dict:
-    """Today's Friends board: you plus everyone connected to you by an invite link."""
+    """The Friends board: you plus everyone connected to you by an invite link or code.
+
+    today: everyone, ranked by today's score; friends who haven't finished come last.
+    week: total of the last 7 puzzles, so one bad day doesn't sink you.
+    """
     puzzle = today_puzzle()
-    done = Play.objects.filter(puzzle=puzzle, finished_at__isnull=False)
-    ids = friend_ids(player) | {player.pk}
-    return {"board": "friends", "friends": len(ids) - 1, "rows": _board(done.filter(player_id__in=ids), player)}
+    ids = set(list(friend_ids(player))[:MAX_FRIENDS]) | {player.pk}
+    people = {p.pk: p for p in Player.objects.filter(pk__in=ids)}
+    plays = {p.player_id: p for p in Play.objects.filter(puzzle=puzzle, player_id__in=ids)}
+
+    done = sorted(
+        (p for p in plays.values() if p.finished_at),
+        key=lambda p: (-p.score, p.finished_at),
+    )
+    today, rank, last = [], 0, None
+    for i, play in enumerate(done):
+        if play.score != last:
+            rank, last = i + 1, play.score
+        today.append({"rank": rank, "name": _who(people[play.player_id], player), "score": play.score,
+                      "altitudeKm": engine.altitude_km(play.score), "me": play.player_id == player.pk,
+                      "status": "done"})
+    waiting = [pk for pk in ids if pk not in {p.player_id for p in done}]
+    for pk in sorted(waiting, key=lambda pk: (pk != player.pk, _who(people[pk], player).lower())):
+        status = "climbing" if pk in plays else "waiting"
+        today.append({"rank": None, "name": _who(people[pk], player), "score": None, "altitudeKm": None,
+                      "me": pk == player.pk, "status": status})
+
+    since = puzzle.date - dt.timedelta(days=6)
+    totals = {pk: {"total": 0, "days": 0} for pk in ids}
+    for pid, score in Play.objects.filter(
+        player_id__in=ids, finished_at__isnull=False, puzzle__date__gte=since, puzzle__date__lte=puzzle.date
+    ).values_list("player_id", "score"):
+        totals[pid]["total"] += score
+        totals[pid]["days"] += 1
+    order = sorted(ids, key=lambda pk: (-totals[pk]["total"], pk != player.pk, _who(people[pk], player).lower()))
+    week, rank, last = [], 0, None
+    for i, pk in enumerate(order):
+        t = totals[pk]
+        if t["total"] != last:
+            rank, last = i + 1, t["total"]
+        week.append({"rank": rank if t["days"] else None, "name": _who(people[pk], player), "score": t["total"],
+                     "days": t["days"], "me": pk == player.pk})
+
+    return {"board": "friends", "number": puzzle.number, "friends": len(ids) - 1, "name": player.display_name,
+            "code": player.invite_code, "today": today, "week": week}
+
+
+def add_friend(player: Player, code: str) -> dict:
+    code = "".join(ch for ch in str(code or "") if ch.isalnum())[:16]
+    other = Player.objects.filter(invite_code__iexact=code).first() if code else None
+    if other is None:
+        raise GameError("no climber has that code. check it and try again", 404)
+    if other.pk == player.pk:
+        raise GameError("that's your own code. send it to a friend instead")
+    befriend(player, other.invite_code)
+    return {"ok": True, "name": other.display_name or "Climber"}
+
+
+def inviter_card(code: str) -> dict | None:
+    """Who sent this invite link and how they did today. No answers in here."""
+    other = Player.objects.filter(invite_code=code).first() if code and code.isalnum() else None
+    if other is None:
+        return None
+    puzzle = today_puzzle()
+    play = Play.objects.filter(puzzle=puzzle, player=other, finished_at__isnull=False).first()
+    return {
+        "name": other.display_name or "",
+        "number": puzzle.number,
+        "score": play.score if play else None,
+        "band": band_for(play.score)[2] if play else None,
+    }
 
 
 def set_name(player: Player, name: str) -> str:

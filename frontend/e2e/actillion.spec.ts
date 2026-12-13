@@ -109,6 +109,9 @@ test("play a full Actillion run", async ({ page, context }) => {
   await page.waitForTimeout(4_000);
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
+  // With no friends yet, the results page invites them to race.
+  await expect(page.getByRole("button", { name: /^RACE YOUR FRIENDS/ })).toBeVisible();
+
   await page.getByRole("button", { name: "Round 1, show every answer" }).click();
   await expect(page.getByText("27/36  · you")).toBeVisible();
   await page.getByLabel("Search every answer").fill("3/4");
@@ -130,6 +133,7 @@ test("play a full Actillion run", async ({ page, context }) => {
   // Copy result: the clipboard holds the share text and no answers.
   await page.getByRole("button", { name: "COPY RESULT" }).click();
   await expect(page.getByText("COPIED TO CLIPBOARD")).toBeVisible();
+  await expect(page.getByRole("img", { name: /^Share image: Actillion #\d+/ })).toBeVisible({ timeout: 10_000 });
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toMatch(new RegExp(`^Actillion #\\d+ 🚀\\n${total}\\n.+\\naptoraprep\\.com/actillion$`, "u"));
   expect(copied).not.toMatch(/27\/36|Radon|89/);
@@ -162,4 +166,42 @@ test("play a full Actillion run", async ({ page, context }) => {
   await expect(page.getByRole("button", { name: "GET EARLY ACCESS" })).toHaveCount(0);
 
   expect(errors).toEqual([]);
+});
+
+test("friends: invite link banner, add by code, shared board", async ({ browser }) => {
+  // Ava names herself on the Friends board and gets her code.
+  const ava = await (await browser.newContext()).newPage();
+  await ava.goto("/actillion");
+  await ava.getByRole("link", { name: "LEADERBOARD", exact: true }).click();
+  await ava.getByLabel(/ADD YOUR FIRST NAME/).fill("Ava");
+  await ava.getByRole("button", { name: "SAVE" }).click();
+  const code = (await ava.getByText(/^YOUR CODE:/).locator("span").innerText()).trim();
+  expect(code).toMatch(/^[A-Za-z0-9]+$/);
+
+  // Her invite link lands on the game with a banner that names her.
+  const ben = await (await browser.newContext()).newPage();
+  await ben.goto(`/actillion/f/${code}/`);
+  await expect(ben.getByText("AVA INVITED YOU")).toBeVisible();
+  await expect(ben.getByText(/Ava hasn.t climbed yet today/)).toBeVisible();
+  await expect(ben).toHaveURL(/\/actillion\/?$/);
+  await shot(ben, "30-invited-banner");
+
+  // Cal adds her by code; both boards now show each other.
+  const cal = await (await browser.newContext()).newPage();
+  await cal.goto("/actillion");
+  await cal.getByRole("link", { name: "LEADERBOARD", exact: true }).click();
+  await cal.getByLabel(/GOT A FRIEND/).fill(code.toLowerCase());
+  await cal.getByRole("button", { name: "ADD", exact: true }).click();
+  await expect(cal.getByText("Ava is on your board now.")).toBeVisible();
+  await expect(cal.getByText("Ava", { exact: true })).toBeVisible();
+  await shot(cal, "31-board-with-friend");
+  await cal.getByLabel(/GOT A FRIEND/).fill("ZZZZZZZZ");
+  await cal.getByRole("button", { name: "ADD", exact: true }).click();
+  await expect(cal.getByRole("alert")).toContainText("No climber has that code");
+
+  await ava.reload();
+  await ava.getByRole("link", { name: "LEADERBOARD", exact: true }).click();
+  await expect(ava.getByText("Climber", { exact: true })).toBeVisible();
+  await ava.getByRole("tab", { name: "THIS WEEK" }).click();
+  await shot(ava, "32-board-week");
 });

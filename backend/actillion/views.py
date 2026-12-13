@@ -58,6 +58,8 @@ class GameView(APIView):
 
     def finalize_response(self, request, response, *args, **kwargs):
         response = super().finalize_response(request, response, *args, **kwargs)
+        if getattr(request, "actillion_player", None) is not None:
+            self.befriend_from_cookie(response)
         token = getattr(request, "actillion_new_token", None)
         if token:
             set_player_cookie(response, token)
@@ -91,8 +93,7 @@ class TodayView(GameView):
 class StartPlayView(GameView):
     def post(self, request):
         play = daily.start_play(self.player)
-        response = Response({"playId": str(play.pk), "number": play.puzzle.number})
-        return self.befriend_from_cookie(response)
+        return Response({"playId": str(play.pk), "number": play.puzzle.number})
 
 
 class OpenRoundView(GameView):
@@ -159,6 +160,29 @@ class InviteView(GameView):
         )
 
 
+class FriendsView(GameView):
+    """Add a friend by their invite code (the part after /f/ in their link)."""
+
+    throttle_classes = [BurstThrottle, SustainedThrottle, IPThrottle]
+
+    def post(self, request):
+        data = request.data if isinstance(request.data, dict) else {}
+        return Response(daily.add_friend(self.player, data.get("code", "")))
+
+
+class InviterView(GameView):
+    """Public: the name and today's score behind an invite link, for the "X invited you" banner."""
+
+    create_player = False
+    throttle_classes = [IPThrottle]
+
+    def get(self, request, code):
+        card = daily.inviter_card(code)
+        if card is None:
+            return Response({"ok": False, "detail": "unknown invite"}, status=404)
+        return Response(card)
+
+
 class NameView(GameView):
     """Optional first name for the Friends board. That's all we ask: no email, no account."""
 
@@ -170,10 +194,20 @@ class NameView(GameView):
 
 
 def invite_landing(request, code):
-    """aptoraprep.com/actillion/f/{code}: remember who invited this visitor, then show the game."""
-    response = HttpResponseRedirect("/actillion/")
-    if code.isalnum() and len(code) <= 16:
+    """aptoraprep.com/actillion/f/{code}: connect this visitor to whoever sent the link, then show the game.
+
+    A visitor who has played before is connected right away. A new visitor gets a cookie and is
+    connected on their first API call from the game, so link-preview bots never become friends.
+    """
+    ok = code.isalnum() and len(code) <= 16
+    response = HttpResponseRedirect(f"/actillion/?from={code}" if ok else "/actillion/")
+    if not ok:
+        return response
+    player = daily.player_for_token(request.COOKIES.get(COOKIE))
+    if player is not None:
+        daily.befriend(player, code)
+    else:
         response.set_cookie(
-            INVITE_COOKIE, code, max_age=60 * 60 * 24 * 7, httponly=True, secure=not settings.DEBUG, samesite="Lax"
+            INVITE_COOKIE, code, max_age=60 * 60 * 24 * 30, httponly=True, secure=not settings.DEBUG, samesite="Lax"
         )
     return response

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import "./actillion.css";
 import { AceMascot } from "./AceMascot";
-import { api, ApiError, type AnswerResult, type Results, type RoundOpen, type Today } from "./api";
+import { api, ApiError, type AnswerResult, type Inviter, type Results, type RoundOpen, type Today } from "./api";
 import { anc, easeInOutCubic, hx, km, KM, nb, ROUND_SECONDS, RULES, SEC, shareLabel, TIERS, tk, countdown, type TierKey } from "./data";
 import { Icon } from "./Icon";
 import { BoardsPage, InvitePage, ResultsPage, SharePage } from "./Pages";
@@ -45,6 +45,14 @@ const pts = (r: Res | undefined) => (r && r.ok ? r.points : 0);
 
 export default function ActillionApp() {
   const [s, setS] = useState<State>(INITIAL);
+  // Opened from a friend's link (/actillion/f/CODE redirects to /actillion/?from=CODE).
+  const [inviter, setInviter] = useState<Inviter | null>(null);
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("from");
+    if (!code || !/^[A-Za-z0-9]{1,16}$/.test(code)) return;
+    api.inviter(code).then(setInviter).catch(() => {});
+    window.history.replaceState(null, "", window.location.pathname);
+  }, []);
   const sr = useRef(s);
   sr.current = s;
   const set = useCallback((p: Partial<State>) => setS((prev) => ({ ...prev, ...p })), []);
@@ -382,6 +390,7 @@ export default function ActillionApp() {
         <Home
           s={s} ph={ph} nextIn={nextIn} launch={launch} copy={copy} toggleHow={() => set({ how: !s.how })}
           goResults={showResults} goBoards={() => go("boards")} goInvite={() => go("invite", { copied: false })}
+          inviter={inviter} dismissInviter={() => setInviter(null)}
         />
       )}
 
@@ -465,12 +474,38 @@ function PromptCard({ round, qi, ph, rise }: { round: RoundOpen; qi: number; ph:
 
 // ---------------------------------------------------------------------------------------------
 
+function InviterBanner({ inv, played, colW, goBoards, close }: { inv: Inviter; played: boolean; colW: number | string; goBoards: () => void; close: () => void }) {
+  const who = inv.name || "Your friend";
+  const line = inv.score != null
+    ? `${who} climbed ${inv.score} today and reached the ${inv.band}. ${played ? "See how you stack up." : "Can you go higher?"}`
+    : `${who} hasn\u2019t climbed yet today. ${played ? "You\u2019re ahead for now." : "Get there first."}`;
+  const tail = played ? "" : " Play and you\u2019ll be on each other\u2019s Friends board.";
+  return (
+    <div role="status" style={{ ...card, width: "100%", maxWidth: colW, marginTop: 12, padding: "12px 8px 12px 14px", display: "flex", alignItems: "center", gap: 10, borderColor: "rgba(255,197,61,0.7)", animation: "apt-rise 0.5s both" }}>
+      <span aria-hidden="true" style={{ width: 36, height: 36, flexShrink: 0, display: "grid", placeItems: "center", background: "rgba(255,197,61,0.16)", color: "#ffc53d" }}>
+        <Icon i="user-plus" size={18} />
+      </span>
+      <span style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
+        <span style={{ ...label, fontSize: 10, color: "#ffc53d" }}>{who.toUpperCase()} INVITED YOU</span>
+        <span style={{ fontSize: 14, fontWeight: 600, color: "#e6efff" }}>{line}{tail}</span>
+        {played && (
+          <a href="#boards" onClick={(e) => { e.preventDefault(); goBoards(); }} style={{ fontFamily: MONO, fontSize: 12, fontWeight: 700, color: "#7cc4ff", letterSpacing: "0.08em", minHeight: 28, display: "inline-flex", alignItems: "center" }}>SEE THE FRIENDS BOARD ›</a>
+        )}
+      </span>
+      <button type="button" onClick={close} aria-label="Dismiss" style={{ width: 44, height: 44, flexShrink: 0, background: "none", border: 0, color: "#a9b6d3", cursor: "pointer" }}>
+        <Icon i="x" size={16} />
+      </button>
+    </div>
+  );
+}
+
 type HomeProps = {
   s: State; ph: boolean; nextIn: string; launch: () => void; copy: () => void; toggleHow: () => void;
   goResults: () => void; goBoards: () => void; goInvite: () => void;
+  inviter: Inviter | null; dismissInviter: () => void;
 };
 
-function Home({ s, ph, nextIn, launch, copy, toggleHow, goResults, goBoards, goInvite }: HomeProps) {
+function Home({ s, ph, nextIn, launch, copy, toggleHow, goResults, goBoards, goInvite, inviter, dismissInviter }: HomeProps) {
   const today = s.today!;
   const p = today.player;
   const played = !!p?.finished;
@@ -488,6 +523,7 @@ function Home({ s, ph, nextIn, launch, copy, toggleHow, goResults, goBoards, goI
           <Icon i="user-plus" size={18} />
         </a>
       </div>
+      {inviter && <InviterBanner inv={inviter} played={played} colW={colW} goBoards={goBoards} close={dismissInviter} />}
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, marginTop: ph ? 28 : 24, textAlign: "center" }}>
         <h1 aria-label="Actillion" style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, fontSize: ph ? 52 : 84, lineHeight: 0.95, letterSpacing: "0.02em", color: "#101c38", textShadow: "0 3px 0 rgba(255,255,255,0.75)" }}>
           <span style={{ color: "#1b46a8" }}>ACT</span>ILLION
