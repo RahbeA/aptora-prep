@@ -111,37 +111,25 @@ test("play a full Actillion run", async ({ page, context }) => {
   expect(copied).not.toMatch(/27\/36|Radon|89/);
   await shot(page, "11-copied-result");
 
-  // Leaderboards: real data or labeled empty states.
+  // Leaderboard: just friends, with a labeled empty state.
   await page.getByRole("button", { name: "Back to results" }).click();
   await page.getByRole("button", { name: "LEADERBOARD" }).click();
-  await expect(page.getByRole("tab", { name: "MY SCHOOL" })).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByText("Add your school to join its board")).toBeVisible();
-  await shot(page, "23-empty-school-board");
-  await page.getByRole("tab", { name: "FRIENDS" }).click();
   await expect(page.getByText("No friends here yet")).toBeVisible();
-  await page.getByRole("tab", { name: "SCHOOL VS SCHOOL" }).click();
-  await expect(page.getByText(/No school has 5 finished runs yet|AVERAGE SCORE TODAY/)).toBeVisible();
+  await shot(page, "21-leaderboard-friends-empty");
 
-  // Invite.
-  await page.getByRole("tab", { name: "FRIENDS" }).click();
+  // Invite: an optional first name, then the spoiler-free teaser uses it.
   await page.getByRole("button", { name: "INVITE FRIENDS" }).click();
   await expect(page.getByText(/aptoraprep\.com\/actillion\/f\/\w+/)).toBeVisible();
-  await expect(page.getByText(new RegExp(`hit ${total} on Actillion #\\d+`))).toBeVisible();
+  await page.getByLabel(/YOUR FIRST NAME/).fill("Sam");
+  await page.keyboard.press("Enter");
+  await expect(page.getByText(new RegExp(`Sam hit ${total} on Actillion #\\d+`))).toBeVisible();
   await shot(page, "24-invite");
 
-  // Save the streak with a school, then the school board shows this run.
+  // Coming back today shows the finished run, not a new one.
   await page.goto("/actillion");
   await expect(page.getByText(/RUN #\d+ COMPLETE/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /LAUNCH/ })).toHaveCount(0);
   await shot(page, "17-already-played");
-  await page.getByRole("button", { name: "SEE RESULTS" }).click();
-  await page.getByRole("button", { name: "SAVE", exact: true }).click();
-  await shot(page, "19-save-your-streak");
-  await page.getByLabel("First name").fill("Sam");
-  await page.getByLabel("Email").fill(`sam-${test.info().project.name}-${Date.now()}@example.com`);
-  await page.getByLabel("School").fill("Riverside High");
-  await page.getByRole("button", { name: "SAVE MY STREAK" }).click();
-  await expect(page.getByText(/RIVERSIDE HIGH · TODAY|You’re Riverside High’s first player today/)).toBeVisible();
-  await shot(page, "20-leaderboard-my-school");
 
   expect(errors).toEqual([]);
 });

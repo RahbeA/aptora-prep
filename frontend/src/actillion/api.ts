@@ -4,15 +4,10 @@ import type { TierKey } from "./data";
 const API = ((import.meta.env.VITE_API_BASE_URL ?? "") as string).replace(/\/$/, "") + "/api/actillion";
 
 export type PlayerSummary = {
-  streak: number;
-  bestStreak: number;
-  endedStreak: number;
   played: number;
   avg: number;
   bestScore: number;
   name: string;
-  school: string | null;
-  signedUp: boolean;
   playId: string | null;
   finished?: boolean;
   score?: number;
@@ -70,18 +65,14 @@ export type Results = {
   rounds: { order: number; section: string; text: string; shown: string; tier: TierKey | null; points: number; others: number; mostCommon: string | null }[];
   key: { order: number; section: string; text: string; kind: string; answered: number; answers: KeyAnswer[] }[];
   band: { name: string; line: string; from: number; to: number };
-  logbook: { streak: number; played: number; avg: number; bestScore: number; bestStreak: number };
+  logbook: { played: number; avg: number; bestScore: number };
   resetsAt: string;
   shareText: string;
-  player: { name: string; signedUp: boolean; school: string | null };
+  player: { name: string };
 };
 
 export type BoardRow = { rank: number; name: string; score: number; altitudeKm: number; me: boolean };
-export type Board =
-  | { board: "school"; needsSchool: true; rows: [] }
-  | { board: "school"; needsSchool?: false; school: string; players: number; rows: BoardRow[] }
-  | { board: "friends"; friends: number; rows: BoardRow[] }
-  | { board: "schools"; rows: { rank: number; name: string; avg: number; players: number; me: boolean }[] };
+export type Board = { board: "friends"; friends: number; rows: BoardRow[] };
 
 export class ApiError extends Error {
   status: number;
@@ -117,10 +108,7 @@ export const api = {
   answer: (play: string, n: number, raw: string) => call<AnswerResult>(`/plays/${play}/rounds/${n}/answer`, { raw }),
   timeout: (play: string, n: number) => call<AnswerResult>(`/plays/${play}/rounds/${n}/timeout`, {}),
   results: (play: string) => call<Results>(`/plays/${play}/results`),
-  board: (board: string) => call<Board>(`/leaderboards?board=${board}`),
+  board: () => call<Board>("/leaderboards"),
   invite: () => call<{ code: string; link: string; teaser: string }>("/invite", {}),
-  schools: (q: string) => call<{ schools: { id: number; name: string; city: string; state: string }[] }>(`/schools?q=${encodeURIComponent(q)}`),
-  signup: (b: { name: string; email: string; school: string; schoolId?: number | null }) =>
-    call<{ ok: boolean; emailed: boolean; school: string | null; errors?: Record<string, string> }>("/signup", b),
-  login: (email: string) => call<{ ok: boolean }>("/login", { email }),
+  name: (name: string) => call<{ ok: boolean; name: string }>("/name", { name }),
 };

@@ -225,7 +225,8 @@ class DailyLoop(ApiBase):
         self.assertTrue(any(a["you"] and a["text"] == "33/44" for a in key1))
         self.assertEqual(body["rounds"][4]["mostCommon"], "(1, 3)")
         today = c.get(f"{API}/today").json()["player"]
-        self.assertEqual((today["finished"], today["score"], today["streak"]), (True, 405, 1))
+        self.assertEqual((today["finished"], today["score"], today["played"]), (True, 405, 1))
+        self.assertNotIn("streak", today)
 
     def test_results_only_after_round_seven(self):
         c, play = self.start()
@@ -274,7 +275,7 @@ class Rollover(ApiBase):
         self.play_all(c, play, [None] * 7)
         return c
 
-    def test_new_number_at_midnight_et_and_streaks(self):
+    def test_new_number_at_midnight_et(self):
         last = dt.datetime(2026, 12, 12, 23, 59, 59, tzinfo=ET)
         self.clock.when = last
         c = self.finish()
@@ -282,17 +283,14 @@ class Rollover(ApiBase):
         self.clock.when = last + dt.timedelta(seconds=1)  # 00:00:00 ET
         today = c.get(f"{API}/today").json()
         self.assertEqual((today["number"], today["date"]), (143, "2026-12-13"))
-        self.assertEqual(today["player"]["streak"], 1)  # yesterday's run still counts
+        self.assertEqual(today["player"]["played"], 1)  # yesterday's run still counts in the logbook
         self.assertIsNone(today["player"]["playId"])
         self.puzzle.refresh_from_db()
         self.assertEqual(self.puzzle.status, "archived")
         self.assertEqual(Puzzle.objects.get(date="2026-12-13").status, "live")
         self.assertEqual(Puzzle.objects.get(date="2026-12-13").slots.count(), 7)  # built by the fallback
         self.finish(c)
-        self.assertEqual(c.get(f"{API}/today").json()["player"]["streak"], 2)
-        self.clock.when = dt.datetime(2026, 12, 15, 9, 0, tzinfo=ET)
-        p = c.get(f"{API}/today").json()["player"]
-        self.assertEqual((p["streak"], p["endedStreak"], p["bestStreak"]), (0, 2, 2))
+        self.assertEqual(c.get(f"{API}/today").json()["player"]["played"], 2)
 
     def test_a_run_from_yesterday_cant_continue_after_midnight(self):
         self.clock.when = dt.datetime(2026, 12, 12, 23, 59, 50, tzinfo=ET)
@@ -317,40 +315,27 @@ class BoardsAndInvites(ApiBase):
         self.assertEqual(board["friends"], 1)
         self.assertEqual([row["name"] for row in board["rows"]], ["Climber"])
 
-    def test_school_board_and_school_vs_school(self):
-        clients = []
-        for i in range(6):
-            c, play = self.start()
-            r = c.post(f"{API}/signup", {"name": f"P{i}", "email": f"p{i}@example.com", "school": "Riverside High"}, format="json")
-            self.assertEqual(r.json()["school"], "Riverside High")
-            self.play_all(c, play, ["3/4"] * (i % 2) + [None] * (7 - i % 2))
-            clients.append(c)
-        board = clients[0].get(f"{API}/leaderboards?board=school").json()
-        self.assertEqual((board["school"], board["players"], len(board["rows"])), ("Riverside High", 6, 6))
-        self.assertEqual(sum(r["me"] for r in board["rows"]), 1)
-        vs = clients[0].get(f"{API}/leaderboards?board=schools").json()
-        self.assertEqual([(r["name"], r["players"]) for r in vs["rows"]], [("Riverside High", 6)])
-        lonely, _ = self.start()
-        self.assertTrue(lonely.get(f"{API}/leaderboards?board=school").json()["needsSchool"])
+    def test_friends_board_shows_names_and_only_friends(self):
+        host, play = self.start()
+        self.assertEqual(host.post(f"{API}/name", {"name": "  Maya  "}, format="json").json()["name"], "Maya")
+        self.play_all(host, play, ["3/4"] + [None] * 6)
+        code = host.post(f"{API}/invite", format="json").json()["code"]
+        guest = self.client_for()
+        guest.get(f"/actillion/f/{code}/")
+        _, gplay = self.start(guest)
+        self.play_all(guest, gplay, [None] * 7)
+        stranger, splay = self.start()
+        self.play_all(stranger, splay, ["27/36"] + [None] * 6)
+        board = guest.get(f"{API}/leaderboards").json()
+        self.assertEqual([(r["name"], r["me"]) for r in board["rows"]], [("Maya", False), ("You", True)])
+        alone = stranger.get(f"{API}/leaderboards").json()
+        self.assertEqual((alone["friends"], [r["name"] for r in alone["rows"]]), (0, ["You"]))
+        self.assertEqual(host.post(f"{API}/name", {"name": " "}, format="json").status_code, 400)
 
-    def test_signup_with_a_taken_email_sends_a_link_instead(self):
+    def test_no_accounts_or_schools(self):
         c, _ = self.start()
-        c.post(f"{API}/signup", {"name": "Maya", "email": "maya@example.com"}, format="json")
-        other, _ = self.start()
-        with mock.patch("waitlist.notify.deliver") as deliver:
-            body = other.post(f"{API}/signup", {"name": "Maya", "email": "MAYA@example.com"}, format="json").json()
-        self.assertTrue(body["emailed"])
-        link = deliver.call_args.args[1].split("\n\n")[1]
-        self.assertIn("/api/actillion/login/", link)
-        r = other.get(link.replace("http://testserver", ""))
-        self.assertEqual(r["Location"], "/actillion/?login=ok")
-        me = other.get(f"{API}/today").json()["player"]
-        self.assertEqual(me["name"], "Maya")
-
-    def test_signup_validation(self):
-        c, _ = self.start()
-        r = c.post(f"{API}/signup", {"name": "", "email": "nope"}, format="json")
-        self.assertEqual(set(r.json()["errors"]), {"name", "email"})
+        for path in ("signup", "login", "schools"):
+            self.assertEqual(c.post(f"{API}/{path}", {}, format="json").status_code, 404)
 
 
 @override_settings(ACTILLION_EPOCH="2026-07-24")

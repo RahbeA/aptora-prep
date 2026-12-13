@@ -11,8 +11,5 @@ urlpatterns = [
     path("plays/<uuid:play_id>/results", views.ResultsView.as_view()),
     path("leaderboards", views.LeaderboardView.as_view()),
     path("invite", views.InviteView.as_view()),
-    path("schools", views.SchoolSearchView.as_view()),
-    path("signup", views.SignupView.as_view()),
-    path("login", views.LoginRequestView.as_view()),
-    path("login/<str:token>", views.login_link),
+    path("name", views.NameView.as_view()),
 ]

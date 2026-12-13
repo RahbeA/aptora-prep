@@ -4,13 +4,13 @@ import { AceMascot } from "./AceMascot";
 import { api, ApiError, type AnswerResult, type Results, type RoundOpen, type Today } from "./api";
 import { anc, easeInOutCubic, hx, km, KM, nb, ROUND_SECONDS, RULES, SEC, shareLabel, TIERS, tk, countdown, type TierKey } from "./data";
 import { Icon } from "./Icon";
-import { BoardsPage, InvitePage, ResultsPage, SharePage, SignupPage } from "./Pages";
+import { BoardsPage, InvitePage, ResultsPage, SharePage } from "./Pages";
 import { btnGhost, btnPrimary, card, DISPLAY, hudBox, iconBtn, label, MONO, pill, BODY } from "./styles";
 import { World, type Cam } from "./World";
 
 export type Res = { ok: boolean; tier?: TierKey; points: number; shown?: string; share?: number; firstToSay?: boolean; mostCommon?: string };
 type Msg = { k: "no" | "fix"; t: string } | null;
-export type View = "loading" | "error" | "home" | "count" | "q" | "fly" | "rev" | "res" | "share" | "sign" | "boards" | "invite";
+export type View = "loading" | "error" | "home" | "count" | "q" | "fly" | "rev" | "res" | "share" | "boards" | "invite";
 
 type State = {
   v: View;
@@ -31,14 +31,13 @@ type State = {
   busy: boolean;
   results: Results | null;
   copied: boolean;
-  tab: "school" | "friends" | "schools";
   note: string;
   err: string;
 };
 
 const INITIAL: State = {
   v: "loading", today: null, playId: null, qi: 0, round: null, res: [], ans: "", msg: null, fix: "", t: ROUND_SECONDS, cd: 3,
-  cam: null, vel: 0, land: false, how: false, busy: false, results: null, copied: false, tab: "school", note: "", err: "",
+  cam: null, vel: 0, land: false, how: false, busy: false, results: null, copied: false, note: "", err: "",
 };
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -115,10 +114,7 @@ export default function ActillionApp() {
       const today = await api.today();
       sync(today.serverNow);
       const p = today.player;
-      const params = new URLSearchParams(window.location.search);
-      const note = params.get("login") === "ok" ? "You’re signed in. Your streak is saved." : params.get("login") === "expired" ? "That sign-in link expired. Ask for a new one from Save your streak." : "";
-      if (params.has("login")) window.history.replaceState(null, "", window.location.pathname);
-      set({ today, v: "home", playId: p?.playId ?? null, res: (p?.tiers || []).map((t) => ({ ok: !!t, tier: t || undefined, points: tk(t)?.p || 0 })), note });
+      set({ today, v: "home", playId: p?.playId ?? null, res: (p?.tiers || []).map((t) => ({ ok: !!t, tier: t || undefined, points: tk(t)?.p || 0 })) });
       if (p?.finished && p.playId) api.results(p.playId).then((results) => set({ results })).catch(() => {});
     } catch {
       set({ v: "error", err: "We couldn’t load today’s climb. Check your connection and try again." });
@@ -308,7 +304,7 @@ export default function ActillionApp() {
   const before = inQ || s.v === "fly" ? scoreAt(s.qi) : score;
   const alt = s.v === "home" ? 0 : before * KM;
   const cam: Cam = s.cam || (["home", "loading", "error"].includes(s.v) ? { a: 0, sp: 4, an: 0.825 } : { a: alt, sp: 13, an: anc(alt) });
-  const isPage = ["res", "share", "sign", "boards", "invite"].includes(s.v);
+  const isPage = ["res", "share", "boards", "invite"].includes(s.v);
   const worldView = isPage ? "page" : s.v === "loading" || s.v === "error" ? "home" : s.v;
   const today = s.today;
   const player = today?.player;
@@ -428,13 +424,12 @@ export default function ActillionApp() {
             {s.v === "res" && s.results && (
               <ResultsPage
                 r={s.results} nextIn={nextIn} copy={copy} goHome={() => { go("home"); load(); }} goBoards={() => go("boards")}
-                goInvite={() => go("invite", { copied: false })} goSignup={() => go("sign")}
+                goInvite={() => go("invite", { copied: false })}
               />
             )}
             {s.v === "share" && s.results && <SharePage r={s.results} ph={ph} copied={s.copied} copy={copy} back={() => go("res")} />}
-            {s.v === "sign" && <SignupPage ph={ph} streak={player?.streak || s.results?.logbook.streak || 0} back={() => go(s.results ? "res" : "home")} done={() => load().then(() => go("boards"))} />}
-            {s.v === "boards" && <BoardsPage ph={ph} number={today?.number || 0} tab={s.tab} setTab={(tab) => set({ tab })} back={() => go("home")} goInvite={() => go("invite", { copied: false })} goSignup={() => go("sign")} />}
-            {s.v === "invite" && <InvitePage back={() => go("boards")} />}
+            {s.v === "boards" && <BoardsPage ph={ph} number={today?.number || 0} back={() => go("home")} goInvite={() => go("invite", { copied: false })} />}
+            {s.v === "invite" && <InvitePage name={player?.name || ""} back={() => go("boards")} />}
           </div>
         </main>
       )}
@@ -478,9 +473,7 @@ function Home({ s, ph, nextIn, launch, copy, toggleHow, goResults, goBoards, goI
   const p = today.player;
   const played = !!p?.finished;
   const resuming = !!p?.playId && !p.finished && !!p.nextRound && p.nextRound > 1;
-  const broken = !!p && p.streak === 0 && p.endedStreak > 0;
   const colW = ph ? "100%" : 640;
-  const streakN = p?.streak ?? 0;
   const tiles = (p?.tiers || []).map((t) => (t ? { bg: tk(t)!.c, i: tk(t)!.i, ink: "#101c38", l: tk(t)!.n } : { bg: "rgba(255,255,255,0.1)", i: "minus" as const, ink: "#a9b6d3", l: "No answer" }));
   const boardLink = (e: React.MouseEvent) => { e.preventDefault(); goBoards(); };
   return (
@@ -489,10 +482,9 @@ function Home({ s, ph, nextIn, launch, copy, toggleHow, goResults, goBoards, goI
         <a href="#boards" onClick={boardLink} aria-label="Leaderboards" style={iconBtn}>
           <Icon i="trophy" size={18} />
         </a>
-        <span role="img" aria-label={`${streakN} day streak`} style={{ display: "inline-flex", alignItems: "center", gap: 6, height: 44, padding: "0 12px", background: "rgba(11,20,48,0.86)", border: "1.5px solid rgba(255,179,71,0.6)", color: "#ffb347", fontFamily: MONO, fontWeight: 700, fontSize: 16 }}>
-          <Icon i="flame" size={17} />
-          {streakN}
-        </span>
+        <a href="#invite" onClick={(e) => { e.preventDefault(); goInvite(); }} aria-label="Invite friends" style={iconBtn}>
+          <Icon i="user-plus" size={18} />
+        </a>
       </div>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, marginTop: ph ? 28 : 24, textAlign: "center" }}>
         <h1 aria-label="Actillion" style={{ margin: 0, fontFamily: DISPLAY, fontWeight: 900, fontSize: ph ? 52 : 84, lineHeight: 0.95, letterSpacing: "0.02em", color: "#101c38", textShadow: "0 3px 0 rgba(255,255,255,0.75)" }}>
@@ -503,7 +495,7 @@ function Home({ s, ph, nextIn, launch, copy, toggleHow, goResults, goBoards, goI
       </div>
       <div style={{ flex: 1, minHeight: 12 }} />
       <div style={{ display: "flex", justifyContent: "center", marginBottom: -6 }}>
-        <AceMascot key={"home" + played} size={ph ? "96px" : "128px"} mood={played ? "happy" : broken ? "encouraging" : "idle"} intro={broken ? "nod" : "look"} />
+        <AceMascot key={"home" + played} size={ph ? "96px" : "128px"} mood={played ? "happy" : "idle"} intro="look" />
       </div>
       <div style={{ width: "100%", maxWidth: colW, display: "flex", flexDirection: "column", gap: 10 }}>
         <div style={{ ...card, padding: "4px 14px" }}>
@@ -518,15 +510,6 @@ function Home({ s, ph, nextIn, launch, copy, toggleHow, goResults, goBoards, goI
             </ol>
           )}
         </div>
-        {broken && (
-          <div style={{ ...card, padding: "12px 14px", display: "flex", gap: 12, alignItems: "center", borderColor: "rgba(255,140,192,0.55)" }}>
-            <span style={{ display: "flex", color: "#ff8cc0" }}><Icon i="flame-kindling" size={22} /></span>
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontWeight: 700 }}>Your {p!.endedStreak}-day streak ended</span>
-              <span style={{ fontSize: 14, color: "#a9b6d3" }}>Best so far: {p!.bestStreak}. Today starts a new one.</span>
-            </div>
-          </div>
-        )}
         <div style={{ ...card, padding: "10px 14px", display: "flex", alignItems: "center", gap: 12, color: "#fff", borderColor: "rgba(255,197,61,0.55)" }}>
           <span aria-hidden="true" style={{ width: 44, height: 44, flexShrink: 0, borderRadius: "50%", background: "radial-gradient(circle at 35% 30%,#ffe08a,#ffc53d 55%,#e09b12)", display: "grid", placeItems: "center", color: "#101c38", fontFamily: MONO, fontSize: 9, fontWeight: 800, lineHeight: 1, textAlign: "center" }}>POP<br />QUIZ</span>
           <span style={{ display: "flex", flexDirection: "column", minWidth: 0, flex: 1 }}>

@@ -148,42 +148,16 @@ class PuzzlePromptStat(models.Model):
     timeouts = models.PositiveIntegerField(default=0)
 
 
-class School(models.Model):
-    name = models.CharField(max_length=120)
-    city = models.CharField(max_length=80, blank=True)
-    state = models.CharField(max_length=2, blank=True)
-    nces_id = models.CharField(max_length=20, null=True, blank=True, unique=True)
-
-    class Meta:
-        ordering = ["name"]
-
-    def __str__(self):
-        return f"{self.name} ({self.city}, {self.state})" if self.city else self.name
-
-
 class Player(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    user = models.OneToOneField(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL)
     anon_token_hash = models.CharField(max_length=64, unique=True, null=True, blank=True)
-    school = models.ForeignKey(School, null=True, blank=True, on_delete=models.SET_NULL, related_name="players")
+    # Optional first name, shown to friends on the Friends board. No email, no account.
     display_name = models.CharField(max_length=40, blank=True)
-    email = models.EmailField(blank=True)
     invite_code = models.CharField(max_length=16, unique=True)
     created_at = models.DateTimeField(auto_now_add=True)
-    # Cached for display; recomputed from Plays when a play finishes.
-    streak = models.PositiveIntegerField(default=0)
-    best_streak = models.PositiveIntegerField(default=0)
 
     def __str__(self):
         return self.display_name or f"Player {str(self.id)[:8]}"
-
-
-class PlayerToken(models.Model):
-    """Extra signed-in devices. The first device's token lives on Player.anon_token_hash."""
-
-    player = models.ForeignKey(Player, related_name="tokens", on_delete=models.CASCADE)
-    token_hash = models.CharField(max_length=64, unique=True)
-    created_at = models.DateTimeField(auto_now_add=True)
 
 
 class Friendship(models.Model):

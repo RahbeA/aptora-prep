@@ -1,23 +1,18 @@
 """DRF endpoints under /api/actillion/ (SPEC §6)."""
 
 from django.conf import settings
-from django.core import signing
-from django.core.validators import validate_email
-from django.core.exceptions import ValidationError
 from django.http import HttpResponseRedirect
-from django.db import transaction
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
-from rest_framework.throttling import ScopedRateThrottle, SimpleRateThrottle
+from rest_framework.throttling import SimpleRateThrottle
 from rest_framework.views import APIView
 
 from . import daily
-from .models import Player, PlayerToken, School
+from .models import Player
 
 COOKIE = "actillion_player"
 INVITE_COOKIE = "actillion_via"
 COOKIE_AGE = 60 * 60 * 24 * 730
-LOGIN_SALT = "actillion-login"
 
 
 def set_player_cookie(response, token: str) -> None:
@@ -140,7 +135,7 @@ class ResultsView(GameView):
 
 class LeaderboardView(GameView):
     def get(self, request):
-        return Response(daily.leaderboard(self.player, request.query_params.get("board", "school")))
+        return Response(daily.leaderboard(self.player))
 
 
 class InviteView(GameView):
@@ -164,102 +159,14 @@ class InviteView(GameView):
         )
 
 
-class SchoolSearchView(GameView):
-    create_player = False
+class NameView(GameView):
+    """Optional first name for the Friends board. That's all we ask: no email, no account."""
 
-    def get(self, request):
-        q = (request.query_params.get("q") or "").strip()
-        if len(q) < 2:
-            return Response({"schools": []})
-        rows = School.objects.filter(name__icontains=q)[:8]
-        return Response({"schools": [{"id": s.pk, "name": s.name, "city": s.city, "state": s.state} for s in rows]})
-
-
-def _send_login_link(request, player: Player) -> None:
-    from waitlist.notify import deliver
-
-    token = signing.dumps(str(player.pk), salt=LOGIN_SALT)
-    url = request.build_absolute_uri(f"/api/actillion/login/{token}")
-    body = (
-        f"Tap this link to sign in to Actillion and keep your {player.streak}-day streak on this device:\n\n"
-        f"{url}\n\nThe link works for 7 days. If you didn’t ask for it, ignore this email."
-    )
-    try:
-        deliver("Your Actillion sign-in link", body, [player.email])
-    except Exception:
-        import logging
-
-        logging.getLogger(__name__).exception("Actillion login email failed")
-
-
-class SignupView(GameView):
-    throttle_classes = [ScopedRateThrottle]
-    throttle_scope = "actillion_auth"
+    throttle_classes = [BurstThrottle, SustainedThrottle, IPThrottle]
 
     def post(self, request):
         data = request.data if isinstance(request.data, dict) else {}
-        name = " ".join(str(data.get("name", "")).split())[:40]
-        email = str(data.get("email", "")).strip().lower()[:254]
-        school_name = " ".join(str(data.get("school", "")).split())[:120]
-        errors = {}
-        if not name:
-            errors["name"] = "Add your first name."
-        try:
-            validate_email(email)
-        except ValidationError:
-            errors["email"] = "That email doesn’t look right."
-        if errors:
-            return Response({"ok": False, "errors": errors}, status=400)
-        existing = Player.objects.filter(email=email).exclude(pk=self.player.pk).first()
-        if existing:
-            # That email already has a streak. Don't reveal it here: email a sign-in link.
-            _send_login_link(request, existing)
-            return Response({"ok": True, "emailed": True})
-        with transaction.atomic():
-            school = None
-            if data.get("schoolId"):
-                school = School.objects.filter(pk=data.get("schoolId")).first()
-            if not school and school_name:
-                school = School.objects.filter(name__iexact=school_name).first() or School.objects.create(
-                    name=school_name
-                )
-            self.player.display_name, self.player.email = name, email
-            if school:
-                self.player.school = school
-            self.player.save(update_fields=["display_name", "email", "school"])
-        response = Response({"ok": True, "emailed": False, "school": school.name if school else None})
-        return self.befriend_from_cookie(response)
-
-
-class LoginRequestView(GameView):
-    create_player = False
-    throttle_classes = [ScopedRateThrottle]
-    throttle_scope = "actillion_auth"
-
-    def post(self, request):
-        data = request.data if isinstance(request.data, dict) else {}
-        email = str(data.get("email", "")).strip().lower()
-        player = Player.objects.filter(email=email).first() if email else None
-        if player:
-            _send_login_link(request, player)
-        return Response({"ok": True})  # same answer either way
-
-
-def login_link(request, token):
-    try:
-        player_id = signing.loads(token, salt=LOGIN_SALT, max_age=60 * 60 * 24 * 7)
-    except signing.BadSignature:
-        return HttpResponseRedirect("/actillion/?login=expired")
-    player = Player.objects.filter(pk=player_id).first()
-    if not player:
-        return HttpResponseRedirect("/actillion/?login=expired")
-    import secrets
-
-    new = secrets.token_urlsafe(32)
-    PlayerToken.objects.create(player=player, token_hash=daily.hash_token(new))
-    response = HttpResponseRedirect("/actillion/?login=ok")
-    set_player_cookie(response, new)
-    return response
+        return Response({"ok": True, "name": daily.set_name(self.player, data.get("name", ""))})
 
 
 def invite_landing(request, code):

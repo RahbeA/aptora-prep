@@ -131,7 +131,6 @@ REST_FRAMEWORK = {
         "actillion_burst": "10/second",
         "actillion_sustained": "200/minute",
         "actillion_ip": os.environ.get("ACTILLION_IP_THROTTLE", "6000/minute"),
-        "actillion_auth": "10/hour",
     },
     # Number of reverse proxies in front of Django, so throttling sees the real client IP.
     "NUM_PROXIES": int(os.environ.get("NUM_PROXIES", "0")),

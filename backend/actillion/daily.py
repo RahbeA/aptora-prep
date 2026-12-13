@@ -174,45 +174,7 @@ def create_player() -> tuple[Player, str]:
 def player_for_token(token: str | None) -> Player | None:
     if not token or len(token) > 100:
         return None
-    from .models import PlayerToken
-
-    h = hash_token(token)
-    player = Player.objects.filter(anon_token_hash=h).first()
-    if player:
-        return player
-    link = PlayerToken.objects.select_related("player").filter(token_hash=h).first()
-    return link.player if link else None
-
-
-def streaks(player: Player, today: dt.date | None = None) -> tuple[int, int, int]:
-    """(current streak, best streak, length of the streak that ended most recently)."""
-    today = today or et_date()
-    dates = sorted(
-        set(
-            Play.objects.filter(player=player, finished_at__isnull=False).values_list("puzzle__date", flat=True)
-        )
-    )
-    runs, run, prev = [], 0, None
-    for d in dates:
-        run = run + 1 if prev and (d - prev).days == 1 else 1
-        prev = d
-        runs.append((d, run))
-    best = max((r for _, r in runs), default=0)
-    current = 0
-    ended = 0
-    if runs:
-        last_date, last_run = runs[-1]
-        if (today - last_date).days <= 1:
-            current = last_run
-        else:
-            ended = last_run
-    return current, best, ended
-
-
-def refresh_streak(player: Player) -> None:
-    current, best, _ = streaks(player)
-    Player.objects.filter(pk=player.pk).update(streak=current, best_streak=max(best, player.best_streak))
-    player.streak, player.best_streak = current, max(best, player.best_streak)
+    return Player.objects.filter(anon_token_hash=hash_token(token)).first()
 
 
 def befriend(player: Player, code: str | None) -> bool:
@@ -418,7 +380,6 @@ def _maybe_finish(play: Play) -> None:
     play.finished_at = now()
     play.save(update_fields=["score", "finished_at"])
     cache.delete(f"actillion:hist:{play.puzzle_id}")
-    refresh_streak(play.player)
 
 
 # --------------------------------------------------------------------------
@@ -430,20 +391,14 @@ def band_for(score: int):
 
 
 def player_summary(player: Player, puzzle: Puzzle) -> dict:
-    current, best, ended = streaks(player, puzzle.date)
     finished = Play.objects.filter(player=player, finished_at__isnull=False)
     agg = finished.aggregate(avg=Avg("score"), best=Max("score"), n=Count("id"))
     play = Play.objects.filter(player=player, puzzle=puzzle).first()
     out = {
-        "streak": current,
-        "bestStreak": best,
-        "endedStreak": ended,
         "played": agg["n"],
         "avg": round(agg["avg"] or 0),
         "bestScore": agg["best"] or 0,
         "name": player.display_name,
-        "school": player.school.name if player.school else None,
-        "signedUp": bool(player.email),
         "playId": None,
     }
     if play:
@@ -581,10 +536,10 @@ def results_payload(play: Play) -> dict:
         "key": [answer_key(s, rounds[s.order].key) for s in slots],
         "band": {"name": band[2], "line": band[3], "from": band[0], "to": band[1]},
         "bands": [{"from": b[0], "to": b[1], "name": b[2], "line": b[3]} for b in BANDS],
-        "logbook": {k: summary[k] for k in ("streak", "played", "avg", "bestScore", "bestStreak")},
+        "logbook": {k: summary[k] for k in ("played", "avg", "bestScore")},
         "resetsAt": iso(next_reset()),
         "shareText": engine.share_text(puzzle.number, play.score, tiers),
-        "player": {"name": summary["name"], "signedUp": summary["signedUp"], "school": summary["school"]},
+        "player": {"name": summary["name"]},
     }
 
 
@@ -610,41 +565,18 @@ def _board(plays_qs, me: Player, limit=50) -> list[dict]:
     return rows
 
 
-def leaderboard(player: Player, board: str) -> dict:
+def leaderboard(player: Player) -> dict:
+    """Today's Friends board: you plus everyone connected to you by an invite link."""
     puzzle = today_puzzle()
     done = Play.objects.filter(puzzle=puzzle, finished_at__isnull=False)
-    if board == "school":
-        if not player.school_id:
-            return {"board": "school", "needsSchool": True, "rows": []}
-        qs = done.filter(player__school_id=player.school_id)
-        return {
-            "board": "school",
-            "school": player.school.name,
-            "players": qs.count(),
-            "rows": _board(qs, player),
-        }
-    if board == "friends":
-        ids = friend_ids(player) | {player.pk}
-        return {"board": "friends", "friends": len(ids) - 1, "rows": _board(done.filter(player_id__in=ids), player)}
-    if board == "schools":
-        rows = (
-            done.filter(player__school__isnull=False)
-            .values("player__school_id", "player__school__name")
-            .annotate(avg=Avg("score"), n=Count("id"))
-            .filter(n__gte=5)
-            .order_by("-avg")[:50]
-        )
-        return {
-            "board": "schools",
-            "rows": [
-                {
-                    "rank": i + 1,
-                    "name": r["player__school__name"],
-                    "avg": round(r["avg"]),
-                    "players": r["n"],
-                    "me": r["player__school_id"] == player.school_id,
-                }
-                for i, r in enumerate(rows)
-            ],
-        }
-    raise GameError("unknown board")
+    ids = friend_ids(player) | {player.pk}
+    return {"board": "friends", "friends": len(ids) - 1, "rows": _board(done.filter(player_id__in=ids), player)}
+
+
+def set_name(player: Player, name: str) -> str:
+    name = " ".join(str(name or "").split())[:40]
+    if not name:
+        raise GameError("add your first name")
+    player.display_name = name
+    player.save(update_fields=["display_name"])
+    return name
