@@ -137,13 +137,19 @@ def validate(kind, data, key=None, new=False):
             errs.append("Add at least one step.")
         from learning.models import FlashDeck, TrapCode
 
-        # A published lesson may only point at published questions; a draft lesson may use its own drafts
-        # (publishing it publishes them).
+        # A published lesson may only point at published questions; a draft lesson may also use drafts on its own
+        # skills (publishing it publishes them), never another lesson's.
+        from learning.blocks import question_refs
+
         live = Lesson.all_objects.filter(slug=key).first() if key and not new else None
         published = live is not None and live.status == Lesson.Status.PUBLISHED
-        questions = Question.objects.filter(status=Question.Status.PUBLISHED) if published else Question.objects.all()
+        own = set(data.get("skills") or [])
+        for slug, skill in Question.all_objects.filter(slug__in=question_refs(steps), status=Question.Status.DRAFT
+                                                       ).values_list("slug", "skill__slug"):
+            if published or skill not in own:
+                errs.append(f"Question {slug} is a draft; publish its lesson first.")
         errs += validate_steps(steps, BlockContext(
-            lambda slug: questions.filter(slug=slug).exists(),
+            lambda slug: Question.all_objects.filter(slug=slug).exists(),
             trap_exists=lambda c: TrapCode.objects.filter(code=c).exists(),
             deck_exists=lambda d: FlashDeck.all_objects.filter(slug=d).exists(),
             skill_exists=lambda k: Skill.objects.filter(slug=k, code__isnull=True).exists()))

@@ -236,11 +236,15 @@ class DraftQuestionAndPublishTests(TestCase):
         self.assertNotIn(self.qs[0].prompt, r.content.decode())
 
     def test_saving_and_review_only_cover_questions_the_student_may_see(self):
-        from learning.models import Answer, Question, ReviewItem
+        from django.core.management import call_command
 
+        from learning.models import Answer, PracticeForm, Question, ReviewItem
+
+        call_command("load_act_forms", form="A01", verbosity=0)  # a full-length (assessment) form
         hidden = [self.qs[0], Question.all_objects.filter(diagnostic=True).first(),
-                  Question.all_objects.filter(form_section__form__usage="full_length").first()]
-        for q in [h for h in hidden if h]:
+                  Question.all_objects.filter(form_section__form__usage=PracticeForm.Usage.ASSESSMENT).first()]
+        self.assertTrue(all(hidden), "every kind of hidden question exists in the test content")
+        for q in hidden:
             r = self.client.post(f"/api/learning/practice/questions/{q.id}/save/", {"saved": True}, content_type="application/json")
             self.assertEqual(r.status_code, 404, q.slug)
             ReviewItem.objects.create(user=self.user, question=q, saved=True)  # e.g. saved before it became hidden
@@ -257,8 +261,39 @@ class DraftQuestionAndPublishTests(TestCase):
         published = Lesson.objects.exclude(steps=[]).first()
         data = {"title": "T", "minutes": 5, "chapter": published.chapter.slug, "skills": [],
                 "steps": [{"kind": "check", "label": "Check", "question": self.qs[0].slug}]}
-        self.assertTrue(any("question" in e.lower() for e in validate("lesson", data, published.slug)))
-        self.assertFalse(any("question" in e.lower() for e in validate("lesson", data, self.lesson.slug)))
+        wanted = f"Question {self.qs[0].slug} is a draft; publish its lesson first."
+        self.assertIn(wanted, validate("lesson", data, published.slug))
+        # A draft lesson may use drafts on its own skills, not another lesson's.
+        self.assertIn(wanted, validate("lesson", data, self.lesson.slug))
+        self.assertNotIn(wanted, validate("lesson", {**data, "skills": [self.skill.slug]}, self.lesson.slug))
+
+    def test_publishing_never_publishes_another_lessons_draft(self):
+        from learning.publishing import set_lesson_status, unpublishable
+
+        other = Lesson.objects.exclude(pk=self.lesson.pk).exclude(steps=[]).first()
+        Lesson.all_objects.filter(pk=other.pk).update(
+            status=Lesson.Status.DRAFT, steps=other.steps + [{"kind": "check", "label": "Check", "question": self.qs[0].slug}])
+        other.refresh_from_db()
+        self.assertEqual(unpublishable(other), [f"Question {self.qs[0].slug} is a draft; publish its lesson first."])
+        with self.assertRaises(ValueError):
+            set_lesson_status(other, "published")
+        self.qs[0].refresh_from_db()
+        self.assertEqual(self.qs[0].status, "draft")
+
+    def test_a_saved_question_doesnt_open_in_the_tutor_once_its_lesson_is_unpublished(self):
+        from learning.models import ReviewItem
+        from learning.publishing import set_lesson_status
+        from learning.tutor import start
+
+        set_lesson_status(self.lesson, "published")
+        self.qs[0].refresh_from_db()
+        self.assertEqual(self.qs[0].status, "published")
+        ReviewItem.objects.create(user=self.user, question=self.qs[0], saved=True)  # saved while it was live
+        set_lesson_status(Lesson.all_objects.get(pk=self.lesson.pk), "draft")
+        self.qs[0].refresh_from_db()
+        self.assertEqual(self.qs[0].status, "draft")
+        convo = start(self.user, "mistake", question_id=self.qs[0].id)
+        self.assertTrue(convo is None or convo.question_id != self.qs[0].id)
 
     def test_ops_edits_never_change_status_and_new_lessons_start_as_drafts(self):
         from ops.content import apply

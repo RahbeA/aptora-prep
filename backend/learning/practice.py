@@ -416,7 +416,9 @@ def start_session(user, profile, data):
             return None, "That isn't a mastery check."
         skills = list(Skill.objects.filter(slug__in=step["skills"]).select_related("domain__section"))
         n = step["count"]
-        questions = choose(user, sections=list({sk.domain.section for sk in skills}), skills=skills, n=n, focus="any")
+        sections = {sk.domain.section for sk in skills}
+        # A course-map skill has no section: then don't filter by section at all (the skills already narrow it).
+        questions = choose(user, sections=None if None in sections else list(sections), skills=skills, n=n, focus="any")
         title = step.get("title") or "Mastery check"
         config = {"lesson": lesson.slug, "step": i, "skills": step["skills"], "pass_pct": step["pass_pct"]}
     else:  # pick

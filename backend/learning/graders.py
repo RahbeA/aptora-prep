@@ -338,8 +338,9 @@ class Order(Grader):
 
     def validate(self, q):
         items = _data(q).get("items")
-        if not isinstance(items, list) or len(items) < 2 or any(not str(x).strip() for x in items):
-            return ["data.items needs at least two items."]
+        # Three or more: with two, the one re-roll of a solved layout (see shuffled) would skew the odds.
+        if not isinstance(items, list) or len(items) < 3 or any(not str(x).strip() for x in items):
+            return ["data.items needs at least three items."]
         if self._perm(_key(q).get("order"), len(items)) is None:
             return ["key.order must be an ordering of every data.items index."]
         return []
@@ -488,8 +489,9 @@ class Match(Grader):
     def validate(self, q):
         d = _data(q)
         for side in ("left", "right"):
-            if not isinstance(d.get(side), list) or len(d[side]) < 2 or any(not str(x).strip() for x in d[side]):
-                return [f"data.{side} needs at least two items."]
+            # Three or more, as for order questions.
+            if not isinstance(d.get(side), list) or len(d[side]) < 3 or any(not str(x).strip() for x in d[side]):
+                return [f"data.{side} needs at least three items."]
         pairs = self._pairs(q, _key(q).get("pairs"))
         if not pairs:
             return ["key.pairs must pair indexes of data.left with indexes of data.right."]

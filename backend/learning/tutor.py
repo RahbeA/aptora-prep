@@ -103,7 +103,9 @@ def start(user, kind, question_id=None, text=""):
 
         item, q = None, None
         if question_id:
-            item = ReviewItem.objects.filter(user=user, question_id=question_id).select_related("question__skill").first()
+            item = (ReviewItem.objects.filter(user=user, question_id=question_id,
+                                              question__in=Question.all_objects.filter(visible_to(user)))
+                    .select_related("question__skill").first())
             q = item.question if item else (
                 Question.objects.filter(visible_to(user), id=question_id).select_related("skill").first())
         if q is None:  # no question asked for, or one this student may not open: their latest miss
