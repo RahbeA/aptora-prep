@@ -198,3 +198,22 @@ class GameCeilingTests(TestCase):
     def test_game_ceiling_is_below_mastered(self):
         self.assertLess(services.level_for(services.GAME_CEILING), 3)
         self.assertEqual(services.level_for(services.LEVEL_FLOORS[0][1]), 3)
+
+
+class GraphOnlyRowTests(SimpleTestCase):
+    """#74: services._answered decides whether a learning.Answer row holds an answer or only a saved graph."""
+
+    def row(self, **kw):
+        from learning.models import Answer
+
+        return Answer(**{"choice": None, "text": "", "response": None, **kw})
+
+    def test_rows_that_hold_an_answer(self):
+        for kw in ({"choice": 0}, {"choice": 3}, {"text": "4"}, {"text": " 0 "}, {"response": {"desmos": {}, "order": [1, 2]}},
+                   {"response": {"pairs": {}}}, {"choice": 0, "response": {"desmos": {"v": 1}}}):
+            self.assertTrue(services._answered(self.row(**kw)), kw)
+
+    def test_rows_that_hold_only_a_graph_or_nothing(self):
+        for kw in ({}, {"text": "   "}, {"response": {"desmos": {"v": 11}}}, {"response": {}}, {"response": ["desmos"]},
+                   {"response": "desmos"}, {"text": None}):
+            self.assertFalse(services._answered(self.row(**kw)), kw)

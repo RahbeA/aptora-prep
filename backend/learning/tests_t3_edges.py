@@ -1,5 +1,6 @@
 """#32 (T3) Desmos graph saves: the size limit at its edge, saves after grading, and other users."""
 import json
+import unittest
 
 from django.core.management import call_command
 from django.test import TestCase
@@ -102,3 +103,30 @@ class GraphEdgeTests(TestCase):
         Answer.objects.filter(attempt_id=pk, question_id=qid).update(response={"desmos": {"a": 1}, "note": "keep"})
         self.assertEqual(self.put(pk, {"question": qid, "graph": None}).status_code, 200)
         self.assertEqual(Answer.objects.get(attempt_id=pk, question_id=qid).response, {"note": "keep"})
+
+
+class SectionlessLessonTests(TestCase):
+    """#74 added `math` to lesson_payload with a fallback for a course-map unit that has no legacy section."""
+
+    @classmethod
+    def setUpTestData(cls):
+        from learning.tests import load_content
+
+        load_content()
+
+    @unittest.expectedFailure
+    def test_a_lesson_in_a_course_map_unit_without_a_section_loads(self):
+        """BUG: lesson_payload's new `math` fallback handles `section is None`, but the next line reads
+        `section.slug` for "course" (and `later` filters on that section), so such a lesson is a 500 before the
+        fallback can matter."""
+        from learning.models import Chapter, Domain, Lesson, StudyProfile
+
+        user = make_user("sectionless@example.com")
+        StudyProfile.objects.get_or_create(user=user)
+        self.client.force_login(user)
+        d = Domain.objects.create(slug="cm-math-unit", name="Map unit", code="ZZ-MATH-U99", section_code="MATH")
+        ch = Chapter.objects.create(domain=d, slug="cm-math-ch", name="Ch")
+        Lesson.objects.create(chapter=ch, slug="cm-math-lesson", title="L", steps=[{"kind": "text", "body": "Hi"}])
+        r = self.client.get("/api/learning/lessons/cm-math-lesson/")
+        self.assertEqual(r.status_code, 200)
+        self.assertTrue(r.json()["math"])
