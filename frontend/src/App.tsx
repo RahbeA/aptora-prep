@@ -61,6 +61,7 @@ const ParentSettings = lazy(() => import("./pages/parent/Settings"));
 const OpsLogin = lazy(() => import("./pages/ops/Login").then((m) => ({ default: m.OpsLogin })));
 const OpsAccept = lazy(() => import("./pages/ops/Login").then((m) => ({ default: m.OpsAccept })));
 const OpsAnalytics = lazy(() => import("./pages/ops/Analytics"));
+const OpsEvents = lazy(() => import("./pages/ops/Events"));
 const OpsDatabase = lazy(() => import("./pages/ops/Database"));
 const OpsUserDetail = lazy(() => import("./pages/ops/UserDetail"));
 const OpsContent = lazy(() => import("./pages/ops/Content"));
@@ -167,6 +168,7 @@ export default function App() {
         <Route path="/ops/login" element={<OpsLogin />} />
         <Route path="/ops/accept" element={<OpsAccept />} />
         <Route path="/ops/analytics" element={<OpsAnalytics />} />
+        <Route path="/ops/events" element={<OpsEvents />} />
         <Route path="/ops/database" element={<OpsDatabase />} />
         <Route path="/ops/database/users/:id" element={<OpsUserDetail />} />
         <Route path="/ops/database/:table" element={<OpsDatabase />} />
