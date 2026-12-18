@@ -1,0 +1,532 @@
+{
+  "slug": "act-math-building-a-model-from-a-situation",
+  "title": "Building a model from a situation",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U06",
+  "skill_ids": [
+    "ACT-MATH-U06-S02"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-word-problem-builder"
+  ],
+  "videos": [
+    "ACT-MATH-U06-S02-EXP-01",
+    "ACT-MATH-U06-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "\"By 8%\" is not \"by 8\".",
+      "code": "linear_vs_exponential",
+      "body": "A savings account starts at $500 and grows by 8% each year. Writing 500 + 0.08t adds 8 cents a year. A percent change multiplies the amount each year, so the model is exponential.",
+      "wrong": [
+        {
+          "m": "A = 500 + 0.08t"
+        },
+        {
+          "m": "adds $0.08 a year",
+          "note": "percent treated as a fixed amount"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "A = 500(1.08)^t",
+          "note": "multiply by 1 + 0.08 each year"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Same amount each step",
+          "d": "linear: start + rate x steps"
+        },
+        {
+          "t": "Same percent each step",
+          "d": "exponential: start x (1 ± r)^steps"
+        },
+        {
+          "t": "Check",
+          "d": "plug in t = 0 and t = 1 and compare with the story"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Name the quantities, then build.",
+      "body": [
+        "**Step 1, name things:** decide what the variable counts (minutes, boxes, years) and what the output measures, with units.",
+        "**Step 2, find the start and the change:** the start is the value at 0. The change is either a fixed amount per step (linear) or a fixed percent per step (exponential).",
+        "**Step 3, write and test:** write the equation or inequality, then test it with a value from the story. If the story says \"after 1 hour there are 62,\" your model should give 62 at 1.",
+        "**Limits:** \"at most\" means ≤, \"at least\" means ≥. Answers that count things (days, boxes) must be whole numbers, so round in the direction the situation allows."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Words",
+            "Model piece"
+          ],
+          "rows": [
+            [
+              "starts at 50",
+              "50 at x = 0"
+            ],
+            [
+              "increases by 5 each hour",
+              "+ 5x"
+            ],
+            [
+              "increases by 5% each hour",
+              "x (1.05)^x"
+            ],
+            [
+              "at most 1,200",
+              "≤ 1,200"
+            ]
+          ]
+        }
+      },
+      "aside": "Testing a model with t = 0 and t = 1 takes a few seconds and catches most setup errors, especially a percent written as a rate instead of a factor."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Building a model from a situation",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U06-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Name the variable and the output, with units.",
+        "Start value: the output at 0.",
+        "Fixed amount per step: linear. Fixed percent: exponential.",
+        "Test the model with numbers from the story.",
+        "At most: ≤. At least: ≥."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A fee that starts after a limit.",
+      "setup": {
+        "quote": "A phone plan costs $30 a month and includes 100 texts. Each text after the first 100 costs $0.10. Which equation gives the monthly cost C, in dollars, for t texts, where t > 100?\nA. C = 30 + 0.10t\nB. C = 30 + 0.10(t - 100)\nC. C = 30 + 0.10(100 - t)\nD. C = 30(0.10)^t"
+      },
+      "steps": [
+        {
+          "t": "Name the parts.",
+          "m": "base $30; only texts past 100 are charged"
+        },
+        {
+          "t": "Count the charged texts.",
+          "m": "t - 100"
+        },
+        {
+          "t": "Build.",
+          "m": "C = 30 + 0.10(t - 100)"
+        },
+        {
+          "t": "Test.",
+          "m": "t = 150: 30 + 0.10(50) = $35, matching 50 extra texts at 10 cents"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A charges every text. C is negative for t > 100. D is exponential."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Percent growth.",
+      "setup": {
+        "quote": "Algae covers 40 square meters of a pond and the area grows by 15% each week. Which model gives the area A, in square meters, after w weeks?\nA. A = 40 + 0.15w\nB. A = 40(0.15)^w\nC. A = 40 + 15w\nD. A = 40(1.15)^w"
+      },
+      "steps": [
+        {
+          "t": "Start.",
+          "m": "40 at w = 0"
+        },
+        {
+          "t": "Change.",
+          "m": "15% each week: multiply by 1 + 0.15 = 1.15"
+        },
+        {
+          "t": "Test.",
+          "m": "w = 1: 40(1.15) = 46, which is 40 plus 15% of 40"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A and C add a fixed amount. B multiplies by 0.15, which shrinks the area."
+        },
+        {
+          "t": "Answer.",
+          "m": "D"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Building a model from a situation: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U06-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "A pool holds 9,000 gallons and a pump removes 150 gallons per minute.",
+        "Variable: m minutes. Output: gallons left.",
+        "Start 9,000; change -150 per minute: G = 9,000 - 150m.",
+        "Test m = 0 and m = 60: 9,000 and 0. The pool is empty after an hour."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u06-s02-check-drain"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u06-s02-check-days"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u06-s02-check-factor"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u06-s02-check-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Model-building check",
+      "skills": [
+        "ACT-MATH-U06-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Building a model from a situation",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Name",
+              "d": "variable and output, with units"
+            },
+            {
+              "t": "Linear",
+              "d": "start + rate x steps",
+              "ex": "G = 500 - 12m"
+            },
+            {
+              "t": "Exponential",
+              "d": "start x (1 ± r)^steps",
+              "ex": "12,000(1.03)^t"
+            },
+            {
+              "t": "After a limit",
+              "d": "charge only the part past it",
+              "ex": "0.10(t - 100)"
+            },
+            {
+              "t": "Inequalities",
+              "d": "at most ≤, at least ≥",
+              "ex": "180 + 40b ≤ 1,200"
+            },
+            {
+              "t": "Test",
+              "d": "plug in 0 and 1 and compare with the story"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U06-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s02-check-drain",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A tank holds 500 gallons of water and drains at 12 gallons per minute. Which equation gives the number of gallons G left in the tank after m minutes?",
+      "choices": [
+        "G = 500 - 12m",
+        "G = 500 + 12m",
+        "G = 12m - 500",
+        "G = 500(0.12)^m"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "wrong_order",
+        "3": "linear_vs_exponential"
+      },
+      "explanation": "Start at 500 and take away 12 for each minute: G = 500 - 12m.",
+      "feedback": {
+        "1": "Draining lowers the amount, so the 12m is subtracted.",
+        "2": "This gives -500 at m = 0, not 500.",
+        "3": "The tank loses a fixed 12 gallons a minute, not a percent."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s02-check-days",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "A bus tour must finish within 250 minutes. Driving between sites takes 40 minutes in all, and each stop at a site takes 25 minutes. What is the greatest number of stops the tour can make?",
+      "explanation": "40 + 25s ≤ 250 gives 25s ≤ 210, so s ≤ 8.4. Stops come in whole numbers, so the answer is 8. Nine stops would take 40 + 225 = 265 minutes.",
+      "spr_answers": [
+        "8"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s02-check-factor",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A car is worth $18,000 and loses 12% of its value each year. A student wrote a model for its value after t years. Which step has the first mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "starts at $18,000; loses 12% per year"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Starting value.",
+            "m": "18,000 at t = 0"
+          },
+          {
+            "t": "Yearly factor.",
+            "m": "each year the value is multiplied by 0.12"
+          },
+          {
+            "t": "Model.",
+            "m": "V = 18,000(0.12)^t"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Losing 12% keeps 88%: multiply by 1 - 0.12 = 0.88, so V = 18,000(0.88)^t.",
+        "trap": "factor_vs_rate"
+      },
+      "explanation": "0.12 is the part lost each year. The factor is the part kept, 0.88. With 0.12 the car would be worth only $2,160 after one year."
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s02-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each situation to its model, where x is the number of hours.",
+      "data": {
+        "left": [
+          "Starts at 50 and increases by 5 each hour.",
+          "Starts at 50 and increases by 5% each hour.",
+          "Starts at 50 and decreases by 5 each hour.",
+          "Starts at 50 and decreases by 5% each hour."
+        ],
+        "right": [
+          "y = 50 + 5x",
+          "y = 50(1.05)^x",
+          "y = 50 - 5x",
+          "y = 50(0.95)^x"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "linear_vs_exponential"
+      },
+      "explanation": "A fixed amount is added or subtracted: linear. A fixed percent multiplies by 1 + r or 1 - r: exponential."
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s02-mastery-pages",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A printer has already printed 45 pages and prints 18 more pages each minute. Which equation can be solved to find the number of minutes m until it has printed 300 pages in all?",
+      "choices": [
+        "18m = 300",
+        "45m + 18 = 300",
+        "300 + 18m = 45",
+        "45 + 18m = 300"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "dropped_term",
+        "1": "wrong_feature",
+        "2": "wrong_order"
+      },
+      "explanation": "Start at the 45 pages already printed and add 18 for each minute until the total is 300.",
+      "feedback": {
+        "0": "This ignores the 45 pages already printed.",
+        "1": "This treats 45 as the rate and 18 as the starting amount.",
+        "2": "The total of 300 belongs on its own side; this starts at 300."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s02-mastery-growth",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A town has 12,000 residents, and its population grows by 3% each year. Which model gives the population P after t years?",
+      "choices": [
+        "P = 12,000(0.03)^t",
+        "P = 12,000(1.03)^t",
+        "P = 12,000 + 0.03t",
+        "P = 12,000(1.3)^t"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "factor_vs_rate",
+        "2": "linear_vs_exponential",
+        "3": "arithmetic_error"
+      },
+      "explanation": "Growing by 3% multiplies the population by 1 + 0.03 = 1.03 each year.",
+      "feedback": {
+        "0": "0.03 is the rate; multiplying by it would shrink the town.",
+        "2": "This adds 0.03 people a year.",
+        "3": "3% is 0.03, so the factor is 1.03, not 1.3."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s02-mastery-crew",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A crew of 6 painters can paint a building in 10 days. Working at the same rate, how many days would it take a crew of 4 painters?",
+      "choices": [
+        "8",
+        "12",
+        "15",
+        "6.67"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "additive_reasoning",
+        "1": "additive_reasoning",
+        "3": "reversed_ratio"
+      },
+      "explanation": "The job takes 6 x 10 = 60 worker-days. With 4 workers: 60 / 4 = 15 days. Fewer workers means more days.",
+      "feedback": {
+        "0": "Two fewer workers doesn't mean two fewer days; it takes longer.",
+        "1": "The time doesn't grow by 2 days; it grows in proportion.",
+        "3": "10 x 4/6 assumes fewer workers finish faster."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s02-mastery-van",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A van can carry at most 1,200 pounds. The driver weighs 180 pounds and each box weighs 40 pounds. Which inequality describes the number of boxes b the van can carry with the driver?",
+      "choices": [
+        "180 + 40b ≥ 1,200",
+        "180 + 40b ≤ 1,200",
+        "40 + 180b ≤ 1,200",
+        "40b ≤ 1,200"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_inequality",
+        "2": "wrong_feature",
+        "3": "dropped_term"
+      },
+      "explanation": "The total weight, the driver plus 40 pounds per box, must be at most 1,200: 180 + 40b ≤ 1,200.",
+      "feedback": {
+        "0": "\"At most\" means the total can't go over 1,200, so use ≤.",
+        "2": "The 40 goes with b because each box weighs 40 pounds.",
+        "3": "The driver's 180 pounds count toward the limit."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s02-mastery-garden",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A rectangular garden is 4 feet longer than it is wide, and its perimeter is 56 feet. What is the width of the garden, in feet?",
+      "explanation": "Let w be the width. 2w + 2(w + 4) = 56, so 4w + 8 = 56, 4w = 48, w = 12. Check: 12 by 16 gives 2(12) + 2(16) = 56.",
+      "spr_answers": [
+        "12"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "First step in building a model",
+      "back": "Name the variable and the output, with units."
+    },
+    {
+      "front": "Fixed amount per step",
+      "back": "Linear: y = start + rate x steps."
+    },
+    {
+      "front": "Fixed percent per step",
+      "back": "Exponential: y = start x (1 ± r)^steps."
+    },
+    {
+      "front": "\"At most\" / \"at least\"",
+      "back": "≤ / ≥"
+    },
+    {
+      "front": "Counting answers (days, boxes)",
+      "back": "Round in the direction the situation allows, then check."
+    }
+  ]
+}

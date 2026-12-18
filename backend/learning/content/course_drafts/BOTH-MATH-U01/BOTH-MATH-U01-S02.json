@@ -1,0 +1,690 @@
+{
+  "slug": "both-math-linear-equations-with-no-solution-or-infinitely-many-solutions",
+  "title": "Linear equations with no solution or infinitely many solutions",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U01",
+  "skill_ids": [
+    "BOTH-MATH-U01-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "graph",
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U01-S02-EXP-01",
+    "BOTH-MATH-U01-S02-DESMOS-01",
+    "BOTH-MATH-U01-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "When x disappears, read what's left.",
+      "code": "solution_count",
+      "body": "If the x-terms cancel, the leftover statement decides everything. A true statement like -5 = -5 means every x works. A false one like 3 = 8 means none does. Neither means x = 0.",
+      "wrong": [
+        {
+          "m": "4(x - 2) + 3 = 4x - 5. Solve.",
+          "note": "the question"
+        },
+        {
+          "m": "4x - 5 = 4x - 5, so 0 = 0 and x = 0",
+          "note": "turned 0 = 0 into x = 0"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Subtracting 4x leaves -5 = -5, which is always true: infinitely many solutions",
+          "note": "read the leftover statement"
+        }
+      ],
+      "fix": [
+        {
+          "t": "True leftover (like 7 = 7)",
+          "d": "infinitely many solutions"
+        },
+        {
+          "t": "False leftover (like 7 = 2)",
+          "d": "no solution"
+        },
+        "Simplify both sides fully before you compare.",
+        "x-terms that don't cancel mean exactly one solution."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Compare the x-coefficients, then the constants.",
+      "body": [
+        "**Simplify both sides** into the form ax + b = cx + d.",
+        "**Different coefficients (a ≠ c):** exactly one solution.",
+        "**Same coefficients, different constants (a = c, b ≠ d):** no solution. On a graph the two sides are parallel lines.",
+        "**Same coefficients, same constants:** infinitely many solutions. Both sides are the same line."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Equation",
+            "Simplified",
+            "Solutions"
+          ],
+          "rows": [
+            [
+              "2(x + 3) = 2x + 6",
+              "2x + 6 = 2x + 6",
+              "infinitely many"
+            ],
+            [
+              "2(x + 3) = 2x + 1",
+              "2x + 6 = 2x + 1",
+              "none"
+            ],
+            [
+              "2(x + 3) = 3x + 1",
+              "2x + 6 = 3x + 1",
+              "one: x = 5"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** the common version gives an equation with a constant and asks which value makes it have no solution or infinitely many. Match the x-coefficients first, then decide what the constants must do."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Linear equations with no solution or infinitely many solutions",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U01-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Simplify both sides to ax + b = cx + d.",
+        "Different x-coefficients: one solution.",
+        "Same x-coefficients, different constants: no solution.",
+        "Everything the same: infinitely many solutions."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Two sides as lines",
+      "engine": "graph",
+      "prompt": "Think of 2x + 1 = (right side) as two lines. The left side is y = 2x + 1. Build the right side.",
+      "config": {
+        "modes": [
+          "line"
+        ],
+        "start": {
+          "mode": "line",
+          "m": 1,
+          "b": 0
+        },
+        "goals": [
+          {
+            "text": "Make a right side that gives no solution: parallel to y = 2x + 1, above it",
+            "when": {
+              "m": 2,
+              "b": {
+                "min": 2,
+                "max": 10
+              }
+            }
+          },
+          {
+            "text": "Make a right side that gives infinitely many solutions",
+            "when": {
+              "m": 2,
+              "b": 1
+            }
+          }
+        ],
+        "win": "Parallel lines never meet, so no x makes the sides equal. The same line meets itself everywhere."
+      }
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Match the coefficients for no solution.",
+      "setup": {
+        "lines": [
+          "3(x - 4) + ax = 7x + 2\nIn the equation above, a is a constant. For what value of a does the equation have no solution?",
+          "A. 4",
+          "B. 7",
+          "C. -4",
+          "D. 10"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Simplify the left side.",
+          "m": "(3 + a)x - 12 = 7x + 2"
+        },
+        {
+          "t": "Match the x-coefficients.",
+          "m": "3 + a = 7, so a = 4"
+        },
+        {
+          "t": "Check the constants.",
+          "m": "-12 isn't 2, so the sides never agree: no solution"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B is the coefficient on the right. C flips the sign. D adds 3 instead of subtracting."
+        },
+        {
+          "t": "Answer",
+          "m": "A. 4"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Simplify, then read the result.",
+      "setup": {
+        "lines": [
+          "5(2x + 1) - 3 = 2(5x + 1)\nHow many solutions does the equation above have?",
+          "A. Zero",
+          "B. Exactly one",
+          "C. Exactly two",
+          "D. Infinitely many"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Simplify the left side.",
+          "m": "10x + 5 - 3 = 10x + 2"
+        },
+        {
+          "t": "Simplify the right side.",
+          "m": "10x + 2"
+        },
+        {
+          "t": "Compare.",
+          "m": "10x + 2 = 10x + 2 is true for every x"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A would need different constants. B would need different x-coefficients. A linear equation can't have exactly two."
+        },
+        {
+          "t": "Answer",
+          "m": "D. Infinitely many"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Linear equations with no or infinite solutions, the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U01-S02-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type y=6(x+2)-4x and y=2x+c. Add the slider for c.",
+        "Drag c and watch the second line slide up and down.",
+        "At c = 12 the lines sit on top of each other.",
+        "Any other c leaves two parallel lines: no solution."
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "6(x + 2) - 4x = 2x + c, where c is a constant. For what value of c does the equation have infinitely many solutions?",
+      "expressions": [
+        {
+          "latex": "y=6(x+2)-4x"
+        },
+        {
+          "latex": "y=2x+c"
+        }
+      ],
+      "viewport": {
+        "xmin": -10,
+        "xmax": 10,
+        "ymin": -5,
+        "ymax": 25
+      },
+      "steps": [
+        "Add the slider for c.",
+        "Drag c until the two lines become one.",
+        "That happens at c = 12."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 12
+      },
+      "when_faster": "Desmos helps when the sides are messy; when they simplify in one line, comparing coefficients by hand is quicker."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Linear equations with no or infinite solutions: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U01-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: 7x - 3(x + 2) = 4x + k has no solution. What can k be?",
+        "Simplify the left side: 4x - 6.",
+        "Now 4x - 6 = 4x + k. The x-terms already match.",
+        "No solution needs different constants, so k can be any number except -6."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s02-check-read"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s02-check-outcomes"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s02-check-false-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s02-check-cancel-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "No solution or infinitely many check",
+      "skills": [
+        "BOTH-MATH-U01-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Linear equations with no or infinite solutions",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Simplify",
+              "d": "get ax + b = cx + d"
+            },
+            {
+              "t": "a ≠ c",
+              "d": "exactly one solution"
+            },
+            {
+              "t": "a = c, b ≠ d",
+              "d": "no solution",
+              "ex": "2x + 6 = 2x + 1"
+            },
+            {
+              "t": "a = c, b = d",
+              "d": "infinitely many solutions"
+            },
+            {
+              "t": "Leftover true",
+              "d": "infinitely many"
+            },
+            {
+              "t": "Leftover false",
+              "d": "none"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U01-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s02-check-read",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Solving a linear equation, a student's x-terms cancel and leave 9 = 9. How many solutions does the equation have?",
+      "choices": [
+        "None",
+        "Exactly one: x = 9",
+        "Exactly one: x = 0",
+        "Infinitely many"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "solution_count",
+        "1": "solution_count",
+        "2": "solution_count"
+      },
+      "feedback": {
+        "0": "9 = 9 is true, so every x works.",
+        "1": "x is gone; 9 isn't a value of x.",
+        "2": "A true statement with no x means every x works."
+      },
+      "explanation": "The statement 9 = 9 is always true, whatever x is."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s02-check-outcomes",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each equation to its solutions.",
+      "data": {
+        "left": [
+          "2x + 5 = 2x - 1",
+          "3(x + 1) = 3x + 3",
+          "2x + 5 = 3x - 1"
+        ],
+        "right": [
+          "No solution",
+          "x = 6",
+          "x = -6",
+          "Infinitely many solutions",
+          "x = 4"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "explanation": "Same x-coefficient with different constants: none. Identical sides: infinitely many. 2x + 5 = 3x - 1 gives x = 6."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s02-check-false-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "After simplifying, an equation becomes 6x - 4 = 6x + 1. This means ",
+          "x = 5",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "x = 5",
+            "the equation has infinitely many solutions",
+            "the equation has no solution"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "solution_count"
+      },
+      "explanation": "Subtracting 6x leaves -4 = 1, which is false for every x."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s02-check-cancel-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "How many solutions does 2(3x - 1) = 6x - 2 have?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Distribute.",
+            "m": "6x - 2 = 6x - 2"
+          },
+          {
+            "t": "Subtract 6x.",
+            "m": "-2 = -2"
+          },
+          {
+            "t": "Conclude.",
+            "m": "x was eliminated, so there is no solution"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "-2 = -2 is always true, so every x works: infinitely many solutions",
+        "trap": "solution_count"
+      },
+      "explanation": "Losing x doesn't mean no solution. The leftover statement decides, and here it's true."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s02-mastery-a",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "ax + 7 = 5x - 2\nIn the equation above, a is a constant. For what value of a does the equation have no solution?",
+      "choices": [
+        "-5",
+        "5",
+        "9",
+        "-2"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "wrong_quantity",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "The x-coefficients must be equal: a = 5.",
+        "2": "9 is the gap between the constants.",
+        "3": "-2 is a constant, not a coefficient."
+      },
+      "explanation": "With a = 5 both sides have 5x, and 7 isn't -2, so there's no solution."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s02-mastery-b",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "4(x + b) = 4x + 20\nIn the equation above, b is a constant. If the equation has infinitely many solutions, what is b?",
+      "choices": [
+        "5",
+        "20",
+        "16",
+        "4"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "partial_step",
+        "2": "wrong_operation",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "1": "4b = 20, so divide by 4.",
+        "2": "Divide 20 by 4; don't subtract 4.",
+        "3": "4 is the coefficient of x."
+      },
+      "explanation": "4x + 4b = 4x + 20, so 4b = 20 and b = 5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s02-mastery-which-none",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which of the following equations has no solution?",
+      "choices": [
+        "3(x - 2) = 3x - 6",
+        "3(x - 2) = 2x + 6",
+        "3(x - 2) = 3x + 6",
+        "3(x - 2) = -3x + 6"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "solution_count",
+        "1": "solution_count",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "Both sides are 3x - 6: infinitely many solutions.",
+        "1": "Different x-coefficients: x = 12.",
+        "3": "3x and -3x are different coefficients: x = 2."
+      },
+      "explanation": "3x - 6 = 3x + 6 leaves -6 = 6, which is false."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s02-mastery-p-plus-q",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "px - 8 = 3x + q\nIn the equation above, p and q are constants. If the equation has infinitely many solutions, what is p + q?",
+      "choices": [
+        "-5",
+        "11",
+        "3",
+        "-8"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "wrong_quantity",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "1": "q = -8, not 8.",
+        "2": "3 is p alone.",
+        "3": "-8 is q alone."
+      },
+      "explanation": "Both sides must match: p = 3 and q = -8, so p + q = -5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s02-mastery-fractions",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "x/2 + 3 = (2x + 6)/4 + c\nIn the equation above, c is a constant. For what value of c is the equation true for every value of x?",
+      "choices": [
+        "3",
+        "3/2",
+        "-3/2",
+        "0"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_step",
+        "2": "sign_error",
+        "3": "solution_count"
+      },
+      "feedback": {
+        "0": "(2x + 6)/4 is x/2 + 3/2, so c makes up the rest.",
+        "2": "3 = 3/2 + c gives c = 3/2.",
+        "3": "With c = 0 the sides differ by 3/2: no solution."
+      },
+      "explanation": "(2x + 6)/4 = x/2 + 3/2. Then x/2 + 3 = x/2 + 3/2 + c, so c = 3/2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s02-mastery-decimals",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 40,
+      "prompt": "0.4(5x - 10) = 2x - 4\nHow many solutions does the equation above have?",
+      "choices": [
+        "None",
+        "Exactly one",
+        "Infinitely many",
+        "Exactly two"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "solution_count",
+        "1": "solution_count",
+        "3": "solution_count"
+      },
+      "feedback": {
+        "0": "The left side is 2x - 4, the same as the right.",
+        "1": "The x-coefficients are both 2.",
+        "3": "A linear equation can't have exactly two solutions."
+      },
+      "explanation": "0.4 × 5x = 2x and 0.4 × 10 = 4, so both sides are 2x - 4."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s02-mastery-spr",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "2(kx - 3) = 10x + 5\nIn the equation above, k is a constant. If the equation has no solution, what is k?",
+      "spr_answers": [
+        "5"
+      ],
+      "explanation": "2kx - 6 = 10x + 5. Matching x-coefficients: 2k = 10, so k = 5. Then -6 ≠ 5, so there's no solution."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "5x + 1 = 5x + 1?",
+      "back": "Infinitely many solutions"
+    },
+    {
+      "front": "5x + 1 = 5x - 3?",
+      "back": "No solution"
+    },
+    {
+      "front": "x-terms cancel and leave 0 = 4?",
+      "back": "No solution"
+    },
+    {
+      "front": "ax + 2 = 6x + 9 has no solution. a?",
+      "back": "6"
+    },
+    {
+      "front": "Graph meaning of no solution?",
+      "back": "The two sides are parallel lines"
+    }
+  ]
+}

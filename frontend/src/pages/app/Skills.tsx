@@ -178,7 +178,7 @@ function SkillDetails() {
   const perf = s.performance;
   return (
     <div className="flex flex-col gap-5">
-      <Crumbs items={[{ label: "Skill map", to: `${paths.skills}?course=${s.course.slug}` }, { label: `${s.course.title} · ${s.unit}` }]} />
+      <Crumbs items={[{ label: "Skill map", to: paths.forCourse(paths.skills, s.course.slug) }, { label: `${s.course.title} · ${s.unit}` }]} />
       <section className="flex flex-wrap gap-6 rounded-[18px] border border-line bg-white p-6">
         <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-2.5">
           <div className="flex flex-wrap gap-2">

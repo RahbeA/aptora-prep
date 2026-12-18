@@ -71,7 +71,7 @@ export type Overview = {
     days: { l: string; date: string; minutes: number | null; today: boolean; planned: boolean }[] };
   score?: null | { exam_label: string; exam?: string; scale: [number, number]; count: number; goal: number | null;
     first: { low: number; high: number; mid: number; score?: number | null; date: string }; latest: { low: number; high: number; mid: number; score?: number | null; date: string } };
-  test?: { exam_label: string; date: string; days: number; target: number | null };
+  test?: { exam_label: string; date: string | null; days: number | null; label?: string; target: number | null };
   attention?: { name: string; course: string; pct: number }[];
   wins?: { icon: string; text: string }[];
   tips: { icon: string; title: string; text: string }[];

@@ -8,6 +8,7 @@ import { ProgressBar } from "../../components/ds/meters";
 import { courseIcon, Crumbs, Segs, statusSub, useMinWidth, useTitle } from "../../components/learn/bits";
 import { courses, levelName, useLoad, type ChapterRow, type Course, type CourseIndex, type NextUp } from "../../lib/courses";
 import { fmtDate } from "../../lib/learning";
+import { bossUnits } from "../../games/bossUnits";
 import { paths } from "../../routes";
 import NotFound from "../NotFound";
 
@@ -447,7 +448,11 @@ function UnitDetails() {
   if (!u) return <Loading />;
   return (
     <div className="flex flex-col gap-[22px]">
-      <Crumbs items={[{ label: "Courses", to: `${paths.courses}?course=${u.course.slug}` }, { label: u.course.title, to: paths.course(u.course.slug) }, { label: `Unit ${u.n} · ${u.name}` }]} />
+      <Crumbs items={[
+        { label: "Courses", to: paths.forCourse(paths.courses, u.course.slug) },
+        ...(u.course.slug ? [{ label: u.course.title, to: paths.course(u.course.slug) }] : []),
+        { label: `Unit ${u.n} · ${u.name}` },
+      ]} />
       <section className="flex flex-wrap items-end justify-between gap-6">
         <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-2.5">
           <p className="text-xs font-bold tracking-[0.06em] text-blue-deep">UNIT {u.n}{u.weight ? ` · ABOUT ${u.weight}% OF ${u.course.title.toUpperCase()}` : ` · ${u.course.title.toUpperCase()}`}</p>
@@ -467,6 +472,15 @@ function UnitDetails() {
         <section className="flex min-w-0 flex-[2_1_560px] flex-col gap-2.5" aria-labelledby="chapters-title">
           <h2 id="chapters-title" className="mb-1 text-xl font-extrabold">Chapters</h2>
           {u.chapters.map((ch) => <ChapterListItem key={ch.slug} ch={ch} />)}
+          {u.code && bossUnits().includes(u.code) && (
+            <Link to={`/app/games/boss-level?unit=${encodeURIComponent(u.code)}`} className="mt-1 flex items-center justify-between gap-3 rounded-2xl border border-line bg-white p-[18px] text-navy hover:border-blue-deep">
+              <span className="flex flex-col gap-0.5">
+                <span className="text-base font-bold">Unit review: Boss Level</span>
+                <span className="text-sm text-slate-600">A game round with questions from this unit's skills.</span>
+              </span>
+              <span className="shrink-0 font-display text-sm font-bold text-blue-deep">Play</span>
+            </Link>
+          )}
         </section>
         <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-3.5">
           <div className="flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-[18px]">
@@ -486,7 +500,7 @@ function UnitDetails() {
             ) : (
               <p className="text-sm leading-normal text-slate-600">Nothing from other units. Chapters in this unit build on each other, and the skill map shows how.</p>
             )}
-            <Link to={`${paths.skills}?course=${u.course.slug}`} className="text-[13px] font-semibold">View on skill map</Link>
+            <Link to={paths.forCourse(paths.skills, u.course.slug)} className="text-[13px] font-semibold">View on skill map</Link>
           </div>
           <div className="flex flex-col gap-1 rounded-2xl border border-line bg-white p-[18px]">
             <h3 className="mb-1.5 text-base font-bold">Assessments</h3>
@@ -537,8 +551,8 @@ function ChapterDetails() {
   return (
     <div className="flex flex-col gap-[22px]">
       <Crumbs items={[
-        { label: "Courses", to: `${paths.courses}?course=${c.course.slug}` },
-        { label: c.course.title, to: paths.course(c.course.slug) },
+        { label: "Courses", to: paths.forCourse(paths.courses, c.course.slug) },
+        ...(c.course.slug ? [{ label: c.course.title, to: paths.course(c.course.slug) }] : []),
         { label: `Unit ${c.unit.n} · ${c.unit.name}`, to: paths.unit(c.course.slug, c.unit.slug) },
         { label: `${c.n} ${c.name}` },
       ]} />
@@ -565,7 +579,7 @@ function ChapterDetails() {
             <LockedCard
               title={`${c.n} ${c.name}`}
               prereqs={c.prerequisites.filter((p) => p.blocking).map((p) => ({ name: p.name, status: levelName(p.level), done: p.level > 0 }))}
-              action={{ label: "See it on the skill map", to: `${paths.skills}?course=${c.course.slug}` }}
+              action={{ label: "See it on the skill map", to: paths.forCourse(paths.skills, c.course.slug) }}
             />
           )}
           <h2 id="lessons-title" className="mb-1 mt-1 text-xl font-extrabold">Lessons</h2>

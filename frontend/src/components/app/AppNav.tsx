@@ -3,6 +3,7 @@ import { useParentUnread } from "../../lib/account";
 import { Link, useLocation } from "react-router";
 import type { User as AuthUser } from "../../lib/auth";
 import type { StudentSummary } from "../../lib/student";
+import { FEATURE_TUTOR } from "../../lib/features";
 import { paths } from "../../routes";
 import { Ace } from "../Ace";
 import { LogoMark } from "../Logo";
@@ -13,7 +14,7 @@ const STUDENT: Item[] = [
   { label: "Home", short: "Home", Icon: House, to: paths.dashboard, match: [paths.dashboard] },
   { label: "Learn", short: "Learn", Icon: Map, to: paths.courses, match: [paths.courses, "/app/chapters", "/app/lessons"] },
   { label: "Practice", short: "Practice", Icon: PencilLine, to: paths.practice, match: [paths.practice, paths.review, paths.assessments, paths.flashcards, paths.games, "/app/results"] },
-  { label: "Ask Ace", short: "Ace", Icon: MessageCircle, to: paths.tutor, match: [paths.tutor] },
+  ...(FEATURE_TUTOR ? [{ label: "Ask Ace", short: "Ace", Icon: MessageCircle, to: paths.tutor, match: [paths.tutor] }] : []),
   { label: "Progress", short: "Progress", Icon: TrendingUp, to: paths.progress, match: [paths.progress, paths.skills, paths.goals, paths.achievements] },
 ];
 
@@ -63,9 +64,9 @@ export function AppNav({ user, summary }: { user: AuthUser; summary: StudentSumm
       {/* Desktop sidebar */}
       <aside className="no-print sticky top-0 hidden h-svh w-[244px] shrink-0 flex-col overflow-y-auto border-r border-line bg-white px-3.5 pb-4 pt-5 min-[900px]:flex">
         <div className="flex items-center justify-between px-1.5">
-          <Link to={home} className="inline-flex items-center gap-2" aria-label="Aptora home">
+          <Link to={home} className="inline-flex items-center gap-2" aria-label={parent ? "Aptora Parent home" : "Aptora home"}>
             <LogoMark className="h-[26px] w-auto text-blue" />
-            <span className="font-display text-[22px] font-bold tracking-[-0.02em] text-navy">Aptora</span>
+            <span className="font-display text-[22px] font-bold tracking-[-0.02em] text-navy">Aptora</span>{" "}
             {parent && <span className="rounded-md border border-line px-1.5 py-0.5 text-[11px] font-semibold text-slate">Parent</span>}
           </Link>
           {!parent && (

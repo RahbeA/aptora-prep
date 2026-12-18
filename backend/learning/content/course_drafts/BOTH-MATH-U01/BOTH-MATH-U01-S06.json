@@ -1,0 +1,701 @@
+{
+  "slug": "both-math-absolute-value-equations-and-inequalities",
+  "title": "Absolute value equations and inequalities",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U01",
+  "skill_ids": [
+    "BOTH-MATH-U01-S06"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "number_line",
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U01-S06-EXP-01",
+    "BOTH-MATH-U01-S06-DESMOS-01",
+    "BOTH-MATH-U01-S06-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Two cases, not one.",
+      "code": "absolute_value_error",
+      "body": "|A| = 9 means A is 9 units from zero, so A can be 9 or -9. Dropping the negative case loses half the answer.",
+      "wrong": [
+        {
+          "m": "|x - 4| = 9. Solve.",
+          "note": "the question"
+        },
+        {
+          "m": "x - 4 = 9, so x = 13",
+          "note": "kept only the positive case"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "x - 4 = 9 or x - 4 = -9, so x = 13 or x = -5",
+          "note": "both cases"
+        }
+      ],
+      "fix": [
+        {
+          "t": "|A| = c, c > 0",
+          "d": "A = c or A = -c"
+        },
+        {
+          "t": "|A| = c, c < 0",
+          "d": "no solution"
+        },
+        "Get the absolute value alone before you split into cases.",
+        "Check both answers in the original."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Absolute value is distance from zero.",
+      "body": [
+        "**Equations:** first get |A| alone. Then |A| = c splits into A = c or A = -c when c > 0. If c = 0 there's one solution, and if c < 0 there are none.",
+        "**Less than means between:** |A| < c becomes -c < A < c.",
+        "**Greater than means outside:** |A| > c becomes A < -c or A > c.",
+        "**Distance language:** |x - 3| ≤ 2 says x is within 2 units of 3, so 1 ≤ x ≤ 5."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Statement",
+            "Rewrite",
+            "Solutions"
+          ],
+          "rows": [
+            [
+              "|x - 3| = 2",
+              "x - 3 = 2 or x - 3 = -2",
+              "x = 5 or x = 1"
+            ],
+            [
+              "|x - 3| ≤ 2",
+              "-2 ≤ x - 3 ≤ 2",
+              "1 ≤ x ≤ 5"
+            ],
+            [
+              "|x - 3| > 2",
+              "x - 3 < -2 or x - 3 > 2",
+              "x < 1 or x > 5"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** watch for an absolute value set equal to a negative number (no solution) and for word problems about tolerance, like \"within 0.5 of 12.\""
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Absolute value equations and inequalities",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U01-S06-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Get the absolute value alone first.",
+        "|A| = c gives two cases: A = c or A = -c.",
+        "Less than: between. Greater than: outside.",
+        "A negative on the other side of an equation means no solution."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Number line",
+      "engine": "number_line",
+      "prompt": "Set the center and the distance, and watch the two solutions of the equation appear.",
+      "config": {
+        "modes": [
+          "absolute"
+        ],
+        "start": {
+          "mode": "absolute",
+          "center": 0,
+          "distance": 2
+        },
+        "goals": [
+          {
+            "text": "Show |x - 4| = 7",
+            "when": {
+              "center": 4,
+              "distance": 7
+            }
+          },
+          {
+            "text": "Show |x + 2| = 4",
+            "when": {
+              "center": -2,
+              "distance": 4
+            }
+          },
+          {
+            "text": "Make the equation have only one solution",
+            "when": {
+              "distance": 0
+            }
+          }
+        ],
+        "win": "The two solutions sit the same distance on either side of the center. With distance 0 they meet."
+      }
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Isolate, then split.",
+      "setup": {
+        "lines": [
+          "4|x - 2| + 3 = 23\nWhat are all the solutions of the equation above?",
+          "A. 7 and -3",
+          "B. 7 only",
+          "C. -7 and 3",
+          "D. 22 and -18"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Subtract 3.",
+          "m": "4|x - 2| = 20"
+        },
+        {
+          "t": "Divide by 4.",
+          "m": "|x - 2| = 5"
+        },
+        {
+          "t": "Split.",
+          "m": "x - 2 = 5 or x - 2 = -5"
+        },
+        {
+          "t": "Solve.",
+          "m": "x = 7 or x = -3"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B drops a case. C flips the signs. D skips dividing by 4."
+        },
+        {
+          "t": "Answer",
+          "m": "A. 7 and -3"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Less than means between.",
+      "setup": {
+        "lines": [
+          "Which of the following describes all solutions of |2x - 3| ≤ 7?",
+          "A. x ≤ 5",
+          "B. -2 ≤ x ≤ 5",
+          "C. x ≤ -2 or x ≥ 5",
+          "D. -5 ≤ x ≤ 2"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Write it as a between statement.",
+          "m": "-7 ≤ 2x - 3 ≤ 7"
+        },
+        {
+          "t": "Add 3 to all three parts.",
+          "m": "-4 ≤ 2x ≤ 10"
+        },
+        {
+          "t": "Divide by 2.",
+          "m": "-2 ≤ x ≤ 5"
+        },
+        {
+          "t": "Check with x = 0.",
+          "m": "|0 - 3| = 3 ≤ 7, and 0 is between -2 and 5"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A drops the lower bound. C is the outside version. D flips the signs."
+        },
+        {
+          "t": "Answer",
+          "m": "B. -2 ≤ x ≤ 5"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Absolute value equations and inequalities, the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U01-S06-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type y=|x-2| and y=0.5x+4 on separate lines.",
+        "The V and the line cross twice.",
+        "Tap the crossings: x = -4/3 and x = 12.",
+        "Use this when the other side has x in it too."
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "What is the larger solution of |x - 2| = 0.5x + 4?",
+      "expressions": [
+        {
+          "latex": "y=\\left|x-2\\right|"
+        },
+        {
+          "latex": "y=0.5x+4"
+        }
+      ],
+      "viewport": {
+        "xmin": -6,
+        "xmax": 16,
+        "ymin": -2,
+        "ymax": 14
+      },
+      "steps": [
+        "Line 1 graphs the left side and line 2 the right side.",
+        "Tap the two crossing points: (-1.333, 3.333) and (12, 10).",
+        "The larger solution is 12."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 12
+      },
+      "when_faster": "Graphing is quickest when x is on both sides; for |A| = a number, the two cases by hand take seconds."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Absolute value equations and inequalities: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U01-S06-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: solve |x + 5| > 3.",
+        "Greater than means outside: x + 5 < -3 or x + 5 > 3.",
+        "So x < -8 or x > -2.",
+        "Check: x = 0 gives 5 > 3, and x = -5 gives 0, which isn't greater than 3."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s06-check-none"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s06-check-ranges"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s06-check-distance-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s06-check-case-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Absolute value check",
+      "skills": [
+        "BOTH-MATH-U01-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Absolute value equations and inequalities",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Isolate first",
+              "d": "get |A| alone"
+            },
+            {
+              "t": "|A| = c",
+              "d": "A = c or A = -c (c > 0)"
+            },
+            {
+              "t": "|A| = negative",
+              "d": "no solution"
+            },
+            {
+              "t": "|A| < c",
+              "d": "-c < A < c (between)",
+              "ex": "|2x - 3| ≤ 7 gives -2 ≤ x ≤ 5"
+            },
+            {
+              "t": "|A| > c",
+              "d": "A < -c or A > c (outside)"
+            },
+            {
+              "t": "Distance",
+              "d": "|x - a| is the distance from x to a"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U01-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s06-check-none",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "How many solutions does |3x - 1| + 6 = 2 have?",
+      "choices": [
+        "One",
+        "Two",
+        "Infinitely many",
+        "None"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "absolute_value_error",
+        "1": "absolute_value_error",
+        "2": "solution_count"
+      },
+      "feedback": {
+        "0": "Isolate first: |3x - 1| = -4.",
+        "1": "Splitting only works when the other side is positive or 0.",
+        "2": "No value makes an absolute value negative."
+      },
+      "explanation": "Subtract 6: |3x - 1| = -4. An absolute value is never negative, so there's no solution."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s06-check-ranges",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each inequality to its solutions.",
+      "data": {
+        "left": [
+          "|x| < 4",
+          "|x| > 4",
+          "|x - 2| ≤ 5"
+        ],
+        "right": [
+          "x < -4 or x > 4",
+          "-3 ≤ x ≤ 7",
+          "x > 4",
+          "-7 ≤ x ≤ 3",
+          "-4 < x < 4"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "explanation": "Less than gives a between range; greater than gives two outside pieces. |x - 2| ≤ 5 is within 5 of 2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s06-check-distance-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "|x - 8| < 3 means x is ",
+          "more than 3 units from 8",
+          ", so 5 < x < 11."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "less than 3 units from -8",
+            "more than 3 units from 8",
+            "less than 3 units from 8"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "wrong_inequality"
+      },
+      "explanation": "< means closer than 3 to 8, which is the range 5 < x < 11."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s06-check-case-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Solve |2x + 1| = 7."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Case 1.",
+            "m": "2x + 1 = 7, so x = 3"
+          },
+          {
+            "t": "Case 2.",
+            "m": "2x + 1 = -7, so 2x = -6 and x = -3"
+          },
+          {
+            "t": "Answer.",
+            "m": "x = 3 or x = -3"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "2x + 1 = -7 gives 2x = -8, so x = -4",
+        "trap": "arithmetic_error"
+      },
+      "explanation": "Subtract 1 from -7: -8. Check: |2(-4) + 1| = |-7| = 7."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s06-mastery-isolate",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "2|x - 3| + 5 = 13\nWhich of the following gives all values of x that satisfy the equation above?",
+      "choices": [
+        "x = 7 or x = -1",
+        "x = 7 only",
+        "x = 11 or x = -5",
+        "x = -7 or x = 1"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "absolute_value_error",
+        "2": "partial_step",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "1": "x - 3 = -4 also works: x = -1.",
+        "2": "Divide by 2 before splitting: |x - 3| = 4.",
+        "3": "x - 3 = 4 gives x = 7."
+      },
+      "explanation": "2|x - 3| = 8, so |x - 3| = 4. Then x - 3 = 4 or -4: x = 7 or x = -1."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s06-mastery-between",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which inequality has the solution set -1 < x < 7?",
+      "choices": [
+        "|x + 3| < 4",
+        "|x - 3| > 4",
+        "|x - 3| < 4",
+        "|x - 4| < 3"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "wrong_inequality",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "The center is +3, which needs x - 3 inside the bars.",
+        "1": "> gives the outside pieces, not the middle.",
+        "3": "The center is 3 and the distance is 4, not the other way round."
+      },
+      "explanation": "The midpoint of -1 and 7 is 3 and each end is 4 away, so |x - 3| < 4."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s06-mastery-outside",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which of the following describes all values of x that satisfy |5 - x| ≥ 8?",
+      "choices": [
+        "-3 ≤ x ≤ 13",
+        "x ≤ -3 or x ≥ 13",
+        "x ≤ -13 or x ≥ 3",
+        "x ≥ 13"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_inequality",
+        "2": "sign_error",
+        "3": "absolute_value_error"
+      },
+      "feedback": {
+        "0": "≥ gives the outside pieces.",
+        "2": "5 - x ≥ 8 gives -x ≥ 3, so x ≤ -3.",
+        "3": "The case 5 - x ≥ 8 adds x ≤ -3."
+      },
+      "explanation": "5 - x ≥ 8 gives x ≤ -3. 5 - x ≤ -8 gives x ≥ 13."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s06-mastery-tolerance",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "A machined rod should be 25 millimeters long, and any rod within 0.4 millimeter of that length is accepted. Which inequality describes the accepted lengths L, in millimeters?",
+      "choices": [
+        "|L - 0.4| ≤ 25",
+        "|L + 25| ≤ 0.4",
+        "|L - 25| ≥ 0.4",
+        "|L - 25| ≤ 0.4"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "sign_error",
+        "2": "wrong_inequality"
+      },
+      "feedback": {
+        "0": "25 is the target, so it goes with L inside the bars.",
+        "1": "Distance from 25 is |L - 25|.",
+        "2": "Within means at most 0.4 away."
+      },
+      "explanation": "The distance from L to 25 can be at most 0.4: |L - 25| ≤ 0.4, so 24.6 ≤ L ≤ 25.4."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s06-mastery-integers",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "How many integers n satisfy |n + 2| < 5?",
+      "choices": [
+        "11",
+        "10",
+        "9",
+        "5"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_inequality",
+        "1": "arithmetic_error",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "< leaves out the endpoints -7 and 3.",
+        "1": "Count -6 through 2: that's 9 integers.",
+        "3": "5 is the distance, not the count."
+      },
+      "explanation": "-5 < n + 2 < 5 gives -7 < n < 3, so n = -6, -5, ..., 2: 9 integers."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s06-mastery-one",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 40,
+      "prompt": "|x - 5| = k\nIn the equation above, k is a constant. If the equation has exactly one solution, what is k?",
+      "choices": [
+        "5",
+        "0",
+        "-5",
+        "1"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "2": "sign_error",
+        "3": "solution_count"
+      },
+      "feedback": {
+        "0": "k = 5 gives x = 10 or x = 0: two solutions.",
+        "2": "A negative k gives no solutions.",
+        "3": "Any positive k gives two solutions."
+      },
+      "explanation": "Only |x - 5| = 0 has one solution, x = 5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s06-mastery-spr",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "What is the larger solution of |3x - 4| = 11?",
+      "spr_answers": [
+        "5"
+      ],
+      "explanation": "3x - 4 = 11 gives x = 5. 3x - 4 = -11 gives x = -7/3. The larger is 5."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "|x| = 6?",
+      "back": "x = 6 or x = -6"
+    },
+    {
+      "front": "|x + 1| = -2?",
+      "back": "No solution"
+    },
+    {
+      "front": "|x| < 3?",
+      "back": "-3 < x < 3"
+    },
+    {
+      "front": "|x - 10| ≤ 1 in words?",
+      "back": "x is within 1 of 10"
+    },
+    {
+      "front": "|x| > 2?",
+      "back": "x < -2 or x > 2"
+    }
+  ]
+}

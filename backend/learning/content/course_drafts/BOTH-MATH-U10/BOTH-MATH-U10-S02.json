@@ -1,0 +1,478 @@
+{
+  "slug": "both-math-similar-and-congruent-triangles",
+  "title": "Similar and congruent triangles",
+  "minutes": 12,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U10",
+  "skill_ids": [
+    "BOTH-MATH-U10-S02"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-geometry-lab"
+  ],
+  "videos": [
+    "BOTH-MATH-U10-S02-EXP-01",
+    "BOTH-MATH-U10-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Match the whole side, not a piece of it.",
+      "code": "part_vs_whole_side",
+      "body": "In triangle ABC, D is on AB and E is on AC, with DE parallel to BC. Then triangle ADE ~ triangle ABC. If AD = 4, DB = 6 and DE = 5, the side that matches AD is AB = 4 + 6 = 10, not DB.",
+      "wrong": [
+        {
+          "m": "DE / BC = AD / DB = 4/6"
+        },
+        {
+          "m": "BC = 7.5",
+          "note": "DB isn't a side of either triangle"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "DE / BC = AD / AB = 4/10"
+        },
+        {
+          "m": "BC = 5(10/4) = 12.5"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Name both triangles",
+          "d": "small ADE, big ABC"
+        },
+        {
+          "t": "Use whole sides",
+          "d": "AB = AD + DB"
+        },
+        {
+          "t": "Check",
+          "d": "the big triangle's sides should all be bigger"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Same shape, or same shape and size.",
+      "body": [
+        "**Similar triangles** have equal corresponding angles, and their corresponding sides share one ratio, the scale factor.",
+        "**AA:** two pairs of equal angles are enough to make triangles similar. A line parallel to one side of a triangle cuts off a smaller, similar triangle.",
+        "**The statement tells you the matches:** in triangle PQR ~ triangle XZY, P goes with X, Q with Z and R with Y, so PQ goes with XZ and QR with ZY.",
+        "**Scale factor k:** every length (sides, heights, perimeters) multiplies by k; areas multiply by k^2.",
+        "**Congruent triangles** are similar with k = 1: same shape and size. SSS, SAS, ASA, AAS and, for right triangles, HL prove congruence. SSA and AAA don't.",
+        "**Set up proportions** as small / big = small / big, or as a side over its partner in the same triangle."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Similar and congruent triangles",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "AA makes triangles similar.",
+        "Read matches from the letter order.",
+        "Lengths scale by k; areas by k^2.",
+        "SSS, SAS, ASA, AAS and HL prove congruence."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Use the statement, not the picture.",
+      "setup": {
+        "quote": "Triangle PQR ~ triangle XZY. PQ = 4, QR = 10 and XZ = 6. What is ZY?\nA. 15\nB. 12\nC. 20/3\nD. 9"
+      },
+      "steps": [
+        {
+          "t": "Read the matches.",
+          "m": "PQ goes with XZ, and QR goes with ZY"
+        },
+        {
+          "t": "Scale factor, small to big.",
+          "m": "XZ / PQ = 6/4 = 1.5"
+        },
+        {
+          "t": "Apply it.",
+          "m": "ZY = 10(1.5) = 15"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "12 adds 2, the difference 6 - 4. 20/3 uses 4/6. 9 matches sides by where they're drawn."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "What doesn't prove congruence.",
+      "setup": {
+        "quote": "Which information is NOT enough to prove that two triangles are congruent?\nA. Three pairs of equal sides\nB. Two pairs of equal sides and the angles between them\nC. Two pairs of equal angles and a pair of equal sides not between them\nD. Three pairs of equal angles"
+      },
+      "steps": [
+        {
+          "t": "SSS and SAS work.",
+          "m": "A and B prove congruence"
+        },
+        {
+          "t": "AAS works: two angles fix the third, so it becomes ASA.",
+          "m": "C proves congruence"
+        },
+        {
+          "t": "AAA fixes the shape but not the size.",
+          "m": "similar, not always congruent"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "C looks like the unreliable SSA, but with two angles known it's AAS."
+        },
+        {
+          "t": "Answer.",
+          "m": "D"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Similar and congruent triangles: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Find the equal angles.",
+        "Write the similarity statement in matching order.",
+        "Set up one proportion with whole sides.",
+        "Solve and check the sizes make sense."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s02-check-parallel"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s02-check-perimeter"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s02-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s02-check-fix"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Similar and congruent triangles check",
+      "skills": [
+        "BOTH-MATH-U10-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Similar and congruent triangles",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Similar",
+              "d": "equal angles, proportional sides (AA is enough)"
+            },
+            {
+              "t": "Matches",
+              "d": "follow the letter order of the statement"
+            },
+            {
+              "t": "Scale factor k",
+              "d": "lengths times k, areas times k^2"
+            },
+            {
+              "t": "Parallel line in a triangle",
+              "d": "cuts off a similar triangle; use whole sides"
+            },
+            {
+              "t": "Congruent",
+              "d": "SSS, SAS, ASA, AAS, HL"
+            },
+            {
+              "t": "Not proof",
+              "d": "SSA and AAA"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U10-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s02-check-parallel",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "In triangle ABC, point D is on AB and point E is on AC, with DE parallel to BC. AD = 3, AB = 12 and DE = 5. What is BC?",
+      "choices": [
+        "15",
+        "1.25",
+        "20",
+        "14"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "part_vs_whole_side",
+        "1": "reversed_ratio",
+        "3": "additive_reasoning"
+      },
+      "explanation": "Triangle ADE ~ triangle ABC with scale factor AB / AD = 12/3 = 4, so BC = 5(4) = 20.",
+      "feedback": {
+        "0": "15 uses DB = 9 in place of AB = 12.",
+        "1": "1.25 flips the scale factor; BC must be longer than DE.",
+        "3": "14 adds 9, the difference between AB and AD. Similar triangles multiply."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s02-check-perimeter",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A triangle has sides 6, 8 and 11. A similar triangle's longest side is 33. What is the perimeter of the larger triangle? Enter a number.",
+      "explanation": "The scale factor is 33/11 = 3, so the perimeter is 3(6 + 8 + 11) = 75.",
+      "spr_answers": [
+        "75"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s02-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Match each piece of information with the congruence rule it uses.",
+      "explanation": "Two sides with the angle between them is SAS. Two angles with the side between them is ASA. Three sides is SSS.",
+      "data": {
+        "left": [
+          "Two sides and the angle between them",
+          "Two angles and the side between them",
+          "All three sides"
+        ],
+        "right": [
+          "SSS",
+          "ASA",
+          "SAS",
+          "SSA"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s02-check-fix",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "A student wrote a conclusion about two triangles. Tap the mistake and pick the fix.",
+      "explanation": "Two pairs of equal angles prove the triangles are similar (AA). They can still be different sizes.",
+      "data": {
+        "segments": [
+          "Two angles of one triangle equal two angles of the other, so the triangles must be ",
+          "congruent",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "congruent",
+            "similar",
+            "the same size"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "similar_vs_congruent"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s02-m-statement",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Triangle JKL ~ triangle MNP. Which of the following must be true?",
+      "choices": [
+        "JK / MN = KL / NP",
+        "JK / NP = KL / MN",
+        "JK / MN = KL / MP",
+        "JK = MN"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "noncorresponding_sides",
+        "2": "noncorresponding_sides",
+        "3": "similar_vs_congruent"
+      },
+      "explanation": "J goes with M, K with N, and L with P. So JK goes with MN and KL with NP, and those ratios are equal.",
+      "feedback": {
+        "1": "JK goes with MN, not NP.",
+        "2": "KL goes with NP; MP matches JL.",
+        "3": "Similar triangles needn't be the same size."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-math-u10-s02-m-ramp",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "A straight ramp rises 1.2 meters over a horizontal distance of 5 meters. A vertical post holds up the ramp at a point 2 meters, measured horizontally, from the ramp's lower end. How tall is the post, in meters? Enter a decimal or fraction.",
+      "explanation": "The post cuts off a smaller similar right triangle: h / 2 = 1.2 / 5, so h = 2(0.24) = 0.48.",
+      "spr_answers": [
+        "0.48",
+        ".48",
+        "12/25"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-math-u10-s02-m-solve-x",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "In triangle ABC, D is on AB and E is on AC, with DE parallel to BC. AD = x, DB = 10, AE = 6 and EC = 15. What is x?",
+      "choices": [
+        "25",
+        "1",
+        "6",
+        "4"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "reversed_ratio",
+        "1": "additive_reasoning",
+        "2": "noncorresponding_sides"
+      },
+      "explanation": "A line parallel to a side splits the other two sides in the same ratio: x / 10 = 6 / 15, so x = 4.",
+      "feedback": {
+        "0": "That solves x / 15 = 10 / 6, flipping one ratio.",
+        "1": "1 keeps the same difference (6 - 15 = x - 10). Use a ratio.",
+        "2": "Nothing makes AD equal AE."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s02-m-area",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Two triangles are similar, and their corresponding sides are in the ratio 2 : 5. The smaller triangle has an area of 12. What is the area of the larger triangle?",
+      "choices": [
+        "30",
+        "75",
+        "15",
+        "4.8"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "forgot_square",
+        "2": "additive_reasoning",
+        "3": "reversed_ratio"
+      },
+      "explanation": "Areas scale by the square of the side ratio: 12(5/2)^2 = 12(25/4) = 75.",
+      "feedback": {
+        "0": "30 scales by 5/2 once. Areas scale by (5/2)^2.",
+        "2": "15 adds 3, the difference 5 - 2.",
+        "3": "4.8 multiplies by 2/5, making the larger triangle smaller."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-math-u10-s02-m-congruent",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Triangle ABC is congruent to triangle DEF. The measure of angle A is (4x + 7)°, and the measure of angle D is (6x - 15)°. What is the measure of angle A, in degrees? Enter a number.",
+      "explanation": "Corresponding angles are equal: 4x + 7 = 6x - 15, so x = 11 and angle A = 4(11) + 7 = 51.",
+      "spr_answers": [
+        "51"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "AA",
+      "back": "Two pairs of equal angles make triangles similar"
+    },
+    {
+      "front": "Matching sides in triangle PQR ~ triangle XZY",
+      "back": "PQ with XZ, QR with ZY, PR with XY"
+    },
+    {
+      "front": "Areas of similar figures",
+      "back": "Scale by k^2"
+    },
+    {
+      "front": "Congruence rules",
+      "back": "SSS, SAS, ASA, AAS, HL (not SSA, not AAA)"
+    },
+    {
+      "front": "Line parallel to a triangle's side",
+      "back": "Cuts off a similar triangle; use whole sides"
+    }
+  ]
+}

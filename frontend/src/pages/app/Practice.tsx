@@ -10,6 +10,7 @@ import { ApiError } from "../../lib/api";
 import { levelName, useLoad } from "../../lib/courses";
 import { fmtDate } from "../../lib/learning";
 import { practiceApi, tutorApi, type PracticeHome, type ReviewData, type SearchResult, type StartOptions } from "../../lib/practice";
+import { FEATURE_TUTOR } from "../../lib/features";
 import { paths } from "../../routes";
 import { kindFor } from "../../components/learn/questions/registry";
 
@@ -425,7 +426,7 @@ function ReviewBody() {
               <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-100 pt-2.5">
                 <span className="min-w-0 flex-[1_1_200px] text-[13px] text-slate">{m.why}</span>
                 <span className="flex gap-2">
-                  <button type="button" onClick={() => ask(m.question)} className="btn btn-secondary btn-sm">Ask Ace</button>
+                  {FEATURE_TUTOR && <button type="button" onClick={() => ask(m.question)} className="btn btn-secondary btn-sm">Ask Ace</button>}
                   <button type="button" disabled={busy} onClick={() => start({ mode: "question", question: m.question })} className="btn btn-primary btn-sm">Retry</button>
                 </span>
               </div>

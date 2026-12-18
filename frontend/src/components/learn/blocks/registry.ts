@@ -5,6 +5,7 @@
  */
 import { cards } from "./cards";
 import { cheatsheet } from "./cheatsheet";
+import { desmos } from "./desmos";
 import { check } from "./check";
 import { idea } from "./idea";
 import { mastery } from "./mastery";
@@ -27,6 +28,7 @@ export const BLOCKS: Record<string, BlockDef<any>> = {
   [cards.kind]: cards,
   [mastery.kind]: mastery,
   [sim.kind]: sim,
+  [desmos.kind]: desmos,
 };
 
 export const blockFor = (kind: unknown) => (typeof kind === "string" ? BLOCKS[kind] : undefined);
