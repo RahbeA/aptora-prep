@@ -8,6 +8,7 @@ import { ProgressBar } from "../../components/ds/meters";
 import { courseIcon, Crumbs, Segs, statusSub, useMinWidth, useTitle } from "../../components/learn/bits";
 import { courses, levelName, useLoad, type ChapterRow, type Course, type CourseIndex, type NextUp } from "../../lib/courses";
 import { fmtDate } from "../../lib/learning";
+import { bossUnits } from "../../games/bossUnits";
 import { paths } from "../../routes";
 import NotFound from "../NotFound";
 
@@ -467,6 +468,15 @@ function UnitDetails() {
         <section className="flex min-w-0 flex-[2_1_560px] flex-col gap-2.5" aria-labelledby="chapters-title">
           <h2 id="chapters-title" className="mb-1 text-xl font-extrabold">Chapters</h2>
           {u.chapters.map((ch) => <ChapterListItem key={ch.slug} ch={ch} />)}
+          {u.code && bossUnits().includes(u.code) && (
+            <Link to={`/app/games/boss-level?unit=${encodeURIComponent(u.code)}`} className="mt-1 flex items-center justify-between gap-3 rounded-2xl border border-line bg-white p-[18px] text-navy hover:border-blue-deep">
+              <span className="flex flex-col gap-0.5">
+                <span className="text-base font-bold">Unit review: Boss Level</span>
+                <span className="text-sm text-slate-600">A game round with questions from this unit's skills.</span>
+              </span>
+              <span className="shrink-0 font-display text-sm font-bold text-blue-deep">Play</span>
+            </Link>
+          )}
         </section>
         <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-3.5">
           <div className="flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-[18px]">
