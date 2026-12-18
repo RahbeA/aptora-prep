@@ -1,0 +1,251 @@
+{
+  "unit_id": "BOTH-MATH-U04",
+  "skill_id": "BOTH-MATH-U04-S03",
+  "lesson_slug": "both-math-factoring-common-factors-difference-of-squares-and-trinomials",
+  "questions": [
+    {
+      "slug": "both-math-u04-s03-check-gcf",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "GCF is 6x^2: 12x^3 - 18x^2 = 6x^2(2x - 3)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "GCF is 6x^2: 6x^2(2x - 3). Others do not multiply back to the original."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u04-s03-check-type",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "x^2-81 = (x+9)(x-9); x^2-18x+81 = (x-9)^2; x^2+9x = x(x+9); x^2-9x-36 = (x-12)(x+3) since -12*3 = -36 and -12+3 = -9."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "x^2 - 81 = (x+9)(x-9); x^2 - 18x + 81 = (x-9)^2; x^2 + 9x = x(x+9); (x-12)(x+3) = x^2 - 9x - 36."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u04-s03-check-sum-squares",
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "wrong_operation"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "A sum of squares x^2 + 64 has no real factorization; (x+8)(x-8) = x^2 - 64 and (x+8)^2 has a 16x term."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "A sum of squares x^2 + 64 does not factor over the reals; (x+8)(x-8) = x^2 - 64."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u04-s03-check-complete-order",
+      "key": {
+        "order": [
+          0,
+          3,
+          1,
+          2
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        "work": "Pull out 2x, recognize x^2 - 4 as a difference of squares, factor it, then multiply back to check."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        "work": "Pull out 2x, notice x^2 - 4 is a difference of squares, factor it, then check by multiplying."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u04-s03-mastery-trinomial",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Need product -40, sum 3: 8 and -5, so (x+8)(x-5)."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Need product -40 and sum 3: 8 and -5, so (x + 8)(x - 5)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u04-s03-mastery-diff-squares",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Difference of squares: (5y)^2 - 6^2 = (5y+6)(5y-6)."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "25y^2 - 36 = (5y)^2 - 6^2 = (5y + 6)(5y - 6)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u04-s03-mastery-ac",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "4x^2 - 4x - 15 = (2x - 5)(2x + 3); only 2x - 5 is listed."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "4x^2 - 4x - 15 = (2x - 5)(2x + 3); only 2x - 5 is listed."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u04-s03-mastery-complete",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "3x(x^2 - 16) = 3x(x+4)(x-4); choice 0 is not complete."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "3x(x^2 - 16) = 3x(x + 4)(x - 4); choice 0 is not complete."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u04-s03-mastery-find-b",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "3k = 30 so k = 10, and b = 3 + 10 = 13."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "3k = 30, k = 10, b = 3 + 10 = 13."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u04-s03-mastery-not-factor",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "x^2 - 3x - 28 = (x-7)(x+4); check x=7: 49 - 21 - 28 = 0."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "x^2 - 3x - 28 = (x - 7)(x + 4). Check x = 7 in others: 98, -49 (49-98-49=-98), 98 not zero."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u04-s03-mastery-gcf-spr",
+      "key": [
+        "7"
+      ],
+      "solver_a": {
+        "answer": "7",
+        "work": "14x^4 - 21x^3 = 7x^3(2x - 3), so k = 7."
+      },
+      "solver_b": {
+        "answer": "7",
+        "work": "14x^4 - 21x^3 = 7x^3(2x - 3)."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
