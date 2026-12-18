@@ -380,3 +380,16 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · L1-both-math · #87 · 6 BOTH Math middle lessons (U06-S07, U06-S04, U06-S03, U05-S03, U04-S06, U03-S04); keys solved twice; every trap code is a MATH code.
 - 2026-12-18 · L1-traps2 · #105 · ACT-MATH-U04-S02: Science code wrong_axis replaced by new MATH code wrong_transform_axis.
 - 2026-12-18 · S1 · #41 · Onboarding test-date presets with the Kentucky state ACT (March 2027, date TBC); profile saves keep the preset; migrations 0020/0021; three review rounds.
+- 2026-12-18 · Rahbe decisions (morning):
+  - Billing stays in. Rahbe adds Stripe test keys today. Finish linking and billing (#45, #50, #55). Decision point is Jan 8: if checkout isn't solid by then, launch Free plus Founding 100 on Pro, and turn checkout on later.
+  - Parked until after Jan 15: N3 (#99), the Kentucky page (#93), and the T3 polish PRs (#103, #106). T8 (#70) stays, because Kentucky students use school Chromebooks.
+  - Kentucky: keep "March 2027, exact date TBC". Science stays "coming soon", and the 5 Science drafts stay unloaded. Never promise Science in copy.
+  - Publishing is approved by unit, in the recommender's order: strategy and Test Week first, then the top-ranked skills. Build a publish queue in the ops console, one unit at a time, showing each lesson, its questions, answer keys and both solvers' work, with a "publish unit" button. Each unit shows a random 10% sample to spot-check first.
+  - Delete deactivated under-13 accounts outright, with their data.
+  - Delete the `prototype` branch; the `archive/prototype` tag stays. Done 2026-12-18 by the orchestrator.
+  - A parent can pay through a student's pay link without linking first. Unlinking doesn't cancel the subscription.
+  - Terms: draft plain-language Free and Pro terms (price lock, cancel anytime, refunds) in `legal.ts`, marked draft. Rahbe gets them reviewed before live keys.
+  - Brand blue: keep `#3478F6` for buttons, big text and graphics. Add a darker blue for small text only, passing 4.5:1 on white.
+  - Cutover runbook: add explicit steps for the profile check (no user without a profile) and for running `knowledge_backfill` after deploy.
+- 2026-12-18 · Orchestrator: no second-solver work was saved with the 211 drafts. Lane 5 re-solves every question twice, in queue order, and stores both solvers' work for the publish queue.
+- 2026-12-18 · Orchestrator: a local walkthrough of `course-ui` (`docs/walkthrough-2026-12-18.md` in the main checkout) found 11 issues. They are queued across lanes 1, 2, 4 and 6 below.
