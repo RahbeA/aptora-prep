@@ -96,7 +96,10 @@ class FlagsView(OpsView):
         reason, err = need_reason(request)
         if err:
             return err
-        fid = request.data.get("id")
+        raw = request.data.get("id")
+        fid = ascii_int(raw) if raw not in (None, "") else None
+        if raw not in (None, "") and not fid:
+            return Response({"detail": "Flag not found."}, status=404)
         f = FeatureFlag.objects.filter(pk=fid).first() if fid else FeatureFlag()
         if fid and not f:
             return Response({"detail": "Flag not found."}, status=404)

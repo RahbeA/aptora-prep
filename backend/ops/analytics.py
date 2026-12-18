@@ -30,17 +30,37 @@ def students(exam="", grade=""):
     return ids
 
 
+MAX_DAYS = 3660  # at most ten years, for ?days= and for an explicit from/to alike
+FIRST_DAY, LAST_DAY = date(2000, 1, 1), date(2100, 12, 31)  # leaves room for the previous window and end + 1 day
+
+
+class BadRange(ValueError):
+    """A from/to date outside FIRST_DAY..LAST_DAY: the view answers 400."""
+
+
 def window(params):
+    """(start, end). Unreadable dates fall back to the last 30 days; readable ones out of range raise BadRange."""
     today = timezone.localdate()
     try:
         end = date.fromisoformat(params.get("to")) if params.get("to") else today
         days = ascii_int(params.get("days"), signed=True)  # 0 and negatives clamp to 1; anything unreadable is 30
-        days = 30 if days is None else min(max(days, 1), 3660)  # at most ten years
+        days = 30 if days is None else min(max(days, 1), MAX_DAYS)
         start = date.fromisoformat(params.get("from")) if params.get("from") else end - timedelta(days=days - 1)
     except (ValueError, OverflowError):
+        if any(_readable(params.get(k)) for k in ("from", "to")):
+            raise BadRange(f"Dates must be between {FIRST_DAY} and {LAST_DAY}.") from None
         end, start = today, today - timedelta(days=29)
-    start = min(start, end)
+    if not (FIRST_DAY <= start <= LAST_DAY and FIRST_DAY <= end <= LAST_DAY):
+        raise BadRange(f"Dates must be between {FIRST_DAY} and {LAST_DAY}.")
+    start = max(min(start, end), end - timedelta(days=MAX_DAYS - 1))
     return start, end
+
+
+def _readable(value):
+    try:
+        return bool(value) and bool(date.fromisoformat(value))
+    except (TypeError, ValueError):
+        return False
 
 
 def kpis(ids, start, end):
