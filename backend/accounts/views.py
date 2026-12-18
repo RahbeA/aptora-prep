@@ -16,6 +16,7 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from . import serializers as s
+from .attribution import record_signup_source
 from .emails import send_password_reset, send_verification_code
 from .models import EmailCode, Profile
 
@@ -73,6 +74,7 @@ class SignupView(AuthView):
         ser.is_valid(raise_exception=True)
         with transaction.atomic():
             user = ser.save()
+            record_signup_source(user, request)
         login(request, user, backend="django.contrib.auth.backends.ModelBackend")
         issue_code(user)
         return Response({"user": s.user_payload(user)}, status=status.HTTP_201_CREATED)
@@ -176,6 +178,7 @@ class GoogleView(AuthView):
                         Profile.objects.create(user=user, role=ser.validated_data["role"],
                                                grade=ser.validated_data.get("grade", ""), email_verified=True)
                         identity = GoogleIdentity.objects.create(user=user, uid=info["uid"], email=info["email"])
+                        record_signup_source(user, request)
                 except IntegrityError:  # a double click raced us; the other request made the account
                     return Response({"detail": "Your account was just created. Please try again."}, status=status.HTTP_409_CONFLICT)
                 created = True
