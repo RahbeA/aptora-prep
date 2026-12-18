@@ -21,7 +21,7 @@ import urllib.request
 from django.conf import settings
 from django.core.mail import send_mail
 from django.template.loader import render_to_string
-from django.db import transaction
+from django.db import connection, transaction
 from django.utils import timezone
 
 logger = logging.getLogger(__name__)
@@ -139,6 +139,14 @@ def _send(signup_id):
         logger.exception("Waitlist alert email failed for signup %s", signup_id)
 
 
+def _send_in_thread(signup_id):
+    try:
+        _send(signup_id)
+    finally:
+        # Each thread gets its own database connection; release it instead of leaving it open.
+        connection.close()
+
+
 def notify_new_signup(signup):
     """Queue an alert for a brand-new signup. Never raises."""
     if not settings.WAITLIST_NOTIFY_EMAILS:
@@ -148,6 +156,6 @@ def notify_new_signup(signup):
         if getattr(settings, "WAITLIST_NOTIFY_SYNC", False):
             _send(signup.pk)
         else:
-            threading.Thread(target=_send, args=(signup.pk,), daemon=True).start()
+            threading.Thread(target=_send_in_thread, args=(signup.pk,), daemon=True).start()
 
     transaction.on_commit(start)

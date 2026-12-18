@@ -150,7 +150,15 @@ export const onboardingFor = (role: string | null | undefined) => (role === "par
 export const safeNext = (next: string | null) => (next && next.startsWith("/") && !next.startsWith("//") ? next : null);
 
 /** Per-page description and share image for pre-rendered pages. Pages without an entry keep index.html's defaults. */
-export type PageMeta = { description: string; image?: string; imageAlt?: string };
+export type PageMeta = {
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  /** Canonical path when it isn't the page's own path (e.g. a duplicate of another page). */
+  canonical?: string;
+  /** Keep the page out of search results. */
+  noindex?: boolean;
+};
 export const pageMeta: Record<string, PageMeta> = {
   ...(LAUNCHED
     ? {}
@@ -159,6 +167,9 @@ export const pageMeta: Record<string, PageMeta> = {
           description:
             "Aptora is an upcoming ACT and SAT study platform with structured courses, online practice questions and progress tracking. Join the waitlist for early access.",
         },
+        // Until launch /waitlist duplicates "/", and the new homepage is only a preview.
+        [paths.waitlist]: { canonical: paths.home },
+        [paths.homePreview]: { noindex: true },
       }),
   [paths.diagnostics]: {
     description: "Free 10-question diagnostics in math, English, reading and science. Find your strengths and weak spots in minutes.",

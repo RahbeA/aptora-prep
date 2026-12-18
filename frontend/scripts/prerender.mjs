@@ -12,17 +12,20 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, 
 function withMeta(html, route) {
   const title = esc(titleFor(route));
   const meta = pageMeta[route];
-  const url = `${SITE}${route}`;
+  const url = `${SITE}${meta?.canonical ?? route}`;
   let out = html
     .replace(/<title>.*?<\/title>/s, () => `<title>${title}</title>`)
     .replace(/(<meta property="og:title" content=")[^"]*/, (_, a) => a + title)
     .replace(/(<link rel="canonical" href=")[^"]*/, (_, a) => a + url)
     .replace(/(<meta property="og:url" content=")[^"]*/, (_, a) => a + url);
-  if (meta) {
+  if (meta?.noindex) out = out.replace("</head>", '    <meta name="robots" content="noindex" />\n  </head>');
+  if (meta?.description) {
     const description = esc(meta.description);
     out = out
       .replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + description)
       .replace(/(<meta property="og:description" content=")[^"]*/, (_, a) => a + description);
+  }
+  if (meta) {
     if (meta.image) out = out.replace(/(<meta property="og:image" content=")[^"]*/, (_, a) => a + SITE + meta.image);
     if (meta.imageAlt) out = out.replace(/(<meta property="og:image:alt" content=")[^"]*/, (_, a) => a + esc(meta.imageAlt));
   }

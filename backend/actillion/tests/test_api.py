@@ -427,6 +427,47 @@ class Concurrency(TransactionTestCase):
         self.assertEqual(errors, [])
         return results
 
+    def parallel(self, *calls):
+        """Run the calls at the same moment on separate threads (and connections); return errors."""
+        barrier, errors = threading.Barrier(len(calls)), []
+
+        def go(call):
+            try:
+                barrier.wait()
+                call()
+            except Exception as e:  # pragma: no cover - reported below
+                errors.append(repr(e))
+            finally:
+                connection.close()
+
+        threads = [threading.Thread(target=go, args=(c,)) for c in calls]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        return errors
+
+    def new_play(self):
+        p, _ = daily.create_player()
+        pl = Play.objects.create(puzzle=self.puzzle, player=p)
+        daily.open_round(pl, 1)
+        return pl
+
+    def test_double_submit_from_one_player_counts_once(self):
+        for _ in range(5):
+            pl = self.new_play()
+            self.assertEqual(self.parallel(lambda: daily.submit_answer(pl, 1, "3/4"), lambda: daily.submit_answer(pl, 1, "3/4")), [])
+        self.assertEqual(AnswerCount.objects.get(key="3/4").count, 5)
+        self.assertEqual(PuzzlePromptStat.objects.get(puzzle_prompt__order=1).answered, 5)
+
+    def test_answer_racing_its_timeout_closes_the_round_once(self):
+        rounds = 10
+        for _ in range(rounds):
+            pl = self.new_play()
+            self.assertEqual(self.parallel(lambda: daily.submit_answer(pl, 1, "3/4"), lambda: daily.time_out(pl, 1)), [])
+        stat = PuzzlePromptStat.objects.get(puzzle_prompt__order=1)
+        self.assertEqual(stat.answered + stat.timeouts, rounds)
+
     def test_two_players_racing_the_same_answer(self):
         self.race(2, "9/12")
         shares = sorted(Round.objects.filter(order=1).values_list("share_at_submit", flat=True))
