@@ -23,9 +23,9 @@ COLUMNS = [
     "priority", "depends_on", "status", "spec_path", "mux_playback_id", "updated_at",
 ]
 TYPES = ["STRAT", "UNIT", "EXP", "WALK", "DESMOS", "TRAP"]
-STATUSES = ["spec_ready", "scripted", "rendered", "uploaded", "published", "retired"]
+STATUSES = ["planned", "spec_ready", "scripted", "rendered", "uploaded", "published", "retired"]
 HAS_MUX = {"uploaded", "published"}  # must have a Mux ID; retired may keep one
-NO_MUX = {"", "spec_ready", "scripted", "rendered"}
+NO_MUX = {"planned", "spec_ready", "scripted", "rendered"}
 MINUTES = {"STRAT": (8, 15), "UNIT": (10, 20), "EXP": (3, 6), "WALK": (2, 5), "DESMOS": (2, 5), "TRAP": (1, 2)}
 SKILL_LEVEL = {"EXP", "WALK", "DESMOS", "TRAP"}  # video_id prefix is a skill
 UNIT_LEVEL = {"STRAT", "UNIT"}  # video_id prefix is the unit
@@ -200,22 +200,19 @@ class Validator:
 
         # status, spec_path, mux_playback_id, updated_at
         st, sp, mux, up = r["status"], r["spec_path"], r["mux_playback_id"], r["updated_at"]
-        if st and st not in STATUSES:
-            self.err(f"{where}: status {st!r} must be empty or one of {', '.join(STATUSES)}")
         if not st:
-            if sp or mux or up:
-                self.err(f"{where}: a row with no status (no spec yet) has empty spec_path, mux_playback_id "
-                         "and updated_at")
-        else:
+            self.err(f"{where}: status is empty; a row with no spec yet is status=planned")
+        elif st not in STATUSES:
+            self.err(f"{where}: status {st!r} must be one of {', '.join(STATUSES)}")
+        if st == "planned":
+            if sp:
+                self.err(f"{where}: a planned row (no spec yet) has an empty spec_path")
+            if up:
+                self._check_date(where, st, up)
+        elif st:
             if not sp:
                 self.err(f"{where}: status {st} needs a spec_path")
-            if not DATE.match(up):
-                self.err(f"{where}: status {st} needs updated_at as an ISO date (YYYY-MM-DD)")
-            else:
-                try:
-                    datetime.date.fromisoformat(up)
-                except ValueError:
-                    self.err(f"{where}: updated_at {up} is not a real date")
+            self._check_date(where, st, up)
         if st in NO_MUX and mux:
             self.err(f"{where}: mux_playback_id stays empty until the video is uploaded")
         if st in HAS_MUX and not mux:
@@ -226,6 +223,15 @@ class Validator:
                 self.err(f"{where}: spec_path must be {want}")
             elif not os.path.isfile(os.path.join(self.repo, sp)):
                 self.err(f"{where}: spec_path {sp} doesn't exist")
+
+    def _check_date(self, where, st, up):
+        if not DATE.match(up):
+            self.err(f"{where}: status {st} needs updated_at as an ISO date (YYYY-MM-DD)")
+            return
+        try:
+            datetime.date.fromisoformat(up)
+        except ValueError:
+            self.err(f"{where}: updated_at {up} is not a real date")
 
     # ---- whole-manifest checks ----
     def check_depends(self, rows, by_id):

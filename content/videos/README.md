@@ -4,15 +4,13 @@
 
 Lane 2's `import_video_manifest` reads `manifest.csv` by its column names, so the columns, the ID pattern and the status values never change without Rahbe's approval.
 
-## Rows without a spec (needs Rahbe's approval)
+## Rows without a spec: `status=planned`
 
-Section 5's status values start at `spec_ready`, and there is no "planned" value. Most rows have no spec yet, so:
-
-- A row with no spec has **empty** `status`, `spec_path`, `mux_playback_id` and `updated_at`.
+Rahbe approved a new first status value, `planned` (2026-12-17), and CONTENT_PLAN section 5 now lists it:
+- `planned` means the video is listed but has no spec yet. `spec_path` and `mux_playback_id` stay empty.
 - When its spec is written, Lane 5 sets `status=spec_ready`, fills `spec_path` with `content/videos/specs/<video_id>.md`, and sets `updated_at` to that day's date.
-- Rahbe's video process only picks up `status=spec_ready`, so it skips empty rows.
-
-The status list itself is unchanged. If Rahbe would rather use a value such as `planned`, only the `status` column of these rows and one line in the validator change.
+- An empty status is invalid.
+- Rahbe's video process only picks up `status=spec_ready`, and only `published` videos play in lessons, so `planned` rows are never made or shown.
 
 ## How the rows were built
 
@@ -79,7 +77,7 @@ Lessons use the same list for their "Desmos way" step (CONTENT_PLAN section 4).
 ```
 python3 -I content/videos/validate_manifest.py                 # the real files
 python3 -I content/videos/validate_manifest.py --root <dir>     # a copy: <dir> holds course-map/ and videos/
-python3 -I content/videos/test_validate_manifest.py             # 43 corruption tests, run in temp copies
+python3 -I content/videos/test_validate_manifest.py             # 45 corruption tests, run in temp copies
 ```
 
 It checks:
@@ -98,8 +96,8 @@ It checks:
   - An `EXP` lists exactly its own skill. Skill-level videos list their own skill first. A `UNIT` lists every skill in its unit. A `STRAT` lists at least every skill in its unit.
 - **`lesson_slugs`**: each is a course-map `lesson_slug` and belongs to one of the row's `skill_ids`.
 - **Values**:
-  - `type` and `status` take the section 5 values. Empty `status` means no spec yet, and then `spec_path`, `mux_playback_id` and `updated_at` are empty too.
-  - A non-empty `status` needs `spec_path` and an ISO `updated_at`.
+  - `type` and `status` take the section 5 values, and an empty `status` is rejected. A `planned` row has an empty `spec_path` (and `updated_at`, if set, is an ISO date).
+  - Every other status needs `spec_path`, pointing to a spec file that exists, and an ISO `updated_at`.
   - `mux_playback_id` stays empty before `uploaded`, and `uploaded` and `published` need one.
   - `priority` is 1 to 4.
   - `target_minutes` is a number inside its type's range from the section 5 table.

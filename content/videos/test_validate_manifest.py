@@ -241,14 +241,25 @@ class ManifestCorruption(unittest.TestCase):
         self.assertCaught("type 'SHORT' must be one of")
 
     def test_bad_status(self):
-        self.row("ACT-ENG-U00-S01-EXP-01")["status"] = "planned"
+        self.row("ACT-ENG-U00-S01-EXP-01")["status"] = "drafted"
         self.save()
-        self.assertCaught("status 'planned' must be empty or one of")
+        self.assertCaught("status 'drafted' must be one of")
 
-    def test_empty_status_with_spec_path(self):
+    def test_empty_status_rejected(self):
+        self.row("ACT-ENG-U00-S01-EXP-01")["status"] = ""
+        self.save()
+        self.assertCaught("status is empty; a row with no spec yet is status=planned")
+
+    def test_planned_with_spec_path(self):
         self.row("ACT-ENG-U00-S01-EXP-01")["spec_path"] = "content/videos/specs/ACT-ENG-U00-S01-EXP-01.md"
         self.save()
-        self.assertCaught("a row with no status (no spec yet) has empty spec_path")
+        self.assertCaught("a planned row (no spec yet) has an empty spec_path")
+
+    def test_spec_ready_needs_spec_path(self):
+        r = self.row("ACT-ENG-U00-S01-EXP-01")
+        r["status"], r["updated_at"] = "spec_ready", "2026-12-20"
+        self.save()
+        self.assertCaught("status spec_ready needs a spec_path")
 
     def test_mux_before_upload(self):
         r = self.row("ACT-ENG-U00-S01-EXP-01")
