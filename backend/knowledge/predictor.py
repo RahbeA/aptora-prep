@@ -9,8 +9,10 @@ BKT's tracking slip (0.1) absorbs noise in practice data, but on a test, a stude
 skill misses its items far less often than 1 in 10.
 
 Expected raw per section = sum of P; variance = sum of P(1 - P). Scale scores come from the form's active
-ScoreTable (linear between whole raw scores). The range is expected raw +/- one standard deviation. The
-composite is the rounded average of English, Math and Reading (Science is out of launch scope).
+ScoreTable (linear between whole raw scores). A section's range is expected raw +/- one standard deviation.
+The composite is the rounded average of English, Math and Reading (Science is out of launch scope); its range
+is +/- one composite SD = sqrt(sum of section variances) / 3, with each section's SD taken in scale space
+(half the scale width of its +/- 1 SD raw range), since the sections vary independently.
 
 "Most points if mastered" for a skill = the scale points gained if its p_known were 1, everything else equal.
 Whole-test strategy skills are never listed. This is an estimate, not an official score (LAUNCH_PLAN decision 11).
@@ -27,6 +29,7 @@ REFERENCE_FORM = "A01"
 PREDICT_SLIP_SCALE = 0.2  # predictive slip = 0.2 x tracking slip (0.02 for a typical item with defaults)
 SECTIONS = {"act-english": "ENG", "act-math": "MATH", "act-reading": "READ"}  # composite sections, in order
 TOP_SKILLS = 3
+COMPOSITE_MIN, COMPOSITE_MAX = 1, 36
 
 
 def half_up(x):
@@ -123,6 +126,8 @@ def _section(form_section, known, params):
         "expected_raw": round(expected, 1),
         "max_raw": len(items),
         "top_skills": top,
+        "_scale": scale,
+        "_scale_sd": (to_scale(table, expected + sd) - to_scale(table, expected - sd)) / 2,
     }
 
 
@@ -133,12 +138,17 @@ def predict(user, form_code=None, known=None):
         known = p_known_map(user)
     params = params_for(list(content.skills()))
     sections = [_section(fs, known, params) for fs in form_sections]
-    avg = lambda key: half_up(sum(s[key] for s in sections) / len(sections))  # noqa: E731
+    n = len(sections)
+    score = half_up(sum(s["score"] for s in sections) / n)
+    mean = sum(s.pop("_scale") for s in sections) / n
+    sd = math.sqrt(sum(s.pop("_scale_sd") ** 2 for s in sections)) / n
+    low = max(COMPOSITE_MIN, min(score, half_up(mean - sd)))
+    high = min(COMPOSITE_MAX, max(score, half_up(mean + sd)))
     return {
         "label": LABEL,
         "note": NOTE,
         "test": "ACT",
         "form": form.code,
-        "composite": {"score": avg("score"), "low": avg("low"), "high": avg("high")},
+        "composite": {"score": score, "low": low, "high": high},
         "sections": sections,
     }

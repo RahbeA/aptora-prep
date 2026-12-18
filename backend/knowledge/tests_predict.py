@@ -103,7 +103,27 @@ class BehaviorTests(TestCase):
     def test_blanks_left(self):
         for q in self.qs[:2]:
             Answer.objects.create(user=self.u, question=q, attempt=self.att, choice=None, correct=False, source="full_length")
-        self.assertEqual(self.flags()["blanks_left"], {"blanks": 2})
+        self.assertEqual(self.flags()["blanks_left"], {"blanks": 2, "items": 2})
+
+    def test_two_blanks_in_a_long_section_are_under_the_rate(self):
+        # 2 blanks of 45 items is 4.4%, under BLANK_RATE (5%): not a habit yet.
+        qs = [question(f"a01-m-{n:02d}") for n in range(13, 46)]
+        for q in self.qs + qs[:-2]:
+            answer(self.u, q, self.att, seconds=30)
+        for q in qs[-2:]:
+            Answer.objects.create(user=self.u, question=q, attempt=self.att, choice=None, correct=False, source="full_length")
+        self.assertNotIn("blanks_left", self.flags())
+        Answer.objects.create(user=self.u, question=qs[0], attempt=self.att, choice=None, correct=False, source="full_length")
+        self.assertEqual(self.flags()["blanks_left"], {"blanks": 3, "items": 46})  # 6.5%
+
+    def test_one_idle_question_does_not_flag_pacing(self):
+        # 9 x 60 s plus one question left open for an hour. Uncapped that is a 6.18x ratio; each item is capped
+        # at 3 x 67 s, so the ratio is (540 + 201) / 670 = 1.11, under SLOW_RATIO.
+        for q in self.qs[:9]:
+            answer(self.u, q, self.att, seconds=60)
+        answer(self.u, self.qs[9], self.att, seconds=3600)
+        self.assertNotIn("pacing_too_slow", self.flags())
+        self.assertNotIn("pacing_too_slow", behavior_flags(self.u, "ACT")["flags"])
 
     def test_unanswered_diagnostic_questions_are_blanks(self):
         from learning.models import Section
@@ -118,7 +138,7 @@ class BehaviorTests(TestCase):
         att.served_modules = ["M1"]
         att.save()
         answer(self.u, self.qs[0], att, seconds=30, source="diagnostic")  # only the first was picked
-        self.assertEqual(self.flags()["blanks_left"], {"blanks": 2})
+        self.assertEqual(self.flags()["blanks_left"], {"blanks": 2, "items": 3})
 
     def test_repeated_trap_code_is_trap_prone(self):
         Question.objects.filter(pk__in=[q.pk for q in self.qs[:3]]).update(distractors={"1": "SIGN_FLIP", "2": "OTHER"})
@@ -134,6 +154,16 @@ class BehaviorTests(TestCase):
             for i, q in enumerate(self.qs):
                 answer(self.u, q, self.att, correct=i >= 4, seconds=30)
         self.assertEqual(self.flags()["careless_errors"], {"misses": 4, "items": 12})
+
+    def test_easy_misses_on_weak_skills_are_weakness_not_carelessness(self):
+        Question.objects.filter(pk__in=[q.pk for q in self.qs]).update(difficulty="easy")
+        for q in self.qs:
+            tags = content.question_tags(q)
+            SkillKnowledge.objects.update_or_create(user=self.u, skill=tags.primary, defaults={"p_known": 0.3, "n_obs": 10})
+        with patch("knowledge.signals.apply_answer"):
+            for i, q in enumerate(Question.objects.filter(pk__in=[q.pk for q in self.qs])):
+                answer(self.u, q, self.att, correct=i >= 4, seconds=30)
+        self.assertNotIn("careless_errors", self.flags())
 
     def test_desmos_flags_use_only_tagged_items(self):
         real = content.question_tags
@@ -158,6 +188,21 @@ class BehaviorTests(TestCase):
         for q in Question.objects.filter(pk__in=[q.pk for q in self.qs]):
             answer(self.u, q, self.att, seconds=1.6 * ACT_MATH_PACE if q.form_passage_id else 0.5 * ACT_MATH_PACE)
         self.assertEqual(self.flags()["passage_time_overrun"], {"passages": 2, "of": 2})
+
+    def test_one_idle_question_does_not_make_a_passage_overrun(self):
+        from learning.models import PracticeFormSection, Section
+
+        fs = PracticeFormSection.objects.create(form=PracticeForm.objects.create(code="KM1", exam="act"),
+                                                section=Section.objects.get(slug="km-math"), time_minutes=40, max_raw=12)
+        for i, ref in enumerate(("R1", "R2")):
+            p = Passage.objects.create(form_section=fs, ref=ref)
+            Question.objects.filter(pk__in=[q.pk for q in self.qs[i * 3:i * 3 + 3]]).update(form_passage=p)
+        # Per passage: 2 x 30 s + 1 x 3600 s. Capped: (60 + 201) / 201 = 1.3x, under PASSAGE_RATIO.
+        for q in Question.objects.filter(pk__in=[q.pk for q in self.qs[:6]]).order_by("pk"):
+            answer(self.u, q, self.att, seconds=3600 if q.pk in (self.qs[0].pk, self.qs[3].pk) else 30)
+        for q in self.qs[6:]:
+            answer(self.u, q, self.att, seconds=30)
+        self.assertNotIn("passage_time_overrun", self.flags())
 
     def test_api(self):
         self.client.force_login(self.u)
@@ -207,6 +252,28 @@ class PredictorTests(TestCase):
             self.assertGreaterEqual(s["high"], s["score"])
         self.assertEqual((r["label"], r["form"]), ("Aptora predicted score", "A01"))
         self.assertIn("isn't an official ACT score", r["note"])
+
+    def test_composite_range_comes_from_summed_variances(self):
+        """Independent recompute: composite SD = sqrt(sum of section scale variances) / 3, which is narrower than
+        averaging the section bounds (that assumes the sections move together)."""
+        import math
+
+        known = {c: 0.5 for c in content.skills()}
+        r = predictor.predict(None, known=known)
+        params = predictor.params_for(list(content.skills()))
+        scales, sds = [], []
+        for fs in self.form_sections:
+            table = fs.score_tables.get(is_active=True).raw_to_scale
+            probs = [predictor.p_correct(t, known, params) for t in predictor._items(fs)]
+            exp, sd = sum(probs), math.sqrt(sum(p * (1 - p) for p in probs))
+            scales.append(predictor.to_scale(table, exp))
+            sds.append((predictor.to_scale(table, exp + sd) - predictor.to_scale(table, exp - sd)) / 2)
+        mean, csd = sum(scales) / 3, math.sqrt(sum(x * x for x in sds)) / 3
+        self.assertEqual(r["composite"]["low"], predictor.half_up(mean - csd))
+        self.assertEqual(r["composite"]["high"], predictor.half_up(mean + csd))
+        averaged = predictor.half_up(sum(s["high"] - s["low"] for s in r["sections"]) / 3)
+        self.assertLessEqual(r["composite"]["high"] - r["composite"]["low"], averaged)
+        self.assertNotIn("_scale", r["sections"][0])
 
     def test_most_points_skills_are_the_frequent_weak_ones(self):
         math = next(fs for fs in self.form_sections if fs.section.slug == "act-math")
