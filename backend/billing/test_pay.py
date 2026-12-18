@@ -673,3 +673,80 @@ class PayRound5Tests(Base):
                                   at=timezone.now() + timedelta(seconds=2))
         self.assertTrue(closed_for_good(self.user.pk))  # a new report closes it again
 
+
+
+@override_settings(SITE_URL="https://example.test")
+class PayRound6Tests(Base):
+    """#55 review round 2, second pass: closing an account a parent has just paid for."""
+
+    customer_on_row = False
+    ask, checkout = PayTests.ask, PayTests.checkout
+    close_under_13 = PayRound4Tests.close_under_13
+
+    def setUp(self):
+        super().setUp()
+        self.parent = make_user("dana@example.com", "parent")
+        self.parent.first_name = "Dana"
+        self.parent.save()
+        Subscription.objects.update_or_create(user=self.parent, defaults={"stripe_customer_id": "cus_parent"})
+
+    def checkout_event(self, req):
+        return {"id": "evt_cs_sub_1", "type": "checkout.session.completed", "created": int(time.time()), "livemode": False,
+                "data": {"object": {"id": "cs_1", "client_reference_id": str(self.user.pk), "customer": "cus_parent",
+                                    "subscription": "sub_1", "metadata": meta(user_id=str(self.user.pk),
+                                                                              payer_id=str(self.parent.pk), pay_request=str(req.pk))}}}
+
+    def assert_one_refund_and_one_email(self):
+        from ops.models import AuditEvent
+
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
+        self.assertEqual([m.to for m in mail.outbox], [[self.parent.email]])
+        self.assertIn("refund", mail.outbox[0].body)
+        self.assertEqual(AuditEvent.objects.filter(action="billing.closed_account_canceled", after__needs_refund=True).count(), 1)
+        self.assertFalse(has_pro(type(self.user).objects.get(pk=self.user.pk)))
+
+    def test_closing_right_after_a_parent_paid_refunds_and_tells_the_parent(self):
+        """The Checkout webhook landed before the closure (status still empty), the subscription event after it."""
+        self.checkout(self.ask(), self.parent)
+        req = PayRequest.objects.get()
+        self.assertEqual(self.hook(self.checkout_event(req)).json()["result"], "applied")
+        self.assertEqual(Subscription.objects.get(user=self.user).status, "")
+        mail.outbox.clear()
+        with self.captureOnCommitCallbacks(execute=True):
+            self.close_under_13()
+            self.assertEqual(self.hook(paid_event(self.user, self.parent, req)).json()["result"], "ignored")
+        self.assert_one_refund_and_one_email()
+
+    def test_a_payment_recorded_while_closure_waits_on_the_lock_is_refunded_too(self):
+        """A webhook commits the just-paid subscription while on_close is inside end_links."""
+        self.checkout(self.ask(), self.parent)
+        req = PayRequest.objects.get()
+        real = pay.end_links
+
+        def end_links(user, cancel=True):
+            out = real(user, cancel)
+            Subscription.objects.filter(user=self.user).update(stripe_subscription_id="sub_1", status="", payer=self.parent)
+            return out
+
+        mail.outbox.clear()
+        with self.captureOnCommitCallbacks(execute=True), mock.patch.object(pay, "end_links", end_links):
+            self.close_under_13()
+        with self.captureOnCommitCallbacks(execute=True):
+            self.assertEqual(self.hook(paid_event(self.user, self.parent, req)).json()["result"], "ignored")
+        self.assert_one_refund_and_one_email()
+
+    def test_a_webhook_that_already_canceled_it_is_not_doubled(self):
+        """The Checkout webhook lands during closure (account already inactive): it cancels; on_close doesn't again."""
+        self.checkout(self.ask(), self.parent)
+        req = PayRequest.objects.get()
+        real = pay.end_links
+
+        def end_links(user, cancel=True):
+            out = real(user, cancel)
+            self.assertEqual(self.hook(self.checkout_event(req)).json()["result"], "canceled")
+            return out
+
+        mail.outbox.clear()
+        with self.captureOnCommitCallbacks(execute=True), mock.patch.object(pay, "end_links", end_links):
+            self.close_under_13()
+        self.assert_one_refund_and_one_email()
