@@ -1,4 +1,5 @@
 import json
+from datetime import date
 
 from django.conf import settings
 from django.db import transaction
@@ -14,7 +15,7 @@ from rest_framework.views import APIView
 from config.permissions import IsStudent
 
 from . import courses, services
-from .content.test_dates import upcoming
+from .content.test_dates import PRESETS, is_national, preset_info, upcoming
 from .models import Answer, Attempt, Chapter, Domain, Exam, Lesson, Section, Skill, StudyProfile
 
 
@@ -30,14 +31,22 @@ class SummaryView(StudentView):
 
 class ProfileSerializer(serializers.ModelSerializer):
     finish = serializers.BooleanField(write_only=True, required=False, default=False)
+    preset = serializers.SerializerMethodField()  # the chosen preset's label and month, from content/test_dates.py
 
     class Meta:
         model = StudyProfile
-        fields = ["exam", "lead_exam", "test_date", "target_score", "study_days", "daily_minutes", "onboarded", "finish"]
+        fields = ["exam", "lead_exam", "test_date", "test_preset", "preset", "target_score", "current_score", "school",
+                  "study_days", "daily_minutes", "onboarded", "finish"]
         read_only_fields = ["onboarded"]
 
+    def get_preset(self, obj):
+        return preset_info(obj.test_preset)
+
+    def validate_school(self, value):
+        return " ".join(value.split())
+
     def validate_test_date(self, value):
-        if value and value < timezone.localdate():
+        if value and value < timezone.localdate() and value != getattr(self.instance, "test_date", None):  # an unchanged date can pass
             raise serializers.ValidationError("Choose a test date that hasn't passed.")
         return value
 
@@ -51,15 +60,78 @@ class ProfileSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("Choose 15, 30, 45 or 60 minutes.")
         return value
 
+    def to_representation(self, obj):
+        data = super().to_representation(obj)
+        day = obj.effective_test_date  # a preset's announced day, even if it was set after the student chose it
+        data["test_date"] = day.isoformat() if day else None
+        return data
+
+    def _current(self, data, field, default=None):
+        return data[field] if field in data else getattr(self.instance, field, default)
+
     def validate(self, data):
-        exam = data.get("exam", getattr(self.instance, "exam", "sat"))
-        lead = data.get("lead_exam", getattr(self.instance, "lead_exam", ""))
-        score = data.get("target_score")
-        if score is not None:
-            act = exam == "act" or (exam == "both" and lead == "act")
-            lo, hi = (1, 36) if act else (400, 1600)
-            if not lo <= score <= hi:
-                raise serializers.ValidationError({"target_score": f"Choose a target between {lo} and {hi}."})
+        exam = self._current(data, "exam", "sat")
+        lead = self._current(data, "lead_exam", "")
+        # The same test decides the score range and which presets apply: ACT, or Both / Not sure leaning ACT.
+        act = exam == "act" or (exam in ("both", "unsure") and lead == "act")
+        lo, hi = (1, 36) if act else (400, 1600)
+        # Rechecked when only the exam changes too, so a saved ACT 30 target can't sit under the SAT.
+        score = self._current(data, "target_score")
+        if score is not None and not lo <= score <= hi:
+            raise serializers.ValidationError({"target_score": f"Choose a target between {lo} and {hi}."})
+        # current_score is checked even when only the exam changed, so a saved ACT 24 can't sit under the SAT.
+        current = self._current(data, "current_score")
+        if current is not None:
+            if not lo <= current <= hi:
+                raise serializers.ValidationError({"current_score": f"Enter a score between {lo} and {hi}."})
+            if not act and current % 10:
+                raise serializers.ValidationError({"current_score": "SAT scores go up in steps of 10."})
+        return self._apply_preset(data, exam, act)
+
+    @staticmethod
+    def _national_tests(exam, act):
+        """Which national calendars a date may come from: ACT-leaning students the ACT, SAT students the SAT, otherwise either."""
+        return ("act",) if act else ("sat",) if exam == "sat" else ("sat", "act")
+
+    def _apply_preset(self, data, exam, act):
+        """Keep test_preset and test_date consistent. A preset with no announced day stores no test_date."""
+        preset = data.get("test_preset")
+        if preset is None:  # an older client sending only test_date, or a change that doesn't touch the date
+            saved = getattr(self.instance, "test_preset", "")
+            if ("test_date" in data and data["test_date"] and saved not in PRESETS
+                    and data["test_date"] == getattr(self.instance, "test_date", None)):
+                # The form echoes back an unchanged date: treat it as untouched, so an older off-calendar date (or one
+                # that has left the national list) never blocks other changes. An exam change still rechecks it below.
+                del data["test_date"]
+            if "test_date" in data and saved in PRESETS and data["test_date"] in (None, PRESETS[saved]["date"]):
+                # Sending back the date a preset already set (or none, before its day is announced) keeps the preset.
+                preset = data["test_preset"] = saved
+            elif "test_date" in data:
+                preset = data["test_preset"] = StudyProfile.TestPreset.NATIONAL if data["test_date"] else StudyProfile.TestPreset.NOT_BOOKED
+            else:
+                # Revalidate the saved preset when the exam changes: the Kentucky ACT preset needs an ACT student.
+                saved = getattr(self.instance, "test_preset", "")
+                if saved in PRESETS and PRESETS[saved]["exam"] == "act" and not act:
+                    raise serializers.ValidationError({"test_preset": "That date is for the ACT. Choose the ACT, or a SAT date."})
+                # A saved national date must still be a date for the new exam.
+                day = getattr(self.instance, "test_date", None)
+                if saved == StudyProfile.TestPreset.NATIONAL and day and ({"exam", "lead_exam"} & data.keys()):
+                    if not any(is_national(t, day) for t in self._national_tests(exam, act)):
+                        raise serializers.ValidationError({"test_date": "That date isn't a national date for this test. Choose one of the listed dates."})
+                return data
+        if preset in PRESETS:
+            if (PRESETS[preset]["exam"] == "act") != act:
+                raise serializers.ValidationError({"test_preset": "That date is for the ACT. Choose the ACT, or a SAT date."})
+            info = preset_info(preset)
+            data["test_date"] = date.fromisoformat(info["date"]) if info["date"] else None
+        elif preset == StudyProfile.TestPreset.NATIONAL:
+            day = data.get("test_date", getattr(self.instance, "test_date", None))
+            if not day:
+                raise serializers.ValidationError({"test_date": "Choose a test date."})
+            if not any(is_national(t, day) for t in self._national_tests(exam, act)):
+                raise serializers.ValidationError({"test_date": "Choose one of the listed national test dates."})
+        else:  # not booked, or cleared
+            data["test_date"] = None
         return data
 
     def update(self, instance, data):
@@ -77,6 +149,7 @@ class ProfileView(StudentView):
         return Response({
             "profile": ProfileSerializer(services.get_profile(request.user)).data,
             "test_dates": {e: [d.isoformat() for d in upcoming(e, today)] for e in ("sat", "act")},
+            "presets": [preset_info(k) for k in PRESETS],
             "diagnostic": {e: services.diagnostic_overview(e) for e in (Exam.SAT, Exam.ACT)},
         })
 

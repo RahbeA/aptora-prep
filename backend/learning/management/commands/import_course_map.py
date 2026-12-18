@@ -96,7 +96,7 @@ def parse_map(root):
             errors.append(f"{where}: skill_title must be 1 to 120 characters.")
         if not r["unit_title"] or len(r["unit_title"]) > 80:
             errors.append(f"{where}: unit_title must be 1 to 80 characters.")
-        if r["priority"] and not r["priority"].isdigit():
+        if r["priority"] and not re.fullmatch(r"[0-9]+", r["priority"]):  # ASCII only: isdigit() takes "²", which int() refuses
             errors.append(f"{where}: priority must be a whole number.")
         unit = units.setdefault(r["unit_id"], {"unit_id": r["unit_id"], "title": r["unit_title"], "test": test,
                                                "section": sec, "number": unit_no})
