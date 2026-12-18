@@ -201,8 +201,8 @@ video_id,title,type,test,section,unit_id,skill_ids,lesson_slugs,target_minutes,p
 | `target_minutes` | A number |
 | `priority` | `1` = needed for launch (ACT strategy units and the top-ranked ACT skills), `2` = rest of ACT, `3` = SAT, `4` = nice to have |
 | `depends_on` | Semicolon-separated video IDs that should be made first (empty if none) |
-| `status` | One of `spec_ready, scripted, rendered, uploaded, published, retired` |
-| `spec_path` | Path to the spec file |
+| `status` | One of `planned, spec_ready, scripted, rendered, uploaded, published, retired`. `planned` means listed, no spec yet (`spec_path` stays empty until the spec exists). Never empty |
+| `spec_path` | Path to the spec file; empty while `status=planned` |
 | `mux_playback_id` | Empty until uploaded |
 | `updated_at` | ISO date of the last status change |
 

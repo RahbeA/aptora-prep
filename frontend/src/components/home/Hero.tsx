@@ -1,8 +1,8 @@
 import { ArrowRight } from "lucide-react";
-import { Link } from "react-router";
 import { paths } from "../../routes";
 import { Ace } from "../Ace";
 import { Pips } from "../ui";
+import { LaunchLink } from "./Plans";
 
 const mastery = [
   { skill: "Algebra", filled: 3 },
@@ -29,10 +29,14 @@ export function Hero() {
           SAT and ACT prep that teaches the concept first, then proves you've learned it. Every skill is tracked to mastery, so you always know what to study next.
         </p>
         <div className="rise mt-[clamp(16px,3vh,30px)] flex flex-wrap justify-center gap-3 [animation-delay:160ms]">
-          <Link to={paths.signup} className="btn btn-primary min-h-[52px] px-6 text-[17px]">
+          <LaunchLink
+            to={paths.signup}
+            className="btn btn-primary min-h-[52px] px-6 text-[17px]"
+            waitlistLabel={<>Join the waitlist<ArrowRight className="size-[18px]" aria-hidden="true" /></>}
+          >
             Start with a free diagnostic
             <ArrowRight className="size-[18px]" aria-hidden="true" />
-          </Link>
+          </LaunchLink>
           <a href="#how" className="btn btn-secondary min-h-[52px] px-[22px] text-[17px]">See how it works</a>
         </div>
         <p className="mt-3.5 text-[13px] text-slate">Free plan available · No credit card · For students and parents</p>
