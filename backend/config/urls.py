@@ -1,7 +1,8 @@
 from django.conf import settings
 from django.contrib import admin
-from django.http import FileResponse, Http404, JsonResponse
+from django.http import FileResponse, Http404, HttpResponsePermanentRedirect, JsonResponse
 from django.urls import include, path, re_path
+from django.utils.encoding import escape_uri_path
 from django.views.generic import RedirectView
 
 from .maintenance import status_view
@@ -19,6 +20,13 @@ def spa_page(request):
     route (e.g. /signup) gets the app shell, which renders in the browser. "/" and assets are
     served earlier by WhiteNoise.
     """
+    if request.path != "/" and request.path.endswith("/"):
+        # One canonical URL per page, without the trailing slash (Lane 4, P1). 301 keeps the query string
+        # (UTM and ref). The path is re-encoded and its leading slashes collapsed, so "//evil.com/",
+        # "/%5Cevil.com/" or "/%09/evil.com/" can only ever lead to a path on this site.
+        target = "/" + escape_uri_path(request.path).strip("/")
+        qs = request.META.get("QUERY_STRING", "")
+        return HttpResponsePermanentRedirect(f"{target}?{qs}" if qs else target)
     dist = settings.FRONTEND_DIST.resolve()
     route = request.path.strip("/")
     # /dev/* (design system, game kit, course kit) exists only in DEBUG builds.
