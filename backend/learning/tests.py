@@ -619,6 +619,27 @@ class ProgressGoalsCardsGamesTests(TestCase):
             self.assertEqual(r.status_code, 200, slug)
             self.assertEqual(r.json()["best"], 500, slug)
 
+    def test_launch_games_lead_the_catalog_and_the_daily_pick_is_unchanged(self):
+        import hashlib
+        from datetime import date as _date
+
+        from learning.content.games import DAILY_ROTATION, GAMES
+        from learning.progress import daily_game
+
+        slugs = [g[0] for g in GAMES]
+        self.assertEqual(slugs[:3], ["a-or-b", "beat-ace", "kart-race"])
+        self.assertEqual([s for s in slugs if s not in ("a-or-b", "beat-ace", "kart-race")],
+                         [s for s in DAILY_ROTATION if s not in ("a-or-b", "beat-ace", "kart-race")], "the rest keep their order")
+        self.assertEqual(sorted(DAILY_ROTATION), sorted(slugs), "every game is in the daily rotation once")
+        self.assertEqual([g["slug"] for g in self.client.get("/api/learning/games/").json()["games"]][:3], slugs[:3])
+        # The daily pick is the same as before the reorder (the old catalog order, by date hash).
+        old = ["comma-splice-sprint", "transition-match", "context-clues", "percent-blitz", "cancel-out", "tower-defense",
+               "kart-race", "boat-race", "boss-level", "a-or-b", "beat-ace", "speed-sprint", "trap-hunter"]
+        for day in (_date(2026, 12, 18), _date(2027, 1, 15), _date(2027, 3, 9)):
+            n = int(hashlib.sha256(day.isoformat().encode()).hexdigest(), 16)
+            with patch("django.utils.timezone.localdate", return_value=day):
+                self.assertEqual(daily_game(), old[n % len(old)], day)
+
     def test_no_game_endpoint_sends_practice_answers(self):
         # Game answers live in the browser, so games never pull keyed questions from the practice bank.
         self.assertEqual(self.client.get("/api/learning/games/a-or-b/bank/").status_code, 404)
@@ -1159,11 +1180,16 @@ class GraderTests(TestCase):
         from learning import graders
 
         q = self.q("order", {"items": ["first", "second", "third"]}, {"order": [2, 0, 1]})
-        self.check(q, {"order": [2, 0, 1]}, [{"order": [0, 1, 2]}], self.MALFORMED + [{"order": [0, 0, 1]}, {"order": [0, 1]}, {"order": [0, 1, 5]}])
+        ids = graders.opaque_ids(q, 3, "order")
+        a, b, c = ids
+        self.check(q, {"order": [c, a, b]}, [{"order": [a, b, c]}, {"order": [2, 0, 1]}],  # raw indexes never grade right
+                   self.MALFORMED + [{"order": [a, a, b]}, {"order": [a, b]}, {"order": [a, b, 5]}])
         shown = graders.public_data(q, seed="a")["items"]
-        self.assertEqual(sorted(x["id"] for x in shown), [0, 1, 2])
-        self.assertNotEqual([x["id"] for x in shown], [2, 0, 1])  # never starts solved
+        self.assertEqual(sorted(x["id"] for x in shown), sorted(ids))
+        self.assertTrue(all(x["id"] >= 10_000 for x in shown))
         self.assertEqual(shown, graders.public_data(q, seed="a")["items"])  # stable per seed
+        self.assertEqual(graders.public_solution(q), {"order": [c, a, b]})
+        self.assertEqual(graders.response_label(q, {"order": [2, 0, 1]}), "third → first → second")  # stored before the ids
         self.assertNotIn("order", graders.public_data(q))
         self.assertTrue(self.bad(q, key={"order": [0, 1]}))
 
@@ -1179,16 +1205,28 @@ class GraderTests(TestCase):
         self.assertTrue(self.bad(pt, data={"mode": "curve", "grid": grid}))
 
     def test_match(self):
-        q = self.q("match", {"left": ["slope", "y-intercept"], "right": ["b", "m"]}, {"pairs": [[0, 1], [1, 0]]})
-        self.check(q, {"pairs": [[1, 0], [0, 1]]}, [{"pairs": [[0, 0], [1, 1]]}, {"pairs": [[0, 1]]}],
-                   self.MALFORMED + [{"pairs": [[0, 1], [0, 1]]}, {"pairs": [[0, 9]]}])
-        self.assertTrue(self.bad(q, key={"pairs": [[0, 1]]}))
-
-    def test_match_labels_name_graphs_by_letter(self):
         from learning import graders
 
+        q = self.q("match", {"left": ["slope", "y-intercept", "x-intercept"], "right": ["b", "m", "-b/m"]},
+                   {"pairs": [[0, 1], [1, 0], [2, 2]]})
+        b, m, r = graders.opaque_ids(q, 3, "match")
+        self.check(q, {"pairs": [[1, b], [0, m], [2, r]]},
+                   [{"pairs": [[0, b], [1, m], [2, r]]}, {"pairs": [[0, m]]}, {"pairs": [[0, 1], [1, 0], [2, 2]]}],
+                   self.MALFORMED + [{"pairs": [[0, m], [0, m]]}, {"pairs": [[0, 9]]}])
+        self.assertEqual(graders.public_solution(q), {"pairs": [[0, m], [1, b], [2, r]]})
+        self.assertTrue(self.bad(q, key={"pairs": [[0, 1]]}))
+        # Two-item match and order questions are refused: one re-roll would skew so few layouts.
+        self.assertEqual(graders.validate(self.q("match", {"left": ["a", "b"], "right": ["c", "d"]}, {"pairs": [[0, 0], [1, 1]]})),
+                         ["data.left needs at least three items."])
+        self.assertEqual(graders.validate(self.q("order", {"items": ["a", "b"]}, {"order": [1, 0]})),
+                         ["data.items needs at least three items."])
+
+    def test_match_labels_name_graphs_by_their_line(self):
+        from learning import graders
+
+        # The right column is shuffled per student, so labels never use a position letter.
         lines = self.q("match", {"left": ["y = 2x", "y = 3"], "right": ["y = 3", "y = 2x"]}, {"pairs": [[0, 1], [1, 0]]})
-        self.assertEqual(graders.answer_label(lines), "y = 2x → Graph B; y = 3 → Graph A")
+        self.assertEqual(graders.answer_label(lines), "y = 2x → the graph of y = 2x; y = 3 → the graph of y = 3")
         words = self.q("match", {"left": ["cat", "dog"], "right": ["bark", "meow"]}, {"pairs": [[0, 1], [1, 0]]})
         self.assertEqual(graders.answer_label(words), "cat → meow; dog → bark")
 
@@ -1217,7 +1255,7 @@ class BlockRegistryTests(TestCase):
             "Step 5 has no type."])
         self.assertTrue(gated([{"kind": "check", "question": "real"}]))
         self.assertFalse(gated([{"kind": "idea"}]))
-        self.assertEqual(set(BLOCKS), {"idea", "worked", "try", "check", "video", "trap", "cheatsheet", "cards", "mastery", "sim"})
+        self.assertEqual(set(BLOCKS), {"idea", "worked", "try", "check", "video", "trap", "cheatsheet", "cards", "mastery", "sim", "desmos"})
 
     def test_lesson_block_validators(self):
         from learning.blocks import Context, validate_steps
@@ -1638,13 +1676,19 @@ def _right_response(q):
         seg = d["fixable"][0]
         return {"segment": seg, "option": k["fixes"][str(seg)] if "fixes" in k else k["option"]}
     if q.kind == "order":
-        return {"order": k["order"]}
+        from learning.graders import opaque_ids
+
+        ids = opaque_ids(q, len(d["items"]), "order")
+        return {"order": [ids[i] for i in k["order"]]}
     if q.kind == "graph":
         if d.get("mode") == "pick_graph":
             return {"choice": k["choice"]}
         return {"points": k["points"]}
     if q.kind == "match":
-        return {"pairs": k["pairs"]}
+        from learning.graders import opaque_ids
+
+        ids = opaque_ids(q, len(d["right"]), "match")
+        return {"pairs": [[l, ids[r]] for l, r in k["pairs"]]}
     raise AssertionError(q.kind)
 
 

@@ -136,7 +136,7 @@ function Player({ lesson }: { lesson: Lesson }) {
         </Link>
         <div className="flex min-w-0 flex-1 flex-col gap-[5px]">
           <span className="truncate text-[13px] font-semibold">
-            {lesson.title} <span className="font-medium text-slate-400">· {lesson.course.title} · {chapterLabel}</span>
+            {lesson.title} <span className="font-medium text-slate">· {lesson.course.title} · {chapterLabel}</span>
           </span>
           <span className="grid max-w-[420px] gap-1" style={{ gridTemplateColumns: `repeat(${N + 1}, 1fr)` }} role="progressbar" aria-label="Lesson progress" aria-valuemin={1} aria-valuemax={N + 1} aria-valuenow={step + 1}>
             {labels.map((_, i) => <span key={i} className={`h-[5px] rounded ${i < step ? "bg-blue-deep" : i === step ? "bg-[#93c5fd]" : "bg-line"}`} />)}
@@ -156,7 +156,7 @@ function Player({ lesson }: { lesson: Lesson }) {
       <div className="flex min-h-0 flex-1">
         {wide && (
           <nav aria-label="Lesson outline" className="flex w-[260px] shrink-0 flex-col gap-1 border-r border-line bg-canvas px-3.5 py-5">
-            <p className="mx-2 mb-2 text-[11px] font-bold tracking-[0.07em] text-slate-400">CHAPTER {lesson.chapter.n}</p>
+            <p className="mx-2 mb-2 text-[11px] font-bold tracking-[0.07em] text-slate">CHAPTER {lesson.chapter.n}</p>
             {lesson.outline.map((o) =>
               o.slug === lesson.slug ? (
                 <div key={o.slug} className="flex flex-col gap-0.5 rounded-xl border border-line bg-white p-2">
@@ -179,7 +179,7 @@ function Player({ lesson }: { lesson: Lesson }) {
               ),
             )}
             <div className="mt-auto flex flex-col gap-2 rounded-xl border border-line bg-white p-3">
-              <span className="text-[11px] font-bold tracking-[0.07em] text-slate-400">SKILLS IN THIS LESSON</span>
+              <span className="text-[11px] font-bold tracking-[0.07em] text-slate">SKILLS IN THIS LESSON</span>
               {lesson.skills.map((s) => (
                 <Link key={s.slug} to={paths.skill(s.slug)} className="flex items-center justify-between gap-2 text-xs font-semibold text-navy">
                   {s.name}<Segs level={Math.max(s.level, LEVELS.indexOf(done?.skills.find((x) => x.slug === s.slug)?.to ?? ""))} size="xs" />
@@ -269,7 +269,7 @@ function Complete({ lesson, result }: { lesson: Lesson; result: Completion | nul
         {lesson.next ? (
           <Link to={paths.lesson(lesson.next.slug)} className="btn btn-primary min-h-[50px] px-[22px]">Next lesson: {lesson.next.title}</Link>
         ) : (
-          <Link to={`${paths.courses}?course=${lesson.course.slug}`} className="btn btn-primary min-h-[50px] px-[22px]">Back to your path</Link>
+          <Link to={paths.forCourse(paths.courses, lesson.course.slug)} className="btn btn-primary min-h-[50px] px-[22px]">Back to your path</Link>
         )}
         <Link to={paths.chapter(lesson.chapter.slug)} className="btn btn-secondary min-h-[50px] px-5">Back to chapter</Link>
       </div>
