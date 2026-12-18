@@ -84,7 +84,7 @@
             ]
           ]
         },
-        "work": "AMBIGUOUS: the walk/bus table is not included in the question. Reconstructing a consistent table from the options (120 students, 75 bus, 45 walk, 60 in grade 9 of whom 18 walk): P(bus) = 75/120, P(grade 9) = 60/120, P(walk | grade 9) = 18/60, P(grade 10 | walker) = 27/45. 18/45 is the distractor (grade 9 among walkers)."
+        "work": "P(bus) = 75/120; P(grade 9) = 60/120; P(walk | grade 9) = 18/60; P(grade 10 | walk) = 27/45."
       },
       "solver_b": {
         "answer": {
@@ -107,10 +107,10 @@
             ]
           ]
         },
-        "work": "AMBIGUOUS: the walk/bus table 'from the idea' is not included, so values are inferred. The only consistent table is 120 students, 60 in grade 9, 45 walkers (18 grade 9, 27 grade 10), 75 bus riders: P(bus) = 75/120, P(grade 9) = 60/120, P(walk | grade 9) = 18/60, P(grade 10 | walkers) = 27/45. 18/45 would be P(grade 9 | walkers)."
+        "work": "P(bus) = 75/120. P(grade 9) = 60/120. P(walk | grade 9) = 18/60. P(grade 10 | walker) = 27/45."
       },
       "agree": true,
-      "notes": "The prompt points to the walk/bus table in the lesson's idea step, which isn't in the question itself. Both solvers rebuilt the table from the choices and matched the key. If this question can appear outside the lesson, add the table to it."
+      "notes": "Fixed in #113: the question now carries the walk/bus table itself (it used to point to the table in the idea step). Key unchanged. Solver answers here are a fresh two-solver solve of the fixed question; both match."
     },
     {
       "slug": "both-math-u09-s01-check-complement-spot",

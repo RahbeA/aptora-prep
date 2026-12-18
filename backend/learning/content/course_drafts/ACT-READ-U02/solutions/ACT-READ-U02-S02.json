@@ -97,25 +97,25 @@
       "slug": "act-read-u02-s02-check-octopus-mistake",
       "key": {
         "wrong_step": 2,
-        "fix": "Admiring but cautious, based on \"a little admiration\" and \"we should be careful.\"",
+        "fix": "Admiring but cautious: the evidence shows admiration (\"a little admiration\") and caution (\"we should be careful\"), not mockery.",
         "trap": "wrong_part"
       },
       "solver_a": {
         "answer": {
-          "wrong_step": 1,
-          "fix": "Collect all the attitude evidence: 'hard to read such stories without a little admiration' and 'we should be careful about what we conclude.'"
+          "wrong_step": 2,
+          "fix": "Admiring but cautious: the author admires octopuses yet warns against reading human traits into them."
         },
-        "work": "AMBIGUOUS: step 1 is incomplete and step 2's 'mocking' is plainly wrong, so either could count as the first error. I chose step 1 because cherry-picking one playful phrase is what causes the wrong label. The author is admiring but cautious, not mocking."
+        "work": "The evidence shows 'a little admiration' plus caution about conclusions, not ridicule. Naming the attitude as mocking is the first wrong step; step 3 follows from it."
       },
       "solver_b": {
         "answer": {
-          "wrong_step": 1,
-          "fix": "Collect all the judging words: \"hard to read such stories without a little admiration\" and \"we should be careful\" show admiration plus caution."
+          "wrong_step": 2,
+          "fix": "Admiring but cautious: the author enjoys the stories yet warns against reading human thinking into octopuses."
         },
-        "work": "AMBIGUOUS: Step 1 cherry-picks one playful phrase and ignores the key evidence, but one could also say the first outright wrong statement is step 2 (\"Mocking\"). I chose step 1 because the incomplete evidence causes the wrong label."
+        "work": "The evidence in step 1 shows amusement, admiration and caution, not ridicule. 'Mocking' misreads it; the author never makes fun of octopuses."
       },
-      "agree": false,
-      "notes": "Both solvers picked step 2 (index 1, collecting only \"embarrassing their keepers\"); the key is step 3 (index 2, naming the tone \"Mocking\"). Both readings are defensible: step 2 cherry-picks one playful line, and step 3 is the first outright false claim. The explanation itself says the error is judging from the first sentence alone, which happens in step 2. Not changed. Suggested fix: have step 2 collect balanced evidence (\"embarrassing their keepers\" and \"a little admiration\") so only step 3 is wrong, or move the key to index 1 and rewrite the fix."
+      "agree": true,
+      "notes": "Fixed in #113. First solve: both solvers picked step 2 (index 1), which collected only \"embarrassing their keepers\", while the key was step 3 (index 2, \"Mocking\"); both were defensible. Step 2 now collects balanced evidence (\"embarrassing their keepers\", \"a little admiration\", \"we should be careful about what we conclude\"), so only step 3 is wrong. Key unchanged (index 2); fix and explanation updated. A fresh two-solver solve of the fixed question matches the key."
     },
     {
       "slug": "act-read-u02-s02-mastery-drivein-store",
