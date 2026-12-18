@@ -77,7 +77,8 @@ Lessons use the same list for their "Desmos way" step (CONTENT_PLAN section 4).
 ```
 python3 -I content/videos/validate_manifest.py                 # the real files
 python3 -I content/videos/validate_manifest.py --root <dir>     # a copy: <dir> holds course-map/ and videos/
-python3 -I content/videos/test_validate_manifest.py             # 45 corruption tests, run in temp copies
+python3 -I content/videos/test_validate_manifest.py             # 51 corruption tests, run in temp copies
+python3 -I content/videos/check_originality.py               # copy scan against backend/learning/content
 ```
 
 It checks:
@@ -97,12 +98,12 @@ It checks:
 - **`lesson_slugs`**: each is a course-map `lesson_slug` and belongs to one of the row's `skill_ids`.
 - **Values**:
   - `type` and `status` take the section 5 values, and an empty `status` is rejected. A `planned` row has an empty `spec_path` (and `updated_at`, if set, is an ISO date).
-  - Every other status needs `spec_path`, pointing to a spec file that exists, and an ISO `updated_at`.
+  - Every other status needs `spec_path`, pointing to a spec file that exists, and an ISO `updated_at`. A `retired` row may have an empty `spec_path`.
   - `mux_playback_id` stays empty before `uploaded`, and `uploaded` and `published` need one.
   - `priority` is 1 to 4.
   - `target_minutes` is a number inside its type's range from the section 5 table.
-- **`title`**: under 70 characters, with no em dash.
-- **`depends_on`**: every ID exists, there are no cycles, and no video depends on one with a lower priority.
+- **`title`**: under 70 characters, with no em dash, en dash, `--`, `&mdash;` or `&ndash;`.
+- **`depends_on`**: every ID exists, there are no cycles, and no video depends on one with a lower priority (compared as numbers).
 - **Sort order**: by `priority`, `test`, `section`, `unit_id`, then `video_id`.
 - **Specs**:
   - Every non-empty `spec_path` is `content/videos/specs/<video_id>.md` and exists.
@@ -110,6 +111,15 @@ It checks:
   - Each spec's front matter matches its row.
   - The headings are exactly the section 5 template headings, in order.
   - Trap codes in "Traps to call out" exist in `traps.csv`.
-  - The spec has no em dashes.
+  - The spec has no em dash, en dash, `--`, `&mdash;` or `&ndash;` (front matter fences and table rules excepted).
+  - **Answer balance:** per section, once there are 8 or more keyed answers (`Answer: B` lines), no letter is the key for more than 40% or less than 10% of them. Reorder choices to fix it.
   - `visual_style` follows the production rules: `blueprint-lab` for math, `paper-studio` for English and Reading, and `clean-white` for Science and strategy.
 - **Coverage**: exactly one `UNIT` per unit, one `EXP` per skill, one `STRAT` per strategy unit, and a `DESMOS` video for every Desmos Playbook technique. Retired rows don't count.
+
+## Originality scan
+
+`check_originality.py` compares every spec (or the files you pass) with `backend/learning/content`, the practice forms, diagnostics and banks, in two ways:
+- **Equations:** each normalized equation, for example `3(x-4)=2x+5`, that also appears there.
+- **8-grams:** each run of 8 words that also appears there. Runs made only of stock words are skipped.
+
+A hit is a lead, not proof. Rewrite real copies, including a known item with only its constants changed. A hit that a person checked and judged fine, such as a stock stem ("Which choice best states the main idea of the text?") or a rule statement, goes in `originality_reviewed.csv` (`file,match,reason`) and then passes. Run the scan on every new batch of specs or lessons before marking it ready.
