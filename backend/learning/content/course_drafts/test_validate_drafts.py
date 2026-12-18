@@ -248,5 +248,16 @@ class DraftCorruption(unittest.TestCase):
         self.assertCaught("belongs in course_drafts/ACT-ENG-U90/")
 
 
+
+class RealDrafts(unittest.TestCase):
+    """The checked-in drafts pass: runs validate_drafts.py's checks inside the Django suite, so CI covers it."""
+
+    def test_checked_in_drafts_pass(self):
+        d = vd.Drafts()
+        files = d.run()
+        self.assertTrue(files, "no draft lessons found")
+        self.assertEqual(d.errors, [], "\n".join(d.errors[:20]))
+
+
 if __name__ == "__main__":
     unittest.main()

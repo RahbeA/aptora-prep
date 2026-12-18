@@ -1,0 +1,522 @@
+{
+  "slug": "act-math-rational-functions-and-asymptotes",
+  "title": "Rational functions and asymptotes",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U02",
+  "skill_ids": [
+    "ACT-MATH-U02-S08"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "ACT-MATH-U02-S08-EXP-01",
+    "ACT-MATH-U02-S08-DESMOS-01",
+    "ACT-MATH-U02-S08-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Factor first: a canceled factor is a hole.",
+      "code": "hole_vs_asymptote",
+      "body": "f(x) = (x^2 + 3x - 28) / (x - 4). The bottom is 0 at x = 4, but the top factors as (x + 7)(x - 4). The x - 4 cancels, so the graph is the line y = x + 7 with one point missing at x = 4.",
+      "wrong": [
+        {
+          "m": "x - 4 = 0"
+        },
+        {
+          "m": "vertical asymptote at x = 4",
+          "note": "didn't factor the top"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "(x + 7)(x - 4) / (x - 4) = x + 7, x != 4"
+        },
+        {
+          "m": "hole at (4, 11)"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Factor top and bottom",
+          "d": "then cancel common factors"
+        },
+        {
+          "t": "Canceled factor",
+          "d": "a hole; plug x into what's left for its y"
+        },
+        {
+          "t": "Factor left on the bottom",
+          "d": "a vertical asymptote"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Where the bottom is 0, and what happens far away.",
+      "body": [
+        "A **rational function** is a fraction of polynomials, like (2x + 1) / (x^2 - 4x - 5).",
+        "**Vertical asymptotes:** after canceling, every x that makes the bottom 0. The graph shoots up or down there.",
+        "**Holes:** an x whose factor cancels. The graph skips one point.",
+        "**Horizontal asymptote:** compare degrees. Top smaller: y = 0. Same: y = (top leading coefficient) / (bottom leading coefficient). Top bigger: none.",
+        "**Intercepts:** x-intercepts where the top is 0 (and the point isn't a hole); the y-intercept is f(0).",
+        "**Domain:** every x except where the original bottom is 0."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Rational functions and asymptotes",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S08-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Factor the top and the bottom.",
+        "Canceled factors are holes.",
+        "Leftover bottom zeros are vertical asymptotes.",
+        "Compare degrees for the horizontal asymptote."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Vertical asymptotes.",
+      "setup": {
+        "quote": "Which lines are the vertical asymptotes of f(x) = (2x + 1) / (x^2 - 4x - 5)?\nA. x = 5 and x = -1\nB. x = -5 and x = 1\nC. x = -1/2\nD. y = 0"
+      },
+      "steps": [
+        {
+          "t": "Factor the bottom.",
+          "m": "x^2 - 4x - 5 = (x - 5)(x + 1)"
+        },
+        {
+          "t": "Nothing cancels: 2x + 1 shares no factor.",
+          "m": "bottom is 0 at x = 5 and x = -1"
+        },
+        {
+          "t": "Answer the question asked.",
+          "m": "x = 5 and x = -1"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "x = -5 and x = 1 flip the signs. x = -1/2 is the x-intercept. y = 0 is the horizontal asymptote."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Horizontal asymptote.",
+      "setup": {
+        "quote": "What is the horizontal asymptote of g(x) = (6x^2 - x) / (3x^2 + 4)?\nA. y = 0\nB. y = 2\nC. y = 6\nD. no horizontal asymptote"
+      },
+      "steps": [
+        {
+          "t": "Compare degrees.",
+          "m": "2 on top, 2 on the bottom: the same"
+        },
+        {
+          "t": "Same degree: divide leading coefficients.",
+          "m": "6 / 3 = 2"
+        },
+        {
+          "t": "Asymptote.",
+          "m": "y = 2"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "y = 0 is for a smaller top degree. y = 6 uses only the top. No asymptote is for a bigger top degree."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "See the asymptotes",
+      "prompt": "Graph f(x) = (2x + 1) / (x^2 - 4x - 5). Find the x-intercept and look at where the graph breaks.",
+      "expressions": [],
+      "viewport": {
+        "xmin": -6,
+        "xmax": 10,
+        "ymin": -6,
+        "ymax": 6
+      },
+      "steps": [
+        "Line 1: type y=(2x+1)/(x^2-4x-5). Use the fraction bar Desmos makes when you type /.",
+        "Look for where the graph shoots up and down: those are the vertical asymptotes, at x = -1 and x = 5.",
+        "Click where the graph crosses the x-axis and read the point."
+      ],
+      "check": {
+        "type": "point",
+        "answer": [
+          -0.5,
+          0
+        ]
+      },
+      "when_faster": "Graphing is faster for checking how many asymptotes there are or what the graph does near them; for a single asymptote, factoring the bottom and comparing degrees by hand is quicker, and Desmos can hide holes, which show up only as a missing point."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Rational functions and asymptotes, the Desmos way",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S08-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type the function with a fraction bar.",
+        "Vertical asymptotes: where the graph splits.",
+        "Horizontal asymptote: where it levels off far left and right.",
+        "Holes don't show clearly; factor to find them."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Rational functions and asymptotes: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S08-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Factor and cancel.",
+        "Find holes and vertical asymptotes.",
+        "Compare degrees for the horizontal asymptote.",
+        "Check against the choices."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s08-check-va"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s08-check-ha"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s08-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s08-check-fix"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Rational functions check",
+      "skills": [
+        "ACT-MATH-U02-S08"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Rational functions",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Factor first",
+              "d": "then cancel"
+            },
+            {
+              "t": "Hole",
+              "d": "canceled factor; y from the simplified rule"
+            },
+            {
+              "t": "Vertical asymptote",
+              "d": "bottom 0 after canceling"
+            },
+            {
+              "t": "HA, top degree smaller",
+              "d": "y = 0"
+            },
+            {
+              "t": "HA, degrees equal",
+              "d": "ratio of leading coefficients"
+            },
+            {
+              "t": "HA, top degree bigger",
+              "d": "none"
+            },
+            {
+              "t": "y-intercept",
+              "d": "f(0)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U02-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s08-check-va",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "What is the vertical asymptote of h(x) = (x + 4) / (2x - 7)?",
+      "choices": [
+        "x = -4",
+        "x = 7/2",
+        "x = 7",
+        "y = 1/2"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_feature",
+        "2": "partial_step",
+        "3": "wrong_feature"
+      },
+      "explanation": "The bottom is 0 when 2x - 7 = 0, so x = 7/2. The top isn't 0 there, so it's an asymptote.",
+      "feedback": {
+        "0": "x = -4 makes the top 0: that's the x-intercept.",
+        "2": "Solve 2x - 7 = 0: divide by 2 too.",
+        "3": "y = 1/2 is the horizontal asymptote."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s08-check-ha",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "What is the y-value of the horizontal asymptote of f(x) = (5x - 3) / (2x + 9)? Enter a fraction or decimal.",
+      "explanation": "Same degree on top and bottom, so y = 5 / 2.",
+      "spr_answers": [
+        "5/2",
+        "2.5"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s08-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each function with its horizontal asymptote.",
+      "explanation": "Smaller top degree: y = 0. Same degree: 4 / 2 = 2. Bigger top degree: none.",
+      "data": {
+        "left": [
+          "y = (3x + 1) / (x^2 + 2)",
+          "y = 4x^2 / (2x^2 - 1)",
+          "y = (x^3 - 1) / (x + 6)"
+        ],
+        "right": [
+          "y = 2",
+          "none",
+          "y = 0",
+          "y = 4"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s08-check-fix",
+      "kind": "tap_fix",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A student described the graph of f(x) = (x^2 - 6x - 16) / (x + 2). Tap the mistake and pick the fix.",
+      "explanation": "The top factors as (x - 8)(x + 2), so x + 2 cancels and f(x) = x - 8 with x != -2. That's a hole at (-2, -2 - 8) = (-2, -10).",
+      "data": {
+        "segments": [
+          "The graph of f has ",
+          "a vertical asymptote at x = -2",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "a vertical asymptote at x = -2",
+            "a hole at (-2, -10)",
+            "a vertical asymptote at x = 8"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "hole_vs_asymptote"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s08-m-count",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "How many vertical asymptotes does f(x) = (x - 1) / (x^2 - 1) have?",
+      "choices": [
+        "2",
+        "0",
+        "1",
+        "3"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "hole_vs_asymptote",
+        "1": "partial_step",
+        "3": "off_by_one"
+      },
+      "explanation": "x^2 - 1 = (x - 1)(x + 1). The x - 1 cancels (a hole at x = 1), leaving 1 / (x + 1): one asymptote, x = -1.",
+      "feedback": {
+        "0": "x = 1 cancels, so it's a hole, not an asymptote.",
+        "1": "x + 1 is still on the bottom after canceling.",
+        "3": "A degree-2 bottom has at most 2 zeros."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s08-m-find-a",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The graph of f(x) = (ax + 3) / (4x - 1) has the horizontal asymptote y = 3. What is a? Enter a number.",
+      "explanation": "Same degree, so the asymptote is y = a / 4. Set a / 4 = 3: a = 12.",
+      "spr_answers": [
+        "12"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s08-m-intercept",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "What is the y-intercept of the graph of f(x) = (3x - 12) / (x + 5)?",
+      "choices": [
+        "(4, 0)",
+        "(0, 3)",
+        "(0, -12/5)",
+        "(0, -5)"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_feature",
+        "1": "wrong_feature",
+        "3": "wrong_feature"
+      },
+      "explanation": "f(0) = (0 - 12) / (0 + 5) = -12/5.",
+      "feedback": {
+        "0": "(4, 0) is the x-intercept.",
+        "1": "y = 3 is the horizontal asymptote.",
+        "3": "x = -5 is the vertical asymptote, not a point on the graph."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s08-m-which",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "Which function has the vertical asymptote x = 2 and the horizontal asymptote y = -3?",
+      "choices": [
+        "y = 3x / (x - 2)",
+        "y = -3x / (x - 2)",
+        "y = -3x / (x + 2)",
+        "y = (x - 2) / (-3x)"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "sign_error",
+        "3": "wrong_order"
+      },
+      "explanation": "-3x / (x - 2): the bottom is 0 at x = 2, and the leading coefficients give -3 / 1 = -3.",
+      "feedback": {
+        "0": "Its horizontal asymptote is y = 3.",
+        "2": "Its vertical asymptote is x = -2.",
+        "3": "Its vertical asymptote is x = 0 and its horizontal asymptote is y = -1/3."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s08-m-hole",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "The graph of f(x) = (x^2 - 2x - 35) / (x - 7) has a hole. What is the y-coordinate of the hole? Enter a number.",
+      "explanation": "The top factors as (x - 7)(x + 5), so f(x) = x + 5 with x != 7. The hole is at (7, 12).",
+      "spr_answers": [
+        "12"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Hole vs vertical asymptote",
+      "back": "Canceled factor: hole. Factor left on the bottom: asymptote."
+    },
+    {
+      "front": "HA when the top degree is smaller",
+      "back": "y = 0"
+    },
+    {
+      "front": "HA when the degrees are equal",
+      "back": "Leading coefficient over leading coefficient"
+    },
+    {
+      "front": "HA when the top degree is bigger",
+      "back": "None"
+    },
+    {
+      "front": "y-coordinate of a hole",
+      "back": "Plug x into the simplified function"
+    }
+  ]
+}

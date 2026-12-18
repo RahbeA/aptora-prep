@@ -1,0 +1,495 @@
+{
+  "slug": "act-math-arithmetic-fractions-decimals-the-number-line-and-order-of-operations",
+  "title": "Arithmetic: fractions, decimals, the number line and order of operations",
+  "minutes": 10,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U01",
+  "skill_ids": [
+    "ACT-MATH-U01-S02"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "number_line"
+  ],
+  "videos": [
+    "ACT-MATH-U01-S02-EXP-01",
+    "ACT-MATH-U01-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Multiply and divide share a step: go left to right.",
+      "code": "left_to_right",
+      "body": "PEMDAS lists M before D, so it looks like multiplication always comes first. It doesn't. Multiplication and division are one step, done left to right. Addition and subtraction work the same way.",
+      "wrong": [
+        {
+          "m": "24 / 4 x 2"
+        },
+        {
+          "m": "= 24 / 8 = 3",
+          "note": "multiplied first"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "24 / 4 = 6, then 6 x 2 = 12",
+          "note": "left to right"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Order",
+          "d": "parentheses, exponents, then x and / left to right, then + and - left to right"
+        },
+        {
+          "t": "Fraction bars",
+          "d": "act like parentheses around the top and around the bottom"
+        },
+        {
+          "t": "Negatives",
+          "d": "-3^2 = -9, but (-3)^2 = 9"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Follow the order, and keep fractions honest.",
+      "body": [
+        "**Order of operations:** parentheses, exponents, multiplication and division left to right, then addition and subtraction left to right.",
+        "**Adding fractions:** use a common denominator. 1/2 + 1/3 = 3/6 + 2/6 = 5/6.",
+        "**Dividing fractions:** multiply by the reciprocal of the divisor. (a/b) / (c/d) = (a/b) x (d/c).",
+        "**Decimals:** to divide by a decimal, move both decimal points the same number of places until the divisor is whole. 3.6 / 0.04 = 360 / 4 = 90.",
+        "**Number line:** the distance between a and b is |a - b|. A point k of the way from a to b is a + k(b - a).",
+        "**Negatives and exponents:** the exponent applies only to what it touches. -2^4 = -16; (-2)^4 = 16."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Fractions, decimals and order of operations",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U01-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Order of operations, with x and / left to right.",
+        "Common denominators to add fractions.",
+        "Flip the divisor to divide fractions.",
+        "Distance on a number line is |a - b|."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Order of operations.",
+      "setup": {
+        "quote": "What is the value of 18 - 6 / 3 + 2^2 x 5?\nA. 36\nB. 40\nC. 116\nD. 26"
+      },
+      "steps": [
+        {
+          "t": "Exponent first.",
+          "m": "2^2 = 4"
+        },
+        {
+          "t": "Then x and /, left to right.",
+          "m": "6 / 3 = 2 and 4 x 5 = 20"
+        },
+        {
+          "t": "Then + and -, left to right.",
+          "m": "18 - 2 + 20 = 36"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "40 works straight through from the left. 116 squares 2 x 5. 26 skips the exponent."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Add, then divide by a fraction.",
+      "setup": {
+        "quote": "What is the value of (2/3 + 1/4) / (5/6)?\nA. 55/72\nB. 18/35\nC. 11/10\nD. 10/11"
+      },
+      "steps": [
+        {
+          "t": "Common denominator.",
+          "m": "2/3 + 1/4 = 8/12 + 3/12 = 11/12"
+        },
+        {
+          "t": "Divide: multiply by the reciprocal.",
+          "m": "11/12 x 6/5 = 66/60"
+        },
+        {
+          "t": "Simplify.",
+          "m": "66/60 = 11/10"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "55/72 multiplies by 5/6 instead of 6/5. 18/35 starts from 2/3 + 1/4 = 3/7. 10/11 divides the other way."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Fractions, decimals and order of operations: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U01-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Rewrite the problem with parentheses where the order is easy to miss.",
+        "Work one step at a time.",
+        "Use common denominators and reciprocals for fractions.",
+        "Check the size of the answer."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s02-check-distance"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s02-check-negatives"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s02-check-fraction-fix"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s02-check-order"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Arithmetic check",
+      "skills": [
+        "ACT-MATH-U01-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Arithmetic",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Order",
+              "d": "P, E, then x / left to right, then + - left to right"
+            },
+            {
+              "t": "Add fractions",
+              "d": "common denominator first",
+              "ex": "1/2 + 1/3 = 5/6"
+            },
+            {
+              "t": "Divide fractions",
+              "d": "multiply by the reciprocal"
+            },
+            {
+              "t": "Divide by a decimal",
+              "d": "shift both decimal points until the divisor is whole"
+            },
+            {
+              "t": "Distance",
+              "d": "|a - b|"
+            },
+            {
+              "t": "Part of the way",
+              "d": "a + k(b - a)"
+            },
+            {
+              "t": "Negative powers",
+              "d": "-2^4 = -16; (-2)^4 = 16"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s02-check-distance",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "On a number line, what is the distance between -3.5 and 2.25?",
+      "choices": [
+        "1.25",
+        "5.75",
+        "-5.75",
+        "5.25"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "absolute_value_error",
+        "3": "arithmetic_error"
+      },
+      "explanation": "Distance is |2.25 - (-3.5)| = |2.25 + 3.5| = 5.75.",
+      "feedback": {
+        "0": "1.25 adds -3.5 instead of subtracting it.",
+        "2": "A distance is never negative.",
+        "3": "Check the arithmetic: 2.25 + 3.5 = 5.75."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s02-check-negatives",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "What is the value of -3^2 + (-2)^3? Enter a number.",
+      "explanation": "-3^2 = -(3^2) = -9, and (-2)^3 = -8. So -9 + (-8) = -17.",
+      "spr_answers": [
+        "-17"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s02-check-fraction-fix",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "A student added two fractions. Tap the mistake and pick the fix.",
+      "explanation": "Use a common denominator: 1/2 + 1/3 = 3/6 + 2/6 = 5/6.",
+      "data": {
+        "segments": [
+          "1/2 + 1/3 = ",
+          "2/5"
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "2/5",
+            "5/6",
+            "1/6"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "fraction_add"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s02-check-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Put these numbers in order from least to greatest.",
+      "explanation": "As decimals: -3/4 = -0.75, -0.7, 0.6, 5/8 = 0.625. The negative farther from 0 is smaller.",
+      "data": {
+        "items": [
+          "0.6",
+          "5/8",
+          "-0.7",
+          "-3/4"
+        ]
+      },
+      "key": {
+        "order": [
+          3,
+          2,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s02-m-decimal",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "What is the value of 3.6 / 0.04?",
+      "choices": [
+        "0.9",
+        "9",
+        "90",
+        "900"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "decimal_place",
+        "1": "decimal_place",
+        "3": "decimal_place"
+      },
+      "explanation": "Move both decimal points 2 places: 360 / 4 = 90. Check: 90 x 0.04 = 3.6.",
+      "feedback": {
+        "0": "Dividing by a number less than 1 makes the result bigger than 3.6.",
+        "1": "That moves one decimal point one place too few.",
+        "3": "Check: 900 x 0.04 = 36, not 3.6."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s02-m-of",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "2/5 of 3/4 of a number is 18. What is the number? Enter a number.",
+      "explanation": "2/5 of 3/4 is 2/5 x 3/4 = 3/10. So 3/10 of the number is 18, and the number is 18 / (3/10) = 60.",
+      "spr_answers": [
+        "60"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s02-m-fraction-bar",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "What is the value of (8 - 2 x 3) / (4 - 6) + 5?",
+      "choices": [
+        "-4",
+        "6",
+        "4",
+        "2/3"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_order",
+        "1": "sign_error",
+        "3": "wrong_order"
+      },
+      "explanation": "Top: 8 - 6 = 2. Bottom: 4 - 6 = -2. Then 2 / (-2) + 5 = -1 + 5 = 4.",
+      "feedback": {
+        "0": "That subtracts before multiplying on top: (8 - 2) x 3.",
+        "1": "2 / (-2) is -1, not 1.",
+        "3": "The + 5 isn't part of the bottom; the fraction bar groups only 4 - 6."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s02-m-part-way",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "On a number line, point P is 2/3 of the way from -4 to 8. What number is at P?",
+      "choices": [
+        "16/3",
+        "0",
+        "8/3",
+        "4"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "wrong_quantity",
+        "2": "partial_step"
+      },
+      "explanation": "The distance from -4 to 8 is 12. Two thirds of it is 8, so P = -4 + 8 = 4.",
+      "feedback": {
+        "0": "16/3 is 2/3 of 8, the end point, not of the distance from -4.",
+        "1": "0 is 1/3 of the way.",
+        "2": "8/3 is 2/3 of 4. Use the whole distance from -4 to 8."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s02-m-complex-fraction",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "What is the value of (1/2 - 1/3) / (1/4 + 1/6)? Enter a fraction or decimal.",
+      "explanation": "Top: 3/6 - 2/6 = 1/6. Bottom: 3/12 + 2/12 = 5/12. Then (1/6) x (12/5) = 12/30 = 2/5.",
+      "spr_answers": [
+        "2/5",
+        ".4",
+        "0.4"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s02-m-powers",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "What is the value of -2^4 + (-2)^4?",
+      "choices": [
+        "32",
+        "0",
+        "-32",
+        "16"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "exponent_rule",
+        "2": "sign_error",
+        "3": "partial_step"
+      },
+      "explanation": "-2^4 = -(2^4) = -16, and (-2)^4 = 16. The sum is 0.",
+      "feedback": {
+        "0": "-2^4 is -16: the exponent applies to 2, then the negative.",
+        "2": "(-2)^4 is positive: an even power of a negative.",
+        "3": "16 is only one of the two terms."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Order of operations",
+      "back": "P, E, then x and / left to right, then + and - left to right"
+    },
+    {
+      "front": "1/2 + 1/3",
+      "back": "5/6 (common denominator)"
+    },
+    {
+      "front": "(a/b) / (c/d)",
+      "back": "(a/b) x (d/c)"
+    },
+    {
+      "front": "-3^2 vs (-3)^2",
+      "back": "-9 vs 9"
+    },
+    {
+      "front": "Distance between a and b on a number line",
+      "back": "|a - b|"
+    }
+  ]
+}
