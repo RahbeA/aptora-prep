@@ -253,3 +253,4 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-17 · F1 · #12 · `main` merged into `course-ui`. `/` stays the waitlist until launch (`LAUNCHED` in `routes.ts`); Actillion counts are exact on Postgres (row locks, race tests). 262 backend tests.
 - 2026-12-17 · — · tag · `archive/prototype` → edf1dd5 (the `prototype` branch is kept until Rahbe approves deleting it).
 - 2026-12-17 · F2 · #13 · Admin CSV import for waitlist signups: exact round trip, every skipped row reported, bulk insert. Deploy it before taking the cutover export.
+- 2026-12-17 · L5-map · #15 · Course map approved by Rahbe and merged: 271 skills in 51 units, all 2,761 questions mapped. Idioms and paragraph ordering kept at low priority; U90/U99 whole-test unit IDs approved.
