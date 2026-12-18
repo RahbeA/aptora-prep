@@ -273,7 +273,8 @@ class PayTests(Base):
         self.stripe.subs = {"sub_1": "active"}
         mail.outbox.clear()
         self.c.force_login(self.parent)
-        res = self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json")
+        with self.captureOnCommitCallbacks(execute=True):  # the email goes out once the delete commits
+            res = self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json")
         self.assertEqual(res.status_code, 200)
         self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
         self.assertFalse(has_pro(self.user))
@@ -286,7 +287,8 @@ class PayTests(Base):
         self.parent_paid(req)
         mail.outbox.clear()
         self.c.force_login(self.user)
-        self.assertEqual(self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json").status_code, 200)
+        with self.captureOnCommitCallbacks(execute=True):
+            self.assertEqual(self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json").status_code, 200)
         self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
         self.assertEqual([m.to for m in mail.outbox], [["dana@example.com"]])
         self.assertIn("Sam's Aptora account was deleted", mail.outbox[0].body)
@@ -380,3 +382,195 @@ class PayRound3Tests(Base):
         self.assertEqual(self.c.post("/api/billing/ask/", {"cancel": True}, format="json").status_code, 502)
         self.assertEqual(PayRequest.objects.get().status, PayRequest.Status.OPEN)
 
+
+
+@override_settings(SITE_URL="https://example.test")
+class PayRound4Tests(Base):
+    """#55 review round 4: closed students, a parent's Checkout on a deleted student's link, and the lows."""
+
+    customer_on_row = False
+    ask, preview, checkout, parent_paid = PayTests.ask, PayTests.preview, PayTests.checkout, PayTests.parent_paid
+
+    def setUp(self):
+        super().setUp()
+        self.parent = make_user("dana@example.com", "parent")
+        self.parent.first_name = "Dana"
+        self.parent.save()
+
+    def complete_on_stripe(self):
+        """Stripe has completed cs_1: it refuses the expire with a 4xx and reports the session as complete."""
+        self.stripe.fail[("POST", "checkout/sessions/cs_1/expire")] = stripe_api.StripeError("complete", status=400)
+        fake = self.stripe
+        orig = fake.__class__.__call__
+
+        def call(method, path, params=None, idempotency_key=None):
+            if (method, path) == ("GET", "checkout/sessions/cs_1"):
+                fake.calls.append((method, path, params))
+                return {"id": "cs_1", "status": "complete"}
+            return orig(fake, method, path, params, idempotency_key)
+
+        patcher = mock.patch.object(stripe_api, "call", call)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def close_under_13(self):
+        from accounts.models import Profile
+
+        Profile.objects.filter(user=self.user).update(birth_year=None)
+        self.c.force_login(self.user)
+        with mock.patch("accounts.views.under_13_response", return_value=True):
+            self.assertEqual(self.c.post("/api/auth/details/", {}, format="json").status_code, 403)
+
+    # HIGH: a closed under-13 account can't be paid for.
+    def test_closing_turns_off_open_links_and_expires_a_parents_checkout(self):
+        token = self.ask()
+        self.assertEqual(self.checkout(token, self.parent).status_code, 200)
+        self.close_under_13()
+        self.assertEqual(len(self.stripe.made("POST", "checkout/sessions/cs_1/expire")), 1)
+        req = PayRequest.objects.get()
+        self.assertEqual((req.status, req.checkout_session_id), (PayRequest.Status.CANCELLED, ""))
+
+    def test_preview_and_checkout_refuse_an_inactive_student(self):
+        token = self.ask()
+        type(self.user).objects.filter(pk=self.user.pk).update(is_active=False)  # suspended or closed
+        self.assertEqual(self.preview(token, self.parent).json()["code"], "bad_link")
+        res = self.checkout(token, self.parent)
+        self.assertEqual((res.status_code, res.json()["code"]), (400, "bad_link"))
+        self.assertEqual(self.stripe.made("POST", "checkout/sessions"), [])
+
+    def test_a_payment_that_lands_after_closing_is_canceled_refunded_and_the_parent_told(self):
+        from ops.models import AuditEvent
+
+        token = self.ask()
+        self.checkout(token, self.parent)
+        req = PayRequest.objects.get()
+        # Stripe already completed the Checkout, so it can't be expired; closing goes ahead anyway.
+        self.complete_on_stripe()
+        self.close_under_13()
+        mail.outbox.clear()
+        with self.captureOnCommitCallbacks(execute=True):
+            self.assertEqual(self.parent_paid(req), "canceled")
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
+        self.assertEqual([m.to for m in mail.outbox], [[self.parent.email]])
+        self.assertIn("closed", mail.outbox[0].body)
+        self.assertFalse(has_pro(type(self.user).objects.get(pk=self.user.pk)))
+        self.assertTrue(AuditEvent.objects.filter(action="billing.closed_account_canceled", after__needs_refund=True).exists())
+
+    def test_a_suspended_student_keeps_billing_and_is_only_audited(self):
+        token = self.ask()
+        self.checkout(token, self.parent)
+        req = PayRequest.objects.get()
+        type(self.user).objects.filter(pk=self.user.pk).update(is_active=False)  # suspension, which ops can undo
+        self.assertEqual(self.parent_paid(req), "applied")
+        self.assertEqual(self.stripe.made("DELETE", "subscriptions/sub_1"), [])
+
+    # MEDIUM: deleting a student expires a parent's open Checkout on the student's own link.
+    def test_student_delete_expires_a_parents_checkout_on_their_link(self):
+        token = self.ask()
+        self.checkout(token, self.parent)
+        self.c.force_login(self.user)
+        self.assertEqual(self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json").status_code, 200)
+        self.assertEqual(len(self.stripe.made("POST", "checkout/sessions/cs_1/expire")), 1)
+        self.assertFalse(PayRequest.objects.exists())
+
+    def test_student_delete_waits_while_stripe_cannot_expire_the_parents_checkout(self):
+        token = self.ask()
+        self.checkout(token, self.parent)
+        self.stripe.fail[("POST", "checkout/sessions/cs_1/expire")] = stripe_api.StripeError("down")
+        self.c.force_login(self.user)
+        self.assertEqual(self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json").status_code, 502)
+        self.assertTrue(type(self.user).objects.filter(pk=self.user.pk).exists())
+
+    def test_the_pre_delete_net_expires_it_too(self):
+        token = self.ask()
+        self.checkout(token, self.parent)
+        self.user.delete()  # a path that skipped before_delete
+        self.assertEqual(len(self.stripe.made("POST", "checkout/sessions/cs_1/expire")), 1)
+
+    def test_the_orphan_path_emails_the_payer(self):
+        token = self.ask()
+        self.checkout(token, self.parent)
+        req = PayRequest.objects.get()
+        student_pk = self.user.pk
+        Subscription.objects.update_or_create(user=self.parent, defaults={"stripe_customer_id": "cus_parent"})
+        type(self.user).objects.filter(pk=student_pk).delete()
+        mail.outbox.clear()
+        ev = {"id": "evt_orphan", "type": "checkout.session.completed", "created": int(time.time()), "livemode": False,
+              "data": {"object": {"id": "cs_1", "client_reference_id": str(student_pk), "customer": "cus_parent", "subscription": "sub_9",
+                                  "metadata": meta(user_id=str(student_pk), payer_id=str(self.parent.pk), pay_request=str(req.pk))}}}
+        with self.captureOnCommitCallbacks(execute=True):
+            self.assertEqual(self.hook(ev).json()["result"], "canceled")
+        self.assertEqual([m.to for m in mail.outbox], [[self.parent.email]])
+        self.assertIn("refund", mail.outbox[0].body)
+
+    # LOWs
+    def test_non_object_bodies_are_400s(self):
+        for url, who in (("/api/billing/ask/", self.user), ("/api/billing/pay/preview/", self.parent), ("/api/billing/pay/checkout/", self.parent)):
+            self.c.force_login(who)
+            for body in ("[]", '"x"', "5"):
+                res = self.c.post(url, body, content_type="application/json")
+                self.assertEqual(res.status_code, 400, (url, body))
+
+    def test_cancel_must_be_a_real_boolean(self):
+        self.ask()
+        self.c.force_login(self.user)
+        for bad in ("false", "yes", 1, [], {}):
+            self.assertEqual(self.c.post("/api/billing/ask/", {"cancel": bad}, format="json").status_code, 400, repr(bad))
+        self.assertEqual(PayRequest.objects.get().status, PayRequest.Status.OPEN)
+
+    def test_a_completed_checkout_is_not_treated_as_none_open(self):
+        token = self.ask()
+        self.checkout(token, self.parent)
+        self.complete_on_stripe()
+        self.c.force_login(self.user)
+        res = self.c.post("/api/billing/ask/", {"cancel": True}, format="json")
+        self.assertEqual((res.status_code, res.json()["code"]), (409, "parent_just_paid"))
+        req = PayRequest.objects.get()
+        self.assertEqual((req.status, req.checkout_session_id), (PayRequest.Status.OPEN, "cs_1"))  # left for the webhook
+
+    def test_an_already_expired_checkout_still_counts_as_none_open(self):
+        token = self.ask()
+        self.checkout(token, self.parent)
+        self.stripe.fail[("POST", "checkout/sessions/cs_1/expire")] = stripe_api.StripeError("expired", status=400)
+        self.c.force_login(self.user)
+        self.assertEqual(self.c.post("/api/billing/ask/", {"cancel": True}, format="json").status_code, 200)
+        self.assertEqual(PayRequest.objects.get().status, PayRequest.Status.CANCELLED)
+
+    def test_can_manage_needs_a_subscription_not_just_a_customer(self):
+        Subscription.objects.update_or_create(user=self.user, defaults={"stripe_customer_id": "cus_s"})
+        Subscription.objects.update_or_create(user=self.parent, defaults={"stripe_customer_id": "cus_parent"})
+        for who in (self.user, self.parent):
+            self.c.force_login(who)
+            self.assertFalse(self.c.get("/api/billing/").json()["can_manage"], who.email)
+
+    def test_partial_cancel_failure_still_emails_the_students_whose_subscriptions_ended(self):
+        kid2 = make_user("kid2@example.com")
+        for kid, sub_id in ((self.user, "sub_a"), (kid2, "sub_b")):
+            Subscription.objects.update_or_create(user=kid, defaults={
+                "payer": self.parent, "stripe_subscription_id": sub_id, "status": "active",
+                "current_period_end": timezone.now() + timedelta(days=10)})
+        Subscription.objects.update_or_create(user=self.parent, defaults={"stripe_customer_id": "cus_parent"})
+        self.stripe.fail[("DELETE", "subscriptions/sub_b")] = stripe_api.StripeError("down")
+        mail.outbox.clear()
+        self.c.force_login(self.parent)
+        with self.captureOnCommitCallbacks(execute=True):
+            res = self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json")
+        self.assertEqual(res.status_code, 502)
+        self.assertEqual([m.to for m in mail.outbox], [[self.user.email]])  # sub_a was canceled; sub_b wasn't
+        self.assertIn("back on the free plan", mail.outbox[0].body)
+        self.assertEqual(Subscription.objects.get(user=self.user).status, "canceled")
+
+    def test_a_founding_100_student_is_not_told_they_are_on_the_free_plan(self):
+        from accounts.models import Profile
+
+        Profile.objects.filter(user=self.user).update(founding_100=True)
+        Subscription.objects.update_or_create(user=self.user, defaults={
+            "payer": self.parent, "stripe_subscription_id": "sub_a", "status": "active",
+            "current_period_end": timezone.now() + timedelta(days=10)})
+        Subscription.objects.update_or_create(user=self.parent, defaults={"stripe_customer_id": "cus_parent"})
+        mail.outbox.clear()
+        self.c.force_login(self.parent)
+        with self.captureOnCommitCallbacks(execute=True):
+            self.assertEqual(self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json").status_code, 200)
+        self.assertIn("Founding 100", mail.outbox[0].body)
+        self.assertNotIn("free plan", mail.outbox[0].body)

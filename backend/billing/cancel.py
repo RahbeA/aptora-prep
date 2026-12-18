@@ -12,6 +12,10 @@ PENDING_CHECKOUT = {
     "detail": "You have a Pro checkout open. Finish or close it, then try again in about 30 minutes, once it has expired.",
     "code": "checkout_pending",
 }
+PARENT_JUST_PAID = {
+    "detail": "A parent has just paid for your Pro through your link. Try again in a few minutes, once it has gone through.",
+    "code": "parent_just_paid",
+}
 NOT_CANCELED = {
     "detail": "We couldn't cancel your Pro subscription, so your account wasn't deleted. "
               "Try again, or cancel it under Manage subscription first.",
@@ -62,12 +66,18 @@ def stop_billing(user) -> bool:
     """Cancel every subscription this user could be charged for: the one on their row and every
     non-canceled one on their Stripe customer. Keeps going if one fails.
     True when nothing is left to charge; False if any cancel couldn't be confirmed."""
+    return _stop(user)[0]
+
+
+def _stop(user):
+    """stop_billing, also returning the subscription ids that are canceled now (so people are told about those
+    even when another cancel failed)."""
     from django.db.models import Q
 
     rows = list(Subscription.objects.filter(Q(user_id=user.pk) | Q(payer_id=user.pk)))  # B2: and the ones they pay for
     if not rows:
-        return True
-    ids, ok = set(), True
+        return True, set()
+    ids, ok, done = set(), True, set()
     for row in rows:
         if row.stripe_subscription_id and row.status not in GONE:
             ids.add(row.stripe_subscription_id)
@@ -78,48 +88,75 @@ def stop_billing(user) -> bool:
         except stripe_api.StripeError:
             ok = False
     ended = set(EndedSubscription.objects.filter(stripe_subscription_id__in=ids).values_list("stripe_subscription_id", flat=True))
+    done |= ended
     for sub_id in sorted(ids - ended):
-        if not cancel_subscription(sub_id):
+        if cancel_subscription(sub_id):
+            done.add(sub_id)
+        else:
             ok = False
             log.error("Could not cancel a Stripe subscription while closing an account")
-    if ok:
-        for row in rows:
-            if row.stripe_subscription_id and row.status not in GONE:
-                row.status = "canceled"
-                row.save(update_fields=["status", "updated_at"])
-    return ok
+    for row in rows:
+        if row.stripe_subscription_id in done and row.status not in GONE:
+            row.status = "canceled"
+            row.save(update_fields=["status", "updated_at"])
+    return ok, done
 
 
 def _other_side(user, verb="deleted"):
-    """(person to tell, message) for each live subscription between this user and someone else (B2)."""
+    """(subscription id, person to tell, message) for each live subscription between this user and someone else (B2)."""
     from django.db.models import Q
 
     out = []
-    for row in Subscription.objects.filter(Q(user_id=user.pk) | Q(payer_id=user.pk)).exclude(payer=None).select_related("user", "payer"):
+    for row in Subscription.objects.filter(Q(user_id=user.pk) | Q(payer_id=user.pk)).exclude(payer=None).select_related("user__profile", "payer"):
         if not row.active or row.payer_id == row.user_id:
             continue
         if row.user_id == user.pk:
-            out.append((row.payer, f"{user.first_name or 'Your student'}'s Aptora account was {verb}, so the Pro subscription you "
-                                   "paid for has been canceled. You won't be charged for it again."))
+            out.append((row.stripe_subscription_id, row.payer,
+                        f"{user.first_name or 'Your student'}'s Aptora account was {verb}, so the Pro subscription you "
+                        "paid for has been canceled. You won't be charged for it again."))
         else:
-            out.append((row.user, f"The parent account that paid for your Aptora Pro was {verb}, so that subscription has been "
-                                  "canceled and your account is back on the free plan. Your progress is all still there."))
+            founding = bool(getattr(getattr(row.user, "profile", None), "founding_100", False))
+            after = ("You still have Pro for free as one of the Founding 100." if founding
+                     else "Your account is back on the free plan.")
+            out.append((row.stripe_subscription_id, row.user,
+                        f"The parent account that paid for your Aptora Pro was {verb}, so that subscription has been "
+                        f"canceled. {after} Your progress is all still there."))
     return out
 
 
-def _tell(notices):
-    """Uses Django's mail path, so the ops email kill switch applies. A failure never blocks the delete."""
+def _tell(notices, canceled):
+    """Email the people whose subscription was canceled (only those in `canceled`), after the surrounding
+    transaction commits, so a rolled-back delete or close never says it happened. Uses Django's mail path, so
+    the ops email kill switch applies. A failure never blocks the delete."""
     from django.conf import settings
     from django.core.mail import send_mail
+    from django.db import transaction
 
-    for person, text in notices:
-        if not person or not person.email:
+    for sub_id, person, text in notices:
+        if sub_id not in canceled or not person or not person.email:
             continue
-        try:
-            send_mail("Your Aptora Pro subscription was canceled", f"Hi {person.first_name or 'there'},\n\n{text}\n\nThe Aptora team\n",
-                      settings.DEFAULT_FROM_EMAIL, [person.email])
-        except Exception:
-            log.exception("Could not send the subscription-canceled email")
+        email, name = person.email, person.first_name or "there"
+
+        def send(email=email, name=name, text=text):
+            try:
+                send_mail("Your Aptora Pro subscription was canceled", f"Hi {name},\n\n{text}\n\nThe Aptora team\n",
+                          settings.DEFAULT_FROM_EMAIL, [email])
+            except Exception:
+                log.exception("Could not send the subscription-canceled email")
+
+        transaction.on_commit(send)
+
+
+def closed_for_good(user_id) -> bool:
+    """A closed account (the under-13 answer), as opposed to a suspension, which ops can undo. Billing on a
+    suspended account carries on (and is audited); a closed one is never charged."""
+    from django.contrib.auth import get_user_model
+
+    from ops.models import AuditEvent
+
+    if get_user_model().objects.filter(pk=user_id, is_active=True).exists():
+        return False
+    return AuditEvent.objects.filter(action="user.reported_under_13", target_type="user", target_id=str(user_id)).exists()
 
 
 def expire_checkout(user) -> bool:
@@ -140,12 +177,20 @@ def expire_checkout(user) -> bool:
 def before_delete(user):
     """The one gate for deleting an account (self, ops console, Django admin). Returns None when the
     account may be deleted now, else (response body, HTTP status) saying why not."""
+    from . import pay
+
     if checkout_pending(user):
         return PENDING_CHECKOUT, 409
-    notices = _other_side(user)
-    if not stop_billing(user):
+    links = pay.end_links(user)  # a parent's open Checkout on this student's own link can't be paid afterwards
+    if links == pay.COMPLETED:
+        return PARENT_JUST_PAID, 409
+    if links == pay.UNREACHABLE:
         return NOT_CANCELED, 502
-    _tell(notices)
+    notices = _other_side(user)
+    ok, canceled = _stop(user)
+    _tell(notices, canceled)  # whoever's subscription did get canceled is told, even if another cancel failed
+    if not ok:
+        return NOT_CANCELED, 502
     user._billing_stopped = True  # the pre_delete net (billing/signals.py) skips Stripe then
     return None
 
@@ -153,13 +198,17 @@ def before_delete(user):
 def on_close(user, request=None):
     """For a closure that must happen anyway (the under-13 answer): stop any open Checkout and every
     subscription. Never blocks; a failure goes to the ops audit log to finish by hand."""
+    from . import pay
+
     notices = _other_side(user, "closed")
-    expired = expire_checkout(user)  # both always run: a failed expire must not skip the cancels
-    stopped = stop_billing(user)
-    ok = expired and stopped
-    if ok:
-        _tell(notices)
-    else:
+    expired = expire_checkout(user)  # all always run: a failed expire must not skip the cancels
+    # The student's open pay links are turned off and a parent's open Checkout on them expired, so a closed
+    # (under-13) account can't be paid for. A Checkout that already completed is canceled when its webhook lands.
+    links = pay.end_links(user)
+    stopped, canceled = _stop(user)
+    _tell(notices, canceled)
+    ok = expired and stopped and links != pay.UNREACHABLE
+    if not ok:
         from ops.audit import record
 
         record(request, "billing.cancel_failed", "user", user.pk, "", actor_type="system", actor_label="account closure",

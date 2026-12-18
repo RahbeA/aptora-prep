@@ -69,7 +69,7 @@ def billing_payload(user):
         "status": sub.status if sub else "",
         "current_period_end": sub.current_period_end.isoformat() if sub and sub.current_period_end else None,
         "cancel_at_period_end": bool(sub and sub.cancel_at_period_end),
-        "can_manage": bool(sub and sub.stripe_customer_id and not (paid and paid_by_other)),
+        "can_manage": bool(sub and sub.stripe_customer_id and sub.stripe_subscription_id and not (paid and paid_by_other)),
         "paid_by": _first(sub.payer) if paid and paid_by_other and sub.payer else None,
         "available": stripe_api.configured(),
         "price": display_price(),
@@ -83,7 +83,8 @@ def billing_payload(user):
              "cancel_at_period_end": s.cancel_at_period_end, "price": s.price}
             for s in Subscription.objects.filter(payer=user).select_related("user")
         ]
-        out["can_manage"] = bool(sub and sub.stripe_customer_id)  # the parent's own customer pays for every student
+        # The parent's own customer pays for every student; there's something to manage once they've paid for one.
+        out["can_manage"] = bool(sub and sub.stripe_customer_id and Subscription.objects.filter(payer=user).exclude(stripe_subscription_id="").exists())
     return out
 
 
@@ -264,14 +265,23 @@ class AskView(APIView):
 
     def post(self, request):
         user = request.user
+        if not isinstance(request.data, dict):
+            return Response(NOT_AN_OBJECT, status=400)
         if _role(user) in ("", "parent"):
             return Response({"detail": "Only student accounts can ask a parent to pay."}, status=403)
-        if request.data.get("cancel"):
+        cancel = request.data.get("cancel", False)
+        if not isinstance(cancel, bool):  # only a JSON true turns the link off
+            return Response({"cancel": ["Must be true or false."]}, status=400)
+        if cancel:
             with transaction.atomic():
                 pay.lock_student(user)
                 for req in PayRequest.objects.select_for_update().filter(student=user, status=PayRequest.Status.OPEN):
-                    if not pay.expire_link_checkout(req):  # a parent mid-payment can't finish on a canceled link
+                    out = pay.expire_link_checkout(req)  # a parent mid-payment can't finish on a canceled link
+                    if out == pay.UNREACHABLE:
                         return Response(FAILED, status=502)
+                    if out == pay.COMPLETED:  # the parent already paid: the link is used, not turned off
+                        return Response({"detail": "A parent has just paid through this link, so Pro starts in a moment.",
+                                         "code": "parent_just_paid"}, status=409)
                     req.status = PayRequest.Status.CANCELLED
                     req.save(update_fields=["status"])
             return Response({"request": ask_payload(PayRequest.objects.filter(student=user).first())})
@@ -285,6 +295,15 @@ class AskView(APIView):
                 return Response(PARENT_PAYING, status=409)
             req, token = pay.create(user, request.data.get("note"))
         return Response({"request": ask_payload(req), "url": f"{settings.SITE_URL}/pay#t={token}"}, status=201)
+
+
+NOT_AN_OBJECT = {"detail": "Send a JSON object.", "code": "bad_request"}
+
+
+def _link(request):
+    """The pay request a body's token names, or None. Never a 500 for an odd body."""
+    data = request.data if isinstance(request.data, dict) else {}
+    return pay.find(data.get("token"))
 
 
 def _bad_link(status=404):
@@ -301,8 +320,10 @@ class PayPreviewView(APIView):
     throttle_scope = "auth_account"
 
     def post(self, request):
-        req = pay.find(request.data.get("token"))
-        if req is None:
+        if not isinstance(request.data, dict):
+            return Response(NOT_AN_OBJECT, status=400)
+        req = _link(request)
+        if req is None or not req.student.is_active:  # a closed or suspended student can't be paid for
             return _bad_link()
         user = request.user
         is_parent = _role(user) == "parent"
@@ -340,13 +361,15 @@ class PayCheckoutView(APIView):
             return Response({"detail": "Sign in with a parent account to pay."}, status=403)
         if not parent.profile.email_verified:
             return Response({"detail": "Verify your email before paying."}, status=403)
-        found = pay.find(request.data.get("token"))
-        if found is None:
+        if not isinstance(request.data, dict):
+            return Response(NOT_AN_OBJECT, status=400)
+        found = _link(request)
+        if found is None or not found.student.is_active:
             return _bad_link(400)
         with transaction.atomic():
             student_row = pay.lock_student(found.student)  # first, as the student's own CheckoutView does
             req = PayRequest.objects.select_for_update().select_related("student").get(pk=found.pk)
-            if pay.state(req) != "open":
+            if pay.state(req) != "open" or not req.student.is_active:  # rechecked under the lock: a closure may have won
                 return _bad_link(400)
             if has_pro(req.student):
                 return Response({"detail": "Your student already has Pro.", "code": "already_pro"}, status=400)

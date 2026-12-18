@@ -20,7 +20,7 @@ from django.contrib.auth import get_user_model
 from django.db import transaction
 
 from . import stripe_api
-from .cancel import GONE, cancel_subscription
+from .cancel import GONE, cancel_subscription, closed_for_good
 from .models import EndedSubscription, StripeEvent, Subscription
 
 log = logging.getLogger(__name__)
@@ -154,19 +154,34 @@ REFUND_BODY = (
 )
 
 
-def _tell_payer(user_id):
-    """Email the account holder that a duplicate was canceled and a refund (made by hand) is coming. Sent after
-    the event commits, so a retried event doesn't email twice. Never raises."""
+ORPHAN_SUBJECT = "We canceled an Aptora Pro subscription you paid for"
+ORPHAN_BODY = (
+    "Hi,\n\nThe Aptora student account you paid Pro for no longer exists, so we canceled the subscription. "
+    "If you were charged, we'll refund that charge to the same card; there's nothing you need to do.\n\n"
+    "Questions? Reply to this email or use the Contact page.\n\nAptora"
+)
+CLOSED_BODY = (
+    "Hi,\n\nThe Aptora student account you paid Pro for has been closed, so we canceled the subscription. "
+    "If you were charged, we'll refund that charge to the same card; there's nothing you need to do.\n\n"
+    "Questions? Reply to this email or use the Contact page.\n\nAptora"
+)
+
+
+def _tell_payer(user_id, subject=REFUND_SUBJECT, body=REFUND_BODY):
+    """Email the account holder that a subscription was canceled and a refund (made by hand) is coming. Sent
+    after the event commits, so a retried event doesn't email twice. Never raises."""
     from django.conf import settings
     from django.core.mail import send_mail
 
+    if not user_id:
+        return
     user = get_user_model().objects.filter(pk=user_id, is_active=True).first()
     if not user or not user.email:
         return
 
     def send():
         try:
-            send_mail(REFUND_SUBJECT, REFUND_BODY, settings.DEFAULT_FROM_EMAIL, [user.email])
+            send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, [user.email])
         except Exception as exc:  # the audit row still says a refund is needed
             log.warning("Duplicate-subscription email failed: %s", type(exc).__name__)
 
@@ -206,6 +221,7 @@ def _checkout(kind, obj):
         if why == "orphan" and kind == "checkout.session.completed" and sub_id:
             _cancel_or_retry(sub_id)
             _audit("billing.orphan_canceled", _user_id(obj), {"subscription": sub_id, "needs_refund": True})
+            _tell_payer(_meta_id(obj, "payer_id"), ORPHAN_SUBJECT, ORPHAN_BODY)  # a parent who paid for a deleted student
             return "canceled"
         log.warning("Stripe %s for an unknown user or customer", kind)
         return "ignored"
@@ -250,9 +266,23 @@ def _subscription(kind, obj, created_at):
         if why == "orphan" and sub_id and status not in GONE:
             _cancel_or_retry(sub_id)
             _audit("billing.orphan_canceled", _user_id(obj), {"subscription": sub_id, "needs_refund": True})
+            _tell_payer(_meta_id(obj, "payer_id"), ORPHAN_SUBJECT, ORPHAN_BODY)  # a parent who paid for a deleted student
             return "canceled"
         log.warning("Stripe %s for an unknown user or customer (%s)", kind, why or "no owner")
         return "ignored"
+    if sub_id and status not in GONE and closed_for_good(row.user_id):
+        # A closed (under-13) account is never charged: a payment that still went through (a Checkout finished
+        # just before the closure) is canceled and flagged for a refund, and the parent who paid is told.
+        _cancel_or_retry(sub_id)
+        EndedSubscription.objects.get_or_create(stripe_subscription_id=sub_id)
+        _audit("billing.closed_account_canceled", row.user_id, {"subscription": sub_id, "needs_refund": True})
+        payer = _meta_id(obj, "payer_id")
+        if payer and payer != row.user_id:
+            _tell_payer(payer, ORPHAN_SUBJECT, CLOSED_BODY)
+        if not row.stripe_subscription_id or row.stripe_subscription_id == sub_id:
+            row.stripe_subscription_id, row.status = sub_id, "canceled"
+        row.save()
+        return "canceled"
     if obj.get("customer") and not row.stripe_customer_id and not _meta_id(obj, "payer_id"):
         row.stripe_customer_id = str(obj["customer"])[:64]
     current = row.stripe_subscription_id

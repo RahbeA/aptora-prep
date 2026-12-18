@@ -126,6 +126,17 @@ function AskParent() {
       setBusy(false);
     }
   };
+  const turnOff = async () => {
+    setBusy(true);
+    try {
+      setReq((await askApi.cancel()).request);
+      toast.show({ tone: "dark", text: "Link turned off" });
+    } catch (e) {
+      toast.show({ tone: "dark", text: e instanceof ApiError ? e.message : "Couldn't turn the link off. Try again." });
+    } finally {
+      setBusy(false);
+    }
+  };
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url);
@@ -149,7 +160,7 @@ function AskParent() {
       ) : live ? (
         <p className="text-sm text-slate-600">You asked a parent to pay on {new Date(current!.created).toLocaleDateString("en-US", { month: "short", day: "numeric" })}. The link works until {new Date(current!.expires).toLocaleDateString("en-US", { month: "short", day: "numeric" })}.{" "}
           <button type="button" onClick={() => setOpen(true)} className="cursor-pointer font-semibold text-blue-deep">Make a new link</button>{" · "}
-          <button type="button" onClick={async () => setReq((await askApi.cancel()).request)} className="cursor-pointer font-semibold text-red-700">Turn it off</button>
+          <button type="button" onClick={turnOff} disabled={busy} aria-busy={busy} className="cursor-pointer font-semibold text-red-700 disabled:opacity-50">Turn it off</button>
         </p>
       ) : !open && (
         <button type="button" onClick={() => setOpen(true)} className="cursor-pointer self-start text-[13px] font-semibold text-blue-deep">Ask a parent to pay</button>

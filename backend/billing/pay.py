@@ -48,21 +48,52 @@ def lock_student(student):
     return Subscription.objects.select_for_update().get_or_create(user=student)[0]
 
 
-def expire_link_checkout(req) -> bool:
-    """End the Checkout a parent has open on this link. True if none is left open (a Stripe 4xx means it is
-    already complete or expired); False if Stripe couldn't be reached."""
+EXPIRED, COMPLETED, UNREACHABLE = "expired", "completed", "unreachable"
+_WORST = {EXPIRED: 0, COMPLETED: 1, UNREACHABLE: 2}
+
+
+def expire_link_checkout(req) -> str:
+    """End the Checkout a parent has open on this link.
+    EXPIRED: none is open any more. COMPLETED: the parent already paid (Stripe refuses to expire a complete
+    session); the reservation stays for the webhook to close. UNREACHABLE: Stripe couldn't be reached."""
     from . import stripe_api
 
     if not req.open_checkout():
-        return True
+        return EXPIRED
     try:
         stripe_api.call("POST", f"checkout/sessions/{req.checkout_session_id}/expire")
     except stripe_api.StripeError as e:
         if e.status is None:
-            return False
+            return UNREACHABLE
+        # A 4xx: the session is already expired or already complete. Ask which.
+        try:
+            session = stripe_api.call("GET", f"checkout/sessions/{req.checkout_session_id}")
+        except stripe_api.StripeError as e2:
+            if e2.status is None:
+                return UNREACHABLE
+            session = {}
+        if isinstance(session, dict) and session.get("status") == "complete":
+            return COMPLETED
     req.checkout_session_id, req.checkout_url, req.checkout_payer, req.checkout_expires_at = "", "", None, None
     req.save(update_fields=["checkout_session_id", "checkout_url", "checkout_payer", "checkout_expires_at"])
-    return True
+    return EXPIRED
+
+
+def end_links(user, cancel=True) -> str:
+    """Expire every open Checkout on `user`'s own pay links and, with `cancel`, turn those links off; also
+    expire any link Checkout `user` opened as the paying parent. Returns the worst outcome (see
+    expire_link_checkout). A link whose Checkout already completed is left for the webhook."""
+    from django.db.models import Q
+
+    worst = EXPIRED
+    reqs = PayRequest.objects.filter(Q(student=user, status=PayRequest.Status.OPEN) | Q(checkout_payer=user))
+    for req in reqs:
+        out = expire_link_checkout(req)
+        worst = max(worst, out, key=_WORST.get)
+        if cancel and out == EXPIRED and req.student_id == user.pk and req.status == PayRequest.Status.OPEN:
+            req.status = PayRequest.Status.CANCELLED
+            req.save(update_fields=["status"])
+    return worst
 
 
 @transaction.atomic
