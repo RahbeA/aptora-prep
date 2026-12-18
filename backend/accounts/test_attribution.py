@@ -1,4 +1,5 @@
 import json
+from datetime import date
 from unittest import mock
 from urllib.parse import quote
 
@@ -106,7 +107,8 @@ class AccountSignupTests(TestCase):
         return self.c.post(url, data, format="json", HTTP_X_CSRFTOKEN=self.c.cookies["csrftoken"].value)
 
     def signup(self, **over):
-        data = dict(role="student", first_name="Jordan", email="jordan@example.com", password=STRONG, grade="11th", agree=True)
+        data = dict(role="student", first_name="Jordan", email="jordan@example.com", password=STRONG, grade="11th", agree=True,
+                    birth_month=3, birth_year=date.today().year - 16)
         data.update(over)
         return self.post("/api/auth/signup/", **data)
 
@@ -163,7 +165,8 @@ class AccountSignupTests(TestCase):
         with mock.patch.object(google, "_decode", return_value=claims()):
             self.assertEqual(self.post("/api/auth/google/", id_token="t").json()["needs_profile"], True)
             self.assertFalse(SignupSource.objects.exists())
-            res = self.post("/api/auth/google/", id_token="t", role="student", grade="11th", agree=True)
+            res = self.post("/api/auth/google/", id_token="t", role="student", grade="11th", agree=True,
+                             birth_month=3, birth_year=date.today().year - 16)
         self.assertEqual(res.status_code, 201)
         src = SignupSource.objects.get(user__email="kim@gmail.com")
         self.assertEqual({f: getattr(src, f) for f in attribution.FIELDS}, LANDING)

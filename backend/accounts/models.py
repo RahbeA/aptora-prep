@@ -29,7 +29,17 @@ class Profile(models.Model):
     grade = models.CharField(max_length=8, choices=Grade.choices, blank=True)
     email_verified = models.BooleanField(default=False)
     prefs = models.JSONField(default=dict, blank=True)  # see accounts/prefs.py for keys and defaults
+    # Age gate and terms (A2, see accounts/consent.py). Blank on accounts made before A2.
+    birth_month = models.PositiveSmallIntegerField(null=True, blank=True)
+    birth_year = models.PositiveSmallIntegerField(null=True, blank=True)
+    terms_accepted_at = models.DateTimeField(null=True, blank=True)
+    terms_version = models.CharField(max_length=32, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    @property
+    def needs_details(self):
+        """Made before A2: no birth month and year, or no terms acceptance on record."""
+        return self.birth_year is None or self.terms_accepted_at is None
 
     def __str__(self):
         return f"{self.user.email} ({self.role})"

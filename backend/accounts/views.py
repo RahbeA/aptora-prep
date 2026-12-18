@@ -17,6 +17,7 @@ from rest_framework.views import APIView
 
 from . import serializers as s
 from .attribution import record_signup_source
+from .consent import accept_terms, under_13_response
 from .emails import send_password_reset, send_verification_code
 from .models import EmailCode, Profile
 
@@ -70,6 +71,9 @@ class SignupView(AuthView):
 
         if not config().signups_open:
             return Response({"detail": "New sign-ups are paused right now. Please try again later."}, status=status.HTTP_403_FORBIDDEN)
+        blocked = under_13_response(request.data)
+        if blocked:
+            return blocked
         ser = s.SignupSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
         with transaction.atomic():
@@ -167,6 +171,9 @@ class GoogleView(AuthView):
                 if not request.data.get("role"):
                     given = info["name"].split(" ")[0] if info["name"] else ""
                     return Response({"needs_profile": True, "email": info["email"], "first_name": given[:80]})
+                blocked = under_13_response(request.data)
+                if blocked:
+                    return blocked
                 ser = s.GoogleSignupSerializer(data=request.data)
                 ser.is_valid(raise_exception=True)
                 first = ser.validated_data.get("first_name") or (info["name"].split(" ")[0] if info["name"] else "")
@@ -176,7 +183,8 @@ class GoogleView(AuthView):
                         user.set_unusable_password()
                         user.save(update_fields=["password"])
                         Profile.objects.create(user=user, role=ser.validated_data["role"],
-                                               grade=ser.validated_data.get("grade", ""), email_verified=True)
+                                               grade=ser.validated_data.get("grade", ""), email_verified=True,
+                                               **s.consent_fields(ser.validated_data))
                         identity = GoogleIdentity.objects.create(user=user, uid=info["uid"], email=info["email"])
                         record_signup_source(user, request)
                 except IntegrityError:  # a double click raced us; the other request made the account
@@ -233,6 +241,34 @@ class GoogleUnlinkView(AuthView):
         if not request.user.has_usable_password():
             return Response({"detail": "Set a password first so you can still sign in."}, status=status.HTTP_400_BAD_REQUEST)
         GoogleIdentity.objects.filter(user=request.user).delete()
+        return Response({"user": s.user_payload(request.user)})
+
+
+class DetailsView(AuthView):
+    """POST /api/auth/details/ {birth_month, birth_year, agree}: for accounts made before the age gate.
+
+    Asked once after login and skippable, so nobody is locked out. An answer under 13 stores nothing,
+    leaves the account as it is, and is written to the audit log so the team can follow up.
+    """
+
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "auth_account"
+
+    def post(self, request):
+        from ops.audit import record
+
+        profile = getattr(request.user, "profile", None)
+        if profile is None:
+            return Response({"detail": "This account has no profile."}, status=status.HTTP_400_BAD_REQUEST)
+        blocked = under_13_response(request.data)
+        if blocked:
+            record(request, "user.reported_under_13", "user", request.user.pk, request.user.email,
+                   actor=request.user, actor_type="user")
+            return blocked
+        ser = s.DetailsSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        fields = accept_terms(profile, ser.validated_data["birth_month"], ser.validated_data["birth_year"])
+        profile.save(update_fields=fields)
         return Response({"user": s.user_payload(request.user)})
 
 

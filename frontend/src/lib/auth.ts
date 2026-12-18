@@ -10,7 +10,10 @@ export type Prefs = {
   ace_color?: string; ace_accessory?: string;
 };
 export type User = { first_name: string; name: string; email: string; role: Role | null; grade: string; email_verified: boolean; joined: string; prefs: Prefs;
-  /** False for accounts made with Google that haven't set a password. */ has_password: boolean; google: boolean };
+  /** False for accounts made with Google that haven't set a password. */ has_password: boolean; google: boolean;
+  /** Made before the age gate: asked once after login for birth month/year and terms. */ needs_details?: boolean };
+/** Birth month (1-12) and year, asked at signup. Anyone who may be under 13 is turned away. */
+export type Birth = { birth_month: number | null; birth_year: number | null };
 
 type State = { status: "loading" | "ready"; user: User | null };
 
@@ -59,7 +62,7 @@ export const updateUser = (user: User | null) => setUser(user);
 export const currentUser = () => state.user;
 
 export const auth = {
-  async signup(data: { role: Role; first_name: string; email: string; password: string; grade: Grade | ""; agree: boolean }) {
+  async signup(data: { role: Role; first_name: string; email: string; password: string; grade: Grade | ""; agree: boolean } & Birth) {
     const r = await api<{ user: User }>("auth/signup/", data);
     setUser(r.user);
     return r.user;
@@ -70,10 +73,16 @@ export const auth = {
     return r.user;
   },
   /** Signs in with a verified Google token. A brand-new email first comes back as needs_profile. */
-  async google(data: { id_token: string; role?: Role; first_name?: string; grade?: Grade | ""; agree?: boolean }) {
+  async google(data: { id_token: string; role?: Role; first_name?: string; grade?: Grade | ""; agree?: boolean } & Partial<Birth>) {
     const r = await api<{ user: User; created: boolean } | { needs_profile: true; email: string; first_name: string }>("auth/google/", data);
     if ("user" in r) setUser(r.user);
     return r;
+  },
+  /** For accounts made before the age gate. */
+  async details(data: Birth & { agree: boolean }) {
+    const r = await api<{ user: User }>("auth/details/", data);
+    setUser(r.user);
+    return r.user;
   },
   unlinkGoogle: async () => {
     const r = await api<{ user: User }>("auth/google/unlink/", {});

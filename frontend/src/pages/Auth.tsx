@@ -4,7 +4,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from "react-router";
 import { Ace, AceEngine, type AceMood } from "../components/Ace";
 import { LogoMark } from "../components/Logo";
 import { ApiError, type FieldErrors } from "../lib/api";
-import { auth, useAuth, type Grade, type Role, type User } from "../lib/auth";
+import { auth, useAuth, type Birth, type Grade, type Role, type User } from "../lib/auth";
 import { GoogleCancelled, googleIdToken, useGoogleAvailable } from "../lib/google";
 import { homeFor, onboardingFor, paths, safeNext } from "../routes";
 
@@ -15,12 +15,12 @@ const emailOk = (e: string) => /.+@.+\..+/.test(e.trim());
 // ---------- Layout ----------
 
 const ASIDES: Record<string, [string, string]> = {
-  login: ["Your 12-day streak is waiting.", "Today’s plan is ready: one lesson, eight questions and a quick review."],
-  "signup-student": ["Find out where you stand in about 30 minutes.", "Your free diagnostic maps every domain of the SAT or ACT and builds a plan around your test date."],
-  "signup-parent": ["Support without hovering.", "See study time, progress and goals your student chooses to share, in a weekly summary."],
+  login: ["Welcome back.", "Pick up your lessons and practice where you left off."],
+  "signup-student": ["Find out where you stand.", "Start with a free diagnostic, then work through lessons and practice at your own pace."],
+  "signup-parent": ["Support without hovering.", "See the study time, progress and goals your student chooses to share."],
   forgot: ["It happens.", "Reset links expire after 30 minutes for your security."],
-  reset: ["Almost there.", "Use at least 8 characters with a number or symbol."],
-  verify: ["One last step.", "Verifying your email keeps your progress safe and lets us send your weekly summary."],
+  reset: ["Almost there.", "Use at least 8 characters. Longer is stronger."],
+  verify: ["One last step.", "Verifying your email helps keep your account secure."],
 };
 
 function AuthLayout({ aside, mood, children }: { aside: string; mood: AceMood; children: ReactNode }) {
@@ -124,6 +124,122 @@ function errorOf(e: unknown): { message: string; fields: FieldErrors } {
   return e instanceof ApiError ? { message: e.message, fields: e.fields } : { message: "Something went wrong. Please try again.", fields: {} };
 }
 
+// ---------- Age gate ----------
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const THIS_YEAR = new Date().getFullYear();
+const YEARS = Array.from({ length: 100 }, (_, i) => THIS_YEAR - i);
+const NO_BIRTH: Birth = { birth_month: null, birth_year: null };
+const AGE_BLOCK = "aptora_age_block";
+const isUnder13 = (e: unknown) => e instanceof ApiError && e.fields.code === "under_13";
+
+/** Once turned away, this tab keeps showing the message instead of letting the form be retried. Nothing is sent anywhere. */
+function ageBlocked() {
+  try {
+    return sessionStorage.getItem(AGE_BLOCK) === "1";
+  } catch {
+    return false;
+  }
+}
+function rememberAgeBlock() {
+  try {
+    sessionStorage.setItem(AGE_BLOCK, "1");
+  } catch {
+    /* storage blocked: the server still refuses */
+  }
+}
+
+/** Birth month and year, with no hint of the age limit (a neutral age screen). */
+function BirthPicker({ birth, setBirth, error }: { birth: Birth; setBirth: (b: Birth) => void; error?: string }) {
+  const id = useId();
+  return (
+    <fieldset className="flex flex-col gap-1.5" aria-describedby={error ? `${id}-err` : `${id}-hint`}>
+      <legend className="mb-1.5 text-sm font-semibold">Date of birth</legend>
+      <span className="grid grid-cols-[3fr_2fr] gap-2">
+        <label className="sr-only" htmlFor={`${id}-m`}>Birth month</label>
+        <select id={`${id}-m`} className="input" aria-invalid={!!error} value={birth.birth_month ?? ""}
+          onChange={(e) => setBirth({ ...birth, birth_month: e.target.value ? Number(e.target.value) : null })}>
+          <option value="">Month</option>
+          {MONTHS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
+        </select>
+        <label className="sr-only" htmlFor={`${id}-y`}>Birth year</label>
+        <select id={`${id}-y`} className="input" aria-invalid={!!error} value={birth.birth_year ?? ""}
+          onChange={(e) => setBirth({ ...birth, birth_year: e.target.value ? Number(e.target.value) : null })}>
+          <option value="">Year</option>
+          {YEARS.map((y) => <option key={y} value={y}>{y}</option>)}
+        </select>
+      </span>
+      {error ? (
+        <span id={`${id}-err`} className="text-[13px] font-medium text-red-600">{error}</span>
+      ) : (
+        <span id={`${id}-hint`} className="text-xs text-slate">We only ask for the month and year.</span>
+      )}
+    </fieldset>
+  );
+}
+
+const birthError = (birth: Birth, server: FieldErrors, tried: boolean) =>
+  server.birth_month || server.birth_year || (tried && (!birth.birth_month || !birth.birth_year) ? "Choose your birth month and year" : undefined);
+
+function AgeBlocked() {
+  return (
+    <AuthLayout aside="signup-student" mood="sad">
+      <Heading
+        title="Sorry, we can't create your account"
+        sub="Aptora is only for people 13 and older. We haven't saved anything you entered."
+      />
+      <Link to={paths.home} className="btn btn-secondary min-h-[50px] w-full text-base">Back to the home page</Link>
+    </AuthLayout>
+  );
+}
+
+/** Accounts made before the age gate: asked once after login. "Not now" always works, so nobody is locked out. */
+function DetailsPrompt({ onDone }: { onDone: () => void }) {
+  const [birth, setBirth] = useState<Birth>(NO_BIRTH);
+  const [agree, setAgree] = useState(false);
+  const [tried, setTried] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [server, setServer] = useState<FieldErrors>({});
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setTried(true);
+    if (!birth.birth_month || !birth.birth_year || !agree) return;
+    setBusy(true);
+    setError("");
+    setServer({});
+    try {
+      await auth.details({ ...birth, agree });
+      return onDone();
+    } catch (err) {
+      if (isUnder13(err)) {
+        setError("Aptora is only for people 13 and older. We haven't saved your answer. Please ask a parent or guardian to contact us about this account.");
+      } else {
+        const { message, fields } = errorOf(err);
+        setServer(fields);
+        if (!Object.keys(fields).length) setError(message);
+      }
+    }
+    setBusy(false);
+  }
+
+  return (
+    <AuthLayout aside="login" mood="idle">
+      <Heading title="One quick thing" sub="We now ask everyone for their birth month and year, and to accept our Terms and Privacy Policy." />
+      {error && <Alert>{error}</Alert>}
+      <form onSubmit={submit} noValidate className="flex flex-col gap-4">
+        <BirthPicker birth={birth} setBirth={(b) => { setBirth(b); setServer({}); }} error={birthError(birth, server, tried)} />
+        <AgreeBox agree={agree} setAgree={setAgree} error={server.agree || (tried && !agree ? "Please accept the terms to continue" : "")} />
+        <Submit busy={busy} busyLabel="Saving…">Save and continue</Submit>
+      </form>
+      <button type="button" onClick={onDone} className="cursor-pointer text-center text-sm font-semibold text-slate hover:text-navy">
+        Not now
+      </button>
+    </AuthLayout>
+  );
+}
+
 // ---------- Views ----------
 
 function Login() {
@@ -135,7 +251,9 @@ function Login() {
   const [tried, setTried] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [prompt, setPrompt] = useState<User | null>(null);
   const g = useGoogleSignIn();
+  const go = (user: User) => nav(user.email_verified ? safeNext(params.get("next")) ?? homeFor(user.role) : paths.verify);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -145,7 +263,8 @@ function Login() {
     setError("");
     try {
       const user = await auth.login({ email, password: pw, remember });
-      nav(user.email_verified ? safeNext(params.get("next")) ?? homeFor(user.role) : paths.verify);
+      if (user.needs_details) return setPrompt(user);
+      go(user);
     } catch (err) {
       setError(errorOf(err).message);
       AceEngine.emit("incorrect", { target: "auth" });
@@ -153,6 +272,8 @@ function Login() {
     }
   }
 
+  if (prompt) return <DetailsPrompt onDone={() => go(prompt)} />;
+  if (g.prompt) return <DetailsPrompt onDone={g.proceed} />;
   if (g.pending) return <GoogleFinish pending={g.pending} onBack={() => g.setPending(null)} onDone={g.finish} />;
 
   return (
@@ -198,11 +319,13 @@ function Signup() {
   const [email, setEmail] = useState(params.get("email") ?? "");
   const [pw, setPw] = useState("");
   const [grade, setGrade] = useState<Grade>("11th");
+  const [birth, setBirth] = useState<Birth>(NO_BIRTH);
   const [agree, setAgree] = useState(false);
   const [tried, setTried] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [server, setServer] = useState<FieldErrors>({});
+  const [blocked, setBlocked] = useState(ageBlocked);
   const g = useGoogleSignIn();
 
   const pick = (r: Role) => {
@@ -213,14 +336,18 @@ function Signup() {
   async function submit(e: FormEvent) {
     e.preventDefault();
     setTried(true);
-    if (!first.trim() || !emailOk(email) || pw.length < 8 || !agree) return;
+    if (!first.trim() || !emailOk(email) || pw.length < 8 || !birth.birth_month || !birth.birth_year || !agree) return;
     setBusy(true);
     setError("");
     setServer({});
     try {
-      await auth.signup({ role, first_name: first.trim(), email: email.trim(), password: pw, grade: role === "student" ? grade : "", agree });
+      await auth.signup({ role, first_name: first.trim(), email: email.trim(), password: pw, grade: role === "student" ? grade : "", agree, ...birth });
       nav(paths.verify);
     } catch (err) {
+      if (isUnder13(err)) {
+        rememberAgeBlock();
+        return setBlocked(true);
+      }
       const { message, fields } = errorOf(err);
       setServer(fields);
       if (!Object.keys(fields).length) setError(message);
@@ -232,6 +359,8 @@ function Signup() {
     <RoleCard r={r} selected={role === r} onPick={pick} Icon={Icon} iconBg={iconBg} title={title} body={body} />
   );
 
+  if (blocked) return <AgeBlocked />;
+  if (g.prompt) return <DetailsPrompt onDone={g.proceed} />;
   if (g.pending) return <GoogleFinish pending={g.pending} role={role} onBack={() => g.setPending(null)} onDone={g.finish} />;
 
   if (step === "role") {
@@ -289,6 +418,8 @@ function Signup() {
         {role === "student" && (
           <GradePicker grade={grade} setGrade={setGrade} error={server.grade} />
         )}
+        <BirthPicker birth={birth} setBirth={(b) => { setBirth(b); setServer((s) => ({ ...s, birth_month: "", birth_year: "" })); }}
+          error={birthError(birth, server, tried)} />
         <AgreeBox agree={agree} setAgree={setAgree} error={server.agree || (tried && !agree ? "Please accept the terms to continue" : "")} />
         <Submit busy={busy} busyLabel="Creating account…">Create account</Submit>
       </form>
@@ -345,7 +476,7 @@ function AgreeBox({ agree, setAgree, error }: { agree: boolean; setAgree: (v: bo
         <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-blue-deep" />
         <span>
           I agree to the <a href={paths.terms} target="_blank" rel="noreferrer" className="text-blue-deep">Terms</a> and{" "}
-          <a href={paths.privacy} target="_blank" rel="noreferrer" className="text-blue-deep">Privacy Policy</a>. Under 13? A parent needs to create your account.
+          <a href={paths.privacy} target="_blank" rel="noreferrer" className="text-blue-deep">Privacy Policy</a>.
         </span>
       </label>
       {error && <span className="-mt-2 text-[13px] font-medium text-red-600">{error}</span>}
@@ -364,10 +495,14 @@ function useGoogleSignIn() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [pending, setPending] = useState<GooglePending | null>(null);
+  const [prompt, setPrompt] = useState<User | null>(null);
 
   // New accounts go to onboarding; returning ones go where they were headed. Google emails are already verified.
-  const finish = (user: User, created: boolean) =>
+  // A returning account made before the age gate is asked for its details first.
+  const go = (user: User, created: boolean) =>
     nav(created ? onboardingFor(user.role) : safeNext(params.get("next")) ?? homeFor(user.role));
+  const finish = (user: User, created: boolean) => (!created && user.needs_details ? setPrompt(user) : go(user, created));
+  const proceed = () => prompt && go(prompt, false);
 
   async function start() {
     setBusy(true);
@@ -386,7 +521,7 @@ function useGoogleSignIn() {
     setBusy(false);
   }
 
-  return { available, busy, error, pending, setPending, start, finish };
+  return { available, busy, error, pending, setPending, start, finish, prompt, proceed };
 }
 
 function OrDivider() {
@@ -413,30 +548,38 @@ function GoogleFinish({ pending, role: initialRole, onBack, onDone }: {
   const [role, setRole] = useState<Role>(initialRole ?? "student");
   const [first, setFirst] = useState(pending.first_name);
   const [grade, setGrade] = useState<Grade>("11th");
+  const [birth, setBirth] = useState<Birth>(NO_BIRTH);
   const [agree, setAgree] = useState(false);
   const [tried, setTried] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [server, setServer] = useState<FieldErrors>({});
+  const [blocked, setBlocked] = useState(ageBlocked);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     setTried(true);
-    if (!first.trim() || !agree) return;
+    if (!first.trim() || !birth.birth_month || !birth.birth_year || !agree) return;
     setBusy(true);
     setError("");
     setServer({});
     try {
-      const r = await auth.google({ id_token: pending.token, role, first_name: first.trim(), grade: role === "student" ? grade : "", agree });
+      const r = await auth.google({ id_token: pending.token, role, first_name: first.trim(), grade: role === "student" ? grade : "", agree, ...birth });
       if ("user" in r) return onDone(r.user, r.created);
       setError("Something went wrong. Please try again.");
     } catch (err) {
+      if (isUnder13(err)) {
+        rememberAgeBlock();
+        return setBlocked(true);
+      }
       const { message, fields } = errorOf(err);
       setServer(fields);
       if (!Object.keys(fields).length) setError(message);
     }
     setBusy(false);
   }
+
+  if (blocked) return <AgeBlocked />;
 
   return (
     <AuthLayout aside={`signup-${role}`} mood={error ? "sad" : "idle"}>
@@ -463,6 +606,8 @@ function GoogleFinish({ pending, role: initialRole, onBack, onDone }: {
           onChange={(e) => { setFirst(e.target.value); setServer((s) => ({ ...s, first_name: "" })); }}
           error={server.first_name || (tried && !first.trim() ? "Enter your first name" : undefined)} />
         {role === "student" && <GradePicker grade={grade} setGrade={setGrade} error={server.grade} />}
+        <BirthPicker birth={birth} setBirth={(b) => { setBirth(b); setServer((s) => ({ ...s, birth_month: "", birth_year: "" })); }}
+          error={birthError(birth, server, tried)} />
         <AgreeBox agree={agree} setAgree={setAgree} error={server.agree || (tried && !agree ? "Please accept the terms to continue" : "")} />
         <Submit busy={busy} busyLabel="Creating account…">Create account</Submit>
       </form>
