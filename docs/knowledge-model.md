@@ -318,7 +318,65 @@ Untagged items are skipped, so these two flags stay off until both exist.
 - `p_known = 0` everywhere predicts 9, which is chance: Σ 1/choices raw converts to 9-10.
 - The top skill is the section's most frequent weak skill.
 
-## 8. Not now
+## 8. Recommender (`knowledge/recommender.py`)
+
+`GET /api/knowledge/next-up/` (students only) returns one pick for the home hub:
+
+```json
+{"test": "ACT", "basis": "predicted_points",
+ "daily_goal": {"minutes": 30, "done": 12, "met": false},
+ "pick": {"kind": "lesson", "title": "Lesson: Factoring", "minutes": 10, "to": "/app/lessons/...",
+          "skill": "BOTH-MATH-U04-S03", "for_skill": "BOTH-MATH-U05-S01", "points": 0.4,
+          "reason": "Factoring comes first: it's a prerequisite for Solving quadratics by factoring, which could add about 0.4 points to your predicted ACT composite."}}
+```
+
+`kind` is one of `diagnostic`, `full_length`, `review`, `timed_set`, `lesson`, `video`, `game` or `practice`. `start`, when present, is the POST body for `/api/learning/practice/sessions/`. `pick` is `null` when nothing can be assigned. The test is the student's `StudyProfile.primary_exam` (the lead exam for "Both"; the SAT when there is no profile or the student is unsure).
+
+**Order of decisions.**
+1. **Diagnostic.** If the student has no submitted diagnostic for their test, the pick is the diagnostic: take it, or finish the one in progress. Without one there is no evidence to rank by.
+2. **Full-length test (ACT).** This switches on only once T1's `/api/learning/act-tests/` route resolves. A test in progress is finished first. Otherwise one is due when all of these hold:
+   - the test date is 2 to 56 days away;
+   - the last full-length was 14 or more days ago, or there hasn't been one;
+   - an ACT assessment form exists.
+   Its length is the form's English, Math and Reading time.
+3. **Ranked candidates**, by **predicted-point gain**. This is composite points on the ACT reference form, from `predictor.gains()`. With no reference form (the SAT today), they rank by weakness (1 − `p_known`) instead, and the sentence names no number. `basis` says which was used.
+   - **Skill work:** every skill on the test under Proficient (`p_known` < 0.7).
+     - **Prerequisite awareness:** a skill with a weak hard prerequisite (< 0.4) is replaced by that prerequisite. The walk goes down until a skill's own hard prerequisites are met (at most 6 steps). The prerequisite ranks by the larger of its own gain and the dependent's, and its sentence names the dependent.
+     - **Action:** the first of these that exists:
+       1. an unfinished live lesson for the skill: the course-map `lesson_slug`, a lesson tagged with the skill, or one tagged with its legacy skill (`Skill.map_skill` or the crosswalk);
+       2. a **published** video (with a playback id) inside an existing lesson;
+       3. a **`ready`** game from `interactives.csv` (`needs_wiring`, `needs_content` and `new_needed` are never assigned);
+       4. skill practice, when the legacy skill has practice questions.
+     - **Skipped:** a skill with none of these. A skill whose prerequisite has nothing to assign is skipped too; it is never offered past a weak prerequisite.
+   - **Mistake review**, when review items are due today (missed, and not answered right today). Gain: the largest gain among their skills. Length: their `est_seconds`, up to 10 items.
+   - **Timed set**, for a section flagged `pacing_too_slow`, `blanks_left` or `passage_time_overrun`. Gain: the section's points above guessing times the share of items pacing costs. That share is 1 − 1/ratio for slow pacing, the blank rate for blanks, and (1 − 1/1.5) × the share of passages run over.
+4. **Test date and daily goal.**
+   - In the last 7 days before the test, no new lessons or videos are offered. Lessons already started can be finished; review, timed sets, games and practice stay.
+   - Candidates longer than the minutes left in today's goal (at least 10) rank after those that fit.
+
+**Reasons.** Each reason is one sentence, built only from the facts the pick was made from: the counts, days, ratio and the predictor's gain. Examples:
+- "You haven't taken the ACT diagnostic yet, and it shows where to start."
+- "Your ACT is in 30 days and your last full practice test was 16 days ago."
+- "2 questions you missed are due for review today."
+- "Your recent ACT Math answers took 1.5 times the expected time."
+- "Mastering Linear equations could add about 0.6 points to your predicted ACT composite."
+- "You haven't reached Proficient in Transitions yet." (when there is no predictor)
+
+**Acceptance:**
+- A student whose hard prerequisite is weak gets the prerequisite skill, not the dependent one: `PrerequisiteTests.test_weak_hard_prerequisite_comes_first`, plus the predicted-points variant.
+- A brand-new student gets the diagnostic: `DiagnosticTests.test_brand_new_student_gets_the_diagnostic`.
+
+**Known gap.** 65 of the 271 course-map `lesson_slug`s are longer than `Lesson.slug`'s 50 characters, so those lessons can't be created at their course-map slug yet. A cross-lane row asks Lane 2 for `max_length=120`, matching `Skill.lesson_slug`. Until then, those lessons are found through their skill tags.
+
+## 9. Analytics events
+
+Both go through `analytics.track()` into our own Event table (decision 10):
+- **`game_played`:** tracked on every new `learning.GameRound` (`post_save`). Props: `game`, `score`, `correct`, `answered`, `daily`.
+- **`daily_goal_hit`:** tracked once per student per local day, guarded by `knowledge.DailyGoalHit`, which is unique on (user, date). Props: `goal_minutes`, `minutes`, `date`, `detected`.
+  - Study time lands through `learning.services.record_study`, which uses `.update()` and fires no signal. So `knowledge.goals.check_daily_goal(user)` runs from `next-up/` and `state/`, checking today and yesterday.
+  - Lane 2 is asked to call it right after `record_study`. Then `detected` is `"live"` on the same day; `"later"` means it was noticed on a later request.
+
+## 10. Not now
 
 - **Seeding `p_init` from ACT-DX1.** A later PR writes each student's starting `p_known` from their diagnostic, by skill.
 - **Fitting parameters per skill with pyBKT.** This waits until there is enough answer data. The fitted values go into `SkillParams`.
@@ -329,11 +387,7 @@ Untagged items are skipped, so these two flags stay off until both exist.
   - Knowledge from deleted answers persists. The `AppliedAnswer` row cascades away, but `p_known` doesn't, so backfill must rebuild from scratch: clear `SkillKnowledge` and the ledger, then replay `Answer`s and applied `SkillEvent`s in time order. It must not patch incrementally.
   - A `DatabaseProvider` that raises inside the `post_save` signal is only logged. The answer is kept and knowledge silently stops moving, so backfill (and a check after the K0 switch) must catch that.
 - **Later PRs in this lane:**
-  - behavior signals
-  - the score predictor
-  - the recommender
   - plan v1 (`plan_v1` flag)
   - the content feedback job
   - the backfill command
-  - `game_played` / `daily_goal_hit` events
   - the Progress page switching to these levels

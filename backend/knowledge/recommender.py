@@ -269,39 +269,41 @@ def _ready_skill(code, known):
 
 
 def _skill_picks(ctx, catalog, known, gain):
-    """One pick per skill that can be worked on now."""
-    targets = {}  # ready skill -> (value, dependent or None)
+    """One pick per skill that can be worked on now. A prerequisite reached from a weak dependent keeps the
+    dependent (the most valuable one) for its sentence, and ranks by the larger of the two gains."""
+    targets = {}  # ready skill -> {"value", "dependent", "dep_value"}
     for code, info in content.skills().items():
         if info.whole_test or not info.section_on(ctx.test) or known.get(code, bkt.P_INIT) >= WORKING_BELOW:
             continue
         target = _ready_skill(code, known)
-        value = gain(code)
-        dependent = None if target == code else code
-        own = gain(target) if dependent else value
-        best = (value, dependent) if dependent and value > own else (own, None)
-        if target not in targets or best[0] > targets[target][0]:
-            targets[target] = best
+        t = targets.setdefault(target, {"value": gain(target), "dependent": None, "dep_value": None})
+        if target != code:
+            value = gain(code)
+            t["value"] = max(t["value"], value)
+            if t["dependent"] is None or value > t["dep_value"]:
+                t["dependent"], t["dep_value"] = code, value
     picks = []
-    for code, (value, dependent) in targets.items():
+    for code, t in targets.items():
         action = _skill_action(ctx, catalog, code)
         if action is None:
             continue
         kind, title, minutes, to, start = action
-        picks.append(Pick(kind, title, "", minutes, to, start=start, skill=code, for_skill=dependent,
-                          value=value, extra={"p": known.get(code, bkt.P_INIT)}))
+        picks.append(Pick(kind, title, "", minutes, to, start=start, skill=code, for_skill=t["dependent"],
+                          value=t["value"], extra={"p": known.get(code, bkt.P_INIT), "dep_value": t["dep_value"]}))
     return picks
 
 
-def _skill_reason(ctx, pick, points):
+def _skill_reason(pick, basis):
     title = content.skill(pick.skill).title
+    numbers = basis == "predicted_points"
     if pick.for_skill:
-        dep = content.skill(pick.for_skill).title
-        if points is not None and points >= 0.05:
-            return (f"{title} comes first: it's a prerequisite for {dep}, which could add {_points_text(points)} "
+        dep, dep_points = content.skill(pick.for_skill).title, pick.extra.get("dep_value") or 0
+        if numbers and dep_points >= 0.05:
+            return (f"{title} comes first: it's a prerequisite for {dep}, which could add {_points_text(dep_points)} "
                     f"to your predicted ACT composite.")
         return f"{title} comes first: it's a prerequisite for {dep}, and it isn't solid yet."
-    if points is not None and points >= 0.05:
-        return f"Mastering {title} could add {_points_text(points)} to your predicted ACT composite."
+    if numbers and pick.value >= 0.05:
+        return f"Mastering {title} could add {_points_text(pick.value)} to your predicted ACT composite."
     return f"You haven't reached Proficient in {title} yet."
 
 
@@ -384,7 +386,7 @@ def ranked(user, today=None):
     picks = _skill_picks(ctx, catalog, known, gain)
     for pick in picks:
         pick.points = pick.value if basis == "predicted_points" else None
-        pick.reason = _skill_reason(ctx, pick, pick.points)
+        pick.reason = _skill_reason(pick, basis)
     for extra in (_review_pick(ctx, known, gain), _timed_pick(ctx, pace_gain)):
         if extra:
             extra.points = extra.value if basis == "predicted_points" else None
