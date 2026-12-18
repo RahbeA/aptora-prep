@@ -15,7 +15,15 @@ from django.utils import timezone
 from .models import DailyGoalHit
 
 log = logging.getLogger(__name__)
-DEFAULT_GOAL_MINUTES = 30  # StudyProfile.daily_minutes' default
+DEFAULT_GOAL_MINUTES = 30  # StudyProfile.daily_minutes' default: used only when there is no profile
+MIN_GOAL_MINUTES = 5  # a goal of 0 (or anything under 5) counts as 5 minutes, never as the default
+
+
+def goal_minutes(profile_minutes, has_profile=True):
+    """The daily goal in minutes: the profile's value with a 5-minute floor, or 30 with no profile."""
+    if not has_profile:
+        return DEFAULT_GOAL_MINUTES
+    return max(profile_minutes or 0, MIN_GOAL_MINUTES)
 
 
 def check_daily_goal(user, days=(0,)):
@@ -28,7 +36,8 @@ def check_daily_goal(user, days=(0,)):
         return []
     try:
         today = timezone.localdate()
-        goal = StudyProfile.objects.filter(user=user).values_list("daily_minutes", flat=True).first() or DEFAULT_GOAL_MINUTES
+        row = StudyProfile.objects.filter(user=user).values_list("daily_minutes", flat=True)[:1]
+        goal = goal_minutes(row[0], True) if row else goal_minutes(None, False)
         dates = [today - timedelta(days=d) for d in days]
         seconds = dict(DailyActivity.objects.filter(user=user, date__in=dates).values_list("date", "seconds"))
         done = set(DailyGoalHit.objects.filter(user=user, date__in=dates).values_list("date", flat=True))

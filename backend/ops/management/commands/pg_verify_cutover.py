@@ -1,89 +1,59 @@
-"""Compare row counts with a SQLite copy and prove the next insert does not collide."""
-import sqlite3
-from pathlib import Path
+"""Prove Postgres holds exactly what the SQLite copy held, and that new rows get fresh ids. Read-only.
 
-from django.apps import apps
+    python manage.py pg_verify_cutover --sqlite /path/to/migrated-copy.sqlite3 [--app waitlist --app actillion]
+
+For every copied table: the row counts match and every row matches field by field (by primary key).
+Then every id sequence must be above the table's MAX(id). Nothing is written to either database.
+"""
 from django.core.management.base import BaseCommand, CommandError
-from django.db import connection, models
-from django.db.models import Max
+from django.db import connection
 
-from waitlist.models import WaitlistSignup
-
-SKIP_TABLES = {
-    "django_migrations",
-    "django_session",
-    "django_admin_log",
-    "django_content_type",
-    "auth_permission",
-    "auth_group",
-    "auth_group_permissions",
-    "auth_user_user_permissions",
-    "auth_user_groups",
-}
-
-
-def sqlite_counts(path):
-    conn = sqlite3.connect(path)
-    conn.row_factory = sqlite3.Row
-    tables = [
-        r[0]
-        for r in conn.execute(
-            "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"
-        )
-    ]
-    out = {}
-    for name in tables:
-        if name in SKIP_TABLES:
-            continue
-        out[name] = conn.execute(f'SELECT COUNT(*) FROM "{name}"').fetchone()[0]
-    conn.close()
-    return out
+from ops.management import cutover
 
 
 class Command(BaseCommand):
-    help = "Compare SQLite vs Postgres row counts and check sequence assignment."
+    help = "Compare a SQLite copy with Postgres row by row and check every id sequence. Read-only."
 
     def add_arguments(self, parser):
-        parser.add_argument("--sqlite", required=True, help="Path to the SQLite copy that was exported.")
+        parser.add_argument("--sqlite", required=True, help="The migrated SQLite copy that was exported.")
+        parser.add_argument(
+            "--app", action="append", default=[],
+            help="Only check these apps (repeatable). Use after start-up content loaders have added rows.",
+        )
 
     def handle(self, *args, **opts):
         if connection.vendor != "postgresql":
             raise CommandError(f"pg_verify_cutover expects Postgres (got {connection.vendor}).")
-        src = Path(opts["sqlite"])
-        if not src.is_file():
-            raise CommandError(f"SQLite file not found: {src}")
-
-        sqlite = sqlite_counts(src)
-        mismatches = []
-        seen = set()
-        for model in apps.get_models(include_auto_created=True):
-            table = model._meta.db_table
-            if table in SKIP_TABLES:
-                continue
-            seen.add(table)
-            pg = model._default_manager.count() if not hasattr(model, "all_objects") else model.all_objects.count()
-            sq = sqlite.get(table, 0)
-            if pg != sq:
-                mismatches.append(f"{table}: sqlite={sq} postgres={pg}")
-        for table, sq in sqlite.items():
-            if table not in seen and sq:
-                mismatches.append(f"{table}: sqlite={sq} postgres=(no Django model counted)")
+        src = cutover.open_sqlite(opts["sqlite"])
+        apps_only = set(opts["app"])
+        try:
+            pending = cutover.unapplied_migrations(src)
+            if pending:
+                raise CommandError(f"{opts['sqlite']} is not the migrated copy (missing {pending[0]}).")
+            mismatches, rows, tables = [], 0, 0
+            for model, table in cutover.copied_models():
+                if apps_only and model._meta.app_label not in apps_only:
+                    continue
+                tables += 1
+                problem = cutover.compare(model, src, "default")
+                if problem:
+                    mismatches.append(f"{table}: {problem}")
+                else:
+                    rows += model._base_manager.count()
+            if not apps_only:
+                for table, n in cutover.sqlite_tables_without_model(src):
+                    mismatches.append(f"{table}: sqlite={n} rows but no model copies this table")
+        finally:
+            cutover.close(src)
         if mismatches:
             for line in mismatches:
                 self.stderr.write(line)
-            raise CommandError(f"Row-count mismatch on {len(mismatches)} table(s).")
-        self.stdout.write(f"Row counts match ({len(sqlite)} sqlite tables checked).")
+            raise CommandError(f"Mismatch on {len(mismatches)} table(s). Do not switch over.")
+        self.stdout.write(f"Rows match: {tables} tables, {rows} rows, compared field by field.")
 
-        auto = next((f for f in WaitlistSignup._meta.concrete_fields if f.primary_key), None)
-        if not isinstance(auto, models.AutoField) and not isinstance(auto, models.BigAutoField):
-            raise CommandError("waitlist.WaitlistSignup pk is not an auto field.")
-        mx = WaitlistSignup.objects.aggregate(m=Max("id"))["m"] or 0
-        probe = WaitlistSignup.objects.create(
-            first_name="seqcheck", email="seqcheck-temp@example.invalid"
-        )
-        ok = probe.id > mx
-        self.stdout.write(f"Next waitlist insert id={probe.id} (max was {mx}).")
-        probe.delete()
-        if not ok:
-            raise CommandError("Next insert collided with an existing primary key. Sequences are wrong.")
-        self.stdout.write("Sequence check OK.")
+        seq = cutover.sequence_problems(app_labels=apps_only)
+        if seq:
+            for line in seq:
+                self.stderr.write(line)
+            raise CommandError("Sequences are behind. Run pg_reset_sequences, then verify again.")
+        self.stdout.write("Sequence check OK: every table's next id is above its MAX(id).")

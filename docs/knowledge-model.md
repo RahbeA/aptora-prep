@@ -61,7 +61,11 @@ The backfill reconciles against it. A rolled-back answer rolls back its knowledg
   - Once `interactives.csv` lists the game, every `skill` must be mapped to it.
   - `correct` must be a boolean.
   - `seconds` must be a finite number of 0 or more (JSON `1e400`, `Infinity` and `NaN` are rejected); it is capped at 600.
-  - `choices` must be 0 (typed) or 2 to 6. It defaults to 2.
+  - `choices` is optional and must be 0 (typed) or 2 to 6. The server decides the value used (`services.GAME_CHOICES`), because fewer options means a bigger guess and weaker evidence, and a client must not inflate it:
+    - games with a fixed option count use that count (A or B: 2), whatever the client sends;
+    - games whose items have up to n options (duplicates removed) use the smaller of the client's value and n, or 3 when the client sends nothing;
+    - a game missing from the map counts as 2;
+    - 0 (typed) is refused for games without typed answers, which today is all of them.
   - Any bad result rejects the whole round.
 - **Caps:**
   - At most 60 results per round.
@@ -190,6 +194,8 @@ All access to skills, prerequisites, question tags and game mappings goes throug
 - Secondary skills come from one bulk map built with the provider. A caller that `prefetch_related("secondary_skills")` (the predictor and behavior collection do) is read from its prefetch instead, so questions newer than the cache cost no extra query each.
 - Deploy order: the loaders (`load_act_diagnostic` and others) run before `apply_skill_crosswalk` on every boot, so questions they recreate get tagged again. #34's `deploy/start.sh` already runs loaders, then `import_course_map`, then `apply_skill_crosswalk`. A `map_skill` id the provider hasn't seen is looked up once and remembered, a miss included.
 - The choice and the data are cached per process for `CACHE_SECONDS` (300). The importers run in their own process, so web workers pick up a new import within five minutes without a restart. `content.clear_cache()` drops the cache at once in the current process (tests use it).
+- A rebuild reads every table inside the rebuild lock (`provider.load()`) before any thread can see the new provider, so no request builds one lazily.
+- Each HTTP request reads one snapshot: the first `provider()` call in a request pins that provider until `request_finished` (signals connected in `KnowledgeConfig.ready`), so a refresh mid-request can't mix two versions of the course map.
 - Knowledge tests that build questions from CSV slugs force fixtures in `setUpModule`.
 - `tests_db_provider.py` runs only when K0's fields exist. It imports the course map and the A01 crosswalk and checks that the DB provider matches the fixtures exactly:
   - 271 skills and whole-test flags;
@@ -280,7 +286,7 @@ What K0 (#20, merged) provides, and what `DatabaseProvider` reads:
 
 Untagged items are skipped, so these two flags stay off until both exist.
 
-**Capped item time.** `time_ms` comes from the client and has no upper bound, so one question left open in an idle tab could flag a whole section (9 × 60 s plus 1 × 3600 s is a 6.2× ratio). Each item therefore counts for at most `ITEM_TIME_CAP = 3` times its expected seconds, and the pacing ratio leaves out the single slowest item (by capped/expected). With K0's per-question `est_seconds`, one idle 300-second item would otherwise still decide a 10-item section (9 × 30 s plus that item is 2.05×). Lane 2 has also been asked to put a `max_value` on `time_ms`.
+**Capped item time.** `time_ms` comes from the client and has no upper bound, so one question left open in an idle tab could flag a whole section (9 × 60 s plus 1 × 3600 s is a 6.2× ratio). Each item therefore counts for at most `ITEM_TIME_CAP = 3` times its expected seconds, and the pacing ratio leaves out the single slowest and the single fastest item (by capped/expected), so neither one idle question nor one instant guess decides the flag. With K0's per-question `est_seconds`, one idle 300-second item would otherwise still decide a 10-item section (9 × 30 s plus that item is 2.05×). Lane 2 has also been asked to put a `max_value` on `time_ms`.
 
 **Acceptance:** a student who averages 1.5× `est_seconds` on ACT Math gets `pacing_too_slow` for MATH, with `time_ratio` 1.5.
 
@@ -345,7 +351,7 @@ Untagged items are skipped, so these two flags stay off until both exist.
 **Order of decisions.**
 1. **Diagnostic.** If the student has no submitted diagnostic for their test, the pick is the diagnostic: take it, or finish the one in progress. Without one there is no evidence to rank by.
 2. **Full-length test (ACT).** This switches on only once T1's `/api/learning/act-tests/` route resolves. A test in progress is finished first. Otherwise one is due when all of these hold:
-   - the test date is 2 to 56 days away;
+   - the test date is 8 to 56 days away (none in the last 7 days: test week is review and timed work, `FULL_LENGTH_MIN_DAYS_LEFT = 7`);
    - the last full-length was 14 or more days ago, or there hasn't been one;
    - an ACT assessment form exists.
    Its length is the form's English, Math and Reading time.
@@ -363,8 +369,11 @@ Untagged items are skipped, so these two flags stay off until both exist.
        4. **`p_known` < 0.4 with the lesson done:** a **WALK** video, else the **EXP** video.
        5. **`p_known` < 0.8:** skill practice (10 questions at the section pace) or a `ready` game, rotating. The option used least recently goes first, judged by the last practice answer on the skill and the last round of each game; never-used counts as oldest.
        6. **`p_known` ≥ 0.8:** a timed set on the skill's section, one per section.
+     - **Same exam only:** lessons (by their unit's section, or the course-map unit's test), videos (`Video.test`), games and simulators (`interactives.csv` `test`) and practice skills (their section's exam) must be built for the student's test or BOTH. The app's pages for the other exam wouldn't load them.
+     - **Drafts:** never picked. Lessons come from the default manager, which hides archived lessons and (with #49) drafts.
+     - **Points:** a prerequisite pick's `points` are its own gain; the dependent's appear only in the sentence.
      - **What is never assigned:** only published videos with a playback id and `ready` interactives (`needs_wiring`, `needs_content` and `new_needed` never). A skill with nothing to assign is skipped, and it is never offered past a weak prerequisite.
-   - **Mistake review**, when review items are due today (missed, and not answered right today). Value: the largest value among their skills. Length: their `est_seconds`, up to 10 items.
+   - **Mistake review**, when review items on the student's test are due today (missed, and not answered right today). Items from the other exam aren't counted. Value: the largest value among their skills. Length: their `est_seconds`, up to 10 items.
    - **Timed set from pacing flags**, for a section flagged `pacing_too_slow`, `blanks_left` or `passage_time_overrun`. Value: the section's points above guessing × the share of items pacing costs. That share is:
      - 1 − 1/ratio for slow pacing;
      - the blank rate for blanks;
@@ -397,10 +406,16 @@ Untagged items are skipped, so these two flags stay off until both exist.
 
 ```json
 {"enabled": true, "test": "ACT", "basis": "predicted_points", "daily_minutes": 20, "done_minutes": 0,
- "total_minutes": 22, "items": [{"kind": "lesson", "minutes": 10, "reason": "...", "to": "..."}, ...]}
+ "budget_minutes": 20, "limit_minutes": 23, "total_minutes": 22,
+ "items": [{"kind": "lesson", "minutes": 10, "reason": "...", "to": "..."}, ...]}
 ```
 
 Items take the same shape as the next-up pick.
+
+**Budget and limit.**
+- The budget is what's left of today's goal, the same number next-up fits picks to: the remaining minutes, at least 10 (`ctx.slot`).
+- The hard limit is `floor(budget × 1.15)`. Nothing the fill adds goes past it, including the top-up and its rounding minute.
+- **Daily goal:** the profile's `daily_minutes`, with a floor of 5 minutes (`goals.MIN_GOAL_MINUTES`), so a goal of 0 means 5. The 30-minute default applies only when the student has no profile. `recommender.context()` and `goals.check_daily_goal` use the same rule (`goals.goal_minutes`).
 
 **Item lengths:**
 
@@ -413,12 +428,14 @@ Items take the same shape as the next-up pick.
 | Game | 2 minutes |
 
 **Fill:**
-1. Go down the recommender's ranking. An item goes in when the plan stays within the goal plus 15% (`SLACK_SHARE`). Only one item per skill.
-2. If 4 or more minutes are left, add a top-up: a skill-practice set on the weakest skill that has practice questions. It is the largest length (20, 10 or 5 questions) that fits the remainder, with at most one minute over for rounding.
-3. If nothing fits, the plan is the single best item.
-4. When the diagnostic or a due full-length test is the pick, it is the whole plan.
+1. Go down the recommender's ranking. An item goes in when the plan stays within the limit. Only one item per skill.
+2. If 4 or more minutes of the budget are left, add a top-up: a skill-practice set on the weakest skill that has practice questions. It is the largest length (20, 10 or 5 questions) that fits the remainder plus one minute for rounding, and that still fits under the limit.
+3. If nothing fits, the plan is empty for today. Next-up still offers its single pick.
+4. **Gates:** when the diagnostic or a due full-length test is the pick, it is the whole plan, and it may run past the limit. Each is a single item the student starts deliberately (`FillTests.test_gates_may_run_past_the_limit`).
 
-**Acceptance:** a student with 20 daily minutes gets about 20 minutes of items (`FillTests.test_twenty_daily_minutes_gets_about_twenty_minutes`, within 15%).
+**Acceptance:** a student with 20 daily minutes gets about 20 minutes of items:
+- on test fixtures: `FillTests.test_twenty_daily_minutes_gets_about_twenty_minutes`;
+- on real content (`load_content` lessons and practice plus form A01), for an ACT and an SAT student: `RealContentTests`. The total is between 16 and 23 minutes, and no item belongs to the other exam.
 
 ## 10. Content feedback (`knowledge/feedback.py`, weekly)
 
