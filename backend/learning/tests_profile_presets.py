@@ -118,3 +118,28 @@ class ProfilePresetTests(TestCase):
     def test_sat_current_score_is_a_multiple_of_ten(self):
         self.assertIn("current_score", self.post(exam="sat", current_score=1205).json())
         self.assertEqual(self.post(exam="sat", current_score=1210).json()["profile"]["current_score"], 1210)
+
+    def test_unsure_leaning_act_is_an_act_student_everywhere(self):
+        self.post(exam="unsure", lead_exam="act")
+        self.assertEqual(self.study().primary_exam, "act", "the model agrees with the serializer's ACT range")
+        self.post(exam="unsure", lead_exam="sat")
+        self.assertEqual(self.study().primary_exam, "sat")
+        self.post(exam="both", lead_exam="act")
+        self.assertEqual(self.study().primary_exam, "act")
+
+    def test_changing_the_exam_rechecks_the_saved_target(self):
+        self.assertEqual(self.post(exam="act", target_score=30).status_code, 200)
+        r = self.post(exam="sat")
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("target_score", r.json(), "a saved ACT 30 target can't sit under the SAT")
+        self.assertEqual(self.post(exam="sat", target_score=1300).status_code, 200)
+
+    def test_changing_the_exam_rechecks_a_saved_national_date(self):
+        today = timezone.localdate()
+        act_only = next(d for d in test_dates.upcoming("act", today) if not test_dates.is_national("sat", d))
+        self.assertEqual(self.post(exam="act", test_preset="national", test_date=act_only.isoformat()).status_code, 200)
+        r = self.post(exam="sat")
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("test_date", r.json(), "an ACT-only date isn't a SAT date")
+        self.assertEqual(self.post(exam="both", lead_exam="sat").status_code, 200, "Both accepts either calendar")
+        self.assertEqual(self.post(school="Central High").status_code, 200, "changes that don't touch the exam aren't rechecked")

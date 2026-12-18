@@ -72,7 +72,8 @@ class ProfileSerializer(serializers.ModelSerializer):
         # The same test decides the score range and which presets apply: ACT, or Both / Not sure leaning ACT.
         act = exam == "act" or (exam in ("both", "unsure") and lead == "act")
         lo, hi = (1, 36) if act else (400, 1600)
-        score = data.get("target_score")
+        # Rechecked when only the exam changes too, so a saved ACT 30 target can't sit under the SAT.
+        score = self._current(data, "target_score")
         if score is not None and not lo <= score <= hi:
             raise serializers.ValidationError({"target_score": f"Choose a target between {lo} and {hi}."})
         # current_score is checked even when only the exam changed, so a saved ACT 24 can't sit under the SAT.
@@ -83,6 +84,11 @@ class ProfileSerializer(serializers.ModelSerializer):
             if not act and current % 10:
                 raise serializers.ValidationError({"current_score": "SAT scores go up in steps of 10."})
         return self._apply_preset(data, exam, act)
+
+    @staticmethod
+    def _national_tests(exam, act):
+        """Which national calendars a date may come from: ACT-leaning students the ACT, SAT students the SAT, otherwise either."""
+        return ("act",) if act else ("sat",) if exam == "sat" else ("sat", "act")
 
     def _apply_preset(self, data, exam, act):
         """Keep test_preset and test_date consistent. A preset with no announced day stores no test_date."""
@@ -95,6 +101,11 @@ class ProfileSerializer(serializers.ModelSerializer):
                 saved = getattr(self.instance, "test_preset", "")
                 if saved in PRESETS and PRESETS[saved]["exam"] == "act" and not act:
                     raise serializers.ValidationError({"test_preset": "That date is for the ACT. Choose the ACT, or a SAT date."})
+                # A saved national date must still be a date for the new exam.
+                day = getattr(self.instance, "test_date", None)
+                if saved == StudyProfile.TestPreset.NATIONAL and day and ({"exam", "lead_exam"} & data.keys()):
+                    if not any(is_national(t, day) for t in self._national_tests(exam, act)):
+                        raise serializers.ValidationError({"test_date": "That date isn't a national date for this test. Choose one of the listed dates."})
                 return data
         if preset in PRESETS:
             if (PRESETS[preset]["exam"] == "act") != act:
@@ -105,8 +116,7 @@ class ProfileSerializer(serializers.ModelSerializer):
             day = data.get("test_date", getattr(self.instance, "test_date", None))
             if not day:
                 raise serializers.ValidationError({"test_date": "Choose a test date."})
-            tests = ("act",) if act else ("sat",) if exam == "sat" else ("sat", "act")
-            if not any(is_national(t, day) for t in tests):
+            if not any(is_national(t, day) for t in self._national_tests(exam, act)):
                 raise serializers.ValidationError({"test_date": "Choose one of the listed national test dates."})
         else:  # not booked, or cleared
             data["test_date"] = None

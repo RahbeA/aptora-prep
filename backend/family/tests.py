@@ -1,4 +1,5 @@
-from datetime import timedelta
+from datetime import date, timedelta
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core import mail
@@ -8,6 +9,7 @@ from django.test import TestCase
 from django.utils import timezone
 
 from accounts.models import Notification, Profile
+from learning.content import test_dates
 from learning.content.sat_diagnostic import import_diagnostic as _load_sat_dx
 from learning.management.commands.load_content import load_content as _load_content
 
@@ -159,6 +161,16 @@ class SharingTests(Base):
         self.assertEqual(r["report"]["stats"][2]["v"], "4")
         m = self.client.get(f"/api/family/students/{link_id}/reports/?kind=monthly").json()
         self.assertTrue(m["list"])
+
+    def test_overview_and_detail_use_the_presets_announced_day(self):
+        StudyProfile.objects.filter(user=self.student).update(exam="act", test_preset="ky_state_2027", test_date=None, target_score=28)
+        link_id = self.connect({k: True for k in ("time", "progress", "tests", "goals", "attention")})
+        self.as_(self.parent)
+        with patch.dict(test_dates.PRESETS["ky_state_2027"], {"date": date(2027, 3, 9)}):
+            o = self.client.get(f"/api/family/students/{link_id}/overview/").json()
+            d = self.client.get(f"/api/family/students/{link_id}/detail/").json()
+        self.assertEqual(o["test"]["date"], "2027-03-09", "the stored test_date is empty; the preset's day wins")
+        self.assertIn("March 9, 2027", str(d))
 
     def test_student_changes_sharing_and_disconnects(self):
         link_id = self.connect()

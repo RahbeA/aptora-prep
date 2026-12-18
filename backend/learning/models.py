@@ -680,8 +680,9 @@ class StudyProfile(models.Model):
 
     @property
     def primary_exam(self):
-        """The exam the diagnostic and plan use. "Both" and "Not sure" start with the SAT."""
-        if self.exam == self.Goal.ACT or (self.exam == self.Goal.BOTH and self.lead_exam == Exam.ACT):
+        """The exam the diagnostic and plan use. "Both" and "Not sure" start with the SAT unless they lean ACT,
+        the same rule the profile serializer uses for score ranges and presets."""
+        if self.exam == self.Goal.ACT or (self.exam in (self.Goal.BOTH, self.Goal.UNSURE) and self.lead_exam == Exam.ACT):
             return Exam.ACT
         return Exam.SAT
 

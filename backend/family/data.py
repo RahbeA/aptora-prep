@@ -227,8 +227,9 @@ def overview(link):
         else:
             out["score"] = None
 
-    if share["goals"] and profile.test_date and profile.test_date >= today:
-        out["test"] = {"exam_label": exam_label(exam), "date": profile.test_date.isoformat(), "days": (profile.test_date - today).days,
+    day = profile.effective_test_date  # a preset's announced day wins over the stored one
+    if share["goals"] and day and day >= today:
+        out["test"] = {"exam_label": exam_label(exam), "date": day.isoformat(), "days": (day - today).days,
                        "target": profile.target_score}
 
     if share["attention"]:
@@ -272,8 +273,9 @@ def detail(link):
     if card["grade"]:
         meta.append(f"Grade {card['grade'].rstrip('thndrs') or card['grade']}")
     if share["goals"]:
-        if profile.test_date and profile.test_date >= today:
-            meta.append(f"{exam_label(exam)} on {profile.test_date:%B} {profile.test_date.day}, {profile.test_date.year}")
+        day = profile.effective_test_date
+        if day and day >= today:
+            meta.append(f"{exam_label(exam)} on {day:%B} {day.day}, {day.year}")
         else:
             meta.append(f"Preparing for the {exam_label(exam)}")
         if profile.target_score:
