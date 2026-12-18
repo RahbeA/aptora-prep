@@ -1,0 +1,560 @@
+{
+  "slug": "both-math-completing-the-square",
+  "title": "Completing the square",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U05",
+  "skill_ids": [
+    "BOTH-MATH-U05-S03"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "graph",
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U05-S03-EXP-01",
+    "BOTH-MATH-U05-S03-DESMOS-01",
+    "BOTH-MATH-U05-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Add the square of half of b, to both sides.",
+      "code": "forgot_square",
+      "body": "To complete the square on x² + bx, you add (b/2)², not b/2. And because you're changing an equation, the same number has to go on the other side too.",
+      "wrong": [
+        {
+          "m": "x² + 8x = 9"
+        },
+        {
+          "m": "x² + 8x + 4 = 9",
+          "note": "half of 8, not squared, and only on the left"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "x² + 8x + 16 = 9 + 16, so (x + 4)² = 25",
+          "note": "x = 1 or x = -9"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Half",
+          "d": "b/2 = 4"
+        },
+        {
+          "t": "Square",
+          "d": "(b/2)² = 16"
+        },
+        {
+          "t": "Both sides",
+          "d": "add 16 to the left and the right"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Turn x² + bx into a perfect square.",
+      "body": [
+        "**The pattern:** x² + bx + (b/2)² = (x + b/2)². So x² - 6x + 9 = (x - 3)².",
+        "**Solving:** move the constant to the right, add (b/2)² to both sides, write the left side as a square, then take square roots, keeping both ±.",
+        "**Vertex form:** for a function, add and subtract (b/2)² on the same side. y = x² - 6x + 17 = (x² - 6x + 9) + 8 = (x - 3)² + 8, so the vertex is (3, 8).",
+        "**If a isn't 1:** factor a out of the x-terms first. 2x² - 12x + 23 = 2(x² - 6x) + 23 = 2(x - 3)² - 18 + 23 = 2(x - 3)² + 5."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Start",
+            "Add",
+            "Square"
+          ],
+          "rows": [
+            [
+              "x² + 8x",
+              "16",
+              "(x + 4)²"
+            ],
+            [
+              "x² - 6x",
+              "9",
+              "(x - 3)²"
+            ],
+            [
+              "x² - 14x",
+              "49",
+              "(x - 7)²"
+            ],
+            [
+              "x² + 5x",
+              "25/4",
+              "(x + 5/2)²"
+            ]
+          ]
+        }
+      },
+      "aside": "The sign inside the square matches the sign of b: x² - 6x becomes (x - 3)², and x² + 8x becomes (x + 4)²."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Completing the square",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U05-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Half of b, then square it.",
+        "Add it to both sides of an equation.",
+        "Write the left side as (x + b/2)².",
+        "Take square roots and keep both signs.",
+        "Factor out a first if a isn't 1."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Solve by completing the square.",
+      "setup": {
+        "quote": "What are the solutions of x² - 4x - 1 = 0?\nA. -2 ± √5\nB. 2 ± √5\nC. 2 ± √3\nD. 4 ± √5"
+      },
+      "steps": [
+        {
+          "t": "Move the constant.",
+          "m": "x² - 4x = 1"
+        },
+        {
+          "t": "Add (4/2)² = 4 to both sides.",
+          "m": "x² - 4x + 4 = 5"
+        },
+        {
+          "t": "Square and root.",
+          "m": "(x - 2)² = 5, so x - 2 = ±√5 and x = 2 ± √5"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A flips the sign inside the square. C subtracts 1 instead of adding it. D uses b instead of b/2."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Vertex form.",
+      "setup": {
+        "quote": "What is the vertex of the graph of y = x² + 4x + 13?\nA. (2, 9)\nB. (-2, 13)\nC. (-2, 9)\nD. (-4, 9)"
+      },
+      "steps": [
+        {
+          "t": "Half of 4, squared.",
+          "m": "4"
+        },
+        {
+          "t": "Add and subtract 4.",
+          "m": "y = (x² + 4x + 4) + 13 - 4 = (x + 2)² + 9"
+        },
+        {
+          "t": "Read the vertex.",
+          "m": "(x + 2)² is 0 at x = -2, so the vertex is (-2, 9)"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A flips the sign of x. B keeps the old constant. D uses b instead of b/2."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Check the vertex",
+      "prompt": "Graph y = x² - 8x + 19 and click its lowest point.",
+      "expressions": [],
+      "viewport": {
+        "xmin": -2,
+        "xmax": 10,
+        "ymin": -2,
+        "ymax": 20
+      },
+      "steps": [
+        "Line 1: type y=x^2-8x+19.",
+        "Click the curve. A gray dot appears at the lowest point.",
+        "Click it and read the coordinates.",
+        "Compare with the completed square: (x - 4)² + 3."
+      ],
+      "check": {
+        "type": "point",
+        "answer": [
+          4,
+          3
+        ]
+      },
+      "when_faster": "Graphing is faster for checking a vertex or reading decimal solutions; when the question wants an exact form like 2 ± √5 or the equation written as (x - h)² = k, completing the square by hand is the way."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Completing the square, the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U05-S03-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Graph the quadratic as given.",
+        "Click the turning point to read the vertex.",
+        "Click the x-intercepts to check your solutions.",
+        "Match the vertex to (h, k) in your completed square."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Completing the square: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U05-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "y = 2x² - 12x + 23.",
+        "Factor 2 from the x-terms: 2(x² - 6x) + 23.",
+        "Add and subtract 9 inside: 2(x² - 6x + 9) - 18 + 23.",
+        "y = 2(x - 3)² + 5, so the vertex is (3, 5)."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u05-s03-check-add"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u05-s03-check-vertex"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u05-s03-check-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u05-s03-check-order"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Completing the square check",
+      "skills": [
+        "BOTH-MATH-U05-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Completing the square",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Add",
+              "d": "(b/2)²",
+              "ex": "x² - 14x: 49"
+            },
+            {
+              "t": "Solve",
+              "d": "add to both sides, then root with ±",
+              "ex": "x² - 4x - 1 = 0: 2 ± √5"
+            },
+            {
+              "t": "Vertex form",
+              "d": "add and subtract on one side",
+              "ex": "x² + 4x + 13 = (x + 2)² + 9"
+            },
+            {
+              "t": "a isn't 1",
+              "d": "factor a out of the x-terms",
+              "ex": "3x² - 18x + 5 = 3(x - 3)² - 22"
+            },
+            {
+              "t": "Sign",
+              "d": "matches the sign of b"
+            },
+            {
+              "t": "Min or max",
+              "d": "the constant left after the square"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U05-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s03-check-add",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "What number must be added to x² - 14x to make a perfect square trinomial?",
+      "explanation": "Half of -14 is -7, and (-7)² = 49. x² - 14x + 49 = (x - 7)².",
+      "spr_answers": [
+        "49"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s03-check-vertex",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Which equation is equivalent to y = x² - 10x + 32 and shows the vertex of its graph?",
+      "choices": [
+        "y = (x - 5)² + 7",
+        "y = (x - 5)² + 32",
+        "y = (x + 5)² + 7",
+        "y = (x - 10)² - 68"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "partial_step",
+        "2": "sign_error",
+        "3": "formula_error"
+      },
+      "explanation": "Half of -10 is -5, squared is 25. y = (x² - 10x + 25) + 32 - 25 = (x - 5)² + 7.",
+      "feedback": {
+        "1": "The 25 that was added has to be taken back out of 32.",
+        "2": "x² - 10x gives (x - 5)², not (x + 5)².",
+        "3": "This uses b, not b/2."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s03-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A student solved x² + 2x = 7 by completing the square. Which step has the first mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "x² + 2x = 7"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Number to add.",
+            "m": "half of 2 is 1, and 1² = 1"
+          },
+          {
+            "t": "Add it.",
+            "m": "x² + 2x + 1 = 7"
+          },
+          {
+            "t": "Solve.",
+            "m": "(x + 1)² = 7, so x = -1 ± √7"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Add 1 to both sides: x² + 2x + 1 = 8, so (x + 1)² = 8 and x = -1 ± 2√2.",
+        "trap": "partial_step"
+      },
+      "explanation": "Step 0 is right. Step 1 adds 1 to the left side only, which changes the equation."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s03-check-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Put the steps for solving x² - 2x - 5 = 0 by completing the square in order.",
+      "data": {
+        "items": [
+          "Add 1 to both sides: x² - 2x + 1 = 6.",
+          "Move the constant: x² - 2x = 5.",
+          "Take square roots: x - 1 = ±√6, so x = 1 ± √6.",
+          "Write the left side as a square: (x - 1)² = 6."
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "trap": "wrong_order"
+      },
+      "explanation": "Clear the constant, add (b/2)² to both sides, rewrite as a square, then take roots."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s03-mastery-solve",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "What are the solutions of x² + 8x + 3 = 0?",
+      "choices": [
+        "4 ± √13",
+        "-4 ± √19",
+        "-4 ± √13",
+        "-8 ± √13"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "sign_error",
+        "3": "formula_error"
+      },
+      "explanation": "x² + 8x = -3. Add 16: (x + 4)² = 13, so x = -4 ± √13.",
+      "feedback": {
+        "0": "x² + 8x gives (x + 4)², so the solutions start at -4.",
+        "1": "Moving 3 across makes it -3, so the right side is -3 + 16 = 13.",
+        "3": "Half of 8 is 4, not 8."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s03-mastery-a",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "Which expression is equivalent to 3x² - 18x + 5?",
+      "choices": [
+        "3(x - 3)² - 4",
+        "(x - 3)² - 22",
+        "3(x + 3)² - 22",
+        "3(x - 3)² - 22"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "formula_error",
+        "1": "formula_error",
+        "2": "sign_error"
+      },
+      "explanation": "3x² - 18x + 5 = 3(x² - 6x) + 5 = 3(x² - 6x + 9) - 27 + 5 = 3(x - 3)² - 22.",
+      "feedback": {
+        "0": "The 9 added inside the parentheses is really 3 x 9 = 27.",
+        "1": "The factor of 3 in front of the square was dropped.",
+        "2": "x² - 6x gives (x - 3)², not (x + 3)²."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S03",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u05-s03-mastery-min",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "What is the minimum value of f(x) = x² + 12x + 40?",
+      "explanation": "f(x) = (x² + 12x + 36) + 4 = (x + 6)² + 4. The square is never negative, so the minimum value is 4, at x = -6.",
+      "spr_answers": [
+        "4"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s03-mastery-b",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "For a positive constant b, the expression x² + bx + 36 is a perfect square trinomial. What is the value of b?",
+      "choices": [
+        "6",
+        "12",
+        "18",
+        "36"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_step",
+        "2": "arithmetic_error",
+        "3": "forgot_root"
+      },
+      "explanation": "x² + bx + 36 = (x + 6)² when b/2 = 6, so b = 12.",
+      "feedback": {
+        "0": "6 is b/2; b is twice that.",
+        "2": "(b/2)² = 36 gives b/2 = 6, not 9.",
+        "3": "36 is (b/2)², not b."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s03-mastery-equiv",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which equation is equivalent to x² - 12x + 11 = 0?",
+      "choices": [
+        "(x - 6)² = 25",
+        "(x - 6)² = 47",
+        "(x - 12)² = 133",
+        "(x + 6)² = 25"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "formula_error",
+        "3": "sign_error"
+      },
+      "explanation": "x² - 12x = -11. Add 36 to both sides: (x - 6)² = 25.",
+      "feedback": {
+        "1": "Moving 11 across gives -11, and -11 + 36 = 25.",
+        "2": "This uses b instead of b/2.",
+        "3": "x² - 12x gives (x - 6)²."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Number that completes x² + bx",
+      "back": "(b/2)²"
+    },
+    {
+      "front": "x² - 6x + 9",
+      "back": "(x - 3)²"
+    },
+    {
+      "front": "Completing the square in an equation",
+      "back": "Add (b/2)² to both sides."
+    },
+    {
+      "front": "Reading a vertex",
+      "back": "y = 2(x - 1)² + 3 has vertex (1, 3): the x that zeroes the square, and the constant."
+    },
+    {
+      "front": "a isn't 1",
+      "back": "Factor a from the x-terms first, and multiply what you add by a when balancing."
+    }
+  ]
+}
