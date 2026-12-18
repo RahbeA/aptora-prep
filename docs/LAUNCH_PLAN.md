@@ -351,3 +351,5 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · decision · — · billing.inactive_payer is audited once per (subscription, status) state, so a mid-subscription suspension is still flagged (orchestrator).
 - 2026-12-18 · L1-act-eng · #64 · 21 ACT English draft lessons; content review 55/55 sampled keys matched; lesson validators now run in the normal test suite.
 - 2026-12-18 · decision · — · Trap codes must fit the lesson's test and section; a validator warning lands first and becomes an error once open lesson PRs are clean (orchestrator).
+- 2026-12-18 · F7c · #90 · Rehearsal script hardening: signal traps clean up under dash, a WORK dir with a live server is refused.
+- 2026-12-18 · decision · — · SECURE_SSL_REDIRECT fails closed: only 0/false/no/off turn it off; unknown values turn it on with a warning (orchestrator).
