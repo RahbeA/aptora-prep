@@ -43,7 +43,22 @@ DESMOS_FIELDS = {"kind", "label", "title", "prompt", "expressions", "viewport", 
 DESMOS_CHECKS = {"point", "value", "expression"}
 STRATEGY_UNIT = re.compile(r"-U(00|90|99)$")
 VIDEO_REQUIRED = {"EXP", "WALK", "DESMOS"}
-EM_DASH = "—"
+# the same dash rules as the video specs (em dash, en dash, --, &mdash;, &ndash;)
+sys.path.insert(0, str(REPO / "content" / "videos"))
+from validate_manifest import DASH_NAMES, DASHES  # noqa: E402
+
+KEY_MIN_ITEMS, KEY_MAX_SHARE, KEY_MIN_SHARE = 8, 0.40, 0.10
+
+
+def _strings(o):
+    if isinstance(o, dict):
+        for v in o.values():
+            yield from _strings(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _strings(v)
+    elif isinstance(o, str):
+        yield o
 
 
 def is_strategy(unit_id):
@@ -300,12 +315,28 @@ class Drafts:
         if sorted(lesson.get("videos") or []) != sorted(got):
             self.err(where, "videos must list exactly the lesson's video step IDs")
 
-        text = path.read_text(encoding="utf-8")
-        if EM_DASH in text:
-            self.err(where, "contains an em dash")
+        text = "\n".join(_strings(lesson))
+        for d in DASHES:
+            if d in text:
+                self.err(where, f"contains {DASH_NAMES[d]}; use a colon, comma, parentheses or dots")
+        for q in lesson.get("questions") or []:
+            if isinstance(q, dict) and q.get("kind") == "mcq" and isinstance(q.get("answer"), int):
+                self.keys.setdefault(lesson.get("unit_id"), []).append("ABCDEFGH"[q["answer"]])
+
+    def check_key_balance(self):
+        """Per unit, once it has KEY_MIN_ITEMS multiple-choice keys, no letter above 40% or below 10%."""
+        for unit, keys in sorted(self.keys.items()):
+            if len(keys) < KEY_MIN_ITEMS:
+                continue
+            for letter in "ABCD":
+                share = keys.count(letter) / len(keys)
+                if share > KEY_MAX_SHARE or share < KEY_MIN_SHARE:
+                    self.err(unit, f"{letter} is the key for {share:.0%} of {len(keys)} multiple-choice questions; "
+                             f"keep each letter between {KEY_MIN_SHARE:.0%} and {KEY_MAX_SHARE:.0%} by reordering choices")
 
     def run(self):
         self.load_refs()
+        self.keys = {}
         self.all_slugs = {}
         files = sorted(p for p in self.root.glob("*/*.json"))
         for path in files:
@@ -318,6 +349,7 @@ class Drafts:
                 self.err(str(path.relative_to(self.root)), "must hold one lesson object")
                 continue
             self.check_lesson(path, lesson)
+        self.check_key_balance()
         return files
 
 

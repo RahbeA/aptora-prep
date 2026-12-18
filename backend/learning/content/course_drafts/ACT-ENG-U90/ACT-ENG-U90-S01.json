@@ -302,18 +302,18 @@
       "prompt": "English 30, Math 28, Reading 31. What is the Composite?",
       "choices": [
         "29",
-        "30",
         "31",
+        "30",
         "28"
       ],
-      "answer": 1,
+      "answer": 2,
       "trap_codes": {
         "0": "rounded_wrong_way"
       },
       "explanation": "(30 + 28 + 31) / 3 = 89 / 3 = 29.67, which rounds up to 30.",
       "feedback": {
         "0": "29.67 rounds up.",
-        "2": "31 is the highest score, not the average.",
+        "1": "31 is the highest score, not the average.",
         "3": "28 is the lowest score, not the average."
       }
     },
@@ -327,17 +327,17 @@
       "est_seconds": 45,
       "prompt": "English 24, Math 25, Reading 24, Science 35. What is the Composite?",
       "choices": [
-        "24",
+        "26",
         "25",
         "27",
-        "26"
+        "24"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Science is not in the Composite: (24 + 25 + 24) / 3 = 73 / 3 = 24.33, which rounds down to 24.",
       "feedback": {
+        "0": "Science isn't in the Composite.",
         "1": "24.33 rounds down.",
-        "2": "That averages all four sections (27). Science isn't in the Composite.",
-        "3": "Science isn't in the Composite."
+        "2": "That averages all four sections (27). Science isn't in the Composite."
       }
     },
     {
@@ -391,15 +391,15 @@
       "prompt": "Which change would raise this student's Composite? English 27, Math 27, Reading 27, Science 22.",
       "choices": [
         "Raising Science to 30",
-        "Raising Reading to 30",
         "Leaving fewer blanks in Science",
+        "Raising Reading to 30",
         "Taking the Writing test"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "Only English, Math and Reading make up the Composite. Reading 30 gives (27 + 27 + 30) / 3 = 28.",
       "feedback": {
         "0": "Science counts toward STEM, not the Composite.",
-        "2": "Science isn't in the Composite.",
+        "1": "Science isn't in the Composite.",
         "3": "Writing feeds the ELA score, not the Composite."
       }
     }

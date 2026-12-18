@@ -249,15 +249,15 @@
       ],
       "explanation": "There's no calculator on Science. Round to easy numbers and estimate.",
       "choices": [
-        "The Desmos calculator, if you test online",
-        "Your own permitted handheld calculator",
         "No calculator: round the numbers and estimate",
+        "Your own permitted handheld calculator",
+        "The Desmos calculator, if you test online",
         "A calculator, but only on the last passage"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": {
-        "0": "Desmos is built in for the Math section only.",
         "1": "Calculators are allowed on Math only.",
+        "2": "Desmos is built in for the Math section only.",
         "3": "There's no calculator anywhere on Science."
       }
     },
@@ -316,14 +316,14 @@
       "prompt": "30 minutes into Science, you've finished 24 questions. Where are you against pace?",
       "explanation": "At 1 minute per question, 30 minutes should mean 30 questions. 30 - 24 = 6 behind.",
       "choices": [
-        "On pace",
         "6 questions behind",
+        "On pace",
         "6 questions ahead",
         "4 questions behind"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": {
-        "0": "On pace at 30 minutes is 30 questions done.",
+        "1": "On pace at 30 minutes is 30 questions done.",
         "2": "You've done fewer than 30, so you're behind, not ahead.",
         "3": "Check the subtraction: 30 - 24 = 6."
       }
@@ -342,14 +342,14 @@
       ],
       "explanation": "Round to easy numbers: 60.3 is about 60 and 19.8 is about 20, and 60 / 20 = 3.",
       "choices": [
-        "About 2",
         "About 3",
+        "About 2",
         "About 4",
         "About 40"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": {
-        "0": "Round first: 60 / 20 = 3.",
+        "1": "Round first: 60 / 20 = 3.",
         "2": "4 x 20 = 80, which is too big.",
         "3": "That's the difference (about 40 g), not how many times."
       }
@@ -395,15 +395,15 @@
       "explanation": "STEM is the average of Math and Science: (28 + 20) / 2 = 24. Science isn't in the Composite.",
       "choices": [
         "The Composite",
-        "The STEM score",
+        "The Reading score",
         "The ELA score",
-        "The Reading score"
+        "The STEM score"
       ],
-      "answer": 1,
+      "answer": 3,
       "feedback": {
         "0": "The Composite averages English, Math and Reading only.",
-        "2": "ELA averages English, Reading and Writing.",
-        "3": "Reading is its own section score."
+        "1": "Reading is its own section score.",
+        "2": "ELA averages English, Reading and Writing."
       }
     },
     {

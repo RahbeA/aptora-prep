@@ -200,7 +200,7 @@
             {
               "t": "Reading",
               "d": "about 67 seconds per question; plan per passage",
-              "ex": "4 passages: 10 minutes each"
+              "ex": "if your form has 4 passages: 10 minutes each"
             },
             {
               "t": "Science",
@@ -384,7 +384,7 @@
       "kind": "mcq",
       "difficulty": 4,
       "est_seconds": 60,
-      "prompt": "Your ACT Reading form has 4 passages, so you plan 10 minutes for each. You finish passage 2 at 23:00. Which is true?",
+      "prompt": "Say your ACT Reading form has 4 passages, so you plan 10 minutes for each. You finish passage 2 at 23:00. Which is true?",
       "choices": [
         "You're on pace.",
         "You're 3 minutes behind, so you have about 8.5 minutes for each remaining passage.",
@@ -409,17 +409,17 @@
       "est_seconds": 45,
       "prompt": "Your Math checkpoint is question 30 at 33:20. You finish question 30 at 28:00. What's the best move?",
       "choices": [
-        "Keep working at your normal pace and save the extra time for flagged questions at the end.",
+        "Wait a few minutes so you're back on schedule.",
         "Speed up even more to bank time.",
         "Stop and recheck questions 1 to 30 right now.",
-        "Wait a few minutes so you're back on schedule."
+        "Keep working at your normal pace and save the extra time for flagged questions at the end."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "You're 5 minutes 20 seconds ahead. Keep a steady pace so you reach every question, then spend the spare time at the end.",
       "feedback": {
+        "0": "Waiting wastes time you could use on harder questions later.",
         "1": "Rushing invites careless mistakes. Being ahead means you can keep a steady pace.",
-        "2": "Rechecking now spends spare time before you've reached every question. Use it at the end.",
-        "3": "Waiting wastes time you could use on harder questions later."
+        "2": "Rechecking now spends spare time before you've reached every question. Use it at the end."
       }
     },
     {

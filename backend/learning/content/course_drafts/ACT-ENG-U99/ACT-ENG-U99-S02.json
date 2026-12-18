@@ -341,14 +341,14 @@
       ],
       "explanation": "Reading starts after English and Math: 35 + 50 = 85 minutes, and 8:45 + 1 h 25 min = 10:10.",
       "choices": [
-        "9:20 a.m.",
         "10:10 a.m.",
+        "9:20 a.m.",
         "10:50 a.m.",
         "11:30 a.m."
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": {
-        "0": "9:20 is when English ends and Math starts.",
+        "1": "9:20 is when English ends and Math starts.",
         "2": "10:50 is when Reading ends and Science starts.",
         "3": "11:30 is when the whole test ends."
       }
@@ -385,15 +385,15 @@
       "explanation": "Practice with exactly what you'll use: paper testers bring their own permitted calculator, and it's for Math only.",
       "choices": [
         "Desmos on a laptop, for Math",
-        "The permitted handheld you'll bring, on Math only",
+        "Your phone's calculator, since it's just practice",
         "Your permitted handheld, on Math and Science",
-        "Your phone's calculator, since it's just practice"
+        "The permitted handheld you'll bring, on Math only"
       ],
-      "answer": 1,
+      "answer": 3,
       "feedback": {
         "0": "Desmos is built in for online testers. On paper you'll use your own handheld, so practice with it.",
-        "2": "Calculators are allowed only on Math. There's no calculator on Science.",
-        "3": "Phones aren't allowed as calculators, so practicing with one trains the wrong tool."
+        "1": "Phones aren't allowed as calculators, so practicing with one trains the wrong tool.",
+        "2": "Calculators are allowed only on Math. There's no calculator on Science."
       }
     },
     {
@@ -407,14 +407,14 @@
       "prompt": "Your real test is on a Saturday morning. Which practice setup is most like it?",
       "explanation": "Same order, same times, same time of day, no pausing: only this setup copies the real test.",
       "choices": [
-        "English and Math today, Reading and Science tomorrow",
         "All your sections back to back, Saturday morning, timer never paused",
+        "English and Math today, Reading and Science tomorrow",
         "All your sections back to back at 10:00 p.m., when the house is quiet",
         "All your sections back to back, with extra time on Reading since it's practice"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": {
-        "0": "Splitting it up doesn't train stamina for one sitting.",
+        "1": "Splitting it up doesn't train stamina for one sitting.",
         "2": "A night start trains focus for the wrong time of day.",
         "3": "Extra time makes your pace data wrong."
       }

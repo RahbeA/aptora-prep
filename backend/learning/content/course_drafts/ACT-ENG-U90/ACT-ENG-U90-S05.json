@@ -366,17 +366,17 @@
       "est_seconds": 45,
       "prompt": "On your first pass through ACT Math, you flagged 20 of the 45 questions. What went wrong?",
       "choices": [
-        "You flagged too many, so your second pass is almost a whole new section. Flag only clearly slow questions.",
+        "You should have left those 20 blank instead.",
         "Nothing. Flag as many as you like.",
         "You should have flagged even more.",
-        "You should have left those 20 blank instead."
+        "You flagged too many, so your second pass is almost a whole new section. Flag only clearly slow questions."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "Flag and return works when you save only the clearly slow questions. Flag almost half and pass 2 turns into pass 1 again.",
       "feedback": {
+        "0": "Blanks are always zero. Guess, then flag, but flag fewer.",
         "1": "Too many flags leaves too little time to return to them.",
-        "2": "More flags make the problem worse.",
-        "3": "Blanks are always zero. Guess, then flag, but flag fewer."
+        "2": "More flags make the problem worse."
       }
     },
     {
@@ -404,17 +404,17 @@
       "est_seconds": 40,
       "prompt": "Time is called before you get back to 3 flagged questions. You entered a guess on each. What happens to those 3?",
       "choices": [
-        "Your guesses are scored like any other answer, so each could be right.",
+        "Each flagged question costs you a point.",
         "Flagged questions are thrown out.",
         "Flagged answers are marked wrong.",
-        "Each flagged question costs you a point."
+        "Your guesses are scored like any other answer, so each could be right."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "A flag is just your reminder to come back. The answer you entered counts like any other, and there's no penalty if it's wrong.",
       "feedback": {
+        "0": "The ACT has no penalty for wrong answers.",
         "1": "A flag only helps you find the question again. It doesn't change how it's scored.",
-        "2": "Your answer is scored the normal way. If the guess is right, it counts.",
-        "3": "The ACT has no penalty for wrong answers."
+        "2": "Your answer is scored the normal way. If the guess is right, it counts."
       }
     },
     {
@@ -427,17 +427,17 @@
       "est_seconds": 50,
       "prompt": "First pass through ACT Math. Which question should you answer now instead of flagging?",
       "choices": [
-        "If 5x + 2 = 37, what is the value of x?",
+        "A question on a topic you haven't studied yet",
         "A word problem with two rates that you'd need about 3 minutes to set up and solve",
         "A geometry question you'd need to redraw and label, about 3 minutes for you",
-        "A question on a topic you haven't studied yet"
+        "If 5x + 2 = 37, what is the value of x?"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "5x = 35, so x = 7: about 20 seconds. Quick questions get answered now. The other three are slow or unknown for you, so guess, flag and keep moving.",
       "feedback": {
+        "0": "If you can't solve it, more time won't help. Rule out what you can, guess and move on.",
         "1": "About 3 minutes is well over twice the Math pace. Guess, flag and come back.",
-        "2": "About 3 minutes is well over twice the Math pace. Guess, flag and come back.",
-        "3": "If you can't solve it, more time won't help. Rule out what you can, guess and move on."
+        "2": "About 3 minutes is well over twice the Math pace. Guess, flag and come back."
       }
     }
   ],

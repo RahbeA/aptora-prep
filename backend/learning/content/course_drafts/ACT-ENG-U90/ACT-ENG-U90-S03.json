@@ -371,17 +371,17 @@
       "est_seconds": 30,
       "prompt": "You register for the Enhanced ACT on a national test date. Who decides whether you take Science?",
       "choices": [
-        "You do",
+        "ACT decides from your other scores",
         "Your high school",
         "Your state",
-        "ACT decides from your other scores"
+        "You do"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "On national test dates the student chooses whether to take Science. On school-day testing the state or district decides.",
       "feedback": {
+        "0": "ACT doesn't assign Science based on your scores.",
         "1": "Not on a national date. There, the choice is yours.",
-        "2": "States and districts decide for school-day testing, not national dates.",
-        "3": "ACT doesn't assign Science based on your scores."
+        "2": "States and districts decide for school-day testing, not national dates."
       }
     },
     {
@@ -394,17 +394,17 @@
       "est_seconds": 40,
       "prompt": "Without Science, the Enhanced ACT section times add up to 2 hours 5 minutes. Why might your morning still run longer than that?",
       "choices": [
-        "Breaks and check-in are not part of that number.",
+        "Math is 60 minutes on school days.",
         "Reading gets an extra 20 minutes when you skip Science.",
         "English gets more time when Science is skipped.",
-        "Math is 60 minutes on school days."
+        "Breaks and check-in are not part of that number."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanation": "125 minutes is just the sum of the section times. Any break, plus check-in, is extra.",
       "feedback": {
+        "0": "Math is 50 minutes. Skipping Science doesn't change any section time.",
         "1": "Reading is 40 minutes either way.",
-        "2": "English is 35 minutes either way.",
-        "3": "Math is 50 minutes. Skipping Science doesn't change any section time."
+        "2": "English is 35 minutes either way."
       }
     },
     {

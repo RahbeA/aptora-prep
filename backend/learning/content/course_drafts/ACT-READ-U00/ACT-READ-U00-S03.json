@@ -257,21 +257,21 @@
       "explanation": "The line: \"Her counts rose each August and dropped sharply by October, when the first frosts arrived.\"",
       "passage": "The scientist Ana Ruiz first noticed the beetles in 2019, when she found hundreds of them clustered on a single fallen log. Over the next two summers, she returned to the log every week and counted them. Her counts rose each August and dropped sharply by October, when the first frosts arrived.",
       "choices": [
-        "by October, when the first frosts arrived.",
+        "after the log was moved.",
         "every August.",
         "in 2019, the year she found them.",
-        "after the log was moved."
+        "by October, when the first frosts arrived."
       ],
-      "answer": 0,
+      "answer": 3,
       "trap_codes": {
+        "0": "not_in_passage",
         "1": "contradicts_text",
-        "2": "wrong_part",
-        "3": "not_in_passage"
+        "2": "wrong_part"
       },
       "feedback": {
+        "0": "Nothing in the passage says the log was moved.",
         "1": "August is when the counts rose.",
-        "2": "2019 is when she found them. She counted over the next two summers.",
-        "3": "Nothing in the passage says the log was moved."
+        "2": "2019 is when she found them. She counted over the next two summers."
       }
     },
     {
@@ -328,19 +328,19 @@
       "explanation": "The line: he said \"people who never chose to hear music can be surprised by it.\" A restates that.",
       "passage": "The violinist Teodor Lin rarely played in concert halls. He preferred train stations, where, he said, \"people who never chose to hear music can be surprised by it.\" Critics called the habit a stunt, but Lin kept at it for thirty years.",
       "choices": [
-        "wanted to reach listeners who had not planned to hear music.",
         "could not get bookings in concert halls.",
+        "wanted to reach listeners who had not planned to hear music.",
         "wanted to prove his critics wrong.",
         "earned more money there than in halls."
       ],
-      "answer": 0,
+      "answer": 1,
       "trap_codes": {
-        "1": "not_in_passage",
+        "0": "not_in_passage",
         "2": "not_in_passage",
         "3": "out_of_scope"
       },
       "feedback": {
-        "1": "\"Rarely played\" in halls and \"preferred\" stations show a choice, not a lack of bookings.",
+        "0": "\"Rarely played\" in halls and \"preferred\" stations show a choice, not a lack of bookings.",
         "2": "The critics came after he started, and no line says he was proving them wrong.",
         "3": "Money is never mentioned."
       }
@@ -357,20 +357,20 @@
       "explanation": "The line: it \"hides most of its red blood cells in its liver, which makes its body even more see-through.\"",
       "passage": "Glass frogs get their name from their skin. On the underside of the body, it is so clear that a viewer can see the frog's heart beating. Researchers have found that when a glass frog sleeps, it hides most of its red blood cells in its liver, which makes its body even more see-through and harder for predators to spot.",
       "choices": [
-        "stores most of its red blood cells in its liver.",
-        "changes the color of its back.",
         "hides under leaves while it sleeps.",
+        "changes the color of its back.",
+        "stores most of its red blood cells in its liver.",
         "stops its heartbeat completely."
       ],
-      "answer": 0,
+      "answer": 2,
       "trap_codes": {
+        "0": "out_of_scope",
         "1": "not_in_passage",
-        "2": "out_of_scope",
         "3": "extreme"
       },
       "feedback": {
+        "0": "Hiding under leaves isn't in the passage.",
         "1": "The passage never mentions a color change.",
-        "2": "Hiding under leaves isn't in the passage.",
         "3": "The passage says nothing about the heart stopping. That would go far beyond the text."
       }
     },
@@ -386,21 +386,21 @@
       "explanation": "Lines: Nell had been told twice, the brushes are \"stiff as sticks,\" and the teacher waits \"with her arms crossed.\" Together they point to displeasure.",
       "passage": "Nell had been told twice to clean the paint brushes before leaving the studio. On Friday, she rushed out to catch her bus. On Monday morning, she found the brushes stiff as sticks, and her teacher was waiting by the sink with her arms crossed.",
       "choices": [
-        "displeased that Nell had not cleaned the brushes.",
+        "unaware that the brushes were ruined.",
         "planning to buy new brushes for the class.",
         "waiting to help Nell with a painting.",
-        "unaware that the brushes were ruined."
+        "displeased that Nell had not cleaned the brushes."
       ],
-      "answer": 0,
+      "answer": 3,
       "trap_codes": {
+        "0": "contradicts_text",
         "1": "out_of_scope",
-        "2": "out_of_scope",
-        "3": "contradicts_text"
+        "2": "out_of_scope"
       },
       "feedback": {
+        "0": "She's waiting by the sink where the brushes are, so she knows.",
         "1": "No line mentions buying anything.",
-        "2": "Crossed arms by the ruined brushes don't suggest a painting lesson.",
-        "3": "She's waiting by the sink where the brushes are, so she knows."
+        "2": "Crossed arms by the ruined brushes don't suggest a painting lesson."
       }
     },
     {
@@ -414,15 +414,15 @@
       "prompt": "You read a question, and three of the choices sound reasonable. What should you do next?",
       "explanation": "\"Sounds reasonable\" isn't evidence. The right answer has a line behind it.",
       "choices": [
-        "Find the line the question points to and keep only the choice it backs up",
         "Pick the one that sounds most like something you already know",
+        "Find the line the question points to and keep only the choice it backs up",
         "Pick the longest one",
         "Pick the one with the strongest wording"
       ],
-      "answer": 0,
+      "answer": 1,
       "trap_codes": {},
       "feedback": {
-        "1": "What you already know isn't in the passage. The answer has to come from the text.",
+        "0": "What you already know isn't in the passage. The answer has to come from the text.",
         "2": "Length doesn't make a choice supported.",
         "3": "Strong wording often goes further than the passage does."
       }

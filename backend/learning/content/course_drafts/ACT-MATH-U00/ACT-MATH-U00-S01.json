@@ -347,15 +347,15 @@
       "choices": [
         "He is 5 minutes ahead of pace.",
         "He is exactly on pace.",
-        "He is 5 minutes behind pace.",
-        "He is 8 minutes behind pace."
+        "He is 8 minutes behind pace.",
+        "He is 5 minutes behind pace."
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "The budget for 27 questions is 27 x 10/9 = 30 minutes. He has used 35, so he is 5 minutes behind.",
       "feedback": {
         "0": "He has used more time than the budget, so he is behind, not ahead.",
         "1": "27 questions should take 30 minutes, not 35.",
-        "3": "8 = 35 - 27 treats each question as exactly 1 minute. The budget is 10/9 of a minute each."
+        "2": "8 = 35 - 27 treats each question as exactly 1 minute. The budget is 10/9 of a minute each."
       }
     },
     {
@@ -407,15 +407,15 @@
       "choices": [
         "15 answered with 18:00 used",
         "20 answered with 24:00 used",
-        "30 answered with 32:00 used",
-        "40 answered with 46:00 used"
+        "40 answered with 46:00 used",
+        "30 answered with 32:00 used"
       ],
-      "answer": 2,
+      "answer": 3,
       "explanation": "Budgets at 10/9 of a minute each: 15 take 16:40, 20 take about 22:13, 30 take 33:20, 40 take about 44:27. Only 30 answered at 32:00 is under budget.",
       "feedback": {
         "0": "15 questions should take 16:40. 18:00 is behind.",
         "1": "20 questions should take about 22:13. 24:00 is behind.",
-        "3": "40 questions should take about 44:27. 46:00 is behind."
+        "2": "40 questions should take about 44:27. 46:00 is behind."
       }
     },
     {

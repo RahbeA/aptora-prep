@@ -317,16 +317,16 @@
       "explanation": "The slash makes a fraction out of what comes right before it. Parentheses make the whole x + 8 the numerator, so (x+8)/4 shows (x + 8)/4.",
       "choices": [
         "x+8/4",
-        "(x+8)/4",
+        "8+x/4",
         "x/4+8",
-        "8+x/4"
+        "(x+8)/4"
       ],
-      "answer": 1,
+      "answer": 3,
       "trap_codes": {},
       "feedback": {
         "0": "Only the 8 goes on top. Desmos shows x + 8/4, which is x + 2.",
-        "2": "After the slash, everything you type stays in the denominator until you press the right arrow, so this shows x/(4 + 8).",
-        "3": "This shows 8 + x/4. Only x is divided by 4."
+        "1": "This shows 8 + x/4. Only x is divided by 4.",
+        "2": "After the slash, everything you type stays in the denominator until you press the right arrow, so this shows x/(4 + 8)."
       }
     },
     {
@@ -515,20 +515,20 @@
       "prompt": "The functions f and g are defined by f(x) = x^2 - 1 and g(x) = 3x + 2. What is the value of f(g(-2))?",
       "explanation": "Define f(x)=x^2-1 and g(x)=3x+2 on two lines, then type f(g(-2)): Desmos shows 15. By hand: g(-2) = -6 + 2 = -4, and f(-4) = 16 - 1 = 15.",
       "choices": [
-        "15",
+        "-12",
         "11",
         "-17",
-        "-12"
+        "15"
       ],
-      "answer": 0,
+      "answer": 3,
       "trap_codes": {
         "1": "wrong_order",
         "2": "substitution_error"
       },
       "feedback": {
+        "0": "That multiplies f(-2) by g(-2). f(g(-2)) puts g's output into f.",
         "1": "That is g(f(-2)): f(-2) = 3, then g(3) = 11. Work from the inside out.",
-        "2": "That treats -4 squared as -16. With parentheses, (-4)^2 = 16.",
-        "3": "That multiplies f(-2) by g(-2). f(g(-2)) puts g's output into f."
+        "2": "That treats -4 squared as -16. With parentheses, (-4)^2 = 16."
       }
     },
     {

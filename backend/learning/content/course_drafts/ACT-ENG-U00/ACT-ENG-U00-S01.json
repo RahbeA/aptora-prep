@@ -242,15 +242,15 @@
       "choices": [
         "24:00",
         "26:40",
-        "28:00",
-        "30:00"
+        "30:00",
+        "28:00"
       ],
-      "answer": 2,
+      "answer": 3,
       "trap_codes": {},
       "feedback": {
         "0": "That's 36 seconds per question (40 x 36 = 1,440 seconds). Too fast for the real pace.",
         "1": "That's 40 seconds per question. Use 42.",
-        "3": "That's 45 seconds per question, which would leave too little time for the last 10."
+        "2": "That's 45 seconds per question, which would leave too little time for the last 10."
       }
     },
     {
@@ -347,15 +347,15 @@
       "choices": [
         "2 minutes 24 seconds ahead",
         "Exactly on pace",
-        "2 minutes 24 seconds behind",
-        "4 minutes 48 seconds behind"
+        "4 minutes 48 seconds behind",
+        "2 minutes 24 seconds behind"
       ],
-      "answer": 2,
+      "answer": 3,
       "trap_codes": {},
       "feedback": {
         "0": "The gap is right but the direction is backward: she has used more time than the pace allows.",
         "1": "On pace would be 12:36, not 15:00.",
-        "3": "That doubles the gap. 15:00 - 12:36 = 2:24."
+        "2": "That doubles the gap. 15:00 - 12:36 = 2:24."
       }
     },
     {
@@ -431,17 +431,17 @@
       "prompt": "Which describes the ACT English section?",
       "explanation": "English is 50 questions in 35 minutes, and each question has 4 answer choices.",
       "choices": [
-        "50 questions in 35 minutes, 4 choices each",
+        "40 questions in 40 minutes, 4 choices each",
         "45 questions in 50 minutes, 4 choices each",
         "50 questions in 35 minutes, 5 choices each",
-        "40 questions in 40 minutes, 4 choices each"
+        "50 questions in 35 minutes, 4 choices each"
       ],
-      "answer": 0,
+      "answer": 3,
       "trap_codes": {},
       "feedback": {
+        "0": "That's the Science section.",
         "1": "That's the Math section.",
-        "2": "ACT English questions have 4 choices, not 5.",
-        "3": "That's the Science section."
+        "2": "ACT English questions have 4 choices, not 5."
       }
     }
   ],

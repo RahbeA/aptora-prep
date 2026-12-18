@@ -385,23 +385,23 @@
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 60,
-      "prompt": "What is the solution set of the equation sqrt(x + 7) = x - 5?",
-      "explanation": "Graph y = sqrt(x + 7) and y = x - 5. They cross once, at (9, 4), so the solution set is {9}. By hand, squaring gives x + 7 = x^2 - 10x + 25, so x^2 - 11x + 18 = 0 and x = 2 or x = 9. But sqrt(2 + 7) = 3, while 2 - 5 = -3, so 2 is extraneous.",
+      "prompt": "What is the solution set of the equation sqrt(2x + 9) = x - 3?",
+      "explanation": "Graph y = sqrt(2x + 9) and y = x - 3. They cross once, at (8, 5), so the solution set is {8}. By hand, squaring gives 2x + 9 = x^2 - 6x + 9, so x^2 - 8x = 0 and x = 0 or x = 8. But sqrt(0 + 9) = 3, while 0 - 3 = -3, so 0 is extraneous.",
       "choices": [
-        "{9}",
-        "{2}",
-        "{2, 9}",
-        "There is no real solution."
+        "There is no real solution.",
+        "{0}",
+        "{0, 8}",
+        "{8}"
       ],
-      "answer": 0,
+      "answer": 3,
       "trap_codes": {
         "1": "extraneous_root",
         "2": "extraneous_root"
       },
       "feedback": {
-        "1": "2 doesn't check: sqrt(9) = 3, but 2 - 5 = -3.",
-        "2": "Squaring makes both values appear, but 2 doesn't check. The graphs cross only once.",
-        "3": "The graphs do cross, at (9, 4)."
+        "0": "The graphs do cross, at (8, 5).",
+        "1": "0 doesn't check: sqrt(9) = 3, but 0 - 3 = -3.",
+        "2": "Squaring makes both values appear, but 0 doesn't check. The graphs cross only once."
       }
     },
     {
@@ -436,10 +436,10 @@
       "kind": "spr",
       "difficulty": 3,
       "est_seconds": 50,
-      "prompt": "What is the positive solution to the equation x^2 + 3x = 2x + 30?",
-      "explanation": "Graph y = x^2 + 3x and y = 2x + 30. The crossings are (-6, 18) and (5, 40). The positive solution is the x-coordinate 5, not the height 40. By hand: x^2 + x - 30 = 0, so (x + 6)(x - 5) = 0.",
+      "prompt": "What is the positive solution to the equation x^2 + 3x = 2x + 56?",
+      "explanation": "Graph y = x^2 + 3x and y = 2x + 56. The crossings are (-8, 40) and (7, 70). The positive solution is the x-coordinate 7, not the height 70. By hand: x^2 + x - 56 = 0, so (x + 8)(x - 7) = 0.",
       "spr_answers": [
-        "5"
+        "7"
       ]
     },
     {

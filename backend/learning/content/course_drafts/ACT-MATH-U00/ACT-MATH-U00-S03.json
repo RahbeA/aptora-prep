@@ -359,21 +359,21 @@
       "prompt": "Which ordered pair (x, y) satisfies both y = 2x - 1 and x + y = 11?",
       "choices": [
         "(3, 5)",
-        "(4, 7)",
+        "(6, 5)",
         "(5, 6)",
-        "(6, 5)"
+        "(4, 7)"
       ],
-      "answer": 1,
+      "answer": 3,
       "trap_codes": {
         "0": "partial_check",
-        "2": "partial_check",
-        "3": "partial_check"
+        "1": "partial_check",
+        "2": "partial_check"
       },
       "explanation": "(4, 7): 2(4) - 1 = 7 and 4 + 7 = 11. Both work.",
       "feedback": {
         "0": "2(3) - 1 = 5 works, but 3 + 5 = 8, not 11.",
-        "2": "5 + 6 = 11 works, but 2(5) - 1 = 9, not 6.",
-        "3": "6 + 5 = 11 works, but 2(6) - 1 = 11, not 5."
+        "1": "6 + 5 = 11 works, but 2(6) - 1 = 11, not 5.",
+        "2": "5 + 6 = 11 works, but 2(5) - 1 = 9, not 6."
       }
     },
     {
