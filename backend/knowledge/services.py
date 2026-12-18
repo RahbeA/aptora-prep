@@ -31,11 +31,13 @@ MAX_EVENT_SECONDS = 600
 #   removed), so min(client value, n) is used.
 GAME_CHOICES = {
     "a-or-b": 2, "comma-splice-sprint": 2, "transition-match": 3, "context-clues": 3, "kart-race": 3,
+    # beat-ace: four choices on every item, the player's pick against Ace's; the client value is ignored like all fixed ones
     "beat-ace": 4, "speed-sprint": 4, "trap-hunter": 4, "tower-defense": 4, "boat-race": 4, "boss-level": 4,
     "percent-blitz": ("upto", 4), "cancel-out": ("upto", 4),
 }
 TYPED_GAMES = frozenset()  # games whose answers are typed (choices 0); none yet
 UNKNOWN_GAME_CHOICES = 2  # a game missing above: the weakest multiple-choice evidence, whatever the client says
+UPTO_DEFAULT_CHOICES = 3  # an ("upto", n) game whose client sent nothing: a middle value, not the cap
 
 
 def game_choices(game, claimed):
@@ -47,8 +49,10 @@ def game_choices(game, claimed):
     known = GAME_CHOICES.get(game)
     if isinstance(known, int):
         return known
-    cap = known[1] if known else UNKNOWN_GAME_CHOICES
-    return min(claimed if claimed is not None else cap, cap)
+    if not known:
+        return UNKNOWN_GAME_CHOICES
+    cap = known[1]
+    return min(claimed if claimed is not None else min(UPTO_DEFAULT_CHOICES, cap), cap)
 
 # Answers saved inside a sitting before they are graded. Applied by apply_attempt, never from post_save.
 ATTEMPT_SOURCES = frozenset({"diagnostic", "full_length", "section"})
@@ -127,6 +131,15 @@ def belongs_to_attempt(answer):
     return bool(answer.attempt_id) or answer.source in ATTEMPT_SOURCES
 
 
+def _answered(answer):
+    """False for a row that holds no answer: a sitting's Desmos graph saved before (or without) a pick is an Answer
+    with choice None, no text and only {"desmos": ...} as its response. It must not count as a wrong answer."""
+    if answer.choice is not None or (answer.text or "").strip():
+        return True
+    response = answer.response if isinstance(answer.response, dict) else {}
+    return any(k != "desmos" for k in response)
+
+
 def apply_answers(answers):
     """Apply graded learning.Answers that aren't in the AppliedAnswer ledger yet, oldest first, and record them
     there. Answers on questions without a course-map skill are recorded too (nothing to apply).
@@ -143,6 +156,8 @@ def apply_answers(answers):
         AppliedAnswer.objects.bulk_create([AppliedAnswer(answer_id=a.pk) for a in fresh])
         by_user = {}
         for a in fresh:
+            if not _answered(a):  # ledgered anyway, so it's never looked at again
+                continue
             tags = content.question_tags(a.question)
             if tags is not None:
                 by_user.setdefault(a.user_id, (a.user, []))[1].extend(tag_observations(tags, a.correct))
@@ -253,10 +268,63 @@ def record_round(user, game, round_id, results):
                 today[code] += 1
                 observations.append((code, correct, 3, choices, GAME_WEIGHT, GAME_CEILING))
             events.append(SkillEvent(user=user, skill=code, correct=correct, source=SkillEvent.Source.GAME,
-                                     seconds=seconds, round=rnd, applied=applied))
+                                     seconds=seconds, choices=choices, round=rnd, applied=applied))
         SkillEvent.objects.bulk_create(events)
         apply_observations(user, observations)
     return rnd, True
+
+
+# ---------- Backfill: rebuild one student's knowledge from scratch ----------
+
+def _replayable_answers(user):
+    """The answers the live paths would have applied: standalone answers (practice, lesson checks...) and
+    answers of submitted attempts. Autosaved or in-progress sitting answers are left out, as live."""
+    from django.db.models import Q
+
+    from learning.models import Answer, Attempt
+
+    standalone = Q(attempt__isnull=True) & ~Q(source__in=ATTEMPT_SOURCES)
+    graded = Q(attempt__status=Attempt.Status.SUBMITTED)
+    return list(Answer.objects.filter(user=user).filter(standalone | graded)
+                .select_related("question").prefetch_related("question__secondary_skills").order_by("created_at", "pk"))
+
+
+def rebuild_user(user, dry_run=False):
+    """Clear this student's SkillKnowledge and AppliedAnswer rows, then replay every answer and applied game event
+    in time order (answers by created_at, then pk; events by created_at, then id; an answer goes first on a tie).
+
+    Same updates as live: tag observations for answers, GAME_WEIGHT capped at GAME_CEILING for game events (the
+    per-round and per-day caps stay as recorded in SkillEvent.applied). Questions are tagged with today's
+    content, so a rebuild after a content change re-keys old answers. Deterministic: running it twice gives the
+    same rows. One transaction per student, with the student's row locked so two rebuilds can't interleave.
+    Returns {"answers", "events", "skills"}; with dry_run nothing is written."""
+    from django.contrib.auth import get_user_model
+
+    with transaction.atomic():
+        get_user_model().objects.select_for_update().filter(pk=user.pk).first()
+        answers = _replayable_answers(user)
+        events = list(SkillEvent.objects.filter(user=user, applied=True).select_related("round").order_by("created_at", "id"))
+        timeline = sorted([((a.created_at, 0, a.pk), a) for a in answers] + [((e.created_at, 1, e.pk), e) for e in events],
+                          key=lambda t: t[0])
+        observations = []
+        for _, item in timeline:
+            if isinstance(item, SkillEvent):
+                if content.is_skill(item.skill):
+                    # Older rows have no `choices`: decide it the way live play does for a client that sent none.
+                    choices = item.choices if item.choices is not None else game_choices(
+                        item.round.game if item.round_id else None, None)
+                    observations.append((item.skill, item.correct, 3, choices, GAME_WEIGHT, GAME_CEILING))
+            else:
+                tags = content.question_tags(item.question)
+                if tags is not None:
+                    observations.extend(tag_observations(tags, item.correct))
+        skills = len({o[0] for o in observations})
+        if not dry_run:
+            SkillKnowledge.objects.filter(user=user).delete()
+            AppliedAnswer.objects.filter(answer__user=user).delete()
+            AppliedAnswer.objects.bulk_create([AppliedAnswer(answer_id=a.pk) for a in answers])
+            apply_observations(user, observations)
+    return {"answers": len(answers), "events": len(events), "skills": skills}
 
 
 # ---------- Reads: levels, mastery gate, test views ----------

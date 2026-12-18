@@ -25,7 +25,10 @@ Railway runs cron schedules in **UTC**. Both times fall on the same Eastern date
     | Streak alert (no study for 2 full days) | a 3-day gap | a 4-day gap |
 
     So if every send fails on a Sunday, Monday's run sends that week's reports. Monday's catch-up uses the same week and the same figures (it reports up to Sunday), so the email is the same one Sunday would have sent.
-  - With email switched off in `/ops` → Control, the run claims nothing and records "Email is off" in its `JobRun`. Nothing is lost: once email is back on, a run inside the window sends whatever is still due. A switch that stays off past the window (Sunday and Monday for weekly reports) skips those emails.
+  - With email switched off in `/ops` → Control, the run claims nothing and records "Email is off" in its `JobRun`. Nothing is lost: once email is back on, a run inside the window sends whatever is still due.
+  - If email is switched off partway through a run, the emails that hadn't gone out release their claims and the `JobRun` records "Email is off" for them. That run is not marked failed, and a later run inside the window sends them.
+  - A report that can't be built (an error while writing its text) releases its claim and marks the run failed, so the next run in the window tries it again.
+  - **A kill switch held across the whole catch-up window drops those emails.** They are not sent later. The windows are Sunday and Monday for weekly reports and student weekly emails, the 1st to the 3rd for monthly reports, and the 3-day and 4-day gaps for streak alerts.
   - **Timing:** the Sunday weekly report covers Monday to Sunday and goes out at 18:00 or 19:00 ET. Study later that Sunday evening isn't in any weekly report (the next one starts on Monday); it still counts everywhere else. To catch the whole Sunday, use the schedule `55 3 * * *` (22:55 EST / 23:55 EDT, still Sunday in ET), at the cost of reports arriving late at night.
 - **`actillion_nightly`** freezes each finished day once (one `DailySnapshot` per puzzle) and learns answer priors from it. It also warns in the log if fewer than 14 days are scheduled.
 - **`actillion_generate --days 21`** creates puzzles only for days that have none, from today through 20 days ahead. Run daily, the calendar always shows 21 days ahead.
