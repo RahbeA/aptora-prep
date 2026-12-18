@@ -4,11 +4,11 @@ import { Ace } from "../Ace";
 import { Pips } from "../ui";
 import { LaunchLink } from "./Plans";
 
+// An ACT example: SAT lessons come after launch. "Fix comma splices" is a real ACT English lesson (8 min).
 const mastery = [
-  { skill: "Algebra", filled: 3 },
-  { skill: "Advanced Math", filled: 2 },
-  { skill: "Data Analysis", filled: 1 },
-  { skill: "Geometry and Trig", filled: 0 },
+  { skill: "Conventions of Standard English", filled: 3 },
+  { skill: "Production of Writing", filled: 2 },
+  { skill: "Knowledge of Language", filled: 1 },
 ];
 
 // The first screen is the viewport minus the 4rem nav and the 2.5rem Kentucky banner above the hero.
@@ -27,7 +27,7 @@ export function Hero() {
           </span>
         </h1>
         <p className="rise mt-[clamp(14px,2.6vh,26px)] max-w-[600px] text-[clamp(16px,min(1.6vw,2.2vh),20px)] leading-relaxed text-slate [animation-delay:80ms]">
-          SAT and ACT prep that teaches the concept first, then proves you've learned it. Every skill is tracked to mastery, so you always know what to study next.
+          ACT and SAT prep that teaches the concept first (ACT lessons now, SAT after launch), then proves you've learned it. Every skill is tracked to mastery, so you always know what to study next.
         </p>
         <div className="rise mt-[clamp(16px,3vh,30px)] flex flex-wrap justify-center gap-3 [animation-delay:160ms]">
           <LaunchLink
@@ -64,18 +64,18 @@ function DashboardPeek() {
       <div className="flex flex-wrap gap-4 bg-slate-50 p-5">
         <div className="sheet-dark flex min-w-0 flex-[2_1_380px] flex-col gap-2.5 rounded-[14px] bg-navy p-[18px] text-white">
           <span className="text-[11px] font-semibold uppercase tracking-[0.07em] text-blue-300">Today's plan · 30 min</span>
-          <span className="font-display text-[22px] font-bold">Solving systems by elimination</span>
+          <span className="font-display text-[22px] font-bold">Fix comma splices</span>
           <span className="h-1.5 rounded-full bg-white/15">
             <span className="block h-full w-3/5 rounded-full bg-blue" />
           </span>
           <span className="flex flex-wrap gap-2 text-xs">
-            {["Lesson · 14 min", "8 practice questions", "3 mistakes to review"].map((t) => (
+            {["Lesson · 8 min", "8 practice questions", "3 mistakes to review"].map((t) => (
               <span key={t} className="rounded-lg bg-white/8 px-[9px] py-[5px]">{t}</span>
             ))}
           </span>
         </div>
         <div className="flex min-w-0 flex-[1_1_240px] flex-col gap-2.5 rounded-[14px] border border-line bg-white p-4">
-          <span className="font-display text-[15px] font-bold">SAT Math mastery</span>
+          <span className="font-display text-[15px] font-bold">ACT English mastery</span>
           {mastery.map((m) => (
             <span key={m.skill} className="flex justify-between text-[13px]">
               <span>{m.skill}</span>

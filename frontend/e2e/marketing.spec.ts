@@ -75,9 +75,26 @@ for (const width of [1280, 375]) {
       expect(await falseClaimsOn(page)).toContain(String(/\btrial\b/i));
     });
 
+    for (const path of ["/", "/preview/home"]) {
+      test(`${path} makes no SAT lesson claim`, async ({ page }) => {
+        await page.goto(path);
+        await expect(page.locator("h1").first()).toBeVisible();
+        await expect(page.locator("body")).not.toContainText(/SAT Math mastery|Solving systems by elimination/);
+        const sat = page.getByRole("group", { name: "Choose a test" }).getByRole("button", { name: "SAT" });
+        if (await sat.count()) {
+          await sat.click();
+          await expect(page.locator("#preview-panel")).toContainText("SAT Reading and Writing");
+          await expect(page.locator("#preview-panel")).not.toContainText(/lesson/i);
+        }
+        const learn = page.getByText(/^Short lessons/);
+        if (await learn.count()) await expect(learn.first()).toContainText("SAT after launch");
+      });
+    }
+
     test("/sat makes no lesson claim", async ({ page }) => {
       await page.goto("/sat");
       await expect(page.locator("main")).toContainText("SAT lessons come after launch.");
+      expect((await page.locator("main").innerText()).split("SAT lessons come after launch.").length - 1).toBe(1);
       await expect(page.locator("#sample")).toHaveCount(0);
       await expect(page.getByText(/sample lesson|Every lesson is built around one skill/i)).toHaveCount(0);
     });

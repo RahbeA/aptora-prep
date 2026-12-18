@@ -28,7 +28,7 @@ export const exams: Record<ExamKey, ExamContent> = {
       { name: "Reading and Writing", meta: "54 questions · 64 min", desc: "Short passages, each with one question. Vocabulary in context, evidence, structure and grammar.", domains: [{ n: "Information and Ideas" }, { n: "Craft and Structure" }, { n: "Expression of Ideas" }, { n: "Standard English Conventions" }] },
       { name: "Math", meta: "44 questions · 70 min", desc: "Algebra through trigonometry, with the built-in graphing calculator taught alongside.", domains: [{ n: "Algebra" }, { n: "Advanced Math" }, { n: "Problem-Solving and Data Analysis" }, { n: "Geometry and Trigonometry" }] },
     ],
-    skillText: "The SAT course is split into skills across its 8 domains, and every skill has its own mastery level. SAT lessons come after launch.",
+    skillText: "The SAT course is split into skills across its 8 domains, and every skill has its own mastery level.",
     practiceText: "Practice questions with explanations, timed practice sets, and an adaptive SAT diagnostic in the digital format.",
     ctaHead: "Take the SAT diagnostic and get your plan.",
   },
