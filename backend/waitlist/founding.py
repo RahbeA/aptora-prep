@@ -22,8 +22,9 @@ def _lock():
 
 
 def grant(signup_model, spot_model, limit=FOUNDING_SPOTS):
-    """Flag the earliest unflagged signups while spots remain. Shared with the data migration, so it
-    takes the model classes. Call inside a transaction. Returns how many were newly flagged."""
+    """Flag the earliest unflagged signups while spots remain, and give Pro to any account already linked
+    to a newly flagged row. Call inside a transaction. Returns how many were newly flagged.
+    Migration 0005 keeps its own frozen copy of the flagging part, so changes here don't alter it."""
     open_spots = limit - spot_model.objects.count()
     if open_spots <= 0:
         return 0
@@ -33,7 +34,17 @@ def grant(signup_model, spot_model, limit=FOUNDING_SPOTS):
     if new:
         signup_model.objects.filter(pk__in=new).update(founding_100=True)
         spot_model.objects.bulk_create([spot_model(signup_id=pk) for pk in new])
+        _grant_linked_accounts(signup_model, new)
     return len(new)
+
+
+def _grant_linked_accounts(signup_model, ids):
+    """Rows already linked to an account give that account Pro now, not at its next sign-in
+    (accounts/entitlements.py does the same when a row is linked later)."""
+    from accounts.models import Profile
+
+    linked = signup_model.objects.filter(pk__in=ids, account__isnull=False).values("account_id")
+    Profile.objects.filter(user_id__in=linked, founding_100=False).update(founding_100=True)
 
 
 @transaction.atomic

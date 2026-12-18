@@ -185,7 +185,7 @@ function PermissionsCard({ links, replace }: { links: FamilyLink[]; replace: (l:
               {(Object.keys(SHARE_LABELS) as ShareKey[]).map((k) => l.share[k]
                 ? <span key={k} className="flex items-center gap-2"><Check className="size-4 text-green-600" aria-hidden="true" />{SHARE_LABELS[k]}</span>
                 : <span key={k} className="flex items-center gap-2 text-slate-400"><Minus className="size-4" aria-hidden="true" />{SHARE_LABELS[k]} (off)</span>)}
-              <span className="flex items-center gap-2 text-slate-400"><Lock className="size-4" aria-hidden="true" />Ask Ace chats, notes, answers (never)</span>
+              <span className="flex items-center gap-2 text-slate-400"><Lock className="size-4" aria-hidden="true" />Notes and answers (never)</span>
             </div>
             {off.length > 0 && (
               <button type="button" disabled={askedRecently} onClick={() => ask(l)}
