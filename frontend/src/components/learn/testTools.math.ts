@@ -157,8 +157,12 @@ export function createTabOrder(random: () => string = randomTabId): { tab: strin
   return { tab, next: () => ++n };
 }
 
-function randomTabId(): string {
-  const c = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto;
+type TabCrypto = { randomUUID?: () => string; getRandomValues?: (a: Uint8Array) => Uint8Array };
+
+/** 32 characters the server accepts ([A-Za-z0-9_-]). randomUUID, then getRandomValues (it also works outside a
+ * secure context, where randomUUID is missing), and Math.random only when neither exists. */
+export function randomTabId(c: TabCrypto | undefined = (globalThis as { crypto?: TabCrypto }).crypto): string {
   if (c?.randomUUID) return c.randomUUID().replace(/-/g, "");
+  if (c?.getRandomValues) return Array.from(c.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
   return Array.from({ length: 4 }, () => Math.random().toString(36).slice(2, 10).padEnd(8, "0")).join("");
 }

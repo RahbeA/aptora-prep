@@ -126,3 +126,71 @@ class ToolsSequenceTests(ToolsBase):
         for extra in bad:
             body = {"tool": "eliminated", "question": q, "choices": [0], **extra}
             self.assertEqual(self.tools(pk, body).status_code, 400, extra)
+
+    def test_a_late_write_is_ignored_even_after_another_tab_wrote(self):
+        # Laptop saves #5, the phone writes, then the laptop's slow #4 lands: still the laptop's own older write.
+        pk, state = self.sitting("math")
+        q = state["questions"][0]["id"]
+        self.elim(pk, q, [1], self.LAPTOP, 5)
+        self.elim(pk, q, [2], self.PHONE, 1)
+        self.assertEqual(self.elim(pk, q, [0], self.LAPTOP, 4).json()["tools"]["eliminated"], {str(q): [2]})
+        self.assertEqual(self.elim(pk, q, [3], self.LAPTOP, 6).json()["tools"]["eliminated"], {str(q): [3]})
+        self.assertEqual(self.elim(pk, q, [0], self.PHONE, 1).json()["tools"]["eliminated"], {str(q): [3]})
+
+    def test_each_key_remembers_its_last_four_tabs(self):
+        pk, state = self.sitting("math")
+        q = state["questions"][0]["id"]
+        tabs = [f"tab-number-{n}" for n in range(5)]
+        for t in tabs:  # tab 0 is the least recent, so the fifth tab drops it
+            self.elim(pk, q, [1], t, 10)
+        attempt = Attempt.objects.get(pk=pk)
+        self.assertEqual([t for t, _ in attempt.tools["seq"][f"e:{q}"]], tabs[1:])
+        self.assertEqual(self.elim(pk, q, [2], tabs[1], 9).json()["tools"]["eliminated"], {str(q): [1]})  # remembered
+        self.assertEqual(self.elim(pk, q, [3], tabs[0], 9).json()["tools"]["eliminated"], {str(q): [3]})  # forgotten
+
+    def test_the_older_single_pair_record_still_orders(self):
+        from learning import test_tools
+
+        tools = {"seq": {"e:1": ["laptop-tab-0001", 5]}}  # how #136 stored it
+        self.assertTrue(test_tools.stale(tools, "e:1", ("laptop-tab-0001", 5)))
+        self.assertFalse(test_tools.stale(tools, "e:1", ("phone-tab-0002", 1)))
+        self.assertEqual(tools["seq"]["e:1"], [["laptop-tab-0001", 5], ["phone-tab-0002", 1]])
+        self.assertTrue(test_tools.stale(tools, "e:1", ("laptop-tab-0001", 4)))
+
+
+class GraphSequenceTests(ToolsBase):
+    """The calculator graph save is ordered the same way: one tab's late save can't undo its newer graph."""
+
+    TAB = "graph-tab-0001"
+
+    def graph(self, pk, q, graph, seq=None, tab=TAB):
+        body = {"question": q, "graph": graph} | ({"tab": tab, "seq": seq} if seq is not None else {})
+        return self.client.put(f"/api/learning/act-tests/{pk}/graph/", body, content_type="application/json")
+
+    def saved(self, pk, q):
+        return next(x for x in self.client.get(f"/api/learning/act-tests/{pk}/").json()["questions"] if x["id"] == q)["graph"]
+
+    def test_a_late_graph_save_from_the_same_tab_is_ignored(self):
+        pk, state = self.sitting("math")
+        q, other = state["questions"][0]["id"], state["questions"][1]["id"]
+        self.assertEqual(self.graph(pk, q, {"v": 2}, 2).status_code, 200)
+        self.assertEqual(self.graph(pk, q, {"v": 1}, 1).status_code, 200)  # late: ignored, not an error
+        self.assertEqual(self.saved(pk, q), {"v": 2})
+        self.assertEqual(self.graph(pk, q, None, 2).status_code, 200)  # equal is old, even a clear
+        self.assertEqual(self.saved(pk, q), {"v": 2})
+        self.graph(pk, q, {"v": 3}, 1, tab="graph-tab-0002")  # another tab always writes
+        self.assertEqual(self.saved(pk, q), {"v": 3})
+        self.graph(pk, other, {"w": 1}, 1)  # each question is its own key
+        self.assertEqual(self.saved(pk, other), {"w": 1})
+        self.graph(pk, q, {"v": 0})  # an old client without tab or seq
+        self.assertEqual(self.saved(pk, q), {"v": 0})
+        self.assertNotIn("seq", self.client.get(f"/api/learning/act-tests/{pk}/").json()["tools"])
+
+    def test_bad_graph_order_values_are_refused(self):
+        pk, state = self.sitting("math")
+        q = state["questions"][0]["id"]
+        for extra in ({"seq": 1}, {"tab": self.TAB}, {"tab": "short", "seq": 1}, {"tab": self.TAB, "seq": -1}):
+            r = self.client.put(f"/api/learning/act-tests/{pk}/graph/", {"question": q, "graph": {"v": 1}, **extra},
+                                content_type="application/json")
+            self.assertEqual(r.status_code, 400, extra)
+        self.assertIsNone(self.saved(pk, q))

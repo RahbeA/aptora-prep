@@ -10,6 +10,7 @@ MAX_PARAGRAPHS = 500
 MAX_OFFSET = 100_000
 MAX_SEQ = 2**53  # a tab's counter is a JS number
 TAB = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
+MAX_TABS = 4  # per key: the tabs whose highest seq is remembered (least recently written dropped first)
 
 
 def extended_pref(user):
@@ -39,7 +40,7 @@ def payload(attempt, unit, question_ids):
     }
 
 
-def _order(data):
+def order(data):
     """(tab, seq) from an update, or None for a client that sends neither. Both or neither."""
     tab, seq = data.get("tab"), data.get("seq")
     if tab is None and seq is None:
@@ -51,19 +52,33 @@ def _order(data):
     return tab, seq
 
 
-def _stale(tools, key, order):
-    """True when this write is older than the last one *from the same tab* for `key`; otherwise records it.
+def _tabs(entry):
+    """The stored [[tab, highest seq], ...] for a key, least recently written first. Also reads the older
+    single-pair form [tab, seq]."""
+    if isinstance(entry, list) and len(entry) == 2 and isinstance(entry[0], str):
+        entry = [entry]
+    if not isinstance(entry, list):
+        return []
+    return [[t, n] for t, n in (e for e in entry if isinstance(e, list) and len(e) == 2) if isinstance(t, str) and isinstance(n, int)]
+
+
+def stale(tools, key, ordering):
+    """True when this write is at or below the highest seq *this tab* has written for `key`; otherwise records it
+    (in the `tools` dict passed in, which the caller saves).
 
     Ordering is per tab (a random id and a counter that only goes up), never by clock, so a tab with a wrong
-    clock can't lock others out. A write from another tab always applies: last writer wins across tabs."""
-    if order is None:
+    clock can't lock others out. Each key remembers its last MAX_TABS tabs, so one tab's late save is ignored
+    even after other tabs have written since; a write from another tab always applies (last writer wins)."""
+    if ordering is None:
         return False
-    tab, seq = order
+    tab, seq = ordering
     seqs = dict(tools.get("seq") or {})
-    last = seqs.get(key)
-    if isinstance(last, list) and len(last) == 2 and last[0] == tab and seq <= last[1]:
+    tabs = _tabs(seqs.get(key))
+    mine = next((n for t, n in tabs if t == tab), None)
+    if mine is not None and seq <= mine:
         return True
-    seqs[key] = [tab, seq]
+    tabs = [e for e in tabs if e[0] != tab] + [[tab, seq]]
+    seqs[key] = tabs[-MAX_TABS:]
     tools["seq"] = seqs
     return False
 
@@ -86,14 +101,14 @@ def apply(attempt, unit, data, questions, passage_refs):
         raise ValidationError("Send a tool update.")
     tools = dict(attempt.tools or {})
     tool = data.get("tool")
-    order = _order(data)
+    ordering = order(data)
     if tool == "eliminated":
         qid, choices = data.get("question"), data.get("choices")
         if not isinstance(qid, int) or isinstance(qid, bool) or qid not in questions:
             raise ValidationError("That question isn't in this section.")
         if not _ints(choices) or any(not 0 <= k < questions[qid] for k in choices):
             raise ValidationError("Those answer choices don't exist.")
-        if _stale(tools, f"e:{qid}", order):
+        if stale(tools, f"e:{qid}", ordering):
             return payload(attempt, unit, questions)
         out = dict(tools.get("eliminated") or {})
         if choices:
@@ -112,7 +127,7 @@ def apply(attempt, unit, data, questions, passage_refs):
             if not (_ints(r) and len(r) == 3 and 0 <= r[0] < MAX_PARAGRAPHS and 0 <= r[1] < r[2] <= MAX_OFFSET):
                 raise ValidationError("That highlight isn't valid.")
             clean.add(tuple(r))
-        if _stale(tools, f"h:{unit}:{ref}", order):
+        if stale(tools, f"h:{unit}:{ref}", ordering):
             return payload(attempt, unit, questions)
         out = dict(tools.get("highlights") or {})
         key = f"{unit}:{ref}"
