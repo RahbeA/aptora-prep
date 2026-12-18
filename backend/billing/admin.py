@@ -102,3 +102,22 @@ class BillingSafeUserAdmin(_base):
         super().delete_queryset(request, queryset.filter(pk__in=allowed))
         if getattr(request, "_billing_blocked", False) and n:
             messages.success(request, f"Deleted {n} account{'s' if n != 1 else ''}.")
+
+
+from .models import PayRequest  # noqa: E402
+
+
+@admin.register(PayRequest)
+class PayRequestAdmin(admin.ModelAdmin):
+    """B2 links. The token itself is never stored, only its hash (not shown)."""
+
+    list_display = ["id", "student", "status", "created_at", "expires_at", "paid_by", "paid_at"]
+    list_filter = ["status"]
+    fields = ["student", "note", "status", "created_at", "expires_at", "paid_by", "paid_at"]
+    readonly_fields = fields
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False

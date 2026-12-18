@@ -28,7 +28,7 @@ type Sender = (name: ClientEvent, props: Props) => void;
 export const CLIENT_EVENTS: readonly ClientEvent[] = ["landing_view", "onboarding_step"];
 
 /** Signed-in and account areas: a page_view there is not a landing view. */
-const APP_PREFIXES = ["/app", "/parent", "/ops", "/dev", "/login", "/signup", "/forgot-password", "/reset-password", "/verify-email"];
+const APP_PREFIXES = ["/app", "/parent", "/ops", "/dev", "/login", "/signup", "/forgot-password", "/reset-password", "/verify-email", "/pay"];
 
 export const isLandingPath = (path: string) => !APP_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`));
 

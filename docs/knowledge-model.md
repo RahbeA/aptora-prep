@@ -346,7 +346,7 @@ Untagged items are skipped, so these two flags stay off until both exist.
           "reason": "Factoring comes first: it's a prerequisite for Solving quadratics by factoring, which could add about 0.4 points to your predicted ACT composite."}}
 ```
 
-`kind` is one of `diagnostic`, `full_length`, `review`, `timed_set`, `lesson`, `video`, `game` or `practice`. `start`, when present, is the POST body for `/api/learning/practice/sessions/`. `pick` is `null` when nothing can be assigned. The test is the student's `StudyProfile.primary_exam` (the lead exam for "Both"; the SAT when there is no profile or the student is unsure).
+`kind` is one of `diagnostic`, `full_length`, `section_test`, `strategy`, `review`, `timed_set`, `lesson`, `video`, `simulator`, `game` or `practice`. `section_test` is what a free-plan student gets instead of a due full-length test once their free one is used (while billing is on). It is ranked with the other picks, never a gate, and isn't suggested again for 14 days after a section test is submitted. `start`, when present, is the POST body for `/api/learning/practice/sessions/`. `pick` is `null` when nothing can be assigned. The test is the student's `StudyProfile.primary_exam` (the lead exam for "Both"; the SAT when there is no profile or the student is unsure).
 
 **Order of decisions.**
 1. **Diagnostic.** If the student has no submitted diagnostic for their test, the pick is the diagnostic: take it, or finish the one in progress. Without one there is no evidence to rank by.

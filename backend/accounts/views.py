@@ -283,9 +283,9 @@ class DetailsView(AuthView):
             record(request, "user.reported_under_13", "user", user.pk, user.email, actor=user, actor_type="user")
             from billing.cancel import on_close
 
-            on_close(user, request)  # no charges after closing; a failure is audited for ops
-            user.is_active = False
+            user.is_active = False  # saved first: a webhook that lands during on_close's Stripe calls sees it closed
             user.save(update_fields=["is_active"])
+            on_close(user, request)  # no charges after closing; a failure is audited for ops
             logout(request)
             end_sessions(user)  # every other device too, as ops suspend does
             return Response({"detail": ACCOUNT_CLOSED, "code": "under_13_closed"}, status=status.HTTP_403_FORBIDDEN)

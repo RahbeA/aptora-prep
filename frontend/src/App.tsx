@@ -59,6 +59,7 @@ const ParentDashboard = lazy(() => import("./pages/parent/Dashboard"));
 const ParentStudent = lazy(() => import("./pages/parent/Student"));
 const ParentReports = lazy(() => import("./pages/parent/Reports"));
 const ParentSettings = lazy(() => import("./pages/parent/Settings"));
+const Pay = lazy(() => import("./pages/Pay"));
 const OpsLogin = lazy(() => import("./pages/ops/Login").then((m) => ({ default: m.OpsLogin })));
 const OpsAccept = lazy(() => import("./pages/ops/Login").then((m) => ({ default: m.OpsAccept })));
 const OpsAnalytics = lazy(() => import("./pages/ops/Analytics"));
@@ -160,6 +161,7 @@ export default function App() {
         <Route path={paths.parentStudents} element={<ParentStudent />} />
         <Route path={paths.parentReports} element={<ParentReports />} />
         <Route path={paths.parentSettings} element={<ParentSettings />} />
+        <Route path={paths.pay} element={<Pay />} />
         <Route path={paths.parentNotifications} element={<NotificationsPage role="parent" />} />
 
         {/* System */}

@@ -171,7 +171,7 @@ All of these are logged in `docs/LAUNCH_PLAN.md` §10.
 - `/terms` still mentions "Premium and Family plans" (marked draft pending legal review); it needs your legal wording for Free and Pro.
 - Merge #71 (Playwright step runs even when smoke fails; fail on flaky tests on push). Workflow file.
 - Set `VITE_DESMOS_API_KEY` as a Railway **build** variable (the Dockerfile already accepts it as a build arg). Without it the calculator button stays hidden in production.
-- Billing: when Aptora cancels a duplicate or orphaned subscription, any charge already taken is not refunded automatically. The ops audit (`billing.duplicate_canceled`, `billing.orphan_canceled`) flags each one for a manual refund in the Stripe dashboard.
+- Billing: when Aptora cancels a duplicate, an orphaned (student deleted) or a closed-account (under 13) subscription, any charge already taken is not refunded automatically. The ops audit (`billing.duplicate_canceled`, `billing.orphan_canceled`, `billing.closed_account_canceled`, each with `needs_refund`) flags each one for a manual refund in the Stripe dashboard. For a duplicate, refund its charge. Otherwise refund what was paid for the current billing period (the latest invoice). The emails and Terms §7 promise exactly that. Closing an under-13 account flags every subscription on it, including months-old and self-paid ones. A parent who paid is emailed. A self-paid one gets no email (the closed child's address isn't contacted), and its audit row says to refund the paying card without notice. Whether to narrow that to a just-paid payment only is your call.
 - Whether to delete deactivated under-13 accounts outright.
 - Whether to email Founding 100 people already on the waitlist.
 
