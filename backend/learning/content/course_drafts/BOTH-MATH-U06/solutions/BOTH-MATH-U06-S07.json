@@ -1,0 +1,205 @@
+{
+  "unit_id": "BOTH-MATH-U06",
+  "skill_id": "BOTH-MATH-U06-S07",
+  "lesson_slug": "both-math-interpreting-graphs-and-key-features-of-functions",
+  "questions": [
+    {
+      "slug": "both-math-u06-s07-check-zeros",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "x² - 2x - 8 factors as (x - 4)(x + 2), so f(x) = 0 at x = 4 and x = -2, giving (-2, 0) and (4, 0). Choice 2 flips the signs of the roots; (0, -8) is the y-intercept."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "x^2 - 2x - 8 = (x - 4)(x + 2) = 0 gives x = 4 and x = -2, so the intercepts are (-2, 0) and (4, 0). Choice 2 flips the signs, (0, -8) is the y-intercept, and (1, -9) is the vertex."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s07-check-max",
+      "key": [
+        "7"
+      ],
+      "solver_a": {
+        "answer": "7",
+        "work": "The vertex form -2(x + 1)² + 7 opens downward because -2 < 0, so the maximum is the k-value 7 at x = -1. The squared term is never positive, so g cannot exceed 7."
+      },
+      "solver_b": {
+        "answer": "7",
+        "work": "In vertex form a(x - h)^2 + k with a = -2 < 0, the parabola opens downward, so the maximum is k = 7 at x = -1. The tempting -1 is the x-value, not the maximum value."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s07-check-spot",
+      "key": {
+        "wrong_step": 2,
+        "fix": "Rate of change is output change over input change: 12 / 2 = 6.",
+        "trap": "formula_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "Rate = 12 / 2 = 6"
+        },
+        "work": "Average rate of change is change in output divided by change in input, 12/2 = 6. The student divided input change by output change (2/12); steps 0 and 1 are correct."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "Rate = change in output / change in input = 12 / 2 = 6."
+        },
+        "work": "Steps 0 and 1 correctly find Δf = 12 and Δx = 2. Average rate of change is Δf/Δx, but step 2 flips it to 2/12. The correct rate is 12/2 = 6."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s07-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "trap": "wrong_feature"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "work": "Zeros of (x + 1)(x - 7) are -1 and 7. f(0) = (1)(-7) = -7. The axis is halfway between the zeros, x = 3, and f(3) = (4)(-4) = -16, so the vertex is (3, -16)."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "work": "The zeros of (x + 1)(x - 7) are x = -1 and x = 7, so the x-intercepts are (-1, 0) and (7, 0). f(0) = (1)(-7) = -7, so the y-intercept is (0, -7). The axis is halfway between the zeros, x = (-1 + 7)/2 = 3, and f(3) = (4)(-4) = -16, so the vertex is (3, -16)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s07-mastery-decr",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The parabola opens upward with vertex at x = -(-6)/(2) = 3, so it decreases to the left of the vertex, x < 3. \"y < -7\" describes output values, not an x-interval."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "The parabola opens upward with vertex at x = -b/(2a) = 6/2 = 3, so it decreases to the left of the vertex, x < 3. The minimum value is f(3) = -7, which is why -7 appears in the distractors, but it is a y-value, not an x-bound."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s07-mastery-range",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "|x - 4| is at least 0, with value 0 at x = 4, so h(x) ≥ 0 + 2 = 2 and every value above 2 is reached. y ≥ 4 confuses the horizontal shift with the vertical one."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "|x - 4| is never below 0 and reaches 0 at x = 4, so h(x) is never below 0 + 2 = 2: range y ≥ 2. 'y ≥ 4' mixes up the horizontal shift with the vertical one. 'y ≤ 2' flips the inequality, as though the V opened downward."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s07-mastery-rate",
+      "key": [
+        "9"
+      ],
+      "solver_a": {
+        "answer": "9",
+        "work": "p(5) = 25 + 15 = 40 and p(1) = 1 + 3 = 4, so the rate is (40 - 4)/(5 - 1) = 36/4 = 9. Dividing by 5 instead of 4 would be a common slip."
+      },
+      "solver_b": {
+        "answer": "9",
+        "work": "p(1) = 1 + 3 = 4 and p(5) = 25 + 15 = 40. Average rate = (40 - 4)/(5 - 1) = 36/4 = 9. Using the derivative at a single point, like p'(3) = 9, happens to match here, but the secant slope is the proper method."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s07-mastery-when",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "The vertex is at h = -6/(2·-0.5) = 6 hours, which is within 0 to 12, and 6 hours after 6:00 a.m. is 12:00 noon. The value 68 is the maximum temperature T(6), not a time."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "The parabola opens down, so its maximum is at the vertex h = -b/(2a) = -6/(2 x -0.5) = 6. Six hours after 6:00 a.m. is 12:00 noon. 68 is the temperature T(6) = -18 + 36 + 50, not a time. 6:00 p.m. is h = 12, where T has dropped back to 50."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s07-mastery-sign",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "The zeros are -2, 1 and 4. Testing x = 0 gives (2)(-1)(-4) = 8 > 0, so f > 0 on -2 < x < 1. For x < -2 all three factors are negative, giving a negative product; 1 < x < 4 gives one negative factor."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Zeros are at -2, 1 and 4, and the leading term is positive x^3, so f is positive for x > 4, negative between 1 and 4, positive between -2 and 1, and negative below -2. So -2 < x < 1 works for every x. -4 < x < -1 straddles the zero at -2, where f changes sign."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

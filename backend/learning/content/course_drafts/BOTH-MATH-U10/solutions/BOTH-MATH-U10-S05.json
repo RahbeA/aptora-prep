@@ -1,0 +1,196 @@
+{
+  "unit_id": "BOTH-MATH-U10",
+  "skill_id": "BOTH-MATH-U10-S05",
+  "lesson_slug": "both-math-right-triangle-trigonometry",
+  "questions": [
+    {
+      "slug": "both-math-u10-s05-check-ratio",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "tan = opposite/adjacent = 9/40."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "tan = opposite/adjacent = 9/40."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s05-check-cofunction",
+      "key": [
+        "13"
+      ],
+      "solver_a": {
+        "answer": "13",
+        "work": "Acute angles sum to 90: 6k+12 = 90, k = 13."
+      },
+      "solver_b": {
+        "answer": "13",
+        "work": "Acute angles sum to 90: 6k + 12 = 90, k = 13."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s05-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "sin A = 33/65, cos A = 56/65, tan A = 33/56."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "sin A = 33/65, cos A = 56/65, tan A = 33/56."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s05-check-fix",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "wrong_ratio"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Height is opposite the 12 degree angle and the ramp is the hypotenuse, so height = 15 sin 12."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Height is opposite the angle with the ramp as hypotenuse: height = 15 sin 12 degrees."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s05-m-elevation",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "tan 40 = h/80, so h = 80 tan 40."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "tan 40 = height/80, so height = 80 tan 40 degrees."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s05-m-tan",
+      "key": [
+        "45/28",
+        "1.607",
+        "1.6071"
+      ],
+      "solver_a": {
+        "answer": "45/28",
+        "work": "Opposite = sqrt(53^2-28^2) = sqrt(2025) = 45, so tan A = 45/28 (about 1.607)."
+      },
+      "solver_b": {
+        "answer": "45/28",
+        "work": "Opposite = sqrt(53^2 - 28^2) = sqrt(2025) = 45, so tan A = 45/28."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s05-m-adjacent",
+      "key": [
+        "28"
+      ],
+      "solver_a": {
+        "answer": "28",
+        "work": "cos A = 0.8 (since sin A = 0.6), so adjacent leg = 35*0.8 = 28."
+      },
+      "solver_b": {
+        "answer": "28",
+        "work": "sin A = 0.6 means cos A = 0.8; adjacent leg = 35 * 0.8 = 28."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s05-m-ladder",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The 9 ft height is opposite the ground angle and 13 is the hypotenuse, so angle = sin^-1(9/13). sin^-1(13/9) is undefined."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Height 9 is opposite the ground angle and 13 is the hypotenuse: sin^-1(9/13). sin^-1(13/9) is undefined."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s05-m-identity",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Cofunction identity: sin t = cos(90-t). tan is sin/cos not cos/sin; sin+cos=1 fails in general."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Cofunction identity sin θ = cos(90 - θ) always holds; tan is sin/cos, not cos/sin; the others fail generally."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

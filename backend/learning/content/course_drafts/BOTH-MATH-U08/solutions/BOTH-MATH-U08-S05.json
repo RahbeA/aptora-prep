@@ -1,0 +1,222 @@
+{
+  "unit_id": "BOTH-MATH-U08",
+  "skill_id": "BOTH-MATH-U08-S05",
+  "lesson_slug": "both-math-two-way-tables",
+  "questions": [
+    {
+      "slug": "both-math-u08-s05-check-weekend",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Weekend rentals total 90, and members made 36 of them: 36/90 = 2/5. 3/10 is 36/120, the share of member rentals made on the weekend, the reverse condition."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Weekend rentals total 90 and members made 36 of them. 36/90 = 2/5. 9/50 uses all 200 rentals as the base (36/200), and 3/10 uses members' total (36/120)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s05-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "wrong_condition"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "All weekend rentals: 90 of 200. Member rentals on weekend: 36 of the 120 member rentals. Weekend rentals by members: 36 of the 90 weekend rentals. Member-and-weekend out of everything: 36 of 200. 120/200 is left over."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "All rentals on weekend: 90 out of 200 total. Member rentals on weekend: 36 of the 120 member rentals. Weekend rentals by members: 36 of the 90 weekend rentals. Member-and-weekend out of everything: 36/200. The leftover 120/200 is the member share of all rentals."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s05-check-missing",
+      "key": [
+        "7"
+      ],
+      "solver_a": {
+        "answer": "7",
+        "work": "Adopted dogs = 98 - 41 = 57, so dogs not adopted = 64 - 57 = 7. Subtracting 41 from 64 would mix cats with dogs."
+      },
+      "solver_b": {
+        "answer": "7",
+        "work": "Adopted dogs = 98 adopted - 41 adopted cats = 57. Dogs not adopted = 64 - 57 = 7. A common slip is subtracting from the wrong total: 150 - 98 = 52 counts all unadopted animals, not just the dogs."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s05-check-spot",
+      "key": {
+        "wrong_step": 2,
+        "fix": "18/30 = 60% and 25/50 = 50%, so a raised bed is more likely",
+        "trap": "counts_not_rates"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "Compare rates: 18/30 = 60% > 25/50 = 50%, so a raised bed is more likely."
+        },
+        "work": "Likelihood depends on proportions, not raw counts. 18/30 = 0.6 beats 25/50 = 0.5, so the raised bed is more likely; steps 0 and 1 copy the counts correctly."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "Compare rates, not counts: 18/30 = 60% beats 25/50 = 50%, so a raised bed is more likely to grow flowers."
+        },
+        "work": "Steps 0 and 1 copy the counts correctly. Step 2 compares raw counts (25 > 18), but likelihood depends on proportions within each group. 18/30 = 0.6 and 25/50 = 0.5, so raised beds are more likely."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s05-m-flu",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The condition is \"caught the flu\": 40 patients, 12 of whom had the shot, so 12/40 = 3/10. 1/20 is 12/240, the flu rate among shot patients."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Of the 40 who caught the flu, 12 had a shot: 12/40 = 3/10. 1/20 is 12/240, the flu rate among the shot group, which answers the reversed question, and 3/100 is 12/400 out of everyone."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s05-m-rates",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "No-shot flu rate = 28/160 = 0.175; shot flu rate = 12/240 = 0.05. 0.175/0.05 = 3.5. Comparing raw counts 28/12 ≈ 2.3 ignores the different group sizes."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "No-shot rate = 28/160 = 0.175; shot rate = 12/240 = 0.05; 0.175/0.05 = 3.5. 2.3 comes from comparing raw counts 28/12, and 0.3 inverts the ratio."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s05-m-bakery",
+      "key": [
+        "105"
+      ],
+      "solver_a": {
+        "answer": "105",
+        "work": "Croissants sold in the morning = 130 - 55 = 75, so morning muffins = 180 - 75 = 105. Total muffins (170) minus afternoon is another route to the same 105."
+      },
+      "solver_b": {
+        "answer": "105",
+        "work": "Morning croissants = 130 - 55 = 75. Morning muffins = 180 - 75 = 105. Check: total muffins 170, afternoon muffins 170 - 105 = 65, and 55 + 65 = 120 = 300 - 180."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s05-m-ebook",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Of the 300 adults 18 and older, 132 borrowed: 132/300 = 0.44 = 44%. 29% is 132/450, using all card holders as the base."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Use the '18 and older' row: 132 borrowed out of a row total of 300, and 132/300 = 0.44 = 44%. 29% would come from 132/450, the grand total. 75% and 67% come from other mismatched ratios (for example 132/177 ≈ 75%)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s05-m-not",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The pick is from the 273 who did not borrow, and 105 of them are under 18, so 105/273. 105/150 conditions on being under 18 instead."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "\"Given that the person did not borrow\" limits the group to the \"Did not\" column total of 273. Of those, 105 are under 18, so the probability is 105/273. 105/150 uses the under-18 row total, which answers a different question. 105/450 uses all card holders."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s05-m-joint",
+      "key": [
+        "57",
+        "57%"
+      ],
+      "solver_a": {
+        "answer": "57",
+        "work": "Flu shot and no flu is 228 patients, and 228/400 = 0.57 = 57%. 228/240 = 95% would use only the shot group as the base."
+      },
+      "solver_b": {
+        "answer": "57",
+        "work": "Flu shot and did not catch the flu is 228 patients. 228/400 = 0.57, which is 57 percent. Using 228/240 (95%) would wrongly restrict the base to shot recipients."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

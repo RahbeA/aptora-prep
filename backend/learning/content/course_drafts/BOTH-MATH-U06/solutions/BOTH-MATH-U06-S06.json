@@ -1,0 +1,240 @@
+{
+  "unit_id": "BOTH-MATH-U06",
+  "skill_id": "BOTH-MATH-U06-S06",
+  "lesson_slug": "both-math-graph-transformations",
+  "questions": [
+    {
+      "slug": "both-math-u06-s06-check-right",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Shifting right 5 replaces x with x - 5: g(x) = f(x - 5)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "A shift right by 5 replaces x with x - 5: g(x) = f(x - 5)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s06-check-moves",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "f(x) + 3 is up 3; f(x + 3) is left 3; -f(x) flips over the x-axis; f(-x) flips over the y-axis."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "f(x) + 3 moves up 3; f(x + 3) moves left 3; -f(x) flips over the x-axis; f(-x) flips over the y-axis."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s06-check-vertex-tap",
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "sign_error"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "y = (x - h)^2 + k has vertex (h, k), so the vertex is (4, 9)."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "y = (x - h)^2 + k has vertex (h, k), so (x - 4)^2 + 9 has vertex (4, 9)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s06-check-shift-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "Moving left subtracts from x: (6 - 2, 1) = (4, 1)",
+        "trap": "wrong_direction"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Left 2 means subtract 2 from x: (6 - 2, 1) = (4, 1)."
+        },
+        "work": "Step 0 is right (f(x + 2) moves left 2), but step 1 moved the point right. The correct point is (4, 1)."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Moving left 2 subtracts 2 from x: (6 - 2, 1) = (4, 1)."
+        },
+        "work": "Step 0 (left 2) is right, but the student then added 2 to x. g(4) = f(6) = 1, so (4, 1)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s06-mastery-vertex-shift",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Vertex of f is (2, 3). Left 6 and down 2 gives (-4, 1)."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "f has vertex (2, 3). Left 6 and down 2 gives (2 - 6, 3 - 2) = (-4, 1)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s06-mastery-flip-then-up",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "At x = 3, -f(3) + 2 = -(-4) + 2 = 6, so (3, 6)."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "At x = 3, -f(3) + 2 = -(-4) + 2 = 6, so (3, 6)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s06-mastery-stretch",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "New graph y = 3|x| + 2. At x = -2: 3(2) + 2 = 8, so (-2, 8). (2, 4) would need 8."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "New graph is y = 3|x| + 2. At x = -2, y = 3(2) + 2 = 8, so (-2, 8). (2, 4) gives 8, not 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s06-mastery-intercepts",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "f(x - 3) shifts right 3, so zeros move to -1 + 3 = 2 and 5 + 3 = 8."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "f(x - 3) shifts right 3, so the zeros move to -1 + 3 = 2 and 5 + 3 = 8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s06-mastery-zeros-vertex",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "2(x + 1)^2 = 8 gives (x + 1)^2 = 4, so x = 1 or x = -3. Distance = 4."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "2(x + 1)^2 = 8 gives (x + 1)^2 = 4, so x = 1 or x = -3. Distance is 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s06-mastery-table",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "g(0) = f(1) - 4 = -2 - 4 = -6."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "g(0) = f(1) - 4 = -2 - 4 = -6."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s06-mastery-shift-spr",
+      "key": [
+        "20"
+      ],
+      "solver_a": {
+        "answer": "20",
+        "work": "g(1) = f(1 - 4) = f(-3) = 9 + 11 = 20."
+      },
+      "solver_b": {
+        "answer": "20",
+        "work": "g(1) = f(1 - 4) = f(-3) = 9 + 11 = 20."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

@@ -154,7 +154,10 @@ class Learner:
             self.prereqs[post].append(pre)
             self.unlocks[pre].append(post)
         self.lessons_by_skill = defaultdict(list)
-        for lesson_id, skill_id in Lesson.skills.through.objects.values_list("lesson_id", "skill_id"):
+        # Only lessons students can open: a prerequisite whose lesson is still a draft (or archived) teaches
+        # nothing yet, so it can't lock anything (publishing is unit by unit, not in prerequisite order).
+        for lesson_id, skill_id in Lesson.skills.through.objects.filter(
+                lesson__status=Lesson.Status.PUBLISHED, lesson__archived=False).values_list("lesson_id", "skill_id"):
             self.lessons_by_skill[skill_id].append(lesson_id)
         self.progress = {p.lesson_id: p for p in LessonProgress.objects.filter(user=user)}
 

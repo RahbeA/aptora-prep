@@ -1,0 +1,194 @@
+{
+  "unit_id": "ACT-MATH-U03",
+  "skill_id": "ACT-MATH-U03-S02",
+  "lesson_slug": "act-math-trig-identities",
+  "questions": [
+    {
+      "slug": "act-math-u03-s02-check-pyth",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "1 - sin^2 x = cos^2 x by the Pythagorean identity."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "1 - sin^2 x = cos^2 x by the Pythagorean identity. cos x is missing the square; sin^2 x - 1 is the negative."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u03-s02-check-value",
+      "key": [
+        "40/41"
+      ],
+      "solver_a": {
+        "answer": "40/41",
+        "work": "cos = sqrt(1 - 81/1681) = sqrt(1600/1681) = 40/41, positive since acute."
+      },
+      "solver_b": {
+        "answer": "40/41",
+        "work": "cos^2 = 1 - 81/1681 = 1600/1681, so cos = 40/41 (positive since acute)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u03-s02-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "sin/cos = tan; 1/cos = sec; 2 sin cos = sin 2x."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "sin/cos = tan; 1/cos = sec; 2 sin cos = sin 2x."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u03-s02-check-fix",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "quadrant_sign"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "cos^2 = 3600/3721 is right, but cosine is negative in quadrant II, so cos θ = -60/61."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "cos^2 = 3600/3721 gives |cos| = 60/61, but cosine is negative in quadrant II, so cos = -60/61."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u03-s02-m-double",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "sin 2x = 2(0.6)(0.8) = 0.96."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "sin 2x = 2 sin x cos x = 2(0.6)(0.8) = 0.96."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u03-s02-m-simplify",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "tan x cos x = (sin x / cos x) cos x = sin x."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "tan x cos x = (sin x / cos x) cos x = sin x."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u03-s02-m-cofunction",
+      "key": [
+        "62"
+      ],
+      "solver_a": {
+        "answer": "62",
+        "work": "sin a = cos(90 - a), so k = 90 - 28 = 62."
+      },
+      "solver_b": {
+        "answer": "62",
+        "work": "sin a = cos(90 - a), so k = 90 - 28 = 62."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u03-s02-m-sec",
+      "key": [
+        "5"
+      ],
+      "solver_a": {
+        "answer": "5",
+        "work": "sec^2 = 1 + tan^2 = 1 + 4 = 5."
+      },
+      "solver_b": {
+        "answer": "5",
+        "work": "sec^2 = 1 + tan^2 = 1 + 4 = 5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u03-s02-m-quadrant",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "sin > 0 in I and II; tan < 0 in II and IV; both hold in II."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "sin > 0 in I and II; tan < 0 in II and IV; both hold only in quadrant II."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

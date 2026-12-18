@@ -1,0 +1,78 @@
+/** Pure helpers for the passage highlighter (testTools.tsx), kept apart so node can test them. */
+export type Range3 = [number, number, number]; // [paragraph index, start, end]
+
+/** Merge (or, when every selected character is already highlighted, remove) ranges. */
+export function toggleRanges(have: Range3[], add: Range3[]): Range3[] {
+  const covered = add.every(([p, s, e]) => {
+    const spans = have.filter((h) => h[0] === p).sort((a, b) => a[1] - b[1]);
+    let at = s;
+    for (const [, hs, he] of spans) {
+      if (hs > at) break;
+      at = Math.max(at, he);
+      if (at >= e) return true;
+    }
+    return at >= e;
+  });
+  const byPara = new Map<number, [number, number][]>();
+  for (const [p, s, e] of have) byPara.set(p, [...(byPara.get(p) || []), [s, e]]);
+  for (const [p, s, e] of add) {
+    const spans = byPara.get(p) || [];
+    if (covered) {
+      byPara.set(p, spans.flatMap(([hs, he]): [number, number][] => {
+        if (he <= s || hs >= e) return [[hs, he]];
+        return [...(hs < s ? [[hs, s] as [number, number]] : []), ...(he > e ? [[e, he] as [number, number]] : [])];
+      }));
+    } else {
+      const all = [...spans, [s, e] as [number, number]].sort((a, b) => a[0] - b[0]);
+      const merged: [number, number][] = [];
+      for (const [hs, he] of all) {
+        const top = merged[merged.length - 1];
+        if (top && hs <= top[1]) top[1] = Math.max(top[1], he);
+        else merged.push([hs, he]);
+      }
+      byPara.set(p, merged);
+    }
+  }
+  return [...byPara.entries()].flatMap(([p, spans]) => spans.filter(([s, e]) => e > s).map(([s, e]) => [p, s, e] as Range3)).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+}
+
+/**
+ * Saves tool updates one at a time per key (a question's eliminations, a passage's highlights). Each update
+ * carries the key's whole list, so two quick changes sent together could land out of order and the older one
+ * would win. Here a change made while that key is saving waits, and only the newest waiting change is sent.
+ * `saved` runs for each update the server took; `failed` runs when a save is refused, after dropping any
+ * change waiting behind it, so the caller can put the screen back to the last saved value.
+ */
+export function createKeyedSaver<U>(opts: {
+  key: (u: U) => string;
+  send: (u: U) => Promise<unknown>;
+  saved: (u: U) => void;
+  failed: (u: U) => void;
+}): (u: U) => void {
+  const inflight = new Set<string>();
+  const waiting = new Map<string, U>();
+  const flush = (u: U) => {
+    const k = opts.key(u);
+    inflight.add(k);
+    opts.send(u).then(
+      () => {
+        inflight.delete(k);
+        opts.saved(u);
+        const next = waiting.get(k);
+        if (next !== undefined) {
+          waiting.delete(k);
+          flush(next);
+        }
+      },
+      () => {
+        inflight.delete(k);
+        waiting.delete(k);
+        opts.failed(u);
+      },
+    );
+  };
+  return (u: U) => {
+    if (inflight.has(opts.key(u))) waiting.set(opts.key(u), u);
+    else flush(u);
+  };
+}

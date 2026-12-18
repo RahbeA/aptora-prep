@@ -1,0 +1,205 @@
+{
+  "unit_id": "BOTH-MATH-U01",
+  "skill_id": "BOTH-MATH-U01-S01",
+  "lesson_slug": "both-math-solving-linear-equations-in-one-variable",
+  "questions": [
+    {
+      "slug": "both-math-u01-s01-check-negative-x",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "-4x = 28, so x = -7."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "-4x = 37 - 9 = 28, so x = -7."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s01-check-steps",
+      "key": {
+        "order": [
+          2,
+          3,
+          1,
+          0
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            2,
+            3,
+            1,
+            0
+          ]
+        },
+        "work": "Distribute: 3x + 6 = x + 14; subtract x: 2x + 6 = 14; subtract 6: 2x = 8; divide by 2: x = 4."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            2,
+            3,
+            1,
+            0
+          ]
+        },
+        "work": "Distribute: 3x + 6 = x + 14; subtract x: 2x + 6 = 14; subtract 6: 2x = 8; divide by 2: x = 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s01-check-both-sides-tap",
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "sign_error"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "2x = -12, so x = -6. Check: 5(-6) + 2 = -28 = 3(-6) - 10."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "5x - 3x = -10 - 2 gives 2x = -12, so x = -6. Check: -28 = -28."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s01-check-fraction-spot",
+      "key": {
+        "wrong_step": 0,
+        "fix": "Multiply every term, including 7: 3x + 28 = 64, so x = 12",
+        "trap": "partial_step"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 0,
+          "fix": "Multiplying every term by 4 gives 3x + 28 = 64, so 3x = 36 and x = 12."
+        },
+        "work": "Step 0 forgets to multiply the 7 by 4."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 0,
+          "fix": "Multiplying every term by 4 gives 3x + 28 = 64, so 3x = 36 and x = 12."
+        },
+        "work": "The 7 must also be multiplied by 4. Check: 3(12)/4 + 7 = 16."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s01-mastery-distribute",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "6x - 15 = 4x + 7, so 2x = 22 and x = 11."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "6x - 15 = 4x + 7, so 2x = 22 and x = 11."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s01-mastery-minus-bracket",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "5 - 3x - 1 = 2x - 6, so 4 - 3x = 2x - 6, 10 = 5x, x = 2."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "5 - 3x - 1 = 4 - 3x = 2x - 6, so 10 = 5x and x = 2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s01-mastery-fractions",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Multiply by 4: 3x - 1 = 2x + 10, so x = 11."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Multiply by 4: 3x - 1 = 2(x + 5) = 2x + 10, so x = 11."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s01-mastery-expression",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "6x = 27 so 2x = 9 and 2x - 1 = 8."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "6x = 27, x = 4.5, so 2x - 1 = 8. (Or divide 6x - 4 = 23 by 3: 2x - 4/3 = 23/3, 2x = 9.)"
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s01-mastery-decimals",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "0.4x + 6 = 0.6x + 2, so 4 = 0.2x and x = 20."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "0.4x + 6 = 0.6x + 2, so 4 = 0.2x and x = 20."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s01-mastery-find-k",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "2(3 + k) = 15 - 7 = 8, so 3 + k = 4 and k = 1."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "2(3 + k) = 5(3) - 7 = 8, so 3 + k = 4 and k = 1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s01-mastery-solve-spr",
+      "key": [
+        "6.5",
+        "13/2"
+      ],
+      "solver_a": {
+        "answer": "6.5",
+        "work": "4x = 26, so x = 6.5 (13/2)."
+      },
+      "solver_b": {
+        "answer": "6.5",
+        "work": "4x = 26, so x = 6.5 (13/2)."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

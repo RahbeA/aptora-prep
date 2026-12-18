@@ -1,0 +1,216 @@
+{
+  "unit_id": "ACT-MATH-U05",
+  "skill_id": "ACT-MATH-U05-S03",
+  "lesson_slug": "act-math-compound-events-and-or-complements-and-independence",
+  "questions": [
+    {
+      "slug": "act-math-u05-s03-check-complement",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "1 - (0.65)^2 = 1 - 0.4225 = 0.5775."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "P(no rain both days) = 0.65^2 = 0.4225, so P(at least one) = 1 - 0.4225 = 0.5775."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s03-check-or",
+      "key": [
+        "13/40",
+        ".325",
+        "0.325"
+      ],
+      "solver_a": {
+        "answer": "13/40",
+        "work": "Multiples of 4: 10; of 6: 6; of both (12): 3. 10 + 6 - 3 = 13, so 13/40 = 0.325."
+      },
+      "solver_b": {
+        "answer": "13/40",
+        "work": "Multiples of 4: 10; of 6: 6; of both (12): 3. 10 + 6 - 3 = 13, so 13/40 (= 0.325)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s03-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "Independent AND multiplies; OR uses inclusion-exclusion; NOT is 1 - P(A)."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "Independent AND multiplies; OR uses P(A) + P(B) - P(A and B); complement is 1 - P(A)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s03-check-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "After an even card is drawn, 4 even cards are left out of 9: 4/9. Both even: 5/10 x 4/9 = 2/9.",
+        "trap": "with_replacement"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "After one even card is removed, 4 of 9 remain even: 4/9, so both even = 5/10 x 4/9 = 2/9."
+        },
+        "work": "Without replacement, the second draw has 9 cards with 4 even."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Without replacement, 4 evens remain out of 9: 4/9, so both even = 5/10 × 4/9 = 2/9."
+        },
+        "work": "After an even card is removed, only 4 of the remaining 9 are even."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s03-m-or-independent",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "0.6 + 0.25 - 0.6(0.25) = 0.85 - 0.15 = 0.70."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "P(A or B) = 0.6 + 0.25 - 0.6(0.25) = 0.85 - 0.15 = 0.70."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s03-m-at-least-six",
+      "key": [
+        "91/216",
+        ".4212",
+        ".4213",
+        "0.4212",
+        "0.4213"
+      ],
+      "solver_a": {
+        "answer": "91/216",
+        "work": "1 - (5/6)^3 = 1 - 125/216 = 91/216, about 0.4213."
+      },
+      "solver_b": {
+        "answer": "91/216",
+        "work": "P(no 6 in 3 rolls) = (5/6)^3 = 125/216, so P(at least one 6) = 91/216 (about 0.4213)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s03-m-spinner",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Pairs summing to 8: (3,5), (4,4), (5,3): 3 of 25 outcomes."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Sums of 8: (3,5), (4,4), (5,3), 3 of 25 outcomes, so 3/25."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s03-m-socks",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Both black 6/10 x 5/9 = 1/3; both white 4/10 x 3/9 = 2/15; total 7/15."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Both black: (6/10)(5/9) = 30/90. Both white: (4/10)(3/9) = 12/90. Total 42/90 = 7/15."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s03-m-free-throws",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "P(all 3 made) = 0.7^3 = 0.343; at least one miss = 1 - 0.343 = 0.657."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "P(makes all 3) = 0.7^3 = 0.343, so P(misses at least one) = 0.657."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s03-m-find-b",
+      "key": [
+        "0.4",
+        ".4",
+        "2/5"
+      ],
+      "solver_a": {
+        "answer": "0.4",
+        "work": "P(B) = 0.12/0.3 = 0.4."
+      },
+      "solver_b": {
+        "answer": "0.4",
+        "work": "P(A and B) = P(A)P(B), so P(B) = 0.12/0.3 = 0.4."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

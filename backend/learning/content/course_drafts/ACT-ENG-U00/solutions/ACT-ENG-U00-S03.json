@@ -1,0 +1,164 @@
+{
+  "unit_id": "ACT-ENG-U00",
+  "skill_id": "ACT-ENG-U00-S03",
+  "lesson_slug": "act-eng-when-the-shortest-correct-answer-wins",
+  "questions": [
+    {
+      "slug": "act-eng-u00-s03-check-shed",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "'small, little' is redundant; 'small' alone is concise. C and D are wordy/redundant."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "'small, little' and 'tiny, small' are redundant; 'small in size' is wordy. 'small' is concise."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u00-s03-check-routine",
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "Sort by length, test the shortest, if it fails move to the next shortest, pick the first fully correct one."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "Sort by length, test the shortest, move to the next shortest if it fails, pick the first fully correct choice."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u00-s03-check-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "Test B in the sentence first: \"Since the gym was closed, practiced in the parking lot\" has no subject, so B is out and A is the answer.",
+        "trap": "fragment"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Shortest does not always win: B drops the subject ('practiced in the parking lot' has no subject after the intro clause), so test the next shortest, A (NO CHANGE), which is correct."
+        },
+        "work": "Step 2 picks B without testing it; B leaves the sentence without a subject. A is the answer."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Shortest wins only if it is correct; B drops the subject (no one 'practiced'), so test the next shortest, A (NO CHANGE), which is correct."
+        },
+        "work": "B 'practiced' leaves the main clause without a subject. The shortest correct choice is A."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u00-s03-check-which",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "When all choices are correct and equivalent, ACT prefers the most concise one."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "When all choices are correct and mean the same, the most concise (shortest) is best."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u00-s03-mastery-raise",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "'raise and collect' is redundant; 'raise' alone is concise and complete."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "'raise and collect' is redundant; 'raise' alone says it."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u00-s03-mastery-rangers",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "'the rangers, they' doubles the subject; B drops the subject; D makes a fragment. 'the rangers closed' is correct."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "'the rangers, they closed' has a redundant pronoun; 'closed' alone lacks a subject; 'the rangers who closed' makes a fragment. 'the rangers closed' works."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u00-s03-mastery-mural",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "'repainted' already means painted again, so 'a second time'/'again' is redundant."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "'repainted' already means painted again, so 'a second time' or 'again' is redundant. 'repainted the mural' is concise."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u00-s03-mastery-doc",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "A documentary is a film; the inserted clause is redundant. Just 'documentary'."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "A documentary is by definition a film, so the phrase is redundant; 'documentary' alone is best."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u00-s03-mastery-delete",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "DELETE drops needed meaning (the date that 'On that date' refers to), so rule it out and test the next shortest."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "DELETE drops needed meaning (the date the next sentence refers to), so rule it out and test the next shortest."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

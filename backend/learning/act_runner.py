@@ -19,6 +19,7 @@ from django.db.models import Count
 from django.utils import timezone
 from rest_framework.exceptions import APIException, ValidationError
 
+from learning import test_tools
 from learning.act_dx import _passage_payload, _question_public
 from learning.hooks import attempt_graded
 from learning.models import (
@@ -61,9 +62,10 @@ def forms():
     )
 
 
-def _section_rows(form, counts):
+def _section_rows(form, counts, extended=False):
+    timing = Attempt(extended_time=extended)  # the student's own limit: time and a half with extended time
     return [{"key": SECTION_KEY[fs.section.slug], "slug": fs.section.slug, "name": fs.section.name,
-             "minutes": fs.time_minutes, "questions": counts.get(fs.id, 0)}
+             "minutes": test_tools.seconds(timing, fs.time_minutes) // 60, "questions": counts.get(fs.id, 0)}
             for fs in form.form_sections.all() if fs.section.slug in SECTION_KEY]
 
 
@@ -72,12 +74,13 @@ def catalog(user):
     attempts = list(Attempt.objects.filter(user=user, kind__in=KINDS, exam=Exam.ACT).order_by("-started_at"))
     counts = dict(Question.all_objects.filter(form_section__form__exam=Exam.ACT).values("form_section").annotate(n=Count("id"))
                   .values_list("form_section", "n"))
+    extended = test_tools.extended_pref(user)
     out = []
     for f in forms():
         mine = [a for a in attempts if a.practice_form_id == f.id]
         out.append({
             "code": f.code,
-            "sections": _section_rows(f, counts),
+            "sections": _section_rows(f, counts, extended),
             "open": [{"id": a.id, "kind": a.kind, "section": (a.results or {}).get("only")} for a in mine
                      if a.status == Attempt.Status.IN_PROGRESS],
             "done": [{"id": a.id, "kind": a.kind, "section": (a.results or {}).get("only"),
@@ -130,10 +133,11 @@ def start(user, form_code, section=None):
                 raise ValidationError(f"{form.code} {fs.section.name} has no score table yet.")
             tables[fs.id] = table
         qids = list(Question.all_objects.filter(form_section__in=sections).order_by("form_section__order", "num").values_list("id", flat=True))
-        seconds = sum(fs.time_minutes * 60 for fs in sections)
+        extended = test_tools.extended_pref(user)
+        seconds = sum(test_tools.seconds(Attempt(extended_time=extended), fs.time_minutes) for fs in sections)
         try:
             attempt = Attempt.objects.create(
-                user=user, kind=kind, exam=Exam.ACT, practice_form=form, question_ids=qids,
+                user=user, kind=kind, exam=Exam.ACT, practice_form=form, question_ids=qids, extended_time=extended,
                 time_limit=seconds, time_left=seconds, current=0, current_module=SECTION_KEY[sections[0].section.slug],
                 results={"only": only} if only else {},
             )
@@ -155,7 +159,7 @@ def _open_section(attempt):
 
 
 def _limit(asec):
-    return asec.form_section.time_minutes * 60
+    return test_tools.seconds(asec.attempt, asec.form_section.time_minutes)
 
 
 def remaining_seconds(asec, now=None):
@@ -228,8 +232,10 @@ def state_payload(attempt):
         **base,
         "phase": "section",
         "section": {"key": SECTION_KEY.get(fs.section.slug, fs.section.slug), "slug": fs.section.slug, "name": fs.section.name,
-                    "minutes": fs.time_minutes, "directions": fs.directions,
+                    "minutes": _limit(asec) // 60, "directions": fs.directions,
                     "index": sections.index(asec), "count": len(sections)},
+        "extended_time": attempt.extended_time,
+        "tools": test_tools.payload(attempt, fs.section.slug, [q.id for q in qs]) if started else {"highlights": {}, "eliminated": {}},
         "sections": [{"key": SECTION_KEY.get(s.form_section.section.slug), "name": s.form_section.section.name,
                       "done": s.submitted_at is not None} for s in sections],
         "started": started,
@@ -330,6 +336,15 @@ def save_graph(attempt, question_id, graph):
 
 
 @transaction.atomic
+def save_tools(attempt, data):
+    """An eliminator or highlighter update for the open section. Returns the section's tools."""
+    attempt, asec = _writable_section(attempt)
+    qs = _own_questions(asec)
+    refs = {q.form_passage.ref for q in qs if q.form_passage_id}
+    return test_tools.apply(attempt, asec.form_section.section.slug, data, {q.id: len(q.choices) for q in qs}, refs)
+
+
+@transaction.atomic
 def save_position(attempt, current):
     attempt, asec = _writable_section(attempt)
     n = Question.all_objects.filter(form_section=asec.form_section).count()
@@ -366,6 +381,10 @@ def submit_section(attempt, section, only_if_expired=False):
     Answer.objects.filter(id__in=right).update(correct=True)
     Answer.objects.filter(attempt=attempt, question__in=qs).exclude(id__in=right).update(correct=False)
     raw = len(right)
+    from learning.services import record_timed_study
+
+    record_timed_study(attempt.user, asec.started_at, _limit(asec), Answer.objects.filter(attempt=attempt, question__in=qs),
+                       timed_out=expired)
     asec.raw_score = raw
     asec.scale_score = scale_for(asec.score_table, raw)
     asec.submitted_at = timezone.now()

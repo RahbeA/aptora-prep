@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import admin_views as a, auth_views as auth, content as c, control_views as ctl, database as db, views as v
+from . import admin_views as a, auth_views as auth, content as c, control_views as ctl, database as db, publish_queue as pq, views as v
 
 urlpatterns = [
     # Sign-in and invites
@@ -35,6 +35,10 @@ urlpatterns = [
     path("content/lesson/<str:key>/status/", c.LessonStatusView.as_view()),
     path("content/<str:kind>/<str:key>/", c.ItemView.as_view()),
     path("content/<str:kind>/<str:key>/<str:action>/", c.ItemActionView.as_view()),
+    # Publish queue (course-map drafts, one unit at a time)
+    path("publish-queue/", pq.QueueView.as_view()),
+    path("publish-queue/<str:unit>/", pq.UnitView.as_view()),
+    path("publish-queue/<str:unit>/<str:action>/", pq.UnitActionView.as_view()),
     # Audit
     path("audit/", a.AuditView.as_view()),
     path("audit/<int:pk>/pin/", a.AuditPinView.as_view()),

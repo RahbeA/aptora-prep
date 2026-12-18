@@ -210,3 +210,9 @@ html.a11y-dyslexia .font-passage { font-family: Verdana, Tahoma, "Segoe UI", san
 
 /* Admin console table density (Settings > Preferences) */
 .ops-compact .ops-table td { padding-top: 4px; padding-bottom: 4px; }
+
+/* Passage highlighter in the ACT runners (components/learn/testTools.tsx). */
+::highlight(aptora-passage) {
+  background-color: #fde68a;
+  color: inherit;
+}

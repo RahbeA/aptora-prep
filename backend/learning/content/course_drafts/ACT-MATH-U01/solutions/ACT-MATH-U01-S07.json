@@ -1,0 +1,194 @@
+{
+  "unit_id": "ACT-MATH-U01",
+  "skill_id": "ACT-MATH-U01-S07",
+  "lesson_slug": "act-math-vectors",
+  "questions": [
+    {
+      "slug": "act-math-u01-s07-check-scalar",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "-3<4, -1> = <-12, 3>."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "-3<4, -1> = <-12, 3>."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s07-check-length",
+      "key": [
+        "37"
+      ],
+      "solver_a": {
+        "answer": "37",
+        "work": "sqrt(144 + 1225) = sqrt(1369) = 37."
+      },
+      "solver_b": {
+        "answer": "37",
+        "work": "sqrt(144 + 1225) = sqrt(1369) = 37."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s07-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "u+v = <4, 2>; u-v = <-2, 6>; 2u = <2, 8>."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "u + v = <4, 2>; u - v = <-2, 6>; 2u = <2, 8>."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s07-check-spot",
+      "key": {
+        "wrong_step": 0,
+        "fix": "From A to B is end minus start: B - A = <-4, -3>. The magnitude is still 5.",
+        "trap": "wrong_order"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 0,
+          "fix": "Vector from A to B is B - A = <-1 - 3, 2 - 5> = <-4, -3>."
+        },
+        "work": "The vector from A to B is B minus A, not A minus B. The magnitude 5 happens to be unchanged, but the vector is <-4, -3>."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 0,
+          "fix": "Vector from A to B is B - A = <-1 - 3, 2 - 5> = <-4, -3>."
+        },
+        "work": "The vector from A to B is B - A, not A - B. Magnitude is still 5, but the vector is <-4, -3>."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s07-m-unit",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "|<20, -21>| = sqrt(400 + 441) = sqrt(841) = 29, so the unit vector is <20/29, -21/29>."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Magnitude = sqrt(400 + 441) = sqrt(841) = 29, so the unit vector is <20/29, -21/29>."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s07-m-find-k",
+      "key": [
+        "12"
+      ],
+      "solver_a": {
+        "answer": "12",
+        "work": "k^2 + 81 = 225, so k^2 = 144 and k = 12."
+      },
+      "solver_b": {
+        "answer": "12",
+        "work": "k^2 + 81 = 225 gives k^2 = 144, k = 12."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s07-m-ij",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "(4i - j) - (2i + 6j) = 2i - 7j."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "4i - j - 2i - 6j = 2i - 7j."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s07-m-parallel",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "<-9, 6> = -1.5<6, -4>, a scalar multiple, so it is parallel. The others are not multiples."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "<-9, 6> = -1.5<6, -4>, a scalar multiple, so parallel. The others are not multiples."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s07-m-move",
+      "key": [
+        "-5"
+      ],
+      "solver_a": {
+        "answer": "-5",
+        "work": "3<2, -1> = <6, -3>. End point = (1+6, -2-3) = (7, -5), so y = -5."
+      },
+      "solver_b": {
+        "answer": "-5",
+        "work": "3<2, -1> = <6, -3>; (1, -2) + <6, -3> = (7, -5). y = -5."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

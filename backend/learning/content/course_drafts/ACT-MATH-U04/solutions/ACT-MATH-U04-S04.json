@@ -1,0 +1,213 @@
+{
+  "unit_id": "ACT-MATH-U04",
+  "skill_id": "ACT-MATH-U04-S04",
+  "lesson_slug": "act-math-logical-reasoning-proof-and-constructions",
+  "questions": [
+    {
+      "slug": "act-math-u04-s04-check-contra",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The contrapositive is logically equivalent to the original; converse, inverse and 'only when' need not hold."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "The contrapositive of a true conditional is always true. The converse (B, D) and inverse (C) need not be true."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s04-check-order",
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "trap": "wrong_order"
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "State the two linear pairs summing to 180°, set the sums equal, then subtract m∠CEB."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "State both linear pairs summing to 180, set the sums equal (substitution), then subtract m angle CEB."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s04-check-spot",
+      "key": {
+        "wrong_step": 2,
+        "fix": "x = -7 also gives 49 but isn't 7, so the claim is false. One agreeing example never proves a claim.",
+        "trap": "partial_check"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "The claim is false: x = -7 gives x^2 = 49 but x ≠ 7."
+        },
+        "work": "One agreeing case does not prove the claim; x = -7 is a counterexample."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "One agreeing case does not prove it; x = -7 gives x^2 = 49 with x not 7, so the claim is false"
+        },
+        "work": "Steps 0 and 1 are correct statements. Concluding the claim is true from one example is invalid; x = -7 is a counterexample."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s04-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "converse_error"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "Converse swaps: if four sides then square. Inverse negates: if not a square then not four sides. Contrapositive: if not four sides then not a square."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "Converse swaps: has four sides -> square. Inverse negates both: not square -> not four sides. Contrapositive swaps and negates: not four sides -> not square."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s04-mastery-bisector",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "If the radius were half of PQ or less, the arcs from P and Q would not meet at two points, and those two intersection points define the bisector."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "If the radius were half PQ or less, the arcs would touch only at the midpoint or not meet at all; more than half ensures two intersection points that determine the bisector."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s04-mastery-reason",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Both angles are in the same position at each intersection, so they are corresponding angles."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Both angles are in the same relative position (above, right of t) at the two intersections, so they are corresponding angles, congruent because p is parallel to q."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s04-mastery-sas",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Angle B is between AB and BC, and E between DE and EF, so SAS applies."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Angle B is between AB and BC (and E between DE and EF), so it is the included angle: SAS."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s04-mastery-counter",
+      "key": [
+        "10"
+      ],
+      "solver_a": {
+        "answer": "10",
+        "work": "n = 1..9 give 13, 17, 23, 31, 41, 53, 67, 83, 101, all prime; n = 10 gives 121 = 11^2."
+      },
+      "solver_b": {
+        "answer": "10",
+        "work": "n = 1..9 give 13, 17, 23, 31, 41, 53, 67, 83, 101, all prime; n = 10 gives 121 = 11^2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s04-mastery-valid",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Chess club implies ninth grade, not the reverse, so Priya may or may not be in the club."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "All chess members are ninth graders, but not all ninth graders need be in the club, so Priya may or may not be (concluding A is affirming the consequent)."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
