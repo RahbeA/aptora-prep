@@ -317,3 +317,5 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · decision · — · College Board's SAT transitions stem is banned too, and both banned stems are replaced in the existing SAT lesson, practice and diagnostic content (stem text only, no key or id changes) (orchestrator).
 - 2026-12-18 · L5-lessons · #63 · Nine more BOTH-ENG draft lessons, including dashes and parentheses (one-lesson dash allowlist in the validator); keys solved twice.
 - 2026-12-18 · L5-lessons · #72 · The remaining nine BOTH-ENG draft lessons; every BOTH-ENG skill now has a draft.
+- 2026-12-18 · P1c · #46 · Removed tutor-chat claims from parent, account and email copy (the AI tutor is post-launch).
+- 2026-12-18 · decision · — · Boss Level opens a U04 review now that distribution questions are tagged correctly (at least 6 U04-S01 items), as the boss-unit design intends (orchestrator).
