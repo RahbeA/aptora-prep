@@ -506,7 +506,7 @@ class ContentSearchView(OpsView):
             out.append({"kind": "question", "key": x.slug, "label": " ".join(x.prompt.split())[:90], "meta": f"{x.skill.name} · {x.difficulty}"})
         for x in Lesson.all_objects.filter(Q(title__icontains=q) | Q(slug__icontains=q))[:10]:
             out.append({"kind": "lesson", "key": x.slug, "label": x.title, "meta": "Lesson"})
-        for x in Skill.objects.filter(Q(name__icontains=q) | Q(slug__icontains=q))[:10]:
+        for x in Skill.objects.filter(Q(name__icontains=q) | Q(slug__icontains=q), code__isnull=True)[:10]:
             out.append({"kind": "skill", "key": x.slug, "label": x.name, "meta": x.domain.name})
         for x in FlashCard.objects.filter(Q(front__icontains=q) | Q(back__icontains=q)).select_related("deck")[:10]:
             out.append({"kind": "deck", "key": x.deck.slug, "label": x.front, "meta": f"Card in {x.deck.name}"})
@@ -522,8 +522,8 @@ class SkillsListView(OpsView):
         return Response({
             "skills": [{"key": s.slug, "label": s.name, "unit": s.domain.name, "exam": s.domain.section.exam,
                         "prereqs": list(s.prerequisites.values_list("slug", flat=True))}
-                       for s in Skill.objects.select_related("domain__section").prefetch_related("prerequisites")],
-            "domains": [{"key": d.slug, "label": f"{d.section.exam.upper()} · {d.name}"} for d in Domain.objects.select_related("section")],
+                       for s in Skill.objects.filter(domain__section__isnull=False).select_related("domain__section").prefetch_related("prerequisites")],
+            "domains": [{"key": d.slug, "label": f"{d.section.exam.upper()} · {d.name}"} for d in Domain.objects.filter(section__isnull=False).select_related("section")],
             "chapters": [{"key": c.slug, "label": c.name} for c in Chapter.objects.all()],
             "checks": [{"key": q.slug, "label": " ".join(q.prompt.split())[:70]} for q in Question.objects.filter(
                 diagnostic=False, diagnostic_module__isnull=True, form_section__isnull=True)],

@@ -150,7 +150,7 @@ class Learner:
         }
         self.prereqs = defaultdict(list)
         self.unlocks = defaultdict(list)
-        for post, pre in Skill.prerequisites.through.objects.values_list("from_skill_id", "to_skill_id"):
+        for post, pre in Skill.prerequisites.through.objects.values_list("skill_id", "prerequisite_id"):
             self.prereqs[post].append(pre)
             self.unlocks[pre].append(post)
         self.lessons_by_skill = defaultdict(list)

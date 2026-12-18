@@ -78,6 +78,7 @@ INSTALLED_APPS = [
     "ops",
     "actillion",
     "knowledge",
+    "analytics",
 ]
 
 MIDDLEWARE = [
@@ -161,10 +162,20 @@ DATABASES = _databases()
 # Shared cache, so throttles and cached config are the same in every gunicorn worker. The table is
 # created by `createcachetable` in deploy/start.sh (and automatically for test databases).
 # Local DEBUG runs keep the in-memory cache unless DJANGO_CACHE=db.
-if os.environ.get("DJANGO_CACHE", "locmem" if DEBUG else "db") == "db":
-    CACHES = {"default": {"BACKEND": "django.core.cache.backends.db.DatabaseCache", "LOCATION": "django_cache"}}
-else:
-    CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+def _caches(env, debug):
+    if env.get("DJANGO_CACHE", "locmem" if debug else "db") == "db":
+        return {
+            "default": {
+                "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+                "LOCATION": "django_cache",
+                # The default MAX_ENTRIES (300) would cull live throttle keys under normal traffic.
+                "OPTIONS": {"MAX_ENTRIES": 200_000, "CULL_FREQUENCY": 10},
+            }
+        }
+    return {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+
+
+CACHES = _caches(os.environ, DEBUG)
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": f"django.contrib.auth.password_validation.{name}"}
@@ -226,6 +237,9 @@ REST_FRAMEWORK = {
         "family_invite": "20/hour",
         "ops_login": "20/hour",
         "contact": "10/hour",
+        "events": os.environ.get("EVENTS_THROTTLE", "120/min"),
+        # Signed-out landing_view posts: lower, since each one is a row (purge_events trims old rows).
+        "events_anon": os.environ.get("EVENTS_ANON_THROTTLE", "20/min"),
         "tutor": "60/hour",
         "learning": "10000/min" if DEBUG or "test" in sys.argv else "120/min",
         "actillion_burst": "10/second",
