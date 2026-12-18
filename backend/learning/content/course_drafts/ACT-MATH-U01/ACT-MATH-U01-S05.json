@@ -1,0 +1,545 @@
+{
+  "slug": "act-math-complex-numbers",
+  "title": "Complex numbers",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U01",
+  "skill_ids": [
+    "ACT-MATH-U01-S05"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-number-lab"
+  ],
+  "videos": [
+    "ACT-MATH-U01-S05-EXP-01",
+    "ACT-MATH-U01-S05-WALK-01",
+    "ACT-MATH-U01-S05-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "i squared is -1, not 1.",
+      "code": "sign_error",
+      "body": "Multiplying complex numbers works like multiplying binomials, and the last product has an i times an i. That i^2 is -1, so it flips the sign of that term and moves it into the real part. Students who leave it as +1, or forget it is a real number, land on a choice built for them.",
+      "wrong": [
+        {
+          "m": "(3 + 2i)(1 + 4i) = 3 + 12i + 2i + 8i^2"
+        },
+        {
+          "m": "= 11 + 14i",
+          "note": "treated 8i^2 as +8"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "8i^2 = 8(-1) = -8, so 3 + 14i - 8 = -5 + 14i",
+          "note": "i^2 joins the real part with its sign flipped"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Multiply all four pairs",
+          "d": "first, outer, inner, last"
+        },
+        {
+          "t": "Swap i^2 for -1",
+          "d": "do it before you combine anything"
+        },
+        {
+          "t": "Group",
+          "d": "real parts together, i parts together"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Treat i like a variable, then replace i^2 with -1.",
+      "body": [
+        "A complex number is a + bi: a is the real part and b is the imaginary part. i is defined by i^2 = -1.",
+        "**Add or subtract:** combine real parts and imaginary parts separately. A minus sign in front of parentheses changes both parts.",
+        "**Multiply:** distribute every term, then replace i^2 with -1 and combine.",
+        "**Divide:** multiply the top and bottom by the conjugate of the bottom (a + bi becomes a - bi). The bottom becomes a^2 + b^2, a real number.",
+        "**Powers of i** repeat every 4: i, -1, -i, 1. For i^n, use the remainder when n is divided by 4.",
+        "**Equal complex numbers** have equal real parts and equal imaginary parts. That gives two equations."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Complex numbers",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U01-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "A complex number is a + bi, with i^2 = -1.",
+        "Add and subtract part by part; multiply like binomials and replace i^2 with -1.",
+        "Divide by multiplying top and bottom by the conjugate.",
+        "Powers of i cycle every 4: use the remainder."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Subtract part by part.",
+      "setup": {
+        "quote": "Which of the following is equal to (6 - 5i) - (2 - 3i)?\nA. 4 - 8i\nB. 8 - 8i\nC. 4 - 2i\nD. 4 + 2i"
+      },
+      "steps": [
+        {
+          "t": "Distribute the minus sign.",
+          "m": "6 - 5i - 2 + 3i"
+        },
+        {
+          "t": "Real parts.",
+          "m": "6 - 2 = 4"
+        },
+        {
+          "t": "Imaginary parts.",
+          "m": "-5i + 3i = -2i"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "4 - 8i forgets to flip the sign of -3i. 8 - 8i adds the two numbers. 4 + 2i flips the wrong sign."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Divide with the conjugate.",
+      "setup": {
+        "quote": "Which of the following is equal to (8 + i) / (2 - i)?\nA. 3 + 2i\nB. 4 - i\nC. 17/3 + (10/3)i\nD. 15 + 10i"
+      },
+      "steps": [
+        {
+          "t": "Pick the conjugate of the bottom.",
+          "m": "2 - i becomes 2 + i"
+        },
+        {
+          "t": "Multiply the top.",
+          "m": "(8 + i)(2 + i) = 16 + 8i + 2i + i^2 = 16 + 10i - 1 = 15 + 10i"
+        },
+        {
+          "t": "Multiply the bottom.",
+          "m": "(2 - i)(2 + i) = 4 - i^2 = 4 + 1 = 5"
+        },
+        {
+          "t": "Divide each part.",
+          "m": "(15 + 10i) / 5 = 3 + 2i"
+        },
+        {
+          "t": "Check.",
+          "m": "(3 + 2i)(2 - i) = 6 - 3i + 4i - 2i^2 = 6 + i + 2 = 8 + i"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "4 - i divides part by part, which doesn't work. 17/3 + (10/3)i uses i^2 = +1 twice. 15 + 10i forgets the bottom."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Complex numbers: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U01-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Multiply out every pair of terms.",
+        "Replace i^2 with -1 right away.",
+        "Combine real parts and imaginary parts.",
+        "Match the form of the answer choices."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Complex numbers: worked problem 2",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U01-S05-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Spot a complex number in the denominator.",
+        "Multiply top and bottom by the conjugate.",
+        "The bottom becomes a^2 + b^2.",
+        "Split into a real part and an imaginary part."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s05-check-power"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s05-check-conjugate-product"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s05-check-square"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s05-check-match-powers"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Complex numbers check",
+      "skills": [
+        "ACT-MATH-U01-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Complex numbers",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "i^2",
+              "d": "-1",
+              "ex": "8i^2 = -8"
+            },
+            {
+              "t": "Add or subtract",
+              "d": "real with real, i with i; a minus sign flips both parts"
+            },
+            {
+              "t": "Multiply",
+              "d": "every pair of terms, then i^2 = -1"
+            },
+            {
+              "t": "Conjugate",
+              "d": "a + bi and a - bi multiply to a^2 + b^2"
+            },
+            {
+              "t": "Divide",
+              "d": "multiply top and bottom by the bottom's conjugate"
+            },
+            {
+              "t": "Powers of i",
+              "d": "i, -1, -i, 1, then repeat: use n's remainder after dividing by 4"
+            },
+            {
+              "t": "Equal complex numbers",
+              "d": "real parts equal and imaginary parts equal"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s05-check-power",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Which of the following is equal to i^14?",
+      "choices": [
+        "1",
+        "-1",
+        "i",
+        "-i"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "i_power_cycle",
+        "2": "i_power_cycle",
+        "3": "i_power_cycle"
+      },
+      "explanation": "Powers of i repeat every 4. 14 divided by 4 leaves a remainder of 2, so i^14 = i^2 = -1.",
+      "feedback": {
+        "0": "1 is i^4, i^8, i^12: remainder 0. 14 leaves remainder 2.",
+        "2": "i is remainder 1.",
+        "3": "-i is remainder 3."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s05-check-conjugate-product",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "What is the value of (4 - 3i)(4 + 3i)? Enter a number.",
+      "explanation": "These are conjugates: (4 - 3i)(4 + 3i) = 16 + 12i - 12i - 9i^2 = 16 + 9 = 25. The i terms cancel.",
+      "spr_answers": [
+        "25"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s05-check-square",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A student squared 2 + i. Tap the part with the mistake and pick the fix.",
+      "explanation": "(2 + i)^2 = (2 + i)(2 + i) = 4 + 2i + 2i + i^2 = 4 + 4i + i^2. Squaring a sum keeps the middle term, 2(2)(i) = 4i. Then 4 + 4i - 1 = 3 + 4i.",
+      "data": {
+        "segments": [
+          "(2 + i)^2 = ",
+          "4 + i^2",
+          ", which simplifies to 3."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "4 + i^2",
+            "4 + 4i + i^2",
+            "4 + 2i + i^2"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "dropped_term"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s05-check-match-powers",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Match each power of i with its value.",
+      "explanation": "i^2 = -1. i^3 = i^2 x i = -i. i^4 = (i^2)^2 = 1. Nothing here equals i itself (that's i^1 or i^5).",
+      "data": {
+        "left": [
+          "i^2",
+          "i^3",
+          "i^4"
+        ],
+        "right": [
+          "1",
+          "-1",
+          "i",
+          "-i"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s05-m-product",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which of the following is equal to (2 - 3i)(4 + i)?",
+      "choices": [
+        "5 - 10i",
+        "8 - 10i",
+        "6 - 2i",
+        "11 - 10i"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "dropped_term",
+        "2": "wrong_operation"
+      },
+      "explanation": "(2 - 3i)(4 + i) = 8 + 2i - 12i - 3i^2 = 8 - 10i + 3 = 11 - 10i.",
+      "feedback": {
+        "0": "-3i^2 is +3, not -3.",
+        "1": "That leaves out the -3i^2 term, which is +3.",
+        "2": "That adds the two numbers."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s05-m-divide",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 70,
+      "prompt": "Which of the following is equal to (7 + 4i) / (1 + 2i)?",
+      "choices": [
+        "3 - 2i",
+        "7 + 2i",
+        "1/3 + (10/3)i",
+        "15 - 10i"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_operation",
+        "2": "sign_error",
+        "3": "partial_step"
+      },
+      "explanation": "Multiply top and bottom by 1 - 2i. Top: (7 + 4i)(1 - 2i) = 7 - 14i + 4i - 8i^2 = 15 - 10i. Bottom: 1 + 4 = 5. So (15 - 10i) / 5 = 3 - 2i. Check: (3 - 2i)(1 + 2i) = 3 + 6i - 2i + 4 = 7 + 4i.",
+      "feedback": {
+        "1": "Dividing part by part (7/1 and 4i/2i) doesn't work for complex numbers.",
+        "2": "That treats i^2 as +1 on the top and the bottom.",
+        "3": "15 - 10i is the top. Divide by the bottom, 5."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s05-m-real-part",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "When (3 + 2i)^2 is written in the form a + bi, where a and b are real numbers, what is the value of a?",
+      "explanation": "(3 + 2i)^2 = 9 + 12i + 4i^2 = 9 + 12i - 4 = 5 + 12i, so a = 5.",
+      "spr_answers": [
+        "5"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s05-m-sum-powers",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "What is the value of i + i^2 + i^3 + ... + i^23?",
+      "choices": [
+        "0",
+        "i",
+        "-1",
+        "-i"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "i_power_cycle",
+        "1": "i_power_cycle",
+        "3": "i_power_cycle"
+      },
+      "explanation": "Each run of four, i + (-1) + (-i) + 1, adds to 0. The first 20 terms are five such runs. The last three are i^21 + i^22 + i^23 = i - 1 - i = -1.",
+      "feedback": {
+        "0": "0 only if the count were a multiple of 4. There are 23 terms: 3 are left over.",
+        "1": "i is only the first leftover term; add i^22 and i^23 too.",
+        "3": "-i is i^23 alone."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s05-m-equal",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "The real numbers x and y satisfy (x + 2) + (y - 1)i = 5 + 3i. What is the value of x + y?",
+      "choices": [
+        "5",
+        "7",
+        "9",
+        "11"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "sign_error",
+        "3": "sign_error"
+      },
+      "explanation": "Real parts: x + 2 = 5, so x = 3. Imaginary parts: y - 1 = 3, so y = 4. x + y = 7.",
+      "feedback": {
+        "0": "That solves y - 1 = 3 as y = 2.",
+        "2": "That solves both with the wrong sign: x = 7 and y = 2.",
+        "3": "That solves x + 2 = 5 as x = 7."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s05-m-modulus",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "The absolute value of a complex number a + bi is the square root of a^2 + b^2. What is the absolute value of 7 - 24i?",
+      "choices": [
+        "25",
+        "31",
+        "625",
+        "17"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_operation",
+        "2": "forgot_root",
+        "3": "sign_error"
+      },
+      "explanation": "|7 - 24i| = sqrt(7^2 + (-24)^2) = sqrt(49 + 576) = sqrt(625) = 25. It's the distance from 0 to the point (7, -24).",
+      "feedback": {
+        "1": "That adds 7 and 24.",
+        "2": "625 is a^2 + b^2. Take the square root.",
+        "3": "That combines 7 and -24. Both get squared, so the sign doesn't matter."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "i^2 = ?",
+      "back": "-1"
+    },
+    {
+      "front": "How do you divide by a + bi?",
+      "back": "Multiply top and bottom by the conjugate a - bi. The bottom becomes a^2 + b^2."
+    },
+    {
+      "front": "Powers of i",
+      "back": "i, -1, -i, 1, repeating every 4. Use the remainder of n / 4.",
+      "example": "i^14: remainder 2, so -1"
+    },
+    {
+      "front": "(a + bi)(a - bi) = ?",
+      "back": "a^2 + b^2, a real number"
+    },
+    {
+      "front": "When are two complex numbers equal?",
+      "back": "When their real parts are equal and their imaginary parts are equal."
+    }
+  ]
+}
