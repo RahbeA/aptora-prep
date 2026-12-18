@@ -1,6 +1,5 @@
 """K0 edge cases: re-imports after a change, bad CSV rows, and the crosswalk run twice."""
 import csv
-import unittest
 import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -312,22 +311,21 @@ class VideoManifestBadRowTests(TestCase):
         self.assertEqual(sorted(v.skills.values_list("code", flat=True)), ["BOTH-MATH-U02-S01", "BOTH-MATH-U02-S02"])
 
 
-class KnownBugTests(TestCase):
-    """Real bugs found while writing these tests. Each is an expected failure until the owner fixes it; when the
-    fix lands, the test passes and unittest reports an unexpected success, so drop the decorator then."""
+class PriorityDigitsTests(TestCase):
 
     @classmethod
     def setUpTestData(cls):
         load_content()
         import_course_map()
 
-    @unittest.expectedFailure
-    def test_a_superscript_priority_is_a_clean_error(self):
-        """BUG: `priority.isdigit()` accepts characters like '²' that `int()` can't read, so the import crashes with
-        a ValueError (still rolled back) instead of the usual "priority must be a whole number" report."""
+    def test_non_ascii_digits_are_a_clean_error(self):
+        """`str.isdigit()` accepts characters like '²' that `int()` can't read; the importer used to crash on them
+        with a ValueError instead of the usual report."""
         before = snapshot()
         with MapDir() as d:
-            d.edit_map(lambda rows: [{**r, "priority": "²"} if r["skill_id"] == SKILL else r for r in rows])
-            with self.assertRaises(CommandError):
-                import_course_map(d.root)
+            for bad in ("²", "٣", "1²", "-1", "1.0", " 1 2"):
+                d.edit_map(lambda rows, bad=bad: [{**r, "priority": bad} if r["skill_id"] == SKILL else r for r in rows])
+                with self.assertRaises(CommandError, msg=bad) as e:
+                    import_course_map(d.root)
+                self.assertIn("priority must be a whole number", str(e.exception))
         self.assertEqual(snapshot(), before)
