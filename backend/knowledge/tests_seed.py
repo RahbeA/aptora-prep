@@ -1,18 +1,23 @@
 """Starting knowledge seeded from the ACT diagnostic (knowledge/seed.py)."""
+from datetime import timedelta
 from unittest.mock import patch
 
 from django.core.management import call_command
-from django.test import TestCase
+from django.db import connection
+from django.test import TestCase, override_settings
+from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 
 from learning.management.commands.load_content import load_content
-from learning.models import Attempt
+from learning.models import Answer, Attempt
 
 from . import bkt, content, predictor, seed, services
 from .models import SkillKnowledge
+from .tests import question as make_question
 from .tests import user
 
 _SOURCE = content.SOURCE
+MATH = [f"a01-m-{n:02d}" for n in range(1, 16)]  # real question-skill-map rows, all ACT Math
 
 
 def setUpModule():
@@ -25,13 +30,41 @@ def tearDownModule():
     content.clear_cache()
 
 
-def diagnostic(u, eng, math, read, **extra):
-    return Attempt.objects.create(
+def diagnostic(u, eng, math, read, answers=(), **extra):
+    """A submitted ACT diagnostic; `answers` are (question, correct) applied the way act_dx.finish's hook does."""
+    dx = Attempt.objects.create(
         user=u, exam="act", kind=Attempt.Kind.DIAGNOSTIC, status=Attempt.Status.SUBMITTED, time_limit=60, time_left=0,
-        submitted_at=timezone.now(), results={"mid": predictor.half_up((eng + math + read) / 3), "sections": {
+        results={"mid": predictor.half_up((eng + math + read) / 3), "sections": {
             "english": {"estimate": eng}, "math": {"estimate": math}, "reading": {"estimate": read}}, **extra})
+    for q, ok in answers:
+        Answer.objects.create(user=u, question=q, attempt=dx, choice=0 if ok else 1, correct=ok, source="diagnostic")
+    Attempt.objects.filter(pk=dx.pk).update(submitted_at=timezone.now())
+    dx.refresh_from_db()
+    services.apply_attempt(dx)
+    seed.forget(u)
+    return dx
 
 
+def practice(u, q, ok=True):
+    a = Answer.objects.create(user=u, question=q, choice=0 if ok else 1, correct=ok, source="practice")
+    seed.forget(u)
+    return a
+
+
+def question(slug):
+    """The loaded catalog's question at this question-skill-map slug, or a new one."""
+    from learning.models import Question
+
+    q = Question.all_objects.filter(slug=slug).first() or make_question(slug)
+    assert content.question_tags(q) is not None, slug
+    return q
+
+
+def primary(q):
+    return content.question_tags(q).primary
+
+
+@override_settings(KNOWLEDGE_SEED_SINCE="2000-01-01")
 class SeedTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -51,13 +84,13 @@ class SeedTests(TestCase):
     def test_no_diagnostic_keeps_p_init(self):
         u = user("noseed@example.com")
         self.assertEqual(set(services.p_known_map(u).values()), {bkt.P_INIT})
-        self.assertEqual(seed.seeds_for(u), {})
+        self.assertEqual(seed.seeds_for(u), ({}, set()))
 
     def test_seeds_apply_only_to_act_section_skills_and_are_stored(self):
         u = user("seedscope@example.com")
         dx = diagnostic(u, 25, 25, 25)
         known = services.p_known_map(u)
-        seeds = seed.seeds_for(u)
+        seeds, _tested = seed.seeds_for(u)
         self.assertEqual(set(seeds), {"ENG", "MATH", "READ"})
         for code, info in content.skills().items():
             sec = info.section_on("ACT")
@@ -65,17 +98,64 @@ class SeedTests(TestCase):
             self.assertEqual(known[code], expected, code)
         dx.refresh_from_db()
         self.assertEqual(dx.results["knowledge_seed"]["version"], seed.SEED_VERSION)
+        seed.forget(u)
         with patch.object(seed, "solve", side_effect=AssertionError("recomputed")):
-            self.assertEqual(seed.seeds_for(u), seeds)  # read back, not solved again
+            self.assertEqual(seed.seeds_for(u)[0], seeds)  # read back, not solved again
 
     def test_a_first_answer_starts_from_the_seed(self):
         u = user("seedanswer@example.com")
-        diagnostic(u, 28, 20, 20)
-        code = next(c for c, i in content.skills().items() if i.section_on("ACT") == "ENG" and not i.whole_test)
-        start = seed.seeds_for(u)["ENG"]
-        services.observe(u, code, True)
-        self.assertAlmostEqual(SkillKnowledge.objects.get(user=u, skill=code).p_known,
-                               bkt.update(start, True, bkt.Params(), difficulty=3, choices=0), places=6)
+        diagnostic(u, 20, 28, 20)
+        q = question(MATH[0])
+        start = seed.seeds_for(u)[0]["MATH"]
+        practice(u, q)
+        tags = content.question_tags(q)
+        self.assertAlmostEqual(SkillKnowledge.objects.get(user=u, skill=tags.primary).p_known,
+                               bkt.update(start, True, bkt.Params(), difficulty=tags.difficulty, choices=tags.choices),
+                               places=6)
+
+    def test_one_diagnostic_never_makes_a_skill_mastered(self):
+        """The skills the diagnostic tested start at p_init and learn from its answers, never seed + answers."""
+        u = user("seedtwice@example.com")
+        qs = [question(s) for s in MATH[:4]]
+        diagnostic(u, 34, 34, 34, answers=[(q, True) for q in qs])
+        tested = {primary(q) for q in qs}
+        self.assertTrue(tested <= seed.seeds_for(u)[1])
+        for code in tested:
+            p = SkillKnowledge.objects.get(user=u, skill=code).p_known
+            self.assertLess(services.level_for(p), 3, (code, p))
+        ref = user("seedref@example.com")  # the same answers with no seeding at all
+        with override_settings(KNOWLEDGE_SEED_SINCE=""):
+            diagnostic(ref, 34, 34, 34, answers=[(q, True) for q in qs])
+        for code in tested:
+            self.assertAlmostEqual(SkillKnowledge.objects.get(user=u, skill=code).p_known,
+                                   SkillKnowledge.objects.get(user=ref, skill=code).p_known, places=6)
+
+    def test_a_weak_diagnostic_doesnt_push_its_own_skills_down_twice(self):
+        u = user("seedweak@example.com")
+        q = question(MATH[0])
+        diagnostic(u, 12, 12, 12, answers=[(q, False)])
+        ref = user("seedweakref@example.com")
+        with override_settings(KNOWLEDGE_SEED_SINCE=""):
+            diagnostic(ref, 12, 12, 12, answers=[(q, False)])
+        self.assertAlmostEqual(SkillKnowledge.objects.get(user=u, skill=primary(q)).p_known,
+                               SkillKnowledge.objects.get(user=ref, skill=primary(q)).p_known, places=6)
+
+    def test_rebuild_matches_live_around_two_diagnostics(self):
+        u = user("seedrebuild@example.com")
+        q = [question(s) for s in MATH[:8]]
+        practice(u, q[0], False)                       # before any diagnostic: p_init
+        diagnostic(u, 15, 15, 15, answers=[(q[1], True)])
+        practice(u, q[2], True)                        # between: seeded from the first diagnostic
+        practice(u, q[0], False)                       # an existing row keeps its own value
+        diagnostic(u, 30, 30, 30, answers=[(q[3], False), (q[2], True)])
+        practice(u, q[4], True)                        # after: seeded from the second
+        practice(u, q[0], True)
+        live = dict(SkillKnowledge.objects.filter(user=u).values_list("skill", "p_known"))
+        services.rebuild_user(u)
+        rebuilt = dict(SkillKnowledge.objects.filter(user=u).values_list("skill", "p_known"))
+        self.assertEqual(set(live), set(rebuilt))
+        for code in live:
+            self.assertAlmostEqual(live[code], rebuilt[code], places=6, msg=code)
 
     def test_seeds_stay_in_range(self):
         hi = seed.solve({"ENG": 36, "MATH": 36, "READ": 36})
@@ -87,11 +167,43 @@ class SeedTests(TestCase):
     def test_latest_diagnostic_wins_and_a_missing_section_keeps_p_init(self):
         u = user("seedlatest@example.com")
         diagnostic(u, 15, 15, 15)
-        first = seed.seeds_for(u)
+        first = seed.seeds_for(u)[0]
         later = Attempt.objects.create(user=u, exam="act", kind=Attempt.Kind.DIAGNOSTIC, status=Attempt.Status.SUBMITTED,
                                        time_limit=60, time_left=0, submitted_at=timezone.now(),
                                        results={"sections": {"english": {"estimate": 30}, "math": {"band": "on track"}}})
-        now = seed.seeds_for(u)
+        seed.forget(u)
+        now = seed.seeds_for(u)[0]
         self.assertEqual(set(now), {"ENG"})
         self.assertGreater(now["ENG"], first["ENG"])
         later.delete()
+
+    def test_diagnostics_before_the_cutover_never_seed(self):
+        u = user("seedold@example.com")
+        dx = diagnostic(u, 30, 30, 30)
+        Attempt.objects.filter(pk=dx.pk).update(submitted_at=timezone.now() - timedelta(days=30))
+        with override_settings(KNOWLEDGE_SEED_SINCE=(timezone.now() - timedelta(days=1)).isoformat()):
+            seed.forget(u)
+            self.assertEqual(set(services.p_known_map(u).values()), {bkt.P_INIT})
+        with override_settings(KNOWLEDGE_SEED_SINCE=""):
+            seed.forget(u)
+            self.assertEqual(seed.seeds_for(u), ({}, set()))
+
+    def test_a_failed_solve_is_stored_and_not_retried(self):
+        u = user("seedfail@example.com")
+        with patch.object(seed, "solve", side_effect=RuntimeError("boom")):
+            dx = diagnostic(u, 20, 20, 20)
+            self.assertEqual(seed.seeds_for(u)[0], {})
+        dx.refresh_from_db()
+        self.assertTrue(dx.results["knowledge_seed"]["failed"])
+        seed.forget(u)
+        with patch.object(seed, "solve", side_effect=AssertionError("retried")):
+            self.assertEqual(seed.seeds_for(u)[0], {})
+
+    def test_the_seed_is_looked_up_once_per_user_object(self):
+        u = user("seedcache@example.com")
+        diagnostic(u, 20, 20, 20)
+        seed.seeds_for(u)
+        with CaptureQueriesContext(connection) as ctx:
+            services.p_known_map(u)
+            seed.seeds_for(u)
+        self.assertFalse([q for q in ctx.captured_queries if "learning_attempt" in q["sql"]])
