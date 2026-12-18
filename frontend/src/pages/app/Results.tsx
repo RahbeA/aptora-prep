@@ -219,7 +219,7 @@ const basedOn = (n: number) => `based on ${n} ${n === 1 ? "question" : "question
 const SCIENCE_BAND: Record<string, string> = { strong: "Strong", "on track": "On track", developing: "Developing" };
 const scienceBand = (band?: string) => (band && SCIENCE_BAND[band]) || (band ? titleCase(band) : "band");
 
-function markedText(text: string) {
+export function markedText(text: string) {
   const parts = text.split(/(\{\{\d+(?:\|[^}]*)?\}\})/g);
   return parts.map((part, i) => {
     const m = part.match(/^\{\{(\d+)(?:\|([^}]*))?\}\}$/);
@@ -238,7 +238,7 @@ function markedText(text: string) {
   });
 }
 
-function ReviewPassage({ passage }: { passage: NonNullable<ActDxReviewItem["passage"]> }) {
+export function ReviewPassage({ passage }: { passage: NonNullable<ActDxReviewItem["passage"]> }) {
   const paras = passage.paragraphs?.length ? passage.paragraphs : (passage.parts || []).flatMap((p) => p.paragraphs || []);
   const tables = passage.tables || (passage.table ? [passage.table] : []);
   return (
