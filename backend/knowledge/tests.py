@@ -380,6 +380,18 @@ class LedgerTests(TestCase):
         Answer.objects.create(user=self.u, question=self.q, choice=None, text="4", correct=False, source="practice")
         self.assertEqual(self.row()[0], 1)
 
+    def test_behavior_counts_a_graph_only_row_as_blank(self):
+        from types import SimpleNamespace
+
+        from .behavior import _is_blank
+
+        row = lambda **kw: SimpleNamespace(**{"choice": None, "text": "", "response": None, **kw})
+        self.assertTrue(_is_blank(row()))
+        self.assertTrue(_is_blank(row(response={"desmos": {"version": 11}})))  # a saved graph, no pick
+        self.assertFalse(_is_blank(row(choice=2, response={"desmos": {"version": 11}})))
+        self.assertFalse(_is_blank(row(text="4")))
+        self.assertFalse(_is_blank(row(response={"pairs": [[0, 10001]]})))
+
     def test_attempt_source_without_attempt_waits_too(self):
         Answer.objects.create(user=self.u, question=self.q, choice=0, correct=True, source="full_length")
         self.assertIsNone(self.row())

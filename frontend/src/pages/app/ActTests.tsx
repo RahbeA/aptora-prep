@@ -11,7 +11,7 @@ import { useTitle } from "../../components/learn/bits";
 import { useLoad } from "../../lib/courses";
 import { learning, type ActDxPassage, type ActTestForm, type ActTestResults, type ActTestReviewItem, type ActTestSectionKey } from "../../lib/learning";
 import { paths } from "../../routes";
-import { ReviewPassage, markedText as reviewText } from "./Results";
+import { ReviewPassage, markedText as reviewText } from "../../components/app/ReviewPassage";
 
 const SECTION_NAME: Record<string, string> = { english: "English", math: "Math", reading: "Reading", science: "Science" };
 const hm = (min: number) => (min >= 60 ? `${Math.floor(min / 60)} hr ${min % 60} min` : `${min} min`);

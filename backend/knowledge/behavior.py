@@ -57,7 +57,10 @@ class Item:
 
 
 def _is_blank(a):
-    return a.choice is None and not a.text and not a.response
+    """No answer given. A row holding only a saved Desmos graph is blank too (same rule as services._answered)."""
+    from .services import _answered
+
+    return not _answered(a)
 
 
 def _desmos_used(a):

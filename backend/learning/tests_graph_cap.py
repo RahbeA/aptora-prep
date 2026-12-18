@@ -55,7 +55,19 @@ class GraphBodyCapTests(TestCase):
                          act_runner.GRAPH_MAX_CHARS)
         r = self.put(pk, {"question": qs[0]["id"], "graph": graph_of(act_runner.GRAPH_MAX_CHARS + 1)})
         self.assertEqual(r.status_code, 400)
-        self.assertIn("too big", str(r.json()))
+        self.assertEqual(r.json(), {"detail": "That graph is too big to save."})
+
+    def test_the_limit_counts_characters_like_the_frame(self):
+        """JSON.stringify keeps "é" as one character; the server must count it the same way, not as \u00e9."""
+        pk, qs = self.sitting()
+        base = len(json.dumps({"x": ""}))
+        graph = {"x": "é" * (act_runner.GRAPH_MAX_CHARS - base)}
+        self.assertEqual(len(json.dumps(graph, ensure_ascii=False)), act_runner.GRAPH_MAX_CHARS)
+        as_browser = json.dumps({"question": qs[0]["id"], "graph": graph}, ensure_ascii=False).encode()  # JSON.stringify
+        r = self.put(pk, as_browser)
+        self.assertEqual(r.status_code, 200, r.content[:200])
+        r = self.put(pk, {"question": qs[0]["id"], "graph": {"x": graph["x"] + "é"}})
+        self.assertEqual(r.json(), {"detail": "That graph is too big to save."})
 
     def test_a_body_over_the_view_cap_is_413_and_saves_nothing(self):
         pk, qs = self.sitting()
@@ -80,5 +92,7 @@ class GraphBodyCapTests(TestCase):
         r = self.client.get("/api/learning/embed/desmos/")
         self.assertEqual(r.status_code, 200)
         self.assertIn('id="toolarge"', r.content.decode())
+        js_text = self.client.get("/api/learning/embed/desmos.js").content.decode()
+        self.assertIn("a new question's graph starts with no warning", js_text)  # hidden on load and switch
         js = self.client.get("/api/learning/embed/desmos.js").content.decode()
         self.assertIn("if (st === undefined) return;", js)  # too large: keep the last saved graph, don't clear it
