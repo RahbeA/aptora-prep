@@ -27,18 +27,18 @@
       "body": "Every round-solid formula uses the radius. Questions often give the diameter instead, and plugging it straight in makes a cylinder's volume 4 times too big and a sphere's 8 times too big.",
       "wrong": [
         {
-          "m": "A can is 6 across and 10 tall. Volume?",
-          "note": "6 is the diameter"
+          "m": "A can is 10 across and 4 tall. Volume?",
+          "note": "10 is the diameter"
         },
         {
-          "m": "π(6^2)(10) = 360π",
+          "m": "π(10^2)(4) = 400π",
           "note": "used the diameter as r"
         }
       ],
       "bad": 1,
       "right": [
         {
-          "m": "r = 3, so π(3^2)(10) = 90π",
+          "m": "r = 5, so π(5^2)(4) = 100π",
           "note": "halve the diameter first"
         }
       ],
@@ -152,33 +152,33 @@
       "title": "Halve the diameter first.",
       "setup": {
         "lines": [
-          "A can is 10 cm tall, and its circular base is 6 cm across. How many cubic centimeters does it hold?",
-          "A. 360π",
-          "B. 90π",
-          "C. 60π",
-          "D. 30π"
+          "A tin is 4 cm tall, and its circular base is 10 cm across. How many cubic centimeters does it hold?",
+          "A. 400π",
+          "B. 100π",
+          "C. 40π",
+          "D. 100π/3"
         ]
       },
       "steps": [
         {
           "t": "Find the radius.",
-          "m": "r = 6 / 2 = 3"
+          "m": "r = 10 / 2 = 5"
         },
         {
           "t": "Base area.",
-          "m": "π(3^2) = 9π"
+          "m": "π(5^2) = 25π"
         },
         {
           "t": "Times the height.",
-          "m": "9π x 10 = 90π"
+          "m": "25π x 4 = 100π"
         },
         {
           "t": "Check the traps.",
-          "m": "A uses 6 as the radius. C is 2πrh, the curved side's area. D is a cone's volume."
+          "m": "A uses 10 as the radius. C is 2πrh, the curved side's area. D is a cone's volume."
         },
         {
           "t": "Answer",
-          "m": "B. 90π"
+          "m": "B. 100π"
         }
       ]
     },

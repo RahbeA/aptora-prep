@@ -486,12 +486,12 @@
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 45,
-      "prompt": "A painting's value rises 40% in one year and falls 25% the next. What is the overall percent change over the two years?",
+      "prompt": "A painting's value rises 60% in one year and falls 25% the next. What is the overall percent change over the two years?",
       "choices": [
-        "15% increase",
-        "5% increase",
-        "5% decrease",
-        "65% increase"
+        "35% increase",
+        "20% increase",
+        "20% decrease",
+        "85% increase"
       ],
       "answer": 1,
       "trap_codes": {
@@ -500,11 +500,11 @@
         "3": "combined_percents"
       },
       "feedback": {
-        "0": "40 - 25 = 15 adds the percents. Multiply the multipliers: 1.40 x 0.75.",
-        "2": "1.05 is above 1, so it's an increase.",
+        "0": "60 - 25 = 35 adds the percents. Multiply the multipliers: 1.60 x 0.75.",
+        "2": "1.20 is above 1, so it's an increase.",
         "3": "Never add the percents, and a fall lowers the total."
       },
-      "explanation": "1.40 x 0.75 = 1.05, so the value ends 5% higher than it started."
+      "explanation": "1.60 x 0.75 = 1.20, so the value ends 20% higher than it started."
     },
     {
       "skill_id": "BOTH-MATH-U07-S05",
