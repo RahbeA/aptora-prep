@@ -283,7 +283,7 @@
       "trap_codes": {
         "0": "between_outside_swap",
         "2": "sign_error",
-        "3": "wrong_condition"
+        "3": "partial_check"
       },
       "explanation": "(x - 2)(x - 7) < 0. The parabola opens up, so it is negative between the roots: 2 < x < 7.",
       "feedback": {
@@ -425,7 +425,7 @@
       "trap_codes": {
         "0": "partial_step",
         "1": "sign_error",
-        "2": "wrong_condition"
+        "2": "between_outside_swap"
       },
       "explanation": "Roots -2, 0 and 3. Test x = 4: positive. x = 1: (1)(-2)(3) < 0. x = -1: (-1)(-4)(1) > 0. x = -3: negative. So -2 < x < 0 or x > 3.",
       "feedback": {
@@ -465,7 +465,7 @@
       ],
       "answer": 0,
       "trap_codes": {
-        "1": "wrong_condition",
+        "1": "partial_check",
         "2": "arithmetic_error",
         "3": "sign_error"
       },

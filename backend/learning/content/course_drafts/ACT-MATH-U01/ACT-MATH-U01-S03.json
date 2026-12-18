@@ -245,7 +245,7 @@
       "answer": 3,
       "trap_codes": {
         "0": "irrational_closure",
-        "1": "wrong_condition",
+        "1": "irrational_closure",
         "2": "irrational_closure"
       },
       "explanation": "A rational plus an irrational is always irrational, so p + q is. The others can be rational.",
@@ -345,8 +345,8 @@
       ],
       "answer": 2,
       "trap_codes": {
-        "0": "wrong_condition",
-        "1": "wrong_condition",
+        "0": "partial_check",
+        "1": "partial_check",
         "3": "radical_error"
       },
       "explanation": "sqrt(32) / sqrt(2) = sqrt(16) = 4.",

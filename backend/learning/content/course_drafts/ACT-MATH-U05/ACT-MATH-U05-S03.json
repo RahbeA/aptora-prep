@@ -251,7 +251,7 @@
       "answer": 2,
       "trap_codes": {
         "0": "overlap_counted_twice",
-        "1": "wrong_condition",
+        "1": "wrong_quantity",
         "3": "complement_error"
       },
       "explanation": "P(no rain on a day) = 0.65, so P(no rain on either day) = 0.65 x 0.65 = 0.4225. At least one rainy day: 1 - 0.4225 = 0.5775.",
@@ -474,7 +474,7 @@
       "answer": 3,
       "trap_codes": {
         "0": "complement_error",
-        "1": "wrong_condition",
+        "1": "wrong_quantity",
         "2": "add_vs_multiply"
       },
       "explanation": "P(makes all 3) = 0.7^3 = 0.343. Missing at least one is everything else: 1 - 0.343 = 0.657.",

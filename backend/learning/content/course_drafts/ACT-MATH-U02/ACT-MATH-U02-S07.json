@@ -238,7 +238,7 @@
       "answer": 0,
       "trap_codes": {
         "1": "remainder_sign",
-        "2": "wrong_condition",
+        "2": "partial_check",
         "3": "partial_step"
       },
       "explanation": "The remainder is p(2) = 16 - 12 + 2 + 2 = 8.",
@@ -380,7 +380,7 @@
       ],
       "answer": 3,
       "trap_codes": {
-        "0": "wrong_condition",
+        "0": "remainder_sign",
         "1": "remainder_sign",
         "2": "remainder_sign"
       },
@@ -438,7 +438,7 @@
       "trap_codes": {
         "1": "remainder_sign",
         "2": "sign_error",
-        "3": "wrong_condition"
+        "3": "substitution_error"
       },
       "explanation": "By the factor theorem, p(-3) = 0 means x - (-3) = x + 3 is a factor.",
       "feedback": {

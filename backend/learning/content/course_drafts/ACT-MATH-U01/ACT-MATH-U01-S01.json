@@ -358,9 +358,9 @@
       ],
       "answer": 1,
       "trap_codes": {
-        "0": "wrong_condition",
-        "2": "wrong_condition",
-        "3": "wrong_condition"
+        "0": "partial_check",
+        "2": "partial_check",
+        "3": "partial_check"
       },
       "explanation": "Odd + even is odd, so a + b is odd. The others are even: ab has the even factor b; 2a and b are both even; b^2 and 2 are both even.",
       "feedback": {
@@ -400,9 +400,9 @@
       ],
       "answer": 3,
       "trap_codes": {
-        "0": "wrong_condition",
+        "0": "partial_check",
         "1": "off_by_one",
-        "2": "wrong_condition"
+        "2": "partial_check"
       },
       "explanation": "The primes are 41, 43, 47, 53 and 59. 49 = 7 x 7, 51 = 3 x 17 and 57 = 3 x 19 are not prime.",
       "feedback": {
