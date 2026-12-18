@@ -345,3 +345,4 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · KM-progress · #60 · Progress page: predicted ACT score card, habit buttons start timed sets.
 - 2026-12-18 · L6-tests · #85 · 32 property tests for BKT bounds, play caps, game ceiling and provider fallback.
 - 2026-12-18 · decision · — · Brand blue #3478F6 text on white (4.07:1) is left as is pending Rahbe; the accessibility spec reports it without failing (orchestrator).
+- 2026-12-18 · L5-stems · #79 · Replaced both College Board stems with our own wording in lessons, practice and the SAT diagnostic; lessons describe the real question without quoting it; the ban scan now joins split string literals and covers .csv and .txt.
