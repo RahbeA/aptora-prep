@@ -1,0 +1,609 @@
+{
+  "slug": "act-read-identifying-a-central-claim",
+  "title": "Identifying a central claim",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "ACT-READ-U03",
+  "skill_ids": [
+    "ACT-READ-U03-S01"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "passage_annotator"
+  ],
+  "videos": [
+    "ACT-READ-U03-S01-EXP-01",
+    "ACT-READ-U03-S01-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "True detail, not the claim.",
+      "code": "too_narrow",
+      "body": "An essay argues that the town should plant more street trees, and along the way it mentions that trees lower summer temperatures. A central claim question tempts you with that detail because it's true and easy to find. But the claim is what the whole essay argues for, and the detail is only one reason.",
+      "wrong": [
+        {
+          "m": "\"Trees lower summer temperatures.\"",
+          "note": "a supporting reason, not the claim"
+        }
+      ],
+      "right": [
+        {
+          "m": "\"The town should plant more street trees.\"",
+          "note": "what every paragraph argues for"
+        }
+      ],
+      "bad": 0,
+      "fix": [
+        "Ask: what does the author want me to believe or do?",
+        {
+          "t": "Test it against the whole passage",
+          "d": "every paragraph should support it"
+        },
+        "Cross out choices that are one reason, one example, or more than the author claims"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "The claim is what everything else supports.",
+      "body": [
+        "A central claim is the main point an author argues: a position someone could disagree with. Look for stems like \"the author's central claim\", \"the main argument\" or \"the author primarily argues that\".",
+        "**Step 1, read the ends closely:** claims often sit in the first or last paragraph, or right after a turn word such as **but** or **yet**.",
+        "**Step 2, state it as a should or a because:** \"X should happen because Y.\" A fact no one would dispute is not a claim.",
+        "**Step 3, test it:** every paragraph should help prove your claim. If one paragraph doesn't fit, your claim is too narrow.",
+        "**Step 4, match:** pick the choice that says the same thing at the same strength."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Piece of the passage",
+            "Is it the claim?"
+          ],
+          "rows": [
+            [
+              "\"Critics say the process is slow.\"",
+              "No: a point the author grants"
+            ],
+            [
+              "\"It began in Porto Alegre in 1989.\"",
+              "No: background fact"
+            ],
+            [
+              "\"People who choose a project tend to trust the result.\"",
+              "No: a reason"
+            ],
+            [
+              "\"A city should hand residents more of the budget.\"",
+              "Yes: what the reasons support"
+            ]
+          ]
+        }
+      },
+      "aside": "**Wrong choices** are a single detail or reason, a point the author grants to the other side, or a stronger version of the claim than the author makes.",
+      "after": [
+        "**On the ACT:** authors often open with the view they disagree with, so the first sentence isn't always the claim. A turn word such as **but** or **yet** after a granted point is a strong signal that the claim is coming."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Identifying a central claim",
+      "provider": "mux",
+      "video_id": "ACT-READ-U03-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "A central claim is the position the whole passage argues for.",
+        "Check the first and last paragraphs and the sentence after a turn word.",
+        "State it as \"X should happen because Y.\"",
+        "Test it: every paragraph should support it.",
+        "Cross out details, granted points and overstatements."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A claim stated plainly.",
+      "setup": {
+        "quote": "Every summer, the Oak Hill public pool closes at six o'clock, just as the day's heat finally starts to fade. For families with parents who work until five, that leaves less than an hour to swim, and many don't bother. On the hottest evenings, a line of disappointed children forms at the locked gate. The town should keep the pool open until eight on summer weeknights. The cost would be modest: two extra lifeguard shifts a night, which the town could cover with a small increase in the evening entry fee. In return, working families would get the same chance to use the pool that everyone else already has. A public pool belongs to the whole town, and its hours should reflect when the whole town is free.\nThe author's central claim is that:\nA. the pool closes at six o'clock in the summer.  B. lifeguards in Oak Hill are paid too little.  C. the town should keep the pool open later so working families can use it.  D. the town should keep the pool open all night."
+      },
+      "steps": [
+        {
+          "t": "Look for a should.",
+          "m": "\"The town should keep the pool open until eight on summer weeknights.\""
+        },
+        {
+          "t": "Find the because.",
+          "m": "So working families get the same chance to swim."
+        },
+        {
+          "t": "Test it.",
+          "m": "The cost sentence and the last sentence both support that plan."
+        },
+        {
+          "t": "Cross out the rest.",
+          "m": "A is a background fact. B is never said. D goes far past \"until eight.\""
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A claim after a turn.",
+      "setup": {
+        "quote": "Teachers who allow test retakes are often accused of going soft. If students know they can try again, the argument goes, they will not bother to study the first time. Some students do take advantage, and any retake policy needs limits: a deadline, a required review session, a different version of the test. But the accusation gets the purpose of a test backward. A test is supposed to show what a student has learned, and a student who masters fractions in March has learned them as surely as one who mastered them in February. Refusing a retake punishes the slower learner for the calendar, not for the knowledge. With sensible limits, retakes make grades a more honest record of what students know.\nThe author's central claim is that:\nA. some students take advantage of retakes.  B. with sensible limits, retakes make grades a more accurate record of learning.  C. every test should allow unlimited retakes.  D. students who learn slowly should receive higher grades."
+      },
+      "steps": [
+        {
+          "t": "Spot the opening view.",
+          "m": "The first two sentences give the critics' view: retakes are soft."
+        },
+        {
+          "t": "Find the turn.",
+          "m": "\"But the accusation gets the purpose of a test backward.\""
+        },
+        {
+          "t": "State the claim.",
+          "m": "With limits, retakes make grades reflect what students know."
+        },
+        {
+          "t": "Cross out the rest.",
+          "m": "A is a point the author grants. C ignores the limits. D is never argued."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Identifying a central claim: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-READ-U03-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Read the first paragraph and ask whether it's the author's view or a view the author answers.",
+        "Find the turn word that signals the author's own position.",
+        "State the claim as a should or because sentence.",
+        "Pick the choice at the same strength, not a detail or an overstatement."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u03-s01-check-budget-claim"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u03-s01-check-budget-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u03-s01-check-museum-claim"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u03-s01-check-steps"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u03-s01-check-museum-mistake"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Central claim check",
+      "skills": [
+        "ACT-READ-U03-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Identifying a central claim",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Spot it",
+              "d": "\"central claim\", \"main argument\", \"primarily argues\""
+            },
+            {
+              "t": "1. Read the ends",
+              "d": "first and last paragraphs, and right after but or yet"
+            },
+            {
+              "t": "2. State it",
+              "d": "\"X should happen because Y\"",
+              "ex": "\"Cities should hand residents more of the budget.\""
+            },
+            {
+              "t": "3. Test it",
+              "d": "every paragraph should support it"
+            },
+            {
+              "t": "4. Match",
+              "d": "same idea, same strength"
+            },
+            {
+              "t": "Not the claim",
+              "d": "background facts, reasons, points the author grants"
+            },
+            {
+              "t": "Traps",
+              "d": "one detail, a granted point, an overstatement"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-READ-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s01-check-budget-claim",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "passage": "Most residents never see how their city spends its money until a pothole goes unfixed. Participatory budgeting offers a different arrangement. Under it, a city sets aside a slice of its budget, and residents propose and then vote on how to spend it: a new crosswalk here, library computers there. The idea began in Porto Alegre, Brazil, in 1989 and has since spread to hundreds of cities, including several New York City council districts. Critics point out that the process is slow and that turnout at neighborhood meetings can be low. Both complaints are fair. But they miss what the process does best. When people choose a project, argue for it and then watch it get built, they come to understand the tradeoffs that officials face every day, and they tend to trust the result. A city that wants engaged citizens should hand them more of the budget, not less.",
+      "prompt": "The author's central claim is that:",
+      "choices": [
+        "cities should give residents more say over the budget because doing so builds understanding and trust.",
+        "participatory budgeting first began in Porto Alegre, Brazil.",
+        "low turnout makes participatory budgeting not worth the effort.",
+        "residents, not officials, should control a city's entire budget."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "too_narrow",
+        "2": "contradicts_text",
+        "3": "extreme"
+      },
+      "explanation": "The author grants that the process is slow, then argues that choosing projects builds understanding and trust, ending: \"A city that wants engaged citizens should hand them more of the budget, not less.\"",
+      "feedback": {
+        "1": "That's a background fact, not what the author argues for.",
+        "2": "The author calls the complaint fair but says it \"misses what the process does best.\"",
+        "3": "The author wants residents to get \"more of the budget,\" not all of it."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s01-check-budget-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "passage": "Most residents never see how their city spends its money until a pothole goes unfixed. Participatory budgeting offers a different arrangement. Under it, a city sets aside a slice of its budget, and residents propose and then vote on how to spend it: a new crosswalk here, library computers there. The idea began in Porto Alegre, Brazil, in 1989 and has since spread to hundreds of cities, including several New York City council districts. Critics point out that the process is slow and that turnout at neighborhood meetings can be low. Both complaints are fair. But they miss what the process does best. When people choose a project, argue for it and then watch it get built, they come to understand the tradeoffs that officials face every day, and they tend to trust the result. A city that wants engaged citizens should hand them more of the budget, not less.",
+      "prompt": "Which sentence states the author's central claim most directly?",
+      "explanation": "The last sentence says what the author wants cities to do: \"hand them more of the budget, not less.\" The sentence before it is the main reason.",
+      "data": {
+        "prompt": "Tap the sentence that states the central claim.",
+        "sentences": [
+          "Most residents never see how their city spends its money until a pothole goes unfixed.",
+          "Participatory budgeting offers a different arrangement.",
+          "Under it, a city sets aside a slice of its budget, and residents propose and then vote on how to spend it: a new crosswalk here, library computers there.",
+          "The idea began in Porto Alegre, Brazil, in 1989 and has since spread to hundreds of cities, including several New York City council districts.",
+          "Critics point out that the process is slow and that turnout at neighborhood meetings can be low.",
+          "Both complaints are fair.",
+          "But they miss what the process does best.",
+          "When people choose a project, argue for it and then watch it get built, they come to understand the tradeoffs that officials face every day, and they tend to trust the result.",
+          "A city that wants engaged citizens should hand them more of the budget, not less."
+        ]
+      },
+      "key": {
+        "sentences": [
+          8
+        ],
+        "trap": "too_narrow"
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s01-check-museum-claim",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "passage": "Nearly every museum has the same rule, posted on small signs beside the cases: please do not touch. The rule makes sense. Skin leaves oils that stain stone and fabric, and a thousand careful hands can wear down what one careless hand might break. Yet something is lost when every object stays behind glass. A visitor who lifts a stone tool feels how its weight sits in the palm and suddenly understands why it was shaped that way. A child who runs a finger along the grooves of a clay pot can tell where its maker's thumb pressed. Some museums already keep \"handling collections\" of duplicates and replicas for exactly this purpose, often staffed by a volunteer who explains each piece. These collections should not be an afterthought tucked into a basement room. They should stand at the front door, where every visitor passes. Protecting objects matters, but so does letting people understand them.",
+      "prompt": "The author's central claim is that:",
+      "choices": [
+        "museums should ban touching of any object, however sturdy.",
+        "museums should give handling collections a central place because touch helps visitors understand objects.",
+        "skin oils can stain stone and fabric.",
+        "museums should let visitors touch every object in their collections."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "contradicts_text",
+        "2": "too_narrow",
+        "3": "extreme"
+      },
+      "explanation": "The author grants that the no-touching rule makes sense, then argues that handling collections \"should stand at the front door\" because touch helps people understand objects.",
+      "feedback": {
+        "0": "The author argues for more touching, through handling collections.",
+        "2": "That detail explains why the rule makes sense; it's a point the author grants.",
+        "3": "The author wants handling collections of duplicates and replicas, not every object."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s01-check-steps",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "Put the steps for finding a central claim in order.",
+      "explanation": "Read the ends and any turn closely, state the claim in your own words, test it against every paragraph, then match a choice at the same strength.",
+      "data": {
+        "items": [
+          "Test your claim against every paragraph",
+          "Read the first and last paragraphs and any turn word closely",
+          "Pick the choice that matches at the same strength",
+          "State the claim as \"X should happen because Y\""
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s01-check-museum-mistake",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A student works out the central claim of this passage. Which step is wrong?",
+      "explanation": "Step 3 picks a point the author grants (\"The rule makes sense\"). The passage turns at \"Yet\" and argues for handling collections at the front door.",
+      "data": {
+        "setup": {
+          "quote": "Nearly every museum has the same rule, posted on small signs beside the cases: please do not touch. The rule makes sense. Skin leaves oils that stain stone and fabric, and a thousand careful hands can wear down what one careless hand might break. Yet something is lost when every object stays behind glass. A visitor who lifts a stone tool feels how its weight sits in the palm and suddenly understands why it was shaped that way. A child who runs a finger along the grooves of a clay pot can tell where its maker's thumb pressed. Some museums already keep \"handling collections\" of duplicates and replicas for exactly this purpose, often staffed by a volunteer who explains each piece. These collections should not be an afterthought tucked into a basement room. They should stand at the front door, where every visitor passes. Protecting objects matters, but so does letting people understand them."
+        },
+        "steps": [
+          {
+            "t": "Read the opening.",
+            "m": "Museums post \"please do not touch\" signs."
+          },
+          {
+            "t": "Find the turn.",
+            "m": "\"Yet something is lost when every object stays behind glass.\""
+          },
+          {
+            "t": "State the claim.",
+            "m": "The no-touching rule makes sense because skin oils damage objects."
+          },
+          {
+            "t": "Match.",
+            "m": "Pick the choice that defends the no-touching rule."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "Museums should put handling collections up front because touch helps people understand objects.",
+        "trap": "wrong_part"
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s01-mastery-budget-support",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 70,
+      "passage": "Most residents never see how their city spends its money until a pothole goes unfixed. Participatory budgeting offers a different arrangement. Under it, a city sets aside a slice of its budget, and residents propose and then vote on how to spend it: a new crosswalk here, library computers there. The idea began in Porto Alegre, Brazil, in 1989 and has since spread to hundreds of cities, including several New York City council districts. Critics point out that the process is slow and that turnout at neighborhood meetings can be low. Both complaints are fair. But they miss what the process does best. When people choose a project, argue for it and then watch it get built, they come to understand the tradeoffs that officials face every day, and they tend to trust the result. A city that wants engaged citizens should hand them more of the budget, not less.",
+      "prompt": "Which choice best describes how the author supports the central claim?",
+      "choices": [
+        "By listing the projects that New York City residents chose.",
+        "By comparing the budgets of Porto Alegre and New York City.",
+        "By granting the critics' points and then arguing that the benefits matter more.",
+        "By proving that participatory budgeting has no drawbacks."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "not_in_passage",
+        "1": "not_in_passage",
+        "3": "contradicts_text"
+      },
+      "explanation": "The author says \"Both complaints are fair\" and then \"But they miss what the process does best,\" going on to explain the understanding and trust it builds.",
+      "feedback": {
+        "0": "The crosswalk and computers are general examples; no New York projects are listed.",
+        "1": "No budgets are compared.",
+        "3": "The author admits the process is slow and turnout can be low."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s01-mastery-museum-agree",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "passage": "Nearly every museum has the same rule, posted on small signs beside the cases: please do not touch. The rule makes sense. Skin leaves oils that stain stone and fabric, and a thousand careful hands can wear down what one careless hand might break. Yet something is lost when every object stays behind glass. A visitor who lifts a stone tool feels how its weight sits in the palm and suddenly understands why it was shaped that way. A child who runs a finger along the grooves of a clay pot can tell where its maker's thumb pressed. Some museums already keep \"handling collections\" of duplicates and replicas for exactly this purpose, often staffed by a volunteer who explains each piece. These collections should not be an afterthought tucked into a basement room. They should stand at the front door, where every visitor passes. Protecting objects matters, but so does letting people understand them.",
+      "prompt": "The author would most likely agree with which statement?",
+      "choices": [
+        "The \"please do not touch\" rule should be removed from museums.",
+        "Volunteers should not be allowed to explain handling collections.",
+        "Replicas teach visitors nothing about the original objects.",
+        "A handling collection kept in a basement room is not doing its job well."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "extreme",
+        "1": "contradicts_text",
+        "2": "contradicts_text"
+      },
+      "explanation": "The author says handling collections \"should not be an afterthought tucked into a basement room\" and should stand at the front door.",
+      "feedback": {
+        "0": "The author says the rule \"makes sense\" and that protecting objects matters.",
+        "1": "The author mentions volunteers explaining pieces as a good thing.",
+        "2": "The author praises collections \"of duplicates and replicas\" as a way to understand objects."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s01-mastery-museum-oils",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "passage": "Nearly every museum has the same rule, posted on small signs beside the cases: please do not touch. The rule makes sense. Skin leaves oils that stain stone and fabric, and a thousand careful hands can wear down what one careless hand might break. Yet something is lost when every object stays behind glass. A visitor who lifts a stone tool feels how its weight sits in the palm and suddenly understands why it was shaped that way. A child who runs a finger along the grooves of a clay pot can tell where its maker's thumb pressed. Some museums already keep \"handling collections\" of duplicates and replicas for exactly this purpose, often staffed by a volunteer who explains each piece. These collections should not be an afterthought tucked into a basement room. They should stand at the front door, where every visitor passes. Protecting objects matters, but so does letting people understand them.",
+      "prompt": "A student says the passage's central claim is that skin oils damage museum objects. Why is this wrong?",
+      "choices": [
+        "The point about skin oils supports a rule the author grants, not the author's main argument.",
+        "The passage never mentions skin oils.",
+        "Skin oils are the subject of the final paragraph, not the first.",
+        "The author claims that skin oils damage every object in a museum."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "contradicts_text",
+        "2": "wrong_part",
+        "3": "extreme"
+      },
+      "explanation": "Skin oils come up only to explain why \"the rule makes sense.\" The author then turns with \"Yet\" to argue for handling collections.",
+      "feedback": {
+        "1": "The third sentence says skin leaves oils that stain stone and fabric.",
+        "2": "The oils appear near the start; the end of the passage is about handling collections.",
+        "3": "The passage says oils stain stone and fabric, not every object."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s01-mastery-bored-claim",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "passage": "Ask a group of parents what they want for their children's summer, and you will hear a familiar list: camps, lessons, tutoring, a sport or two. Each item is reasonable. Together they can fill every hour from June to August. What rarely makes the list is boredom, and that omission is a mistake. Boredom is uncomfortable, which is exactly why it is useful. A child with nothing scheduled and no screen at hand will, after some complaining, start looking for something to do: building a fort from couch cushions, writing a comic, taking apart a broken radio to see what is inside. Those projects belong to the child in a way that no camp schedule can. They teach a skill that adults need constantly: deciding for yourself what is worth your time. Parents need not cancel every lesson. But a summer with a few empty afternoons may teach more than a summer with none.",
+      "prompt": "The author's central claim is that:",
+      "choices": [
+        "children should not attend summer camp.",
+        "parents should leave children some unscheduled time, because boredom leads them to find their own projects.",
+        "taking apart a broken radio is a good summer project.",
+        "children are happiest when every hour is scheduled."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "extreme",
+        "2": "too_narrow",
+        "3": "contradicts_text"
+      },
+      "explanation": "The author calls leaving boredom off the list \"a mistake\" and ends: \"a summer with a few empty afternoons may teach more than a summer with none.\"",
+      "feedback": {
+        "0": "The author says \"Parents need not cancel every lesson.\"",
+        "2": "The radio is one example of a project, not the main point.",
+        "3": "The author argues the opposite: some empty afternoons are valuable."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s01-mastery-bored-quote",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 70,
+      "passage": "Ask a group of parents what they want for their children's summer, and you will hear a familiar list: camps, lessons, tutoring, a sport or two. Each item is reasonable. Together they can fill every hour from June to August. What rarely makes the list is boredom, and that omission is a mistake. Boredom is uncomfortable, which is exactly why it is useful. A child with nothing scheduled and no screen at hand will, after some complaining, start looking for something to do: building a fort from couch cushions, writing a comic, taking apart a broken radio to see what is inside. Those projects belong to the child in a way that no camp schedule can. They teach a skill that adults need constantly: deciding for yourself what is worth your time. Parents need not cancel every lesson. But a summer with a few empty afternoons may teach more than a summer with none.",
+      "prompt": "Which sentence from the passage best states the author's central claim?",
+      "choices": [
+        "\"Each item is reasonable.\"",
+        "\"Those projects belong to the child in a way that no camp schedule can.\"",
+        "\"What rarely makes the list is boredom, and that omission is a mistake.\"",
+        "\"Parents need not cancel every lesson.\""
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_part",
+        "1": "too_narrow",
+        "3": "too_narrow"
+      },
+      "explanation": "This sentence turns from the parents' list to the author's position: leaving out boredom is a mistake. The rest of the passage explains why.",
+      "feedback": {
+        "0": "That grants a point about the parents' list before the author's argument begins.",
+        "1": "That's one reason boredom is useful, not the main claim.",
+        "3": "That limits the claim; it doesn't state it."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s01-mastery-bored-packed",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "passage": "Ask a group of parents what they want for their children's summer, and you will hear a familiar list: camps, lessons, tutoring, a sport or two. Each item is reasonable. Together they can fill every hour from June to August. What rarely makes the list is boredom, and that omission is a mistake. Boredom is uncomfortable, which is exactly why it is useful. A child with nothing scheduled and no screen at hand will, after some complaining, start looking for something to do: building a fort from couch cushions, writing a comic, taking apart a broken radio to see what is inside. Those projects belong to the child in a way that no camp schedule can. They teach a skill that adults need constantly: deciding for yourself what is worth your time. Parents need not cancel every lesson. But a summer with a few empty afternoons may teach more than a summer with none.",
+      "prompt": "The author would most likely say that a summer filled with camps, lessons and tutoring:",
+      "choices": [
+        "is the best way to keep children from complaining.",
+        "should be replaced entirely by screen time.",
+        "teaches children nothing at all.",
+        "may leave a child too little time to choose projects of their own."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "not_in_passage",
+        "1": "contradicts_text",
+        "2": "extreme"
+      },
+      "explanation": "The author says the familiar list \"can fill every hour\" and that projects a child picks \"belong to the child in a way that no camp schedule can.\"",
+      "feedback": {
+        "0": "The author never praises a packed schedule for stopping complaints.",
+        "1": "The author pictures a bored child with \"no screen at hand.\"",
+        "2": "The author calls each item \"reasonable\" and says parents need not cancel every lesson."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is a central claim?",
+      "back": "The main position an author argues: something a reader could disagree with"
+    },
+    {
+      "front": "Where do central claims usually sit?",
+      "back": "The first or last paragraph, or right after a turn word like but or yet"
+    },
+    {
+      "front": "How do you test a claim you've found?",
+      "back": "Every paragraph should support it"
+    },
+    {
+      "front": "A choice is true but only one reason the author gives. Right or wrong?",
+      "back": "Wrong: it's too narrow"
+    },
+    {
+      "front": "Why isn't a sentence that grants the other side's point the claim?",
+      "back": "The author concedes it and then argues past it",
+      "example": "\"Both complaints are fair. But they miss what the process does best.\""
+    }
+  ]
+}

@@ -1,0 +1,615 @@
+{
+  "slug": "act-read-how-evidence-supports-an-argument",
+  "title": "How evidence supports an argument",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "ACT-READ-U03",
+  "skill_ids": [
+    "ACT-READ-U03-S02"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "passage_annotator"
+  ],
+  "videos": [
+    "ACT-READ-U03-S02-EXP-01",
+    "ACT-READ-U03-S02-WALK-01",
+    "ACT-READ-U03-S02-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Good evidence, wrong claim.",
+      "code": "wrong_claim",
+      "body": "A passage claims a new crosswalk made a street safer, and also mentions that more people now walk to the corner store. A question asks which detail supports the safety claim. The trap is a true, impressive detail that supports a different point in the passage.",
+      "wrong": [
+        {
+          "m": "\"Sales at the corner store rose 20 percent.\"",
+          "note": "true, but it's about business, not safety"
+        }
+      ],
+      "right": [
+        {
+          "m": "\"Collisions at the corner dropped from nine a year to two.\"",
+          "note": "directly about safety"
+        }
+      ],
+      "bad": 0,
+      "fix": [
+        "Restate the exact claim the question names",
+        {
+          "t": "Ask of each choice: does this prove THAT claim?",
+          "d": "not just something true in the passage"
+        },
+        "Check that the evidence covers the whole claim, not one part"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Evidence has to fit the exact claim.",
+      "body": [
+        "Evidence questions ask which detail supports a claim, how the author backs up a point, or what would weaken an argument. Look for stems like \"best supports\", \"serves as evidence that\" or \"most weaken\".",
+        "**Step 1, restate the claim:** say exactly what is being argued, including every part (\"the garden program, not something else, made the change\").",
+        "**Step 2, find the matching evidence:** a number, an example, a comparison or a quotation about that exact claim.",
+        "**Step 3, check the fit:** strong evidence covers the whole claim. A comparison with a group that didn't get the change is often what rules out other causes.",
+        "**Step 4, for weaken questions:** look for a result that points to another cause or goes against the claim."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Kind of evidence",
+            "What it shows"
+          ],
+          "rows": [
+            [
+              "A before and after number",
+              "something changed"
+            ],
+            [
+              "A comparison group",
+              "the change came from this cause, not something everywhere"
+            ],
+            [
+              "A repeated count",
+              "the result wasn't a one-time fluke"
+            ],
+            [
+              "An example",
+              "what the claim looks like in one case"
+            ]
+          ]
+        }
+      },
+      "aside": "**Wrong choices** support a different claim, support only part of the claim, or would actually push the other way.",
+      "after": [
+        "**On the ACT:** the Reading test calls this skill \"integration of knowledge and ideas.\" It often shows up in passages that describe a study or make an argument with data."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "How evidence supports an argument",
+      "provider": "mux",
+      "video_id": "ACT-READ-U03-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "An evidence question asks which detail proves a particular claim.",
+        "Restate the exact claim, including every part.",
+        "Find the detail that fits that claim, such as a number, comparison or example.",
+        "Check that it covers the whole claim, not just part of it.",
+        "Cross out true details that support a different point."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Match the evidence to the claim.",
+      "setup": {
+        "quote": "Our school board plans to cancel the late bus, which leaves at 4:45 for students who stay after school. The board says too few students ride it to justify the cost. I ride it three days a week, so I started counting. Over two weeks in October, the bus carried an average of 38 students a day, and on Thursdays, when the robotics team and the school paper both meet, it was nearly full. Most riders live more than three miles away, on roads with no sidewalks. Without the bus, many of them would have to quit their clubs. Canceling it would save money, but it would also take after-school activities away from the students who live farthest from school.\nWhich detail best supports the author's claim that the late bus has enough riders to be worth keeping?\nA. The bus leaves at 4:45.  B. The bus averaged 38 riders a day and was nearly full on Thursdays.  C. Most riders live more than three miles away.  D. The board wants to save money."
+      },
+      "steps": [
+        {
+          "t": "Restate the claim.",
+          "m": "Enough students ride the bus."
+        },
+        {
+          "t": "Find evidence about riders.",
+          "m": "\"an average of 38 students a day\" and \"nearly full\" on Thursdays."
+        },
+        {
+          "t": "Check the others.",
+          "m": "A is a schedule fact. C supports a different point: riders can't easily walk. D is the board's view."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Evidence for the whole claim.",
+      "setup": {
+        "quote": "The town library is closed on Sundays, the one day when many families have free time together. The library's own sign-in sheets show the problem. On weekday afternoons, the children's room averages about a dozen visitors. On Saturdays, when the library is open only from ten to two, the same room averages more than ninety, and the line for the four public computers often stretches to the door. Families who arrive late in the morning often find no empty chairs. Parents who work on Saturdays never get there at all. Opening from one to five on Sundays would cost the library about the same as one extra staff shift a week. It would spread the weekend crowd over two days and give working parents a time they can actually use.\nWhich choice best supports the claim that the library's weekend hours are too short for the demand?\nA. The library is closed on Sundays.  B. Weekday afternoons average about a dozen visitors in the children's room.  C. On Saturdays, the children's room averages more than ninety visitors in four hours, and the computer line reaches the door.  D. Sunday hours would cost about one extra staff shift a week."
+      },
+      "steps": [
+        {
+          "t": "Restate the claim.",
+          "m": "Two parts: weekend hours are short, and demand is high."
+        },
+        {
+          "t": "Find evidence for both.",
+          "m": "Saturday: only ten to two, yet more than ninety visitors and a line to the door."
+        },
+        {
+          "t": "Check the others.",
+          "m": "A shows short hours but not demand. B is about weekdays. D is about cost."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "How evidence supports an argument: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-READ-U03-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Read the claim the question names and restate it in your own words.",
+        "Scan the passage for numbers, comparisons and examples about that claim.",
+        "Ask whether each choice proves that claim or a different one.",
+        "Pick the one that fits the claim exactly."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "How evidence supports an argument: worked problem 2",
+      "provider": "mux",
+      "video_id": "ACT-READ-U03-S02-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Break a two-part claim into its parts.",
+        "Find evidence that covers both parts.",
+        "Cross out choices that cover only one part.",
+        "For a weaken question, look for another possible cause."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u03-s02-check-garden-support"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u03-s02-check-trail-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u03-s02-check-trail-count"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u03-s02-check-steps"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u03-s02-check-canal-mistake"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Evidence check",
+      "skills": [
+        "ACT-READ-U03-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "How evidence supports an argument",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Spot it",
+              "d": "\"best supports\", \"serves as evidence that\", \"most weaken\""
+            },
+            {
+              "t": "1. Restate",
+              "d": "the exact claim, every part of it"
+            },
+            {
+              "t": "2. Find",
+              "d": "numbers, comparisons, examples about that claim"
+            },
+            {
+              "t": "3. Fit",
+              "d": "covers the whole claim, not one part"
+            },
+            {
+              "t": "Comparison groups",
+              "d": "rule out a change that happened everywhere",
+              "ex": "\"barely changed at the other schools\""
+            },
+            {
+              "t": "Weaken",
+              "d": "another cause, or a result that goes the other way"
+            },
+            {
+              "t": "Traps",
+              "d": "a different claim, part of the claim, the opposite effect"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-READ-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s02-check-garden-support",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 70,
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Many schools have planted vegetable gardens in the hope that students who grow food will be more willing to eat it. A team of nutrition researchers set out to test that hope at six elementary schools. Three schools added a garden program, in which fourth graders planted, watered and harvested vegetables once a week; the other three did not. At the start and end of the school year, the researchers measured how much of the vegetables on each student's lunch tray went uneaten. At the garden schools, the share left on trays fell from about 60 percent to about 40 percent. At the other schools, it barely changed. The researchers also asked students to rate how much they liked five vegetables. Garden students rated the vegetables they had grown themselves much higher than the ones they had not. The team concluded that hands-on growing makes children more willing to eat vegetables, especially the ones they grow.",
+      "prompt": "Which finding best supports the claim that the garden program, and not some change affecting every school, made students more willing to eat vegetables?",
+      "choices": [
+        "At the garden schools, the uneaten share fell from about 60 percent to about 40 percent.",
+        "The uneaten share fell at the garden schools but barely changed at the other schools.",
+        "Garden students rated the vegetables they grew higher than other vegetables.",
+        "Fourth graders in the program worked in the garden once a week."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_support",
+        "2": "wrong_claim",
+        "3": "wrong_part"
+      },
+      "explanation": "To rule out a change at every school, you need the comparison: the garden schools improved while the schools without gardens barely changed.",
+      "feedback": {
+        "0": "That shows a change at the garden schools, but not that the other schools stayed the same.",
+        "2": "That supports a different part of the conclusion: students liked the vegetables they grew best.",
+        "3": "That describes the program; it isn't a result."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s02-check-trail-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "passage": "Walk the four-mile riverside trail on a July afternoon and you will pass exactly one working water fountain, near the parking lot at the south end. I counted last summer, carrying a notebook on three separate walks. The two other fountains marked on the city's trail map were both dry, their spouts wrapped in tape. Meanwhile, the trail has never been busier. On a single Saturday morning, I tallied more than two hundred walkers, runners and cyclists passing the midpoint bench in one hour, and many of them were carrying nothing to drink. The city's parks department says new fountains are expensive to install. That is true, but repairing the two dry ones would cost far less than a new one, and refill stations could be added to the restrooms that already have water lines. A trail that invites people to exercise in the heat should make sure they can drink.",
+      "prompt": "Which sentence gives the strongest evidence that many trail users need water along the way?",
+      "explanation": "The Saturday count shows more than two hundred people in an hour, \"many of them\" carrying nothing to drink. The other sentences are about the fountains, the cost or the author's claim.",
+      "data": {
+        "prompt": "Tap the sentence with the strongest evidence that many trail users need water.",
+        "sentences": [
+          "Walk the four-mile riverside trail on a July afternoon and you will pass exactly one working water fountain, near the parking lot at the south end.",
+          "I counted last summer, carrying a notebook on three separate walks.",
+          "The two other fountains marked on the city's trail map were both dry, their spouts wrapped in tape.",
+          "Meanwhile, the trail has never been busier.",
+          "On a single Saturday morning, I tallied more than two hundred walkers, runners and cyclists passing the midpoint bench in one hour, and many of them were carrying nothing to drink.",
+          "The city's parks department says new fountains are expensive to install.",
+          "That is true, but repairing the two dry ones would cost far less than a new one, and refill stations could be added to the restrooms that already have water lines.",
+          "A trail that invites people to exercise in the heat should make sure they can drink."
+        ]
+      },
+      "key": {
+        "sentences": [
+          4
+        ],
+        "trap": "partial_support"
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s02-check-trail-count",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 55,
+      "passage": "Walk the four-mile riverside trail on a July afternoon and you will pass exactly one working water fountain, near the parking lot at the south end. I counted last summer, carrying a notebook on three separate walks. The two other fountains marked on the city's trail map were both dry, their spouts wrapped in tape. Meanwhile, the trail has never been busier. On a single Saturday morning, I tallied more than two hundred walkers, runners and cyclists passing the midpoint bench in one hour, and many of them were carrying nothing to drink. The city's parks department says new fountains are expensive to install. That is true, but repairing the two dry ones would cost far less than a new one, and refill stations could be added to the restrooms that already have water lines. A trail that invites people to exercise in the heat should make sure they can drink.",
+      "prompt": "The author mentions counting the fountains on three separate walks mainly to:",
+      "choices": [
+        "show how busy the trail has become.",
+        "prove that the parks department is lying about costs.",
+        "suggest that walking the trail is the author's favorite hobby.",
+        "show that the count of working fountains was not a one-time fluke."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_part",
+        "1": "extreme",
+        "2": "not_in_passage"
+      },
+      "explanation": "Repeating the count on three walks makes the finding of one working fountain more reliable.",
+      "feedback": {
+        "0": "The busy trail comes from the Saturday count, a later sentence.",
+        "1": "The author agrees that new fountains are expensive (\"That is true\").",
+        "2": "The author never says this, and the counting is about fountains, not hobbies."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s02-check-steps",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "Put the steps for an evidence question in order.",
+      "explanation": "Restate the claim, find details about it, check that the detail covers the whole claim, then cross out choices that support something else.",
+      "data": {
+        "items": [
+          "Check that the detail covers the whole claim, not just part",
+          "Restate the exact claim the question names",
+          "Cross out true details that support a different claim",
+          "Find details in the passage about that claim"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s02-check-canal-mistake",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A student looks for evidence that the canal changed what traveled between the Great Lakes region and the coast. Which step is wrong?",
+      "explanation": "Step 3 picks evidence for a different claim: population growth shows the city grew, not what goods traveled. The sentence about grain and lumber moving east and manufactured goods moving west fits the claim.",
+      "data": {
+        "setup": {
+          "quote": "When the Erie Canal opened in 1825, critics who had mocked it as \"Clinton's Ditch,\" after New York's governor DeWitt Clinton, were quickly proved wrong. The canal ran 363 miles from Albany, on the Hudson River, to Buffalo, on Lake Erie, linking the farms of the Great Lakes region to the Atlantic coast. Before it opened, shipping a ton of goods overland from Buffalo to New York City could cost about $100 and take weeks. By canal, the cost fell to roughly $10 a ton, and the trip was far faster. Grain, lumber and other goods poured east, and manufactured goods flowed west. New York City, at the mouth of the Hudson, sat at the end of this route, and it became the busiest port in the country. Its population, about 124,000 in 1820, passed 500,000 by 1850. Other cities, such as Philadelphia and Baltimore, raced to build canals and railroads of their own, but by then New York's lead was hard to overcome."
+        },
+        "steps": [
+          {
+            "t": "Restate the claim.",
+            "m": "The canal changed which goods moved between the Great Lakes region and the coast."
+          },
+          {
+            "t": "Look for the right kind of detail.",
+            "m": "A sentence about goods moving along the route."
+          },
+          {
+            "t": "Pick the evidence.",
+            "m": "\"Its population, about 124,000 in 1820, passed 500,000 by 1850.\""
+          },
+          {
+            "t": "Match.",
+            "m": "Choose the answer that quotes the population figures."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "\"Grain, lumber and other goods poured east, and manufactured goods flowed west.\"",
+        "trap": "wrong_claim"
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s02-mastery-garden-weaken",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Many schools have planted vegetable gardens in the hope that students who grow food will be more willing to eat it. A team of nutrition researchers set out to test that hope at six elementary schools. Three schools added a garden program, in which fourth graders planted, watered and harvested vegetables once a week; the other three did not. At the start and end of the school year, the researchers measured how much of the vegetables on each student's lunch tray went uneaten. At the garden schools, the share left on trays fell from about 60 percent to about 40 percent. At the other schools, it barely changed. The researchers also asked students to rate how much they liked five vegetables. Garden students rated the vegetables they had grown themselves much higher than the ones they had not. The team concluded that hands-on growing makes children more willing to eat vegetables, especially the ones they grow.",
+      "prompt": "Which of the following, if true, would most weaken the team's conclusion?",
+      "choices": [
+        "The garden schools began serving vegetables with a new dip at the same time the program started.",
+        "Garden students rated the vegetables they grew more highly than other vegetables.",
+        "Fourth graders at the garden schools said they enjoyed planting more than watering.",
+        "The uneaten share at the garden schools fell even further the following year."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "opposite_effect",
+        "2": "wrong_claim",
+        "3": "opposite_effect"
+      },
+      "explanation": "A new dip arriving at the same time gives another possible reason students ate more vegetables, so the garden might not be the cause.",
+      "feedback": {
+        "1": "That's already in the passage, and it supports the conclusion.",
+        "2": "Which task students liked doesn't affect whether they ate more vegetables.",
+        "3": "A further drop would support the conclusion, not weaken it."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s02-mastery-garden-ratings",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 65,
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Many schools have planted vegetable gardens in the hope that students who grow food will be more willing to eat it. A team of nutrition researchers set out to test that hope at six elementary schools. Three schools added a garden program, in which fourth graders planted, watered and harvested vegetables once a week; the other three did not. At the start and end of the school year, the researchers measured how much of the vegetables on each student's lunch tray went uneaten. At the garden schools, the share left on trays fell from about 60 percent to about 40 percent. At the other schools, it barely changed. The researchers also asked students to rate how much they liked five vegetables. Garden students rated the vegetables they had grown themselves much higher than the ones they had not. The team concluded that hands-on growing makes children more willing to eat vegetables, especially the ones they grow.",
+      "prompt": "The students' ratings of five vegetables mainly support which part of the team's conclusion?",
+      "choices": [
+        "That garden schools left less food on trays overall.",
+        "That all children dislike vegetables.",
+        "That the effect was strongest for vegetables students grew themselves.",
+        "That six schools were enough for a reliable study."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_part",
+        "1": "extreme",
+        "3": "not_in_passage"
+      },
+      "explanation": "Garden students rated vegetables \"they had grown themselves much higher,\" which backs the \"especially the ones they grow\" part of the conclusion.",
+      "feedback": {
+        "0": "That comes from the tray measurements, not the ratings.",
+        "1": "The ratings compare vegetables; nothing shows all children dislike them.",
+        "3": "The passage never discusses whether six schools were enough."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s02-mastery-trail-cost",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "passage": "Walk the four-mile riverside trail on a July afternoon and you will pass exactly one working water fountain, near the parking lot at the south end. I counted last summer, carrying a notebook on three separate walks. The two other fountains marked on the city's trail map were both dry, their spouts wrapped in tape. Meanwhile, the trail has never been busier. On a single Saturday morning, I tallied more than two hundred walkers, runners and cyclists passing the midpoint bench in one hour, and many of them were carrying nothing to drink. The city's parks department says new fountains are expensive to install. That is true, but repairing the two dry ones would cost far less than a new one, and refill stations could be added to the restrooms that already have water lines. A trail that invites people to exercise in the heat should make sure they can drink.",
+      "prompt": "How does the author respond to the parks department's point that new fountains are expensive?",
+      "choices": [
+        "By arguing that cost doesn't matter when people are thirsty.",
+        "By granting the point and offering cheaper ways to add water.",
+        "By showing that the department's cost estimate is wrong.",
+        "By suggesting that trail users pay to use the fountains."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "contradicts_text",
+        "2": "contradicts_text",
+        "3": "not_in_passage"
+      },
+      "explanation": "The author says \"That is true,\" then suggests repairing the two dry fountains and adding refill stations to restrooms that already have water lines.",
+      "feedback": {
+        "0": "The author takes cost seriously and offers cheaper fixes.",
+        "2": "The author agrees: \"That is true.\"",
+        "3": "The author never suggests charging for water."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s02-mastery-canal-cost",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "passage": "When the Erie Canal opened in 1825, critics who had mocked it as \"Clinton's Ditch,\" after New York's governor DeWitt Clinton, were quickly proved wrong. The canal ran 363 miles from Albany, on the Hudson River, to Buffalo, on Lake Erie, linking the farms of the Great Lakes region to the Atlantic coast. Before it opened, shipping a ton of goods overland from Buffalo to New York City could cost about $100 and take weeks. By canal, the cost fell to roughly $10 a ton, and the trip was far faster. Grain, lumber and other goods poured east, and manufactured goods flowed west. New York City, at the mouth of the Hudson, sat at the end of this route, and it became the busiest port in the country. Its population, about 124,000 in 1820, passed 500,000 by 1850. Other cities, such as Philadelphia and Baltimore, raced to build canals and railroads of their own, but by then New York's lead was hard to overcome.",
+      "prompt": "Which detail best supports the claim that the canal made shipping between the Great Lakes region and New York City much cheaper?",
+      "choices": [
+        "Shipping a ton of goods fell from about $100 overland to roughly $10 by canal.",
+        "New York City's population passed 500,000 by 1850.",
+        "The canal ran 363 miles from Albany to Buffalo.",
+        "Critics had mocked the canal as \"Clinton's Ditch.\""
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_claim",
+        "2": "wrong_part",
+        "3": "wrong_part"
+      },
+      "explanation": "The before and after cost per ton shows directly how much cheaper shipping became.",
+      "feedback": {
+        "1": "Population growth supports a claim about the city growing, not about shipping costs.",
+        "2": "The canal's length says nothing about cost.",
+        "3": "The nickname shows early doubts, not cost."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s02-mastery-canal-pop",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "passage": "When the Erie Canal opened in 1825, critics who had mocked it as \"Clinton's Ditch,\" after New York's governor DeWitt Clinton, were quickly proved wrong. The canal ran 363 miles from Albany, on the Hudson River, to Buffalo, on Lake Erie, linking the farms of the Great Lakes region to the Atlantic coast. Before it opened, shipping a ton of goods overland from Buffalo to New York City could cost about $100 and take weeks. By canal, the cost fell to roughly $10 a ton, and the trip was far faster. Grain, lumber and other goods poured east, and manufactured goods flowed west. New York City, at the mouth of the Hudson, sat at the end of this route, and it became the busiest port in the country. Its population, about 124,000 in 1820, passed 500,000 by 1850. Other cities, such as Philadelphia and Baltimore, raced to build canals and railroads of their own, but by then New York's lead was hard to overcome.",
+      "prompt": "The population figures for New York City mainly serve as evidence that:",
+      "choices": [
+        "the canal was expensive to build.",
+        "the canal was the only reason any American city grew.",
+        "the critics were right to mock the canal.",
+        "the city grew sharply as trade along the new route boomed."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "not_in_passage",
+        "1": "extreme",
+        "2": "contradicts_text"
+      },
+      "explanation": "The figures come right after the passage says New York became the busiest port; a city that quadrupled in thirty years shows the growth that came with that trade.",
+      "feedback": {
+        "0": "The passage never gives the cost of building the canal.",
+        "1": "The figures are about one city, and nothing says the canal was the only cause.",
+        "2": "The passage says the critics \"were quickly proved wrong.\""
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u03-s02-mastery-canal-rivals",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 65,
+      "passage": "When the Erie Canal opened in 1825, critics who had mocked it as \"Clinton's Ditch,\" after New York's governor DeWitt Clinton, were quickly proved wrong. The canal ran 363 miles from Albany, on the Hudson River, to Buffalo, on Lake Erie, linking the farms of the Great Lakes region to the Atlantic coast. Before it opened, shipping a ton of goods overland from Buffalo to New York City could cost about $100 and take weeks. By canal, the cost fell to roughly $10 a ton, and the trip was far faster. Grain, lumber and other goods poured east, and manufactured goods flowed west. New York City, at the mouth of the Hudson, sat at the end of this route, and it became the busiest port in the country. Its population, about 124,000 in 1820, passed 500,000 by 1850. Other cities, such as Philadelphia and Baltimore, raced to build canals and railroads of their own, but by then New York's lead was hard to overcome.",
+      "prompt": "The author mentions Philadelphia and Baltimore mainly to support the idea that:",
+      "choices": [
+        "those cities had better harbors than New York.",
+        "every American city built a canal after 1825.",
+        "other cities saw the canal's value but struggled to catch up.",
+        "New York's lead was easy for rival cities to overcome."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "not_in_passage",
+        "1": "extreme",
+        "3": "contradicts_text"
+      },
+      "explanation": "The rivals \"raced to build canals and railroads of their own,\" which shows they saw the value, \"but by then New York's lead was hard to overcome.\"",
+      "feedback": {
+        "0": "Harbors are never compared.",
+        "1": "The passage names two cities, not every city.",
+        "3": "The passage says the lead was \"hard to overcome.\""
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What's the first step on an evidence question?",
+      "back": "Restate the exact claim the question names, every part of it"
+    },
+    {
+      "front": "Why does a comparison group make evidence stronger?",
+      "back": "It rules out a change that happened everywhere",
+      "example": "\"At the other schools, it barely changed.\""
+    },
+    {
+      "front": "A detail is true and impressive but about a different point. Right or wrong?",
+      "back": "Wrong: it supports a different claim"
+    },
+    {
+      "front": "What kind of result weakens a cause and effect claim?",
+      "back": "Another possible cause, or a result that goes the other way"
+    },
+    {
+      "front": "Why repeat a count or a measurement?",
+      "back": "To show the result wasn't a one-time fluke"
+    }
+  ]
+}
