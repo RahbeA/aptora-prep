@@ -33,6 +33,8 @@ Running all six lanes from 00:50 to 06:00 ET. This file is updated through the n
 - Run `knowledge_backfill` on production after the knowledge model ships (it rebuilds every student's skill estimates).
 - Before deploying F6: confirm no production user lacks a profile (`User.objects.filter(profile__isnull=True, admin_account__isnull=True).count()` should be 0).
 - Merge #67 (draft validators and the --deep originality scan in CI; workflow file, so it needs your token or the GitHub UI). Merge it after #33.
+- Confirm: a parent can pay for a student through the student's pay link without being linked first (B2, #55). Unlinking doesn't stop the subscription; the parent cancels it in the portal.
+- `/terms` still mentions "Premium and Family plans" (marked draft pending legal review); it needs your legal wording for Free and Pro.
 - Whether to delete deactivated under-13 accounts outright.
 - Whether to email Founding 100 people already on the waitlist.
 

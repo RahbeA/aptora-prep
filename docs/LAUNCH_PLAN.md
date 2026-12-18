@@ -300,3 +300,5 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · Lane 1 · #48 · CI runs the marketing, attribution and home-hub Playwright specs (40 tests) against seeded Postgres; flakes show as flaky, real failures fail the job.
 - 2026-12-18 · decision · — · Parent link codes stay 6 characters as Rahbe decided; brute force is handled by per-student and per-IP daily guess caps and a separate join throttle (orchestrator).
 - 2026-12-18 · decision · — · The dashes-and-parentheses lesson (BOTH-ENG-U03-S06) uses real dashes in its passage, stem and choice text through a one-lesson validator allowlist; explanations stay dash-free (orchestrator).
+- 2026-12-18 · decision · — · Billing: a free user gets one full-test sitting and can always resume it; `trialing` no longer counts as Pro; `past_due` keeps Pro during Stripe's retry window; a canceled subscription can never be revived by a later event (orchestrator).
+- 2026-12-18 · decision · — · The made-up-study note is required only for invented data framed as a real study, survey or person; unnamed hypotheticals (a club, a town) don't need it (orchestrator).
