@@ -57,7 +57,7 @@ def _owner(obj):
             return None, "orphan"
         row, _ = Subscription.objects.select_for_update().get_or_create(user_id=uid)
         # The customer must be the one Checkout was made with (always created first and stored on the row).
-        if row.stripe_customer_id != customer:
+        if not customer or row.stripe_customer_id != customer:
             return None, "mismatch"
         return row, ""
     if customer:
@@ -143,9 +143,12 @@ def _checkout(kind, obj):
         row.stripe_customer_id = str(obj["customer"])[:64]
     if obj.get("id") and obj["id"] == row.checkout_session_id:
         row.checkout_session_id, row.checkout_url, row.checkout_expires_at = "", "", None
-    if kind == "checkout.session.completed" and sub_id and not row.stripe_subscription_id:
-        # Records who the customer is. Pro itself comes from the subscription events.
-        row.stripe_subscription_id = sub_id
+    current = row.stripe_subscription_id
+    ended = not current or row.status in GONE or EndedSubscription.objects.filter(stripe_subscription_id=current).exists()
+    if kind == "checkout.session.completed" and sub_id and sub_id != current and ended:
+        # Records the new subscription (a first one, or a returning subscriber's after the old one ended), so the
+        # Checkout guard sees it straight away. Pro itself comes from the subscription events.
+        row.stripe_subscription_id, row.status, row.last_event_at = sub_id, "", 0
     row.save()
     return "applied"
 
@@ -191,5 +194,13 @@ def _subscription(kind, obj, created_at):
     row.last_event_at = max(created_at, row.last_event_at)
     row.save()
     if status not in GONE and not get_user_model().objects.filter(pk=row.user_id, is_active=True).exists():
-        _audit("billing.inactive_payer", row.user_id, {"subscription": row.stripe_subscription_id, "status": status})
+        # Once per state: the first event seen while the account is inactive, then only when the subscription or
+        # its status changes (not on every renewal or retry).
+        after = {"subscription": row.stripe_subscription_id, "status": status}
+        from ops.models import AuditEvent
+
+        last = (AuditEvent.objects.filter(action="billing.inactive_payer", target_type="user", target_id=str(row.user_id))
+                .order_by("-id").values_list("after", flat=True).first())
+        if last != after:
+            _audit("billing.inactive_payer", row.user_id, after)
     return "applied"

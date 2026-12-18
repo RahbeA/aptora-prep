@@ -59,25 +59,46 @@ if admin.site.is_registered(User):
 
 @admin.register(User)
 class BillingSafeUserAdmin(_base):
+    """Django calls log_deletion(s) before delete_model / delete_queryset, so the billing gate runs at the first of
+    those and its answer is kept on the request: a blocked account is neither logged as deleted nor deleted."""
+
     def _may_delete(self, request, obj):
         from .cancel import before_delete
 
-        blocked = before_delete(obj)
-        if blocked:
-            request._billing_blocked = True
-            self.message_user(request, f"{obj.email} was not deleted: {blocked[0]['detail']}", messages.ERROR)
-        return blocked is None
+        gate = request.__dict__.setdefault("_billing_gate", {})
+        if obj.pk not in gate:
+            blocked = before_delete(obj)
+            gate[obj.pk] = blocked is None
+            if blocked:
+                request._billing_blocked = True
+                self.message_user(request, f"{obj.email} was not deleted: {blocked[0]['detail']}", messages.ERROR)
+        return gate[obj.pk]
 
     def message_user(self, request, message, level=messages.INFO, *args, **kwargs):
-        # Django adds "deleted successfully" after delete_model / delete_queryset; drop it when a delete was blocked.
+        # Django's own "deleted successfully" counts blocked rows too; when any delete was blocked it is replaced
+        # by ours (sent straight through the messages framework below).
         if getattr(request, "_billing_blocked", False) and level == messages.SUCCESS:
             return
         super().message_user(request, message, level, *args, **kwargs)
 
+    def log_deletion(self, request, obj, object_repr):
+        if self._may_delete(request, obj):
+            return super().log_deletion(request, obj, object_repr)
+        return None
+
+    def log_deletions(self, request, queryset):
+        # Django passes a list from the delete view and a queryset from the bulk action.
+        return super().log_deletions(request, [u for u in queryset if self._may_delete(request, u)])
+
     def delete_model(self, request, obj):
         if self._may_delete(request, obj):
             super().delete_model(request, obj)
+            if getattr(request, "_billing_blocked", False):
+                messages.success(request, f"{obj.email} was deleted.")
 
     def delete_queryset(self, request, queryset):
-        keep = [u.pk for u in queryset if not self._may_delete(request, u)]
-        super().delete_queryset(request, queryset.exclude(pk__in=keep))
+        allowed = [u.pk for u in queryset if self._may_delete(request, u)]
+        n = len(allowed)
+        super().delete_queryset(request, queryset.filter(pk__in=allowed))
+        if getattr(request, "_billing_blocked", False) and n:
+            messages.success(request, f"Deleted {n} account{'s' if n != 1 else ''}.")

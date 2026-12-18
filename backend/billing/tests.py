@@ -926,3 +926,85 @@ class ConcurrentDeleteAndUpdateTests(TransactionTestCase):
         row = Subscription.objects.get(user=user)
         self.assertEqual(row.status, "canceled")
         self.assertFalse(has_pro(user))
+
+
+class Round5Tests(Base):
+    """#50 review round 5."""
+
+    def completed(self, sub_id, eid):
+        return {"id": eid, "type": "checkout.session.completed", "created": int(time.time()), "livemode": False,
+                "data": {"object": {"id": "cs_x", "client_reference_id": str(self.user.pk), "customer": "cus_1",
+                                    "subscription": sub_id, "metadata": meta(user_id=str(self.user.pk))}}}
+
+    def test_a_returning_subscriber_is_recorded_at_checkout_and_cannot_open_another(self):
+        now = int(time.time())
+        self.hook(sub_event(self.user, eid="a", created=now))
+        self.hook(sub_event(self.user, eid="b", created=now + 5, kind="customer.subscription.deleted", status="canceled"))
+        self.assertFalse(has_pro(self.user))
+        self.assertEqual(self.hook(self.completed("sub_2", "cs_done")).json()["result"], "applied")
+        row = Subscription.objects.get(user=self.user)
+        self.assertEqual((row.stripe_subscription_id, row.status, row.last_event_at), ("sub_2", "", 0))
+        self.c.force_login(self.user)
+        res = self.c.post("/api/billing/checkout/", {}, format="json")
+        self.assertEqual((res.status_code, res.json()["code"]), (409, "subscription_exists"))
+        # The new subscription's own events apply, even when stamped before the old one's last event.
+        ev = sub_event(self.user, eid="c", created=now + 1, kind="customer.subscription.created")
+        ev["data"]["object"]["id"] = "sub_2"
+        self.assertEqual(self.hook(ev).json()["result"], "applied")
+        self.assertTrue(has_pro(User.objects.get(pk=self.user.pk)))
+
+    def test_a_completed_checkout_never_replaces_a_live_subscription(self):
+        self.hook(sub_event(self.user))
+        self.hook(self.completed("sub_9", "cs_dup"))
+        self.assertEqual(Subscription.objects.get(user=self.user).stripe_subscription_id, "sub_1")
+
+    def test_an_empty_customer_is_always_a_mismatch(self):
+        Subscription.objects.filter(user=self.user).update(stripe_customer_id="")
+        self.assertEqual(self.hook(sub_event(self.user, eid="e", customer="")).json()["result"], "ignored")
+        self.assertFalse(has_pro(self.user))
+        self.assertEqual(self.stripe.calls, [])
+
+    def test_inactive_payer_is_audited_once_per_state(self):
+        from ops.models import AuditEvent
+
+        User.objects.filter(pk=self.user.pk).update(is_active=False)
+        now = int(time.time())
+        for i, st in enumerate(("active", "active", "active", "past_due", "past_due")):
+            self.hook(sub_event(self.user, eid=f"r{i}", status=st, created=now + i))
+        self.assertEqual(list(AuditEvent.objects.filter(action="billing.inactive_payer").order_by("id")
+                              .values_list("after__status", flat=True)), ["active", "past_due"])
+
+
+class AdminDeleteLogTests(Base):
+    def setUp(self):
+        super().setUp()
+        self.boss = User.objects.create_superuser("boss@aptora.test", "boss@aptora.test", "Secret-pass-77")
+        self.hook(sub_event(self.user))
+        self.stripe.subs = {"sub_1": "active"}
+        self.stripe.fail[("DELETE", "subscriptions/sub_1")] = stripe_api.StripeError("down")
+        self.stripe.fail[("GET", "subscriptions/sub_1")] = stripe_api.StripeError("down")
+        self.client.force_login(self.boss)
+
+    def deletions(self):
+        from django.contrib.admin.models import DELETION, LogEntry
+
+        return list(LogEntry.objects.filter(action_flag=DELETION).values_list("object_id", flat=True))
+
+    def test_a_blocked_delete_is_not_logged_as_a_deletion(self):
+        self.client.post(f"/admin/auth/user/{self.user.pk}/delete/", {"post": "yes"})
+        self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
+        self.assertEqual(self.deletions(), [])
+
+    def test_a_partly_blocked_bulk_delete_logs_and_reports_only_what_went(self):
+        from django.contrib.messages import get_messages
+
+        free = make_user("free@example.com")
+        res = self.client.post("/admin/auth/user/", {"action": "delete_selected", "_selected_action": [self.user.pk, free.pk],
+                                                      "post": "yes"})
+        texts = [(m.level_tag, str(m)) for m in get_messages(res.wsgi_request)]
+        self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
+        self.assertFalse(User.objects.filter(pk=free.pk).exists())
+        self.assertEqual(self.deletions(), [str(free.pk)])
+        self.assertIn(("success", "Deleted 1 account."), texts)
+        self.assertEqual([m for t, m in texts if t == "success"], ["Deleted 1 account."])
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)  # the gate ran once per account
