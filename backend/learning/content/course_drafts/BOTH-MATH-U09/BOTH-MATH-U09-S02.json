@@ -274,8 +274,8 @@
       ],
       "answer": 0,
       "trap_codes": {
-        "1": "wrong_total",
-        "2": "wrong_total",
+        "1": "wrong_condition",
+        "2": "wrong_condition",
         "3": "wrong_column"
       },
       "feedback": {
@@ -413,7 +413,7 @@
       "answer": 0,
       "trap_codes": {
         "1": "order_matters",
-        "2": "wrong_total",
+        "2": "wrong_condition",
         "3": "wrong_row"
       },
       "feedback": {
@@ -441,8 +441,8 @@
       "answer": 1,
       "trap_codes": {
         "0": "order_matters",
-        "2": "wrong_condition",
-        "3": "wrong_total"
+        "2": "wrong_quantity",
+        "3": "wrong_condition"
       },
       "feedback": {
         "0": "1/5 is the share of online orders returned. Here the given group is returned orders.",
@@ -469,8 +469,8 @@
       "answer": 3,
       "trap_codes": {
         "0": "order_matters",
-        "1": "wrong_total",
-        "2": "wrong_condition"
+        "1": "wrong_condition",
+        "2": "wrong_quantity"
       },
       "feedback": {
         "0": "9/10 is the share of in-store orders kept.",

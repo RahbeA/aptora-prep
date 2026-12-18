@@ -303,7 +303,7 @@
       "trap_codes": {
         "1": "off_by_one",
         "2": "off_by_one",
-        "3": "wrong_part"
+        "3": "wrong_quantity"
       },
       "feedback": {
         "1": "That counts 1, 2 and 3. \"Less than 3\" leaves out 3.",
@@ -504,7 +504,7 @@
       "trap_codes": {
         "0": "wrong_quantity",
         "1": "wrong_total",
-        "3": "wrong_part"
+        "3": "wrong_quantity"
       },
       "feedback": {
         "0": "2 is the numerator, not the count.",
@@ -530,9 +530,9 @@
       ],
       "answer": 2,
       "trap_codes": {
-        "0": "wrong_total",
-        "1": "wrong_total",
-        "3": "wrong_total"
+        "0": "wrong_condition",
+        "1": "wrong_condition",
+        "3": "wrong_condition"
       },
       "feedback": {
         "0": "45/120 is P(coffee) among teenagers. The question starts from coffee drinkers.",
@@ -588,7 +588,7 @@
       "trap_codes": {
         "0": "partial_step",
         "1": "partial_step",
-        "3": "wrong_part"
+        "3": "wrong_quantity"
       },
       "feedback": {
         "0": "0.69 is 1 - 0.31, which still includes the silver phones. Subtract both.",
