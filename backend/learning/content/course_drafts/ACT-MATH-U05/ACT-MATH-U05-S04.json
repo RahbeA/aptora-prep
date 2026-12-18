@@ -1,0 +1,472 @@
+{
+  "slug": "act-math-expected-value",
+  "title": "Expected value",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U05",
+  "skill_ids": [
+    "ACT-MATH-U05-S04"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-probability-lab"
+  ],
+  "videos": [
+    "ACT-MATH-U05-S04-EXP-01",
+    "ACT-MATH-U05-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Weight each value by its chance.",
+      "code": "unweighted_mean",
+      "body": "A spinner pays $10 with probability 0.1, $2 with probability 0.3, and $0 with probability 0.6. Averaging the three payouts treats them as equally likely, but $0 comes up most of the time.",
+      "wrong": [
+        {
+          "m": "(10 + 2 + 0) / 3"
+        },
+        {
+          "m": "= $4",
+          "note": "every payout weighted the same"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "10(0.1) + 2(0.3) + 0(0.6) = 1 + 0.6 + 0 = $1.60",
+          "note": "each payout times its probability"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Expected value",
+          "d": "E = sum of (value x probability)"
+        },
+        {
+          "t": "Check",
+          "d": "the probabilities must add to 1"
+        },
+        {
+          "t": "Sense check",
+          "d": "E sits nearer the values that are most likely"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "The long-run average, weighted by chance.",
+      "body": [
+        "**Expected value:** E = x_1 p_1 + x_2 p_2 + ... Multiply each value by its probability, then add.",
+        "**It's an average:** over many tries, the results average out to E. E doesn't have to be a value that can actually happen.",
+        "**Money games:** write losses as negative values, and take the cost to play out of every outcome (or subtract it once at the end).",
+        "**Missing probability:** the probabilities add to 1, so a missing one is 1 minus the rest.",
+        "**Fair game:** a game is fair when the expected net winnings are 0.",
+        "**Counts:** the expected number of successes in n independent tries is n x p."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Expected value",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U05-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Multiply each value by its probability.",
+        "Add the products to get the expected value.",
+        "Losses are negative; subtract the cost to play.",
+        "Fair means the expected net value is 0."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A probability table.",
+      "setup": {
+        "quote": "The random variable X has P(X = 0) = 0.2, P(X = 1) = 0.4, P(X = 2) = 0.3 and P(X = 3) = 0.1. What is the expected value of X?\nA. 1.5\nB. 1.3\nC. 0.4\nD. 6"
+      },
+      "steps": [
+        {
+          "t": "Multiply each value by its probability.",
+          "m": "0(0.2) = 0, 1(0.4) = 0.4, 2(0.3) = 0.6, 3(0.1) = 0.3"
+        },
+        {
+          "t": "Add.",
+          "m": "0 + 0.4 + 0.6 + 0.3 = 1.3"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "1.5 averages 0, 1, 2 and 3 as if equally likely. 0.4 is the largest probability. 6 adds the values."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Net value with a cost.",
+      "setup": {
+        "quote": "A school sells 200 raffle tickets at $5 each. One ticket wins $300 and two tickets win $50 each. For one ticket, what is the expected value of the prize money minus the $5 price?\nA. $2.00\nB. -$3.00\nC. $3.00\nD. $1.75"
+      },
+      "steps": [
+        {
+          "t": "Expected prize per ticket.",
+          "m": "(300 + 50 + 50) / 200 = 400 / 200 = $2"
+        },
+        {
+          "t": "Take off the cost.",
+          "m": "2 - 5 = -$3"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "$2.00 forgets the $5 ticket. $3.00 flips the sign. $1.75 counts only one $50 prize."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Expected value: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U05-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Make a table of outcomes and probabilities.",
+        "Write losses and costs as negatives.",
+        "Multiply across each row, then add.",
+        "Check that the probabilities add to 1."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u05-s04-check-weighted"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u05-s04-check-missing"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u05-s04-check-sign"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u05-s04-check-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Expected value check",
+      "skills": [
+        "ACT-MATH-U05-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Expected value",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Expected value",
+              "d": "sum of (value x probability)",
+              "ex": "10(0.1) + 2(0.3) + 0(0.6) = 1.6"
+            },
+            {
+              "t": "Not a plain average",
+              "d": "weight each value by its chance"
+            },
+            {
+              "t": "Losses and costs",
+              "d": "negative values"
+            },
+            {
+              "t": "Missing probability",
+              "d": "1 minus the others"
+            },
+            {
+              "t": "Fair game",
+              "d": "expected net winnings = 0"
+            },
+            {
+              "t": "Expected count",
+              "d": "n x p for n independent tries"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U05-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s04-check-weighted",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "On a weekly quiz, Mia has a 40% chance of scoring 10 points, a 50% chance of scoring 6 points, and a 10% chance of scoring 0 points. What is her expected score?",
+      "choices": [
+        "5.33",
+        "7",
+        "10",
+        "6"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "unweighted_mean",
+        "2": "wrong_quantity",
+        "3": "wrong_quantity"
+      },
+      "explanation": "10(0.4) + 6(0.5) + 0(0.1) = 4 + 3 + 0 = 7.",
+      "feedback": {
+        "0": "5.33 averages 10, 6 and 0 as if equally likely.",
+        "2": "10 is the best score, not the expected one.",
+        "3": "6 is the most likely score. The expected score weighs all three."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s04-check-missing",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "The random variable X takes the values 1, 2 and 4. P(X = 1) = 0.5 and P(X = 2) = 0.3. What is the expected value of X? Enter a decimal.",
+      "explanation": "The probabilities add to 1, so P(X = 4) = 0.2. Then 1(0.5) + 2(0.3) + 4(0.2) = 0.5 + 0.6 + 0.8 = 1.9.",
+      "spr_answers": [
+        "1.9"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s04-check-sign",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "In a game, you win $9 if a fair die shows 6 and lose $2 otherwise. A student found the expected winnings. Which step has the mistake?",
+      "explanation": "A loss is a negative value. With it, the game loses about 17 cents per play on average.",
+      "data": {
+        "setup": {
+          "lines": [
+            "win $9 on a 6; lose $2 on 1 through 5"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Probabilities.",
+            "m": "P(6) = 1/6 and P(not 6) = 5/6"
+          },
+          {
+            "t": "Set up.",
+            "m": "E = 9(1/6) + 2(5/6)"
+          },
+          {
+            "t": "Simplify.",
+            "m": "1.5 + 1.67, about $3.17"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Losing $2 is a value of -2: E = 9(1/6) - 2(5/6) = 1.5 - 1.67, about -$0.17.",
+        "trap": "sign_error"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s04-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Match each term with how to find it.",
+      "explanation": "Expected value weights each outcome by its chance. The most likely outcome is just the one with the biggest probability. A plain average ignores the chances.",
+      "data": {
+        "left": [
+          "Expected value",
+          "Most likely outcome",
+          "Plain average of the outcomes"
+        ],
+        "right": [
+          "The outcome with the largest probability",
+          "Sum of value x probability",
+          "The largest outcome",
+          "Add the outcomes and divide by how many there are"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s04-m-insurance",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A company charges $150 for a one-year policy. There is a 0.02 probability it will pay a $5,000 claim on the policy, and otherwise it pays nothing. What is the company's expected profit per policy?",
+      "choices": [
+        "$100",
+        "$150",
+        "$50",
+        "-$4,850"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "partial_step",
+        "3": "wrong_quantity"
+      },
+      "explanation": "Expected payout: 5,000(0.02) = $100. Profit: 150 - 100 = $50.",
+      "feedback": {
+        "0": "$100 is the expected payout, not the profit.",
+        "1": "$150 leaves out the expected claim.",
+        "3": "-$4,850 is the profit only when a claim is paid, which happens 2% of the time."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s04-m-fair",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "At a school fair, Dev pays $3 for one roll of a fair 6-sided die, and the $3 is kept whatever the roll. A roll of 1 or 2 earns a gift card worth $k, and any other roll earns nothing. For what value of k does Dev break even on average? Enter a number.",
+      "explanation": "Breaking even on average means the expected prize equals the $3 paid. P(1 or 2) = 1/3, so k(1/3) = 3 and k = 9.",
+      "spr_answers": [
+        "9"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s04-m-bulbs",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Each of 3 bulbs in a sign burns out within a year with probability 0.1, independently. What is the expected number of bulbs still working after a year?",
+      "choices": [
+        "0.3",
+        "2.7",
+        "0.729",
+        "2"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "2": "wrong_quantity",
+        "3": "rounded_wrong_way"
+      },
+      "explanation": "Each bulb works with probability 0.9, so the expected number working is 3 x 0.9 = 2.7.",
+      "feedback": {
+        "0": "0.3 is the expected number that burn out.",
+        "2": "0.729 is the probability that all 3 still work.",
+        "3": "An expected value doesn't have to be a whole number; 2.7 is exact."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s04-m-negative",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "The random variable X has P(X = -4) = 0.3, P(X = 0) = 0.3, P(X = 5) = 0.25 and P(X = 10) = 0.15. What is the expected value of X?",
+      "choices": [
+        "2.75",
+        "3.95",
+        "11",
+        "1.55"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "unweighted_mean",
+        "1": "sign_error",
+        "2": "wrong_operation"
+      },
+      "explanation": "-4(0.3) + 0(0.3) + 5(0.25) + 10(0.15) = -1.2 + 0 + 1.25 + 1.5 = 1.55.",
+      "feedback": {
+        "0": "2.75 averages the four values as if equally likely.",
+        "1": "That uses +4 instead of -4.",
+        "2": "11 adds the values without their probabilities."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s04-m-spinner",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "A spinner has sections labeled 1, 2, 3 and 4 with central angles of 180, 90, 60 and 30 degrees. What is the expected value of a spin? Enter a fraction or a decimal rounded to 3 places.",
+      "explanation": "The probabilities are the angles out of 360: 1/2, 1/4, 1/6 and 1/12. E = 1(1/2) + 2(1/4) + 3(1/6) + 4(1/12) = 1/2 + 1/2 + 1/2 + 1/3 = 11/6.",
+      "spr_answers": [
+        "11/6",
+        "1.833"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Expected value",
+      "back": "Sum of value x probability"
+    },
+    {
+      "front": "Why not a plain average?",
+      "back": "Outcomes aren't equally likely; weight each by its probability."
+    },
+    {
+      "front": "A loss in a game",
+      "back": "A negative value"
+    },
+    {
+      "front": "Fair game",
+      "back": "Expected net winnings are 0."
+    },
+    {
+      "front": "Expected successes in n tries",
+      "back": "n x p"
+    }
+  ]
+}

@@ -167,6 +167,10 @@ class CourseDraftTests(TestCase):
         self.assertEqual(ch.status_code, 200, ch.content[:300])
         self.assertEqual(ch.json()["course"]["slug"], "")
         self.assertIn(self.slug, [l["slug"] for l in ch.json()["lessons"]])
+        unit = self.client.get("/api/learning/units/act-eng-u90/")
+        self.assertEqual(unit.status_code, 200, unit.content[:300])
+        self.assertEqual(unit.json()["code"], "ACT-ENG-U90")  # Boss Level's unit review link is keyed by it
+        self.assertEqual(unit.json()["course"]["slug"], "")
         cards = next(s for s in body["steps"] if s["kind"] == "cards")
         self.assertEqual(cards["count"], 3)  # the deck was published with the lesson
 
@@ -201,9 +205,10 @@ class CourseDraftTests(TestCase):
         self.assertEqual(r.status_code, 200, r.content[:300])
         row = next(i for i in r.json()["items"] if i["question"] == q.id)
         self.assertEqual(row["exam"], "ACT")
-        r = post("/api/learning/tutor/conversations/", kind="mistake", question=q.id)
-        self.assertIn(r.status_code, (200, 201), r.content[:300])
-        convo = self.client.get(f"/api/learning/tutor/conversations/{r.json()['id']}/")
+        with self.settings(FEATURE_TUTOR=True):  # Ask Ace is off by default
+            r = post("/api/learning/tutor/conversations/", kind="mistake", question=q.id)
+            self.assertIn(r.status_code, (200, 201), r.content[:300])
+            convo = self.client.get(f"/api/learning/tutor/conversations/{r.json()['id']}/")
         self.assertEqual(convo.status_code, 200, convo.content[:300])
         self.assertTrue(convo.json()["context"]["tag"].startswith("ACT"))
         from learning.models import TutorConversation

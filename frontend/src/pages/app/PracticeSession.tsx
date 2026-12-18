@@ -17,6 +17,7 @@ import { mmss, practiceApi, type Confidence, type Finish, type QResponse, type R
 import { paths } from "../../routes";
 import NotFound from "../NotFound";
 import { useAskAce, useStartSession } from "./Practice";
+import { FEATURE_TUTOR } from "../../lib/features";
 
 export default function PracticeSessionPage() {
   return <Guard role="student">{() => <Loader />}</Guard>;
@@ -140,7 +141,7 @@ function Runner({ session }: { session: Session }) {
         <Link to={session.mastery?.lesson ? `/app/lessons/${session.mastery.lesson}` : session.mode === "review" ? paths.review : paths.practice} aria-label="End session"
           className="grid size-[38px] shrink-0 place-items-center rounded-[10px] border border-line text-slate-600"><X className="size-[18px]" aria-hidden="true" /></Link>
         <div className="flex min-w-0 flex-1 flex-col gap-[5px]">
-          <span className="truncate text-[13px] font-semibold">{session.title} <span className="font-medium text-slate-400">· {N} question{N === 1 ? "" : "s"}</span></span>
+          <span className="truncate text-[13px] font-semibold">{session.title} <span className="font-medium text-slate">· {N} question{N === 1 ? "" : "s"}</span></span>
           <div className="flex max-w-[360px] gap-1">
             {Q.map((_, k) => {
               const c = st[k].submitted ? (deferred ? "bg-blue" : first[k] ? "bg-green-600" : "bg-red-500") : k === i ? "bg-blue-deep" : "bg-line";
@@ -168,7 +169,7 @@ function Runner({ session }: { session: Session }) {
           reveal={showFeedback && s.reveal ? s.reveal : null} counted={s.counted} busy={busy}
           error={err} onRetry={err ? () => void submit() : undefined}
           savedNote={s.submitted && deferred ? <p className="rounded-xl bg-sky p-3.5 text-[15px] text-slate-700">Saved. You'll see answers and explanations when you finish.</p> : undefined}
-          onAsk={session.mastery ? undefined : () => ask(q.id)} onSubmit={s.submitted ? undefined : () => void submit()} hideExplanation={hideExplanation} onShowExplanation={() => setOpenExp(i)} />
+          onAsk={session.mastery || !FEATURE_TUTOR ? undefined : () => ask(q.id)} onSubmit={s.submitted ? undefined : () => void submit()} hideExplanation={hideExplanation} onShowExplanation={() => setOpenExp(i)} />
       </main>
 
       <footer className="sticky bottom-0 flex items-center justify-between gap-3 border-t border-line bg-white px-5 py-3">

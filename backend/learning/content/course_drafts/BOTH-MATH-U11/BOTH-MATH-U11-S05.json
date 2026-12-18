@@ -1,0 +1,555 @@
+{
+  "slug": "both-math-central-and-inscribed-angles-chords-and-tangents",
+  "title": "Central and inscribed angles, chords and tangents",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U11",
+  "skill_ids": [
+    "BOTH-MATH-U11-S05"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-geometry-lab"
+  ],
+  "videos": [
+    "BOTH-MATH-U11-S05-EXP-01",
+    "BOTH-MATH-U11-S05-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "An inscribed angle is half its arc.",
+      "code": "wrong_angle",
+      "body": "A central angle (vertex at the center) has the same measure as the arc it cuts off. An inscribed angle (vertex on the circle) is only half of its arc. Tests put the full arc measure in the choices, so check where the vertex is before you answer.",
+      "wrong": [
+        {
+          "m": "Arc PQ = 96°, R is on the circle",
+          "note": "where is the vertex of angle PRQ?"
+        },
+        {
+          "m": "angle PRQ = 96°",
+          "note": "that's the central angle"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "angle PRQ = 96° / 2 = 48°",
+          "note": "vertex on the circle: halve the arc"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Vertex at the center",
+          "d": "angle = arc"
+        },
+        {
+          "t": "Vertex on the circle",
+          "d": "angle = half the arc"
+        },
+        {
+          "t": "Before you pick",
+          "d": "find the vertex, then find the arc its sides cut off"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Find the vertex, find the arc.",
+      "body": [
+        "**Central angle:** vertex at the center. It equals its arc. A full circle is 360°.",
+        "**Inscribed angle:** vertex on the circle. It is half its arc. Two inscribed angles that cut off the same arc are equal, and an inscribed angle that cuts off a semicircle is 90°.",
+        "**Tangent:** a line that touches the circle at one point. It is perpendicular to the radius drawn to that point, so a tangent problem is usually a right triangle with the radius as a leg. Two tangent segments from the same outside point are equal.",
+        "**Chord:** a segment with both ends on the circle. The perpendicular from the center cuts it in half, which gives a right triangle: (distance from center)^2 + (half the chord)^2 = r^2."
+      ],
+      "aside": "Draw it. Most of these problems become a right triangle once the radius is in the picture."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Central and inscribed angles, chords and tangents",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U11-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Central angle = its arc. Inscribed angle = half its arc.",
+        "An inscribed angle on a diameter is 90°.",
+        "A tangent meets the radius at 90°; tangents from one point are equal.",
+        "The perpendicular from the center halves a chord: d^2 + (half chord)^2 = r^2."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Halve the arc.",
+      "setup": {
+        "lines": [
+          "Points J, K and L lie on a circle. Arc JK, the arc that does not contain L, measures 110°. What is the measure of angle JLK?",
+          "A. 55°",
+          "B. 70°",
+          "C. 110°",
+          "D. 125°"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the vertex.",
+          "m": "L is on the circle, so angle JLK is inscribed"
+        },
+        {
+          "t": "Find its arc.",
+          "m": "its sides cut off arc JK = 110°"
+        },
+        {
+          "t": "Halve it.",
+          "m": "110° / 2 = 55°: A"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "C is the central angle. B and D come from 180° - 110° and 180° - 55°"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "The tangent makes a right angle.",
+      "setup": {
+        "lines": [
+          "A circle with center O has radius 8. Point T is outside the circle, 17 units from O. Line TA is tangent to the circle at A. How long is TA?",
+          "A. 9",
+          "B. 15",
+          "C. 25",
+          "D. the square root of 353"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Tangent meets radius at a right angle.",
+          "m": "angle OAT = 90°"
+        },
+        {
+          "t": "So OT is the hypotenuse.",
+          "m": "TA^2 + 8^2 = 17^2"
+        },
+        {
+          "t": "Solve.",
+          "m": "TA^2 = 289 - 64 = 225, so TA = 15: B"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A subtracts lengths. D adds the squares, treating OT as a leg. C adds 8 and 17"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Angles, chords and tangents in circles: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U11-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a chord of length 16 in a circle of radius 17. How far is it from the center?",
+        "Half the chord is 8.",
+        "d^2 + 8^2 = 17^2, so d^2 = 225.",
+        "The chord is 15 from the center."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s05-check-inscribed"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s05-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s05-check-chord"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s05-check-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Circle angles check",
+      "skills": [
+        "BOTH-MATH-U11-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Angles, chords and tangents",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Central angle",
+              "d": "equals its arc"
+            },
+            {
+              "t": "Inscribed angle",
+              "d": "half its arc",
+              "ex": "arc 140°: angle 70°"
+            },
+            {
+              "t": "Same arc",
+              "d": "inscribed angles on the same arc are equal"
+            },
+            {
+              "t": "Semicircle",
+              "d": "an inscribed angle on a diameter is 90°"
+            },
+            {
+              "t": "Tangent",
+              "d": "perpendicular to the radius at the point it touches"
+            },
+            {
+              "t": "Two tangents from one point",
+              "d": "equal lengths"
+            },
+            {
+              "t": "Chord",
+              "d": "d^2 + (half chord)^2 = r^2"
+            },
+            {
+              "t": "Inscribed quadrilateral",
+              "d": "opposite angles add to 180°"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U11-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s05-check-inscribed",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Points A, B and C lie on a circle with center O, and angle AOB measures 124°. Point C is on the larger of the two arcs between A and B. What is the measure of angle ACB?",
+      "choices": [
+        "124°",
+        "62°",
+        "118°",
+        "236°"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_angle",
+        "2": "wrong_angle",
+        "3": "wrong_quantity"
+      },
+      "explanation": "Angle AOB is central, so the smaller arc AB is 124°. Angle ACB is inscribed and cuts off that same arc (C sits on the other side), so it is half: 62°.",
+      "feedback": {
+        "0": "That's the central angle. C is on the circle, so halve the arc.",
+        "2": "180° - 62° is not asked for here.",
+        "3": "That's the larger arc, not an angle at C."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s05-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each angle to its measure.",
+      "explanation": "Central angles equal their arcs (80°, and 180° for a semicircle). An inscribed angle is half its arc (40°). A tangent is perpendicular to the radius (90°). 160° doubles the arc instead of halving it.",
+      "data": {
+        "left": [
+          "A central angle that cuts off an 80° arc",
+          "An inscribed angle that cuts off an 80° arc",
+          "The angle between a tangent and the radius at the point where they meet",
+          "A central angle that cuts off a semicircle"
+        ],
+        "right": [
+          "80°",
+          "40°",
+          "90°",
+          "180°",
+          "160°"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "wrong_angle"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s05-check-chord",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A circle has radius 13. A chord of the circle is 5 units from the center. How long is the chord?",
+      "explanation": "The perpendicular from the center cuts the chord in half. Half the chord is the square root of 13^2 - 5^2 = 144, which is 12, so the whole chord is 24.",
+      "spr_answers": [
+        "24"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s05-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A circle has radius 10, and one of its chords is 16 long. A student found how far the chord is from the center. Tap the step with the mistake.",
+      "explanation": "The radius goes to an endpoint of the chord, so it is the hypotenuse: d^2 + 8^2 = 10^2. That gives d = 6. A distance of 12.8 can't be right anyway: it's longer than the radius, so the chord would be outside the circle.",
+      "data": {
+        "setup": {
+          "lines": [
+            "Radius 10, chord 16. How far is the chord from the center?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "The perpendicular from the center cuts the chord in half.",
+            "m": "each half is 8"
+          },
+          {
+            "t": "The distance d, the half chord and the radius form a right triangle.",
+            "m": "d^2 = 10^2 + 8^2"
+          },
+          {
+            "t": "Simplify.",
+            "m": "d^2 = 164"
+          },
+          {
+            "t": "Take the square root.",
+            "m": "d is about 12.8"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "d^2 + 8^2 = 10^2, so d^2 = 36 and d = 6",
+        "trap": "formula_error"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s05-m-diameter",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Triangle FGH is drawn inside a circle with all three vertices on the circle, and side FG is a diameter. Angle F measures 34°. What is the measure of angle G?",
+      "choices": [
+        "56°",
+        "34°",
+        "146°",
+        "112°"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_angle",
+        "2": "wrong_total",
+        "3": "wrong_operation"
+      },
+      "explanation": "Angle H cuts off a semicircle, so it is 90°. The angles of the triangle add to 180°: 180° - 90° - 34° = 56°.",
+      "feedback": {
+        "1": "Angle G isn't equal to angle F; angle H is the right angle.",
+        "2": "180° - 34° leaves out the right angle at H.",
+        "3": "180° - 2(34°) treats the triangle as isosceles."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s05-m-tangent",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Point W is 15 units from the center of a circle with radius 9. A line through W is tangent to the circle at point V. What is the length of WV?",
+      "explanation": "The radius to V is perpendicular to the tangent, so the distance from W to the center is the hypotenuse: WV^2 + 9^2 = 15^2, WV^2 = 144, WV = 12.",
+      "spr_answers": [
+        "12"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s05-m-algebra",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "On a circle, an inscribed angle measures (3x - 5)°, and the arc it cuts off measures (4x + 30)°. What is the measure of the arc?",
+      "choices": [
+        "55°",
+        "20°",
+        "110°",
+        "220°"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "wrong_quantity",
+        "3": "wrong_operation"
+      },
+      "explanation": "The arc is twice the inscribed angle: 4x + 30 = 2(3x - 5). Then 4x + 30 = 6x - 10, so x = 20. The arc is 4(20) + 30 = 110° (and the angle is 55°, half of it).",
+      "feedback": {
+        "0": "That's the inscribed angle. The question asks for the arc.",
+        "1": "That's x. Put it back into 4x + 30.",
+        "3": "That doubles the arc. The angle is half the arc, not the other way round."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s05-m-tangent-angle",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Line PA is tangent to a circle with center O at point A. Angle APO measures 28°. What is the measure of angle AOP?",
+      "choices": [
+        "28°",
+        "152°",
+        "118°",
+        "62°"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_angle",
+        "1": "wrong_total",
+        "2": "wrong_operation"
+      },
+      "explanation": "The tangent is perpendicular to radius OA, so angle OAP is 90°. In triangle OAP, angle AOP = 180° - 90° - 28° = 62°.",
+      "feedback": {
+        "0": "That's the angle at P, not at O.",
+        "1": "180° - 28° forgets the right angle at A.",
+        "2": "90° + 28° adds the angles you should subtract from 180°."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s05-m-diameter-from-chord",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 70,
+      "prompt": "A chord of a circle is 30 long and is 8 units from the center. What is the diameter of the circle?",
+      "choices": [
+        "17",
+        "34",
+        "46",
+        "about 62"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "2": "formula_error",
+        "3": "partial_division"
+      },
+      "explanation": "Half the chord is 15. The radius is the hypotenuse: r^2 = 15^2 + 8^2 = 289, so r = 17 and the diameter is 34.",
+      "feedback": {
+        "0": "That's the radius. The question asks for the diameter.",
+        "2": "Adding 15 and 8 skips the Pythagorean step.",
+        "3": "Use half the chord (15), not the whole chord (30)."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s05-m-quadrilateral",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "Quadrilateral ABCD has all four vertices on a circle. Angle A is 3 times as large as angle C. What is the measure, in degrees, of angle A?",
+      "explanation": "Opposite angles of a quadrilateral inscribed in a circle add to 180°, because together they cut off the whole circle and each is half its arc. With A = 3C, that sum is 3C plus C, or 4C, so C is 45 and A is 135.",
+      "spr_answers": [
+        "135"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s05-m-central",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Points R and S lie on a circle with center O, and point T is on the circle too. Inscribed angle RTS measures 47°. What is the measure, in degrees, of central angle ROS?",
+      "explanation": "Both angles cut off arc RS. The inscribed angle is half the arc, so the arc is 94°, and the central angle equals its arc: 94°.",
+      "spr_answers": [
+        "94"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "A central angle cuts off a 70° arc. Its measure?",
+      "back": "70°: a central angle equals its arc"
+    },
+    {
+      "front": "An inscribed angle cuts off a 70° arc. Its measure?",
+      "back": "35°: half the arc"
+    },
+    {
+      "front": "An inscribed angle cuts off a semicircle. Its measure?",
+      "back": "90°"
+    },
+    {
+      "front": "Angle between a tangent and the radius where they meet?",
+      "back": "90°"
+    },
+    {
+      "front": "Two tangent segments from the same outside point",
+      "back": "are equal in length"
+    },
+    {
+      "front": "Chord rule with distance d from the center",
+      "back": "d^2 + (half the chord)^2 = r^2",
+      "example": "r = 5, chord 8: d^2 + 16 = 25, d = 3"
+    },
+    {
+      "front": "Opposite angles of a quadrilateral inscribed in a circle",
+      "back": "add to 180°"
+    }
+  ]
+}

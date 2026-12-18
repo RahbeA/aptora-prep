@@ -10,7 +10,7 @@ from unittest.mock import patch
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.db import IntegrityError
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.utils import timezone
 
 from accounts.models import Profile
@@ -24,7 +24,7 @@ def load_content():
     """Catalog plus the SAT diagnostic (SAT-DX1), which the SAT student flows need."""
     _load_content()
     _load_sat_dx()
-from learning.models import Answer, Attempt, DailyActivity, Exam, PracticeForm, Question, ScoreTable, Skill, SkillMastery
+from learning.models import Answer, Attempt, DailyActivity, Domain, Exam, PracticeForm, Question, ScoreTable, Skill, SkillMastery
 
 
 def _sit_sat_dx(client, fill="right", stop_after=None):
@@ -371,6 +371,8 @@ class CourseAndLessonTests(TestCase):
     def test_unit_and_chapter(self):
         u = self.client.get("/api/learning/units/sat-algebra/").json()
         self.assertEqual(len(u["chapters"]), 5)
+        self.assertIn("code", u)  # the course-map unit id; the unit page links Boss Level's unit review by it
+        self.assertEqual(u["code"], Domain.objects.get(slug="sat-algebra").code)
         c = self.client.get("/api/learning/chapters/ch-sat-linear-functions/").json()
         self.assertTrue(c["locked"])
         self.assertTrue(c["prerequisites"][0]["blocking"])
@@ -389,6 +391,7 @@ class CourseAndLessonTests(TestCase):
         self.assertEqual(self.client.get("/api/learning/courses/").status_code, 403)
 
 
+@override_settings(FEATURE_TUTOR=True)
 class PracticeReviewTutorTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -615,6 +618,27 @@ class ProgressGoalsCardsGamesTests(TestCase):
             r = self.post(f"/api/learning/games/{slug}/rounds/", score=500, correct=3, answered=4, best_streak=3, seconds=90)
             self.assertEqual(r.status_code, 200, slug)
             self.assertEqual(r.json()["best"], 500, slug)
+
+    def test_launch_games_lead_the_catalog_and_the_daily_pick_is_unchanged(self):
+        import hashlib
+        from datetime import date as _date
+
+        from learning.content.games import DAILY_ROTATION, GAMES
+        from learning.progress import daily_game
+
+        slugs = [g[0] for g in GAMES]
+        self.assertEqual(slugs[:3], ["a-or-b", "beat-ace", "kart-race"])
+        self.assertEqual([s for s in slugs if s not in ("a-or-b", "beat-ace", "kart-race")],
+                         [s for s in DAILY_ROTATION if s not in ("a-or-b", "beat-ace", "kart-race")], "the rest keep their order")
+        self.assertEqual(sorted(DAILY_ROTATION), sorted(slugs), "every game is in the daily rotation once")
+        self.assertEqual([g["slug"] for g in self.client.get("/api/learning/games/").json()["games"]][:3], slugs[:3])
+        # The daily pick is the same as before the reorder (the old catalog order, by date hash).
+        old = ["comma-splice-sprint", "transition-match", "context-clues", "percent-blitz", "cancel-out", "tower-defense",
+               "kart-race", "boat-race", "boss-level", "a-or-b", "beat-ace", "speed-sprint", "trap-hunter"]
+        for day in (_date(2026, 12, 18), _date(2027, 1, 15), _date(2027, 3, 9)):
+            n = int(hashlib.sha256(day.isoformat().encode()).hexdigest(), 16)
+            with patch("django.utils.timezone.localdate", return_value=day):
+                self.assertEqual(daily_game(), old[n % len(old)], day)
 
     def test_no_game_endpoint_sends_practice_answers(self):
         # Game answers live in the browser, so games never pull keyed questions from the practice bank.
@@ -1863,3 +1887,73 @@ class SimStepTests(TestCase):
         steps = [{"kind": "sim", "title": "S", "engine": "graph", "config": {}}]
         self.assertFalse(gated(steps))
         self.assertEqual(gating_steps(steps), [])
+
+
+@override_settings(FEATURE_TUTOR=False)
+class TutorGateTests(TestCase):
+    """Ask Ace is off for launch: every tutor endpoint 404s, even for a signed-in student with a real chat."""
+
+    @classmethod
+    def setUpTestData(cls):
+        load_content()
+
+    def setUp(self):
+        from learning.models import TutorConversation
+        from learning.services import get_profile
+
+        self.user = make_user("gate@example.com")
+        p = get_profile(self.user)
+        p.onboarded = True
+        p.save()
+        self.client.force_login(self.user)
+        self.q = Question.objects.first()
+        self.convo = TutorConversation.objects.create(user=self.user, title="Gate", question=self.q)
+
+    def post(self, url, **data):
+        return self.client.post(url, data, content_type="application/json")
+
+    def test_lobby(self):
+        self.assertEqual(self.client.get("/api/learning/tutor/").status_code, 404)
+
+    def test_start(self):
+        r = self.post("/api/learning/tutor/conversations/", kind="mistake", question=self.q.id)
+        self.assertEqual(r.status_code, 404)
+
+    def test_conversation(self):
+        self.assertEqual(self.client.get(f"/api/learning/tutor/conversations/{self.convo.id}/").status_code, 404)
+
+    def test_messages(self):
+        self.assertEqual(self.post(f"/api/learning/tutor/conversations/{self.convo.id}/messages/", text="help").status_code, 404)
+
+    def test_answer_action(self):
+        r = self.post(f"/api/learning/tutor/conversations/{self.convo.id}/answer/")
+        self.assertEqual(r.status_code, 404)
+        self.assertNotIn("explanation", r.content.decode().lower())
+
+    def test_similar_action(self):
+        self.assertEqual(self.post(f"/api/learning/tutor/conversations/{self.convo.id}/similar/").status_code, 404)
+
+    def test_check(self):
+        r = self.post(f"/api/learning/tutor/conversations/{self.convo.id}/check/", question=self.q.id, choice=0)
+        self.assertEqual(r.status_code, 404)
+
+    def test_signed_out_also_404(self):
+        self.client.logout()
+        self.assertEqual(self.client.get("/api/learning/tutor/").status_code, 404)
+
+    def test_default_is_off(self):
+        import os
+
+        from django.conf import settings
+
+        if "FEATURE_TUTOR" in os.environ:
+            self.skipTest("FEATURE_TUTOR is set in this environment")
+        # The class override hides the real value, so read the settings module itself.
+        import config.settings as cfg
+
+        self.assertFalse(cfg.FEATURE_TUTOR)
+        self.assertFalse(settings.FEATURE_TUTOR)
+
+    @override_settings(FEATURE_TUTOR=True)
+    def test_on_when_flag_set(self):
+        self.assertEqual(self.client.get("/api/learning/tutor/").status_code, 200)
