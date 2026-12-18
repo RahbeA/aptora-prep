@@ -334,22 +334,22 @@
       "kind": "order",
       "difficulty": 2,
       "est_seconds": 45,
-      "prompt": "Put the steps for adding up an arithmetic series in order.",
-      "explanation": "You need a_1 and d first, then the number of terms n, then the last term a_n, and only then the sum.",
+      "prompt": "Put the steps for finding the sum of the first 20 terms of 7, 11, 15, ... in order.",
+      "explanation": "Each step uses the one before it: d gives the 20th term, the 20th term goes into the sum formula, and the formula simplifies to 900.",
       "data": {
         "items": [
-          "Add with n(a_1 + a_n) / 2",
-          "Find the first term and the common difference",
-          "Find the last term with a_1 + (n - 1)d",
-          "Decide how many terms are being added"
+          "Put a_20 = 83 into n(a_1 + a_n) / 2: 20(7 + 83) / 2",
+          "Subtract the first two terms: d = 11 - 7 = 4",
+          "Simplify 20(90) / 2 to get 900",
+          "Use d = 4 to find a_20 = 7 + 19(4) = 83"
         ]
       },
       "key": {
         "order": [
           1,
           3,
-          2,
-          0
+          0,
+          2
         ]
       }
     },
