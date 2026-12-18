@@ -269,7 +269,7 @@ function Complete({ lesson, result }: { lesson: Lesson; result: Completion | nul
         {lesson.next ? (
           <Link to={paths.lesson(lesson.next.slug)} className="btn btn-primary min-h-[50px] px-[22px]">Next lesson: {lesson.next.title}</Link>
         ) : (
-          <Link to={`${paths.courses}?course=${lesson.course.slug}`} className="btn btn-primary min-h-[50px] px-[22px]">Back to your path</Link>
+          <Link to={paths.forCourse(paths.courses, lesson.course.slug)} className="btn btn-primary min-h-[50px] px-[22px]">Back to your path</Link>
         )}
         <Link to={paths.chapter(lesson.chapter.slug)} className="btn btn-secondary min-h-[50px] px-5">Back to chapter</Link>
       </div>
