@@ -11,7 +11,7 @@ from rest_framework.exceptions import ValidationError
 
 from config.parsing import ascii_int
 from learning.models import Domain
-from learning.tests import make_user
+from learning.tests import make_user, sat_student
 from ops.models import AuditEvent
 from ops.tests import Base, load_content
 
@@ -204,8 +204,9 @@ class Round2SiteTests(TestCase):
     def test_target_score_and_autosave_elapsed(self):
         from learning.views import ProfileSerializer, SaveSerializer
 
-        self.assertFalse(ProfileSerializer(data={"target_score": "١٤٠٠"}, partial=True).is_valid())
-        self.assertTrue(ProfileSerializer(data={"target_score": "1400"}, partial=True).is_valid())
+        # A SAT target (new profiles default to the ACT, 1-36).
+        self.assertFalse(ProfileSerializer(data={"exam": "sat", "target_score": "١٤٠٠"}, partial=True).is_valid())
+        self.assertTrue(ProfileSerializer(data={"exam": "sat", "target_score": "1400"}, partial=True).is_valid())
         self.assertFalse(SaveSerializer(data={"elapsed": "٣"}).is_valid())
         self.assertEqual(SaveSerializer(data={"elapsed": "3"}).is_valid() and 3, 3)
 
@@ -218,7 +219,7 @@ class AnswerKeyTests(TestCase):
     def test_answer_keys_are_ascii_question_ids(self):
         from learning.models import Attempt
 
-        u = make_user("keys@example.com")
+        u = sat_student(make_user("keys@example.com"))  # the SAT diagnostic
         self.client.force_login(u)
         a = self.client.post("/api/learning/diagnostic/start/", {}, content_type="application/json").json()["id"]
         self.client.post(f"/api/learning/attempts/{a}/save/", {"begin": True}, content_type="application/json")

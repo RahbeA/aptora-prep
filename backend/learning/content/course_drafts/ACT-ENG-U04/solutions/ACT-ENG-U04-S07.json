@@ -1,0 +1,199 @@
+{
+  "unit_id": "ACT-ENG-U04",
+  "skill_id": "ACT-ENG-U04-S07",
+  "lesson_slug": "act-eng-idioms-and-prepositions",
+  "questions": [
+    {
+      "slug": "act-eng-u04-s07-check-budget",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "The idiom is 'responsible for' a duty: responsible for keeping track. 'Responsible to' names the person you answer to, not the task, so it doesn't fit."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The idiom is 'responsible for', as in 'responsible for keeping track'. 'Responsible of', 'to' and 'with' don't fit this meaning ('responsible to' names whom you answer to)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u04-s07-check-tap-tea",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "wrong_preposition"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "'Prefer' takes 'to' in a comparison: prefers green tea to coffee. 'Than' goes with comparative words like 'rather,' and 'fond of' in the other segment is already correct."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "The idiom is 'prefer X to Y', so 'than' must become 'to'. 'Over than' is not idiomatic, and 'fond of honey' is already correct."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u04-s07-check-pairs-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "wrong_preposition"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "Standard idioms: interested in, comply with, capable of. 'Capable in' and 'interested of' are not standard pairings."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "Standard idioms are 'interested in', 'comply with' and 'capable of'. 'Capable in' or 'comply of' aren't idiomatic."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u04-s07-check-interested-spot",
+      "key": {
+        "wrong_step": 2,
+        "fix": "B: the fixed phrase is \"interested in.\" Logic about what a preposition means doesn't decide an idiom.",
+        "trap": "wrong_preposition"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "The standard idiom is \"interested in,\" so B (\"in\") is correct; \"interested about\" is not idiomatic."
+        },
+        "work": "Steps 0 and 1 correctly identify the word \"interested\" and that the question tests the preposition paired with it. Step 2 goes wrong by choosing based on the general meaning of \"about\" instead of the fixed idiom. English pairs \"interested\" with \"in\" (\"interested in marine biology\"), so the answer is B. \"About\" sounds plausible because it means concerning a topic, but \"interested about\" is unidiomatic, and \"on\" and \"for\" are also not used with \"interested\" in this sense."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "The idiom is \"interested in,\" not \"interested about,\" so the answer is B."
+        },
+        "work": "Steps 0 and 1 are right: the word before the blank is \"interested,\" and every choice is a preposition, so this is an idiom question. Step 2 goes wrong because it picks the preposition by dictionary meaning instead of standard usage. In English you are \"interested in\" something (\"interested in marine biology\"), so B is correct. \"About,\" \"on,\" and \"for\" all make sense as meanings, but none of them is the accepted pairing with \"interested.\""
+      },
+      "agree": true,
+      "notes": "Fixed in this PR. First solve: Solver A chose index 2 (the key) and Solver B chose index 1, because the old step 2 (\"'About' means concerning a topic...\") could also be called the first wrong step. Step 2 is now a plainly true statement (every choice is a preposition, so the question tests which one goes with \"interested\"), and the faulty meaning-based reasoning is all in step 3. The key is unchanged at index 2 and the explanation is updated. Solver answers here are from two fresh solvers on the fixed question, and both match the key."
+    },
+    {
+      "slug": "act-eng-u04-s07-mastery-tradition",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Standard written English uses 'different from' for comparing two things: different from the one the town used. 'Different than' and 'different to' are informal or regional forms the test treats as wrong."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Standard American usage is 'different from' when what follows is a noun phrase ('the one the town used'). 'than' is used after comparatives like 'bigger,' and 'different to' is British. 'different of' isn't idiomatic."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u04-s07-mastery-scientist",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "'Determined' takes an infinitive: determined to find a cheaper way. 'Determined on finding' and 'in finding' are not idiomatic."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The idiom is 'determined to' plus a verb: 'determined to find a cheaper way.' 'On finding', 'for finding' and 'in finding' are not standard partners for 'determined'."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u04-s07-mastery-coach",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "'Proud of' is the standard pairing for what one takes pride in: proud of how hard the team worked. 'Proud about' or 'proud with' are not idiomatic."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Standard idiom is 'proud of' something. 'Proud about', 'proud for' and 'proud with' are not idiomatic in this sense."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u04-s07-mastery-protest",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "The idiom is 'opposed to': residents were opposed to the plan. 'Opposed against' doubles the idea of opposition, and 'opposed for' reverses the meaning."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "The standard idiom is \"opposed to\" a plan. \"Opposed against\" piles up two words for opposition and isn't idiomatic, and \"opposed for\" and \"opposed with\" aren't standard either."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u04-s07-mastery-relief",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "One is grateful to a person and grateful for a thing; the object here is 'the ranger,' a person, so 'to' is correct. 'For' would fit a favor, such as the warning itself."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "The idiom is 'grateful to' a person and 'grateful for' a thing. The ranger is a person, so 'to' is correct. 'for the ranger' would mean thankful that the ranger exists. 'with' and 'of' aren't idiomatic here."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

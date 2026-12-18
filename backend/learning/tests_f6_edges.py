@@ -8,7 +8,7 @@ from django.db import connection
 from django.test import Client, TransactionTestCase
 
 from learning.models import Answer, Attempt, Question
-from learning.tests import _sit_sat_dx, load_content, make_user
+from learning.tests import _sit_sat_dx, load_content, make_user, sat_student
 
 
 def at_once(n, fn):
@@ -35,7 +35,7 @@ def at_once(n, fn):
 class ConcurrentDiagnosticTests(TransactionTestCase):
     def setUp(self):
         load_content()
-        self.user = make_user("f6@example.com")
+        self.user = sat_student(make_user("f6@example.com"))
 
     def client_for(self):
         c = Client()

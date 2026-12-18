@@ -235,7 +235,7 @@ def unit_payload(user, domain):
     rows = [_chapter_row(learner, ch, lesson) for ch in chapters]
     skills = [s for ch in chapters for s in ch.skills.all()]
     ids = {s.id for s in skills}
-    outside = Skill.objects.filter(id__in={p for s in skills for p in learner.prereqs.get(s.id, [])} - ids).select_related("domain__section")
+    outside = skills_with_pages().filter(id__in={p for s in skills for p in learner.prereqs.get(s.id, [])} - ids).select_related("domain__section")
     lessons = [l for ch in chapters for l in ch.lessons.all()]
     dx = _diagnostic_ref(user, section) if section is not None else None
     levels = [learner.level(s.id) for s in skills]
@@ -283,6 +283,11 @@ def skills_with_pages():
     return Skill.objects.filter(Q(domain__section__isnull=False) | Q(id__in=live))
 
 
+def _page_ids(ids):
+    """The ids among these that a student can open (see skills_with_pages)."""
+    return set(skills_with_pages().filter(id__in=ids).values_list("id", flat=True)) if ids else set()
+
+
 def _course_ref(section, domain, exam=False):
     """The {slug, title} (and exam_label) a payload links its course with."""
     info = course_info(domain)
@@ -296,8 +301,9 @@ def chapter_payload(user, chapter):
     skills = list(chapter.skills.all())
     lessons = list(chapter.lessons.all())
     blocking = sorted({p for s in skills for p in learner.blocking(s.id)})
-    prereqs = sorted({p for s in skills for p in learner.prereqs.get(s.id, [])})
-    unlocks = sorted({u for s in skills for u in learner.unlocks.get(s.id, [])})
+    pages = _page_ids({x for s in skills for x in learner.prereqs.get(s.id, []) + learner.unlocks.get(s.id, [])})
+    prereqs = sorted({p for s in skills for p in learner.prereqs.get(s.id, [])} & pages)
+    unlocks = sorted({u for s in skills for u in learner.unlocks.get(s.id, [])} & pages)
     names = dict(Skill.objects.filter(id__in=set(prereqs) | set(unlocks)).values_list("id", "name"))
     slugs = dict(Skill.objects.filter(id__in=set(prereqs) | set(unlocks)).values_list("id", "slug"))
     lesson_rows = []
@@ -630,8 +636,8 @@ def skill_payload(user, skill):
     lessons = list(skill.lessons.select_related("chapter"))
     next_name, reqs = mastery.requirements(level, bool(lessons), answers[skill.id], hard_days[skill.id])
     lesson_rows = [{"slug": l.slug, "title": l.title, "minutes": l.minutes, "status": learner.lesson_state(l)} for l in lessons]
-    related = Skill.objects.filter(id__in=set(learner.prereqs.get(skill.id, [])) | set(learner.unlocks.get(skill.id, [])))
-    rel = {s.id: s for s in related}
+    related = skills_with_pages().filter(id__in=set(learner.prereqs.get(skill.id, [])) | set(learner.unlocks.get(skill.id, [])))
+    rel = {s.id: s for s in related}  # skills with no page yet (no published lesson) are left out: no dead links
     todo = next((l for l in lesson_rows if l["status"] != "done"), None)
     steps = []
     if todo:
@@ -655,8 +661,8 @@ def skill_payload(user, skill):
         "questions": mastery.questions_answered(user, skill.id),
         "lessons": lesson_rows,
         "next_steps": steps,
-        "prerequisites": [{"slug": rel[p].slug, "name": rel[p].name, "level": learner.level(p)} for p in learner.prereqs.get(skill.id, [])],
-        "unlocks": [{"slug": rel[u].slug, "name": rel[u].name, "level": learner.level(u)} for u in learner.unlocks.get(skill.id, [])],
+        "prerequisites": [{"slug": rel[p].slug, "name": rel[p].name, "level": learner.level(p)} for p in learner.prereqs.get(skill.id, []) if p in rel],
+        "unlocks": [{"slug": rel[u].slug, "name": rel[u].name, "level": learner.level(u)} for u in learner.unlocks.get(skill.id, []) if u in rel],
     }
 
 

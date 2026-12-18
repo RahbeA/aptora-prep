@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 
 from django.conf import settings
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 
 START = Path(settings.BASE_DIR).parent / "deploy" / "start.sh"
 
@@ -114,3 +114,17 @@ class StartScriptTests(SimpleTestCase):
         self.assertEqual(len(calls), 1)
         self.assertTrue(calls[0].startswith("gunicorn config.wsgi"))
 
+
+
+class CourseDraftsWarningTests(TestCase):
+    """With no course map (import_course_map failed or was skipped on a fresh database), the drafts step says so
+    as a STARTUP WARNING, which the boot log and scripts/rehearse_cutover.sh look for."""
+
+    def test_no_course_map_is_a_startup_warning(self):
+        from io import StringIO
+
+        from django.core.management import call_command
+
+        err = StringIO()
+        call_command("load_course_drafts", stdout=StringIO(), stderr=err)
+        self.assertIn("STARTUP WARNING: no course map in the database", err.getvalue())

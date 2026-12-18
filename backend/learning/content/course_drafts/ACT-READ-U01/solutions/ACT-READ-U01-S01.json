@@ -65,22 +65,22 @@
       "solver_a": {
         "answer": {
           "sentences": [
-            0,
             1
           ]
         },
-        "work": "AMBIGUOUS: Sentence 0 (foot crushed in 1869) and sentence 1 (his death 'before construction had even begun') both describe events before work started in 1870; either should count, and the format says one sentence is enough. Sentence 0 is the safest single pick."
+        "work": "Work started in 1870, and John Roebling died 'before construction had even begun,' so his death came first. The 1869 foot injury sentence would also work; the caisson sentences describe events during construction."
       },
       "solver_b": {
         "answer": {
           "sentences": [
-            0
+            0,
+            1
           ]
         },
-        "work": "Sentence 0: John Roebling's 1869 injury happened while surveying, before work began in 1870 (sentence 1, his death, would also qualify)."
+        "work": "Construction began in 1870 ('Work started in 1870'). Sentence 0 (the 1869 survey accident) and sentence 1 ('He died ... before construction had even begun') both describe events before that. Sentences 2 to 8 describe the start of work or later."
       },
       "agree": true,
-      "notes": "The key accepts sentence 1 or 2. Solver A listed both, and Solver B tapped sentence 1. The grader marks both answers correct."
+      "notes": "Reworded in this PR. The old index 2 (\"His son Washington took charge, and work started in 1870\") could be argued as before work started. It now reads \"Work started in 1870, with his son Washington in charge,\" so only indexes 0 and 1 describe events before work began. The key [0, 1] is unchanged. This is a fresh two-solver solve of the reworded question, and both answers are graded correct."
     },
     {
       "slug": "act-read-u01-s01-check-paper-mistake",
@@ -111,14 +111,14 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "Washington fell ill by 1872; afterwards Emily carried his instructions. The injury, death and start of work (1869-1870) came before."
+        "work": "Washington fell ill by 1872, and then he 'watched the work through a telescope' while Emily carried his instructions. The injury, John's death and the start of work in 1870 all came before his illness."
       },
       "solver_b": {
         "answer": 3,
-        "work": "Washington fell ill by 1872; afterward Emily carried his instructions. The other events came before 1872."
+        "work": "Washington was ill 'by 1872.' Afterward, he watched through a telescope 'while his wife, Emily Warren Roebling, carried his instructions to the engineers.' The foot injury (1869), John's death (1869) and the start of work (1870) all came before 1872."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved because the shared passage was reworded in this PR (see bridge-before). The key is unchanged."
     },
     {
       "slug": "act-read-u01-s01-mastery-nora-begin",
@@ -167,14 +167,14 @@
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "1869 injury, 1870 work starts, 1872 Washington ill, 1883 opening."
+        "work": "John was injured in 1869, work started in 1870, Washington fell ill by 1872, and the bridge opened in 1883. The third choice puts his illness before work began, but he caught caisson disease working in the caissons."
       },
       "solver_b": {
         "answer": 0,
-        "work": "John injured 1869; work starts 1870; Washington ill by 1872; bridge opens 1883."
+        "work": "Dates in the passage: John is injured in 1869, work starts in 1870, Washington falls ill by 1872, and the bridge opens in 1883. B puts the start of work before the injury. C puts Washington's illness before the start of construction, which is wrong because he got sick working in the caissons."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Re-solved because the shared passage was reworded in this PR (see bridge-before). The key is unchanged."
     },
     {
       "slug": "act-read-u01-s01-mastery-paper-next",

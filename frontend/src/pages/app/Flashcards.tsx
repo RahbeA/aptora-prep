@@ -141,7 +141,7 @@ function Review({ data, deck, setDeck, reload }: { data: Flashcards; deck: strin
               <span className="bg-[#93c5fd]" style={{ width: `${(100 * st.learning) / all}%` }} /><span className="bg-line" style={{ width: `${(100 * st.new) / all}%` }} />
             </div>
             <div className="grid grid-cols-2 gap-1 text-xs text-slate">
-              <span>■ Long-term {st.long}</span><span className="text-blue">■ Reviewing {st.reviewing}</span><span className="text-blue-400">■ Learning {st.learning}</span><span>■ New {st.new}</span>
+              <span>■ Long-term {st.long}</span><span className="text-blue-ink">■ Reviewing {st.reviewing}</span><span className="text-blue-400">■ Learning {st.learning}</span><span>■ New {st.new}</span>
             </div>
           </div>
           <p className="rounded-xl bg-canvas p-3 text-[13px] leading-normal text-slate-600">

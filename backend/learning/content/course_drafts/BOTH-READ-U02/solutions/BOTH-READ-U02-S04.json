@@ -1,0 +1,205 @@
+{
+  "unit_id": "BOTH-READ-U02",
+  "skill_id": "BOTH-READ-U02-S04",
+  "lesson_slug": "both-read-overall-text-structure",
+  "questions": [
+    {
+      "slug": "both-read-u02-s04-check-ferry-structure",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "The passage opens with the ferry leaving people on the dock, then says 'The town has discussed two fixes', weighs a bigger boat against reservations, and ends 'On balance, reservations are the better choice'. That is problem, two fixes, recommendation. It does recommend a fix, so 'nothing can be done' fails."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The passage opens with people left on the dock (the problem), weighs the larger boat against reservations, and ends by choosing reservations. C fails because the author does recommend a fix. Nothing in the passage is a history or a comparison with other towns."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u02-s04-check-ferry-turn",
+      "key": {
+        "sentences": [
+          3
+        ],
+        "trap": "wrong_part"
+      },
+      "solver_a": {
+        "answer": {
+          "sentences": [
+            3
+          ]
+        },
+        "work": "Sentences 1 through 3 describe the crowding and its costs. Sentence 4, 'The town has discussed two fixes', is where the passage turns to solutions, and the next sentences discuss each fix. Sentence 5 already describes a specific fix, so the turn has happened before it."
+      },
+      "solver_b": {
+        "answer": {
+          "sentences": [
+            3
+          ]
+        },
+        "work": "Sentences 0 to 2 describe the problem (people left behind, missed shifts). Sentence 3, 'The town has discussed two fixes', is where it turns to solutions; sentences 4 onward then discuss each fix."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u02-s04-check-brain-order",
+      "key": {
+        "order": [
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            2,
+            0
+          ]
+        },
+        "work": "The passage first states the belief that 'people use only 10 percent of their brains'. Then it says 'it is easy to see why it appeals'. Next comes 'The trouble is that it isn't true'. The energy evidence, 'about a fifth of the body's energy', is the last point, after brain scans and damage."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            2,
+            0
+          ]
+        },
+        "work": "The passage opens with the 10 percent belief, then explains its appeal ('who wouldn't want ninety percent more brainpower?'), then says 'it isn't true', and finally gives the energy-cost evidence in its last sentences."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u02-s04-check-radio-mistake",
+      "key": {
+        "wrong_step": 1,
+        "fix": "The narrator remembers Saturdays at Grandpa's store years ago.",
+        "trap": "contradicts_text"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Middle: the narrator recalls the store in the past, in childhood Saturdays with Grandpa and the radio on the counter."
+        },
+        "work": "Step 2 says the middle describes the store 'as it is today', but those sentences are memories: 'When I was small, I spent Saturday mornings there', and the store later closed. The middle is the past, which matches the step 4 pattern of present, past, present. Steps 1 and 3 correctly place the desk radio in the present."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "The middle describes the store in the past, when the grandfather ran it and the narrator was small."
+        },
+        "work": "The middle sentences are in the past tense ('When I was small, I spent Saturday mornings there,' 'Grandpa listened'), and the store has since closed, so it isn't described 'as it is today.' The opening, end and present/past/present pattern steps are all right."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u02-s04-check-brain-structure",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "The passage opens with the popular claim that people use only 10 percent of their brains, says 'it isn't true', and then gives three pieces of evidence: scans, damage and energy use. That is a belief followed by evidence against it. It cites general findings, not 'one study in detail', and it offers no memory tips."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "The passage opens with the 10 percent belief, says 'it isn't true', then gives scans, damage and energy-cost evidence. It does not focus on one study or offer memory tips."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u02-s04-mastery-ferry-weak",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The sentence names a drawback (seats held for people without phones) of the reservation system, which the final sentence recommends. It cannot support the larger boat, which the author rejects as too costly."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "\"Its weakness\" refers to the reservation system, the option the author recommends next, so the sentence concedes a cost before the recommendation. B is backwards, because the author picks reservations, not the boat. The problem was already introduced at the start."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u02-s04-mastery-brain-appeal",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "The sentence lists where the myth appears and says it is easy to see why it appeals, i.e. why it is popular. Only the next sentence (\"The trouble is that it isn't true\") begins disputing it, so it is not yet evidence against the belief."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "The sentence lists where the myth shows up and why \"it appeals,\" and then \"The trouble is that it isn't true\" begins the rebuttal. So it explains the myth's popularity before the passage disputes it. It isn't evidence against the myth; the evidence starts later with the brain scans."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u02-s04-mastery-radio-store",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "The store details (Saturday mornings sorting nails, games and news on the radio, Grandpa listening) are what the narrator remembers when looking at the radio. Nothing mentions repairs; the narrator says he never tried to fix it."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "The store scenes (sorting nails, the radio playing ball games, customers leaning in for the score) fill the radio with memories, ending with the narrator still 'waiting for it to tell me the score.' Nothing mentions repairing radios, sales figures, or comparing stores, so those choices fail."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u02-s04-mastery-radio-end",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "\"Now it sits beside my laptop\" moves to the present, and \"catch myself waiting for it to tell me the score\" shows the radio still affects the narrator. No new character or explanation of the breakdown appears there."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "The passage opens in the present (the radio 'on my desk'), moves back to childhood, and the last sentence returns to 'Now it sits beside my laptop,' with the narrator still 'waiting for it to tell me the score.' That shows its lasting hold. No new character appears, and the mill fire and why the radio broke aren't the point of that line."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u02-s04-mastery-ferry-last",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "\"On balance, reservations are the better choice\" is the recommendation, followed by reasons: cheap, can start next summer, held seats a small price. It does not add a third fix; it picks one of the two already given."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The last sentence says \"reservations are the better choice\" and then gives reasons after the colon: cheap, can start next summer, small cost. It doesn't introduce a third fix. It clearly endorses one fix, so \"neither would work\" is wrong."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u02-s04-mastery-brain-energy",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "The energy point opens with \"And,\" the last item after brain scans and brain damage, and ends \"unlikely to be mostly spare,\" so it is the final evidence against the myth. It is not a counterclaim, because the author endorses it."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "The brain-energy point is the third reason, after scans and damage, and \"And\" signals the last one; it supports \"isn't true.\" It isn't the main claim, which is \"it isn't true.\" It isn't a reason people believe the myth, either; that idea is \"ninety percent more brainpower.\""
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
