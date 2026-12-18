@@ -63,3 +63,43 @@ class ToolsPayloadScopeTests(ToolsBase):
         act_dx.begin_module(attempt)
         attempt.refresh_from_db()
         self.assertEqual(act_dx.state_payload(attempt)["tools"]["eliminated"], {})
+
+
+class ToolsSequenceTests(ToolsBase):
+    """A slow write the browser gave up on must not undo a newer one that already landed."""
+
+    def test_an_older_write_for_a_question_is_ignored(self):
+        pk, state = self.sitting("math")
+        q = state["questions"][0]["id"]
+        newer = self.tools(pk, {"tool": "eliminated", "question": q, "choices": [2], "seq": 200})
+        self.assertEqual(newer.json()["tools"]["eliminated"], {str(q): [2]})
+        late = self.tools(pk, {"tool": "eliminated", "question": q, "choices": [0, 1], "seq": 100})
+        self.assertEqual(late.status_code, 200, late.content)
+        self.assertEqual(late.json()["tools"]["eliminated"], {str(q): [2]})  # the server keeps B
+        self.assertEqual(self.tools(pk, {"tool": "eliminated", "question": q, "choices": [3], "seq": 200}).json()
+                         ["tools"]["eliminated"], {str(q): [2]})  # equal is old too
+        self.assertEqual(self.tools(pk, {"tool": "eliminated", "question": q, "choices": [3], "seq": 201}).json()
+                         ["tools"]["eliminated"], {str(q): [3]})
+        self.assertNotIn("seq", self.client.get(f"/api/learning/act-tests/{pk}/").json()["tools"])
+
+    def test_keys_are_ordered_separately_and_old_clients_always_write(self):
+        pk, state = self.sitting("math")
+        a, b = state["questions"][0]["id"], state["questions"][1]["id"]
+        self.tools(pk, {"tool": "eliminated", "question": a, "choices": [1], "seq": 500})
+        r = self.tools(pk, {"tool": "eliminated", "question": b, "choices": [1], "seq": 5})
+        self.assertEqual(r.json()["tools"]["eliminated"], {str(a): [1], str(b): [1]})
+        r = self.tools(pk, {"tool": "eliminated", "question": a, "choices": [0]})  # no seq
+        self.assertEqual(r.json()["tools"]["eliminated"][str(a)], [0])
+
+    def test_highlights_are_ordered_too(self):
+        pk, state = self.sitting("reading")
+        ref = state["passages"][0]["ref"]
+        self.tools(pk, {"tool": "highlights", "passage": ref, "ranges": [[0, 0, 5]], "seq": 9})
+        r = self.tools(pk, {"tool": "highlights", "passage": ref, "ranges": [[0, 1, 3]], "seq": 8})
+        self.assertEqual(r.json()["tools"]["highlights"], {ref: [[0, 0, 5]]})
+
+    def test_a_bad_sequence_number_is_refused(self):
+        pk, state = self.sitting("math")
+        q = state["questions"][0]["id"]
+        for seq in (-1, True, "5", 1.5, 2**53):
+            self.assertEqual(self.tools(pk, {"tool": "eliminated", "question": q, "choices": [0], "seq": seq}).status_code, 400, seq)

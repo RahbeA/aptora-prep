@@ -153,9 +153,10 @@ export type ActDxReviewItem = {
 /** Test tools kept per sitting (learning/test_tools.py). */
 export type Range3 = [number, number, number]; // [paragraph index, start, end] in the paragraph's text
 export type TestTools = { highlights: Record<string, Range3[]>; eliminated: Record<string, number[]> };
+/** `seq` (set when sent) orders writes per question or passage; the server ignores one older than the last. */
 export type ToolUpdate =
-  | { tool: "eliminated"; question: number; choices: number[] }
-  | { tool: "highlights"; passage: string; ranges: Range3[] };
+  | { tool: "eliminated"; question: number; choices: number[]; seq?: number }
+  | { tool: "highlights"; passage: string; ranges: Range3[]; seq?: number };
 export type ActDxState = {
   id: number;
   exam: string;

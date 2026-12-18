@@ -6,6 +6,7 @@ EXTENDED = 1.5
 MAX_HIGHLIGHTS = 300  # per passage
 MAX_PARAGRAPHS = 500
 MAX_OFFSET = 100_000
+MAX_SEQ = 2**53  # the client's per-key sequence numbers are JS numbers (milliseconds-based)
 
 
 def extended_pref(user):
@@ -35,6 +36,18 @@ def payload(attempt, unit, question_ids):
     }
 
 
+def _stale(tools, key, seq):
+    """True when `seq` is older than (or equal to) the last write for `key`; otherwise records it."""
+    if seq is None:
+        return False
+    seqs = dict(tools.get("seq") or {})
+    if seq <= seqs.get(key, -1):
+        return True
+    seqs[key] = seq
+    tools["seq"] = seqs
+    return False
+
+
 def _ints(v):
     return isinstance(v, list) and all(isinstance(x, int) and not isinstance(x, bool) for x in v)
 
@@ -43,17 +56,26 @@ def apply(attempt, unit, data, questions, passage_refs):
     """Validate one tool update for the open section or module and merge it into the (already locked) attempt.
     `questions` maps question id to its number of choices; `passage_refs` are the open unit's passages.
     data is {"tool": "eliminated", "question": id, "choices": [k]} or
-    {"tool": "highlights", "passage": ref, "ranges": [[paragraph, start, end]]}."""
+    {"tool": "highlights", "passage": ref, "ranges": [[paragraph, start, end]]}, plus an optional "seq".
+
+    `seq` orders writes per question or passage: each update carries the whole list, so a slow request the
+    browser gave up on could land after a newer one and undo it. A write whose seq isn't above the last one
+    stored for its key is ignored (the current tools are returned). Old clients send no seq: always applied."""
     if not isinstance(data, dict):
         raise ValidationError("Send a tool update.")
     tools = dict(attempt.tools or {})
     tool = data.get("tool")
+    seq = data.get("seq")
+    if seq is not None and (not isinstance(seq, int) or isinstance(seq, bool) or not 0 <= seq < MAX_SEQ):
+        raise ValidationError("That update's sequence number isn't valid.")
     if tool == "eliminated":
         qid, choices = data.get("question"), data.get("choices")
         if not isinstance(qid, int) or isinstance(qid, bool) or qid not in questions:
             raise ValidationError("That question isn't in this section.")
         if not _ints(choices) or any(not 0 <= k < questions[qid] for k in choices):
             raise ValidationError("Those answer choices don't exist.")
+        if _stale(tools, f"e:{qid}", seq):
+            return payload(attempt, unit, questions)
         out = dict(tools.get("eliminated") or {})
         if choices:
             out[str(qid)] = sorted(set(choices))
@@ -64,6 +86,8 @@ def apply(attempt, unit, data, questions, passage_refs):
         ref, ranges = data.get("passage"), data.get("ranges")
         if not isinstance(ref, str) or ref not in passage_refs:
             raise ValidationError("That passage isn't in this section.")
+        if _stale(tools, f"h:{unit}:{ref}", seq):
+            return payload(attempt, unit, questions)
         if not isinstance(ranges, list) or len(ranges) > MAX_HIGHLIGHTS:
             raise ValidationError("Too many highlights on this passage.")
         clean = set()

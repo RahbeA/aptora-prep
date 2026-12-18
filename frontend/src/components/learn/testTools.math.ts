@@ -55,18 +55,22 @@ export function createKeyedSaver<U>(opts: {
   saved: (u: U, result: unknown) => void;
   failed: (u: U, timedOut: boolean) => void;
   timeoutMs?: number;
-}): ((u: U) => void) & { busy: (key: string) => boolean } {
+}): ((u: U) => void) & { busy: (key: string) => boolean; dispose: () => void; resume: () => void } {
   const inflight = new Set<string>();
   const waiting = new Map<string, U>();
+  const running = new Map<ReturnType<typeof setTimeout>, AbortController>();
+  let disposed = false;
   const flush = (u: U) => {
+    if (disposed) return;
     const k = opts.key(u);
     inflight.add(k);
     const ctl = new AbortController();
     let settled = false;
     const done = (ok: boolean, timedOut = false, result?: unknown) => {
-      if (settled) return; // a late answer after the timeout changes nothing
+      if (settled || disposed) return; // a late answer after the timeout (or the page) changes nothing
       settled = true;
       clearTimeout(timer);
+      running.delete(timer);
       inflight.delete(k);
       if (!ok) {
         waiting.delete(k);
@@ -84,13 +88,29 @@ export function createKeyedSaver<U>(opts: {
       done(false, true);
       ctl.abort();
     }, opts.timeoutMs ?? SAVE_TIMEOUT_MS);
+    running.set(timer, ctl);
     opts.send(u, ctl.signal).then((r) => done(true, false, r), () => done(false));
   };
   const save = (u: U) => {
     if (inflight.has(opts.key(u))) waiting.set(opts.key(u), u);
     else flush(u);
   };
-  return Object.assign(save, { busy: (key: string) => inflight.has(key) || waiting.has(key) });
+  /** The page is going away: stop every timer, abort open requests, and call back nothing more. */
+  const dispose = () => {
+    disposed = true;
+    for (const [timer, ctl] of running) {
+      clearTimeout(timer);
+      ctl.abort();
+    }
+    running.clear();
+    waiting.clear();
+  };
+  /** Mounted again (React StrictMode mounts, unmounts and remounts in development): take saves again. */
+  const resume = () => {
+    disposed = false;
+    inflight.clear();
+  };
+  return Object.assign(save, { busy: (key: string) => inflight.has(key) || waiting.has(key), dispose, resume });
 }
 
 export const RESYNC_DELAY_MS = 2_000;
@@ -107,12 +127,31 @@ export async function resyncAfterTimeout<T>(opts: {
   apply: (value: T) => void;
   delayMs?: number;
   sleep?: (ms: number) => Promise<void>;
+  /** False once the page is gone: then nothing is read or applied. */
+  alive?: () => boolean;
 }): Promise<boolean> {
   const at = opts.stamp();
+  const alive = opts.alive ?? (() => true);
   await (opts.sleep ?? ((ms) => new Promise<void>((r) => setTimeout(r, ms))))(opts.delayMs ?? RESYNC_DELAY_MS);
-  if (opts.stamp() !== at) return false;
+  if (!alive() || opts.stamp() !== at) return false;
   const value = await opts.read().catch(() => undefined);
-  if (value === undefined || opts.stamp() !== at) return false;
+  if (value === undefined || !alive() || opts.stamp() !== at) return false;
   opts.apply(value);
   return true;
+}
+
+/**
+ * What to do when a save fails. A key is "uncertain" after one of its saves timed out (that write may still land)
+ * until a save succeeds or a re-read settles it. Rolling back to the last confirmed value is only right when the
+ * key is certain; otherwise re-read first, so the screen never shows a value the server no longer has.
+ */
+export function afterFailedSave(timedOut: boolean, uncertain: boolean): { rollback: boolean; reread: boolean } {
+  if (timedOut) return { rollback: true, reread: true };
+  return uncertain ? { rollback: false, reread: true } : { rollback: true, reread: false };
+}
+
+/** Per-key write order for the server: increasing, and above any number used before a reload (milliseconds). */
+export function createSeq(now: () => number = Date.now): () => number {
+  let last = 0;
+  return () => (last = Math.max(now(), last + 1));
 }

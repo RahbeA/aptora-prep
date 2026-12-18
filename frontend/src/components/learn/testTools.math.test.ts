@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createKeyedSaver, resyncAfterTimeout, toggleRanges, type Range3 } from "./testTools.math.ts";
+import { afterFailedSave, createKeyedSaver, createSeq, resyncAfterTimeout, toggleRanges, type Range3 } from "./testTools.math.ts";
 
 test("new highlights merge with overlapping ones in the same paragraph", () => {
   assert.deepEqual(toggleRanges([[0, 0, 5], [1, 3, 8]], [[0, 4, 10]]), [[0, 0, 10], [1, 3, 8]]);
@@ -168,4 +168,66 @@ test("a failed re-read applies nothing", async () => {
   await tick();
   h.answer(undefined);
   assert.equal(await h.run, false);
+});
+
+test("dispose stops the timeout, aborts the request and calls nothing back", async () => {
+  const signals: AbortSignal[] = [];
+  const calls: string[] = [];
+  const save = createKeyedSaver<Up>({
+    key: (u) => String(u.q),
+    send: (_u, signal) => {
+      signals.push(signal);
+      return new Promise<void>(() => {});
+    },
+    saved: () => calls.push("saved"),
+    failed: () => calls.push("failed"),
+    timeoutMs: 10,
+  });
+  save({ q: 1, choices: [0] });
+  save.dispose();
+  await new Promise((r) => setTimeout(r, 30));
+  assert.deepEqual(calls, []); // the timeout never fired
+  assert.equal(signals[0].aborted, true);
+  save({ q: 2, choices: [0] });
+  assert.equal(signals.length, 1); // nothing is sent after the page has gone
+  save.resume(); // StrictMode remount
+  save({ q: 2, choices: [0] });
+  assert.equal(signals.length, 2);
+});
+
+test("a re-read stops if the page goes away during the wait or the read", async () => {
+  for (const when of ["wait", "read"] as const) {
+    let alive = true;
+    let reads = 0;
+    const applied: string[] = [];
+    const run = resyncAfterTimeout<string>({
+      stamp: () => 0,
+      alive: () => alive,
+      sleep: async () => {
+        if (when === "wait") alive = false;
+      },
+      read: async () => {
+        reads++;
+        if (when === "read") alive = false;
+        return "server";
+      },
+      apply: (v) => applied.push(v),
+    });
+    assert.equal(await run, false);
+    assert.equal(reads, when === "wait" ? 0 : 1);
+    assert.deepEqual(applied, []);
+  }
+});
+
+test("a refused save on a key whose earlier save timed out re-reads instead of rolling back", () => {
+  assert.deepEqual(afterFailedSave(true, false), { rollback: true, reread: true });
+  assert.deepEqual(afterFailedSave(true, true), { rollback: true, reread: true });
+  assert.deepEqual(afterFailedSave(false, true), { rollback: false, reread: true });
+  assert.deepEqual(afterFailedSave(false, false), { rollback: true, reread: false });
+});
+
+test("sequence numbers always go up, even when the clock stands still or steps back", () => {
+  const times = [1000, 1000, 999, 2000];
+  const next = createSeq(() => times.shift() ?? 0);
+  assert.deepEqual([next(), next(), next(), next()], [1000, 1001, 1002, 2000]);
 });
