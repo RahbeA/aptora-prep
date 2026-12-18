@@ -51,6 +51,41 @@ def unpublishable(lesson):
         f"Question {s} is archived; remove it from the lesson or restore it." for s in archived_refs(lesson)]
 
 
+def lessons_using(slugs, lock=False):
+    """{question slug: [published lesson slugs]} for the questions among `slugs` that a published, live lesson's
+    steps name: archiving one would break that step (a 500 for students). With `lock`, every live lesson row is
+    locked first (in pk order), the same rows set_lesson_status locks, so an archive and a publish can't race."""
+    slugs = set(slugs)
+    if lock:
+        list(Lesson.all_objects.select_for_update().filter(archived=False).order_by("pk").values_list("pk", flat=True))
+    out = {}
+    for les in Lesson.objects.filter(archived=False).only("slug", "steps").order_by("slug"):
+        for s in slugs & set(question_refs(les.steps or [])):
+            out.setdefault(s, []).append(les.slug)
+    return out
+
+
+def archivable(questions, stdout=None):
+    """For content loaders: the queryset without questions a published lesson uses, each skipped with a warning
+    (they stay live until the lesson stops using them)."""
+    used = lessons_using(questions.values_list("slug", flat=True))
+    for q, ls in sorted(used.items()):
+        msg = f"  WARNING: {q} not archived: published lesson {', '.join(ls)} uses it"
+        if stdout:
+            stdout.write(msg)
+        else:
+            import logging
+
+            logging.getLogger(__name__).warning(msg.strip())
+    return questions.exclude(slug__in=used)
+
+
+def archive_refusal(used):
+    """The message for questions that can't be archived (`used` from lessons_using)."""
+    return "; ".join(f"Question {q} is used by published lesson {', '.join(ls)}" for q, ls in sorted(used.items())) + \
+        ". Remove it from the lesson, or unpublish the lesson, before archiving it."
+
+
 @transaction.atomic
 def set_lesson_status(lesson, status):
     """Publish or unpublish `lesson` with its decks and questions. Returns what changed, for the audit log."""

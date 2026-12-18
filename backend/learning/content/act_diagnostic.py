@@ -250,7 +250,9 @@ def apply_diagnostic(data, digest, skills_by_slug, stdout=None):
                 setattr(obj, k, v)
             obj.save()
     stale = Question.all_objects.filter(diagnostic_module__diagnostic=form).exclude(source_id__in=keep_source_ids)
-    for q in stale:
+    from learning.publishing import archivable
+
+    for q in archivable(stale.filter(archived=False), stdout):
         if not q.archived:
             q.archived = True
             q.save(update_fields=["archived"])

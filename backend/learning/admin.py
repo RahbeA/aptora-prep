@@ -81,7 +81,9 @@ admin.site.register(TrapCode, list_display=["code", "description"])
 class QuestionAdmin(admin.ModelAdmin):
     list_display = ["slug", "skill", "difficulty", "status", "diagnostic", "form_section", "subskill_code"]
     list_filter = ["skill__domain__section", "difficulty", "status", "diagnostic", "form_section", "subskill_code"]
-    readonly_fields = ["status"]  # changes only with its lesson, through the ops publish action
+    # status changes only with its lesson (ops publish action); archived only through the ops console, which
+    # refuses to archive a question a published lesson uses.
+    readonly_fields = ["status", "archived"]
     search_fields = ["slug", "prompt", "passage", "source_id", "subskill_code"]
 
 

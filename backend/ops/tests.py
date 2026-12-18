@@ -252,6 +252,69 @@ class ContentTests(Base):
         Lesson.all_objects.filter(pk=les.pk).update(status=Lesson.Status.DRAFT)  # unpublished: archiving is fine
         self.assertEqual(self.post(f"/api/ops/content/question/{q.slug}/archive/", reason="Duplicate").status_code, 200)
 
+    def _used(self):
+        from learning.models import Lesson
+
+        les = Lesson.objects.exclude(steps=[]).first()
+        q = Question.objects.filter(diagnostic=False).first()
+        Lesson.all_objects.filter(pk=les.pk).update(steps=les.steps + [{"kind": "check", "label": "Check", "question": q.slug}])
+        return les, q
+
+    def test_bulk_archive_refuses_the_whole_batch_if_a_published_lesson_uses_one(self):
+        les, q = self._used()
+        spare = Question.objects.filter(diagnostic=False).exclude(pk=q.pk).first()
+        r = self.post("/api/ops/content/bulk/", action="archive", keys=[q.slug, spare.slug], reason="Duplicate")
+        self.assertEqual(r.status_code, 409)
+        self.assertEqual(r.json()["blocking"], [q.slug])
+        self.assertIn(f"Question {q.slug} is used by published lesson {les.slug}", r.json()["detail"])
+        self.assertFalse(Question.all_objects.filter(pk__in=[q.pk, spare.pk], archived=True).exists())
+        self.assertEqual(self.post("/api/ops/content/bulk/", action="archive", keys=[spare.slug], reason="Duplicate")
+                         .status_code, 200)
+
+    def test_a_published_lesson_edit_cant_add_an_archived_question(self):
+        from learning.blocks import question_refs
+        from learning.models import Lesson
+
+        les = Lesson.objects.exclude(steps=[]).first()
+        q = Question.objects.filter(diagnostic=False).first()
+        Question.all_objects.filter(pk=q.pk).update(archived=True)
+        item = self.client.get(f"/api/ops/content/lesson/{les.slug}/").json()
+        data = dict(item["live"], steps=item["live"]["steps"] + [{"kind": "check", "label": "Check", "question": q.slug}])
+        self.post(f"/api/ops/content/lesson/{les.slug}/", data=data)
+        r = self.post(f"/api/ops/content/lesson/{les.slug}/publish/", note="x")
+        self.assertEqual(r.status_code, 400)
+        self.assertIn(f"Question {q.slug} is archived; remove it from the lesson or restore it.", r.json()["errors"])
+        self.assertNotIn(q.slug, question_refs(Lesson.all_objects.get(pk=les.pk).steps))
+
+    def test_archiving_locks_the_lesson_rows_set_lesson_status_locks(self):
+        from django.db import connection, transaction
+        from django.test.utils import CaptureQueriesContext
+
+        from learning.publishing import lessons_using
+
+        with transaction.atomic(), CaptureQueriesContext(connection) as ctx:
+            lessons_using(["x"], lock=True)
+        self.assertTrue([q for q in ctx.captured_queries if "learning_lesson" in q["sql"] and "FOR UPDATE" in q["sql"]])
+
+    def test_the_admin_cant_archive_a_question(self):
+        from django.contrib import admin as django_admin
+
+        model_admin = django_admin.site._registry[Question]
+        self.assertIn("archived", model_admin.get_readonly_fields(None))
+
+    def test_content_loaders_skip_questions_a_published_lesson_uses(self):
+        import io
+
+        from learning.publishing import archivable
+
+        _les, q = self._used()
+        spare = Question.objects.filter(diagnostic=False).exclude(pk=q.pk).first()
+        out = io.StringIO()
+        archivable(Question.all_objects.filter(pk__in=[q.pk, spare.pk]), out).update(archived=True)
+        self.assertFalse(Question.all_objects.get(pk=q.pk).archived)
+        self.assertTrue(Question.all_objects.get(pk=spare.pk).archived)
+        self.assertIn(f"{q.slug} not archived", out.getvalue())
+
     def test_game_bank_edit(self):
         item = self.client.get("/api/ops/content/game/context-clues/").json()
         items = item["live"]["items"][:-1]
