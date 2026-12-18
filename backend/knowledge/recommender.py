@@ -41,6 +41,7 @@ HISTORY_DAYS = 90  # lesson checks and last-practice dates read this far back
 PRACTICE_ITEMS = 10  # a skill-practice session's default length
 GAME_MINUTES = 2  # one 60-second round plus the results screen
 COMING_SOON = frozenset({"SCI"})  # ACT Science is "coming soon": never recommended (see learning.courses.COMING_SOON_SECTIONS)
+APP_SECTION_COMING_SOON = frozenset({"act-science"})
 TIMED_FLAGS = ("pacing_too_slow", "blanks_left", "passage_time_overrun")
 ACT_RUNNER_URL = "/api/learning/act-tests/"  # T1's runner; full-length picks switch on when it resolves
 
@@ -484,6 +485,9 @@ def _strategy_for(ctx, catalog, flag, section):
         if flag not in catalog.behaviors_of(les) or les.slug in catalog.completed:
             continue
         domain = les.chapter.domain
+        if (getattr(domain, "section_code", "") or "") in COMING_SOON or (
+                domain.section_id and domain.section.slug in APP_SECTION_COMING_SOON):
+            continue  # a Science strategy lesson is coming soon too
         test = getattr(domain, "test", "") or ""
         if test and test not in (ctx.test, "BOTH"):
             continue
@@ -539,7 +543,7 @@ def habits(user, test, flags=None):
     [{"section", "section_name", "flag", "label", "sentence", "fix": {"kind", "title", "minutes", "to", "start"}|None}].
     `flags`: behavior_flags(user, test), if the caller already has it."""
     ctx = replace(context(user), test=test, exam=test.lower())
-    flags = (flags or behavior_flags(user, test))["sections"]
+    flags = live_flags((flags or behavior_flags(user, test))["sections"])
     catalog = Catalog(user, test) if any(d["flags"] for d in flags.values()) else None
     out, used = [], set()
     for section, data in flags.items():
@@ -649,6 +653,12 @@ def cold_start_values(test="ACT"):
     return basis, values
 
 
+def live_flags(flags):
+    """Behavior flags without the coming-soon sections: a Science habit never drives a pick, a timed set or a
+    Progress habit while Science is "coming soon"."""
+    return {s: d for s, d in flags.items() if s not in COMING_SOON}
+
+
 def _coming_soon(ctx, pick):
     """A pick in a coming-soon section (ACT Science): its skill, or a practice session on that course."""
     for code in (pick.skill, pick.for_skill):
@@ -675,8 +685,8 @@ def ranked(user, today=None):
         own = pick.extra["own_points"]
         pick.points = own if numbers and own >= 0.05 else None
         pick.reason = _skill_reason(pick, basis)
-    flags = behavior_flags(ctx.user, ctx.test)["sections"]
-    pacing = _timed_pick(ctx, pace_gain, flags)
+    flags = live_flags(behavior_flags(ctx.user, ctx.test)["sections"])
+    pacing = _timed_pick(ctx, pace_gain, flags)  # the best live section; Science is never in `flags`
     if pacing:  # one timed set per section: the pacing one, with its why, replaces the ladder's
         picks = [p for p in picks if not (p.kind == "timed_set" and p.start == pacing.start)]
     for extra in [_review_pick(ctx, known, gain), pacing,

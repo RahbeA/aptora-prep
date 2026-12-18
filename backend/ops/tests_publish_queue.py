@@ -112,7 +112,8 @@ class Base(TestCase):
 
     def act(self, unit, action="publish", **body):
         page = self.client.get(f"/api/ops/publish-queue/{unit}/").json()
-        data = {"confirm": unit, "reason": "Spot-checked", "lessons": page["counts"]["lessons"], "questions": page["counts"]["questions"], **body}
+        data = {"confirm": unit, "reason": "Spot-checked", "lessons": page["counts"]["lessons"], "questions": page["counts"]["questions"],
+                "content_hash": page["content_hash"], **body}
         return self.client.post(f"/api/ops/publish-queue/{unit}/{action}/", data, content_type="application/json")
 
 
@@ -259,6 +260,51 @@ class PublishTests(Base):
         self.assertEqual(r.json()["changed"], {"lessons": 0, "questions": 0, "decks": 0})
         self.assertEqual(AuditEvent.objects.filter(action="content.unit_published").count(), 1)
 
+    def test_a_publish_confirmed_on_an_out_of_date_page_is_refused(self):
+        self.solve(ENG1)
+        self.sign_in()
+        page = self.client.get("/api/ops/publish-queue/ACT-ENG-U01/").json()
+        self.assertEqual(page["content_hash"], self.client.get("/api/ops/publish-queue/ACT-ENG-U01/").json()["content_hash"])
+        body = {"confirm": "ACT-ENG-U01", "reason": "Spot-checked", "lessons": page["counts"]["lessons"],
+                "questions": page["counts"]["questions"], "content_hash": page["content_hash"]}
+        slug = self.lessons[ENG1]["questions"][3]["slug"]
+        for change in ({"prompt": "A new prompt nobody reviewed?"}, {"choices": ["a", "b", "c", "e"]}):
+            before = Question.all_objects.filter(slug=slug).values(*change).first()
+            Question.all_objects.filter(slug=slug).update(**change)
+            r = self.client.post("/api/ops/publish-queue/ACT-ENG-U01/publish/", body, content_type="application/json")
+            self.assertEqual(r.status_code, 409, change)
+            Question.all_objects.filter(slug=slug).update(**before)
+        self.assertEqual(self.client.post("/api/ops/publish-queue/ACT-ENG-U01/publish/", {**body, "content_hash": "x"},
+                                          content_type="application/json").status_code, 409)
+        self.assertEqual(Lesson.all_objects.get(slug=self.lessons[ENG1]["slug"]).status, "draft")
+        r = self.client.post("/api/ops/publish-queue/ACT-ENG-U01/publish/", body, content_type="application/json")
+        self.assertEqual(r.status_code, 200, r.content)  # unchanged again: the page's hash is current
+
+    def test_archived_draft_questions_stay_drafts(self):
+        self.solve(ENG1)
+        slug = self.lessons[ENG1]["questions"][4]["slug"]
+        Question.all_objects.filter(slug=slug).update(archived=True)
+        self.sign_in()
+        r = self.act("ACT-ENG-U01")
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertEqual(r.json()["changed"]["questions"], 9)
+        self.assertEqual(Question.all_objects.get(slug=slug).status, "draft")
+
+    def test_a_skill_from_another_unit_shows_before_confirming(self):
+        self.solve(ENG1)
+        Lesson.all_objects.get(slug=self.lessons[ENG1]["slug"]).skills.add(Skill.objects.get(code=MATH2))
+        self.sign_in()
+        p = self.client.get("/api/ops/publish-queue/ACT-ENG-U01/").json()
+        self.assertFalse(p["can_publish"])
+        self.assertIn(f"Skill {MATH2} belongs to another unit (ACT-MATH-U02).", p["lessons"][0]["problems"])
+        self.assertEqual(self.act("ACT-ENG-U01").status_code, 400)
+
+    def test_publish_actions_are_throttled(self):
+        from django.conf import settings
+
+        self.assertEqual(pq.UnitActionView.throttle_scope, "ops_publish")
+        self.assertIn("ops_publish", settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"])
+
     def test_console_edited_rows_are_left_alone(self):
         self.solve(ENG1)
         x = Question.all_objects.get(slug=self.lessons[ENG1]["questions"][2]["slug"])
@@ -371,25 +417,26 @@ class RealSolutionsTests(TestCase):
         for x in qs:
             states.setdefault(x["solver"]["state"], []).append(x["slug"])
         self.assertEqual(len(qs), 48)
-        self.assertEqual(states.get("disagree"), ["act-eng-u99-s04-check-wake"])
+        self.assertEqual(states.get("resolved"), ["act-eng-u99-s04-check-wake"])  # Lane 5's review (#127)
+        self.assertNotIn("disagree", states)
         self.assertNotIn("key_changed", states)
         self.assertNotIn("missing", states)
         self.assertEqual(len(states["ok"]), 47)
         self.assertEqual([x["slug"] for x in qs if x["solver"]["warnings"] and x["solver"]["state"] == "ok"], [])
-        self.assertFalse(p["can_publish"])
-        self.assertEqual(len(p["blockers"]), 1)
+        self.assertTrue(p["can_publish"], p["blockers"])
+        self.assertEqual(p["blockers"], [])
 
-    def test_u99_publishes_once_the_disagreement_is_resolved(self):
+    def test_u99_blocks_again_without_the_resolution(self):
         with tempfile.TemporaryDirectory() as tmp:
             shutil.copytree(REAL_SOLUTIONS / "ACT-ENG-U99", Path(tmp) / "ACT-ENG-U99")
             path = Path(tmp) / "ACT-ENG-U99" / "solutions" / "ACT-ENG-U99-S04.json"
             data = json.loads(path.read_text(encoding="utf-8"))
             for e in data["questions"]:
                 if e["slug"] == "act-eng-u99-s04-check-wake":
-                    e["resolved"] = {"by": "Lane 5 review", "note": "The key is right."}
+                    e.pop("resolved")
             path.write_text(json.dumps(data), encoding="utf-8")
             with mock.patch.object(pq, "SOLUTIONS_ROOT", Path(tmp)):
                 p = pq.unit_payload(Domain.objects.get(code="ACT-ENG-U99"))
         states = [x["solver"]["state"] for l in p["lessons"] for x in l["questions"]]
-        self.assertEqual((states.count("ok"), states.count("resolved")), (47, 1))
-        self.assertTrue(p["can_publish"], p["blockers"])
+        self.assertEqual((states.count("ok"), states.count("disagree")), (47, 1))
+        self.assertFalse(p["can_publish"])

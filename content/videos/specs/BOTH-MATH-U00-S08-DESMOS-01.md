@@ -56,7 +56,7 @@ Steps:
 3. Center: ((-1 + 13)/2, (4 + (-10))/2) = (6, -3). Radius: 13 - 6 = 7.
 4. Confirm: type (x-6)^2+(y+3)^2=49. It lies exactly on the first circle.
 
-Answer: B) 6.
+Answer: B) 7.
 
 By-hand check: (x^2 - 12x + 36) + (y^2 + 6y + 9) = 4 + 36 + 9, so (x - 6)^2 + (y + 3)^2 = 49 and r = sqrt(49) = 7.
 

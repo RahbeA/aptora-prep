@@ -76,10 +76,10 @@
       "video_id": "BOTH-MATH-U08-S02-EXP-01",
       "minutes": 5,
       "steps": [
-        "Range: maximum minus minimum.",
-        "Standard deviation: the typical distance from the mean.",
-        "Outlier test: beyond 1.5 IQR from the quartiles.",
-        "Outliers move the mean, range and SD; the median barely moves."
+        "Range: maximum minus minimum. IQR: Q3 - Q1. Standard deviation: the typical distance from the mean.",
+        "Same mean and same range can still mean different SDs: values far from the mean give the larger SD.",
+        "Outlier: more than 1.5 IQR below Q1 or above Q3. Build the fences from the quartiles, not the median.",
+        "Outliers move the mean, range and SD; the median and IQR barely move. Adding the same number to every value doesn't change the spread."
       ]
     },
     {
@@ -154,10 +154,10 @@
       "video_id": "BOTH-MATH-U08-S02-WALK-01",
       "minutes": 3,
       "steps": [
-        "Problem: temperatures in Celsius have mean 20 and SD 5. Convert with F = 1.8C + 32.",
-        "Multiplying by 1.8 multiplies the SD by 1.8: 9.",
-        "Adding 32 slides everything over: the SD stays 9.",
-        "The mean does both: 1.8(20) + 32 = 68."
+        "Problem: 25 hourly wages have mean $18.00 and SD $2.40. Every wage gets a 5% raise, then an extra $1.00. What is the new SD?",
+        "The raise multiplies every wage by 1.05, so the SD is multiplied too: 2.40 x 1.05 = 2.52.",
+        "The extra $1.00 slides every wage over: the SD stays $2.52.",
+        "The mean does both, 18.00 x 1.05 + 1.00 = 19.90. Adding the $1.00 to the SD is the trap."
       ]
     },
     {
