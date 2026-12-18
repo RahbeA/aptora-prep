@@ -79,6 +79,41 @@ class FoundingTests(TestCase):
         mig.assign_existing(apps, None)  # idempotent
         self.assertEqual(FoundingSpot.objects.count(), 5)
 
+    def test_data_migration_has_its_own_frozen_grant(self):
+        import importlib
+
+        from . import founding
+
+        mig = importlib.import_module("waitlist.migrations.0005_founding_spot")
+        self.assertIsNot(mig.grant, founding.grant)
+        self.assertEqual(mig.grant.__module__, mig.__name__)
+
+    def test_grant_gives_pro_to_an_already_linked_account(self):
+        from django.contrib.auth import get_user_model
+
+        from accounts.models import Profile
+
+        make_rows(2)
+        u = get_user_model().objects.create_user("row1@example.com", "row1@example.com", "Secret-pass-77")
+        Profile.objects.create(user=u, role="student", email_verified=True)
+        WaitlistSignup.objects.filter(email="row1@example.com").update(account=u)
+        self.assertEqual(assign(), 2)
+        self.assertTrue(Profile.objects.get(user=u).founding_100)
+
+    def test_email_is_read_only_once_founding_or_linked(self):
+        from django.contrib.admin.sites import site
+        from django.contrib.auth import get_user_model
+
+        ma = site._registry[WaitlistSignup]
+        plain = WaitlistSignup.objects.create(first_name="A", email="a@example.com")
+        self.assertNotIn("email", ma.get_readonly_fields(None, plain))
+        self.assertNotIn("email", ma.get_readonly_fields(None, None))
+        founding = WaitlistSignup.objects.create(first_name="B", email="b@example.com", founding_100=True)
+        self.assertIn("email", ma.get_readonly_fields(None, founding))
+        u = get_user_model().objects.create_user("c@example.com", "c@example.com", "Secret-pass-77")
+        linked = WaitlistSignup.objects.create(first_name="C", email="c@example.com", account=u)
+        self.assertIn("email", ma.get_readonly_fields(None, linked))
+
     def test_new_signups_fill_the_spots_as_they_arrive(self):
         cache.clear()
         make_rows(99)

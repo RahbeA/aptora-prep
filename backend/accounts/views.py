@@ -256,7 +256,7 @@ class DetailsView(AuthView):
     acceptance of the current terms. Asked after login and in the app, and skippable.
 
     Birth details are stored once: after that only {agree} is taken (when the terms change) and otherwise 409.
-    An answer under 13 stores nothing, closes the account (inactive, signed out) and is written to the audit
+    An answer under 13 stores nothing, closes the account (inactive, signed out on every device) and is written to the audit
     log. Whether such accounts are deleted is Rahbe's call; nothing here deletes them.
     """
 
@@ -278,10 +278,13 @@ class DetailsView(AuthView):
             profile.save(update_fields=accept_current_terms(profile))
             return Response({"user": s.user_payload(user)})
         if under_13_response(request.data):
+            from ops.auth_views import end_sessions
+
             record(request, "user.reported_under_13", "user", user.pk, user.email, actor=user, actor_type="user")
             user.is_active = False
             user.save(update_fields=["is_active"])
             logout(request)
+            end_sessions(user)  # every other device too, as ops suspend does
             return Response({"detail": ACCOUNT_CLOSED, "code": "under_13_closed"}, status=status.HTTP_403_FORBIDDEN)
         ser = s.DetailsSerializer(data=request.data)
         ser.is_valid(raise_exception=True)

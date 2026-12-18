@@ -1,0 +1,598 @@
+{
+  "slug": "both-eng-dashes-and-parentheses",
+  "title": "Dashes and parentheses",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-ENG-U03",
+  "skill_ids": [
+    "BOTH-ENG-U03-S06"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b"
+  ],
+  "videos": [
+    "BOTH-ENG-U03-S06-EXP-01",
+    "BOTH-ENG-U03-S06-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Open with one mark, close with the same mark.",
+      "code": "unbalanced_commas",
+      "body": "Extra information in the middle of a sentence can sit inside a pair of commas, a pair of dashes, or a pair of parentheses. The trap is mixing them: opening with a dash or a parenthesis and closing with a comma. Test writers love this one, because the closing spot is several words away from the opening mark.",
+      "wrong": [
+        {
+          "m": "The old rail bridge (finished in 1932,",
+          "note": "a parenthesis opens the extra phrase"
+        },
+        {
+          "m": "still carries freight trains.",
+          "note": "a comma tries to close it"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "The old rail bridge (finished in 1932) still carries freight trains.",
+          "note": "parenthesis in, parenthesis out"
+        }
+      ],
+      "fix": [
+        "Find the mark that opens the extra phrase.",
+        {
+          "t": "Run the delete test",
+          "d": "cover the phrase; if the sentence still works, it's extra"
+        },
+        "Close it with the same kind of mark: comma with comma, dash with dash, parenthesis with parenthesis."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Dashes and parentheses come in matched pairs, with one exception.",
+      "body": [
+        "**Three ways to set off extra information.** A pair of commas, a pair of dashes, or a pair of parentheses can all wrap bonus detail in the middle of a sentence. Commas are the lightest touch. Dashes make the extra part stand out. Parentheses tuck it aside like a whisper.",
+        "**The pair must match.** Whatever mark opens the extra part has to close it. A dash after the noun means a dash at the end of the phrase, not a comma. An opening parenthesis needs a closing parenthesis.",
+        "**The delete test still works.** Cover everything between the two marks. If what's left is a complete sentence with the same meaning, the marks are in the right places.",
+        "**The one exception: a single dash at the end.** A single dash can follow a complete sentence and introduce an explanation, an example or a list, the same way a colon does. The words before that dash must be able to stand alone as a sentence.",
+        "**No dash between a subject and its verb.** A dash never splits a sentence's core apart unless it's one half of a pair around extra information."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Sentence",
+            "Marks",
+            "Why"
+          ],
+          "rows": [
+            [
+              "Lena, our goalie, blocked six shots.",
+              "a pair of commas",
+              "light extra detail"
+            ],
+            [
+              "Lena (our goalie) blocked six shots.",
+              "a pair of parentheses",
+              "a quiet side note"
+            ],
+            [
+              "Same sentence with a dash after \"Lena\" and a dash after \"goalie\"",
+              "a pair of dashes",
+              "the extra part stands out"
+            ],
+            [
+              "The team had one goal: win the cup.",
+              "a colon (or a single dash)",
+              "explanation after a complete sentence"
+            ]
+          ]
+        }
+      },
+      "aside": "**Inside the pair, anything goes.** Extra information set off by dashes or parentheses can contain its own commas. Those inner commas don't close anything; only the matching mark does.",
+      "after": [
+        "**On the ACT:** the underlined part usually holds the closing spot. Look left for the mark that opened the extra phrase, then pick the choice that matches it. Choice A is NO CHANGE, and sometimes it's right.",
+        "**On the SAT:** a short text has a blank, and the choices differ only in punctuation. If the text already has a dash or an opening parenthesis, the blank usually needs its partner. If the words before the blank form a complete sentence and an explanation follows, a single dash (like a colon) may be the answer."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Dashes and parentheses",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U03-S06-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "A pair of commas, a pair of dashes, or a pair of parentheses can set off extra information in the middle of a sentence.",
+        "The pair must match: if a dash opens the extra part, a dash closes it. Same for parentheses.",
+        "Cover the extra part. If the rest is still a complete sentence with the same meaning, the marks are right.",
+        "Commas inside the extra part don't close it. Only the matching mark does.",
+        "A single dash can end a complete sentence and introduce an explanation or a list, just like a colon.",
+        "Never put a lone dash between a subject and its verb."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Find the opening mark, then match it.",
+      "setup": {
+        "quote": "My grandfather's truck—a rusty green pickup older than my [[mom, still]] starts on the first try every morning.\nA. NO CHANGE  B. mom—still  C. mom; still  D. mom still"
+      },
+      "steps": [
+        {
+          "t": "Spot the opening mark.",
+          "m": "There's a dash right after \"truck.\" It opens the extra phrase."
+        },
+        {
+          "t": "Run the delete test.",
+          "m": "My grandfather's truck still starts on the first try every morning. Still works, so the phrase is extra."
+        },
+        {
+          "t": "Find where the extra part ends.",
+          "m": "It ends at \"mom,\" right before \"still\" and the verb \"starts.\""
+        },
+        {
+          "t": "Rule out the mismatches.",
+          "m": "A closes a dash with a comma. C uses a semicolon. D never closes the phrase at all."
+        },
+        {
+          "t": "Close with a matching dash.",
+          "m": "Answer: B, a dash after \"mom.\""
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A single dash at the end of a sentence.",
+      "setup": {
+        "quote": "Every rider on the cycling team trains for one race above all ______ the hundred-mile loop around Lake Varno.\nWhich choice correctly completes the text?\nA. others;  B. others, it is  C. others—  D. others"
+      },
+      "steps": [
+        {
+          "t": "Check the words before the blank.",
+          "m": "\"Every rider on the cycling team trains for one race above all others\" is a complete sentence."
+        },
+        {
+          "t": "Check the words after the blank.",
+          "m": "\"The hundred-mile loop around Lake Varno\" names the race. It's an explanation, not a full sentence."
+        },
+        {
+          "t": "Rule out the wrong marks.",
+          "m": "A: the words after a semicolon would have to stand alone, and they can't. B: a comma can't join two full sentences. D: with no mark, the race name runs into the sentence."
+        },
+        {
+          "t": "Use a single dash, like a colon.",
+          "m": "Answer: C, a single dash after \"others.\""
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Dashes and parentheses: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U03-S06-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a sentence about a hiking trail opens extra information with a dash after \"trail\" and closes it with a comma after \"creek.\"",
+        "The extra part is \"the steep one that follows the creek.\"",
+        "Delete test: \"The north trail is closed until May.\" Still works, so the part is extra.",
+        "A dash opened it, so a dash must close it. Swap the comma after \"creek\" for a dash."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s06-check-lighthouse-keeper"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s06-check-mural-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s06-check-mixed-pairs-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s06-check-camp-kit"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Dashes and parentheses check",
+      "skills": [
+        "BOTH-ENG-U03-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Dashes and parentheses",
+      "sections": [
+        {
+          "heading": "Extra information in the middle",
+          "items": [
+            {
+              "t": "Three ways",
+              "d": "a pair of commas, a pair of dashes, or a pair of parentheses",
+              "ex": "Lena (our goalie) blocked six shots."
+            },
+            {
+              "t": "Match the pair",
+              "d": "dash opens, dash closes; parenthesis opens, parenthesis closes"
+            },
+            {
+              "t": "Delete test",
+              "d": "cover what's between the marks; the rest should still be a full sentence"
+            },
+            {
+              "t": "Inner commas",
+              "d": "commas inside the extra part don't close it"
+            }
+          ]
+        },
+        {
+          "heading": "A single dash",
+          "items": [
+            {
+              "t": "Works like a colon",
+              "d": "after a complete sentence, it introduces an explanation or a list",
+              "ex": "The team had one goal: win the cup. (A single dash could replace the colon.)"
+            },
+            {
+              "t": "Never",
+              "d": "between a subject and its verb, or after words that can't stand alone"
+            }
+          ]
+        },
+        {
+          "heading": "Formats",
+          "items": [
+            {
+              "t": "ACT",
+              "d": "look left for the opening mark; A is NO CHANGE"
+            },
+            {
+              "t": "SAT",
+              "d": "a blank; \"Which choice correctly completes the text?\""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-ENG-U03-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s06-check-lighthouse-keeper",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "On Gull Rock, the lighthouse keeper—a woman who had not missed a single night of [[duty in thirty years, climbed]] the iron stairs at dusk.",
+      "choices": [
+        "NO CHANGE",
+        "duty in thirty years—climbed",
+        "duty in thirty years; climbed",
+        "duty in thirty years: climbed"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "unbalanced_commas",
+        "2": "semicolon_misuse",
+        "3": "colon_misuse"
+      },
+      "explanation": "A dash after \"keeper\" opens the extra phrase, which runs through \"thirty years.\" A dash has to close it. Delete test: \"On Gull Rock, the lighthouse keeper climbed the iron stairs at dusk.\"",
+      "feedback": {
+        "0": "The extra phrase opens with a dash after \"keeper,\" so a comma can't close it. The pair must match.",
+        "2": "A semicolon needs a complete sentence on both sides, and it can't close a phrase that a dash opened.",
+        "3": "A colon can't split a subject from its verb, and it doesn't pair with an opening dash."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s06-check-mural-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One spot closes a parenthesis with the wrong mark. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "The Hollis Street mural (painted by ninth graders in ",
+          "2019,",
+          " covers the whole north wall of the ",
+          "gym",
+          "."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "2019,",
+            "2019)",
+            "2019—"
+          ],
+          "3": [
+            "gym",
+            "gym)",
+            "gym,"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "unbalanced_commas"
+      },
+      "explanation": "An opening parenthesis after \"mural\" starts the extra detail, so a closing parenthesis must end it after \"2019.\" A comma or a dash there would leave the parenthesis unmatched. \"Gym\" needs nothing: the period ends the sentence."
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s06-check-mixed-pairs-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Tap the sentence that opens extra information with one mark but closes it with a different one.",
+      "data": {
+        "prompt": "Tap the sentence that opens extra information with one mark but closes it with a different one.",
+        "sentences": [
+          "The ferry—the only way to reach Pell Island—leaves twice a day.",
+          "Our science fair (held in the cafeteria this year) drew over two hundred visitors.",
+          "Coach Brandt—who once rowed in a national final, still shows up for practice at dawn.",
+          "The recipe calls for one surprising ingredient—a spoonful of black pepper."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "unbalanced_commas"
+      },
+      "explanation": "In sentence 3, a dash after \"Brandt\" opens the extra part, but a comma after \"final\" tries to close it. It needs a second dash. Sentence 1 uses a matched pair of dashes, sentence 2 a matched pair of parentheses, and sentence 4 uses a single dash after a complete sentence to introduce an example."
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s06-check-camp-kit",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "The outdoor club sells a starter kit to students going on their first overnight trip. For forty dollars, the kit includes everything a new camper ______ a tent, a lantern, and a lightweight sleeping bag.",
+      "choices": [
+        "needs;",
+        "needs, such as:",
+        "needs",
+        "needs—"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "semicolon_misuse",
+        "1": "colon_misuse",
+        "2": "missing_comma"
+      },
+      "explanation": "\"For forty dollars, the kit includes everything a new camper needs\" is a complete sentence, and a list follows. A single dash can introduce that list, the same way a colon would.",
+      "feedback": {
+        "0": "What follows a semicolon must be able to stand alone. \"A tent, a lantern, and a lightweight sleeping bag\" is just a list.",
+        "1": "A colon must follow words that can stand alone as a sentence. \"Such as\" leaves the sentence unfinished before the colon.",
+        "2": "With no mark, the list runs straight into the sentence, and \"needs a tent\" reads as if the camper needs only the tent."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s06-mastery-stone-mill",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The town's oldest building—a stone mill that once ground corn for farms up and down the [[valley) now]] holds a small museum of farm tools.",
+      "choices": [
+        "NO CHANGE",
+        "valley, now",
+        "valley—now",
+        "valley; now"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "unbalanced_commas",
+        "1": "unbalanced_commas",
+        "3": "semicolon_misuse"
+      },
+      "explanation": "A dash after \"building\" opens the extra phrase, so a dash must close it after \"valley.\" Delete test: \"The town's oldest building now holds a small museum of farm tools.\"",
+      "feedback": {
+        "0": "A closing parenthesis needs an opening parenthesis. This phrase opened with a dash after \"building.\"",
+        "1": "A comma can't close a phrase that a dash opened. The pair must match.",
+        "3": "A semicolon needs a complete sentence before it. \"The town's oldest building\" plus its extra phrase isn't one."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s06-mastery-marathon-route",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Organizers of the Fennick City Marathon redrew the course last winter after runners complained about the hills. The new route (which skips the steep climb up Ridge ______ drew a record number of entries this spring.",
+      "choices": [
+        "Road)",
+        "Road),",
+        "Road,",
+        "Road"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "unneeded_comma",
+        "2": "unbalanced_commas",
+        "3": "unbalanced_commas"
+      },
+      "explanation": "The opening parenthesis after \"route\" needs a closing parenthesis after \"Road.\" Nothing else goes there, because \"The new route drew a record number of entries\" needs no comma between subject and verb.",
+      "feedback": {
+        "1": "The parenthesis is right, but the comma after it splits the subject \"The new route\" from its verb \"drew.\"",
+        "2": "A comma can't close a phrase that opened with a parenthesis. The pair must match.",
+        "3": "Nothing closes the parenthesis that opened after \"route,\" so the extra detail never ends."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s06-mastery-wildflower-garden",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Ms. Okafor's [[garden, which]] she planted entirely with wildflowers native to the region—draws bees and butterflies from all over the neighborhood.",
+      "choices": [
+        "NO CHANGE",
+        "garden; which",
+        "garden (which",
+        "garden—which"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "unbalanced_commas",
+        "1": "semicolon_misuse",
+        "2": "unbalanced_commas"
+      },
+      "explanation": "Here the closing mark is already in place: a dash after \"region.\" So the opening mark must also be a dash, right after \"garden.\" Delete test: \"Ms. Okafor's garden draws bees and butterflies from all over the neighborhood.\"",
+      "feedback": {
+        "0": "A comma can open extra information, but this phrase closes with a dash after \"region.\" The opening mark has to match it.",
+        "1": "A semicolon needs a complete sentence on both sides. \"Ms. Okafor's garden\" can't stand alone.",
+        "2": "An opening parenthesis needs a closing parenthesis, but this phrase closes with a dash after \"region.\""
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s06-mastery-smoky-soup",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "The soup at the Brightwater Diner has won the county cook-off three years running. The ingredient that gives the soup its smoky ______ comes from dried peppers grown on a farm just outside town.",
+      "choices": [
+        "flavor—",
+        "flavor",
+        "flavor,",
+        "flavor:"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "unneeded_comma",
+        "2": "unneeded_comma",
+        "3": "colon_misuse"
+      },
+      "explanation": "The subject is \"The ingredient that gives the soup its smoky flavor,\" and the verb is \"comes.\" Nothing should separate a subject from its verb, so the blank needs no punctuation.",
+      "feedback": {
+        "0": "A single dash has to follow a complete sentence. \"The ingredient that gives the soup its smoky flavor\" is only a subject, so the dash splits it from its verb.",
+        "2": "A comma here splits the subject from its verb \"comes.\" There's no extra phrase to set off.",
+        "3": "A colon must follow a complete sentence. Here it would cut the subject off from its verb."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s06-mastery-bridge-finalists",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The three finalists in this year's engineering challenge—Priya, Tomas, and [[Jun—will]] present their model bridges to the judges on Friday afternoon.",
+      "choices": [
+        "NO CHANGE",
+        "Jun, will",
+        "Jun will",
+        "Jun; will"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "unbalanced_commas",
+        "2": "unbalanced_commas",
+        "3": "semicolon_misuse"
+      },
+      "explanation": "A dash after \"challenge\" opens the list of names, so a dash closes it after \"Jun.\" The commas between the names are part of the list; they don't close anything. That's exactly why dashes work better than commas here.",
+      "feedback": {
+        "1": "The list opened with a dash after \"challenge,\" so a comma can't close it. The pair must match.",
+        "2": "Without a closing dash, the list of names never ends, and \"Jun will present\" seems to start a new thought.",
+        "3": "A semicolon needs a complete sentence before it. \"The three finalists\" plus a list of names isn't one."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s06-mastery-solar-panels",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Two years ago, Rennick High School covered its gym roof with solar panels. The panels paid for themselves faster than ______ the school's electric bill fell by half in the very first year.",
+      "choices": [
+        "expected,",
+        "expected",
+        "expected—",
+        "expected and"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "comma_splice",
+        "1": "run_on",
+        "3": "missing_comma"
+      },
+      "explanation": "\"The panels paid for themselves faster than expected\" is a complete sentence, and so is \"the school's electric bill fell by half in the very first year.\" The second explains the first, so a single dash can join them, the same way a colon would.",
+      "feedback": {
+        "0": "Both sides are complete sentences, and a comma alone can't join them. That's a comma splice.",
+        "1": "With no mark at all, two complete sentences run together.",
+        "3": "Two complete sentences joined by \"and\" need a comma before \"and.\" Without it, the sentence runs on."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What are the three ways to set off extra information in the middle of a sentence?",
+      "back": "A pair of commas, a pair of dashes, or a pair of parentheses.",
+      "example": "Lena (our goalie) blocked six shots."
+    },
+    {
+      "front": "A phrase opens with a dash. What closes it?",
+      "back": "Another dash. Never a comma, a semicolon or a parenthesis."
+    },
+    {
+      "front": "When can a single dash appear without a partner?",
+      "back": "At the end of a complete sentence, to introduce an explanation, an example or a list, just like a colon."
+    },
+    {
+      "front": "Do commas inside a dash pair close the extra part?",
+      "back": "No. Only the matching dash closes it."
+    },
+    {
+      "front": "Can a single dash go between a subject and its verb?",
+      "back": "No. A lone dash must follow words that can stand alone as a sentence."
+    }
+  ]
+}
