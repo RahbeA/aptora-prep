@@ -146,6 +146,16 @@ class ControlTests(Base):
         self.assertEqual(r.status_code, 200)
         self.assertTrue(JobRun.objects.filter(dry_run=True).exists())
 
+    def test_digest_run_with_a_failed_send_shows_the_failed_run(self):
+        from unittest import mock
+        with mock.patch("family.management.commands.send_digests.Command.run",
+                        lambda self, opts, dry, lines, failed: failed.append("weekly report → x@x.test") or 0):
+            r = self.post("/api/ops/control/jobs/", dry_run=False, reason="Retry")
+        self.assertEqual(r.status_code, 200)
+        run = JobRun.objects.get(dry_run=False)
+        self.assertFalse(run.ok)
+        self.assertTrue(AuditEvent.objects.filter(action="control.job_run").exists())
+
 
 class DataTests(Base):
     def setUp(self):
