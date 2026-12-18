@@ -695,7 +695,7 @@ class StudyProfile(models.Model):
         NOT_BOOKED = "not_booked", "Not booked yet"
 
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="study")
-    exam = models.CharField(max_length=6, choices=Goal.choices, default=Goal.SAT)
+    exam = models.CharField(max_length=6, choices=Goal.choices, default=Goal.ACT)  # launch is ACT-first (Kentucky)
     test_date = models.DateField(null=True, blank=True)
     target_score = models.PositiveSmallIntegerField(null=True, blank=True)
     study_days = models.CharField(max_length=7, default="1110110")  # Mon..Sun, "1" = studies that day

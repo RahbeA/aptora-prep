@@ -7,7 +7,7 @@ from config.parsing import ascii_int
 from django.db import transaction
 from django.utils import timezone
 
-from .content.games import DAILY_ROTATION, GAMES, MAX_POINTS_PER_ANSWER
+from .content.games import DAILY_ROTATION, GAMES, MAX_POINTS_PER_ANSWER, SKILL_AREAS
 from .courses import exam_label
 from .services import attempt_display_score
 from .models import (
@@ -459,7 +459,7 @@ def games_payload(user):
     games = []
     for g in GAMES:
         m = game_meta(g[0])
-        m.update({"skill_name": skills.get(m["skill"], ""), "best": best.get(g[0]), "rounds": count.get(g[0], 0)})
+        m.update({"skill_name": SKILL_AREAS.get(g[0]) or skills.get(m["skill"], ""), "best": best.get(g[0]), "rounds": count.get(g[0], 0)})
         games.append(m)
     names = {g[0]: g[1] for g in GAMES}
     recent = []

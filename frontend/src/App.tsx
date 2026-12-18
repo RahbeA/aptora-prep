@@ -116,7 +116,9 @@ export default function App() {
         <Route path={paths.balanceSim} element={<BalancePage />} />
         <Route path={paths.actillion} element={<ActillionPage />} />
 
-        {/* Student app */}
+        {/* Student app. /app and /parent on their own go to the dashboard (a trailing slash matches too). */}
+        <Route path="/app" element={<Navigate to={paths.dashboard} replace />} />
+        <Route path="/parent" element={<Navigate to={paths.parentDashboard} replace />} />
         <Route path={paths.dashboard} element={<Dashboard />} />
         <Route path={paths.onboarding} element={<Onboarding />} />
         <Route path={`${paths.assessments}/:id`} element={<Assessment />} />

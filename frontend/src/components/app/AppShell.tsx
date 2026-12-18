@@ -9,6 +9,7 @@ import { homeFor, paths } from "../../routes";
 import { CardSkeleton, OfflineBanner } from "../ds/feedback";
 import { AppNav } from "./AppNav";
 import { DetailsNudge } from "./DetailsNudge";
+import { InShell } from "./shellContext";
 
 type Role = "student" | "parent";
 
@@ -64,7 +65,7 @@ function ShellFrame({ user, children, bleed }: { user: User; children: ReactNode
         <Announcement role={user.role === "parent" ? "parent" : "student"} />
         <DetailsNudge user={user} />
         <main id="main" className={bleed ? "flex min-w-0 flex-1 flex-col max-[899px]:pb-16" : "mx-auto w-full max-w-[1120px] flex-1 px-4 pb-28 pt-6 sm:px-6 min-[900px]:px-10 min-[900px]:pb-16 min-[900px]:pt-9"}>
-          {children}
+          <InShell.Provider value={true}>{children}</InShell.Provider>
         </main>
       </div>
     </div>

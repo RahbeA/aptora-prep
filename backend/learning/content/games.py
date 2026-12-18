@@ -34,6 +34,25 @@ GAMES = [
      "sat-linear-equations", 2, "search"),
 ]
 
+# What each game card shows as its skill area. The skill slugs above are legacy (most say "sat-linear-equations"),
+# so the label comes from the course-map skills each game covers instead: content/course-map/interactives.csv
+# skill_ids, and frontend/src/games/skills.ts for what a round reports. Keep them in step when a game changes.
+SKILL_AREAS = {
+    "a-or-b": "Sentence boundaries and punctuation",  # comma splices and their fixes (games/quick.ts GRAMMAR_*)
+    "beat-ace": "Linear equation traps",  # BOTH-MATH-U01-S01, U04-S01: name Ace's mistake
+    "kart-race": "Linear equations",  # BOTH-MATH-U01-S01, U04-S01
+    "comma-splice-sprint": "Sentence boundaries",  # BOTH-ENG-U02, U03-S03
+    "transition-match": "Transitions",  # BOTH-ENG-U01-S01
+    "context-clues": "Words in context",  # BOTH-READ-U02-S01
+    "percent-blitz": "Percents and percent change",  # BOTH-MATH-U07-S04, S05
+    "cancel-out": "Systems of equations",  # BOTH-MATH-U03-S01
+    "tower-defense": "Linear equations",
+    "boat-race": "Linear equations",
+    "boss-level": "Linear equations",  # also no-solution equations (U01-S02)
+    "speed-sprint": "Linear equations",
+    "trap-hunter": "Linear equation traps",
+}
+
 # The daily challenge rotates through this fixed order (the catalog's order before the launch games moved first),
 # so reordering GAMES for display never changes which game is today's pick.
 DAILY_ROTATION = (
