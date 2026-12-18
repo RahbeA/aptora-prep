@@ -27,19 +27,52 @@ def _period_end(sub):
     return dt.datetime.fromtimestamp(int(end), tz=dt.timezone.utc) if end else None
 
 
+def _meta_id(obj, key):
+    raw = (obj.get("metadata") or {}).get(key)
+    return int(raw) if isinstance(raw, str) and raw.isdigit() else None
+
+
 def _row_for(obj):
-    """The Subscription row for a Stripe object: by our user id in metadata, else by customer id."""
+    """The Subscription row for a Stripe object: by our user id in metadata, else by customer id.
+    A different customer may take over a row only while it has no active subscription (e.g. a parent
+    paying after the student's own subscription ended)."""
     uid = _user_id(obj)
     customer = obj.get("customer") or ""
     if uid and get_user_model().objects.filter(pk=uid).exists():
         row, _ = Subscription.objects.select_for_update().get_or_create(user_id=uid)
         if row.stripe_customer_id and customer and row.stripe_customer_id != customer:
-            log.warning("Stripe customer mismatch for a subscription row; event ignored")
-            return None
+            if row.active:
+                log.warning("Stripe customer mismatch for an active subscription row; event ignored")
+                return None
+            row.stripe_customer_id = customer[:64]
+            row.stripe_subscription_id = ""
+            row.payer = None
+            row.last_event_at = 0
         return row
     if customer:
         return Subscription.objects.select_for_update().filter(stripe_customer_id=customer).first()
     return None
+
+
+def _set_payer(row, obj):
+    """B2: record the parent paying (from server-set metadata). Only a parent account can be a payer."""
+    payer_id = _meta_id(obj, "payer_id")
+    if payer_id and payer_id != row.user_id:
+        payer = get_user_model().objects.filter(pk=payer_id, profile__role="parent").first()
+        if payer:
+            row.payer = payer
+
+
+def _mark_paid(obj):
+    from django.utils import timezone
+
+    from .models import PayRequest
+
+    req_id, payer_id = _meta_id(obj, "pay_request"), _meta_id(obj, "payer_id")
+    if not req_id:
+        return
+    PayRequest.objects.filter(pk=req_id, student_id=_user_id(obj), status=PayRequest.Status.OPEN).update(
+        status=PayRequest.Status.PAID, paid_by_id=payer_id, paid_at=timezone.now())
 
 
 def handle(event) -> str:
@@ -67,7 +100,9 @@ def handle(event) -> str:
             # Records who the customer is. Pro itself comes from the subscription events.
             if obj.get("subscription") and not row.stripe_subscription_id:
                 row.stripe_subscription_id = str(obj["subscription"])[:64]
+            _set_payer(row, obj)
             row.save()
+            _mark_paid(obj)
             return "applied"
         created_at = int(event.get("created") or 0)
         if created_at < row.last_event_at:
@@ -78,5 +113,6 @@ def handle(event) -> str:
         row.current_period_end = _period_end(obj)
         row.cancel_at_period_end = bool(obj.get("cancel_at_period_end"))
         row.last_event_at = created_at
+        _set_payer(row, obj)
         row.save()
         return "applied"

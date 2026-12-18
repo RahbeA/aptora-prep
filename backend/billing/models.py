@@ -16,6 +16,8 @@ class Subscription(models.Model):
     status = models.CharField(max_length=24, blank=True)
     current_period_end = models.DateTimeField(null=True, blank=True)
     cancel_at_period_end = models.BooleanField(default=False)
+    # B2: a parent who pays for this student's Pro. Only the payer can open the customer portal.
+    payer = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="paid_subscriptions")
     # `created` of the newest Stripe event applied, so an older event delivered late can't undo a newer one.
     last_event_at = models.PositiveBigIntegerField(default=0)
     updated_at = models.DateTimeField(auto_now=True)
@@ -40,3 +42,31 @@ class StripeEvent(models.Model):
 
     def __str__(self):
         return f"{self.event_id} ({self.type})"
+
+
+class PayRequest(models.Model):
+    """B2: a student's link asking a parent to pay for Pro. Only a hash of the link's token is stored."""
+
+    class Status(models.TextChoices):
+        OPEN = "open", "Open"
+        PAID = "paid", "Paid"
+        CANCELLED = "cancelled", "Cancelled"
+
+    student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="pay_requests")
+    token_hash = models.CharField(max_length=64, unique=True)
+    note = models.CharField(max_length=300, blank=True)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.OPEN)
+    paid_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    created_at = models.DateTimeField(default=timezone.now)
+    expires_at = models.DateTimeField()
+    paid_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+
+    def __str__(self):
+        return f"Pay request {self.pk} ({self.status})"
+
+    @property
+    def live(self):
+        return self.status == self.Status.OPEN and timezone.now() < self.expires_at

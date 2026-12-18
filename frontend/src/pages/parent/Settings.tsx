@@ -9,6 +9,7 @@ import { accountApi, savePrefs, usePrefs } from "../../lib/account";
 import { ApiError } from "../../lib/api";
 import { auth, updateUser, useAuth, type Prefs } from "../../lib/auth";
 import { useLoad } from "../../lib/courses";
+import { billingApi, priceLabel } from "../../lib/billing";
 import { familyApi, SHARE_LABELS, shortDate, type Link as FamilyLink, type ShareKey } from "../../lib/family";
 import { paths } from "../../routes";
 
@@ -49,12 +50,7 @@ function Body() {
         </>
       )}
       <NotificationsCard />
-      <Card title="Subscription">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-slate-600"><strong className="text-navy">Parent accounts are free.</strong> Paid student plans aren't available yet.</p>
-          <Link to={paths.pricing} className="btn btn-secondary btn-sm">See plans</Link>
-        </div>
-      </Card>
+      <ParentBillingCard />
       <SignOut />
     </>
   );
@@ -228,5 +224,39 @@ function SignOut() {
   return (
     <button type="button" disabled={busy} aria-busy={busy} onClick={async () => { setBusy(true); await auth.logout().catch(() => {}); nav(paths.login); }}
       className="btn btn-secondary self-start"><LogOut className="size-4" aria-hidden="true" />Sign out</button>
+  );
+}
+
+/** B2: parent accounts are free; this shows the students whose Pro this parent pays for. */
+function ParentBillingCard() {
+  const toast = useToast();
+  const { data } = useLoad("billing", billingApi.status);
+  const [busy, setBusy] = useState(false);
+  const paying = data?.paying_for ?? [];
+  const date = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric" }) : "");
+  const manage = async () => {
+    setBusy(true);
+    try {
+      window.location.assign((await billingApi.portal()).url);
+    } catch (e) {
+      toast.show({ tone: "dark", text: e instanceof ApiError ? e.message : "Couldn't open billing. Try again." });
+      setBusy(false);
+    }
+  };
+  return (
+    <Card title="Subscription" id="subscription">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-slate-600"><strong className="text-navy">Parent accounts are free.</strong>{" "}
+          {paying.length ? "" : "Your student can send you a link to pay for their Pro."}</p>
+        {!paying.length && <Link to={paths.pricing} className="btn btn-secondary btn-sm">See plans</Link>}
+      </div>
+      {paying.map((p, i) => (
+        <p key={i} className="text-sm text-slate-600" data-testid="paying-for">
+          <strong className="text-navy">{p.name}: Pro{data ? `, ${priceLabel(data)}` : ""}.</strong>{" "}
+          {!p.active ? "Ended." : p.cancel_at_period_end ? `Cancelled. Pro stays on until ${date(p.current_period_end)}.` : p.current_period_end ? `Renews ${date(p.current_period_end)}.` : ""}
+        </p>
+      ))}
+      {data?.can_manage && <button type="button" disabled={busy} onClick={manage} className="btn btn-secondary btn-sm self-start">Manage subscription</button>}
+    </Card>
   );
 }

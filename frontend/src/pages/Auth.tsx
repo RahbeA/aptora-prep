@@ -6,7 +6,11 @@ import { LogoMark } from "../components/Logo";
 import { ApiError, type FieldErrors } from "../lib/api";
 import { auth, setDetailsLater, updateUser, useAuth, type Birth, type Grade, type Role, type User } from "../lib/auth";
 import { GoogleCancelled, googleIdToken, useGoogleAvailable } from "../lib/google";
+import { payLink } from "../lib/billing";
 import { homeFor, onboardingFor, paths, safeNext } from "../routes";
+
+/** New accounts go to onboarding, except a parent who came from a student's pay link (B2). */
+const afterSignup = (role: string | null | undefined) => (role === "parent" && payLink()) || onboardingFor(role);
 
 export type AuthView = "login" | "signup" | "forgot" | "reset" | "verify";
 
@@ -513,7 +517,7 @@ function useGoogleSignIn() {
   // New accounts go to onboarding; returning ones go where they were headed. Google emails are already verified.
   // A returning account made before the age gate is asked for its details first.
   const go = (user: User, created: boolean) =>
-    nav(created ? onboardingFor(user.role) : safeNext(params.get("next")) ?? homeFor(user.role));
+    nav(created ? afterSignup(user.role) : safeNext(params.get("next")) ?? homeFor(user.role));
   const finish = (user: User, created: boolean) => (!created && user.needs_details ? setPrompt(user) : go(user, created));
   const proceed = () => prompt && go(prompt, false);
 
@@ -793,7 +797,7 @@ function Verify() {
 
   if (status === "loading") return <AuthLayout aside="verify" mood="happy"><p className="text-slate">Loading…</p></AuthLayout>;
   if (!user) return <Navigate to={paths.login} replace />;
-  if (user.email_verified && !busy) return <Navigate to={onboardingFor(user.role)} replace />;
+  if (user.email_verified && !busy) return <Navigate to={afterSignup(user.role)} replace />;
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -803,7 +807,7 @@ function Verify() {
     try {
       const verified = await auth.verify(code);
       AceEngine.emit("celebrate", { target: "auth" });
-      setTimeout(() => nav(onboardingFor(verified.role)), 900);
+      setTimeout(() => nav(afterSignup(verified.role)), 900);
     } catch (err) {
       setError(errorOf(err).message);
       AceEngine.emit("incorrect", { target: "auth" });
