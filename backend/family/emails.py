@@ -11,8 +11,8 @@ logger = logging.getLogger(__name__)
 
 def _send(to, subject, body):
     try:
-        send_mail(subject=subject, message=body, from_email=settings.DEFAULT_FROM_EMAIL, recipient_list=[to])
-        return True
+        # 0 means nothing went out (e.g. the ops email switch is off): the caller must not count it as sent.
+        return send_mail(subject=subject, message=body, from_email=settings.DEFAULT_FROM_EMAIL, recipient_list=[to]) > 0
     except Exception:  # never let a mail outage break the request
         logger.exception("Could not send %r to %s", subject, to)
         return False
