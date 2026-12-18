@@ -13,6 +13,7 @@ from django.db.models import Count, Q
 from django.utils import timezone
 from rest_framework.response import Response
 
+from config.parsing import ascii_int
 from learning.blocks import Context as BlockContext, validate_steps
 from learning.content.games import GAMES
 from learning.models import Answer, Chapter, Domain, FlashCard, FlashDeck, GameItem, Lesson, Question, Section, Skill
@@ -111,7 +112,7 @@ def validate(kind, data, key=None, new=False):
     elif kind == "domain":
         req("name", "Name")
         w = data.get("weight")
-        if w not in (None, "") and (not str(w).isdigit() or not 0 <= int(w) <= 100):
+        if w not in (None, "") and (ascii_int(w) is None or not 0 <= ascii_int(w) <= 100):
             errs.append("Weight must be 0–100.")
     elif kind == "skill":
         req("name", "Name")
@@ -205,7 +206,7 @@ def apply(kind, key, data, new=False):
                                                 console_edited=True)
     elif kind == "domain":
         w = data.get("weight")
-        Domain.objects.filter(slug=key).update(name=data["name"], description=data.get("description", ""), weight=int(w) if str(w or "").isdigit() else None,
+        Domain.objects.filter(slug=key).update(name=data["name"], description=data.get("description", ""), weight=ascii_int(w),
                                                console_edited=True)
     elif kind == "skill":
         sk = Skill.objects.get(slug=key)

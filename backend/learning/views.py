@@ -7,6 +7,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from config.parsing import ascii_int
 from config.permissions import IsStudent
 
 from . import courses, services
@@ -402,7 +403,7 @@ class SessionFlagView(StudentView):
 
 class SessionFinishView(StudentView):
     def post(self, request, pk):
-        elapsed = int(request.data.get("elapsed") or 0) if str(request.data.get("elapsed", "0")).isdigit() else 0
+        elapsed = ascii_int(request.data.get("elapsed")) or 0
         return Response(practice.finish(request.user, own_session(request, pk), elapsed))
 
 
