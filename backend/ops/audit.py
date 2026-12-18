@@ -4,6 +4,8 @@ import logging
 from django.conf import settings
 from django.core.mail import send_mail
 
+from config.security import client_ip as _client_ip
+
 from .models import AdminAccount, AuditEvent
 
 logger = logging.getLogger(__name__)
@@ -15,10 +17,8 @@ RISKY = {
 
 
 def client_ip(request):
-    if request is None:
-        return None
-    fwd = request.META.get("HTTP_X_FORWARDED_FOR", "")
-    return (fwd.split(",")[0].strip() if fwd else request.META.get("REMOTE_ADDR")) or None
+    """Right-most X-Forwarded-For hop added by a trusted proxy (NUM_PROXIES); see config/security.py."""
+    return _client_ip(request)
 
 
 def record(request, action, target_type="", target_id="", target_label="", reason="", before=None, after=None,
