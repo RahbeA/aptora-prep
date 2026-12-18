@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<title>Aptora Icon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><script src="./lucide.min.js"></script></helmet><span style="display:inline-flex;align-items:center;justify-content:center;line-height:0;flex-shrink:0">{{ svg }}</span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:48,&quot;height&quot;:48},&quot;i&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;flame&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;size&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:18,&quot;tsType&quot;:&quot;number&quot;},&quot;color&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;currentColor&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;stroke&quot;:{&quot;editor&quot;:&quot;float&quot;,&quot;default&quot;:2,&quot;tsType&quot;:&quot;number&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    if (!window.lucide) {
+      this.t = setInterval(() => { if (window.lucide) { clearInterval(this.t); this.forceUpdate(); } }, 60);
+    }
+  }
+  componentWillUnmount() { clearInterval(this.t); }
+  renderVals() {
+    const size = Number(this.props.size ?? 18);
+    const sw = Number(this.props.stroke ?? 2);
+    const raw = String(this.props.i ?? 'circle');
+    const key = raw.split('-').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join('');
+    const L = window.lucide;
+    let node = L && L.icons && L.icons[key];
+    let kids = [];
+    if (node) kids = (node[0] === 'svg') ? node[2] : node;
+    const el = React.createElement('svg', {
+      width: size, height: size, viewBox: '0 0 24 24', fill: this.props.fill ?? 'none',
+      stroke: this.props.color ?? 'currentColor', strokeWidth: sw, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true
+    }, kids.map((k, idx) => {
+      const a = {}; Object.entries(k[1] || {}).forEach(([n, v]) => { a[n.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = v; });
+      a.key = idx; return React.createElement(k[0], a);
+    }));
+    return { svg: el };
+  }
+}
+</script>
+</body>
+</html>

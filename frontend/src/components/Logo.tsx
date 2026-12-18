@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { paths } from "../routes";
 import { CHECK, LEFT, RIGHT } from "./logoPaths";
@@ -12,13 +13,18 @@ export function LogoMark({ className = "", animate = false }: { className?: stri
   );
 }
 
-export function Logo({ light = false }: { light?: boolean }) {
+/** A router link home by default; pass `href` (e.g. "#top") for an in-page anchor. */
+function Wrap({ href, ...rest }: { href?: string; className: string; "aria-label": string; children: ReactNode }) {
+  return href ? <a href={href} {...rest} /> : <Link to={paths.home} {...rest} />;
+}
+
+export function Logo({ light = false, href }: { light?: boolean; href?: string }) {
   return (
-    <Link to={paths.home} className="inline-flex items-center gap-2" aria-label="Aptora home">
+    <Wrap href={href} className="inline-flex items-center gap-2" aria-label="Aptora home">
       <LogoMark animate className={`h-8 w-auto ${light ? "text-white" : "text-blue"}`} />
       <span className={`font-display text-[1.6rem] font-bold leading-none tracking-tight ${light ? "text-white" : "text-navy"}`}>
         Aptora
       </span>
-    </Link>
+    </Wrap>
   );
 }

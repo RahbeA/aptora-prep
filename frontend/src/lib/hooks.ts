@@ -28,7 +28,25 @@ let joined: Joined = null;
 const listeners = new Set<() => void>();
 export function setJoined(next: Joined) {
   joined = next;
+  if (next) markDeviceJoined();
   listeners.forEach((l) => l());
+}
+
+// Remembered on this device (no names or emails stored), so we stop asking people who already joined.
+const DEVICE_KEY = "aptora_waitlist_joined";
+function markDeviceJoined() {
+  try {
+    localStorage.setItem(DEVICE_KEY, new Date().toISOString());
+  } catch {
+    // Private mode or storage disabled: fine, we just may ask again.
+  }
+}
+export function deviceJoined(): boolean {
+  try {
+    return typeof localStorage !== "undefined" && !!localStorage.getItem(DEVICE_KEY);
+  } catch {
+    return false;
+  }
 }
 export const useJoined = () =>
   useSyncExternalStore(

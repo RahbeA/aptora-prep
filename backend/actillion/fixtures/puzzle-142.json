@@ -1,0 +1,825 @@
+{
+ "_note": "Actillion puzzle #142 in the stored format. Sample content from the design; priors are illustrative estimates, not real data.",
+ "number": 142,
+ "date": "2026-12-12",
+ "tiers": [
+  {
+   "key": "common",
+   "name": "Common",
+   "points": 10,
+   "emoji": "☁️",
+   "line": "Half the room said it too."
+  },
+  {
+   "key": "over",
+   "name": "Overthought",
+   "points": 15,
+   "emoji": "🧠",
+   "line": "Felt clever. So did the rest of the class."
+  },
+  {
+   "key": "sharp",
+   "name": "Sharp",
+   "points": 30,
+   "emoji": "⚡",
+   "line": "Solid. Right there with the pack."
+  },
+  {
+   "key": "rare",
+   "name": "Rare",
+   "points": 60,
+   "emoji": "✈️",
+   "line": "Not many people got there. Nice pull."
+  },
+  {
+   "key": "curve",
+   "name": "Curve Breaker",
+   "points": 85,
+   "emoji": "🚀",
+   "line": "That one wrecks the curve."
+  },
+  {
+   "key": "ace",
+   "name": "Ace Level",
+   "points": 100,
+   "emoji": "👑",
+   "line": "Ace has barely seen that answer. Unreal."
+  }
+ ],
+ "thresholds": {
+  "common": 0.25,
+  "over": 0.12,
+  "sharp": 0.04,
+  "rare": 0.01,
+  "curve": 0.001
+ },
+ "K": 400,
+ "metresPerPoint": 150,
+ "prompts": [
+  {
+   "order": 1,
+   "section": "Math",
+   "text": "Name a fraction equal to 0.75",
+   "difficulty": 1,
+   "kind": "number",
+   "source": "template",
+   "template": "frac_equal",
+   "params": {
+    "d": "0.75"
+   },
+   "format": [
+    "fraction"
+   ],
+   "rule": {
+    "eq": [
+     "x",
+     {
+      "div": [
+       3,
+       4
+      ]
+     }
+    ]
+   },
+   "answers": [
+    {
+     "display": "3/4",
+     "canonical": "3/4",
+     "aliases": [],
+     "prior": 0.46
+    },
+    {
+     "display": "75/100",
+     "canonical": "75/100",
+     "aliases": [],
+     "prior": 0.15
+    },
+    {
+     "display": "6/8",
+     "canonical": "6/8",
+     "aliases": [],
+     "prior": 0.11
+    },
+    {
+     "display": "9/12",
+     "canonical": "9/12",
+     "aliases": [],
+     "prior": 0.05
+    },
+    {
+     "display": "12/16",
+     "canonical": "12/16",
+     "aliases": [],
+     "prior": 0.024
+    },
+    {
+     "display": "30/40",
+     "canonical": "30/40",
+     "aliases": [],
+     "prior": 0.016
+    },
+    {
+     "display": "15/20",
+     "canonical": "15/20",
+     "aliases": [],
+     "prior": 0.012
+    },
+    {
+     "display": "300/400",
+     "canonical": "300/400",
+     "aliases": [],
+     "prior": 0.005
+    },
+    {
+     "display": "21/28",
+     "canonical": "21/28",
+     "aliases": [],
+     "prior": 0.004
+    },
+    {
+     "display": "27/36",
+     "canonical": "27/36",
+     "aliases": [],
+     "prior": 0.003
+    }
+   ],
+   "wrong": []
+  },
+  {
+   "order": 2,
+   "section": "English",
+   "text": "Name a transition that shows contrast",
+   "difficulty": 2,
+   "kind": "set",
+   "source": "claude",
+   "answers": [
+    {
+     "display": "However",
+     "canonical": "however",
+     "aliases": [],
+     "prior": 0.38
+    },
+    {
+     "display": "Nevertheless",
+     "canonical": "nevertheless",
+     "aliases": [],
+     "prior": 0.15
+    },
+    {
+     "display": "Although",
+     "canonical": "although",
+     "aliases": [],
+     "prior": 0.09
+    },
+    {
+     "display": "On the other hand",
+     "canonical": "on the other hand",
+     "aliases": [
+      "otoh"
+     ],
+     "prior": 0.08
+    },
+    {
+     "display": "But",
+     "canonical": "but",
+     "aliases": [],
+     "prior": 0.06
+    },
+    {
+     "display": "Yet",
+     "canonical": "yet",
+     "aliases": [],
+     "prior": 0.05
+    },
+    {
+     "display": "Conversely",
+     "canonical": "conversely",
+     "aliases": [],
+     "prior": 0.03
+    },
+    {
+     "display": "Nonetheless",
+     "canonical": "nonetheless",
+     "aliases": [],
+     "prior": 0.03
+    },
+    {
+     "display": "Whereas",
+     "canonical": "whereas",
+     "aliases": [],
+     "prior": 0.02
+    },
+    {
+     "display": "Even so",
+     "canonical": "even so",
+     "aliases": [],
+     "prior": 0.015
+    },
+    {
+     "display": "In contrast",
+     "canonical": "in contrast",
+     "aliases": [],
+     "prior": 0.012
+    },
+    {
+     "display": "Still",
+     "canonical": "still",
+     "aliases": [],
+     "prior": 0.009
+    },
+    {
+     "display": "Though",
+     "canonical": "though",
+     "aliases": [],
+     "prior": 0.008
+    },
+    {
+     "display": "By contrast",
+     "canonical": "by contrast",
+     "aliases": [],
+     "prior": 0.007
+    },
+    {
+     "display": "Instead",
+     "canonical": "instead",
+     "aliases": [],
+     "prior": 0.006
+    },
+    {
+     "display": "Despite this",
+     "canonical": "despite this",
+     "aliases": [],
+     "prior": 0.005
+    },
+    {
+     "display": "Regardless",
+     "canonical": "regardless",
+     "aliases": [],
+     "prior": 0.004
+    },
+    {
+     "display": "Notwithstanding",
+     "canonical": "notwithstanding",
+     "aliases": [],
+     "prior": 0.003
+    },
+    {
+     "display": "All the same",
+     "canonical": "all the same",
+     "aliases": [],
+     "prior": 0.001
+    },
+    {
+     "display": "That said",
+     "canonical": "that said",
+     "aliases": [],
+     "prior": 0.001
+    },
+    {
+     "display": "Granted",
+     "canonical": "granted",
+     "aliases": [],
+     "prior": 0.001
+    }
+   ],
+   "wrong": [
+    {
+     "text": "therefore",
+     "message": "Therefore shows a result, not a contrast."
+    },
+    {
+     "text": "because",
+     "message": "Because shows a cause, not a contrast."
+    },
+    {
+     "text": "also",
+     "message": "Also adds on. You need a contrast."
+    },
+    {
+     "text": "furthermore",
+     "message": "Furthermore adds on. You need a contrast."
+    },
+    {
+     "text": "and",
+     "message": "And adds on. You need a contrast."
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "section": "Math",
+   "text": "Name a prime number between 50 and 100",
+   "difficulty": 2,
+   "kind": "number",
+   "source": "template",
+   "template": "prime_between",
+   "params": {
+    "a": 50,
+    "b": 100
+   },
+   "format": [
+    "int"
+   ],
+   "rule": {
+    "all": [
+     {
+      "prime": "x"
+     },
+     {
+      "gt": [
+       "x",
+       50
+      ]
+     },
+     {
+      "lt": [
+       "x",
+       100
+      ]
+     }
+    ]
+   },
+   "answers": [
+    {
+     "display": "53",
+     "canonical": "53",
+     "aliases": [],
+     "prior": 0.3
+    },
+    {
+     "display": "97",
+     "canonical": "97",
+     "aliases": [],
+     "prior": 0.17
+    },
+    {
+     "display": "59",
+     "canonical": "59",
+     "aliases": [],
+     "prior": 0.11
+    },
+    {
+     "display": "61",
+     "canonical": "61",
+     "aliases": [],
+     "prior": 0.09
+    },
+    {
+     "display": "67",
+     "canonical": "67",
+     "aliases": [],
+     "prior": 0.08
+    },
+    {
+     "display": "71",
+     "canonical": "71",
+     "aliases": [],
+     "prior": 0.07
+    },
+    {
+     "display": "73",
+     "canonical": "73",
+     "aliases": [],
+     "prior": 0.06
+    },
+    {
+     "display": "79",
+     "canonical": "79",
+     "aliases": [],
+     "prior": 0.03
+    },
+    {
+     "display": "83",
+     "canonical": "83",
+     "aliases": [],
+     "prior": 0.014
+    },
+    {
+     "display": "89",
+     "canonical": "89",
+     "aliases": [],
+     "prior": 0.006
+    }
+   ],
+   "wrong": []
+  },
+  {
+   "order": 4,
+   "section": "English",
+   "text": "Name one word that means very happy",
+   "difficulty": 3,
+   "kind": "set",
+   "source": "claude",
+   "answers": [
+    {
+     "display": "Ecstatic",
+     "canonical": "ecstatic",
+     "aliases": [],
+     "prior": 0.27
+    },
+    {
+     "display": "Elated",
+     "canonical": "elated",
+     "aliases": [],
+     "prior": 0.15
+    },
+    {
+     "display": "Overjoyed",
+     "canonical": "overjoyed",
+     "aliases": [],
+     "prior": 0.1
+    },
+    {
+     "display": "Thrilled",
+     "canonical": "thrilled",
+     "aliases": [],
+     "prior": 0.09
+    },
+    {
+     "display": "Joyful",
+     "canonical": "joyful",
+     "aliases": [],
+     "prior": 0.07
+    },
+    {
+     "display": "Delighted",
+     "canonical": "delighted",
+     "aliases": [],
+     "prior": 0.05
+    },
+    {
+     "display": "Euphoric",
+     "canonical": "euphoric",
+     "aliases": [],
+     "prior": 0.03
+    },
+    {
+     "display": "Jubilant",
+     "canonical": "jubilant",
+     "aliases": [],
+     "prior": 0.024
+    },
+    {
+     "display": "Gleeful",
+     "canonical": "gleeful",
+     "aliases": [],
+     "prior": 0.015
+    },
+    {
+     "display": "Exuberant",
+     "canonical": "exuberant",
+     "aliases": [],
+     "prior": 0.011
+    },
+    {
+     "display": "Blissful",
+     "canonical": "blissful",
+     "aliases": [],
+     "prior": 0.009
+    },
+    {
+     "display": "Giddy",
+     "canonical": "giddy",
+     "aliases": [],
+     "prior": 0.007
+    },
+    {
+     "display": "Ebullient",
+     "canonical": "ebullient",
+     "aliases": [],
+     "prior": 0.002
+    },
+    {
+     "display": "Exultant",
+     "canonical": "exultant",
+     "aliases": [],
+     "prior": 0.001
+    },
+    {
+     "display": "Rapturous",
+     "canonical": "rapturous",
+     "aliases": [],
+     "prior": 0.001
+    }
+   ],
+   "wrong": [
+    {
+     "text": "happy",
+     "message": "That’s the word itself. Go bigger."
+    },
+    {
+     "text": "sad",
+     "message": "That’s the opposite."
+    },
+    {
+     "text": "glad",
+     "message": "Glad is happy, not very happy."
+    },
+    {
+     "text": "content",
+     "message": "Content is calm, not very happy."
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "section": "Math",
+   "text": "Name a point (x, y) on the line y = 2x + 1",
+   "difficulty": 2,
+   "kind": "point",
+   "source": "template",
+   "template": "point_on_line",
+   "params": {
+    "m": 2,
+    "c": 1
+   },
+   "format": [
+    "int",
+    "decimal",
+    "fraction"
+   ],
+   "rule": {
+    "eq": [
+     "y",
+     {
+      "add": [
+       {
+        "mul": [
+         2,
+         "x"
+        ]
+       },
+       1
+      ]
+     }
+    ]
+   },
+   "answers": [
+    {
+     "display": "(1, 3)",
+     "canonical": "(1,3)",
+     "aliases": [],
+     "prior": 0.33
+    },
+    {
+     "display": "(0, 1)",
+     "canonical": "(0,1)",
+     "aliases": [],
+     "prior": 0.19
+    },
+    {
+     "display": "(2, 5)",
+     "canonical": "(2,5)",
+     "aliases": [],
+     "prior": 0.11
+    },
+    {
+     "display": "(3, 7)",
+     "canonical": "(3,7)",
+     "aliases": [],
+     "prior": 0.06
+    },
+    {
+     "display": "(−1, −1)",
+     "canonical": "(-1,-1)",
+     "aliases": [],
+     "prior": 0.04
+    },
+    {
+     "display": "(10, 21)",
+     "canonical": "(10,21)",
+     "aliases": [],
+     "prior": 0.02
+    },
+    {
+     "display": "(−2, −3)",
+     "canonical": "(-2,-3)",
+     "aliases": [],
+     "prior": 0.015
+    },
+    {
+     "display": "(5, 11)",
+     "canonical": "(5,11)",
+     "aliases": [],
+     "prior": 0.012
+    },
+    {
+     "display": "(100, 201)",
+     "canonical": "(100,201)",
+     "aliases": [],
+     "prior": 0.005
+    },
+    {
+     "display": "(0.5, 2)",
+     "canonical": "(0.5,2)",
+     "aliases": [],
+     "prior": 0.004
+    },
+    {
+     "display": "(−0.5, 0)",
+     "canonical": "(-0.5,0)",
+     "aliases": [],
+     "prior": 0.003
+    }
+   ],
+   "wrong": []
+  },
+  {
+   "order": 6,
+   "section": "Science",
+   "text": "Name an element that’s a gas at room temperature",
+   "difficulty": 2,
+   "kind": "set",
+   "source": "claude",
+   "answers": [
+    {
+     "display": "Oxygen",
+     "canonical": "oxygen",
+     "aliases": [
+      "o2",
+      "o"
+     ],
+     "prior": 0.36
+    },
+    {
+     "display": "Hydrogen",
+     "canonical": "hydrogen",
+     "aliases": [
+      "h2",
+      "h"
+     ],
+     "prior": 0.18
+    },
+    {
+     "display": "Nitrogen",
+     "canonical": "nitrogen",
+     "aliases": [],
+     "prior": 0.12
+    },
+    {
+     "display": "Helium",
+     "canonical": "helium",
+     "aliases": [],
+     "prior": 0.11
+    },
+    {
+     "display": "Neon",
+     "canonical": "neon",
+     "aliases": [],
+     "prior": 0.04
+    },
+    {
+     "display": "Chlorine",
+     "canonical": "chlorine",
+     "aliases": [],
+     "prior": 0.03
+    },
+    {
+     "display": "Argon",
+     "canonical": "argon",
+     "aliases": [],
+     "prior": 0.025
+    },
+    {
+     "display": "Fluorine",
+     "canonical": "fluorine",
+     "aliases": [],
+     "prior": 0.014
+    },
+    {
+     "display": "Krypton",
+     "canonical": "krypton",
+     "aliases": [],
+     "prior": 0.011
+    },
+    {
+     "display": "Xenon",
+     "canonical": "xenon",
+     "aliases": [],
+     "prior": 0.008
+    },
+    {
+     "display": "Radon",
+     "canonical": "radon",
+     "aliases": [],
+     "prior": 0.005
+    }
+   ],
+   "wrong": [
+    {
+     "text": "carbon dioxide",
+     "message": "That’s a compound, not an element."
+    },
+    {
+     "text": "co2",
+     "message": "That’s a compound, not an element."
+    },
+    {
+     "text": "water",
+     "message": "That’s a compound, and a liquid."
+    },
+    {
+     "text": "air",
+     "message": "Air is a mix of gases, not one element."
+    },
+    {
+     "text": "mercury",
+     "message": "Mercury is a liquid at room temperature."
+    },
+    {
+     "text": "bromine",
+     "message": "Bromine is a liquid at room temperature."
+    }
+   ]
+  },
+  {
+   "order": 7,
+   "section": "Math",
+   "text": "Name an integer x where x² > 50",
+   "difficulty": 3,
+   "kind": "number",
+   "source": "template",
+   "template": "int_square_gt",
+   "params": {
+    "n": 50
+   },
+   "format": [
+    "int"
+   ],
+   "rule": {
+    "gt": [
+     {
+      "pow": [
+       "x",
+       2
+      ]
+     },
+     50
+    ]
+   },
+   "answers": [
+    {
+     "display": "8",
+     "canonical": "8",
+     "aliases": [],
+     "prior": 0.38
+    },
+    {
+     "display": "10",
+     "canonical": "10",
+     "aliases": [],
+     "prior": 0.19
+    },
+    {
+     "display": "9",
+     "canonical": "9",
+     "aliases": [],
+     "prior": 0.11
+    },
+    {
+     "display": "100",
+     "canonical": "100",
+     "aliases": [],
+     "prior": 0.06
+    },
+    {
+     "display": "−8",
+     "canonical": "-8",
+     "aliases": [],
+     "prior": 0.025
+    },
+    {
+     "display": "1000",
+     "canonical": "1000",
+     "aliases": [],
+     "prior": 0.02
+    },
+    {
+     "display": "50",
+     "canonical": "50",
+     "aliases": [],
+     "prior": 0.015
+    },
+    {
+     "display": "−10",
+     "canonical": "-10",
+     "aliases": [],
+     "prior": 0.01
+    },
+    {
+     "display": "−100",
+     "canonical": "-100",
+     "aliases": [],
+     "prior": 0.004
+    },
+    {
+     "display": "−9",
+     "canonical": "-9",
+     "aliases": [],
+     "prior": 0.003
+    }
+   ],
+   "wrong": []
+  }
+ ]
+}
