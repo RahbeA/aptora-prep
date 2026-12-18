@@ -43,7 +43,7 @@ BOTH-ENG-U06-S03-EXP-01
 
 ### On the ACT / On the SAT
 - On the ACT, as here, the word is underlined in an essay with NO CHANGE as choice A.
-- On the SAT it is a blank under "Which choice correctly completes the text?"; whose often appears in the middle of a sentence ("the team, whose captain...").
+- On the SAT it is a blank under a question asking which choice is correct; whose often appears in the middle of a sentence ("the team, whose captain...").
 
 ## Worked examples
 ### Worked problem (test level, ACT format)

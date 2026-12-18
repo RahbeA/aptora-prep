@@ -40,7 +40,7 @@ BOTH-ENG-U03-S03-EXP-01
 - With no mark, the closing comma after "1850" is left alone, splitting the subject "mill" from its verb "houses."
 
 ### On the ACT / On the SAT
-- On the SAT a blank sits at one end of the clause with the stem "Which choice correctly completes the text?", as shown here.
+- On the SAT a blank sits at one end of the clause with a question asking which choice is correct, as shown here.
 - On the ACT the same spot would be underlined with NO CHANGE as choice A.
 
 ## Worked examples

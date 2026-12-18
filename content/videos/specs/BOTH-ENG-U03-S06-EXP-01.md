@@ -48,7 +48,7 @@ BOTH-ENG-U03-S03 (hard prerequisite: commas around nonessential elements).
 
 ### On the ACT / On the SAT
 - On the ACT the underlined part is usually the closing spot, and choice A is NO CHANGE. Look back for the opening mark.
-- On the SAT a blank sits at the closing spot, and the stem is "Which choice correctly completes the text?"
+- On the SAT a blank sits at the closing spot, and the question asks which choice is correct.
 
 ## Worked examples
 ### Worked example 1 (easy, ACT format)

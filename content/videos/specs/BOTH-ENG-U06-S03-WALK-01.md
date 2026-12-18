@@ -43,7 +43,7 @@ BOTH-ENG-U06-S03-EXP-01
 
 ### On the ACT / On the SAT
 - On the ACT, as here, the sound-alike is underlined and the choices are usually the other sound-alikes plus a misspelling.
-- On the SAT it is a blank in a short text, sometimes with two blanks, under "Which choice correctly completes the text?"
+- On the SAT it is a blank in a short text, sometimes with two blanks, under a question asking which choice is correct.
 
 ## Worked examples
 ### Worked problem (test level, ACT format)

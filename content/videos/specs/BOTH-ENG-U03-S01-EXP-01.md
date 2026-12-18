@@ -50,7 +50,7 @@ BOTH-ENG-U02-S07 (soft prerequisite: dependent and independent clauses).
 
 ### On the ACT / On the SAT
 - On the ACT the underlined part sits where the opener meets the main clause, and choice A is NO CHANGE. Rule out the strong marks first, then check the comma's spot.
-- On the SAT a blank sits at the end of the opener, and the stem is "Which choice correctly completes the text?"
+- On the SAT a blank sits at the end of the opener, and the question asks which choice is correct.
 
 ## Worked examples
 ### Worked example 1 (easy, ACT format)

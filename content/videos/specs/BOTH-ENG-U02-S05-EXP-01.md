@@ -49,7 +49,7 @@ BOTH-ENG-U02-S01 (complete sentences); helpful: BOTH-ENG-U02-S02-EXP-01.
 
 ### On the ACT / On the SAT
 - On the ACT: the joining word and its punctuation are underlined, and choice A is NO CHANGE.
-- On the SAT: the blank sits where the joining word goes, and the stem is "Which choice correctly completes the text?" Choices often differ only by a comma or semicolon around the same joining word.
+- On the SAT: the blank sits where the joining word goes, and the question asks which choice is correct. Choices often differ only by a comma or semicolon around the same joining word.
 
 ## Worked examples
 Underline convention for ACT items: text between <u> and </u> is shown underlined with a boxed question number after it.

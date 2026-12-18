@@ -49,7 +49,7 @@ BOTH-ENG-U02-S01
 
 ### On the ACT / On the SAT
 - On the ACT the boundary is underlined, and choice A is NO CHANGE. Sometimes the semicolon is already right, so test both sides before you change it.
-- On the SAT a blank sits at the boundary, and the stem is "Which choice correctly completes the text?"
+- On the SAT a blank sits at the boundary, and the question asks which choice is correct.
 
 ## Worked examples
 ### Worked example 1 (easy, ACT format)

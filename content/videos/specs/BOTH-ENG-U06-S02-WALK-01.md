@@ -43,7 +43,7 @@ BOTH-ENG-U06-S02-EXP-01
 
 ### On the ACT / On the SAT
 - On the ACT, as here, the noun is underlined in an essay and A is NO CHANGE; sometimes NO CHANGE is right.
-- On the SAT the same skill is a blank in a short text with the question "Which choice correctly completes the text?" and four spellings of the same noun.
+- On the SAT the same skill is a blank in a short text with a question asking which choice is correct and four spellings of the same noun.
 
 ## Worked examples
 ### Worked problem (test level, ACT format)

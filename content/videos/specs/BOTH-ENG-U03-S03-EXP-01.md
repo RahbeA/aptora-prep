@@ -47,7 +47,7 @@ BOTH-ENG-U02-S01 (soft prerequisite: complete sentences).
 
 ### On the ACT / On the SAT
 - On the ACT the underlined part is often at the closing end of the extra part, and choice A is NO CHANGE. Look back for the opening comma.
-- On the SAT a blank sits at one end of the extra part, and the stem is "Which choice correctly completes the text?" The comma already in the sentence tells you a partner is needed.
+- On the SAT a blank sits at one end of the extra part, and the question asks which choice is correct. The comma already in the sentence tells you a partner is needed.
 
 ## Worked examples
 ### Worked example 1 (easy, ACT format)

@@ -49,7 +49,7 @@ BOTH-ENG-U02-S01 (complete sentences and fragments); helpful: BOTH-ENG-U02-S03-E
 
 ### On the ACT / On the SAT
 - On the ACT: the mark sits in an underlined portion of an essay, and choice A is NO CHANGE. A correct colon may already be there, so NO CHANGE can be right.
-- On the SAT: the mark sits at a blank in a short text, and the stem reads "Which choice correctly completes the text?" The choices often differ only in the mark, so test the words before the mark first.
+- On the SAT: the mark sits at a blank in a short text, and the question asks which choice is correct. The choices often differ only in the mark, so test the words before the mark first.
 
 ## Worked examples
 Underline convention for ACT items: text between <u> and </u> is shown underlined with a boxed question number after it.

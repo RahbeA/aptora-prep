@@ -48,7 +48,7 @@ None
 
 ### On the ACT / On the SAT
 - On the ACT a whole sentence or a boundary is underlined, and choice A is NO CHANGE. The fragment often hides in NO CHANGE.
-- On the SAT a blank sits where the main verb or boundary goes, and the stem is "Which choice correctly completes the text?"
+- On the SAT a blank sits where the main verb or boundary goes, and the question asks which choice is correct.
 
 ## Worked examples
 ### Worked example 1 (easy, ACT format)

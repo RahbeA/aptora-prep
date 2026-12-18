@@ -33,7 +33,7 @@ BOTH-ENG-U04-S01-EXP-01
 - 2:40 Recap and practice prompt.
 
 ## Script notes
-- This is SAT format: a short text with a blank and the question "Which choice correctly completes the text?"
+- This is SAT format: a short text with a blank and a question asking which choice is correct.
 - "And" adds subjects together: "The mayor and the council members are ready." With "neither ... nor," the sentence is talking about each subject separately (not the mayor, not the members), so they do not add up to one plural group.
 - The rule: with or, either ... or, nor and neither ... nor, the verb agrees with the subject closer to it (the one after "or" or "nor").
 - Here the closer subject is "the council members," which is plural, so the verb is "are."

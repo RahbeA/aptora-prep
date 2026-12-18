@@ -43,7 +43,7 @@ BOTH-ENG-U04-S02-EXP-01
 
 ### On the ACT / On the SAT
 - On the ACT, as here, the pronoun is underlined in an essay with NO CHANGE as choice A; the antecedent may be earlier in the sentence or in the sentence before.
-- On the SAT the same skill is a blank in a short text with the question "Which choice correctly completes the text?"
+- On the SAT the same skill is a blank in a short text with a question asking which choice is correct.
 
 ## Worked examples
 ### Worked problem (test level, ACT format)

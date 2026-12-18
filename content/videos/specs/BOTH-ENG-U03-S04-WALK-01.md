@@ -41,7 +41,7 @@ BOTH-ENG-U03-S04-EXP-01
 
 ### On the ACT / On the SAT
 - On the ACT the phrase is underlined with NO CHANGE as choice A, as shown here.
-- On the SAT a blank would sit at one edge of the clause with the stem "Which choice correctly completes the text?"
+- On the SAT a blank would sit at one edge of the clause with a question asking which choice is correct.
 
 ## Worked examples
 ### Worked problem (test level, ACT format)

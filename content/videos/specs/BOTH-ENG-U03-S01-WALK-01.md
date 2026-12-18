@@ -41,7 +41,7 @@ BOTH-ENG-U03-S01-EXP-01
 
 ### On the ACT / On the SAT
 - On the ACT the boundary is underlined with NO CHANGE as choice A, as shown here.
-- On the SAT a blank sits at the end of the opener with the stem "Which choice correctly completes the text?"
+- On the SAT a blank sits at the end of the opener with a question asking which choice is correct.
 
 ## Worked examples
 ### Worked problem (test level, ACT format)

@@ -41,7 +41,7 @@ BOTH-ENG-U05-S02-EXP-01
 - "Hangs" shows present time and matches the singular "canoe."
 
 ### On the ACT / On the SAT
-- On the SAT this appears as a blank with "Which choice correctly completes the text?" as here.
+- On the SAT this appears as a blank with a question asking which choice is correct, as here.
 - On the ACT the verb would be underlined and choice A would be NO CHANGE; the choices mix "hanging," "to hang" and "having hung" the same way.
 
 ## Worked examples

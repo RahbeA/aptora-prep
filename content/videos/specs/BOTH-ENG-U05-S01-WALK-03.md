@@ -41,7 +41,7 @@ BOTH-ENG-U05-S01-EXP-01
 - "Cools" is present, and "will have cooled" is future; the guests already arrived.
 
 ### On the ACT / On the SAT
-- On the SAT this is a blank with "Which choice correctly completes the text?" as here.
+- On the SAT this is a blank with a question asking which choice is correct, as here.
 - On the ACT the verb is underlined and choice A is NO CHANGE.
 
 ## Worked examples

@@ -61,7 +61,7 @@ BOTH-ENG-U02-S01-EXP-01, BOTH-ENG-U02-S02-EXP-01, BOTH-ENG-U02-S03-EXP-01, BOTH-
 - The boundary toolkit card (shown at 9:20) lists the six tools: period, semicolon, colon, comma plus FANBOYS, subordinating word, nothing.
 
 ## Worked examples
-Underline convention for ACT items: text between <u> and </u> is shown underlined with a boxed question number after it. SAT items show a blank and the stem "Which choice correctly completes the text?"
+Underline convention for ACT items: text between <u> and </u> is shown underlined with a boxed question number after it. SAT items show a blank with a question asking which choice is correct.
 
 ### Problem 1 (SAT format, fragment)
 On screen: "The Harlow Bridge, built from hand-cut granite in the 1880s, ______ the only road crossing on the Tamsin River for fifty years."
@@ -161,7 +161,7 @@ Why the others are wrong: B adds "but," a second connector for the same link. C 
 | Nothing | one subject, two verbs | (no new subject) |
 
 - 9:40 to 15:30 Each problem on its own card with choices A to D. Clauses get bracket tags ("complete," "dependent," "phrase"); the boundary gets a vertical marker. Wrong choices get short red stamps matching the "why wrong" lines; the answer gets a green check.
-- 16:40 Split screen: "On the ACT" underlined portion with NO CHANGE as choice A; "On the SAT" blank with the stem "Which choice correctly completes the text?"
+- 16:40 Split screen: "On the ACT" underlined portion with NO CHANGE as choice A; "On the SAT" blank with a question asking which choice is correct.
 - 17:10 Recap card: "Find the clauses. Test each side. Pick the tool." Ace slides the toolkit card into his backpack and gives one thumbs up (the only celebration). Practice prompt on screen.
 
 ## Desmos segment

@@ -49,7 +49,7 @@ BOTH-ENG-U02-S01 (soft prerequisite: subjects and verbs).
 
 ### On the ACT / On the SAT
 - On the ACT the underlined part often holds an extra mark, and choice A is NO CHANGE. The choice with fewer marks is often right, but check that every remaining mark has a job.
-- On the SAT a blank sits at the spot, and the stem is "Which choice correctly completes the text?" The choice with no mark is often right here.
+- On the SAT a blank sits at the spot, and the question asks which choice is correct. The choice with no mark is often right here.
 
 ## Worked examples
 ### Worked example 1 (easy, ACT format)

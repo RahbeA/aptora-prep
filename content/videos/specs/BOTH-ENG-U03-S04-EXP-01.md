@@ -46,7 +46,7 @@ BOTH-ENG-U03-S03 (hard prerequisite: commas around nonessential elements).
 
 ### On the ACT / On the SAT
 - On the ACT the underlined part often wraps the phrase, and choice A is NO CHANGE (which can be right when the phrase is already bare).
-- On the SAT a blank sits at the edge of the phrase, and the stem is "Which choice correctly completes the text?" Read the sentence before it for clues like "two" or "several."
+- On the SAT a blank sits at the edge of the phrase, and the question asks which choice is correct. Read the sentence before it for clues like "two" or "several."
 
 ## Worked examples
 ### Worked example 1 (easy, ACT format)

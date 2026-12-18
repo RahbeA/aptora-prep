@@ -47,7 +47,7 @@ BOTH-ENG-U02-S01 (helpful: recognizing a complete sentence and its subject and v
 
 ### On the ACT / On the SAT
 - On the ACT the verb is underlined in an essay and choice A is NO CHANGE. Sometimes the underlined verb is already right.
-- On the SAT a short text has a blank, and the question reads "Which choice correctly completes the text?" The choices are usually forms of one verb, so the job is to choose singular or plural (and a complete verb).
+- On the SAT a short text has a blank, and the question asks which choice is correct. The choices are usually forms of one verb, so the job is to choose singular or plural (and a complete verb).
 
 ## Worked examples
 ### Worked example 1 (ACT format, easy)
@@ -91,7 +91,7 @@ Why the others are wrong: A, B and C are all singular forms (reports, has report
 
 - 2:20 Worked example 1: "on the cooling rack" struck through; "cookies" and the verb box connected by a green line.
 - 3:05 Worked example 2: the who-clause shaded grey and struck through; "reef" and "island" glow red as "pulls"; "scientists" glows green.
-- 4:05 Split screen: "On the ACT" mock essay with an underline and NO CHANGE; "On the SAT" short text with a blank and "Which choice correctly completes the text?"
+- 4:05 Split screen: "On the ACT" mock essay with an underline and NO CHANGE; "On the SAT" short text with a blank and a question asking which choice is correct.
 - 4:35 Recap and practice prompt. Ace erases "were" on the hook card, writes "was," and gives one thumbs up (the only celebration).
 
 ## Desmos segment

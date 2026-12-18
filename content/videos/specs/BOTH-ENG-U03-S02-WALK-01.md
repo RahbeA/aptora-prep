@@ -41,7 +41,7 @@ BOTH-ENG-U03-S02-EXP-01
 
 ### On the ACT / On the SAT
 - On the ACT a stretch of the list is underlined with NO CHANGE as choice A, as shown here.
-- On the SAT a blank sits at one boundary with the stem "Which choice correctly completes the text?"; look for a semicolon already in the list.
+- On the SAT a blank sits at one boundary with a question asking which choice is correct; look for a semicolon already in the list.
 
 ## Worked examples
 ### Worked problem (test level, ACT format)

@@ -48,7 +48,7 @@ BOTH-ENG-U04-S01-EXP-01 (helpful: the same "cross out the extras" habit).
 
 ### On the ACT / On the SAT
 - On the ACT a pronoun is underlined in an essay and choice A is NO CHANGE. The antecedent may be a sentence or two back.
-- On the SAT a short text has a blank, and the question reads "Which choice correctly completes the text?" Choices are often its, it's, their and they're, or it and them.
+- On the SAT a short text has a blank, and the question asks which choice is correct. Choices are often its, it's, their and they're, or it and them.
 
 ## Worked examples
 ### Worked example 1 (ACT format, easy)
@@ -93,7 +93,7 @@ Why the others are wrong: A is singular and would mean the city watered the road
   Beside it, a spelling card: "its = belongs to it; it's = it is; their = belongs to them; they're = they are."
 - 2:20 Worked example 1: "at the city zoo" shaded grey; a curved arrow from "its" back to "twin pandas" with two panda icons.
 - 3:05 Worked example 2: both sentences on screen; a long curved arrow from the blank back to "forty young maple trees" in the first sentence; "Hollis Road," "summer" and "city" glow red as "pulls." A small case card: "subject: they / object: them."
-- 4:05 Split screen: "On the ACT" mock essay with an underline and NO CHANGE; "On the SAT" short text with a blank and "Which choice correctly completes the text?"
+- 4:05 Split screen: "On the ACT" mock essay with an underline and NO CHANGE; "On the SAT" short text with a blank and a question asking which choice is correct.
 - 4:35 Recap and practice prompt. Ace swaps "its" for "their" on the hook card and gives one thumbs up (the only celebration).
 
 ## Desmos segment

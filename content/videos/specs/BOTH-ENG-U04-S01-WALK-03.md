@@ -34,7 +34,7 @@ BOTH-ENG-U04-S01-EXP-01
 - 2:40 Recap and practice prompt.
 
 ## Script notes
-- This is SAT format: a short text with a blank and the question "Which choice correctly completes the text?"
+- This is SAT format: a short text with a blank and a question asking which choice is correct.
 - A flipped sentence (also called an inverted sentence) puts the verb before the subject. Sentences that start with "There is / There are," "Here is / Here are," or a place phrase ("Behind the barn stands ...") are the common ones.
 - "There" just points; it is not who or what the sentence is about. Ask "what is there?" The answer is "two good reasons." "Reasons" is plural, so the verb is "are."
 - Why "is" is tempting: "There's" is so common in speech that "there is" sounds right before almost anything. On the test, speech habits do not count; the subject decides.

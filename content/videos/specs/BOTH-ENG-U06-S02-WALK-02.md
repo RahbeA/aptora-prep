@@ -35,7 +35,7 @@ BOTH-ENG-U06-S02-EXP-01
 - 2:40 Recap and practice prompt.
 
 ## Script notes
-- This is SAT format: a short text with a blank and the question "Which choice correctly completes the text?"
+- This is SAT format: a short text with a blank and a question asking which choice is correct.
 - Most plurals add s, but some change form instead. These are irregular plurals: child to children, man to men, woman to women, person to people, mouse to mice.
 - The "of" flip: "the lunches of the children." The word after "of" is the owner spelled the way you need it: children. Write that word, then add the mark.
 - The rule for the apostrophe depends on how the owner word ends, not on whether it is plural. Children does not end in s, so it takes 's, just like one owner would: children's.

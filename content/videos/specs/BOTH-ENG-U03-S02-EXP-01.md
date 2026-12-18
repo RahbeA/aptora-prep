@@ -46,7 +46,7 @@ None
 
 ### On the ACT / On the SAT
 - On the ACT part of the list is underlined, and choice A is NO CHANGE (which can be right).
-- On the SAT a blank sits at one boundary, and the stem is "Which choice correctly completes the text?" The marks already in the sentence are clues: a semicolon elsewhere in the list means semicolons everywhere.
+- On the SAT a blank sits at one boundary, and the question asks which choice is correct. The marks already in the sentence are clues: a semicolon elsewhere in the list means semicolons everywhere.
 
 ## Worked examples
 ### Worked example 1 (easy, ACT format)

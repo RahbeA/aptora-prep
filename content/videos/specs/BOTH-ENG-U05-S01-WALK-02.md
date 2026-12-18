@@ -43,7 +43,7 @@ BOTH-ENG-U05-S01-EXP-01
 - "Teaches" (simple present) does not pair with "for twelve years"; English uses "has taught" (or "has been teaching") for a span that reaches now.
 
 ### On the ACT / On the SAT
-- On the SAT this appears as a blank with "Which choice correctly completes the text?" as here.
+- On the SAT this appears as a blank with a question asking which choice is correct, as here.
 - On the ACT the same verb would be underlined with NO CHANGE as choice A.
 
 ## Worked examples

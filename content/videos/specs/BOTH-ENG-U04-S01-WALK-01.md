@@ -43,7 +43,7 @@ BOTH-ENG-U04-S01-EXP-01
 
 ### On the ACT / On the SAT
 - On the ACT, as here, the verb is underlined in an essay with NO CHANGE as choice A.
-- On the SAT the same skill appears as a blank in a short text, with the question "Which choice correctly completes the text?" and four forms of one verb.
+- On the SAT the same skill appears as a blank in a short text, with a question asking which choice is correct and four forms of one verb.
 
 ## Worked examples
 ### Worked problem (test level, ACT format)

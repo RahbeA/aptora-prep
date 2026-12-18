@@ -41,7 +41,7 @@ BOTH-ENG-U03-S03-EXP-01
 
 ### On the ACT / On the SAT
 - On the ACT the closing spot is underlined with NO CHANGE as choice A, as shown here.
-- On the SAT a blank sits at one end of the appositive with the stem "Which choice correctly completes the text?"
+- On the SAT a blank sits at one end of the appositive with a question asking which choice is correct.
 
 ## Worked examples
 ### Worked problem (test level, ACT format)

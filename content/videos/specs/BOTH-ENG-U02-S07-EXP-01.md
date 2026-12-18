@@ -45,7 +45,7 @@ BOTH-ENG-U02-S01 (fragments); BOTH-ENG-U02-S05-EXP-01 (commas with FANBOYS).
 
 ### On the ACT / On the SAT
 - On the ACT: the connector or the boundary after a dependent clause is underlined, and choice A is NO CHANGE. Deleting a word is often the right fix.
-- On the SAT: the blank sits at the end of the dependent clause, and the stem is "Which choice correctly completes the text?" Choices add a comma, a semicolon, a period, or an extra connector.
+- On the SAT: the blank sits at the end of the dependent clause, and the question asks which choice is correct. Choices add a comma, a semicolon, a period, or an extra connector.
 
 ## Worked examples
 Underline convention for ACT items: text between <u> and </u> is shown underlined with a boxed question number after it.

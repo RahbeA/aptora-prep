@@ -48,7 +48,7 @@ BOTH-ENG-U02-S03 (semicolons); helpful: BOTH-ENG-U01-S01-EXP-01 (transition mean
 
 ### On the ACT / On the SAT
 - On the ACT: the conjunctive adverb and its marks are underlined, and choice A is NO CHANGE. A correctly punctuated interrupter can be NO CHANGE.
-- On the SAT: the blank usually includes the word and its marks, and the stem is "Which choice correctly completes the text?" Some choices change both the mark and the word, so check punctuation and meaning.
+- On the SAT: the blank usually includes the word and its marks, and the question asks which choice is correct. Some choices change both the mark and the word, so check punctuation and meaning.
 
 ## Worked examples
 Underline convention for ACT items: text between <u> and </u> is shown underlined with a boxed question number after it.

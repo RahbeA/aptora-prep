@@ -43,7 +43,7 @@ BOTH-ENG-U05-S01-EXP-01
 
 ### On the ACT / On the SAT
 - On the ACT the verb is underlined in an essay and choice A is NO CHANGE, as here.
-- On the SAT the verb is a blank in a short text with the stem "Which choice correctly completes the text?" The same clue-first method works.
+- On the SAT the verb is a blank in a short text with a question asking which choice is correct. The same clue-first method works.
 
 ## Worked examples
 ### Worked problem (test level, ACT format)
