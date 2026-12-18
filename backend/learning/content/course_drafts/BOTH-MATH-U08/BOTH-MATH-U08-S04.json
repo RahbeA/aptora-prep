@@ -1,0 +1,569 @@
+{
+  "slug": "both-math-scatterplots-and-lines-of-best-fit",
+  "title": "Scatterplots and lines of best fit",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U08",
+  "skill_ids": [
+    "BOTH-MATH-U08-S04"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "data_explorer"
+  ],
+  "videos": [
+    "BOTH-MATH-U08-S04-EXP-01",
+    "BOTH-MATH-U08-S04-DESMOS-01",
+    "BOTH-MATH-U08-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Slope is per one unit; intercept is at zero.",
+      "code": "misread_slope",
+      "body": "In a line of best fit y = mx + b, the slope m is the predicted change in y for each increase of 1 in x, and b is the predicted y when x is 0. Wrong choices swap the two, or forget that the slope is a rate.",
+      "wrong": [
+        {
+          "m": "h = 2.4w + 30: height in cm, w in weeks",
+          "note": "a puppy's growth"
+        },
+        {
+          "m": "2.4 cm is the puppy's height at birth",
+          "note": "that's the intercept's job"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "2.4 cm of predicted growth per week; 30 cm at birth (w = 0)",
+          "note": "rate, then starting value"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Slope",
+          "d": "\"for each additional 1 (unit of x), y is predicted to change by m (units of y)\""
+        },
+        {
+          "t": "Intercept",
+          "d": "\"when x is 0, y is predicted to be b\""
+        },
+        {
+          "t": "Several units of x",
+          "d": "multiply the slope by how many"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "A cloud of points, a line through the middle.",
+      "body": [
+        "A scatterplot shows pairs of values as points. If y tends to rise as x rises, the association is **positive**; if y tends to fall, it's **negative**. Points close to a line mean a **strong** association; a loose cloud means a **weak** one.",
+        "A **line of best fit** y = mx + b runs through the middle of the cloud. Use it to predict: put in x, read the predicted y. Its slope and intercept mean what they always mean, in the units of the problem.",
+        "**Residual** = actual y minus predicted y. A point above the line has a positive residual, below has a negative one, and the farthest point from the line has the residual with the largest size.",
+        "**Careful:** a prediction far outside the data's x values is a guess, and an association isn't a cause."
+      ],
+      "aside": "Say the slope as a sentence with both units before you pick an answer."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Scatterplots and lines of best fit",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U08-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Positive, negative or no association; strong or weak.",
+        "Slope: predicted change in y for each 1 in x.",
+        "Intercept: predicted y when x is 0.",
+        "Residual: actual minus predicted."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Say the slope as a sentence.",
+      "setup": {
+        "lines": [
+          "A dealer models the price P, in dollars, of a used car by its age a, in years: P = -1,150a + 21,400. What does -1,150 mean?",
+          "A. A new car costs $1,150.",
+          "B. Each additional year of age is predicted to lower the price by $1,150.",
+          "C. The car loses $21,400 in value each year.",
+          "D. The price is predicted to be $1,150 after one year."
+        ]
+      },
+      "steps": [
+        {
+          "t": "It multiplies a, so it's the slope.",
+          "m": "change in P for each 1 added to a"
+        },
+        {
+          "t": "Negative slope.",
+          "m": "the price goes down $1,150 per year of age: B"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A and D treat the slope as a price. C uses the intercept as the rate"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Actual minus predicted.",
+      "setup": {
+        "lines": [
+          "A line of best fit for a data set is y = 2.5x + 4. One data point is (6, 21). What is its residual?",
+          "A. -2",
+          "B. 2",
+          "C. 19",
+          "D. 21"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Predicted y at x = 6.",
+          "m": "2.5(6) + 4 = 19"
+        },
+        {
+          "t": "Actual minus predicted.",
+          "m": "21 - 19 = 2: B"
+        },
+        {
+          "t": "Make sense of it.",
+          "m": "the point is 2 above the line, so the residual is positive"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A subtracts the wrong way. C is the prediction, D the actual value"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Scatterplots and lines of best fit, the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U08-S04-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type the data in a table: x1 and y1 columns.",
+        "On a new line type y1 ~ m x1 + b to fit a line.",
+        "Read m and b from the results.",
+        "Click the line to read predictions."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Scatterplots and lines of best fit: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U08-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a line of best fit passes through (40, 780) and (100, 1,680).",
+        "Slope: (1,680 - 780) / (100 - 40) = 15 per guest.",
+        "Intercept: 780 - 15(40) = 180.",
+        "So the model is y = 15x + 180: a $180 base plus $15 per guest."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s04-check-five"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s04-check-residual"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s04-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s04-check-tap"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Scatterplot check",
+      "skills": [
+        "BOTH-MATH-U08-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Scatterplots and lines of best fit",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Positive or negative",
+              "d": "y tends to rise or fall as x rises"
+            },
+            {
+              "t": "Strong or weak",
+              "d": "points close to a line, or a loose cloud"
+            },
+            {
+              "t": "Slope m",
+              "d": "predicted change in y per 1 of x",
+              "ex": "times 5 for 5 units of x"
+            },
+            {
+              "t": "Intercept b",
+              "d": "predicted y when x = 0"
+            },
+            {
+              "t": "Prediction",
+              "d": "put x into the line"
+            },
+            {
+              "t": "Residual",
+              "d": "actual minus predicted; above the line is positive"
+            },
+            {
+              "t": "Limits",
+              "d": "don't trust far outside the data; association isn't cause"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U08-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s04-check-five",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A coffee shop models the number of hot drinks it sells in a day, C, by the day's high temperature t, in degrees Fahrenheit: C = -14t + 520. According to the model, if the high temperature is 5 degrees warmer, how does the predicted number of hot drinks change?",
+      "choices": [
+        "It goes down by 14.",
+        "It goes down by 70.",
+        "It goes down to 450.",
+        "It goes up by 70."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "misread_slope",
+        "2": "wrong_operation",
+        "3": "wrong_direction"
+      },
+      "explanation": "The slope is -14 drinks per degree, so 5 degrees changes the prediction by 5(-14) = -70.",
+      "feedback": {
+        "0": "-14 is the change for 1 degree. This is 5 degrees.",
+        "2": "450 is 520 - 70, a prediction at t = 5, not a change.",
+        "3": "The slope is negative: warmer days, fewer hot drinks."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s04-check-residual",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A line of best fit for a data set is y = 0.6x + 3. One of the data points is (20, 17). What is the residual (actual minus predicted) for this point?",
+      "explanation": "Predicted: 0.6(20) + 3 = 15. Residual: 17 - 15 = 2.",
+      "spr_answers": [
+        "2"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s04-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Match each description of a scatterplot to its association.",
+      "explanation": "Direction comes from whether y tends to rise or fall as x rises; strength from how tightly the points follow the pattern. No description shows a weak positive pattern.",
+      "data": {
+        "left": [
+          "As hours of practice rise, test scores rise, and the points lie close to a line.",
+          "As a car's age rises, its price tends to fall, but the points are widely scattered.",
+          "As altitude rises, air pressure falls, and the points lie close to a curve or line.",
+          "Shoe size and phone battery life show no pattern at all."
+        ],
+        "right": [
+          "Strong positive",
+          "Weak negative",
+          "Strong negative",
+          "No association",
+          "Weak positive"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "misread_trend"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s04-check-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "explanation": "30 is the value at w = 0, the predicted height at birth. 2.4 is the slope: predicted growth per week. The predicted height after one week is 32.4, not 2.4.",
+      "data": {
+        "segments": [
+          "For h = 2.4w + 30, where h is a puppy's predicted height in centimeters and w is its age in weeks, 30 is ",
+          "the predicted height at birth",
+          ", and 2.4 is ",
+          "the predicted height after one week",
+          "."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "the predicted height at birth",
+            "the predicted growth per week",
+            "the height after 30 weeks"
+          ],
+          "3": [
+            "the predicted growth in centimeters per week",
+            "the predicted height after one week",
+            "the predicted height at birth"
+          ]
+        }
+      },
+      "key": {
+        "segment": 3,
+        "option": 0,
+        "trap": "misread_slope"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s04-m-battery",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A line of best fit for a phone's battery level is y = -0.8x + 92, where y is the predicted percent of charge left and x is the number of minutes of video streamed. What is the predicted charge left after 45 minutes of video?",
+      "choices": [
+        "36%",
+        "128%",
+        "55.2%",
+        "56%"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "misread_slope",
+        "1": "wrong_direction",
+        "2": "arithmetic_error"
+      },
+      "explanation": "y = -0.8(45) + 92 = -36 + 92 = 56.",
+      "feedback": {
+        "0": "36 is how much charge is used, not how much is left.",
+        "1": "The slope is negative, so the charge goes down.",
+        "2": "Check the multiplication: 0.8 x 45 = 36."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s04-m-two-points",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A line of best fit for a set of students passes through (2, 31) and (10, 55), where x is the number of hours a student practiced and y is the student's predicted score. By how many points does the predicted score increase for each additional hour of practice?",
+      "explanation": "The slope is (55 - 31) / (10 - 2) = 24 / 8 = 3 points per hour.",
+      "spr_answers": [
+        "3"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s04-m-farthest",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "The line of best fit for the data in the table is y = 1.5x + 10. Which data point is farthest from the line (the residual with the largest size)?",
+      "choices": [
+        "(2, 14)",
+        "(4, 12)",
+        "(6, 21)",
+        "(8, 25)"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "residual_error",
+        "2": "residual_error",
+        "3": "residual_error"
+      },
+      "explanation": "Predicted values: 13, 16, 19, 22. Residuals: 14 - 13 = 1, 12 - 16 = -4, 21 - 19 = 2, 25 - 22 = 3. The largest size is 4, at (4, 12), below the line.",
+      "feedback": {
+        "0": "That residual is 1, the closest point of all.",
+        "2": "That residual is 2. Check (4, 12): 16 is predicted.",
+        "3": "3 is the largest positive residual, but -4 is farther from the line."
+      },
+      "table": {
+        "headers": [
+          "x",
+          "y"
+        ],
+        "rows": [
+          [
+            "2",
+            "14"
+          ],
+          [
+            "4",
+            "12"
+          ],
+          [
+            "6",
+            "21"
+          ],
+          [
+            "8",
+            "25"
+          ]
+        ],
+        "caption": "Four data points"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s04-m-sleep",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A scatterplot of 50 volunteers shows a strong positive association between hours of sleep the night before and score on a reaction test. Which statement is supported?",
+      "choices": [
+        "More sleep causes higher reaction scores.",
+        "Every volunteer who slept more scored higher than every volunteer who slept less.",
+        "Hours of sleep and reaction scores are unrelated.",
+        "Volunteers who slept more tended to score higher."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "correlation_as_cause",
+        "1": "misread_trend",
+        "2": "misread_trend"
+      },
+      "explanation": "A positive association says the scores tend to rise with sleep. It isn't a rule for every pair, and the volunteers weren't assigned their sleep, so it isn't a cause.",
+      "feedback": {
+        "0": "An association alone doesn't show a cause.",
+        "1": "\"Tend to\" isn't \"always\": a few points can buck the trend.",
+        "2": "A strong association is the opposite of unrelated."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s04-m-intercept",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "A line of best fit for the cost y, in dollars, of a catering order and the number of guests x passes through (40, 780) and (100, 1,680). What is the y-intercept of the line: the cost the model predicts before any guests are counted?",
+      "explanation": "Slope: (1,680 - 780) / (100 - 40) = 15 dollars per guest. Intercept: 780 - 15(40) = 180.",
+      "spr_answers": [
+        "180"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s04-m-trees",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A model predicts a tree's height h, in feet, from its trunk diameter d, in inches: h = 3.4d + 11. Two trees have diameters that differ by 5 inches. By how many feet do their predicted heights differ?",
+      "choices": [
+        "17",
+        "3.4",
+        "28",
+        "1.47"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "misread_slope",
+        "2": "misread_slope",
+        "3": "reversed_ratio"
+      },
+      "explanation": "Each inch of diameter adds 3.4 feet, so 5 inches add 5(3.4) = 17 feet. The intercept cancels.",
+      "feedback": {
+        "1": "3.4 is for 1 inch. These differ by 5.",
+        "2": "The 11 is in both predictions, so it cancels in the difference.",
+        "3": "That divides 5 by 3.4. Multiply instead."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Slope of a line of best fit",
+      "back": "predicted change in y for each 1 added to x"
+    },
+    {
+      "front": "Intercept of a line of best fit",
+      "back": "predicted y when x is 0"
+    },
+    {
+      "front": "Residual",
+      "back": "actual minus predicted",
+      "example": "point (6, 21), line gives 19: residual 2"
+    },
+    {
+      "front": "A point below the line has a",
+      "back": "negative residual"
+    },
+    {
+      "front": "Strong vs weak association",
+      "back": "points close to a line vs a loose cloud"
+    },
+    {
+      "front": "Predicting far outside the data",
+      "back": "unreliable: the pattern may not continue"
+    }
+  ]
+}
