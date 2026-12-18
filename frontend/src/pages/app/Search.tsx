@@ -8,6 +8,7 @@ import { useTitle } from "../../components/learn/bits";
 import { accountApi, type SearchGroup, type SearchItem } from "../../lib/account";
 import { paths } from "../../routes";
 import { useStartSession } from "./Practice";
+import { FEATURE_TUTOR } from "../../lib/features";
 
 const ICON: Record<SearchGroup["key"], LucideIcon> = { lessons: BookOpen, skills: Network, questions: PencilLine, flashcards: Layers };
 const KEY = "aptora-recent-searches";
@@ -131,7 +132,7 @@ function Body() {
         <div className="flex flex-col items-center gap-2.5 rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-12 text-center">
           <Ace mood="confused" skin="student" interactive={false} className="size-[60px]" />
           <p className="font-display text-lg font-bold">No results for “{term}”</p>
-          <p className="text-sm text-slate">Try a skill name like “slope” or “commas”, or <Link to={paths.tutor} className="font-semibold text-blue-deep">ask Ace</Link>.</p>
+          <p className="text-sm text-slate">Try a skill name like “slope” or “commas”{FEATURE_TUTOR ? <>, or <Link to={paths.tutor} className="font-semibold text-blue-deep">ask Ace</Link></> : null}.</p>
         </div>
       )}
     </div>

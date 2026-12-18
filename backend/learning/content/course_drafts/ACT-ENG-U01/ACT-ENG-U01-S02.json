@@ -1,0 +1,584 @@
+{
+  "slug": "act-eng-adding-detail-that-supports-a-point",
+  "title": "Adding detail that supports a point",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U01",
+  "skill_ids": [
+    "ACT-ENG-U01-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-essay-editor"
+  ],
+  "videos": [
+    "ACT-ENG-U01-S02-EXP-01",
+    "ACT-ENG-U01-S02-WALK-01",
+    "ACT-ENG-U01-S02-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Interesting isn't the same as supporting.",
+      "code": "off_topic_kept",
+      "body": "A vivid, true detail feels worth keeping. But a detail only belongs if it backs up the point the paragraph is making. A fun fact about something nearby is still off the point.",
+      "wrong": [
+        {
+          "m": "Point: the new bus line made it easier for workers to reach the factory.",
+          "note": "the claim"
+        },
+        {
+          "m": "Detail: \"The buses are painted bright blue and white.\"",
+          "note": "true, but it proves nothing"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "\"Commutes for factory workers fell from an hour to twenty minutes.\"",
+          "note": "evidence for the claim"
+        }
+      ],
+      "fix": [
+        "Name the point the sentence or paragraph is making.",
+        {
+          "t": "Ask: does this detail show or prove that point?",
+          "d": "not just: is it on the same topic?"
+        },
+        "Prefer specific numbers, names and examples over general words.",
+        "On Yes/No questions, check that the reason is true as well."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "A detail has to back up the point.",
+      "body": [
+        "Supporting-detail questions come in three forms: should the writer add this sentence (Yes or No, with a reason), which choice gives the most specific detail, and which choice best supports a named claim.",
+        "**Name the point first.** Then test each detail: does it show, prove or give an example of that point? A detail on the same topic that doesn't do this is off the point.",
+        "Specific beats general. \"Sixty stands, up from eight\" supports \"the market grew\" better than \"a lot more stands.\"",
+        "On Yes/No questions, decide first, then pick the choice whose reason is true of the passage."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Point",
+            "Supports it",
+            "Doesn't"
+          ],
+          "rows": [
+            [
+              "The market grew quickly.",
+              "It went from 8 stands to 60 in five years.",
+              "Its stands sell fresh bread."
+            ],
+            [
+              "Sea otters protect kelp forests.",
+              "They eat the urchins that chew kelp.",
+              "They have very thick fur."
+            ],
+            [
+              "The tutoring program worked.",
+              "Average grades rose a full letter.",
+              "Sessions met in the library."
+            ]
+          ]
+        }
+      },
+      "aside": "A choice can be true, specific and on topic and still be wrong, if it supports a different point from the one the question names."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Adding detail that supports a point",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U01-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Name the point first.",
+        "Ask whether the detail shows or proves that point, not just whether it's on the same topic.",
+        "Specific numbers, names and examples beat general words.",
+        "On Yes/No questions, decide, then check that the reason is true.",
+        "True and interesting is not enough."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Which detail proves the point?",
+      "setup": {
+        "lines": [
+          "The new bus line made it much easier for workers to reach the Kessler factory on the edge of town.",
+          "Which choice best supports the point made in this sentence?",
+          "A. Commutes for factory workers fell from about an hour to twenty minutes.",
+          "B. The buses are painted bright blue and white.",
+          "C. The factory makes chains and gears for bicycles.",
+          "D. The bus line cost the city two million dollars to start."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Name the point.",
+          "m": "Getting to the factory got easier for workers."
+        },
+        {
+          "t": "Check B and C.",
+          "m": "True details, but about the buses' color and the factory's products."
+        },
+        {
+          "t": "Check D.",
+          "m": "About the cost, not about how easy the trip is."
+        },
+        {
+          "t": "Check A.",
+          "m": "Shorter commutes are direct evidence that the trip got easier."
+        },
+        {
+          "t": "Answer",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Yes or No, and why.",
+      "setup": {
+        "lines": [
+          "In the fall, Priya started a free math tutoring group at her high school. Few people expected much from it. The program worked better than anyone predicted.",
+          "The writer is considering adding: \"By spring, thirty students were coming every week, and their average math grade had risen by a full letter.\" Should the writer make this addition here?",
+          "A. Yes, because it gives specific evidence that the program worked.",
+          "B. Yes, because it explains how the tutoring sessions were organized.",
+          "C. No, because it moves attention away from Priya and onto the other students.",
+          "D. No, because the paragraph already reports these same numbers."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Name the point.",
+          "m": "The program worked better than predicted."
+        },
+        {
+          "t": "Does the sentence prove it?",
+          "m": "Yes: more students and higher grades."
+        },
+        {
+          "t": "Check the Yes reasons.",
+          "m": "B is false: nothing here explains how sessions were run."
+        },
+        {
+          "t": "A's reason is true.",
+          "m": "Attendance and grades are specific evidence."
+        },
+        {
+          "t": "Answer",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Adding detail that supports a point: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U01-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The storm caused serious damage. [[It did a lot of harm to the town.]]\" Which choice gives the most specific detail about the damage?",
+        "\"A lot of harm\" just repeats \"serious damage\" in general words.",
+        "Look for names, numbers and examples.",
+        "Best: \"Winds of ninety miles an hour tore the roofs off two schools and flattened the old water tower.\""
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Adding detail that supports a point: worked problem 2",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U01-S02-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: a paragraph argues that the town's new dog park reduced complaints about loose dogs. The writer considers adding: \"Dogs were first tamed thousands of years ago.\"",
+        "Name the point: the park cut complaints.",
+        "The sentence is true but about the history of dogs.",
+        "Answer: No, because it doesn't support the point about complaints."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s02-check-market"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s02-check-shelter-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s02-check-otters-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s02-check-coach-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Supporting detail check",
+      "skills": [
+        "ACT-ENG-U01-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Adding detail that supports a point",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Name the point",
+              "d": "before you read the choices"
+            },
+            {
+              "t": "Support test",
+              "d": "does it show, prove or give an example of the point?"
+            },
+            {
+              "t": "Specific wins",
+              "d": "numbers, names, examples",
+              "ex": "4,000 visitors in a week"
+            },
+            {
+              "t": "Off the point",
+              "d": "true and interesting but about something else"
+            },
+            {
+              "t": "Yes/No",
+              "d": "decide first, then check the reason is true"
+            },
+            {
+              "t": "Named claim",
+              "d": "support that exact claim, not a nearby one"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s02-check-market",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Which choice gives the most specific evidence that the market has grown quickly?",
+      "passage": "The Saturday farmers market on Pine Street has grown quickly. [[It has a lot more stands now than it used to.]]",
+      "choices": [
+        "NO CHANGE",
+        "It has many stands now.",
+        "In five years, it has grown from eight stands to sixty.",
+        "It is very popular with lots of different people."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "misses_goal",
+        "1": "misses_goal",
+        "3": "misses_goal"
+      },
+      "explanation": "The point is that the market grew quickly. C gives numbers and a time span, which is specific evidence. The others say the same thing in general words.",
+      "feedback": {
+        "0": "\"A lot more\" is general; it gives no number or time span.",
+        "1": "\"Many stands\" doesn't show growth at all.",
+        "3": "Popularity isn't the same as growth, and \"lots of different people\" is vague."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s02-check-shelter-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Tap the sentence that does not support the paragraph's main point.",
+      "data": {
+        "prompt": "Tap the sentence that does not support the paragraph's main point.",
+        "sentences": [
+          "At the Hillside animal shelter, volunteers read aloud to the dogs every afternoon.",
+          "Staff noticed that dogs who were read to barked less and sat calmly at the front of their kennels.",
+          "The shelter was built in 1974 on land donated by a local family.",
+          "Calmer dogs make a better first impression on visitors, and adoptions have risen since the program began."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "off_topic_kept"
+      },
+      "explanation": "The paragraph's point is that reading to the dogs helps them. The year the shelter was built and who gave the land are true details, but they don't support that point."
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s02-check-otters-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Point: \"Sea otters are important to the health of kelp forests.\" Match each detail to what it does for the point.",
+      "data": {
+        "left": [
+          "Sea otters eat sea urchins, which would otherwise chew through kelp stems.",
+          "Sea otters have the thickest fur of any animal.",
+          "Where otters disappeared, urchins multiplied and many kelp forests vanished."
+        ],
+        "right": [
+          "Supports the point with a cause",
+          "Supports the point with a result",
+          "True, but doesn't support the point"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "trap": "off_topic_kept"
+      },
+      "explanation": "Eating urchins is how otters protect kelp (a cause), and forests vanishing without otters shows what happens when they're gone (a result). Their thick fur is true but says nothing about kelp."
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s02-check-coach-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "A student worked this question. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "Coach Rivera's soccer team lost its first six games. She changed practices to focus on short passing instead of long sprints. [[The team won eight of its last ten games.]]",
+            "The writer is considering deleting the underlined sentence. Should the sentence be kept or deleted?",
+            "A. Kept, because it shows the result of the coach's change.",
+            "B. Kept, because it explains why the team lost its early games.",
+            "C. Deleted, because it repeats the paragraph's first sentence.",
+            "D. Deleted, because it shifts the focus away from the coach."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Decide.",
+            "m": "The sentence shows the change worked, so keep it."
+          },
+          {
+            "t": "Look at the two Kept choices.",
+            "m": "A and B"
+          },
+          {
+            "t": "The early losses are in the paragraph, so B's reason fits.",
+            "m": "Pick B."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "A: the sentence shows the result of the change. It says nothing about why the team lost early.",
+        "trap": "wrong_reason"
+      },
+      "explanation": "Steps 1 and 2 are right. Step 3 picks a reason because it mentions something from the paragraph, not because it's true of the underlined sentence. The sentence reports later wins; it never explains the losses."
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s02-mastery-library",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "At [ADD], the writer is considering adding this sentence: \"Within a year, it hosted weekly concerts, a chess club and the town council's meetings.\" Should the writer make this addition here?",
+      "passage": "When the Carver Public Library opened in 1921, it quickly became the center of town life. [ADD]",
+      "choices": [
+        "Yes, because it explains how the town paid for the new library.",
+        "Yes, because it gives examples of how the library became the center of town life.",
+        "No, because it undercuts the paragraph's claim about the library's role in town.",
+        "No, because it turns the paragraph toward the town council instead of the library."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_reason",
+        "2": "wrong_reason",
+        "3": "wrong_reason"
+      },
+      "explanation": "The point is that the library became the center of town life. Concerts, a chess club and council meetings are examples of exactly that, so add it. B gives the true reason.",
+      "feedback": {
+        "0": "Right decision, but the sentence says nothing about money.",
+        "2": "The sentence supports the claim; it doesn't contradict it.",
+        "3": "The council is one example of the library's use, so the focus stays on the library."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s02-mastery-architect",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "At [ADD], the writer is considering adding this sentence: \"The library's architect also designed two churches in nearby towns.\" Should the writer make this addition here?",
+      "passage": "Within a year of opening, the Carver Public Library hosted weekly concerts, a chess club and the town council's meetings. On winter evenings, its reading room was the warmest, brightest place in town, and families came just to sit together. [ADD]",
+      "choices": [
+        "Yes, because it shows that the library was well built.",
+        "Yes, because it adds the name of the person who designed the library.",
+        "No, because it adds information about the architect's other work that doesn't support the paragraph's point about how the town used the library.",
+        "No, because it casts doubt on the statement that families visited the reading room."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "off_topic_kept",
+        "1": "off_topic_kept",
+        "3": "wrong_reason"
+      },
+      "explanation": "The paragraph is about how the town used the library. The architect's other buildings are a true detail but don't support that point. Don't add it, and C gives the right reason.",
+      "feedback": {
+        "0": "The sentence is about other buildings, and it doesn't show how the town used this one.",
+        "1": "A name and other projects are interesting, but they don't support the paragraph's point.",
+        "3": "Right decision, wrong reason: the sentence says nothing about families."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s02-mastery-cooling",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice gives the most specific detail showing how widely the cooling centers were used?",
+      "passage": "When the July heat wave hit, the city opened cooling centers in schools and libraries. [[Many people used them.]]",
+      "choices": [
+        "NO CHANGE",
+        "They were used a lot by many people.",
+        "The centers had air conditioning and water.",
+        "More than four thousand residents visited the twelve centers in the first week."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "misses_goal",
+        "1": "misses_goal",
+        "2": "misses_goal"
+      },
+      "explanation": "The goal is a specific detail showing how widely the centers were used. D gives a number of visitors, a number of centers and a time span.",
+      "feedback": {
+        "0": "\"Many people\" is general; it gives no number.",
+        "1": "\"A lot\" and \"many\" are general words, and this choice is also wordier.",
+        "2": "True and specific, but about what the centers had, not how widely they were used."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s02-mastery-bridge",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which choice best supports the claim that the redesign made crossing the bridge safer for cyclists?",
+      "passage": "Two years ago, the city redesigned the Ash Street Bridge, adding a bike lane separated from car traffic by a concrete barrier.",
+      "choices": [
+        "The bridge is painted dark green and lit with lamps at night.",
+        "Since the separated lane opened, bicycle crashes on the bridge have dropped from twelve a year to one.",
+        "More cyclists now cross the bridge on weekends than on weekdays.",
+        "The redesign took eighteen months and cost four million dollars."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "off_topic_kept",
+        "2": "misses_goal",
+        "3": "misses_goal"
+      },
+      "explanation": "The claim is about safety for cyclists. Only B gives evidence about crashes, which is what safety means here.",
+      "feedback": {
+        "0": "Paint and lamps don't show the bridge became safer for cyclists.",
+        "2": "This is about when cyclists ride, not whether they're safer.",
+        "3": "Time and cost are true details, but they say nothing about safety."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s02-mastery-chef",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "At [ADD], the writer is considering adding this sentence: \"The restaurant has seats for forty-five guests.\" Should the writer make this addition here?",
+      "passage": "Chef Ines Moreau runs one of the few restaurants in the city that throws away almost no food. She designs each night's menu around what is left from the day before: stale bread becomes soup croutons, and vegetable trimmings go into stock. [ADD]",
+      "choices": [
+        "Yes, because it shows how popular the restaurant has become.",
+        "Yes, because it gives readers an exact number about the restaurant.",
+        "No, because it suggests that the restaurant wastes food.",
+        "No, because the number of seats doesn't support the paragraph's point about how she uses leftovers."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "off_topic_kept",
+        "1": "off_topic_kept",
+        "2": "wrong_reason"
+      },
+      "explanation": "The paragraph's point is how Moreau avoids waste. The number of seats is specific but doesn't support that point. Don't add it; D gives the true reason.",
+      "feedback": {
+        "0": "Seating size doesn't show popularity, and popularity isn't the point here.",
+        "1": "Specific, yes, but it doesn't back up the point about leftovers.",
+        "2": "Right decision, wrong reason: the sentence says nothing about waste."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "When does a detail belong?",
+      "back": "When it shows, proves or gives an example of the point being made"
+    },
+    {
+      "front": "First step on a supporting-detail question?",
+      "back": "Name the point the sentence or paragraph is making."
+    },
+    {
+      "front": "Specific or general?",
+      "back": "Specific: numbers, names and examples beat words like \"a lot\" and \"many.\"",
+      "example": "8 stands to 60 in five years"
+    },
+    {
+      "front": "True, interesting and on topic. Is that enough?",
+      "back": "No. It still has to support the point the question names."
+    },
+    {
+      "front": "Yes/No add questions: what else must you check?",
+      "back": "That the reason in your choice is true of the passage."
+    }
+  ]
+}

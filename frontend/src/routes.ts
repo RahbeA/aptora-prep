@@ -1,6 +1,7 @@
 // Already in the main bundle (App.tsx imports findPost from it eagerly), so the meta adds no bytes.
 import { posts } from "./content/blog";
 import { diagnostics } from "./diagnostics";
+import { FEATURE_TUTOR } from "./lib/features";
 
 /**
  * Launch switch. Until launch day (Jan 15, 2027) "/" is the pre-launch waitlist landing (with the
@@ -114,7 +115,7 @@ const titles: Record<string, string> = {
   [paths.assessments]: "Tests | Aptora",
   [paths.actDiagnostic]: "Diagnostic | Aptora",
   [paths.games]: "Games | Aptora",
-  [paths.tutor]: "Ask Ace | Aptora",
+  ...(FEATURE_TUTOR ? { [paths.tutor]: "Ask Ace | Aptora" } : {}),
   [paths.progress]: "Progress | Aptora",
   [paths.skills]: "Skill map | Aptora",
   [paths.goals]: "Goals | Aptora",
@@ -142,7 +143,7 @@ export function titleFor(pathname: string, postTitle?: (slug: string) => string 
   const path = pathname.replace(/(.)\/$/, "$1");
   if (titles[path]) return titles[path];
   const app = (
-    [[/^\/app\/(courses|chapters)\//, "Learn"], [/^\/app\/lessons\//, "Lesson"], [/^\/app\/skills\//, "Skill"], [/^\/app\/(assessments|act-diagnostic)\//, "Diagnostic"], [/^\/app\/act-tests?\b/, "Practice test"], [/^\/app\/results\//, "Results"], [/^\/app\/practice\//, "Practice"], [/^\/app\/tutor\//, "Ask Ace"], [/^\/app\/games\//, "Games"]] as const
+    [[/^\/app\/(courses|chapters)\//, "Learn"], [/^\/app\/lessons\//, "Lesson"], [/^\/app\/skills\//, "Skill"], [/^\/app\/(assessments|act-diagnostic)\//, "Diagnostic"], [/^\/app\/act-tests?\b/, "Practice test"], [/^\/app\/results\//, "Results"], [/^\/app\/practice\//, "Practice"], ...(FEATURE_TUTOR ? [[/^\/app\/tutor\//, "Ask Ace"] as const] : []), [/^\/app\/games\//, "Games"]] as const
   ).find(([re]) => re.test(path));
   if (app) return `${app[1]} | Aptora`;
   const post = path.match(/^\/blog\/([^/]+)$/);

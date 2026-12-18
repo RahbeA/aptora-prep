@@ -129,6 +129,19 @@ test("distributing is spotted with the Unicode minus the banks use, as well as A
   if (tower) assert.equal(tower.skill, SKILL.distribute, tower.text);
 });
 
+test("distributing is spotted with an en dash or a written multiplication sign too", () => {
+  for (const t of ["5(x – 2) = 15", "–(x + 3) = 5", "3·(x + 1) = 12", "−2 × (x − 4) = 6", "4×(2 – x) = 8"]) assert.equal(linearSkill(t), SKILL.distribute, t);
+  for (const t of ["3x – 2 = 10", "2 · 3 = x", "x × 4 = 12"]) assert.equal(linearSkill(t), SKILL.linearSolve, t);
+});
+
+test("the U04 boss review stays playable and ends on distributing", () => {
+  const pool = bossPool().filter((q) => SKILL_UNIT(q.skill!) === "BOTH-MATH-U04");
+  assert.ok(pool.length >= MIN_POOL, `U04 pool is ${pool.length}, below MIN_POOL ${MIN_POOL}`);
+  const u4 = bossUnit("BOTH-MATH-U04")!;
+  assert.match(u4.end!.won + u4.end!.lost, /bracket/i);
+  assert.equal(bossUnit("BOTH-MATH-U01")!.end, undefined, "U01 keeps the Sign Snatcher's own lines");
+});
+
 test("SkillLog skips untagged items, keeps choices in range and stops at the batch limit", () => {
   const log = new SkillLog();
   log.add(undefined, true, 4);

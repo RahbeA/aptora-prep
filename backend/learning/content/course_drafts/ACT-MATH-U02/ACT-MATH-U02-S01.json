@@ -1,0 +1,516 @@
+{
+  "slug": "act-math-domain-and-range",
+  "title": "Domain and range",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U02",
+  "skill_ids": [
+    "ACT-MATH-U02-S01"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "ACT-MATH-U02-S01-EXP-01",
+    "ACT-MATH-U02-S01-DESMOS-01",
+    "ACT-MATH-U02-S01-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Solve the condition; don't guess it.",
+      "code": "domain_error",
+      "body": "For f(x) = sqrt(2x - 7), the inside can't be negative, so 2x - 7 >= 0. Zero is allowed: sqrt(0) = 0. Solving gives x >= 7/2, not x >= 7 and not x > 7/2.",
+      "wrong": [
+        {
+          "m": "2x - 7 > 0, so x > 7"
+        },
+        {
+          "m": "domain: x > 7",
+          "note": "dropped the 2 and the 'or equal'"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "2x - 7 >= 0, so 2x >= 7 and x >= 7/2"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Square root",
+          "d": "inside >= 0"
+        },
+        {
+          "t": "Fraction",
+          "d": "bottom not 0"
+        },
+        {
+          "t": "Then solve",
+          "d": "like any equation or inequality"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Domain is the x's you may use; range is the y's you get.",
+      "body": [
+        "**Domain:** every x for which f(x) is defined. Polynomials take all real numbers.",
+        "**Restrictions:** a denominator can't be 0; an even root needs a nonnegative inside; a log needs a positive inside.",
+        "**Range:** every y the function actually outputs.",
+        "**Parabolas:** in vertex form, a(x - h)^2 + k, the range is y >= k when a > 0 and y <= k when a < 0.",
+        "**Shifts:** |x| and x^2 start at 0, so |x| - 2 has range y >= -2. b^x is always positive, so b^x + 1 > 1.",
+        "**On an interval:** for a line, the range runs between the y-values at the two ends."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Domain and range",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Domain: the x-values that work.",
+        "Rule out zero denominators and negative square roots.",
+        "Range: the y-values that come out.",
+        "Read a parabola's range from its vertex."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Where a fraction breaks.",
+      "setup": {
+        "quote": "What is the domain of g(x) = (x + 1) / (x^2 - 16)?\nA. all real numbers except 4\nB. all real numbers except -4 and 4\nC. all real numbers except -1\nD. x > 4"
+      },
+      "steps": [
+        {
+          "t": "The bottom can't be 0.",
+          "m": "(x - 4)(x + 4) is 0 when x = 4 or x = -4"
+        },
+        {
+          "t": "Nothing else restricts it.",
+          "m": "all real numbers except -4 and 4"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "Except 4 forgets that (-4)^2 = 16 too. Except -1 uses the top, which may be 0. x > 4 treats it like a square root."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Range from the vertex.",
+      "setup": {
+        "quote": "What is the range of h(x) = -2(x - 1)^2 + 6?\nA. y >= 6\nB. y <= 6\nC. all real numbers\nD. y <= 1"
+      },
+      "steps": [
+        {
+          "t": "Vertex form.",
+          "m": "a = -2, vertex (1, 6)"
+        },
+        {
+          "t": "a is negative: it opens down.",
+          "m": "6 is the highest y-value"
+        },
+        {
+          "t": "Range.",
+          "m": "y <= 6"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "y >= 6 has the parabola opening up. All real numbers ignores the vertex. y <= 1 uses the vertex's x."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Read the range off the graph",
+      "prompt": "Graph h(x) = -2(x - 1)^2 + 6 and click its highest point to find the range.",
+      "expressions": [],
+      "viewport": {
+        "xmin": -4,
+        "xmax": 6,
+        "ymin": -10,
+        "ymax": 9
+      },
+      "steps": [
+        "Line 1: type y=-2(x-1)^2+6.",
+        "Click the curve. A gray dot appears at the top.",
+        "Click the dot and read its coordinates. Every y on the graph is at or below that y-value."
+      ],
+      "check": {
+        "type": "point",
+        "answer": [
+          1,
+          6
+        ]
+      },
+      "when_faster": "Graphing is faster when the function isn't in a form you can read, or when it mixes pieces like a root and a fraction; for vertex form, like y = 3(x + 2)^2 - 5, reading y >= -5 straight off is quicker."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Domain and range, the Desmos way",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S01-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Graph the function as given.",
+        "Gaps or breaks in the graph mark domain limits.",
+        "The highest and lowest points mark range limits.",
+        "Click points to read exact values."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Domain and range: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "List what could break the function.",
+        "Solve each condition for x.",
+        "Find the smallest and largest outputs.",
+        "Write the domain and range as inequalities."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s01-check-root"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s01-check-undefined"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s01-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s01-check-fix"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Domain and range check",
+      "skills": [
+        "ACT-MATH-U02-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Domain and range",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Domain",
+              "d": "x-values allowed"
+            },
+            {
+              "t": "Range",
+              "d": "y-values produced"
+            },
+            {
+              "t": "Fractions",
+              "d": "bottom not 0"
+            },
+            {
+              "t": "Even roots",
+              "d": "inside >= 0",
+              "ex": "sqrt(2x - 7): x >= 7/2"
+            },
+            {
+              "t": "Parabola range",
+              "d": "y >= k (opens up) or y <= k (opens down)"
+            },
+            {
+              "t": "b^x + c",
+              "d": "range y > c"
+            },
+            {
+              "t": "Line on an interval",
+              "d": "range between the end y-values"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s01-check-root",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "What is the domain of f(x) = sqrt(2x - 7)?",
+      "choices": [
+        "x >= 7/2",
+        "x >= 7",
+        "x > 7/2",
+        "x <= 7/2"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "domain_error",
+        "2": "domain_error",
+        "3": "wrong_direction"
+      },
+      "explanation": "The inside can't be negative: 2x - 7 >= 0, so x >= 7/2.",
+      "feedback": {
+        "1": "Divide by 2 too: 2x >= 7 gives x >= 7/2.",
+        "2": "x = 7/2 gives sqrt(0) = 0, which is allowed.",
+        "3": "For x below 7/2 the inside is negative. The inequality points the other way."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s01-check-undefined",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "The function f(x) = 10 / (4x - 6) is undefined for exactly one value of x. What is it? Enter a fraction or decimal.",
+      "explanation": "The bottom is 0 when 4x - 6 = 0, so x = 6/4 = 3/2.",
+      "spr_answers": [
+        "3/2",
+        "1.5",
+        "6/4"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s01-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each function with its range.",
+      "explanation": "x^2 and |x| are never below 0. So x^2 + 7 >= 7 and |x| - 2 >= -2. 5 - x^2 is at most 5.",
+      "data": {
+        "left": [
+          "y = x^2 + 7",
+          "y = |x| - 2",
+          "y = 5 - x^2"
+        ],
+        "right": [
+          "y >= 7",
+          "y <= 5",
+          "y >= -2",
+          "all real numbers"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s01-check-fix",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A student found the range of y = 3^x + 1. Tap the mistake and pick the fix.",
+      "explanation": "3^x > 0, so 3^x + 1 > 1. It gets close to 1 but never reaches it, so it's y > 1, not y >= 1.",
+      "data": {
+        "segments": [
+          "3^x is always positive, so the range of y = 3^x + 1 is ",
+          "y > 0"
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "y > 0",
+            "y > 1",
+            "y >= 1"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "partial_step"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s01-m-two-limits",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "What is the domain of f(x) = sqrt(x + 4) / (x - 2)?",
+      "choices": [
+        "x >= -4",
+        "x > 2",
+        "x != 2",
+        "x >= -4 and x != 2"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "domain_error",
+        "2": "partial_step"
+      },
+      "explanation": "The root needs x + 4 >= 0, so x >= -4. The bottom needs x - 2 != 0, so x != 2. Both apply.",
+      "feedback": {
+        "0": "That misses the bottom: x = 2 makes it 0.",
+        "1": "Values from -4 up to 2 (except 2) work too, like x = 0.",
+        "2": "That misses the root: x = -5 gives sqrt(-1)."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s01-m-find-c",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "The function f(x) = x^2 - 6x + c has range y >= 4. What is c? Enter a number.",
+      "explanation": "The lowest point is at x = 6 / 2 = 3, where f(3) = 9 - 18 + c = c - 9. Set c - 9 = 4: c = 13.",
+      "spr_answers": [
+        "13"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s01-m-interval",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The function f(x) = 4x - 3 is defined only for -2 <= x <= 5. What is its range?",
+      "choices": [
+        "-11 <= y <= 17",
+        "-2 <= y <= 5",
+        "-8 <= y <= 20",
+        "y >= -11"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "domain_range_swap",
+        "2": "partial_step",
+        "3": "partial_step"
+      },
+      "explanation": "The line rises, so its lowest and highest y-values are at the ends: f(-2) = -11 and f(5) = 17.",
+      "feedback": {
+        "1": "That's the domain. The range is the y-values: f(-2) and f(5).",
+        "2": "That multiplies by 4 but forgets the - 3.",
+        "3": "The domain stops at x = 5, so y stops at f(5) = 17."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s01-m-which",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which function has domain all real numbers and range y >= 0?",
+      "choices": [
+        "y = sqrt(x)",
+        "y = 1/x^2",
+        "y = x^2 - 1",
+        "y = |x - 3|"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "domain_error",
+        "1": "domain_error",
+        "2": "wrong_feature"
+      },
+      "explanation": "|x - 3| is defined for every x, and it is never negative; it equals 0 at x = 3.",
+      "feedback": {
+        "0": "sqrt(x) isn't defined for negative x.",
+        "1": "1/x^2 isn't defined at x = 0, and it never equals 0.",
+        "2": "x^2 - 1 reaches -1, so its range is y >= -1."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s01-m-bound",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "The domain of g(x) = sqrt(12 - 3x) is x <= a. What is a? Enter a number.",
+      "explanation": "12 - 3x >= 0, so 12 >= 3x and x <= 4.",
+      "spr_answers": [
+        "4"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Domain",
+      "back": "The x-values the function accepts"
+    },
+    {
+      "front": "Range",
+      "back": "The y-values the function produces"
+    },
+    {
+      "front": "Domain of sqrt(ax + b)",
+      "back": "Solve ax + b >= 0"
+    },
+    {
+      "front": "Range of a(x - h)^2 + k",
+      "back": "y >= k if a > 0; y <= k if a < 0"
+    },
+    {
+      "front": "Range of b^x + c",
+      "back": "y > c"
+    }
+  ]
+}
