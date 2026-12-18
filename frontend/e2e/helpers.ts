@@ -47,7 +47,7 @@ export async function login(page: Page, email: string, resetDx = false) {
 export async function logout(page: Page) {
   await page.getByRole("button", { name: /log out|sign out/i }).click({ timeout: 3000 }).catch(async () => {
     await page.goto("/login");
-    const res = await page.request.post("/api/auth/logout/", { headers: { "X-CSRFToken": csrf(page) } });
+    const res = await page.request.post("/api/auth/logout/", { headers: { "X-CSRFToken": await csrf(page) } });
     void res;
     await page.goto("/login");
   });

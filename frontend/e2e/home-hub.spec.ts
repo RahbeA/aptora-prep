@@ -24,16 +24,14 @@ for (const width of [1280, 375]) {
 // Tonight's merges (#37): the launch games lead the catalog, and a U04 Boss Level review plays through and posts results.
 const LAUNCH_GAMES = ["a-or-b", "beat-ace", "kart-race"]; // LAUNCH_PLAN §1.6: A or B, Beat Ace and the racing game
 
-// FIXME: fails on course-ui today. The catalog follows backend/learning/content/games.py's GAMES order, which starts
-// with Comma Splice Sprint, Transition Match and Context Clues. Un-fixme once the launch games are moved first.
-test.fixme("the games catalog lists the launch games first", async ({ page }) => {
+test("the games catalog lists the launch games first", async ({ page }) => {
   test.setTimeout(120_000);
   await login(page, "dx1.known@aptora.test");
   await page.goto("/app/games");
   const cards = page.locator('main a[href^="/app/games/"]:not([href*="daily=1"])');
   await expect(cards.first()).toBeVisible({ timeout: 60_000 });
   const slugs = (await cards.evaluateAll((as) => as.map((a) => a.getAttribute("href")!.replace("/app/games/", "")))).filter((s) => !s.includes("?"));
-  expect(slugs.slice(0, LAUNCH_GAMES.length).sort()).toEqual([...LAUNCH_GAMES].sort());
+  expect(slugs.slice(0, LAUNCH_GAMES.length)).toEqual(LAUNCH_GAMES);
 });
 
 test("a U04 Boss Level review plays through and posts its round and skill results", async ({ page }) => {

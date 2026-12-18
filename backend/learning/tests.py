@@ -616,6 +616,27 @@ class ProgressGoalsCardsGamesTests(TestCase):
             self.assertEqual(r.status_code, 200, slug)
             self.assertEqual(r.json()["best"], 500, slug)
 
+    def test_launch_games_lead_the_catalog_and_the_daily_pick_is_unchanged(self):
+        import hashlib
+        from datetime import date as _date
+
+        from learning.content.games import DAILY_ROTATION, GAMES
+        from learning.progress import daily_game
+
+        slugs = [g[0] for g in GAMES]
+        self.assertEqual(slugs[:3], ["a-or-b", "beat-ace", "kart-race"])
+        self.assertEqual([s for s in slugs if s not in ("a-or-b", "beat-ace", "kart-race")],
+                         [s for s in DAILY_ROTATION if s not in ("a-or-b", "beat-ace", "kart-race")], "the rest keep their order")
+        self.assertEqual(sorted(DAILY_ROTATION), sorted(slugs), "every game is in the daily rotation once")
+        self.assertEqual([g["slug"] for g in self.client.get("/api/learning/games/").json()["games"]][:3], slugs[:3])
+        # The daily pick is the same as before the reorder (the old catalog order, by date hash).
+        old = ["comma-splice-sprint", "transition-match", "context-clues", "percent-blitz", "cancel-out", "tower-defense",
+               "kart-race", "boat-race", "boss-level", "a-or-b", "beat-ace", "speed-sprint", "trap-hunter"]
+        for day in (_date(2026, 12, 18), _date(2027, 1, 15), _date(2027, 3, 9)):
+            n = int(hashlib.sha256(day.isoformat().encode()).hexdigest(), 16)
+            with patch("django.utils.timezone.localdate", return_value=day):
+                self.assertEqual(daily_game(), old[n % len(old)], day)
+
     def test_no_game_endpoint_sends_practice_answers(self):
         # Game answers live in the browser, so games never pull keyed questions from the practice bank.
         self.assertEqual(self.client.get("/api/learning/games/a-or-b/bank/").status_code, 404)
