@@ -51,7 +51,8 @@ export const SAVE_TIMEOUT_MS = 15_000;
 export function createKeyedSaver<U>(opts: {
   key: (u: U) => string;
   send: (u: U, signal: AbortSignal) => Promise<unknown>;
-  saved: (u: U) => void;
+  /** `result` is what the server answered (the tools endpoint returns the open unit's tools). */
+  saved: (u: U, result: unknown) => void;
   failed: (u: U, timedOut: boolean) => void;
   timeoutMs?: number;
 }): ((u: U) => void) & { busy: (key: string) => boolean } {
@@ -62,7 +63,7 @@ export function createKeyedSaver<U>(opts: {
     inflight.add(k);
     const ctl = new AbortController();
     let settled = false;
-    const done = (ok: boolean, timedOut = false) => {
+    const done = (ok: boolean, timedOut = false, result?: unknown) => {
       if (settled) return; // a late answer after the timeout changes nothing
       settled = true;
       clearTimeout(timer);
@@ -72,7 +73,7 @@ export function createKeyedSaver<U>(opts: {
         opts.failed(u, timedOut);
         return;
       }
-      opts.saved(u);
+      opts.saved(u, result);
       const next = waiting.get(k);
       if (next !== undefined) {
         waiting.delete(k);
@@ -83,11 +84,35 @@ export function createKeyedSaver<U>(opts: {
       done(false, true);
       ctl.abort();
     }, opts.timeoutMs ?? SAVE_TIMEOUT_MS);
-    opts.send(u, ctl.signal).then(() => done(true), () => done(false));
+    opts.send(u, ctl.signal).then((r) => done(true, false, r), () => done(false));
   };
   const save = (u: U) => {
     if (inflight.has(opts.key(u))) waiting.set(opts.key(u), u);
     else flush(u);
   };
   return Object.assign(save, { busy: (key: string) => inflight.has(key) || waiting.has(key) });
+}
+
+export const RESYNC_DELAY_MS = 2_000;
+
+/**
+ * After a save times out, read the server's value for that key once the abandoned request has had time to commit
+ * (`delayMs`), and `apply` it only if nothing changed the key meanwhile. `stamp` is the key's change counter: the
+ * caller bumps it on every edit and every confirmed save, so a newer change (saving, saved or still waiting) wins
+ * even if it finished between the read going out and coming back. Resolves true when it applied the read.
+ */
+export async function resyncAfterTimeout<T>(opts: {
+  stamp: () => number;
+  read: () => Promise<T | undefined>;
+  apply: (value: T) => void;
+  delayMs?: number;
+  sleep?: (ms: number) => Promise<void>;
+}): Promise<boolean> {
+  const at = opts.stamp();
+  await (opts.sleep ?? ((ms) => new Promise<void>((r) => setTimeout(r, ms))))(opts.delayMs ?? RESYNC_DELAY_MS);
+  if (opts.stamp() !== at) return false;
+  const value = await opts.read().catch(() => undefined);
+  if (value === undefined || opts.stamp() !== at) return false;
+  opts.apply(value);
+  return true;
 }
