@@ -197,7 +197,7 @@
       "kind": "desmos",
       "label": "Desmos",
       "title": "Find the top of the curve",
-      "prompt": "The function f is defined by f(x) = -2x^2 + 4x + 16. Find the vertex of the graph, then give the maximum value of f.",
+      "prompt": "The function f is defined by f(x) = -2x^2 + 4x + 16. Find the vertex of the graph and type it as a point. Its y-coordinate is the maximum value of f.",
       "expressions": [],
       "viewport": {
         "xmin": -4,
@@ -209,7 +209,8 @@
         "Line 1: type y=-2x^2, press the right arrow, then type +4x+16.",
         "Click the curve. Gray dots appear at the zeros, the y-intercept and the maximum.",
         "Click the top dot and read its coordinates.",
-        "The maximum value is the y-coordinate of that dot."
+        "Line 2: type that point in parentheses, like (x,y) with the numbers you read.",
+        "The maximum value of f is the y-coordinate of that point."
       ],
       "check": {
         "type": "point",

@@ -19,3 +19,12 @@ test("a typed value takes decimals and fractions within the tolerance", () => {
 test("expression checks only grade the graph", () => {
   assert.equal(typedMatches({ type: "expression", answer: "4x^7" }, "4x^7"), false);
 });
+
+test("phone keyboards: Unicode minus, a leading point and negatives all read as numbers", () => {
+  const p = { type: "point" as const, answer: [-2, 0.5] as [number, number] };
+  for (const t of ["(-2, .5)", "(−2, 0.5)", "−2,.5", "(–2, +.5)", "(-2., 0.50)"]) assert.equal(typedMatches(p, t), true, t);
+  assert.equal(typedMatches({ type: "value", answer: -0.25 }, "−.25"), true);
+  assert.equal(typedMatches({ type: "value", answer: -0.25 }, "-1/4"), true);
+  assert.equal(typedMatches({ type: "value", answer: -0.25 }, "1/−4"), true);
+  for (const t of [".", "-", "--2", "2..5", "1/0"]) assert.equal(typedMatches({ type: "value", answer: 2 }, t), false, t);
+});

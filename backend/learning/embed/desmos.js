@@ -224,20 +224,47 @@
     return parts.length === 2 && parts[0].trim() && parts[1].trim() ? parts : null;
   }
 
+  function squash(latex) {
+    return String(latex || "").replace(/\\left|\\right|\s+/g, "");
+  }
+
+  // The student's own lines: not the preset ones, and not a preset line typed again (that's no work done).
   function studentWork() {
-    return calc.getExpressions().filter(function (e) {
-      return e.type === "expression" && typeof e.latex === "string" && e.latex.trim() && String(e.id || "").indexOf(PRESET) !== 0;
+    var all = calc.getExpressions().filter(function (e) {
+      return e.type === "expression" && typeof e.latex === "string" && e.latex.trim();
     });
+    var presets = all.filter(function (e) {
+      return String(e.id || "").indexOf(PRESET) === 0;
+    }).map(function (e) {
+      return squash(e.latex);
+    });
+    return all.filter(function (e) {
+      return String(e.id || "").indexOf(PRESET) !== 0 && presets.indexOf(squash(e.latex)) < 0;
+    });
+  }
+
+  // "(7,16)" typed as a point.
+  function isPoint(latex) {
+    return /^\((?!.*=).*,.*\)$/.test(squash(latex));
+  }
+
+  // "k=-2" (a slider or a constant): its number, as latex. x and y aren't constants.
+  function assigned(latex) {
+    var m = squash(latex).match(/^([a-wzA-Z](?:_\{?[a-zA-Z0-9]+\}?)?)=(-?(?:\d+\.?\d*|\.\d+))$/);
+    return m ? m[2] : null;
   }
 
   var XS = [-1.7, -0.6, 0.45, 1.3, 2.2];
   var YS = [0.8, -1.3, 1.9, -0.4, 2.7];
 
   // Equal at every sample (relative tolerance), or, for equations, proportional (k * answer, k not 0).
+  // Samples where the answer itself is undefined are skipped; at least two must be left.
   function sameValues(a, b, proportional) {
-    var k = null;
+    var k = null, used = 0;
     for (var i = 0; i < a.length; i++) {
-      if (a[i] === null || b[i] === null) return false;
+      if (b[i] === null) continue;
+      if (a[i] === null) return false;
+      used++;
       if (!proportional) {
         if (Math.abs(a[i] - b[i]) > 1e-6 * Math.max(1, Math.abs(b[i]))) return false;
       } else if (Math.abs(b[i]) < 1e-9) {
@@ -248,12 +275,18 @@
         if (Math.abs(k) < 1e-9 || Math.abs(r - k) > 1e-6 * Math.max(1, Math.abs(k))) return false;
       }
     }
-    return true;
+    return used >= 2;
   }
 
-  // Lesson checks read the student's own expressions (not the preset ones):
-  //   point {x, y}: a point the student typed is at (x, y), or two of their equations both pass through it
-  //   value {equals} (or {latex, equals}): one of their expressions evaluates to the number
+  // Practice, not scored: for launch a Desmos step only tells the student how they did. The result never reaches
+  // the server or changes any state there, so the check (and its answer) can live in the lesson payload. A
+  // server-graded version is post-launch.
+  //
+  // Lesson checks read the student's own expressions (not the preset ones, nor a preset retyped):
+  //   point {x, y}: the one point the student typed is at (x, y) (typing several points to cover every answer
+  //     choice doesn't count), or two of their equations both pass through it
+  //   value {equals} (or {latex, equals}): one of their expressions evaluates to the number, or a constant they
+  //     set (a slider such as k = -2) has that value
   //   expression {latex}: one of their expressions is the same function (y = ...) or the same equation
   function runCheck(id, check) {
     if (!calc || kind !== "graphing" || !check) return post("checked", { id: id, ok: false });
@@ -266,6 +299,7 @@
     };
     if (check.kind === "point") {
       var x = Number(check.x), y = Number(check.y);
+      if (mine.filter(isPoint).length > 1) return done(false);
       var lat = [];
       mine.forEach(function (l) {
         var sd = sides(l);
@@ -285,7 +319,9 @@
       });
     } else if (check.kind === "value") {
       var want = Number(check.equals);
-      var list = check.latex ? [String(check.latex)] : mine.filter(function (l) { return !sides(l); });
+      var list = check.latex
+        ? [String(check.latex)]
+        : mine.filter(function (l) { return !sides(l); }).concat(mine.map(assigned).filter(function (v) { return v !== null; }));
       if (!list.length) return done(false);
       helperValues(list, function (v) {
         done(v.some(function (n) { return near(n, want, tol); }));

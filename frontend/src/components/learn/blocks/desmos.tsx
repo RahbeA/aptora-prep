@@ -6,21 +6,18 @@ import { field, inputCls } from "../../ops/ui";
 import { DesmosInline, desmosAvailable, type DesmosCheck, type DesmosInlineHandle } from "../DesmosCalculator";
 import { JsonEditor } from "./JsonEditor";
 import type { BlockDef, Data } from "./types";
-import { typedMatches } from "./desmos.math.ts";
+import { frameCheck as toFrame, typedMatches } from "./desmos.math.ts";
 import { s, ta } from "./util";
 
 export { typedMatches };
 
-function frameCheck(c: DesmosStep["check"]): DesmosCheck {
-  if (c.type === "point") return { kind: "point", x: c.answer[0], y: c.answer[1], tol: c.tol };
-  if (c.type === "value") return { kind: "value", equals: c.answer, tol: c.tol };
-  return { kind: "expression", latex: c.answer, tol: c.tol };
-}
+const frameCheck = (c: DesmosStep["check"]): DesmosCheck => toFrame(c);
 
 type Result = "right" | "wrong" | null;
 
 /** The activity: prompt, guided steps, the calculator with its preset, and a check of the student's graph
- * (or, for a point or a number, of what they type). Practice only: it never gates the lesson. */
+ * (or, for a point or a number, of what they type). Practice, not scored: the result stays in the browser,
+ * never gates the lesson and changes nothing on the server (server grading is post-launch). */
 export function DesmosActivity({ step, storageKey, initial, onResult }: {
   step: DesmosStep; storageKey: string; initial?: Result; onResult?: (r: Result) => void;
 }) {
@@ -63,7 +60,7 @@ export function DesmosActivity({ step, storageKey, initial, onResult }: {
           <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); finish(typedMatches(step.check, typed) ? "right" : "wrong"); }}>
             <label className={`${field} w-48`}>
               {live ? `Or type ${what}` : `Type ${what}`}
-              <input value={typed} onChange={(e) => setTyped(e.target.value)} className={inputCls} inputMode="decimal"
+              <input value={typed} onChange={(e) => setTyped(e.target.value)} className={inputCls} inputMode="text" autoComplete="off" autoCorrect="off" spellCheck={false}
                 placeholder={step.check.type === "point" ? "(x, y)" : "Number"} data-testid="desmos-typed" />
             </label>
             <button type="submit" className="btn btn-secondary" disabled={!typed.trim()}>Check</button>
