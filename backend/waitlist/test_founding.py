@@ -6,7 +6,7 @@ from rest_framework.test import APIClient
 
 from .founding import FOUNDING_SPOTS, assign
 from .importer import import_signups
-from .models import WaitlistSignup
+from .models import FoundingSpot, WaitlistSignup
 
 BASE = dt.datetime(2026, 11, 1, tzinfo=dt.timezone.utc)
 
@@ -34,16 +34,50 @@ class FoundingTests(TestCase):
     def test_frozen(self):
         make_rows(101)
         assign()
-        WaitlistSignup.objects.filter(email="row5@example.com").delete()  # a spot opens up...
+        WaitlistSignup.objects.filter(email="row5@example.com").delete()  # a flagged row goes away...
         WaitlistSignup.objects.filter(email="row1@example.com").update(created_at=BASE + dt.timedelta(days=9))
-        self.assertEqual(assign(), 1)  # ...and the next row fills it; nobody loses a flag
-        self.assertTrue(WaitlistSignup.objects.get(email="row1@example.com").founding_100)
-        self.assertEqual(WaitlistSignup.objects.filter(founding_100=True).count(), FOUNDING_SPOTS)
+        self.assertEqual(assign(), 0)  # ...but its spot stays used, so #101 is not promoted
+        self.assertFalse(WaitlistSignup.objects.get(email="row101@example.com").founding_100)
+        self.assertTrue(WaitlistSignup.objects.get(email="row1@example.com").founding_100)  # nobody loses a flag
+        self.assertEqual(WaitlistSignup.objects.filter(founding_100=True).count(), FOUNDING_SPOTS - 1)
+        self.assertEqual(FoundingSpot.objects.count(), FOUNDING_SPOTS)
+        self.assertEqual(FoundingSpot.objects.filter(signup__isnull=True).count(), 1)
         # Once full, an earlier signup arriving later (e.g. a late import) does not take a spot.
         s = WaitlistSignup.objects.create(first_name="Late", email="late@example.com")
         WaitlistSignup.objects.filter(pk=s.pk).update(created_at=BASE - dt.timedelta(days=30))
         self.assertEqual(assign(), 0)
         self.assertFalse(WaitlistSignup.objects.get(email="late@example.com").founding_100)
+
+    def test_deleting_before_full_does_not_give_back_the_spot(self):
+        make_rows(10)
+        assign()
+        WaitlistSignup.objects.filter(email="row3@example.com").delete()
+        make_rows(95, start=10)
+        self.assertEqual(assign(), 90)  # 10 + 90 = 100 spots granted, one of them to a deleted row
+        self.assertEqual(WaitlistSignup.objects.filter(founding_100=True).count(), 99)
+        self.assertTrue(WaitlistSignup.objects.get(email="row100@example.com").founding_100)
+        self.assertFalse(WaitlistSignup.objects.get(email="row101@example.com").founding_100)
+
+    def test_spots_are_not_deletable_in_admin(self):
+        from django.contrib.admin.sites import site
+
+        ma = site._registry[FoundingSpot]
+        self.assertFalse(ma.has_delete_permission(None))
+        self.assertFalse(ma.has_add_permission(None))
+
+    def test_data_migration_backfills_existing_flags(self):
+        import importlib
+
+        from django.apps import apps
+
+        mig = importlib.import_module("waitlist.migrations.0005_founding_spot")
+        make_rows(5)
+        WaitlistSignup.objects.filter(email="row2@example.com").update(founding_100=True)  # flagged before 0005
+        mig.assign_existing(apps, None)
+        self.assertEqual(FoundingSpot.objects.count(), 5)
+        self.assertEqual(WaitlistSignup.objects.filter(founding_100=True).count(), 5)
+        mig.assign_existing(apps, None)  # idempotent
+        self.assertEqual(FoundingSpot.objects.count(), 5)
 
     def test_new_signups_fill_the_spots_as_they_arrive(self):
         cache.clear()

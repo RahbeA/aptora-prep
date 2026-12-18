@@ -10,7 +10,7 @@ from django.urls import path
 
 from .admin_csv import spreadsheet_safe
 from .importer import import_signups
-from .models import WaitlistSignup
+from .models import FoundingSpot, WaitlistSignup
 
 logger = logging.getLogger(__name__)
 
@@ -110,3 +110,20 @@ class WaitlistSignupAdmin(admin.ModelAdmin):
                     return redirect("admin:waitlist_waitlistsignup_changelist")
         context = {**self.admin_site.each_context(request), "opts": self.model._meta, "title": "Import signups from CSV"}
         return render(request, "admin/waitlist/waitlistsignup/import.html", context)
+
+
+@admin.register(FoundingSpot)
+class FoundingSpotAdmin(admin.ModelAdmin):
+    """Read-only: spots are append-only so the Founding 100 count never goes down."""
+
+    list_display = ["id", "signup", "granted_at"]
+    readonly_fields = ["signup", "granted_at"]
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False

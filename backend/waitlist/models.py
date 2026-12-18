@@ -46,3 +46,17 @@ class WaitlistSignup(models.Model):
 
     def __str__(self):
         return self.email
+
+
+class FoundingSpot(models.Model):
+    """Append-only: one row per Founding 100 spot ever granted (waitlist/founding.py). Rows are never
+    deleted, so the number of spots given out never goes down, even when a flagged signup is deleted."""
+
+    signup = models.OneToOneField(WaitlistSignup, null=True, blank=True, on_delete=models.SET_NULL, related_name="founding_spot")
+    granted_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["id"]
+
+    def __str__(self):
+        return f"Founding spot {self.pk}"

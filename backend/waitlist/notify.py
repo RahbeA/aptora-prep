@@ -111,7 +111,7 @@ def confirmation_message(signup):
     """Returns (subject, plain text body, HTML body) for the person who joined."""
     name = _one_line(signup.first_name, 80) or "there"
     subject = "You're on the Aptora waitlist"
-    paragraphs = ["Thanks for joining the Aptora waitlist. We'll email you when Aptora opens."]
+    paragraphs = ["Thanks for joining the Aptora waitlist. We'll keep you posted."]
     if signup.founding_100:
         paragraphs.append(
             "You're one of our first 100 signups, so you'll get Aptora Pro free for good. "
