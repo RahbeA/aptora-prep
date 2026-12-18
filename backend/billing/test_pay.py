@@ -840,3 +840,57 @@ class PayRound7Tests(Base):
         with self.captureOnCommitCallbacks(execute=True), mock.patch.object(cancel, "_stop", stop):
             self.close_under_13()
         self.assert_one_refund_and_one_email()
+
+
+@override_settings(SITE_URL="https://example.test")
+class PayFollowupTests(Base):
+    """After #55: emails only to active people, and a closure that can't fail."""
+
+    customer_on_row = False
+    close_under_13 = PayRound4Tests.close_under_13
+
+    def setUp(self):
+        super().setUp()
+        self.parent = make_user("dana@example.com", "parent")
+        Subscription.objects.update_or_create(user=self.parent, defaults={"stripe_customer_id": "cus_parent"})
+
+    def paid_by_parent(self, sub_id="sub_1"):
+        Subscription.objects.update_or_create(user=self.user, defaults={
+            "payer": self.parent, "stripe_subscription_id": sub_id, "status": "active",
+            "current_period_end": timezone.now() + timedelta(days=12)})
+
+    def test_a_suspended_parent_is_not_emailed_and_the_audit_says_to_reach_them_another_way(self):
+        from ops.models import AuditEvent
+
+        from .webhooks import PARENT_NOT_EMAILED_NOTICE
+
+        self.paid_by_parent()
+        type(self.parent).objects.filter(pk=self.parent.pk).update(is_active=False)
+        mail.outbox.clear()
+        with self.captureOnCommitCallbacks(execute=True):
+            self.close_under_13()
+        self.assertEqual(mail.outbox, [])
+        flag = AuditEvent.objects.get(action="billing.closed_account_canceled")
+        self.assertEqual((flag.after["needs_refund"], flag.after["notice"]), (True, PARENT_NOT_EMAILED_NOTICE))
+
+    def test_a_closure_whose_billing_cleanup_errors_still_closes_cleanly_and_is_audited(self):
+        from ops.models import AuditEvent
+
+        from . import cancel
+
+        self.paid_by_parent()
+        with mock.patch.object(cancel, "_stop", side_effect=RuntimeError("boom")):
+            self.close_under_13()  # still the 403 "account closed" answer, not a 500
+        self.assertFalse(type(self.user).objects.get(pk=self.user.pk).is_active)
+        self.assertTrue(AuditEvent.objects.filter(action="billing.cancel_failed", target_id=str(self.user.pk)).exists())
+
+    def test_a_parent_delete_does_not_email_a_suspended_student(self):
+        self.paid_by_parent()
+        type(self.user).objects.filter(pk=self.user.pk).update(is_active=False)  # suspended by ops
+        mail.outbox.clear()
+        self.c.force_login(self.parent)
+        with self.captureOnCommitCallbacks(execute=True):
+            res = self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json")
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
+        self.assertEqual(mail.outbox, [])
