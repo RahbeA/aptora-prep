@@ -2,18 +2,17 @@ import { Bookmark, Flag } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router";
 import { Guard } from "../../components/app/AppShell";
-import { AnswerChoice } from "../../components/ds/controls";
 import { Dialog, ErrorState } from "../../components/ds/feedback";
 import { withRadicals } from "../../components/ds/prose";
 import { DataTable } from "../../components/ds/table";
 import { DesmosCalculator } from "../../components/learn/DesmosCalculator";
 import { useTitle } from "../../components/learn/bits";
+import { ChoiceList, HighlightablePassage, QuestionNavigator, ReviewList, TestTimer, useTestTools, type Range3 } from "../../components/learn/testTools";
 import { ApiError } from "../../lib/api";
 import { learning, type ActTestState } from "../../lib/learning";
 import { paths } from "../../routes";
 import { PassageView, markedText } from "./ActDiagnostic";
 
-const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 const SECTION_NAME: Record<string, string> = { english: "English", math: "Math", reading: "Reading", science: "Science" };
 
 /** One ACT practice test sitting (full-length or a section). The server owns the clock and every answer. */
@@ -80,6 +79,7 @@ function Intro({ state, message, busy, error, onStart }: { state: ActTestState; 
         </p>
         <h1 className="text-[clamp(28px,4vw,36px)] font-extrabold">{SECTION_NAME[sec.key] || sec.name}</h1>
         <p className="font-semibold text-navy">{state.question_count ?? 0} questions · {sec.minutes} minutes</p>
+        {state.extended_time && <p className="text-sm text-slate" data-testid="extended-time">Time and a half, from your extended-time setting.</p>}
       </div>
       {sec.directions && <p className="leading-relaxed text-slate-600">{sec.directions}</p>}
       <p className="text-sm text-slate">
@@ -113,6 +113,8 @@ function Runner({ state, note, onState }: {
   const [busy, setBusy] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [saveError, setSaveError] = useState("");
+  const send = useCallback((u: Parameters<typeof learning.actTestTools>[1]) => learning.actTestTools(state.id, u), [state.id]);
+  const { tools, update } = useTestTools(state.tools, send, setSaveError);
   const questionRef = useRef<HTMLElement>(null);
   const passageRef = useRef<HTMLDivElement>(null);
   const deadline = useRef(Date.now() + (state.remaining_seconds ?? 0) * 1000);
@@ -227,41 +229,28 @@ function Runner({ state, note, onState }: {
         <h1 className="font-display text-lg font-bold">ACT {state.form} · {name}</h1>
         {/* The ACT allows a calculator on Math only. */}
         {sec.key === "math" && <DesmosCalculator storageKey={`aptora:desmos:act-test:${state.id}`} tag={String(q.id)} graph={graphs.current[q.id]} onGraph={onGraph} className="ml-auto" />}
-        <span role="timer" aria-label={`${Math.ceil(timeLeft / 60)} minutes left`} className={`font-mono text-lg font-bold tabular-nums ${timeLeft < 60 ? "text-red-600" : ""}`} data-testid="timer">{mmss(timeLeft)}</span>
+        <TestTimer timeLeft={timeLeft} />
       </header>
       {(note || saveError) && <p className="bg-amber-50 px-4 py-2 text-sm text-amber-800" role="status">{saveError || note}</p>}
       <main id="main" className={`mx-auto grid w-full flex-1 gap-4 p-4 min-[800px]:min-h-0 min-[800px]:grid-rows-[minmax(0,1fr)] ${passage ? "max-w-[1100px] min-[800px]:grid-cols-2" : "max-w-[640px]"}`}>
         {passage && (
           <div ref={passageRef} className="min-w-0 rounded-2xl border border-line bg-white p-4 min-[800px]:overflow-y-auto">
-            <PassageView passage={passage} questions={qs} current={q.num} />
+            <HighlightablePassage passageRef={passage.ref} current={q.num} ranges={tools.highlights[passage.ref] || []}
+              onChange={(ranges: Range3[]) => update({ tool: "highlights", passage: passage.ref, ranges })}>
+              <PassageView passage={passage} questions={qs} current={q.num} />
+            </HighlightablePassage>
           </div>
         )}
         <section ref={questionRef} aria-label="Question" className="flex min-w-0 scroll-mt-20 flex-col gap-3 rounded-2xl border border-line bg-white p-4 min-[800px]:overflow-y-auto">
-          <nav className="flex flex-wrap gap-1.5" aria-label="Question navigator" data-testid="navigator">
-            {qs.map((item, idx) => {
-              const a = answers[item.id];
-              const cls = a?.flagged ? "border-amber-500 bg-amber-50" : a?.choice != null ? "border-blue-deep bg-sky" : "border-line bg-white";
-              return (
-                <button key={item.id} type="button" aria-current={idx === i ? "step" : undefined}
-                  aria-label={`Question ${item.num}${a?.choice != null ? ", answered" : ", blank"}${a?.flagged ? ", flagged" : ""}`}
-                  onClick={() => setI(idx)}
-                  className={`size-8 cursor-pointer rounded-lg border text-xs font-bold ${cls} ${idx === i ? "ring-2 ring-blue-deep" : ""}`}>
-                  {item.num}
-                </button>
-              );
-            })}
-          </nav>
+          <QuestionNavigator current={i} onGo={setI}
+            items={qs.map((item) => ({ key: item.id, label: item.num, answered: answers[item.id]?.choice != null, flagged: Boolean(answers[item.id]?.flagged) }))} />
           <p className="text-xs font-semibold text-slate" data-testid="question-number">Question {q.num} of {qs.length}</p>
           <div className="font-medium leading-relaxed">{markedText(q.stem || "")}</div>
           {q.table && <div className="overflow-x-auto"><DataTable table={q.table} /></div>}
-          <div className="flex flex-col gap-2" role="radiogroup" aria-label="Answer">
-            {q.choices.map((c, k) => (
-              <AnswerChoice key={`${q.id}-${k}`} letter={q.letters[k] || "ABCDE"[k]} state={live.choice === k ? "selected" : "default"} radio
-                onClick={() => void save(q.id, { choice: k })}>
-                {withRadicals(c)}
-              </AnswerChoice>
-            ))}
-          </div>
+          <ChoiceList qid={q.id} letters={q.letters} choices={q.choices} choice={live.choice} render={withRadicals}
+            eliminated={tools.eliminated[String(q.id)] || []}
+            onChoose={(k) => void save(q.id, { choice: k })}
+            onEliminate={(choices) => update({ tool: "eliminated", question: q.id, choices })} />
           <div className="flex flex-wrap gap-2">
             <button type="button" aria-pressed={live.guessed} onClick={() => void save(q.id, { guessed: !live.guessed })} className={`btn btn-secondary min-h-10 text-sm ${live.guessed ? "border-blue-deep! bg-sky! text-blue-deep!" : ""}`}>
               <Flag className={`size-4 ${live.guessed ? "fill-current" : ""}`} aria-hidden="true" /> I guessed
@@ -303,18 +292,3 @@ function Runner({ state, note, onState }: {
   );
 }
 
-/** Question numbers to go back to before submitting (blank or flagged). */
-function ReviewList({ label, items, onGo }: { label: string; items: { num: number; idx: number }[]; onGo: (idx: number) => void }) {
-  if (!items.length) return null;
-  return (
-    <div className="mt-3" data-testid={`review-${label.toLowerCase()}`}>
-      <p className="text-xs font-semibold text-slate">{label}</p>
-      <div className="mt-1 flex flex-wrap gap-1.5">
-        {items.map(({ num, idx }) => (
-          <button key={idx} type="button" onClick={() => onGo(idx)} aria-label={`Go to question ${num}`}
-            className="size-8 cursor-pointer rounded-lg border border-line bg-white text-xs font-bold hover:border-blue-deep">{num}</button>
-        ))}
-      </div>
-    </div>
-  );
-}
