@@ -24,6 +24,11 @@ EXPORT_FIELDS = [
     "utm_campaign",
     "referrer",
     "referred_by_code",
+    "utm_content",
+    "utm_term",
+    "series",
+    "ep",
+    "landing_path",
     "source_content",
     "source_score",
     "created_at",
@@ -50,10 +55,12 @@ class WaitlistSignupAdmin(admin.ModelAdmin):
         "source_content",
         "source_score",
         "utm_source",
+        "series",
+        "ep",
         "signup_location",
         "created_at",
     ]
-    list_filter = ["source_content", "role", "utm_source", "signup_location", "created_at"]
+    list_filter = ["source_content", "role", "utm_source", "series", "signup_location", "created_at"]
     search_fields = ["email", "first_name"]
     actions = [export_csv]
     change_list_template = "admin/waitlist/waitlistsignup/change_list.html"
