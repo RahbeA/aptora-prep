@@ -1,0 +1,211 @@
+{
+  "unit_id": "ACT-ENG-U02",
+  "skill_id": "ACT-ENG-U02-S06",
+  "lesson_slug": "act-eng-ordering-paragraphs-in-an-essay-legacy-item-type",
+  "questions": [
+    {
+      "slug": "act-eng-u02-s06-check-recipe",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Paragraph 2's 'These notes' needs an earlier mention of notes, which is the index cards in Paragraph 3. Putting Paragraph 3 before Paragraph 2 lets it answer the never-written-down recipe and set up 'These notes'; it can't open the essay, since 'him' needs the grandfather introduced first."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Paragraph 2 refers to 'These notes', which needs an antecedent; the index cards in Paragraph 3 supply it. So the order should be 1 (never written down), 3 (I wrote it down), 2 (the notes now hang framed). Leaving it last leaves 'These notes' pointing at nothing."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u02-s06-check-clues-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "trap": "misplaced_paragraph"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "'However' signals a contrast, so a paragraph praising the plan must come first. 'The second experiment' needs the first experiment before it, and 'Ten years later' needs an earlier event to count from."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "'However, the plan had a flaw' signals a contrast, so something positive about the plan must come right before it. 'The second experiment' assumes the reader has already read about the first experiment. 'Ten years later' needs an earlier event to count from."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u02-s06-check-order-steps",
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "trap": "misplaced_paragraph"
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "The full shelter is the problem; 'To fix this' points back to it; 'Within a month' reports the result of the market visits; 'That success' refers back to the forty adoptions and ends with permanent funding."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "The problem comes first (the shelter was \"so full\"), and \"To fix this\" brings in the solution. \"Within a month... forty dogs\" gives the result, and \"That success\" points back to it, so it comes last."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u02-s06-check-lake-spot",
+      "key": {
+        "wrong_step": 2,
+        "fix": "A: \"Their data\" points back to the students testing the water in Paragraph 2, so Paragraph 3 must follow it, where it is now.",
+        "trap": "misplaced_paragraph"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "'Their data' refers to the students testing water in Paragraph 2, so Paragraph 3 stays where it is: A."
+        },
+        "work": "Step 0 correctly spots the pointer 'Their data.' Step 2 ignores it, using a made-up rule that the most important event opens the essay. The data must come after the students in Paragraph 2 start testing, and the fix comes before today's swim race."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "\"Their data\" points back to the students in Paragraph 2, and the pipes must be fixed before the lake can host a race, so Paragraph 3 stays where it is (A)."
+        },
+        "work": "Steps 0 and 1 correctly notice the pointer 'Their data' and what the paragraph says. Step 2 uses a made-up rule ('the most important event should open an essay') and ignores the pointer. 'Their' needs the students to come first, and the cleanup has to come before the swim race, so the paragraph stays between them."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u02-s06-mastery-violin",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "'Those first lessons' refers back to the lessons Ana begged for at six, and the struggle happened before she was fifteen. So Paragraph 3 belongs right after Paragraph 1; moving it after Paragraph 2 breaks the time order."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "\"Those first lessons\" refers to the lessons Ana \"begged for\" at six, and the struggle comes before she reached the orchestra at fifteen. So Paragraph 3 goes right after Paragraph 1. Before Paragraph 1, \"Those\" would have nothing to refer to. After Paragraph 2 would break the time order."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u02-s06-mastery-bridge",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Paragraph 2's 'the bridge's high toll' needs the bridge introduced first, and the 1958 opening comes before the 1975 toll removal. So Paragraph 3 belongs before Paragraph 2."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Paragraph 2 says 'the bridge's high toll' and P4 mentions the toll being removed, but the bridge isn't introduced until P3. Moving P3 before P2 gives the order ferry, bridge opens, toll keeps families on the ferry, toll removed. Putting P3 after P4 or first breaks the chronology."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u02-s06-mastery-garden",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "'Building it' refers to the garden the club proposed in Paragraph 2, and two years of building come before 'This garden now grows' lettuce. So Paragraph 4 goes after Paragraph 2; leaving it last puts building after the harvest."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Building the garden comes after it was proposed (P2) and before it produced lettuce (P3), and 'Building it' needs 'a garden' as its antecedent. P3's 'This garden' still points back cleanly. Leaving P4 last puts the construction after the payoff, and placing it before P1 gives 'it' no referent."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u02-s06-mastery-market",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "'The first big change' must come before Paragraph 2's 'The other change,' and after the market's start in Paragraph 1. So Paragraph 4 goes after Paragraph 1."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Paragraph 4 announces 'The first big change', and Paragraph 2 begins 'The other change', so Paragraph 4 must come right after the opening Paragraph 1 and before Paragraph 2. Leaving it last puts 'first' after 'other' and after 'Today'."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u02-s06-mastery-whale",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "'The crew's photographs' refers to the fishing crew's 2019 sighting, and spreading 'within days' comes before the years of tracking 'Since then.' So Paragraph 3 belongs right after Paragraph 1."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "The photographs were taken by the crew that 'spotted a white humpback whale' in Paragraph 1, and Paragraph 2 jumps ahead to 'Since then', so Paragraph 3 belongs right after Paragraph 1. Putting it first would mention 'the crew's photographs' before the crew is introduced."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

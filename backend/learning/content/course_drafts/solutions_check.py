@@ -7,7 +7,8 @@ questions (same slugs, same order) with the lesson's current key:
   mcq -> `answer` (choice index), spr -> `spr_answers` (list), other kinds -> `key` (object).
 `agree: true` is only allowed when both solvers' answers match the key (for highlight, every sentence
 a solver picks must be one the key accepts). A disagreement needs notes.
-Prints a per-unit summary: questions, agreed, disagreed.
+Prints a per-unit summary: questions, agreed, disagreed, and how many questions have identical
+solver_a and solver_b work text (a sign the solves weren't independent; reported, not an error).
 """
 import argparse
 import json
@@ -105,7 +106,7 @@ class Check:
             extra = sorted(set(have) - set(want), key=str)
             self.err(where, f"questions don't match the lesson (missing {missing}, extra {extra}, or out of order)")
         by_slug = {q.get("slug"): q for q in lqs}
-        tally = self.summary.setdefault(unit, [0, 0, 0])
+        tally = self.summary.setdefault(unit, [0, 0, 0, 0])
         for sq in sqs:
             if not isinstance(sq, dict):
                 self.err(where, "every question entry must be an object")
@@ -131,6 +132,9 @@ class Check:
                 self.err(qw, "agree must be true or false and notes a string")
                 continue
             tally[0] += 1
+            wa, wb = (sq[s].get("work") if isinstance(sq[s], dict) else None for s in ("solver_a", "solver_b"))
+            if isinstance(wa, str) and wa.strip() and " ".join(wa.split()) == " ".join(str(wb).split()):
+                tally[3] += 1
             if sq["agree"]:
                 tally[1] += 1
                 ok = all(isinstance(sq[s], dict) and matches(lq.get("kind"), sq[s].get("answer"), key)
@@ -155,15 +159,16 @@ def main(argv=None):
     a = ap.parse_args(argv)
     c = Check(a.root)
     files = c.run()
-    print(f"{'unit':<16}{'questions':>10}{'agreed':>8}{'disagreed':>11}")
-    for unit, (n, ok, bad) in sorted(c.summary.items()):
-        print(f"{unit:<16}{n:>10}{ok:>8}{bad:>11}")
+    print(f"{'unit':<16}{'questions':>10}{'agreed':>8}{'disagreed':>11}{'same work':>11}")
+    for unit, (n, ok, bad, same) in sorted(c.summary.items()):
+        print(f"{unit:<16}{n:>10}{ok:>8}{bad:>11}{same:>11}")
     if c.errors:
         print("\n".join(c.errors))
         print(f"{len(c.errors)} problem(s) in {len(files)} solutions file(s)")
         return 1
-    total = [sum(v[i] for v in c.summary.values()) for i in range(3)]
-    print(f"OK: {len(files)} solutions files, {total[0]} questions, {total[1]} agreed, {total[2]} disagreed")
+    total = [sum(v[i] for v in c.summary.values()) for i in range(4)]
+    print(f"OK: {len(files)} solutions files, {total[0]} questions, {total[1]} agreed, {total[2]} disagreed, "
+          f"{total[3]} with identical solver work")
     return 0
 
 

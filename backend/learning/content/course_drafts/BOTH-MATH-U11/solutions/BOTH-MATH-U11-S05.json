@@ -1,0 +1,237 @@
+{
+  "unit_id": "BOTH-MATH-U11",
+  "skill_id": "BOTH-MATH-U11-S05",
+  "lesson_slug": "both-math-central-and-inscribed-angles-chords-and-tangents",
+  "questions": [
+    {
+      "slug": "both-math-u11-s05-check-inscribed",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "With C on the major arc, angle ACB is inscribed in the same minor arc AB that the 124 degree central angle cuts off. An inscribed angle is half its arc, so 124/2 = 62. 118 would come from wrongly using the supplement of the central angle."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "An inscribed angle is half its intercepted arc. C is on the major arc, so angle ACB cuts off the minor arc AB = 124°, and ACB = 124/2 = 62°. 124° copies the central angle. 118° = 180 - 62 would be the angle from a point on the minor arc. 236° is the major arc itself."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s05-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "wrong_angle"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "A central angle equals its arc, 80 degrees, while an inscribed angle is half its arc, 40 degrees. A tangent is perpendicular to the radius at the point of tangency, so 90 degrees. A semicircle is a 180 degree arc, so its central angle is 180; 160 would double the inscribed rule wrongly."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "A central angle equals its arc, so 80°. An inscribed angle is half its arc, 80/2 = 40°. A tangent is perpendicular to the radius at the point of tangency, so 90°. A semicircle is a 180° arc, so its central angle is 180°. 160° (doubling instead of halving) is left over."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s05-check-chord",
+      "key": [
+        "24"
+      ],
+      "solver_a": {
+        "answer": "24",
+        "work": "The perpendicular from the center bisects the chord, so half-chord = sqrt(13^2 - 5^2) = sqrt(144) = 12. The full chord is 2 x 12 = 24; stopping at 12 gives only half."
+      },
+      "solver_b": {
+        "answer": "24",
+        "work": "The perpendicular from the center bisects the chord, so the half-chord is √(13² - 5²) = √(169 - 25) = √144 = 12. The full chord is 2 × 12 = 24."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s05-check-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "d^2 + 8^2 = 10^2, so d^2 = 36 and d = 6",
+        "trap": "formula_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "The radius is the hypotenuse: 10^2 = d^2 + 8^2, so d^2 = 36 and d = 6."
+        },
+        "work": "Step 0 correctly halves the chord to 8. Step 1 adds the squares as if d were the hypotenuse, but the radius 10 connects center to chord endpoint and is the longest side. A distance of 12.8 exceeding the radius 10 is impossible, confirming the error."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "The radius is the hypotenuse: d^2 + 8^2 = 10^2, so d^2 = 36 and d = 6."
+        },
+        "work": "Step 0 is right: the perpendicular bisects the chord into halves of 8. In the right triangle the radius 10 is the hypotenuse, so d^2 = 100 - 64 = 36 and d = 6. Step 1 adds instead of subtracts, giving a distance (12.8) larger than the radius, which is impossible."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s05-m-diameter",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "An angle inscribed in a semicircle is a right angle, so angle H, opposite diameter FG, is 90 degrees. Then G = 180 - 90 - 34 = 56. Choice 34 assumes the triangle is isosceles, which nothing says."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "An inscribed triangle with a diameter as a side has a right angle opposite it, so angle H = 90°. Then G = 180 - 90 - 34 = 56°. 146° is 180 - 34, which ignores the right angle."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s05-m-tangent",
+      "key": [
+        "12"
+      ],
+      "solver_a": {
+        "answer": "12",
+        "work": "The radius to the tangent point is perpendicular to the tangent, so triangle OVW is right with hypotenuse OW = 15. WV = sqrt(15^2 - 9^2) = sqrt(144) = 12; adding the squares instead would give about 17.5."
+      },
+      "solver_b": {
+        "answer": "12",
+        "work": "The radius to V is perpendicular to the tangent, so OV = 9, OW = 15 and WV is a leg: WV^2 = 15^2 - 9^2 = 225 - 81 = 144, so WV = 12."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s05-m-algebra",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "An inscribed angle is half its arc: 2(3x - 5) = 4x + 30, so 6x - 10 = 4x + 30 and x = 20. The arc is 4(20) + 30 = 110 degrees, and the angle 55 checks as half. Choice 55 is the angle, not the arc asked for."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "An inscribed angle is half its arc, so 2(3x - 5) = 4x + 30, which gives 6x - 10 = 4x + 30 and x = 20. The arc is 4(20) + 30 = 110°, and the angle is 55°, which checks as half. 55° is the angle, not the arc, and 20 is just x."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s05-m-tangent-angle",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "A tangent meets the radius at a right angle, so angle OAP = 90 degrees. Then angle AOP = 180 - 90 - 28 = 62. Choice 28 copies the given angle, and 152 subtracts only 28 from 180."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "A tangent is perpendicular to the radius at the point of tangency, so angle OAP = 90. Then angle AOP = 180 - 90 - 28 = 62. 152 would come from ignoring the right angle (180 - 28)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s05-m-diameter-from-chord",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Half the chord is 15, and the distance 8 is the other leg, so r = sqrt(15^2 + 8^2) = sqrt(289) = 17. The question asks for the diameter, 2 x 17 = 34; 17 is the radius trap."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The center's perpendicular bisects the chord, giving a right triangle with legs 15 and 8, so r = sqrt(225 + 64) = 17 and the diameter is 34. 17 is the radius, a common trap."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s05-m-quadrilateral",
+      "key": [
+        "135"
+      ],
+      "solver_a": {
+        "answer": "135",
+        "work": "Opposite angles of a cyclic quadrilateral add to 180, so A + C = 180 with A = 3C. Then 4C = 180, C = 45, and A = 135; using 360 instead would wrongly give 270."
+      },
+      "solver_b": {
+        "answer": "135",
+        "work": "Opposite angles of a cyclic quadrilateral are supplementary: A + C = 180. With A = 3C, 4C = 180, so C = 45 and A = 135. Answering 45 would give angle C instead of A."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s05-m-central",
+      "key": [
+        "94"
+      ],
+      "solver_a": {
+        "answer": "94",
+        "work": "A central angle is twice an inscribed angle that cuts off the same arc, so ROS = 2 x 47 = 94 degrees. Halving instead, 23.5, reverses the relationship."
+      },
+      "solver_b": {
+        "answer": "94",
+        "work": "A central angle is twice the inscribed angle that subtends the same arc: 2 x 47 = 94. Answering 47 would treat them as equal, and 23.5 halves instead of doubling."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

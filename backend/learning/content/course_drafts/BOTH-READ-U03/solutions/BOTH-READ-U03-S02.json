@@ -1,0 +1,182 @@
+{
+  "unit_id": "BOTH-READ-U03",
+  "skill_id": "BOTH-READ-U03-S02",
+  "lesson_slug": "both-read-using-data-from-tables-and-graphs-with-a-text",
+  "questions": [
+    {
+      "slug": "both-read-u03-s02-check-library-evening",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The evening column for 2021 (the first year) is 6,800 and for 2023 (the third year) is 12,300. Choice 1 starts at 2022's 9,600, and choices 2 and 3 use the daytime and total columns."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Evening visits are the third column: 6,800 in 2021 and 12,300 in 2023. 9,600 to 12,300 starts at the second year, 41,200 to 41,500 is daytime, and 48,000 to 53,800 is total visits."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u03-s02-check-marsh-contradict",
+      "key": {
+        "sentences": [
+          5
+        ],
+        "trap": "partial_data"
+      },
+      "solver_a": {
+        "answer": {
+          "sentences": [
+            5
+          ]
+        },
+        "work": "Sentence 5 claims great blue herons 'rose every year,' but the table shows 3, 5, 4, 8, a drop from 5 to 4 between 2020 and 2021. The blackbird and marsh wren sentences match their columns (64, 81, 97, 120 and 0, 2, 7, 15)."
+      },
+      "solver_b": {
+        "answer": {
+          "sentences": [
+            5
+          ]
+        },
+        "work": "The table shows herons at 3, 5, 4, 8, so they fell from 5 to 4 in 2021. That contradicts 'Great blue herons rose every year as well'. Blackbirds (64, 81, 97, 120) and wrens (0, 2, 7, 15) match their sentences."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u03-s02-check-method-order",
+      "key": {
+        "order": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "trap": "partial_support"
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            2,
+            3,
+            0,
+            1
+          ]
+        },
+        "work": "First underline the claim and all its parts, then find the matching row and column, then read the numbers and units, and last cross out choices with a wrong number or only partial support. Eliminating choices before you know the claim and numbers would have nothing to check against."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            2,
+            3,
+            0,
+            1
+          ]
+        },
+        "work": "First mark the claim so you know what the data must support, then locate the matching row and column, then read those numbers with units, and only then eliminate choices that misquote or cover only part of the claim. Eliminating first would have nothing to test against."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u03-s02-check-seeds-support",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "The claim has two parts. Choice 1 covers both: 3.0 days at 34 degrees versus 9.5 at 10 shows faster sprouting, and 21 sprouted at 34 versus 45 at 26 shows the drop-off. Choice 2 gives only the speed half, and choice 3 misreads the table, since 21 sprouted at 34 degrees, not 10 (10 degrees had 38)."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The claim has two parts: faster sprouting with warmth and a drop-off at the hottest tray. Choice 1 gives both (3.0 vs 9.5 days, but only 21 seeds vs 45). Choice 2 covers only the speed half, and choice 3 misstates the 10°C count, which is 38."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u03-s02-mastery-seeds-best",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Only 26 and 34 degrees sprouted in under four days (3.5 and 3.0). Of those, only 26 degrees had at least 40 seeds sprout (45); 34 degrees had just 21. 18 degrees had the most seeds (46) but took 5.0 days, failing the speed condition."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Fewer than four days means 26°C (3.5) or 34°C (3.0). Of those, only 26°C has at least 40 sprouted (45); 34°C has just 21. 18°C fails the speed test at 5.0 days."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u03-s02-mastery-library-director",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "To show added visitors rather than shifted ones, evening visits must rise while daytime holds: evening rose 12,300 minus 6,800 = 5,500 while daytime stayed 40,900 to 41,500. Choice 1 shows only the evening rise, which could still come from daytime visitors moving, and choice 2 is false since daytime dipped by just 300 then rose."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "To show added visitors rather than shifted ones, you need evening visits going up while daytime visits hold steady. D gives both: evening +5,500 (6,800 to 12,300) and daytime flat at 40,900-41,500. B shows only the evening rise, which could also be people shifting from daytime. C is false: daytime fell 300 and then rose 600."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u03-s02-mastery-festival-support",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Both columns rose every season: park from 6.5 to 14.6 thousand and indoor from 18.2 to 19.0 to 20.4 to 21.7 thousand, so park growth did not come at indoor expense. Choice 2 gives only park growth, and choice 3 is false, since the park audience grew rather than shrank."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "To show the park shows didn't pull people away from indoor plays, the data has to show indoor attendance held up or grew while park attendance grew. Choice 1 says both grew every season (18,200 to 21,700 and 6,500 to 14,600), which does that. Choice 0's size comparison and choice 2's park-only growth don't address indoor audiences. Choice 3 misreads the table, since the park audience rose."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u03-s02-mastery-festival-combined",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "The table is in thousands: 2018 indoor 20.4 plus park 12.1 equals 32.5 thousand, or 32,500 people. Choice 3 (36,300) is the 2019 total, 21.7 plus 14.6, and choice 1 (8,300) is the difference 20.4 minus 12.1."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "In 2018 the audiences were 20.4 and 12.1 thousand: 20.4 + 12.1 = 32.5 thousand, or 32,500 people. 3,250 misplaces the decimal, and 36,300 uses the 2019 figures (21.7 + 14.6)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u03-s02-mastery-marsh-herons",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "The heron column reads 3, 5, 4, 8: up overall from 3 to 8 with a dip from 5 to 4 between 2020 and 2021. Choice 1 ignores that dip, choice 0 uses the marsh wren column, and choice 2 has the 2021 and 2022 values swapped."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "The heron counts are 3, 5, 4, 8: overall up from 3 to 8 with a dip from 5 to 4 in 2021. 'Rose in every count' ignores the dip, '0 to 15' are the wren numbers, and the '8 in 2021 to 4 in 2022' choice reverses the years."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-read-u03-s02-mastery-marsh-newcomers",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Only marsh wrens were absent at first (0 in 2019) and then appeared, rising to 15 by 2022, which shows a species newly using the site. Blackbirds and herons were already present in 2019, and choice 2 misstates the 2019 wren count as 2."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "The claim is about species that 'did not use the site before', so the data must show one going from none to some. Marsh wrens were 0 in 2019 and 15 in 2022. Choice 2 misquotes 2019 as 2, and blackbirds and herons were already present in 2019."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
