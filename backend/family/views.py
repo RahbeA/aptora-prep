@@ -246,8 +246,8 @@ def _preview_name(user):
 
 
 BAD_JOIN = "That code or link doesn't work. Check the code, or ask your parent for a new one."
-TOO_MANY = ("Too many wrong codes today. Ask your parent to send you their invite link (it still works), or try "
-            "a code again tomorrow.")
+TOO_MANY = ("Too many tries from this account or network. Codes are paused for the next 24 hours. Your parent's "
+            "invite link still works.")
 
 
 class JoinView(StudentSideView):
@@ -261,6 +261,13 @@ class JoinView(StudentSideView):
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = "family_join"
 
+    def get_throttles(self):
+        # A valid signed invite link can't be guessed: it skips the hourly throttle as well as the daily cap.
+        data = self.request.data if isinstance(self.request.data, dict) else {}
+        token = data.get("token")
+        self._token_parent = linking.parent_from_token(token) if token else None
+        return [] if self._token_parent else super().get_throttles()
+
     def post(self, request):
         from ops.audit import client_ip, record
 
@@ -270,7 +277,7 @@ class JoinView(StudentSideView):
         ip = client_ip(request)
         token = request.data.get("token")
         # A valid signed invite link can't be guessed, so it never counts and is never capped.
-        parent = linking.parent_from_token(token) if token else None
+        parent = getattr(self, "_token_parent", None) if token else None
         if parent is None:
             if not linking.reserve(user.id, ip):  # counts this attempt; given back below if the code is right
                 return Response({"detail": TOO_MANY, "code": "too_many"}, status=429)

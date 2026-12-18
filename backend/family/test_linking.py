@@ -322,6 +322,27 @@ class Round4Tests(Base):
                                   status=ParentLink.Status.ENDED)  # ended rows don't count
 
 
+class Round5Tests(Base):
+    def test_a_valid_invite_link_skips_the_hourly_throttle(self):
+        from rest_framework.throttling import ScopedRateThrottle
+
+        token = self.code()["token"]
+        with mock.patch.dict(ScopedRateThrottle.THROTTLE_RATES, {"family_join": "2/hour"}):
+            for _ in range(2):
+                self.post(self.student, "/api/family/join/", code="ZZZZZZ")
+            self.assertEqual(self.post(self.student, "/api/family/join/", code="ZZZZZZ").status_code, 429)  # throttled
+            self.assertEqual(self.post(self.student, "/api/family/join/", token="x" * 30).status_code, 429)  # bad link too
+            self.assertEqual(self.post(self.student, "/api/family/join/", token=token).status_code, 200)  # preview
+            self.assertEqual(self.post(self.student, "/api/family/join/", token=token, accept=True, share=SHARE).status_code, 200)
+
+    def test_the_daily_cap_message(self):
+        for _ in range(linking.FAILS_PER_USER):
+            self.post(self.student, "/api/family/join/", code="ZZZZZZ")
+        detail = self.post(self.student, "/api/family/join/", code="ZZZZZZ").json()["detail"]
+        self.assertIn("Too many tries from this account or network", detail)
+        self.assertIn("for the next 24 hours", detail)
+
+
 class ConcurrentGuessTests(TransactionTestCase):
     """Run against Postgres: the row locks are what make the cap hold."""
 
@@ -433,3 +454,35 @@ class ConcurrentAcceptTests(TransactionTestCase):
                 t.join()
         self.assertEqual(ParentLink.objects.filter(parent=parent, student=student, status=ParentLink.Status.ACTIVE).count(), 1)
         self.assertEqual(codes, {"accept": 200, "join": 400})  # the join sees the connection; no 500 from the backstop
+
+
+class DuplicateActiveLinkMigrationTests(TransactionTestCase):
+    """family/0004 ends every active link per (parent, student) but the oldest before adding the constraint."""
+
+    def test_duplicates_are_ended_before_the_constraint(self):
+        from django.db import connection
+        from django.db.migrations.executor import MigrationExecutor
+
+        executor = MigrationExecutor(connection)
+        executor.migrate([("family", "0003_join_guess_count")])
+        apps = executor.loader.project_state([("family", "0003_join_guess_count")]).apps
+        Link, U = apps.get_model("family", "ParentLink"), apps.get_model(*User._meta.label.split("."))
+        p = U.objects.create(username="mp@example.com", email="mp@example.com")
+        s1 = U.objects.create(username="ms@example.com", email="ms@example.com")
+        s2 = U.objects.create(username="ms2@example.com", email="ms2@example.com")
+        now = timezone.now()
+        oldest = Link.objects.create(parent=p, student=s1, email="ms@example.com", student_name="S", status="active",
+                                     created_at=now - timedelta(days=2))
+        newer = [Link.objects.create(parent=p, student=s1, email="ms@example.com", student_name="S", status="active",
+                                     created_at=now - timedelta(days=1)) for _ in range(2)]
+        other = Link.objects.create(parent=p, student=s2, email="ms2@example.com", student_name="T", status="active")
+        ended = Link.objects.create(parent=p, student=s1, email="ms@example.com", student_name="S", status="ended")
+
+        executor = MigrationExecutor(connection)
+        executor.loader.build_graph()
+        executor.migrate(executor.loader.graph.leaf_nodes())
+        status = dict(ParentLink.objects.values_list("id", "status"))
+        self.assertEqual(status[oldest.id], "active")
+        self.assertEqual([status[l.id] for l in newer], ["ended", "ended"])
+        self.assertEqual((status[other.id], status[ended.id]), ("active", "ended"))
+        self.assertTrue(all(ParentLink.objects.get(pk=l.id).ended_at for l in newer))

@@ -88,8 +88,19 @@ with one and scale workers via `WEB_CONCURRENCY` once the cutover is done.
 `deploy/start.sh` (or `gunicorn config.wsgi`), and point Caddy at it. **Set `NUM_PROXIES=1` behind Caddy.**
 Without it (the default off Railway is `0`) every request appears to come from `127.0.0.1`, so per-IP limits
 (sign-in throttles, the parent-code guess cap) treat all visitors as one address and the audit log loses
-real IPs. Caddy's `reverse_proxy` appends the client address to `X-Forwarded-For`, which is the one hop
-Django then trusts. Use `2` if another proxy (e.g. Cloudflare) sits in front of Caddy.
+real IPs. By default Caddy's `reverse_proxy` **replaces** any incoming `X-Forwarded-For` with the address that
+connected to it, so with Caddy alone that one value is the client and `NUM_PROXIES=1` is right.
+Behind Cloudflare, Caddy only sees Cloudflare's addresses. Set `NUM_PROXIES=2` **and** tell Caddy to trust
+Cloudflare, so it keeps Cloudflare's header and appends to it instead of replacing it. Put this in the global
+options block at the top of the Caddyfile, with Cloudflare's current ranges from https://www.cloudflare.com/ips/:
+```
+{
+	servers {
+		trusted_proxies static <Cloudflare IPv4 and IPv6 ranges>
+	}
+}
+```
+Without `trusted_proxies`, every visitor would appear to come from a Cloudflare address.
 
 ## Accounts
 
