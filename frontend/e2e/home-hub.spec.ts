@@ -19,3 +19,15 @@ for (const width of [1280, 375]) {
     await expect(page).toHaveURL(/\/actillion$/);
   });
 }
+
+// P1d: Ask Ace is off for launch (FEATURE_TUTOR unset). No nav entry, and the tutor page is not found.
+test("Ask Ace is hidden at launch", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await login(page, "dx1.strong@aptora.test");
+  await page.goto("/app/dashboard");
+  await expect(page.getByRole("link", { name: "Practice" }).first()).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole("link", { name: /Ask Ace/ })).toHaveCount(0);
+  await page.goto("/app/tutor");
+  await expect(page.getByRole("heading", { name: "This page skipped the test." })).toBeVisible({ timeout: 60_000 });
+});

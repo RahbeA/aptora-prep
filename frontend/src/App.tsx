@@ -16,6 +16,7 @@ import FAQ from "./pages/FAQ";
 import Home from "./pages/Home";
 import Legal from "./pages/Legal";
 import NotFound from "./pages/NotFound";
+import { FEATURE_TUTOR } from "./lib/features";
 import Parents from "./pages/Parents";
 import Pricing from "./pages/Pricing";
 import Waitlist from "./pages/Waitlist";
@@ -136,8 +137,8 @@ export default function App() {
         <Route path={paths.assessments} element={<AssessmentsPage />} />
         <Route path={paths.games} element={<GamesPage />} />
         <Route path="/app/games/:slug" element={<GamePage />} />
-        <Route path={paths.tutor} element={<Tutor />} />
-        <Route path="/app/tutor/:id" element={<Tutor />} />
+        <Route path={paths.tutor} element={FEATURE_TUTOR ? <Tutor /> : <NotFound />} />
+        <Route path="/app/tutor/:id" element={FEATURE_TUTOR ? <Tutor /> : <NotFound />} />
         <Route path={paths.progress} element={<ProgressPage />} />
         <Route path={paths.skills} element={<SkillsPage />} />
         <Route path="/app/skills/:skill" element={<SkillPage />} />
