@@ -332,3 +332,6 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · F8b · #77 · Scheduled-job edge fixes: digests stop cleanly when email is switched off mid-run, a failed report releases its claim, rehearsal runs use per-run PID files.
 - 2026-12-18 · decision · — · The tutor API is gated server-side behind a FEATURE_TUTOR setting (404 when off) for launch, not only hidden in the UI (orchestrator).
 - 2026-12-18 · decision · — · Lessons describe the SAT transitions question in our own words and never claim our reworded stem is what the real test says (orchestrator).
+- 2026-12-18 · L3-read · #68 · 11 Reading draft lessons with the fact_as_opinion trap code; content review solved a 25% sample blind (33/33 keys matched).
+- 2026-12-18 · decision · — · Invented people quoted in news-style practice passages also carry the made-up-study note (orchestrator).
+- 2026-12-18 · decision · — · Stock official-test stem wording (e.g. 'the paragraph would primarily lose') is replaced with our own phrasing, same as the College Board stems (orchestrator).
