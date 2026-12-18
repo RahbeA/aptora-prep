@@ -90,7 +90,7 @@ export default function Parents() {
             ["Get the Sunday summary", "A short weekly email, plus a dashboard you can check any time. No daily alerts unless you turn them on."],
           ].map(([title, body], i) => (
             <li key={title} className="flex flex-col gap-2.5 pr-6 pt-6">
-              <span className="font-display text-sm font-bold text-blue">0{i + 1}</span>
+              <span className="font-display text-sm font-bold text-blue-ink">0{i + 1}</span>
               <h3 className="text-[22px] font-bold">{title}</h3>
               <p className="text-[15px] leading-relaxed text-slate">{body}</p>
             </li>

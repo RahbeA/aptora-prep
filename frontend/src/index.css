@@ -5,6 +5,9 @@
 @theme {
   --color-blue: #3478f6;
   --color-blue-deep: #2563eb;
+  /* Brand blue for small text (under 24px, or 18.66px bold). Same hue as --color-blue, darker:
+     4.93:1 on white and 4.53:1 on sky, where #3478f6 is 4.07:1. Keep --color-blue for buttons, big text and graphics. */
+  --color-blue-ink: #1a66f5;
   --color-navy: #101c38;
   --color-sky: #f0f6ff;
   --color-slate: #5e6e84; /* a11y: 4.5:1 on the light blue and slate tints (was #64748b) */
@@ -210,3 +213,9 @@ html.a11y-dyslexia .font-passage { font-family: Verdana, Tahoma, "Segoe UI", san
 
 /* Admin console table density (Settings > Preferences) */
 .ops-compact .ops-table td { padding-top: 4px; padding-bottom: 4px; }
+
+/* Passage highlighter in the ACT runners (components/learn/testTools.tsx). */
+::highlight(aptora-passage) {
+  background-color: #fde68a;
+  color: inherit;
+}

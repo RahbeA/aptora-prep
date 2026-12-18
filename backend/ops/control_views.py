@@ -19,6 +19,7 @@ from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 from rest_framework.response import Response
 
+from config.parsing import ascii_int
 from accounts.emails import send_password_reset
 from accounts.views import issue_code
 from family.models import ParentLink
@@ -95,7 +96,10 @@ class FlagsView(OpsView):
         reason, err = need_reason(request)
         if err:
             return err
-        fid = request.data.get("id")
+        raw = request.data.get("id")
+        fid = ascii_int(raw) if raw not in (None, "") else None
+        if raw not in (None, "") and not fid:
+            return Response({"detail": "Flag not found."}, status=404)
         f = FeatureFlag.objects.filter(pk=fid).first() if fid else FeatureFlag()
         if fid and not f:
             return Response({"detail": "Flag not found."}, status=404)
@@ -116,10 +120,10 @@ class FlagsView(OpsView):
         if "enabled" in request.data:
             f.enabled = bool(request.data["enabled"])
         if "rollout" in request.data:
-            try:
-                f.rollout = max(0, min(100, int(request.data["rollout"])))
-            except (TypeError, ValueError):
+            n = ascii_int(request.data["rollout"])
+            if n is None or n > 100:
                 return Response({"rollout": ["Enter 0 to 100."]}, status=400)
+            f.rollout = n
         f.save()
         record(request, "control.flag", "flag", f.id, f.key, reason, before=before,
                after={"enabled": f.enabled, "rollout": f.rollout, "description": f.description})
@@ -141,8 +145,8 @@ class UserSearchView(OpsView):
         qs = User.objects.filter(admin_account__isnull=True).select_related("profile")
         if q:
             cond = Q(email__icontains=q) | Q(first_name__icontains=q) | Q(last_name__icontains=q)
-            if q.isdigit():
-                cond |= Q(pk=int(q))
+            if (pk := ascii_int(q)) is not None:
+                cond |= Q(pk=pk)
             qs = qs.filter(cond)
         return Response({"users": [user_card(u) for u in qs.order_by("-date_joined")[:20]]})
 
@@ -195,6 +199,11 @@ class UserActionView(OpsView):
         elif action == "delete":
             if str(request.data.get("confirm") or "").strip().lower() != u.email.lower():
                 return Response({"confirm": ["Type the account's email to confirm."]}, status=400)
+            from billing.cancel import before_delete
+
+            blocked = before_delete(u)
+            if blocked:
+                return Response(blocked[0], status=blocked[1])
             before = user_card(u, full=True)
             end_sessions(u)
             u.delete()

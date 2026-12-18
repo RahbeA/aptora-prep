@@ -130,21 +130,33 @@ def load_content():
     return len(skills), len(DIAGNOSTIC) + len(PRACTICE) + len(file_questions), len(file_lessons)
 
 
+def report_drafts(cmd):
+    """Load the course-map drafts (learning/course_drafts.py), report what happened and return the problems."""
+    from learning.course_drafts import load_drafts
+
+    stats = {}
+    d_lessons, d_questions, problems = load_drafts(stats=stats)
+    if d_lessons or problems:
+        cmd.stdout.write(
+            f"Course-map drafts: {d_lessons} lessons and {d_questions} questions checked; "
+            f"{stats['new_lessons']} lessons and {stats['new_questions']} questions were new and start as drafts. "
+            "Existing lessons and questions keep their status (publish from the ops console).")
+    for name, ps in problems.items():
+        for p in ps:
+            cmd.stderr.write(f"  skipped {name}: {p}")
+    return problems
+
+
 class Command(BaseCommand):
     help = "Load courses, skills, questions and lessons from learning/content (create or update)."
+
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--skip-drafts", action="store_true",
+            help="Don't load the course-map drafts (deploy/start.sh loads them with load_course_drafts after import_course_map).")
 
     def handle(self, *args, **options):
         n_skills, n_questions, n_lessons = load_content()
         self.stdout.write(f"Content loaded: {n_skills} skills, {n_questions} questions, {n_lessons} lessons.")
-        from learning.course_drafts import load_drafts
-
-        stats = {}
-        d_lessons, d_questions, problems = load_drafts(stats=stats)
-        if d_lessons or problems:
-            self.stdout.write(
-                f"Course-map drafts: {d_lessons} lessons and {d_questions} questions checked; "
-                f"{stats['new_lessons']} lessons and {stats['new_questions']} questions were new and start as drafts. "
-                "Existing lessons and questions keep their status (publish from the ops console).")
-        for name, ps in problems.items():
-            for p in ps:
-                self.stderr.write(f"  skipped {name}: {p}")
+        if not options["skip_drafts"]:
+            report_drafts(self)

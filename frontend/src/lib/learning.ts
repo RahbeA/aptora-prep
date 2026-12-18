@@ -2,9 +2,16 @@ import { useEffect, useSyncExternalStore } from "react";
 import { api } from "./api";
 
 export type ExamGoal = "sat" | "act" | "both" | "unsure";
+/** A test-date preset from backend learning/content/test_dates.py PRESETS. `date` stays null until the day is announced. */
+export type TestPreset = { key: string; exam: "act" | "sat"; label: string; month: string; date: string | null };
 export type StudyProfile = {
   exam: ExamGoal;
   test_date: string | null;
+  /** "" (not chosen), "national" (test_date is a national date), "not_booked", or a preset key such as "ky_state_2027". */
+  test_preset: string;
+  preset?: TestPreset | null;
+  current_score: number | null;
+  school: string;
   target_score: number | null;
   study_days: string;
   daily_minutes: number;
@@ -14,6 +21,7 @@ export type StudyProfile = {
 export type ProfileResponse = {
   profile: StudyProfile;
   test_dates: Record<"sat" | "act", string[]>;
+  presets: TestPreset[];
   diagnostic: Record<"sat" | "act", { questions: number; minutes: number; domains: number; optional_minutes?: number }>;
 };
 
@@ -142,12 +150,18 @@ export type ActDxReviewItem = {
   passage: ActDxPassage | null;
   table: Table;
 };
+/** Test tools kept per sitting (learning/test_tools.py). */
+export type Range3 = [number, number, number]; // [paragraph index, start, end] in the paragraph's text
+export type TestTools = { highlights: Record<string, Range3[]>; eliminated: Record<string, number[]> };
+export type ToolUpdate =
+  | { tool: "eliminated"; question: number; choices: number[] }
+  | { tool: "highlights"; passage: string; ranges: Range3[] };
 export type ActDxState = {
   id: number;
   exam: string;
   status: string;
   phase: "module" | "science_optional" | "done";
-  module?: { code: string; section: string; stage: string; route: string; optional: boolean; time_minutes: number; directions: string };
+  module?: { code: string; section: string; key?: "english" | "math" | "reading" | "science"; stage: string; route: string; optional: boolean; time_minutes: number; directions: string };
   passages?: ActDxPassage[];
   questions?: ActDxQuestion[];
   remaining_seconds?: number;
@@ -156,6 +170,8 @@ export type ActDxState = {
   served_modules?: string[];
   flow?: string[];
   progress?: { done: number; current: string };
+  extended_time?: boolean;
+  tools?: TestTools;
 };
 export type ActDxResults = {
   id: number;
@@ -188,6 +204,8 @@ export type ActTestState = {
   current?: number;
   passages?: ActDxPassage[];
   questions?: (ActDxQuestion & { graph?: unknown })[];
+  extended_time?: boolean;
+  tools?: TestTools;
 };
 export type ActTestResults = {
   id: number;
@@ -230,6 +248,7 @@ export const learning = {
   actDxBegin: (id: number) => api<ActDxState>(`learning/act-diagnostic/${id}/begin/`, {}),
   actDxAnswer: (id: number, data: { question: number; choice: number | null; guessed: boolean; flagged: boolean; time_ms: number | null }) =>
     api<{ ok: true }>(`learning/act-diagnostic/${id}/answer/`, data, "PUT"),
+  actDxTools: (id: number, update: ToolUpdate) => api<{ tools: TestTools }>(`learning/act-diagnostic/${id}/tools/`, update, "PUT"),
   actDxSubmitModule: (id: number, data: { include_science?: boolean; module?: string } = {}) =>
     api<ActDxState>(`learning/act-diagnostic/${id}/submit-module/`, data),
   actDxResults: (id: number | string) => api<ActDxResults>(`learning/act-diagnostic/${id}/results/`),
@@ -242,6 +261,7 @@ export const learning = {
     api<{ ok: true }>(`learning/act-tests/${id}/answer/`, data, "PUT"),
   actTestPosition: (id: number, current: number) => api<{ ok: true }>(`learning/act-tests/${id}/position/`, { current }, "PUT"),
   actTestGraph: (id: number, question: number, graph: unknown) => api<{ ok: true }>(`learning/act-tests/${id}/graph/`, { question, graph }, "PUT"),
+  actTestTools: (id: number, update: ToolUpdate) => api<{ tools: TestTools }>(`learning/act-tests/${id}/tools/`, update, "PUT"),
   actTestSubmitSection: (id: number, section: string) => api<ActTestState>(`learning/act-tests/${id}/submit-section/`, { section }),
   actTestResults: (id: number | string) => api<ActTestResults>(`learning/act-tests/${id}/results/`),
   attempt: (id: number | string) => api<Runner>(`learning/attempts/${id}/`),
@@ -287,3 +307,14 @@ export function useSummary(enabled = true) {
 
 export const fmtDate = (iso: string, opts: Intl.DateTimeFormatOptions = { month: "long", day: "numeric", year: "numeric" }) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", opts);
+
+/**
+ * Month-level countdown for a preset with no exact day: whole weeks until the 1st of its month, as "at least N weeks".
+ * Never a day count, since the day isn't known. Null once the month has started.
+ */
+export function monthCountdown(month: string, now = new Date()): string | null {
+  const [y, m] = month.split("-").map(Number);
+  const weeks = Math.floor((new Date(y, m - 1, 1).getTime() - now.getTime()) / (7 * 86_400_000));
+  if (weeks < 1) return null;
+  return weeks === 1 ? "at least a week away" : `at least ${weeks} weeks away`;
+}

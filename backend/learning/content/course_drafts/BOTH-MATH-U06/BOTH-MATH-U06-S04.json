@@ -1,0 +1,566 @@
+{
+  "slug": "both-math-polynomial-and-simple-rational-functions-zeros-and-graphs",
+  "title": "Polynomial and simple rational functions: zeros and graphs",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U06",
+  "skill_ids": [
+    "BOTH-MATH-U06-S04"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U06-S04-EXP-01",
+    "BOTH-MATH-U06-S04-DESMOS-01",
+    "BOTH-MATH-U06-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The factor x + 3 gives the zero -3.",
+      "code": "sign_error",
+      "body": "A factor x - a is zero when x = a, so the zero has the opposite sign from the number written in the factor. Reading the number straight off the factor flips every zero.",
+      "wrong": [
+        {
+          "m": "f(x) = (x + 3)(x - 2)²"
+        },
+        {
+          "m": "zeros: 3 and -2",
+          "note": "signs copied from the factors"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "x + 3 = 0 gives x = -3; x - 2 = 0 gives x = 2",
+          "note": "set each factor equal to 0"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Set to zero",
+          "d": "solve each factor = 0 instead of reading the sign"
+        },
+        {
+          "t": "Check",
+          "d": "plug the zero back in: (-3 + 3) = 0"
+        },
+        {
+          "t": "Factor from zero",
+          "d": "a zero at x = a means a factor x - a"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Factors give zeros; denominators give asymptotes.",
+      "body": [
+        "**Zeros:** each factor x - a gives a zero at x = a. If p(a) = 0, then x - a is a factor, and the remainder when dividing p(x) by x - a is p(a).",
+        "**Multiplicity:** a factor to an odd power crosses the x-axis; a factor to an even power, like (x - 2)², touches the axis and turns back.",
+        "**End behavior:** the leading term decides. Even degree: both ends go the same way (up if the leading coefficient is positive). Odd degree: the ends go opposite ways.",
+        "**Simple rational functions:** for f(x) = a / (x - h) + k, the vertical asymptote is x = h and the horizontal asymptote is y = k. For p(x) / q(x), zeros come from the numerator, but only where the denominator isn't also 0."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Function",
+            "Feature"
+          ],
+          "rows": [
+            [
+              "(x + 3)(x - 2)²",
+              "crosses at -3, touches at 2"
+            ],
+            [
+              "-x³ + ...",
+              "rises on the left, falls on the right"
+            ],
+            [
+              "3 / (x - 2) + 1",
+              "asymptotes x = 2 and y = 1"
+            ],
+            [
+              "(x² - 9) / (x - 3)",
+              "zero at -3 only; undefined at 3"
+            ]
+          ]
+        }
+      },
+      "aside": "When a question says p(a) = 0 or \"the remainder is 0,\" it's telling you a factor. Turn the zero straight into x - a."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Polynomial and simple rational functions: zeros and graphs",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Set each factor to 0 to find the zeros.",
+        "Odd power crosses; even power touches.",
+        "The leading term sets the end behavior.",
+        "p(a) is the remainder from dividing by x - a.",
+        "a / (x - h) + k has asymptotes x = h and y = k."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Zeros from factors.",
+      "setup": {
+        "quote": "What are the x-intercepts of the graph of p(x) = 2(x - 4)(x + 1)²?\nA. (4, 0) and (-1, 0)\nB. (-4, 0) and (1, 0)\nC. (4, 0) only\nD. (2, 0), (4, 0) and (-1, 0)"
+      },
+      "steps": [
+        {
+          "t": "Set each factor to 0.",
+          "m": "x - 4 = 0 gives 4; x + 1 = 0 gives -1"
+        },
+        {
+          "t": "The 2 is a constant.",
+          "m": "it never equals 0, so it gives no zero"
+        },
+        {
+          "t": "Shape.",
+          "m": "crosses at 4; touches at -1 because of the square"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "B flips both signs. C drops the squared factor. D treats the 2 as a zero."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Asymptotes of a simple rational function.",
+      "setup": {
+        "quote": "What are the asymptotes of the graph of f(x) = 3 / (x - 2) + 1?\nA. x = -2 and y = 1\nB. x = 2 and y = 3\nC. x = 2 and y = 1\nD. x = 1 and y = 2"
+      },
+      "steps": [
+        {
+          "t": "Vertical.",
+          "m": "the denominator x - 2 is 0 at x = 2"
+        },
+        {
+          "t": "Horizontal.",
+          "m": "3 / (x - 2) shrinks toward 0 for large x, so f approaches 1"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A flips the sign of h. B uses the numerator. D swaps the two values."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Find the zeros",
+      "prompt": "Graph p(x) = x³ - 3x² - 4x + 12 and click its smallest x-intercept.",
+      "expressions": [],
+      "viewport": {
+        "xmin": -4,
+        "xmax": 5,
+        "ymin": -6,
+        "ymax": 16
+      },
+      "steps": [
+        "Line 1: type p(x)=x^3-3x^2-4x+12.",
+        "Click the curve. Gray dots appear where it crosses the x-axis.",
+        "There are three crossings. Click the one farthest left and read its coordinates.",
+        "Each zero a gives a factor x - a, so you can write p(x) in factored form."
+      ],
+      "check": {
+        "type": "point",
+        "answer": [
+          -2,
+          0
+        ]
+      },
+      "when_faster": "Graphing is faster for a cubic you can't factor at a glance; when the polynomial is already factored, setting each factor to 0 is quicker."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Polynomial zeros and graphs, the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S04-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type the polynomial as given.",
+        "Click the curve to show its x-intercepts.",
+        "Read each zero and turn it into a factor.",
+        "For a rational function, look for the vertical gap where the graph shoots off."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Polynomial and simple rational functions: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "p(x) = x³ - 4x² + x + 6. Test x = 2: 8 - 16 + 2 + 6 = 0.",
+        "So x - 2 is a factor.",
+        "Divide: p(x) = (x - 2)(x² - 2x - 3) = (x - 2)(x - 3)(x + 1).",
+        "Zeros: 2, 3 and -1."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s04-check-zeros"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s04-check-remainder"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s04-check-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s04-check-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Zeros and graphs check",
+      "skills": [
+        "BOTH-MATH-U06-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Polynomial and simple rational functions: zeros and graphs",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Zeros",
+              "d": "each factor = 0",
+              "ex": "(x + 3): x = -3"
+            },
+            {
+              "t": "Multiplicity",
+              "d": "even touches; odd crosses"
+            },
+            {
+              "t": "End behavior",
+              "d": "leading term's degree and sign",
+              "ex": "-2x⁴: down both ends"
+            },
+            {
+              "t": "Remainder",
+              "d": "p(x) ÷ (x - a) leaves p(a)"
+            },
+            {
+              "t": "Asymptotes",
+              "d": "a / (x - h) + k: x = h, y = k"
+            },
+            {
+              "t": "Holes",
+              "d": "a zero of the denominator is never a zero of f"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U06-S04",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u06-s04-check-zeros",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "What are all the zeros of g(x) = x(x + 5)(x - 3)?",
+      "choices": [
+        "-5 and 3",
+        "0, -5 and 3",
+        "0, 5 and -3",
+        "5 and -3"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "missed_root",
+        "2": "sign_error",
+        "3": "sign_error"
+      },
+      "explanation": "Set each factor to 0: x = 0, x + 5 = 0 gives -5, and x - 3 = 0 gives 3.",
+      "feedback": {
+        "0": "The factor x is 0 when x = 0, so 0 is a zero too.",
+        "2": "x + 5 = 0 gives -5, not 5.",
+        "3": "Both signs are flipped, and the zero at 0 is missing."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s04-check-remainder",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "What is the remainder when p(x) = 2x³ - x² + 4 is divided by x - 2?",
+      "explanation": "The remainder is p(2) = 2(8) - 4 + 4 = 16.",
+      "spr_answers": [
+        "16"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s04-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A student found the zeros of f(x) = (x² - 9) / (x - 3). Which step has the first mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "f(x) = (x² - 9) / (x - 3)"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Factor the top.",
+            "m": "x² - 9 = (x - 3)(x + 3)"
+          },
+          {
+            "t": "Zeros of the top.",
+            "m": "x = 3 or x = -3"
+          },
+          {
+            "t": "Conclude.",
+            "m": "f has zeros at x = 3 and x = -3"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "At x = 3 the denominator is 0, so f is undefined there. The only zero is x = -3.",
+        "trap": "extraneous_root"
+      },
+      "explanation": "Steps 1 and 2 are right about the numerator. Step 3 keeps x = 3, where f doesn't exist."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s04-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each part of a function to what it does to the graph.",
+      "data": {
+        "left": [
+          "a factor of (x - 2)²",
+          "a factor of (x + 1)",
+          "x - 5 in the denominator",
+          "a leading term of -x³"
+        ],
+        "right": [
+          "a vertical asymptote at x = 5",
+          "touches the x-axis at x = 2 without crossing",
+          "falls to the right and rises to the left",
+          "crosses the x-axis at x = -1"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "trap": "wrong_feature"
+      },
+      "explanation": "Even powers touch, odd powers cross, a zero denominator makes an asymptote, and a negative odd-degree leading term sends the right end down."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s04-mastery-factor",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "For a polynomial p, p(-3) = 0. Which of the following must be a factor of p(x)?",
+      "choices": [
+        "x - 3",
+        "3x",
+        "x - 1/3",
+        "x + 3"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "formula_error",
+        "2": "formula_error"
+      },
+      "explanation": "A zero at x = a means x - a is a factor. Here a = -3, so the factor is x - (-3) = x + 3.",
+      "feedback": {
+        "0": "x - 3 is 0 at x = 3, not -3.",
+        "1": "3x is 0 only at x = 0.",
+        "2": "x - 1/3 is 0 at x = 1/3."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s04-mastery-asym",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "What is the vertical asymptote of the graph of h(x) = (2x + 1) / (x + 4)?",
+      "choices": [
+        "x = -4",
+        "x = 4",
+        "x = -1/2",
+        "y = 2"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "wrong_feature",
+        "3": "wrong_feature"
+      },
+      "explanation": "The denominator x + 4 is 0 at x = -4, and the numerator isn't 0 there, so the graph has a vertical asymptote at x = -4.",
+      "feedback": {
+        "1": "x + 4 is 0 at -4, not 4.",
+        "2": "That's where the numerator is 0: the zero of h.",
+        "3": "That's the horizontal asymptote."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S04",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u06-s04-mastery-touch",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "At which value of x does the graph of q(x) = (x - 1)²(x + 2) touch the x-axis without crossing it?",
+      "choices": [
+        "x = -2",
+        "x = -1",
+        "x = 1",
+        "x = 2"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_feature",
+        "1": "sign_error",
+        "3": "sign_error"
+      },
+      "explanation": "(x - 1)² is an even power, so the graph touches the x-axis at x = 1 and turns back. At x = -2 the power is odd, so it crosses.",
+      "feedback": {
+        "0": "The factor (x + 2) has an odd power, so the graph crosses there.",
+        "1": "(x - 1)² is 0 at x = 1, not -1.",
+        "3": "x + 2 is 0 at -2, not 2, and the graph crosses there anyway."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s04-mastery-k",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "For a constant k, x - 2 is a factor of p(x) = x³ + kx - 6. What is the value of k?",
+      "explanation": "Since x - 2 is a factor, p(2) = 0: 8 + 2k - 6 = 0, so 2k = -2 and k = -1.",
+      "spr_answers": [
+        "-1"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s04-mastery-end",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which statement describes the end behavior of the graph of f(x) = -2x⁴ + 3x - 1?",
+      "choices": [
+        "It rises on both ends.",
+        "It falls on both ends.",
+        "It rises on the left and falls on the right.",
+        "It falls on the left and rises on the right."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "formula_error",
+        "3": "formula_error"
+      },
+      "explanation": "The leading term is -2x⁴: even degree, so both ends go the same way, and the negative coefficient sends them down.",
+      "feedback": {
+        "0": "The leading coefficient is negative, so the ends point down.",
+        "2": "Opposite ends only happen with odd degree.",
+        "3": "Opposite ends only happen with odd degree."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Zero from a factor x + 3",
+      "back": "x = -3. Set the factor to 0."
+    },
+    {
+      "front": "Even vs odd multiplicity",
+      "back": "Even touches the x-axis; odd crosses it."
+    },
+    {
+      "front": "Remainder theorem",
+      "back": "Dividing p(x) by x - a leaves p(a). If p(a) = 0, x - a is a factor."
+    },
+    {
+      "front": "Asymptotes of a / (x - h) + k",
+      "back": "x = h and y = k"
+    },
+    {
+      "front": "Zeros of p(x) / q(x)",
+      "back": "Numerator zeros where the denominator isn't also 0."
+    }
+  ]
+}

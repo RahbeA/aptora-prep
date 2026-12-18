@@ -3,10 +3,11 @@ import hashlib
 from collections import defaultdict
 from datetime import datetime, time, timedelta
 
+from config.parsing import ascii_int
 from django.db import transaction
 from django.utils import timezone
 
-from .content.games import DAILY_ROTATION, GAMES, MAX_POINTS_PER_ANSWER
+from .content.games import DAILY_ROTATION, GAMES, MAX_POINTS_PER_ANSWER, SKILL_AREAS
 from .courses import exam_label
 from .services import attempt_display_score
 from .models import (
@@ -171,7 +172,7 @@ def progress_payload(user, profile, exam):
         score = {"low": last["low"], "high": last["high"], "now": last["mid"], "start": first["mid"], "start_date": _day(tries[0].submitted_at),
                  "score": attempt_display_score(last), "start_score": attempt_display_score(first),
                  "goal": goal, "scale": SCALE[exam], "count": len(tries),
-                 "days_left": (profile.test_date - today).days if profile.test_date and profile.test_date >= today and profile.primary_exam == exam else None}
+                 "days_left": (profile.effective_test_date - today).days if profile.effective_test_date and profile.effective_test_date >= today and profile.primary_exam == exam else None}
     sections = domain_accuracy(user, exam)
     rated = [r for s in sections for r in s["rows"] if r["pct"] is not None and r["answered"] >= 5]
     cards = []
@@ -250,9 +251,9 @@ def milestones(user, profile):
         nxt["next"] = True
     today = timezone.localdate()
     test = None
-    if profile.test_date:
+    if profile.effective_test_date:
         test = {"title": f"{exam_label(exam)} test day" + (f" · target {profile.target_score}" if profile.target_score else ""),
-                "date": profile.test_date.isoformat(), "days": (profile.test_date - today).days}
+                "date": profile.effective_test_date.isoformat(), "days": (profile.effective_test_date - today).days}
     return {"steps": out, "test": test}
 
 
@@ -458,7 +459,7 @@ def games_payload(user):
     games = []
     for g in GAMES:
         m = game_meta(g[0])
-        m.update({"skill_name": skills.get(m["skill"], ""), "best": best.get(g[0]), "rounds": count.get(g[0], 0)})
+        m.update({"skill_name": SKILL_AREAS.get(g[0]) or skills.get(m["skill"], ""), "best": best.get(g[0]), "rounds": count.get(g[0], 0)})
         games.append(m)
     names = {g[0]: g[1] for g in GAMES}
     recent = []
@@ -500,10 +501,11 @@ def record_round(user, slug, data):
 
     if not game_meta(slug):
         return None
-    answered = min(int(data.get("answered") or 0), 120)
-    correct = min(int(data.get("correct") or 0), answered)
-    score = min(int(data.get("score") or 0), correct * MAX_POINTS_PER_ANSWER)
-    streak = min(int(data.get("best_streak") or 0), correct)
+    # Client numbers: ASCII digits only; negatives, junk and huge values count as 0 or are capped.
+    answered = min(ascii_int(data.get("answered")) or 0, 120)
+    correct = min(ascii_int(data.get("correct")) or 0, answered)
+    score = min(ascii_int(data.get("score")) or 0, correct * MAX_POINTS_PER_ANSWER)
+    streak = min(ascii_int(data.get("best_streak")) or 0, correct)
     prev = max(GameRound.objects.filter(user=user, game=slug).values_list("score", flat=True), default=0)
     last_at = GameRound.objects.filter(user=user).values_list("created_at", flat=True).first()  # newest first
     rnd = GameRound.objects.create(user=user, game=slug, score=score, correct=correct, answered=answered, best_streak=streak,

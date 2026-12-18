@@ -688,21 +688,41 @@ class StudyProfile(models.Model):
         BOTH = "both", "Both"
         UNSURE = "unsure", "Not sure yet"
 
+    class TestPreset(models.TextChoices):
+        NONE = "", "None"
+        KY_STATE_2027 = "ky_state_2027", "Kentucky state ACT, March 2027"
+        NATIONAL = "national", "A national test date"
+        NOT_BOOKED = "not_booked", "Not booked yet"
+
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="study")
-    exam = models.CharField(max_length=6, choices=Goal.choices, default=Goal.SAT)
+    exam = models.CharField(max_length=6, choices=Goal.choices, default=Goal.ACT)  # launch is ACT-first (Kentucky)
     test_date = models.DateField(null=True, blank=True)
     target_score = models.PositiveSmallIntegerField(null=True, blank=True)
     study_days = models.CharField(max_length=7, default="1110110")  # Mon..Sun, "1" = studies that day
     daily_minutes = models.PositiveSmallIntegerField(default=30)
     lead_exam = models.CharField(max_length=3, choices=Exam.choices, blank=True)  # which exam leads when exam is "both"
+    # How the test date was chosen. A preset such as the Kentucky state ACT may have no exact test_date yet
+    # (content/test_dates.py PRESETS); "national" means test_date is one of the national dates.
+    test_preset = models.CharField(max_length=16, choices=TestPreset.choices, blank=True, default="")
+    current_score = models.PositiveSmallIntegerField(null=True, blank=True)  # optional, the student's own latest score
+    school = models.CharField(max_length=120, blank=True)  # optional, free text
     xp = models.PositiveIntegerField(default=0)
     onboarded = models.BooleanField(default=False)
     updated_at = models.DateTimeField(auto_now=True)
 
     @property
+    def effective_test_date(self):
+        """The test date to show and count down to. A preset's announced day wins over the stored one, so students
+        who chose the Kentucky preset before its day was set get it as soon as it's added to test_dates.PRESETS."""
+        from .content.test_dates import preset_date
+
+        return preset_date(self.test_preset) or self.test_date
+
+    @property
     def primary_exam(self):
-        """The exam the diagnostic and plan use. "Both" and "Not sure" start with the SAT."""
-        if self.exam == self.Goal.ACT or (self.exam == self.Goal.BOTH and self.lead_exam == Exam.ACT):
+        """The exam the diagnostic and plan use. "Both" and "Not sure" start with the SAT unless they lean ACT,
+        the same rule the profile serializer uses for score ranges and presets."""
+        if self.exam == self.Goal.ACT or (self.exam in (self.Goal.BOTH, self.Goal.UNSURE) and self.lead_exam == Exam.ACT):
             return Exam.ACT
         return Exam.SAT
 
@@ -737,6 +757,11 @@ class Attempt(models.Model):
     served_modules = models.JSONField(default=list)  # diagnostic module codes in the order served
     current_module = models.CharField(max_length=8, blank=True)
     module_started_at = models.DateTimeField(null=True, blank=True)
+    # ACT runner and ACT-DX1: time and a half from the student's own setting, fixed when the sitting starts.
+    extended_time = models.BooleanField(default=False)
+    # Test tools the student left behind: {"highlights": {"<section>:<passage ref>": [[para, start, end]]},
+    # "eliminated": {"<question id>": [choice index]}}. Written only through learning.test_tools.
+    tools = models.JSONField(default=dict, blank=True)
     started_at = models.DateTimeField(auto_now_add=True)
     submitted_at = models.DateTimeField(null=True, blank=True)
 

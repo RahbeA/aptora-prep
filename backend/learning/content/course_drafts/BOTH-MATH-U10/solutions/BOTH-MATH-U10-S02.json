@@ -1,0 +1,196 @@
+{
+  "unit_id": "BOTH-MATH-U10",
+  "skill_id": "BOTH-MATH-U10-S02",
+  "lesson_slug": "both-math-similar-and-congruent-triangles",
+  "questions": [
+    {
+      "slug": "both-math-u10-s02-check-parallel",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "DE/BC = AD/AB = 3/12 = 1/4, so BC = 4*5 = 20."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "AD/AB = 3/12 = 1/4, so DE/BC = 1/4 and BC = 4*5 = 20."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s02-check-perimeter",
+      "key": [
+        "75"
+      ],
+      "solver_a": {
+        "answer": "75",
+        "work": "Scale factor 33/11 = 3; original perimeter 6+8+11 = 25, so 25*3 = 75."
+      },
+      "solver_b": {
+        "answer": "75",
+        "work": "Scale factor 33/11 = 3; original perimeter 6+8+11 = 25, so 25*3 = 75."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s02-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "Two sides and included angle = SAS; two angles and included side = ASA; three sides = SSS. SSA is not a congruence rule."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "Included angle between two sides is SAS; side between two angles is ASA; three sides is SSS. SSA is not a congruence rule."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s02-check-fix",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "similar_vs_congruent"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "AA guarantees similarity, not congruence (sizes can differ), so 'congruent' should be 'similar'."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "AA guarantees similarity, not congruence; the triangles could be different sizes."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s02-m-statement",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Correspondence J-M, K-N, L-P gives JK/MN = KL/NP. Other choices mismatch vertices or require equal size."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Corresponding vertices J-M, K-N, L-P, so JK/MN = KL/NP. Other options mismatch sides; JK = MN only if congruent."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s02-m-ramp",
+      "key": [
+        "0.48",
+        ".48",
+        "12/25"
+      ],
+      "solver_a": {
+        "answer": "0.48",
+        "work": "Slope 1.2/5 = 0.24 per meter, so height at 2 m is 0.24*2 = 0.48 m (similar triangles)."
+      },
+      "solver_b": {
+        "answer": "0.48",
+        "work": "Height grows proportionally: 1.2 * (2/5) = 0.48 m."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s02-m-solve-x",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Side-splitter: AD/DB = AE/EC, so x/10 = 6/15 and x = 4."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Side splitter: AD/DB = AE/EC, x/10 = 6/15 = 2/5, so x = 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s02-m-area",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Area ratio is (5/2)^2 = 25/4, so 12*25/4 = 75."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Area ratio is (5/2)^2 = 25/4; 12 * 25/4 = 75."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s02-m-congruent",
+      "key": [
+        "51"
+      ],
+      "solver_a": {
+        "answer": "51",
+        "work": "Corresponding angles equal: 4x+7 = 6x-15, x = 11, so angle A = 44+7 = 51."
+      },
+      "solver_b": {
+        "answer": "51",
+        "work": "Corresponding angles equal: 4x+7 = 6x-15 gives x = 11, so angle A = 44+7 = 51."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

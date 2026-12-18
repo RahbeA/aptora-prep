@@ -8,4 +8,4 @@ export SQLITE_PATH="${E2E_SQLITE_PATH:-/tmp/actillion-e2e.sqlite3}"
 rm -f "$SQLITE_PATH" "$SQLITE_PATH-wal" "$SQLITE_PATH-shm"
 "$PY" manage.py migrate -v0
 "$PY" manage.py actillion_seed --days 2
-exec "$PY" manage.py runserver 127.0.0.1:8000 --noreload
+exec "$PY" manage.py runserver 127.0.0.1:8001 --noreload

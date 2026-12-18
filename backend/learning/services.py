@@ -32,6 +32,28 @@ def record_study(user, seconds):
     check_daily_goal(user)  # .update() sends no signal: record daily_goal_hit here, the moment the goal is met
 
 
+def record_timed_study(user, started_at, limit_seconds, answers, timed_out):
+    """Study time for one closed ACT module or section, credited once, when it closes.
+
+    The server owns these clocks, so the time is the clock's own: from Start to the close, never past the time
+    limit. A section that ran out of time may have been left open (closed only when the student came back), so
+    it counts up to the last answer saved in it instead. Called inside the close's lock, after the guard that
+    makes a repeated or racing close a no-op, so it can't count twice; resubmitting an answer changes nothing.
+    """
+    if started_at is None:
+        return 0
+    end = min(timezone.now(), started_at + timedelta(seconds=max(0, int(limit_seconds or 0))))
+    if timed_out:
+        last = max(answers.values_list("created_at", flat=True), default=None)
+        end = min(end, last) if last else started_at
+    total = max(0, int((end - started_at).total_seconds()))
+    left = total
+    while left > 0:  # in pieces record_study accepts
+        record_study(user, min(left, MAX_STUDY_INCREMENT))
+        left -= MAX_STUDY_INCREMENT
+    return total
+
+
 def streak_info(user, goal_minutes):
     """Consecutive days the daily goal was met, ending today (or yesterday if today isn't done yet)."""
     today = timezone.localdate()
@@ -311,13 +333,14 @@ def summary(user):
     mastered = sum(1 for l in levels if l == 3)
     learning = sum(1 for l in levels if 0 < l < 3)
 
-    days_left = (profile.test_date - today).days if profile.test_date and profile.test_date >= today else None
+    test_date = profile.effective_test_date
+    days_left = (test_date - today).days if test_date and test_date >= today else None
     level = profile.xp // XP_PER_LEVEL + 1
     return {
         "onboarded": profile.onboarded,
         "exam": profile.exam,
         "exam_label": exam_label(exam),
-        "test_date": profile.test_date.isoformat() if profile.test_date else None,
+        "test_date": test_date.isoformat() if test_date else None,
         "days_left": days_left,
         "target_score": profile.target_score,
         "goal_minutes": profile.daily_minutes,
@@ -395,7 +418,7 @@ def results_payload(attempt):
     return {
         "id": attempt.id, "kind": attempt.kind, "exam": attempt.exam, "exam_label": exam_label(attempt.exam),
         "date": timezone.localtime(attempt.submitted_at).date().isoformat(), **r, "missed": missed, "history": history,
-        "goal": target, "test_date": profile.test_date.isoformat() if profile.test_date else None,
+        "goal": target, "test_date": profile.effective_test_date.isoformat() if profile.effective_test_date else None,
         "plan": plan_for(attempt.user, profile, attempt),
     }
 

@@ -14,6 +14,47 @@ export const DEFAULT_SHARE: Share = { time: true, progress: true, tests: true, g
 // ---- Student side ----
 export type ParentRow = { id: number; parent: string; parent_email: string; initials: string; share: Share; since: string | null; sent: string; expires: string };
 export type MyParents = { links: ParentRow[]; invites: ParentRow[] };
+/** Who a parent code or invite link belongs to, before the student accepts. */
+export type JoinPreview = { parent: { name: string; initials: string } };
+export type JoinWith = { code: string } | { token: string };
+
+// ---- Parent code and invite link ----
+export type ParentCode = { code: string; token: string; days: number };
+/** The invite link a parent shares. It opens the student's settings, which ask them to accept. The token
+ * rides in the URL fragment, which browsers never send to a server or in a Referer header. */
+export const inviteUrl = (token: string, origin = typeof window === "undefined" ? "" : window.location.origin) =>
+  `${origin}/app/settings#parent=${encodeURIComponent(token)}`;
+/** 6 characters with a dash in the middle for reading aloud: "K7P-4QX". */
+export const showCode = (code: string) => (code.length === 6 ? `${code.slice(0, 3)}-${code.slice(3)}` : code);
+
+const LINK_KEY = "aptora_parent_link";
+/** Moves an invite token out of the fragment (#parent=<token>) into this tab's sessionStorage, so it
+ * survives the sign-in or onboarding redirect and doesn't stay in the address bar. Safe to call often. */
+export function stashInviteToken() {
+  if (typeof window === "undefined") return;
+  const m = /^#parent=([^&#]+)$/.exec(window.location.hash);
+  if (!m) return;
+  try {
+    sessionStorage.setItem(LINK_KEY, decodeURIComponent(m[1]));
+  } catch {
+    return; // storage blocked: leave the fragment for the settings page to read
+  }
+  window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}#parent`);
+}
+/** The stashed invite token (or one still in the fragment), removed so it's used once. */
+export function takeInviteToken(): string | null {
+  if (typeof window === "undefined") return null;
+  stashInviteToken();
+  try {
+    const t = sessionStorage.getItem(LINK_KEY);
+    sessionStorage.removeItem(LINK_KEY);
+    if (t) return t;
+  } catch {
+    /* fall through */
+  }
+  const m = /^#parent=([^&#]+)$/.exec(window.location.hash);
+  return m ? decodeURIComponent(m[1]) : null;
+}
 
 // ---- Parent side ----
 export type StudentCard = { id: number; name: string; full_name: string; initials: string; grade: string };
@@ -30,7 +71,7 @@ export type Overview = {
     days: { l: string; date: string; minutes: number | null; today: boolean; planned: boolean }[] };
   score?: null | { exam_label: string; exam?: string; scale: [number, number]; count: number; goal: number | null;
     first: { low: number; high: number; mid: number; score?: number | null; date: string }; latest: { low: number; high: number; mid: number; score?: number | null; date: string } };
-  test?: { exam_label: string; date: string; days: number; target: number | null };
+  test?: { exam_label: string; date: string | null; days: number | null; label?: string; target: number | null };
   attention?: { name: string; course: string; pct: number }[];
   wins?: { icon: string; text: string }[];
   tips: { icon: string; title: string; text: string }[];
@@ -70,8 +111,12 @@ export const familyApi = {
   report: (id: number, kind: string, key?: string) => api<Report>(`family/students/${id}/reports/?kind=${kind}${key ? `&key=${key}` : ""}`),
   ask: (id: number) => api<{ link: Link }>(`family/students/${id}/ask/`, {}),
   remove: (id: number) => api(`family/students/${id}/remove/`, {}),
+  code: () => api<ParentCode>("family/code/"),
+  newCode: () => api<ParentCode>("family/code/", {}),
   // student
   mine: () => api<MyParents>("family/parents/"),
+  preview: (w: JoinWith) => api<JoinPreview>("family/join/", w),
+  join: (w: JoinWith, share: Share) => api<MyParents>("family/join/", { ...w, share, accept: true }),
   act: (id: number, action: "accept" | "decline" | "share" | "disconnect", share?: Share) => api<MyParents>(`family/parents/${id}/${action}/`, share ? { share } : {}),
 };
 

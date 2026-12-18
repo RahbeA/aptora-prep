@@ -4,10 +4,12 @@ import { Navigate, useLocation } from "react-router";
 import { useAuth, type User } from "../../lib/auth";
 import { useSummary } from "../../lib/learning";
 import { useStudentSummary } from "../../lib/student";
+import { stashInviteToken } from "../../lib/family";
 import { homeFor, paths } from "../../routes";
 import { CardSkeleton, OfflineBanner } from "../ds/feedback";
 import { AppNav } from "./AppNav";
 import { DetailsNudge } from "./DetailsNudge";
+import { InShell } from "./shellContext";
 
 type Role = "student" | "parent";
 
@@ -27,6 +29,7 @@ function Loading() {
 export function Guard({ role, allowUnboarded = false, children }: { role: Role; allowUnboarded?: boolean; children: (user: User) => ReactNode }) {
   const { status, user } = useAuth();
   const { pathname, search } = useLocation();
+  stashInviteToken(); // keep a parent invite token (#parent=...) across the sign-in and onboarding redirects
   const student = !!user && user.email_verified && user.role !== "parent";
   const summary = useSummary(role === "student" && student);
 
@@ -62,7 +65,7 @@ function ShellFrame({ user, children, bleed }: { user: User; children: ReactNode
         <Announcement role={user.role === "parent" ? "parent" : "student"} />
         <DetailsNudge user={user} />
         <main id="main" className={bleed ? "flex min-w-0 flex-1 flex-col max-[899px]:pb-16" : "mx-auto w-full max-w-[1120px] flex-1 px-4 pb-28 pt-6 sm:px-6 min-[900px]:px-10 min-[900px]:pb-16 min-[900px]:pt-9"}>
-          {children}
+          <InShell.Provider value={true}>{children}</InShell.Provider>
         </main>
       </div>
     </div>

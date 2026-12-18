@@ -9,7 +9,7 @@ const courses = [
       { name: "English", topics: "Grammar and punctuation, usage, organization, style" },
       { name: "Math", topics: "Algebra, functions, geometry, statistics and probability" },
       { name: "Reading", topics: "Key ideas, craft and structure, integrating information" },
-      { name: "Science", note: "Optional section · after launch", topics: "Reading data, experiments, comparing viewpoints" },
+      { name: "Science", note: "Optional section · coming soon", topics: "Reading data, experiments, comparing viewpoints" },
       { name: "Writing", note: "Optional essay · after launch", topics: "Building and supporting an argument" },
     ],
   },

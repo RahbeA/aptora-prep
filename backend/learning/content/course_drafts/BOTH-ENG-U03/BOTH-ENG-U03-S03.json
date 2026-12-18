@@ -608,24 +608,24 @@
       "difficulty": 3,
       "est_seconds": 40,
       "prompt": "Which choice correctly completes the text?",
-      "passage": "Kestrel Point, the rocky ______ of the island, became a state park in 1962.",
+      "passage": "Kestrel Point, the rocky tip of the ______ became a state park in 1962.",
       "choices": [
-        "tip,",
-        "tip",
-        "tip;",
-        "tip:"
+        "island",
+        "island,",
+        "island;",
+        "island:"
       ],
       "answer": 1,
       "trap_codes": {
-        "0": "unneeded_comma",
+        "0": "unbalanced_commas",
         "2": "semicolon_misuse",
         "3": "colon_misuse"
       },
-      "explanation": "The extra phrase is \"the rocky tip of the island.\" It opens after \"Point\" and closes after \"island,\" so nothing goes between \"tip\" and \"of.\"",
+      "explanation": "\"The rocky tip of the island\" is an extra phrase that renames Kestrel Point. It opens with the comma after \"Point,\" so it needs a matching comma after \"island\" before the sentence goes on to \"became.\"",
       "feedback": {
-        "0": "This comma closes the extra phrase too early. \"Of the island\" belongs inside it, and the closing comma is already after \"island.\"",
-        "2": "A semicolon needs a complete sentence on both sides, and it would split \"the rocky tip\" from \"of the island.\"",
-        "3": "A colon needs a complete sentence before it. \"Kestrel Point, the rocky tip\" isn't one."
+        "0": "The comma after \"Point\" opens the extra phrase, so it needs a closing comma after \"island.\" Without one, the commas don't balance.",
+        "2": "A semicolon needs a complete sentence on both sides. \"Kestrel Point, the rocky tip of the island\" isn't one, and the semicolon would cut the subject off from \"became.\"",
+        "3": "A colon needs a complete sentence before it, and it would cut the subject off from its verb, \"became.\""
       }
     },
     {

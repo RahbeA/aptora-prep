@@ -1,0 +1,204 @@
+{
+  "unit_id": "BOTH-MATH-U11",
+  "skill_id": "BOTH-MATH-U11-S01",
+  "lesson_slug": "both-math-circumference-and-area-of-circles",
+  "questions": [
+    {
+      "slug": "both-math-u11-s01-check-circumference",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "C = 2πr = 2π(9) = 18π. 81π is the area; 9π uses r instead of 2r."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "C = 2πr = 2π(9) = 18π. 81π is the area."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s01-check-diameter-tap",
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "wrong_quantity"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "Diameter 16 means r = 8, so area = π(8)^2 = 64π. 256π squares the diameter."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "Diameter 16 means r = 8, so area = π(8)^2 = 64π. 256π wrongly squares the diameter."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s01-check-scale",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "work": "Area scales with the square of the radius factor: 2^2 = 4, 3^2 = 9, (1/2)^2 = 1/4."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "work": "Area scales by the square of the radius factor: 2^2 = 4, 3^2 = 9, (1/2)^2 = 1/4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s01-mastery-area-from-c",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "2πr = 26π gives r = 13; area = π(13)^2 = 169π. 676π squares the diameter."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "2πr = 26π gives r = 13, so area = 169π."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s01-mastery-radius-from-a",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "πr^2 = 49π gives r = 7, so diameter = 14."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "πr^2 = 49π gives r = 7, so diameter = 14."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s01-mastery-ring",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Outer radius 6 + 2 = 8. Path = 64π - 36π = 28π."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Outer radius 8: 64π - 36π = 28π."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s01-mastery-half",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Half the circumference: (1/2)(12π) = 6π, plus the 12 cm diameter: 6π + 12."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Curved part = half of π(12) = 6π; add the 12 cm diameter: 6π + 12."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s01-mastery-scale",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Area scales by 3^2 = 9: 9(5π) = 45π."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Area scales by 3^2 = 9, so 9(5π) = 45π."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s01-mastery-laps",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "One lap = 3.14(70) = 219.8 m. 2000/219.8 ≈ 9.1, so 9 laps (1978.2 m) fall short and 10 laps are needed."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "One lap = 3.14(70) = 219.8 m. 2000/219.8 ≈ 9.1, so 9 laps (1978.2 m) fall short; 10 laps needed."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s01-mastery-r-spr",
+      "key": [
+        "121"
+      ],
+      "solver_a": {
+        "answer": "121",
+        "work": "2πr = 22π gives r = 11; area = 121π, so k = 121."
+      },
+      "solver_b": {
+        "answer": "121",
+        "work": "2πr = 22π gives r = 11; area = 121π, so k = 121."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

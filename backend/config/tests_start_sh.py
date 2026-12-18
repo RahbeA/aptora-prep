@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 
 from django.conf import settings
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 
 START = Path(settings.BASE_DIR).parent / "deploy" / "start.sh"
 
@@ -48,8 +48,9 @@ class StartScriptTests(SimpleTestCase):
     def test_normal_boot_order(self):
         r, calls = self.start()
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(calls[:6], ["migrate --noinput", "createcachetable", "load_content", "load_act_forms",
+        self.assertEqual(calls[:6], ["migrate --noinput", "createcachetable", "load_content --skip-drafts", "load_act_forms",
                                      "load_act_diagnostic", "load_sat_diagnostic"])
+        self.assertIn("load_course_drafts", calls)
         self.assertTrue(calls[-1].startswith("gunicorn config.wsgi"))
         self.assertFalse(any(c.startswith(("import_course_map", "apply_skill_crosswalk")) for c in calls))
 
@@ -73,7 +74,8 @@ class StartScriptTests(SimpleTestCase):
                               FAIL="apply_skill_crosswalk")
         self.assertEqual(r.returncode, 0)
         i = calls.index("import_course_map")
-        self.assertEqual(calls[i:i + 3], ["import_course_map", "import_video_manifest", "apply_skill_crosswalk"])
+        self.assertEqual(calls[i:i + 4], ["import_course_map", "import_video_manifest", "load_course_drafts",
+                                          "apply_skill_crosswalk"])
         self.assertGreater(i, calls.index("load_sat_diagnostic"))
         self.assertIn("STARTUP WARNING: 'manage.py apply_skill_crosswalk' failed", r.stderr)
 
@@ -84,6 +86,17 @@ class StartScriptTests(SimpleTestCase):
         self.assertGreater(calls.index("apply_skill_crosswalk"), calls.index("load_sat_diagnostic"))
         self.assertTrue(calls[-1].startswith("gunicorn"))
 
+    def test_drafts_load_after_the_course_map_and_before_the_crosswalk(self):
+        # On a fresh database the drafts need the imported course map, so one boot loads everything.
+        r, calls = self.start(COMMANDS="migrate import_course_map apply_skill_crosswalk", FAIL="import_course_map")
+        self.assertEqual(r.returncode, 0)
+        self.assertNotIn("load_content", calls)  # only --skip-drafts
+        self.assertLess(calls.index("load_content --skip-drafts"), calls.index("import_course_map"))
+        self.assertLess(calls.index("load_act_forms"), calls.index("load_act_diagnostic"))
+        self.assertLess(calls.index("import_course_map"), calls.index("load_course_drafts"))
+        self.assertLess(calls.index("load_course_drafts"), calls.index("apply_skill_crosswalk"))
+        self.assertIn("STARTUP WARNING: 'manage.py import_course_map' failed", r.stderr)
+
     def test_video_manifest_needs_its_file(self):
         _, calls = self.start(COMMANDS="import_course_map apply_skill_crosswalk import_video_manifest")
         self.assertIn("import_course_map", calls)
@@ -93,6 +106,7 @@ class StartScriptTests(SimpleTestCase):
         _, calls = self.start(COMMANDS="import_course_map apply_skill_crosswalk", SKIP_CONTENT_IMPORT="1")
         self.assertNotIn("import_course_map", calls)
         self.assertNotIn("apply_skill_crosswalk", calls)
+        self.assertIn("load_course_drafts", calls)  # against the course map already in the database
 
     def test_cutover_hold_touches_nothing(self):
         r, calls = self.start(CUTOVER_HOLD="1")
@@ -100,3 +114,17 @@ class StartScriptTests(SimpleTestCase):
         self.assertEqual(len(calls), 1)
         self.assertTrue(calls[0].startswith("gunicorn config.wsgi"))
 
+
+
+class CourseDraftsWarningTests(TestCase):
+    """With no course map (import_course_map failed or was skipped on a fresh database), the drafts step says so
+    as a STARTUP WARNING, which the boot log and scripts/rehearse_cutover.sh look for."""
+
+    def test_no_course_map_is_a_startup_warning(self):
+        from io import StringIO
+
+        from django.core.management import call_command
+
+        err = StringIO()
+        call_command("load_course_drafts", stdout=StringIO(), stderr=err)
+        self.assertIn("STARTUP WARNING: no course map in the database", err.getvalue())

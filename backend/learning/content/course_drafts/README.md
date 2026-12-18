@@ -59,3 +59,9 @@ Check them with `python3 -I backend/learning/content/course_drafts/validate_draf
  "when_faster": "One sentence on when Desmos beats hand work and when it doesn't."}
 ```
 `expressions` is the preset state (it may be empty when the student types everything). `check` is what the block reads from the calculator to grade the student: a point `[x, y]`, a number, or an expression.
+
+## Two-solver work (`<unit_id>/solutions/<skill_id>.json`)
+For the ops-console publish queue. One file per lesson; the loader never reads `solutions/`.
+Each question records `key` (the lesson's current key: `answer` for mcq, `spr_answers` for spr, `key` for the other kinds), two independent solvers' `answer` and `work`, `agree` (true only when both solvers match the key) and `notes`.
+A disagreement a reviewer has adjudicated (for example, the key is right and a solver slipped) keeps `agree: false` and adds `"resolved": {"by": "reviewer", "note": "<why the key is right>"}`; the note must be non-empty, and `resolved` is refused on agreed entries. The check reports "N disagreed, M resolved".
+Check with `python3 -I backend/learning/content/course_drafts/solutions_check.py`; tests in `test_solutions_check.py`. If you change a lesson's key, re-solve that question and update its solutions entry.

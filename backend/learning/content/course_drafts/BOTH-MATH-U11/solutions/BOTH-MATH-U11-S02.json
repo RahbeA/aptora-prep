@@ -1,0 +1,240 @@
+{
+  "unit_id": "BOTH-MATH-U11",
+  "skill_id": "BOTH-MATH-U11-S02",
+  "lesson_slug": "both-math-arc-length-and-sector-area",
+  "questions": [
+    {
+      "slug": "both-math-u11-s02-check-sector",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Full area 16π; 45/360 = 1/8; sector = 2π."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Full area 16π; 45/360 = 1/8, so sector = 2π."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s02-check-convert",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "work": "Multiply by π/180: 180° = π, 90° = π/2, 60° = π/3, 270° = 3π/2."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "work": "Multiply by π/180: 180° = π, 90° = π/2, 60° = π/3, 270° = 3π/2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s02-check-radian-tap",
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "formula_error"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "Arc length s = rθ = 6(2) = 12. 36 squares the radius."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "Arc length s = rθ = 6(2) = 12. 36 wrongly squares the radius."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s02-check-angle-spot",
+      "key": {
+        "wrong_step": 2,
+        "fix": "A full circle is 360°, so the angle is (1/4)(360°) = 90°",
+        "trap": "wrong_quantity"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "(1/4)(360°) = 90°"
+        },
+        "work": "Steps 0 and 1 are right (36π, fraction 1/4). The fraction must multiply the full 360°, not 180°, so the angle is 90°."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "(1/4)(360°) = 90°"
+        },
+        "work": "Steps 0 and 1 are right (36π, fraction 1/4). The full circle is 360°, not 180°, so the angle is 90°."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s02-mastery-arc",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Arc = (140/360)(2π·18) = (7/18)(36π) = 14π."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Circumference 36π; 140/360 = 7/18; arc = 36π(7/18) = 14π."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s02-mastery-radian-arc",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "s = rθ = 12(5π/6) = 10π."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "s = rθ = 12(5π/6) = 10π."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s02-mastery-angle",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Circumference 40π; 8π/40π = 1/5; (1/5)(360°) = 72°."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Circumference 40π; 8π/40π = 1/5; (1/5)(360°) = 72°."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s02-mastery-pizza",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "r = 8, area 64π; 64π/8 = 8π."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "r = 8, area = 64π; one slice = 64π/8 = 8π."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s02-mastery-shaded",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Sector = (1/4)(36π) = 9π; right triangle = (1/2)(6)(6) = 18; segment = 9π - 18. 18 - 9π is negative."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Quarter-circle sector = 36π/4 = 9π; right triangle with legs 6 and 6 has area 18; segment = 9π - 18."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s02-mastery-convert",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "210(π/180) = 7π/6."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "210(π/180) = 7π/6."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s02-mastery-sector-spr",
+      "key": [
+        "5"
+      ],
+      "solver_a": {
+        "answer": "5",
+        "work": "(50/360)(36π) = 5π, so k = 5."
+      },
+      "solver_b": {
+        "answer": "5",
+        "work": "Sector area = (50/360)(36π) = 5π, so k = 5."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

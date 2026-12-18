@@ -1,0 +1,194 @@
+{
+  "unit_id": "BOTH-MATH-U10",
+  "skill_id": "BOTH-MATH-U10-S04",
+  "lesson_slug": "both-math-special-right-triangles",
+  "questions": [
+    {
+      "slug": "both-math-u10-s04-check-hyp",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Hypotenuse = 2 x shorter leg = 2 x 5 = 10."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "In a 30-60-90 triangle the hypotenuse is twice the shorter leg: 2 * 5 = 10."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s04-check-square",
+      "key": [
+        "64"
+      ],
+      "solver_a": {
+        "answer": "64",
+        "work": "Diagonal = s sqrt(2) = 8 sqrt(2), so s = 8 and area = 64."
+      },
+      "solver_b": {
+        "answer": "64",
+        "work": "A square's diagonal is s*sqrt(2), so s = 8. Area = 8^2 = 64."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s04-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "Hypotenuse 18 -> short leg 9 (across 30), long leg 9 sqrt(3) (across 60), hypotenuse 18 (across 90)."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "Hypotenuse 18 is across from 90 degrees. Short leg = 18/2 = 9 (across from 30 degrees); long leg = 9 sqrt(3) (across from 60 degrees). 9 sqrt(2) is unused."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s04-check-fix",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "special_ratio_mixup"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "45-45-90: hypotenuse = leg x sqrt(2) = 7 sqrt(2)."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "An isosceles right (45-45-90) triangle has hypotenuse = leg * sqrt(2) = 7 sqrt(2). The sqrt(3) factor belongs to 30-60-90 triangles."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s04-m-long-leg",
+      "key": [
+        "12"
+      ],
+      "solver_a": {
+        "answer": "12",
+        "work": "Longer leg = short x sqrt(3) = 6 sqrt(3), so short leg 6 and hypotenuse 12."
+      },
+      "solver_b": {
+        "answer": "12",
+        "work": "Longer leg = shorter leg * sqrt(3), so the shorter leg is 6; hypotenuse = 2 * 6 = 12."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s04-m-area",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Legs = 6 sqrt(2)/sqrt(2) = 6, area = 6*6/2 = 18."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Hypotenuse 6 sqrt(2) means each leg is 6. Area = (1/2)(6)(6) = 18."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s04-m-equilateral",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Area = (sqrt(3)/4) s^2 = (sqrt(3)/4)(100) = 25 sqrt(3)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Area of an equilateral triangle = (sqrt(3)/4) s^2 = (sqrt(3)/4)(100) = 25 sqrt(3)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s04-m-sixty",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "JK is the leg adjacent to the 60 degree angle J (the short leg); KL is opposite J, so KL = 7 tan 60 = 7 sqrt(3)."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "With the right angle at K and angle J = 60 degrees, JK is the leg adjacent to J (the shorter leg) and KL is opposite J. tan 60 = KL/JK, so KL = 7 sqrt(3)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s04-m-perimeter",
+      "key": [
+        "54"
+      ],
+      "solver_a": {
+        "answer": "54",
+        "work": "Height = s sqrt(3)/2 = 9 sqrt(3), so s = 18; perimeter = 3*18 = 54."
+      },
+      "solver_b": {
+        "answer": "54",
+        "work": "Height = (sqrt(3)/2) s, so (sqrt(3)/2) s = 9 sqrt(3) gives s = 18. Perimeter = 3 * 18 = 54."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
