@@ -93,13 +93,20 @@ def public(q, seed=""):
     """What the student sees before answering. Never the answer key. `seed` keeps shuffles stable per attempt."""
     section = q.skill.domain.section
     passage, prompt, table = texts(q)
+    if section is not None:
+        math, course, exam = section.slug.endswith("math"), course_title(section), exam_label(section.exam)
+    else:  # a course-map skill (its unit has no legacy section): use the map's test and section codes
+        sk = q.skill
+        math = sk.section_code == "MATH"
+        exam = {"BOTH": "SAT and ACT"}.get(sk.test, sk.test)
+        course = f"{exam} {sk.get_section_code_display() if sk.section_code else ''}".strip()
     return {
         "id": q.id, "kind": q.kind, "data": graders.public_data(q, seed), "passage": passage, "table": table,
         "prompt": prompt, "choices": q.choices, "spr": q.is_spr,
-        "math": section.slug.endswith("math"), "difficulty": q.difficulty,
-        "tag": f"{course_title(section)} · {q.skill.domain.name} · {q.get_difficulty_display()}"
+        "math": math, "difficulty": q.difficulty,
+        "tag": f"{course} · {q.skill.domain.name} · {q.get_difficulty_display()}"
                + (" · Student-produced response" if q.is_spr else ""),
-        "exam": exam_label(section.exam), "skill": {"slug": q.skill.slug, "name": q.skill.name},
+        "exam": exam, "skill": {"slug": q.skill.slug, "name": q.skill.name},
     }
 
 

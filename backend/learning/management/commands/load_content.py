@@ -136,3 +136,11 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         n_skills, n_questions, n_lessons = load_content()
         self.stdout.write(f"Content loaded: {n_skills} skills, {n_questions} questions, {n_lessons} lessons.")
+        from learning.course_drafts import load_drafts
+
+        d_lessons, d_questions, problems = load_drafts()
+        if d_lessons or problems:
+            self.stdout.write(f"Course-map drafts: {d_lessons} lessons and {d_questions} questions loaded as drafts (not published).")
+        for name, ps in problems.items():
+            for p in ps:
+                self.stderr.write(f"  skipped {name}: {p}")

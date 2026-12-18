@@ -395,13 +395,16 @@ def lesson_payload(user, lesson):
     p = learner.progress.get(lesson.id)
     steps = [_step_payload(user, lesson, i, s, checks, p) for i, s in enumerate(lesson.steps)]
     outline = [{"slug": l.slug, "title": l.title, "status": learner.lesson_state(l)} for l in ch.lessons.all()]
-    later = list(Lesson.objects.filter(chapter__domain__section=section).order_by("chapter__domain__order", "chapter__order", "order"))
+    # A course-map unit has no legacy section yet: its lessons run within the unit.
+    scope = {"chapter__domain__section": section} if section is not None else {"chapter__domain": domain}
+    later = list(Lesson.objects.filter(**scope).order_by("chapter__domain__order", "chapter__order", "order"))
     i = [l.id for l in later].index(lesson.id)
     nxt = next((l for l in later[i + 1:] if learner.lesson_state(l) != "done" and not _chapter_locked(learner, l.chapter)), None)
     skills = list(lesson.skills.all())
     return {
         "slug": lesson.slug, "title": lesson.title, "minutes": lesson.minutes, "xp": LESSON_XP,
-        "course": {"slug": section.slug, "title": course_title(section)},
+        "course": ({"slug": section.slug, "title": course_title(section)} if section is not None
+                   else {"slug": "", "title": f"{ {'BOTH': 'SAT and ACT'}.get(domain.test, domain.test)} {domain.get_section_code_display()}".strip()}),
         "unit": {"slug": domain.slug, "name": domain.name},
         "chapter": {"slug": ch.slug, "n": chapter_number(ch), "name": ch.name},
         "steps": steps, "outline": outline,

@@ -42,7 +42,7 @@ def get_live(kind, key):
     if kind == "question":
         return Question.all_objects.filter(slug=key).first()
     if kind == "deck":
-        return FlashDeck.objects.filter(slug=key).first()
+        return FlashDeck.all_objects.filter(slug=key).first()
     if kind == "game":
         return key if key in BANK_GAMES else None
     return None
@@ -139,7 +139,7 @@ def validate(kind, data, key=None, new=False):
         errs += validate_steps(steps, BlockContext(
             lambda slug: Question.objects.filter(slug=slug).exists(),
             trap_exists=lambda c: TrapCode.objects.filter(code=c).exists(),
-            deck_exists=lambda d: FlashDeck.objects.filter(slug=d).exists(),
+            deck_exists=lambda d: FlashDeck.all_objects.filter(slug=d).exists(),
             skill_exists=lambda k: Skill.objects.filter(slug=k, code__isnull=True).exists()))
     elif kind == "question":
         req("prompt", "Prompt")
@@ -251,7 +251,7 @@ def apply(kind, key, data, new=False):
         obj.console_edited = True
         obj.save()
     elif kind == "deck":
-        deck = FlashDeck.objects.get(slug=key)
+        deck = FlashDeck.all_objects.get(slug=key)
         deck.name, deck.meta, deck.icon, deck.console_edited = data["name"], data.get("meta", ""), data.get("icon") or "layers", True
         deck.save()
         keep = []
@@ -312,7 +312,7 @@ def item_payload(kind, key):
                         for v in ContentVersion.objects.filter(kind=kind, key=key)[:30]],
            "errors": validate(kind, draft.data, key, new=obj is None) if draft else []}
     if kind == "question" and obj:
-        lessons = [l.slug for l in Lesson.objects.all() if any(s.get("question") == key for s in l.steps if s.get("kind") == "check")]
+        lessons = [l.slug for l in Lesson.all_objects.filter(archived=False) if any(s.get("question") == key for s in l.steps if s.get("kind") == "check")]
         out["used_in"] = {"diagnostic": obj.diagnostic, "lessons": lessons, "practice": not obj.diagnostic and not lessons}
         since = timezone.now() - timedelta(days=30)
         agg = Answer.objects.filter(question=obj).aggregate(n=Count("id"), right=Count("id", filter=Q(correct=True)),
@@ -335,7 +335,8 @@ def tree_payload():
     new_drafts = list(ContentDraft.objects.filter(key__startswith="new-"))
     lessons_by_chapter = {}
     for l in Lesson.all_objects.all().order_by("order"):
-        lessons_by_chapter.setdefault(l.chapter_id, []).append({"key": l.slug, "label": l.title, "archived": l.archived, "draft": ("lesson", l.slug) in drafts})
+        lessons_by_chapter.setdefault(l.chapter_id, []).append({"key": l.slug, "label": l.title, "archived": l.archived, "draft": ("lesson", l.slug) in drafts,
+                                                       "status": l.status})
     qs_by_skill = {}
     for q in Question.all_objects.all().order_by("order"):
         qs_by_skill.setdefault(q.skill_id, []).append({"key": q.slug, "label": " ".join(q.prompt.split())[:70], "difficulty": q.difficulty,
@@ -362,8 +363,8 @@ def tree_payload():
                     for sk in dom.skills.all()]})
             secs.append({"key": sec.slug, "label": f"{sec.title or sec.name}", "draft": ("section", sec.slug) in drafts, "domains": doms})
         exams.append({"exam": exam, "label": exam.upper(), "sections": secs})
-    decks = [{"key": d.slug, "label": d.name, "count": d.n, "draft": ("deck", d.slug) in drafts}
-             for d in FlashDeck.objects.annotate(n=Count("cards", filter=Q(cards__archived=False)))]
+    decks = [{"key": d.slug, "label": d.name, "count": d.n, "draft": ("deck", d.slug) in drafts, "status": d.status}
+             for d in FlashDeck.all_objects.annotate(n=Count("cards", filter=Q(cards__archived=False)))]
     games = [{"key": slug, "label": name, "bank": slug in BANK_GAMES, "count": GameItem.objects.filter(game=slug).count(),
               "draft": ("game", slug) in drafts} for slug, name, *_ in GAMES]
     return {"exams": exams, "decks": decks, "games": games, "drafts": len(drafts)}
