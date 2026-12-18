@@ -67,18 +67,28 @@ def params_for(codes):
     return {c: rows.get(c, bkt.Params()) for c in codes}
 
 
+def priors(user, codes, params=None):
+    """{code: starting p_known} for skills with no evidence yet: the ACT diagnostic seed (knowledge/seed.py) where
+    the student has one, else p_init."""
+    from .seed import priors as seeded
+
+    codes = list(codes)
+    return seeded(user, codes, params or params_for(codes))
+
+
 def p_known_map(user, codes=None):
-    """{code: p_known} for the given skills (all course-map skills by default). Unseen skills sit at p_init."""
+    """{code: p_known} for the given skills (all course-map skills by default). Unseen skills sit at their prior."""
     codes = list(codes) if codes is not None else list(content.skills())
     stored = dict(SkillKnowledge.objects.filter(user=user, skill__in=codes).values_list("skill", "p_known"))
-    params = params_for([c for c in codes if c not in stored])
-    return {c: stored[c] if c in stored else params[c].p_init for c in codes}
+    start = priors(user, [c for c in codes if c not in stored])
+    return {c: stored[c] if c in stored else start[c] for c in codes}
 
 
 def _lock_rows(user, codes, params):
-    """Create missing rows at p_init, then lock every row (in code order, so concurrent writers can't deadlock)."""
+    """Create missing rows at their prior, then lock every row (in code order, so concurrent writers can't deadlock)."""
+    start = priors(user, codes, params)  # the same queries every time, whether rows exist or not
     SkillKnowledge.objects.bulk_create(
-        [SkillKnowledge(user=user, skill=c, p_known=params[c].p_init) for c in codes], ignore_conflicts=True)
+        [SkillKnowledge(user=user, skill=c, p_known=start[c]) for c in codes], ignore_conflicts=True)
     return {r.skill: r for r in SkillKnowledge.objects.select_for_update().filter(user=user, skill__in=codes).order_by("skill")}
 
 
