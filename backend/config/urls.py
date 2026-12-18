@@ -20,6 +20,9 @@ def spa_page(request):
     """
     dist = settings.FRONTEND_DIST.resolve()
     route = request.path.strip("/")
+    # /dev/* (design system, game kit, course kit) exists only in DEBUG builds.
+    if not settings.DEBUG and (route == "dev" or route.startswith("dev/")):
+        raise Http404("Not found")
     page = (dist / "_pages" / f"{route}.html").resolve() if route else None
     if page and page.is_file() and page.is_relative_to(dist / "_pages"):
         return FileResponse(page.open("rb"), content_type="text/html; charset=utf-8")
