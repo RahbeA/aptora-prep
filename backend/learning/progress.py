@@ -171,7 +171,7 @@ def progress_payload(user, profile, exam):
         score = {"low": last["low"], "high": last["high"], "now": last["mid"], "start": first["mid"], "start_date": _day(tries[0].submitted_at),
                  "score": attempt_display_score(last), "start_score": attempt_display_score(first),
                  "goal": goal, "scale": SCALE[exam], "count": len(tries),
-                 "days_left": (profile.test_date - today).days if profile.test_date and profile.test_date >= today and profile.primary_exam == exam else None}
+                 "days_left": (profile.effective_test_date - today).days if profile.effective_test_date and profile.effective_test_date >= today and profile.primary_exam == exam else None}
     sections = domain_accuracy(user, exam)
     rated = [r for s in sections for r in s["rows"] if r["pct"] is not None and r["answered"] >= 5]
     cards = []
@@ -250,9 +250,9 @@ def milestones(user, profile):
         nxt["next"] = True
     today = timezone.localdate()
     test = None
-    if profile.test_date:
+    if profile.effective_test_date:
         test = {"title": f"{exam_label(exam)} test day" + (f" · target {profile.target_score}" if profile.target_score else ""),
-                "date": profile.test_date.isoformat(), "days": (profile.test_date - today).days}
+                "date": profile.effective_test_date.isoformat(), "days": (profile.effective_test_date - today).days}
     return {"steps": out, "test": test}
 
 
