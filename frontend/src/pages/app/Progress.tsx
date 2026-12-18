@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { Ace } from "../../components/Ace";
 import { AppShell } from "../../components/app/AppShell";
+import { KnowledgeProgress } from "../../components/app/KnowledgeProgress";
 import { SectionTabs } from "../../components/app/SectionTabs";
 import { CardSkeleton, Dialog, ErrorState } from "../../components/ds/feedback";
 import { useTitle } from "../../components/learn/bits";
@@ -66,6 +67,8 @@ function ProgressView({ d }: { d: ProgressData }) {
           <Link to={paths.assessments} className="btn btn-primary min-h-12">Take the {d.exam_label} diagnostic</Link>
         </section>
       )}
+
+      <KnowledgeProgress exam={d.exam} hasScore={!!s} />
 
       {d.cards.length > 0 && (
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-3">
