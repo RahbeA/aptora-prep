@@ -1,51 +1,17 @@
 import { ArrowRight, Bookmark, ChevronDown, ChevronRight, ChevronUp, List, RotateCcw, Search, SlidersHorizontal, Timer, X, Zap } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { Ace, AceEngine } from "../../components/Ace";
 import { AppShell } from "../../components/app/AppShell";
 import { SectionTabs } from "../../components/app/SectionTabs";
-import { CardSkeleton, ErrorState, useToast } from "../../components/ds/feedback";
+import { CardSkeleton, ErrorState } from "../../components/ds/feedback";
 import { Segs, useTitle } from "../../components/learn/bits";
-import { ApiError } from "../../lib/api";
 import { levelName, useLoad } from "../../lib/courses";
 import { fmtDate } from "../../lib/learning";
-import { practiceApi, tutorApi, type PracticeHome, type ReviewData, type SearchResult, type StartOptions } from "../../lib/practice";
+import { practiceApi, type PracticeHome, type ReviewData, type SearchResult, type StartOptions } from "../../lib/practice";
 import { paths } from "../../routes";
 import { kindFor } from "../../components/learn/questions/registry";
-
-/** Start a practice session and open it. Shows a toast if there's nothing to practice. */
-export function useStartSession() {
-  const navigate = useNavigate();
-  const toast = useToast();
-  const [busy, setBusy] = useState(false);
-  const start = async (o: StartOptions) => {
-    if (busy) return;
-    setBusy(true);
-    try {
-      const { id } = await practiceApi.start(o);
-      navigate(`/app/practice/session/${id}`);
-    } catch (e) {
-      toast.show({ tone: "dark", text: e instanceof ApiError ? e.message : "Couldn't start practice. Try again." });
-    } finally {
-      setBusy(false);
-    }
-  };
-  return { start, busy };
-}
-
-/** Open a chat with Ace about a question. */
-export function useAskAce() {
-  const navigate = useNavigate();
-  const toast = useToast();
-  return async (question: number) => {
-    try {
-      const { id } = await tutorApi.start("mistake", { question });
-      navigate(`${paths.tutor}/${id}`);
-    } catch {
-      toast.show({ tone: "dark", text: "Couldn't open a chat with Ace. Try again." });
-    }
-  };
-}
+import { useAskAce, useStartSession } from "../../lib/practiceHooks";
 
 const MINUTES: Record<number, number> = { 5: 6, 10: 12, 20: 25 };
 

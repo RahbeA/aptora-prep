@@ -3,7 +3,7 @@ import { courses } from "../../../lib/courses";
 import { ApiError } from "../../../lib/api";
 import type { Confidence, QResponse } from "../../../lib/practice";
 import { playSound } from "../../../lib/sound";
-import { useAskAce } from "../../../pages/app/Practice";
+import { useAskAce } from "../../../lib/practiceHooks";
 import { AceEngine } from "../../Ace";
 import { field, inputCls } from "../../ops/ui";
 import { kindFor } from "../questions/registry";

@@ -2,7 +2,7 @@ import { Clock, Gauge, PlayCircle, Target } from "lucide-react";
 import { Link } from "react-router";
 import { useLoad } from "../../lib/courses";
 import { knowledgeApi, type Habit, type PredictedScore } from "../../lib/knowledge";
-import { useStartSession } from "../../pages/app/Practice";
+import { useStartSession } from "../../lib/practiceHooks";
 
 /** Progress page: the Aptora predicted score (ACT) and test habits, from the knowledge model. */
 export function KnowledgeProgress({ exam, hasScore }: { exam: "sat" | "act"; hasScore: boolean }) {

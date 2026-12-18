@@ -16,7 +16,7 @@ import { playSound } from "../../lib/sound";
 import { mmss, practiceApi, type Confidence, type Finish, type QResponse, type Reveal, type Session, type SessionQuestion } from "../../lib/practice";
 import { paths } from "../../routes";
 import NotFound from "../NotFound";
-import { useAskAce, useStartSession } from "./Practice";
+import { useAskAce, useStartSession } from "../../lib/practiceHooks";
 
 export default function PracticeSessionPage() {
   return <Guard role="student">{() => <Loader />}</Guard>;

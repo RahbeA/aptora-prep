@@ -189,7 +189,7 @@ function TwoFactor({ admin }: { admin: Admin }) {
           </div>
         ) : setup ? (
           <div className="flex flex-wrap gap-5">
-            <img src={setup.qr} alt="QR code for your authenticator app" className="size-[180px] rounded-lg border border-line" />
+            <img src={setup.qr} alt="QR code for your authenticator app" width={180} height={180} className="size-[180px] rounded-lg border border-line" />
             <div className="flex min-w-[240px] flex-1 flex-col gap-2 text-[13px]">
               <p><strong>1.</strong> Scan the code with an authenticator app (1Password, Google Authenticator, Authy).</p>
               <p className="text-slate">Can't scan? Enter this key: <code className="break-all rounded bg-slate-100 px-1 font-mono">{setup.secret}</code></p>
