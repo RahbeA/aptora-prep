@@ -1,0 +1,499 @@
+{
+  "slug": "act-math-multi-step-word-problems",
+  "title": "Multi-step word problems",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U06",
+  "skill_ids": [
+    "ACT-MATH-U06-S01"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-word-problem-builder"
+  ],
+  "videos": [
+    "ACT-MATH-U06-S01-EXP-01",
+    "ACT-MATH-U06-S01-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Don't stop at a number that's only halfway.",
+      "code": "partial_step",
+      "body": "Multi-step problems put the halfway answers among the choices. A car goes 400 miles at 32 miles per gallon, and gas costs $3.50 a gallon. 12.5 is a real number from the problem, but it counts gallons, and the question asks for dollars.",
+      "wrong": [
+        {
+          "m": "400 / 32 = 12.5"
+        },
+        {
+          "m": "answer: 12.5",
+          "note": "gallons, not the cost asked for"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "12.5 x $3.50 = $43.75",
+          "note": "one more step reaches dollars"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Before",
+          "d": "underline what the question asks for, with units"
+        },
+        {
+          "t": "During",
+          "d": "write the units on every number you get"
+        },
+        {
+          "t": "After",
+          "d": "check that your answer's units match the question"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Plan the chain, then follow it.",
+      "body": [
+        "**Find the target:** read the last sentence first. What quantity, in what units?",
+        "**Build the chain:** list what you know and the steps that connect it to the target (miles to gallons, gallons to dollars).",
+        "**Carry units:** writing units on each number shows when you need to multiply, divide or convert (minutes to hours, square feet to cans).",
+        "**Finish:** round only at the end, and in the direction the situation allows. You can't buy 4.38 cans of paint."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Step",
+            "Fuel problem"
+          ],
+          "rows": [
+            [
+              "target",
+              "fuel cost, in dollars"
+            ],
+            [
+              "miles to gallons",
+              "400 / 32 = 12.5 gallons"
+            ],
+            [
+              "gallons to dollars",
+              "12.5 x 3.50 = $43.75"
+            ],
+            [
+              "check units",
+              "dollars: matches the question"
+            ]
+          ]
+        }
+      },
+      "aside": "On the ACT, most multi-step problems have a choice for every halfway number. If your answer appears suspiciously fast, check whether it's the answer to an earlier step."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Multi-step word problems",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U06-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Read the question first: what quantity, in what units?",
+        "List the steps that connect the facts to the target.",
+        "Write units on every number.",
+        "Round only at the end, in the direction the situation allows.",
+        "Halfway numbers are common wrong answers."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Round in the right direction.",
+      "setup": {
+        "quote": "A baker needs to make 14 batches of rolls. Each batch uses 2.5 cups of flour, and a bag holds 20 cups. How many bags of flour must she buy?\nA. 2\nB. 1.75\nC. 35\nD. 1"
+      },
+      "steps": [
+        {
+          "t": "Target.",
+          "m": "a whole number of bags"
+        },
+        {
+          "t": "Flour needed.",
+          "m": "14 x 2.5 = 35 cups"
+        },
+        {
+          "t": "Bags.",
+          "m": "35 / 20 = 1.75 bags"
+        },
+        {
+          "t": "Round.",
+          "m": "one bag is too little, so she must buy 2"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "B stops before rounding. C is cups, not bags. D rounds down and runs short."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two percents in a row.",
+      "setup": {
+        "quote": "A city bike-share program had 2,000 members. Membership fell by 15% over the winter and then rose by 30% in the spring. How many members did the program have after the spring?\nA. 2,300\nB. 1,700\nC. 2,210\nD. 2,600"
+      },
+      "steps": [
+        {
+          "t": "After the winter.",
+          "m": "2,000 x 0.85 = 1,700 members"
+        },
+        {
+          "t": "After the spring.",
+          "m": "1,700 x 1.30 = 2,210 members"
+        },
+        {
+          "t": "Why not 2,300?",
+          "m": "the 30% rise is taken of 1,700, not of 2,000"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A treats the changes as one 15% rise. B stops after the winter. D skips the drop."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Multi-step word problems: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U06-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "A field is 120 m by 80 m. Seed covers 50 square meters per bag. Bags cost $14.",
+        "Area: 120 x 80 = 9,600 square meters.",
+        "Bags: 9,600 / 50 = 192 bags.",
+        "Cost: 192 x $14 = $2,688. Units: dollars."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u06-s01-check-fuel"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u06-s01-check-tiles"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u06-s01-check-hours"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u06-s01-check-order"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Multi-step check",
+      "skills": [
+        "ACT-MATH-U06-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Multi-step word problems",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Target",
+              "d": "the quantity and units asked for"
+            },
+            {
+              "t": "Chain",
+              "d": "facts to target, one step at a time",
+              "ex": "miles to gallons to dollars"
+            },
+            {
+              "t": "Units",
+              "d": "write them on every number"
+            },
+            {
+              "t": "Round last",
+              "d": "up for things you must buy",
+              "ex": "4.38 cans: buy 5"
+            },
+            {
+              "t": "Percents in a row",
+              "d": "one at a time",
+              "ex": "2,000 x 0.85 x 1.30 = 2,210"
+            },
+            {
+              "t": "Watch for",
+              "d": "halfway numbers among the choices"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U06-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s01-check-fuel",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "A car travels 32 miles per gallon of gas, and gas costs $3.50 per gallon. What is the cost of the gas for a 400-mile trip?",
+      "choices": [
+        "$12.50",
+        "$43.75",
+        "$112.00",
+        "$3.57"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_step",
+        "2": "wrong_operation",
+        "3": "wrong_operation"
+      },
+      "explanation": "Gallons: 400 / 32 = 12.5. Cost: 12.5 x $3.50 = $43.75.",
+      "feedback": {
+        "0": "12.5 is the number of gallons, not the cost.",
+        "2": "32 x 3.50 multiplies miles per gallon by price per gallon, which isn't a cost.",
+        "3": "This divides 400 by 32 x 3.50, which has no meaning here."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s01-check-tiles",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "A rectangular floor is 12 feet by 15 feet. It will be covered with square tiles that are 1.5 feet on each side, with no gaps or overlaps. How many tiles are needed?",
+      "explanation": "Floor area: 12 x 15 = 180 square feet. Tile area: 1.5 x 1.5 = 2.25 square feet. 180 / 2.25 = 80. Check: 8 tiles across and 10 tiles along gives 80.",
+      "spr_answers": [
+        "80"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s01-check-hours",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A cyclist covers 5 kilometers in 25 minutes. A student worked out how many hours 12 kilometers will take at the same pace. Which step has the first mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "5 km in 25 minutes; find hours for 12 km"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Pace.",
+            "m": "25 / 5 = 5 minutes per kilometer"
+          },
+          {
+            "t": "Time for 12 km.",
+            "m": "12 x 5 = 60 minutes"
+          },
+          {
+            "t": "Convert to hours.",
+            "m": "60 minutes = 0.6 hour"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "An hour has 60 minutes, so 60 minutes is 60 / 60 = 1 hour.",
+        "trap": "arithmetic_error"
+      },
+      "explanation": "Steps 1 and 2 are right. Step 3 divides by 100 as if an hour had 100 minutes."
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s01-check-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Put the steps for the fuel-cost problem in a good order.",
+      "data": {
+        "items": [
+          "Multiply the gallons by the price per gallon.",
+          "Read what the question asks for: the cost, in dollars.",
+          "Check that the answer is in dollars.",
+          "Divide the miles by the miles per gallon to get gallons."
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "trap": "wrong_order"
+      },
+      "explanation": "Find the target first, then go from miles to gallons, then gallons to dollars, then check the units."
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s01-mastery-paint",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A wall is 10 feet tall and 24 feet wide and has a door 3 feet wide and 7 feet tall that will not be painted. The wall needs two coats of paint, and one can covers 100 square feet. How many cans of paint must be bought?",
+      "choices": [
+        "3",
+        "4",
+        "4.38",
+        "5"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "rounded_wrong_way",
+        "2": "partial_step"
+      },
+      "explanation": "Wall area: 10 x 24 = 240. Minus the door: 240 - 21 = 219 square feet. Two coats: 438. Cans: 438 / 100 = 4.38, so buy 5.",
+      "feedback": {
+        "0": "This covers one coat only.",
+        "1": "Four cans cover 400 square feet, less than the 438 needed.",
+        "2": "You can't buy part of a can; round up."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s01-mastery-left",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "Rosa has $150. She buys 3 notebooks at $4.50 each and a calculator for $18.75. Then she spends 40% of the money she has left on a backpack. How many dollars does she have after buying the backpack?",
+      "explanation": "Notebooks: 3 x 4.50 = 13.50. Spent: 13.50 + 18.75 = 32.25. Left: 150 - 32.25 = 117.75. Backpack: 0.40 x 117.75 = 47.10. After: 117.75 - 47.10 = 70.65.",
+      "spr_answers": [
+        "70.65"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s01-mastery-teachers",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A school has 900 students and a student-to-teacher ratio of 18 to 1. How many more teachers must it hire to bring the ratio down to 15 to 1, with the same number of students?",
+      "choices": [
+        "10",
+        "60",
+        "3",
+        "50"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "partial_step",
+        "2": "additive_reasoning",
+        "3": "wrong_quantity"
+      },
+      "explanation": "Now: 900 / 18 = 50 teachers. Goal: 900 / 15 = 60 teachers. Hire 60 - 50 = 10 more.",
+      "feedback": {
+        "1": "60 is the total needed, not the number to hire.",
+        "2": "The difference of the ratios doesn't count teachers.",
+        "3": "50 is how many teachers the school has now."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s01-mastery-train",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A train leaves a station at 9:40 a.m. for a city 210 miles away. It moves at 60 miles per hour and also makes one 15-minute stop along the way. At what time does it arrive?",
+      "choices": [
+        "1:10 p.m.",
+        "1:45 p.m.",
+        "1:25 p.m.",
+        "12:55 p.m."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "dropped_term",
+        "1": "arithmetic_error",
+        "3": "arithmetic_error"
+      },
+      "explanation": "Travel time: 210 / 60 = 3.5 hours = 3 hours 30 minutes. With the stop: 3 hours 45 minutes. 9:40 a.m. plus 3 hours 45 minutes is 1:25 p.m.",
+      "feedback": {
+        "0": "This leaves out the 15-minute stop.",
+        "1": "This reads 3.5 hours as 3 hours 50 minutes.",
+        "3": "This drops the half hour from 3.5 hours."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s01-mastery-punch",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A punch recipe mixes juice and soda in a ratio of 3 to 2. How many cups of juice are needed to make 25 cups of punch?",
+      "explanation": "The ratio has 3 + 2 = 5 parts, and each part is 25 / 5 = 5 cups. Juice: 3 x 5 = 15 cups.",
+      "spr_answers": [
+        "15"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "First move on a multi-step problem",
+      "back": "Read the question: what quantity, in what units?"
+    },
+    {
+      "front": "Why write units on every number?",
+      "back": "They show the next step and catch halfway answers."
+    },
+    {
+      "front": "When to round",
+      "back": "Only at the end, in the direction the situation allows."
+    },
+    {
+      "front": "Two percent changes in a row",
+      "back": "Apply them one at a time: 2,000 x 0.85 x 1.30."
+    },
+    {
+      "front": "Ratio a to b of a total T",
+      "back": "Each part is T / (a + b)."
+    }
+  ]
+}

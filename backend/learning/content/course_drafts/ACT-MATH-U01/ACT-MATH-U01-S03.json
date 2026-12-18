@@ -1,0 +1,470 @@
+{
+  "slug": "act-math-rational-and-irrational-numbers",
+  "title": "Rational and irrational numbers",
+  "minutes": 10,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U01",
+  "skill_ids": [
+    "ACT-MATH-U01-S03"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-number-lab"
+  ],
+  "videos": [
+    "ACT-MATH-U01-S03-EXP-01",
+    "ACT-MATH-U01-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Two irrationals can make a rational.",
+      "code": "irrational_closure",
+      "body": "sqrt(2) and sqrt(8) are both irrational. Their product isn't: under one root it's sqrt(16), which is 4. Check by simplifying before you label anything.",
+      "wrong": [
+        {
+          "m": "sqrt(2) x sqrt(8)"
+        },
+        {
+          "m": "is irrational",
+          "note": "assumed from the factors"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "sqrt(2) x sqrt(8) = sqrt(16) = 4",
+          "note": "rational"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Simplify first",
+          "d": "combine roots: sqrt(a) x sqrt(b) = sqrt(ab)"
+        },
+        {
+          "t": "Then classify",
+          "d": "a perfect square under the root comes out whole"
+        },
+        {
+          "t": "Rational + irrational",
+          "d": "always irrational; that one rule never breaks"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Rational means it can be a fraction of integers.",
+      "body": [
+        "**Rational:** can be written as a/b with integers a and b, b not 0. Every terminating or repeating decimal is rational.",
+        "**Irrational:** a decimal that never ends and never repeats: sqrt(2), sqrt(20), pi.",
+        "**Square roots:** sqrt(n) is rational only when n is a perfect square (or a fraction of two perfect squares).",
+        "**Simplifying:** sqrt(75) = sqrt(25 x 3) = 5 sqrt(3).",
+        "**Combining:** rational + irrational is irrational; a nonzero rational times an irrational is irrational. Two irrationals can give either.",
+        "**Repeating decimals:** if x = 0.454545..., then 100x - x = 45, so x = 45/99 = 5/11."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Rational and irrational numbers",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U01-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Rational numbers are fractions of integers.",
+        "Repeating decimals are rational too.",
+        "Simplify square roots before you classify.",
+        "Two irrationals can combine into a rational."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Spot the irrational one.",
+      "setup": {
+        "quote": "Which of the following is irrational?\nA. sqrt(49/16)\nB. 0.454545... (45 repeating)\nC. sqrt(20)\nD. -11/3"
+      },
+      "steps": [
+        {
+          "t": "sqrt(49/16).",
+          "m": "= 7/4, rational"
+        },
+        {
+          "t": "0.4545...",
+          "m": "repeats, so rational: 45/99 = 5/11"
+        },
+        {
+          "t": "sqrt(20).",
+          "m": "= 2 sqrt(5), and 20 isn't a perfect square: irrational"
+        },
+        {
+          "t": "-11/3.",
+          "m": "a fraction of integers: rational"
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A repeating decimal as a fraction.",
+      "setup": {
+        "quote": "Which fraction equals 0.2717171..., where 71 repeats forever?\nA. 271/1000\nB. 269/990\nC. 27/99\nD. 271/999"
+      },
+      "steps": [
+        {
+          "t": "Let x be the decimal.",
+          "m": "x = 0.2717171..."
+        },
+        {
+          "t": "Shift by one repeat (2 digits).",
+          "m": "100x = 27.17171..."
+        },
+        {
+          "t": "Subtract so the repeats cancel.",
+          "m": "99x = 26.9, so x = 26.9/99 = 269/990"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "271/1000 ends after 3 digits. 27/99 repeats 27. 271/999 repeats 271."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Rational and irrational numbers: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U01-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Simplify each number first.",
+        "Look for perfect squares under roots.",
+        "Turn repeating decimals into fractions.",
+        "Then decide: rational or irrational."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s03-check-closure"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s03-check-simplify"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s03-check-fix"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s03-check-order"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Rational and irrational numbers check",
+      "skills": [
+        "ACT-MATH-U01-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Rational and irrational numbers",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Rational",
+              "d": "a/b with integers, b not 0; ends or repeats"
+            },
+            {
+              "t": "Irrational",
+              "d": "never ends, never repeats",
+              "ex": "sqrt(20), pi"
+            },
+            {
+              "t": "sqrt(n)",
+              "d": "rational only for perfect squares"
+            },
+            {
+              "t": "Simplify",
+              "d": "pull out square factors",
+              "ex": "sqrt(75) = 5 sqrt(3)"
+            },
+            {
+              "t": "Rational + irrational",
+              "d": "irrational"
+            },
+            {
+              "t": "Irrational x irrational",
+              "d": "could be either; simplify to check"
+            },
+            {
+              "t": "Repeating decimal",
+              "d": "multiply by 10^(repeat length) and subtract"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s03-check-closure",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "The number p is rational and not zero, and the number q is irrational. Which of the following must be irrational?",
+      "choices": [
+        "q^2",
+        "q - q",
+        "q x sqrt(3)",
+        "p + q"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "irrational_closure",
+        "1": "irrational_closure",
+        "2": "irrational_closure"
+      },
+      "explanation": "A rational plus an irrational is always irrational, so p + q is. The others can be rational.",
+      "feedback": {
+        "0": "Not always: if q = sqrt(3), q^2 = 3.",
+        "1": "q - q = 0, which is rational.",
+        "2": "Not always: if q = sqrt(3), the product is 3."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s03-check-simplify",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "sqrt(75) can be written as k sqrt(3), where k is an integer. What is k? Enter a number.",
+      "explanation": "75 = 25 x 3, so sqrt(75) = sqrt(25) x sqrt(3) = 5 sqrt(3).",
+      "spr_answers": [
+        "5"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s03-check-fix",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A student classified a product. Tap the mistake and pick the fix.",
+      "explanation": "sqrt(2) x sqrt(18) = sqrt(36) = 6. Multiply under one root; don't add the numbers inside.",
+      "data": {
+        "segments": [
+          "sqrt(2) x sqrt(18) is ",
+          "irrational, since both factors are irrational"
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "irrational, since both factors are irrational",
+            "6, which is rational",
+            "sqrt(20), which is irrational"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "irrational_closure"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s03-check-order",
+      "kind": "order",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Put these numbers in order from least to greatest.",
+      "explanation": "3.1 < pi (3.14159...) < 22/7 (3.142857...) < sqrt(10) (3.1623...). 22/7 is close to pi but a little bigger.",
+      "data": {
+        "items": [
+          "sqrt(10)",
+          "3.1",
+          "22/7",
+          "pi"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s03-m-rational",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which of the following is rational?",
+      "choices": [
+        "sqrt(5) + 2",
+        "3 pi",
+        "sqrt(32) / sqrt(2)",
+        "sqrt(0.9)"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_check",
+        "1": "partial_check",
+        "3": "radical_error"
+      },
+      "explanation": "sqrt(32) / sqrt(2) = sqrt(16) = 4.",
+      "feedback": {
+        "0": "Irrational plus rational is irrational.",
+        "1": "A nonzero rational times pi is irrational.",
+        "3": "0.9 = 9/10, and 10 isn't a perfect square: sqrt(0.9) = 3 / sqrt(10), irrational. (sqrt(0.09) = 0.3 would be rational.)"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s03-m-repeat",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The repeating decimal 0.363636..., where 36 repeats, equals a/b in lowest terms. Enter a/b as a fraction or a decimal.",
+      "explanation": "100x - x = 36, so x = 36/99 = 4/11.",
+      "spr_answers": [
+        "4/11",
+        ".3636",
+        ".3637",
+        "0.3636",
+        "0.3637"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s03-m-integers",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "How many integers are between -sqrt(10) and sqrt(30)?",
+      "choices": [
+        "8",
+        "10",
+        "7",
+        "9"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "off_by_one",
+        "1": "off_by_one",
+        "2": "sign_error"
+      },
+      "explanation": "-sqrt(10) is about -3.16 and sqrt(30) is about 5.48. The integers between are -3 through 5: 9 of them, counting 0.",
+      "feedback": {
+        "0": "Count -3, -2, -1, 0, 1, 2, 3, 4, 5: don't skip 0.",
+        "1": "6 is past sqrt(30), about 5.48, and -4 is before -sqrt(10).",
+        "2": "Include the negative integers -3, -2 and -1 too."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s03-m-square",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which of the following equals (sqrt(6) + sqrt(2))^2?",
+      "choices": [
+        "8 + 4 sqrt(3)",
+        "8",
+        "8 + 2 sqrt(3)",
+        "4 sqrt(3)"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "forgot_square",
+        "2": "radical_error",
+        "3": "dropped_term"
+      },
+      "explanation": "(a + b)^2 = a^2 + 2ab + b^2: 6 + 2 sqrt(12) + 2 = 8 + 2(2 sqrt(3)) = 8 + 4 sqrt(3).",
+      "feedback": {
+        "1": "That squares each term and drops the middle term 2ab.",
+        "2": "sqrt(12) = 2 sqrt(3), so 2 sqrt(12) = 4 sqrt(3).",
+        "3": "That keeps only the middle term; add 6 and 2 too."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s03-m-make-square",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "What is the smallest positive integer n for which sqrt(12n) is an integer? Enter a number.",
+      "explanation": "12 = 2^2 x 3. For 12n to be a perfect square, every prime needs an even power, so n needs one more 3: n = 3, and sqrt(36) = 6.",
+      "spr_answers": [
+        "3"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Rational",
+      "back": "A fraction of integers: ends or repeats"
+    },
+    {
+      "front": "Is sqrt(n) rational?",
+      "back": "Only when n is a perfect square"
+    },
+    {
+      "front": "Rational + irrational",
+      "back": "Always irrational"
+    },
+    {
+      "front": "sqrt(a) x sqrt(b)",
+      "back": "sqrt(ab): simplify before deciding"
+    },
+    {
+      "front": "0.ababab...",
+      "back": "ab/99"
+    }
+  ]
+}
