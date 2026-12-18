@@ -325,7 +325,9 @@ def submit_answer(play: Play, n: int, raw: str) -> dict:
     _check_round_number(n)
     raw = str(raw or "")[:200]
     with transaction.atomic():  # IMMEDIATE on SQLite; a row lock on Postgres (below): counts are exact
-        rnd = Round.objects.filter(play=play, order=n).first()
+        # Lock the round first (then the prompt's stat row): one lock order everywhere, and a
+        # double-submit or a racing timeout sees the round's committed state.
+        rnd = Round.objects.select_for_update().filter(play=play, order=n).first()
         if not rnd:
             raise GameError("open the round first", 409)
         slot = _slot(play, n)
@@ -378,7 +380,9 @@ def submit_answer(play: Play, n: int, raw: str) -> dict:
 def time_out(play: Play, n: int) -> dict:
     _check_round_number(n)
     with transaction.atomic():
-        rnd = Round.objects.filter(play=play, order=n).first()
+        # Lock the round first (then the prompt's stat row): one lock order everywhere, and a
+        # double-submit or a racing timeout sees the round's committed state.
+        rnd = Round.objects.select_for_update().filter(play=play, order=n).first()
         if not rnd:
             raise GameError("open the round first", 409)
         slot = _slot(play, n)
