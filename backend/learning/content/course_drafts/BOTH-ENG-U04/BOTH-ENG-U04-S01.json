@@ -1,0 +1,715 @@
+{
+  "slug": "both-eng-subject-verb-agreement",
+  "title": "Subject-verb agreement",
+  "minutes": 18,
+  "status": "draft",
+  "unit_id": "BOTH-ENG-U04",
+  "skill_ids": [
+    "BOTH-ENG-U04-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b"
+  ],
+  "videos": [
+    "BOTH-ENG-U04-S01-EXP-01",
+    "BOTH-ENG-U04-S01-WALK-01",
+    "BOTH-ENG-U04-S01-WALK-02",
+    "BOTH-ENG-U04-S01-WALK-03"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The nearest noun isn't the subject.",
+      "code": "agreement_intervening",
+      "body": "When a phrase sits between the subject and the verb, the noun right before the verb sounds like the subject. Your ear matches the verb to that noun, and the sentence breaks.",
+      "wrong": [
+        {
+          "m": "The stack of library books on the counter",
+          "note": "the subject is \"stack\""
+        },
+        {
+          "m": "were due back on Friday.",
+          "note": "matches \"books,\" the nearest noun"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "The stack of library books on the counter was due back on Friday.",
+          "note": "cross out the phrase: The stack ... was"
+        }
+      ],
+      "fix": [
+        "Find the verb.",
+        {
+          "t": "Cross out what sits in between",
+          "d": "phrases with of, in, on, with, along with, and who or which clauses"
+        },
+        "Match the verb to the word that's left."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Find the real subject, then match it.",
+      "body": [
+        "A verb must agree with its subject in number. A singular subject takes a singular verb (is, was, has, runs). A plural subject takes a plural verb (are, were, have, run). Watch out: with verbs, the **s** often means singular. One dog barks; two dogs bark.",
+        "**Cross out the extras.** Phrases that start with of, in, on, with, along with or together with, and clauses that start with who, which or that, are never part of the subject.",
+        "**Know the special subjects.** Two subjects joined by **and** are plural. With **or** or **nor**, the verb matches the subject closer to it. Words like **each, every, everyone, anyone, someone, either, neither** are singular. A group noun like **team, band** or **committee** is singular when it acts as one unit.",
+        "**Flipped sentences.** In a sentence that starts with **There**, **Here** or a place phrase, the subject comes after the verb. Ask \"who or what?\" to find it."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Subject",
+            "Verb",
+            "Why"
+          ],
+          "rows": [
+            [
+              "The box of old letters",
+              "was",
+              "cross out \"of old letters\""
+            ],
+            [
+              "Mia and her cousin",
+              "are",
+              "joined by \"and\""
+            ],
+            [
+              "Neither the coach nor the players",
+              "are",
+              "\"players\" is closer"
+            ],
+            [
+              "Each of the windows",
+              "has",
+              "\"each\" is singular"
+            ],
+            [
+              "There ... two exits",
+              "are",
+              "subject comes after the verb"
+            ]
+          ]
+        }
+      },
+      "aside": "**Read it short.** Say the sentence with only the subject and the verb: \"The box was.\"",
+      "after": [
+        "**On the ACT:** the verb is underlined in an essay, and choice A is NO CHANGE. Sometimes the verb is already right.",
+        "**On the SAT:** a short text has a blank, and the question asks which choice conforms to the conventions of Standard English. The choices are usually forms of one verb."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Subject-verb agreement",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U04-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Find the verb first.",
+        "Cross out phrases and clauses that sit between the subject and the verb.",
+        "Read the sentence short: subject plus verb.",
+        "Check the special cases: and, or and nor, each and everyone, and flipped sentences."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A phrase in the middle.",
+      "setup": {
+        "lines": [
+          "The colors in the old quilt [[has faded]] after years in the sunny window.",
+          "A. NO CHANGE",
+          "B. have faded",
+          "C. is fading",
+          "D. fading"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the verb.",
+          "m": "has faded"
+        },
+        {
+          "t": "Cross out the phrase in between.",
+          "m": "The colors [in the old quilt] has faded"
+        },
+        {
+          "t": "Read it short.",
+          "m": "The colors has faded? No. Colors is plural."
+        },
+        {
+          "t": "Rule out the singular and broken forms.",
+          "m": "C (is fading) is singular. D (fading) isn't a full verb."
+        },
+        {
+          "t": "Keep the plural verb.",
+          "m": "Answer: B. have faded"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A long subject.",
+      "setup": {
+        "lines": [
+          "The collection of handwritten recipes that my grandmother kept in tin boxes ______ now on display at the county history museum.",
+          "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "A. are",
+          "B. is",
+          "C. have been",
+          "D. were"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Spot the pull.",
+          "m": "\"Boxes\" sits right before the blank and sounds plural."
+        },
+        {
+          "t": "Cross out the extras.",
+          "m": "The collection [of handwritten recipes] [that my grandmother kept in tin boxes] ______ now on display"
+        },
+        {
+          "t": "Name the subject.",
+          "m": "collection: one collection, so singular"
+        },
+        {
+          "t": "Rule out every plural choice.",
+          "m": "A (are), C (have been) and D (were) are all plural."
+        },
+        {
+          "t": "Keep the singular verb.",
+          "m": "Answer: B. is"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Subject-verb agreement: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U04-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The keys to the storage closet is missing again.\"",
+        "Find the verb: is.",
+        "Cross out \"to the storage closet.\"",
+        "Read it short: \"The keys is\" doesn't work. Keys is plural, so the fix is \"are.\""
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Subject-verb agreement: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U04-S01-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"Neither the mayor nor the council members ______ ready to vote.\"",
+        "With \"or\" or \"nor,\" the verb matches the subject closer to it.",
+        "The closer subject is \"the council members,\" which is plural.",
+        "So the verb is \"are.\" Flip the order (\"the council members nor the mayor\") and it becomes \"is.\""
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Subject-verb agreement: worked problem 3",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U04-S01-WALK-03",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"There ______ two good reasons to arrive early.\"",
+        "\"There\" is never the subject. Look after the verb.",
+        "Ask \"what is there?\" Two good reasons, which is plural.",
+        "So the verb is \"are.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u04-s01-check-find-subject"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u04-s01-check-dog-walkers"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u04-s01-check-honey-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u04-s01-check-ranger-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u04-s01-check-harbor"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Subject-verb agreement check",
+      "skills": [
+        "BOTH-ENG-U04-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Subject-verb agreement",
+      "sections": [
+        {
+          "heading": "The method",
+          "items": [
+            {
+              "t": "Find the verb",
+              "d": "start with the underlined or blank verb"
+            },
+            {
+              "t": "Cross out the extras",
+              "d": "of, in, on, with, along with phrases; who, which, that clauses",
+              "ex": "The stack [of books] was"
+            },
+            {
+              "t": "Read it short",
+              "d": "subject plus verb only"
+            }
+          ]
+        },
+        {
+          "heading": "Special subjects",
+          "items": [
+            {
+              "t": "and",
+              "d": "plural",
+              "ex": "Mia and her cousin are"
+            },
+            {
+              "t": "or, nor",
+              "d": "match the closer subject",
+              "ex": "Neither the coach nor the players are"
+            },
+            {
+              "t": "each, every, everyone, either, neither",
+              "d": "singular",
+              "ex": "Each of the windows has"
+            },
+            {
+              "t": "The number of / A number of",
+              "d": "\"The number\" is singular; \"A number of\" means many and is plural"
+            },
+            {
+              "t": "There, Here, place phrase first",
+              "d": "the subject comes after the verb"
+            }
+          ]
+        },
+        {
+          "heading": "Formats",
+          "items": [
+            {
+              "t": "ACT",
+              "d": "underlined verb in an essay; A is NO CHANGE"
+            },
+            {
+              "t": "SAT",
+              "d": "a blank in a short text; \"conforms to the conventions of Standard English\""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-ENG-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s01-check-dog-walkers",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Every Saturday morning, my sister and her best friend [[walks]] the shelter dogs along the creek trail.",
+      "choices": [
+        "NO CHANGE",
+        "has walked",
+        "walk",
+        "walking"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "agreement_intervening",
+        "1": "agreement_intervening",
+        "3": "fragment"
+      },
+      "explanation": "The subject is \"my sister and her best friend.\" Two subjects joined by \"and\" are plural, so the verb is \"walk.\"",
+      "feedback": {
+        "0": "\"Walks\" matches \"friend,\" the noun right before it. The subject is \"my sister and her best friend,\" two people.",
+        "1": "\"Has walked\" is singular. Two people joined by \"and\" need a plural verb.",
+        "3": "\"Walking\" can't be the main verb by itself, so the sentence would have no working verb."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s01-check-honey-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One verb doesn't agree with its subject. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "The jars of honey on the top shelf usually ",
+          "sells",
+          " out by noon, so the owner ",
+          "refills",
+          " them every evening."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "sells",
+            "sell",
+            "selling"
+          ],
+          "3": [
+            "refills",
+            "refill",
+            "refilling"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "agreement_intervening"
+      },
+      "explanation": "Cross out \"of honey on the top shelf\" and you're left with \"The jars ... sell.\" Jars is plural, so the verb is \"sell.\" \"The owner refills\" is singular and already agrees."
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s01-check-find-subject",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 50,
+      "prompt": "Match each phrase to its subject, the word the verb has to agree with. Some words are left over.",
+      "data": {
+        "left": [
+          "The bowl of cherries on the table",
+          "A list of rules for the contest",
+          "The players on the visiting team",
+          "One of my neighbor's cats"
+        ],
+        "right": [
+          "cherries",
+          "players",
+          "list",
+          "table",
+          "One",
+          "team",
+          "bowl",
+          "cats"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "trap": "agreement_intervening"
+      },
+      "explanation": "Cross out the phrase that starts with \"of\" or \"on\" and the subject is what's left: bowl, list, players and One. The nouns inside those phrases (cherries, rules, team, cats) never control the verb."
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s01-check-ranger-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Tap the sentence whose verb doesn't agree with its subject.",
+      "data": {
+        "prompt": "Tap the sentence whose verb doesn't agree with its subject.",
+        "sentences": [
+          "The hikers on the north trail reach the lake before lunch.",
+          "Each of the campsites has a fire ring and a picnic table.",
+          "The ranger, along with two volunteers, check the trail markers every morning.",
+          "There are three wooden bridges over the stream."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "agreement_intervening"
+      },
+      "explanation": "In sentence 3, \"along with two volunteers\" is an extra phrase, not part of the subject. The subject is \"The ranger,\" so the verb is \"checks.\" The others agree: hikers reach, each has, bridges are."
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s01-check-harbor",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "Along the edge of the old harbor ______ a white lighthouse and a long row of fishing huts, each one painted by a local artist.",
+      "choices": [
+        "stands",
+        "standing",
+        "has stood",
+        "stand"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "agreement_intervening",
+        "1": "fragment",
+        "2": "agreement_intervening"
+      },
+      "explanation": "The sentence is flipped: the subject comes after the verb. Ask \"what stands?\" A lighthouse and a row of huts. Two things joined by \"and\" are plural, so \"stand.\"",
+      "feedback": {
+        "0": "\"Stands\" matches \"harbor,\" the noun just before the blank. The subject comes after the verb here: a lighthouse and a row of huts.",
+        "1": "\"Standing\" can't be the main verb, so the sentence would have no working verb.",
+        "2": "\"Has stood\" is singular, but the subject is two things joined by \"and.\""
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s01-mastery-paintings",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Each of the paintings in the front hallway [[were]] chosen by a student committee last spring.",
+      "choices": [
+        "NO CHANGE",
+        "are",
+        "being",
+        "was"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "agreement_intervening",
+        "1": "agreement_intervening",
+        "2": "fragment"
+      },
+      "explanation": "Cross out \"of the paintings in the front hallway.\" The subject is \"Each,\" which always takes a singular verb: \"Each ... was chosen.\"",
+      "feedback": {
+        "0": "\"Were\" matches \"paintings.\" The subject is \"Each,\" which is singular.",
+        "1": "\"Are\" is plural, and \"Each\" is singular. It also moves a past event into the present.",
+        "2": "\"Being\" can't be the main verb, so the sentence would have no working verb."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s01-mastery-swim-coach",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "The coach of the swim team, together with her two assistants, ______ the meet schedule each fall.",
+      "choices": [
+        "plans",
+        "plan",
+        "planning",
+        "have planned"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "agreement_intervening",
+        "2": "fragment",
+        "3": "agreement_intervening"
+      },
+      "explanation": "Cross out \"of the swim team\" and \"together with her two assistants.\" The subject is \"The coach,\" so the verb is singular: \"plans.\"",
+      "feedback": {
+        "1": "\"Plan\" matches \"assistants.\" A \"together with\" phrase is extra information, not part of the subject.",
+        "2": "\"Planning\" can't be the main verb, so the sentence would have no working verb.",
+        "3": "\"Have planned\" is plural. The subject is \"The coach,\" one person."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s01-mastery-monarchs",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The researcher who tracked the migration of monarch butterflies across three countries [[have published]] her findings in a science journal.",
+      "choices": [
+        "NO CHANGE",
+        "has published",
+        "having published",
+        "publish"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "agreement_intervening",
+        "2": "fragment",
+        "3": "agreement_intervening"
+      },
+      "explanation": "Cross out the \"who\" clause (who tracked ... three countries). The subject is \"The researcher,\" so the verb is \"has published.\"",
+      "feedback": {
+        "0": "\"Have published\" matches \"countries\" or \"butterflies.\" The subject is \"The researcher,\" one person.",
+        "2": "\"Having published\" can't be the main verb, so the sentence would have no working verb.",
+        "3": "\"Publish\" is plural. The subject is \"The researcher.\""
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s01-mastery-bakery-rack",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "At the back of the bakery, next to the two ovens that run all night, ______ a tall wooden rack where the loaves cool before sunrise.",
+      "choices": [
+        "sit",
+        "sits",
+        "sitting",
+        "have sat"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "agreement_intervening",
+        "2": "fragment",
+        "3": "agreement_intervening"
+      },
+      "explanation": "The sentence opens with two place phrases, then the verb, then the subject. Ask \"what sits there?\" A tall wooden rack, which is singular: \"sits.\"",
+      "feedback": {
+        "0": "\"Sit\" matches \"ovens.\" The subject comes after the blank: \"a tall wooden rack.\"",
+        "2": "\"Sitting\" can't be the main verb, so the sentence would have no working verb.",
+        "3": "\"Have sat\" is plural, but the subject is one rack."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s01-mastery-science-fair",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Everyone in the two seventh-grade classes [[is]] invited to the science fair next month.",
+      "choices": [
+        "NO CHANGE",
+        "are",
+        "being",
+        "have been"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "agreement_intervening",
+        "2": "fragment",
+        "3": "agreement_intervening"
+      },
+      "explanation": "Cross out \"in the two seventh-grade classes.\" The subject is \"Everyone,\" which is singular, so \"is\" is already right.",
+      "feedback": {
+        "1": "\"Are\" matches \"classes.\" The subject is \"Everyone,\" which is singular.",
+        "2": "\"Being\" can't be the main verb, so the sentence would have no working verb.",
+        "3": "\"Have been\" is plural. \"Everyone\" takes a singular verb."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s01-mastery-bike-count",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "The number of students who ride bikes to school ______ doubled since the city painted new bike lanes on Park Avenue.",
+      "choices": [
+        "have",
+        "having",
+        "has",
+        "are"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "agreement_intervening",
+        "1": "fragment",
+        "3": "agreement_intervening"
+      },
+      "explanation": "The subject is \"The number,\" one amount, so the verb is singular. \"Since\" calls for the present perfect, so the answer is \"has\" (has doubled). Compare \"A number of students have,\" which means \"many students\" and is plural.",
+      "feedback": {
+        "0": "\"Have\" matches \"students\" or \"bikes.\" The subject is \"The number,\" which is singular.",
+        "1": "\"Having\" can't be the main verb, so the sentence would have no working verb.",
+        "3": "\"Are\" is plural, and \"are doubled\" doesn't fit \"since,\" which calls for \"has.\""
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "How do you find the subject when a phrase sits before the verb?",
+      "back": "Cross out phrases with of, in, on, with and clauses with who, which, that. The subject is what's left.",
+      "example": "The stack [of library books] was due."
+    },
+    {
+      "front": "Two subjects joined by \"and\": singular or plural?",
+      "back": "Plural",
+      "example": "My sister and her friend walk the dogs."
+    },
+    {
+      "front": "With \"or\" or \"nor,\" which subject does the verb match?",
+      "back": "The one closer to the verb",
+      "example": "Neither the mayor nor the council members are ready."
+    },
+    {
+      "front": "Are each, everyone and neither singular or plural?",
+      "back": "Singular",
+      "example": "Each of the paintings was chosen."
+    },
+    {
+      "front": "In \"There are two exits,\" what is the subject?",
+      "back": "\"Two exits.\" The subject comes after the verb."
+    }
+  ]
+}

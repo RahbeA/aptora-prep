@@ -1,0 +1,641 @@
+{
+  "slug": "act-read-cause-and-effect",
+  "title": "Cause and effect",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-READ-U01",
+  "skill_ids": [
+    "ACT-READ-U01-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-reading-lens"
+  ],
+  "videos": [
+    "ACT-READ-U01-S02-EXP-01",
+    "ACT-READ-U01-S02-WALK-01",
+    "ACT-READ-U01-S02-WALK-02",
+    "ACT-READ-U01-S02-WALK-03"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Same two events, arrow flipped.",
+      "code": "reversed_logic",
+      "body": "The passage says A caused B. A wrong choice uses the same two events but says B caused A. Every word looks familiar, so it feels right. Only the direction is wrong.",
+      "wrong": [
+        {
+          "m": "Passage: The dam was finished, so the valley behind it flooded."
+        },
+        {
+          "m": "Pick: The valley flooded, so the dam was finished.",
+          "note": "same events, arrow backward"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "The dam caused the flooding.",
+          "note": "cause first, effect second"
+        }
+      ],
+      "fix": [
+        "Put the two events in time order: a cause comes first.",
+        {
+          "t": "Find the signal word",
+          "d": "because, so, since, as a result, led to, due to"
+        },
+        {
+          "t": "Read it back",
+          "d": "\"effect BECAUSE cause.\" If it sounds backward, it is."
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Find the arrow.",
+      "body": [
+        "A **cause** makes something happen. An **effect** is what happens as a result. Cause-and-effect questions ask why something happened or what it led to.",
+        "**1. Find the anchor.** Pull the event from the question and find it in the passage.",
+        "**2. Look for signal words** near it: because, so, since, therefore, as a result, led to, due to, caused. The answer usually sits right next to one.",
+        "**3. Check the direction.** Read your choice back as \"effect because cause.\" If the sentence runs backward, or the \"cause\" happened later, cross it out.",
+        "**4. Watch for chains.** Passages often link several steps: A led to B, which led to C. Answer the link the question asks about."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Passage says",
+            "Cause",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "The road was closed, so the bus took the long way.",
+              "road closed",
+              "bus took the long way"
+            ],
+            [
+              "Due to the drought, the well ran dry.",
+              "drought",
+              "well ran dry"
+            ],
+            [
+              "The well ran dry because of the drought.",
+              "drought",
+              "well ran dry"
+            ]
+          ]
+        }
+      },
+      "aside": "A detail can be true and still not be the cause. If the passage doesn't link it to the event with a signal word or a clear \"so,\" it's just a detail."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Cause and effect",
+      "provider": "mux",
+      "video_id": "ACT-READ-U01-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "A cause makes something happen. An effect is what happens.",
+        "Find the anchor event from the question in the passage.",
+        "Look for signal words: because, so, since, as a result, led to, due to.",
+        "Put the events in time order and draw the arrow.",
+        "Read your choice back: \"effect because cause.\" If it sounds backward, it is."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Follow the signal word.",
+      "setup": {
+        "lines": [
+          "[1] When the Pinecrest Middle School garden club planted a row of sunflowers along the fence in 2022, its members hoped only to add some color. Members watered the row every afternoon through the hot summer. By August, the flowers stood taller than the students, and their heavy heads drooped with seeds.\n[2] Then the goldfinches came. Flocks of the small yellow birds landed on the sunflower heads each morning to pull out the seeds, and the club's science teacher began bringing binoculars to class. Students started keeping a bird log, which grew to forty species by the end of the year. Because of that log, the school was invited to share its counts with a state bird survey the next spring.",
+          "According to the passage, the goldfinches came to the garden because:",
+          "A. the students kept a bird log.",
+          "B. they ate seeds from the sunflower heads.",
+          "C. the science teacher brought binoculars to class.",
+          "D. a state bird survey invited the school."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the anchor.",
+          "m": "\"goldfinches\" in paragraph 2"
+        },
+        {
+          "t": "Read the anchor sentence.",
+          "m": "They \"landed on the sunflower heads each morning to pull out the seeds.\""
+        },
+        {
+          "t": "Draw the arrow.",
+          "m": "seeds on the sunflowers → goldfinches came"
+        },
+        {
+          "t": "Check A, C and D.",
+          "m": "The bird log, the binoculars and the survey all came after the birds. They're effects, not causes."
+        },
+        {
+          "t": "Answer",
+          "m": "B. they ate seeds from the sunflower heads."
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "True, but not the cause.",
+      "setup": {
+        "lines": [
+          "[1] For sixty years, the only way across the Teller River near the village of Ashby was Joseph Marr's cable ferry, which carried six cars at a time. On busy summer weekends the line of waiting cars stretched half a mile, and some drivers gave up and took the long road around through Hollis.\n[2] In 1964 the county opened a two-lane bridge a mile upstream. Ferry traffic fell by more than half the first year, and Marr sold the ferry to the county in 1966. By then, the long summer lines at the landing were gone.\n[3] Oddly, the bridge was good for Ashby's general store. Drivers who no longer had to wait in line had time to stop, and summer sales at the store doubled within three years.",
+          "According to the passage, summer sales at Ashby's general store rose after the bridge opened because:",
+          "A. Marr sold the ferry to the county.",
+          "B. some drivers took the long road through Hollis.",
+          "C. ferry traffic fell by more than half.",
+          "D. drivers who no longer waited in line had time to stop."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the anchor.",
+          "m": "\"general store\" and \"sales\" in paragraph 3"
+        },
+        {
+          "t": "Find the signal.",
+          "m": "Drivers \"no longer had to wait in line\" and \"had time to stop,\" and sales doubled."
+        },
+        {
+          "t": "Check C.",
+          "m": "Ferry traffic did fall, but that's a separate effect of the bridge. The passage doesn't say it sent shoppers to the store."
+        },
+        {
+          "t": "Check A and B.",
+          "m": "The sale of the ferry isn't linked to the store. The Hollis detour happened before the bridge, and it took drivers away from Ashby."
+        },
+        {
+          "t": "Answer",
+          "m": "D. drivers who no longer waited in line had time to stop."
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Cause and effect: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-READ-U01-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The bakery's oven broke on Friday, so the Saturday market had no fresh bread.\" Why was there no bread?",
+        "Signal word: \"so.\" What comes before it is the cause.",
+        "Cause: the oven broke. Effect: no bread.",
+        "A choice that says \"the market had no bread, so the oven broke\" flips the arrow."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Cause and effect: worked problem 2",
+      "provider": "mux",
+      "video_id": "ACT-READ-U01-S02-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: a passage says a drought dried up a pond, the frogs that lived there left, and then mosquitoes multiplied. What most directly caused the mosquito boom?",
+        "This is a chain: drought → frogs left → more mosquitoes.",
+        "\"Most directly\" asks for the nearest link.",
+        "Answer: the frogs leaving. The drought started the chain but isn't the direct cause."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Cause and effect: worked problem 3",
+      "provider": "mux",
+      "video_id": "ACT-READ-U01-S02-WALK-03",
+      "minutes": 3,
+      "steps": [
+        "Problem: a passage says a school moved its start time later, and that same year it repainted the gym. Attendance rose \"because students no longer missed the early bus.\"",
+        "Two things changed that year, but the passage links only one to attendance.",
+        "The gym is true but never connected to attendance.",
+        "Answer: the later start time, which meant students stopped missing the bus."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u01-s02-check-lake-clear"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u01-s02-check-lake-shoes-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u01-s02-check-cello-borrowed"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u01-s02-check-wren-order"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Cause and effect check",
+      "skills": [
+        "ACT-READ-U01-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Cause and effect",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Cause",
+              "d": "what makes something happen; it comes first"
+            },
+            {
+              "t": "Effect",
+              "d": "what happens as a result; it comes after"
+            },
+            {
+              "t": "Signal words",
+              "d": "because, so, since, therefore, as a result, led to, due to"
+            },
+            {
+              "t": "Read it back",
+              "d": "\"effect because cause\"; backward means wrong",
+              "ex": "not \"the valley flooded, so the dam was finished\""
+            },
+            {
+              "t": "Later can't be a cause",
+              "d": "if it happened after the event, cross it out"
+            },
+            {
+              "t": "Chains",
+              "d": "A led to B led to C: answer the link the question asks about"
+            },
+            {
+              "t": "True but unlinked",
+              "d": "a real detail the passage never connects to the event isn't the cause"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-READ-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s02-check-lake-clear",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "According to the passage, the water in Lake Arden became clearer mainly because:",
+      "passage": "[1] For most of the twentieth century, Lake Arden was so murky that swimmers could not see their own feet in waist-deep water. Tiny floating algae clouded the water every summer, fed by fertilizer that washed in from nearby farms.\n[2] Around 2005, zebra mussels arrived, probably carried on the hull of a boat. Each mussel can filter about a liter of water a day, straining out algae as it feeds. Within five years, the mussels had spread across the lake bottom, and the water had cleared so much that divers could see the bottom at fifteen feet.\n[3] Clearer water did not mean a healthier lake, however. Sunlight now reached deeper, and thick beds of rooted weeds spread across areas that had been bare mud. The weeds tangled boat propellers, and the town began paying crews to cut them back every July. Meanwhile, the mussels' sharp shells piled up along the beaches. The town started asking swimmers to wear water shoes.",
+      "choices": [
+        "sunlight began reaching deeper into the lake.",
+        "zebra mussels strained algae out of the water as they fed.",
+        "the town paid crews to cut back the weeds every July.",
+        "nearby farms stopped using fertilizer."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "reversed_logic",
+        "2": "wrong_part",
+        "3": "not_in_passage"
+      },
+      "explanation": "Paragraph 2: each mussel filters water, \"straining out algae as it feeds,\" and within five years the water cleared. B restates that cause.",
+      "feedback": {
+        "0": "Deeper sunlight was an effect of the clearer water (paragraph 3), not its cause. The arrow runs the other way.",
+        "2": "Cutting weeds came later and dealt with the weeds, not with how clear the water was.",
+        "3": "The passage says fertilizer washed in from farms, but it never says the farms stopped using it."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s02-check-lake-shoes-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Here is the third paragraph of the passage above. Tap the sentence that explains why the town started asking swimmers to wear water shoes.",
+      "passage": "[1] For most of the twentieth century, Lake Arden was so murky that swimmers could not see their own feet in waist-deep water. Tiny floating algae clouded the water every summer, fed by fertilizer that washed in from nearby farms.\n[2] Around 2005, zebra mussels arrived, probably carried on the hull of a boat. Each mussel can filter about a liter of water a day, straining out algae as it feeds. Within five years, the mussels had spread across the lake bottom, and the water had cleared so much that divers could see the bottom at fifteen feet.\n",
+      "data": {
+        "prompt": "Tap the sentence that explains why the town started asking swimmers to wear water shoes.",
+        "sentences": [
+          "Clearer water did not mean a healthier lake, however.",
+          "Sunlight now reached deeper, and thick beds of rooted weeds spread across areas that had been bare mud.",
+          "The weeds tangled boat propellers, and the town began paying crews to cut them back every July.",
+          "Meanwhile, the mussels' sharp shells piled up along the beaches.",
+          "The town started asking swimmers to wear water shoes."
+        ]
+      },
+      "key": {
+        "sentences": [
+          3
+        ],
+        "trap": "wrong_part"
+      },
+      "explanation": "The cause is sentence 4: the mussels' sharp shells piled up along the beaches. Sentence 5 is the effect itself, and sentences 2 and 3 are about weeds, not the beaches."
+    },
+    {
+      "skill_id": "ACT-READ-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s02-check-cello-borrowed",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "According to the passage, Mira played her grandfather's cello at the recital because:",
+      "passage": "Mira had practiced the cello piece for six weeks, but on the morning of the recital her A string snapped while she was tuning. The music store downtown did not open until noon, and the recital began at eleven.\nHer brother Theo, who had never shown the slightest interest in her music, disappeared into the garage. He came back carrying their grandfather's old cello, which had sat in its case since the funeral two years earlier. The strings were stiff and the bow needed rosin, but all four strings held.\nMira played the borrowed cello that morning. Because its neck was slightly thicker than the neck of her own, her fingers landed a little flat on the high notes, and she could hear the difference even if the audience could not. Afterward, her teacher said the old instrument had a warmer sound than hers.\nThat night Mira asked if she could keep practicing on her grandfather's cello. Theo shrugged and said he had only remembered it because he had been looking for his skateboard.",
+      "choices": [
+        "her teacher said it had a warmer sound than her own cello.",
+        "Theo wanted to hear their grandfather's cello played again.",
+        "the neck of her own cello was too thick for her fingers.",
+        "a string on her own cello broke, and the music store would not open in time."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "reversed_logic",
+        "1": "not_in_passage",
+        "2": "contradicts_text"
+      },
+      "explanation": "Paragraph 1: her A string snapped that morning, and the store didn't open until noon, after the eleven o'clock recital. D restates that cause.",
+      "feedback": {
+        "0": "The teacher said this afterward. Something that happened after the recital can't be why she played it.",
+        "1": "The passage says Theo only remembered the cello while looking for his skateboard. It never says he wanted to hear it played.",
+        "2": "It was the borrowed cello's neck that was thicker, not her own."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s02-check-wren-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Put these events from the passage in cause-and-effect order, from the first cause to the last effect.",
+      "passage": "[1] For thirty years, the Wren Street Players staged their shows in a converted warehouse near the river. In the spring of 2019, the river flooded, and four feet of water ruined the stage, the seats and most of the costumes.\n[2] With no money to rebuild right away, the company's director, Ana Ruiz, moved that summer's play to a city park. The actors performed on a flatbed trailer, and audiences brought their own blankets. Because the shows were free, people who had never bought a theater ticket wandered over from the playground and the basketball courts.\n[3] By August, crowds of four hundred were common, more than three times what the warehouse could hold. When the company finally reopened in an indoor space in 2021, Ruiz kept one free park show every summer. She said the flood had shown her an audience the company had never known it was missing.",
+      "data": {
+        "items": [
+          "Ruiz kept one free park show every summer.",
+          "A flood ruined the company's stage, seats and costumes.",
+          "Free shows drew people who had never bought a theater ticket.",
+          "The summer play moved to a city park."
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "trap": "reversed_logic"
+      },
+      "explanation": "The flood ruined the warehouse, so the play moved to a park. The park shows were free, so new audiences came. Seeing that audience led Ruiz to keep a free park show every summer."
+    },
+    {
+      "skill_id": "ACT-READ-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s02-mastery-lake-weeds",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "According to the passage, thick beds of rooted weeds spread into areas of Lake Arden that had been bare mud because:",
+      "passage": "[1] For most of the twentieth century, Lake Arden was so murky that swimmers could not see their own feet in waist-deep water. Tiny floating algae clouded the water every summer, fed by fertilizer that washed in from nearby farms.\n[2] Around 2005, zebra mussels arrived, probably carried on the hull of a boat. Each mussel can filter about a liter of water a day, straining out algae as it feeds. Within five years, the mussels had spread across the lake bottom, and the water had cleared so much that divers could see the bottom at fifteen feet.\n[3] Clearer water did not mean a healthier lake, however. Sunlight now reached deeper, and thick beds of rooted weeds spread across areas that had been bare mud. The weeds tangled boat propellers, and the town began paying crews to cut them back every July. Meanwhile, the mussels' sharp shells piled up along the beaches. The town started asking swimmers to wear water shoes.",
+      "choices": [
+        "clearer water let sunlight reach deeper.",
+        "the weeds tangled boat propellers.",
+        "fertilizer from nearby farms fed the weeds.",
+        "the town stopped cutting the weeds back."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "reversed_logic",
+        "2": "wrong_part",
+        "3": "contradicts_text"
+      },
+      "explanation": "Paragraph 3: \"Sunlight now reached deeper, and thick beds of rooted weeds spread.\" The clearer water let light reach the bottom, and the weeds followed.",
+      "feedback": {
+        "1": "Tangled propellers were a result of the weeds, not the reason they spread.",
+        "2": "Paragraph 1 says fertilizer fed the algae, not the rooted weeds.",
+        "3": "The town started cutting the weeds; it never stopped."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s02-mastery-granby-calloway",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "According to the passage, farmers began taking their wheat to Calloway because:",
+      "passage": "[1] In the 1840s, the town of Granby earned its living from wagons. Farmers from three counties hauled wheat over the hills to Granby's mills, and the town's blacksmiths, inns and harness makers all depended on that traffic.\n[2] That changed in 1852, when the railroad reached Calloway, a village eleven miles to the north. Shipping wheat by rail cost far less than hauling it by wagon, so farmers began driving their crops to Calloway instead. Within ten years, two of Granby's three mills had closed, and many of its young people had moved north for railroad jobs.\n[3] Granby's leaders tried to win the traffic back. In 1859 they paid to build a road straight to the Calloway station, hoping farmers would again pass through Granby on the way. The plan backfired. The new road made it even easier for Granby's own families to shop in Calloway's larger stores, and by 1870 half of the shops on Granby's main street stood empty.",
+      "choices": [
+        "two of Granby's three mills had closed.",
+        "Granby's leaders built a road straight to the Calloway station.",
+        "shipping wheat by rail cost far less than hauling it by wagon.",
+        "Calloway's stores were larger than Granby's."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "reversed_logic",
+        "1": "wrong_part",
+        "3": "wrong_part"
+      },
+      "explanation": "Paragraph 2: \"Shipping wheat by rail cost far less than hauling it by wagon, so farmers began driving their crops to Calloway.\" The \"so\" marks the cause.",
+      "feedback": {
+        "0": "The mills closed because the farmers left, not the other way around.",
+        "1": "The road came in 1859, years after farmers had already switched to Calloway.",
+        "3": "Calloway's larger stores matter in paragraph 3, where they draw Granby's families, not the farmers' wheat."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s02-mastery-granby-road-why",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 70,
+      "prompt": "According to the passage, Granby's leaders built a road to the Calloway station in 1859 because they:",
+      "passage": "[1] In the 1840s, the town of Granby earned its living from wagons. Farmers from three counties hauled wheat over the hills to Granby's mills, and the town's blacksmiths, inns and harness makers all depended on that traffic.\n[2] That changed in 1852, when the railroad reached Calloway, a village eleven miles to the north. Shipping wheat by rail cost far less than hauling it by wagon, so farmers began driving their crops to Calloway instead. Within ten years, two of Granby's three mills had closed, and many of its young people had moved north for railroad jobs.\n[3] Granby's leaders tried to win the traffic back. In 1859 they paid to build a road straight to the Calloway station, hoping farmers would again pass through Granby on the way. The plan backfired. The new road made it even easier for Granby's own families to shop in Calloway's larger stores, and by 1870 half of the shops on Granby's main street stood empty.",
+      "choices": [
+        "hoped farmers would again pass through Granby on their way to the station.",
+        "wanted Granby's families to be able to shop in Calloway's larger stores.",
+        "saw that half of the shops on Granby's main street stood empty.",
+        "needed a faster way to get Granby's young people to railroad jobs."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "contradicts_text",
+        "2": "reversed_logic",
+        "3": "out_of_scope"
+      },
+      "explanation": "Paragraph 3: the leaders built the road \"hoping farmers would again pass through Granby on the way.\" That hope was the reason.",
+      "feedback": {
+        "1": "Families shopping in Calloway was what actually happened, and the passage calls it a backfire. It was the opposite of the leaders' goal.",
+        "2": "The empty shops came by 1870, after the road and because of it. An effect can't be the reason.",
+        "3": "Young people did move for railroad jobs, but the passage never connects that to the road."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s02-mastery-granby-backfire",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 70,
+      "prompt": "Which choice best describes the relationship between the 1859 road and the empty shops on Granby's main street?",
+      "passage": "[1] In the 1840s, the town of Granby earned its living from wagons. Farmers from three counties hauled wheat over the hills to Granby's mills, and the town's blacksmiths, inns and harness makers all depended on that traffic.\n[2] That changed in 1852, when the railroad reached Calloway, a village eleven miles to the north. Shipping wheat by rail cost far less than hauling it by wagon, so farmers began driving their crops to Calloway instead. Within ten years, two of Granby's three mills had closed, and many of its young people had moved north for railroad jobs.\n[3] Granby's leaders tried to win the traffic back. In 1859 they paid to build a road straight to the Calloway station, hoping farmers would again pass through Granby on the way. The plan backfired. The new road made it even easier for Granby's own families to shop in Calloway's larger stores, and by 1870 half of the shops on Granby's main street stood empty.",
+      "choices": [
+        "The empty shops led Granby's leaders to build the road.",
+        "The road brought farmers back through Granby, which filled the empty shops.",
+        "The road had nothing to do with the empty shops, which closed only because the mills had closed.",
+        "The road was meant to bring traffic back to Granby, but it made it easier for Granby's families to shop in Calloway instead."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "reversed_logic",
+        "1": "contradicts_text",
+        "2": "contradicts_text"
+      },
+      "explanation": "The passage says the plan \"backfired\": the road made it easier for Granby's families to shop in Calloway, and by 1870 half the shops were empty. D gives both the goal and the actual effect.",
+      "feedback": {
+        "0": "This flips the arrow. The road came in 1859; the empty shops came by 1870, as a result of it.",
+        "1": "The passage says the plan backfired, so the road did not bring the traffic back.",
+        "2": "The passage links the road directly to the empty shops through families shopping in Calloway."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s02-mastery-cello-flat",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "According to the passage, Mira's fingers landed a little flat on the high notes because:",
+      "passage": "Mira had practiced the cello piece for six weeks, but on the morning of the recital her A string snapped while she was tuning. The music store downtown did not open until noon, and the recital began at eleven.\nHer brother Theo, who had never shown the slightest interest in her music, disappeared into the garage. He came back carrying their grandfather's old cello, which had sat in its case since the funeral two years earlier. The strings were stiff and the bow needed rosin, but all four strings held.\nMira played the borrowed cello that morning. Because its neck was slightly thicker than the neck of her own, her fingers landed a little flat on the high notes, and she could hear the difference even if the audience could not. Afterward, her teacher said the old instrument had a warmer sound than hers.\nThat night Mira asked if she could keep practicing on her grandfather's cello. Theo shrugged and said he had only remembered it because he had been looking for his skateboard.",
+      "choices": [
+        "the strings of the borrowed cello were stiff from sitting in the case.",
+        "she had not practiced the piece long enough.",
+        "the neck of the borrowed cello was slightly thicker than the neck of her own.",
+        "she was nervous about playing in front of an audience."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_part",
+        "1": "contradicts_text",
+        "3": "out_of_scope"
+      },
+      "explanation": "Paragraph 3 says it outright: \"Because its neck was slightly thicker than the neck of her own, her fingers landed a little flat.\"",
+      "feedback": {
+        "0": "The stiff strings are a real detail from paragraph 2, but the passage never says they caused the flat notes.",
+        "1": "She practiced for six weeks. The passage blames the cello, not her practice.",
+        "3": "The passage never says Mira was nervous."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s02-mastery-wren-new-audience",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "According to the passage, people who had never bought a theater ticket came to the park shows mainly because:",
+      "passage": "[1] For thirty years, the Wren Street Players staged their shows in a converted warehouse near the river. In the spring of 2019, the river flooded, and four feet of water ruined the stage, the seats and most of the costumes.\n[2] With no money to rebuild right away, the company's director, Ana Ruiz, moved that summer's play to a city park. The actors performed on a flatbed trailer, and audiences brought their own blankets. Because the shows were free, people who had never bought a theater ticket wandered over from the playground and the basketball courts.\n[3] By August, crowds of four hundred were common, more than three times what the warehouse could hold. When the company finally reopened in an indoor space in 2021, Ruiz kept one free park show every summer. She said the flood had shown her an audience the company had never known it was missing.",
+      "choices": [
+        "the warehouse had been too small to hold them.",
+        "the shows didn't cost anything.",
+        "Ruiz handed out flyers at the playground and basketball courts.",
+        "the company had just reopened in an indoor space."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_part",
+        "2": "not_in_passage",
+        "3": "contradicts_text"
+      },
+      "explanation": "Paragraph 2: \"Because the shows were free, people who had never bought a theater ticket wandered over.\" B restates the cause.",
+      "feedback": {
+        "0": "The warehouse's size comes up in paragraph 3 to compare crowd sizes. It isn't why new people came.",
+        "2": "The passage says people wandered over from the playground and courts, but it never mentions flyers.",
+        "3": "The indoor space reopened in 2021, long after these park shows."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s02-mastery-wren-flood-result",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 70,
+      "prompt": "Based on the passage, the flood led, in the end, to which of the following?",
+      "passage": "[1] For thirty years, the Wren Street Players staged their shows in a converted warehouse near the river. In the spring of 2019, the river flooded, and four feet of water ruined the stage, the seats and most of the costumes.\n[2] With no money to rebuild right away, the company's director, Ana Ruiz, moved that summer's play to a city park. The actors performed on a flatbed trailer, and audiences brought their own blankets. Because the shows were free, people who had never bought a theater ticket wandered over from the playground and the basketball courts.\n[3] By August, crowds of four hundred were common, more than three times what the warehouse could hold. When the company finally reopened in an indoor space in 2021, Ruiz kept one free park show every summer. She said the flood had shown her an audience the company had never known it was missing.",
+      "choices": [
+        "The company lost most of its regular audience.",
+        "The company decided to stop performing indoors.",
+        "The company began offering a free park show every summer.",
+        "The city built a permanent stage in the park."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "not_in_passage",
+        "1": "contradicts_text",
+        "3": "out_of_scope"
+      },
+      "explanation": "Follow the chain: flood, park shows, free shows, a new audience. When the company reopened indoors, Ruiz kept one free park show every summer because of that audience.",
+      "feedback": {
+        "0": "The passage says the crowds grew. It never says the company lost its regular audience.",
+        "1": "The company reopened in an indoor space in 2021.",
+        "3": "The actors used a flatbed trailer. The passage never mentions a permanent stage."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Cause vs. effect?",
+      "back": "A cause makes something happen. An effect is what happens as a result."
+    },
+    {
+      "front": "Name four cause-and-effect signal words",
+      "back": "because, so, since, as a result (also: led to, due to, therefore)"
+    },
+    {
+      "front": "What is the flipped-arrow trap?",
+      "back": "A choice uses the same two events but swaps cause and effect.",
+      "example": "\"The mills closed, so farmers left\" when farmers leaving closed the mills"
+    },
+    {
+      "front": "Can something that happened later be the cause?",
+      "back": "No. A cause comes before its effect."
+    },
+    {
+      "front": "A detail is true. Is it the cause?",
+      "back": "Only if the passage links it to the event."
+    }
+  ]
+}
