@@ -53,8 +53,15 @@ def _csp_embed(request):
     return HttpResponse("embed")
 
 
+@csp_allow(script_src=["https://a.example"])
+@csp_allow(script_src=["https://b.example"], img_src=["https://c.example"])
+def _csp_stacked(request):
+    return HttpResponse("stacked")
+
+
 urlpatterns = [
     path("t/no-perms/", _NoPermsView.as_view()),
+    path("t/csp-stacked/", _csp_stacked),
     path("t/csp-embed/", _csp_embed),
     path("", include("config.urls")),
 ]
@@ -183,6 +190,12 @@ class ProductionHeadersTests(TestCase):
         self.assertIn("frame-ancestors 'self'", csp)  # 'none' is replaced, not extended
         self.assertNotIn("'none' 'self'", csp)
         self.assertNotIn("unsafe-eval", self.client.get("/t/no-perms/", secure=True)["Content-Security-Policy"])
+
+    @override_settings(DEBUG=False, ROOT_URLCONF=__name__, **PROD)
+    def test_stacked_overrides_merge(self):
+        csp = self.client.get("/t/csp-stacked/", secure=True)["Content-Security-Policy"]
+        self.assertIn("https://apis.google.com https://b.example https://a.example;", csp)
+        self.assertIn("img-src 'self' data: blob: https://www.desmos.com https://c.example;", csp)
 
     def test_report_uri(self):
         self.assertNotIn("report-uri", production_settings({})["CONTENT_SECURITY_POLICY"])
