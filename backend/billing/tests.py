@@ -1,10 +1,12 @@
 import json
 import time
+from datetime import timedelta
 from unittest import mock
 
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.test import TestCase, override_settings
+from django.utils import timezone
 from rest_framework.test import APIClient
 
 from accounts.entitlements import has_pro
@@ -612,3 +614,35 @@ class WebhookSizeTests(Base):
         ev = sub_event(self.user, eid="big")
         ev["data"]["object"]["padding"] = "x" * 300_000
         self.assertEqual(self.hook(ev).status_code, 413)
+
+
+class FounderInEveryBillingStateTests(TestCase):
+    """has_pro: Founding 100 wins whatever the subscription says; without it, only a live paid status counts."""
+
+    STATES = ["", "active", "past_due", "trialing", "incomplete", "incomplete_expired", "unpaid", "paused", "canceled"]
+
+    def check(self, founding):
+        now = timezone.now()
+        out = {}
+        for i, status in enumerate(self.STATES):
+            for label, end in (("open", now + timedelta(days=5)), ("lapsed", now - timedelta(seconds=1)), ("no_end", None)):
+                u = make_user(f"f{int(founding)}-{i}-{label}@example.com", founding=founding)
+                Subscription.objects.create(user=u, status=status, current_period_end=end, stripe_customer_id=f"cus_{i}")
+                out[(status, label)] = has_pro(u)
+        none = make_user(f"f{int(founding)}-nosub@example.com", founding=founding)
+        out[("no row", "")] = has_pro(none)
+        return out
+
+    def test_a_founder_has_pro_in_every_state(self):
+        self.assertTrue(all(self.check(founding=True).values()))
+
+    def test_without_founding_only_a_live_active_or_past_due_counts(self):
+        for (status, label), pro in self.check(founding=False).items():
+            want = status in ("active", "past_due") and label != "lapsed"
+            self.assertEqual(pro, want, (status, label))
+
+    def test_anonymous_never_has_pro(self):
+        from django.contrib.auth.models import AnonymousUser
+
+        self.assertFalse(has_pro(AnonymousUser()))
+        self.assertFalse(has_pro(None))
