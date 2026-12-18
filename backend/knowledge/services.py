@@ -225,10 +225,64 @@ def record_round(user, game, round_id, results):
                 today[code] += 1
                 observations.append((code, correct, 3, choices, GAME_WEIGHT, GAME_CEILING))
             events.append(SkillEvent(user=user, skill=code, correct=correct, source=SkillEvent.Source.GAME,
-                                     seconds=seconds, round=rnd, applied=applied))
+                                     seconds=seconds, choices=choices, round=rnd, applied=applied))
         SkillEvent.objects.bulk_create(events)
         apply_observations(user, observations)
     return rnd, True
+
+
+# ---------- Backfill: rebuild one student's knowledge from scratch ----------
+
+DEFAULT_EVENT_CHOICES = 2
+
+
+def _replayable_answers(user):
+    """The answers the live paths would have applied: standalone answers (practice, lesson checks...) and
+    answers of submitted attempts. Autosaved or in-progress sitting answers are left out, as live."""
+    from django.db.models import Q
+
+    from learning.models import Answer, Attempt
+
+    standalone = Q(attempt__isnull=True) & ~Q(source__in=ATTEMPT_SOURCES)
+    graded = Q(attempt__status=Attempt.Status.SUBMITTED)
+    return list(Answer.objects.filter(user=user).filter(standalone | graded)
+                .select_related("question").prefetch_related("question__secondary_skills").order_by("created_at", "pk"))
+
+
+def rebuild_user(user, dry_run=False):
+    """Clear this student's SkillKnowledge and AppliedAnswer rows, then replay every answer and applied game event
+    in time order (answers by created_at, then pk; events by created_at, then id; an answer goes first on a tie).
+
+    Same updates as live: tag observations for answers, GAME_WEIGHT capped at GAME_CEILING for game events (the
+    per-round and per-day caps stay as recorded in SkillEvent.applied). Questions are tagged with today's
+    content, so a rebuild after a content change re-keys old answers. Deterministic: running it twice gives the
+    same rows. One transaction per student, with the student's row locked so two rebuilds can't interleave.
+    Returns {"answers", "events", "skills"}; with dry_run nothing is written."""
+    from django.contrib.auth import get_user_model
+
+    with transaction.atomic():
+        get_user_model().objects.select_for_update().filter(pk=user.pk).first()
+        answers = _replayable_answers(user)
+        events = list(SkillEvent.objects.filter(user=user, applied=True).order_by("created_at", "id"))
+        timeline = sorted([((a.created_at, 0, a.pk), a) for a in answers] + [((e.created_at, 1, e.pk), e) for e in events],
+                          key=lambda t: t[0])
+        observations = []
+        for _, item in timeline:
+            if isinstance(item, SkillEvent):
+                if content.is_skill(item.skill):
+                    choices = DEFAULT_EVENT_CHOICES if item.choices is None else item.choices
+                    observations.append((item.skill, item.correct, 3, choices, GAME_WEIGHT, GAME_CEILING))
+            else:
+                tags = content.question_tags(item.question)
+                if tags is not None:
+                    observations.extend(tag_observations(tags, item.correct))
+        skills = len({o[0] for o in observations})
+        if not dry_run:
+            SkillKnowledge.objects.filter(user=user).delete()
+            AppliedAnswer.objects.filter(answer__user=user).delete()
+            AppliedAnswer.objects.bulk_create([AppliedAnswer(answer_id=a.pk) for a in answers])
+            apply_observations(user, observations)
+    return {"answers": len(answers), "events": len(events), "skills": skills}
 
 
 # ---------- Reads: levels, mastery gate, test views ----------

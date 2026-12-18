@@ -84,6 +84,7 @@ class SkillEvent(models.Model):
     correct = models.BooleanField()
     source = models.CharField(max_length=12, choices=Source.choices)
     seconds = models.PositiveIntegerField(null=True, blank=True)
+    choices = models.PositiveSmallIntegerField(null=True, blank=True)  # as posted (0 typed); null on older rows = 2
     round = models.ForeignKey(EventRound, null=True, blank=True, on_delete=models.CASCADE, related_name="events")
     applied = models.BooleanField(default=True)  # False: over a per-skill cap (per round or per day), logged only
     created_at = models.DateTimeField(default=timezone.now, db_index=True)
