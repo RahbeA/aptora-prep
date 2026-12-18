@@ -446,3 +446,29 @@ class DiagnosticRaceTests(TransactionTestCase):
         services.grade(a)  # already graded: returns the stored results
         _threads(3, lambda i: services.grade(Attempt.objects.get(pk=a.pk)))
         self.assertEqual(Answer.objects.filter(attempt=a).count(), n)
+
+    def test_concurrent_grades_record_one_answer_per_question(self):
+        """F6 (#38) adds a unique (attempt, question) constraint on diagnostic answers. Simulated here: racing
+        grade() calls on an open sitting must grade once, so no question ever gets a second Answer row."""
+        from django.db.models import Count
+
+        from learning import sat_dx, services
+
+        a = sat_dx.start(self.user)
+        for _ in range(6):  # close every module but the last, then race the final grading
+            a.refresh_from_db()
+            nxt = sat_dx.submit_module(a, expected=a.current_module)
+            a.refresh_from_db()
+            if a.status == "submitted":
+                self.fail("graded before the race")
+            if len(a.served_modules) >= 3:
+                break
+        last = a.current_module
+        out = _threads(4, lambda i: services.grade(Attempt.objects.get(pk=a.pk)) if i % 2 else
+                       sat_dx.submit_module(Attempt.objects.get(pk=a.pk), expected=last))
+        self.assertFalse([x for x in out if isinstance(x, Exception)], out)
+        a.refresh_from_db()
+        self.assertEqual(a.status, "submitted")
+        dupes = Answer.objects.filter(attempt=a).values("question").annotate(n=Count("id")).filter(n__gt=1)
+        self.assertFalse(dupes.exists())
+        self.assertEqual(Answer.objects.filter(attempt=a).count(), len(a.question_ids))
