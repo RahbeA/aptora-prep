@@ -834,3 +834,48 @@ class ActTestResultsView(ActTestView):
         if attempt.status != Attempt.Status.SUBMITTED:
             return Response({"detail": "This test hasn't been submitted yet."}, status=status.HTTP_409_CONFLICT)
         return Response(act_runner.results_payload(attempt))
+
+
+# ---------- Desmos calculator frame (T3) ----------
+# The app's site-wide CSP has no 'unsafe-eval', which Desmos's calculator.js needs. The calculator runs in
+# this same-origin frame page instead; only its response adds 'unsafe-eval', and only same-origin pages may
+# frame it. The page and its script are static and hold no data: the API key arrives from the parent page
+# by postMessage (frontend `DesmosCalculator`). Signed-in users only, like every app page that embeds it.
+
+from pathlib import Path  # noqa: E402
+
+from django.http import HttpResponse  # noqa: E402
+from django.utils.decorators import method_decorator  # noqa: E402
+from django.views.decorators.clickjacking import xframe_options_sameorigin  # noqa: E402
+
+from config.security import csp_allow  # noqa: E402
+
+_EMBED = Path(__file__).resolve().parent / "embed"
+
+
+def _embed_file(name, content_type):
+    response = HttpResponse((_EMBED / name).read_bytes(), content_type=content_type)
+    response["Cache-Control"] = "no-cache"  # small, and must change with each deploy
+    return response
+
+
+class _EmbedView(APIView):
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [IsAuthenticated]
+
+
+@method_decorator(xframe_options_sameorigin, name="dispatch")
+class DesmosFrameView(_EmbedView):
+    def get(self, request):
+        response = _embed_file("desmos.html", "text/html; charset=utf-8")
+        response["Referrer-Policy"] = "same-origin"
+        return response
+
+
+class DesmosScriptView(_EmbedView):
+    def get(self, request):
+        return _embed_file("desmos.js", "text/javascript; charset=utf-8")
+
+
+desmos_frame = csp_allow(script_src=["'unsafe-eval'"], frame_ancestors=["'self'"])(DesmosFrameView.as_view())
+desmos_script = DesmosScriptView.as_view()

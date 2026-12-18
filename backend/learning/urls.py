@@ -14,6 +14,8 @@ urlpatterns = [
     path("act-diagnostic/<int:pk>/submit-module/", views.ActDxSubmitModuleView.as_view()),
     path("act-diagnostic/<int:pk>/results/", views.ActDxResultsView.as_view()),
     path("act-diagnostic/<int:pk>/debug/", views.ActDxDebugView.as_view()),
+    path("embed/desmos/", views.desmos_frame),
+    path("embed/desmos.js", views.desmos_script),
     path("act-tests/", views.ActTestCatalogView.as_view()),
     path("act-tests/start/", views.ActTestStartView.as_view()),
     path("act-tests/<int:pk>/", views.ActTestStateView.as_view()),

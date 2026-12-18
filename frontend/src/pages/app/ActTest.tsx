@@ -6,6 +6,7 @@ import { AnswerChoice } from "../../components/ds/controls";
 import { Dialog, ErrorState } from "../../components/ds/feedback";
 import { withRadicals } from "../../components/ds/prose";
 import { DataTable } from "../../components/ds/table";
+import { DesmosCalculator } from "../../components/learn/DesmosCalculator";
 import { useTitle } from "../../components/learn/bits";
 import { ApiError } from "../../lib/api";
 import { learning, type ActTestState } from "../../lib/learning";
@@ -208,6 +209,8 @@ function Runner({ state, note, transition, onState }: {
     <div className="flex min-h-svh flex-col bg-canvas min-[800px]:h-svh">
       <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 border-b border-line bg-white px-4 py-3">
         <h1 className="font-display text-lg font-bold">ACT {state.form} · {name}</h1>
+        {/* The ACT allows a calculator on Math only. */}
+        {sec.key === "math" && <DesmosCalculator storageKey={`aptora:desmos:act-test:${state.id}`} className="ml-auto" />}
         <span role="timer" aria-label={`${Math.ceil(timeLeft / 60)} minutes left`} className={`font-mono text-lg font-bold tabular-nums ${timeLeft < 60 ? "text-red-600" : ""}`} data-testid="timer">{mmss(timeLeft)}</span>
       </header>
       {(note || saveError) && <p className="bg-amber-50 px-4 py-2 text-sm text-amber-800" role="status">{saveError || note}</p>}
