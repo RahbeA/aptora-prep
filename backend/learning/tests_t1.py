@@ -234,7 +234,7 @@ class ActRunnerTests(TestCase):
 
     def test_assessments_rows_replace_coming_soon(self):
         rows = self.client.get("/api/learning/assessments/").json()["rows"]
-        self.assertFalse(any(r["exam"] == "ACT" and r["status"] == "soon" for r in rows))
+        self.assertFalse(any(r["status"] == "soon" for r in rows))
         new = next(r for r in rows if r["key"] == "act-full-new")
         self.assertEqual((new["status"], new["to"], new["length"]), ("new", "/app/act-tests", "2 hr 5 min"))
         s, _ = self.start()

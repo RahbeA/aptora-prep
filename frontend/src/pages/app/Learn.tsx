@@ -382,16 +382,12 @@ function CourseDetails() {
                 <span>{c.exam_label} diagnostic</span><span className="font-semibold text-blue-deep">Take test</span>
               </Link>
             )}
-            {c.exam_label === "ACT" ? (
-              <>
-                <Link to={paths.actTests} className="flex justify-between py-1.5 text-[13px] text-navy">
-                  <span>ACT practice tests</span><span className="font-semibold text-blue-deep">Full or by section</span>
-                </Link>
-                <p className="text-xs text-slate">Unit tests are on the way.</p>
-              </>
-            ) : (
-              <p className="text-xs text-slate">Unit tests and full practice tests are on the way.</p>
+            {c.exam_label === "ACT" && (
+              <Link to={paths.actTests} className="flex justify-between py-1.5 text-[13px] text-navy">
+                <span>ACT practice tests</span><span className="font-semibold text-blue-deep">Full or by section</span>
+              </Link>
             )}
+            <p className="text-xs text-slate">Unit tests are on the way.</p>
           </div>
         </aside>
       </div>

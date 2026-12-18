@@ -59,13 +59,8 @@ def assessments(user, profile):
                          "length": length, "status": "new", "result": "", "start": exam})
         if done:
             latest[exam] = done
-    act_rows = _act_test_rows(user)
-    soon = [
-        ("SAT full-length practice test", "SAT", "Full-length", "2 hr 14 min · 98 Qs"),
-    ]
-    soon_rows = [{"key": name, "name": name, "exam": ex, "type": typ, "length": length, "status": "soon", "result": "Coming soon"}
-                 for name, ex, typ, length in soon]
-    rows += act_rows + soon_rows if primary == Exam.ACT else soon_rows + act_rows
+    # Only tests that exist are listed: no "coming soon" rows.
+    rows += _act_test_rows(user)
 
     exam = primary if primary in latest else next(iter(latest), None)
     last = None
