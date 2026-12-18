@@ -214,7 +214,7 @@ def on_close(user, request=None):
     from ops.audit import record
 
     from . import pay
-    from .webhooks import refund_flagged, tell_closed_payer
+    from .webhooks import closed_refund, refund_flagged
 
     expired = expire_checkout(user)  # all always run: a failed expire must not skip the cancels
     # The student's open pay links are turned off and a parent's open Checkout on them expired, so a closed
@@ -224,7 +224,8 @@ def on_close(user, request=None):
     # cancel and flag the same subscription while this does. Read only after end_links: a parent's Checkout
     # webhook may have recorded a just-paid subscription (status still empty) while end_links waited.
     # Every subscription on this account, whoever paid and whatever its status, is refunded by hand (as
-    # webhooks._cancel_closed does) and its payer told once; one a webhook already ended was handled there.
+    # webhooks._cancel_closed does); a parent who paid is told once, the closed student never.
+    # One a webhook already ended was handled there.
     with transaction.atomic():
         pay.lock_student(user)
         own = {row.stripe_subscription_id: row.payer_id for row in Subscription.objects.filter(user_id=user.pk)
@@ -239,8 +240,7 @@ def on_close(user, request=None):
             if sub_id in already or refund_flagged(sub_id):  # re-checked under the lock
                 continue
             record(request, "billing.closed_account_canceled", "user", user.pk, "", actor_type="system",
-                   actor_label="account closure", after={"subscription": sub_id, "needs_refund": True}, risk=True)
-            tell_closed_payer(user.pk, own.get(sub_id))
+                   actor_label="account closure", after=closed_refund(user.pk, own.get(sub_id), sub_id), risk=True)
     ok = expired and stopped and links != pay.UNREACHABLE
     if not ok:
         record(request, "billing.cancel_failed", "user", user.pk, "", actor_type="system", actor_label="account closure",

@@ -702,7 +702,8 @@ class PayRound6Tests(Base):
         self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
         self.assertEqual([m.to for m in mail.outbox], [[self.parent.email]])
         self.assertIn("refund", mail.outbox[0].body)
-        self.assertEqual(AuditEvent.objects.filter(action="billing.closed_account_canceled", after__needs_refund=True).count(), 1)
+        self.assertEqual(AuditEvent.objects.filter(action="billing.closed_account_canceled", after__needs_refund=True,
+                                                   after__notice="parent emailed").count(), 1)
         self.assertFalse(has_pro(type(self.user).objects.get(pk=self.user.pk)))
 
     def test_closing_right_after_a_parent_paid_refunds_and_tells_the_parent(self):
@@ -797,7 +798,8 @@ class PayRound7Tests(Base):
         self.assert_one_refund_and_one_email()
         self.assertIn("current billing period", mail.outbox[0].body)
 
-    def test_a_self_paid_subscription_on_a_closed_account_is_flagged_and_the_student_told(self):
+    def test_a_self_paid_subscription_on_a_closed_account_is_flagged_and_nobody_is_emailed(self):
+        """A closed under-13 account is never contacted again: the refund goes to the paying card without notice."""
         from ops.models import AuditEvent
 
         Subscription.objects.update_or_create(user=self.user, defaults={
@@ -806,19 +808,20 @@ class PayRound7Tests(Base):
         mail.outbox.clear()
         with self.captureOnCommitCallbacks(execute=True):
             self.close_under_13()
+        from billing.webhooks import SELF_PAID_NOTICE
+
         self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_s")), 1)
-        self.assertEqual([m.to for m in mail.outbox], [[self.user.email]])
-        self.assertIn("Your Aptora account has been closed", mail.outbox[0].body)
+        self.assertEqual(mail.outbox, [])
         flags = AuditEvent.objects.filter(action="billing.closed_account_canceled", after__needs_refund=True)
-        self.assertEqual([f.after["subscription"] for f in flags], ["sub_s"])
-        # The webhook path treats a self-paid payment the same: flagged, and the student told once.
+        self.assertEqual([(f.after["subscription"], f.after["notice"]) for f in flags], [("sub_s", SELF_PAID_NOTICE)])
+        # The webhook path treats a self-paid payment the same: flagged, no email.
         mail.outbox.clear()
         ev = sub_event(self.user, kind="customer.subscription.created", eid="evt_self", customer="cus_s")
         ev["data"]["object"]["id"] = "sub_t"
         with self.captureOnCommitCallbacks(execute=True):
             self.assertEqual(self.hook(ev).json()["result"], "canceled")
-        self.assertEqual([m.to for m in mail.outbox], [[self.user.email]])
-        self.assertTrue(flags.filter(after__subscription="sub_t").exists())
+        self.assertEqual(mail.outbox, [])
+        self.assertTrue(flags.filter(after__subscription="sub_t", after__notice=SELF_PAID_NOTICE).exists())
 
     def test_a_subscription_event_right_after_stop_cancels_is_not_doubled(self):
         from billing import cancel

@@ -165,24 +165,16 @@ CLOSED_BODY = (
     "We'll refund what you paid for the current billing period to the same card; there's nothing you need to do.\n\n"
     "Questions? Reply to this email or use the Contact page.\n\nAptora"
 )
-CLOSED_SELF_BODY = (
-    "Hi,\n\nYour Aptora account has been closed, so we canceled your Pro subscription. "
-    "We'll refund what you paid for the current billing period to the same card; there's nothing you need to do.\n\n"
-    "Questions? Reply to this email or use the Contact page.\n\nAptora"
-)
-
-
-def _tell_payer(user_id, subject=REFUND_SUBJECT, body=REFUND_BODY, closed_ok=False):
+def _tell_payer(user_id, subject=REFUND_SUBJECT, body=REFUND_BODY):
     """Email the account holder that a subscription was canceled and a refund (made by hand) is coming. Sent
-    after the event commits, so a retried event doesn't email twice. Never raises. `closed_ok`: the payer is
-    the closed account itself (a student who paid for their own Pro), still told about their refund."""
+    after the event commits, so a retried event doesn't email twice. Never raises. Never emails an inactive
+    account (a closed under-13 account is never contacted again)."""
     from django.conf import settings
     from django.core.mail import send_mail
 
     if not user_id:
         return
-    users = get_user_model().objects.filter(pk=user_id)
-    user = (users if closed_ok else users.filter(is_active=True)).first()
+    user = get_user_model().objects.filter(pk=user_id, is_active=True).first()
     if not user or not user.email:
         return
 
@@ -220,13 +212,21 @@ def handle(event) -> str:
         return _subscription(kind, obj, _stamp(event.get("created")) or 0)
 
 
-def tell_closed_payer(student_id, payer_id):
-    """The one email for a canceled subscription on a closed account: to the parent who paid, or to the
-    student if they paid for it themselves."""
+SELF_PAID_NOTICE = ("none: paid by the closed under-13 account itself. Refund it to the paying card in Stripe "
+                    "without contacting the account.")
+
+
+def closed_refund(student_id, payer_id, sub_id) -> dict:
+    """For a subscription canceled on a closed (under-13) account: email the parent who paid (the one email),
+    and return the audit's `after`. A student who paid for it themselves is never emailed: the closed child's
+    address isn't contacted again, and ops refunds the paying card with no notice."""
+    after = {"subscription": sub_id, "needs_refund": True}
     if payer_id and int(payer_id) != int(student_id):
         _tell_payer(payer_id, ORPHAN_SUBJECT, CLOSED_BODY)
+        after["notice"] = "parent emailed"
     else:
-        _tell_payer(student_id, ORPHAN_SUBJECT, CLOSED_SELF_BODY, closed_ok=True)
+        after["notice"] = SELF_PAID_NOTICE
+    return after
 
 
 def refund_flagged(sub_id) -> bool:
@@ -238,15 +238,14 @@ def refund_flagged(sub_id) -> bool:
 
 def _cancel_closed(row, sub_id, obj):
     """A closed (under-13) account is never charged: a payment that still went through (a Checkout finished just
-    before the closure) is canceled and flagged for a refund, and the parent who paid is told. Recorded as ended,
+    before the closure) is canceled and flagged for a refund; a parent who paid is told (see closed_refund). Recorded as ended,
     so whichever of the Checkout and subscription events comes second is ignored."""
     if EndedSubscription.objects.filter(stripe_subscription_id=sub_id).exists() or refund_flagged(sub_id):
         row.save()
         return "ignored"  # already canceled by the other event, or by the closure
     _cancel_or_retry(sub_id)
     EndedSubscription.objects.get_or_create(stripe_subscription_id=sub_id)
-    _audit("billing.closed_account_canceled", row.user_id, {"subscription": sub_id, "needs_refund": True})
-    tell_closed_payer(row.user_id, _meta_id(obj, "payer_id"))
+    _audit("billing.closed_account_canceled", row.user_id, closed_refund(row.user_id, _meta_id(obj, "payer_id"), sub_id))
     if not row.stripe_subscription_id or row.stripe_subscription_id == sub_id:
         row.stripe_subscription_id, row.status = sub_id, "canceled"
     row.save()
