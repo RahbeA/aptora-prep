@@ -1,0 +1,472 @@
+{
+  "slug": "act-math-permutations-and-combinations",
+  "title": "Permutations and combinations",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U05",
+  "skill_ids": [
+    "ACT-MATH-U05-S02"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-probability-lab"
+  ],
+  "videos": [
+    "ACT-MATH-U05-S02-EXP-01",
+    "ACT-MATH-U05-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "If order doesn't matter, divide it out.",
+      "code": "order_matters",
+      "body": "A gallery will choose 3 of its 9 new paintings to send to an art fair. Picking A, then B, then C sends the same three paintings as picking C, then A, then B.",
+      "wrong": [
+        {
+          "m": "9 x 8 x 7"
+        },
+        {
+          "m": "= 504",
+          "note": "every order of the same 3 counted"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "504 / (3 x 2 x 1) = 504 / 6 = 84",
+          "note": "each group of 3 appears in 6 orders"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Ask",
+          "d": "would swapping two choices make a different result?"
+        },
+        {
+          "t": "Yes: permutation",
+          "d": "n x (n - 1) x ... for r factors"
+        },
+        {
+          "t": "No: combination",
+          "d": "the permutation count divided by r!"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Arrangements count order; groups don't.",
+      "body": [
+        "**Permutation (order matters):** ranks, positions, seats, codes. Choosing r of n in order: nPr = n x (n - 1) x ... (r factors).",
+        "**Combination (order doesn't matter):** teams, groups, samples. nCr = nPr / r!.",
+        "**All n in a row:** n! = n x (n - 1) x ... x 1.",
+        "**Identical items:** divide by the factorial of each repeat count. The letters of PEPPER: 6! / (3! x 2!).",
+        "**Two groups at once:** count each group, then multiply.",
+        "**At least one:** all groups minus the groups with none."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Permutations and combinations",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U05-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Ask whether order matters.",
+        "Permutations: multiply r falling factors.",
+        "Combinations: divide by r! to remove the order.",
+        "Identical items: divide by each repeat's factorial."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Order matters.",
+      "setup": {
+        "quote": "A relay team has 5 runners, and 4 of them will run the 4 legs of a race, one leg each. How many different running orders are possible?\nA. 5\nB. 20\nC. 120\nD. 625"
+      },
+      "steps": [
+        {
+          "t": "Does order matter?",
+          "m": "yes: leg 1 is different from leg 4"
+        },
+        {
+          "t": "Fill the legs.",
+          "m": "5 x 4 x 3 x 2 = 120"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "5 counts which 4 run but not the order. 20 stops after two legs. 625 lets one runner run every leg."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two groups, then multiply.",
+      "setup": {
+        "quote": "A coach will choose 2 of 6 sixth graders and 3 of 5 seventh graders for a quiz team. How many different teams are possible?\nA. 25\nB. 150\nC. 462\nD. 1,800"
+      },
+      "steps": [
+        {
+          "t": "Sixth graders, order doesn't matter.",
+          "m": "6C2 = (6 x 5) / 2 = 15"
+        },
+        {
+          "t": "Seventh graders.",
+          "m": "5C3 = (5 x 4 x 3) / 6 = 10"
+        },
+        {
+          "t": "Both choices happen: multiply.",
+          "m": "15 x 10 = 150"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "25 adds the groups. 462 picks any 5 of 11 and ignores the 2-and-3 split. 1,800 counts order inside each group."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Permutations and combinations: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U05-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Decide: permutation or combination?",
+        "Write the falling product.",
+        "Divide by r! if order doesn't matter.",
+        "Multiply counts for separate groups."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u05-s02-check-prizes"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u05-s02-check-books"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u05-s02-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u05-s02-check-songs"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Permutations and combinations check",
+      "skills": [
+        "ACT-MATH-U05-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Permutations and combinations",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Order matters",
+              "d": "nPr = n x (n - 1) x ... (r factors)",
+              "ex": "5P4 = 5 x 4 x 3 x 2 = 120"
+            },
+            {
+              "t": "Order doesn't matter",
+              "d": "nCr = nPr / r!",
+              "ex": "9C3 = 504 / 6 = 84"
+            },
+            {
+              "t": "Everything in a row",
+              "d": "n!"
+            },
+            {
+              "t": "Identical items",
+              "d": "divide by each repeat's factorial"
+            },
+            {
+              "t": "Two groups",
+              "d": "multiply the counts"
+            },
+            {
+              "t": "At least one",
+              "d": "all minus none"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U05-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s02-check-prizes",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Ten bakers enter a contest. First, second and third prizes go to 3 different bakers. In how many ways can the prizes be awarded?",
+      "choices": [
+        "120",
+        "720",
+        "1,000",
+        "27"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "order_ignored",
+        "2": "with_replacement",
+        "3": "add_vs_multiply"
+      },
+      "explanation": "The prizes are different, so order matters: 10 x 9 x 8 = 720.",
+      "feedback": {
+        "0": "120 counts which 3 bakers win, not who gets which prize.",
+        "2": "1,000 lets one baker win more than one prize.",
+        "3": "27 adds the choices. Multiply them."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s02-check-books",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Jonah will take 3 of his 8 unread library books on a trip. How many different sets of 3 books can he take? Enter a number.",
+      "explanation": "A set of books has no order: 8C3 = (8 x 7 x 6) / (3 x 2 x 1) = 336 / 6 = 56.",
+      "spr_answers": [
+        "56"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s02-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each situation with its count.",
+      "explanation": "Medals are in order: 8 x 7 x 6. A photo group has no order: divide by 3!. Repeats allowed: 8 choices every time.",
+      "data": {
+        "left": [
+          "Gold, silver and bronze for 3 of 8 dogs",
+          "Pick 3 of 8 dogs for a group photo",
+          "A 3-letter code from 8 letters, repeats allowed"
+        ],
+        "right": [
+          "(8 x 7 x 6) / (3 x 2 x 1)",
+          "8 x 8 x 8",
+          "8 x 7 x 6",
+          "8 + 7 + 6"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s02-check-songs",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A student counted the ways to choose 2 of 7 songs for a medley, where the order of the 2 doesn't matter. Tap the mistake and pick the fix.",
+      "explanation": "Each pair shows up twice in 7 x 6 (A then B, B then A). Divide by 2! = 2: 21.",
+      "data": {
+        "segments": [
+          "2 of 7 songs, order not mattering: ",
+          "7 x 6 = 42",
+          " ways."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "7 x 6 = 42",
+            "(7 x 6) / 2 = 21",
+            "7 x 7 = 49"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "order_matters"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s02-m-pepper",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "How many different arrangements of the letters in the word PEPPER are possible?",
+      "choices": [
+        "720",
+        "60",
+        "120",
+        "20"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "identical_items",
+        "2": "partial_step",
+        "3": "formula_error"
+      },
+      "explanation": "6 letters with P three times and E twice: 6! / (3! x 2!) = 720 / 12 = 60.",
+      "feedback": {
+        "0": "720 treats the three Ps and two Es as different letters.",
+        "2": "120 divides out the repeated Ps but not the repeated Es.",
+        "3": "20 divides by 3! x 3!. The Es repeat twice, so divide by 2!, not 3!."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s02-m-together",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "Five friends, including Ana and Ben, sit in a row of 5 chairs. Ana and Ben must sit next to each other. How many seating orders are possible? Enter a number.",
+      "explanation": "Treat Ana and Ben as one block: 4 units in a row is 4! = 24. Inside the block they can sit 2 ways: 24 x 2 = 48.",
+      "spr_answers": [
+        "48"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s02-m-triangles",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Ten points lie on a circle. How many different triangles have 3 of the points as corners?",
+      "choices": [
+        "120",
+        "720",
+        "30",
+        "1,000"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "order_matters",
+        "2": "wrong_operation",
+        "3": "with_replacement"
+      },
+      "explanation": "A triangle is the same whatever order its corners are picked: 10C3 = 720 / 6 = 120.",
+      "feedback": {
+        "1": "720 counts each triangle 6 times, once per order of its corners.",
+        "2": "30 multiplies 10 by 3.",
+        "3": "1,000 lets the same point be picked more than once."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s02-m-at-least",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "A group of 9 volunteers has 5 adults and 4 teens. A crew of 4 will be chosen. How many crews include at least one teen?",
+      "choices": [
+        "40",
+        "5",
+        "126",
+        "121"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_condition",
+        "1": "complement_error",
+        "2": "wrong_condition"
+      },
+      "explanation": "All crews: 9C4 = 126. Crews with no teen are 4 of the 5 adults: 5C4 = 5. At least one teen: 126 - 5 = 121.",
+      "feedback": {
+        "0": "40 counts crews with exactly one teen. At least one also allows 2, 3 or 4 teens.",
+        "1": "5 is the number of crews with no teen.",
+        "2": "126 counts every crew, including the 5 with no teen."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s02-m-solve-n",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "There are 132 ways to choose a president and a vice president, two different people, from a group of n people. What is n? Enter a number.",
+      "explanation": "Order matters: n(n - 1) = 132. 12 x 11 = 132, so n = 12.",
+      "spr_answers": [
+        "12"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Order matters",
+      "back": "Permutation: n x (n - 1) x ... (r factors)"
+    },
+    {
+      "front": "Order doesn't matter",
+      "back": "Combination: nPr / r!"
+    },
+    {
+      "front": "Arrangements with repeated letters",
+      "back": "n! divided by each repeat count's factorial"
+    },
+    {
+      "front": "Two separate groups",
+      "back": "Count each, then multiply."
+    },
+    {
+      "front": "At least one",
+      "back": "All minus none"
+    }
+  ]
+}
