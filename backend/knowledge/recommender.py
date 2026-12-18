@@ -190,10 +190,9 @@ def _full_length(ctx):
                     if fs.section.slug in predictor.SECTIONS]
         if not sections:
             return None
-        fs = sections[0]
-        return Pick("full_length", f"Take a timed {fs.section.name.replace('ACT ', '')} section test",
+        return Pick("full_length", "Take a timed ACT section test",
                     f"Your ACT is in {_plural(ctx.days_left, 'day')}. A timed section test keeps you practicing at test pace.",
-                    fs.time_minutes or None, "/app/act-tests")
+                    sections[0].time_minutes or None, "/app/act-tests")
     minutes = sum(fs.time_minutes for fs in form.form_sections.select_related("section")
                   if fs.section.slug in predictor.SECTIONS) or None
     days = _plural(ctx.days_left, "day")

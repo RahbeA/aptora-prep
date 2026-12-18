@@ -424,13 +424,14 @@ class FullLengthTests(TestCase):
         with mock.patch.dict("os.environ", on):
             pick = recommender.next_up(self.u)["pick"]
             self.assertEqual((pick["kind"], pick["to"], pick["minutes"]), ("full_length", "/app/act-tests", 35))
-            self.assertIn("section test", pick["title"])
-            self.assertNotIn("full", pick["title"].lower())
+            self.assertEqual(pick["title"], "Take a timed ACT section test")
             Profile.objects.filter(user=self.u).update(founding_100=True)  # Pro: the full test again
-            self.assertEqual(recommender.next_up(self.u)["pick"]["title"], "Take a full ACT practice test")
+            fresh = type(self.u).objects.get(pk=self.u.pk)
+            self.assertEqual(recommender.next_up(fresh)["pick"]["title"], "Take a full ACT practice test")
         Profile.objects.filter(user=self.u).update(founding_100=False)
         with mock.patch.dict("os.environ", {"STRIPE_SECRET_KEY": "", "STRIPE_WEBHOOK_SECRET": ""}):
-            self.assertEqual(recommender.next_up(self.u)["pick"]["title"], "Take a full ACT practice test")  # billing off
+            fresh = type(self.u).objects.get(pk=self.u.pk)
+            self.assertEqual(recommender.next_up(fresh)["pick"]["title"], "Take a full ACT practice test")  # billing off
 
     def test_sat_students_never_get_the_act_runner(self):
         u = student("sat@example.com", exam="sat", test_in=30)
