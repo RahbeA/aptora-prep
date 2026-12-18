@@ -13,10 +13,13 @@
  *   period" is true only while the portal is set to cancel at period end (Stripe dashboard setting).
  * - past_due keeps Pro while Stripe retries a failed renewal; if the retries fail Stripe cancels it.
  * - Deleting either account cancels at once (billing.cancel.stop_billing); unlinking never does.
- * - Refunds the code promises today (each audited with needs_refund and made by hand), and the email that says so:
+ * - Refunds the code promises today. Each is audited with needs_refund, and ops refunds it by hand in the
+ *   Stripe dashboard: the duplicate subscription's charge, otherwise what was paid for the current billing
+ *   period (the latest invoice), to the card that paid. The cases, and the email that says so:
  *   a duplicate subscription it cancels (webhooks.REFUND_BODY); a payment for a student account that no longer
- *   exists (ORPHAN_BODY); and a payment on a closed (under-13) account, canceled by a webhook or by the closure
- *   itself (CLOSED_BODY). Cancels from deleting an account are not refunded. §7 says the same.
+ *   exists (ORPHAN_BODY); and any subscription on a closed (under-13) account, whoever paid, canceled by a
+ *   webhook or by the closure itself (CLOSED_BODY to a parent, CLOSED_SELF_BODY to the student). Cancels from
+ *   deleting an account are not refunded. §7 says the same.
  * Decisions for Rahbe before publishing: any wider refund policy (e.g. a first-payment window), sales tax,
  * and bumping TERMS_VERSION so people accept the new version.
  */
@@ -29,7 +32,7 @@ export const terms = [
   { h: "4. Paying for Pro", p: "Pro is a subscription that renews automatically each billing period, monthly unless the price you're shown says otherwise. The price is shown before you pay. Payments are handled by Stripe; Aptora never sees or stores your card number. A parent can pay for a student's Pro through a link the student sends. The parent doesn't need to be connected to the student's account to pay, and paying doesn't connect them. The person who pays manages the subscription." },
   { h: "5. Your price stays the same", p: "Your price is locked for as long as your subscription stays active: if we raise the price of Pro, you keep paying the price you signed up at. If you cancel and subscribe again later, the new subscription is at the price at that time." },
   { h: "6. Canceling", p: "You can cancel any time under Manage subscription in Settings, with no cancellation fee. Pro stays on until the end of the period you've already paid for, and you won't be charged again. If a renewal payment fails, Pro stays on while Stripe tries the payment again; if it still fails, the subscription ends. Deleting your account cancels any subscription on it straight away, including one a parent pays for. Disconnecting a parent and a student doesn't cancel a subscription; it keeps going until the person who pays cancels it." },
-  { h: "7. Refunds", p: "Payments for a period that has started aren't refunded, including when you cancel or delete your account partway through, unless the law requires it. If a second Pro subscription is started for the same account by mistake, we cancel it and refund any charge for it to the same card. The same goes for a payment that goes through after the student's account was deleted, and for any payment on an account we closed because its owner is under 13. If you think you were charged in error, contact us through the Contact page." },
+  { h: "7. Refunds", p: "Payments for a period that has started aren't refunded, including when you cancel or delete your account partway through, unless the law requires it. If a second Pro subscription is started for the same account by mistake, we cancel it and refund any charge for it. If a payment goes through after a student's account was deleted, or we close an account because its owner is under 13, we cancel the subscription on it and refund what was paid for the current billing period. Refunds go to the card that paid. If you think you were charged in error, contact us through the Contact page." },
   { h: "8. Content and scores", p: "All questions are written by Aptora. The Aptora score is an estimate on each exam's own scale and is not an official SAT or ACT score. SAT is a trademark of College Board and ACT is a trademark of ACT, Inc.; neither is affiliated with Aptora." },
   { h: "9. Acceptable use", p: "Do not copy, resell or redistribute Aptora content, or attempt to access other users’ data." },
   { h: "10. Changes", p: "We may update these terms. The date at the top shows when they last changed." },

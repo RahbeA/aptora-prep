@@ -157,25 +157,32 @@ REFUND_BODY = (
 ORPHAN_SUBJECT = "We canceled an Aptora Pro subscription you paid for"
 ORPHAN_BODY = (
     "Hi,\n\nThe Aptora student account you paid Pro for no longer exists, so we canceled the subscription. "
-    "If you were charged, we'll refund that charge to the same card; there's nothing you need to do.\n\n"
+    "We'll refund what you paid for the current billing period to the same card; there's nothing you need to do.\n\n"
     "Questions? Reply to this email or use the Contact page.\n\nAptora"
 )
 CLOSED_BODY = (
     "Hi,\n\nThe Aptora student account you paid Pro for has been closed, so we canceled the subscription. "
-    "If you were charged, we'll refund that charge to the same card; there's nothing you need to do.\n\n"
+    "We'll refund what you paid for the current billing period to the same card; there's nothing you need to do.\n\n"
+    "Questions? Reply to this email or use the Contact page.\n\nAptora"
+)
+CLOSED_SELF_BODY = (
+    "Hi,\n\nYour Aptora account has been closed, so we canceled your Pro subscription. "
+    "We'll refund what you paid for the current billing period to the same card; there's nothing you need to do.\n\n"
     "Questions? Reply to this email or use the Contact page.\n\nAptora"
 )
 
 
-def _tell_payer(user_id, subject=REFUND_SUBJECT, body=REFUND_BODY):
+def _tell_payer(user_id, subject=REFUND_SUBJECT, body=REFUND_BODY, closed_ok=False):
     """Email the account holder that a subscription was canceled and a refund (made by hand) is coming. Sent
-    after the event commits, so a retried event doesn't email twice. Never raises."""
+    after the event commits, so a retried event doesn't email twice. Never raises. `closed_ok`: the payer is
+    the closed account itself (a student who paid for their own Pro), still told about their refund."""
     from django.conf import settings
     from django.core.mail import send_mail
 
     if not user_id:
         return
-    user = get_user_model().objects.filter(pk=user_id, is_active=True).first()
+    users = get_user_model().objects.filter(pk=user_id)
+    user = (users if closed_ok else users.filter(is_active=True)).first()
     if not user or not user.email:
         return
 
@@ -213,19 +220,33 @@ def handle(event) -> str:
         return _subscription(kind, obj, _stamp(event.get("created")) or 0)
 
 
+def tell_closed_payer(student_id, payer_id):
+    """The one email for a canceled subscription on a closed account: to the parent who paid, or to the
+    student if they paid for it themselves."""
+    if payer_id and int(payer_id) != int(student_id):
+        _tell_payer(payer_id, ORPHAN_SUBJECT, CLOSED_BODY)
+    else:
+        _tell_payer(student_id, ORPHAN_SUBJECT, CLOSED_SELF_BODY, closed_ok=True)
+
+
+def refund_flagged(sub_id) -> bool:
+    """A closed-account refund is already flagged for this subscription (by the webhook or by the closure)."""
+    from ops.models import AuditEvent
+
+    return AuditEvent.objects.filter(action="billing.closed_account_canceled", after__subscription=sub_id).exists()
+
+
 def _cancel_closed(row, sub_id, obj):
     """A closed (under-13) account is never charged: a payment that still went through (a Checkout finished just
     before the closure) is canceled and flagged for a refund, and the parent who paid is told. Recorded as ended,
     so whichever of the Checkout and subscription events comes second is ignored."""
-    if EndedSubscription.objects.filter(stripe_subscription_id=sub_id).exists():
+    if EndedSubscription.objects.filter(stripe_subscription_id=sub_id).exists() or refund_flagged(sub_id):
         row.save()
-        return "ignored"  # already canceled by the other event
+        return "ignored"  # already canceled by the other event, or by the closure
     _cancel_or_retry(sub_id)
     EndedSubscription.objects.get_or_create(stripe_subscription_id=sub_id)
     _audit("billing.closed_account_canceled", row.user_id, {"subscription": sub_id, "needs_refund": True})
-    payer = _meta_id(obj, "payer_id")
-    if payer and payer != row.user_id:
-        _tell_payer(payer, ORPHAN_SUBJECT, CLOSED_BODY)
+    tell_closed_payer(row.user_id, _meta_id(obj, "payer_id"))
     if not row.stripe_subscription_id or row.stripe_subscription_id == sub_id:
         row.stripe_subscription_id, row.status = sub_id, "canceled"
     row.save()

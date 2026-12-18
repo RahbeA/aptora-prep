@@ -1,5 +1,5 @@
 import { ArrowLeft, Check, Minus, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { AppShell } from "../../components/app/AppShell";
 import { SectionTabs } from "../../components/app/SectionTabs";
@@ -42,6 +42,9 @@ function Catalog() {
   const toast = useToast();
   const [busy, setBusy] = useState("");
   const [needsPro, setNeedsPro] = useState(false);
+  useEffect(() => {
+    if (data?.access.can_start_full) setNeedsPro(false); // the reload after a pro_required came back unlocked
+  }, [data]);
   useTitle("ACT practice tests");
   if (error) return <ErrorState title="Couldn't load the practice tests" onRetry={reload} />;
   if (!data) return <CardSkeleton />;

@@ -750,3 +750,90 @@ class PayRound6Tests(Base):
         with self.captureOnCommitCallbacks(execute=True), mock.patch.object(pay, "end_links", end_links):
             self.close_under_13()
         self.assert_one_refund_and_one_email()
+
+
+@override_settings(SITE_URL="https://example.test")
+class PayRound7Tests(Base):
+    """#55 review round 3: a webhook racing the closure, self-paid and months-old subscriptions."""
+
+    customer_on_row = False
+    ask, checkout = PayTests.ask, PayTests.checkout
+    close_under_13 = PayRound4Tests.close_under_13
+    checkout_event = PayRound6Tests.checkout_event
+    assert_one_refund_and_one_email = PayRound6Tests.assert_one_refund_and_one_email
+
+    def setUp(self):
+        super().setUp()
+        self.parent = make_user("dana@example.com", "parent")
+        self.parent.first_name = "Dana"
+        self.parent.save()
+        Subscription.objects.update_or_create(user=self.parent, defaults={"stripe_customer_id": "cus_parent"})
+
+    def test_a_subscription_event_during_stop_is_flagged_and_emailed_once(self):
+        from billing import cancel
+
+        self.checkout(self.ask(), self.parent)
+        req = PayRequest.objects.get()
+        self.hook(self.checkout_event(req))  # just paid: the row has sub_1, status still empty
+        real = cancel._stop
+
+        def stop(user):
+            # customer.subscription.created lands mid-_stop (the account is already closed).
+            self.assertEqual(self.hook(paid_event(self.user, self.parent, req)).json()["result"], "canceled")
+            return real(user)
+
+        mail.outbox.clear()
+        with self.captureOnCommitCallbacks(execute=True), mock.patch.object(cancel, "_stop", stop):
+            self.close_under_13()
+        self.assert_one_refund_and_one_email()
+
+    def test_a_months_old_parent_paid_subscription_is_flagged_for_a_refund(self):
+        Subscription.objects.update_or_create(user=self.user, defaults={
+            "payer": self.parent, "stripe_subscription_id": "sub_1", "status": "active",
+            "current_period_end": timezone.now() + timedelta(days=12)})
+        mail.outbox.clear()
+        with self.captureOnCommitCallbacks(execute=True):
+            self.close_under_13()
+        self.assert_one_refund_and_one_email()
+        self.assertIn("current billing period", mail.outbox[0].body)
+
+    def test_a_self_paid_subscription_on_a_closed_account_is_flagged_and_the_student_told(self):
+        from ops.models import AuditEvent
+
+        Subscription.objects.update_or_create(user=self.user, defaults={
+            "stripe_customer_id": "cus_s", "stripe_subscription_id": "sub_s", "status": "active",
+            "current_period_end": timezone.now() + timedelta(days=12)})
+        mail.outbox.clear()
+        with self.captureOnCommitCallbacks(execute=True):
+            self.close_under_13()
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_s")), 1)
+        self.assertEqual([m.to for m in mail.outbox], [[self.user.email]])
+        self.assertIn("Your Aptora account has been closed", mail.outbox[0].body)
+        flags = AuditEvent.objects.filter(action="billing.closed_account_canceled", after__needs_refund=True)
+        self.assertEqual([f.after["subscription"] for f in flags], ["sub_s"])
+        # The webhook path treats a self-paid payment the same: flagged, and the student told once.
+        mail.outbox.clear()
+        ev = sub_event(self.user, kind="customer.subscription.created", eid="evt_self", customer="cus_s")
+        ev["data"]["object"]["id"] = "sub_t"
+        with self.captureOnCommitCallbacks(execute=True):
+            self.assertEqual(self.hook(ev).json()["result"], "canceled")
+        self.assertEqual([m.to for m in mail.outbox], [[self.user.email]])
+        self.assertTrue(flags.filter(after__subscription="sub_t").exists())
+
+    def test_a_subscription_event_right_after_stop_cancels_is_not_doubled(self):
+        from billing import cancel
+
+        self.checkout(self.ask(), self.parent)
+        req = PayRequest.objects.get()
+        self.hook(self.checkout_event(req))
+        real = cancel._stop
+
+        def stop(user):
+            out = real(user)  # canceled on Stripe; the event for it lands before the closure flags it
+            self.assertEqual(self.hook(paid_event(self.user, self.parent, req)).json()["result"], "ignored")
+            return out
+
+        mail.outbox.clear()
+        with self.captureOnCommitCallbacks(execute=True), mock.patch.object(cancel, "_stop", stop):
+            self.close_under_13()
+        self.assert_one_refund_and_one_email()
