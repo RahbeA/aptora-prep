@@ -306,3 +306,6 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · T-e2e · #43 · ACT-DX1 Playwright spec fixed (time-based polling, single skip click, strict heading match); 13/13 three runs in a row on fresh seeds.
 - 2026-12-18 · decision · — · The College Board SAT stem wording is replaced with in-house stems in every lesson ("Which choice correctly completes the text?"); the 72 stock-stem whitelist rows go (orchestrator).
 - 2026-12-18 · decision · — · One exact made-up-study note string everywhere; variants are switched to it (orchestrator).
+- 2026-12-18 · L5-strategy · #33 · ACT strategy units (U00), Desmos Playbook and Test Week as draft lessons; originality scanner with a canonicalizing --deep mode and a hard ban on College Board's SAT stem.
+- 2026-12-18 · L5-lessons · #40 · First 8 ranked draft lessons (ACT English and BOTH Reading), keys solved twice.
+- 2026-12-18 · L5-lessons · #53 · Next ranked draft lessons (ACT English U03 and BOTH/ACT Reading), 83 keys solved twice; every invented study carries the made-up note.
