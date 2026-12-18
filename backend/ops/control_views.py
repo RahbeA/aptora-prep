@@ -8,6 +8,7 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.tokens import default_token_generator
 from django.core.management import call_command
+from django.core.management.base import CommandError
 from django.db import connection
 from django.db.models import Count, Q
 from django.db.models.functions import TruncDate
@@ -231,9 +232,13 @@ class JobsView(OpsView):
             return err
         dry = bool(request.data.get("dry_run", True))
         out = io.StringIO()
-        call_command("send_digests", dry_run=dry, triggered_by=request.user.email, stdout=out)
+        try:
+            call_command("send_digests", dry_run=dry, triggered_by=request.user.email, stdout=out)
+        except CommandError:
+            pass  # some emails didn't go out; the JobRun is marked failed and the list below shows it
         run = JobRun.objects.filter(job="send_digests").first()
-        record(request, "control.job_run", "job", run.id if run else "", "send_digests", reason, after={"dry_run": dry, "sent": run.sent if run else 0})
+        record(request, "control.job_run", "job", run.id if run else "", "send_digests", reason,
+               after={"dry_run": dry, "sent": run.sent if run else 0, "ok": run.ok if run else None})
         return self.get(request)
 
 

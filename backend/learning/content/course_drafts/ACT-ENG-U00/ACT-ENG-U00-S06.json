@@ -1,0 +1,501 @@
+{
+  "slug": "act-eng-strategy-for-add-and-delete-questions",
+  "title": "Strategy for add and delete questions",
+  "minutes": 12,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U00",
+  "skill_ids": [
+    "ACT-ENG-U00-S06"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-strategy-picker"
+  ],
+  "videos": [
+    "ACT-ENG-U00-S06-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Right decision, wrong reason.",
+      "code": "wrong_reason",
+      "body": "Students decide Kept or Deleted correctly, then grab the first choice with that word. But two choices share each decision, and only one has a true reason.",
+      "wrong": [
+        {
+          "m": "Decision: Deleted"
+        },
+        {
+          "m": "Picked: Deleted, because it contradicts Sentence 2.",
+          "note": "nothing is contradicted"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Deleted, because it shifts away from the paragraph's focus.",
+          "note": "the true reason"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Step 1",
+          "d": "name the focus and decide"
+        },
+        {
+          "t": "Step 2",
+          "d": "of the two choices with your decision, pick the true reason"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Decide from the focus, then check the reason.",
+      "body": [
+        "Add and delete questions ask whether a sentence should be added at a spot, or kept or deleted. Each choice pairs a decision (Yes or No, Kept or Deleted) with a reason.",
+        "**Step 1:** name the paragraph's focus in a few words. Does the sentence serve that focus, right there? That's your decision.",
+        "**Step 2:** of the two choices with your decision, pick the one whose reason is true of the sentence and the passage.",
+        "A sentence can be true and interesting and still not belong. Watch for sentences that repeat, or that later sentences point back to."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Strategy for add and delete questions",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U00-S06-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Choices pair a decision with a reason.",
+        "Step 1: name the focus and decide.",
+        "Step 2: pick the choice with your decision and a true reason."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Off the focus.",
+      "setup": {
+        "quote": "[1] A sundial tells time with a shadow. [2] As the sun moves across the sky, the shadow of a raised edge sweeps across marked lines. [3] Many gardens have a birdbath near the sundial. [4] Reading where the shadow falls gives the hour.\nThe writer is considering deleting Sentence 3. Should it be kept or deleted?\nA. Kept, because it shows where sundials are often placed.\nB. Kept, because it explains how the shadow moves.\nC. Deleted, because it shifts away from how a sundial tells time.\nD. Deleted, because it repeats information from Sentence 1."
+      },
+      "steps": [
+        {
+          "t": "Name the focus.",
+          "m": "how a sundial tells time"
+        },
+        {
+          "t": "Decide.",
+          "m": "A birdbath has nothing to do with telling time: Deleted."
+        },
+        {
+          "t": "Cross out A and B.",
+          "m": "Left: C and D."
+        },
+        {
+          "t": "Check the reasons.",
+          "m": "C is true. D is false: Sentence 1 never mentions a birdbath."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Proof for a claim.",
+      "setup": {
+        "quote": "[1] In 2021, the town of Oakfield put up a single wind turbine beside its high school. [2] Students track its output on a screen in the lobby. [3] The turbine has turned out to be a smart purchase for the town.\nAfter Sentence 3, the writer is considering adding: \"Last year it supplied about 40 percent of the school's electricity, saving the town roughly $60,000.\" Should the writer make this addition here?\nA. Yes, because it supports the claim in Sentence 3 with specific results.\nB. Yes, because it explains how students track the turbine's output.\nC. No, because it repeats the figures given in Sentence 2.\nD. No, because it shifts the focus to the history of wind power."
+      },
+      "steps": [
+        {
+          "t": "Name the focus.",
+          "m": "the turbine has paid off for the town"
+        },
+        {
+          "t": "Sentence 3 is a claim with no proof yet.",
+          "m": "The new sentence gives numbers that back it up: Yes."
+        },
+        {
+          "t": "Cross out C and D.",
+          "m": "Left: A and B."
+        },
+        {
+          "t": "Check the reasons.",
+          "m": "A is true. B is false: the sentence isn't about the lobby screen."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s06-check-market"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s06-check-routine"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s06-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s06-check-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Add and delete check",
+      "skills": [
+        "ACT-ENG-U00-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Add and delete questions",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Step 1",
+              "d": "name the focus in a few words and decide Yes or No"
+            },
+            {
+              "t": "Step 2",
+              "d": "of the two choices with your decision, pick the true reason"
+            },
+            {
+              "t": "Keep or add",
+              "d": "it supports a claim, or a later sentence points back to it"
+            },
+            {
+              "t": "Delete or skip",
+              "d": "off topic or repeats, even if true and interesting"
+            },
+            {
+              "t": "Trap",
+              "d": "right decision, false reason"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s06-check-market",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "The writer is considering deleting Sentence 3. Should the sentence be kept or deleted?",
+      "explanation": "Focus: the night market. Sentence 3 is about where corn was first grown, which is a different topic, so delete it. Of the two Deleted choices, only C gives a true reason.",
+      "passage": "[1] The town's night market opens at dusk every Friday. [2] Vendors sell grilled corn, dumplings, and fresh lemonade. [3] Corn was first grown in Mexico thousands of years ago. [4] By eight o'clock, the line for dumplings stretches down the block.",
+      "choices": [
+        "Kept, because it gives a detail about the food sold at the market.",
+        "Kept, because it explains why the market opens at dusk.",
+        "Deleted, because it shifts from the market to the history of a crop.",
+        "Deleted, because it contradicts the claim that vendors sell grilled corn."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "off_topic_kept",
+        "1": "wrong_reason",
+        "3": "wrong_reason"
+      },
+      "feedback": {
+        "0": "Sentence 3 is about corn's history, not what the market sells. Keeping it pulls the paragraph off topic.",
+        "1": "Sentence 3 says nothing about dusk.",
+        "3": "Right decision, false reason. Sentence 3 doesn't contradict anything."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s06-check-routine",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 35,
+      "prompt": "Put the add-or-delete routine in order.",
+      "explanation": "Focus first, then the decision, then drop the two choices with the wrong decision, then check the reasons.",
+      "data": {
+        "items": [
+          "Cross out the two choices with the other decision",
+          "Name the paragraph's focus in a few words",
+          "Pick the remaining choice whose reason is true",
+          "Decide: Yes or No (Kept or Deleted)"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s06-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each situation to the right decision.",
+      "explanation": "Support for the paragraph's claim belongs. Off-topic or repeated sentences don't, however true or interesting they are.",
+      "data": {
+        "left": [
+          "The sentence gives proof for a claim the paragraph makes",
+          "The sentence is true but about a different topic",
+          "The sentence says again what an earlier sentence already said"
+        ],
+        "right": [
+          "Add or keep it",
+          "Leave it out: off topic",
+          "Leave it out: it repeats",
+          "Add it, because interesting facts always help"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s06-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "explanation": "The decision was right, but A's reason is false: Sentence 3 says nothing about the building. B's reason is true.",
+      "data": {
+        "setup": {
+          "lines": [
+            "[1] The library bought a robot to sort returned books. [2] It reads each book's barcode and drops it in the right bin. [3] It can sort about 800 books an hour.",
+            "The writer is considering deleting Sentence 3. Should it be kept or deleted?",
+            "A. Kept, because it describes the history of the library building.",
+            "B. Kept, because it shows how quickly the robot sorts books.",
+            "C. Deleted, because it repeats Sentence 2.",
+            "D. Deleted, because it shifts away from the robot."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Name the focus.",
+            "m": "how the library's new robot sorts books"
+          },
+          {
+            "t": "Decide.",
+            "m": "Sentence 3 is about the robot's sorting speed, so it stays: Kept."
+          },
+          {
+            "t": "Pick the first Kept choice.",
+            "m": "A"
+          },
+          {
+            "t": "Answer.",
+            "m": "A"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "Pick the Kept choice whose reason is true: B (it shows how quickly the robot sorts).",
+        "trap": "wrong_reason"
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s06-mastery-tortoise",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "The writer is considering deleting Sentence 3. Should the sentence be kept or deleted?",
+      "explanation": "Sentence 4 begins \"This,\" which points back to the cool burrow in Sentence 3. Without Sentence 3, \"This\" has nothing to point to. Keep it, and A's reason is true.",
+      "passage": "[1] Desert tortoises spend most of their lives underground. [2] They dig burrows up to 30 feet long with their front legs. [3] Inside, the temperature stays near 75 degrees even when the surface tops 110. [4] This lets the tortoises survive summers that would otherwise kill them.",
+      "choices": [
+        "Kept, because it explains the cooler conditions that Sentence 4 says help the tortoises survive.",
+        "Kept, because it describes how tortoises dig with their front legs.",
+        "Deleted, because it shifts the focus away from tortoises.",
+        "Deleted, because it repeats the length of the burrows."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_reason",
+        "2": "wrong_reason",
+        "3": "wrong_reason"
+      },
+      "feedback": {
+        "1": "Right decision, false reason. Digging is in Sentence 2.",
+        "2": "Sentence 3 is about the tortoises' burrows, which is the focus.",
+        "3": "Sentence 3 gives a temperature, not a length."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s06-mastery-marathon",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "At this point (after Sentence 3), the writer is considering adding the following sentence: \"The first modern marathon was held at the 1896 Olympics in Athens.\" Should the writer make this addition here?",
+      "explanation": "Focus: Grace volunteering at mile 18. Marathon history is a new topic, so No. C gives the true reason.",
+      "passage": "[1] Every April, Grace volunteers at the water station at mile 18 of the city marathon. [2] She arrives at 6 a.m. to fill hundreds of paper cups. [3] When runners pass, she calls out the names printed on their race bibs to cheer them on.",
+      "choices": [
+        "Yes, because it explains why Grace cheers for the runners.",
+        "Yes, because it gives a fact about the history of marathons.",
+        "No, because it shifts away from Grace's work at the water station.",
+        "No, because it contradicts the claim that the race is held in April."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_reason",
+        "1": "off_topic_kept",
+        "3": "wrong_reason"
+      },
+      "feedback": {
+        "0": "The sentence says nothing about Grace or why she cheers.",
+        "1": "True of the sentence, but history isn't this paragraph's focus.",
+        "3": "Right decision, false reason. Nothing about April is contradicted."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s06-mastery-chess",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The writer is considering deleting Sentence 3. Should the sentence be kept or deleted?",
+      "explanation": "Sentence 1 already says the club meets on Thursdays. Sentence 3 says it again, so delete it. C gives that reason.",
+      "passage": "[1] The school's chess club meets on Thursdays. [2] Members play timed games and study famous matches. [3] On Thursdays, the club gets together. [4] Last spring, two members reached the state finals.",
+      "choices": [
+        "Kept, because it tells the reader when the club meets.",
+        "Kept, because it introduces the state finals.",
+        "Deleted, because it repeats information from Sentence 1.",
+        "Deleted, because it contradicts Sentence 2."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "redundant",
+        "1": "wrong_reason",
+        "3": "wrong_reason"
+      },
+      "feedback": {
+        "0": "The reader already knows: Sentence 1 says it.",
+        "1": "Sentence 3 doesn't mention the finals.",
+        "3": "Right decision, false reason. Sentence 3 doesn't conflict with Sentence 2."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s06-mastery-station",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "At this point (after Sentence 3), the writer is considering adding the following sentence: \"Three new cafes have opened on the surrounding blocks, and foot traffic on the street has doubled.\" Should the writer make this addition here?",
+      "explanation": "Sentence 3 makes a claim (new life) with no proof. The new sentence gives proof: new cafes and doubled foot traffic. Yes, for A's reason.",
+      "passage": "[1] The old train station sat empty for twenty years. [2] Last year, the city turned it into a public market. [3] The change has brought new life to the neighborhood.",
+      "choices": [
+        "Yes, because it gives specific evidence that the neighborhood has new life.",
+        "Yes, because it explains why the station sat empty.",
+        "No, because it repeats the details in Sentence 2.",
+        "No, because it shifts the focus to the history of trains."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_reason",
+        "2": "wrong_reason",
+        "3": "wrong_reason"
+      },
+      "feedback": {
+        "1": "Right decision, false reason. The sentence says nothing about why the station was empty.",
+        "2": "Sentence 2 is about the market, not cafes or foot traffic.",
+        "3": "The sentence is about the neighborhood now, not trains."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s06-mastery-tiebreak",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "You've decided a sentence should be deleted. Two choices start with \"Deleted.\" How do you choose between them?",
+      "explanation": "The decision is only half the answer. The reason has to be true too.",
+      "choices": [
+        "Pick the one whose reason is true of the sentence and the paragraph",
+        "Pick the one with the longer reason",
+        "Pick the one listed first",
+        "Pick the one that names the paragraph's topic, even if its claim is false"
+      ],
+      "answer": 0,
+      "trap_codes": {},
+      "feedback": {
+        "1": "Length doesn't make a reason true.",
+        "2": "Order on the page doesn't decide anything.",
+        "3": "A false reason makes the whole choice wrong."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What two parts does each add/delete choice have?",
+      "back": "A decision and a reason"
+    },
+    {
+      "front": "Step 1 on add/delete questions?",
+      "back": "Name the paragraph's focus and decide"
+    },
+    {
+      "front": "Step 2 on add/delete questions?",
+      "back": "Of the two choices with your decision, pick the one with a true reason"
+    },
+    {
+      "front": "A sentence is true and interesting but off the focus. Keep it?",
+      "back": "No. Delete it (or don't add it)"
+    }
+  ]
+}

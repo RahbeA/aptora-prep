@@ -88,11 +88,11 @@ None.
 
 ## Practice prompt
 If n is a positive integer, which of the following is always divisible by 2?
-A. n + 1
+A. n(n + 1)
 B. 2n + 1
-C. n(n + 1)
+C. n + 1
 D. n^2 + n + 1
-Answer: C. Pick n = 1: A 2, B 3, C 2, D 3. A and C both work, so pick n = 2: A 3, C 6. Only C works both times. It always works because n and n + 1 are consecutive integers, so one of them is even. A fails when n is even. B is always odd. D is n(n + 1) + 1, always odd.
+Answer: A. Pick n = 1: A 2, B 3, C 2, D 3. A and C both work, so pick n = 2: A 6, C 3. Only A works both times. It always works because n and n + 1 are consecutive integers, so one of them is even. C fails when n is even. B is always odd. D is n(n + 1) + 1, always odd.
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves

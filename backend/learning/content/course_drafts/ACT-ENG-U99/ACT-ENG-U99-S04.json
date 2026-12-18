@@ -1,0 +1,407 @@
+{
+  "slug": "act-eng-sleep-and-logistics",
+  "title": "Sleep and logistics",
+  "minutes": 14,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U99",
+  "skill_ids": [
+    "ACT-ENG-U99-S04"
+  ],
+  "behaviors": [
+    "careless_errors",
+    "pacing_too_slow"
+  ],
+  "interactives": [
+    "new-test-day-checklist"
+  ],
+  "videos": [
+    "ACT-ENG-U99-S04-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "Forgetting the buffer.",
+      "body": [
+        "When students work out a wake-up time, they often subtract the drive and getting ready, and stop. That plan works only if nothing goes wrong.",
+        "A **buffer** is spare minutes you plan for things going wrong: traffic, parking, a lost shoe."
+      ],
+      "example": {
+        "lines": [
+          "Arrive 8:00. Drive 20 min. Get ready 40 min.",
+          "No buffer: wake 7:00, and one slow light makes you late",
+          "15-minute buffer: wake 6:45"
+        ]
+      },
+      "aside": "**Work backward, and pad it.** Arrival, travel, buffer, getting ready."
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Protect the week, then back-plan the morning.",
+      "body": [
+        "**Sleep all week.** One good night can't undo a week of late nights. Health guidelines for teens recommend 8 to 10 hours a night.",
+        "**Shift early.** If test day needs an earlier wake-up than usual, start waking at that time a few days before so the morning feels normal.",
+        "**Back-plan.** Start at the arrival time and subtract travel, then your buffer, then time to get ready: that's your latest wake-up time. Subtract your sleep target to get a bedtime.",
+        "**Confirm logistics:** where, when to arrive, how you get there, online or paper, and whether you're taking Science. Arrival times, ID and admission rules come from act.org (or your school, for school-day testing). Check them; don't guess."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "ACT: Sleep and logistics",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U99-S04-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Protect sleep all week: health guidelines for teens recommend 8 to 10 hours.",
+        "Shift your wake-up time earlier a few days before the test.",
+        "Back-plan: arrival time minus travel, buffer and getting ready gives your wake-up time.",
+        "Check arrival time, ID and admission rules on act.org, or with your school."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A short drive.",
+      "setup": {
+        "lines": [
+          "Arrive by 8:15 a.m. Drive 15 minutes.",
+          "Buffer 10 minutes. Get ready 45 minutes.",
+          "What's the latest wake-up time?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Start at the arrival time and subtract the drive.",
+          "m": "8:15 - 15 min = 8:00"
+        },
+        {
+          "t": "Subtract the buffer: that's when you leave home.",
+          "m": "8:00 - 10 min = 7:50"
+        },
+        {
+          "t": "Subtract getting ready: that's your wake-up time.",
+          "m": "7:50 - 45 min = 7:05"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A bus, a walk and a bedtime.",
+      "setup": {
+        "lines": [
+          "Arrive by 7:40 a.m. The bus ride is 35 minutes,",
+          "and the walk to the bus stop is 5 minutes.",
+          "Buffer 20 minutes. Get ready 40 minutes.",
+          "You want 9 hours 30 minutes of sleep."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Subtract the bus ride.",
+          "m": "7:40 - 35 min = 7:05"
+        },
+        {
+          "t": "Subtract the walk to the stop.",
+          "m": "7:05 - 5 min = 7:00"
+        },
+        {
+          "t": "Subtract the buffer: leave home.",
+          "m": "7:00 - 20 min = 6:40"
+        },
+        {
+          "t": "Subtract getting ready: wake up.",
+          "m": "6:40 - 40 min = 6:00 a.m."
+        },
+        {
+          "t": "Subtract your sleep: bedtime.",
+          "m": "6:00 a.m. - 9 h 30 min = 8:30 p.m."
+        },
+        {
+          "t": "Shift early: wake at 6:00 for the last few days of the week.",
+          "m": "Test morning feels normal"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u99-s04-check-wake"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u99-s04-check-mistake"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u99-s04-check-backplan"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Sleep and logistics check",
+      "skills": [
+        "ACT-ENG-U99-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Sleep and logistics",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Sleep",
+              "d": "the whole week counts; health guidelines for teens recommend 8 to 10 hours"
+            },
+            {
+              "t": "Back-plan",
+              "d": "arrival - travel - buffer - getting ready = wake-up; wake-up - sleep = bedtime",
+              "ex": "8:15 - 15 - 10 - 45 = 7:05"
+            },
+            {
+              "t": "Shift early",
+              "d": "wake at test-day time for the last few days"
+            },
+            {
+              "t": "Confirm",
+              "d": "where, arrival time, route, online or paper, Science yes or no"
+            },
+            {
+              "t": "Official rules",
+              "d": "arrival time, ID, admission documents: act.org or your school"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U99-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u99-s04-check-wake",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "You must arrive by 8:00 a.m. The drive is 30 minutes, you want a 20-minute buffer, and you need 35 minutes to get ready. What is the latest time you can wake up?",
+      "explanation": "8:00 - 30 min = 7:30; minus the 20-minute buffer = 7:10; minus 35 minutes to get ready = 6:35.",
+      "choices": [
+        "6:35 a.m.",
+        "6:55 a.m.",
+        "7:05 a.m.",
+        "7:10 a.m."
+      ],
+      "answer": 0,
+      "feedback": {
+        "1": "That leaves out the 20-minute buffer.",
+        "2": "That leaves out the 30-minute drive.",
+        "3": "That leaves out the 35 minutes to get ready."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U99-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u99-s04-check-mistake",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "This back-plan has one wrong step. Which step is it?",
+      "explanation": "Step 3 subtracts 25 minutes instead of 15. 7:10 - 15 min = 6:55. Then 6:55 - 45 min = 6:10 a.m., and 6:10 a.m. - 9 h = 9:10 p.m.",
+      "data": {
+        "setup": {
+          "lines": [
+            "Arrive by 7:30 a.m. Drive 20 minutes. Buffer 15 minutes.",
+            "Get ready 45 minutes. Sleep target 9 hours."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Start at the arrival time.",
+            "m": "7:30"
+          },
+          {
+            "t": "Subtract the drive.",
+            "m": "7:30 - 20 min = 7:10"
+          },
+          {
+            "t": "Subtract the buffer.",
+            "m": "7:10 - 15 min = 6:45"
+          },
+          {
+            "t": "Subtract getting ready: wake-up time.",
+            "m": "6:45 - 45 min = 6:00"
+          },
+          {
+            "t": "Subtract 9 hours: bedtime.",
+            "m": "6:00 a.m. - 9 h = 9:00 p.m."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "7:10 - 15 min = 6:55, so wake at 6:10 and go to bed at 9:10 p.m."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U99-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u99-s04-check-backplan",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Put the back-planning steps in order.",
+      "explanation": "Each step uses the time from the one before: arrival, then leave-home time, then wake-up time, then bedtime.",
+      "data": {
+        "items": [
+          "Subtract time to get ready to get your wake-up time",
+          "Write down the time you must arrive",
+          "Subtract your sleep target from the wake-up time to get a bedtime",
+          "Subtract travel time and your buffer to get the time you leave home"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U99-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u99-s04-mastery-1",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "You must arrive by 7:50 a.m. The walk is 25 minutes, you want a 10-minute buffer, and you need 40 minutes to get ready. How many minutes before the arrival time is your latest wake-up time?",
+      "explanation": "25 + 10 + 40 = 75 minutes. (7:50 - 75 minutes = 6:35 a.m.)",
+      "spr_answers": [
+        "75"
+      ]
+    },
+    {
+      "skill_id": "ACT-ENG-U99-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u99-s04-mastery-2",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Your test-day wake-up time is 5:50 a.m. You want 9 hours of sleep. When should you go to bed?",
+      "explanation": "5:50 a.m. - 9 hours = 8:50 p.m.",
+      "choices": [
+        "8:05 p.m.",
+        "8:50 p.m.",
+        "9:50 p.m.",
+        "10:50 p.m."
+      ],
+      "answer": 1,
+      "feedback": {
+        "0": "That's 9 hours 45 minutes before 5:50.",
+        "2": "That gives only 8 hours.",
+        "3": "That gives only 7 hours."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U99-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u99-s04-mastery-3",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Test day needs a 6:00 a.m. wake-up. You usually wake at 7:30. What's the best plan?",
+      "explanation": "Shifting your wake-up time a few days early makes test morning feel normal.",
+      "choices": [
+        "Wake at 7:30 all week, then 6:00 on test day",
+        "Start waking near 6:00 a few days before the test",
+        "Stay up late the night before so you fall asleep fast",
+        "Skip sleep the night before and rest in the car"
+      ],
+      "answer": 1,
+      "feedback": {
+        "0": "A sudden 90-minute jump makes test morning feel like a shock.",
+        "2": "Staying up late cuts the sleep you need most.",
+        "3": "Skipping sleep hurts focus and pace."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U99-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u99-s04-mastery-4",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which detail must you get from act.org (or your school, for school-day testing), not from a friend's memory?",
+      "explanation": "ID and admission rules are official and can change, so check the current rules on act.org or with your school.",
+      "choices": [
+        "How long your drive takes",
+        "What time you plan to go to bed",
+        "The ID and admission documents you need",
+        "How many hours of sleep you want"
+      ],
+      "answer": 2,
+      "feedback": {
+        "0": "A map or a test drive tells you this.",
+        "1": "That's your choice, from your back-plan.",
+        "3": "That's your choice; health guidelines for teens suggest 8 to 10 hours."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U99-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u99-s04-mastery-5",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Your school is giving the ACT on a school day. Who decides whether you take the Science section?",
+      "explanation": "On school-day (state and district) testing, the state or district decides about Science. On national dates, you choose.",
+      "choices": [
+        "You, on the morning of the test",
+        "Your state or district",
+        "The test room proctor",
+        "No one: Science is always required"
+      ],
+      "answer": 1,
+      "feedback": {
+        "0": "Students choose only on national test dates.",
+        "2": "The proctor runs the room but doesn't make this choice.",
+        "3": "Science is optional on the Enhanced ACT."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Back-plan order?",
+      "back": "Arrival, minus travel, minus buffer, minus getting ready = wake-up time"
+    },
+    {
+      "front": "What is a buffer?",
+      "back": "Spare minutes you plan for things going wrong"
+    },
+    {
+      "front": "How much sleep do health guidelines recommend for teens?",
+      "back": "8 to 10 hours a night, all week"
+    },
+    {
+      "front": "Where do arrival time, ID and admission rules come from?",
+      "back": "act.org, or your school for school-day testing"
+    }
+  ]
+}
