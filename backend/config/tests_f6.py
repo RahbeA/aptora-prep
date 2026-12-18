@@ -36,6 +36,7 @@ class IsStudentTests(TestCase):
         admin = make_user("ops-admin@example.com", role=None)
         self.assertEqual(self.get(admin, "/api/learning/summary/"), 403)
         self.assertEqual(self.get(admin, "/api/family/parents/"), 403)
+        self.assertEqual(self.get(admin, "/api/knowledge/state/"), 403)
 
     def test_parent_is_refused_and_student_allowed(self):
         self.assertEqual(self.get(make_user("p@example.com", "parent"), "/api/learning/summary/"), 403)
@@ -92,7 +93,12 @@ class DiagnosticAnswerUniqueTests(TestCase):
         keep_other = Answer.objects.create(user=other, attempt=_attempt(other), question=self.q, correct=True,
                                            source="diagnostic")
         practice = [Answer.objects.create(user=u, question=self.q, correct=True, source="practice") for _ in range(2)]
+        from knowledge.models import AppliedAnswer
+
+        ledger = AppliedAnswer.objects.create(answer=old)  # a removed duplicate was already applied to knowledge
         mod.dedupe_diagnostic_answers(apps, None)
+        ledger.refresh_from_db()
+        self.assertEqual(ledger.answer_id, newest.id)  # moved to the kept row, not cascaded away
         left = set(Answer.objects.values_list("id", flat=True))
         self.assertEqual(left, {newest.id, keep_other.id, *(p.id for p in practice)})
         self.assertNotIn(old.id, left)
@@ -103,7 +109,7 @@ class DiagnosticAnswerUniqueTests(TestCase):
 class IndexTests(TestCase):
     EXPECTED = {
         "learning_answer": {"answer_user_created_idx", "answer_user_question_idx", "one_dx_answer_per_question"},
-        "learning_gameround": {"gameround_user_game_idx"},
+        "learning_gameround": {"gameround_user_game_idx", "gameround_user_created_idx"},
         "learning_practicesession": {"practice_user_mode_start_idx"},
         "learning_attempt": {"attempt_user_kind_status_idx"},
         "family_parentlink": {"parentlink_email_upper_idx"},
@@ -115,6 +121,10 @@ class IndexTests(TestCase):
             for table, names in self.EXPECTED.items():
                 have = set(connection.introspection.get_constraints(cur, table))
                 self.assertEqual(names - have, set(), table)
+            # The single-column user_id index on answers is gone: both composite indexes start with user_id.
+            singles = [n for n, c in connection.introspection.get_constraints(cur, "learning_answer").items()
+                       if c["index"] and c["columns"] == ["user_id"]]
+            self.assertEqual(singles, [])
 
     def plan(self, qs):
         with connection.cursor() as cur:
@@ -193,3 +203,26 @@ class ConcurrentActDxAnswerTests(TransactionTestCase):
         rows = Answer.objects.filter(attempt_id=self.pk, question_id=self.q)
         self.assertEqual(rows.count(), 1)
         self.assertIn(rows.get().choice, (1, 2))
+
+
+@skipUnless(POSTGRES, "INVALID indexes are a Postgres state")
+class RetrySafeIndexTests(TransactionTestCase):
+    """A failed CREATE INDEX CONCURRENTLY leaves an INVALID index; rerunning must rebuild it, not accept it."""
+
+    def test_invalid_unique_index_is_dropped_and_rebuilt(self):
+        from config.migration_ops import create_index_concurrently, index_state
+
+        name = "one_dx_answer_per_question"
+        constraint = next(c for c in Answer._meta.constraints if c.name == name)
+        with connection.cursor() as cur:
+            cur.execute("SELECT rolsuper FROM pg_roles WHERE rolname = current_user")
+            if not cur.fetchone()[0]:
+                self.skipTest("marking an index invalid needs a superuser (true in CI and local Docker)")
+            cur.execute("UPDATE pg_index SET indisvalid = false WHERE indexrelid = %s::regclass", [name])
+        with connection.schema_editor(atomic=False) as se:
+            self.assertIs(index_state(se, name), False)
+            create_index_concurrently(se, name, str(constraint.create_sql(Answer, se)))
+            self.assertIs(index_state(se, name), True)
+            # Running it again with a valid index is a no-op.
+            create_index_concurrently(se, name, str(constraint.create_sql(Answer, se)))
+            self.assertIs(index_state(se, name), True)

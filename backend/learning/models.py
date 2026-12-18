@@ -789,7 +789,8 @@ class Answer(models.Model):
         FULL_LENGTH = "full_length", "Full-length form"
         SECTION = "section", "Section sitting"
 
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="answer_log")
+    # No single-column index: answer_user_created_idx and answer_user_question_idx both start with user (F6).
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="answer_log", db_index=False)
     question = models.ForeignKey(Question, on_delete=models.PROTECT, related_name="+")
     attempt = models.ForeignKey(Attempt, null=True, blank=True, on_delete=models.CASCADE, related_name="answer_log")
     choice = models.PositiveSmallIntegerField(null=True, blank=True)
@@ -946,7 +947,10 @@ class GameRound(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
-        indexes = [models.Index(fields=["user", "game"], name="gameround_user_game_idx")]
+        indexes = [
+            models.Index(fields=["user", "game"], name="gameround_user_game_idx"),
+            models.Index(fields=["user", "created_at"], name="gameround_user_created_idx"),  # newest round
+        ]
 
 
 class ObbyRun(models.Model):

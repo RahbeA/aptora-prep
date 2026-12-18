@@ -9,7 +9,7 @@ open PRs (#28, #31) are adding. It only depends on Django's auth app.
 """
 from django.db import migrations
 
-from config.migration_ops import RunSQLOnPostgres
+from config.migration_ops import AddRawIndexConcurrently
 
 
 class Migration(migrations.Migration):
@@ -21,12 +21,8 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        RunSQLOnPostgres(
-            "CREATE INDEX CONCURRENTLY IF NOT EXISTS auth_user_email_upper_idx ON auth_user (UPPER(email));",
-            "DROP INDEX CONCURRENTLY IF EXISTS auth_user_email_upper_idx;",
-        ),
-        RunSQLOnPostgres(
-            "CREATE INDEX CONCURRENTLY IF NOT EXISTS auth_user_username_upper_idx ON auth_user (UPPER(username));",
-            "DROP INDEX CONCURRENTLY IF EXISTS auth_user_username_upper_idx;",
+        AddRawIndexConcurrently("auth_user_email_upper_idx", "CREATE INDEX auth_user_email_upper_idx ON auth_user (UPPER(email))"),
+        AddRawIndexConcurrently(
+            "auth_user_username_upper_idx", "CREATE INDEX auth_user_username_upper_idx ON auth_user (UPPER(username))"
         ),
     ]
