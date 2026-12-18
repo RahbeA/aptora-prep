@@ -1,0 +1,620 @@
+{
+  "slug": "act-eng-parallel-structure",
+  "title": "Parallel structure",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U04",
+  "skill_ids": [
+    "ACT-ENG-U04-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b"
+  ],
+  "videos": [
+    "ACT-ENG-U04-S01-EXP-01",
+    "ACT-ENG-U04-S01-TRAP-01",
+    "ACT-ENG-U04-S01-WALK-01",
+    "ACT-ENG-U04-S01-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Every item is fine alone. Together, one breaks the pattern.",
+      "code": "not_parallel",
+      "body": "Each item in a list can be correct on its own, so the mistake hides until you compare the items with each other. The ACT underlines one item and checks whether it matches the form of the rest.",
+      "wrong": [
+        {
+          "m": "She spends her weekends hiking, swimming and to bike.",
+          "note": "two -ing words, then \"to bike\""
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "She spends her weekends hiking, swimming and biking.",
+          "note": "all three match"
+        }
+      ],
+      "fix": [
+        "Find the joining word: and, or, but, a list, or a pair like \"not only ... but also.\"",
+        {
+          "t": "Read the items that aren't underlined",
+          "d": "they set the pattern"
+        },
+        "Make the underlined item copy that pattern.",
+        "Pick the shortest choice that matches."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Joined items match.",
+      "body": [
+        "Words joined by and, or or but, items in a list, and the two halves of a pair must all have the same form: all -ing words, all \"to\" verbs, all nouns, all adjectives, or all full clauses.",
+        "**The pattern test:** read the items that are not underlined. They aren't up for change, so the underlined item has to copy them.",
+        "Watch the pairs: \"not only A but also B,\" \"either A or B,\" \"both A and B,\" and comparisons like \"A is better than B.\" A and B must match."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Not parallel",
+            "Parallel"
+          ],
+          "rows": [
+            [
+              "to read, writing and painting",
+              "reading, writing and painting"
+            ],
+            [
+              "tired, hungry and wanted to sleep",
+              "tired, hungry and sleepy"
+            ],
+            [
+              "not only fast but also has power",
+              "not only fast but also powerful"
+            ],
+            [
+              "Walking is better than to drive.",
+              "Walking is better than driving."
+            ]
+          ]
+        }
+      },
+      "aside": "Parallel answers are usually short. If the pattern is single words, a choice that turns the last item into a whole clause (\"and it also has...\") is almost always wrong."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Parallel structure",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Items joined by and, or or but must have the same form.",
+        "Read the items that aren't underlined: they set the pattern.",
+        "Make the underlined item copy it.",
+        "Watch pairs: not only, but also; either, or; both, and; better than.",
+        "The parallel answer is usually short."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Trap: Lists must match",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S01-TRAP-01",
+      "minutes": 2,
+      "steps": [
+        "Each item in a list can sound fine alone.",
+        "Example: \"The job needs someone who can type, file and is good at answering phones.\"",
+        "Two items are verbs; the third is a whole new clause.",
+        "Fix: \"type, file and answer phones.\""
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A list of nouns.",
+      "setup": {
+        "lines": [
+          "The new park will have a playground, a duck pond and [[it will have walking trails]].",
+          "A. NO CHANGE",
+          "B. walking trails",
+          "C. there are walking trails",
+          "D. to walk on trails"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the list.",
+          "m": "a playground, a duck pond, and ___"
+        },
+        {
+          "t": "Read the items that aren't underlined.",
+          "m": "Both are nouns: playground, pond."
+        },
+        {
+          "t": "Make the last item a noun.",
+          "m": "walking trails"
+        },
+        {
+          "t": "Check the others.",
+          "m": "A and C are whole clauses; D is a \"to\" verb."
+        },
+        {
+          "t": "Answer",
+          "m": "B. walking trails"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A list of -ing phrases.",
+      "setup": {
+        "lines": [
+          "The committee's report recommends hiring two more nurses, extending clinic hours on weekends, and [[that the waiting room should be repainted]].",
+          "A. NO CHANGE",
+          "B. the waiting room being repainted",
+          "C. repainting the waiting room",
+          "D. to repaint the waiting room"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the list.",
+          "m": "The report recommends three things."
+        },
+        {
+          "t": "Read the items that aren't underlined.",
+          "m": "hiring ... , extending ..."
+        },
+        {
+          "t": "Pattern:",
+          "m": "an -ing verb followed by what it acts on."
+        },
+        {
+          "t": "Match it.",
+          "m": "repainting the waiting room"
+        },
+        {
+          "t": "Answer",
+          "m": "C. repainting the waiting room"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Parallel structure: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The museum is not only free [[but also it is open]] until nine on Fridays.\"",
+        "\"Not only\" comes right before an adjective: free.",
+        "So \"but also\" must come right before an adjective too.",
+        "Best fit: \"but also open.\""
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Parallel structure: worked problem 2",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S01-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"Many runners find that training at dawn is easier than [[to train]] in the afternoon heat.\"",
+        "A comparison joins two things with \"than.\"",
+        "The first is \"training at dawn,\" an -ing phrase.",
+        "Best fit: \"training,\" so both sides match."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s01-check-camp"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s01-check-coach-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s01-check-recycling-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s01-check-pairs-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Parallel structure check",
+      "skills": [
+        "ACT-ENG-U04-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Parallel structure",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Rule",
+              "d": "joined items have the same form"
+            },
+            {
+              "t": "Pattern test",
+              "d": "copy the form of the items that aren't underlined"
+            },
+            {
+              "t": "Lists",
+              "d": "all -ing, all \"to\" verbs, all nouns or all adjectives",
+              "ex": "hiking, swimming and biking"
+            },
+            {
+              "t": "Pairs",
+              "d": "not only/but also, either/or, both/and"
+            },
+            {
+              "t": "Comparisons",
+              "d": "both sides of than or as match",
+              "ex": "fishing more than going"
+            },
+            {
+              "t": "Short wins",
+              "d": "a choice that adds a new clause to a list of words is almost always wrong"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s01-check-camp",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "At summer camp, Jordan learned to paddle a canoe, to build a campfire and [[how he could tie]] a bowline knot.",
+      "choices": [
+        "NO CHANGE",
+        "to tie",
+        "tying",
+        "he tied"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "not_parallel",
+        "2": "not_parallel",
+        "3": "not_parallel"
+      },
+      "explanation": "The first two items are \"to paddle\" and \"to build.\" The third must also be a \"to\" verb: \"to tie.\"",
+      "feedback": {
+        "0": "\"How he could tie\" is a clause; the other items are \"to\" verbs.",
+        "2": "\"Tying\" is an -ing word, but the pattern is \"to paddle, to build.\"",
+        "3": "\"He tied\" is a whole clause and breaks the list."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s01-check-coach-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One item in this list doesn't match the others. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "The coach told the team to stretch before practice, ",
+          "drink water often",
+          " and ",
+          "they should get eight hours of sleep",
+          "."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "drink water often",
+            "drinking water often",
+            "drank water often"
+          ],
+          "3": [
+            "they should get eight hours of sleep",
+            "get eight hours of sleep",
+            "getting eight hours of sleep"
+          ]
+        }
+      },
+      "key": {
+        "segment": 3,
+        "option": 1,
+        "trap": "not_parallel"
+      },
+      "explanation": "The coach told the team to stretch, (to) drink and (to) get. \"They should get\" turns the last item into a new clause. \"Drink water often\" already matches."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s01-check-recycling-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Tap the sentence whose list isn't parallel.",
+      "data": {
+        "prompt": "Tap the sentence whose list isn't parallel.",
+        "sentences": [
+          "Our class collected cans, bottles and newspapers for the recycling drive.",
+          "We sorted the cans by size, the bottles by color and the papers by date.",
+          "The volunteers were friendly, patient and knew a lot about recycling.",
+          "By Friday, we had filled twelve bins."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "not_parallel"
+      },
+      "explanation": "\"Friendly\" and \"patient\" are adjectives, but \"knew a lot about recycling\" is a verb phrase. \"Friendly, patient and knowledgeable\" would match. Sentences 1 and 2 keep their lists parallel."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s01-check-pairs-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each opening to the ending that completes the pair correctly.",
+      "data": {
+        "left": [
+          "The ferry is not only quick",
+          "You can get there either by bus",
+          "The new mayor is both clever"
+        ],
+        "right": [
+          "or by train.",
+          "but also cheap.",
+          "and kind."
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "trap": "not_parallel"
+      },
+      "explanation": "Each pair has fixed partners: not only goes with but also, either with or, both with and. The two halves also match in form: quick and cheap, by bus and by train, clever and kind."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s01-mastery-clinic",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The job listing asks for someone who can answer phones, schedule appointments and [[is able to update]] the clinic's website.",
+      "choices": [
+        "NO CHANGE",
+        "updating",
+        "update",
+        "the updating of"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "not_parallel",
+        "1": "not_parallel",
+        "3": "not_parallel"
+      },
+      "explanation": "\"Can\" governs all three items: can answer, (can) schedule, (can) update. Only \"update\" matches.",
+      "feedback": {
+        "0": "\"Is able to update\" repeats the idea of \"can\" and breaks the pattern.",
+        "1": "\"Can updating\" doesn't work; the pattern is plain verbs.",
+        "3": "\"The updating of\" turns the verb into a noun phrase."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s01-mastery-grandpa",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Grandpa Luis always said he liked fishing on the lake more than [[to go]] to the movies.",
+      "choices": [
+        "NO CHANGE",
+        "going",
+        "he went",
+        "if he went"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "not_parallel",
+        "2": "not_parallel",
+        "3": "not_parallel"
+      },
+      "explanation": "\"Than\" compares two things. The first is \"fishing,\" an -ing word, so the second must be \"going.\"",
+      "feedback": {
+        "0": "\"Fishing\" and \"to go\" are different forms.",
+        "2": "\"He went\" is a clause; it doesn't match \"fishing.\"",
+        "3": "\"If he went\" is a clause, not an -ing word."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s01-mastery-creek",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The volunteers' goals for the spring were to plant two hundred trees, to clear the creek of trash, and [[building]] a footbridge over the marsh.",
+      "choices": [
+        "NO CHANGE",
+        "they built",
+        "the building of",
+        "to build"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "not_parallel",
+        "1": "not_parallel",
+        "2": "not_parallel"
+      },
+      "explanation": "The first two goals are \"to plant\" and \"to clear,\" so the third must be \"to build.\"",
+      "feedback": {
+        "0": "\"Building\" is an -ing word in a list of \"to\" verbs.",
+        "1": "\"They built\" is a full clause and also says it already happened.",
+        "2": "\"The building of\" is a noun phrase, not a \"to\" verb."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s01-mastery-phone",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Reviewers praised the new phone not only for its long battery life [[but also its]] sharp camera.",
+      "choices": [
+        "NO CHANGE",
+        "but also for its",
+        "and also its",
+        "but it also has a"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "not_parallel",
+        "2": "not_parallel",
+        "3": "not_parallel"
+      },
+      "explanation": "\"Not only\" comes right before \"for its battery life,\" so \"but also\" must come right before \"for its camera.\" B keeps both halves the same shape.",
+      "feedback": {
+        "0": "The first half has \"for\"; this half drops it, so the two don't match.",
+        "2": "\"Not only\" needs \"but also,\" and this half still drops \"for.\"",
+        "3": "\"It also has a\" starts a new clause, so the halves don't match."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s01-mastery-storm",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Before the storm reached the coast, residents boarded up their windows, filled sandbags and [[moved]] their cars to higher ground.",
+      "choices": [
+        "NO CHANGE",
+        "moving",
+        "were moving",
+        "had to move"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "not_parallel",
+        "2": "not_parallel",
+        "3": "not_parallel"
+      },
+      "explanation": "The list is three past-tense verbs: boarded, filled, moved. It is already parallel. NO CHANGE.",
+      "feedback": {
+        "1": "\"Moving\" breaks a list of past-tense verbs.",
+        "2": "\"Were moving\" changes the verb form in the middle of the list.",
+        "3": "\"Had to move\" changes the form; \"boarded\" and \"filled\" are plain past tense."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s01-mastery-actor",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Critics described the play's lead actor as warm, funny and [[someone with a lot of energy.]]",
+      "choices": [
+        "NO CHANGE",
+        "with a lot of energy.",
+        "he had energy.",
+        "energetic."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "not_parallel",
+        "1": "not_parallel",
+        "2": "not_parallel"
+      },
+      "explanation": "\"Warm\" and \"funny\" are single adjectives. \"Energetic\" is the only choice that matches them.",
+      "feedback": {
+        "0": "\"Someone with a lot of energy\" is a noun phrase among adjectives.",
+        "1": "\"With a lot of energy\" is a phrase starting with \"with,\" not an adjective.",
+        "2": "\"He had energy\" is a whole clause."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is parallel structure?",
+      "back": "Items joined by and, or, but or a list all have the same form"
+    },
+    {
+      "front": "Which items set the pattern?",
+      "back": "The ones that aren't underlined. The underlined item must copy them."
+    },
+    {
+      "front": "Fix: \"to read, writing and painting\"",
+      "back": "\"reading, writing and painting\""
+    },
+    {
+      "front": "What pairs need matching halves?",
+      "back": "not only ... but also; either ... or; both ... and; better than"
+    },
+    {
+      "front": "Fix: \"Walking is better than to drive.\"",
+      "back": "\"Walking is better than driving.\""
+    }
+  ]
+}

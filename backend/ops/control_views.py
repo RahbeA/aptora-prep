@@ -10,6 +10,7 @@ from django.contrib.auth.tokens import default_token_generator
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.db import connection
+from django.http import Http404
 from django.db.models import Count, Q
 from django.db.models.functions import TruncDate
 from django.utils import timezone
@@ -273,6 +274,11 @@ class HealthView(OpsView):
 
 
 class TutorTestView(OpsView):
+    def initial(self, request, *args, **kwargs):
+        super().initial(request, *args, **kwargs)
+        if not settings.FEATURE_TUTOR:  # same gate as the student tutor endpoints
+            raise Http404
+
     def post(self, request):
         from learning import tutor
 

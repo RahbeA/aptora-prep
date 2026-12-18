@@ -1,0 +1,591 @@
+{
+  "slug": "act-eng-comparatives-and-superlatives",
+  "title": "Comparatives and superlatives",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U04",
+  "skill_ids": [
+    "ACT-ENG-U04-S05"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b"
+  ],
+  "videos": [
+    "ACT-ENG-U04-S05-EXP-01",
+    "ACT-ENG-U04-S05-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "\"More better\" doubles up.",
+      "code": "double_comparative",
+      "body": "Adding \"more\" or \"most\" can sound extra emphatic, so \"more taller\" or \"most fastest\" may seem stronger. But a word that already ends in -er or -est is already comparing. Use one or the other, never both.",
+      "wrong": [
+        {
+          "m": "This trail is more steeper than the one we hiked yesterday.",
+          "note": "more + -er"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "This trail is steeper than the one we hiked yesterday.",
+          "note": "one comparison word"
+        }
+      ],
+      "fix": [
+        "Find the comparing word.",
+        {
+          "t": "Ends in -er or -est?",
+          "d": "drop more or most"
+        },
+        {
+          "t": "Long word, like beautiful?",
+          "d": "use more or most instead of an ending"
+        },
+        "Then count: two things take -er or more; three or more take -est or most."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Count the things, then pick one form.",
+      "body": [
+        "**Comparative** (-er or more) compares exactly two things: \"Mia is taller than Leo.\"",
+        "**Superlative** (-est or most) picks one out of three or more: \"Mia is the tallest of the four sisters.\"",
+        "Short words usually take an ending (tall, taller, tallest). Longer words usually take more and most (careful, more careful, most careful). Never use both at once.",
+        "A few words change completely: good, better, best; bad, worse, worst; far, farther, farthest."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Base",
+            "Two things",
+            "Three or more"
+          ],
+          "rows": [
+            [
+              "fast",
+              "faster",
+              "fastest"
+            ],
+            [
+              "careful",
+              "more careful",
+              "most careful"
+            ],
+            [
+              "good",
+              "better",
+              "best"
+            ],
+            [
+              "bad",
+              "worse",
+              "worst"
+            ],
+            [
+              "little (amount)",
+              "less",
+              "least"
+            ]
+          ]
+        }
+      },
+      "aside": "Watch for \"of the two.\" A sentence that compares two things takes the -er form even when it says \"the\": \"the taller of the two towers.\""
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Comparatives and superlatives",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Two things: -er or more.",
+        "Three or more: -est or most.",
+        "Never both: no \"more taller\" or \"most fastest.\"",
+        "Irregular: good, better, best; bad, worse, worst.",
+        "\"Of the two\" still takes the -er form."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Count the things being compared.",
+      "setup": {
+        "lines": [
+          "Of the two bakeries on Main Street, Rosa's makes the [[best]] bread.",
+          "A. NO CHANGE",
+          "B. most best",
+          "C. better",
+          "D. more better"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Count.",
+          "m": "\"Of the two bakeries\": two things."
+        },
+        {
+          "t": "Two things take the comparative.",
+          "m": "good, better, best"
+        },
+        {
+          "t": "Check B and D.",
+          "m": "Both double up the comparison."
+        },
+        {
+          "t": "Check A.",
+          "m": "\"Best\" is for three or more."
+        },
+        {
+          "t": "Answer",
+          "m": "C. better"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "One comparison word, not two.",
+      "setup": {
+        "lines": [
+          "Of all the planets, Jupiter is the [[most largest]].",
+          "A. NO CHANGE",
+          "B. larger",
+          "C. more large",
+          "D. largest"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Count.",
+          "m": "\"Of all the planets\": more than two."
+        },
+        {
+          "t": "So use the superlative.",
+          "m": "large, larger, largest"
+        },
+        {
+          "t": "Check A.",
+          "m": "\"Most\" plus -est doubles up."
+        },
+        {
+          "t": "Check B and C.",
+          "m": "Both are for comparing two things."
+        },
+        {
+          "t": "Answer",
+          "m": "D. largest"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Comparatives and superlatives: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"Between the two candidates, Ms. Patel gave the [[most]] convincing speech.\"",
+        "\"Between the two\" means two things.",
+        "Two things take \"more,\" not \"most.\"",
+        "Fix: \"gave the more convincing speech.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s05-check-twins"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s05-check-tap-kites"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s05-check-forms-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s05-check-race-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Comparatives check",
+      "skills": [
+        "ACT-ENG-U04-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Comparatives and superlatives",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Two",
+              "d": "-er or more",
+              "ex": "taller, more careful"
+            },
+            {
+              "t": "Three or more",
+              "d": "-est or most",
+              "ex": "tallest, most careful"
+            },
+            {
+              "t": "Never both",
+              "d": "no more taller, no most fastest"
+            },
+            {
+              "t": "Short vs long",
+              "d": "short words take endings; long words take more or most"
+            },
+            {
+              "t": "Irregular",
+              "d": "good, better, best; bad, worse, worst"
+            },
+            {
+              "t": "Of the two",
+              "d": "still takes the -er form"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U04-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s05-check-twins",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Of the twins, Jonah is the [[quieter]] one, but he sings the loudest in the school choir.",
+      "choices": [
+        "NO CHANGE",
+        "quietest",
+        "more quieter",
+        "most quiet"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_degree",
+        "2": "double_comparative",
+        "3": "wrong_degree"
+      },
+      "explanation": "Twins are two people, so the comparative \"quieter\" is right. \"The loudest\" is also right: it compares Jonah with the whole choir, which is more than two. NO CHANGE.",
+      "feedback": {
+        "1": "\"Quietest\" is for three or more; twins are two.",
+        "2": "\"More quieter\" doubles up the comparison.",
+        "3": "\"Most quiet\" is a superlative, for three or more."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s05-check-tap-kites",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One word in this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "Of the five kites at the festival, ours flew the ",
+          "higher",
+          ", even though it was the ",
+          "smallest",
+          "."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "higher",
+            "highest",
+            "more higher"
+          ],
+          "3": [
+            "smallest",
+            "smaller",
+            "most small"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "wrong_degree"
+      },
+      "explanation": "Five kites means more than two, so \"highest.\" \"Smallest\" is already the right superlative."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s05-check-forms-match",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Match each base word to its form for comparing two things.",
+      "data": {
+        "left": [
+          "good",
+          "bad",
+          "careful"
+        ],
+        "right": [
+          "more careful",
+          "better",
+          "worse"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "double_comparative"
+      },
+      "explanation": "Good, better; bad, worse; careful takes \"more\" because it is a longer word."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s05-check-race-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "Of the three runners, Dana finished the race [[faster]].",
+            "A. NO CHANGE",
+            "B. fastest",
+            "C. more faster",
+            "D. most fast"
+          ]
+        },
+        "steps": [
+          {
+            "t": "C doubles up the comparison, so it's out.",
+            "m": "C is out."
+          },
+          {
+            "t": "\"Faster\" compares Dana with the others.",
+            "m": "a comparison"
+          },
+          {
+            "t": "A comparison word ending in -er is correct whenever we compare.",
+            "m": "Keep faster: A."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "B. fastest: there are three runners, so the sentence needs the superlative.",
+        "trap": "wrong_degree"
+      },
+      "explanation": "Steps 1 and 2 are right. Step 3 forgets to count: -er is for two things, and there are three runners, so \"fastest.\""
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s05-mastery-bridges",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The new bridge is [[more stronger]] than the old one, which was built in 1931.",
+      "choices": [
+        "NO CHANGE",
+        "most strong",
+        "strongest",
+        "stronger"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "double_comparative",
+        "1": "wrong_degree",
+        "2": "wrong_degree"
+      },
+      "explanation": "Two bridges are compared, and \"strong\" is a short word, so \"stronger.\"",
+      "feedback": {
+        "0": "\"More stronger\" uses both more and -er.",
+        "1": "\"Most\" is for three or more, and \"strong\" takes an ending.",
+        "2": "\"Strongest\" is for three or more."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s05-mastery-recipes",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Of all the recipes in my grandmother's notebook, her lemon cake is the [[most difficult]] to make.",
+      "choices": [
+        "NO CHANGE",
+        "more difficult",
+        "difficultest",
+        "most difficultest"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_degree",
+        "2": "double_comparative",
+        "3": "double_comparative"
+      },
+      "explanation": "\"All the recipes\" is more than two, and \"difficult\" is a long word, so \"most difficult.\" NO CHANGE.",
+      "feedback": {
+        "1": "\"More\" compares only two things.",
+        "2": "\"Difficult\" is too long for an -est ending; it takes \"most.\"",
+        "3": "This uses both most and -est."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s05-mastery-routes",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "We compared the two routes to the lake, and the northern one turned out to be the [[worst]] choice because of the traffic.",
+      "choices": [
+        "NO CHANGE",
+        "worse",
+        "badder",
+        "more worse"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_degree",
+        "2": "double_comparative",
+        "3": "double_comparative"
+      },
+      "explanation": "Two routes are compared, so the comparative of \"bad\" is needed: \"worse.\"",
+      "feedback": {
+        "0": "\"Worst\" is for three or more; there are two routes.",
+        "2": "\"Badder\" isn't standard; bad, worse, worst.",
+        "3": "\"Worse\" already compares, so \"more\" doubles it."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s05-mastery-towers",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The city has three radio towers, and the one on Hill Street is the [[taller]] of them.",
+      "choices": [
+        "NO CHANGE",
+        "more tall",
+        "most tallest",
+        "tallest"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_degree",
+        "1": "wrong_degree",
+        "2": "double_comparative"
+      },
+      "explanation": "Three towers means the superlative: \"tallest.\"",
+      "feedback": {
+        "0": "\"Taller\" compares two things; there are three towers.",
+        "1": "\"More tall\" is a comparative for two, and \"tall\" takes an ending.",
+        "2": "This uses both most and -est."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s05-mastery-sisters",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "My older sister is [[more patient]] than I am, so she usually helps our little brother with his homework.",
+      "choices": [
+        "NO CHANGE",
+        "most patient",
+        "patienter",
+        "more patienter"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_degree",
+        "2": "double_comparative",
+        "3": "double_comparative"
+      },
+      "explanation": "Two people are compared, and \"patient\" is a longer word, so \"more patient.\" NO CHANGE.",
+      "feedback": {
+        "1": "\"Most\" is for three or more.",
+        "2": "\"Patient\" is too long for an -er ending.",
+        "3": "This uses both more and -er."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Two things: which form?",
+      "back": "Comparative: -er or more",
+      "example": "the taller of the two towers"
+    },
+    {
+      "front": "Three or more things: which form?",
+      "back": "Superlative: -est or most"
+    },
+    {
+      "front": "What's wrong with \"more stronger\"?",
+      "back": "It compares twice. Use \"stronger.\""
+    },
+    {
+      "front": "Good, ___, ___",
+      "back": "better, best"
+    },
+    {
+      "front": "Bad, ___, ___",
+      "back": "worse, worst"
+    }
+  ]
+}

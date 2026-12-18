@@ -6,7 +6,7 @@ from datetime import datetime, time, timedelta
 from django.db import transaction
 from django.utils import timezone
 
-from .content.games import GAMES, MAX_POINTS_PER_ANSWER
+from .content.games import DAILY_ROTATION, GAMES, MAX_POINTS_PER_ANSWER
 from .courses import exam_label
 from .services import attempt_display_score
 from .models import (
@@ -442,7 +442,7 @@ def game_meta(slug):
 
 def daily_game():
     n = int(hashlib.sha256(timezone.localdate().isoformat().encode()).hexdigest(), 16)
-    return GAMES[n % len(GAMES)][0]
+    return DAILY_ROTATION[n % len(DAILY_ROTATION)]
 
 
 def games_payload(user):
