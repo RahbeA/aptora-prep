@@ -15,8 +15,11 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
+from analytics import track
+
 from . import serializers as s
 from .attribution import record_signup_source
+from .consent import ACCOUNT_CLOSED, accept_current_terms, accept_terms, under_13_response
 from .emails import send_password_reset, send_verification_code
 from .models import EmailCode, Profile
 
@@ -70,11 +73,15 @@ class SignupView(AuthView):
 
         if not config().signups_open:
             return Response({"detail": "New sign-ups are paused right now. Please try again later."}, status=status.HTTP_403_FORBIDDEN)
+        blocked = under_13_response(request.data)
+        if blocked:
+            return blocked
         ser = s.SignupSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
         with transaction.atomic():
             user = ser.save()
             record_signup_source(user, request)
+        track("signup_complete", user, {"method": "password", "role": user.profile.role})
         login(request, user, backend="django.contrib.auth.backends.ModelBackend")
         issue_code(user)
         return Response({"user": s.user_payload(user)}, status=status.HTTP_201_CREATED)
@@ -167,6 +174,9 @@ class GoogleView(AuthView):
                 if not request.data.get("role"):
                     given = info["name"].split(" ")[0] if info["name"] else ""
                     return Response({"needs_profile": True, "email": info["email"], "first_name": given[:80]})
+                blocked = under_13_response(request.data)
+                if blocked:
+                    return blocked
                 ser = s.GoogleSignupSerializer(data=request.data)
                 ser.is_valid(raise_exception=True)
                 first = ser.validated_data.get("first_name") or (info["name"].split(" ")[0] if info["name"] else "")
@@ -176,12 +186,14 @@ class GoogleView(AuthView):
                         user.set_unusable_password()
                         user.save(update_fields=["password"])
                         Profile.objects.create(user=user, role=ser.validated_data["role"],
-                                               grade=ser.validated_data.get("grade", ""), email_verified=True)
+                                               grade=ser.validated_data.get("grade", ""), email_verified=True,
+                                               **s.consent_fields(ser.validated_data))
                         identity = GoogleIdentity.objects.create(user=user, uid=info["uid"], email=info["email"])
                         record_signup_source(user, request)
                 except IntegrityError:  # a double click raced us; the other request made the account
                     return Response({"detail": "Your account was just created. Please try again."}, status=status.HTTP_409_CONFLICT)
                 created = True
+                track("signup_complete", user, {"method": "google", "role": ser.validated_data["role"]})
 
         if not user.is_active:
             return Response({"detail": BAD_LOGIN}, status=status.HTTP_400_BAD_REQUEST)
@@ -234,6 +246,45 @@ class GoogleUnlinkView(AuthView):
             return Response({"detail": "Set a password first so you can still sign in."}, status=status.HTTP_400_BAD_REQUEST)
         GoogleIdentity.objects.filter(user=request.user).delete()
         return Response({"user": s.user_payload(request.user)})
+
+
+class DetailsView(AuthView):
+    """POST /api/auth/details/ {birth_month, birth_year, agree}: for accounts with no birth details or no
+    acceptance of the current terms. Asked after login and in the app, and skippable.
+
+    Birth details are stored once: after that only {agree} is taken (when the terms change) and otherwise 409.
+    An answer under 13 stores nothing, closes the account (inactive, signed out) and is written to the audit
+    log. Whether such accounts are deleted is Rahbe's call; nothing here deletes them.
+    """
+
+    permission_classes = [IsAuthenticated]
+    throttle_scope = "auth_account"
+
+    def post(self, request):
+        from ops.audit import record
+
+        user = request.user
+        profile = getattr(user, "profile", None)
+        if profile is None:
+            return Response({"detail": "This account has no profile."}, status=status.HTTP_400_BAD_REQUEST)
+        if profile.birth_year is not None:
+            if not profile.needs_details:
+                return Response({"detail": "Your details are already saved.", "code": "details_saved"},
+                                status=status.HTTP_409_CONFLICT)
+            s.TermsSerializer(data=request.data).is_valid(raise_exception=True)
+            profile.save(update_fields=accept_current_terms(profile))
+            return Response({"user": s.user_payload(user)})
+        if under_13_response(request.data):
+            record(request, "user.reported_under_13", "user", user.pk, user.email, actor=user, actor_type="user")
+            user.is_active = False
+            user.save(update_fields=["is_active"])
+            logout(request)
+            return Response({"detail": ACCOUNT_CLOSED, "code": "under_13_closed"}, status=status.HTTP_403_FORBIDDEN)
+        ser = s.DetailsSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        fields = accept_terms(profile, ser.validated_data["birth_month"], ser.validated_data["birth_year"])
+        profile.save(update_fields=fields)
+        return Response({"user": s.user_payload(user)})
 
 
 class LogoutView(AuthView):

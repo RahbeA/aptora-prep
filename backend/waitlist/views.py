@@ -7,6 +7,7 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from accounts import attribution
+from analytics import track
 
 from .models import WaitlistSignup
 from .notify import notify_new_signup
@@ -24,7 +25,7 @@ def waitlist_attribution(request, data):
     body["ref"] = body["ref"] or data.get("referred_by_code")
     found = attribution.clean(body)
     if not any(found.values()):
-        found = attribution.from_cookie(request)
+        found = attribution.safe_from_cookie(request)
     found["referred_by_code"] = found.pop("ref")
     return found
 
@@ -62,6 +63,11 @@ class WaitlistSignupView(APIView):
         signup, created = WaitlistSignup.objects.get_or_create(email=email, defaults=fields)
         if created:
             notify_new_signup(signup)
+            # No account yet, so the first touch goes in props (never the name or email).
+            track("waitlist_join", None, {
+                "role": signup.role, "location": signup.signup_location, "content": signup.source_content,
+                "utm_source": signup.utm_source, "series": signup.series, "ep": signup.ep,
+            })
         else:
             # Fill in blanks only, so the first role and first content source are kept.
             changed = [
