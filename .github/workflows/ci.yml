@@ -60,6 +60,13 @@ jobs:
           python -I content/course-map/validate.py
           python -I content/videos/validate_manifest.py
           (cd content/videos && python -m unittest -v)
+      # Course-map lesson drafts and their two-solver work (stdlib only). No file guards, as above: a renamed
+      # checker or solutions folder must fail the build.
+      - name: Validate lesson drafts
+        working-directory: backend/learning/content/course_drafts
+        run: |
+          python -I validate_drafts.py
+          python -I solutions_check.py
 
   frontend:
     name: Frontend (tsc, unit tests, build)
