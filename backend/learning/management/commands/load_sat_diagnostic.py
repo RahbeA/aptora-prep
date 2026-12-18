@@ -19,3 +19,6 @@ class Command(BaseCommand):
         mode = "dry-run" if options["dry_run"] else "load"
         state = "skipped (unchanged)" if result["skipped"] else "ok"
         self.stdout.write(f"SAT-DX1 {mode} {state}.")
+        from learning.publishing import skipped_archives_summary
+
+        skipped_archives_summary(self.stderr)

@@ -394,7 +394,9 @@ def apply_form(parsed, skills_by_slug, stdout=None):
             obj.save()
 
     stale = Question.all_objects.filter(form_section__form=form).exclude(source_id__in=keep_source_ids)
-    for q in stale:
+    from learning.publishing import archivable
+
+    for q in archivable(stale.filter(archived=False), stdout):
         if not q.archived:
             q.archived = True
             q.save(update_fields=["archived"])

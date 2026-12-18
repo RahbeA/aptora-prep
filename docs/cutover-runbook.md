@@ -242,7 +242,10 @@ Set the variables without deploying:
 ```sh
 railway variable set CUTOVER_HOLD=1 --service "$WEB" --skip-deploys
 railway variable set 'DATABASE_URL=${{Postgres.DATABASE_URL}}' --service "$WEB" --skip-deploys
+railway variable set "KNOWLEDGE_SEED_SINCE=<go-live time with offset, e.g. 2026-12-28T09:00:00-05:00>" --service "$WEB" --skip-deploys
 ```
+
+`KNOWLEDGE_SEED_SINCE` is explained in B6c. Set it here so the B2 deploy picks it up. Leave that line out if Rahbe wants seeding off for now.
 
 The single quotes matter: Railway resolves `${{Postgres.DATABASE_URL}}`, not your shell. If the database service isn't named `Postgres`, use its name.
 
@@ -461,7 +464,7 @@ Run it after this deploy, and again after any later deploy that changes the BKT 
 
 **If it fails:** it records `ok False` with the error and raises. The site keeps working: students rebuilt before the error keep their new knowledge, the rest keep what they had. Send me the error. Running it again is safe: it gives the same result every time.
 
-### B6c. Diagnostic-seeded starting levels: `KNOWLEDGE_SEED_SINCE` (dashboard)
+### B6c. Diagnostic-seeded starting levels: `KNOWLEDGE_SEED_SINCE` (set in B2)
 
 This setting turns on starting skill levels from the ACT diagnostic (`docs/knowledge-model.md`, section 4a). Only diagnostics submitted at or after it seed. While it's unset, seeding is off.
 
@@ -473,11 +476,9 @@ B6b's `knowledge_backfill` still runs as written. On the first cutover there are
 
 To seed existing students as well, set an earlier time and run `knowledge_backfill` (B6b). Their scores will move once. This is Rahbe's decision.
 
-**Changing it needs a redeploy.** The value is read when the app starts. Setting it with `--skip-deploys` does nothing until the next deploy or restart:
+**It's set in B2,** with the other variables and `--skip-deploys`, so the B2 deploy starts with it. Don't redeploy during maintenance just for this.
 
-```sh
-railway variable set "KNOWLEDGE_SEED_SINCE=2026-12-28T09:00:00-05:00" --service "$WEB"   # this redeploys
-```
+**Changing it later needs a redeploy.** The value is read when the app starts, so a value set with `--skip-deploys` waits for the next deploy or restart. Outside the cutover, setting it without `--skip-deploys` redeploys at once.
 
 The value must be an ISO date and time **with an offset**:
 - for example `2026-12-28T09:00:00-05:00` (Eastern), or `2026-12-28T14:00:00Z`;
@@ -489,7 +490,7 @@ Check it in the **Railway shell**:
 python manage.py shell -c 'from knowledge.seed import seed_since; print("seeding from", seed_since())'
 ```
 
-It prints the time, or `None` (off).
+It prints the time, or `None` (off). This reads the **service variables** in a new process. It isn't what the running web process loaded. They match once the deploy that followed the change is Active, as the B2 deploy is by now.
 
 ### B7. Go live (Railway shell, laptop)
 
