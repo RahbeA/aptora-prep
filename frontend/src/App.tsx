@@ -23,6 +23,9 @@ import { LAUNCHED, paths, titleFor } from "./routes";
 
 const Assessment = lazy(() => import("./pages/app/Assessment"));
 const ActDiagnostic = lazy(() => import("./pages/app/ActDiagnostic"));
+const ActTests = lazy(() => import("./pages/app/ActTests"));
+const ActTestResultsPage = lazy(() => import("./pages/app/ActTests").then((m) => ({ default: m.ActTestResultsPage })));
+const ActTest = lazy(() => import("./pages/app/ActTest"));
 const Dashboard = lazy(() => import("./pages/app/Dashboard"));
 const Onboarding = lazy(() => import("./pages/app/Onboarding"));
 const Results = lazy(() => import("./pages/app/Results"));
@@ -32,7 +35,8 @@ const ReviewPage = lazy(() => import("./pages/app/Practice").then((m) => ({ defa
 const PracticeSession = lazy(() => import("./pages/app/PracticeSession"));
 const LessonCheatsheetPrint = lazy(() => import("./pages/app/CheatsheetPrint").then((m) => ({ default: m.LessonCheatsheetPrint })));
 const UnitCheatsheetPrint = lazy(() => import("./pages/app/CheatsheetPrint").then((m) => ({ default: m.UnitCheatsheetPrint })));
-const Tutor = lazy(() => import("./pages/app/Tutor"));
+// Gated at the import so the bundle has no Tutor chunk while the tutor is off.
+const Tutor = import.meta.env.VITE_FEATURE_TUTOR === "1" ? lazy(() => import("./pages/app/Tutor")) : null; // same test as FEATURE_TUTOR, inlined so the build drops the chunk
 const AssessmentsPage = lazy(() => import("./pages/app/Assessments"));
 const ProgressPage = lazy(() => import("./pages/app/Progress"));
 const GoalsPage = lazy(() => import("./pages/app/Progress").then((m) => ({ default: m.GoalsPage })));
@@ -59,6 +63,7 @@ const OpsLogin = lazy(() => import("./pages/ops/Login").then((m) => ({ default: 
 const OpsAccept = lazy(() => import("./pages/ops/Login").then((m) => ({ default: m.OpsAccept })));
 const OpsAnalytics = lazy(() => import("./pages/ops/Analytics"));
 const OpsEvents = lazy(() => import("./pages/ops/Events"));
+const OpsItemStats = lazy(() => import("./pages/ops/ItemStats"));
 const OpsDatabase = lazy(() => import("./pages/ops/Database"));
 const OpsUserDetail = lazy(() => import("./pages/ops/UserDetail"));
 const OpsContent = lazy(() => import("./pages/ops/Content"));
@@ -115,6 +120,9 @@ export default function App() {
         <Route path={paths.onboarding} element={<Onboarding />} />
         <Route path={`${paths.assessments}/:id`} element={<Assessment />} />
         <Route path={paths.actDiagnostic} element={<ActDiagnostic />} />
+        <Route path={paths.actTests} element={<ActTests />} />
+        <Route path="/app/act-test/:id" element={<ActTest />} />
+        <Route path="/app/act-test/:id/results" element={<ActTestResultsPage />} />
         <Route path="/app/results/:id" element={<Results />} />
         <Route path={paths.courses} element={<CoursesPage />} />
         <Route path="/app/courses/:course" element={<CoursePage />} />
@@ -130,8 +138,8 @@ export default function App() {
         <Route path={paths.assessments} element={<AssessmentsPage />} />
         <Route path={paths.games} element={<GamesPage />} />
         <Route path="/app/games/:slug" element={<GamePage />} />
-        <Route path={paths.tutor} element={<Tutor />} />
-        <Route path="/app/tutor/:id" element={<Tutor />} />
+        <Route path={paths.tutor} element={Tutor ? <Tutor /> : <NotFound />} />
+        <Route path="/app/tutor/:id" element={Tutor ? <Tutor /> : <NotFound />} />
         <Route path={paths.progress} element={<ProgressPage />} />
         <Route path={paths.skills} element={<SkillsPage />} />
         <Route path="/app/skills/:skill" element={<SkillPage />} />
@@ -163,6 +171,7 @@ export default function App() {
         <Route path="/ops/accept" element={<OpsAccept />} />
         <Route path="/ops/analytics" element={<OpsAnalytics />} />
         <Route path="/ops/events" element={<OpsEvents />} />
+        <Route path="/ops/item-stats" element={<OpsItemStats />} />
         <Route path="/ops/database" element={<OpsDatabase />} />
         <Route path="/ops/database/users/:id" element={<OpsUserDetail />} />
         <Route path="/ops/database/:table" element={<OpsDatabase />} />

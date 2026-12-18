@@ -347,7 +347,16 @@ class Passage(models.Model):
         return f"{parent} {self.ref}"
 
 
+class ContentStatus(models.TextChoices):
+    """Draft content is hidden from students; publishing is an owner action in ops (learning/publishing.py)."""
+
+    DRAFT = "draft", "Draft"
+    PUBLISHED = "published", "Published"
+
+
 class Question(models.Model):
+    Status = ContentStatus
+
     class Kind(models.TextChoices):
         """How the question is answered. See learning/graders.py and docs/course-system.md."""
 
@@ -383,6 +392,9 @@ class Question(models.Model):
     diagnostic = models.BooleanField(default=False)
     order = models.PositiveSmallIntegerField(default=0)
     archived = models.BooleanField(default=False)
+    # A draft lesson's own questions start as drafts: kept out of practice, search, traps and the tutor until
+    # the lesson is published (learning/publishing.py). Everything that existed before the field is published.
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PUBLISHED, db_index=True)
     console_edited = models.BooleanField(default=False)
     source_id = models.SlugField(max_length=32, unique=True, null=True, blank=True)
     form_section = models.ForeignKey(
@@ -480,11 +492,26 @@ class ScoreTable(models.Model):
         return f"{self.form_section} v{self.version}"
 
 
+class PublishedLessonManager(LiveManager):
+    """Lessons students can see: not archived and published. Drafts show only in ops (Lesson.all_objects)."""
+
+    def get_queryset(self):
+        return super().get_queryset().filter(status=Lesson.Status.PUBLISHED)
+
+
 class Lesson(models.Model):
-    """A short interactive lesson. `steps` is a list of idea / worked / try / check blocks (see docs/course-system.md)."""
+    """A short interactive lesson. `steps` is a list of idea / worked / try / check blocks (see docs/course-system.md).
+
+    `status`: a draft lesson is hidden from students and the recommender (the default manager and every related
+    manager skip it) but listed in ops. Only the owner-only ops action (learning/publishing.set_lesson_status)
+    changes it, together with the lesson's deck and questions; lessons that existed before the field default to
+    PUBLISHED."""
+
+    Status = ContentStatus
 
     chapter = models.ForeignKey(Chapter, on_delete=models.CASCADE, related_name="lessons")
-    slug = models.SlugField(unique=True)
+    slug = models.SlugField(max_length=120, unique=True)  # course-map lesson ids run past 50 characters
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PUBLISHED, db_index=True)
     title = models.CharField(max_length=120)
     minutes = models.PositiveSmallIntegerField(default=10)
     order = models.PositiveSmallIntegerField(default=0)
@@ -494,7 +521,7 @@ class Lesson(models.Model):
     archived = models.BooleanField(default=False)
     console_edited = models.BooleanField(default=False)
 
-    objects = LiveManager()
+    objects = PublishedLessonManager()
     all_objects = models.Manager()
 
     class Meta:
@@ -574,16 +601,29 @@ class Video(models.Model):
         return isinstance(value, str) and re.fullmatch(cls.ID_PATTERN, value) is not None
 
 
+class PublishedDeckManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(status=Lesson.Status.PUBLISHED)
+
+
 class FlashDeck(models.Model):
+    """`status` works like Lesson.status: a draft lesson's deck is a draft too, hidden from students' flashcards
+    and search, listed in ops. Existing decks default to published."""
+
     slug = models.SlugField(unique=True)
     name = models.CharField(max_length=80)
     icon = models.CharField(max_length=40, default="layers")
     meta = models.CharField(max_length=120, blank=True)
     order = models.PositiveSmallIntegerField(default=0)
     console_edited = models.BooleanField(default=False)
+    status = models.CharField(max_length=10, choices=Lesson.Status.choices, default=Lesson.Status.PUBLISHED, db_index=True)
+
+    objects = PublishedDeckManager()
+    all_objects = models.Manager()
 
     class Meta:
         ordering = ["order"]
+        base_manager_name = "all_objects"
 
     def __str__(self):
         return self.name
@@ -702,6 +742,7 @@ class Attempt(models.Model):
 
     class Meta:
         ordering = ["-started_at"]
+        indexes = [models.Index(fields=["user", "kind", "status"], name="attempt_user_kind_status_idx")]
         constraints = [
             models.UniqueConstraint(
                 fields=["user"],
@@ -788,7 +829,8 @@ class Answer(models.Model):
         FULL_LENGTH = "full_length", "Full-length form"
         SECTION = "section", "Section sitting"
 
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="answer_log")
+    # No single-column index: answer_user_created_idx and answer_user_question_idx both start with user (F6).
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="answer_log", db_index=False)
     question = models.ForeignKey(Question, on_delete=models.PROTECT, related_name="+")
     attempt = models.ForeignKey(Attempt, null=True, blank=True, on_delete=models.CASCADE, related_name="answer_log")
     choice = models.PositiveSmallIntegerField(null=True, blank=True)
@@ -803,6 +845,18 @@ class Answer(models.Model):
 
     class Meta:
         ordering = ["-created_at", "-id"]
+        indexes = [
+            models.Index(fields=["user", "created_at"], name="answer_user_created_idx"),
+            models.Index(fields=["user", "question"], name="answer_user_question_idx"),
+        ]
+        constraints = [
+            # One row per question per diagnostic sitting: act_dx.save_answer upserts on exactly these fields.
+            models.UniqueConstraint(
+                fields=["user", "attempt", "question"],
+                condition=models.Q(source="diagnostic", attempt__isnull=False),
+                name="one_dx_answer_per_question",
+            ),
+        ]
 
 
 class PracticeSession(models.Model):
@@ -834,6 +888,7 @@ class PracticeSession(models.Model):
 
     class Meta:
         ordering = ["-started_at"]
+        indexes = [models.Index(fields=["user", "mode", "started_at"], name="practice_user_mode_start_idx")]
 
 
 class ReviewItem(models.Model):
@@ -932,6 +987,10 @@ class GameRound(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["user", "game"], name="gameround_user_game_idx"),
+            models.Index(fields=["user", "created_at"], name="gameround_user_created_idx"),  # newest round
+        ]
 
 
 class ObbyRun(models.Model):

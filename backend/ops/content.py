@@ -15,10 +15,11 @@ from rest_framework.response import Response
 
 from learning.blocks import Context as BlockContext, validate_steps
 from learning.content.games import GAMES
+from learning.publishing import set_lesson_status, unpublishable
 from learning.models import Answer, Chapter, Domain, FlashCard, FlashDeck, GameItem, Lesson, Question, Section, Skill
 
 from .audit import record
-from .core import OpsView, need_reason
+from .core import OpsView, OwnerView, need_reason
 from .models import ContentDraft, ContentVersion
 
 KINDS = ("section", "domain", "skill", "lesson", "question", "deck", "game")
@@ -42,7 +43,7 @@ def get_live(kind, key):
     if kind == "question":
         return Question.all_objects.filter(slug=key).first()
     if kind == "deck":
-        return FlashDeck.objects.filter(slug=key).first()
+        return FlashDeck.all_objects.filter(slug=key).first()
     if kind == "game":
         return key if key in BANK_GAMES else None
     return None
@@ -120,7 +121,7 @@ def validate(kind, data, key=None, new=False):
         pre = data.get("prerequisites") or []
         if key in pre:
             errs.append("A skill can't be its own prerequisite.")
-        missing = set(pre) - set(Skill.objects.filter(slug__in=pre).values_list("slug", flat=True))
+        missing = set(pre) - set(Skill.objects.filter(slug__in=pre, code__isnull=True).values_list("slug", flat=True))
         if missing:
             errs.append(f"Unknown prerequisite: {', '.join(sorted(missing))}.")
         elif key and _creates_cycle(key, pre):
@@ -136,17 +137,28 @@ def validate(kind, data, key=None, new=False):
             errs.append("Add at least one step.")
         from learning.models import FlashDeck, TrapCode
 
+        # A published lesson may only point at published questions; a draft lesson may also use drafts on its own
+        # skills (publishing it publishes them), never another lesson's.
+        from learning.blocks import question_refs
+
+        live = Lesson.all_objects.filter(slug=key).first() if key and not new else None
+        published = live is not None and live.status == Lesson.Status.PUBLISHED
+        own = set(data.get("skills") or [])
+        for slug, skill in Question.all_objects.filter(slug__in=question_refs(steps), status=Question.Status.DRAFT
+                                                       ).values_list("slug", "skill__slug"):
+            if published or skill not in own:
+                errs.append(f"Question {slug} is a draft; publish its lesson first.")
         errs += validate_steps(steps, BlockContext(
-            lambda slug: Question.objects.filter(slug=slug).exists(),
+            lambda slug: Question.all_objects.filter(slug=slug).exists(),
             trap_exists=lambda c: TrapCode.objects.filter(code=c).exists(),
-            deck_exists=lambda d: FlashDeck.objects.filter(slug=d).exists(),
-            skill_exists=lambda k: Skill.objects.filter(slug=k).exists()))
+            deck_exists=lambda d: FlashDeck.all_objects.filter(slug=d).exists(),
+            skill_exists=lambda k: Skill.objects.filter(slug=k, code__isnull=True).exists()))
     elif kind == "question":
         req("prompt", "Prompt")
         req("explanation", "Explanation")
         if data.get("difficulty") not in ("easy", "medium", "hard"):
             errs.append("Pick a difficulty.")
-        if not Skill.objects.filter(slug=data.get("skill")).exists():
+        if not Skill.objects.filter(slug=data.get("skill"), code__isnull=True).exists():
             errs.append("Pick a skill.")
         if data.get("type") == "spr":
             if not [a for a in data.get("spr_answers") or [] if str(a).strip()]:
@@ -219,19 +231,20 @@ def apply(kind, key, data, new=False):
         sk.save()
         if sk.chapter:
             Chapter.objects.filter(pk=sk.chapter_id).update(name=sk.name)
-        sk.prerequisites.set(Skill.objects.filter(slug__in=data.get("prerequisites") or []))
+        sk.prerequisites.set(Skill.objects.filter(slug__in=data.get("prerequisites") or [], code__isnull=True))
     elif kind == "lesson":
         chapter = Chapter.objects.get(slug=data["chapter"])
         if new:
             key = data["slug"]
-            obj = Lesson(slug=key, order=(Lesson.all_objects.filter(chapter=chapter).count()))
+            # A new lesson starts as a draft; only the owner's publish action shows it to students.
+            obj = Lesson(slug=key, status=Lesson.Status.DRAFT, order=(Lesson.all_objects.filter(chapter=chapter).count()))
         else:
             obj = Lesson.all_objects.get(slug=key)
         obj.chapter, obj.title, obj.minutes, obj.steps, obj.console_edited = chapter, data["title"], int(data.get("minutes") or 8), data["steps"], True
         obj.save()
-        obj.skills.set(Skill.objects.filter(slug__in=data["skills"]))
+        obj.skills.set(Skill.objects.filter(slug__in=data["skills"], code__isnull=True))
     elif kind == "question":
-        skill = Skill.objects.get(slug=data["skill"])
+        skill = Skill.objects.get(slug=data["skill"], code__isnull=True)
         if new:
             key = data["slug"]
             obj = Question(slug=key, order=2000 + Question.all_objects.count())
@@ -251,7 +264,7 @@ def apply(kind, key, data, new=False):
         obj.console_edited = True
         obj.save()
     elif kind == "deck":
-        deck = FlashDeck.objects.get(slug=key)
+        deck = FlashDeck.all_objects.get(slug=key)
         deck.name, deck.meta, deck.icon, deck.console_edited = data["name"], data.get("meta", ""), data.get("icon") or "layers", True
         deck.save()
         keep = []
@@ -310,10 +323,14 @@ def item_payload(kind, key):
            "archived": bool(getattr(obj, "archived", False)), "edited": bool(getattr(obj, "console_edited", False)), "new": obj is None,
            "versions": [{"number": v.number, "at": v.at.isoformat(), "by": v.by.email if v.by else "system", "note": v.note, "data": v.data}
                         for v in ContentVersion.objects.filter(kind=kind, key=key)[:30]],
-           "errors": validate(kind, draft.data, key, new=obj is None) if draft else []}
+           "errors": validate(kind, draft.data, key, new=obj is None) if draft else [],
+           "status": getattr(obj, "status", None)}
+    if kind == "lesson" and obj:
+        out["publish_problems"] = unpublishable(obj)
     if kind == "question" and obj:
-        lessons = [l.slug for l in Lesson.objects.all() if any(s.get("question") == key for s in l.steps if s.get("kind") == "check")]
-        out["used_in"] = {"diagnostic": obj.diagnostic, "lessons": lessons, "practice": not obj.diagnostic and not lessons}
+        lessons = [l.slug for l in Lesson.all_objects.filter(archived=False) if any(s.get("question") == key for s in l.steps if s.get("kind") == "check")]
+        out["used_in"] = {"diagnostic": obj.diagnostic, "lessons": lessons,
+                          "practice": not obj.diagnostic and not lessons and obj.status == Question.Status.PUBLISHED}
         since = timezone.now() - timedelta(days=30)
         agg = Answer.objects.filter(question=obj).aggregate(n=Count("id"), right=Count("id", filter=Q(correct=True)),
                                                             n30=Count("id", filter=Q(created_at__gte=since)),
@@ -335,7 +352,8 @@ def tree_payload():
     new_drafts = list(ContentDraft.objects.filter(key__startswith="new-"))
     lessons_by_chapter = {}
     for l in Lesson.all_objects.all().order_by("order"):
-        lessons_by_chapter.setdefault(l.chapter_id, []).append({"key": l.slug, "label": l.title, "archived": l.archived, "draft": ("lesson", l.slug) in drafts})
+        lessons_by_chapter.setdefault(l.chapter_id, []).append({"key": l.slug, "label": l.title, "archived": l.archived, "draft": ("lesson", l.slug) in drafts,
+                                                       "status": l.status})
     qs_by_skill = {}
     for q in Question.all_objects.all().order_by("order"):
         qs_by_skill.setdefault(q.skill_id, []).append({"key": q.slug, "label": " ".join(q.prompt.split())[:70], "difficulty": q.difficulty,
@@ -362,8 +380,8 @@ def tree_payload():
                     for sk in dom.skills.all()]})
             secs.append({"key": sec.slug, "label": f"{sec.title or sec.name}", "draft": ("section", sec.slug) in drafts, "domains": doms})
         exams.append({"exam": exam, "label": exam.upper(), "sections": secs})
-    decks = [{"key": d.slug, "label": d.name, "count": d.n, "draft": ("deck", d.slug) in drafts}
-             for d in FlashDeck.objects.annotate(n=Count("cards", filter=Q(cards__archived=False)))]
+    decks = [{"key": d.slug, "label": d.name, "count": d.n, "draft": ("deck", d.slug) in drafts, "status": d.status}
+             for d in FlashDeck.all_objects.annotate(n=Count("cards", filter=Q(cards__archived=False)))]
     games = [{"key": slug, "label": name, "bank": slug in BANK_GAMES, "count": GameItem.objects.filter(game=slug).count(),
               "draft": ("game", slug) in drafts} for slug, name, *_ in GAMES]
     return {"exams": exams, "decks": decks, "games": games, "drafts": len(drafts)}
@@ -462,6 +480,33 @@ class ItemActionView(OpsView):
         return Response({"detail": "Unknown action."}, status=404)
 
 
+class LessonStatusView(OwnerView):
+    """Publish or unpublish a lesson (owner only, with a reason). Its decks and own questions go with it; see
+    learning/publishing.py. This is the only way a lesson's status changes."""
+
+    def post(self, request, key):
+        lesson = Lesson.all_objects.filter(slug=key).first()
+        if not lesson:
+            return Response({"detail": "Lesson not found."}, status=404)
+        status = request.data.get("status")
+        if status not in Lesson.Status.values:
+            return Response({"status": ["Choose published or draft."]}, status=400)
+        reason, err = need_reason(request)
+        if err:
+            return err
+        if status == lesson.status:
+            return Response(item_payload("lesson", key))
+        try:
+            changed = set_lesson_status(lesson, status)
+        except ValueError as e:
+            return Response({"detail": str(e)}, status=400)
+        record(request, "content.lesson_published" if status == Lesson.Status.PUBLISHED else "content.lesson_unpublished",
+               "lesson", key, label("lesson", key, lesson), reason,
+               before={"status": changed["status"]["before"]},
+               after={"status": status, "questions": changed["questions"], "decks": changed["decks"]})
+        return Response(item_payload("lesson", key))
+
+
 class BulkView(OpsView):
     @transaction.atomic
     def post(self, request):
@@ -474,8 +519,8 @@ class BulkView(OpsView):
             return Response({"detail": "Select some questions."}, status=400)
         if action == "difficulty" and value in ("easy", "medium", "hard"):
             changes = {"difficulty": value}
-        elif action == "move_skill" and Skill.objects.filter(slug=value).exists():
-            changes = {"skill": Skill.objects.get(slug=value)}
+        elif action == "move_skill" and Skill.objects.filter(slug=value, code__isnull=True).exists():
+            changes = {"skill": Skill.objects.get(slug=value, code__isnull=True)}
         elif action in ("archive", "unarchive"):
             changes = {"archived": action == "archive"}
         else:

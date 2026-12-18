@@ -1,0 +1,576 @@
+{
+  "slug": "both-math-systems-of-linear-inequalities",
+  "title": "Systems of linear inequalities",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U03",
+  "skill_ids": [
+    "BOTH-MATH-U03-S04"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U03-S04-EXP-01",
+    "BOTH-MATH-U03-S04-DESMOS-01",
+    "BOTH-MATH-U03-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Dividing by a negative flips the shading.",
+      "code": "inequality_flip",
+      "body": "To graph 3x - 2y > 6 you solve for y, and that means dividing by -2. The inequality sign has to turn around, which moves the shading from above the line to below it.",
+      "wrong": [
+        {
+          "m": "3x - 2y > 6, so -2y > -3x + 6"
+        },
+        {
+          "m": "y > 1.5x - 3",
+          "note": "sign not reversed: shades the wrong side"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "y < 1.5x - 3",
+          "note": "divide by -2 and reverse: shade below"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Solve for y",
+          "d": "get y alone on the left"
+        },
+        {
+          "t": "Negative divisor",
+          "d": "reverse the sign"
+        },
+        {
+          "t": "Test (0, 0)",
+          "d": "3(0) - 2(0) > 6 is false, so (0, 0) is not shaded"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Each inequality shades a half-plane; the answer is the overlap.",
+      "body": [
+        "**Boundary line:** graph the line you get by changing the sign to =. Use a solid line for ≤ or ≥ (points on it count) and a dashed line for < or > (they don't).",
+        "**Which side:** with y alone, y > shades above and y < shades below. Or test a point such as (0, 0) in the original inequality.",
+        "**The system:** the solution set is where all the shaded regions overlap. A point is a solution only if it satisfies every inequality.",
+        "**Word problems:** \"at most\" is ≤, \"at least\" is ≥, and counts like x and y are usually ≥ 0 too."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Inequality",
+            "Line",
+            "Shade"
+          ],
+          "rows": [
+            [
+              "y > 2x + 1",
+              "dashed",
+              "above"
+            ],
+            [
+              "y ≤ 2x + 1",
+              "solid",
+              "below"
+            ],
+            [
+              "x ≥ 3",
+              "solid, vertical",
+              "right"
+            ],
+            [
+              "-y < x",
+              "dashed (y = -x)",
+              "above, since y > -x"
+            ]
+          ]
+        }
+      },
+      "aside": "To check a choice quickly, plug the point into each inequality. One failure rules it out, so test the inequality most likely to fail first."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Systems of linear inequalities",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U03-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Graph each boundary line.",
+        "Solid for ≤ and ≥; dashed for < and >.",
+        "Shade by solving for y or testing (0, 0).",
+        "Dividing by a negative reverses the sign.",
+        "The solution set is the overlap."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Test every inequality.",
+      "setup": {
+        "quote": "Which point is a solution of the system y ≥ 2x - 1 and x + y < 5?\nA. (0, -2)\nB. (1, 3)\nC. (3, 2)\nD. (2, 3)"
+      },
+      "steps": [
+        {
+          "t": "Test B.",
+          "m": "3 ≥ 2(1) - 1 = 1 is true; 1 + 3 = 4 < 5 is true"
+        },
+        {
+          "t": "Check A.",
+          "m": "-2 ≥ -1 is false"
+        },
+        {
+          "t": "Check C.",
+          "m": "2 ≥ 5 is false"
+        },
+        {
+          "t": "Check D.",
+          "m": "3 ≥ 3 is true, but 2 + 3 = 5 is not less than 5"
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Write the system from words.",
+      "setup": {
+        "quote": "A caterer makes x sandwiches and y salads. Each sandwich takes 4 minutes and each salad takes 6 minutes, and there are at most 240 minutes. The order needs at least 20 sandwiches. Which system models this?\nA. 4x + 6y ≥ 240 and x ≥ 20\nB. 6x + 4y ≤ 240 and x ≥ 20\nC. 4x + 6y ≤ 240 and y ≥ 20\nD. 4x + 6y ≤ 240 and x ≥ 20"
+      },
+      "steps": [
+        {
+          "t": "Time.",
+          "m": "4 minutes each for x sandwiches plus 6 each for y salads: 4x + 6y"
+        },
+        {
+          "t": "At most 240.",
+          "m": "4x + 6y ≤ 240"
+        },
+        {
+          "t": "At least 20 sandwiches.",
+          "m": "x ≥ 20"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A reverses \"at most.\" B swaps the times. C puts the 20 on salads."
+        },
+        {
+          "t": "Answer.",
+          "m": "D"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Find the corner of the region",
+      "prompt": "Graph y ≤ -x + 6 and y ≥ x - 2. Click the corner of the overlapping region, where the two boundary lines meet.",
+      "expressions": [],
+      "viewport": {
+        "xmin": -4,
+        "xmax": 10,
+        "ymin": -6,
+        "ymax": 10
+      },
+      "steps": [
+        "Line 1: type y<=-x+6. Desmos shades below a solid line.",
+        "Line 2: type y>=x-2. Desmos shades above a solid line.",
+        "The darker overlap is the solution set.",
+        "Click where the two lines cross and read the coordinates."
+      ],
+      "check": {
+        "type": "point",
+        "answer": [
+          4,
+          2
+        ]
+      },
+      "when_faster": "Graphing is faster for seeing the whole solution region or finding its corners; to check whether one given point is a solution, plugging it into each inequality is quicker."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Systems of linear inequalities, the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U03-S04-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type each inequality with <= or >= as needed.",
+        "Desmos draws dashed or solid lines for you.",
+        "The overlap is shaded darker.",
+        "Click line crossings to read the corners."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Systems of linear inequalities: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U03-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "x ≥ 0, y ≥ 0 and x + 2y ≤ 8.",
+        "The first two keep the region in quadrant I.",
+        "x + 2y = 8 meets the axes at (8, 0) and (0, 4); (0, 0) satisfies it, so shade toward the origin.",
+        "The region is the triangle with corners (0, 0), (8, 0) and (0, 4)."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u03-s04-check-point"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u03-s04-check-flip"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u03-s04-check-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u03-s04-check-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Systems of inequalities check",
+      "skills": [
+        "BOTH-MATH-U03-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Systems of linear inequalities",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Boundary",
+              "d": "solid for ≤, ≥; dashed for <, >"
+            },
+            {
+              "t": "Shade",
+              "d": "y >: above; y <: below",
+              "ex": "or test (0, 0)"
+            },
+            {
+              "t": "Flip",
+              "d": "dividing by a negative reverses the sign",
+              "ex": "-3y ≥ 6x - 12: y ≤ -2x + 4"
+            },
+            {
+              "t": "Solution",
+              "d": "satisfies every inequality"
+            },
+            {
+              "t": "Words",
+              "d": "at most ≤; at least ≥"
+            },
+            {
+              "t": "Corners",
+              "d": "solve two boundary equations together",
+              "ex": "x + y = 12, x + 3y = 18: (9, 3)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U03-S04",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u03-s04-check-point",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Which point is a solution of the system y > -x + 3 and y ≤ 2x?",
+      "choices": [
+        "(1, 1)",
+        "(0, 4)",
+        "(2, 3)",
+        "(3, 0)"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_check",
+        "1": "partial_check",
+        "3": "partial_check"
+      },
+      "explanation": "(2, 3): 3 > -2 + 3 = 1 is true, and 3 ≤ 2(2) = 4 is true.",
+      "feedback": {
+        "0": "1 > 2 is false.",
+        "1": "4 > 3 is true, but 4 ≤ 0 is false.",
+        "3": "0 > 0 is false: the first boundary is dashed."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s04-check-flip",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The inequality -3y ≥ 6x - 12 is equivalent to y ≤ ax + b, where a and b are constants. What is the value of a + b?",
+      "explanation": "Divide by -3 and reverse the sign: y ≤ -2x + 4. So a = -2, b = 4 and a + b = 2.",
+      "spr_answers": [
+        "2"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s04-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A student rewrote 12x - 4y < 20 to graph it. Which step has the first mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "12x - 4y < 20"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Subtract 12x.",
+            "m": "-4y < -12x + 20"
+          },
+          {
+            "t": "Divide by -4.",
+            "m": "y < 3x - 5"
+          },
+          {
+            "t": "Graph.",
+            "m": "dashed line y = 3x - 5, shaded below"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Dividing by -4 reverses the sign: y > 3x - 5, so shade above the dashed line.",
+        "trap": "inequality_flip"
+      },
+      "explanation": "Step 1 is right. Step 2 divides by a negative without reversing. Test (0, 0): 0 < 20 is true, and (0, 0) is above y = 3x - 5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s04-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each inequality to its graph.",
+      "data": {
+        "left": [
+          "y > 2x + 1",
+          "y ≤ 2x + 1",
+          "y ≥ 2x + 1",
+          "y < 2x + 1"
+        ],
+        "right": [
+          "solid line, shaded below",
+          "dashed line, shaded above",
+          "dashed line, shaded below",
+          "solid line, shaded above"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "trap": "wrong_inequality"
+      },
+      "explanation": "The \"or equal to\" signs get solid lines; > and ≥ shade above, < and ≤ shade below."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s04-mastery-word",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A school sells adult tickets for $12 and child tickets for $8. It wants at least $600 in sales, and the gym holds at most 70 people. If a is the number of adult tickets and c is the number of child tickets, which system models this?",
+      "choices": [
+        "12a + 8c ≥ 600 and a + c ≤ 70",
+        "12a + 8c ≤ 600 and a + c ≥ 70",
+        "8a + 12c ≥ 600 and a + c ≤ 70",
+        "12a + 8c ≥ 600 and a + c ≥ 70"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_inequality",
+        "2": "reversed_ratio",
+        "3": "wrong_inequality"
+      },
+      "explanation": "Sales: 12a + 8c must be at least 600, so ≥. Tickets: a + c must be at most 70, so ≤.",
+      "feedback": {
+        "1": "Both signs are reversed.",
+        "2": "Adult tickets cost $12, so 12 goes with a.",
+        "3": "\"At most 70\" tickets is ≤."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S04",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u03-s04-mastery-max",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 90,
+      "prompt": "The region is defined by x ≥ 0, y ≥ 0, x + y ≤ 12 and x + 3y ≤ 18. What is the maximum value of x + 2y for points in the region?",
+      "explanation": "The corners are (0, 0), (12, 0), (0, 6) and where x + y = 12 meets x + 3y = 18: 2y = 6, so (9, 3). x + 2y at the corners: 0, 12, 12 and 15. The maximum is 15.",
+      "spr_answers": [
+        "15"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s04-mastery-none",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which system of inequalities has no solution?",
+      "choices": [
+        "y > x + 2 and y > x - 1",
+        "y > x + 2 and y < x - 1",
+        "y < x + 2 and y > x - 1",
+        "y > 2x and y < -2x"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_check",
+        "2": "partial_check",
+        "3": "partial_check"
+      },
+      "explanation": "y = x + 2 and y = x - 1 are parallel. Being above the higher line and below the lower one at the same time is impossible.",
+      "feedback": {
+        "0": "Any point above y = x + 2 works, such as (0, 3).",
+        "2": "The strip between the parallel lines works, such as (0, 0).",
+        "3": "The lines cross, so the regions overlap; (-1, 0) works."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s04-mastery-graph",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A graph shows a dashed line y = x + 1 shaded above it and a solid line y = -2x + 4 shaded below it. The solution set is the overlap. Which system does the graph show?",
+      "choices": [
+        "y ≥ x + 1 and y < -2x + 4",
+        "y < x + 1 and y ≥ -2x + 4",
+        "y > x + 1 and y ≥ -2x + 4",
+        "y > x + 1 and y ≤ -2x + 4"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_inequality",
+        "1": "wrong_inequality",
+        "2": "wrong_inequality"
+      },
+      "explanation": "Dashed and above means y > x + 1. Solid and below means y ≤ -2x + 4.",
+      "feedback": {
+        "0": "This swaps which line is solid.",
+        "1": "This shades the opposite side of both lines.",
+        "2": "Below the solid line is ≤, not ≥."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s04-mastery-k",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "The point (2, k) is a solution of the system y ≥ 3x - 1 and y ≤ -x + 9. Which of the following could be the value of k?",
+      "choices": [
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_check",
+        "2": "partial_check",
+        "3": "partial_check"
+      },
+      "explanation": "At x = 2: y ≥ 3(2) - 1 = 5 and y ≤ -2 + 9 = 7. So 5 ≤ k ≤ 7, and only 6 fits.",
+      "feedback": {
+        "0": "4 is below 5, so it fails y ≥ 3x - 1.",
+        "2": "8 is above 7, so it fails y ≤ -x + 9.",
+        "3": "10 is above 7, so it fails y ≤ -x + 9."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Solid or dashed?",
+      "back": "Solid for ≤ and ≥; dashed for < and >."
+    },
+    {
+      "front": "Dividing an inequality by a negative",
+      "back": "Reverse the sign."
+    },
+    {
+      "front": "Solution of a system",
+      "back": "A point that satisfies every inequality."
+    },
+    {
+      "front": "\"At most\" and \"at least\"",
+      "back": "At most: ≤. At least: ≥."
+    },
+    {
+      "front": "Which side to shade",
+      "back": "With y alone: > above, < below. Or test (0, 0)."
+    }
+  ]
+}

@@ -1,0 +1,559 @@
+{
+  "slug": "act-math-logarithms-and-solving-exponential-equations",
+  "title": "Logarithms and solving exponential equations",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U02",
+  "skill_ids": [
+    "ACT-MATH-U02-S04"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "ACT-MATH-U02-S04-EXP-01",
+    "ACT-MATH-U02-S04-DESMOS-01",
+    "ACT-MATH-U02-S04-WALK-01",
+    "ACT-MATH-U02-S04-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Logs of a product add; they don't distribute.",
+      "code": "log_rule",
+      "body": "log(x) + log(5) looks like it should be log(x + 5), the way a(x) + a(5) = a(x + 5). But log isn't a number you can factor out. Adding two logs with the same base gives the log of the product.",
+      "wrong": [
+        {
+          "m": "log_2(x) + log_2(4) = 5"
+        },
+        {
+          "m": "log_2(x + 4) = 5, so x + 4 = 32 and x = 28",
+          "note": "treated log like a factor"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "log_2(4x) = 5, so 4x = 32 and x = 8",
+          "note": "adding logs multiplies the insides"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Product rule",
+          "d": "log(a) + log(b) = log(ab)"
+        },
+        {
+          "t": "Quotient rule",
+          "d": "log(a) - log(b) = log(a / b)"
+        },
+        {
+          "t": "Check",
+          "d": "put your answer back in: log_2(8) + log_2(4) = 3 + 2 = 5"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "A log is an exponent.",
+      "body": [
+        "**Definition:** log_b(y) = x means b^x = y. So log_3(81) = 4 because 3^4 = 81. log with no base means base 10.",
+        "**Rules** (same base): log(a) + log(b) = log(ab); log(a) - log(b) = log(a / b); log(a^n) = n log(a).",
+        "**Solve a log equation:** combine into one log, rewrite as an exponent (log_b(y) = x becomes y = b^x), solve, then check.",
+        "**Check every answer:** you can only take the log of a positive number. A solution that makes any log's inside 0 or negative is thrown out.",
+        "**Solve an exponential equation:** if both sides can be written with the same base, set the exponents equal. If not, take the log of both sides and bring the exponent down.",
+        "**Desmos** solves either kind: graph each side as y = ... and read the x-coordinate where the graphs cross."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Logarithms and solving exponential equations",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "A log is an exponent: log_b(y) = x means b^x = y.",
+        "Add logs to multiply insides, subtract to divide, and a power comes out front.",
+        "Rewrite a log equation as an exponent, solve, and check the answer.",
+        "For exponential equations, match bases or take logs."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Read the log as an exponent.",
+      "setup": {
+        "quote": "What is the value of log_3(81)?\nA. 4\nB. 9\nC. 27\nD. 243"
+      },
+      "steps": [
+        {
+          "t": "Ask the question a log asks.",
+          "m": "3 to what power is 81?"
+        },
+        {
+          "t": "Count the powers.",
+          "m": "3, 9, 27, 81: that's 3^4"
+        },
+        {
+          "t": "Answer the exponent.",
+          "m": "log_3(81) = 4"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "9 is the number whose square is 81. 27 is 81 / 3. 243 is 81 x 3."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Combine, rewrite, then check.",
+      "setup": {
+        "quote": "What is the solution set of log_3(x) + log_3(x - 8) = 2?\nA. -1\nB. 9\nC. -1 and 9\nD. 17/2"
+      },
+      "steps": [
+        {
+          "t": "Combine the logs.",
+          "m": "log_3(x(x - 8)) = 2"
+        },
+        {
+          "t": "Rewrite as an exponent.",
+          "m": "x(x - 8) = 3^2 = 9"
+        },
+        {
+          "t": "Solve the quadratic.",
+          "m": "x^2 - 8x - 9 = 0, so x = 9 or x = -1"
+        },
+        {
+          "t": "Check.",
+          "m": "x = -1 makes log_3(-1) undefined, so throw it out. x = 9: log_3(9) + log_3(1) = 2 + 0 = 2"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "-1 and \"-1 and 9\" keep a solution that doesn't check. 17/2 comes from writing log_3(x + x - 8)."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Solve it by graphing",
+      "prompt": "Solve log_3(x) + log_3(x - 8) = 2 by graphing each side. Click the point where the graphs cross.",
+      "expressions": [],
+      "viewport": {
+        "xmin": -2,
+        "xmax": 16,
+        "ymin": -3,
+        "ymax": 5
+      },
+      "steps": [
+        "Line 1: type y=log, then _3, then (x). Press the right arrow, then type +log_3(x-8).",
+        "Line 2: type y=2.",
+        "Click the point where the curve meets the line and read its coordinates.",
+        "The x-coordinate is the solution. There is no second crossing, because the curve doesn't exist for x less than 8."
+      ],
+      "check": {
+        "type": "point",
+        "answer": [
+          9,
+          2
+        ]
+      },
+      "when_faster": "Graphing is faster when the algebra gets messy or you might keep a solution that doesn't check, since Desmos only draws where the logs exist; when the equation is one log equal to a number, like log_5(x) = 3, rewriting it as x = 5^3 by hand is quicker."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Logarithms and solving exponential equations, the Desmos way",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S04-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type each side of the equation as its own y = line.",
+        "Use log_b for a base other than 10.",
+        "Click the crossing point and read the x-coordinate.",
+        "No crossing where a log's inside is negative: Desmos drops those solutions for you."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Logarithms and solving exponential equations: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Write both sides with the same base.",
+        "Multiply out the exponents carefully.",
+        "Set the exponents equal and solve.",
+        "Check by substituting back."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Logarithms and solving exponential equations: worked problem 2",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S04-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Combine the logs into one.",
+        "Rewrite the log equation as an exponent.",
+        "Solve, then check each answer in the original logs.",
+        "Throw out any answer that takes the log of a negative or 0."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s04-check-quotient"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s04-check-base"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s04-check-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s04-check-condense"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Logarithms check",
+      "skills": [
+        "ACT-MATH-U02-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Logs and exponential equations",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Definition",
+              "d": "log_b(y) = x means b^x = y",
+              "ex": "log_3(81) = 4"
+            },
+            {
+              "t": "Product",
+              "d": "log(a) + log(b) = log(ab)"
+            },
+            {
+              "t": "Quotient",
+              "d": "log(a) - log(b) = log(a / b)"
+            },
+            {
+              "t": "Power",
+              "d": "log(a^n) = n log(a)"
+            },
+            {
+              "t": "Not a rule",
+              "d": "log(a + b) doesn't split"
+            },
+            {
+              "t": "Same base",
+              "d": "b^m = b^n means m = n"
+            },
+            {
+              "t": "Different bases",
+              "d": "take the log of both sides; the exponent comes down"
+            },
+            {
+              "t": "Check",
+              "d": "every log's inside must be positive"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": true,
+      "slug": "act-math-u02-s04-check-quotient",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "What is the value of log_2(32) - log_2(4)?",
+      "choices": [
+        "3",
+        "log_2(28)",
+        "8",
+        "5/2"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "log_rule",
+        "2": "wrong_quantity",
+        "3": "log_rule"
+      },
+      "explanation": "Subtracting logs divides the insides: log_2(32 / 4) = log_2(8) = 3. Or: log_2(32) = 5 and log_2(4) = 2, and 5 - 2 = 3.",
+      "feedback": {
+        "1": "Subtracting logs divides the insides; it doesn't subtract them.",
+        "2": "8 is the inside. The log of 8 base 2 is 3.",
+        "3": "5/2 divides the logs. Subtracting logs gives the log of a quotient."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s04-check-base",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "If log_x(64) = 3, what is the value of x? Enter a number.",
+      "explanation": "log_x(64) = 3 means x^3 = 64, so x = 4 (4 x 4 x 4 = 64).",
+      "spr_answers": [
+        "4"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s04-check-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Put the steps for solving 6^x = 50 in order.",
+      "explanation": "50 isn't a power of 6, so take logs. The power rule brings x down, then divide by log(6). 6^2 = 36 and 6^3 = 216, so an answer a bit above 2 makes sense.",
+      "data": {
+        "items": [
+          "Divide: x = log(50) / log(6)",
+          "Take the log of both sides: log(6^x) = log(50)",
+          "Use a calculator: x is about 2.18",
+          "Bring the exponent down: x log(6) = log(50)"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s04-check-condense",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Which of the following is equal to 3 log(a) - log(b) for all positive a and b?",
+      "choices": [
+        "log(3a - b)",
+        "3 log(a / b)",
+        "log(a^3 / b)",
+        "log(3a / b)"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "log_rule",
+        "1": "log_rule",
+        "3": "log_rule"
+      },
+      "explanation": "The 3 becomes a power: 3 log(a) = log(a^3). Then subtracting logs divides: log(a^3 / b).",
+      "feedback": {
+        "0": "Logs don't combine by subtracting the insides.",
+        "1": "The 3 belongs to a only; b has no power.",
+        "3": "3 log(a) is log(a^3), not log(3a)."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": true,
+      "slug": "act-math-u02-s04-m-same-base",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "What value of x satisfies 9^(x - 2) = 27^(x - 4)?",
+      "choices": [
+        "-8",
+        "0",
+        "2",
+        "8"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "distribution_error",
+        "2": "distribution_error"
+      },
+      "explanation": "Write both as powers of 3: 9^(x - 2) = 3^(2x - 4) and 27^(x - 4) = 3^(3x - 12). Then 2x - 4 = 3x - 12, so x = 8. Check: both sides are 3^12.",
+      "feedback": {
+        "0": "From 2x - 4 = 3x - 12, x = 8, not -8.",
+        "1": "The 3 multiplies both terms of x - 4: the right exponent is 3x - 12, not 3x - 4.",
+        "2": "The new exponents are 2(x - 2) and 3(x - 4); both numbers inside get multiplied too."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": true,
+      "slug": "act-math-u02-s04-m-solve-log",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "What value of x satisfies log_3(2x + 5) = 3? Enter a number.",
+      "explanation": "Rewrite: 2x + 5 = 3^3 = 27, so 2x = 22 and x = 11. Check: log_3(27) = 3.",
+      "spr_answers": [
+        "11"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s04-m-expand",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "If log_b(2) = p and log_b(3) = q, which of the following is equal to log_b(12)?",
+      "choices": [
+        "p^2 + q",
+        "2p + q",
+        "2pq",
+        "4p + q"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "log_rule",
+        "2": "log_rule",
+        "3": "log_rule"
+      },
+      "explanation": "12 = 2^2 x 3. So log_b(12) = log_b(2^2) + log_b(3) = 2 log_b(2) + log_b(3) = 2p + q.",
+      "feedback": {
+        "0": "log_b(2^2) is 2 log_b(2), not (log_b(2))^2.",
+        "2": "The log of a product is a sum of logs, not a product.",
+        "3": "log_b(4) is 2p: 4 is 2^2, so the power 2 comes out front."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": true,
+      "slug": "act-math-u02-s04-m-double",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 70,
+      "prompt": "Dana invests $500 in an account that grows by 6% each year. After how many whole years will the account first be worth more than $1,000?",
+      "choices": [
+        "12",
+        "11",
+        "17",
+        "2"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "rounded_wrong_way",
+        "2": "linear_vs_exponential",
+        "3": "wrong_quantity"
+      },
+      "explanation": "Solve 500(1.06)^t = 1,000: 1.06^t = 2, so t = log(2) / log(1.06), about 11.9. After 11 years it is about $949, after 12 about $1,006, so 12 years.",
+      "feedback": {
+        "1": "11.9 rounded down is 11, but after 11 years the account is still under $1,000.",
+        "2": "That adds $30 every year. Growth of 6% a year is on the new total each time.",
+        "3": "2 is how many times bigger the money gets, not the number of years."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": true,
+      "slug": "act-math-u02-s04-m-extraneous",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "What is the solution set of log(x) + log(x + 21) = 2?",
+      "choices": [
+        "{-25}",
+        "{-25, 4}",
+        "{79/2}",
+        "{4}"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "extraneous_root",
+        "1": "extraneous_root",
+        "2": "log_rule"
+      },
+      "explanation": "log(x(x + 21)) = 2, so x^2 + 21x = 100, and x = 4 or x = -25. x = -25 makes log(-25) undefined, so only x = 4 works: log(4) + log(25) = log(100) = 2.",
+      "feedback": {
+        "0": "-25 doesn't check: log(-25) isn't defined.",
+        "1": "-25 doesn't check: log(-25) isn't defined.",
+        "2": "That writes log(x) + log(x + 21) as log(2x + 21). Adding logs multiplies the insides."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s04-m-shift",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "If 2^x = 7, what is the value of 2^(x + 3)? Enter a number.",
+      "explanation": "2^(x + 3) = 2^x x 2^3 = 7 x 8 = 56. No need to find x.",
+      "spr_answers": [
+        "56"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "log_b(y) = x means...",
+      "back": "b^x = y",
+      "example": "log_3(81) = 4 because 3^4 = 81"
+    },
+    {
+      "front": "log(a) + log(b)",
+      "back": "log(ab)"
+    },
+    {
+      "front": "log(a) - log(b)",
+      "back": "log(a / b)"
+    },
+    {
+      "front": "log(a^n)",
+      "back": "n log(a)"
+    },
+    {
+      "front": "Last step of every log equation?",
+      "back": "Check each answer: the inside of every log must be positive."
+    },
+    {
+      "front": "Solve b^x = c when c isn't a power of b",
+      "back": "x = log(c) / log(b)"
+    }
+  ]
+}

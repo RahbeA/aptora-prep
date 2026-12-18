@@ -1,0 +1,706 @@
+{
+  "slug": "both-eng-unnecessary-punctuation",
+  "title": "Unnecessary punctuation",
+  "minutes": 18,
+  "status": "draft",
+  "unit_id": "BOTH-ENG-U03",
+  "skill_ids": [
+    "BOTH-ENG-U03-S05"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b"
+  ],
+  "videos": [
+    "BOTH-ENG-U03-S05-EXP-01",
+    "BOTH-ENG-U03-S05-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A pause isn't a comma.",
+      "code": "unneeded_comma",
+      "body": "When a subject runs long, you take a breath before the verb, so a comma feels right there. It isn't. A single comma between a subject and its verb breaks the sentence.",
+      "wrong": [
+        {
+          "m": "The tall stack of boxes near the door,",
+          "note": "a pause, so a comma?"
+        },
+        {
+          "m": "belongs to the art club.",
+          "note": "the verb is cut off from its subject"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "The tall stack of boxes near the door belongs to the art club.",
+          "note": "subject and verb stay together"
+        }
+      ],
+      "fix": [
+        "Find the subject and the verb.",
+        {
+          "t": "No single mark between them",
+          "d": "or between a verb and its object"
+        },
+        {
+          "t": "Name the mark's job",
+          "d": "if no rule calls for it, take it out"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Every mark needs a job.",
+      "body": [
+        "Commas, semicolons and colons each have a short list of jobs. If you can't name the job a mark is doing, it doesn't belong.",
+        "**No mark between a subject and its verb**, even when the subject is long. **No mark between a verb and its object**, or between a verb and a \"that\" clause.",
+        "**No comma between two things joined by \"and.\"** Two verbs for one subject (\"She sanded the shelf and painted it\") or two items (\"apples and pears\") stay together.",
+        "**No mark right after \"such as,\" \"including\" or a preposition.** The list or object comes straight after the word.",
+        "**Colons and semicolons have strict rules.** A colon needs a complete sentence before it. A semicolon needs a complete sentence on both sides."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Zone",
+            "Wrong",
+            "Right"
+          ],
+          "rows": [
+            [
+              "Subject | verb",
+              "The man in the red coat, waved.",
+              "The man in the red coat waved."
+            ],
+            [
+              "Verb | object",
+              "She packed, a lunch.",
+              "She packed a lunch."
+            ],
+            [
+              "Verb | that clause",
+              "He said, that it rained.",
+              "He said that it rained."
+            ],
+            [
+              "Two verbs with and",
+              "We swam, and fished.",
+              "We swam and fished."
+            ],
+            [
+              "After such as",
+              "fruits such as: figs",
+              "fruits such as figs"
+            ]
+          ]
+        }
+      },
+      "aside": "**Read it without the mark.** If the sentence reads clearly and no rule is broken, the shorter version wins.",
+      "after": [
+        "**On the ACT:** the choices often differ only by an extra comma, colon or semicolon. NO CHANGE is choice A, so check whether every mark in the original has a job before you keep it.",
+        "**On the SAT:** a short text has a blank, and the choices are one word with different marks after it. The choice with no mark is often the one that keeps the sentence together."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Unnecessary punctuation",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U03-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Every comma, semicolon and colon needs a job. No job, no mark.",
+        "Never put a single comma between a subject and its verb, even a long subject.",
+        "Never put a mark between a verb and its object or a \"that\" clause.",
+        "Two verbs or two items joined by \"and\" take no comma.",
+        "No colon after \"such as,\" \"including\" or a verb."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A verb and its objects.",
+      "setup": {
+        "lines": [
+          "The coach handed each [[player, a]] water bottle before the game.",
+          "A. NO CHANGE",
+          "B. player; a",
+          "C. player a",
+          "D. player: a"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the verb.",
+          "m": "handed"
+        },
+        {
+          "t": "Ask what it connects to.",
+          "m": "handed each player a water bottle: who got it, then what"
+        },
+        {
+          "t": "Name the comma's job.",
+          "m": "It doesn't end an intro, set off extra info, or separate list items. No job."
+        },
+        {
+          "t": "Rule out the other marks.",
+          "m": "B needs a full sentence after the semicolon. D needs a list or explanation after the colon. Neither fits."
+        },
+        {
+          "t": "Take the mark out.",
+          "m": "Answer: C. player a"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Nothing after \"such as.\"",
+      "setup": {
+        "lines": [
+          "Farmers at the weekly market sell vegetables that most grocery stores never carry, such ______ celeriac, and purple okra.",
+          "Which choice correctly completes the text?",
+          "A. as: kohlrabi,",
+          "B. as, kohlrabi,",
+          "C. as; kohlrabi,",
+          "D. as kohlrabi,"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Spot the list.",
+          "m": "kohlrabi, celeriac, and purple okra"
+        },
+        {
+          "t": "Check what comes right before it.",
+          "m": "\"such as\" leads straight into the list"
+        },
+        {
+          "t": "Rule out the colon.",
+          "m": "A colon needs a complete sentence before it, and \"such as\" isn't the end of one."
+        },
+        {
+          "t": "Rule out the comma and semicolon.",
+          "m": "B's comma has no job, and C's semicolon needs a full sentence on both sides."
+        },
+        {
+          "t": "Nothing between \"such as\" and the list.",
+          "m": "Answer: D. as kohlrabi,"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Unnecessary punctuation: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U03-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The cookies that Malik baked for the fundraiser, sold out in an hour.\"",
+        "Find the verb: sold.",
+        "Everything before it, \"The cookies that Malik baked for the fundraiser,\" is the subject.",
+        "A single comma between a subject and its verb has no job, so take it out."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s05-check-river-floods"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s05-check-tour-guide-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s05-check-storm-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s05-check-robot-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s05-check-sea-otters"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Unnecessary punctuation check",
+      "skills": [
+        "BOTH-ENG-U03-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Unnecessary punctuation",
+      "sections": [
+        {
+          "heading": "No mark between",
+          "items": [
+            {
+              "t": "Subject and verb",
+              "d": "even a long subject",
+              "ex": "The man in the red coat waved."
+            },
+            {
+              "t": "Verb and object",
+              "ex": "She packed a lunch."
+            },
+            {
+              "t": "Verb and a that clause",
+              "ex": "He said that it rained."
+            },
+            {
+              "t": "Two things joined by and",
+              "ex": "We swam and fished."
+            },
+            {
+              "t": "such as, including, a preposition, and what follows",
+              "ex": "fruits such as figs"
+            }
+          ]
+        },
+        {
+          "heading": "Colons and semicolons",
+          "items": [
+            {
+              "t": "Colon",
+              "d": "a complete sentence before it"
+            },
+            {
+              "t": "Semicolon",
+              "d": "a complete sentence on both sides"
+            }
+          ]
+        },
+        {
+          "heading": "The test",
+          "items": [
+            {
+              "t": "Name the job",
+              "d": "intro, extra info, list, joining sentences; no job, no mark"
+            },
+            {
+              "t": "ACT",
+              "d": "A is NO CHANGE; check that each mark earns its place"
+            },
+            {
+              "t": "SAT",
+              "d": "a blank; the unmarked choice often keeps the sentence together"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-ENG-U03-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s05-check-river-floods",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Every spring, the river near our town [[rises, and floods]] the low fields beside the old mill.",
+      "choices": [
+        "NO CHANGE",
+        "rises and floods",
+        "rises; and floods",
+        "rises, and, floods"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "unneeded_comma",
+        "2": "semicolon_misuse",
+        "3": "unneeded_comma"
+      },
+      "explanation": "The river does two things: rises and floods. Two verbs that share one subject, joined by \"and,\" take no comma.",
+      "feedback": {
+        "0": "\"And floods\" isn't a new sentence; it's a second verb for the same subject, the river. Two verbs joined by \"and\" take no comma.",
+        "2": "What follows a semicolon has to be a full sentence on its own. \"And floods the low fields\" has no subject.",
+        "3": "Neither comma has a job. One splits the two verbs, and the other splits \"and\" from its verb."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s05-check-tour-guide-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One comma has no job. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "The tour guide ",
+          "explained,",
+          " that the castle ",
+          "walls",
+          " were built from local stone."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "explained,",
+            "explained",
+            "explained:"
+          ],
+          "3": [
+            "walls",
+            "walls,",
+            "walls;"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "unneeded_comma"
+      },
+      "explanation": "\"That the castle walls were built from local stone\" is what the guide explained. A comma can't split a verb from what it says or does, so \"explained\" takes no comma. \"Walls\" needs nothing either: it's the subject of \"were built.\""
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s05-check-storm-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Tap the sentence with a comma that doesn't belong.",
+      "data": {
+        "prompt": "Tap the sentence with a comma that doesn't belong.",
+        "sentences": [
+          "Before the storm hit, we carried the patio chairs inside.",
+          "Our neighbor, a retired carpenter, helped us tie down the grill.",
+          "The wind knocked over two trash cans and a bird feeder.",
+          "By morning, the branches in the yard, covered almost every inch of grass."
+        ]
+      },
+      "key": {
+        "sentences": [
+          3
+        ],
+        "trap": "unneeded_comma"
+      },
+      "explanation": "In sentence 4, the comma after \"yard\" splits the subject (the branches in the yard) from its verb (covered). The comma after \"morning\" is fine: it ends an introductory phrase. Sentences 1 and 2 use commas that have jobs, and sentence 3 needs none."
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s05-check-robot-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "One sentence has a punctuation mark that doesn't belong. Which one?",
+      "data": {
+        "setup": {
+          "text": "A student wrote this paragraph for the school newsletter."
+        },
+        "steps": [
+          {
+            "t": "Sentence 1",
+            "m": "The robotics club meets every Thursday after school."
+          },
+          {
+            "t": "Sentence 2",
+            "m": "This year, the members are building a robot that can sort recycling."
+          },
+          {
+            "t": "Sentence 3",
+            "m": "The robot will need several parts, including: a camera, two motors, and a gripping claw."
+          },
+          {
+            "t": "Sentence 4",
+            "m": "The club hopes to finish the robot before the regional contest in March."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "The robot will need several parts, including a camera, two motors, and a gripping claw.",
+        "trap": "colon_misuse"
+      },
+      "explanation": "In sentence 3, \"including\" leads straight into the list, so no colon goes after it. A colon needs a complete sentence before it, and \"The robot will need several parts, including\" isn't one. The comma after \"This year\" in sentence 2 is fine: it ends an introductory phrase."
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s05-check-sea-otters",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Sea otters often wrap themselves in strands of kelp while they sleep. This habit keeps the ______ from drifting away from their group.",
+      "choices": [
+        "otters",
+        "otters,",
+        "otters;",
+        "otters:"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "unneeded_comma",
+        "2": "semicolon_misuse",
+        "3": "colon_misuse"
+      },
+      "explanation": "\"Keeps the otters from drifting away\" is one tight phrase: verb, object, and what they're kept from. No mark has a job there, so the blank gets no punctuation.",
+      "feedback": {
+        "1": "This comma splits \"keeps the otters\" from \"from drifting away.\" No rule calls for a pause there.",
+        "2": "A semicolon needs a complete sentence on both sides. \"From drifting away from their group\" isn't one.",
+        "3": "A colon would need a list or an explanation after it. \"From drifting away\" finishes the idea started by \"keeps.\""
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s05-mastery-wedding-quilt",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The quilt my grandmother [[made, for]] my parents' wedding still hangs in their bedroom.",
+      "choices": [
+        "NO CHANGE",
+        "made; for",
+        "made: for",
+        "made for"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "unneeded_comma",
+        "1": "semicolon_misuse",
+        "2": "colon_misuse"
+      },
+      "explanation": "\"The quilt my grandmother made for my parents' wedding\" is one long subject, and its verb is \"hangs.\" Nothing inside it needs a mark.",
+      "feedback": {
+        "0": "\"For my parents' wedding\" tells why she made it. A comma between a verb and the phrase that finishes it has no job.",
+        "1": "A semicolon needs a complete sentence on both sides. \"The quilt my grandmother made\" isn't one.",
+        "2": "A colon needs a complete sentence before it. \"The quilt my grandmother made\" isn't one."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s05-mastery-book-sort",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "The volunteers sorted the donated books ______ fiction, history, science, and poetry.",
+      "choices": [
+        "into:",
+        "into,",
+        "into",
+        "into;"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "colon_misuse",
+        "1": "unneeded_comma",
+        "3": "semicolon_misuse"
+      },
+      "explanation": "\"Into\" leads straight into the list, so nothing goes between them. Only the list items get commas.",
+      "feedback": {
+        "0": "A colon needs a complete sentence before it. \"The volunteers sorted the donated books into\" stops mid-thought.",
+        "1": "A comma can't split \"into\" from its objects. The list belongs right after the word.",
+        "3": "A semicolon needs a complete sentence on both sides, and the list after it isn't one."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s05-mastery-canyon-bridge",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The guide warned us that the [[bridge, which]] crosses the canyon, sways in strong wind.",
+      "choices": [
+        "NO CHANGE",
+        "bridge which",
+        "bridge; which",
+        "bridge, that"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "unbalanced_commas",
+        "2": "semicolon_misuse",
+        "3": "unneeded_comma"
+      },
+      "explanation": "Not every comma is unnecessary. \"Which crosses the canyon\" is bonus detail, and the comma after \"canyon\" closes it, so the comma after \"bridge\" has to stay and open it.",
+      "feedback": {
+        "1": "Cutting this comma leaves the one after \"canyon\" with no partner. That comma closes a phrase, so one has to open it.",
+        "2": "A semicolon needs a complete sentence on both sides. \"The guide warned us that the bridge\" isn't one.",
+        "3": "A \"that\" clause that tells which one never takes commas. With \"that,\" both commas would have no job."
+      },
+      "secondary_skill_ids": [
+        "BOTH-ENG-U03-S03"
+      ]
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s05-mastery-bus-report",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "In her report, the city planner noted ______ the new bus line had cut the average commute by nearly ten minutes.",
+      "choices": [
+        "that",
+        "that,",
+        "that:",
+        "that;"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "unneeded_comma",
+        "2": "colon_misuse",
+        "3": "semicolon_misuse"
+      },
+      "explanation": "\"That the new bus line had cut the average commute\" is what the planner noted, so it follows \"noted that\" with no break.",
+      "feedback": {
+        "1": "A comma after \"that\" splits it from the clause it introduces. No rule calls for a pause there.",
+        "2": "A colon needs a complete sentence before it. \"The city planner noted that\" stops mid-thought.",
+        "3": "A semicolon needs a complete sentence on both sides. \"In her report, the city planner noted that\" isn't one."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s05-mastery-fossil-wing",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The museum's new wing displays fossils from [[Argentina, and Mongolia]] alongside a full-size model of a long-necked dinosaur.",
+      "choices": [
+        "NO CHANGE",
+        "Argentina; and Mongolia",
+        "Argentina and, Mongolia",
+        "Argentina and Mongolia"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "unneeded_comma",
+        "1": "semicolon_misuse",
+        "2": "unneeded_comma"
+      },
+      "explanation": "Argentina and Mongolia are just two places joined by \"and,\" so no comma goes between them.",
+      "feedback": {
+        "0": "Two items joined by \"and\" don't take a comma. Commas separate items only in a list of three or more.",
+        "1": "A semicolon needs a complete sentence on both sides. \"And Mongolia alongside a model\" isn't one.",
+        "2": "A comma after \"and\" splits the joining word from the item it joins."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s05-mastery-bakery-racks",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "The narrow wooden racks that the bakery uses to cool its morning ______ were built by the owner's grandfather.",
+      "choices": [
+        "loaves,",
+        "loaves",
+        "loaves;",
+        "loaves:"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "unneeded_comma",
+        "2": "semicolon_misuse",
+        "3": "colon_misuse"
+      },
+      "explanation": "Everything from \"The narrow wooden racks\" to \"loaves\" is the subject. The verb is \"were built.\" A single mark between a subject and its verb has no job.",
+      "feedback": {
+        "0": "The subject is long, so a pause feels natural here. But this comma splits the subject (the racks ... loaves) from its verb (were built).",
+        "2": "A semicolon needs a complete sentence on both sides. Everything before the blank is just the subject.",
+        "3": "A colon needs a complete sentence before it. Everything before the blank is just the subject."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s05-mastery-bird-songs",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Over the summer, the students [[recorded, the songs of]] more than forty kinds of birds.",
+      "choices": [
+        "NO CHANGE",
+        "recorded: the songs of",
+        "recorded the songs of",
+        "recorded the songs, of"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "unneeded_comma",
+        "1": "colon_misuse",
+        "3": "unneeded_comma"
+      },
+      "explanation": "\"Recorded the songs of more than forty kinds of birds\" is a verb plus its object. No mark has a job anywhere in it.",
+      "feedback": {
+        "0": "A comma can't split a verb (recorded) from its object (the songs).",
+        "1": "A colon needs a complete sentence before it. \"The students recorded\" leaves out what they recorded.",
+        "3": "This comma splits \"the songs\" from \"of more than forty kinds of birds,\" the phrase that tells whose songs."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Can a single comma go between a subject and its verb?",
+      "back": "No, not even when the subject is long.",
+      "example": "The tall stack of boxes near the door belongs to the art club."
+    },
+    {
+      "front": "Two verbs for one subject, joined by \"and\": comma or not?",
+      "back": "No comma.",
+      "example": "The river rises and floods the fields."
+    },
+    {
+      "front": "Colon after \"such as\" or \"including\"?",
+      "back": "Never. The list comes straight after the word."
+    },
+    {
+      "front": "What does a colon need before it?",
+      "back": "A complete sentence."
+    },
+    {
+      "front": "What's the quick test for any comma, colon or semicolon?",
+      "back": "Name its job. No job, no mark."
+    }
+  ]
+}

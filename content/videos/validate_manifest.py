@@ -29,7 +29,7 @@ DASHES = ("\u2014", "\u2013", "--", "&mdash;", "&ndash;")
 DASH_NAMES = {"\u2014": "an em dash", "\u2013": "an en dash", "--": "a double hyphen (--)",
               "&mdash;": "&mdash;", "&ndash;": "&ndash;"}
 # a keyed multiple-choice answer in a spec, e.g. "Answer: B", "- Answer: C (12)", "Answer (revealed in the lesson): D."
-ANSWER = re.compile(r"^\s*[-*]?\s*\**Answer(?: \([^)]*\))?:\**\s*\(?([A-D])[\).,\s]", re.M)
+ANSWER = re.compile(r"\bAnswer(?: \([^)]*\))?:\**\s*\**\(?([A-D])[\).,*\s]")
 TABLE_RULE = re.compile(r"^\s*\|?[\s:|-]+\|?\s*$")
 KEY_MIN_ITEMS, KEY_MAX_SHARE, KEY_MIN_SHARE = 8, 0.40, 0.10
 HAS_MUX = {"uploaded", "published"}  # must have a Mux ID; retired may keep one

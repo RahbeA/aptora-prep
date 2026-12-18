@@ -11,6 +11,8 @@ import { ARCADE, ArcadeCover, ArcadeRound, COVERED } from "../../games/ArcadeRou
 import { ObbyCard } from "../../games/ObbyCard";
 import { ObbyRound } from "../../games/ObbyRound";
 import { GAME_DEFS, makeNext, type GameItem } from "../../content/games";
+import { reportSkills } from "../../games/report";
+import { SkillLog } from "../../games/skills";
 import { useLoad } from "../../lib/courses";
 import { fmtDate, loadSummary } from "../../lib/learning";
 import { progressApi, type Game, type GamesData, type RoundResult } from "../../lib/progress";
@@ -178,6 +180,7 @@ function Round({ game, daily, next }: { game: Game; daily: boolean; next: () => 
   const [result, setResult] = useState<RoundResult | null>(null);
   const timer = useRef<ReturnType<typeof setInterval>>(undefined);
   const stats = useRef({ score: 0, right: 0, count: 0, bestStreak: 0 });
+  const log = useRef(new SkillLog());
   stats.current = { score, right, count, bestStreak };
   const mult = Math.min(4, 1 + Math.floor(streak / 3));
 
@@ -185,6 +188,7 @@ function Round({ game, daily, next }: { game: Game; daily: boolean; next: () => 
     clearInterval(timer.current);
     setPhase("results");
     const s = stats.current;
+    reportSkills(game.slug, log.current.results);
     try {
       const r = await progressApi.round(game.slug, { score: s.score, correct: s.right, answered: s.count, best_streak: s.bestStreak, daily });
       setResult(r);
@@ -200,6 +204,7 @@ function Round({ game, daily, next }: { game: Game; daily: boolean; next: () => 
     setPhase("play");
     setT(SECONDS);
     setItem(next());
+    log.current = new SkillLog();
     setCount(0); setScore(0); setStreak(0); setBestStreak(0); setRight(0); setFb(null); setMissed([]); setResult(null);
     timer.current = setInterval(() => setT((x) => x - 1), 1000);
   };
@@ -211,6 +216,7 @@ function Round({ game, daily, next }: { game: Game; daily: boolean; next: () => 
   const answer = useCallback((i: number) => {
     if (phase !== "play") return;
     const ok = i === item.answer;
+    log.current.add(item.skill, ok, item.options.length);
     const s = ok ? streak + 1 : 0;
     const m = Math.min(4, 1 + Math.floor(s / 3));
     setCount((c) => c + 1);

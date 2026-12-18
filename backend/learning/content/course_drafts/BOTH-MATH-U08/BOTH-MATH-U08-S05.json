@@ -1,0 +1,755 @@
+{
+  "slug": "both-math-two-way-tables",
+  "title": "Two-way tables",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U08",
+  "skill_ids": [
+    "BOTH-MATH-U08-S05"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-probability-lab"
+  ],
+  "videos": [
+    "BOTH-MATH-U08-S05-EXP-01",
+    "BOTH-MATH-U08-S05-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Divide by the group you were given.",
+      "code": "wrong_condition",
+      "body": "\"Of the weekend rentals, what fraction were by members?\" limits you to the weekend column, so its total goes on the bottom. The wrong choices divide by the member total or by the grand total, and both numbers sit right next to the right one.",
+      "wrong": [
+        {
+          "m": "36 member rentals on the weekend",
+          "note": "the top is right"
+        },
+        {
+          "m": "36 / 120 (all member rentals)",
+          "note": "that's the wrong group"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "36 / 90 = 2/5",
+          "note": "90 weekend rentals in all"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Find the group",
+          "d": "the words after \"of the\", \"among\" or \"given\""
+        },
+        {
+          "t": "Its total goes on the bottom",
+          "d": "a row total or a column total, rarely the grand total"
+        },
+        {
+          "t": "The top is the cell inside that group",
+          "d": "where the row and column meet"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Cells, totals and the group you're in.",
+      "body": [
+        "A two-way table sorts one group of people or things by two categories at once. Each cell counts the ones in a row category and a column category; the totals add along each row and column, and the grand total counts everyone.",
+        "**Fraction of everyone:** cell or total over the grand total. **Fraction of a group:** cell over that group's row or column total. Probabilities for a randomly chosen member work the same way.",
+        "**Missing cells:** every row and column adds up, so one unknown in a row or column can always be found by subtracting.",
+        "**Comparing groups:** when the groups have different sizes, compare proportions, not counts."
+      ],
+      "aside": "Before you divide, say the group out loud: \"of the weekend rentals\"."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Two-way tables",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U08-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "A cell is a row category and a column category at once.",
+        "Fraction of everyone: divide by the grand total.",
+        "Fraction of a group: divide by that row or column total.",
+        "Fill a missing cell by subtracting from its total."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Pick the right total.",
+      "setup": {
+        "table": {
+          "headers": [
+            "",
+            "Matinee",
+            "Evening",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Adult",
+              "54",
+              "126",
+              "180"
+            ],
+            [
+              "Child",
+              "66",
+              "14",
+              "80"
+            ],
+            [
+              "Total",
+              "120",
+              "140",
+              "260"
+            ]
+          ],
+          "caption": "Tickets sold on one Sunday"
+        }
+      },
+      "steps": [
+        {
+          "t": "The question.",
+          "m": "A matinee ticket is picked at random. What is the probability it is a child's ticket? A. 66/260 B. 66/80 C. 66/120 D. 120/260"
+        },
+        {
+          "t": "The group is matinee tickets.",
+          "m": "54 + 66 = 120"
+        },
+        {
+          "t": "Children inside that group.",
+          "m": "66"
+        },
+        {
+          "t": "Divide.",
+          "m": "66/120 = 11/20: C"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B divides by all child tickets. A and D use the grand total"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Subtract to fill a gap.",
+      "setup": {
+        "lines": [
+          "A ferry carried 240 passengers on Saturday. 170 were adults. 95 adults walked on, and 40 children rode in a vehicle. How many children walked on?",
+          "A. 30",
+          "B. 40",
+          "C. 75",
+          "D. 145"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Children in all.",
+          "m": "240 - 170 = 70"
+        },
+        {
+          "t": "Children in vehicles are given.",
+          "m": "40"
+        },
+        {
+          "t": "The rest walked on.",
+          "m": "70 - 40 = 30: A"
+        },
+        {
+          "t": "Check with a full table.",
+          "m": "adults: 95 walk on + 75 vehicle = 170; children: 30 + 40 = 70; 170 + 70 = 240"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Two-way tables: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U08-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: of the patients who caught the flu, what fraction had a flu shot?",
+        "The group is patients who caught the flu: 12 + 28 = 40.",
+        "Inside it, 12 had the shot: 12/40 = 3/10.",
+        "12/240 answers a different question: of those with the shot, how many caught it."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s05-check-weekend"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s05-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s05-check-missing"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s05-check-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Two-way table check",
+      "skills": [
+        "BOTH-MATH-U08-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Two-way tables",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Fraction of everyone",
+              "d": "cell or total over the grand total"
+            },
+            {
+              "t": "Fraction of a group",
+              "d": "cell over that group's row or column total",
+              "ex": "of the weekend rentals: 36/90"
+            },
+            {
+              "t": "Find the group",
+              "d": "after \"of the\", \"among\" or \"given that\""
+            },
+            {
+              "t": "Missing cell",
+              "d": "row or column total minus the known cells"
+            },
+            {
+              "t": "Compare groups",
+              "d": "use proportions, not counts"
+            },
+            {
+              "t": "Check",
+              "d": "the rows add to the grand total, and so do the columns"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U08-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s05-check-weekend",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Based on the table, what fraction of the weekend rentals were made by members?",
+      "choices": [
+        "9/50",
+        "3/10",
+        "9/20",
+        "2/5"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_total",
+        "1": "wrong_condition",
+        "2": "wrong_table_value"
+      },
+      "explanation": "The group is weekend rentals: 36 + 54 = 90. Members made 36 of them, and 36/90 = 2/5.",
+      "feedback": {
+        "0": "36/200 divides by every rental, not just the weekend ones.",
+        "1": "36/120 is the share of member rentals made on the weekend: the other group.",
+        "2": "90/200 is the share of all rentals made on the weekend."
+      },
+      "table": {
+        "headers": [
+          "",
+          "Weekday",
+          "Weekend",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Member",
+            "84",
+            "36",
+            "120"
+          ],
+          [
+            "Casual rider",
+            "26",
+            "54",
+            "80"
+          ],
+          [
+            "Total",
+            "110",
+            "90",
+            "200"
+          ]
+        ],
+        "caption": "Bike-share rentals in one week"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s05-check-match",
+      "kind": "match",
+      "difficulty": 3,
+      "est_seconds": 70,
+      "prompt": "Match each description to its fraction, using the bike-share table.",
+      "explanation": "The bottom number is the group named: all rentals (200), member rentals (120) or weekend rentals (90). 120/200 is the share of rentals made by members, which no description asks for.",
+      "data": {
+        "left": [
+          "Fraction of all rentals made on the weekend",
+          "Fraction of member rentals made on the weekend",
+          "Fraction of weekend rentals made by members",
+          "Fraction of all rentals that were member rentals on the weekend"
+        ],
+        "right": [
+          "90/200",
+          "36/120",
+          "36/90",
+          "36/200",
+          "120/200"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "wrong_condition"
+      },
+      "table": {
+        "headers": [
+          "",
+          "Weekday",
+          "Weekend",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Member",
+            "84",
+            "36",
+            "120"
+          ],
+          [
+            "Casual rider",
+            "26",
+            "54",
+            "80"
+          ],
+          [
+            "Total",
+            "110",
+            "90",
+            "200"
+          ]
+        ],
+        "caption": "Bike-share rentals in one week"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s05-check-missing",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "An animal shelter took in 150 dogs and cats in March. 64 of them were dogs. 98 of the animals were adopted, and 41 of the adopted animals were cats. How many of the dogs were not adopted?",
+      "explanation": "Adopted dogs: 98 - 41 = 57. Dogs not adopted: 64 - 57 = 7.",
+      "spr_answers": [
+        "7"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s05-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "Tap the step where the reasoning goes wrong.",
+      "explanation": "The groups are different sizes, so compare proportions: 60% of raised beds and 50% of ground plots.",
+      "data": {
+        "setup": {
+          "lines": [
+            "A community garden has 30 raised beds (18 grow flowers) and 50 ground plots (25 grow flowers). Is a raised bed or a ground plot more likely to grow flowers?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Raised beds growing flowers.",
+            "m": "18 of 30"
+          },
+          {
+            "t": "Ground plots growing flowers.",
+            "m": "25 of 50"
+          },
+          {
+            "t": "Compare.",
+            "m": "25 > 18, so a ground plot is more likely"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "18/30 = 60% and 25/50 = 50%, so a raised bed is more likely",
+        "trap": "counts_not_rates"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s05-m-flu",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Based on the table, what fraction of the patients who caught the flu had a flu shot?",
+      "choices": [
+        "3/10",
+        "1/20",
+        "3/100",
+        "1/10"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_condition",
+        "2": "wrong_total",
+        "3": "wrong_table_value"
+      },
+      "explanation": "The group is patients who caught the flu: 12 + 28 = 40. Twelve of them had the shot: 12/40 = 3/10.",
+      "feedback": {
+        "1": "12/240 is the share of shot patients who caught the flu: the other group.",
+        "2": "12/400 divides by every patient.",
+        "3": "40/400 is the share of all patients who caught the flu."
+      },
+      "table": {
+        "headers": [
+          "",
+          "Caught the flu",
+          "Did not",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Flu shot",
+            "12",
+            "228",
+            "240"
+          ],
+          [
+            "No flu shot",
+            "28",
+            "132",
+            "160"
+          ],
+          [
+            "Total",
+            "40",
+            "360",
+            "400"
+          ]
+        ],
+        "caption": "Clinic records for 400 patients"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s05-m-rates",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "Based on the table, the rate of catching the flu among patients without a flu shot is about how many times the rate among patients with a flu shot?",
+      "choices": [
+        "2.3",
+        "0.3",
+        "3.5",
+        "1.5"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "counts_not_rates",
+        "1": "reversed_ratio",
+        "3": "wrong_table_value"
+      },
+      "explanation": "Without the shot: 28/160 = 0.175. With it: 12/240 = 0.05. 0.175 / 0.05 = 3.5.",
+      "feedback": {
+        "0": "28/12 compares counts, but the groups have different sizes.",
+        "1": "That's the ratio the other way around.",
+        "3": "240/160 compares the group sizes, not the flu rates."
+      },
+      "table": {
+        "headers": [
+          "",
+          "Caught the flu",
+          "Did not",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Flu shot",
+            "12",
+            "228",
+            "240"
+          ],
+          [
+            "No flu shot",
+            "28",
+            "132",
+            "160"
+          ],
+          [
+            "Total",
+            "40",
+            "360",
+            "400"
+          ]
+        ],
+        "caption": "Clinic records for 400 patients"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s05-m-bakery",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "A bakery sold 300 croissants and muffins on Saturday, 180 of them in the morning. It sold 130 croissants in all, and 55 of the croissants were sold in the afternoon. How many muffins were sold in the morning?",
+      "explanation": "Morning croissants: 130 - 55 = 75. Morning muffins: 180 - 75 = 105.",
+      "spr_answers": [
+        "105"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s05-m-ebook",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Based on the table, what percent of card holders 18 and older borrowed an e-book last month?",
+      "choices": [
+        "75%",
+        "29%",
+        "44%",
+        "67%"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_condition",
+        "1": "wrong_total",
+        "3": "wrong_table_value"
+      },
+      "explanation": "The group is card holders 18 and older: 132 + 168 = 300. 132/300 = 44%.",
+      "feedback": {
+        "0": "132/177 is the share of e-book borrowers who were 18 or older: the other group.",
+        "1": "132/450 divides by every card holder.",
+        "3": "300/450 is the share of card holders who are 18 or older."
+      },
+      "table": {
+        "headers": [
+          "",
+          "Borrowed an e-book",
+          "Did not",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Under 18",
+            "45",
+            "105",
+            "150"
+          ],
+          [
+            "18 and older",
+            "132",
+            "168",
+            "300"
+          ],
+          [
+            "Total",
+            "177",
+            "273",
+            "450"
+          ]
+        ],
+        "caption": "Library card holders last month"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s05-m-not",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "Suppose a card holder who did not borrow an e-book last month is picked at random. What is the chance that this card holder is under 18?",
+      "choices": [
+        "105/273",
+        "105/150",
+        "105/450",
+        "273/450"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_condition",
+        "2": "wrong_total",
+        "3": "wrong_table_value"
+      },
+      "explanation": "The group is card holders who did not borrow one: 105 + 168 = 273. 105 of them are under 18.",
+      "feedback": {
+        "1": "105/150 is the share of under-18 card holders who didn't borrow: the other group.",
+        "2": "105/450 divides by every card holder.",
+        "3": "273/450 is the share of all card holders who didn't borrow an e-book."
+      },
+      "table": {
+        "headers": [
+          "",
+          "Borrowed an e-book",
+          "Did not",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Under 18",
+            "45",
+            "105",
+            "150"
+          ],
+          [
+            "18 and older",
+            "132",
+            "168",
+            "300"
+          ],
+          [
+            "Total",
+            "177",
+            "273",
+            "450"
+          ]
+        ],
+        "caption": "Library card holders last month"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s05-m-joint",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Based on the table, what percent of all 400 patients had a flu shot and did not catch the flu?",
+      "explanation": "That's one cell over the grand total: 228/400 = 57%.",
+      "spr_answers": [
+        "57",
+        "57%"
+      ],
+      "table": {
+        "headers": [
+          "",
+          "Caught the flu",
+          "Did not",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Flu shot",
+            "12",
+            "228",
+            "240"
+          ],
+          [
+            "No flu shot",
+            "28",
+            "132",
+            "160"
+          ],
+          [
+            "Total",
+            "40",
+            "360",
+            "400"
+          ]
+        ],
+        "caption": "Clinic records for 400 patients"
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Fraction of everyone",
+      "back": "cell over the grand total"
+    },
+    {
+      "front": "Fraction of a group",
+      "back": "cell over that group's row or column total"
+    },
+    {
+      "front": "\"Of the weekend rentals\": which total?",
+      "back": "the weekend column total"
+    },
+    {
+      "front": "Missing cell",
+      "back": "its row or column total minus the known cells"
+    },
+    {
+      "front": "Comparing groups of different sizes",
+      "back": "compare proportions, not counts",
+      "example": "18 of 30 (60%) beats 25 of 50 (50%)"
+    },
+    {
+      "front": "Quick check on a full table",
+      "back": "rows and columns both add to the grand total"
+    }
+  ]
+}

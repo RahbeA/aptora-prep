@@ -9,7 +9,8 @@ import type { GameProps, Question } from "./types";
 export const TUNE = { hearts: 3, hits: 6 };
 
 /** No timer. Three hearts, six hits, and the last hit is one harder question. */
-export function BossLevel({ questions = BOSS_QUESTIONS, final = BOSS_FINAL, onFinish, onExit, xp }: GameProps & { questions?: Question[]; final?: Question }) {
+/** With `unit`, it's a unit review: the questions come from that unit's skills (bossUnits.ts). */
+export function BossLevel({ questions = BOSS_QUESTIONS, final = BOSS_FINAL, unit, end, onFinish, onExit, xp }: GameProps & { questions?: Question[]; final?: Question; unit?: string; end?: { won: string; lost: string } }) {
   const [root, phone] = useNarrow();
   const [hearts, setHearts] = useState(TUNE.hearts);
   const [hits, setHits] = useState(TUNE.hits);
@@ -43,7 +44,7 @@ export function BossLevel({ questions = BOSS_QUESTIONS, final = BOSS_FINAL, onFi
   const pose: BossPose = right ? "hurt" : done ? "gloat" : last ? "final" : "idle";
   return (
     <div ref={root} className={`${ROOT} ${quiet && !over ? "!bg-[#0b1429]" : ""}`}>
-      <Header title="Boss level" onExit={onExit}>
+      <Header title={unit ? `Boss level · ${unit} review` : "Boss level"} onExit={onExit}>
         <span role="img" aria-label={`${hearts} hearts left`} className="flex items-center gap-1">
           {Array.from({ length: TUNE.hearts }, (_, i) => (i < hearts ? <Heart key={i} className="size-6 text-red-600" fill="currentColor" aria-hidden="true" /> : <HeartCrack key={i} className="size-6 text-slate-400" aria-hidden="true" />))}
         </span>
@@ -78,7 +79,7 @@ export function BossLevel({ questions = BOSS_QUESTIONS, final = BOSS_FINAL, onFi
           <div className="flex w-full max-w-[560px] flex-col items-center gap-4 text-center">
             <div className="flex items-end justify-center gap-5"><Ace skin="student" mood={over === "won" ? "proud" : "encouraging"} intro={over === "won" ? "celebrate" : "wave"} className="size-[132px]" /><Sprite name="sign-snatcher" pose={over === "won" ? "beaten" : "gloat"} className="w-[132px]" /></div>
             <h1 className="text-[34px] font-extrabold tracking-[-0.02em]">{over === "won" ? "You beat the Sign Snatcher" : "The Sign Snatcher got away"}</h1>
-            <p className="text-[17px] leading-relaxed text-slate-600">{over === "won" ? "Every minus sign is back where it belongs." : `You landed ${TUNE.hits - hits} of ${TUNE.hits} hits. Signs are where the points went, so start there and come back.`}</p>
+            <p className="text-[17px] leading-relaxed text-slate-600">{over === "won" ? (end?.won ?? "Every minus sign is back where it belongs.") : `You landed ${TUNE.hits - hits} of ${TUNE.hits} hits. ${end?.lost ?? "Signs are where the points went, so start there and come back."}`}</p>
             <Tiles xp={xp} items={[["Hearts left", `${hearts} of ${TUNE.hearts}`], ["Right", `${tally.current.correct} of ${tally.current.answered}`]]} />
             <div className="flex flex-wrap justify-center gap-2.5"><button type="button" onClick={again} className={BIG}>{over === "won" ? "Fight again" : "Try again"}</button><button type="button" onClick={onExit} className="btn btn-secondary min-h-[52px]">All games</button></div>
           </div>

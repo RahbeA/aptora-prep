@@ -1,7 +1,10 @@
 """Flag spec text that copies the repo's existing question content (practice forms, diagnostics, banks).
 
-Two scans of every file under content/videos/specs/ (or the paths given) against backend/learning/content:
-  1. Equations: each math expression with "=" (spaces and minus signs normalized) that also appears in the corpus.
+Two scans of every file under content/videos/specs/ (or the paths given, such as draft lesson JSON) against
+backend/learning/content, leaving out Lane 5's own drafts in backend/learning/content/course_drafts:
+  1. Math: each equation, inequality or expression (and each side of one) that also appears in the corpus,
+     after normalizing spaces, minus signs, superscripts (x² = x^2) and sqrt. Words in a sentence split the math
+     runs, so "Solve 3(x - 4) = 2x + 5." still yields 3(x-4)=2x+5.
   2. 8-grams: each run of 8 words that also appears in the corpus, after skipping stock test wording
      (question stems like "which choice is best") that every test-prep item shares.
 
@@ -14,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import itertools
 import json
 import re
 import sys
@@ -22,32 +26,65 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 CORPUS = REPO / "backend/learning/content"
 SPECS = REPO / "content/videos/specs"
+DRAFTS = CORPUS / "course_drafts"  # our own new lessons: scanned, never the corpus
 REVIEWED = Path(__file__).resolve().parent / "originality_reviewed.csv"
 N = 8
 # 8-grams made only of these stock words are test wording, not content
 STOCK = set("""which choice is best for the underlined portion no change of following most a an to in on and or
 what value if then x y is are be that this it as by with from at answer choices question questions passage
 paragraph sentence writer would should could want wants does do not of one two three four""".split())
-EQ = re.compile(r"[0-9a-z()^*/+\-. ]*=[0-9a-z()^*/+\-. ]*", re.I)
 WORD = re.compile(r"[a-z0-9]+(?:'[a-z]+)?")
+ABS = "\u01c0"  # stands in for abs( while words are split, then becomes "abs"
+SEP = "\x00"  # splits math runs; can never appear in math
+MATH_RUN = re.compile(r"[0-9a-z()^*/+\-.=<>\u2264\u2265\u2260\u221a\u01c0\u2212\u2013\u00d7\u00b7\[\] ]+")
+SUPERSCRIPTS = str.maketrans("\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079", "0123456789")
+SUP_RUN = re.compile("[\u2070\u00b9\u00b2\u00b3\u2074-\u2079]+")
+ABS_BARS = re.compile(r"\|(?=\S)([^|\n]{1,40}?)(?<=\S)\|")  # |2x - 8| but not a table cell like "| x |"
+RELATION = re.compile(r"<=|>=|!=|=|<|>")
+# short words that sit between math in a sentence ("x is 3", "f of x"); longer words split runs anyway
+GLUE = re.compile(r"\b(?:is|of|to|at|by|or|if|an|as|in|on|be|so|it|we|do|no|up|and|the|for|its|are|has)\b")
+UNICODE = {"\u2212": "-", "\u2013": "-", "\u00d7": "*", "\u00b7": "*", "\u2264": "<=", "\u2265": ">=",
+           "\u2260": "!=", "\u221a": "sqrt", ABS: "abs", "[": "(", "]": ")"}
 
 
 def norm_math(s):
-    s = s.replace("−", "-").replace("–", "-").replace("×", "*").replace("·", "*")
-    return re.sub(r"\s+", "", s.lower())
+    s = SUP_RUN.sub(lambda m: "^" + m.group(0).translate(SUPERSCRIPTS), s.lower())
+    for a, b in UNICODE.items():
+        s = s.replace(a, b)
+    return re.sub(r"\s+", "", s)
+
+
+def json_strings(o, skip=("trap_codes", "trap", "kind", "slug", "skill_id", "secondary_skill_ids", "test_format")):
+    """The text a reader sees in a JSON file: string values only, no field names or trap-code maps."""
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k not in skip:
+                yield from json_strings(v, skip)
+    elif isinstance(o, list):
+        for v in o:
+            yield from json_strings(v, skip)
+    elif isinstance(o, str):
+        yield o
 
 
 def corpus_text():
-    """Every string in the content folder's JSON and Python files (unicode escapes decoded)."""
+    """Every string in the content folder's JSON and Python files, one per line."""
     parts = []
     for f in sorted(CORPUS.rglob("*")):
+        if DRAFTS in f.parents:
+            continue
         if f.suffix == ".json":
             try:
-                parts.append(json.dumps(json.loads(f.read_text(encoding="utf-8")), ensure_ascii=False))
+                parts.extend(json_strings(json.loads(f.read_text(encoding="utf-8")), skip=()))
             except ValueError:
                 parts.append(f.read_text(encoding="utf-8", errors="ignore"))
         elif f.suffix == ".py":
-            parts.append(f.read_text(encoding="utf-8", errors="ignore"))
+            t = f.read_text(encoding="utf-8", errors="ignore")
+            # practice.py writes math with \\u escapes (\\u2212 for minus); decode them so they compare
+            t = re.sub(r"\\\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), t)
+            t = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), t)
+            # and writes line breaks inside prompts as \n; decode them so "\n2x" doesn't glue an n onto the math
+            parts.append(t.replace("\\n", "\n").replace("\\t", " "))
     return "\n".join(parts)
 
 
@@ -55,15 +92,210 @@ def grams(words):
     return {" ".join(words[i:i + N]) for i in range(len(words) - N + 1)}
 
 
+def _is_math(e):
+    """Long enough, with a variable (or a root), a number and an operator: not a date, price or word."""
+    return (len(e) >= 7 and re.search(r"\d", e) and re.search(r"[a-z]", e.replace("sqrt", "")) is not None
+            or "sqrt" in e and len(e) >= 7 and re.search(r"\d", e)) and re.search(r"[-+*/^=<>]|sqrt", e)
+
+
+def math_runs(text):
+    """The text's math runs, normalized. Short glue words and words of 3+ letters split runs, so prose
+    never sticks to an equation ("equivalent to x^2-5x-24" gives x^2-5x-24)."""
+    t = SUP_RUN.sub(lambda m: "^" + m.group(0).translate(SUPERSCRIPTS), text.lower())
+    t = ABS_BARS.sub(ABS + r"(\1)", t)
+    t = t.replace("abs(", ABS + "(").replace("sqrt", "\u221a")
+    t = GLUE.sub(SEP, t)
+    t = re.sub(r"[a-z]{3,}", SEP, t)
+    return [norm_math(m.group(0)) for m in MATH_RUN.finditer(t)]
+
+
+def corpus_math(raw):
+    """All corpus math runs joined by SEP, the same way equations() reads a scanned file."""
+    return SEP.join(r.strip(".") for r in math_runs(raw) if r.strip("."))
+
+
 def equations(text):
+    """Every equation, inequality and expression in the text, plus each side of a relation."""
     out = set()
-    for m in EQ.finditer(text):
-        e = norm_math(m.group(0)).strip(".")
-        # needs a variable and a number on some side, and some length, to mean anything
-        # (runs of 3+ letters are words, not math)
-        if (len(e) >= 7 and re.search(r"[a-z]", e) and re.search(r"\d", e) and e.count("=") == 1
-                and not e.startswith("=") and not re.search(r"[a-z]{3,}", e)):
+    for run in math_runs(text):
+        e = run.strip(".")
+        e = re.sub(r"^[=<>!+*/^]+|[=<>!+*/^-]+$", "", e)
+        if not e or not _is_math(e):
+            continue
+        if e.count("(") != e.count(")"):
+            e = e.strip("()")
+            if e.count("(") != e.count(")"):
+                continue
+        if RELATION.search(e) or len(e) >= 8:  # a bare term like (x+2)^2 is too common to mean anything
             out.add(e)
+        if RELATION.search(e):
+            for side in RELATION.split(e):
+                side = side.strip(".")
+                if (side and len(side) >= 8 and side.count("(") == side.count(")") and _is_math(side)
+                        and re.search(r"[-+*/^]|sqrt", side)):
+                    out.add(side)
+    return out
+
+
+def in_corpus(e, c_math):
+    """e appears as a whole term: x^2-2x-1 must not match inside x^2-2x-15 or 3x^2-2x-1."""
+    if e not in c_math:
+        return False
+    return re.search(r"(?<![0-9a-z.^*/+-])" + re.escape(e) + r"(?![0-9a-z.^(*/+-])", c_math) is not None
+
+
+def deep_terms(text):
+    """Looser than equations(): every relation of 6+ characters and every expression of 8+ characters,
+    each with at least two digits and a variable. Used by --deep, which compares canonical forms."""
+    out = set()
+    for run in math_runs(text):
+        e = re.sub(r"^[=<>!+*/^]+|[=<>!+*/^-]+$", "", run.strip("."))
+        if e.count("(") != e.count(")") or sum(c.isdigit() for c in e) < 2:
+            continue
+        if not re.search(r"[a-z]", e.replace("sqrt", "").replace("abs", "")):
+            continue
+        if not re.search(r"[-+]", e[1:]):  # f(3)=11 or r^2=64: too bare to mean anything after renaming
+            continue
+        if (RELATION.search(e) and len(e) >= 6) or len(e) >= 8:
+            out.add(e)
+    return out
+
+
+def _terms(side):
+    """Top-level signed terms: a sign splits only outside brackets and not right after ^ or another sign."""
+    terms, depth, cur = [], 0, ""
+    for ch in side:
+        depth += ch == "("
+        depth -= ch == ")"
+        if ch in "+-" and depth == 0 and cur and cur[-1] not in "^+-":
+            terms.append(cur)
+            cur = ch
+        else:
+            cur += ch
+    terms.append(cur)
+    return [t if t[:1] in "+-" else "+" + t for t in terms if t]
+
+
+def _group(s, i):
+    """(inside of the bracket that opens at s[i], index after its closing bracket)."""
+    depth = 0
+    for j in range(i, len(s)):
+        depth += s[j] == "("
+        depth -= s[j] == ")"
+        if depth == 0:
+            return s[i + 1:j], j + 1
+    return s[i + 1:], len(s)
+
+
+def _atom(s, i):
+    ch = s[i]
+    if ch in "+-":
+        a, j = _atom(s, i + 1) if i + 1 < len(s) else ("", i + 1)
+        return ch + a, j
+    if ch == "(":
+        inner, j = _group(s, i)
+        return "(" + _canon_sum(inner) + ")", j
+    if ch in (ABS, "\u221a"):  # abs(...) and sqrt(...): sort inside, keep the function
+        if i + 1 < len(s):
+            a, j = _atom(s, i + 1)
+            return ch + a, j
+        return ch, i + 1
+    m = re.match(r"\d+(?:\.\d+)?|\.\d+", s[i:])
+    if m:
+        return m.group(0), i + len(m.group(0))
+    return ch, i + 1
+
+
+def _canon_term(t):
+    """One product: every factor (number, variable, bracket, abs, sqrt, with its power) sorted, so
+    5(n-2), (n-2)5 and (x+2)(x-4) against (x-4)(x+2) all come out the same."""
+    factors, i = [], 0
+    while i < len(t):
+        op = ""
+        if t[i] in "*/":
+            op, i = ("/" if t[i] == "/" else ""), i + 1
+            if i >= len(t):
+                break
+        a, i = _atom(t, i)
+        while i < len(t) and t[i] == "^" and i + 1 < len(t):
+            p, i = _atom(t, i + 1)
+            a += "^" + p
+        factors.append(op + a)
+    return "*".join(sorted(factors))
+
+
+def _canon_sum(e):
+    return "".join(sorted(t[0] + _canon_term(t[1:]) for t in _terms(e)))
+
+
+def _canon_form(e):
+    m = re.search(r"<=|>=|!=|=|<|>", e)
+    if not m:
+        return _canon_sum(e)
+    rel, left, right = m.group(0), e[:m.start()], e[m.end():]
+    a, b = _canon_sum(left), _canon_sum(right)
+    if rel in ("=", "!="):
+        a, b = sorted((a, b))
+    elif rel in (">", ">="):  # write every inequality as <
+        a, b, rel = b, a, rel.replace(">", "<")
+    return a + rel + b
+
+
+def canon(e):
+    """The same equation after reordering terms, swapping sides, renaming variables (x/y swaps too) and
+    writing products the same way, at every bracket depth (inside abs and sqrt too, and factors in any order):
+    x^2-6x+y^2+4y=12, 12=y^2+4y+x^2-6x and a^2+b^2-6a+4b=12 all match, and so do 5(-2+n) and 5(n-2).
+    Variables get the names that give the smallest form, so the naming never depends on order."""
+    e = e.replace("*", "").replace("sqrt", "\u221a").replace("abs", ABS)
+    letters = sorted(set(re.findall(r"[a-z]", e)))
+    if len(letters) > 4:
+        return _canon_form(e)
+    best = None
+    for perm in itertools.permutations("abcd"[:len(letters)]):
+        names = dict(zip(letters, perm))
+        form = _canon_form(re.sub(r"[a-z]", lambda m: names[m.group(0)], e))
+        best = form if best is None or form < best else best
+    return best
+
+
+def corpus_canon(raw):
+    """{canonical form: corpus text} for every deep term in the corpus."""
+    out = {}
+    for e in deep_terms(raw):
+        out.setdefault(canon(e), e)
+    return out
+
+
+# Exact official wording that must never appear in our content, reviewed or not.
+BANNED = ("which choice completes the text so that it conforms to the conventions of standard english",
+          "which choice completes the text with the most logical transition")
+
+
+BANNED_SUFFIXES = (".json", ".py", ".md", ".csv", ".txt")
+# The closing quote of one literal, then whitespace or line continuations, then the opening quote
+# (with any prefix) of the next. Removing it joins "a " "b" into "a b".
+ADJACENT_LITERALS = re.compile(r"""["'](?:\s|\\\n)*[rRbBfFuU]{0,2}["']""")
+
+
+def banned(paths):
+    """[(file name, phrase)] for every official phrase in BANNED found in a scanned file or in any .json,
+    .py, .md, .csv or .txt file under backend/learning/content (case and spacing ignored). In .py files,
+    adjacent string literals ("..." "...") are joined first, as Python joins them."""
+    out, seen = [], set()
+    for p in list(paths) + sorted(str(f) for f in CORPUS.rglob("*") if f.suffix in BANNED_SUFFIXES):
+        if p in seen:
+            continue
+        seen.add(p)
+        text = Path(p).read_text(encoding="utf-8", errors="ignore")
+        if p.endswith(".json"):
+            try:
+                text = "\n".join(json_strings(json.loads(text)))
+            except ValueError:
+                pass
+        elif p.endswith(".py"):
+            text = ADJACENT_LITERALS.sub("", text)
+        text = " ".join(text.replace("\\n", " ").lower().split())
+        out += [(Path(p).name, b) for b in BANNED if b in text]
     return out
 
 
@@ -74,18 +306,26 @@ def reviewed():
         return {(r["file"], r["match"]) for r in csv.DictReader(f) if r.get("reason", "").strip()}
 
 
-def scan(paths):
-    """[(file name, kind, match)] for every equation or 8-gram shared with the corpus."""
+def scan(paths, deep=False):
+    """[(file name, kind, match)] for every equation or 8-gram shared with the corpus. With deep, also every
+    equation whose canonical form (terms reordered, variables renamed) matches a corpus one, including short
+    ones like y=2x-1 that the exact scan leaves out."""
     raw = corpus_text()
-    c_math = norm_math(raw)
+    c_math = corpus_math(raw)
+    c_canon = corpus_canon(raw) if deep else {}
     c_grams = grams(WORD.findall(norm_math_words(raw)))
     hits = []
     for p in paths:
         name = Path(p).name
         text = Path(p).read_text(encoding="utf-8")
-        for e in sorted(equations(text)):
-            if e in c_math:
-                hits.append((name, "equation", e))
+        if name.endswith(".json"):
+            text = "\n".join(json_strings(json.loads(text)))
+        exact = {e for e in equations(text) if in_corpus(e, c_math)}
+        hits += [(name, "math", e) for e in sorted(exact)]
+        if deep:
+            for e in sorted(deep_terms(text) - exact):
+                if canon(e) in c_canon:
+                    hits.append((name, f"deep (corpus: {c_canon[canon(e)]})", e))
         for g in sorted(grams(WORD.findall(norm_math_words(text))) & c_grams):
             if not set(g.split()) <= STOCK:
                 hits.append((name, "8-gram", g))
@@ -93,20 +333,39 @@ def scan(paths):
 
 
 def norm_math_words(s):
-    return s.lower().replace("\u00b2", "^2").replace("\u00b3", "^3").replace("\u2212", "-")
+    s = SUP_RUN.sub(lambda m: "^" + m.group(0).translate(SUPERSCRIPTS), s.lower())
+    for a, b in UNICODE.items():
+        s = s.replace(a, b)
+    return s
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("paths", nargs="*")
+    ap.add_argument("--deep", action="store_true",
+                    help="also match equations with reordered terms, swapped sides or renamed variables")
     a = ap.parse_args(argv)
-    paths = a.paths or sorted(str(p) for p in SPECS.glob("*.md"))
-    hits = scan(paths)
-    ok = reviewed()
+    paths = []
+    for p in a.paths or [str(SPECS)]:
+        q = Path(p)
+        if q.is_dir():
+            paths += sorted(str(f) for f in q.rglob("*") if f.suffix in (".md", ".json") and f.is_file() and f.name != "README.md")
+        elif q.is_file():
+            paths.append(p)
+        else:
+            ap.error(f"no such file or folder: {p}")
+    if not paths:
+        ap.error("no .md or .json files to scan")
+    bad = banned(paths)
+    for name, phrase in bad:
+        print(f"{name}: uses the official College Board wording {phrase!r}; write our own (\"Which choice "
+              f"correctly completes the text?\" or \"Which transition fits best here?\"). This can't be reviewed away.")
+    hits = scan(paths, deep=a.deep)
+    ok = {r for r in reviewed() if not any(b in r[1] for b in BANNED)}
     new = [h for h in hits if (h[0], h[2]) not in ok]
     for name, kind, m in new:
         print(f"{name}: {kind} {m!r} also appears in backend/learning/content")
-    if new:
+    if new or bad:
         print(f"{len(new)} possible copy(ies) in {len(paths)} file(s) ({len(hits) - len(new)} already reviewed); "
               f"rewrite them, or add a row with a reason to {REVIEWED.name}")
         return 1

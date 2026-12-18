@@ -200,7 +200,7 @@ def invite_landing(request, code):
     connected on their first API call from the game, so link-preview bots never become friends.
     """
     ok = code.isalnum() and len(code) <= 16
-    response = HttpResponseRedirect(f"/actillion/?from={code}" if ok else "/actillion/")
+    response = HttpResponseRedirect(f"/actillion?from={code}" if ok else "/actillion")  # canonical: no slash
     if not ok:
         return response
     player = daily.player_for_token(request.COOKIES.get(COOKIE))

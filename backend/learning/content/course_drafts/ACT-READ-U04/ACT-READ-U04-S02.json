@@ -1,0 +1,566 @@
+{
+  "slug": "act-read-social-science-passages",
+  "title": "Social science passages",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "ACT-READ-U04",
+  "skill_ids": [
+    "ACT-READ-U04-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-reading-lens"
+  ],
+  "videos": [
+    "ACT-READ-U04-S02-EXP-01",
+    "ACT-READ-U04-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Keep each person's view with that person.",
+      "code": "wrong_text",
+      "body": "Social science passages often report several viewpoints: a researcher, critics, officials, and sometimes the author. Wrong choices take a view that one group holds and present it as the passage's conclusion or as someone else's view.",
+      "wrong": [
+        {
+          "m": "\"Some council members took this as proof that free fares are a waste of money.\"",
+          "note": "the critics' view"
+        },
+        {
+          "m": "\"Whitcomb concludes that free fares are a waste of money.\"",
+          "note": "view moved to the wrong person"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "\"Whitcomb argues that free fares helped riders even though car traffic barely changed.\"",
+          "note": "her own view"
+        }
+      ],
+      "fix": [
+        "Underline every name or group and what they claim.",
+        {
+          "t": "Ask",
+          "d": "who says this, and does the author agree?"
+        },
+        "Separate the study's finding from what people conclude from it.",
+        "Check the choice's \"who\" before checking its \"what.\""
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Separate findings, claims and viewpoints.",
+      "body": [
+        "Social science passages cover people and societies: history, economics, psychology, education, government. They often describe a study or a change over time and then report what different people make of it.",
+        "**Three layers to keep apart:** the **finding** (what the data or history shows), the **claims** people make from it, and **who** makes each claim. Many questions test whether you can tell these apart.",
+        "Watch for findings that are narrower than the claims built on them. A study of one bus route for six months shows what happened on that route, not what free fares do everywhere."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Layer",
+            "Bus passage example"
+          ],
+          "rows": [
+            [
+              "finding",
+              "ridership up about 30%; car traffic barely changed"
+            ],
+            [
+              "critics' claim",
+              "free fares are a waste of money"
+            ],
+            [
+              "researcher's claim",
+              "the route still helped walkers and older riders"
+            ],
+            [
+              "limit",
+              "one route, six months"
+            ]
+          ]
+        }
+      },
+      "aside": "Social science passages often open with a common belief and then correct it. When the first sentence says something is \"often described\" one way, expect the passage to push back."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Social science passages",
+      "provider": "mux",
+      "video_id": "ACT-READ-U04-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Social science passages: people, societies, studies, history.",
+        "Keep findings, claims and speakers apart.",
+        "Check who says each thing.",
+        "Findings are often narrower than the claims made from them.",
+        "A common belief at the start often gets corrected."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Match the view to the speaker.",
+      "setup": {
+        "lines": [
+          "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nWhen the city of Harlow Falls made one of its bus routes free for six months, officials hoped to answer a simple question: would free fares get people out of their cars? The answer, according to the transit researcher Dana Whitcomb, was mostly no, but the experiment was far from a failure.\n\nRidership on the route rose by about 30 percent. Whitcomb's team surveyed more than 800 riders and found that most of the new passengers had previously walked or biked, not driven. Car traffic on the streets along the route barely changed.\n\nSome council members took this as proof that free fares are a waste of money. Whitcomb disagrees. Many of the new riders, she notes, were older residents and people carrying groceries who had been making long trips on foot. For them, the free route made daily errands easier and safer. \"If your only goal is fewer cars,\" Whitcomb says, \"free fares alone won't get you there. But that was never the only thing a bus is for.\"",
+          "According to the passage, Whitcomb's view of the free-fare experiment is that it:",
+          "A. failed because car traffic did not drop.",
+          "B. proved that free fares reduce car use in most cities.",
+          "C. did not cut car traffic but still helped many riders.",
+          "D. should be ended because it cost too much."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find Whitcomb's lines.",
+          "m": "\"mostly no, but ... far from a failure\"; \"never the only thing a bus is for\""
+        },
+        {
+          "t": "Check A and D.",
+          "m": "Those are close to the council members' view, not hers."
+        },
+        {
+          "t": "Check B.",
+          "m": "The finding was the opposite for car use, and it covered one route."
+        },
+        {
+          "t": "Answer",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Spot the corrected belief.",
+      "setup": {
+        "lines": [
+          "Daylight saving time is often described as a gift to farmers, but farmers were among its loudest opponents. Cows, after all, are milked by the sun, not the clock, and moving the clock an hour meant that crops and animals were suddenly out of step with the markets and trains that depended on them.\n\nThe real push for the change came during the First World War. Germany adopted it in 1916, hoping to save the coal used for lighting, and several other countries, including the United States, soon followed. After the war, the national law in the United States was repealed, partly because of rural complaints, and for most of the next five decades, apart from a return to national rules during the Second World War, towns and states set their own rules. The result was confusion: a bus trip of a few dozen miles could pass through several local time changes.\n\nCongress passed the Uniform Time Act in 1966 to bring order to the system. The debate over whether the change does any good, however, has never really ended.",
+          "The passage's first paragraph mainly serves to:",
+          "A. explain how cows are milked.",
+          "B. correct a common belief about who wanted daylight saving time.",
+          "C. argue that daylight saving time should be ended.",
+          "D. describe the Uniform Time Act."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Read the opening.",
+          "m": "\"often described as a gift to farmers, but farmers were among its loudest opponents\""
+        },
+        {
+          "t": "What's the job?",
+          "m": "set up a belief and correct it"
+        },
+        {
+          "t": "Check A.",
+          "m": "The cows are a detail supporting the correction."
+        },
+        {
+          "t": "Check D.",
+          "m": "That's the last paragraph."
+        },
+        {
+          "t": "Answer",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Social science passages: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-READ-U04-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a passage reports that a school's later start time came with better attendance, then quotes a principal who says it proves later starts improve grades.",
+        "Finding: attendance improved.",
+        "Claim: grades improved. That's the principal's claim, and it goes beyond the finding.",
+        "Best answer keeps the two apart."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u04-s02-check-bus-finding"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u04-s02-check-bus-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u04-s02-check-dst-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u04-s02-check-bus-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Social science check",
+      "skills": [
+        "ACT-READ-U04-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Social science passages",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Who",
+              "d": "tag every name and group with its claim"
+            },
+            {
+              "t": "Finding",
+              "d": "what the data or history shows"
+            },
+            {
+              "t": "Claim",
+              "d": "what someone concludes, often more than the finding"
+            },
+            {
+              "t": "Limits",
+              "d": "one place, one time span"
+            },
+            {
+              "t": "Openers",
+              "d": "a common belief is often set up to be corrected"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-READ-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s02-check-bus-finding",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Which finding does the passage report from the experiment?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nWhen the city of Harlow Falls made one of its bus routes free for six months, officials hoped to answer a simple question: would free fares get people out of their cars? The answer, according to the transit researcher Dana Whitcomb, was mostly no, but the experiment was far from a failure.\n\nRidership on the route rose by about 30 percent. Whitcomb's team surveyed more than 800 riders and found that most of the new passengers had previously walked or biked, not driven. Car traffic on the streets along the route barely changed.\n\nSome council members took this as proof that free fares are a waste of money. Whitcomb disagrees. Many of the new riders, she notes, were older residents and people carrying groceries who had been making long trips on foot. For them, the free route made daily errands easier and safer. \"If your only goal is fewer cars,\" Whitcomb says, \"free fares alone won't get you there. But that was never the only thing a bus is for.\"",
+      "choices": [
+        "Most new riders had previously driven to their destinations.",
+        "Car traffic along the route fell sharply.",
+        "Ridership rose, but mostly among people who had walked or biked before.",
+        "Older residents stopped using the route."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "contradicts_text",
+        "1": "contradicts_text",
+        "3": "contradicts_text"
+      },
+      "explanation": "The survey found that most new riders had walked or biked, and car traffic barely changed.",
+      "feedback": {
+        "0": "The survey found the opposite.",
+        "1": "Traffic \"barely changed.\"",
+        "3": "Older residents were among the new riders."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s02-check-bus-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Match each statement to the person or source it comes from in the passage.",
+      "data": {
+        "left": [
+          "Free fares are a waste of money.",
+          "Ridership on the route rose by about 30 percent.",
+          "A bus is for more than reducing car traffic.",
+          "Officials wanted to know whether free fares would get people out of their cars."
+        ],
+        "right": [
+          "some council members",
+          "the study's data",
+          "Whitcomb",
+          "the city's officials"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "wrong_text"
+      },
+      "explanation": "Each statement belongs to one source. Mixing them up is the most common error on social science passages."
+    },
+    {
+      "skill_id": "ACT-READ-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s02-check-dst-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Put these events in the order they happened, according to the passage.",
+      "data": {
+        "items": [
+          "Congress passes the Uniform Time Act.",
+          "Germany adopts daylight saving time.",
+          "Towns and states set their own time rules.",
+          "The United States repeals its national law."
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "trap": "wrong_part"
+      },
+      "explanation": "1916 Germany, then the US follows and later repeals its law after the war, then decades of local rules, then the 1966 act."
+    },
+    {
+      "skill_id": "ACT-READ-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s02-check-bus-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "A student answered a question about the bus passage. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nWhen the city of Harlow Falls made one of its bus routes free for six months, officials hoped to answer a simple question: would free fares get people out of their cars? The answer, according to the transit researcher Dana Whitcomb, was mostly no, but the experiment was far from a failure.\n\nRidership on the route rose by about 30 percent. Whitcomb's team surveyed more than 800 riders and found that most of the new passengers had previously walked or biked, not driven. Car traffic on the streets along the route barely changed.\n\nSome council members took this as proof that free fares are a waste of money. Whitcomb disagrees. Many of the new riders, she notes, were older residents and people carrying groceries who had been making long trips on foot. For them, the free route made daily errands easier and safer. \"If your only goal is fewer cars,\" Whitcomb says, \"free fares alone won't get you there. But that was never the only thing a bus is for.\"",
+            "Based on the passage, which conclusion is best supported by the experiment's results?",
+            "A. Free fares will reduce car traffic in large cities.",
+            "B. On this route, free fares mostly drew riders who had not been driving.",
+            "C. Free fares make buses less safe.",
+            "D. Most residents of Harlow Falls own cars."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Ridership rose about 30 percent.",
+            "m": "finding"
+          },
+          {
+            "t": "Most new riders had walked or biked.",
+            "m": "finding"
+          },
+          {
+            "t": "More riders means fewer cars, so free fares cut traffic in big cities: A.",
+            "m": "A"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "B: the study found car traffic barely changed, and it covered one route in one city.",
+        "trap": "overgeneralize"
+      },
+      "explanation": "Steps 1 and 2 are correct. Step 3 ignores the finding that traffic barely changed and stretches one route to big cities generally."
+    },
+    {
+      "skill_id": "ACT-READ-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s02-mastery-bus-council",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "According to the passage, some council members concluded that:",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nWhen the city of Harlow Falls made one of its bus routes free for six months, officials hoped to answer a simple question: would free fares get people out of their cars? The answer, according to the transit researcher Dana Whitcomb, was mostly no, but the experiment was far from a failure.\n\nRidership on the route rose by about 30 percent. Whitcomb's team surveyed more than 800 riders and found that most of the new passengers had previously walked or biked, not driven. Car traffic on the streets along the route barely changed.\n\nSome council members took this as proof that free fares are a waste of money. Whitcomb disagrees. Many of the new riders, she notes, were older residents and people carrying groceries who had been making long trips on foot. For them, the free route made daily errands easier and safer. \"If your only goal is fewer cars,\" Whitcomb says, \"free fares alone won't get you there. But that was never the only thing a bus is for.\"",
+      "choices": [
+        "Whitcomb's survey method was flawed.",
+        "the free route made errands easier for older residents.",
+        "ridership on the route did not change.",
+        "free fares are a waste of money."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "out_of_scope",
+        "1": "wrong_text",
+        "2": "contradicts_text"
+      },
+      "explanation": "The passage says some council members took the results \"as proof that free fares are a waste of money.\"",
+      "feedback": {
+        "0": "No one questions the survey.",
+        "1": "That's Whitcomb's point, not the council members'.",
+        "2": "Ridership rose about 30 percent."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s02-mastery-bus-quote",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "Whitcomb's final quotation mainly serves to:",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nWhen the city of Harlow Falls made one of its bus routes free for six months, officials hoped to answer a simple question: would free fares get people out of their cars? The answer, according to the transit researcher Dana Whitcomb, was mostly no, but the experiment was far from a failure.\n\nRidership on the route rose by about 30 percent. Whitcomb's team surveyed more than 800 riders and found that most of the new passengers had previously walked or biked, not driven. Car traffic on the streets along the route barely changed.\n\nSome council members took this as proof that free fares are a waste of money. Whitcomb disagrees. Many of the new riders, she notes, were older residents and people carrying groceries who had been making long trips on foot. For them, the free route made daily errands easier and safer. \"If your only goal is fewer cars,\" Whitcomb says, \"free fares alone won't get you there. But that was never the only thing a bus is for.\"",
+      "choices": [
+        "admit that the experiment was a complete failure.",
+        "suggest that a bus route can be worthwhile for reasons other than reducing car use.",
+        "argue that the city should build more roads.",
+        "claim that free fares always reduce traffic."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "contradicts_text",
+        "2": "out_of_scope",
+        "3": "contradicts_text"
+      },
+      "explanation": "She grants that free fares alone won't cut car use, then says that \"was never the only thing a bus is for.\"",
+      "feedback": {
+        "0": "She calls it \"far from a failure.\"",
+        "2": "Roads are never discussed.",
+        "3": "She says the opposite about car use."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s02-mastery-dst-farmers",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "According to the passage, farmers' relationship to daylight saving time is best described by which statement?",
+      "passage": "Daylight saving time is often described as a gift to farmers, but farmers were among its loudest opponents. Cows, after all, are milked by the sun, not the clock, and moving the clock an hour meant that crops and animals were suddenly out of step with the markets and trains that depended on them.\n\nThe real push for the change came during the First World War. Germany adopted it in 1916, hoping to save the coal used for lighting, and several other countries, including the United States, soon followed. After the war, the national law in the United States was repealed, partly because of rural complaints, and for most of the next five decades, apart from a return to national rules during the Second World War, towns and states set their own rules. The result was confusion: a bus trip of a few dozen miles could pass through several local time changes.\n\nCongress passed the Uniform Time Act in 1966 to bring order to the system. The debate over whether the change does any good, however, has never really ended.",
+      "choices": [
+        "Farmers invented daylight saving time.",
+        "Farmers had no opinion about the change.",
+        "Farmers opposed the change because their work followed the sun, not the clock.",
+        "Farmers wanted the change to save coal."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "contradicts_text",
+        "1": "contradicts_text",
+        "3": "wrong_text"
+      },
+      "explanation": "The passage calls farmers \"among its loudest opponents\" and explains that animals and crops follow the sun.",
+      "feedback": {
+        "0": "The passage says the push came during the war, from governments.",
+        "1": "They were among its loudest opponents.",
+        "3": "Saving coal was Germany's wartime reason, not the farmers'."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s02-mastery-dst-bus",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "The example of a bus trip in the second paragraph mainly serves to:",
+      "passage": "Daylight saving time is often described as a gift to farmers, but farmers were among its loudest opponents. Cows, after all, are milked by the sun, not the clock, and moving the clock an hour meant that crops and animals were suddenly out of step with the markets and trains that depended on them.\n\nThe real push for the change came during the First World War. Germany adopted it in 1916, hoping to save the coal used for lighting, and several other countries, including the United States, soon followed. After the war, the national law in the United States was repealed, partly because of rural complaints, and for most of the next five decades, apart from a return to national rules during the Second World War, towns and states set their own rules. The result was confusion: a bus trip of a few dozen miles could pass through several local time changes.\n\nCongress passed the Uniform Time Act in 1966 to bring order to the system. The debate over whether the change does any good, however, has never really ended.",
+      "choices": [
+        "show how confusing time rules were before the Uniform Time Act.",
+        "show that bus travel was slow in the 1950s.",
+        "argue that buses should not cross state lines.",
+        "explain why farmers disliked daylight saving time."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "misread_focus",
+        "2": "out_of_scope",
+        "3": "wrong_part"
+      },
+      "explanation": "The bus example comes right after \"The result was confusion\" and illustrates it.",
+      "feedback": {
+        "1": "Speed isn't the point; time changes are.",
+        "2": "The passage makes no such argument.",
+        "3": "Farmers are discussed in the first paragraph."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s02-mastery-dst-end",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "The last sentence of the passage:",
+      "passage": "Daylight saving time is often described as a gift to farmers, but farmers were among its loudest opponents. Cows, after all, are milked by the sun, not the clock, and moving the clock an hour meant that crops and animals were suddenly out of step with the markets and trains that depended on them.\n\nThe real push for the change came during the First World War. Germany adopted it in 1916, hoping to save the coal used for lighting, and several other countries, including the United States, soon followed. After the war, the national law in the United States was repealed, partly because of rural complaints, and for most of the next five decades, apart from a return to national rules during the Second World War, towns and states set their own rules. The result was confusion: a bus trip of a few dozen miles could pass through several local time changes.\n\nCongress passed the Uniform Time Act in 1966 to bring order to the system. The debate over whether the change does any good, however, has never really ended.",
+      "choices": [
+        "shows that the Uniform Time Act settled every question about daylight saving time.",
+        "argues that daylight saving time saves energy today.",
+        "suggests that the arguments over daylight saving time continue.",
+        "claims that farmers finally came to support daylight saving time."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "contradicts_text",
+        "1": "out_of_scope",
+        "3": "out_of_scope"
+      },
+      "explanation": "The last sentence says the debate \"has never really ended.\"",
+      "feedback": {
+        "0": "The act brought order to the system, but the debate continued.",
+        "1": "The passage never says whether it saves energy today.",
+        "3": "Farmers' later views aren't discussed."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Three layers in a social science passage",
+      "back": "The finding, the claims made from it, and who makes each claim."
+    },
+    {
+      "front": "First check on a viewpoint question",
+      "back": "Who says it? Then check what they say."
+    },
+    {
+      "front": "Finding vs claim",
+      "back": "Claims often go beyond what the study or history actually shows."
+    },
+    {
+      "front": "\"Often described as...\" at the start",
+      "back": "Expect the passage to correct that belief."
+    },
+    {
+      "front": "One route, six months",
+      "back": "Findings cover what was studied, not everywhere."
+    }
+  ]
+}

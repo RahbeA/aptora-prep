@@ -1,0 +1,152 @@
+"""Regression tests for check_originality.py: planted copies must be caught.  python3 -I content/videos/test_check_originality.py"""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_originality as co  # noqa: E402
+
+# corpus sentences written the way the repo's banks write them (words around the math, unicode signs)
+CORPUS = """Solve 3(x − 4) = 2x + 5 for x.
+Which of the following is equivalent to x² − 5x − 24?
+What is the solution set of −5x + 7 ≥ −18?
+Simplify (4x² − 2x − 4) − (x² + 2x + 8).
+The graph of y = x² − 4x + 7 is shown.
+The circle x² + y² − 6x + 4y = 12 has radius r.
+A rectangle has area x² + 9x + 20 square feet.
+What is the sum of the solutions of |2x − 8| = 12?
+Simplify: (3x²)³ = 27x⁶.
+Solve |2k + 5| = 9 for k.
+Solve √(m + 42) = m.
+Let g(t) = (t − 4)(t + 2).
+Solve 5(p − 2) = 4p + 5."""
+
+PLANTS = [
+    ("Solve 3(x - 4) = 2x + 5. What is x?", "3(x-4)=2x+5"),
+    ("Factor x^2 - 5x - 24 completely.", "x^2-5x-24"),
+    ("Which values satisfy -5x + 7 >= -18?", "-5x+7>=-18"),
+    ("Simplify (4x^2 - 2x - 4) - (x^2 + 2x + 8) now.", "(4x^2-2x-4)-(x^2+2x+8)"),
+    ("Graph y = x^2 - 4x + 7 in Desmos.", "y=x^2-4x+7"),
+    ("Find the radius of x^2 + y^2 - 6x + 4y = 12.", "x^2+y^2-6x+4y=12"),
+    ("Its area is x^2 + 9x + 20.", "x^2+9x+20"),
+    ("Solve |2x - 8| = 12 with two cases.", "abs(2x-8)=12"),
+    ("Solve abs(2x - 8) = 12 in Desmos.", "abs(2x-8)=12"),
+    ("The result is (3x^2)^3 = 27x^6 here.", "(3x^2)^3=27x^6"),
+]
+
+
+class Plants(unittest.TestCase):
+    def setUp(self):
+        self.c_math = co.corpus_math(CORPUS)
+
+    def test_every_plant_is_caught(self):
+        for text, expr in PLANTS:
+            with self.subTest(expr=expr):
+                found = co.equations(text)
+                self.assertIn(expr, found)
+                self.assertTrue(co.in_corpus(expr, self.c_math), f"{expr} not found in the corpus math")
+
+    def test_words_do_not_glue_onto_math(self):
+        self.assertNotIn("equivalent", self.c_math)
+        self.assertIn(co.SEP + "x^2-5x-24", self.c_math)
+
+    def test_whole_terms_only(self):
+        self.assertFalse(co.in_corpus("x^2-5x-2", self.c_math))
+        self.assertFalse(co.in_corpus("x^2+9x+2", self.c_math))
+
+    def test_new_math_is_not_flagged(self):
+        for text in ("Solve 3(x - 5) = 2x + 9.", "Graph y = x^2 - 6x + 11."):
+            for e in co.equations(text):
+                self.assertFalse(co.in_corpus(e, self.c_math), e)
+
+    def test_table_cells_are_not_absolute_values(self):
+        for e in co.equations("| x | 0 | 1 |\n| f(x) | 2x + 3 | 5 |"):
+            self.assertNotIn("abs", e)
+
+    def test_real_corpus_decodes_python_line_breaks(self):
+        c_math = co.corpus_math(co.corpus_text())
+        # practice.py writes "4x \u2212 3y = 5\\n2x + 6y = 10"; the \\n must not glue an n onto 2x
+        self.assertTrue(co.in_corpus("2x+6y=10", c_math))
+        self.assertFalse(co.in_corpus("n2x+6y=10", c_math))
+
+    def test_deep_catches_rearranged_and_renamed_copies(self):
+        c = co.corpus_canon(CORPUS)
+        for text in ("Find the radius of x^2 - 6x + y^2 + 4y = 12.",   # the ACT-DX1 circle, terms reordered
+                     "Find the radius of 12 = y^2 + 4y + x^2 - 6x.",    # sides swapped
+                     "Its area is n^2 + 9n + 20.",                       # renamed variable
+                     "Solve 2t + 5 = 3(t - 4).",                         # renamed and sides swapped
+                     "Solve |5 + 2w| = 9.",                              # reordered inside absolute value bars
+                     "Solve abs(5+2w)=9 in Desmos.",
+                     "Solve x = sqrt(42 + x).",                          # reordered inside a root, sides swapped
+                     "Let f(x) = (x + 2)(x - 4).",                       # factors swapped
+                     "Solve 5(-2 + n) = 4n + 5."):                       # reordered inside a bracket
+            with self.subTest(text=text):
+                self.assertTrue(any(co.canon(e) in c for e in co.deep_terms(text)), text)
+
+    def test_deep_leaves_new_math_alone(self):
+        c = co.corpus_canon(CORPUS)
+        for text in ("Find the radius of x^2 - 8x + y^2 + 4y = 12.", "Its area is n^2 + 9n + 18.", "f(3) = 11"):
+            with self.subTest(text=text):
+                self.assertFalse(any(co.canon(e) in c for e in co.deep_terms(text)), text)
+
+    def test_deep_leaves_changed_brackets_alone(self):
+        c = co.corpus_canon(CORPUS)
+        for text in ("Solve |5 + 2w| = 7.", "Let f(x) = (x + 2)(x - 5).", "Solve 5(-3 + n) = 4n + 5."):
+            with self.subTest(text=text):
+                self.assertFalse(any(co.canon(e) in c for e in co.deep_terms(text)), text)
+
+    def test_college_board_stem_always_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "lesson.json"
+            f.write_text('{"prompt": "Which choice completes the text so that it conforms to the\\nconventions '
+                         'of Standard English?"}', encoding="utf-8")
+            self.assertEqual(co.banned([str(f)]), [("lesson.json", co.BANNED[0])])
+            self.assertEqual(co.main([str(f)]), 1)
+            f.write_text('{"prompt": "Which choice correctly completes the text?"}', encoding="utf-8")
+            self.assertEqual(co.banned([str(f)]), [])
+            g = Path(d) / "bank.py"
+            g.write_text('PROMPT = "Which choice completes the text\\nwith the most logical transition?"', encoding="utf-8")
+            self.assertEqual(co.banned([str(g)]), [("bank.py", co.BANNED[1])])
+
+    def test_banned_stem_split_across_python_literals_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            g = Path(d) / "bank.py"
+            g.write_text('PROMPT = (\n    "Which choice completes the text so that it conforms "\n'
+                         '    \'to the conventions of \' "Standard English?"\n)\n', encoding="utf-8")
+            self.assertEqual(co.banned([str(g)]), [("bank.py", co.BANNED[0])])
+            g.write_text('A = "Which choice completes the text with the most " \\\n    r"logical transition?"\n',
+                         encoding="utf-8")
+            self.assertEqual(co.banned([str(g)]), [("bank.py", co.BANNED[1])])
+            g.write_text('A = "Which choice completes the text"\nB = "with the most logical transition?"\n',
+                         encoding="utf-8")
+            self.assertEqual(co.banned([str(g)]), [])
+
+    def test_banned_stem_in_csv_and_txt_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            for name in ("items.csv", "notes.txt"):
+                f = Path(d) / name
+                f.write_text('id,prompt\n1,"Which choice completes the text with the most logical transition?"\n',
+                             encoding="utf-8")
+                self.assertEqual(co.banned([str(f)]), [(name, co.BANNED[1])])
+
+    def test_content_tree_has_no_banned_stems(self):
+        self.assertEqual(co.banned([]), [])
+
+    def test_deep_mode_runs(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "a.md").write_text("Nothing to see here.\n", encoding="utf-8")
+            self.assertEqual(co.main(["--deep", d]), 0)
+
+    def test_directories_expand(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "a.md").write_text("Nothing to see here.\\n", encoding="utf-8")
+            self.assertEqual(co.main([d]), 0)
+
+    def test_missing_path_is_rejected(self):
+        with self.assertRaises(SystemExit):
+            co.main(["/no/such/folder"])
+
+
+if __name__ == "__main__":
+    unittest.main()

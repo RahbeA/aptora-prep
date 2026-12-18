@@ -1,0 +1,573 @@
+{
+  "slug": "both-math-zeros-vertex-maximum-and-minimum",
+  "title": "Zeros, vertex, maximum and minimum",
+  "minutes": 35,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U00",
+  "skill_ids": [
+    "BOTH-MATH-U00-S04"
+  ],
+  "behaviors": [
+    "desmos_underused",
+    "trap_prone"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U00-S04-EXP-01",
+    "BOTH-MATH-U00-S04-DESMOS-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Click the right dot for the feature asked.",
+      "code": "wrong_feature",
+      "body": "Clicking a parabola shows several gray dots at once: the zeros, the y-intercept and the vertex. Students grab the most eye-catching dot, often the vertex, even when the question asks for something else.",
+      "wrong": [
+        {
+          "m": "What are the zeros of f(x) = x^2 - 8x + 12?"
+        },
+        {
+          "m": "Gray dots: (0, 12), (2, 0), (4, -4), (6, 0)"
+        },
+        {
+          "m": "Answer: x = 4",
+          "note": "(4, -4) is the vertex, not a zero"
+        }
+      ],
+      "bad": 2,
+      "right": [
+        {
+          "m": "Zeros are where the graph meets the x-axis (y = 0)"
+        },
+        {
+          "m": "Answer: x = 2 and x = 6",
+          "note": "check: 4 - 16 + 12 = 0 and 36 - 48 + 12 = 0"
+        }
+      ],
+      "fix": [
+        "Name the feature before you click: zero, y-intercept, or vertex",
+        {
+          "t": "Zero",
+          "d": "a dot with y = 0"
+        },
+        {
+          "t": "Max or min value",
+          "d": "the y of the turning point; where it happens is the x"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "One click shows every feature.",
+      "body": [
+        "Type the function as y = ... and click the curve. Gray dots appear at the x-intercepts, the y-intercept and any maximum or minimum. Click a dot to read its coordinates.",
+        "A **zero** is an input that makes the function 0: a dot on the x-axis. The **y-intercept** is the output at x = 0.",
+        "A parabola's **vertex** is its turning point: the minimum if it opens up, the maximum if it opens down.",
+        "The maximum **value** is the y-coordinate. **Where** or **when** it happens is the x-coordinate. Say which one you want out loud before you click.",
+        "Desmos graphs y in terms of x, so retype a function of t (or any other letter) using x. Zoom out if a turning point is off screen."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Question asks",
+            "Read"
+          ],
+          "rows": [
+            [
+              "zeros, roots, x-intercepts",
+              "x of each dot on the x-axis"
+            ],
+            [
+              "y-intercept, starting value",
+              "y of the dot on the y-axis"
+            ],
+            [
+              "maximum or minimum value",
+              "y of the turning point"
+            ],
+            [
+              "when, or for what x",
+              "x of the turning point"
+            ]
+          ]
+        }
+      },
+      "aside": "**Value means y. When means x.**",
+      "after": [
+        "**On the SAT:** Desmos is built into Bluebook for the whole Math section, with a graphing and a scientific mode, and you may also bring an approved calculator. **On the ACT:** online testers have Desmos built in on the Math section only. Paper testers bring their own approved handheld, so the idea is the same but the keys are different: practice on the calculator you will bring."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Zeros, vertex, maximum and minimum",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U00-S04-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Zeros are where the graph meets the x-axis.",
+        "The vertex is the turning point: a maximum or a minimum.",
+        "A maximum value is a y-coordinate; when it happens is an x-coordinate."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Desmos keystrokes: Zeros, vertex, maximum and minimum",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U00-S04-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type y = the function, using x.",
+        "Zoom out until the turning point and the x-intercepts show.",
+        "Click the curve and read the dot for the feature the question asks for."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Minimum value of a parabola.",
+      "setup": {
+        "lines": [
+          "The function f is defined by f(x) = x^2 - 6x + 5.",
+          "What is the minimum value of f?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Type the function.",
+          "m": "y=x^2 [right arrow] -6x+5"
+        },
+        {
+          "t": "Click the curve.",
+          "m": "Gray dots: (0, 5), (1, 0), (3, -4), (5, 0)"
+        },
+        {
+          "t": "The parabola opens up, so the turning point is the minimum.",
+          "m": "(3, -4)"
+        },
+        {
+          "t": "Minimum value means the y-coordinate.",
+          "m": "-4"
+        },
+        {
+          "t": "Check by hand.",
+          "m": "x = 6/2 = 3, and f(3) = 9 - 18 + 5 = -4"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "When does it peak?",
+      "setup": {
+        "lines": [
+          "An object is launched upward. Its height, in meters, t seconds after launch is h(t) = -5t^2 + 30t + 35.",
+          "How many seconds after launch does the object reach its maximum height?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Retype with x in place of t.",
+          "m": "y=-5x^2 [right arrow] +30x+35"
+        },
+        {
+          "t": "Zoom out until the top and both x-intercepts show, then click the curve.",
+          "m": "Gray dots: (-1, 0), (0, 35), (3, 80), (7, 0)"
+        },
+        {
+          "t": "The top dot is the maximum.",
+          "m": "(3, 80)"
+        },
+        {
+          "t": "The question asks when, so read the x-coordinate.",
+          "m": "t = 3 seconds"
+        },
+        {
+          "t": "Check by hand.",
+          "m": "t = -30/(2(-5)) = 3, and h(3) = -45 + 90 + 35 = 80"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Find the top of the curve",
+      "prompt": "The function f is defined by f(x) = -2x^2 + 4x + 16. Find the vertex of the graph and type it as a point. Its y-coordinate is the maximum value of f.",
+      "expressions": [],
+      "viewport": {
+        "xmin": -4,
+        "xmax": 6,
+        "ymin": -5,
+        "ymax": 22
+      },
+      "steps": [
+        "Line 1: type y=-2x^2, press the right arrow, then type +4x+16.",
+        "Click the curve. Gray dots appear at the zeros, the y-intercept and the maximum.",
+        "Click the top dot and read its coordinates.",
+        "Line 2: type that point in parentheses, like (x,y) with the numbers you read.",
+        "The maximum value of f is the y-coordinate of that point."
+      ],
+      "check": {
+        "type": "point",
+        "answer": [
+          1,
+          18
+        ]
+      },
+      "when_faster": "Clicking beats hand work when the numbers are messy or the question asks for several features at once; when the function is already in vertex form, like f(x) = 2(x - 1)^2 + 3, read the vertex straight off the equation."
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s04-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s04-check-min"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s04-check-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s04-check-order"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Features check",
+      "skills": [
+        "BOTH-MATH-U00-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Zeros, vertex, max and min",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Show the features",
+              "d": "type y = f(x) and click the curve"
+            },
+            {
+              "t": "Zero",
+              "d": "a dot on the x-axis; answer with its x",
+              "ex": "(6, 0) means a zero at 6"
+            },
+            {
+              "t": "Max or min value",
+              "d": "the y of the turning point",
+              "ex": "(1, 18): the maximum value is 18"
+            },
+            {
+              "t": "When or where",
+              "d": "the x of the turning point"
+            },
+            {
+              "t": "Other letters",
+              "d": "retype h(t) using x"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U00-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u00-s04-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each question to the number you read from Desmos.",
+      "explanation": "A value of f is a y-coordinate; where or when it happens is an x-coordinate. Zeros are inputs that make f equal 0, so they are x-values on the x-axis. The y-intercept is the output at x = 0.",
+      "data": {
+        "left": [
+          "What is the maximum value of f?",
+          "For what value of x does f reach its maximum?",
+          "What are the zeros of f?",
+          "What is the y-intercept of the graph of f?"
+        ],
+        "right": [
+          "the y-coordinate of the vertex",
+          "the x-coordinate of the vertex",
+          "the x-coordinates where the graph meets the x-axis",
+          "the y-coordinate where the graph meets the y-axis",
+          "the slope of the graph at the vertex"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S04",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s04-check-min",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "The function g is defined by g(x) = x^2 + 8x - 20. What is the minimum value of g?",
+      "explanation": "Graph y = x^2 + 8x - 20 and click it. The gray dots are (-10, 0), (2, 0), (0, -20) and the minimum (-4, -36). The minimum value is the y-coordinate: -36. By hand: x = -8/2 = -4, and g(-4) = 16 - 32 - 20 = -36.",
+      "choices": [
+        "-4",
+        "-36",
+        "-20",
+        "-10"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "2": "wrong_feature",
+        "3": "wrong_feature"
+      },
+      "feedback": {
+        "0": "That is where the minimum happens, the x-coordinate of the vertex.",
+        "2": "That is the y-intercept, g(0).",
+        "3": "That is a zero, where g(x) = 0."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S04",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s04-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "A student uses Desmos on a height question. Which step has the mistake?",
+      "explanation": "Hitting the ground means h(t) = 0, a zero. The positive zero is t = 4. The top of the curve, (1.5, 100), is the maximum height. Check: -16(16) + 48(4) + 64 = -256 + 192 + 64 = 0.",
+      "data": {
+        "setup": {
+          "lines": [
+            "A ball's height, in feet, t seconds after it is thrown is h(t) = -16t^2 + 48t + 64.",
+            "How many seconds after it is thrown does the ball hit the ground?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Retype with x in place of t.",
+            "m": "y=-16x^2+48x+64"
+          },
+          {
+            "t": "Click the curve. Gray dots appear.",
+            "m": "(-1, 0), (0, 64), (1.5, 100), (4, 0)"
+          },
+          {
+            "t": "The ball hits the ground at the top of the curve.",
+            "m": "t = 1.5"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "The ground is height 0, so use the positive zero: t = 4.",
+        "trap": "wrong_feature"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u00-s04-check-order",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "A question gives a function of t. Put the Desmos steps in order.",
+      "explanation": "Desmos graphs y in terms of x, so retype first. Then zoom so the features are on screen, click the dot you need, and read its label.",
+      "data": {
+        "items": [
+          "Click the gray dot the question asks about (the turning point or an intercept)",
+          "Retype the function using x in place of t",
+          "Read the coordinate the question asks for from the label that appears",
+          "Zoom out until the turning point and the x-intercepts are on screen"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S04",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s04-mastery-1",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "The function f is defined by f(x) = 3x^2 - 12x + 7. What is the minimum value of f?",
+      "explanation": "Graph y = 3x^2 - 12x + 7 and click the lowest point: (2, -5). The minimum value is -5. By hand: x = 12/6 = 2, and f(2) = 12 - 24 + 7 = -5.",
+      "choices": [
+        "-5",
+        "2",
+        "7",
+        "-12"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_quantity",
+        "2": "wrong_feature"
+      },
+      "feedback": {
+        "1": "That is where the minimum happens (the x-coordinate). The question asks for the value.",
+        "2": "That is the y-intercept, f(0).",
+        "3": "That is a coefficient from the equation, not a value of f."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S04",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s04-mastery-2",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The function p is defined by p(x) = -x^2 + 10x - 16. What is the larger zero of p?",
+      "explanation": "Graph y = -x^2 + 10x - 16 and click it. It meets the x-axis at (2, 0) and (8, 0), so the larger zero is 8. The top of the curve, (5, 9), is the maximum, not a zero. By hand: -(x - 2)(x - 8) = 0.",
+      "spr_answers": [
+        "8"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S04",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s04-mastery-3",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A company's profit, in dollars, from selling x units is P(x) = -2x^2 + 120x - 1000. How many units should it sell to make the most profit?",
+      "explanation": "Graph y = -2x^2 + 120x - 1000 and zoom out until the top shows: the maximum is (30, 800). The question asks how many units, the x-coordinate: 30. By hand: x = -120/(2(-2)) = 30.",
+      "choices": [
+        "30",
+        "800",
+        "10",
+        "50"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_quantity",
+        "2": "wrong_feature",
+        "3": "wrong_feature"
+      },
+      "feedback": {
+        "1": "That is the largest profit in dollars, the y-coordinate. The question asks for the number of units.",
+        "2": "That is a zero: at 10 units the profit is $0.",
+        "3": "That is a zero: at 50 units the profit is $0 again."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S04",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s04-mastery-4",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "The function f is defined by f(x) = (x - 3)(x + 5). What is the vertex of the graph of f?",
+      "explanation": "Graph y = (x - 3)(x + 5) and click the lowest point: (-1, -16). By hand: the zeros are 3 and -5, the vertex is halfway between them at x = -1, and f(-1) = (-4)(4) = -16.",
+      "choices": [
+        "(-1, -16)",
+        "(1, -16)",
+        "(-1, -15)",
+        "(3, -5)"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "wrong_feature",
+        "3": "wrong_feature"
+      },
+      "feedback": {
+        "1": "The sign of x is flipped. The vertex is halfway between the zeros 3 and -5, at x = -1.",
+        "2": "-15 is the y-intercept, f(0). At x = -1, f is -16.",
+        "3": "3 and -5 are the two zeros, not a point on the graph."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S04",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s04-mastery-5",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "The function h is defined by h(x) = x^3 - 3x. The graph of h has a local maximum (a turning point at the top of a hump). What is the value of h at that point?",
+      "explanation": "Graph y = x^3 - 3x and click it. Gray dots show the turning points (-1, 2) and (1, -2). The hump on the left peaks at (-1, 2), so the value is 2.",
+      "choices": [
+        "2",
+        "-1",
+        "-2",
+        "0"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_quantity",
+        "2": "wrong_feature",
+        "3": "wrong_feature"
+      },
+      "feedback": {
+        "1": "That is where the local maximum happens, the x-coordinate.",
+        "2": "(1, -2) is the local minimum, the bottom of the dip.",
+        "3": "0 is a zero of h, where the graph crosses the x-axis."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is a zero of a function, on the graph?",
+      "back": "An x where the graph meets the x-axis (y = 0)."
+    },
+    {
+      "front": "Maximum value: x or y?",
+      "back": "y. When or where it happens is x.",
+      "example": "Top at (3, 80): max value 80, at x = 3"
+    },
+    {
+      "front": "How do you see the vertex in Desmos?",
+      "back": "Type y = f(x), click the curve, click the turning point dot."
+    },
+    {
+      "front": "The problem uses h(t). What do you type?",
+      "back": "The same function with x in place of t."
+    }
+  ]
+}

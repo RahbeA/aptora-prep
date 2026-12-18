@@ -1,0 +1,704 @@
+{
+  "slug": "both-math-mean-median-and-mode",
+  "title": "Mean, median and mode",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U08",
+  "skill_ids": [
+    "BOTH-MATH-U08-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "data_explorer"
+  ],
+  "videos": [
+    "BOTH-MATH-U08-S01-EXP-01",
+    "BOTH-MATH-U08-S01-WALK-01",
+    "BOTH-MATH-U08-S01-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Sort before you find the middle.",
+      "code": "unsorted_median",
+      "body": "The median is the middle of the data in order. Taking the middle of the list as it's printed only works by luck. Test writers print the data out of order on purpose, and the unsorted middle is always one of the choices.",
+      "wrong": [
+        {
+          "m": "12, 7, 15, 7, 9. Find the median.",
+          "note": "printed out of order"
+        },
+        {
+          "m": "Middle of the list: 15",
+          "note": "not sorted yet"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Sorted: 7, 7, 9, 12, 15. Median: 9",
+          "note": "sort first, then count in"
+        }
+      ],
+      "fix": [
+        "Rewrite the data from least to greatest.",
+        {
+          "t": "Odd count",
+          "d": "the median is the single middle value"
+        },
+        {
+          "t": "Even count",
+          "d": "average the two middle values"
+        },
+        "Cross off one value from each end until you meet in the middle."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Three ways to say \"typical.\"",
+      "body": [
+        "**Mean:** add the values and divide by how many there are. If you know the mean and the count, you know the total: total = mean x count. Most mean questions are really total questions.",
+        "**Median:** sort the data, then take the middle value. With an even number of values, average the two in the middle.",
+        "**Mode:** the value that appears most often. A data set can have more than one mode, or none.",
+        "**Combining groups:** the mean of two groups together is not the average of their means unless the groups are the same size. Add the totals, then divide by the total count."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Data: 4, 6, 6, 9, 15",
+            "Value",
+            "How"
+          ],
+          "rows": [
+            [
+              "Mean",
+              "8",
+              "(4 + 6 + 6 + 9 + 15) / 5 = 40 / 5"
+            ],
+            [
+              "Median",
+              "6",
+              "middle of 5 sorted values"
+            ],
+            [
+              "Mode",
+              "6",
+              "appears twice"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** both tests ask these directly and inside tables and dot plots. The SAT also asks how an outlier changes the mean and the median: the mean moves toward it, while the median barely moves."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Mean, median and mode",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U08-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Mean: add the values, divide by how many. Total = mean x count.",
+        "Median: sort first, then take the middle; with an even count, average the two middle values.",
+        "Mode: the value that appears most often.",
+        "To combine groups, add the totals and divide by the total count."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Sort first.",
+      "setup": {
+        "lines": [
+          "Find the median of these five values: 12, 7, 15, 7, 9.",
+          "A. 7",
+          "B. 9",
+          "C. 10",
+          "D. 15"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Sort the data.",
+          "m": "7, 7, 9, 12, 15"
+        },
+        {
+          "t": "Five values, so the median is the 3rd.",
+          "m": "9"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A is the mode. C is the mean (50 / 5). D is the middle of the unsorted list."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 9"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Work with totals.",
+      "setup": {
+        "lines": [
+          "The mean of 6 numbers is 14. When a seventh number is added to the list, the mean of the 7 numbers is 15. What is the seventh number?",
+          "A. 1",
+          "B. 15",
+          "C. 21",
+          "D. 29"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Total of the first 6.",
+          "m": "6 x 14 = 84"
+        },
+        {
+          "t": "Total of all 7.",
+          "m": "7 x 15 = 105"
+        },
+        {
+          "t": "The new number is the difference.",
+          "m": "105 - 84 = 21"
+        },
+        {
+          "t": "Check.",
+          "m": "(84 + 21) / 7 = 105 / 7 = 15"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A is the change in the mean. B is the new mean. D adds the two means."
+        },
+        {
+          "t": "Answer",
+          "m": "C. 21"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "Find the mean and the median of the quiz scores 88, 92, 75, 95, 80.",
+      "expressions": [],
+      "viewport": {
+        "xmin": -10,
+        "xmax": 10,
+        "ymin": -10,
+        "ymax": 10
+      },
+      "steps": [
+        "Type L=[88,92,75,95,80] to store the list.",
+        "On the next line, type mean(L). Desmos shows the mean.",
+        "On the next line, type median(L). Desmos sorts for you."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 86
+      },
+      "when_faster": "Desmos wins on long lists and messy numbers, and median() sorts for you; for a mean of three or four small numbers, or any question about totals, working by hand is faster."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Mean, median and mode: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U08-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: 12 students averaged 85 and 8 students averaged 75. What is the mean for all 20?",
+        "Totals: 12 x 85 = 1,020 and 8 x 75 = 600.",
+        "All 20: (1,020 + 600) / 20 = 1,620 / 20 = 81.",
+        "Averaging the means, (85 + 75) / 2 = 80, ignores that the groups are different sizes."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Mean, median and mode: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U08-S01-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: what is the median of 4, 10, 6, 8, 2, 12?",
+        "Sort: 2, 4, 6, 8, 10, 12.",
+        "Six values, so there are two middle values: 6 and 8.",
+        "Median: (6 + 8) / 2 = 7. A median doesn't have to be one of the data values."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Mean and median",
+      "engine": "data_explorer",
+      "prompt": "Drag the bars and watch the mean and median move. Then pull one bar far up and see which one follows it.",
+      "config": {
+        "modes": [
+          "bar"
+        ],
+        "start": {
+          "mode": "bar"
+        },
+        "values": [
+          4,
+          6,
+          6,
+          9,
+          15
+        ],
+        "goals": [
+          {
+            "text": "Make the mean exactly 10",
+            "when": {
+              "mean": 10
+            }
+          },
+          {
+            "text": "Pull the mean at least 5 above the median",
+            "when": {
+              "gap": {
+                "min": 5
+              }
+            }
+          }
+        ],
+        "win": "One big value drags the mean toward it; the median hardly moves."
+      }
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s01-check-mode"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s01-check-median-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s01-check-weighted-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s01-check-names"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Mean, median and mode check",
+      "skills": [
+        "BOTH-MATH-U08-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Mean, median and mode",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Mean",
+              "d": "sum / count; total = mean x count"
+            },
+            {
+              "t": "Median",
+              "d": "sort first; middle value, or the average of the two middle values"
+            },
+            {
+              "t": "Mode",
+              "d": "the most frequent value"
+            },
+            {
+              "t": "Groups",
+              "d": "add the totals, divide by the total count",
+              "ex": "3 at 10 and 5 at 18: 120 / 8 = 15"
+            },
+            {
+              "t": "Frequency table",
+              "d": "multiply each value by its count before adding"
+            },
+            {
+              "t": "Outlier",
+              "d": "pulls the mean toward it; the median barely moves"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U08-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s01-check-mode",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "What is the mode of the data set 4, 9, 4, 6, 9, 9, 2?",
+      "choices": [
+        "3",
+        "6",
+        "4",
+        "9"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "wrong_statistic",
+        "2": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "3 is how many times the mode appears. The mode is the value itself.",
+        "1": "6 is the median (2, 4, 4, 6, 9, 9, 9).",
+        "2": "4 appears twice, but 9 appears three times."
+      },
+      "explanation": "9 appears three times, more than any other value, so the mode is 9."
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s01-check-median-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "The median of 8, 3, 11, 5, 6 is the middle number, ",
+          "11",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "6",
+            "5",
+            "11"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "unsorted_median"
+      },
+      "explanation": "Sorted, the data are 3, 5, 6, 8, 11, so the median is 6. 11 is the middle of the list only as printed."
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s01-check-weighted-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "A store sold 10 shirts at $20 each and 30 shirts at $12 each.",
+            "What was the mean price of the shirts sold?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "List the prices.",
+            "m": "$20 and $12"
+          },
+          {
+            "t": "Average the two prices.",
+            "m": "(20 + 12) / 2 = $16"
+          },
+          {
+            "t": "Answer",
+            "m": "$16"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "(10 x 20 + 30 x 12) / 40 = 560 / 40 = $14",
+        "trap": "unweighted_mean"
+      },
+      "explanation": "Three times as many shirts sold at $12, so the mean must be closer to 12. Total: 10 x 20 + 30 x 12 = 560 dollars for 40 shirts, so the mean is $14."
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s01-check-names",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "Match each description to its name.",
+      "data": {
+        "left": [
+          "the middle value once the data are sorted",
+          "the sum divided by the number of values",
+          "the value that appears most often"
+        ],
+        "right": [
+          "mean",
+          "range",
+          "mode",
+          "median"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "explanation": "Median is the middle, mean is the sum over the count, and mode is the most frequent value. Range (greatest minus least) measures spread, not center."
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s01-mastery-missing-value",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The mean of 4 numbers is 15. Three of the numbers are 12, 20 and 9. What is the fourth number?",
+      "choices": [
+        "101",
+        "19",
+        "15",
+        "41"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_operation",
+        "2": "wrong_quantity",
+        "3": "partial_step"
+      },
+      "feedback": {
+        "0": "101 adds 41 to the total. Subtract it.",
+        "2": "15 is the mean of all four, not the missing number.",
+        "3": "41 is the sum of the three you know. Subtract it from 60."
+      },
+      "explanation": "The total is 4 x 15 = 60. The three known numbers add to 41, so the fourth is 60 - 41 = 19."
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S01",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u08-s01-mastery-even-median",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Find the median of 14, 3, 11, 22, 6 and 17.",
+      "choices": [
+        "16.5",
+        "11",
+        "12.5",
+        "about 12.2"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "unsorted_median",
+        "1": "partial_step",
+        "3": "wrong_statistic"
+      },
+      "feedback": {
+        "0": "16.5 averages 11 and 22, the middle of the unsorted list.",
+        "1": "With six values, average the two middle ones: 11 and 14.",
+        "3": "About 12.2 is the mean, 73 / 6."
+      },
+      "explanation": "Sorted: 3, 6, 11, 14, 17, 22. With six values, average the 3rd and 4th: (11 + 14) / 2 = 12.5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s01-mastery-frequency-table",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "Twenty students reported how many books they read over the summer, as shown in the table. On average, how many books did each student read?",
+      "choices": [
+        "1.5",
+        "5",
+        "1",
+        "1.1"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "unweighted_mean",
+        "1": "wrong_table_value",
+        "2": "wrong_statistic"
+      },
+      "feedback": {
+        "0": "1.5 averages 0, 1, 2 and 3 as if each were one student. Weight each by its count.",
+        "1": "5 is the mean of the counts, 20 / 4.",
+        "2": "1 is the median (the 10th and 11th students both read 1 book)."
+      },
+      "table": {
+        "headers": [
+          "Books read",
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            "Students",
+            "6",
+            "8",
+            "4",
+            "2"
+          ]
+        ]
+      },
+      "explanation": "Total books: 0(6) + 1(8) + 2(4) + 3(2) = 0 + 8 + 8 + 6 = 22. Mean: 22 / 20 = 1.1 books per student."
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s01-mastery-outlier",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "A data set is 12, 15, 15, 18, 20. If the 20 is replaced by 70, which statement is true?",
+      "choices": [
+        "The mean increases by 10, and the median does not change.",
+        "The mean and the median both increase by 10.",
+        "The mean increases by 50, and the median does not change.",
+        "The mean does not change, and the median increases."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_statistic",
+        "2": "partial_step",
+        "3": "wrong_statistic"
+      },
+      "feedback": {
+        "1": "The sorted middle value is still 15.",
+        "2": "The total goes up by 50; the mean goes up by 50 / 5.",
+        "3": "Mean and median are swapped: the mean follows the big value."
+      },
+      "explanation": "The total goes up by 50, so the mean goes up by 50 / 5 = 10 (from 16 to 26). The middle value is still 15, so the median doesn't change."
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s01-mastery-combine-groups",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "The mean of 3 numbers is 10, and the mean of 5 other numbers is 18. What is the mean of all 8 numbers?",
+      "choices": [
+        "14",
+        "15",
+        "13",
+        "120"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "unweighted_mean",
+        "2": "unweighted_mean",
+        "3": "partial_step"
+      },
+      "feedback": {
+        "0": "14 averages the two means, but the groups are different sizes.",
+        "2": "13 swaps the group sizes: (5 x 10 + 3 x 18) / 8.",
+        "3": "120 is the total. Divide by 8."
+      },
+      "explanation": "Totals: 3 x 10 = 30 and 5 x 18 = 90. All 8: (30 + 90) / 8 = 120 / 8 = 15."
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s01-mastery-mean-equals-median",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "The numbers 3, 8, x, 10, 15 are listed from least to greatest. The mean of the five numbers equals their median. What is the value of x?",
+      "choices": [
+        "7.2",
+        "36",
+        "9",
+        "45"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "dropped_term",
+        "1": "wrong_quantity",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "7.2 is 36 / 5, which leaves x out of the sum.",
+        "1": "36 is the sum of the four known numbers.",
+        "3": "45 is the sum of all five once x = 9. The question asks for x."
+      },
+      "explanation": "The list is in order, so the median is x. The mean is (3 + 8 + x + 10 + 15) / 5 = (36 + x) / 5. Set (36 + x) / 5 = x: 36 + x = 5x, so 4x = 36 and x = 9. It fits between 8 and 10."
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s01-mastery-remove-value",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The mean of 6 numbers is 8. When one of the numbers, 20, is removed, what is the mean of the remaining 5 numbers?",
+      "spr_answers": [
+        "5.6",
+        "28/5"
+      ],
+      "explanation": "The total of the 6 is 6 x 8 = 48. Remove 20: 48 - 20 = 28. The mean of the other 5 is 28 / 5 = 5.6."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "How do you find a missing value from a mean?",
+      "back": "Total = mean x count, then subtract the values you know"
+    },
+    {
+      "front": "Median of an even number of values?",
+      "back": "Average the two middle values",
+      "example": "2, 4, 6, 8: median 5"
+    },
+    {
+      "front": "First step for any median?",
+      "back": "Sort the data"
+    },
+    {
+      "front": "Mean of two groups of different sizes?",
+      "back": "Add the totals, then divide by the total count. Don't average the means."
+    },
+    {
+      "front": "Which moves more with an outlier: mean or median?",
+      "back": "The mean"
+    }
+  ]
+}

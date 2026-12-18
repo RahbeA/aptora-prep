@@ -61,7 +61,11 @@ The backfill reconciles against it. A rolled-back answer rolls back its knowledg
   - Once `interactives.csv` lists the game, every `skill` must be mapped to it.
   - `correct` must be a boolean.
   - `seconds` must be a finite number of 0 or more (JSON `1e400`, `Infinity` and `NaN` are rejected); it is capped at 600.
-  - `choices` must be 0 (typed) or 2 to 6. It defaults to 2.
+  - `choices` is optional and must be 0 (typed) or 2 to 6. The server decides the value used (`services.GAME_CHOICES`), because fewer options means a bigger guess and weaker evidence, and a client must not inflate it:
+    - games with a fixed option count use that count (A or B: 2), whatever the client sends;
+    - games whose items have up to n options (duplicates removed) use the smaller of the client's value and n, or 3 when the client sends nothing;
+    - a game missing from the map counts as 2;
+    - 0 (typed) is refused for games without typed answers, which today is all of them.
   - Any bad result rejects the whole round.
 - **Caps:**
   - At most 60 results per round.
@@ -174,19 +178,47 @@ All access to skills, prerequisites, question tags and game mappings goes throug
 | `skills_for_test("ACT"\|"SAT")` | That test's own skills plus every BOTH skill |
 | `prerequisites(code)` | Every edge as `Prerequisite(skill, prerequisite, strength)` |
 | `hard_prerequisites(code)` | The codes of the hard prerequisites |
-| `question_tags(question)` | `QuestionTags(primary, secondary, difficulty 1-5, choices, trap_codes, desmos_able, est_seconds, test_format)`, or `None` if the question has no course-map skill yet |
+| `question_tags(question)` | `QuestionTags(primary, secondary, difficulty 1-5, choices, trap_codes, desmos_able, est_seconds, test_format)`, or `None` if the question has no course-map skill yet. `test_format` is the exam the question was written for, `ACT` or `SAT`, never `BOTH`. That is the same rule K0 uses (`question_exam`). |
+| `est_seconds(tags, test, section)` | The tag, else the section's official pace (`DEFAULT_SECONDS`) |
 | `game_skills(game)` | The set of skills a game is mapped to, or `None` if it isn't mapped yet |
 | `clear_cache()` | Drops cached content |
 
-**Today (`SOURCE = "fixtures"`).** `FixtureProvider` reads exact copies of `course-map.csv`, `prerequisites.csv` and `question-skill-map.csv` in `backend/knowledge/fixtures/`.
+**Fixtures.** `FixtureProvider` reads exact copies of `course-map.csv`, `prerequisites.csv` and `question-skill-map.csv` in `backend/knowledge/fixtures/`.
 - `content/` is not in the Docker image, which is why the copies exist.
 - `manage.py sync_knowledge_fixtures` refreshes them, and a test fails if they drift from `content/course-map/`.
 - Question tags join `question-skill-map.csv` (by `Question.slug`) with fields `learning.Question` already has: `difficulty`, `kind`, `choices` and `distractors` (the trap codes).
 - `desmos_able` and `est_seconds` are `None` until K0.
-- `test_format` is the primary skill's `test`.
 - Game mappings come from `interactives.csv` once Lane 5 adds it. Until then any non-whole-test course-map skill is accepted.
 
-**After K0 (`SOURCE = "db"`).** `DatabaseProvider` reads the K0 tables and exposes the same attributes. It is a stub today, because it will be written against K0's merged field names. Switching needs no data migration, because rows are keyed on the same codes.
+**Source selection (`SOURCE = "db"`, the default).** `provider()` returns `DatabaseProvider` when K0's schema exists, `import_course_map` has loaded course-map skills, **and** `apply_skill_crosswalk` has tagged the questions: no question that `question-skill-map.csv` maps may have a null `map_skill`. Between the two importers, or if the crosswalk failed, the database would tag nothing (the reviewer saw a composite of 17 instead of 32). So the fixtures stay the source, and the log says how many questions are untagged. Otherwise it falls back to `FixtureProvider`, which covers a fresh database, the test database and a branch without K0. `SOURCE = "fixtures"` forces the CSVs.
+- Secondary skills come from one bulk map built with the provider. A caller that `prefetch_related("secondary_skills")` (the predictor and behavior collection do) is read from its prefetch instead, so questions newer than the cache cost no extra query each.
+- Deploy order: the loaders (`load_act_diagnostic` and others) run before `apply_skill_crosswalk` on every boot, so questions they recreate get tagged again. #34's `deploy/start.sh` already runs loaders, then `import_course_map`, then `apply_skill_crosswalk`. A `map_skill` id the provider hasn't seen is looked up once and remembered, a miss included.
+- The choice and the data are cached per process for `CACHE_SECONDS` (300). The importers run in their own process, so web workers pick up a new import within five minutes without a restart. `content.clear_cache()` drops the cache at once in the current process (tests use it).
+- A rebuild reads every table inside the rebuild lock (`provider.load()`) before any thread can see the new provider, so no request builds one lazily.
+- Each HTTP request reads one snapshot: the first `provider()` call in a request pins that provider until `request_finished` (signals connected in `KnowledgeConfig.ready`), so a refresh mid-request can't mix two versions of the course map.
+- Knowledge tests that build questions from CSV slugs force fixtures in `setUpModule`.
+- `tests_db_provider.py` runs only when K0's fields exist. It imports the course map and the A01 crosswalk and checks that the DB provider matches the fixtures exactly:
+  - 271 skills and whole-test flags;
+  - 214 prerequisite edges, with legacy edges ignored;
+  - tags for all 131 A01 questions;
+  - the same prediction.
+
+**`DatabaseProvider` (K0, as merged in #20):**
+
+| Data | Where it comes from |
+|---|---|
+| Skills | `Skill` rows with `code` not null (62 legacy rows have none). Section from `Skill.section_code`, unit from `Skill.domain.code`, whole-test from `Skill.is_whole_test` or `Domain.is_whole_test`. |
+| Prerequisites | `SkillPrerequisite.skill` / `.prerequisite` / `.strength` (DB columns `from_skill_id` / `to_skill_id`), where both ends have a code. The table also holds 41 legacy edges. |
+| Question skill | `Question.map_skill.code`, not `Question.skill` (that stays the legacy app skill) |
+| Secondary skills | `Question.secondary_skills` with a code |
+| Other question tags | `desmos_able`, `est_seconds` (null until Lane 5 tags them; see `est_seconds()`), `test_format` (ACT or SAT, filled from the exam; the fixtures now follow the same rule) |
+| Trap codes | `Question.distractors` |
+| Difficulty | easy/medium/hard, mapped to 2/3/4 |
+| Game mappings | No table exists for `interactives.csv`, so they still come from the fixture copy |
+
+For the recommender, two things still to note:
+- The skill-to-lesson link is `Skill.lesson_slug`.
+- Only videos with `status == "published"` count as available.
 
 ### What K0 must provide (Lane 2)
 
@@ -203,28 +235,282 @@ The original request:
 | Trap codes | Stay in `Question.distractors` (`{"<choice index>": code}`) |
 | Difficulty | 1-5, or keep `easy`/`medium`/`hard` |
 
-What K0 (#20, in review) does, and what the `DatabaseProvider` PR will read:
+What K0 (#20, merged) provides, and what `DatabaseProvider` reads:
 - **Question skill:** K0 keeps `Question.skill_id` as it is and adds `Question.map_skill_id` (FK to the course-map `Skill`). The provider reads `map_skill_id`, not `skill_id`.
 - **Prerequisites:** `SkillPrerequisite(skill, prerequisite, strength)`, filtered on `skill__code__isnull=False`.
 - **Units:** `Domain.code` is the unit. `Domain.is_whole_test` marks U90/U99.
 - **Difficulty:** stays `easy`/`medium`/`hard`, mapped to 2/3/4.
+- **Legacy rows:** skills need `code__isnull=False`, because 62 legacy rows have no code. `SkillPrerequisite` also holds 41 legacy edges, so filter on both ends having a code. The attributes are `skill`/`prerequisite`/`strength`; the DB columns are `from_skill_id`/`to_skill_id`.
+- **Sections and whole-test:** section is `Skill.section_code`. Whole-test is `Skill.is_whole_test` or `Domain.is_whole_test`.
+- **`test_format`:** K0 fills it from the exam, so it is ACT or SAT, never BOTH. The fixture provider now does the same (`question_exam`).
+- **Tags still null:** `desmos_able` and `est_seconds` stay null until Lane 5 tags them. Pacing uses the section's official pace instead, and the Desmos flags skip untagged items.
+- **Recommender inputs:** the lesson for a skill is `Skill.lesson_slug`. Only `Video.status == "published"` counts as available.
+- **Game mappings:** no DB table exists for `interactives.csv`, so the CSV fixture stays.
+- **Where the provider lives:** `DatabaseProvider` (with `SOURCE = "db"` and fallback to the fixtures) shipped in [KM-db] after K0 merged.
 
-## 6. Not now
+## 6. Behavior signals (`knowledge/behavior.py`)
+
+`GET /api/knowledge/behaviors/?test=ACT|SAT` returns the flags per section, with the evidence behind each one. The flags are the fixed list from CONTENT_PLAN section 8.
+
+**Evidence.** The student's most recent 200 answers on that test:
+- **Sittings:** any answer with an `attempt`, or source `diagnostic`, `full_length` or `section`.
+- **Timed practice:** practice answers that carry `time_ms`.
+- **Excluded:** untimed practice, other tests' questions (by `test_format`), and whole-test skills.
+- **Blanks in ACT-DX1:** ACT-DX1 writes an answer row only when a choice is picked. So in a submitted diagnostic, questions from served modules that have no row count as blanks.
+
+**Expected time.** A question's `est_seconds`. Until Lane 5 tags it (null everywhere today), the section's official pace from `content.DEFAULT_SECONDS` is used instead:
+
+| Test | Section | Format | Seconds per question |
+|---|---|---|---|
+| ACT | English | 50 questions in 35 min | 42 |
+| ACT | Math | 45 questions in 50 min | 67 |
+| ACT | Reading | 36 questions in 40 min | 67 |
+| ACT | Science | 40 questions in 40 min | 60 |
+| SAT | RW | 54 questions in 64 min | 71 |
+| SAT | Math | 44 questions in 70 min | 95 |
+
+| Flag | Rule (per section) |
+|---|---|
+| `pacing_too_slow` | At least 10 timed answers, and Σ actual / Σ expected ≥ 1.25, with each item's time capped at 3× its expected time |
+| `pacing_too_fast` | At least 10 timed answers, ratio ≤ 0.6, and accuracy under 70% |
+| `blanks_left` | 2 or more blanks (neither test penalizes a guess) that are at least 5% of the section's items |
+| `careless_errors` | At least 8 "should get it" items, where the item's skill has `p_known` ≥ 0.7 (an easy miss on a weak skill is weakness, not carelessness); at least 3 misses; miss rate ≥ 20% |
+| `trap_prone` | The same trap code (from `Question.distractors`) picked 3 or more times |
+| `desmos_underused` | At least 5 `desmos_able = true` items with recorded Desmos use, used on under 30% of them |
+| `desmos_overused` | At least 5 `desmos_able = false` items with recorded use, used on 50% or more of them |
+| `passage_time_overrun` | 2 or more passages (3+ timed questions each, in one sitting) taking ≥ 1.5× their expected time (item times capped as for pacing) |
+
+**Desmos flags need two things that don't exist yet:**
+- The `desmos_able` tag, which is null until Lane 5 fills it.
+- A per-answer record of Desmos use, `Answer.response["desmos_used"]` (bool). This is requested from Lane 2's runner.
+
+Untagged items are skipped, so these two flags stay off until both exist.
+
+**Capped item time.** `time_ms` comes from the client and has no upper bound, so one question left open in an idle tab could flag a whole section (9 × 60 s plus 1 × 3600 s is a 6.2× ratio). Each item therefore counts for at most `ITEM_TIME_CAP = 3` times its expected seconds, and the pacing ratio leaves out the single slowest and the single fastest item (by capped/expected), so neither one idle question nor one instant guess decides the flag. With K0's per-question `est_seconds`, one idle 300-second item would otherwise still decide a 10-item section (9 × 30 s plus that item is 2.05×). Lane 2 has also been asked to put a `max_value` on `time_ms`.
+
+**Acceptance:** a student who averages 1.5× `est_seconds` on ACT Math gets `pacing_too_slow` for MATH, with `time_ratio` 1.5.
+
+## 7. Score predictor (`knowledge/predictor.py`)
+
+`GET /api/knowledge/predicted-score/?form=A01` is labeled "Aptora predicted score". It carries a note that it is an estimate on the ACT 1-36 scale and not an official ACT score (decision 11). It is ACT only, because there are no SAT practice forms yet.
+
+**Reference form.** `form` if given, else A01, else the first ACT form with active English, Math and Reading score tables.
+
+**P(correct) per question:**
+- `P = p_eff·(1 − slip) + (1 − p_eff)·guess`.
+- `p_eff` is the primary skill's `p_known`, times `(0.5 + 0.5·p_known)` for each secondary skill (half weight, as in updates).
+- Slip and guess are the item's difficulty-adjusted values (section 3).
+- **Predictive slip is `PREDICT_SLIP_SCALE = 0.2` times the tracking slip**, so 0.02 on a typical item.
+  - **Why tracking slip is pessimistic:** BKT's tracking slip (0.1) is deliberately high. It absorbs noise in practice data and keeps one wrong answer from collapsing a strong estimate.
+  - **Why prediction needs its own:** prediction needs a calibrated P(correct). A student who has truly mastered a skill misses its test items far less often than 1 in 10. With the tracking slip, mastering everything would predict about 90% raw, which is about 31 on A01.
+  - **Result:** with the scaled slip, `p_known = 1` predicts 35 on A01 (E 35, M 36, R 35).
+  - **Calibration:** the constant is a launch guess. It gets calibrated, together with the rest of the predictor, against students' spring 2027 Kentucky ACT results (section 8).
+
+**Section score.**
+- Expected raw = Σ P, and variance = Σ P(1 − P).
+- The scale score is read from the form's active `ScoreTable`, linear between whole raw scores.
+- The range is the expected raw ± 1 standard deviation.
+- `.5` rounds up.
+
+**Composite.** The rounded average of the E, M and R scores. Science is left out, per decision 5. The range is ± 1 composite SD around the unrounded mean, where composite SD = √(Σ section variances) / 3 in scale space. Each section's scale SD is half the scale width of its ± 1 SD raw range. Averaging the section bounds would assume the three sections move together and overstate the range. The bounds always include the score and stay within 1–36.
+
+**Most points if mastered.**
+- For each skill on the section (primary or secondary), the scale-point gain if its `p_known` were 1.
+- The top 3 are listed, with gain, number of questions and `p_known`.
+- Frequent, weak skills win.
+- Whole-test skills are never listed.
+
+**Acceptance on A01:**
+- `p_known = 1` everywhere predicts 35.
+- `p_known = 0` everywhere predicts 9, which is chance: Σ 1/choices raw converts to 9-10.
+- The top skill is the section's most frequent weak skill.
+
+**On the Progress page** (`components/app/KnowledgeProgress.tsx`):
+- **Aptora predicted score (ACT).** The composite with its range, each section with its range, and up to 3 skills per section worth at least 0.1 section points if mastered. The note says it isn't an official ACT score.
+  - `predicted-score/` also returns `evidence` (the sum of `n_obs`) and `ready`. `ready` is False below `SHOW_FROM_OBSERVATIONS` (10).
+  - Until then the page says to answer a few more questions; it never shows a score with no evidence behind it.
+- **Test habits.** `behaviors/` also returns `habits` (`recommender.habits`). Each raised flag comes with its label, the same one-sentence evidence the recommender uses, and its fix:
+  - the strategy unit or Desmos video;
+  - otherwise a timed set, for pacing flags.
+  The section is hidden until the student has timed answers on that test.
+
+## 8. Recommender (`knowledge/recommender.py`)
+
+`GET /api/knowledge/next-up/` (students only) returns one pick for the home hub:
+
+```json
+{"test": "ACT", "basis": "predicted_points",
+ "daily_goal": {"minutes": 30, "done": 12, "met": false},
+ "pick": {"kind": "lesson", "title": "Lesson: Factoring", "minutes": 10, "to": "/app/lessons/...",
+          "skill": "BOTH-MATH-U04-S03", "for_skill": "BOTH-MATH-U05-S01", "points": 0.4,
+          "reason": "Factoring comes first: it's a prerequisite for Solving quadratics by factoring, which could add about 0.4 points to your predicted ACT composite."}}
+```
+
+`kind` is one of `diagnostic`, `full_length`, `review`, `timed_set`, `lesson`, `video`, `game` or `practice`. `start`, when present, is the POST body for `/api/learning/practice/sessions/`. `pick` is `null` when nothing can be assigned. The test is the student's `StudyProfile.primary_exam` (the lead exam for "Both"; the SAT when there is no profile or the student is unsure).
+
+**Order of decisions.**
+1. **Diagnostic.** If the student has no submitted diagnostic for their test, the pick is the diagnostic: take it, or finish the one in progress. Without one there is no evidence to rank by.
+2. **Full-length test (ACT).** This switches on only once T1's `/api/learning/act-tests/` route resolves. A test in progress is finished first. Otherwise one is due when all of these hold:
+   - the test date is 8 to 56 days away (none in the last 7 days: test week is review and timed work, `FULL_LENGTH_MIN_DAYS_LEFT = 7`);
+   - the last full-length was 14 or more days ago, or there hasn't been one;
+   - an ACT assessment form exists.
+   Its length is the form's English, Math and Reading time.
+3. **Ranked candidates** (LAUNCH_PLAN §4, completed in [KM-rec2]). The value is **predicted points × (1 − `p_known`)**. Predicted points are composite points on the ACT reference form if the skill were mastered, from `predictor.gains()`. With no reference form (the SAT today), points count as 1, so the value is the weakness alone, and the sentence names no number. `basis` says which was used.
+   - **Habit fixes first.** Each behavior flag (section 6) that has content inserts one pick, ranked ahead of skill work until it is done. A habit costs points on every question of the section.
+     - **Strategy unit:** an unfinished lesson whose `behaviors`, or its unit's `Domain.behaviors`, include the flag. Units for the flagged section come first, then a whole-test strategy unit.
+     - **Desmos flags:** `desmos_underused` and `desmos_overused` get a published `DESMOS`-type video for the test instead.
+     - **Order among habit fixes:** by the section's points above guessing × the share of items the habit costs. A flag with no content adds nothing; pacing flags still give a timed set.
+   - **Skill work:** every skill on the test short of Mastered (`p_known` < 0.95).
+     - **Prerequisite awareness:** a skill with a weak hard prerequisite (< 0.4) is replaced by that prerequisite. The walk goes down until a skill's own hard prerequisites are met (at most 6 steps). The prerequisite ranks by the larger of the two values, and its sentence names the dependent.
+     - **Action ladder:** the first step whose content exists.
+       1. **Failing checks:** the first-try lesson checks on the skill are failing (at least 2, under half right) and its lesson was started. Lesson checks and last-practice dates come from the last 90 days only (`HISTORY_DAYS`), since this is read on every request. Next is the skill's published **EXP** video, else a `ready` simulator mapped to the skill.
+       2. **Lesson in progress:** finish it.
+       3. **Lesson not started** (`p_known` < 0.8, not in the test week): the lesson. It is found by the course-map `lesson_slug`, a skill tag, or a legacy skill tag.
+       4. **`p_known` < 0.4 with the lesson done:** a **WALK** video, else the **EXP** video.
+       5. **`p_known` < 0.8:** skill practice (10 questions at the section pace) or a `ready` game, rotating. The option used least recently goes first, judged by the last practice answer on the skill and the last round of each game; never-used counts as oldest.
+       6. **`p_known` ≥ 0.8:** a timed set on the skill's section, one per section. When a pacing flag also asks for a timed set on that section, the pacing one (with its why) replaces it.
+     - **Same exam only:** lessons (by their unit's section, or the course-map unit's test), videos (`Video.test`), games and simulators (`interactives.csv` `test`) and practice skills (their section's exam) must be built for the student's test or BOTH. The app's pages for the other exam wouldn't load them.
+     - **Drafts:** never picked. Lessons come from the default manager, which hides archived lessons and (with #49) drafts.
+     - **Points:** a prerequisite pick's `points` are its own gain; the dependent's appear only in the sentence.
+     - **What is never assigned:** only published videos with a playback id and `ready` interactives (`needs_wiring`, `needs_content` and `new_needed` never). A skill with nothing to assign is skipped, and it is never offered past a weak prerequisite.
+   - **Mistake review**, when review items on the student's test are due today (missed, and not answered right today). Items from the other exam aren't counted. Value: the largest value among their skills. Length: their `est_seconds`, up to 10 items.
+   - **Timed set from pacing flags**, for a section flagged `pacing_too_slow`, `blanks_left` or `passage_time_overrun`. Value: the section's points above guessing × the share of items pacing costs. That share is:
+     - 1 − 1/ratio for slow pacing;
+     - the blank rate for blanks;
+     - (1 − 1/1.5) × the share of passages run over.
+4. **Test date and daily goal.**
+   - In the last 7 days before the test, no new lessons or videos are offered. Lessons already started can be finished; review, timed sets, games and practice stay.
+   - Candidates longer than the minutes left in today's goal (at least 10) rank after those that fit.
+
+**Reasons.** Each reason is one sentence, built only from the facts the pick was made from: the counts, days, ratio and the predictor's gain. Examples:
+- "You haven't taken the ACT diagnostic yet, and it shows where to start."
+- "Your ACT is in 30 days and your last full practice test was 16 days ago."
+- "2 questions you missed are due for review today."
+- "Your recent ACT Math answers took 1.5 times the expected time."
+- "Mastering Linear equations could add about 0.6 points to your predicted ACT composite."
+- "You haven't reached Proficient in Transitions yet." (when there is no predictor)
+- "You missed 2 of 2 lesson checks on Solving quadratics by factoring, so an explainer video is next."
+- "You're Proficient in Linear equations, so timed questions are next."
+- "You used Desmos on 20% of recent ACT Math questions where it's a shortcut."
+
+**Acceptance:**
+- LAUNCH_PLAN §4: a seeded student gets a lesson first; after failing its checks they get the explainer video; with `pacing_too_slow` they get the section's strategy unit. Covered by `tests_rec2.AcceptanceTests`.
+- A student whose hard prerequisite is weak gets the prerequisite skill, not the dependent one: `PrerequisiteTests.test_weak_hard_prerequisite_comes_first`, plus the predicted-points variant.
+- A brand-new student gets the diagnostic: `DiagnosticTests.test_brand_new_student_gets_the_diagnostic`.
+
+**Known gap.** 65 of the 271 course-map `lesson_slug`s are longer than `Lesson.slug`'s 50 characters, so those lessons can't be created at their course-map slug yet. A cross-lane row asks Lane 2 for `max_length=120`, matching `Skill.lesson_slug`. Until then, those lessons are found through their skill tags.
+
+## 9. Plan v1 (`knowledge/plan.py`, flag `plan_v1`)
+
+`GET /api/knowledge/plan/` (students only) returns today's items filling the daily goal. While the ops feature flag `plan_v1` is off for the student, it returns `{"enabled": false, "items": []}` and the home hub keeps its current plan. The flag check follows the same rollout rule as `/api/status/`: `knowledge/flags.py`.
+
+```json
+{"enabled": true, "test": "ACT", "basis": "predicted_points", "daily_minutes": 20, "done_minutes": 0, "goal_met": false,
+ "budget_minutes": 20, "limit_minutes": 23, "total_minutes": 22,
+ "items": [{"kind": "lesson", "minutes": 10, "reason": "...", "to": "..."}, ...]}
+```
+
+Items take the same shape as the next-up pick.
+
+**Budget and limit.**
+- While today's goal isn't met, the budget is `max(remaining minutes, 10)`, the same number next-up fits picks to (`ctx.slot`).
+- Once the goal is met, the plan is empty and `goal_met` is true, so the hub can say the goal is done. Next-up still offers one optional pick (`FillTests.test_goal_met_means_an_empty_plan_but_next_up_still_offers_one`).
+- The hard limit is `floor(budget × 1.15)`, measured against that budget, floor included: 4 minutes left gives a budget of 10 and a limit of 11 (`FillTests.test_cap_is_measured_against_the_floored_budget`). Nothing the fill adds goes past it, including the top-up and its rounding minute.
+- **Daily goal:** the profile's `daily_minutes`, with a floor of 5 minutes (`goals.MIN_GOAL_MINUTES`), so a goal of 0 means 5. The 30-minute default applies only when the student has no profile. `recommender.context()` and `goals.check_daily_goal` use the same rule (`goals.goal_minutes`).
+
+**Item lengths:**
+
+| Item | Length |
+|---|---|
+| Lesson | `Lesson.minutes` |
+| Video | The manifest's `target_minutes`, rounded up |
+| Mistake review | The due items' `est_seconds` (the section pace when untagged), up to 10 items |
+| Skill practice and timed sets | 10 questions at the section's pace |
+| Game | 2 minutes |
+
+**Fill:**
+1. Go down the recommender's ranking. An item goes in when the plan stays within the limit. Only one item per skill.
+2. If 4 or more minutes of the budget are left, add a top-up: a skill-practice set on the weakest skill that has practice questions. It is the largest length (20, 10 or 5 questions) that fits the remainder plus one minute for rounding, and that still fits under the limit.
+3. If nothing fits, the plan is empty for today. Next-up still offers its single pick.
+4. **Gates:** when the diagnostic or a due full-length test is the pick, it is the whole plan, and it may run past the limit. Each is a single item the student starts deliberately (`FillTests.test_gates_may_run_past_the_limit`).
+
+**Acceptance:** a student with 20 daily minutes gets about 20 minutes of items:
+- on test fixtures: `FillTests.test_twenty_daily_minutes_gets_about_twenty_minutes`;
+- on real content (`load_content` lessons and practice plus form A01), for an ACT and an SAT student: `RealContentTests`. The total is between 16 and 23 minutes, and no item belongs to the other exam: not its `to` path, its `start.skill`, a practice URL's `skill=` or a lesson URL's slug, checked over the plan and every ranked pick.
+
+## 10. Content feedback (`knowledge/feedback.py`, weekly)
+
+CONTENT_PLAN section 8. `python manage.py knowledge_item_stats [--days 7] [--out DIR]` runs once a week. Each run:
+- stores a `ContentReport`, keeping the newest 12 (`KEEP_REPORTS`) and pruning older ones. The ops console shows it at `/ops/item-stats` (API: `GET /api/knowledge/ops/item-stats/`, ops admins only; `?flagged=1` for flagged rows only, `?download=items|lessons` for CSV);
+- writes `item-stats.csv` and `lesson-stats.csv` only when `--out` is given. The scheduled run on Railway writes nothing to disk; the report in the DB has everything, and the ops page downloads it as CSV;
+- guards CSV cells, in files and downloads, against formula injection: text starting with `=`, `+`, `-` or `@` gets a leading `'`;
+- reads answers as plain values in chunks and loads each Question once, so memory stays flat as answers grow;
+- records a `JobRun` (`knowledge_item_stats`).
+
+**What counts.** Answers in the window, each student's **first** answer to each question only. Blanks are counted apart.
+
+**Per question:** answers, share correct, blanks, median time against `est_seconds`, how often each choice is picked, how often each trap code is picked, and share correct for strong and weak students. "Strong" and "weak" are the top and bottom thirds of students by their share correct on their *other* answers in the window (at least 5 other answers).
+
+**Question flags** (a question needs 20 non-blank answers first):
+- `everyone_misses`: share correct under 20%.
+- `strong_miss_more`: strong students get it right less often than weak ones, with at least 5 in each group. This is the usual sign of a mis-keyed or ambiguous question.
+- `wrong_choice_beats_key`: a wrong choice is picked more often than the key.
+
+**Per lesson:** students who completed it and then answered questions on its skills (course-map `lesson_slug`, skill tags, legacy tags). `lesson_needs_work` when at least 5 such students with 20 answers between them still score under 50%.
+
+**Acceptance:** seeded data with a mis-keyed question gets that question flagged (`tests_feedback.ItemFlagTests.test_miskeyed_question_is_flagged`). The flags are prompts for a human review; nothing is changed automatically.
+
+## 11. Analytics events
+
+Both go through `analytics.track()` into our own Event table (decision 10):
+- **`game_played`:** tracked on every new `learning.GameRound` (`post_save`). Props: `game`, `score`, `correct`, `answered`, `daily`.
+- **`daily_goal_hit`:** tracked once per student per local day, guarded by `knowledge.DailyGoalHit`, which is unique on (user, date). Props: `goal_minutes`, `minutes`, `date`, `detected`.
+  - Study time lands through `learning.services.record_study`, which uses `.update()` and fires no signal. So `knowledge.goals.check_daily_goal(user)` runs from `next-up/` and `state/`, checking today and yesterday.
+  - Lane 2 is asked to call it right after `record_study`. Then `detected` is `"live"` on the same day; `"later"` means it was noticed on a later request.
+
+## 12. Backfill (`manage.py knowledge_backfill`)
+
+Rebuilds knowledge from scratch, per student. It is used:
+- after a BKT parameter change (`SkillParams`);
+- after a content mapping change (the crosswalk or the K0 switch);
+- to repair knowledge after a failed live update (a provider error in the signal is only logged, so knowledge silently stops moving).
+
+```
+python manage.py knowledge_backfill --dry-run           # counts only
+python manage.py knowledge_backfill --yes               # every student account (profile role "student") with answers, events or knowledge rows
+python manage.py knowledge_backfill --yes --user 12     # one student (repeatable)
+```
+
+Only accounts whose profile role is `student` are rebuilt; naming another account with `--user` is refused.
+
+For each student, `services.rebuild_user`, in one transaction with the student's row locked. The lock pauses that student's knowledge writes (answers, game rounds) until their rebuild finishes; other students aren't affected. The command's help says so.
+1. Collect the answers the live paths would apply:
+   - standalone answers (practice, lesson checks, review);
+   - answers of **submitted** attempts.
+   Autosaves of open sittings and sitting-source answers with no attempt are left out, as live.
+2. Collect the game events with `applied=True`. The per-round and per-day caps stay as recorded.
+3. Delete the student's `SkillKnowledge` rows and `AppliedAnswer` ledger rows.
+4. Replay everything in **time order**:
+   - answers by `created_at`, then pk; events by `created_at`, then id; an answer goes first on a tie;
+   - answers use today's question tags; events use `GAME_WEIGHT` under `GAME_CEILING`.
+5. Re-ledger every replayed answer.
+
+It never patches incrementally, so knowledge from a deleted answer goes away. A student left with no evidence ends with no rows (the default `p_init`).
+
+Answers within a submitted sitting replay at their own times, not at the submit time. With no other evidence in between, that is the same order as live.
+
+`SkillEvent.choices` (new, nullable) stores the value `game_choices` decided for the round, so replays use the same guess floor. Rows from before it replay with `game_choices(game, None)`, the value live play uses when a client sends none (2 for a-or-b, 4 for beat-ace, 3 for an up-to-4 game), so the backfill matches live (`test_older_events_without_choices_replay_as_live_play_decides`).
+
+Every real run records a `JobRun` (`knowledge_backfill`). A run without `--yes` or `--dry-run` refuses.
+
+**Acceptance:** running it twice gives the same result: identical `SkillKnowledge` rows and ledger, compared exactly (`tests_backfill.BackfillTests.test_running_it_twice_gives_the_same_result`). A rebuild also matches what the live updates produced for the same history.
+
+## 13. Not now
 
 - **Seeding `p_init` from ACT-DX1.** A later PR writes each student's starting `p_known` from their diagnostic, by skill.
 - **Fitting parameters per skill with pyBKT.** This waits until there is enough answer data. The fitted values go into `SkillParams`.
 - **Calibrating the score predictor against official scores.** Students' spring 2027 Kentucky ACT results are the first real labels.
 - **Half-life regression** for review timing.
 - **IRT item calibration.** Until then, difficulty stays the authored 1-5 tag.
-- **Notes for the backfill PR:**
-  - Knowledge from deleted answers persists. The `AppliedAnswer` row cascades away, but `p_known` doesn't, so backfill must rebuild from scratch: clear `SkillKnowledge` and the ledger, then replay `Answer`s and applied `SkillEvent`s in time order. It must not patch incrementally.
-  - A `DatabaseProvider` that raises inside the `post_save` signal is only logged. The answer is kept and knowledge silently stops moving, so backfill (and a check after the K0 switch) must catch that.
 - **Later PRs in this lane:**
-  - behavior signals
-  - the score predictor
-  - the recommender
-  - plan v1 (`plan_v1` flag)
-  - the content feedback job
-  - the backfill command
-  - `game_played` / `daily_goal_hit` events
   - the Progress page switching to these levels

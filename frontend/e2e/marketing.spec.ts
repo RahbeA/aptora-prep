@@ -2,12 +2,12 @@ import { expect, test, type Page } from "@playwright/test";
 
 // Launch pricing and copy on the public pages (P1). No backend needed.
 const KY = "Every Kentucky public junior takes the ACT in March 2027";
-const pages = ["/", "/pricing", "/preview/home", "/faq", "/parents", "/about", "/act", "/sat", "/blog", "/diagnostics", "/no-such-page"];
+const pages = ["/", "/pricing", "/preview/home", "/faq", "/parents", "/about", "/act", "/sat", "/blog", "/diagnostics", "/privacy", "/no-such-page"];
 // Claims that were on these pages and don't match the code (P1, P1b). Matched on whole words against the page text,
 // after removing the true sentences below, so honest copy ("There's no free trial") never trips them.
 const allowed = [/there's no free trial/gi, /is there a free trial\?/gi, /no (free )?trial/gi];
 const falseClaims: RegExp[] = [
-  /\btrial\b/i, /\bFamily\b/, /\bPremium\b/, /\bAI tutor\b/i, /\btutor (conversations|chats)\b/i, /\bhint at a time\b/i,
+  /\btrial\b/i, /\bFamily\b/, /\bPremium\b/, /\bAI tutor\b/i, /tutor conversation/i, /Ask Ace chats/i, /\btutor (conversations|chats)\b/i, /\bhint at a time\b/i,
   /\bcarry (your )?mastery\b/i, /\bcount toward both\b/i, /\bfirst unit of every course\b/i, /\b20 practice questions\b/i,
   /\bsecond example\b/i, /\b188\b/, /\b3,400\+/, /\b2,800\+/, /\bretake section tests\b/i, /Science and Writing optional/, /\bis on track\b/i,
   /\bnext week's plan\b/i, /\ball four sections\b/i, /\bdomain-level results\b/i, /\bfull-length practice exams\b/i, /\bScience passages in the real format\b/i, /\bAptora username\b/i, /\bMost students choose\b/i, /\brefund/i, /\$19\b|\$29\b/,
@@ -105,6 +105,14 @@ for (const width of [1280, 375]) {
       await expect(page.getByRole("heading", { level: 2, name: "Pro", exact: true })).toBeVisible();
       await expect(page.locator("main")).toContainText("$25 / month");
       await expect(page.getByText(/The first 100 people on the waitlist get Pro free, for good, while spots remain/)).toBeVisible();
+    });
+
+    test("/pricing has the price-lock line and no tutor wording", async ({ page }) => {
+      await page.goto("/pricing");
+      const main = page.locator("main");
+      await expect(main).toContainText("Pro at $25 a month with your price locked in");
+      await expect(main).toContainText("your price stays at $25 for as long as your subscription stays active");
+      await expect(main).not.toContainText(/Ask Ace|AI tutor|tutor/i);
     });
 
     test("waitlist landing has an uncovered Kentucky banner and pricing", async ({ page }) => {

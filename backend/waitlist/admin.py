@@ -10,7 +10,7 @@ from django.urls import path
 
 from .admin_csv import spreadsheet_safe
 from .importer import import_signups
-from .models import WaitlistSignup
+from .models import FoundingSpot, WaitlistSignup
 
 logger = logging.getLogger(__name__)
 
@@ -32,6 +32,7 @@ EXPORT_FIELDS = [
     "source_content",
     "source_score",
     "created_at",
+    "founding_100",  # computed (waitlist/founding.py): exported for reference, never imported
 ]
 
 
@@ -58,9 +59,19 @@ class WaitlistSignupAdmin(admin.ModelAdmin):
         "series",
         "ep",
         "signup_location",
+        "founding_100",
         "created_at",
     ]
-    list_filter = ["source_content", "role", "utm_source", "series", "signup_location", "created_at"]
+    readonly_fields = ["founding_100", "account"]
+
+    def get_readonly_fields(self, request, obj=None):
+        """The email is what matches a row to an account (accounts/entitlements.py), so it can't change once
+        the row holds a Founding 100 spot or is linked to an account."""
+        fields = list(super().get_readonly_fields(request, obj))
+        if obj is not None and (obj.founding_100 or obj.account_id):
+            fields.append("email")
+        return fields
+    list_filter = ["founding_100", "source_content", "role", "utm_source", "series", "signup_location", "created_at"]
     search_fields = ["email", "first_name"]
     actions = [export_csv]
     change_list_template = "admin/waitlist/waitlistsignup/change_list.html"
@@ -107,3 +118,20 @@ class WaitlistSignupAdmin(admin.ModelAdmin):
                     return redirect("admin:waitlist_waitlistsignup_changelist")
         context = {**self.admin_site.each_context(request), "opts": self.model._meta, "title": "Import signups from CSV"}
         return render(request, "admin/waitlist/waitlistsignup/import.html", context)
+
+
+@admin.register(FoundingSpot)
+class FoundingSpotAdmin(admin.ModelAdmin):
+    """Read-only: spots are append-only so the Founding 100 count never goes down."""
+
+    list_display = ["id", "signup", "granted_at"]
+    readonly_fields = ["signup", "granted_at"]
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False

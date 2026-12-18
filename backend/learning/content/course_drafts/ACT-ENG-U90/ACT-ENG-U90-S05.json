@@ -1,0 +1,462 @@
+{
+  "slug": "act-eng-flag-and-return",
+  "title": "Flag and return",
+  "minutes": 12,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U90",
+  "skill_ids": [
+    "ACT-ENG-U90-S05"
+  ],
+  "behaviors": [
+    "pacing_too_slow",
+    "blanks_left"
+  ],
+  "interactives": [
+    "new-pacing-drill"
+  ],
+  "videos": [
+    "ACT-ENG-U90-S05-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "One stubborn question can cost you six easy ones.",
+      "body": [
+        "It feels wrong to leave a question unfinished, so students keep grinding on it.",
+        "But every question is worth the same. Minutes sunk into one hard question are minutes taken from the quick ones after it."
+      ],
+      "example": {
+        "lines": [
+          "Question 14: 4 minutes spent, still unsure",
+          "Time runs out at question 39",
+          "Questions 40 to 45 never reached"
+        ]
+      },
+      "aside": "**Guess, flag, move on.** Come back if you have time."
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Two passes through every section.",
+      "body": [
+        "**Pass 1:** go in order. Answer what you can. If a question will clearly take more than **about twice your pace**, enter your best guess, flag it, and move on.",
+        "**Pass 2:** go back to the flagged questions with the time left. Change a guess only when you solve it.",
+        "Always enter a guess before you move on. There's no penalty, and the guess protects you if time runs out. How you flag depends on your format (online or paper), so check act.org for what yours gives you, and keep a clear list of the numbers you flagged.",
+        "Don't overdo it. Flag half the section and pass 2 becomes pass 1 again."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Section",
+            "Pace",
+            "About twice pace"
+          ],
+          "rows": [
+            [
+              "English",
+              "42 seconds",
+              "about 1.5 minutes"
+            ],
+            [
+              "Math",
+              "about 67 seconds",
+              "a bit over 2 minutes"
+            ],
+            [
+              "Reading",
+              "about 67 seconds",
+              "a bit over 2 minutes"
+            ],
+            [
+              "Science",
+              "60 seconds",
+              "2 minutes"
+            ]
+          ]
+        }
+      },
+      "aside": "\"About twice your pace\" is a rule of thumb, not an official rule."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Flag and return",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U90-S05-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Pass 1: answer what you can; guess and flag the slow ones.",
+        "Pass 2: return to flagged questions with the time left.",
+        "Never flag without entering a guess first."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Where's the flag line in English?",
+      "setup": {
+        "lines": [
+          "ACT English pace: 42 seconds per question"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Double the pace.",
+          "m": "2 x 42 = 84 seconds, about a minute and a half"
+        },
+        {
+          "t": "A question that needs about 2 minutes:",
+          "m": "over 84 seconds, so guess and flag"
+        },
+        {
+          "t": "A question that needs about 30 seconds:",
+          "m": "under pace, so answer it now"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Pass 1, then pass 2.",
+      "setup": {
+        "lines": [
+          "ACT Math, question 8: If 4x - 7 = 21, what is the value of x?",
+          "Question 9: Tank A holds 500 liters and drains at 12 liters per minute. Tank B holds 140 liters and fills at 6 liters per minute. After how many minutes do they hold the same amount?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Question 8 is quick: answer now.",
+          "m": "4x = 28, so x = 7"
+        },
+        {
+          "t": "Question 9 needs a setup that's slow for you right now.",
+          "m": "enter a guess, flag 9, move on"
+        },
+        {
+          "t": "Pass 2: back to question 9. Write each tank.",
+          "m": "A: 500 - 12t   B: 140 + 6t"
+        },
+        {
+          "t": "Set them equal and solve.",
+          "m": "500 - 12t = 140 + 6t, so 360 = 18t, t = 20"
+        },
+        {
+          "t": "Check, then update your guess.",
+          "m": "500 - 240 = 260 and 140 + 120 = 260"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u90-s05-check-two-left"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u90-s05-check-flag-steps"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u90-s05-check-which-flag"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u90-s05-check-spot-blank-flag"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Flag and return check",
+      "skills": [
+        "ACT-ENG-U90-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Flag and return",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Flag line",
+              "d": "about twice your pace (a rule of thumb)",
+              "ex": "English: about 84 seconds"
+            },
+            {
+              "t": "Before you flag",
+              "d": "always enter your best guess"
+            },
+            {
+              "t": "Pass 1",
+              "d": "answer what you can, guess and flag the slow ones"
+            },
+            {
+              "t": "Pass 2",
+              "d": "return to flagged questions; change a guess only if you solve it"
+            },
+            {
+              "t": "Keep a list",
+              "d": "know which numbers you flagged"
+            },
+            {
+              "t": "Don't overflag",
+              "d": "save flags for clearly slow questions"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U90-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s05-check-two-left",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "You've spent 2 minutes on an ACT Reading question and narrowed it to two choices. What's the best move?",
+      "choices": [
+        "Keep rereading until you're sure.",
+        "Pick one of the two, flag the question, and move on.",
+        "Leave it blank and flag it.",
+        "Reread the whole passage from the start."
+      ],
+      "answer": 1,
+      "explanation": "Two minutes is far over Reading's pace of about 67 seconds. A guess between two is 1 in 2, and flagging lets you come back if time allows.",
+      "feedback": {
+        "0": "More time here costs you questions later. You're already well over pace.",
+        "2": "A blank is a sure zero. Enter your guess first, then flag.",
+        "3": "Rereading everything costs even more time on a single question."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s05-check-flag-steps",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Put the flag-and-return steps in order.",
+      "data": {
+        "items": [
+          "Return to the flagged questions with the time left",
+          "Spot a question that will take more than about twice your pace",
+          "Change a guess only if you solve the question",
+          "Finish the questions you can do in the section",
+          "Enter your best guess and flag the question"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          4,
+          3,
+          0,
+          2
+        ]
+      },
+      "explanation": "Spot it, guess and flag, keep going, come back, and only change your answer if you actually solve it."
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s05-check-which-flag",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "ACT English pace is 42 seconds per question. Highlight the question you should guess on and flag.",
+      "data": {
+        "prompt": "ACT English pace is 42 seconds per question. Highlight the question you should guess on and flag.",
+        "sentences": [
+          "Question 5: you see the fix in about 20 seconds.",
+          "Question 6: you need about 40 seconds.",
+          "Question 7: you'd need about 2 minutes to reread the paragraph and decide.",
+          "Question 8: you need about 30 seconds."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ]
+      },
+      "explanation": "Twice the English pace is about 84 seconds. Question 7 needs about 120 seconds, so guess, flag and come back. The others fit your pace."
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s05-check-spot-blank-flag",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Find the step where this flag-and-return plan goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "ACT Math. Question 11 looks like it will take about 4 minutes."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Step 1",
+            "m": "Question 11 is way over my pace, so I flag it."
+          },
+          {
+            "t": "Step 2",
+            "m": "I leave question 11 blank for now."
+          },
+          {
+            "t": "Step 3",
+            "m": "I finish questions 12 to 45."
+          },
+          {
+            "t": "Step 4",
+            "m": "I return to question 11 with the time left."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Enter a best guess on question 11 before moving on"
+      },
+      "explanation": "Flagging is right, but a blank is a sure zero if time runs out. Always enter a guess before you move on."
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s05-mastery-science-flag",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "ACT Science gives you about 1 minute per question. Which question is the best one to guess on and flag in your first pass?",
+      "choices": [
+        "One you can do in about 40 seconds",
+        "One you can do in about 70 seconds",
+        "One you'd need about 3 minutes to work out",
+        "One you can do in about 50 seconds"
+      ],
+      "answer": 2,
+      "explanation": "The rule of thumb is to flag anything clearly over about twice your pace. 3 minutes is three times Science's 1 minute. The others are close to pace.",
+      "feedback": {
+        "0": "40 seconds is under pace. Answer it now.",
+        "1": "70 seconds is just over pace. Answer it now; quick questions balance it out.",
+        "3": "50 seconds is under pace. Answer it now."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s05-mastery-overflag",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "On your first pass through ACT Math, you flagged 20 of the 45 questions. What went wrong?",
+      "choices": [
+        "You should have left those 20 blank instead.",
+        "Nothing. Flag as many as you like.",
+        "You should have flagged even more.",
+        "You flagged too many, so your second pass is almost a whole new section. Flag only clearly slow questions."
+      ],
+      "answer": 3,
+      "explanation": "Flag and return works when you save only the clearly slow questions. Flag almost half and pass 2 turns into pass 1 again.",
+      "feedback": {
+        "0": "Blanks are always zero. Guess, then flag, but flag fewer.",
+        "1": "Too many flags leaves too little time to return to them.",
+        "2": "More flags make the problem worse."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s05-mastery-pass2-time",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "ACT Math is 50 minutes. Your first pass took 41 minutes, and you flagged 6 questions. If you split the time left evenly, how many minutes can you give each flagged question? Enter a decimal or a fraction.",
+      "spr_answers": [
+        "1.5",
+        "3/2"
+      ],
+      "explanation": "50 - 41 = 9 minutes left. 9 / 6 = 1.5 minutes per flagged question."
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s05-mastery-time-called",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Time is called before you get back to 3 flagged questions. You entered a guess on each. What happens to those 3?",
+      "choices": [
+        "Each flagged question costs you a point.",
+        "Flagged questions are thrown out.",
+        "Flagged answers are marked wrong.",
+        "Your guesses are scored like any other answer, so each could be right."
+      ],
+      "answer": 3,
+      "explanation": "A flag is just your reminder to come back. The answer you entered counts like any other, and there's no penalty if it's wrong.",
+      "feedback": {
+        "0": "The ACT has no penalty for wrong answers.",
+        "1": "A flag only helps you find the question again. It doesn't change how it's scored.",
+        "2": "Your answer is scored the normal way. If the guess is right, it counts."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s05-mastery-answer-now",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "First pass through ACT Math. Which question should you answer now instead of flagging?",
+      "choices": [
+        "A question on a topic you haven't studied yet",
+        "A word problem with two rates that you'd need about 3 minutes to set up and solve",
+        "A geometry question you'd need to redraw and label, about 3 minutes for you",
+        "If 5x + 2 = 37, what is the value of x?"
+      ],
+      "answer": 3,
+      "explanation": "5x = 35, so x = 7: about 20 seconds. Quick questions get answered now. The other three are slow or unknown for you, so guess, flag and keep moving.",
+      "feedback": {
+        "0": "If you can't solve it, more time won't help. Rule out what you can, guess and move on.",
+        "1": "About 3 minutes is well over twice the Math pace. Guess, flag and come back.",
+        "2": "About 3 minutes is well over twice the Math pace. Guess, flag and come back."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "When should you flag a question?",
+      "back": "When it will clearly take more than about twice your pace"
+    },
+    {
+      "front": "What do you do before flagging?",
+      "back": "Enter your best guess"
+    },
+    {
+      "front": "What happens in pass 2?",
+      "back": "Return to flagged questions with the time left"
+    },
+    {
+      "front": "Why not flag lots of questions?",
+      "back": "Pass 2 turns into a second full pass and runs out of time"
+    }
+  ]
+}

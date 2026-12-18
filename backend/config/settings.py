@@ -158,6 +158,8 @@ def _databases():
 
 
 DATABASES = _databases()
+# Microsecond-exact JSON fixtures for the Postgres cutover (scripts/sqlite_to_postgres.sh).
+SERIALIZATION_MODULES = {"json_exact": "ops.management.exact_json"}
 
 # Shared cache, so throttles and cached config are the same in every gunicorn worker. The table is
 # created by `createcachetable` in deploy/start.sh (and automatically for test databases).
@@ -276,12 +278,18 @@ SESSION_COOKIE_AGE = 60 * 60 * 24 * 30  # "Keep me logged in" lasts 30 days.
 MAINTENANCE_MODE = os.environ.get("MAINTENANCE_MODE", "0") == "1"
 MAINTENANCE_UNTIL = os.environ.get("MAINTENANCE_UNTIL", "")
 MAINTENANCE_MESSAGE = os.environ.get("MAINTENANCE_MESSAGE", "")
+# Database cutover only (docs/cutover-runbook.md): the site is down and nothing reads the database, which may
+# still be empty. Only /healthz, /api/status/ and static files answer. deploy/start.sh skips migrate and loaders.
+CUTOVER_HOLD = os.environ.get("CUTOVER_HOLD", "0") == "1"
 
 # Ask Ace (AI tutor). Leave AI_API_KEY empty until a provider is chosen: the tutor then says it isn't
 # connected yet, and everything that doesn't need AI keeps working. See learning/tutor.py.
 AI_PROVIDER = os.environ.get("AI_PROVIDER", "")
 AI_API_KEY = os.environ.get("AI_API_KEY", "")
 AI_MODEL = os.environ.get("AI_MODEL", "")
+# Ask Ace is off for launch. With FEATURE_TUTOR unset, every tutor endpoint answers 404, matching the hidden
+# UI (VITE_FEATURE_TUTOR). Set FEATURE_TUTOR=1 and VITE_FEATURE_TUTOR=1 together to turn it back on.
+FEATURE_TUTOR = os.environ.get("FEATURE_TUTOR", "0") == "1"
 
 # Where Contact page messages are emailed (they are always saved in the admin too).
 CONTACT_NOTIFY_EMAIL = os.environ.get("CONTACT_NOTIFY_EMAIL", "")

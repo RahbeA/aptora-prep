@@ -4,6 +4,7 @@ import { ApiError } from "../../../lib/api";
 import type { Confidence, QResponse } from "../../../lib/practice";
 import { playSound } from "../../../lib/sound";
 import { useAskAce } from "../../../pages/app/Practice";
+import { FEATURE_TUTOR } from "../../../lib/features";
 import { AceEngine } from "../../Ace";
 import { field, inputCls } from "../../ops/ui";
 import { kindFor } from "../questions/registry";
@@ -54,7 +55,7 @@ export const check: BlockDef<CheckStep> = {
           value={st.value} onChange={(v) => setState({ ...st, value: v, error: "" })}
           confidence={st.conf} onConfidence={(c) => setState({ ...st, conf: c })}
           reveal={st.result} counted={st.result?.first ?? false} busy={st.busy}
-          error={st.error} onRetry={() => void submit(props)} onAsk={() => ask(q.id)} onSubmit={() => void submit(props)} />
+          error={st.error} onRetry={() => void submit(props)} onAsk={FEATURE_TUTOR ? () => ask(q.id) : undefined} onSubmit={() => void submit(props)} />
       </>
     );
   },
