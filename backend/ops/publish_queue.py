@@ -338,7 +338,8 @@ def unit_payload(unit):
                         blockers.append(f"{item['slug']}: {' '.join(item['solver']['problems'])}")
         raw.append(lesson.steps)
         cards = [{"front": c.front, "back": c.back, "example": c.example}
-                 for d in FlashDeck.all_objects.filter(slug__in=_decks(lesson)) for c in d.cards.all()]
+                 for d in FlashDeck.all_objects.filter(slug__in=_decks(lesson)).order_by("order", "slug")
+                 for c in d.cards.order_by("order", "key")]
         lessons.append({"slug": lesson.slug, "title": lesson.title, "minutes": lesson.minutes, "status": lesson.status,
                         "console_edited": lesson.console_edited, "skills": codes,
                         "solutions_file": {"path": f"{unit.code}/solutions/{first}.json", "state": file_state or "missing"},

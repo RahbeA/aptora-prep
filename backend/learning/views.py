@@ -17,7 +17,7 @@ from config.parsing import AsciiIntegerField, ascii_int
 INT_MAX = 2**31 - 1  # a Postgres integer column: anything larger can only be an error
 from config.permissions import IsStudent
 
-from . import courses, services
+from . import courses, services, test_tools
 from .content.test_dates import PRESETS, is_national, preset_info, upcoming
 from .models import Answer, Attempt, Chapter, Domain, Exam, Lesson, Section, Skill, StudyProfile
 
@@ -876,7 +876,9 @@ def _own_test(request, pk):
 
 class ActTestCatalogView(ActTestView):
     def get(self, request):
-        return Response({"forms": act_runner.catalog(request.user)})
+        from billing.gating import full_test_access
+
+        return Response({"forms": act_runner.catalog(request.user), "access": full_test_access(request.user)})
 
 
 class ActTestStartSerializer(serializers.Serializer):
@@ -956,7 +958,7 @@ class ActTestGraphView(ActTestView):
         q = data.get("question") if isinstance(data, dict) else None
         if not isinstance(q, int) or isinstance(q, bool):
             return Response({"detail": "question must be a question id."}, status=status.HTTP_400_BAD_REQUEST)
-        act_runner.save_graph(_own_test(request, pk), q, data.get("graph"))
+        act_runner.save_graph(_own_test(request, pk), q, data.get("graph"), test_tools.order(data))
         return Response({"ok": True})
 
 
