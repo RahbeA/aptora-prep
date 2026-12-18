@@ -1,0 +1,613 @@
+{
+  "slug": "both-math-multiplying-polynomials",
+  "title": "Multiplying polynomials",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U04",
+  "skill_ids": [
+    "BOTH-MATH-U04-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-algebra-tiles"
+  ],
+  "videos": [
+    "BOTH-MATH-U04-S02-EXP-01",
+    "BOTH-MATH-U04-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A squared binomial has a middle term.",
+      "code": "dropped_term",
+      "body": "(a + b)^2 is (a + b)(a + b), four products, not two. Squaring the two terms one at a time loses the 2ab in the middle, and that missing-middle answer is always a choice.",
+      "wrong": [
+        {
+          "m": "(x + 6)^2",
+          "note": "multiply it out"
+        },
+        {
+          "m": "= x^2 + 36",
+          "note": "the two cross products are gone"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "= x^2 + 12x + 36",
+          "note": "6x + 6x = 12x in the middle"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Write it twice",
+          "d": "(x + 6)(x + 6), then multiply"
+        },
+        "Every term in the first factor times every term in the second.",
+        {
+          "t": "Shortcut",
+          "d": "(a + b)^2 = a^2 + 2ab + b^2"
+        },
+        "Check: plug in x = 1. (1 + 6)^2 = 49, and 1 + 12 + 36 = 49."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Every term meets every term.",
+      "body": [
+        "To multiply two polynomials, multiply each term of the first by each term of the second, then combine like terms. Two binomials give 2 x 2 = 4 products (First, Outer, Inner, Last); a binomial times a trinomial gives 6.",
+        "**Area model:** draw a box with the terms of one factor across the top and the other down the side. Each cell is one product. The algebra tiles show the same thing.",
+        "**Patterns worth memorizing:** (a + b)^2 = a^2 + 2ab + b^2, (a - b)^2 = a^2 - 2ab + b^2, and (a + b)(a - b) = a^2 - b^2 (the middle terms cancel).",
+        "**Just one coefficient?** You don't have to expand everything. Find only the products that make the term you need."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "x",
+            "-4",
+            ""
+          ],
+          "rows": [
+            [
+              "2x",
+              "2x^2 and -8x",
+              "(2x + 3)(x - 4)"
+            ],
+            [
+              "3",
+              "3x and -12",
+              "= 2x^2 - 5x - 12"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** both tests ask for an equivalent expression or a single coefficient. The SAT likes \"equal for all values of x\" questions, where you expand and match coefficients."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Multiplying polynomials",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U04-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Multiply every term of one factor by every term of the other.",
+        "Two binomials: four products, then combine the middle two.",
+        "(a + b)^2 has a middle term 2ab; (a + b)(a - b) has none.",
+        "For one coefficient, find only the products that land on that power."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Four products, then combine.",
+      "setup": {
+        "lines": [
+          "Which expression is equivalent to (2x + 3)(x - 4)?",
+          "A. 2x^2 - 12",
+          "B. 2x^2 - 5x - 12",
+          "C. 2x^2 + 11x - 12",
+          "D. 2x^2 - 5x + 12"
+        ]
+      },
+      "steps": [
+        {
+          "t": "First: 2x times x.",
+          "m": "2x^2"
+        },
+        {
+          "t": "Outer and inner: 2x times -4, and 3 times x.",
+          "m": "-8x + 3x = -5x"
+        },
+        {
+          "t": "Last: 3 times -4.",
+          "m": "-12"
+        },
+        {
+          "t": "Result.",
+          "m": "2x^2 - 5x - 12"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A drops the middle terms. C adds 8x instead of -8x. D gets the sign of 3(-4) wrong."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 2x^2 - 5x - 12"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Only the terms you need.",
+      "setup": {
+        "lines": [
+          "When (x^2 - 3x + 2)(4x + 5) is expanded, what is the coefficient of x^2?",
+          "A. -12",
+          "B. -7",
+          "C. 4",
+          "D. 5"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Which products give x^2?",
+          "m": "x^2 times 5, and -3x times 4x"
+        },
+        {
+          "t": "Compute them.",
+          "m": "5x^2 and -12x^2"
+        },
+        {
+          "t": "Add.",
+          "m": "5 - 12 = -7"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A uses only -3x times 4x. C is the x^3 coefficient. D uses only x^2 times 5."
+        },
+        {
+          "t": "Answer",
+          "m": "B. -7"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Multiplying polynomials: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U04-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: expand (3x - 2)^2.",
+        "Write it twice: (3x - 2)(3x - 2).",
+        "9x^2 - 6x - 6x + 4 = 9x^2 - 12x + 4.",
+        "9x^2 + 4 is the missing-middle trap; 9x^2 - 4 also gets the sign wrong."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s02-check-square"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s02-check-patterns"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s02-check-tile-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s02-check-foil-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Multiplying polynomials check",
+      "skills": [
+        "BOTH-MATH-U04-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Multiplying polynomials",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Rule",
+              "d": "every term of one factor times every term of the other"
+            },
+            {
+              "t": "Two binomials",
+              "d": "four products: First, Outer, Inner, Last"
+            },
+            {
+              "t": "Square of a sum",
+              "d": "(a + b)^2 = a^2 + 2ab + b^2"
+            },
+            {
+              "t": "Square of a difference",
+              "d": "(a - b)^2 = a^2 - 2ab + b^2"
+            },
+            {
+              "t": "Sum times difference",
+              "d": "(a + b)(a - b) = a^2 - b^2"
+            },
+            {
+              "t": "One coefficient",
+              "d": "add only the products that make that power"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U04-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s02-check-square",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which expression is equivalent to (x - 7)^2?",
+      "choices": [
+        "x^2 - 14x + 49",
+        "x^2 + 49",
+        "x^2 - 49",
+        "x^2 - 7x + 49"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "dropped_term",
+        "2": "dropped_term",
+        "3": "forgot_double"
+      },
+      "feedback": {
+        "1": "That drops the middle term, -14x.",
+        "2": "That is (x - 7)(x + 7). Squaring keeps a middle term and +49.",
+        "3": "There are two cross products: -7x and -7x."
+      },
+      "explanation": "(x - 7)(x - 7) = x^2 - 7x - 7x + 49 = x^2 - 14x + 49."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s02-check-patterns",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each product to its expansion.",
+      "data": {
+        "left": [
+          "(x + 8)(x - 8)",
+          "(x + 8)^2",
+          "(x - 8)^2",
+          "(x + 8)(x + 1)"
+        ],
+        "right": [
+          "x^2 + 64",
+          "x^2 - 16x + 64",
+          "x^2 + 16x + 64",
+          "x^2 + 9x + 8",
+          "x^2 - 64"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "explanation": "The sum times the difference loses its middle terms. Squares keep a middle term of 2 x 8 x = 16x, with the sign of the 8."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s02-check-tile-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One part of this line is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "(x + 2)(x^2 - x + 3) = x^3 ",
+          "+ 3x^2",
+          " + x + 6"
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "- x^2",
+            "+ x^2",
+            "+ 3x^2"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "wrong_operation"
+      },
+      "explanation": "The x^2 terms are x times -x = -x^2 and 2 times x^2 = 2x^2, so the total is +x^2. The x terms: 3x - 2x = x."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s02-check-foil-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Expand (4x - 1)(2x + 3)."
+          ]
+        },
+        "steps": [
+          {
+            "t": "First and last.",
+            "m": "8x^2 and -3"
+          },
+          {
+            "t": "Outer and inner.",
+            "m": "12x and 2x"
+          },
+          {
+            "t": "Combine.",
+            "m": "8x^2 + 14x - 3"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "The inner product is -1 times 2x = -2x, so the middle is 12x - 2x = 10x",
+        "trap": "sign_error"
+      },
+      "explanation": "The inner product carries the -1: (-1)(2x) = -2x. The middle term is 12x - 2x = 10x, so the answer is 8x^2 + 10x - 3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s02-mastery-trinomial",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "Which expression is equivalent to (x - 2)(x^2 + 4x - 1)?",
+      "choices": [
+        "x^3 + 2x^2 - 9x + 2",
+        "x^3 + 2x^2 + 7x + 2",
+        "x^3 - 8x + 2",
+        "x^3 + 6x^2 - 9x + 2"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "dropped_term",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "1": "-x - 8x is -9x, not +7x.",
+        "2": "That drops the x^2 terms: 4x^2 - 2x^2 = 2x^2.",
+        "3": "-2 times x^2 is -2x^2, so 4x^2 - 2x^2 = 2x^2."
+      },
+      "explanation": "x(x^2 + 4x - 1) = x^3 + 4x^2 - x and -2(x^2 + 4x - 1) = -2x^2 - 8x + 2. Combine: x^3 + 2x^2 - 9x + 2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s02-mastery-match-a",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "If (ax + 3)(2x - 5) = 6x^2 - 9x - 15 for all values of x, what is the value of a?",
+      "choices": [
+        "2",
+        "6",
+        "3",
+        "-3"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "wrong_quantity",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "2 is the other factor's coefficient. Solve 2a = 6.",
+        "1": "6 is 2a. Divide by 2.",
+        "3": "2a = 6 gives a = 3, positive."
+      },
+      "explanation": "The x^2 term is 2a x^2, so 2a = 6 and a = 3. Check the x term: -15x + 6x = -9x."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s02-mastery-diff-squares",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which expression is equivalent to (3y + 4)(3y - 4)?",
+      "choices": [
+        "9y^2 + 24y - 16",
+        "9y^2 - 16",
+        "3y^2 - 16",
+        "9y^2 - 8"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "forgot_square",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "-12y + 12y = 0. The middle terms cancel.",
+        "2": "Square the whole 3y: (3y)^2 = 9y^2.",
+        "3": "4^2 is 16, not 8."
+      },
+      "explanation": "Sum times difference: (3y)^2 - 4^2 = 9y^2 - 16. The middle terms 12y and -12y cancel."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s02-mastery-area",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "A rectangle has a length of 2x + 5 and a width of x - 3. Which expression represents its area?",
+      "secondary_skill_ids": [
+        "BOTH-MATH-U10-S06"
+      ],
+      "choices": [
+        "2x^2 - 15",
+        "3x + 2",
+        "2x^2 + 11x - 15",
+        "2x^2 - x - 15"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "dropped_term",
+        "1": "wrong_operation",
+        "2": "sign_error"
+      },
+      "feedback": {
+        "0": "That drops the middle products: -6x + 5x = -x.",
+        "1": "That adds the sides. Area multiplies them.",
+        "2": "2x times -3 is -6x."
+      },
+      "explanation": "(2x + 5)(x - 3) = 2x^2 - 6x + 5x - 15 = 2x^2 - x - 15."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s02-mastery-coefficient",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "When (2x^2 + x - 3)(x^2 - 4x + 1) is expanded, what is the coefficient of x^2?",
+      "choices": [
+        "-3",
+        "-9",
+        "2",
+        "-5"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "sign_error",
+        "2": "partial_step"
+      },
+      "feedback": {
+        "0": "That's only -3 times x^2. Two other products also make x^2.",
+        "1": "2x^2 times 1 is +2x^2, so the sum is 2 - 4 - 3 = -5.",
+        "2": "That's only 2x^2 times 1. Add the other two."
+      },
+      "explanation": "Products that make x^2: 2x^2 times 1 = 2x^2, x times -4x = -4x^2, and -3 times x^2 = -3x^2. Total: 2 - 4 - 3 = -5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s02-mastery-square-sum",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "If (x + k)^2 = x^2 + 18x + c for all values of x, what is the value of c?",
+      "choices": [
+        "18",
+        "9",
+        "36",
+        "81"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "forgot_square",
+        "2": "wrong_operation"
+      },
+      "feedback": {
+        "0": "18 is 2k.",
+        "1": "9 is k. The constant is k^2.",
+        "2": "36 doubles 18. The constant is k^2 = 9^2."
+      },
+      "explanation": "(x + k)^2 = x^2 + 2kx + k^2. So 2k = 18, k = 9, and c = k^2 = 81."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s02-mastery-constant-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The product (5x - 2)(x + 4) is written as ax^2 + bx + c, where a, b and c are constants. What is the value of b?",
+      "spr_answers": [
+        "18"
+      ],
+      "explanation": "Outer: 5x times 4 = 20x. Inner: -2 times x = -2x. b = 20 - 2 = 18."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "(x + 4)^2 = ?",
+      "back": "x^2 + 8x + 16"
+    },
+    {
+      "front": "(x + 9)(x - 9) = ?",
+      "back": "x^2 - 81"
+    },
+    {
+      "front": "How many products in (binomial)(trinomial)?",
+      "back": "6"
+    },
+    {
+      "front": "Middle term of (2x - 3)^2?",
+      "back": "-12x"
+    },
+    {
+      "front": "Fast check for an expansion?",
+      "back": "Plug in x = 1 on both sides"
+    }
+  ]
+}

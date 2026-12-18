@@ -1,0 +1,686 @@
+{
+  "slug": "both-math-slope-intercept-and-standard-form-graphing-lines",
+  "title": "Slope-intercept and standard form: graphing lines",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U02",
+  "skill_ids": [
+    "BOTH-MATH-U02-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "graph",
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U02-S02-EXP-01",
+    "BOTH-MATH-U02-S02-DESMOS-01",
+    "BOTH-MATH-U02-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "In Ax + By = C the slope is -A/B, not A/B.",
+      "code": "slope_rule",
+      "body": "Standard form hides the slope. Solving for y moves the x-term across the equals sign, and that flips its sign.",
+      "wrong": [
+        {
+          "m": "What is the slope of the graph of 3x + 4y = 12?",
+          "note": "the question"
+        },
+        {
+          "m": "A over B: 3/4",
+          "note": "skipped the sign change"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "4y = -3x + 12, so y = -(3/4)x + 3: the slope is -3/4",
+          "note": "solved for y"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Slope-intercept form",
+          "d": "y = mx + b: slope m, y-intercept (0, b)"
+        },
+        {
+          "t": "Standard form",
+          "d": "Ax + By = C: slope -A/B"
+        },
+        "When in doubt, solve for y.",
+        "Intercepts in standard form: set x = 0, then set y = 0."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Two forms, two quick ways to graph.",
+      "body": [
+        "**Slope-intercept form y = mx + b:** start at (0, b) on the y-axis, then rise m for every 1 to the right.",
+        "**Standard form Ax + By = C:** set x = 0 to find the y-intercept (0, C/B) and y = 0 to find the x-intercept (C/A, 0). Join the two points.",
+        "**Switching forms:** solve Ax + By = C for y to read the slope, -A/B, and the y-intercept, C/B.",
+        "**Special lines:** y = k is horizontal (slope 0) and x = k is vertical (no slope)."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Equation",
+            "Slope",
+            "Intercepts"
+          ],
+          "rows": [
+            [
+              "y = 2x - 6",
+              "2",
+              "(0, -6) and (3, 0)"
+            ],
+            [
+              "4x + 5y = 20",
+              "-4/5",
+              "(0, 4) and (5, 0)"
+            ],
+            [
+              "y = 4",
+              "0",
+              "(0, 4) only"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** questions give an equation in one form and ask for the slope, an intercept or the matching graph. Desmos graphs standard form directly, with no solving needed."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Slope-intercept and standard form: graphing lines",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U02-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "y = mx + b: start at (0, b), then rise m per step right.",
+        "Ax + By = C: find both intercepts and join them.",
+        "The slope of Ax + By = C is -A/B.",
+        "y = k is horizontal; x = k is vertical."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Line builder",
+      "engine": "graph",
+      "prompt": "Graph 3x - 2y = 4. Solving for y gives y = 1.5x - 2.",
+      "config": {
+        "modes": [
+          "line"
+        ],
+        "start": {
+          "mode": "line",
+          "m": 1,
+          "b": 0
+        },
+        "goals": [
+          {
+            "text": "Put the y-intercept at (0, -2)",
+            "when": {
+              "b": -2
+            }
+          },
+          {
+            "text": "Keep that intercept and make the line pass through (2, 1)",
+            "when": {
+              "b": -2,
+              "through": [
+                2,
+                1
+              ]
+            }
+          }
+        ],
+        "win": "From (0, -2), up 3 and right 2 lands on (2, 1): a slope of 3/2 = 1.5."
+      }
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Solve for y to read the intercept.",
+      "setup": {
+        "lines": [
+          "What is the y-intercept of the graph of 5x - 2y = 14?",
+          "A. (0, -7)",
+          "B. (0, 7)",
+          "C. (0, 14)",
+          "D. (14/5, 0)"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Set x = 0.",
+          "m": "-2y = 14"
+        },
+        {
+          "t": "Solve.",
+          "m": "y = -7"
+        },
+        {
+          "t": "Write the point.",
+          "m": "(0, -7)"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B loses the sign. C forgets to divide by -2. D is the x-intercept."
+        },
+        {
+          "t": "Answer",
+          "m": "A. (0, -7)"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Build the equation, then convert.",
+      "setup": {
+        "lines": [
+          "A line has slope -2 and passes through (0, 5). Which equation, in standard form, describes the line?",
+          "A. 2x + y = 5",
+          "B. 2x - y = 5",
+          "C. x + 2y = 5",
+          "D. -2x + y = 5"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Slope-intercept form.",
+          "m": "y = -2x + 5"
+        },
+        {
+          "t": "Move the x-term.",
+          "m": "2x + y = 5"
+        },
+        {
+          "t": "Check the slope.",
+          "m": "-A/B = -2/1 = -2"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B has slope 2. C has slope -1/2. D has slope 2."
+        },
+        {
+          "t": "Answer",
+          "m": "A. 2x + y = 5"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Slope-intercept and standard form, the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U02-S02-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type 0.6x+1.5y=4.5 exactly as written.",
+        "Desmos graphs standard form without solving for y.",
+        "Tap the x-axis crossing: (7.5, 0).",
+        "Tap the y-axis crossing for the other intercept: (0, 3)."
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "What is the x-coordinate of the x-intercept of the graph of 0.6x + 1.5y = 4.5?",
+      "expressions": [
+        {
+          "latex": "0.6x+1.5y=4.5"
+        }
+      ],
+      "viewport": {
+        "xmin": -2,
+        "xmax": 10,
+        "ymin": -2,
+        "ymax": 6
+      },
+      "steps": [
+        "Line 1 graphs the equation as written.",
+        "Tap the point on the x-axis: (7.5, 0).",
+        "The x-coordinate is 7.5."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 7.5
+      },
+      "when_faster": "Desmos is fastest with decimal coefficients; with whole numbers, setting y = 0 by hand is just as quick."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Slope-intercept and standard form: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U02-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: graph 4x - 10y = 20.",
+        "x = 0 gives -10y = 20, so the y-intercept is (0, -2).",
+        "y = 0 gives 4x = 20, so the x-intercept is (5, 0).",
+        "Join them. The slope is -4/-10 = 2/5: up 2 for every 5 right."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s02-check-slope"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s02-check-features"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s02-check-x-int-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s02-check-divide-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Graphing lines check",
+      "skills": [
+        "BOTH-MATH-U02-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Slope-intercept and standard form",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "y = mx + b",
+              "d": "slope m, y-intercept (0, b)"
+            },
+            {
+              "t": "Ax + By = C",
+              "d": "slope -A/B",
+              "ex": "3x + 4y = 12: slope -3/4"
+            },
+            {
+              "t": "y-intercept",
+              "d": "set x = 0"
+            },
+            {
+              "t": "x-intercept",
+              "d": "set y = 0"
+            },
+            {
+              "t": "Horizontal",
+              "d": "y = k, slope 0"
+            },
+            {
+              "t": "Vertical",
+              "d": "x = k, no slope"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U02-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s02-check-slope",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "What is the slope of the graph of 2x + 5y = 10?",
+      "choices": [
+        "2/5",
+        "-2/5",
+        "-5/2",
+        "2"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "reversed_ratio",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "Moving 2x across makes it -2x.",
+        "2": "The slope is -A/B, so 2 goes on top.",
+        "3": "2 is the y-intercept's y-value."
+      },
+      "explanation": "5y = -2x + 10, so y = -(2/5)x + 2. The slope is -2/5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s02-check-features",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each equation to its slope and y-intercept.",
+      "data": {
+        "left": [
+          "y = 3x - 2",
+          "3x + y = 2",
+          "x - 3y = 6"
+        ],
+        "right": [
+          "slope 1/3, y-intercept -2",
+          "slope -1/3, y-intercept 2",
+          "slope 3, y-intercept 2",
+          "slope -3, y-intercept 2",
+          "slope 3, y-intercept -2"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "explanation": "3x + y = 2 is y = -3x + 2. x - 3y = 6 is y = (1/3)x - 2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s02-check-x-int-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "The x-intercept of the graph of 4x + 3y = 24 is ",
+          "(0, 8)",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "(6, 0)",
+            "(8, 0)",
+            "(0, 8)"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "wrong_feature"
+      },
+      "explanation": "The x-intercept has y = 0: 4x = 24, so x = 6. (0, 8) is the y-intercept."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s02-check-divide-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Rewrite 10x - 2y = 8 in slope-intercept form."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Subtract 10x.",
+            "m": "-2y = -10x + 8"
+          },
+          {
+            "t": "Divide by -2.",
+            "m": "y = 5x + 4"
+          },
+          {
+            "t": "Read it.",
+            "m": "slope 5, y-intercept 4"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "8 divided by -2 is -4: y = 5x - 4",
+        "trap": "sign_error"
+      },
+      "explanation": "Every term is divided by -2. Check: x = 0 in 10x - 2y = 8 gives y = -4."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s02-mastery-x-intercept",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "At what point does the graph of 3x - 4y = 24 cross the x-axis?",
+      "choices": [
+        "(8, 0)",
+        "(0, -6)",
+        "(-8, 0)",
+        "(6, 0)"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_feature",
+        "2": "sign_error",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "1": "That's where it crosses the y-axis.",
+        "2": "y = 0 gives 3x = 24, so x = 8.",
+        "3": "6 is 24/4. The x-term has coefficient 3."
+      },
+      "explanation": "On the x-axis y = 0, so 3x = 24 and x = 8."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s02-mastery-from-intercepts",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "A line has x-intercept (5, 0) and y-intercept (0, -3). Which equation describes the line?",
+      "choices": [
+        "5x - 3y = 15",
+        "3x + 5y = 15",
+        "-3x + 5y = 15",
+        "3x - 5y = 15"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_feature",
+        "1": "sign_error",
+        "2": "sign_error"
+      },
+      "feedback": {
+        "0": "Its intercepts are (3, 0) and (0, -5).",
+        "1": "Its y-intercept is (0, 3).",
+        "2": "Its intercepts are (-5, 0) and (0, 3)."
+      },
+      "explanation": "Check 3x - 5y = 15: x = 0 gives y = -3 and y = 0 gives x = 5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s02-mastery-parallel",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which of the following lines is parallel to the graph of 5x + 3y = 9?",
+      "choices": [
+        "y = (5/3)x + 4",
+        "y = -(3/5)x + 4",
+        "y = -(5/3)x + 1",
+        "y = (3/5)x - 1"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "reversed_ratio",
+        "3": "slope_rule"
+      },
+      "feedback": {
+        "0": "The slope of 5x + 3y = 9 is negative.",
+        "1": "The slope is -5/3, not -3/5.",
+        "3": "Slope 3/5 is the negative reciprocal: perpendicular, not parallel."
+      },
+      "explanation": "5x + 3y = 9 has slope -5/3. A parallel line has the same slope."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s02-mastery-find-b",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "The graph of y = -4x + b passes through the point (2, 1). What is the y-intercept of the graph?",
+      "choices": [
+        "(0, -7)",
+        "(0, 9)",
+        "(0, 1)",
+        "(9/4, 0)"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "wrong_quantity",
+        "3": "wrong_feature"
+      },
+      "feedback": {
+        "0": "1 = -8 + b gives b = 9.",
+        "2": "1 is the y-value at x = 2, not at x = 0.",
+        "3": "That's the x-intercept."
+      },
+      "explanation": "1 = -4(2) + b, so b = 9 and the y-intercept is (0, 9)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s02-mastery-horizontal",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 35,
+      "prompt": "Which of the following describes the graph of 2y - 6 = 0 in the xy-plane?",
+      "choices": [
+        "A vertical line through (3, 0)",
+        "A line with slope 2 through (0, 6)",
+        "A horizontal line through (0, 6)",
+        "A horizontal line through (0, 3)"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_feature",
+        "1": "wrong_quantity",
+        "2": "partial_step"
+      },
+      "feedback": {
+        "0": "There's no x in the equation, so y is the same everywhere: horizontal.",
+        "1": "2 multiplies y, not x. Solve: y = 3.",
+        "2": "Divide by 2: y = 3."
+      },
+      "explanation": "2y = 6, so y = 3 for every x: a horizontal line through (0, 3)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s02-mastery-coefficient",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "ax + 3y = 9\nIn the equation above, a is a constant. If the graph of the equation has slope 4, what is a?",
+      "choices": [
+        "12",
+        "-4/3",
+        "-12",
+        "4"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "wrong_operation",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "The slope is -a/3, so -a/3 = 4.",
+        "1": "-a/3 = 4 means a = -12; multiply, don't divide.",
+        "3": "4 is the slope, not a."
+      },
+      "explanation": "3y = -ax + 9, so the slope is -a/3 = 4 and a = -12."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s02-mastery-spr",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "7x + 4y = 18 + 2y\nWhat is the y-coordinate of the y-intercept of the graph of the equation above?",
+      "spr_answers": [
+        "9"
+      ],
+      "explanation": "Simplify: 7x + 2y = 18. At x = 0, 2y = 18, so y = 9."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Slope of y = 9 - 5x?",
+      "back": "-5"
+    },
+    {
+      "front": "Slope of x + 2y = 6?",
+      "back": "-1/2"
+    },
+    {
+      "front": "y-intercept of 3x + 5y = 15?",
+      "back": "(0, 3)"
+    },
+    {
+      "front": "Graph of x = -2?",
+      "back": "A vertical line"
+    },
+    {
+      "front": "Fastest way to graph 2x + 5y = 20 by hand?",
+      "back": "Plot the intercepts (10, 0) and (0, 4)"
+    }
+  ]
+}

@@ -1,0 +1,627 @@
+{
+  "slug": "both-math-ratios-proportions-scale-drawings-and-variation",
+  "title": "Ratios, proportions, scale drawings and variation",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U07",
+  "skill_ids": [
+    "BOTH-MATH-U07-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "percent_bar"
+  ],
+  "videos": [
+    "BOTH-MATH-U07-S01-EXP-01",
+    "BOTH-MATH-U07-S01-WALK-01",
+    "BOTH-MATH-U07-S01-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Scale by multiplying, not adding.",
+      "code": "additive_reasoning",
+      "body": "In a proportion, both quantities grow by the same factor. Students see a jump of +6 in one quantity and add 6 to the other too. That keeps the difference fixed instead of the ratio.",
+      "wrong": [
+        {
+          "m": "A recipe uses 4 cups of oats for 10 bars. How many cups for 16 bars?",
+          "note": "the question"
+        },
+        {
+          "m": "16 is 10 + 6, so 4 + 6 = 10 cups",
+          "note": "added instead of scaled"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "16/10 = 1.6, so 4 x 1.6 = 6.4 cups",
+          "note": "same factor for both"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Find the factor",
+          "d": "new / old for the quantity you know"
+        },
+        "Multiply the other quantity by the same factor.",
+        "Or set up a/b = c/d with the units lined up, and cross-multiply.",
+        "Sanity check: 16 bars is more than 10, so it needs more than 4 cups, but not 2.5 times more."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "A ratio is a recipe you can scale.",
+      "body": [
+        "**Ratio parts:** a ratio of 3:5 means 3 parts to 5 parts, 8 parts in all. To split a total, find one part (total / 8), then multiply. 3:5 does not mean 3 out of 5.",
+        "**Proportion:** a/b = c/d. Keep the same units in the same position (cups over bars on both sides), then cross-multiply: ad = bc.",
+        "**Scale drawings:** a scale of 1 inch : 20 feet multiplies every length by 20. Areas scale by the square of the factor and volumes by the cube.",
+        "**Variation:** y varies directly with x means y = kx (double x, double y). y varies inversely with x means y = k/x (double x, halve y). Find k from one known pair."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Situation",
+            "Equation",
+            "Doubling x does what to y?"
+          ],
+          "rows": [
+            [
+              "Direct",
+              "y = kx",
+              "doubles"
+            ],
+            [
+              "Inverse",
+              "y = k/x",
+              "halves"
+            ],
+            [
+              "Area scale",
+              "A scales by factor^2",
+              "quadruples"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** both tests use ratios inside word problems and scale drawings. The ACT also names direct and inverse variation; the SAT more often asks you to set up the proportion."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Ratios, proportions, scale drawings and variation",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U07-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "A ratio a:b is a parts to b parts, a + b parts in all.",
+        "In a proportion, line up the units and cross-multiply.",
+        "Scale factor k: lengths times k, areas times k^2.",
+        "Direct: y = kx. Inverse: y = k/x."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Find one part first.",
+      "setup": {
+        "lines": [
+          "A club has 42 members, and the ratio of juniors to seniors is 4:3. How many juniors are in the club?",
+          "A. 18",
+          "B. 24",
+          "C. 56",
+          "D. 6"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Total parts.",
+          "m": "4 + 3 = 7"
+        },
+        {
+          "t": "One part.",
+          "m": "42 / 7 = 6"
+        },
+        {
+          "t": "Juniors are 4 parts.",
+          "m": "4 x 6 = 24"
+        },
+        {
+          "t": "Check.",
+          "m": "seniors 18; 24 + 18 = 42 and 24:18 = 4:3"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A is the seniors. C multiplies 42 by 4/3, as if 42 were the seniors. D is one part."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 24"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Line up the units.",
+      "setup": {
+        "lines": [
+          "On a map, 2 centimeters represent 15 kilometers. Two towns are 9 centimeters apart on the map. What is the actual distance between them?",
+          "A. 22 km",
+          "B. 135 km",
+          "C. 67.5 km",
+          "D. 3.3 km"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Set up cm over km on both sides.",
+          "m": "2/15 = 9/d"
+        },
+        {
+          "t": "Cross-multiply.",
+          "m": "2d = 135"
+        },
+        {
+          "t": "Solve.",
+          "m": "d = 67.5"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A adds 7 to 15. B forgets to divide by 2. D flips the ratio: 15 x 2 / 9 is about 3.3."
+        },
+        {
+          "t": "Answer",
+          "m": "C. 67.5 km"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Ratios and proportions: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U07-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: y varies inversely with x, and y = 12 when x = 5. Find y when x = 15.",
+        "k = xy = 60.",
+        "y = 60 / 15 = 4.",
+        "Direct variation would give 36: tripling x triples y only in direct variation."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Ratios and proportions: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U07-S01-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: a model is built at a scale of 1:30. Its floor area is 2 square feet. Find the real floor area.",
+        "Lengths scale by 30, so areas scale by 30^2 = 900.",
+        "2 x 900 = 1,800 square feet.",
+        "2 x 30 = 60 is the trap: area scales by the square."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u07-s01-check-split"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u07-s01-check-flip-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u07-s01-check-variation"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u07-s01-check-area-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Ratios and proportions check",
+      "skills": [
+        "BOTH-MATH-U07-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Ratios, proportions, scale and variation",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Ratio a:b",
+              "d": "a + b parts in all; find one part first",
+              "ex": "4:3 of 42: one part 6, so 24 and 18"
+            },
+            {
+              "t": "Proportion",
+              "d": "same units in the same spot; cross-multiply"
+            },
+            {
+              "t": "Scale factor k",
+              "d": "lengths x k, areas x k^2, volumes x k^3"
+            },
+            {
+              "t": "Direct variation",
+              "d": "y = kx; k = y/x"
+            },
+            {
+              "t": "Inverse variation",
+              "d": "y = k/x; k = xy"
+            },
+            {
+              "t": "Trap",
+              "d": "scale by multiplying, never by adding the same amount"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U07-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s01-check-split",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "A total of 60 tickets is split between two classes in the ratio 7:5. How many tickets does the larger share contain?",
+      "choices": [
+        "35",
+        "42",
+        "84",
+        "25"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_total",
+        "2": "wrong_total",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "1": "That treats 7 as 7 parts out of 10. There are 12 parts in all.",
+        "2": "That multiplies 60 by 7/5. Divide by the 12 total parts first.",
+        "3": "25 is the smaller share."
+      },
+      "explanation": "7 + 5 = 12 parts, so one part is 60 / 12 = 5. The larger share is 7 x 5 = 35."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s01-check-flip-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "If 3 notebooks cost $7.50, then 8 notebooks cost ",
+          "$12.50",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "$2.81",
+            "$20.00",
+            "$12.50"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "additive_reasoning"
+      },
+      "explanation": "One notebook costs 7.50 / 3 = $2.50, so 8 notebooks cost 8 x 2.50 = $20.00. $12.50 adds 5 to $7.50 because 8 is 5 more than 3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s01-check-variation",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "y = 6 when x = 2. Match each relationship to the value of y when x = 4.",
+      "data": {
+        "left": [
+          "y varies directly with x",
+          "y varies inversely with x",
+          "y = x + 4"
+        ],
+        "right": [
+          "8",
+          "24",
+          "3",
+          "12",
+          "1.5"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "explanation": "Direct: k = 3, so y = 12. Inverse: k = 12, so y = 12 / 4 = 3. Linear y = x + 4: y = 8."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s01-check-area-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "A photo 4 inches wide is enlarged to 10 inches wide.",
+            "The original covers 12 square inches. What does the enlargement cover?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Scale factor for lengths.",
+            "m": "10 / 4 = 2.5"
+          },
+          {
+            "t": "Areas scale by the same factor.",
+            "m": "12 x 2.5 = 30"
+          },
+          {
+            "t": "Answer",
+            "m": "30 square inches"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Areas scale by the square: 12 x 2.5^2 = 12 x 6.25 = 75",
+        "trap": "forgot_square"
+      },
+      "explanation": "Both the width and the height grow by 2.5, so the area grows by 2.5 x 2.5 = 6.25. 12 x 6.25 = 75 square inches."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s01-mastery-proportion",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A printer prints 45 pages in 2.5 minutes. At this rate, how many pages does it print in 7 minutes?",
+      "choices": [
+        "49.5",
+        "126",
+        "16.1",
+        "112.5"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "additive_reasoning",
+        "2": "reversed_ratio",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "That adds 4.5 to 45. The pages scale by 7/2.5 = 2.8.",
+        "2": "That divides 45 by 2.8. More minutes means more pages.",
+        "3": "112.5 is 45 x 2.5. Find pages per minute first."
+      },
+      "explanation": "Rate: 45 / 2.5 = 18 pages per minute. 18 x 7 = 126."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s01-mastery-inverse",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The time a job takes varies inversely with the number of workers. If 6 workers take 10 hours, how long would 15 workers take?",
+      "choices": [
+        "25 hours",
+        "1 hour",
+        "4 hours",
+        "19 hours"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_direction",
+        "1": "wrong_operation",
+        "3": "additive_reasoning"
+      },
+      "feedback": {
+        "0": "More workers should take less time. That's direct variation.",
+        "1": "Divide the 60 worker-hours by 15 workers: 4.",
+        "3": "That adds 9 workers' worth of hours. Inverse variation multiplies."
+      },
+      "explanation": "k = 6 x 10 = 60 worker-hours. 60 / 15 = 4 hours."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s01-mastery-three-part",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "Gravel, sand and cement are mixed in the ratio 5:3:2 by weight. A batch contains 24 pounds of sand. How many pounds does the whole batch weigh?",
+      "choices": [
+        "40",
+        "48",
+        "34",
+        "80"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_total",
+        "1": "wrong_quantity",
+        "2": "additive_reasoning"
+      },
+      "feedback": {
+        "0": "40 is the gravel alone: 5 parts of 8.",
+        "1": "48 is 24 x 2. There are 10 parts of 8 pounds.",
+        "2": "34 adds 10 to 24. Find one part first."
+      },
+      "explanation": "Sand is 3 parts, so one part is 24 / 3 = 8 pounds. The batch has 5 + 3 + 2 = 10 parts: 80 pounds."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s01-mastery-scale-volume",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "Two similar boxes have edge lengths in the ratio 2:3. The smaller box holds 40 cubic inches. How much does the larger box hold?",
+      "secondary_skill_ids": [
+        "BOTH-MATH-U10-S07"
+      ],
+      "choices": [
+        "60 cubic inches",
+        "135 cubic inches",
+        "90 cubic inches",
+        "120 cubic inches"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_operation",
+        "2": "forgot_square",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "That scales by 3/2 once. Volume uses the cube.",
+        "2": "That scales by (3/2)^2, the area factor. Volume uses the cube.",
+        "3": "That multiplies by 3. The factor is (3/2)^3."
+      },
+      "explanation": "Volumes scale by the cube of the length factor: (3/2)^3 = 27/8. 40 x 27/8 = 135."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s01-mastery-direct",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "y varies directly with x, and y = 21 when x = 6. What is y when x = 10?",
+      "choices": [
+        "35",
+        "25",
+        "8.4",
+        "126"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "additive_reasoning",
+        "2": "wrong_direction",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "1": "That adds 4 to 21. Direct variation multiplies by the same factor.",
+        "2": "8.4 is inverse variation: 126 / 15. Direct means y = kx.",
+        "3": "126 is 21 x 6. Divide to get k = 3.5."
+      },
+      "explanation": "k = 21 / 6 = 3.5. y = 3.5 x 10 = 35."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s01-mastery-blueprint",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A blueprint uses a scale of 1/4 inch to 3 feet. A wall measures 2.5 inches on the blueprint. How long is the actual wall?",
+      "choices": [
+        "7.5 feet",
+        "0.21 feet",
+        "30 feet",
+        "10 feet"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "reversed_ratio",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "That multiplies 2.5 by 3, as if the scale were 1 inch to 3 feet.",
+        "1": "The ratio is upside down. The real wall is longer than the drawing.",
+        "3": "10 is the number of quarter-inches. Each one is 3 feet."
+      },
+      "explanation": "2.5 inches is 2.5 / 0.25 = 10 quarter-inches. Each is 3 feet: 10 x 3 = 30 feet."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s01-mastery-split-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Paint is mixed from blue and white in the ratio 2:9. How many liters of blue are in 33 liters of the mix?",
+      "spr_answers": [
+        "6"
+      ],
+      "explanation": "2 + 9 = 11 parts, so one part is 33 / 11 = 3 liters. Blue is 2 parts: 6 liters."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Split 50 in the ratio 3:2",
+      "back": "30 and 20"
+    },
+    {
+      "front": "Length scale 3. Area scale?",
+      "back": "9"
+    },
+    {
+      "front": "y varies inversely with x; x doubles. What happens to y?",
+      "back": "It halves"
+    },
+    {
+      "front": "2 pens cost $3. What do 7 pens cost?",
+      "back": "$10.50"
+    },
+    {
+      "front": "Does a ratio of 3:5 mean 3 out of 5?",
+      "back": "No: 3 out of 8"
+    }
+  ]
+}
