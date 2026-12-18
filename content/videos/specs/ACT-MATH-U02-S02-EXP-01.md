@@ -97,7 +97,7 @@ Let f(x) = 5 - x and g(x) = x^2. What is the value of g(f(7)) - f(g(7))?
 Answer: 48. g(f(7)): f(7) = -2, then g(-2) = 4. f(g(7)): g(7) = 49, then f(49) = 5 - 49 = -44. So 4 - (-44) = 48. If the two composites came out the same, the difference would be 0; it is not, because order matters.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

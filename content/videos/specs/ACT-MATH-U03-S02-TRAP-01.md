@@ -90,7 +90,7 @@ D. -161/289
 Answer: D (-161/289). cos 2x = cos^2 x - sin^2 x = 64/289 - 225/289 = -161/289. A splits cos(x + x) into cos x + cos x = 2 cos x, the same trap as sin 2x = 2 sin x. B subtracts in the wrong order. C is sin 2x = 2(15/17)(8/17), the other double-angle identity.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

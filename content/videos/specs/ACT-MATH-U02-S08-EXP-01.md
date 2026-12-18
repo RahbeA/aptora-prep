@@ -101,7 +101,7 @@ D. There is no horizontal asymptote.
 Answer: B (y = 0). The top has degree 2 and the bottom has degree 3. The bottom grows faster, so g(x) shrinks toward 0 far to the left and right. A uses the top's leading coefficient alone, as if the degrees matched. C divides the 1 on top by the -2 on the bottom, numbers that do not decide the asymptote. D is the rule for a top degree bigger than the bottom's.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

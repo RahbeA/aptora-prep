@@ -88,7 +88,7 @@ D. 77
 Answer: C (76). The pages run from 37 to 112 with a step of 1, so there are 112 - 37 = 75 gaps and 75 + 1 = 76 pages. Check with a small case: pages 37 through 39 are 3 pages, and 39 - 37 + 1 = 3. B (75) is the number of gaps, one too few. D (77) adds one too many. A (149) adds the page numbers.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

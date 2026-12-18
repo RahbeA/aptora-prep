@@ -96,7 +96,7 @@ Solve log_2(x) + log_2(x - 6) = 4.
 Answer: 8. In Desmos, graph y = log_2(x) + log_2(x - 6) and y = 4; they cross once, at (8, 4), so x = 8. By hand: combine to log_2(x(x - 6)) = 4, so x^2 - 6x = 16, x^2 - 6x - 16 = 0, (x - 8)(x + 2) = 0. x = -2 makes log_2(-2) undefined, so only 8 works. Check: log_2(8) + log_2(2) = 3 + 1 = 4.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

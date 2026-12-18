@@ -190,7 +190,7 @@ def _full_length(ctx):
         # FULL_LENGTH_EVERY_DAYS after one is submitted.
         recent = Attempt.objects.filter(
             user=ctx.user, kind=Attempt.Kind.SECTION, exam="act", status=Attempt.Status.SUBMITTED,
-            submitted_at__gte=timezone.now() - timedelta(days=FULL_LENGTH_EVERY_DAYS)).exists()
+            submitted_at__date__gte=ctx.today - timedelta(days=FULL_LENGTH_EVERY_DAYS)).exists()
         sections = [fs for fs in form.form_sections.select_related("section").order_by("order")
                     if fs.section.slug in predictor.SECTIONS]
         if recent or not sections:

@@ -99,7 +99,7 @@ D. -45
 Answer: C (135). x^4 means the -3 has power 6 - 4 = 2: C(6, 2) x^4 (-3)^2 = 15(9)x^4 = 135x^4. The power 2 is even, so the term is positive. A has the wrong sign. B and D multiply 15 by 3 or -3 without squaring.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

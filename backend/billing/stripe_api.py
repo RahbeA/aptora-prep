@@ -58,8 +58,14 @@ def env_marker():
     return f"{settings.APP_ENV}|{settings.SITE_URL}"[:400]
 
 
+def metadata(obj) -> dict:
+    """A Stripe object's metadata, or {} when the object or its metadata isn't a dict (a signed but odd event)."""
+    meta = obj.get("metadata") if isinstance(obj, dict) else None
+    return meta if isinstance(meta, dict) else {}
+
+
 def ours(obj):
-    return isinstance(obj, dict) and (obj.get("metadata") or {}).get(ENV_KEY) == env_marker()
+    return isinstance(obj, dict) and metadata(obj).get(ENV_KEY) == env_marker()
 
 
 def configured():

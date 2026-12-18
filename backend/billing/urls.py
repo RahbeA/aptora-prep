@@ -7,4 +7,7 @@ urlpatterns = [
     path("checkout/", views.CheckoutView.as_view()),
     path("portal/", views.PortalView.as_view()),
     path("webhook/", views.WebhookView.as_view()),
+    path("ask/", views.AskView.as_view()),
+    path("pay/preview/", views.PayPreviewView.as_view()),
+    path("pay/checkout/", views.PayCheckoutView.as_view()),
 ]

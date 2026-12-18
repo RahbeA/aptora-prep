@@ -34,7 +34,7 @@ BOTH-ENG-U05-S01-EXP-01
 - 2:40 Recap and practice prompt.
 
 ## Script notes
-- This is the problem from the lesson's video step: "Ms. Ortiz ______ at the school for twelve years, and she still coaches the debate team." On screen it has one sentence before it, so the timeline is clear.
+- This is the problem from the lesson's video step: "She ______ at the school for twelve years, and she still coaches the debate team." On screen it has one sentence before it, so the timeline is clear.
 - The first sentence, "Ms. Ortiz is one of the longest-serving teachers at Lakeview High," is in the present: she is a teacher there now.
 - "For twelve years" measures a span of time. Together with "is" and "still coaches," it tells us the teaching started twelve years ago and goes on today.
 - An action that runs from the past up to now takes the present perfect: has or have plus the past participle. The past participle of "teach" is "taught," so the form is "has taught."

@@ -19,6 +19,8 @@ class Subscription(models.Model):
     status = models.CharField(max_length=24, blank=True)
     current_period_end = models.DateTimeField(null=True, blank=True)
     cancel_at_period_end = models.BooleanField(default=False)
+    # B2: a parent who pays for this student's Pro. Only the payer can open the customer portal.
+    payer = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="paid_subscriptions")
     # What this subscriber pays ({"amount", "currency", "interval"}, from the subscription item), so the app
     # shows their own price, not whatever the configured price is today. None until an event carries it.
     price = models.JSONField(null=True, blank=True)
@@ -67,3 +69,39 @@ class StripeEvent(models.Model):
 
     def __str__(self):
         return f"{self.event_id} ({self.type})"
+
+
+class PayRequest(models.Model):
+    """B2: a student's link asking a parent to pay for Pro. Only a hash of the link's token is stored."""
+
+    class Status(models.TextChoices):
+        OPEN = "open", "Open"
+        PAID = "paid", "Paid"
+        CANCELLED = "cancelled", "Cancelled"
+
+    student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="pay_requests")
+    token_hash = models.CharField(max_length=64, unique=True)
+    note = models.CharField(max_length=300, blank=True)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.OPEN)
+    paid_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    created_at = models.DateTimeField(default=timezone.now)
+    expires_at = models.DateTimeField()
+    paid_at = models.DateTimeField(null=True, blank=True)
+    # The one Checkout session paying this request. While it's open, no other parent can start one.
+    checkout_session_id = models.CharField(max_length=80, blank=True)
+    checkout_url = models.TextField(blank=True)
+    checkout_payer = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    checkout_expires_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+
+    def __str__(self):
+        return f"Pay request {self.pk} ({self.status})"
+
+    @property
+    def live(self):
+        return self.status == self.Status.OPEN and timezone.now() < self.expires_at
+
+    def open_checkout(self):
+        return bool(self.checkout_session_id and self.checkout_expires_at and self.checkout_expires_at > timezone.now())

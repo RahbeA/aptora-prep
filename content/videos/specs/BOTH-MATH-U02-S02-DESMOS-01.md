@@ -41,7 +41,7 @@ BOTH-MATH-U00-S01-DESMOS-01 (typing equations correctly) and BOTH-MATH-U02-S02-E
 - Slope bonus: from (0, -4.5) up to (6, 0) is a rise of 4.5 over a run of 6, which is 0.75, or 3/4. By hand, -4y = -3x + 18 gives y = (3/4)x - 4.5.
 - By hand: set y = 0: 3x = 18, x = 6. Set x = 0: -4y = 18, y = -4.5. Sum 1.5.
 - Common wrong answers: 10.5 (a minus b instead of a plus b) and -1.5 (sign slips on both). The intercept 6 alone answers only part of the question.
-- On the SAT: Desmos is in Bluebook for the whole Math section, and this question could be a student-produced response: enter 1.5 or 3/2. On the ACT: Desmos is built in for online testers; paper testers use their own permitted calculator or the by-hand method.
+- On the SAT: Desmos is in Bluebook for the whole Math section, and this question could be a student-produced response, where you enter your own answer. On the ACT: Desmos is built in for online testers; paper testers use their own permitted calculator or the by-hand method.
 
 ## Worked examples
 ### Worked example 1 (test level)
@@ -65,7 +65,7 @@ On screen: The graph of 3x - 4y = 18 in the xy-plane has an x-intercept at (a, 0
 - 1:05 Callout: "a = 6, b = -4.5, a + b = 1.5". Ace drops his notepad and points at the screen.
 - 1:35 A right triangle between the intercepts: "rise 4.5", "run 6", "slope 0.75 = 3/4".
 - 1:55 By-hand steps on the side; a small card listing the wrong answers 10.5, 6 and -1.5 with one-line reasons.
-- 2:30 Two-column card: "On the SAT: Desmos in Bluebook; enter 1.5 or 3/2" | "On the ACT: Desmos online; paper uses a handheld".
+- 2:30 Two-column card: "On the SAT: Desmos in Bluebook; you may enter your own answer" | "On the ACT: Desmos online; paper uses a handheld".
 - 2:40 Recap: "Type it as given. Click the line. Read exact points. Answer what is asked." Then the practice prompt card.
 
 ## Desmos segment

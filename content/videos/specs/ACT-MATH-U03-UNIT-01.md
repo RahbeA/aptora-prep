@@ -117,7 +117,7 @@ Two sides of a triangle measure 9 and 14, and the angle between them measures 40
 Answer: 40.5. Area = (1/2)(9)(14) sin 40 = 63 sin 40. With a calculator in degree mode, sin 40 is about 0.6428, so the area is about 40.49, which rounds to 40.5. Forgetting the 1/2 gives about 81.0, and using cos 40 instead of sin 40 gives about 48.3.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

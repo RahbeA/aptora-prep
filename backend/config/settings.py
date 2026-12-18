@@ -338,3 +338,7 @@ if not DEBUG:
     globals().update(production_settings(os.environ, FIREBASE_AUTH_DOMAIN))
     if TESTING and "SECURE_SSL_REDIRECT" not in os.environ:
         SECURE_SSL_REDIRECT = False  # the test client speaks plain HTTP; config/tests.py checks the redirect
+
+# Diagnostic-seeded starting knowledge (knowledge/seed.py): only ACT diagnostics submitted at or after this ISO
+# date/time seed. Unset = off. Set it to the deploy time so existing students' estimates don't move.
+KNOWLEDGE_SEED_SINCE = os.environ.get("KNOWLEDGE_SEED_SINCE", "")

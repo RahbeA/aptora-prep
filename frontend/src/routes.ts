@@ -69,6 +69,8 @@ export const paths = {
   parentNotifications: "/parent/notifications",
   // System
   maintenance: "/maintenance",
+  /** B2: a parent pays for a student's Pro from the student's link. */
+  pay: "/pay",
   designSystem: "/dev/design-system",
   states: "/dev/states",
   gameKit: "/dev/game-kit",

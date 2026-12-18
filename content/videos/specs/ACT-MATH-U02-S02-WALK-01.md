@@ -84,7 +84,7 @@ D. 4x^2 - 24x + 15
 Answer: C (16x^2 - 24x + 15). n(m(x)) = (4x - 3)^2 + 6 = 16x^2 - 24x + 9 + 6 = 16x^2 - 24x + 15. Check with x = 1: m(1) = 1, n(1) = 7, and 16 - 24 + 15 = 7. A is m(n(x)) = 4(x^2 + 6) - 3, the order reversed. B squares each term separately and loses the -24x. D forgets to square the 4.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

@@ -82,7 +82,7 @@ What value of x satisfies log_3(x + 6) - log_3(x - 2) = 2?
 Answer: 3. Subtracting logs divides the insides: log_3((x + 6)/(x - 2)) = 2, so (x + 6)/(x - 2) = 3^2 = 9. Multiply: x + 6 = 9x - 18, so 24 = 8x and x = 3. Check: log_3(9) - log_3(1) = 2 - 0 = 2, and both insides are positive.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

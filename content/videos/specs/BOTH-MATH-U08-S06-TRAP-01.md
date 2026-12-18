@@ -53,7 +53,7 @@ Steps:
 2. Who does it describe? Registered voters in this city, the population sampled at random.
 3. Test each choice against the range and the population. Only A uses the whole range and stays in the city.
 
-Answer: A) The results are consistent with 45% to 53% of the city's registered voters.
+Answer: A) The results are consistent with anywhere from 45% to 53% of the city's registered voters supporting the measure.
 
 Why the wrong choices are wrong:
 - B) Less than half: treats 49% as exact. Values from 50% to 53% are also plausible.

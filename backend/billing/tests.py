@@ -762,13 +762,16 @@ class Round3Tests(Base):
         self.assertEqual(self.stripe.calls, [])
 
     def test_pro_is_never_granted_from_another_customer(self):
-        for customer in ("cus_other", ""):
-            res = self.hook(sub_event(self.user, eid=f"e{customer}", customer=customer))
-            self.assertEqual(res.json()["result"], "ignored")
+        # B2: ours (it has the marker) but on a customer that's neither the student's nor a paying parent's:
+        # a second payment for the student, so it is canceled as a duplicate. Pro is never granted from it.
+        # With no customer at all nobody paid, so there's nothing to cancel or refund: it is ignored (#50 round 5).
+        for n, (customer, result) in enumerate((("cus_other", "canceled"), ("", "ignored"))):
+            ev = sub_event(self.user, eid=f"e{n}", customer=customer)
+            ev["data"]["object"]["id"] = f"sub_x{n}"
+            self.assertEqual(self.hook(ev).json()["result"], result)
         self.assertFalse(has_pro(self.user))
-        self.assertEqual(self.stripe.calls, [])  # a mismatch is never canceled either
         Subscription.objects.filter(user=self.user).update(stripe_customer_id="")
-        self.assertEqual(self.hook(sub_event(self.user, eid="nocus")).json()["result"], "ignored")
+        self.assertEqual(self.hook(sub_event(self.user, eid="nocus")).json()["result"], "canceled")
         self.assertFalse(has_pro(self.user))
 
     # 6. on_close runs both steps.
@@ -1082,6 +1085,25 @@ class Round6Tests(Base):
         # A later event of the same subscription without a price keeps the known one.
         self.hook(sub_event(self.user, eid="evt_2", created=int(time.time()) + 1))
         self.assertEqual(self.c.get("/api/billing/").json()["subscribed_price"]["amount"], 1500)
+
+    def test_metadata_that_is_not_an_object_is_ignored_not_a_500(self):
+        for bad in ("aptora", ["x"], 5, True):
+            ev = sub_event(self.user, eid=f"m{bad!r}")
+            ev["data"]["object"]["metadata"] = bad
+            res = self.hook(ev)
+            self.assertEqual((res.status_code, res.json()["result"]), (200, "ignored"), repr(bad))
+        self.assertEqual(stripe_api.metadata({"metadata": "x"}), {})
+        self.assertEqual(stripe_api.metadata("x"), {})
+
+    def test_a_new_subscription_at_checkout_never_shows_the_old_price(self):
+        now = int(time.time())
+        ev = sub_event(self.user, eid="a", created=now, new_shape=True)
+        ev["data"]["object"]["items"]["data"][0]["price"] = {"unit_amount": 1500, "currency": "usd", "recurring": {"interval": "month"}}
+        self.hook(ev)
+        self.hook(sub_event(self.user, eid="b", created=now + 1, kind="customer.subscription.deleted", status="canceled"))
+        self.hook(self.completed("sub_2", "cs_new"))
+        row = Subscription.objects.get(user=self.user)
+        self.assertEqual((row.stripe_subscription_id, row.price), ("sub_2", None))
 
     def test_no_subscribed_price_on_the_free_plan(self):
         self.c.force_login(self.user)

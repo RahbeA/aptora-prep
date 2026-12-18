@@ -82,7 +82,7 @@ D. csc^2 x
 Answer: B (1). Rewrite cot^2 x as cos^2 x / sin^2 x and distribute the sin^2 x: sin^2 x + cos^2 x, which is 1. A forgets the cot^2 x term. C keeps only the cot^2 x part, cos^2 x, and drops the sin^2 x from the 1. D stops at 1 + cot^2 x = csc^2 x and never multiplies by sin^2 x.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

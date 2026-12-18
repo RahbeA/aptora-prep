@@ -71,15 +71,15 @@ Why the wrong choices are wrong:
 - 0:25 A 9 by 9 square laid over the mat: the circle spills well past it on every side. Ace's smile drops.
 - 0:45 "A = pi r^2" with the pi flashing red where Ace's work left it out.
 - 1:00 Correct solve: "81 pi = 254.47", D boxed, green check. Three 9 by 9 squares plus a sliver cover the mat.
-- 1:30 Fix card: "Circle answer = pi in it, or 3.14 multiplied in." Then the practice prompt card with a cylinder drawn: radius 3, height 5.
+- 1:30 Fix card: "Circle answer = pi in it, or 3.14 multiplied in." Then the practice prompt card with a round garden bed and a dashed line across it labeled "14 ft".
 
 ## Desmos segment
 None.
 
 ## Practice prompt
-A can shaped like a cylinder is 5 centimeters tall, and its circular base is 3 centimeters in radius. To the nearest whole number, how many cubic centimeters does the can hold?
+A round garden bed is 14 feet across. Edging is sold by the foot. To the nearest whole foot, how much edging does it take to go once around the bed?
 
-Answer: 141. V = pi r^2 h = pi (9)(5) = 45 pi, about 141.37, so 141. Dropping pi gives 45, the trap.
+Answer: 44. The distance around is the circumference: C = pi d = 14 pi, about 43.98, so 44 feet. Dropping pi gives 14, the trap. Using r = 14 instead of d gives 28 pi, about 88, a different slip.
 
 ## Accuracy checklist
 - [ ] Every number and answer checked by two independent solves

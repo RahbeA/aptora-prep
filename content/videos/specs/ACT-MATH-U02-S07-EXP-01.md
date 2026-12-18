@@ -104,7 +104,7 @@ D. x + 4
 Answer: A (x - 4). Test each choice with the factor theorem; x - c is a factor only if p(c) = 0. p(4) = 64 - 48 - 40 + 24 = 0, so x - 4 is a factor. B: p(-2) = -8 - 12 + 20 + 24 = 24. C: p(3) = 27 - 27 - 30 + 24 = -6. D: p(-4) = -64 - 48 + 40 + 24 = -48; 4 is a zero of p, but the factor for the zero 4 is x - 4, not x + 4.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

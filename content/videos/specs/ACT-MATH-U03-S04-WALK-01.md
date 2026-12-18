@@ -82,7 +82,7 @@ D. 60 degrees, 120 degrees, 240 degrees and 300 degrees
 Answer: D (60 degrees, 120 degrees, 240 degrees and 300 degrees). tan x = sqrt(3) or tan x = -sqrt(3). The reference angle is 60 degrees because tan 60 = sqrt(3). Positive tangent (I and III): 60 and 240. Negative tangent (II and IV): 120 and 300. A takes only the positive root. B stops at one angle. C uses the 30 degree reference angle, but tan 30 = sqrt(3)/3, not sqrt(3).
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

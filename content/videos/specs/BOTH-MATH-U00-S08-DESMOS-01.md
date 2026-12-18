@@ -67,7 +67,7 @@ Why the wrong choices are wrong:
 
 ## Traps to call out
 - `forgot_root` at 1:55: choice D gives r^2 = 49 instead of r = 7.
-- `dropped_term` at 1:55: choices A and C skip the 9 and 4 added when completing the square.
+- `dropped_term` at 1:55: choices A and C skip the 36 and 9 added when completing the square.
 - `sign_error` at 0:15: reading (y + 3)^2 as center y = 3 instead of -3.
 
 ## Visuals

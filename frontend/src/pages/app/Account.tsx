@@ -334,7 +334,8 @@ function SettingsBody() {
 
         <SubscriptionCard Card={Card} />
 
-        <PrivacyCard deletes="your progress, notes and parent connections" />
+        <PrivacyCard deletes="your progress, notes and parent connections"
+          note="Any Pro subscription on your account is canceled straight away, including one a parent pays for (we email them), so nobody is charged for it again." />
 
         <Card title="Accessibility" id="accessibility">
           <div>
