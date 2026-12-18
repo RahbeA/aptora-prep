@@ -372,3 +372,4 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · N2 · #92 · Accessibility audit: axe spec passes 10/10 at desktop and 375px, keyboard-only flows pass, slate text darkened for contrast (brand colours untouched); brand-blue small text left for Rahbe.
 - 2026-12-18 · L2 · #58 · Course-map draft loader: drafts pass the graders' checks before loading, a desmos step kind, shuffled match columns, no empty course slugs in links.
 - 2026-12-18 · decision · — · A profile save that sends back the student's saved test_date without test_preset keeps the saved preset and skips the calendar check (so off-calendar and retired dates still save) (orchestrator, from #41 review).
+- 2026-12-18 · L2-both-math · #82 · 8 BOTH Math draft lessons (U08 statistics, U10-S08, U11-S05); keys 29/29; new math trap codes incl. misread_association.
