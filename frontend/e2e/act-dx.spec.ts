@@ -95,7 +95,7 @@ test.describe.serial("ACT-DX1 e2e", () => {
     await submitModule(page);
     const m1 = (await debug(page, "answers")) as { questions: { id: number; answer: number }[] };
     // M1 has 6 questions in ACT-DX1; the boundary below answers the first 5 (3 sure + 2 guessed right = 4 points).
-    expect(m1.questions.length).toBeGreaterThanOrEqual(5);
+    expect(m1.questions.length).toBe(6);
     // 3 sure + 2 guessed via API then check UI module
     const id = (await page.request.post("/api/learning/act-diagnostic/start/", { data: {}, headers: { "Content-Type": "application/json" } })).json;
     void id;
