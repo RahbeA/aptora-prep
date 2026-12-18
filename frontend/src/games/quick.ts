@@ -2,6 +2,7 @@
  * Starter content for the four quick games. Every answer, wrong line and fix was checked by hand.
  * Game answers live in the browser, so games never draw keyed questions from the practice bank.
  */
+import { linearSkill, SKILL } from "./skills.ts";
 import type { Question } from "./types";
 
 /** Trap codes are the ones in TrapCode (sign_error, distribution_error, partial_division, wrong_quantity). */
@@ -17,32 +18,58 @@ export const trapName = (code: TrapCode) => QUICK_TRAPS.find((t) => t.code === c
 const mc = (text: string, options: string[], answer: string, why: string): Question => {
   const i = options.indexOf(answer);
   if (i < 0) throw new Error(`No answer ${answer} in ${text}`);
-  return { text, options, answer: i, why };
+  return { text, options, answer: i, why, skill: linearSkill(text) };
 };
 
-// ---------- A or B ----------
+// ---------- A or B (grammar) ----------
 
-/** Two options. `ask` is the small line over the big prompt. */
-export type Pair = Question & { ask: string };
-const pair = (ask: string, text: string, a: string, b: string, right: 0 | 1, why: string): Pair => ({ ask, text, options: [a, b], answer: right, why });
-export const A_OR_B: Pair[] = [
-  pair("Solve", "x + 7 = 3", "x = −4", "x = 4", 0, "Subtract 7 from both sides: 3 − 7 is −4."),
-  pair("Solve", "3x = −12", "x = 4", "x = −4", 1, "−12 ÷ 3 is −4. The sign stays."),
-  pair("This is the same as", "2(x + 5)", "2x + 5", "2x + 10", 1, "The 2 multiplies both terms: 2x and 10."),
-  pair("Solve", "x − 6 = −2", "x = 4", "x = −8", 0, "Add 6 to both sides: −2 + 6 is 4."),
-  pair("Solve", "−3x = 15", "x = −5", "x = 5", 0, "15 ÷ −3 is −5."),
-  pair("This is the same as", "5x − 2x", "3", "3x", 1, "5 x’s minus 2 x’s leaves 3 x’s."),
-  pair("Solve", "x/2 = 8", "x = 4", "x = 16", 1, "Multiply both sides by 2: x = 16."),
-  pair("This is the same as", "−(x − 4)", "−x + 4", "−x − 4", 0, "The minus flips both signs: −x and +4."),
-  pair("Solve", "10 = x + 12", "x = 2", "x = −2", 1, "Subtract 12 from both sides: 10 − 12 is −2."),
-  pair("Solve", "4x + 4 = 0", "x = −1", "x = 0", 0, "4x = −4, so x = −1."),
-  pair("This is the same as", "3(x − 2)", "3x − 6", "3x − 2", 0, "The 3 multiplies both terms: 3x and −6."),
-  pair("Solve", "2x + 6 = 10", "x = 2", "x = 8", 0, "Subtract 6 first: 2x = 4, so x = 2."),
-  pair("Solve", "−2x = −10", "x = −5", "x = 5", 1, "A negative divided by a negative is positive: x = 5."),
-  pair("This is the same as", "6x ÷ 3", "2x", "3x", 0, "6 ÷ 3 is 2, so 2x."),
-  pair("Solve", "x − 9 = −4", "x = 5", "x = −13", 0, "Add 9 to both sides: −4 + 9 is 5."),
-  pair("Solve", "4(x + 1) = 20", "x = 4", "x = 19/4", 0, "4x + 4 = 20, so 4x = 16 and x = 4."),
+/**
+ * Two sentences, one punctuated correctly: pick it. The sentences are the in-house Comma Splice Sprint bank
+ * (backend/learning/content/game_items.py SPLICES), copied word for word; skills.test.ts checks they still match.
+ * Each pair puts one wrong sentence next to one right one, and reports the skill the wrong one breaks.
+ * Pairs for the other grammar skills mapped to A or B come from Lane 5 (cross-lane request in BUILD_STATUS).
+ */
+export const GRAMMAR_WRONG: [text: string, skill: string, why: string][] = [
+  ["The library closes at nine, I usually leave by eight.", SKILL.splices, "Two sentences joined by only a comma."], // cs-01
+  ["The data were clear, the hypothesis was wrong.", SKILL.splices, "Two sentences joined by only a comma."], // cs-04
+  ["We missed the bus, however, the next one came quickly.", SKILL.conjunctiveAdverbs, "\"However\" isn't a conjunction, so this is still a splice."], // cs-06
+  ["Bees communicate through dance, it tells others where food is.", SKILL.splices, "Two sentences joined by only a comma."], // cs-08
+  ["She studied for an hour, then she took a short break.", SKILL.splices, "\"Then\" isn't a conjunction; this is a splice."], // cs-09
+  ["Our team lost the first game, we won the next three.", SKILL.splices, "Two sentences joined by only a comma."], // cs-11
+  ["The river flooded the valley, farmers moved their cattle uphill.", SKILL.splices, "Two sentences joined by only a comma."], // cs-14
+  ["The test was long, it covered six chapters.", SKILL.splices, "Two sentences joined by only a comma."], // cs-16
+  ["The coach blew the whistle, the players ran to the line.", SKILL.splices, "Two sentences joined by only a comma."], // cs-18
+  ["The painting is old, it is still bright and clear.", SKILL.splices, "Two sentences joined by only a comma."], // cs-21
+  ["Owls hunt at night, therefore they rely on hearing.", SKILL.conjunctiveAdverbs, "\"Therefore\" isn't a conjunction; this is a splice."], // cs-22
+  ["I wanted to join the club, I didn't have time.", SKILL.splices, "Two sentences joined by only a comma."], // cs-24
 ];
+export const GRAMMAR_RIGHT: string[] = [
+  "The library closes at nine; I usually leave by eight.", // cs-02
+  "Maya finished the essay, and she started on the bibliography.", // cs-03
+  "Although it rained all morning, the game started on time.", // cs-05
+  "The fossils, which were found in 1998, are millions of years old.", // cs-07
+  "The museum reopened in May, and attendance doubled.", // cs-10
+  "Because the road was icy, the buses ran late.", // cs-12
+  "The recipe looked simple, but it took all afternoon.", // cs-13
+  "My brother, who plays the cello, practices every night.", // cs-15
+  "The storm passed quickly; the cleanup took weeks.", // cs-17
+  "When the lights went out, everyone reached for a phone.", // cs-19
+  "Tickets sold out in an hour, so the band added a second show.", // cs-20
+  "The bridge, built in 1932, still carries heavy traffic.", // cs-23
+];
+
+/** Two options. `text` is the wrong sentence, so a miss lists it on the finish screen. */
+export type Pair = Question & { ask: string };
+
+/** A fresh deck: every wrong sentence once, each beside a right one, sides shuffled. */
+export function grammarPairs(): Pair[] {
+  const rights = shuffle(GRAMMAR_RIGHT);
+  return shuffle(GRAMMAR_WRONG).map(([wrong, skill, why], i) => {
+    const right = rights[i % rights.length];
+    const first = Math.random() < 0.5;
+    return { ask: "Which sentence is punctuated correctly?", text: wrong, options: first ? [right, wrong] : [wrong, right], answer: first ? 0 : 1, why, skill };
+  });
+}
 
 // ---------- Speed sprint ----------
 
@@ -83,7 +110,7 @@ const w = (...lines: (string | [string, string])[]): WorkLine[] => lines.map((l)
 
 /** Ace's answer is `options[ace]`, the trap he fell for is `trap`. */
 export type AceRound = Question & { ace: number; trap: TrapCode; work: WorkLine[] };
-const round = (q: Question, aceAnswer: string, trap: TrapCode, work: WorkLine[]): AceRound => ({ ...q, ace: q.options.indexOf(aceAnswer), trap, work });
+const round = (q: Question, aceAnswer: string, trap: TrapCode, work: WorkLine[]): AceRound => ({ ...q, ace: q.options.indexOf(aceAnswer), trap, work, skill: linearSkill(q.text, trap) });
 export const BEAT_ACE: AceRound[] = [
   round(mc("7x + 4 = 3x − 12", ["−4", "−2", "2", "4"], "−4", "Subtracting 4 from −12 gives −16, not 16. Dividing −16 by 4 gives −4."), "4", "sign_error",
     w("7x + 4 = 3x − 12", "4x + 4 = −12", ["4x = 16", "4x = −16"], ["x = 4", "x = −4"])),
@@ -98,8 +125,8 @@ export const BEAT_ACE: AceRound[] = [
 ];
 
 /** A piece of wrong work. The line with a `fix` is the bad one. */
-export type Hunt = { work: WorkLine[]; trap: TrapCode; why: string; text: string; answer: string };
-const hunt = (trap: TrapCode, answer: string, why: string, work: WorkLine[]): Hunt => ({ work, trap, why, text: work[0].text, answer });
+export type Hunt = { work: WorkLine[]; trap: TrapCode; why: string; text: string; answer: string; skill: string };
+const hunt = (trap: TrapCode, answer: string, why: string, work: WorkLine[]): Hunt => ({ work, trap, why, text: work[0].text, answer, skill: linearSkill(work[0].text, trap) });
 export const TRAP_HUNT: Hunt[] = [
   hunt("distribution_error", "x = 3", "The 3 multiplies both terms, so 3(x + 4) is 3x + 12. Then 3x = 9 and x = 3.",
     w("3(x + 4) = 21", ["3x + 4 = 21", "The 4 should be 12"], "3x = 17", "x = 17/3")),

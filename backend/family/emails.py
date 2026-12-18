@@ -33,7 +33,7 @@ def send_invite(link, has_account):
         f"Hi {link.student_name},\n\n"
         f"{who} ({link.parent.email}) wants to see your progress on Aptora.\n\n"
         f"Nothing is shared unless you accept. You choose what they can see from this list, and you can change it or disconnect any time:\n{shared}\n\n"
-        "Tutor chats, notes and your individual answers are never shared.\n\n"
+        "Notes and your individual answers are never shared.\n\n"
         f"{step}\n{where}\n\n"
         f"This invite expires in {INVITE_DAYS} days. If you don't know {who}, you can ignore this email.\n"
     ))

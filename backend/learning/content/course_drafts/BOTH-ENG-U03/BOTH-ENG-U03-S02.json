@@ -1,0 +1,679 @@
+{
+  "slug": "both-eng-commas-and-semicolons-in-a-series",
+  "title": "Commas and semicolons in a series",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-ENG-U03",
+  "skill_ids": [
+    "BOTH-ENG-U03-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b"
+  ],
+  "videos": [
+    "BOTH-ENG-U03-S02-EXP-01",
+    "BOTH-ENG-U03-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "When items have commas, switch to semicolons.",
+      "code": "list_punctuation",
+      "body": "If the items in a list already contain commas, commas between the items blur everything together. The reader can't tell how many items there are. Semicolons fix that.",
+      "wrong": [
+        {
+          "m": "The judges were Rafa Ortiz, a painter, Mei Lin, a potter,",
+          "note": "two judges, or four?"
+        },
+        {
+          "m": "and June Okafor, a weaver.",
+          "note": "every mark is a comma"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "The judges were Rafa Ortiz, a painter; Mei Lin, a potter; and June Okafor, a weaver.",
+          "note": "semicolons split the three judges"
+        }
+      ],
+      "fix": [
+        "Check each item for a comma inside it.",
+        {
+          "t": "Any commas inside?",
+          "d": "then put a semicolon between every pair of items"
+        },
+        "Keep the commas inside the items."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Commas split simple lists; semicolons split lists that already have commas.",
+      "body": [
+        "**Three or more simple items:** put a comma between each item, including before the final \"and\": \"We packed water, maps, and snacks.\" That last comma is standard, and we use it throughout.",
+        "**Just two items:** no comma. \"We packed water and maps.\"",
+        "**Items that contain commas:** separate the items with semicolons and keep the commas inside them: \"We visited Ames, a farm town; Tulsa, an oil city; and Mobile, a port.\"",
+        "**No comma before the first item.** A verb or a word like \"includes\" leads straight into the list: \"The kit includes a compass, a whistle, and a flashlight.\"",
+        "**No comma after the last item** when the sentence keeps going: \"Water, maps, and snacks filled the bag.\"",
+        "**A colon** can introduce a list only after a complete sentence: \"We packed three things: water, maps, and snacks.\""
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Sentence",
+            "List type",
+            "Separator"
+          ],
+          "rows": [
+            [
+              "We packed water, maps, and snacks.",
+              "three simple items",
+              "commas"
+            ],
+            [
+              "We packed water and maps.",
+              "two items",
+              "none"
+            ],
+            [
+              "We visited Ames, a farm town; Tulsa, an oil city; and Mobile, a port.",
+              "items with commas",
+              "semicolons"
+            ],
+            [
+              "The kit includes a compass, a whistle, and a flashlight.",
+              "after a verb",
+              "nothing before item one"
+            ],
+            [
+              "Water, maps, and snacks filled the bag.",
+              "list as subject",
+              "nothing after the last item"
+            ]
+          ]
+        }
+      },
+      "aside": "**Count the items.** Before you pick a mark, count how many things the list names. If the commas make the count unclear, you need semicolons.",
+      "after": [
+        "**On the ACT:** the underlined part usually holds one separator or the spot after the last item. Find the pattern the rest of the list uses and match it. Choice A is NO CHANGE.",
+        "**On the SAT:** the blank sits between two items or inside one. Look at the separators already in the text: if you see a semicolon, the list uses semicolons."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Commas and semicolons in a series",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U03-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Three or more simple items: commas between them.",
+        "Two items joined by and: no comma.",
+        "If any item contains a comma, separate the items with semicolons.",
+        "No comma before the first item or after the last one.",
+        "A colon can introduce a list only after a complete sentence."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Fix a simple list.",
+      "setup": {
+        "lines": [
+          "The garden club planted [[tulips, daffodils and, irises]] along the fence.",
+          "A. NO CHANGE",
+          "B. tulips, daffodils, and irises",
+          "C. tulips daffodils, and irises",
+          "D. tulips, daffodils, and, irises"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Count the items.",
+          "m": "Tulips, daffodils, irises: three simple items."
+        },
+        {
+          "t": "Place the commas.",
+          "m": "One after each item except the last, so after \"tulips\" and after \"daffodils.\""
+        },
+        {
+          "t": "Check \"and.\"",
+          "m": "A and D put a comma right after \"and.\" C skips the comma after \"tulips.\""
+        },
+        {
+          "t": "Pick the match.",
+          "m": "Answer: B. tulips, daffodils, and irises"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A list with commas inside.",
+      "setup": {
+        "lines": [
+          "The festival's lineup featured the Hollow Pines, a folk band from the ______ Marisol Vega, a cellist; and the Static Owls, a punk trio.",
+          "Which choice correctly completes the text?",
+          "A. hills,",
+          "B. hills;",
+          "C. hills",
+          "D. hills:"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Count the items.",
+          "m": "The Hollow Pines, Marisol Vega and the Static Owls: three acts, each with a description."
+        },
+        {
+          "t": "Spot the commas inside.",
+          "m": "\"the Hollow Pines, a folk band from the hills\" has a comma inside it."
+        },
+        {
+          "t": "Find the pattern.",
+          "m": "The text already has a semicolon after \"a cellist.\""
+        },
+        {
+          "t": "Rule out the rest.",
+          "m": "A blurs the first two acts together. C runs them into each other. D starts a new list."
+        },
+        {
+          "t": "Match it.",
+          "m": "Answer: B. hills;"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Commas and semicolons in a series: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U03-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The relay runners were Ana, a junior, Theo, a senior, and Kofi, a sophomore.\"",
+        "Count the items: three runners, each with a description.",
+        "The descriptions already use commas, so commas between runners blur the count.",
+        "Fix: \"Ana, a junior; Theo, a senior; and Kofi, a sophomore.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s02-check-art-supplies"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s02-check-science-fair-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s02-check-two-items-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s02-check-list-marks-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s02-check-sea-turtles"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Lists check",
+      "skills": [
+        "BOTH-ENG-U03-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Commas and semicolons in a series",
+      "sections": [
+        {
+          "heading": "The method",
+          "items": [
+            {
+              "t": "Count the items",
+              "d": "how many things does the list name?"
+            },
+            {
+              "t": "Check inside",
+              "d": "does any item contain a comma?"
+            },
+            {
+              "t": "Match the pattern",
+              "d": "use the separator the rest of the list uses"
+            }
+          ]
+        },
+        {
+          "heading": "Quick rules",
+          "items": [
+            {
+              "t": "Three simple items",
+              "d": "commas",
+              "ex": "water, maps, and snacks"
+            },
+            {
+              "t": "Two items",
+              "d": "no comma",
+              "ex": "water and maps"
+            },
+            {
+              "t": "Items with commas",
+              "d": "semicolons between items",
+              "ex": "Ames, a farm town; Tulsa, an oil city; and Mobile, a port"
+            },
+            {
+              "t": "Edges",
+              "d": "no comma before the first item or after the last"
+            },
+            {
+              "t": "Colon",
+              "d": "only after a complete sentence"
+            }
+          ]
+        },
+        {
+          "heading": "Formats",
+          "items": [
+            {
+              "t": "ACT",
+              "d": "underlined separator; match the list's pattern; A is NO CHANGE"
+            },
+            {
+              "t": "SAT",
+              "d": "a blank; look for a semicolon already in the text"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-ENG-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s02-check-art-supplies",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Paint, [[brushes, and canvas, were]] stacked on the back table of the art room.",
+      "choices": [
+        "NO CHANGE",
+        "brushes, and canvas were",
+        "brushes and, canvas were",
+        "brushes; and canvas were"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "unneeded_comma",
+        "2": "unneeded_comma",
+        "3": "semicolon_misuse"
+      },
+      "explanation": "The list is \"paint, brushes, and canvas,\" and the whole list is the subject of \"were.\" Commas go between the items, but none goes after the last item, because that would split the subject from its verb.",
+      "feedback": {
+        "0": "The comma after \"canvas\" splits the subject, the whole list, from its verb \"were.\"",
+        "2": "A comma never goes right after \"and.\" It belongs before it.",
+        "3": "None of these items contains a comma, so the list doesn't need semicolons. Each side of a semicolon would also have to be a complete sentence."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s02-check-science-fair-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "This list uses semicolons because its items contain commas. One separator is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "The science fair winners came from Ridgeview, a public ",
+          "school,",
+          " Lakeport Academy, a private ",
+          "school;",
+          " and Elm Grove, a charter school."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "school,",
+            "school;",
+            "school"
+          ],
+          "3": [
+            "school;",
+            "school,",
+            "school"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "list_punctuation"
+      },
+      "explanation": "Each item has a comma inside it (\"Ridgeview, a public school\"), so the items are separated by semicolons. The separator after the first \"school\" has to be a semicolon to match the one after \"a private school.\""
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s02-check-two-items-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Tap the sentence with a comma that doesn't belong.",
+      "data": {
+        "prompt": "Tap the sentence with a comma that doesn't belong.",
+        "sentences": [
+          "The recipe calls for flour, butter, and two eggs.",
+          "Our team ordered new jerseys, and matching socks.",
+          "The guide pointed out herons, egrets, and one sleepy alligator.",
+          "My sister plays the violin and the piano."
+        ]
+      },
+      "key": {
+        "sentences": [
+          1
+        ],
+        "trap": "unneeded_comma"
+      },
+      "explanation": "Sentence 2 has only two items, \"new jerseys\" and \"matching socks,\" so no comma goes before \"and.\" Sentences 1 and 3 list three items with commas between them. Sentence 4 lists two items with no comma."
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s02-check-list-marks-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Match each sentence to the mark its blank needs.",
+      "data": {
+        "left": [
+          "We need three things for the hike ___ water, a map, and a jacket.",
+          "The menu offers soup ___ salad, and bread.",
+          "The band played in Fargo, North Dakota ___ Boise, Idaho; and Reno, Nevada.",
+          "The kit includes ___ a tent, a stove, and two lanterns."
+        ],
+        "right": [
+          "a comma",
+          "a semicolon",
+          "a colon",
+          "nothing"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "list_punctuation"
+      },
+      "explanation": "A colon can introduce a list after a complete sentence (\"We need three things for the hike\"). Simple items take commas. Items that contain commas take semicolons. And no mark goes between a verb like \"includes\" and its list."
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s02-check-sea-turtles",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Researchers tagging sea turtles recorded each animal's shell length, in ______ its weight, in kilograms; and the beach where it nested.",
+      "choices": [
+        "centimeters;",
+        "centimeters,",
+        "centimeters",
+        "centimeters:"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "list_punctuation",
+        "2": "missing_comma",
+        "3": "colon_misuse"
+      },
+      "explanation": "The first two items contain commas (\"shell length, in centimeters\"), so the items are separated by semicolons. The semicolon after \"kilograms\" shows the pattern, and the blank needs a semicolon to match.",
+      "feedback": {
+        "1": "A comma here makes it hard to tell where one item ends. The list already uses a semicolon after \"kilograms,\" so it needs one here too.",
+        "2": "With no mark, \"centimeters its weight\" runs together, and the first item never ends.",
+        "3": "A colon would announce a new list in the middle of this one. The items need matching semicolons."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s02-mastery-packing-list",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The camp's packing list [[includes: a]] sleeping bag, a flashlight, and a refillable water bottle.",
+      "choices": [
+        "NO CHANGE",
+        "includes, a",
+        "includes; a",
+        "includes a"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "colon_misuse",
+        "1": "unneeded_comma",
+        "2": "semicolon_misuse"
+      },
+      "explanation": "The list is the object of \"includes,\" so nothing comes between the verb and the first item. A colon can introduce a list only after a complete sentence, and \"The camp's packing list includes\" isn't one.",
+      "feedback": {
+        "0": "A colon needs a complete sentence before it. \"The camp's packing list includes\" stops in the middle of a thought.",
+        "1": "No comma goes between a verb and the list that follows it.",
+        "2": "A semicolon needs a full sentence on both sides. Neither side is one."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s02-mastery-community-center",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "The new community center will offer swimming lessons on ______ pottery classes on Wednesdays, and chess club on Fridays.",
+      "choices": [
+        "Mondays;",
+        "Mondays",
+        "Mondays,",
+        "Mondays:"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "list_punctuation",
+        "1": "missing_comma",
+        "3": "colon_misuse"
+      },
+      "explanation": "The sentence lists three things the center offers. None of the items contains a comma, so plain commas separate them, matching the comma after \"Wednesdays.\"",
+      "feedback": {
+        "0": "Semicolons separate list items only when the items contain commas. These don't, and the next separator is a comma.",
+        "1": "Without a comma, the first item runs into the second: \"Mondays pottery classes.\"",
+        "3": "A colon would announce a list, but this one is already underway."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s02-mastery-museum-wing",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The museum's new wing will display a canoe carved from a single cedar log; a quilt, stitched by hand in [[1890, and]] a set of copper cooking pots.",
+      "choices": [
+        "NO CHANGE",
+        "1890 and",
+        "1890; and",
+        "1890: and"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "list_punctuation",
+        "1": "missing_comma",
+        "3": "colon_misuse"
+      },
+      "explanation": "The second item contains a comma (\"a quilt, stitched by hand in 1890\"), so the items are separated by semicolons. The writer already used one after \"log,\" so the last separator must be a semicolon too.",
+      "feedback": {
+        "0": "A comma here mixes marks. With a semicolon after \"log,\" the reader needs a semicolon to see that \"a set of copper cooking pots\" is a new item.",
+        "1": "With no mark, the quilt and the pots blur into one item.",
+        "3": "A colon would announce a new list in the middle of this one."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s02-mastery-bakery",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "The bakery's two bestsellers are its rye ______ its cardamom buns.",
+      "choices": [
+        "loaf, and",
+        "loaf and",
+        "loaf; and",
+        "loaf: and"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "unneeded_comma",
+        "2": "semicolon_misuse",
+        "3": "colon_misuse"
+      },
+      "explanation": "There are only two items, \"its rye loaf\" and \"its cardamom buns.\" Two items joined by \"and\" take no comma.",
+      "feedback": {
+        "0": "A comma before \"and\" is for a list of three or more, or for joining two full sentences. This is two items.",
+        "2": "A semicolon needs a full sentence on both sides, and \"its cardamom buns\" isn't one.",
+        "3": "A colon would cut the two items apart. \"And\" already joins them."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s02-mastery-storm",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Rain, [[wind, and hail]] battered the coast for most of the night.",
+      "choices": [
+        "NO CHANGE",
+        "wind and, hail",
+        "wind, and hail,",
+        "wind; and hail"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "unneeded_comma",
+        "2": "unneeded_comma",
+        "3": "list_punctuation"
+      },
+      "explanation": "Three simple items take commas between them. The list is the subject of \"battered,\" so no comma follows the last item.",
+      "feedback": {
+        "1": "A comma never goes right after \"and.\" It belongs before it.",
+        "2": "The comma after \"hail\" splits the subject, the whole list, from its verb \"battered.\"",
+        "3": "These items contain no commas, so they don't need semicolons. Mixing a semicolon into a comma list confuses it."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s02-mastery-trivia-captains",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "The trivia team's captains this year are Lena ______ a sophomore; Omar Diaz, a junior; and Bea Lund, a senior.",
+      "choices": [
+        "Park;",
+        "Park",
+        "Park:",
+        "Park,"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "list_punctuation",
+        "1": "missing_comma",
+        "2": "colon_misuse"
+      },
+      "explanation": "Each item is a name plus a description, like \"Omar Diaz, a junior.\" Inside an item, a comma joins the name to its description. The semicolons go between items. So the blank needs a comma: \"Lena Park, a sophomore;\"",
+      "feedback": {
+        "0": "A semicolon here would make \"a sophomore\" its own item, as if it were a fourth captain.",
+        "1": "The other items use a comma between the name and the description. This one needs it too.",
+        "2": "A colon would start a new list inside the first item."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "How do you punctuate three simple items?",
+      "back": "A comma after each item but the last.",
+      "example": "We packed water, maps, and snacks."
+    },
+    {
+      "front": "Two items joined by \"and\": comma?",
+      "back": "No.",
+      "example": "We packed water and maps."
+    },
+    {
+      "front": "When do list items get semicolons?",
+      "back": "When the items already contain commas.",
+      "example": "Ames, a farm town; Tulsa, an oil city; and Mobile, a port"
+    },
+    {
+      "front": "Comma after \"includes\" before a list?",
+      "back": "No. Nothing goes between a verb and its list."
+    },
+    {
+      "front": "When can a colon introduce a list?",
+      "back": "Only after a complete sentence.",
+      "example": "We packed three things: water, maps, and snacks."
+    }
+  ]
+}

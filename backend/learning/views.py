@@ -1,3 +1,4 @@
+import json
 from datetime import date
 
 from django.db import transaction
@@ -900,11 +901,28 @@ class ActTestPositionView(ActTestView):
 class ActTestGraphView(ActTestView):
     """PUT {"question": id, "graph": <Desmos state> | null}: the Math calculator's graph for that question."""
 
+    # The site-wide DATA_UPLOAD_MAX_MEMORY_SIZE (16 KB) would refuse a busy graph before save_graph sees it, so
+    # this view reads its own body with a larger cap. save_graph still holds the state to GRAPH_MAX_CHARS.
+    MAX_BODY = 256 * 1024
+
     def put(self, request, pk):
-        q = request.data.get("question")
+        try:
+            declared = int(request.META.get("CONTENT_LENGTH") or 0)
+        except ValueError:
+            declared = 0
+        if declared > self.MAX_BODY:
+            return Response({"detail": "That graph is too big to save."}, status=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE)
+        raw = request._request.read(self.MAX_BODY + 1)  # the raw stream: request.body would apply the 16 KB cap
+        if len(raw) > self.MAX_BODY:
+            return Response({"detail": "That graph is too big to save."}, status=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE)
+        try:
+            data = json.loads(raw or b"{}")
+        except ValueError:
+            return Response({"detail": "Send JSON."}, status=status.HTTP_400_BAD_REQUEST)
+        q = data.get("question") if isinstance(data, dict) else None
         if not isinstance(q, int) or isinstance(q, bool):
             return Response({"detail": "question must be a question id."}, status=status.HTTP_400_BAD_REQUEST)
-        act_runner.save_graph(_own_test(request, pk), q, request.data.get("graph"))
+        act_runner.save_graph(_own_test(request, pk), q, data.get("graph"))
         return Response({"ok": True})
 
 
