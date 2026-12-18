@@ -18,6 +18,12 @@ class WaitlistSignup(models.Model):
     utm_campaign = models.CharField(max_length=100, blank=True)
     referrer = models.CharField(max_length=300, blank=True)
     referred_by_code = models.CharField(max_length=64, blank=True)
+    # First-touch extras (A1). Same caps as accounts.SignupSource; cleaned by accounts.attribution.
+    utm_content = models.CharField(max_length=100, blank=True)
+    utm_term = models.CharField(max_length=100, blank=True)
+    series = models.CharField(max_length=64, blank=True)
+    ep = models.CharField(max_length=16, blank=True)
+    landing_path = models.CharField(max_length=200, blank=True)
 
     # Which piece of content brought them in, e.g. "diagnostic_math" or "simulator_sat".
     # First touch wins: a repeat signup only fills it in if it was blank.

@@ -105,3 +105,26 @@ class GoogleIdentity(models.Model):
 
     def __str__(self):
         return f"{self.email} (Google)"
+
+
+class SignupSource(models.Model):
+    """Where an account first came from (first-touch attribution, see accounts/attribution.py).
+
+    Made once, when the account is created, from the visitor's first-touch cookie. Never edited.
+    """
+
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="signup_source")
+    utm_source = models.CharField(max_length=100, blank=True, db_index=True)
+    utm_medium = models.CharField(max_length=100, blank=True)
+    utm_campaign = models.CharField(max_length=100, blank=True)
+    utm_content = models.CharField(max_length=100, blank=True)
+    utm_term = models.CharField(max_length=100, blank=True)
+    ref = models.CharField(max_length=64, blank=True)  # the raw ?ref= code, for referrals and teachers later
+    series = models.CharField(max_length=64, blank=True)  # e.g. "beat-ace"
+    ep = models.CharField(max_length=16, blank=True)  # episode within the series, e.g. "4"
+    landing_path = models.CharField(max_length=200, blank=True)  # path only, no query string
+    referrer = models.CharField(max_length=300, blank=True)  # origin and path only
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.user} from {self.utm_source or 'direct'}"
