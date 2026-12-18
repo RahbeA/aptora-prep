@@ -141,7 +141,7 @@ class SslRedirectFlagTests(SimpleTestCase):
     def test_unknown_values_fail_closed_and_warn(self):
         from config.security import production_settings
 
-        for v in ("on", "2", "ture", "nope", "disabled"):
+        for v in ("2", "ture", "nope", "disabled"):
             with self.assertLogs("config.security", "WARNING") as logs:
                 self.assertTrue(production_settings({"SECURE_SSL_REDIRECT": v})["SECURE_SSL_REDIRECT"], v)
             self.assertIn("SECURE_SSL_REDIRECT", logs.output[0])
@@ -314,3 +314,69 @@ class Round3BoundsTests(TestCase):
         self.assertIn("time_ms", s.errors)
         for bad in ({"question": "٣"}, {"question": 2**40}, {"question": 1, "choice": "²"}):
             self.assertFalse(views.ActDxAnswerSerializer(data=bad).is_valid(), bad)
+
+
+class Round4HttpTests(TestCase):
+    """#80 round 4: the content checks over HTTP, the flag rollout and the remaining typed numbers."""
+
+    @classmethod
+    def setUpTestData(cls):
+        load_content()
+
+    def setUp(self):
+        from django.core.cache import cache
+
+        from ops.tests import Base as OpsBase, make_admin
+
+        cache.clear()
+        ops = OpsBase()
+        ops.client, ops.owner = self.client, make_admin()
+        ops.sign_in()
+
+    def post(self, url, **data):
+        return self.client.post(url, data, content_type="application/json")
+
+    def publish(self, kind, key, **changes):
+        live = self.client.get(f"/api/ops/content/{kind}/{key}/").json()["live"]
+        self.post(f"/api/ops/content/{kind}/{key}/", data=dict(live, **changes))
+        return self.post(f"/api/ops/content/{kind}/{key}/publish/", note="x")
+
+    def test_lesson_minutes_over_600_is_a_400(self):
+        from learning.models import Lesson
+
+        lesson = Lesson.all_objects.filter(status=Lesson.Status.PUBLISHED).first()
+        r = self.publish("lesson", lesson.slug, minutes=99999)
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("600 or less", " ".join(r.json()["errors"]))
+
+    def test_duplicate_feedback_keys_are_a_400(self):
+        from learning.models import Question
+
+        q = Question.all_objects.filter(kind="mcq", skill__code__isnull=True).exclude(choices=[]).first()
+        r = self.publish("question", q.slug, choice_feedback={"1": "a", "01": "b"})
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("only one feedback", " ".join(r.json()["errors"]))
+
+    def test_flag_rollout(self):
+        import json
+
+        from ops.models import FeatureFlag
+
+        f = FeatureFlag.objects.create(key="lane3-test")
+        for bad in ("1e400", "٣", "101", "-1", "x", "1" + "0" * 400):
+            r = self.post("/api/ops/control/flags/", id=f.pk, rollout=bad, reason="test")
+            self.assertEqual(r.status_code, 400, bad)
+        # A JSON number too big for a float (1e400 parses as inf in Python's json).
+        body = json.dumps({"id": f.pk, "rollout": 0, "reason": "test"}).replace('"rollout": 0', '"rollout": 1e400')
+        r = self.client.post("/api/ops/control/flags/", body, content_type="application/json")
+        self.assertEqual(r.status_code, 400)
+        r = self.post("/api/ops/control/flags/", id=f.pk, rollout="40", reason="test")
+        self.assertEqual(r.status_code, 200)
+        f.refresh_from_db()
+        self.assertEqual(f.rollout, 40)
+
+    def test_ssl_on_is_a_known_yes(self):
+        from config.security import production_settings
+
+        with self.assertNoLogs("config.security", "WARNING"):
+            self.assertTrue(production_settings({"SECURE_SSL_REDIRECT": "on"})["SECURE_SSL_REDIRECT"])

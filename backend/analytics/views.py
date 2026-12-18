@@ -1,3 +1,4 @@
+from config.parsing import ascii_int
 from datetime import timedelta
 
 from django.db.models import Count
@@ -63,10 +64,7 @@ class OpsEventsView(OpsView):
 
     def get(self, request):
         p = request.query_params
-        try:
-            days = max(1, min(int(p.get("days", 30)), 365))
-        except ValueError:
-            days = 30
+        days = max(1, min(ascii_int(p.get("days")) or 30, 365))
         name = p.get("name", "")
         since = timezone.now() - timedelta(days=days)
         qs = Event.objects.filter(created_at__gte=since)

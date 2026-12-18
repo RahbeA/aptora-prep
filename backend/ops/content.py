@@ -129,6 +129,9 @@ def validate(kind, data, key=None, new=False):
             errs.append("Those prerequisites would create a loop.")
     elif kind == "lesson":
         req("title", "Title")
+        m = data.get("minutes")
+        if m not in (None, "") and (ascii_int(m) is None or ascii_int(m) > 600):
+            errs.append("Minutes must be a whole number, 600 or less.")
         if not Chapter.objects.filter(slug=data.get("chapter")).exists():
             errs.append("Pick a chapter.")
         if not data.get("skills"):
@@ -192,6 +195,10 @@ def validate(kind, data, key=None, new=False):
                 errs.append(f"Item {i}: choose correct or comma splice.")
             if not binary and (not str(it.get("answer") or "").strip() or len([w for w in it.get("wrong") or [] if str(w).strip()]) < 2):
                 errs.append(f"Item {i} needs the answer and two wrong options.")
+    if kind == "question":
+        seen = [ascii_int(k) for k in (data.get("choice_feedback") or {}) if ascii_int(k) is not None]
+        if len(seen) != len(set(seen)):
+            errs.append("Each choice can have only one feedback text.")
     return errs
 
 
@@ -459,7 +466,11 @@ class ItemActionView(OpsView):
             before = serialize(kind, obj) if obj else None
             if obj and not ContentVersion.objects.filter(kind=kind, key=key).exists():
                 snapshot(kind, key, before, None, "Before first console edit")
-            final = apply(kind, key, draft.data, new=new)
+            try:
+                with transaction.atomic():
+                    final = apply(kind, key, draft.data, new=new)
+            except ValueError as e:  # apply's own checks: a 400 with the reason, never a 500
+                return Response({"detail": "Fix these before publishing.", "errors": [str(e)]}, status=400)
             after = serialize(kind, get_live(kind, final))
             snapshot(kind, final, after, request.user, str(request.data.get("note") or "")[:200])
             draft.delete()

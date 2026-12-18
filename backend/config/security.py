@@ -98,7 +98,7 @@ def csp_allow(**extra):
 
 
 log = logging.getLogger(__name__)
-ON, OFF = {"1", "true", "yes"}, {"0", "false", "no", "off"}
+ON, OFF = {"1", "true", "yes", "on"}, {"0", "false", "no", "off"}
 
 
 def env_flag(env, name: str, default: str = "1") -> bool:

@@ -116,10 +116,10 @@ class FlagsView(OpsView):
         if "enabled" in request.data:
             f.enabled = bool(request.data["enabled"])
         if "rollout" in request.data:
-            try:
-                f.rollout = max(0, min(100, int(request.data["rollout"])))
-            except (TypeError, ValueError):
+            n = ascii_int(request.data["rollout"])
+            if n is None or n > 100:
                 return Response({"rollout": ["Enter 0 to 100."]}, status=400)
+            f.rollout = n
         f.save()
         record(request, "control.flag", "flag", f.id, f.key, reason, before=before,
                after={"enabled": f.enabled, "rollout": f.rollout, "description": f.description})
