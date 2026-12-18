@@ -3,21 +3,15 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import serializers, status
 from rest_framework.authentication import SessionAuthentication
-from rest_framework.permissions import BasePermission, IsAuthenticated
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
+from config.permissions import IsStudent
 
 from . import courses, services
 from .content.test_dates import upcoming
 from .models import Answer, Attempt, Chapter, Domain, Exam, Lesson, Section, Skill, StudyProfile
-
-
-class IsStudent(BasePermission):
-    message = "This area is for student accounts."
-
-    def has_permission(self, request, view):
-        profile = getattr(request.user, "profile", None)
-        return not profile or profile.role != "parent"
 
 
 class StudentView(APIView):

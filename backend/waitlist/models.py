@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 
@@ -31,6 +32,13 @@ class WaitlistSignup(models.Model):
     # Their result on that content, e.g. "7/10".
     source_score = models.CharField(max_length=20, blank=True)
 
+    # Founding 100 (A5): set by waitlist/founding.py, never removed. Grants permanent Pro to the
+    # account that verifies this email. `account` is that account, once matched.
+    founding_100 = models.BooleanField(default=False, db_index=True)
+    account = models.OneToOneField(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="waitlist_signup"
+    )
+
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
 
     class Meta:
@@ -38,3 +46,17 @@ class WaitlistSignup(models.Model):
 
     def __str__(self):
         return self.email
+
+
+class FoundingSpot(models.Model):
+    """Append-only: one row per Founding 100 spot ever granted (waitlist/founding.py). Rows are never
+    deleted, so the number of spots given out never goes down, even when a flagged signup is deleted."""
+
+    signup = models.OneToOneField(WaitlistSignup, null=True, blank=True, on_delete=models.SET_NULL, related_name="founding_spot")
+    granted_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["id"]
+
+    def __str__(self):
+        return f"Founding spot {self.pk}"

@@ -707,6 +707,7 @@ class Attempt(models.Model):
 
     class Meta:
         ordering = ["-started_at"]
+        indexes = [models.Index(fields=["user", "kind", "status"], name="attempt_user_kind_status_idx")]
         constraints = [
             models.UniqueConstraint(
                 fields=["user"],
@@ -793,7 +794,8 @@ class Answer(models.Model):
         FULL_LENGTH = "full_length", "Full-length form"
         SECTION = "section", "Section sitting"
 
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="answer_log")
+    # No single-column index: answer_user_created_idx and answer_user_question_idx both start with user (F6).
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="answer_log", db_index=False)
     question = models.ForeignKey(Question, on_delete=models.PROTECT, related_name="+")
     attempt = models.ForeignKey(Attempt, null=True, blank=True, on_delete=models.CASCADE, related_name="answer_log")
     choice = models.PositiveSmallIntegerField(null=True, blank=True)
@@ -808,6 +810,18 @@ class Answer(models.Model):
 
     class Meta:
         ordering = ["-created_at", "-id"]
+        indexes = [
+            models.Index(fields=["user", "created_at"], name="answer_user_created_idx"),
+            models.Index(fields=["user", "question"], name="answer_user_question_idx"),
+        ]
+        constraints = [
+            # One row per question per diagnostic sitting: act_dx.save_answer upserts on exactly these fields.
+            models.UniqueConstraint(
+                fields=["user", "attempt", "question"],
+                condition=models.Q(source="diagnostic", attempt__isnull=False),
+                name="one_dx_answer_per_question",
+            ),
+        ]
 
 
 class PracticeSession(models.Model):
@@ -839,6 +853,7 @@ class PracticeSession(models.Model):
 
     class Meta:
         ordering = ["-started_at"]
+        indexes = [models.Index(fields=["user", "mode", "started_at"], name="practice_user_mode_start_idx")]
 
 
 class ReviewItem(models.Model):
@@ -937,6 +952,10 @@ class GameRound(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["user", "game"], name="gameround_user_game_idx"),
+            models.Index(fields=["user", "created_at"], name="gameround_user_created_idx"),  # newest round
+        ]
 
 
 class ObbyRun(models.Model):

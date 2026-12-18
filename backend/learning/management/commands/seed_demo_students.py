@@ -2,7 +2,9 @@
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand, CommandError
+from django.utils import timezone
 
+from accounts.consent import accept_terms
 from accounts.models import Profile
 from learning.models import Attempt, StudyProfile
 from learning.services import get_profile
@@ -42,6 +44,7 @@ class Command(BaseCommand):
             profile, _ = Profile.objects.get_or_create(user=user, defaults={"role": role, "email_verified": True})
             profile.role = role
             profile.email_verified = True
+            accept_terms(profile, 1, timezone.localdate().year - 17)  # so demo logins skip the A2 details prompt
             profile.save()
             if role == "student":
                 study = get_profile(user)
