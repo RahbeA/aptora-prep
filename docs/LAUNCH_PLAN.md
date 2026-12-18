@@ -369,3 +369,4 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · L1-read · #75 · Last four ACT Reading draft lessons (ranks 205–208); the Fairview passage carries the exact made-up-study note.
 - 2026-12-18 · L5-lessons-math · #52 · 44 BOTH Math draft lessons (Lane 4); content pre-check 76/76 keys matched; every trap code is a MATH code.
 - 2026-12-18 · L4-e2e · #97 · Launch games listed first (A or B, Beat Ace, Kart Race) with the daily pick unchanged; e2e for the catalog, U04 Boss Level and tonight's merges.
+- 2026-12-18 · N2 · #92 · Accessibility audit: axe spec passes 10/10 at desktop and 375px, keyboard-only flows pass, slate text darkened for contrast (brand colours untouched); brand-blue small text left for Rahbe.
