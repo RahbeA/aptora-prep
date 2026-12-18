@@ -1,0 +1,584 @@
+{
+  "slug": "both-math-observational-studies-and-experiments",
+  "title": "Observational studies and experiments",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U08",
+  "skill_ids": [
+    "BOTH-MATH-U08-S07"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-sampling-lab"
+  ],
+  "videos": [
+    "BOTH-MATH-U08-S07-EXP-01",
+    "BOTH-MATH-U08-S07-TRAP-01",
+    "BOTH-MATH-U08-S07-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A pattern isn't a cause.",
+      "code": "correlation_as_cause",
+      "body": "If the researchers didn't assign the treatment at random, the groups may differ in other ways, so the study shows only an association. Answer choices that say \"causes\" are tempting because the pattern is real. Ask how the groups were formed before you accept a cause.",
+      "wrong": [
+        {
+          "m": "Students who eat breakfast have higher grades (a survey)",
+          "note": "who chose to eat breakfast?"
+        },
+        {
+          "m": "So eating breakfast raises grades",
+          "note": "the groups chose themselves"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Eating breakfast is associated with higher grades",
+          "note": "no random assignment, no cause"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Random assignment?",
+          "d": "yes: cause and effect is allowed"
+        },
+        {
+          "t": "Random sample?",
+          "d": "yes: you may extend the result to the population sampled"
+        },
+        {
+          "t": "Neither",
+          "d": "an association among the people studied, nothing more"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Two questions decide every conclusion.",
+      "body": [
+        "**How were the people chosen?** A random sample from a population lets you extend the result to that population, within a margin of error. Volunteers or a convenient group represent only themselves.",
+        "**How were the groups formed?** In an experiment the researchers assign the treatment, and random assignment makes the groups alike except for the treatment, so a difference can be called an effect. In an observational study the researchers only record what people already do, so a difference may come from something else (a confounding variable).",
+        "Put the answers together: random sample and random assignment allow a cause-and-effect conclusion about the population. Random assignment alone allows cause and effect only for people like those studied. A random sample alone allows an association for the population."
+      ],
+      "aside": "Wrong choices usually claim too much: a cause without random assignment, or a population that wasn't sampled."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Observational studies and experiments",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U08-S07-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Observational study: record what people already do. Experiment: assign a treatment.",
+        "Random assignment allows cause and effect.",
+        "Random sampling allows extending the result to the population.",
+        "Without either, describe an association among the people studied."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Trap: When cause and effect is allowed",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U08-S07-TRAP-01",
+      "minutes": 2,
+      "steps": [
+        "The trap: calling a pattern a cause.",
+        "Check how the groups were formed.",
+        "No random assignment means association only."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "No assignment, no cause.",
+      "setup": {
+        "lines": [
+          "A health agency surveys 600 randomly chosen adults in one county. Adults who report more screen time at night also report fewer hours of sleep. Which conclusion does the study support?",
+          "A. Screen time at night reduces sleep for adults in the county.",
+          "B. Screen time at night reduces sleep for all adults.",
+          "C. Among adults in the county, more screen time at night is associated with less sleep.",
+          "D. No conclusion is possible because the study is a survey."
+        ]
+      },
+      "steps": [
+        {
+          "t": "How were people chosen?",
+          "m": "at random from the county: extend to the county"
+        },
+        {
+          "t": "How were the groups formed?",
+          "m": "the adults chose their own screen time: observational"
+        },
+        {
+          "t": "Put it together.",
+          "m": "an association for the county: C"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A and B claim a cause; B also leaves the county. D throws away a valid random sample"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Assignment gives a cause, but only for these people.",
+      "setup": {
+        "lines": [
+          "Eighty volunteers are randomly assigned to study a word list with music playing or in silence. The silence group recalls more words on average, and the difference is too large to be explained by chance. Which conclusion is best supported?",
+          "A. Silence causes better recall for people like these volunteers.",
+          "B. Silence causes better recall for all students.",
+          "C. Silence is only associated with better recall.",
+          "D. Music causes better recall for these volunteers."
+        ]
+      },
+      "steps": [
+        {
+          "t": "How were people chosen?",
+          "m": "volunteers: they represent only themselves"
+        },
+        {
+          "t": "How were the groups formed?",
+          "m": "randomly assigned: cause and effect is allowed"
+        },
+        {
+          "t": "Put it together.",
+          "m": "a cause, for people like the volunteers: A"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B extends past the volunteers. C ignores the random assignment. D reverses the result"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Observational studies and experiments: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U08-S07-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a random sample of 300 members of a library is split at random into two reminder plans.",
+        "Random sample: the result extends to all members of the library.",
+        "Random assignment: a difference in late returns can be called an effect of the plan.",
+        "It still says nothing about libraries in other towns."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s07-check-design"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s07-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s07-check-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s07-check-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Study design check",
+      "skills": [
+        "BOTH-MATH-U08-S07"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Studies and experiments",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Observational study",
+              "d": "records what people already do; shows association"
+            },
+            {
+              "t": "Experiment",
+              "d": "researchers assign the treatment"
+            },
+            {
+              "t": "Random assignment",
+              "d": "allows cause and effect"
+            },
+            {
+              "t": "Random sample",
+              "d": "allows extending to the population sampled"
+            },
+            {
+              "t": "Both",
+              "d": "cause and effect for the population"
+            },
+            {
+              "t": "Volunteers",
+              "d": "conclusions apply to people like them"
+            },
+            {
+              "t": "Confounding variable",
+              "d": "a third factor linked to both, such as weather for ice cream and sunburn"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U08-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s07-check-design",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A garden club wants to know whether a new plant food makes tomato plants grow taller. Which plan could support a cause-and-effect conclusion?",
+      "choices": [
+        "Let each member decide whether to use the plant food, then compare plant heights.",
+        "Number 40 plots and use a random draw to pick 20 for the plant food, then compare plant heights.",
+        "Ask members who used the plant food how tall their plants grew.",
+        "Give the plant food to the 20 healthiest-looking plots and compare them with the other 20."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "correlation_as_cause",
+        "2": "correlation_as_cause",
+        "3": "correlation_as_cause"
+      },
+      "explanation": "Only the random draw makes the two groups alike apart from the plant food, so a height difference can be called an effect of it.",
+      "feedback": {
+        "0": "Members who choose the plant food may also water more or garden better.",
+        "2": "There's no comparison group and no random assignment.",
+        "3": "Healthier plots would grow taller anyway, so the groups differ before the treatment."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s07-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Match each study design to the strongest conclusion it supports.",
+      "explanation": "Random sampling decides who the result applies to; random assignment decides whether it can be called a cause. Even volunteers who choose their own habits support an association among themselves.",
+      "data": {
+        "left": [
+          "A random sample, but people choose their own habits",
+          "Volunteers, randomly assigned to two treatments",
+          "A random sample, randomly assigned to two treatments",
+          "Volunteers who choose their own habits"
+        ],
+        "right": [
+          "An association in the whole population",
+          "Cause and effect for people like the volunteers",
+          "Cause and effect in the whole population",
+          "An association among the people studied",
+          "No conclusion of any kind"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "correlation_as_cause"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s07-check-highlight",
+      "kind": "highlight",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Tap the sentence that makes a cause-and-effect conclusion possible.",
+      "explanation": "The coin flip is random assignment: it makes the two groups alike except for the practice method. Recruiting volunteers limits who the result applies to, and the last sentence is the result itself.",
+      "data": {
+        "prompt": "Tap the sentence that makes a cause-and-effect conclusion possible.",
+        "sentences": [
+          "A school recruited 120 students who wanted to improve their typing.",
+          "The students were placed in two groups by a coin flip.",
+          "One group practiced with a game and the other with a standard drill.",
+          "After four weeks, the game group typed 6 more words per minute on average."
+        ]
+      },
+      "key": {
+        "sentences": [
+          1
+        ]
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s07-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "Tap the step where the student's reasoning goes wrong.",
+      "explanation": "The sample was drawn from Ridgeview High only, so the conclusion extends to Ridgeview students, not to every high school student.",
+      "data": {
+        "setup": {
+          "lines": [
+            "A random sample of 250 students at Ridgeview High is split by a random draw into two groups. One group gets text reminders about homework; the other doesn't. The reminder group turns in more homework."
+          ]
+        },
+        "steps": [
+          {
+            "t": "The groups were formed by a random draw.",
+            "m": "random assignment"
+          },
+          {
+            "t": "So the difference can be called an effect.",
+            "m": "reminders increase homework turned in"
+          },
+          {
+            "t": "The students were a random sample.",
+            "m": "they represent a population"
+          },
+          {
+            "t": "So the result applies to that population.",
+            "m": "all high school students in the country"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 3,
+        "fix": "the result applies to students at Ridgeview High",
+        "trap": "wrong_population"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s07-m-survey",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A random sample of 1,200 residents of a state is surveyed. Residents who walk to work report lower stress than residents who drive. Which conclusion is supported?",
+      "choices": [
+        "Walking to work lowers stress for residents of the state.",
+        "Walking to work is associated with lower stress for adults in every state.",
+        "Walking to work lowers stress for everyone.",
+        "Among residents of the state, walking to work is associated with lower stress."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "correlation_as_cause",
+        "1": "wrong_population",
+        "2": "correlation_as_cause"
+      },
+      "explanation": "The random sample lets the result extend to the state, but residents chose how to commute, so the study shows only an association.",
+      "feedback": {
+        "0": "People chose how to commute, so there's no random assignment.",
+        "1": "The sample came from one state only.",
+        "2": "No random assignment, and no sample beyond the state."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s07-m-trial",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Three hundred patients volunteer for a study. Half are randomly assigned a new physical therapy routine and half the standard routine. The new-routine group recovers faster, by more than chance would explain. Which conclusion is best supported?",
+      "choices": [
+        "The new routine causes faster recovery for patients like those in the study.",
+        "The new routine is only associated with faster recovery.",
+        "The new routine causes faster recovery for every patient in the country.",
+        "No conclusion is possible because the patients volunteered."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "ignores_random_assignment",
+        "2": "wrong_population",
+        "3": "ignores_random_assignment"
+      },
+      "explanation": "Random assignment supports cause and effect. Because the patients were volunteers, the conclusion is limited to patients like them.",
+      "feedback": {
+        "1": "Random assignment allows more than an association.",
+        "2": "Volunteers don't represent every patient in the country.",
+        "3": "Volunteers limit who the result applies to, but random assignment still supports a cause for them."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s07-m-generalize",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "Volunteers from one school's chess club were randomly assigned to two study methods, and one method gave higher scores. The researchers now want to apply the result to every student at the school. What change to the study would make that possible?",
+      "choices": [
+        "Recruit twice as many chess club volunteers.",
+        "Keep the volunteers but measure their scores more often.",
+        "Choose the participants at random from all students at the school.",
+        "Let each volunteer pick the study method they prefer."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_population",
+        "1": "wrong_population",
+        "3": "correlation_as_cause"
+      },
+      "explanation": "Extending a result to a population needs a random sample from that population. More chess club members are still not a sample of the whole school.",
+      "feedback": {
+        "0": "A bigger group of club members still represents only the club.",
+        "1": "Measuring more often doesn't change who was studied.",
+        "3": "That removes the random assignment, so not even a cause could be claimed."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s07-m-confounding",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Records from several beach towns show that on days with more ice cream sales there are also more sunburns. Which explanation fits the data best?",
+      "choices": [
+        "Eating ice cream makes people burn more easily.",
+        "Getting sunburned makes people buy ice cream.",
+        "Hot, sunny days increase both ice cream sales and sunburns.",
+        "The records prove that sunscreen doesn't work."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "correlation_as_cause",
+        "1": "correlation_as_cause",
+        "3": "correlation_as_cause"
+      },
+      "explanation": "The data are observational. A third variable, the weather, plausibly drives both, so neither causes the other.",
+      "feedback": {
+        "0": "An association in records isn't a cause.",
+        "1": "That reverses a cause the data can't show either way.",
+        "3": "The records say nothing about sunscreen use."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s07-m-gym",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A random sample of 200 members of one gym finds that 70% of them work out at least four days a week, with a margin of error of 6 percentage points. Which conclusion is supported?",
+      "choices": [
+        "Between about 64% and 76% of the gym's members work out at least four days a week.",
+        "About 70% of all adults in the town work out at least four days a week.",
+        "Joining the gym makes people work out at least four days a week.",
+        "Exactly 70% of the gym's members work out at least four days a week."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_population",
+        "2": "correlation_as_cause",
+        "3": "ignores_margin"
+      },
+      "explanation": "The sample represents the gym's members, and the margin of error gives a range around 70%: 64% to 76%.",
+      "feedback": {
+        "1": "The sample came from one gym, not the town.",
+        "2": "Nobody was assigned to join the gym.",
+        "3": "A sample estimate isn't exact; use the margin of error."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s07-m-both",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "Researchers randomly select 400 adults from a city's voter list and randomly assign each to receive either a printed or an emailed reminder to vote. The printed group votes at a higher rate, by more than chance would explain. Which conclusion is best supported?",
+      "choices": [
+        "Printed reminders are associated with higher turnout, but no cause can be claimed.",
+        "Printed reminders cause higher turnout among the city's registered voters.",
+        "Printed reminders cause higher turnout, but only for the 400 people studied.",
+        "Printed reminders cause higher turnout for voters in every city."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "ignores_random_assignment",
+        "2": "wrong_population",
+        "3": "wrong_population"
+      },
+      "explanation": "With a random sample from the voter list and random assignment, the study supports cause and effect for the city's registered voters, and no further.",
+      "feedback": {
+        "0": "The reminders were assigned at random, so a cause can be claimed.",
+        "2": "The 400 were a random sample, so the result extends to the voter list they came from.",
+        "3": "The sample came from one city."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Observational study",
+      "back": "researchers record what people already do; association only"
+    },
+    {
+      "front": "What allows a cause-and-effect conclusion?",
+      "back": "random assignment of the treatment"
+    },
+    {
+      "front": "What allows extending a result to a population?",
+      "back": "a random sample from that population"
+    },
+    {
+      "front": "Volunteers, randomly assigned. Conclusion?",
+      "back": "cause and effect for people like the volunteers"
+    },
+    {
+      "front": "Random sample, no assignment. Conclusion?",
+      "back": "an association in the population sampled"
+    },
+    {
+      "front": "Confounding variable",
+      "back": "a third factor linked to both variables",
+      "example": "hot weather drives both ice cream sales and sunburns"
+    }
+  ]
+}
