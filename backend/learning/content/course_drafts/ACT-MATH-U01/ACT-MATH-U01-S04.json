@@ -1,0 +1,460 @@
+{
+  "slug": "act-math-scientific-notation",
+  "title": "Scientific notation",
+  "minutes": 10,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U01",
+  "skill_ids": [
+    "ACT-MATH-U01-S04"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-exponent-lab"
+  ],
+  "videos": [
+    "ACT-MATH-U01-S04-EXP-01",
+    "ACT-MATH-U01-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Fix the coefficient, then fix the exponent.",
+      "code": "sci_notation_adjust",
+      "body": "(4 x 10^5)(6 x 10^3): multiply the fronts and add the exponents to get 24 x 10^8. But 24 is not between 1 and 10. Writing it as 2.4 makes it 10 times smaller, so the power of 10 has to grow by 1.",
+      "wrong": [
+        {
+          "m": "24 x 10^8"
+        },
+        {
+          "m": "= 2.4 x 10^8",
+          "note": "coefficient moved, exponent didn't"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "24 x 10^8 = 2.4 x 10 x 10^8 = 2.4 x 10^9"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Form",
+          "d": "a x 10^n with 1 <= a < 10"
+        },
+        {
+          "t": "Coefficient down by 10",
+          "d": "exponent up by 1"
+        },
+        {
+          "t": "Coefficient up by 10",
+          "d": "exponent down by 1"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Work the fronts and the powers of 10 separately.",
+      "body": [
+        "**Form:** a x 10^n, where 1 <= a < 10 and n is an integer. 0.000706 = 7.06 x 10^-4; 520,000 = 5.2 x 10^5.",
+        "**Multiply:** multiply the a's, add the exponents, then fix the form.",
+        "**Divide:** divide the a's, subtract the exponents (top minus bottom), then fix the form.",
+        "**Powers:** (a x 10^n)^k = a^k x 10^(nk).",
+        "**Add or subtract:** first rewrite so the powers of 10 match, then combine the fronts. 3 x 10^6 + 4 x 10^5 = 3 x 10^6 + 0.4 x 10^6 = 3.4 x 10^6.",
+        "**Compare:** in proper form, the bigger exponent wins; with equal exponents, compare the fronts."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Scientific notation",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U01-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Write numbers as a x 10^n with a from 1 to 10.",
+        "Multiply fronts, add exponents.",
+        "Divide fronts, subtract exponents.",
+        "Match the powers before adding."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Dividing.",
+      "setup": {
+        "quote": "What is (8.4 x 10^-3) / (2.1 x 10^5)?\nA. 4 x 10^2\nB. 4 x 10^-8\nC. 4 x 10^-2\nD. 4 x 10^8"
+      },
+      "steps": [
+        {
+          "t": "Divide the fronts.",
+          "m": "8.4 / 2.1 = 4"
+        },
+        {
+          "t": "Subtract the exponents, top minus bottom.",
+          "m": "-3 - 5 = -8"
+        },
+        {
+          "t": "Already in form.",
+          "m": "4 x 10^-8"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "4 x 10^2 adds the exponents. 4 x 10^8 subtracts the wrong way round. 4 x 10^-2 drops a sign: -3 - 5 is -8, not -2."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A real-world quotient.",
+      "setup": {
+        "quote": "Light travels about 3.0 x 10^8 meters per second. The Sun is about 1.5 x 10^11 meters from Earth. About how many seconds does sunlight take to reach Earth?\nA. 5 x 10^2\nB. 2 x 10^-3\nC. 4.5 x 10^19\nD. 5 x 10^3"
+      },
+      "steps": [
+        {
+          "t": "Time = distance / speed.",
+          "m": "(1.5 x 10^11) / (3.0 x 10^8)"
+        },
+        {
+          "t": "Divide the fronts; subtract the exponents.",
+          "m": "0.5 x 10^3"
+        },
+        {
+          "t": "Fix the form: front up by 10, exponent down by 1.",
+          "m": "5 x 10^2 seconds, about 8 minutes"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "2 x 10^-3 divides speed by distance. 4.5 x 10^19 multiplies. 5 x 10^3 changes the front but not the exponent."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Scientific notation: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U01-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Split each number into front and power of 10.",
+        "Combine the fronts and the exponents.",
+        "Put the answer back in a x 10^n form.",
+        "Check the size makes sense."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s04-check-convert"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s04-check-multiply"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s04-check-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s04-check-add"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Scientific notation check",
+      "skills": [
+        "ACT-MATH-U01-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Scientific notation",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Form",
+              "d": "a x 10^n, 1 <= a < 10"
+            },
+            {
+              "t": "Multiply",
+              "d": "multiply fronts, add exponents"
+            },
+            {
+              "t": "Divide",
+              "d": "divide fronts, subtract exponents"
+            },
+            {
+              "t": "Power",
+              "d": "(a x 10^n)^k = a^k x 10^(nk)"
+            },
+            {
+              "t": "Add",
+              "d": "match the exponents first",
+              "ex": "3 x 10^6 + 4 x 10^5 = 3.4 x 10^6"
+            },
+            {
+              "t": "Fix the form",
+              "d": "front down 10 times, exponent up 1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s04-check-convert",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Which of the following is 0.000706 written in scientific notation?",
+      "choices": [
+        "7.06 x 10^4",
+        "70.6 x 10^-5",
+        "7.06 x 10^-3",
+        "7.06 x 10^-4"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "sci_notation_adjust",
+        "2": "decimal_place"
+      },
+      "explanation": "Move the decimal point 4 places right to get 7.06, so the exponent is -4.",
+      "feedback": {
+        "0": "A number less than 1 has a negative exponent.",
+        "1": "That equals 0.000706, but 70.6 isn't between 1 and 10.",
+        "2": "That's 0.00706. Count the places: 4, not 3."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s04-check-multiply",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "(2.5 x 10^4)(6 x 10^7) = 1.5 x 10^k. What is k? Enter a number.",
+      "explanation": "2.5 x 6 = 15 and 4 + 7 = 11, giving 15 x 10^11. Fix the form: 1.5 x 10^12.",
+      "spr_answers": [
+        "12"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s04-check-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Put these numbers in order from least to greatest.",
+      "explanation": "As decimals: 0.00099 < 0.0032 < 0.004 < 0.011. The most negative exponent is smallest; with equal exponents, compare the fronts.",
+      "data": {
+        "items": [
+          "3.2 x 10^-3",
+          "9.9 x 10^-4",
+          "1.1 x 10^-2",
+          "4 x 10^-3"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          0,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s04-check-add",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A student added two numbers in scientific notation. Tap the mistake and pick the fix.",
+      "explanation": "Match the powers: 4 x 10^5 = 0.4 x 10^6. Then 3 + 0.4 = 3.4, so the sum is 3.4 x 10^6.",
+      "data": {
+        "segments": [
+          "3 x 10^6 + 4 x 10^5 = ",
+          "7 x 10^11"
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "7 x 10^11",
+            "3.4 x 10^6",
+            "7 x 10^6"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "sci_add_error"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s04-m-square",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "What is (3 x 10^-4)^2?",
+      "choices": [
+        "9 x 10^-16",
+        "9 x 10^-8",
+        "6 x 10^-8",
+        "9 x 10^-2"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "exponent_rule",
+        "2": "wrong_operation",
+        "3": "exponent_rule"
+      },
+      "explanation": "Square each part: 3^2 = 9 and (10^-4)^2 = 10^-8.",
+      "feedback": {
+        "0": "Raising 10^-4 to the 2nd power doubles its exponent to -8; it doesn't square the -4.",
+        "2": "Squaring 3 gives 9, not 6.",
+        "3": "That adds 2 to the exponent. Multiply it by 2."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s04-m-photos",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A drive holds 2 x 10^12 bytes. Each photo uses 4 x 10^6 bytes. How many photos fit on the drive? Enter a number.",
+      "explanation": "(2 x 10^12) / (4 x 10^6) = 0.5 x 10^6 = 5 x 10^5 = 500000 photos.",
+      "spr_answers": [
+        "500000"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s04-m-ratio",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "How many times as large as 3 x 10^5 is 6 x 10^9?",
+      "choices": [
+        "2 x 10^14",
+        "3 x 10^4",
+        "2 x 10^-4",
+        "2 x 10^4"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "exponent_rule",
+        "1": "wrong_operation",
+        "2": "reversed_ratio"
+      },
+      "explanation": "Divide: (6 x 10^9) / (3 x 10^5) = 2 x 10^4.",
+      "feedback": {
+        "0": "Dividing subtracts the exponents: 9 - 5 = 4.",
+        "1": "Divide the fronts: 6 / 3 = 2, not 6 - 3.",
+        "2": "That divides the smaller by the larger."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s04-m-greatest",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which of the following is greatest?",
+      "choices": [
+        "45 x 10^4",
+        "5.5 x 10^5",
+        "0.6 x 10^6",
+        "5,800,000 x 10^-1"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_comparison",
+        "1": "wrong_comparison",
+        "3": "wrong_comparison"
+      },
+      "explanation": "Write each as a plain number: 450,000, 550,000, 600,000 and 580,000. The greatest is 0.6 x 10^6.",
+      "feedback": {
+        "0": "45 looks big, but 45 x 10^4 is only 450,000. Rewrite each in the same form before comparing.",
+        "1": "5.5 x 10^5 = 550,000; 0.6 x 10^6 = 600,000 is bigger. Match the exponents first.",
+        "3": "5,800,000 x 10^-1 = 580,000, a little less than 600,000."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s04-m-solve-n",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "(1.2 x 10^-3)(5 x 10^n) = 6 x 10^4. What is n? Enter a number.",
+      "explanation": "1.2 x 5 = 6, so the powers must match: -3 + n = 4, and n = 7.",
+      "spr_answers": [
+        "7"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Scientific notation form",
+      "back": "a x 10^n with 1 <= a < 10"
+    },
+    {
+      "front": "(a x 10^m)(b x 10^n)",
+      "back": "ab x 10^(m + n), then fix the form"
+    },
+    {
+      "front": "Dividing",
+      "back": "Divide fronts; subtract exponents (top minus bottom)"
+    },
+    {
+      "front": "Adding",
+      "back": "Match the powers of 10 first"
+    },
+    {
+      "front": "24 x 10^8 in form",
+      "back": "2.4 x 10^9"
+    }
+  ]
+}
