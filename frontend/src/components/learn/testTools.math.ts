@@ -58,26 +58,28 @@ export function createKeyedSaver<U>(opts: {
 }): ((u: U) => void) & { busy: (key: string) => boolean; dispose: () => void; resume: () => void } {
   const inflight = new Set<string>();
   const waiting = new Map<string, U>();
-  const running = new Map<ReturnType<typeof setTimeout>, AbortController>();
+  // Bumped by dispose: a request started before it never calls back, even after a StrictMode resume.
+  let epoch = 0;
   let disposed = false;
   const flush = (u: U) => {
-    if (disposed) return;
     const k = opts.key(u);
     inflight.add(k);
     const ctl = new AbortController();
+    const started = epoch;
     let settled = false;
     const done = (ok: boolean, timedOut = false, result?: unknown) => {
-      if (settled || disposed) return; // a late answer after the timeout (or the page) changes nothing
+      if (settled) return; // a late answer after the timeout changes nothing
       settled = true;
       clearTimeout(timer);
-      running.delete(timer);
       inflight.delete(k);
+      const report = !disposed && started === epoch;
       if (!ok) {
         waiting.delete(k);
-        opts.failed(u, timedOut);
+        if (report) opts.failed(u, timedOut);
         return;
       }
-      opts.saved(u, result);
+      if (report) opts.saved(u, result);
+      // Queued edits still go out after the page has gone, so leaving mid-save loses nothing.
       const next = waiting.get(k);
       if (next !== undefined) {
         waiting.delete(k);
@@ -88,27 +90,21 @@ export function createKeyedSaver<U>(opts: {
       done(false, true);
       ctl.abort();
     }, opts.timeoutMs ?? SAVE_TIMEOUT_MS);
-    running.set(timer, ctl);
     opts.send(u, ctl.signal).then((r) => done(true, false, r), () => done(false));
   };
   const save = (u: U) => {
     if (inflight.has(opts.key(u))) waiting.set(opts.key(u), u);
     else flush(u);
   };
-  /** The page is going away: stop every timer, abort open requests, and call back nothing more. */
+  /** The page is going away: open and queued saves still finish (so no edit is lost), but nothing calls back. */
   const dispose = () => {
     disposed = true;
-    for (const [timer, ctl] of running) {
-      clearTimeout(timer);
-      ctl.abort();
-    }
-    running.clear();
-    waiting.clear();
+    epoch++;
   };
-  /** Mounted again (React StrictMode mounts, unmounts and remounts in development): take saves again. */
+  /** Mounted again (React StrictMode mounts, unmounts and remounts in development): report new saves again.
+   * Saves started before dispose stay silent, so their late results can't show a spurious error. */
   const resume = () => {
     disposed = false;
-    inflight.clear();
   };
   return Object.assign(save, { busy: (key: string) => inflight.has(key) || waiting.has(key), dispose, resume });
 }
@@ -150,8 +146,19 @@ export function afterFailedSave(timedOut: boolean, uncertain: boolean): { rollba
   return uncertain ? { rollback: false, reread: true } : { rollback: true, reread: false };
 }
 
-/** Per-key write order for the server: increasing, and above any number used before a reload (milliseconds). */
-export function createSeq(now: () => number = Date.now): () => number {
-  let last = 0;
-  return () => (last = Math.max(now(), last + 1));
+/**
+ * This tab's write order for the server: a random tab id and a counter that only goes up. The server ignores a
+ * write only when the same tab already wrote that key with a higher or equal counter; writes from other tabs
+ * always apply. No clocks, so a tab with a wrong clock can't lock anyone out, and a reload is simply a new tab.
+ */
+export function createTabOrder(random: () => string = randomTabId): { tab: string; next: () => number } {
+  const tab = random();
+  let n = 0;
+  return { tab, next: () => ++n };
+}
+
+function randomTabId(): string {
+  const c = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto;
+  if (c?.randomUUID) return c.randomUUID().replace(/-/g, "");
+  return Array.from({ length: 4 }, () => Math.random().toString(36).slice(2, 10).padEnd(8, "0")).join("");
 }

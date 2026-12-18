@@ -5,7 +5,7 @@ import { Eye, EyeOff, Highlighter, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import type { Range3, TestTools, ToolUpdate } from "../../lib/learning";
 import { AnswerChoice } from "../ds/controls";
-import { afterFailedSave, createKeyedSaver, createSeq, resyncAfterTimeout, toggleRanges } from "./testTools.math.ts";
+import { afterFailedSave, createKeyedSaver, createTabOrder, resyncAfterTimeout, toggleRanges } from "./testTools.math.ts";
 
 export type { Range3 };
 export { toggleRanges };
@@ -186,13 +186,13 @@ export function useTestTools(initial: TestTools | undefined, send: (u: ToolUpdat
   const uncertain = useRef(new Set<string>());
   const alive = useRef(true);
   const sleeps = useRef(new Set<ReturnType<typeof setTimeout>>());
-  const [nextSeq] = useState(() => createSeq());
+  const [order] = useState(() => createTabOrder());
   const [save] = useState(() =>
     createKeyedSaver<ToolUpdate>({
       key: keyOf,
-      // seq: the server ignores a write older than the last one for its key, so a slow save that timed out
+      // tab + seq: the server ignores a write older than this tab's last one for its key, so a slow save that timed out
       // here can't land later and undo a newer one.
-      send: (u, signal) => live.current.send({ ...u, seq: nextSeq() }, signal),
+      send: (u, signal) => live.current.send({ ...u, tab: order.tab, seq: order.next() }, signal),
       saved: (u, result) => {
         const k = keyOf(u);
         bump(k);

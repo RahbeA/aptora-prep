@@ -66,40 +66,63 @@ class ToolsPayloadScopeTests(ToolsBase):
 
 
 class ToolsSequenceTests(ToolsBase):
-    """A slow write the browser gave up on must not undo a newer one that already landed."""
+    """One tab's slow write the browser gave up on must not undo that tab's newer one; other tabs always write."""
 
-    def test_an_older_write_for_a_question_is_ignored(self):
+    LAPTOP, PHONE = "laptop-tab-0001", "phone-tab-0002"
+
+    def elim(self, pk, q, choices, tab=None, seq=None):
+        body = {"tool": "eliminated", "question": q, "choices": choices}
+        if tab is not None:
+            body |= {"tab": tab, "seq": seq}
+        return self.tools(pk, body)
+
+    def test_an_older_write_from_the_same_tab_is_ignored(self):
         pk, state = self.sitting("math")
         q = state["questions"][0]["id"]
-        newer = self.tools(pk, {"tool": "eliminated", "question": q, "choices": [2], "seq": 200})
-        self.assertEqual(newer.json()["tools"]["eliminated"], {str(q): [2]})
-        late = self.tools(pk, {"tool": "eliminated", "question": q, "choices": [0, 1], "seq": 100})
+        self.assertEqual(self.elim(pk, q, [2], self.LAPTOP, 2).json()["tools"]["eliminated"], {str(q): [2]})
+        late = self.elim(pk, q, [0, 1], self.LAPTOP, 1)
         self.assertEqual(late.status_code, 200, late.content)
-        self.assertEqual(late.json()["tools"]["eliminated"], {str(q): [2]})  # the server keeps B
-        self.assertEqual(self.tools(pk, {"tool": "eliminated", "question": q, "choices": [3], "seq": 200}).json()
-                         ["tools"]["eliminated"], {str(q): [2]})  # equal is old too
-        self.assertEqual(self.tools(pk, {"tool": "eliminated", "question": q, "choices": [3], "seq": 201}).json()
-                         ["tools"]["eliminated"], {str(q): [3]})
+        self.assertEqual(late.json()["tools"]["eliminated"], {str(q): [2]})  # the server keeps the newer write
+        self.assertEqual(self.elim(pk, q, [3], self.LAPTOP, 2).json()["tools"]["eliminated"], {str(q): [2]})  # equal is old
+        self.assertEqual(self.elim(pk, q, [3], self.LAPTOP, 3).json()["tools"]["eliminated"], {str(q): [3]})
         self.assertNotIn("seq", self.client.get(f"/api/learning/act-tests/{pk}/").json()["tools"])
+
+    def test_two_tabs_with_skewed_clocks_never_lock_each_other_out(self):
+        # The laptop's clock is hours fast and its counter is high; the phone's is low. Ordering never compares
+        # them: each tab's write applies, last writer wins.
+        pk, state = self.sitting("math")
+        q = state["questions"][0]["id"]
+        self.elim(pk, q, [1], self.LAPTOP, 9_000_000_000_000)
+        for n, choices in enumerate(([2], [2, 3], [0]), start=1):
+            r = self.elim(pk, q, choices, self.PHONE, n)
+            self.assertEqual(r.json()["tools"]["eliminated"], {str(q): choices})
+        self.assertEqual(self.elim(pk, q, [1], self.LAPTOP, 9_000_000_000_001).json()["tools"]["eliminated"], {str(q): [1]})
+        # A reloaded tab is a new tab id whose counter starts over: it applies too.
+        self.assertEqual(self.elim(pk, q, [3], "laptop-reloaded-3", 1).json()["tools"]["eliminated"], {str(q): [3]})
 
     def test_keys_are_ordered_separately_and_old_clients_always_write(self):
         pk, state = self.sitting("math")
         a, b = state["questions"][0]["id"], state["questions"][1]["id"]
-        self.tools(pk, {"tool": "eliminated", "question": a, "choices": [1], "seq": 500})
-        r = self.tools(pk, {"tool": "eliminated", "question": b, "choices": [1], "seq": 5})
+        self.elim(pk, a, [1], self.LAPTOP, 500)
+        r = self.elim(pk, b, [1], self.LAPTOP, 5)
         self.assertEqual(r.json()["tools"]["eliminated"], {str(a): [1], str(b): [1]})
-        r = self.tools(pk, {"tool": "eliminated", "question": a, "choices": [0]})  # no seq
+        r = self.elim(pk, a, [0])  # no tab or seq
         self.assertEqual(r.json()["tools"]["eliminated"][str(a)], [0])
 
-    def test_highlights_are_ordered_too(self):
+    def test_highlights_are_ordered_too_and_validated_first(self):
         pk, state = self.sitting("reading")
         ref = state["passages"][0]["ref"]
-        self.tools(pk, {"tool": "highlights", "passage": ref, "ranges": [[0, 0, 5]], "seq": 9})
-        r = self.tools(pk, {"tool": "highlights", "passage": ref, "ranges": [[0, 1, 3]], "seq": 8})
-        self.assertEqual(r.json()["tools"]["highlights"], {ref: [[0, 0, 5]]})
+        hl = lambda ranges, seq: self.tools(pk, {"tool": "highlights", "passage": ref, "ranges": ranges,  # noqa: E731
+                                                 "tab": self.LAPTOP, "seq": seq})
+        hl([[0, 0, 5]], 9)
+        self.assertEqual(hl([[0, 1, 3]], 8).json()["tools"]["highlights"], {ref: [[0, 0, 5]]})
+        self.assertEqual(hl([[0, 5, 1]], 8).status_code, 400)  # an invalid range is refused even when stale
 
-    def test_a_bad_sequence_number_is_refused(self):
+    def test_bad_tab_or_sequence_values_are_refused(self):
         pk, state = self.sitting("math")
         q = state["questions"][0]["id"]
-        for seq in (-1, True, "5", 1.5, 2**53):
-            self.assertEqual(self.tools(pk, {"tool": "eliminated", "question": q, "choices": [0], "seq": seq}).status_code, 400, seq)
+        bad = [{"seq": 1}, {"tab": self.LAPTOP}, {"tab": "short", "seq": 1}, {"tab": "has space here", "seq": 1},
+               {"tab": 12345678, "seq": 1}] + [{"tab": self.LAPTOP, "seq": v} for v in (-1, True, "5", 1.5, 2**53)]
+        for extra in bad:
+            body = {"tool": "eliminated", "question": q, "choices": [0], **extra}
+            self.assertEqual(self.tools(pk, body).status_code, 400, extra)
