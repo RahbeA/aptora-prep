@@ -223,7 +223,7 @@ export const pageMeta: Record<string, PageMeta> = {
   },
   ...Object.fromEntries(posts.map((p) => [paths.blogPost(p.slug), { description: p.excerpt }])),
   [paths.diagnostics]: {
-    description: "Free 10-question diagnostics in math, English, reading and science. Find your strengths and weak spots in minutes.",
+    description: "Free 10-question diagnostics in math, English and reading. Find your strengths and weak spots in minutes.",
   },
   [paths.balanceSim]: {
     description: "Solve equations by keeping a scale level. A free interactive simulator from Aptora's ACT and SAT courses.",
