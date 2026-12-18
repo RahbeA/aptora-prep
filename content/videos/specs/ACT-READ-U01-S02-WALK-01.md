@@ -41,7 +41,7 @@ ACT-READ-U01-S02-EXP-01
 ## Worked examples
 ### Worked problem (test level, literary narrative)
 Passage on screen:
-"[1] Every Saturday since 2015, the Hollow Creek farmers market had opened with a line at the Fenwick Bakery table. Tomas Fenwick baked through the night on Fridays, loading his van at five in the morning with rye loaves, seeded rolls, and the cinnamon twists that usually sold out before eight.
+"(This passage describes a made-up study written for practice. The people and results are invented.) [1] Every Saturday since 2015, the Hollow Creek farmers market had opened with a line at the Fenwick Bakery table. Tomas Fenwick baked through the night on Fridays, loading his van at five in the morning with rye loaves, seeded rolls, and the cinnamon twists that usually sold out before eight.
 [2] The bakery's oven broke on Friday, so the Saturday market had no fresh bread. Tomas spent the evening on the phone with a repair shop that could not send anyone until Monday. The next morning he hung a handwritten sign on his empty table: CLOSED FOR REPAIRS, BACK NEXT WEEK.
 [3] The cheese seller two tables down had a slower morning than usual, since many of her customers bought bread and cheese together. The jam maker, though, sold out by ten. Shoppers who would have bought cinnamon twists took home jars of strawberry jam instead.
 [4] On Monday the repair worker replaced a burned out heating element in twenty minutes. Tomas baked a test batch that night and gave every loaf to the market manager."

@@ -40,7 +40,7 @@ BOTH-READ-U01-S03-EXP-01
 
 ## Worked examples
 ### Worked example (test level, ACT-style informational passage)
-Passage on screen: "Each spring, volunteers in the town of Cape Hollis plant beach grass on the dunes in front of the boardwalk. The grass has long roots that help hold sand in place, and in the years since the planting began, the dunes have lost less sand during winter storms than they did before. Town officials are careful about how they describe the results. The grass seems to slow the loss, they say, but a few strong storms have still pushed water past the dunes and onto the boardwalk. The planting is also only one part of the town's plan, which includes sand fencing and limits on where visitors may walk."
+Passage on screen: "(This passage describes a made-up study written for practice. The people and results are invented.) Each spring, volunteers in the town of Cape Hollis plant beach grass on the dunes in front of the boardwalk. The grass has long roots that help hold sand in place, and in the years since the planting began, the dunes have lost less sand during winter storms than they did before. Town officials are careful about how they describe the results. The grass seems to slow the loss, they say, but a few strong storms have still pushed water past the dunes and onto the boardwalk. The planting is also only one part of the town's plan, which includes sand fencing and limits on where visitors may walk."
 Question: "Based on the passage, which of the following is most strongly supported?"
 A) The beach grass has solved the problem of sand loss on the dunes at Cape Hollis.
 B) Volunteers plant the grass in the fall so that its roots can form before winter.

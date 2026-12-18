@@ -73,7 +73,7 @@ D) School groups visiting the reptile house would also stop longer at signs that
 None
 
 ## Practice prompt
-On screen: Passage: "Each October, visitors drive down Corbin Avenue to see its maples change color. Most of the street's maples are red maples, and their leaves turn a deep red by the middle of the month. The six silver maples near the river are different: their leaves turn a pale yellow and often drop within a few days of changing."
+On screen: Passage: "(This passage describes a made-up study written for practice. The people and results are invented.) Each October, visitors drive down Corbin Avenue to see its maples change color. Most of the street's maples are red maples, and their leaves turn a deep red by the middle of the month. The six silver maples near the river are different: their leaves turn a pale yellow and often drop within a few days of changing."
 Question: "Based on the text, which choice is most strongly supported?"
 A) Every maple on Corbin Avenue turns deep red in October.
 B) Silver maples keep their leaves longer than red maples do.

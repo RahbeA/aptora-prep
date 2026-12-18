@@ -41,7 +41,7 @@ ACT-READ-U01-S02-EXP-01
 ## Worked examples
 ### Worked problem (test level, literary narrative)
 Passage on screen:
-"[1] In my nineteen years in the front office at Fairhaven High, nothing filled the late slips faster than the 6:50 bus. Students who lived out on the ridge roads had to be at the corner by 6:35, and on dark winter mornings a lot of them simply did not make it. Each one who missed it missed first period, and some missed the whole day.
+"(This passage describes a made-up study written for practice. The people and results are invented.) [1] In my nineteen years in the front office at Fairhaven High, nothing filled the late slips faster than the 6:50 bus. Students who lived out on the ridge roads had to be at the corner by 6:35, and on dark winter mornings a lot of them simply did not make it. Each one who missed it missed first period, and some missed the whole day.
 [2] Two summers ago the school board voted to move the first bell from 7:15 to 8:20. The buses moved with it, and the ridge route now leaves at 7:55. That same summer, a crew repainted the gym in the school colors, green and gold, and the basketball team talked about nothing else for a month.
 [3] By spring, our attendance had risen from 89 percent to 94 percent, the best in the district. The principal's letter to families explained why: attendance rose because students no longer missed the early bus. I could have told her that myself. My stack of late slips from the ridge was down to almost nothing.
 [4] The gym looks wonderful, by the way."

@@ -76,7 +76,7 @@ D) How letting visitors handle some objects changed the way people experienced t
 None
 
 ## Practice prompt
-On screen: Passage: "When the seawall at Port Delly was finished in 2021, it was built to stop the winter storms that had flooded the harbor road almost every year. During construction, a gray seal took to napping on the work barge each afternoon, and photos of it appeared in newspapers across the region. In the three winters since the wall was completed, the harbor road has not flooded once, and the shops along it no longer close for weeks at a time to dry out."
+On screen: Passage: "(This passage describes a made-up study written for practice. The people and results are invented.) When the seawall at Port Delly was finished in 2021, it was built to stop the winter storms that had flooded the harbor road almost every year. During construction, a gray seal took to napping on the work barge each afternoon, and photos of it appeared in newspapers across the region. In the three winters since the wall was completed, the harbor road has not flooded once, and the shops along it no longer close for weeks at a time to dry out."
 Question: "Which choice most accurately states the central idea of the text?"
 A) A gray seal became famous for napping on a construction barge.
 B) The seawall at Port Delly has protected the harbor road from the floods it was built to stop.

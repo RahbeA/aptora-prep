@@ -41,7 +41,7 @@ BOTH-READ-U01-S02-EXP-01
 ## Worked examples
 ### Worked example (test level, ACT-style informational passage)
 Passage on screen:
-Paragraph 1: "The stone hut below Garnet Pass was built in 1924 as a shelter for mail carriers crossing the mountains on foot. It had a single room, a fireplace, and bunks for six."
+Paragraph 1: "(This passage describes a made-up study written for practice. The people and results are invented.) The stone hut below Garnet Pass was built in 1924 as a shelter for mail carriers crossing the mountains on foot. It had a single room, a fireplace, and bunks for six."
 Paragraph 2: "By the 1950s, the mail went by truck on the valley road, and the hut sat empty most of the year. Its roof leaked, and hikers who used it during storms reported that snow drifted through gaps in the walls. In 1961 the forest service listed it for removal."
 Paragraph 3: "A hiking club from the nearby town of Brask raised money to save it. Members carried new roof slates up the trail by hand over two summers, and in 1964 the hut reopened with a logbook where visitors still sign their names. Today the club keeps the hut stocked with firewood and a first aid kit."
 Question: "According to the second paragraph, which of the following was true of the hut in the 1950s?"
@@ -75,7 +75,7 @@ D) It was torn down by the forest service.
 None
 
 ## Practice prompt
-On screen: Passage: "The Saturday market in Ludlow Square opened in 1998 with nine stalls, most selling vegetables. Shoppers had to pay in cash, and the market closed at noon. In 2010 the market added a second day, Wednesday evenings, to reach people who worked on weekends. The Wednesday market accepts card payments and has a row of food trucks, which the Saturday market still does not."
+On screen: Passage: "(This passage describes a made-up study written for practice. The people and results are invented.) The Saturday market in Ludlow Square opened in 1998 with nine stalls, most selling vegetables. Shoppers had to pay in cash, and the market closed at noon. In 2010 the market added a second day, Wednesday evenings, to reach people who worked on weekends. The Wednesday market accepts card payments and has a row of food trucks, which the Saturday market still does not."
 Question: "According to the text, which of the following is true of the Wednesday market?"
 A) It opened in 1998 with nine stalls.
 B) It closes at noon.

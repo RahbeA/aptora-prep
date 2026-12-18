@@ -42,7 +42,7 @@ BOTH-READ-U01-S01-EXP-01
 ## Worked examples
 ### Worked example (test level, ACT-style informational passage)
 Passage on screen:
-Paragraph 1: "Until 2018, the buses in the city of Marrow ran on routes that had barely changed since the 1960s. Most lines wound through downtown, so a rider going from one side of the city to the other often had to transfer twice and could spend an hour on a trip of six miles."
+Paragraph 1: "(This passage describes a made-up study written for practice. The people and results are invented.) Until 2018, the buses in the city of Marrow ran on routes that had barely changed since the 1960s. Most lines wound through downtown, so a rider going from one side of the city to the other often had to transfer twice and could spend an hour on a trip of six miles."
 Paragraph 2: "Planners spent a year redrawing the map. They cut several routes that overlapped, and they used the savings to run the busiest lines every ten minutes instead of every thirty. Lines that had zigzagged through downtown were straightened so that more trips needed no transfer at all."
 Paragraph 3: "The changes were not popular with everyone. Riders on the cut routes now had to walk farther to a stop, and some complained at public meetings for months. But two years after the redesign, more people were riding the bus on weekdays than before, and a typical cross-town trip took about twenty minutes less."
 Question: "Which of the following most accurately states the central idea of the passage?"
@@ -76,7 +76,7 @@ D) Planners began running the busiest lines every ten minutes instead of every t
 None
 
 ## Practice prompt
-On screen: Passage: "Last spring, the library in Tolson began lending seeds along with books. Patrons can check out a packet of tomato, bean or squash seeds, grow the plants at home, and bring back seeds from their harvest in the fall. Dozens of people borrowed seeds the first year, and many returned some. Librarians say the returned seeds are better suited to Tolson's short summers than store-bought ones, because they come from plants that already grew there."
+On screen: Passage: "(This passage describes a made-up study written for practice. The people and results are invented.) Last spring, the library in Tolson began lending seeds along with books. Patrons can check out a packet of tomato, bean or squash seeds, grow the plants at home, and bring back seeds from their harvest in the fall. Dozens of people borrowed seeds the first year, and many returned some. Librarians say the returned seeds are better suited to Tolson's short summers than store-bought ones, because they come from plants that already grew there."
 Question: "Which choice most accurately states the central idea of the text?"
 A) Tolson's library now lends seeds that patrons grow and return, building a supply suited to the local climate.
 B) Many people who borrowed seeds from the library returned some in the fall.

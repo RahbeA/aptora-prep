@@ -70,7 +70,7 @@ D) occasional.
 None
 
 ## Practice prompt
-On screen: Passage: "Ruth Amari had expected little from the debut novel on her desk. First novels that try to follow three narrators, she had written in an earlier review, usually end up clumsy, with voices that blur together and chapters that repeat each other. This one, however, was deft. Each narrator had a voice so distinct that Amari could tell who was speaking from a single line, and the story passed from one narrator to the next without ever losing its thread. By the last chapter, the three separate stories had locked together like the pieces of a well-made puzzle."
+On screen: Passage: "(This passage describes a made-up study written for practice. The people and results are invented.) Ruth Amari had expected little from the debut novel on her desk. First novels that try to follow three narrators, she had written in an earlier review, usually end up clumsy, with voices that blur together and chapters that repeat each other. This one, however, was deft. Each narrator had a voice so distinct that Amari could tell who was speaking from a single line, and the story passed from one narrator to the next without ever losing its thread. By the last chapter, the three separate stories had locked together like the pieces of a well-made puzzle."
 Question: "As used in the passage, the word 'deft' most nearly means:"
 A) awkward.
 B) lengthy.

@@ -44,7 +44,7 @@ BOTH-READ-U01-S01-EXP-01
 ## Worked examples
 ### Worked problem (test level, ACT-style informational passage)
 Passage on screen:
-Paragraph 1: "When the Ashby textile mill closed in 1979, its four brick buildings sat empty along the river for almost thirty years. Windows broke, pigeons moved in, and the town council twice voted to tear the buildings down but could not raise the money to do it."
+Paragraph 1: "(This passage describes a made-up study written for practice. The people and results are invented.) When the Ashby textile mill closed in 1979, its four brick buildings sat empty along the river for almost thirty years. Windows broke, pigeons moved in, and the town council twice voted to tear the buildings down but could not raise the money to do it."
 Paragraph 2: "In 2007 a group of painters and potters asked to rent one floor for a few dollars a month in exchange for fixing it up themselves. They replaced the glass, swept out decades of dust, and opened their studios to the public on the first Saturday of each month. Visitors came for the art and stayed for lunch at the diner across the street, which had been close to shutting down."
 Paragraph 3: "Today all four buildings are full. Along with studios, they hold a bakery, a bike repair shop and a small theater, and the old loading dock is used for a summer market. The council that once planned to demolish the mill now lists it as a historic site."
 Question: "Which of the following most accurately states the central idea of the passage?"
@@ -76,7 +76,7 @@ D) Old factory buildings should be turned into artist studios rather than torn d
 None
 
 ## Practice prompt
-On screen: Passage: "Three years ago, the parks department in Elm Ridge bolted four concrete chess tables into a corner of Mercer Park that most people walked past without stopping. A retired teacher, Walt Brody, began bringing chess pieces every afternoon and offering free games to anyone who sat down. Now the tables are rarely empty, and a weekend tournament there draws players from across the city."
+On screen: Passage: "(This passage describes a made-up study written for practice. The people and results are invented.) Three years ago, the parks department in Elm Ridge bolted four concrete chess tables into a corner of Mercer Park that most people walked past without stopping. A retired teacher, Walt Brody, began bringing chess pieces every afternoon and offering free games to anyone who sat down. Now the tables are rarely empty, and a weekend tournament there draws players from across the city."
 Question: "Which choice most accurately states the central idea of the text?"
 A) Walt Brody taught school before he retired.
 B) The parks department plans to add more chess tables to Mercer Park.

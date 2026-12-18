@@ -27,7 +27,7 @@ None
 
 ## Outline
 - 0:00 Hook: the grandfather passage on screen with the question; Ace taps choice A ("an eleven-year-old")
-- 0:25 What a point of view question asks: stems like "which choice best describes the narrator's perspective", "the narrator can best be described as"
+- 0:25 What a point of view question asks: stems like "which choice best describes the narrator's perspective" or "who is telling this story, and from when?"
 - 0:50 Check 1, pronouns: first person and third person
 - 1:15 Check 2, whose thoughts: limited and all knowing
 - 1:40 Check 3, when the telling happens: looking back versus as it happens

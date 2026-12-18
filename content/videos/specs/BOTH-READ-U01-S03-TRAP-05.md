@@ -41,7 +41,7 @@ BOTH-READ-U01-S03-EXP-01
 
 ## Worked examples
 ### Worked example (test level, ACT-style informational passage)
-Passage on screen: "For years, the pond behind Westbrook Middle School was so cloudy that students could not see the bottom even in the shallows. In 2019, a science class discovered why. Someone had released pet goldfish into the pond years earlier, and the fish had multiplied into the hundreds. As they fed, they stirred up mud from the bottom, which clouded the water and blocked sunlight from the plants below. The class spent a spring netting the goldfish and moving them to an indoor tank. By the next summer, the water had cleared enough that plants began growing on the bottom again, and frogs, which had not been seen there in years, returned."
+Passage on screen: "(This passage describes a made-up study written for practice. The people and results are invented.) For years, the pond behind Westbrook Middle School was so cloudy that students could not see the bottom even in the shallows. In 2019, a science class discovered why. Someone had released pet goldfish into the pond years earlier, and the fish had multiplied into the hundreds. As they fed, they stirred up mud from the bottom, which clouded the water and blocked sunlight from the plants below. The class spent a spring netting the goldfish and moving them to an indoor tank. By the next summer, the water had cleared enough that plants began growing on the bottom again, and frogs, which had not been seen there in years, returned."
 Question: "Based on the passage, which choice best describes the relationship between the goldfish and the cloudy water?"
 A) As the goldfish fed, they stirred up mud that clouded the water.
 B) The cloudy water caused the goldfish to multiply.

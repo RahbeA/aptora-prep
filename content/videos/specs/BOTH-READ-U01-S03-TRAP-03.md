@@ -71,7 +71,7 @@ D) Kasem had shown silent films at the Orpheum for many years before the series 
 None
 
 ## Practice prompt
-On screen: Passage: "When a storm knocked a 200-year-old oak onto the green in Hensby, residents argued for weeks about what to do with the wood. In the end, a local carpenter, June Okoro, cut the trunk into slabs, dried them for two years, and built a long table for the village hall. The table now holds the village's yearly harvest supper."
+On screen: Passage: "(This passage describes a made-up study written for practice. The people and results are invented.) When a storm knocked a 200-year-old oak onto the green in Hensby, residents argued for weeks about what to do with the wood. In the end, a local carpenter, June Okoro, cut the trunk into slabs, dried them for two years, and built a long table for the village hall. The table now holds the village's yearly harvest supper."
 Question: "Based on the text, what can most reasonably be inferred?"
 A) The village plans to plant a new oak on the green.
 B) Residents quickly agreed on what to do with the wood.

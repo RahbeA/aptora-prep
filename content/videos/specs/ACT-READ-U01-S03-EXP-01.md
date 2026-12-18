@@ -60,7 +60,7 @@ D) less creative, since he left his birdhouse unpainted.
 
 ### Worked example 2 (test level)
 Passage on screen:
-"[1] When my aunt opened her flower shop on Delancey Street in 1998, she bought every flower she sold, from the tulips to the roses, from a wholesaler two hours away. The truck came on Tuesdays and Fridays. If a wedding party ordered peonies on a Wednesday, she apologized and offered carnations.
+"(This passage describes a made-up study written for practice. The people and results are invented.) [1] When my aunt opened her flower shop on Delancey Street in 1998, she bought every flower she sold, from the tulips to the roses, from a wholesaler two hours away. The truck came on Tuesdays and Fridays. If a wedding party ordered peonies on a Wednesday, she apologized and offered carnations.
 [2] Today, more than twenty years later, the shop looks almost the same from the sidewalk, with the same green awning and the same chipped bench by the door. Inside, though, half the flowers now come from three farms within twenty miles, and the farmers deliver whenever she calls. She still buys her roses from the wholesaler, because no local grower can supply them in winter.
 [3] What has not changed is my aunt. She still arrives at six, still trims every stem at an angle with the same pair of shears, and still refuses to sell a bouquet she would not want to receive."
 Question: "Based on the passage, how does the way the aunt gets her flowers today compare with the way she got them in 1998?"

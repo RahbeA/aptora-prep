@@ -44,7 +44,7 @@ BOTH-READ-U01-S02-EXP-01
 ## Worked examples
 ### Worked problem (test level, ACT-style informational passage)
 Passage on screen:
-Paragraph 1: "Radio station WKLM went on the air in 1948 from a room above a hardware store in Dunmore. At first it broadcast only four hours a day, mostly crop prices and weather reports for local farmers."
+Paragraph 1: "(This passage describes a made-up study written for practice. The people and results are invented.) Radio station WKLM went on the air in 1948 from a room above a hardware store in Dunmore. At first it broadcast only four hours a day, mostly crop prices and weather reports for local farmers."
 Paragraph 2: "In 1956 the station bought a taller tower, and its signal began reaching the towns across the lake. Letters from new listeners asked for music, so the next year the station added an evening program of records chosen by callers."
 Paragraph 3: "A fire in 1971 destroyed the room above the hardware store. The station was off the air for six weeks while it moved into a former bank building on Main Street, where it still broadcasts today. In 1989 it began staying on the air all night."
 Question: "According to the passage, the station added its evening program of records in response to:"
@@ -79,7 +79,7 @@ D) letters from listeners in towns that its new tower had begun to reach.
 None
 
 ## Practice prompt
-On screen: Passage: "The Fenwick Bakery opened in 1932 selling only bread. In 1945 it added cakes, and in 1960 a second oven let it start making pies. After a flood damaged the shop in 1977, the owners rebuilt it with a small café in the front window."
+On screen: Passage: "(This passage describes a made-up study written for practice. The people and results are invented.) The Fenwick Bakery opened in 1932 selling only bread. In 1945 it added cakes, and in 1960 a second oven let it start making pies. After a flood damaged the shop in 1977, the owners rebuilt it with a small café in the front window."
 Question: "According to the text, what made it possible for the bakery to start making pies?"
 A) The flood that damaged the shop in 1977
 B) The café the owners added in the front window

@@ -70,7 +70,7 @@ D) By noting that a coop must be set back at least twenty feet from a neighbor's
 None
 
 ## Practice prompt
-On screen: Passage: "The Harper Creek trail is 6.2 miles long and climbs about 900 feet from the parking lot to the overlook. The trail was built in the 1970s, and volunteers repaint its blue trail markers each spring. A wooden footbridge crosses the creek about a mile from the start, and two benches sit at the overlook. Rangers close the upper section after heavy rain, when the rocks get slick. The trail guide at the visitor center lists it as a moderate hike. It is the most rewarding hike in the county, and anyone who skips it is missing the best view in the state."
+On screen: Passage: "(This passage describes a made-up study written for practice. The people and results are invented.) The Harper Creek trail is 6.2 miles long and climbs about 900 feet from the parking lot to the overlook. The trail was built in the 1970s, and volunteers repaint its blue trail markers each spring. A wooden footbridge crosses the creek about a mile from the start, and two benches sit at the overlook. Rangers close the upper section after heavy rain, when the rocks get slick. The trail guide at the visitor center lists it as a moderate hike. It is the most rewarding hike in the county, and anyone who skips it is missing the best view in the state."
 Question: "Which of the following statements from the passage is an opinion rather than a fact?"
 A) The trail is 6.2 miles long.
 B) Rangers close the upper section after heavy rain.

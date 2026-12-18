@@ -43,7 +43,7 @@ BOTH-READ-U01-S03-EXP-01
 
 ## Worked examples
 ### Worked problem (test level, ACT-style literary passage)
-Passage on screen: "For as long as anyone on Dorset Lane could remember, Mrs. Petrakis had opened her flower stall at seven sharp and closed it at five. In March, the city began rebuilding the train station at the end of the lane, and a plywood fence went up around the old entrance. Commuters who had once walked past her buckets of tulips each morning now came out of a temporary exit on the far side of the block. For two weeks, the stall kept its usual hours. Then, one Monday, a hand-lettered sign appeared: OPEN 4 TO 8 P.M. Mrs. Petrakis had also carried a second table of flowers to the corner across from the temporary exit, where she stood each evening wrapping bouquets in brown paper for people on their way home."
+Passage on screen: "(This passage describes a made-up study written for practice. The people and results are invented.) For as long as anyone on Dorset Lane could remember, Mrs. Petrakis had opened her flower stall at seven sharp and closed it at five. In March, the city began rebuilding the train station at the end of the lane, and a plywood fence went up around the old entrance. Commuters who had once walked past her buckets of tulips each morning now came out of a temporary exit on the far side of the block. For two weeks, the stall kept its usual hours. Then, one Monday, a hand-lettered sign appeared: OPEN 4 TO 8 P.M. Mrs. Petrakis had also carried a second table of flowers to the corner across from the temporary exit, where she stood each evening wrapping bouquets in brown paper for people on their way home."
 Question: "Based on the passage, which of the following most likely explains why Mrs. Petrakis changed her hours?"
 A) Commuters stopped using the station because her stall had moved.
 B) She wanted more free time in the mornings.
@@ -75,7 +75,7 @@ D) The city ordered her to close during the day while the station was rebuilt.
 None
 
 ## Practice prompt
-On screen: Passage: "In June, the Lakeside pool began opening an hour earlier, at 6 a.m. Two weeks before, the pool's manager had received a petition signed by more than a hundred swimmers who wanted to swim laps before work. The new early hour is reserved for lap swimming."
+On screen: Passage: "(This passage describes a made-up study written for practice. The people and results are invented.) In June, the Lakeside pool began opening an hour earlier, at 6 a.m. Two weeks before, the pool's manager had received a petition signed by more than a hundred swimmers who wanted to swim laps before work. The new early hour is reserved for lap swimming."
 Question: "Based on the text, why did the pool most likely begin opening earlier?"
 A) Because swimmers signed a petition after the pool started opening earlier
 B) Because the pool had too many swimmers in the afternoon
