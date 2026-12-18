@@ -1,0 +1,582 @@
+{
+  "slug": "act-eng-verb-mood-conditional-and-subjunctive",
+  "title": "Verb mood: conditional and subjunctive",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U04",
+  "skill_ids": [
+    "ACT-ENG-U04-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b"
+  ],
+  "videos": [
+    "ACT-ENG-U04-S02-EXP-01",
+    "ACT-ENG-U04-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "\"If I would have\" is the speech version.",
+      "code": "would_in_if",
+      "body": "People often say \"If I would have known, I would have come,\" so putting \"would\" in both halves sounds natural. In writing, \"would\" belongs only in the result half. The if half takes \"had\" (for the past) or the plain past (for the present).",
+      "wrong": [
+        {
+          "m": "If we would have left earlier, we would have caught the train.",
+          "note": "would in both halves"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "If we had left earlier, we would have caught the train.",
+          "note": "had in the if half"
+        }
+      ],
+      "fix": [
+        "Find the if half and the result half.",
+        {
+          "t": "If half, past",
+          "d": "had + verb: If we had left"
+        },
+        {
+          "t": "If half, now",
+          "d": "plain past, and were for be: If I were taller"
+        },
+        "Result half: would, could or might."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Unreal situations get special verb forms.",
+      "body": [
+        "**Conditionals** describe what would happen if something were true. When the situation isn't real, the verbs shift back: \"If I had a car, I would drive\" (I don't have one).",
+        "**Past unreal:** \"If she had studied, she would have passed.\" The if half takes had + verb; the result half takes would have + verb.",
+        "**Subjunctive were:** for wishes and situations that aren't true, use were with every subject: \"If I were you,\" \"I wish he were here,\" \"as if it were summer.\"",
+        "Never put would in the if half."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Situation",
+            "If half",
+            "Result half"
+          ],
+          "rows": [
+            [
+              "unreal now",
+              "If I had more time,",
+              "I would read more."
+            ],
+            [
+              "unreal now, be",
+              "If she were taller,",
+              "she could reach it."
+            ],
+            [
+              "unreal past",
+              "If we had known,",
+              "we would have helped."
+            ],
+            [
+              "wish",
+              "I wish it were Friday.",
+              ""
+            ]
+          ]
+        }
+      },
+      "aside": "If the sentence describes something that might really be true (\"If it rains, we'll stay in\"), normal tenses are fine. The special forms are for what isn't true."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Verb mood: conditional and subjunctive",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Unreal situations shift the verbs back.",
+        "Past unreal: If + had, then would have.",
+        "Use were with every subject for wishes and untrue situations.",
+        "Never would in the if half.",
+        "Real possibilities keep normal tenses."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Had in the if half.",
+      "setup": {
+        "lines": [
+          "If the town [[would have built]] the seawall sooner, the flood would not have reached Main Street.",
+          "A. NO CHANGE",
+          "B. had built",
+          "C. has built",
+          "D. builds"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Which half is this?",
+          "m": "the if half"
+        },
+        {
+          "t": "Is it real?",
+          "m": "No: the wall wasn't built in time; the past is imagined."
+        },
+        {
+          "t": "Unreal past takes had + verb.",
+          "m": "had built"
+        },
+        {
+          "t": "Check C and D.",
+          "m": "Present forms don't fit an imagined past."
+        },
+        {
+          "t": "Answer",
+          "m": "B. had built"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Were for wishes.",
+      "setup": {
+        "lines": [
+          "Standing at the bottom of the climbing wall, Leo wished he [[was]] as brave as his little sister.",
+          "A. NO CHANGE",
+          "B. is",
+          "C. were",
+          "D. would be"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Spot the signal.",
+          "m": "\"wished\": not true"
+        },
+        {
+          "t": "Wishes take were.",
+          "m": "with every subject"
+        },
+        {
+          "t": "Check B.",
+          "m": "Present tense breaks the past-tense story."
+        },
+        {
+          "t": "Check D.",
+          "m": "\"Would\" doesn't follow \"wished\" here."
+        },
+        {
+          "t": "Answer",
+          "m": "C. were"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Verb mood: conditional and subjunctive: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"If I [[was]] the coach, I would give everyone a turn.\"",
+        "The speaker isn't the coach: an unreal situation.",
+        "Unreal situations with be take were.",
+        "Fix: \"If I were the coach.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s02-check-umbrella"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s02-check-mayor-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s02-check-halves-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s02-check-plant-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Verb mood check",
+      "skills": [
+        "ACT-ENG-U04-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Verb mood: conditional and subjunctive",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Unreal past",
+              "d": "If + had, then would have",
+              "ex": "If we had left, we would have caught it."
+            },
+            {
+              "t": "Unreal now",
+              "d": "If + past, then would",
+              "ex": "If I had a car, I would drive."
+            },
+            {
+              "t": "Were",
+              "d": "every subject, for wish, as if, untrue if"
+            },
+            {
+              "t": "Never",
+              "d": "would in the if half"
+            },
+            {
+              "t": "Real possibility",
+              "d": "normal tenses: If it rains, we will stay in."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s02-check-umbrella",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "If I [[would have checked]] the forecast, I would have brought an umbrella.",
+      "choices": [
+        "NO CHANGE",
+        "will check",
+        "had checked",
+        "check"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "would_in_if",
+        "1": "tense_shift",
+        "3": "tense_shift"
+      },
+      "explanation": "This imagines a past that didn't happen, so the if half takes had + verb: \"had checked.\"",
+      "feedback": {
+        "0": "\"Would\" belongs only in the result half.",
+        "1": "\"Will\" points to the future, but this is about the past.",
+        "3": "Present tense doesn't fit an imagined past."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s02-check-mayor-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One verb in this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "If the mayor ",
+          "was",
+          " here today, she ",
+          "would",
+          " cut the ribbon herself."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "was",
+            "were",
+            "is"
+          ],
+          "3": [
+            "would",
+            "will",
+            "had"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "was_for_were"
+      },
+      "explanation": "The mayor isn't here, so the situation is unreal and takes \"were.\" \"Would\" is right in the result half."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s02-check-halves-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each if half to the result half that completes it correctly.",
+      "data": {
+        "left": [
+          "If we had left at noon,",
+          "If I were taller,",
+          "If it rains tomorrow,"
+        ],
+        "right": [
+          "we will move the picnic inside.",
+          "we would have missed the traffic.",
+          "I could reach the top shelf."
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "would_in_if"
+      },
+      "explanation": "Had left (unreal past) goes with would have. Were taller (unreal now) goes with could. A real possibility about tomorrow takes will."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s02-check-plant-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "If Ana [[would have watered]] the plant, it would still be alive.",
+            "A. NO CHANGE",
+            "B. had watered",
+            "C. waters",
+            "D. will water"
+          ]
+        },
+        "steps": [
+          {
+            "t": "The plant died, so this imagines a past that didn't happen.",
+            "m": "unreal past"
+          },
+          {
+            "t": "The result half uses \"would,\" so the if half should match it.",
+            "m": "keep would"
+          },
+          {
+            "t": "Answer: A.",
+            "m": "A"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "B: the if half never takes would. An unreal past takes had + verb: \"had watered.\"",
+        "trap": "would_in_if"
+      },
+      "explanation": "Step 1 is right. Step 2 assumes the two halves should match, but \"would\" belongs only in the result half."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s02-mastery-astronaut",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "My brother talks about space all the time; he often says he wishes he [[was]] an astronaut.",
+      "choices": [
+        "NO CHANGE",
+        "is",
+        "were",
+        "will be"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "was_for_were",
+        "1": "tense_shift",
+        "3": "tense_shift"
+      },
+      "explanation": "A wish about something untrue takes \"were\" with every subject.",
+      "feedback": {
+        "0": "\"Was\" is the everyday form, but wishes take \"were.\"",
+        "1": "\"Wishes he is\" doesn't express an untrue wish.",
+        "3": "\"Will be\" is a prediction, not a wish about now."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s02-mastery-recital",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "If Mr. Okafor had not offered to drive the instruments across town, the band [[would not have performed]] at the spring recital.",
+      "choices": [
+        "NO CHANGE",
+        "had not performed",
+        "will not perform",
+        "does not perform"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "would_in_if",
+        "2": "tense_shift",
+        "3": "tense_shift"
+      },
+      "explanation": "The if half already uses \"had not offered,\" so the result half takes \"would not have performed.\" NO CHANGE.",
+      "feedback": {
+        "1": "\"Had\" belongs in the if half; the result half needs \"would have.\"",
+        "2": "\"Will\" points to the future, but the recital is past.",
+        "3": "Present tense doesn't fit an imagined past."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s02-mastery-captain",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The new captain gives orders as if she [[was]] the one who had trained the whole crew.",
+      "choices": [
+        "NO CHANGE",
+        "is",
+        "has been",
+        "were"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "was_for_were",
+        "1": "tense_shift",
+        "2": "tense_shift"
+      },
+      "explanation": "\"As if\" introduces something untrue (she didn't train them), so it takes \"were.\"",
+      "feedback": {
+        "0": "\"As if\" with an untrue situation takes \"were,\" not \"was.\"",
+        "1": "\"Is\" doesn't mark the situation as untrue, and it clashes with \"had trained.\"",
+        "2": "\"Has been\" doesn't mark the situation as untrue."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s02-mastery-tickets",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "If the tickets [[would have gone]] on sale a week earlier, the concert would have sold out.",
+      "choices": [
+        "NO CHANGE",
+        "go",
+        "had gone",
+        "have gone"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "would_in_if",
+        "1": "tense_shift",
+        "3": "tense_shift"
+      },
+      "explanation": "The if half of an unreal past takes had + verb: \"had gone.\"",
+      "feedback": {
+        "0": "\"Would\" belongs only in the result half.",
+        "1": "Present tense doesn't fit an imagined past.",
+        "3": "\"Have gone\" doesn't mark the past as imagined."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s02-mastery-rain",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "If it [[rains]] on Saturday, the farmers market will move into the school gym.",
+      "choices": [
+        "NO CHANGE",
+        "were raining",
+        "had rained",
+        "would rain"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "was_for_were",
+        "2": "tense_shift",
+        "3": "would_in_if"
+      },
+      "explanation": "Rain on Saturday is a real possibility, so normal tenses are right: \"rains\" with \"will move.\" NO CHANGE.",
+      "feedback": {
+        "1": "\"Were\" is for untrue situations; rain on Saturday might really happen.",
+        "2": "\"Had rained\" is for an imagined past, but Saturday is ahead.",
+        "3": "\"Would\" never goes in the if half."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Unreal past: which forms?",
+      "back": "If + had + verb, then would have + verb.",
+      "example": "If we had known, we would have helped."
+    },
+    {
+      "front": "Can would go in the if half?",
+      "back": "No. Would belongs only in the result half."
+    },
+    {
+      "front": "If I was you or If I were you?",
+      "back": "If I were you: untrue situations take were."
+    },
+    {
+      "front": "Which signals call for were?",
+      "back": "wish, as if, and if with something untrue"
+    },
+    {
+      "front": "If it rains tomorrow...: special form?",
+      "back": "No. A real possibility keeps normal tenses."
+    }
+  ]
+}
