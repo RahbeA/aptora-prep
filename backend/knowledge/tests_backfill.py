@@ -65,7 +65,8 @@ class BackfillTests(TestCase):
                                           question_ids=[self.quad.id], time_limit=60, time_left=60)
         Answer.objects.create(user=self.v, question=self.quad, attempt=open_att, choice=0, correct=False, source="diagnostic")
         services.record_round(self.u, "a-or-b", uuid.uuid4(), [{"skill": COMMAS, "correct": True}] * 5)  # 3 applied
-        services.record_round(self.u, "a-or-b", uuid.uuid4(), [{"skill": COMMAS, "correct": False, "choices": 0}])
+        with patch.object(services, "TYPED_GAMES", frozenset({"a-or-b"})):  # a typed result, replayed as typed
+            services.record_round(self.u, "a-or-b", uuid.uuid4(), [{"skill": COMMAS, "correct": False, "choices": 0}])
 
     def test_rebuild_matches_what_live_updates_produced(self):
         self.history()
