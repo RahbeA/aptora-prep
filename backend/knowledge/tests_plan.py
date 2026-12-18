@@ -192,6 +192,28 @@ class FillTests(TestCase):
         DailyActivity.objects.filter(user=u).update(seconds=29 * 60)
         self.assertEqual(plan.today(u)["budget_minutes"], recommender.MIN_SLOT_MINUTES)  # same floor as next-up
 
+    def test_goal_met_means_an_empty_plan_but_next_up_still_offers_one(self):
+        u = student(daily=20)
+        know(u, **{DEP.replace("-", "_"): 0.3})
+        map_lesson(DEP, minutes=10)
+        self.assertFalse(plan.today(u)["goal_met"])
+        DailyActivity.objects.create(user=u, date=timezone.localdate(), seconds=20 * 60)
+        p = plan.today(u)
+        self.assertEqual((p["goal_met"], p["items"], p["total_minutes"]), (True, [], 0))
+        self.assertEqual((p["budget_minutes"], p["limit_minutes"]), (10, 11))  # the floor and its cap, for the record
+        self.assertEqual(recommender.next_up(u)["pick"]["skill"], DEP)  # one optional pick
+        DailyActivity.objects.filter(user=u).update(seconds=45 * 60)
+        self.assertEqual(plan.today(u)["items"], [])
+
+    def test_cap_is_measured_against_the_floored_budget(self):
+        u = student(daily=30)
+        know(u, **{DEP.replace("-", "_"): 0.3})
+        map_lesson(DEP, minutes=11)
+        DailyActivity.objects.create(user=u, date=timezone.localdate(), seconds=26 * 60)  # 4 left, floored to 10
+        p = plan.today(u)
+        self.assertEqual((p["budget_minutes"], p["limit_minutes"]), (10, 11))
+        self.assertEqual([i["minutes"] for i in p["items"]], [11])  # fits floor(10 x 1.15)
+
     def test_zero_goal_means_five_minutes(self):
         u = student(daily=0)
         self.assertEqual(recommender.context(u).daily_minutes, goals.MIN_GOAL_MINUTES)
@@ -210,6 +232,24 @@ class FillTests(TestCase):
         u = student(daily=20, diagnostic=False)
         map_lesson(DEP)
         self.assertEqual([i["kind"] for i in plan.today(u)["items"]], ["diagnostic"])
+
+
+def cross_exam_skills(items, exam):
+    """Slugs in `start.skill`, a practice `to` URL (`/app/practice?skill=...`) or a lesson URL (`/app/lessons/<slug>`),
+    and the ones among them that belong to the other exam."""
+    from urllib.parse import parse_qs, urlparse
+
+    other = "sat-" if exam == "act" else "act-"
+    slugs = []
+    for i in items:
+        if (i.get("start") or {}).get("skill"):
+            slugs.append(i["start"]["skill"])
+        url = urlparse(i.get("to") or "")
+        if url.path == "/app/practice":
+            slugs += parse_qs(url.query).get("skill", [])
+        elif url.path.startswith("/app/lessons/"):
+            slugs.append(url.path.rsplit("/", 1)[-1])
+    return slugs, [s for s in slugs if s.startswith(other)]
 
 
 class RealContentTests(TestCase):
@@ -235,3 +275,9 @@ class RealContentTests(TestCase):
             self.assertTrue(all(one_sentence(i["reason"]) for i in p["items"]), exam)
             other = "/sat" if exam == "act" else "/act"
             self.assertFalse([i for i in p["items"] if other in (i.get("to") or "")], exam)
+            # start.skill and practice URLs too, over the plan and every ranked pick it could draw from
+            ranked = [pk.as_dict() for pk in recommender.ranked(u)[2]]
+            slugs, leaks = cross_exam_skills(p["items"] + ranked, exam)
+            self.assertTrue(slugs, exam)  # the check has something to look at
+            self.assertTrue(all(s.startswith(f"{exam}-") for s in slugs), (exam, slugs))
+            self.assertFalse(leaks, exam)

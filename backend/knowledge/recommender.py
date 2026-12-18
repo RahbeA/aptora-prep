@@ -13,6 +13,7 @@ Order of decisions:
    review and pacing timed sets. Full rules: docs/knowledge-model.md section 8.
 """
 import math
+from datetime import timedelta
 from dataclasses import dataclass, field
 
 from django.db.models import Max
@@ -36,6 +37,7 @@ FULL_LENGTH_MIN_DAYS_LEFT = 7  # none in the last 7 days (test week = review and
 MIN_SLOT_MINUTES = 10  # anything this short fits, even once the daily goal is met
 REVIEW_MAX_ITEMS = 10  # a mistake-review session serves at most this many
 TIMED_SET_ITEMS = 10  # a timed practice set is 10 questions
+HISTORY_DAYS = 90  # lesson checks and last-practice dates read this far back
 PRACTICE_ITEMS = 10  # a skill-practice session's default length
 GAME_MINUTES = 2  # one 60-second round plus the results screen
 TIMED_FLAGS = ("pacing_too_slow", "blanks_left", "passage_time_overrun")
@@ -231,9 +233,12 @@ class Catalog:
                                                     skill__domain__section__exam=test.lower())
                             .values_list("skill__slug", flat=True).distinct())
 
-        # Lesson checks (first attempt per question) and the last practice answer, per course-map skill.
+        # Lesson checks (first attempt per question) and the last practice answer, per course-map skill, over the
+        # last HISTORY_DAYS only: this runs on every request, and older work says little about the next step.
         self.checks, self.last_practice, seen = {}, {}, set()
-        answers = (Answer.objects.filter(user=user, source__in=(Answer.Source.LESSON, Answer.Source.PRACTICE))
+        since = timezone.now() - timedelta(days=HISTORY_DAYS)
+        answers = (Answer.objects.filter(user=user, source__in=(Answer.Source.LESSON, Answer.Source.PRACTICE),
+                                         created_at__gte=since)
                    .select_related("question__skill__domain__section", "question__form_section__form",
                                    "question__diagnostic_module__diagnostic")
                    .order_by("created_at", "id"))
@@ -595,7 +600,10 @@ def ranked(user, today=None):
         pick.points = own if numbers and own >= 0.05 else None
         pick.reason = _skill_reason(pick, basis)
     flags = behavior_flags(ctx.user, ctx.test)["sections"]
-    for extra in [_review_pick(ctx, known, gain), _timed_pick(ctx, pace_gain, flags),
+    pacing = _timed_pick(ctx, pace_gain, flags)
+    if pacing:  # one timed set per section: the pacing one, with its why, replaces the ladder's
+        picks = [p for p in picks if not (p.kind == "timed_set" and p.start == pacing.start)]
+    for extra in [_review_pick(ctx, known, gain), pacing,
                   *_behavior_picks(ctx, catalog, flags, pace_gain)]:
         if extra:
             extra.points = None  # their value isn't a skill's points; the sentence carries the why

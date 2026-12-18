@@ -6,8 +6,9 @@ Items come from `recommender.ranked()` in rank order, each with its length:
 - mistake review: the due items' `est_seconds` (else the section's official pace), up to 10 items;
 - timed sets: 10 questions at the section's pace;
 - games: 2 minutes.
-The budget is what's left of today's goal, the same as next-up uses (`ctx.slot`: the remaining minutes, at
-least 10). The hard limit is floor(budget x 1.15), and nothing chosen here goes past it:
+The budget, while today's goal isn't met, is max(remaining minutes, 10): the same `ctx.slot` next-up uses. Once
+the goal is met the plan is empty and says so (`goal_met`); next-up still offers one optional pick. The hard
+limit is floor(budget x 1.15), and nothing chosen here goes past it:
 - greedy fill in rank order, one item per skill, while the plan stays within the limit;
 - then, if at least TOP_UP_MIN_MINUTES of the budget are left, a skill-practice set sized to the rest: the
   largest practice length (5, 10 or 20 questions) whose questions at the section's pace fit the remainder plus
@@ -60,9 +61,12 @@ def _top_up(ctx, catalog, known, left, room, used_skills):
 
 def build(user, today=None):
     ctx, basis, picks = recommender.ranked(user, today)
-    budget = ctx.slot
+    budget = ctx.slot  # max(remaining, MIN_SLOT_MINUTES) while the goal isn't met
     limit = limit_for(budget)
-    if picks and picks[0].kind in GATES:
+    goal_met = ctx.done_minutes >= ctx.daily_minutes
+    if goal_met:
+        chosen = []  # today's goal is done; next-up still offers one optional pick
+    elif picks and picks[0].kind in GATES:
         chosen = [picks[0]]  # a gate is the whole plan, even past the limit (one item the student starts)
     else:
         chosen, used, skills = [], 0, set()
@@ -90,6 +94,7 @@ def build(user, today=None):
         "budget_minutes": budget,
         "limit_minutes": limit,
         "done_minutes": ctx.done_minutes,
+        "goal_met": goal_met,
         "total_minutes": sum(i["minutes"] or 0 for i in items),
         "items": items,
     }
