@@ -22,6 +22,21 @@ from . import bkt, content, services
 from .content import FIXTURE_FILES, FIXTURES, OPTIONAL_FIXTURE_FILES
 from .models import AppliedAnswer, EventRound, SkillEvent, SkillKnowledge, SkillParams
 
+_SOURCE = content.SOURCE
+
+
+def setUpModule():
+    """These tests build questions from question-skill-map.csv slugs, so they read the fixtures even when the
+    test database has a K0 course map loaded by another app's tests."""
+    content.SOURCE = "fixtures"
+    content.clear_cache()
+
+
+def tearDownModule():
+    content.SOURCE = _SOURCE
+    content.clear_cache()
+
+
 # Real course-map IDs (content/course-map/course-map.csv, prerequisites.csv)
 FACTORING = "BOTH-MATH-U04-S03"  # Factoring: common factors, difference of squares and trinomials
 QUADRATICS = "BOTH-MATH-U05-S01"  # Solving quadratics by factoring; hard prerequisite: FACTORING

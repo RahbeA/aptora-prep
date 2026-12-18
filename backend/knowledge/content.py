@@ -64,11 +64,12 @@ class SkillInfo:
     section: str  # course-map section: ENG, MATH, READ, SCI, RW
     unit_id: str
     title: str
+    is_whole_test: bool | None = None  # None: derived from the unit ID
 
     @property
     def whole_test(self):
         """ACT/SAT Strategy and Test Week skills: taught, but never part of section mastery or the predictor."""
-        return self.unit_id in WHOLE_TEST_UNITS
+        return self.is_whole_test if self.is_whole_test is not None else self.unit_id in WHOLE_TEST_UNITS
 
     def on_test(self, test):
         return self.test in (test, "BOTH")
@@ -118,7 +119,8 @@ class FixtureProvider:
     def skills(self):
         """{code: SkillInfo}"""
         return {
-            r["skill_id"]: SkillInfo(r["skill_id"], r["test"], r["section"], r["unit_id"], r["skill_title"])
+            r["skill_id"]: SkillInfo(r["skill_id"], r["test"], r["section"], r["unit_id"], r["skill_title"],
+                                     is_whole_test=r["unit_id"] in WHOLE_TEST_UNITS)
             for r in self._rows("course-map.csv")
         }
 

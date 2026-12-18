@@ -14,6 +14,21 @@ from .behavior import behavior_flags
 from .models import SkillKnowledge
 from .tests import question, user
 
+_SOURCE = content.SOURCE
+
+
+def setUpModule():
+    """These tests build questions from question-skill-map.csv slugs, so they read the fixtures even when the
+    test database has a K0 course map loaded by another app's tests."""
+    content.SOURCE = "fixtures"
+    content.clear_cache()
+
+
+def tearDownModule():
+    content.SOURCE = _SOURCE
+    content.clear_cache()
+
+
 ACT_MATH_PACE = content.DEFAULT_SECONDS[("ACT", "MATH")]  # 67 s: 45 questions in 50 minutes
 MATH_SLUGS = [f"a01-m-{n:02d}" for n in range(1, 16)]  # real question-skill-map rows, all ACT Math
 

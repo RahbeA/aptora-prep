@@ -200,6 +200,13 @@ What K0 (#20, in review) does, and what the `DatabaseProvider` PR will read:
 - **Prerequisites:** `SkillPrerequisite(skill, prerequisite, strength)`, filtered on `skill__code__isnull=False`.
 - **Units:** `Domain.code` is the unit. `Domain.is_whole_test` marks U90/U99.
 - **Difficulty:** stays `easy`/`medium`/`hard`, mapped to 2/3/4.
+- **Legacy rows:** skills need `code__isnull=False`, because 62 legacy rows have no code. `SkillPrerequisite` also holds 41 legacy edges, so filter on both ends having a code. The attributes are `skill`/`prerequisite`/`strength`; the DB columns are `from_skill_id`/`to_skill_id`.
+- **Sections and whole-test:** section is `Skill.section_code`. Whole-test is `Skill.is_whole_test` or `Domain.is_whole_test`.
+- **`test_format`:** K0 fills it from the exam, so it is ACT or SAT, never BOTH. The fixture provider now does the same (`question_exam`).
+- **Tags still null:** `desmos_able` and `est_seconds` stay null until Lane 5 tags them. Pacing uses the section's official pace instead, and the Desmos flags skip untagged items.
+- **Recommender inputs:** the lesson for a skill is `Skill.lesson_slug`. Only `Video.status == "published"` counts as available.
+- **Game mappings:** no DB table exists for `interactives.csv`, so the CSV fixture stays.
+- **Where the provider lives:** `DatabaseProvider` (with `SOURCE = "db"` and fallback to the fixtures) is written and tested against K0 on a local branch. It ships in a follow-up PR once K0 merges. Until then `SOURCE = "fixtures"`.
 
 ## 6. Behavior signals (`knowledge/behavior.py`)
 
@@ -251,7 +258,11 @@ Untagged items are skipped, so these two flags stay off until both exist.
 - `P = p_eff·(1 − slip) + (1 − p_eff)·guess`.
 - `p_eff` is the primary skill's `p_known`, times `(0.5 + 0.5·p_known)` for each secondary skill (half weight, as in updates).
 - Slip and guess are the item's difficulty-adjusted values (section 3).
-- **Predictive slip is 0.2× the tracking slip**, so 0.02 on a typical item. BKT's 0.1 tracking slip absorbs noise in practice data. With it, a student who has mastered everything would be predicted at about 90% raw, which is about 31. A real master misses far fewer than 1 item in 10. With the scaled slip, `p_known = 1` predicts 35 on A01 (E 35, M 36, R 35). Calibrating this against real scores is a "not now" item.
+- **Predictive slip is `PREDICT_SLIP_SCALE = 0.2` times the tracking slip**, so 0.02 on a typical item.
+  - **Why tracking slip is pessimistic:** BKT's tracking slip (0.1) is deliberately high. It absorbs noise in practice data and keeps one wrong answer from collapsing a strong estimate.
+  - **Why prediction needs its own:** prediction needs a calibrated P(correct). A student who has truly mastered a skill misses its test items far less often than 1 in 10. With the tracking slip, mastering everything would predict about 90% raw, which is about 31 on A01.
+  - **Result:** with the scaled slip, `p_known = 1` predicts 35 on A01 (E 35, M 36, R 35).
+  - **Calibration:** the constant is a launch guess. It gets calibrated, together with the rest of the predictor, against students' spring 2027 Kentucky ACT results (section 8).
 
 **Section score.**
 - Expected raw = Σ P, and variance = Σ P(1 − P).
