@@ -1,5 +1,5 @@
-"""Match questions show their right column shuffled per student (stable across reloads) and grade against
-the original indexes."""
+"""Match and order questions show their movable items shuffled per student (stable across reloads) with opaque
+ids, so nothing on the page says where an item sits in the key."""
 from types import SimpleNamespace
 
 from django.test import SimpleTestCase
@@ -14,28 +14,42 @@ def match_q(pk=7, n=4):
 
 
 class MatchShuffleTests(SimpleTestCase):
-    def test_right_column_is_shuffled_off_the_answer_rows_and_stable(self):
+    def test_right_column_is_shuffled_with_opaque_ids_and_stable(self):
         q = match_q()
         a = graders.public_data(q, "user1:lesson:3:0")
-        self.assertEqual(sorted(x["id"] for x in a["right"]), [0, 1, 2, 3])
-        self.assertEqual({x["id"]: x["text"] for x in a["right"]}, {i: f"R{i}" for i in range(4)})
-        self.assertFalse(any(pos == x["id"] for pos, x in enumerate(a["right"])))  # nothing sits on its prompt's row
+        ids = [x["id"] for x in a["right"]]
+        self.assertFalse(set(ids) & set(range(100)))  # never an index
+        self.assertEqual(sorted(x["text"] for x in a["right"]), ["R0", "R1", "R2", "R3"])
         self.assertEqual(graders.public_data(q, "user1:lesson:3:0"), a)  # a reload shows the same order
         self.assertEqual(a["left"], ["L0", "L1", "L2", "L3"])
         self.assertNotIn("pairs", str(a))
-        orders = {tuple(x["id"] for x in graders.public_data(q, f"user{u}:lesson:3:0")["right"]) for u in range(12)}
+        orders = {tuple(x["text"] for x in graders.public_data(q, f"user{u}:lesson:3:0")["right"]) for u in range(12)}
         self.assertGreater(len(orders), 1)  # different students, different orders
+        # Ids don't depend on the shuffle, and differ between questions.
+        self.assertEqual(sorted(ids), sorted(x["id"] for x in graders.public_data(q, "other")["right"]))
+        self.assertNotEqual(sorted(ids), sorted(x["id"] for x in graders.public_data(match_q(pk=8), "s")["right"]))
 
-    def test_grading_uses_original_indexes(self):
+    def test_pairing_rows_with_positions_or_indexes_is_not_a_free_answer(self):
         q = match_q()
         shown = graders.public_data(q, "s")["right"]
-        # The student pairs each left item with the right item whose text matches, by its id.
+        self.assertFalse(graders.is_correct(q, {"pairs": [[i, i] for i in range(4)]}))  # raw indexes
+        by_row = {"pairs": [[pos, x["id"]] for pos, x in enumerate(shown)]}
+        aligned = sum(1 for pos, x in enumerate(shown) if x["text"] == f"R{pos}")
+        self.assertEqual(graders.is_correct(q, by_row), aligned == 4)  # right only if the shuffle happens to align
+
+    def test_grading_maps_ids_back(self):
+        q = match_q()
+        shown = graders.public_data(q, "s")["right"]
         response = {"pairs": [[i, next(x["id"] for x in shown if x["text"] == f"R{i}")] for i in range(4)]}
         self.assertTrue(graders.is_correct(q, response))
-        wrong = {"pairs": [[i, (i + 1) % 4] for i in range(4)]}
-        self.assertFalse(graders.is_correct(q, wrong))
+        self.assertEqual(graders.response_label(q, response), "L0 → R0; L1 → R1; L2 → R2; L3 → R3")
         self.assertEqual(graders.answer_label(q), "L0 → R0; L1 → R1; L2 → R2; L3 → R3")
+        wrong = {"pairs": [[i, response["pairs"][(i + 1) % 4][1]] for i in range(4)]}
+        self.assertFalse(graders.is_correct(q, wrong))
 
-    def test_two_items_still_swap(self):
-        a = graders.public_data(match_q(n=2), "x")
-        self.assertEqual([x["id"] for x in a["right"]], [1, 0])
+    def test_two_items_are_not_forced(self):
+        firsts = {graders.public_data(match_q(n=2), f"seed{u}")["right"][0]["text"] for u in range(20)}
+        self.assertEqual(firsts, {"R0", "R1"})  # either order can show, so the layout gives nothing away
+        order = SimpleNamespace(pk=3, kind="order", data={"items": ["a", "b"]}, key={"order": [1, 0]}, choices=[], answer=0, spr_answers=None)
+        starts = {tuple(x["text"] for x in graders.public_data(order, f"seed{u}")["items"]) for u in range(20)}
+        self.assertEqual(starts, {("a", "b"), ("b", "a")})

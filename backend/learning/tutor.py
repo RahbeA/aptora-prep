@@ -207,7 +207,8 @@ def convo_payload(convo):
 
     msgs = []
     for m in convo.messages.select_related("problem__skill__domain__section"):
-        msgs.append({"id": m.id, "role": m.role, "text": m.text, "problem": public(m.problem) if m.problem else None})
+        msgs.append({"id": m.id, "role": m.role, "text": m.text,
+                     "problem": public(m.problem, f"{convo.user_id}:tutor:{m.id}") if m.problem else None})
     q = convo.question
     return {
         "id": convo.id, "title": convo.title, "hints": convo.hints, "xp": convo.xp, "enabled": configured(),

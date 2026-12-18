@@ -250,6 +250,17 @@ def unit_payload(user, domain):
     }
 
 
+def _course_ref(section, domain, exam=False):
+    """The course a chapter or lesson belongs to. A course-map unit has no legacy section yet, so it's named
+    from the map's test and section codes, with no course page to link to (slug "")."""
+    if section is not None:
+        out = {"slug": section.slug, "title": course_title(section)}
+        return {**out, "exam_label": exam_label(section.exam)} if exam else out
+    test = {"BOTH": "SAT and ACT"}.get(domain.test, domain.test)
+    out = {"slug": "", "title": f"{test} {domain.get_section_code_display() if domain.section_code else ''}".strip()}
+    return {**out, "exam_label": test} if exam else out
+
+
 def chapter_payload(user, chapter):
     learner = Learner(user)
     domain, section = chapter.domain, chapter.domain.section
@@ -268,7 +279,7 @@ def chapter_payload(user, chapter):
     siblings = list(domain.chapters.order_by("order").values_list("slug", "name"))
     idx = [s for s, _ in siblings].index(chapter.slug)
     return {
-        "course": {"slug": section.slug, "title": course_title(section), "exam_label": exam_label(section.exam)},
+        "course": _course_ref(section, domain, exam=True),
         "unit": {"slug": domain.slug, "n": domain.order + 1, "name": domain.name},
         "slug": chapter.slug, "n": chapter_number(chapter), "name": chapter.name, "objective": chapter.objective,
         "description": skills[0].description if skills else "",
@@ -403,8 +414,7 @@ def lesson_payload(user, lesson):
     skills = list(lesson.skills.all())
     return {
         "slug": lesson.slug, "title": lesson.title, "minutes": lesson.minutes, "xp": LESSON_XP,
-        "course": ({"slug": section.slug, "title": course_title(section)} if section is not None
-                   else {"slug": "", "title": f"{ {'BOTH': 'SAT and ACT'}.get(domain.test, domain.test)} {domain.get_section_code_display()}".strip()}),
+        "course": _course_ref(section, domain),
         "unit": {"slug": domain.slug, "name": domain.name},
         "chapter": {"slug": ch.slug, "n": chapter_number(ch), "name": ch.name},
         "steps": steps, "outline": outline,

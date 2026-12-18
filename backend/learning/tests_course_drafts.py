@@ -104,11 +104,47 @@ class CourseDraftTests(TestCase):
         self.assertNotIn(SKILL.lower(), [d["slug"] for d in self.client.get("/api/learning/flashcards/").json()["decks"]])
         self.assertEqual(self.client.get("/api/learning/search/", {"q": "Front 2"}).json()["groups"], [])
 
-    def test_once_published_a_course_map_lesson_renders(self):
-        """Course-map units have no legacy section; the lesson page and its questions still render."""
+    def test_draft_questions_stay_out_of_practice_until_published(self):
+        from learning.practice import in_practice_pool
+        from learning.publishing import set_lesson_status
+
+        data = lesson(self.slug)
+        data["steps"] = [s for s in data["steps"] if s["kind"] != "desmos"]
+        self.write(data)
+        load_drafts(self.root)
+        qs = Question.all_objects.filter(slug__startswith=f"{self.slug}-q")
+        self.assertEqual(set(qs.values_list("status", flat=True)), {"draft"})
+        self.assertFalse(Question.objects.filter(in_practice_pool(), slug__startswith=f"{self.slug}-q").exists())
+        set_lesson_status(Lesson.all_objects.get(slug=self.slug), "published")
+        self.assertEqual(set(qs.values_list("status", flat=True)), {"published"})
+        self.assertEqual(FlashDeck.objects.get(slug=SKILL.lower()).status, "published")
+        # A question added to the file later joins at the lesson's status; reloading never flips existing ones.
+        data["questions"].append(q(f"{self.slug}-q9", 3))
+        self.write(data)
+        load_drafts(self.root)
+        self.assertEqual(Question.all_objects.get(slug=f"{self.slug}-q9").status, "published")
+        self.assertEqual(set(qs.values_list("status", flat=True)), {"published"})
+
+    def test_a_lesson_with_a_desmos_step_cant_be_published_yet(self):
+        from learning.publishing import set_lesson_status, unpublishable
+
         self.write(lesson(self.slug))
         load_drafts(self.root)
-        Lesson.all_objects.filter(slug=self.slug).update(status="published")  # as if Rahbe published it
+        obj = Lesson.all_objects.get(slug=self.slug)
+        self.assertEqual(unpublishable(obj), ["The app can't show desmos steps yet."])
+        with self.assertRaises(ValueError):
+            set_lesson_status(obj, "published")
+        self.assertEqual(Lesson.all_objects.get(slug=self.slug).status, "draft")
+
+    def test_once_published_a_course_map_lesson_renders(self):
+        """Course-map units have no legacy section; the lesson page, its chapter and its questions still render."""
+        from learning.publishing import set_lesson_status
+
+        data = lesson(self.slug)
+        data["steps"] = [s for s in data["steps"] if s["kind"] != "desmos"]
+        self.write(data)
+        load_drafts(self.root)
+        set_lesson_status(Lesson.all_objects.get(slug=self.slug), "published")
         user = make_user("published@example.com")
         StudyProfile.objects.get_or_create(user=user)
         self.client.force_login(user)
@@ -120,6 +156,12 @@ class CourseDraftTests(TestCase):
         check = next(s for s in body["steps"] if s["kind"] == "check")
         self.assertFalse(check["question"]["math"])
         self.assertTrue(check["question"]["tag"].startswith("ACT"))
+        ch = self.client.get(f"/api/learning/chapters/{body['chapter']['slug']}/")
+        self.assertEqual(ch.status_code, 200, ch.content[:300])
+        self.assertEqual(ch.json()["course"]["slug"], "")
+        self.assertIn(self.slug, [l["slug"] for l in ch.json()["lessons"]])
+        cards = next(s for s in body["steps"] if s["kind"] == "cards")
+        self.assertEqual(cards["count"], 3)  # the deck was published with the lesson
 
     def test_reloading_keeps_status_and_updates_content(self):
         self.write(lesson(self.slug))
