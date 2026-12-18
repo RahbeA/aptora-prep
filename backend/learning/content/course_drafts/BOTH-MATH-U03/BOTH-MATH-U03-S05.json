@@ -1,0 +1,656 @@
+{
+  "slug": "both-math-systems-with-a-linear-and-a-nonlinear-equation",
+  "title": "Systems with a linear and a nonlinear equation",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U03",
+  "skill_ids": [
+    "BOTH-MATH-U03-S05"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U03-S05-EXP-01",
+    "BOTH-MATH-U03-S05-DESMOS-01",
+    "BOTH-MATH-U03-S05-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A line can cross a parabola twice: find both points.",
+      "code": "missed_root",
+      "body": "Substituting a line into a quadratic gives a quadratic equation, which usually has two solutions. Stopping at one, or forgetting to find the y-values, loses points.",
+      "wrong": [
+        {
+          "m": "y = x^2 - 2x - 33 and y = x + 7. Solve.",
+          "note": "the question"
+        },
+        {
+          "m": "x^2 - 3x - 40 = 0, so x = 8 and the answer is (8, 15)",
+          "note": "stopped at one root"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "(x - 8)(x + 5) = 0: (8, 15) and (-5, 2)",
+          "note": "both roots, each with its y"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Substitute",
+          "d": "set the two expressions for y equal"
+        },
+        "Move everything to one side and factor or use the quadratic formula.",
+        "Each x gives a point: plug it into the line for y.",
+        {
+          "t": "Count the solutions",
+          "d": "discriminant > 0: two, = 0: one, < 0: none"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Substitute, then solve a quadratic.",
+      "body": [
+        "**Substitute:** if both equations say y = ..., set them equal. If one is a circle, plug the line's y into it.",
+        "**Solve:** move everything to one side, then factor, use the quadratic formula, or graph.",
+        "**Points, not just x-values:** plug each x into the line to get its y.",
+        "**How many solutions?** A line can miss a parabola, touch it once (tangent), or cross it twice. The discriminant b^2 - 4ac of the combined quadratic tells you which: positive, zero or negative."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "System",
+            "Combined equation",
+            "Solutions"
+          ],
+          "rows": [
+            [
+              "y = x^2 - 2x - 33, y = x + 7",
+              "x^2 - 3x - 40 = 0",
+              "(8, 15) and (-5, 2)"
+            ],
+            [
+              "y = x^2 + 6, y = 2√6 x",
+              "x^2 - 2√6 x + 6 = 0",
+              "one (tangent)"
+            ],
+            [
+              "y = x^2, y = -2",
+              "x^2 = -2",
+              "none"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** expect \"which point is a solution\", \"how many solutions\" or \"for what k is there exactly one solution\". On the SAT, graph both in Desmos and tap the crossings."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Systems with a linear and a nonlinear equation",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U03-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Set the y-expressions equal.",
+        "Solve the quadratic: usually two x-values.",
+        "Plug each x into the line for its y.",
+        "Discriminant: two, one or no crossings."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Find where they cross.",
+      "setup": {
+        "lines": [
+          "y = x^2 - 4x - 10\ny = x + 4\nWhich of the following is the x-coordinate of a solution of the system?",
+          "A. 2",
+          "B. 7",
+          "C. -7",
+          "D. 5"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Set equal.",
+          "m": "x^2 - 4x - 10 = x + 4"
+        },
+        {
+          "t": "Rearrange.",
+          "m": "x^2 - 5x - 14 = 0"
+        },
+        {
+          "t": "Factor.",
+          "m": "(x - 7)(x + 2) = 0, so x = 7 or x = -2"
+        },
+        {
+          "t": "Check x = 7.",
+          "m": "49 - 28 - 10 = 11 and 7 + 4 = 11"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A and C flip a sign. D is the sum of the roots."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 7"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Exactly one solution means a zero discriminant.",
+      "setup": {
+        "lines": [
+          "The line y = kx, where k > 0, meets the parabola y = x^2 + 6 at exactly one point. Find k.",
+          "A. 6",
+          "B. 2√6",
+          "C. 12",
+          "D. √6"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Set equal.",
+          "m": "x^2 + 6 = kx, so x^2 - kx + 6 = 0"
+        },
+        {
+          "t": "One solution means b^2 - 4ac = 0.",
+          "m": "k^2 - 24 = 0"
+        },
+        {
+          "t": "Solve, keeping k > 0.",
+          "m": "k = √24 = 2√6"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A uses the constant term. C sets k^2 = 144. D forgets the 4 in 4ac."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 2√6"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Linear-nonlinear systems: the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U03-S05-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type y=0.2x^2+1 and y=x+6.",
+        "Tap both crossing points.",
+        "They are about (-3.09, 2.91) and (8.09, 14.09).",
+        "Desmos is best when the quadratic doesn't factor."
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "The graphs of y = 0.2x^2 + 1 and y = x + 6 cross at two points. What is the larger x-coordinate, to the nearest tenth?",
+      "expressions": [
+        {
+          "latex": "y=0.2x^2+1"
+        },
+        {
+          "latex": "y=x+6"
+        }
+      ],
+      "viewport": {
+        "xmin": -6,
+        "xmax": 12,
+        "ymin": -2,
+        "ymax": 20
+      },
+      "steps": [
+        "Lines 1 and 2 graph the parabola and the line.",
+        "Tap the right-hand crossing: about (8.09, 14.09).",
+        "To the nearest tenth, x = 8.1."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 8.1
+      },
+      "when_faster": "Desmos is fastest when the combined quadratic doesn't factor; when it factors cleanly, algebra is just as quick."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Linear-nonlinear systems: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U03-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: solve x^2 + y^2 = 65 and y = x + 3.",
+        "Substitute: x^2 + (x + 3)^2 = 65, so 2x^2 + 6x - 56 = 0 and x^2 + 3x - 28 = 0.",
+        "(x + 7)(x - 4) = 0: x = 4 or x = -7.",
+        "Points: (4, 7) and (-7, -4). Check: 16 + 49 = 65 and 49 + 16 = 65."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u03-s05-check-count"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u03-s05-check-how-many"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u03-s05-check-points-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u03-s05-check-both-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Linear-nonlinear systems check",
+      "skills": [
+        "BOTH-MATH-U03-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Linear and nonlinear systems",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Step 1",
+              "d": "set the y-expressions equal"
+            },
+            {
+              "t": "Step 2",
+              "d": "solve the quadratic"
+            },
+            {
+              "t": "Step 3",
+              "d": "each x gives a point"
+            },
+            {
+              "t": "Circle and line",
+              "d": "substitute the line into the circle",
+              "ex": "x^2 + (x + 3)^2 = 65"
+            },
+            {
+              "t": "Exactly one point",
+              "d": "discriminant = 0"
+            },
+            {
+              "t": "No points",
+              "d": "discriminant < 0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U03-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s05-check-count",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "How many solutions does the system y = x^2 and y = -2 have?",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "Infinitely many"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_feature",
+        "2": "sign_error",
+        "3": "wrong_claim"
+      },
+      "feedback": {
+        "1": "y = -2 is below the vertex at (0, 0), so the line never touches the parabola.",
+        "2": "x^2 = -2 has no real solutions: a square can't be negative.",
+        "3": "A line and a parabola meet at most twice."
+      },
+      "explanation": "x^2 = -2 has no real solution, so the horizontal line misses the parabola."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s05-check-how-many",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each system to its number of solutions.",
+      "data": {
+        "left": [
+          "y = x^2 + 1 and y = 1",
+          "y = x^2 and y = 9",
+          "y = x^2 + 7 and y = 2"
+        ],
+        "right": [
+          "infinitely many",
+          "3",
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "explanation": "y = 1 touches the vertex (0, 1): one. x^2 = 9 gives x = 3 or -3: two. x^2 = -5 has none."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s05-check-points-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "The system y = x^2 and y = 4x has the solutions (0, 0) and ",
+          "(4, 4)",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "(4, 4)",
+            "(2, 8)",
+            "(4, 16)"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "substitution_error"
+      },
+      "explanation": "x^2 = 4x gives x = 0 or x = 4. At x = 4, y = 4(4) = 16."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s05-check-both-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Solve the system y = x^2 - 72 and y = x."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Set equal.",
+            "m": "x^2 - 72 = x"
+          },
+          {
+            "t": "Rearrange and factor.",
+            "m": "(x - 9)(x + 8) = 0"
+          },
+          {
+            "t": "Answer",
+            "m": "(9, 9) only"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "Both factors give a point: (9, 9) and (-8, -8)",
+        "trap": "missed_root"
+      },
+      "explanation": "x = -8 also works: 64 - 72 = -8. The system has two solutions."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s05-mastery-sum-x",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "y = x^2 + 3x - 4\ny = 8x + 32\nWhat is the sum of the x-coordinates of the solutions?",
+      "choices": [
+        "-5",
+        "5",
+        "13",
+        "-36"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "arithmetic_error",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "x^2 - 5x - 36 = 0 has roots 9 and -4, which add to 5.",
+        "2": "Add the roots with their signs: 9 + (-4).",
+        "3": "-36 is the product of the roots."
+      },
+      "explanation": "x^2 + 3x - 4 = 8x + 32, so x^2 - 5x - 36 = 0 = (x - 9)(x + 4). 9 + (-4) = 5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s05-mastery-point",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "y = 2x^2 + 7x\ny = 11x + 70\nWhich point is a solution of the system?",
+      "choices": [
+        "(7, 77)",
+        "(-5, 125)",
+        "(7, 147)",
+        "(5, 125)"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "substitution_error",
+        "1": "substitution_error",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "At x = 7 the line gives y = 77 + 70 = 147.",
+        "1": "At x = -5, y = -55 + 70 = 15.",
+        "3": "The roots are 7 and -5, not 5."
+      },
+      "explanation": "2x^2 - 4x - 70 = 0, so x^2 - 2x - 35 = 0 = (x - 7)(x + 5). The points are (7, 147) and (-5, 15)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s05-mastery-tangent",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "For what value of c does the graph of y = x^2 - 4x + c meet the line y = 2x at exactly one point?",
+      "choices": [
+        "9",
+        "4",
+        "36",
+        "-9"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "partial_step",
+        "2": "partial_step",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "1": "Combine the x-terms first: x^2 - 6x + c = 0.",
+        "2": "36 is b^2. Set 36 - 4c = 0.",
+        "3": "36 - 4c = 0 gives c = 9."
+      },
+      "explanation": "x^2 - 6x + c = 0 has one solution when 36 - 4c = 0, so c = 9."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s05-mastery-circle",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "x^2 + y^2 = 20\ny = 2x\nWhat is the positive x-coordinate of a solution?",
+      "choices": [
+        "4",
+        "√20",
+        "10",
+        "2"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "partial_step",
+        "2": "wrong_operation"
+      },
+      "feedback": {
+        "0": "4 is the y-coordinate.",
+        "1": "Substitute y = 2x: 5x^2 = 20.",
+        "2": "5x^2 = 20 gives x^2 = 4."
+      },
+      "explanation": "x^2 + 4x^2 = 20, so x^2 = 4 and x = 2 (y = 4)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s05-mastery-two-parabolas",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "y = x^2 - 2\ny = -x^2 + 16\nWhich gives all the x-coordinates of the solutions?",
+      "choices": [
+        "x = 3 only",
+        "x = 3 and x = -3",
+        "x = 9 and x = -9",
+        "x = √7 and x = -√7"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "missed_root",
+        "2": "forgot_root",
+        "3": "arithmetic_error"
+      },
+      "feedback": {
+        "0": "x^2 = 9 has two roots.",
+        "2": "9 is x^2. Take the square root.",
+        "3": "2x^2 = 18, not 14."
+      },
+      "explanation": "x^2 - 2 = -x^2 + 16, so 2x^2 = 18 and x = ±3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s05-mastery-horizontal",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "The horizontal line y = k meets the parabola y = (x - 1)^2 + 3 at exactly one point. What is k?",
+      "choices": [
+        "1",
+        "-3",
+        "3",
+        "0"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_axis",
+        "1": "sign_error",
+        "3": "wrong_feature"
+      },
+      "feedback": {
+        "0": "1 is the x of the vertex. The line must pass through the vertex's y.",
+        "1": "The vertex is (1, 3).",
+        "3": "y = 0 never meets this parabola."
+      },
+      "explanation": "A horizontal line touches a parabola once only at the vertex, (1, 3). So k = 3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s05-mastery-product-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "y = x^2\ny = 7x + 30\nWhat is the product of the x-coordinates of the solutions?",
+      "spr_answers": [
+        "-30"
+      ],
+      "explanation": "x^2 - 7x - 30 = 0 = (x - 10)(x + 3). 10 × (-3) = -30."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Most crossings of a line and a parabola?",
+      "back": "2"
+    },
+    {
+      "front": "y = x^2 and y = 16: solutions?",
+      "back": "(4, 16) and (-4, 16)"
+    },
+    {
+      "front": "Tangent line: discriminant?",
+      "back": "0"
+    },
+    {
+      "front": "y = x^2 and y = -1: solutions?",
+      "back": "None"
+    },
+    {
+      "front": "After finding x, how do you get y?",
+      "back": "Plug x into the line"
+    }
+  ]
+}

@@ -1,0 +1,652 @@
+{
+  "slug": "both-math-writing-and-interpreting-systems-from-word-problems",
+  "title": "Writing and interpreting systems from word problems",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U03",
+  "skill_ids": [
+    "BOTH-MATH-U03-S03"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U03-S03-EXP-01",
+    "BOTH-MATH-U03-S03-DESMOS-01",
+    "BOTH-MATH-U03-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "One equation counts things; the other counts money.",
+      "code": "wrong_total",
+      "body": "Most two-item word problems give a total number of items and a total value. Mixing the two totals up gives a system that looks right but can't be.",
+      "wrong": [
+        {
+          "m": "A bakery sold 310 items: muffins at $3 and loaves at $7, for $1,370 in all.",
+          "note": "the question"
+        },
+        {
+          "m": "m + b = 1,370 and 3m + 7b = 310",
+          "note": "totals swapped"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "m + b = 310 and 3m + 7b = 1,370, so b = 110 and m = 200",
+          "note": "count equation and value equation"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Count equation",
+          "d": "number of A + number of B = total number"
+        },
+        {
+          "t": "Value equation",
+          "d": "price × number of A + price × number of B = total value"
+        },
+        "Define each variable with units.",
+        "Check the answer against both facts in the story."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Two unknowns need two equations.",
+      "body": [
+        "**Define variables:** let m = number of muffins sold, b = number of loaves sold. Say what each one counts.",
+        "**Write one equation per fact:** a count fact (m + b = 310) and a value fact (3m + 7b = 1,370), or a comparison (m = 2b).",
+        "**Solve** by substitution, elimination or Desmos.",
+        "**Interpret:** the solution (x, y) means \"when x is ..., y is ...\". For two cost plans, it's where the plans cost the same."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Story fact",
+            "Equation"
+          ],
+          "rows": [
+            [
+              "310 items in all",
+              "m + b = 310"
+            ],
+            [
+              "$3 muffins, $7 loaves, $1,370 total",
+              "3m + 7b = 1,370"
+            ],
+            [
+              "twice as many muffins as loaves",
+              "m = 2b"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** the SAT asks \"which system represents this situation\" and \"what does the solution mean\"; the ACT asks you to solve it. Put a unit on every variable before writing anything."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Writing and interpreting systems from word problems",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U03-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Define each variable with units.",
+        "One equation per fact: count, value or comparison.",
+        "Solve by substitution, elimination or Desmos.",
+        "Interpret the solution in the story's words."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Pick the system.",
+      "setup": {
+        "lines": [
+          "A florist sells roses for $3 each and tulips for $2 each. One day the florist sold 46 of these flowers for a total of $117. Which system gives the numbers of roses, r, and tulips, t, sold?",
+          "A. r + t = 117 and 3r + 2t = 46",
+          "B. r + t = 46 and 3r + 2t = 117",
+          "C. r + t = 46 and 2r + 3t = 117",
+          "D. r + t = 46 and 5(r + t) = 117"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Count fact.",
+          "m": "r + t = 46"
+        },
+        {
+          "t": "Value fact: roses earn $3 each, tulips $2.",
+          "m": "3r + 2t = 117"
+        },
+        {
+          "t": "Solve as a check.",
+          "m": "3r + 2(46 - r) = 117, so r = 25 and t = 21"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A swaps the totals. C swaps the prices. D charges $5 for every flower."
+        },
+        {
+          "t": "Answer",
+          "m": "B. r + t = 46 and 3r + 2t = 117"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Mixtures are value equations too.",
+      "setup": {
+        "lines": [
+          "A chemist mixes a 20% acid solution with a 50% acid solution to make 30 liters of a 40% acid solution. How many liters of the 20% solution are used?",
+          "A. 10",
+          "B. 20",
+          "C. 15",
+          "D. 24"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Count fact: liters.",
+          "m": "x + y = 30"
+        },
+        {
+          "t": "Value fact: liters of acid.",
+          "m": "0.2x + 0.5y = 0.4(30) = 12"
+        },
+        {
+          "t": "Substitute y = 30 - x.",
+          "m": "0.2x + 15 - 0.5x = 12, so -0.3x = -3 and x = 10"
+        },
+        {
+          "t": "Check.",
+          "m": "0.2(10) + 0.5(20) = 2 + 10 = 12"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B is the 50% solution. C splits evenly. D is 0.8 × 30."
+        },
+        {
+          "t": "Answer",
+          "m": "A. 10"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Systems from word problems: the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U03-S03-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Write the system with x and y: x + y = 46 and 3x + 2y = 117.",
+        "Type both into Desmos.",
+        "Tap the crossing: (25, 21).",
+        "Read it back in words: 25 roses and 21 tulips."
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "A florist sold 46 roses and tulips for $117. Roses cost $3 and tulips $2. Let x be the roses and y the tulips. How many roses were sold?",
+      "expressions": [
+        {
+          "latex": "x+y=46"
+        },
+        {
+          "latex": "3x+2y=117"
+        }
+      ],
+      "viewport": {
+        "xmin": 0,
+        "xmax": 60,
+        "ymin": 0,
+        "ymax": 60
+      },
+      "steps": [
+        "Line 1 is the count fact; line 2 is the money fact.",
+        "Tap the crossing point: (25, 21).",
+        "x counts roses, so 25 roses were sold."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 25
+      },
+      "when_faster": "Desmos is fastest once the system is written; writing the system is the part to do carefully by hand."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Systems from word problems: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U03-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: plan A costs c = 12 + 0.8g dollars and plan B costs c = 5 + 1.15g for g gigabytes. What does the solution mean?",
+        "Set equal: 12 + 0.8g = 5 + 1.15g, so 7 = 0.35g and g = 20. Then c = 28.",
+        "Meaning: at 20 gigabytes, both plans cost $28.",
+        "Below 20 GB plan B is cheaper; above it, plan A is."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u03-s03-check-notebooks"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u03-s03-check-facts"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u03-s03-check-value-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u03-s03-check-meaning-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Systems from words check",
+      "skills": [
+        "BOTH-MATH-U03-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Systems from word problems",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Variables",
+              "d": "say what each counts, with units"
+            },
+            {
+              "t": "Count fact",
+              "d": "a + b = total number"
+            },
+            {
+              "t": "Value fact",
+              "d": "price × a + price × b = total value",
+              "ex": "3m + 7b = 1,370"
+            },
+            {
+              "t": "Comparison",
+              "d": "\"twice as many B as A\": b = 2a"
+            },
+            {
+              "t": "Meaning",
+              "d": "(x, y): when x is ..., y is ..."
+            },
+            {
+              "t": "Check",
+              "d": "both story facts"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U03-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s03-check-notebooks",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Pens cost $2 each and notebooks cost $5 each. A student buys 14 of these items for a total of $46. How many notebooks does the student buy?",
+      "choices": [
+        "6",
+        "8",
+        "9.2",
+        "4"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_quantity",
+        "2": "partial_step",
+        "3": "arithmetic_error"
+      },
+      "feedback": {
+        "1": "8 is the number of pens.",
+        "2": "46 / 5 treats every item as a notebook. Use p + n = 14 and 2p + 5n = 46.",
+        "3": "2(14 - n) + 5n = 46 gives 3n = 18."
+      },
+      "explanation": "p + n = 14 and 2p + 5n = 46. 2(14 - n) + 5n = 46, so 3n = 18 and n = 6."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s03-check-facts",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "A food truck sells tacos (t) at $8 and drinks (d) at $5. Match each fact to its equation.",
+      "data": {
+        "left": [
+          "300 items were sold in all",
+          "sales were $1,950",
+          "twice as many drinks as tacos were sold"
+        ],
+        "right": [
+          "d = 2t",
+          "8t + 5d = 300",
+          "t = 2d",
+          "8t + 5d = 1,950",
+          "t + d = 300"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "explanation": "Counts add to 300. Money adds to 1,950. \"Twice as many drinks\" means d is the bigger one: d = 2t."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s03-check-value-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "If x is the number of $4 sandwiches and y the number of $3 drinks, and the total spent was $57, then ",
+          "x + y = 57",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "3x + 4y = 57",
+            "x + y = 57",
+            "4x + 3y = 57"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "wrong_quantity"
+      },
+      "explanation": "$57 is money, so each item is counted at its price: 4x + 3y = 57."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s03-check-meaning-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Shop A charges c = 40 + 15h dollars for an h-hour repair; shop B charges c = 25 + 20h. What does the solution of the system mean?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Set the costs equal.",
+            "m": "40 + 15h = 25 + 20h"
+          },
+          {
+            "t": "Solve.",
+            "m": "15 = 5h, so h = 3 and c = 85"
+          },
+          {
+            "t": "Interpret.",
+            "m": "Both shops charge $3 for 85 hours"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "Both shops charge $85 for a 3-hour repair",
+        "trap": "wrong_meaning"
+      },
+      "explanation": "h counts hours and c counts dollars. The solution means a 3-hour repair costs $85 at either shop."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s03-mastery-raffle",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A charity raffle sold 420 entries, some as single entries at $7 and the rest as bundles at $12, raising $4,240. How many bundles were sold?",
+      "choices": [
+        "160",
+        "260",
+        "353",
+        "420"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "2": "partial_step",
+        "3": "wrong_total"
+      },
+      "feedback": {
+        "0": "160 is the number of single entries.",
+        "2": "4,240 / 12 treats every entry as a bundle.",
+        "3": "420 is all the entries."
+      },
+      "explanation": "b + s = 420 and 12b + 7s = 4,240. 12b + 7(420 - b) = 4,240, so 5b = 1,300 and b = 260."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s03-mastery-coins",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "A jar holds only nickels and dimes: 38 coins worth $2.95 in all. How many dimes are in the jar?",
+      "choices": [
+        "17",
+        "29.5",
+        "21",
+        "19"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "partial_step",
+        "3": "partial_step"
+      },
+      "feedback": {
+        "0": "17 is the number of nickels.",
+        "1": "295 / 10 treats every coin as a dime.",
+        "3": "19 is half the coins. Use 5n + 10d = 295."
+      },
+      "explanation": "n + d = 38 and 5n + 10d = 295 (in cents). 5(38 - d) + 10d = 295, so 5d = 105 and d = 21."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s03-mastery-meaning",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Gym A charges C = 30 + 8v dollars for v visits, and gym B charges C = 50 + 4v. The solution of this system is (5, 70). What does it mean?",
+      "choices": [
+        "At 70 visits, both gyms cost $5.",
+        "Gym A costs $5 more than gym B per visit.",
+        "Gym B is cheaper for 5 or fewer visits.",
+        "At 5 visits, both gyms cost $70."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_order",
+        "1": "wrong_meaning",
+        "2": "wrong_claim"
+      },
+      "feedback": {
+        "0": "v comes first: 5 is visits, 70 is dollars.",
+        "1": "The per-visit prices are $8 and $4; the solution is where totals match.",
+        "2": "Below 5 visits gym A is cheaper: at 0 visits it's $30 vs $50."
+      },
+      "explanation": "The solution is the number of visits where the two costs are equal: 5 visits, $70."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s03-mastery-mixture",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "How many liters of a 10% salt solution must be added to 6 liters of a 25% salt solution to make a 15% salt solution?",
+      "choices": [
+        "3",
+        "12",
+        "6",
+        "9"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "arithmetic_error",
+        "2": "wrong_quantity",
+        "3": "arithmetic_error"
+      },
+      "feedback": {
+        "0": "0.1x + 1.5 = 0.15(x + 6) gives 0.05x = 0.6.",
+        "2": "Equal amounts would give 17.5%, not 15%.",
+        "3": "0.6 / 0.05 = 12."
+      },
+      "explanation": "Salt: 0.1x + 0.25(6) = 0.15(x + 6). 0.1x + 1.5 = 0.15x + 0.9, so 0.6 = 0.05x and x = 12."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s03-mastery-current",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "A boat travels 36 kilometers downstream in 2 hours and the same 36 kilometers back upstream in 3 hours. What is the speed of the current, in kilometers per hour?",
+      "choices": [
+        "15",
+        "6",
+        "3",
+        "12"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "partial_step",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "15 km/h is the boat's speed in still water.",
+        "1": "6 is the difference between the two speeds. The current adds on one way and subtracts the other, so halve it.",
+        "3": "12 km/h is the upstream speed."
+      },
+      "explanation": "Downstream b + c = 18, upstream b - c = 12. Subtract: 2c = 6, so c = 3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s03-mastery-wheels",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A shop has only bicycles (b) and tricycles (t): 26 vehicles with 61 wheels in all. Which system represents this?",
+      "choices": [
+        "b + t = 61 and 2b + 3t = 26",
+        "b + t = 26 and 3b + 2t = 61",
+        "2b + 3t = 87 and b = t",
+        "b + t = 26 and 2b + 3t = 61"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_total",
+        "1": "wrong_order",
+        "2": "wrong_operation"
+      },
+      "feedback": {
+        "0": "26 counts vehicles; 61 counts wheels.",
+        "1": "Bicycles have 2 wheels, tricycles 3.",
+        "2": "Nothing says there are equal numbers of each."
+      },
+      "explanation": "Vehicles: b + t = 26. Wheels: 2b + 3t = 61."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s03-mastery-numbers-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Two numbers have a sum of 47 and a difference of 13. What is the larger number?",
+      "spr_answers": [
+        "30"
+      ],
+      "explanation": "x + y = 47 and x - y = 13. Add: 2x = 60, so x = 30."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Two prices and a total cost give which equation?",
+      "back": "The value equation"
+    },
+    {
+      "front": "\"3 times as many dogs as cats\"?",
+      "back": "d = 3c"
+    },
+    {
+      "front": "Two cost plans: the solution means?",
+      "back": "Where both cost the same"
+    },
+    {
+      "front": "Sum 20, difference 4. Numbers?",
+      "back": "12 and 8"
+    },
+    {
+      "front": "Mixture: what does the value equation count?",
+      "back": "Amount of the pure ingredient"
+    }
+  ]
+}
