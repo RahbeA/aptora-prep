@@ -455,7 +455,6 @@ PREREQUISITES = [
     (_B + "U01-S05", _B + "U01-S01", "hard"),
     (_B + "U01-S06", _B + "U01-S01", "hard"),
     (_B + "U01-S06", _B + "U01-S03", "soft"),
-    (_B + "U02-S01", _A + "U01-S02", "soft"),
     (_B + "U02-S02", _B + "U02-S01", "hard"),
     (_B + "U02-S03", _B + "U02-S02", "hard"),
     (_B + "U02-S04", _B + "U02-S01", "hard"),
@@ -499,7 +498,7 @@ PREREQUISITES = [
     (_B + "U08-S02", _B + "U08-S01", "hard"),
     (_B + "U08-S03", _B + "U08-S01", "soft"),
     (_B + "U08-S03", _B + "U08-S02", "soft"),
-    (_B + "U08-S04", _B + "U02-S05", "hard"),
+    (_B + "U08-S04", _B + "U02-S05", "soft"),
     (_B + "U08-S05", _B + "U07-S04", "soft"),
     (_B + "U08-S06", _B + "U08-S01", "hard"),
     (_B + "U08-S06", _B + "U07-S04", "soft"),
@@ -667,4 +666,8 @@ PREREQUISITES = [
     ("ACT-ENG-U99-S02", "ACT-ENG-U99-S01", "soft"),
     ("SAT-RW-U90-S05", "SAT-RW-U90-S01", "soft"),
     ("SAT-RW-U99-S02", "SAT-RW-U99-S01", "soft"),
+    # Cross-section soft edges (PR #15 review).
+    ("ACT-READ-U01-S01", "BOTH-READ-U01-S02", "soft"),
+    ("ACT-ENG-U03-S03", "BOTH-READ-U02-S01", "soft"),
+    ("BOTH-ENG-U03-S01", "BOTH-ENG-U02-S07", "soft"),
 ]

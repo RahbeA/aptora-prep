@@ -5,7 +5,8 @@ Usage:
 
 Reads questions (read-only) from a fully loaded local database, assigns every
 question one course-map skill, then writes:
-    course-map.csv, prerequisites.csv, skill-crosswalk.csv, question-skill-map.csv
+    course-map.csv, prerequisites.csv, skill-crosswalk.csv, subskill-crosswalk.csv,
+    question-skill-map.csv
 
 Skill IDs come from map_data.py. Lesson slugs are kept from an existing
 course-map.csv so they never change once written.
@@ -108,10 +109,16 @@ RULES = {
         (r"two-way", B + "U09-S02"),
         (r"\band then\b|independent|without replacement|with replacement|\bboth\b|\beither\b|\bnot\b|complement|at least|in a row|twice|two (cards|marbles|coins|dice)", A + "U05-S03"),
     ], B + "U09-S01"),
-    "ies.percent": ([(r"increase|decrease|discount|% off|percent off|markup|change|sale|tax|tip|interest|then", B + "U07-S05")], B + "U07-S04"),
+    # Simple interest and commission are one-step percents; sale-then-tax is successive change.
+    "ies.percent": ([
+        (r"simple (annual )?interest|commission", B + "U07-S04"),
+        (r"increase|decrease|discount|% off|percent off|marks? up|markup|percent change|sales tax", B + "U07-S05"),
+    ], B + "U07-S04"),
+    # Only true unit conversions go to U07-S03.
     "ies.ratio_rate": ([
-        (r"convert|inches|feet|yards|miles per|meters|centimeters|ounces|pounds|gallons|liters|seconds|minutes to|hours to|unit", B + "U07-S03"),
-        (r"rate|per hour|per minute|per day|speed|mph|each hour|work together", B + "U07-S02"),
+        (r"\(note: ?1 |convert|what is this speed in", B + "U07-S03"),
+        (r"at this rate|recipe|serves \d+ people", B + "U07-S01"),
+        (r"average speed|per item|unit price|\brate\b|per hour|per minute|per day|speed|mph|each hour|work together", B + "U07-S02"),
     ], B + "U07-S01"),
     "ies.area_perimeter": ([
         (r"volume|cubic|surface area", B + "U10-S07"),
@@ -237,7 +244,7 @@ RULES = {
     "iod.interpolate": ([(r"interpolat|between", "ACT-SCI-U01-S04")], "ACT-SCI-U01-S05"),
     "sin.design": ([(r"control", "ACT-SCI-U02-S03"), (r"variable", "ACT-SCI-U02-S02")], "ACT-SCI-U02-S01"),
     "emi.hypothesis": ([], "ACT-SCI-U03-S01"),
-    "emi.combine": ([], "ACT-SCI-U03-S01"),
+    "emi.combine": ([], "ACT-SCI-U01-S03"),
     # ---- SAT diagnostic codes
     "info.central_ideas": ([], BR + "U01-S01"),
     "info.inferences": ([], BR + "U01-S03"),
@@ -350,7 +357,78 @@ OLD_SKILL_FALLBACK = {
 
 # Old skills where the most-voted target is not the right home for the old skill as
 # a whole (for retagging answers that carry no subskill code). Reason in the notes.
-CROSSWALK_OVERRIDE = {}
+# old skill -> (target, note) when the most-voted target is not the best fit.
+CROSSWALK_OVERRIDE = {
+    "act-model-predictions": (
+        "ACT-SCI-U03-S05",
+        "Name fits predictions from models. Its only question (act-dx1-s-6, emi.combine) combines two "
+        "experiments and maps to ACT-SCI-U01-S03 in question-skill-map.csv.",
+    ),
+}
+
+# Practice/course questions with a blank subskill_code, mapped by hand (PR #15 review).
+_SB, _SM = "ACT-SCI-", "BOTH-MATH-"
+BANK_MAP = {
+    "act-dx-average": _SM + "U08-S01",
+    "act-dx-evaluate": _SM + "U04-S01",
+    "act-dx-morning": AE + "U03-S02",
+    "act-dx-reaction-predict": _SB + "U01-S05",
+    "act-dx-reaction-read": _SB + "U01-S01",
+    "act-dx-reaction-trend": _SB + "U01-S02",
+    "act-dx-recipes-main": BR + "U01-S01",
+    "act-dx-recipes-phrase": BR + "U02-S01",
+    "act-dx-recipes-sequence": AR + "U01-S01",
+    "act-dx-slope": _SM + "U02-S01",
+    "act-dx-storm": BE + "U02-S02",
+    "act-dx-team": BE + "U06-S02",
+    "act-lesson-splice-check": BE + "U02-S02",
+    "act-lesson-trends-check": _SB + "U01-S02",
+    "act-pq-sb-1": BE + "U02-S02",
+    "act-pq-sb-2": BE + "U02-S01",
+    "act-pq-sb-3": BE + "U02-S06",
+    "act-pq-sb-4": BE + "U02-S05",
+    "act-pq-tr-1": _SB + "U01-S02",
+    "act-pq-tr-2": _SB + "U01-S04",
+    "act-pq-tr-3": _SB + "U01-S05",
+    "act-pq-tr-4": _SB + "U01-S02",
+    "sat-lesson-boundaries-check": BE + "U03-S03",
+    "sat-lesson-linear-check": _SM + "U01-S01",
+    "sat-lesson-percentages-check": _SM + "U07-S05",
+    "sat-lesson-quadratics-check": _SM + "U05-S01",
+    "sat-lesson-systems-check": _SM + "U03-S01",
+    "sat-lesson-transitions-check": BE + "U01-S01",
+    "sat-lesson-words-check": BR + "U02-S01",
+    "sat-pq-bd-1": BE + "U02-S05",
+    "sat-pq-bd-2": BE + "U02-S04",
+    "sat-pq-bd-3": BE + "U03-S03",
+    "sat-pq-bd-4": BE + "U02-S03",
+    "sat-pq-lin-1": _SM + "U01-S01",
+    "sat-pq-lin-2": _SM + "U01-S01",
+    "sat-pq-lin-3": _SM + "U01-S01",
+    "sat-pq-lin-4": _SM + "U01-S01",
+    "sat-pq-pct-1": _SM + "U07-S05",
+    "sat-pq-pct-2": _SM + "U07-S05",
+    "sat-pq-pct-3": _SM + "U07-S05",
+    "sat-pq-pct-4": _SM + "U07-S04",
+    "sat-pq-quad-1": _SM + "U05-S01",
+    "sat-pq-quad-2": _SM + "U05-S01",
+    "sat-pq-quad-3": _SM + "U05-S01",
+    "sat-pq-quad-4": _SM + "U05-S02",
+    "sat-pq-sys-1": _SM + "U03-S01",
+    "sat-pq-sys-2": _SM + "U03-S01",
+    "sat-pq-sys-3": _SM + "U03-S03",
+    "sat-pq-sys-4": _SM + "U03-S01",
+    "sat-pq-tr-1": BE + "U01-S01",
+    "sat-pq-tr-2": BE + "U01-S01",
+    "sat-pq-tr-3": BE + "U01-S01",
+    "sat-pq-tr-4": BE + "U01-S01",
+    "sat-pq-wic-1": BR + "U02-S01",
+    "sat-pq-wic-2": BR + "U02-S01",
+    "sat-pq-wic-3": BR + "U02-S01",
+    "sat-pq-wic-4": BR + "U02-S01",
+}
+# DEBUG-only example questions (slug prefix "ex-"): listed as source=example, never counted.
+EXAMPLE_PREFIX = "ex-"
 
 
 def skill_rows():
@@ -374,8 +452,10 @@ def slugify(text):
     return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
 
 
-def classify(code, text, old_slug):
+def classify(code, text, old_slug, slug=""):
     if not code:
+        if slug in BANK_MAP:
+            return BANK_MAP[slug], "bank-map"
         return OLD_SKILL_FALLBACK[old_slug], "old-skill:" + old_slug
     rules, default = RULES[code]
     for i, (pattern, target) in enumerate(rules):
@@ -401,6 +481,8 @@ def load_questions(db_path):
     for slug, code, tags, old, stem, prompt, choices, expl, is_form, is_dx in rows:
         text = " ".join([stem, prompt or "", choices or "", expl or ""]).lower()
         src = "form" if is_form else ("diagnostic" if is_dx else "bank")
+        if slug.startswith(EXAMPLE_PREFIX) and src == "bank":
+            src = "example"
         out.append(dict(slug=slug, code=code or "", tags=tags or "[]", old=old, text=text, src=src, stem=(stem or prompt or "").lower()))
     return out, old_skills
 
@@ -434,7 +516,26 @@ def rank(skills, counts, bank_counts):
         return (5, 0, -bank_counts[sid], sec_order[s["section"]], sid)
 
     ordered = sorted(skills, key=key)
-    return {s["skill_id"]: i + 1 for i, s in enumerate(ordered)}
+    # CONTENT_PLAN section 2: a hard prerequisite is pulled to just before its earliest dependent.
+    hard = collections.defaultdict(list)
+    for sid, pre, strength in map_data.PREREQUISITES:
+        if strength == "hard":
+            hard[sid].append(pre)
+    pos = {s["skill_id"]: i for i, s in enumerate(ordered)}
+    out, done = [], set()
+
+    def emit(sid, stack=()):
+        if sid in done:
+            return
+        assert sid not in stack, "hard prerequisite cycle: " + " -> ".join(stack + (sid,))
+        for pre in sorted(hard[sid], key=pos.get):
+            emit(pre, stack + (sid,))
+        done.add(sid)
+        out.append(sid)
+
+    for s in ordered:
+        emit(s["skill_id"])
+    return {sid: i + 1 for i, sid in enumerate(out)}
 
 
 def main():
@@ -461,9 +562,16 @@ def main():
     by_old = collections.defaultdict(collections.Counter)
     by_code = collections.defaultdict(collections.Counter)
     qmap = []
+    blank = {q["slug"] for q in questions if not q["code"] and q["src"] != "example"}
+    missing = sorted(blank - set(BANK_MAP))
+    if missing:
+        sys.exit(f"blank-code questions without a BANK_MAP entry: {missing}")
     for q in questions:
-        sid, rule = classify(q["code"], q["text"], q["old"])
+        sid, rule = classify(q["code"], q["text"], q["old"], q["slug"])
         q["skill_id"] = sid
+        if q["src"] == "example":
+            qmap.append([q["slug"], q["src"], q["code"], q["old"], sid, "", rule])
+            continue
         bank_counts[sid] += 1
         if q["src"] == "form":
             form_counts[sid] += 1
@@ -515,8 +623,10 @@ def main():
             c = by_old.get(old, collections.Counter())
             total = sum(c.values())
             if total:
-                target = CROSSWALK_OVERRIDE.get(old) or c.most_common(1)[0][0]
-                if len(c) == 1:
+                target = c.most_common(1)[0][0]
+                if old in CROSSWALK_OVERRIDE:
+                    target, note = CROSSWALK_OVERRIDE[old]
+                elif len(c) == 1:
                     note = "Its 1 question maps here." if total == 1 else f"All {total} questions map here."
                 else:
                     note = ("Umbrella skill split across topics. Target is the topic with the most questions. "
@@ -525,6 +635,10 @@ def main():
                 target = OLD_SKILL_FALLBACK[old]
                 note = "No questions in the bank. Mapped by name and description."
             w.writerow([old, target, note])
+
+    with open(os.path.join(HERE, "subskill-crosswalk.csv"), "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["subskill_code", "new_skill_id", "notes"])
         for code in sorted(by_code):
             c = by_code[code]
             total = sum(c.values())
@@ -534,14 +648,16 @@ def main():
             else:
                 note = ("subskill_code on form/diagnostic items; split by keyword rules in build_map.py. "
                         "Target is the most common topic; per-question targets in question-skill-map.csv. " + split_note(c, total))
-            w.writerow([f"subskill:{code}", target, note])
+            w.writerow([code, target, note])
 
     with open(os.path.join(HERE, "question-skill-map.csv"), "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["question_slug", "source", "subskill_code", "old_skill_slug", "skill_id", "secondary_skill_ids", "rule"])
         w.writerows(qmap)
 
-    print(f"skills {len(skills)}, questions {len(questions)}, form questions {sum(form_counts.values())}")
+    n_ex = sum(1 for q in questions if q["src"] == "example")
+    print(f"skills {len(skills)}, questions {len(questions) - n_ex} (+{n_ex} examples), "
+          f"form questions {sum(form_counts.values())}")
 
 
 if __name__ == "__main__":
