@@ -41,7 +41,7 @@ BOTH-READ-U01-S01-EXP-01
 ## Worked examples
 ### Worked example (test level, ACT-style informational passage)
 Passage on screen:
-Paragraph 1: "For most of its history, the Ferrall Valley Museum kept everything behind glass. Visitors walked past cases of tools, dishes and letters, read the small labels, and usually left within half an hour."
+Paragraph 1: "(This passage describes a made-up study written for practice. The people and results are invented.) For most of its history, the Ferrall Valley Museum kept everything behind glass. Visitors walked past cases of tools, dishes and letters, read the small labels, and usually left within half an hour."
 Paragraph 2: "In 2015 the museum's new director, Ana Quiroga, set aside one room for a 'handling table.' Volunteers chose sturdy objects that could survive being touched: a butter churn, a wool carder, a set of tin cups, and an iron door key nearly as long as a man's forearm. The key quickly became the favorite. Children lifted it with both hands and asked what kind of door could need a key that heavy."
 Paragraph 3: "Within two years, the average visit had grown to more than an hour, and school groups were booking the handling room months in advance. Staff had worried that objects would break, but in that time only one tin cup was dented. Quiroga now says the glass cases taught visitors to look, while the table taught them to ask questions."
 Question: "Which choice best describes the main focus of the passage?"

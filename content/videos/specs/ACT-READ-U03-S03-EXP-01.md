@@ -44,7 +44,7 @@ ACT-READ-U03-S02 (hard: how evidence supports an argument), ACT-READ-U03-S02-EXP
 
 ## Worked examples
 ### Worked example 1 (easy)
-Passage on screen: "The Rialto Theater on Grove Street opened in 1938 and has shown films almost every week since. It has one screen and 412 seats, and its ticket booth still takes cash only. Its owners now want to sell the building to a developer who plans to build apartments on the lot. That would be a terrible loss. The Rialto is the most beautiful building in town, and an evening there is far more memorable than one at the multiplex by the highway. The town should find a way to keep it open, whether by buying the building or by helping a new owner run it."
+Passage on screen: "(This passage describes a made-up study written for practice. The people and results are invented.) The Rialto Theater on Grove Street opened in 1938 and has shown films almost every week since. It has one screen and 412 seats, and its ticket booth still takes cash only. Its owners now want to sell the building to a developer who plans to build apartments on the lot. That would be a terrible loss. The Rialto is the most beautiful building in town, and an evening there is far more memorable than one at the multiplex by the highway. The town should find a way to keep it open, whether by buying the building or by helping a new owner run it."
 Question: "Which of the following statements from the passage is a fact rather than an opinion?"
 A) "It has one screen and 412 seats."
 B) "That would be a terrible loss."

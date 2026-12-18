@@ -40,7 +40,7 @@ BOTH-READ-U01-S03-EXP-01
 
 ## Worked examples
 ### Worked example (test level, ACT-style informational passage)
-Passage on screen: "The Orpheum in Delmar had been losing customers for years when its owner, Ruth Kasem, tried something unusual. On the first Sunday of each month, she began showing silent films from the 1920s, with a local pianist, Gil Arroyo, playing along live. The first night, eleven people came. Kasem kept the series going anyway, and by the end of the year, the Sunday shows were selling out a week ahead. Arroyo, who had never played for a film before, now practices with each movie for a month, watching it over and over to time his music to the action on screen."
+Passage on screen: "(This passage describes a made-up study written for practice. The people and results are invented.) The Orpheum in Delmar had been losing customers for years when its owner, Ruth Kasem, tried something unusual. On the first Sunday of each month, she began showing silent films from the 1920s, with a local pianist, Gil Arroyo, playing along live. The first night, eleven people came. Kasem kept the series going anyway, and by the end of the year, the Sunday shows were selling out a week ahead. Arroyo, who had never played for a film before, now practices with each movie for a month, watching it over and over to time his music to the action on screen."
 Question: "Based on the passage, which of the following can most reasonably be inferred?"
 A) Kasem plans to show silent films every night of the week.
 B) Arroyo puts a great deal of effort into preparing for each show.

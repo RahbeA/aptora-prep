@@ -28,14 +28,14 @@ ACT-READ-U01-S03-EXP-01 (comparative relationships)
 - 0:30 Reveal: A compares the thin straw plants with the no mulch plants, not with the thick straw plants
 - 0:55 The fix in one sentence: box the pair from the question before you read the choices
 - 1:10 Worked through with the boxed pair: C; B and D ruled out
-- 1:35 Where this trap shows up: comparing data groups in Reading and in Science
+- 1:35 Where this trap shows up: Reading passages that compare several groups, people or texts
 - 1:45 Practice prompt
 
 ## Script notes
 - The passage has three groups: Group 1 (no mulch), Group 2 (thin straw), Group 3 (thick straw). The question asks about Group 2 against Group 3 only.
 - Choice A is tempting because 16 against 9 is the biggest, most interesting gap in the passage, and its numbers are real. But 9 belongs to Group 1, which the question never asks about. Comparing the wrong pair is the trap, named by its code wrong_comparison in the lesson.
 - The fix: before reading the choices, write the pair from the question ("thin vs thick") and box those two numbers in the passage: 16 and 17. Every choice must use those two numbers or describe them.
-- The same trap shows up when a Reading passage compares several people or texts, and in Science when a table has several trials.
+- The same trap shows up whenever a Reading passage compares several groups, people or texts.
 
 ## Worked examples
 ### Worked example (test level, made-up study)
@@ -63,7 +63,7 @@ D) The thin straw plants survived at exactly the same rate: 17 out of 20 in each
 - 0:30 Two arrows from choice A land on rows 2 and 1 of the table. The question's words "thin straw" and "thick straw" light up rows 2 and 3. The mismatch flashes red. Ace looks from one pair of rows to the other and slumps.
 - 0:55 Text callout: "Box the pair from the question. Then read the choices." A pencil box goes around 16 and 17.
 - 1:10 Choice C lights green over the boxed 16 and 17. B and D get red tags: "wrong row: 9 is Group 1" and "16, not 17". Ace redraws the box around rows 2 and 3 himself and taps it (the one celebration).
-- 1:35 Two small cards: "Reading: several people or texts" and "Science: several trials".
+- 1:35 Two small cards: "Several people or texts" and "Several groups in one study".
 - 1:45 Practice prompt card.
 
 ## Desmos segment

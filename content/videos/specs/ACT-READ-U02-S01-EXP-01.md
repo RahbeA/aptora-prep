@@ -27,7 +27,7 @@ None
 
 ## Outline
 - 0:00 Hook: the grandfather passage on screen with the question; Ace taps choice A ("an eleven-year-old")
-- 0:25 What a point of view question asks: stems "the point of view from which the passage is told", "the narrator can best be described as"
+- 0:25 What a point of view question asks: stems like "which choice best describes the narrator's perspective", "the narrator can best be described as"
 - 0:50 Check 1, pronouns: first person and third person
 - 1:15 Check 2, whose thoughts: limited and all knowing
 - 1:40 Check 3, when the telling happens: looking back versus as it happens
@@ -47,11 +47,11 @@ None
 ## Worked examples
 ### Worked example 1 (easy)
 Passage on screen: "When I was eleven, my grandfather let me help him paint the rowboat he kept tied behind the feed store. He handed me the smaller brush and told me to start on the inside, where mistakes would not show. I painted slowly, sure that he was watching every stroke. I know now that he was not watching me at all; he was watching the sky, which had begun to cloud over, and wondering whether the paint would dry before the rain. At the time, I thought his silence meant he was disappointed. It took me almost twenty years, and a boat of my own, to understand that he had simply trusted me with the job."
-Question: "The point of view from which the passage is told is best described as that of:"
-A) an eleven-year-old describing events as they happen.
-B) a grandfather remembering a day spent with his grandchild.
-C) an adult looking back on a childhood afternoon spent with a grandfather.
-D) an outside narrator who reports the thoughts of several characters.
+Question: "Which choice best describes the narrator's perspective in the passage?"
+A) An eleven-year-old describing events as they happen.
+B) A grandfather remembering a day spent with his grandchild.
+C) An adult looking back on a childhood afternoon spent with a grandfather.
+D) An outside narrator who reports the thoughts of several characters.
 - Check 1, pronouns: "I painted", "my grandfather": first person, so the narrator is a character.
 - Check 2, which character: the narrator is the grandchild ("my grandfather").
 - Check 3, when: "I know now", "At the time", "It took me almost twenty years": an adult looking back.
