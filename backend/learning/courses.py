@@ -335,6 +335,18 @@ def step_questions(lesson, i):
     return []
 
 
+def resolve_video(step):
+    """A step whose video_id is a manifest ID plays the Video table's Mux upload once the video is
+    published, and shows "coming soon" (empty video_id) until then. Other steps keep their provider's own ID."""
+    from .models import Video
+
+    vid = step.get("video_id")
+    if not Video.is_manifest_id(vid):
+        return {}
+    v = Video.objects.filter(video_id=vid).first()
+    return {"video": vid, "provider": "mux", "video_id": v.mux_playback_id if v and v.playable else ""}
+
+
 def _mini_seed(user, lesson, i, j):
     return f"{user.id}:lesson:{lesson.id}:{i}:{j}"
 
@@ -351,6 +363,7 @@ def _step_payload(user, lesson, i, s, checks, p):
         out["questions"] = [public(q, _mini_seed(user, lesson, i, j)) for j, q in enumerate(step_questions(lesson, i))]
         if kind == "video":
             out["watched"] = bool(p and i in (p.watched or []))
+            out.update(resolve_video(s))
         else:
             out["trap_text"] = TrapCode.objects.filter(code=s.get("code")).values_list("description", flat=True).first() or ""
         return out
