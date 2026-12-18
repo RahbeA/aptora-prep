@@ -24,6 +24,14 @@ COLUMNS = [
 ]
 TYPES = ["STRAT", "UNIT", "EXP", "WALK", "DESMOS", "TRAP"]
 STATUSES = ["planned", "spec_ready", "scripted", "rendered", "uploaded", "published", "retired"]
+# dashes the production rules ban, wherever they appear: em dash, en dash, a double hyphen and their HTML names
+DASHES = ("\u2014", "\u2013", "--", "&mdash;", "&ndash;")
+DASH_NAMES = {"\u2014": "an em dash", "\u2013": "an en dash", "--": "a double hyphen (--)",
+              "&mdash;": "&mdash;", "&ndash;": "&ndash;"}
+# a keyed multiple-choice answer in a spec, e.g. "Answer: B", "- Answer: C (12)", "Answer (revealed in the lesson): D."
+ANSWER = re.compile(r"^\s*[-*]?\s*\**Answer(?: \([^)]*\))?:\**\s*\(?([A-D])[\).,\s]", re.M)
+TABLE_RULE = re.compile(r"^\s*\|?[\s:|-]+\|?\s*$")
+KEY_MIN_ITEMS, KEY_MAX_SHARE, KEY_MIN_SHARE = 8, 0.40, 0.10
 HAS_MUX = {"uploaded", "published"}  # must have a Mux ID; retired may keep one
 NO_MUX = {"planned", "spec_ready", "scripted", "rendered"}
 MINUTES = {"STRAT": (8, 15), "UNIT": (10, 20), "EXP": (3, 6), "WALK": (2, 5), "DESMOS": (2, 5), "TRAP": (1, 2)}
@@ -52,6 +60,14 @@ def is_strategy_unit(unit_id):
 
 def split(v):
     return [x for x in v.split(";") if x]
+
+
+def _int(v):
+    """Priority as a number (an unparseable value sorts last; the row check reports it)."""
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return 99
 
 
 class Validator:
@@ -184,8 +200,9 @@ class Validator:
             self.err(f"{where}: title is empty")
         if len(t) >= 70:
             self.err(f"{where}: title is {len(t)} characters; it must be under 70")
-        if "—" in t:
-            self.err(f"{where}: title has an em dash")
+        for d in DASHES:
+            if d in t:
+                self.err(f"{where}: title has {DASH_NAMES[d]}; use a colon, comma or parentheses")
 
         # target_minutes and priority
         tm = r["target_minutes"]
@@ -210,7 +227,7 @@ class Validator:
             if up:
                 self._check_date(where, st, up)
         elif st:
-            if not sp:
+            if not sp and st != "retired":  # a retired row may never have had a spec
                 self.err(f"{where}: status {st} needs a spec_path")
             self._check_date(where, st, up)
         if st in NO_MUX and mux:
@@ -246,7 +263,7 @@ class Validator:
                     self.err(f"{where}: a video can't depend on itself")
                 elif d not in by_id:
                     self.err(f"{where}: depends_on {d} is not a video in the manifest")
-                elif by_id[d]["priority"] > r["priority"]:
+                elif _int(by_id[d]["priority"]) > _int(r["priority"]):
                     self.err(f"{where}: depends on {d}, which has a lower priority ({by_id[d]['priority']}) "
                              "and would block it")
             graph[r["video_id"]] = [d for d in deps if d in by_id]
@@ -301,6 +318,18 @@ class Validator:
             if count.get(("DESMOS", s), 0) < 1:
                 self.err(f"coverage: Desmos Playbook technique {s} has no DESMOS video")
 
+    def check_key_balance(self):
+        """Per section, once it has KEY_MIN_ITEMS keyed answers, no letter above 40% or below 10%."""
+        for sec, keys in sorted(self.keys.items()):
+            n = len(keys)
+            if n < KEY_MIN_ITEMS:
+                continue
+            for letter in "ABCD":
+                share = sum(1 for _, k in keys if k == letter) / n
+                if share > KEY_MAX_SHARE or share < KEY_MIN_SHARE:
+                    self.err(f"specs ({sec}): {letter} is the key for {share:.0%} of {n} keyed answers; "
+                             f"keep each letter between {KEY_MIN_SHARE:.0%} and {KEY_MAX_SHARE:.0%} by reordering choices")
+
     def check_specs(self, rows):
         spec_dir = os.path.join(self.root, "videos", "specs")
         by_path = {}
@@ -323,8 +352,13 @@ class Validator:
         name = os.path.basename(path)
         with open(path, encoding="utf-8") as fh:
             text = fh.read()
-        if "—" in text:
-            self.err(f"specs/{name}: has an em dash")
+        # front matter fences (---) and markdown table rules (|---|---|) are structure, not dashes in the text
+        body = "\n".join(x for x in text.split("\n") if x.strip() != "---" and not TABLE_RULE.match(x))
+        for d in DASHES:
+            if d in body:
+                self.err(f"specs/{name}: has {DASH_NAMES[d]}; use a colon, comma or parentheses")
+        for m in ANSWER.finditer(text):
+            self.keys.setdefault(row["section"], []).append((name, m.group(1)))
         lines = text.split("\n")
         if not lines or lines[0].strip() != "---" or "---" not in [x.strip() for x in lines[1:]]:
             self.err(f"specs/{name}: must start with a --- front matter block")
@@ -384,7 +418,9 @@ class Validator:
         self.check_depends(rows, by_id)
         self.check_sort(rows)
         self.check_coverage(rows)
+        self.keys = {}
         self.check_specs(rows)
+        self.check_key_balance()
         self.rows = rows
         return self.errors
 

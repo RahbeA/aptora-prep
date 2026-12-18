@@ -252,7 +252,10 @@ function StatChips({ s }: { s: Summary }) {
     return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey); };
   }, [open]);
 
-  const goalLeft = Math.max(0, s.goal_minutes - s.today_minutes);
+  // A goal of 0 counts as 1 minute, as in the backend's streak_info, so 0 of 0 isn't "met" and nothing divides by 0.
+  const goal = Math.max(1, s.goal_minutes);
+  const goalLeft = Math.max(0, goal - s.today_minutes);
+  const goalPct = Math.min(100, Math.round((s.today_minutes / goal) * 100));
   const xpPct = Math.round(((s.xp - s.level_floor) / (s.level_ceiling - s.level_floor)) * 100);
   const chips: { k: StatKey; Icon: LucideIcon; value: string; aria: string; ink: string; on: string }[] = [
     { k: "streak", Icon: Flame, value: String(s.streak), aria: `${s.streak}-day streak`, ink: "text-[#ea8a0c]", on: "border-[#fcd9a0] bg-[#fff7ea]" },
@@ -272,7 +275,7 @@ function StatChips({ s }: { s: Summary }) {
     },
     goal: {
       kicker: "TODAY", kickInk: "text-green-700", head: "bg-[#effcf3]", big: `${s.today_minutes} of ${s.goal_minutes} min`, sub: goalLeft ? `${goalLeft} minutes to hit your goal` : "Goal met for today", mood: goalLeft ? "encouraging" : "proud", intro: "nod",
-      bar: ["Daily goal", `${Math.min(100, Math.round((s.today_minutes / s.goal_minutes) * 100))}%`, Math.min(100, Math.round((s.today_minutes / s.goal_minutes) * 100)), "bg-green-600"],
+      bar: ["Daily goal", `${goalPct}%`, goalPct, "bg-green-600"],
       rows: [["Goals met this week", `${s.week.filter((d) => d.met).length} of 7`]], to: `${paths.onboarding}?step=3`, cta: "Change daily goal",
     },
   };

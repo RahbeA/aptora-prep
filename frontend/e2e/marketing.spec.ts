@@ -2,7 +2,37 @@ import { expect, test, type Page } from "@playwright/test";
 
 // Launch pricing and copy on the public pages (P1). No backend needed.
 const KY = "Every Kentucky public junior takes the ACT in March 2027";
-const pages = ["/", "/pricing", "/preview/home"];
+const pages = ["/", "/pricing", "/preview/home", "/faq", "/parents", "/about", "/act", "/sat", "/blog", "/diagnostics", "/no-such-page"];
+// Claims that were on these pages and don't match the code (P1, P1b). Matched on whole words against the page text,
+// after removing the true sentences below, so honest copy ("There's no free trial") never trips them.
+const allowed = [/there's no free trial/gi, /is there a free trial\?/gi, /no (free )?trial/gi];
+const falseClaims: RegExp[] = [
+  /\btrial\b/i, /\bFamily\b/, /\bPremium\b/, /\bAI tutor\b/i, /\btutor (conversations|chats)\b/i, /\bhint at a time\b/i,
+  /\bcarry (your )?mastery\b/i, /\bcount toward both\b/i, /\bfirst unit of every course\b/i, /\b20 practice questions\b/i,
+  /\bsecond example\b/i, /\b188\b/, /\b3,400\+/, /\b2,800\+/, /\bretake section tests\b/i, /Science and Writing optional/, /\bis on track\b/i,
+  /\bnext week's plan\b/i, /\ball four sections\b/i, /\bdomain-level results\b/i, /\bfull-length practice exams\b/i, /\bScience passages in the real format\b/i, /\bAptora username\b/i, /\bMost students choose\b/i, /\brefund/i, /\$19\b|\$29\b/,
+];
+
+/** Every text node in the body, joined with spaces so words in neighbouring elements stay apart (textContent
+ * glues them, which hides "...<li>Ask about our 7-day trial</li>" from \b). Unlike innerText this also reads
+ * collapsed content such as closed FAQ answers. */
+async function falseClaimsOn(page: Page) {
+  await expect(page.locator("h1").first()).toBeVisible();
+  let text = await page.evaluate(() => {
+    const out: string[] = [];
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      if (!n.parentElement?.closest("script, style, noscript")) out.push(n.nodeValue ?? "");
+    }
+    return out.join(" ");
+  });
+  for (const ok of allowed) text = text.replace(ok, "");
+  return falseClaims.filter((re) => re.test(text)).map(String);
+}
+
+async function expectNoFalseClaims(page: Page) {
+  expect(await falseClaimsOn(page)).toEqual([]);
+}
 
 /** The banner must be the topmost element where its text sits, not hidden under the fixed header. */
 async function expectBannerUncovered(page: Page) {
@@ -25,14 +55,49 @@ for (const width of [1280, 375]) {
     test.use({ viewport: { width, height: 800 } });
 
     for (const path of pages) {
-      test(`${path} has no trial, old plans or pay links`, async ({ page }) => {
+      test(`${path} has no false claims or pay links`, async ({ page }) => {
         await page.goto(path);
-        const body = page.locator("body");
-        await expect(body).not.toContainText(/7-day|free trial of|Premium|Family plan|\$19|\$29/);
+        await expectNoFalseClaims(page);
         // Payments aren't live: no link offers to pay or start a trial.
-        await expect(body.getByRole("link", { name: /trial|buy|subscribe|upgrade|pay/i })).toHaveCount(0);
+        await expect(page.locator("body").getByRole("link", { name: /trial|buy|subscribe|upgrade|pay/i })).toHaveCount(0);
       });
     }
+
+    test("the claim check sees a claim in its own list item", async ({ page }) => {
+      await page.goto("/parents");
+      // Right before a heading, so textContent would read "...7-day trialHeading" and \btrial\b would miss it.
+      await expect(page.locator("main h2").first()).toBeAttached();
+      await page.evaluate(() => {
+        const ul = document.createElement("ul");
+        ul.innerHTML = "<li>Ask about our 7-day trial</li>";
+        document.querySelector("main h2")!.before(ul);
+      });
+      expect(await falseClaimsOn(page)).toContain(String(/\btrial\b/i));
+    });
+
+    for (const path of ["/", "/preview/home"]) {
+      test(`${path} makes no SAT lesson claim`, async ({ page }) => {
+        await page.goto(path);
+        await expect(page.locator("h1").first()).toBeVisible();
+        await expect(page.locator("body")).not.toContainText(/SAT Math mastery|Solving systems by elimination/);
+        const sat = page.getByRole("group", { name: "Choose a test" }).getByRole("button", { name: "SAT" });
+        if (await sat.count()) {
+          await sat.click();
+          await expect(page.locator("#preview-panel")).toContainText("SAT Reading and Writing");
+          await expect(page.locator("#preview-panel")).not.toContainText(/lesson/i);
+        }
+        const learn = page.getByText(/^Short lessons/);
+        if (await learn.count()) await expect(learn.first()).toContainText("SAT after launch");
+      });
+    }
+
+    test("/sat makes no lesson claim", async ({ page }) => {
+      await page.goto("/sat");
+      await expect(page.locator("main")).toContainText("SAT lessons come after launch.");
+      expect((await page.locator("main").innerText()).split("SAT lessons come after launch.").length - 1).toBe(1);
+      await expect(page.locator("#sample")).toHaveCount(0);
+      await expect(page.getByText(/sample lesson|Every lesson is built around one skill/i)).toHaveCount(0);
+    });
 
     test("/pricing shows Free and Pro $25 and the Founding 100", async ({ page }) => {
       await page.goto("/pricing");
