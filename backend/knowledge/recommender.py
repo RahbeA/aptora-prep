@@ -622,6 +622,32 @@ def _gain_functions(ctx, known):
     return (lambda code: 1.0, lambda section, share: share, "weakness")  # value = 1 x (1 - p_known)
 
 
+def cold_start_values(test="ACT"):
+    """(basis, {code: value}): what ranked() values each skill at for a student with no data yet (every skill at
+    the prior). As in _skill_picks, a skill reached as a weak hard prerequisite also carries its dependent's value,
+    because the recommender sends a new student to the prerequisite first. On the ACT with a reference form the
+    values are predicted composite points; otherwise (the SAT, or no form) every skill is worth the same and
+    basis is "weakness". The ops publish queue orders units by this."""
+    known = {}
+    gain, basis = (lambda code: 1.0), "weakness"
+    if test == "ACT":
+        try:
+            g = predictor.gains(known)["skills"]
+            gain, basis = (lambda code: g.get(code, 0.0)), "predicted_points"
+        except predictor.NoReferenceForm:
+            pass
+    values = {}
+    for code, info in content.skills().items():
+        if info.whole_test or not info.section_on(test):
+            continue
+        value = gain(code) * (1 - bkt.P_INIT)
+        values[code] = max(values.get(code, 0.0), value)
+        target = _ready_skill(code, known)
+        if target != code:
+            values[target] = max(values.get(target, 0.0), value)
+    return basis, values
+
+
 def ranked(user, today=None):
     """(context, basis, [Pick, ...] best first). Diagnostic and full-length gates come first when they apply."""
     ctx = context(user, today)
