@@ -24,7 +24,7 @@
       "kind": "trap",
       "label": "Trap spotlight",
       "title": "When x disappears, read what's left.",
-      "code": "wrong_condition",
+      "code": "solution_count",
       "body": "If the x-terms cancel, the leftover statement decides everything. A true statement like -5 = -5 means every x works. A false one like 3 = 8 means none does. Neither means x = 0.",
       "wrong": [
         {
@@ -441,7 +441,7 @@
       "key": {
         "segment": 1,
         "option": 2,
-        "trap": "wrong_condition"
+        "trap": "solution_count"
       },
       "explanation": "Subtracting 6x leaves -4 = 1, which is false for every x."
     },
@@ -478,7 +478,7 @@
       "key": {
         "wrong_step": 2,
         "fix": "-2 = -2 is always true, so every x works: infinitely many solutions",
-        "trap": "wrong_condition"
+        "trap": "solution_count"
       },
       "explanation": "Losing x doesn't mean no solution. The leftover statement decides, and here it's true."
     },

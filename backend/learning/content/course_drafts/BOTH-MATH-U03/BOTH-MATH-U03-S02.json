@@ -24,7 +24,7 @@
       "kind": "trap",
       "label": "Trap spotlight",
       "title": "Same slope isn't the whole story: compare the constants too.",
-      "code": "wrong_condition",
+      "code": "solution_count",
       "body": "Two lines with the same slope never cross unless they're the same line. When the slopes match, compare the intercepts (or the constants) before you decide between no solution and infinitely many.",
       "wrong": [
         {
@@ -440,7 +440,7 @@
       "key": {
         "segment": 1,
         "option": 0,
-        "trap": "wrong_condition"
+        "trap": "solution_count"
       },
       "explanation": "Tripling 2x + 7y = 3 gives 6x + 21y = 9 exactly, so it's one line and every point on it is a solution."
     },
@@ -477,7 +477,7 @@
       "key": {
         "wrong_step": 2,
         "fix": "Both equations describe one line, and every point on it works: infinitely many solutions",
-        "trap": "wrong_condition"
+        "trap": "solution_count"
       },
       "explanation": "Parallel lines need matching slopes and different constants. Here the constants match too."
     },
