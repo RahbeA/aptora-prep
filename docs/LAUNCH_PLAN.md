@@ -367,3 +367,4 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · T3d · #88 · Desmos polish: graph size counted the way the frame counts it, refused saves show the amber bar.
 - 2026-12-18 · L2 · #100 · record_study fires daily_goal_hit live, once per day, with no double fire.
 - 2026-12-18 · L1-read · #75 · Last four ACT Reading draft lessons (ranks 205–208); the Fairview passage carries the exact made-up-study note.
+- 2026-12-18 · L5-lessons-math · #52 · 44 BOTH Math draft lessons (Lane 4); content pre-check 76/76 keys matched; every trap code is a MATH code.
