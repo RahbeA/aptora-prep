@@ -163,7 +163,7 @@ function restoreTool(t: TestTools, from: TestTools, u: ToolUpdate): TestTools {
 
 /** Tool state for one sitting, saved to the server as it changes: one save at a time per question or passage,
  * newest change wins, and a refused save puts that question or passage back to what was last saved. */
-export function useTestTools(initial: TestTools | undefined, send: (u: ToolUpdate) => Promise<unknown>, onError: (msg: string) => void) {
+export function useTestTools(initial: TestTools | undefined, send: (u: ToolUpdate, signal: AbortSignal) => Promise<unknown>, onError: (msg: string) => void) {
   const [tools, setTools] = useState<TestTools>(() => empty(initial));
   const seeded = useRef(initial);
   const confirmed = useRef<TestTools>(empty(initial)); // what the server has
@@ -179,7 +179,7 @@ export function useTestTools(initial: TestTools | undefined, send: (u: ToolUpdat
   const [save] = useState(() =>
     createKeyedSaver<ToolUpdate>({
       key: (u) => (u.tool === "eliminated" ? `e:${u.question}` : `h:${u.passage}`),
-      send: (u) => live.current.send(u),
+      send: (u, signal) => live.current.send(u, signal),
       saved: (u) => {
         confirmed.current = applyTool(confirmed.current, u);
       },

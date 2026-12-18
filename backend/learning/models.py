@@ -867,6 +867,9 @@ class Answer(models.Model):
     time_ms = models.PositiveIntegerField(null=True, blank=True)
     guessed = models.BooleanField(default=False)
     created_at = models.DateTimeField(default=timezone.now, db_index=True)
+    # Last save: a changed or resent answer moves it; queryset .update() calls (grading) don't. Blank on rows
+    # from before it existed. A timed-out ACT section counts study time up to its last answer saved (services).
+    updated_at = models.DateTimeField(auto_now=True, null=True, blank=True)
 
     class Meta:
         ordering = ["-created_at", "-id"]
