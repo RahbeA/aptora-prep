@@ -376,3 +376,4 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · C-traps2 · #102 · Trap codes outside their section fixed (33 on course-ui plus review retags); general math codes made BOTH; 0 warnings on course-ui.
 - 2026-12-18 · C-traps · #101 · Lesson validator warns when a trap code doesn't fit the lesson's test and section; becomes an error once #87 is clean.
 - 2026-12-18 · T3-block · #73 · Desmos lesson block: inline calculator, graph checks and a typed fallback in lessons (practice-only).
+- 2026-12-18 · L3-tests · #76 · 182 edge tests for K0, KM-core and A1 plus the K0 isdigit fix; one expectedFailure (N1 event name) stays until #80 merges, and #80 must drop it in the same push.
