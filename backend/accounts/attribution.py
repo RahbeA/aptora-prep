@@ -40,8 +40,15 @@ _EMAIL = re.compile(r"[^\s@/]+@[^\s@/]+\.[a-z]{2,}", re.IGNORECASE)
 
 
 def _has_email(value):
-    # Also catch a percent-encoded address, e.g. /u/sam%40gmail.com.
-    return bool(_EMAIL.search(value) or _EMAIL.search(unquote(value, errors="replace")))
+    # Also catch percent-encoded addresses, e.g. /u/sam%40gmail.com, even when encoded more than once.
+    for _ in range(4):
+        if _EMAIL.search(value):
+            return True
+        decoded = unquote(value, errors="replace")
+        if decoded == value:
+            return False
+        value = decoded
+    return bool(_EMAIL.search(value))
 
 
 def _text(value, max_len):
@@ -62,7 +69,8 @@ def _referrer(value):
         parts = urlsplit(value)
         if parts.scheme not in ("http", "https") or not parts.hostname:
             return ""
-        host = parts.hostname + (f":{parts.port}" if parts.port else "")  # .port raises on a bad port
+        host = f"[{parts.hostname}]" if ":" in parts.hostname else parts.hostname  # keep IPv6 brackets
+        host += f":{parts.port}" if parts.port else ""  # .port raises on a bad port
     except ValueError:
         return ""
     return f"{parts.scheme}://{host}{parts.path}"[: MAX_LEN["referrer"]]
@@ -97,16 +105,32 @@ def from_cookie(request) -> dict:
     return clean(data)
 
 
+def safe_from_cookie(request) -> dict:
+    """from_cookie that never raises: on any error, blanks. Logs the error type only (no values)."""
+    try:
+        return from_cookie(request)
+    except Exception as exc:
+        logger.warning("Ignoring unreadable attribution cookie: %s", type(exc).__name__)
+        return clean({})
+
+
 def record_signup_source(user, request):
-    """Store the first-touch values for a brand-new account. Call inside its creation transaction."""
+    """Store the first-touch values for a brand-new account. Call inside its creation transaction.
+
+    Attribution must never block an account: a database error here is rolled back to a savepoint,
+    logged by type only, and the account is still created (without a SignupSource). Returns None then.
+    """
+    from django.db import DatabaseError, transaction
+
     from .models import SignupSource
 
+    values = safe_from_cookie(request)
     try:
-        values = from_cookie(request)
-    except Exception as exc:  # attribution must never block an account; log the type only (no values)
-        logger.warning("Ignoring unreadable attribution cookie: %s", type(exc).__name__)
-        values = clean({})
-    return SignupSource.objects.create(user=user, **values)
+        with transaction.atomic():
+            return SignupSource.objects.create(user=user, **values)
+    except DatabaseError as exc:
+        logger.warning("Could not store signup source: %s", type(exc).__name__)
+        return None
 
 
 def source_for(user) -> str:

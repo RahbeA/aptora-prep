@@ -6,12 +6,18 @@ Items come from `recommender.ranked()` in rank order, each with its length:
 - mistake review: the due items' `est_seconds` (else the section's official pace), up to 10 items;
 - timed sets: 10 questions at the section's pace;
 - games: 2 minutes.
-Greedy fill: an item goes in if the plan stays within the daily goal plus SLACK_SHARE; one item per skill.
-Then, if at least TOP_UP_MIN_MINUTES are left, a skill-practice set is sized to the rest: the largest practice
-length (5, 10 or 20 questions) whose questions at the section's pace fit the remainder (plus one minute).
-If nothing fits, the plan is the single best item, so there is always something to do. The diagnostic and a
-due full-length test are the whole plan on their own (recommender gates).
+The budget is what's left of today's goal, the same as next-up uses (`ctx.slot`: the remaining minutes, at
+least 10). The hard limit is floor(budget x 1.15), and nothing chosen here goes past it:
+- greedy fill in rank order, one item per skill, while the plan stays within the limit;
+- then, if at least TOP_UP_MIN_MINUTES of the budget are left, a skill-practice set sized to the rest: the
+  largest practice length (5, 10 or 20 questions) whose questions at the section's pace fit the remainder plus
+  one minute of rounding, and still fit inside the limit;
+- if nothing fits, the plan is empty for today (next-up still offers its single pick).
+The two recommender gates are the exception: the diagnostic and a due full-length test are the whole plan on
+their own and may run past the limit, because each is one item the student starts deliberately.
 """
+import math
+
 from . import bkt, content, recommender
 from .flags import is_on
 
@@ -23,8 +29,14 @@ PRACTICE_LENGTHS = (20, 10, 5)  # learning.practice.LENGTHS, largest first
 GATES = ("diagnostic", "full_length")
 
 
-def _top_up(ctx, catalog, known, left, used_skills):
-    """A practice set on the weakest skill with practice questions, sized to `left` minutes, or None."""
+def limit_for(budget):
+    """The hard cap on a plan's minutes: floor(budget x 1.15)."""
+    return math.floor(budget * (1 + SLACK_SHARE))
+
+
+def _top_up(ctx, catalog, known, left, room, used_skills):
+    """A practice set on the weakest skill with practice questions, sized to `left` minutes (plus the rounding
+    minute) and never longer than `room`, the minutes left under the hard limit. None if nothing fits."""
     candidates = []
     for code, info in content.skills().items():
         if info.whole_test or not info.section_on(ctx.test) or known.get(code, bkt.P_INIT) >= recommender.WORKING_BELOW:
@@ -38,7 +50,7 @@ def _top_up(ctx, catalog, known, left, used_skills):
     info = content.skill(code)
     for n in PRACTICE_LENGTHS:
         minutes = recommender.practice_minutes(ctx.test, info, n)
-        if minutes <= left + TOP_UP_ROUNDING:
+        if minutes <= min(left + TOP_UP_ROUNDING, room):
             return recommender.Pick(
                 "practice", f"Practice: {info.title}",
                 f"A {n}-question set on {info.title} fills the rest of your {ctx.daily_minutes}-minute goal.",
@@ -48,16 +60,16 @@ def _top_up(ctx, catalog, known, left, used_skills):
 
 def build(user, today=None):
     ctx, basis, picks = recommender.ranked(user, today)
-    budget = ctx.daily_minutes
-    slack = max(1, round(budget * SLACK_SHARE))
+    budget = ctx.slot
+    limit = limit_for(budget)
     if picks and picks[0].kind in GATES:
-        chosen = [picks[0]]
+        chosen = [picks[0]]  # a gate is the whole plan, even past the limit (one item the student starts)
     else:
         chosen, used, skills = [], 0, set()
         for p in picks:
             if p.minutes is None or (p.skill and p.skill in skills):
                 continue
-            if used + p.minutes <= budget + slack:
+            if used + p.minutes <= limit:
                 chosen.append(p)
                 used += p.minutes
                 if p.skill:
@@ -66,17 +78,17 @@ def build(user, today=None):
         if left >= TOP_UP_MIN_MINUTES:
             from .services import p_known_map
 
-            extra = _top_up(ctx, recommender.Catalog(user), p_known_map(user), left, skills)
+            extra = _top_up(ctx, recommender.Catalog(user, ctx.test), p_known_map(user), left, limit - used, skills)
             if extra:
                 chosen.append(extra)
-        if not chosen and picks:
-            chosen = [picks[0]]
     items = [p.as_dict() for p in chosen]
     return {
         "enabled": True,
         "test": ctx.test,
         "basis": basis,
-        "daily_minutes": budget,
+        "daily_minutes": ctx.daily_minutes,
+        "budget_minutes": budget,
+        "limit_minutes": limit,
         "done_minutes": ctx.done_minutes,
         "total_minutes": sum(i["minutes"] or 0 for i in items),
         "items": items,

@@ -25,7 +25,7 @@ export function SectionTabs({ group, badges = {} }: { group: keyof typeof GROUPS
   return (
     <nav aria-label="Section" className="flex flex-wrap gap-1.5">
       {GROUPS[group].map((t) => {
-        const on = pathname === t.to || pathname.startsWith(`${t.to}/`) || (t.key === "goals" && pathname.startsWith(paths.achievements));
+        const on = pathname === t.to || pathname.startsWith(`${t.to}/`) || (t.key === "goals" && pathname.startsWith(paths.achievements)) || (t.key === "assessments" && pathname.startsWith("/app/act-test"));
         const badge = badges[t.key];
         return (
           <Link
