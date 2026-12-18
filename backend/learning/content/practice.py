@@ -147,7 +147,7 @@ PRACTICE = [
      "passage": "The Atacama Desert in northern Chile is one of the driest places on Earth; some weather stations there "
                 "have gone years without recording measurable rain. ______ researchers have found communities of "
                 "bacteria living a few centimeters beneath the surface, where trace moisture collects in the soil.",
-     "prompt": "Which choice completes the text with the most logical transition?",
+     "prompt": "Which transition fits best here?",
      "choices": ["Similarly,", "Even so,", "For example,", "Therefore,"], "answer": 1,
      "explanation": "The first sentence suggests the desert is too dry for life; the second shows life anyway. That's a contrast: \"Even so.\"",
      "feedback": {"0": "\"Similarly\" signals a parallel idea, but bacteria living there is the opposite of what dryness predicts.",
@@ -156,7 +156,7 @@ PRACTICE = [
     {"slug": "sat-pq-tr-2", "skill": "sat-transitions", "difficulty": "medium",
      "passage": "Most bees stop foraging when it rains, since wet wings make flying harder. ______ researchers have "
                 "observed some bumblebees collecting nectar during light drizzle.",
-     "prompt": "Which choice completes the text with the most logical transition?",
+     "prompt": "Which transition fits best here?",
      "choices": ["As a result,", "In addition,", "However,", "For this reason,"], "answer": 2,
      "explanation": "Foraging in drizzle goes against the usual pattern in the first sentence: a contrast.",
      "feedback": {"0": "Wet wings don't cause bees to forage in the rain. That would be a result.",
@@ -165,7 +165,7 @@ PRACTICE = [
     {"slug": "sat-pq-tr-3", "skill": "sat-transitions", "difficulty": "easy",
      "passage": "The town's first public library opened in a converted bakery in 1910. ______ in 1932, a second branch "
                 "opened across the river.",
-     "prompt": "Which choice completes the text with the most logical transition?",
+     "prompt": "Which transition fits best here?",
      "choices": ["Later,", "However,", "For instance,", "Similarly,"], "answer": 0,
      "explanation": "The second sentence comes after the first in time: a sequence. \"Later\" fits.",
      "feedback": {"1": "Nothing is being contrasted; one event simply follows another.",
@@ -174,7 +174,7 @@ PRACTICE = [
     {"slug": "sat-pq-tr-4", "skill": "sat-transitions", "difficulty": "hard",
      "passage": "Many early portrait photographs show subjects with stiff, unsmiling faces. ______ exposure times in the "
                 "1840s could last several seconds, and holding a smile that long without blurring was difficult.",
-     "prompt": "Which choice completes the text with the most logical transition?",
+     "prompt": "Which transition fits best here?",
      "choices": ["Nevertheless,", "For example,", "Instead,", "After all,"], "answer": 3,
      "explanation": "The second sentence explains why the first is true. \"After all\" introduces that kind of supporting reason.",
      "feedback": {"0": "\"Nevertheless\" signals a contrast, but long exposures support the stiff expressions.",
@@ -183,7 +183,7 @@ PRACTICE = [
     # ---- SAT R&W · Boundaries ----
     {"slug": "sat-pq-bd-1", "skill": "sat-boundaries", "difficulty": "medium",
      "passage": "The city museum opened in ______ it has hosted more than 400 exhibitions.",
-     "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+     "prompt": "Which choice correctly completes the text?",
      "choices": ["1974,", "1974, and since then,", "1974 since then", "1974 and, since then"], "answer": 1,
      "explanation": "Two complete sentences need a comma plus a conjunction (or a period or semicolon). \", and since then,\" does that.",
      "feedback": {"0": "A comma alone between two sentences is a comma splice.",
@@ -191,7 +191,7 @@ PRACTICE = [
                   "3": "The comma belongs before \"and,\" not after it."}},
     {"slug": "sat-pq-bd-2", "skill": "sat-boundaries", "difficulty": "easy",
      "passage": "The recipe needs only three ______ flour, sugar, and butter.",
-     "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+     "prompt": "Which choice correctly completes the text?",
      "choices": ["ingredients;", "ingredients:", "ingredients, such as:", "ingredients"], "answer": 1,
      "explanation": "A colon introduces a list after a complete sentence.",
      "feedback": {"0": "A semicolon needs a complete sentence after it. A list isn't one.",
@@ -200,7 +200,7 @@ PRACTICE = [
     {"slug": "sat-pq-bd-3", "skill": "sat-boundaries", "difficulty": "hard",
      "passage": "Marie Curie, the first person to win Nobel Prizes in two different ______ studied radioactivity for most "
                 "of her career.",
-     "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+     "prompt": "Which choice correctly completes the text?",
      "choices": ["sciences;", "sciences", "sciences,", "sciences—"], "answer": 2,
      "explanation": "The phrase after \"Curie,\" is extra information. It opened with a comma, so it must close with one.",
      "feedback": {"0": "A semicolon would cut the subject \"Marie Curie\" off from its verb \"studied.\"",
@@ -208,7 +208,7 @@ PRACTICE = [
                   "3": "A dash can't close a phrase that a comma opened."}},
     {"slug": "sat-pq-bd-4", "skill": "sat-boundaries", "difficulty": "medium",
      "passage": "The storm knocked out power across the ______ worked through the night to restore it.",
-     "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+     "prompt": "Which choice correctly completes the text?",
      "choices": ["city, crews", "city; crews", "city crews", "city, and, crews"], "answer": 1,
      "explanation": "Both halves are complete sentences, so a semicolon can join them.",
      "feedback": {"0": "A comma alone between two sentences is a comma splice.",
