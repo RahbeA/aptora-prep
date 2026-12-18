@@ -251,12 +251,12 @@ class ManifestCorruption(unittest.TestCase):
         self.assertCaught("status is empty; a row with no spec yet is status=planned")
 
     def test_planned_with_spec_path(self):
-        self.row("ACT-ENG-U00-S01-EXP-01")["spec_path"] = "content/videos/specs/ACT-ENG-U00-S01-EXP-01.md"
+        self.row("SAT-RW-U00-S01-EXP-01")["spec_path"] = "content/videos/specs/SAT-RW-U00-S01-EXP-01.md"
         self.save()
         self.assertCaught("a planned row (no spec yet) has an empty spec_path")
 
     def test_spec_ready_needs_spec_path(self):
-        r = self.row("ACT-ENG-U00-S01-EXP-01")
+        r = self.row("SAT-RW-U00-S01-EXP-01")
         r["status"], r["updated_at"] = "spec_ready", "2026-12-20"
         self.save()
         self.assertCaught("status spec_ready needs a spec_path")
@@ -318,24 +318,24 @@ class ManifestCorruption(unittest.TestCase):
 
     # ---- specs ----
     def test_valid_spec_passes(self):
-        r = self.row("ACT-ENG-U90-STRAT-01")
+        r = self.row("SAT-RW-U90-STRAT-01")
         self.spec_ready(r)
         self.write_spec(r)
         self.save()
         self.assertEqual(self.errors(), [])
 
     def test_spec_path_missing_file(self):
-        self.spec_ready(self.row("ACT-ENG-U90-STRAT-01"))
+        self.spec_ready(self.row("SAT-RW-U90-STRAT-01"))
         self.save()
-        self.assertCaught("spec_path content/videos/specs/ACT-ENG-U90-STRAT-01.md doesn't exist")
+        self.assertCaught("spec_path content/videos/specs/SAT-RW-U90-STRAT-01.md doesn't exist")
 
     def test_spec_without_row(self):
-        r = self.row("ACT-ENG-U90-STRAT-01")
+        r = self.row("SAT-RW-U90-STRAT-01")
         self.write_spec(r)  # the row still has no spec_path
-        self.assertCaught("specs/ACT-ENG-U90-STRAT-01.md: has 0 manifest rows pointing to it")
+        self.assertCaught("specs/SAT-RW-U90-STRAT-01.md: has 0 manifest rows pointing to it")
 
     def test_spec_headings_out_of_order(self):
-        r = self.row("ACT-ENG-U90-STRAT-01")
+        r = self.row("SAT-RW-U90-STRAT-01")
         self.spec_ready(r)
         text = SPEC.format(skills=", ".join(r["skill_ids"].split(";")), **r)
         text = text.replace("## Goal", "## TEMP").replace("## Concepts", "## Goal").replace("## TEMP", "## Concepts")
@@ -344,14 +344,14 @@ class ManifestCorruption(unittest.TestCase):
         self.assertCaught("headings are")
 
     def test_spec_front_matter_mismatch(self):
-        r = self.row("ACT-ENG-U90-STRAT-01")
+        r = self.row("SAT-RW-U90-STRAT-01")
         self.spec_ready(r)
         self.write_spec(r, SPEC.format(skills=", ".join(r["skill_ids"].split(";")), **{**r, "priority": "2"}))
         self.save()
-        self.assertCaught("priority is '2' but the manifest says '1'")
+        self.assertCaught("priority is '2' but the manifest says '3'")
 
     def test_spec_unknown_trap_code(self):
-        r = self.row("ACT-ENG-U90-STRAT-01")
+        r = self.row("SAT-RW-U90-STRAT-01")
         self.spec_ready(r)
         self.write_spec(r, SPEC.format(skills=", ".join(r["skill_ids"].split(";")), **r).replace(
             "`wrong_quantity`", "`made_up_trap`"))
