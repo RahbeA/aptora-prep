@@ -50,7 +50,7 @@ None
 
 ### On the ACT / On the SAT
 - On the ACT: the transition is an underlined portion inside an essay passage. Choice A is NO CHANGE. Read the sentence before it in the essay, and sometimes the whole paragraph.
-- On the SAT: a short text of one to a few sentences has a blank, and the question reads "Which transition fits best here?" There is no NO CHANGE option. Everything you need is in the short text.
+- On the SAT: a short text of one to a few sentences has a blank, and the question asks which transition is most logical. There is no NO CHANGE option. Everything you need is in the short text.
 
 ## Worked examples
 ### Worked example 1 (ACT format, easy)

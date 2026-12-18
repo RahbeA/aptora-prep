@@ -42,7 +42,7 @@ BOTH-ENG-U01-S01-EXP-01
 
 ### On the ACT / On the SAT
 - On the ACT this transition is underlined in an essay with NO CHANGE as choice A, as shown here.
-- On the SAT the same logic is tested as a short text with a blank and the question "Which transition fits best here?" There is no NO CHANGE choice.
+- On the SAT the same logic is tested as a short text with a blank, and the question asks which transition is most logical. There is no NO CHANGE choice.
 
 ## Worked examples
 ### Worked problem (test level, ACT format)
@@ -72,14 +72,14 @@ Why the others are wrong: A gets the time relationship wrong and hides the cause
 - 0:50 A timeline from 2015 to 2022 with an arrow labeled "caused" from the first box to the second.
 - 1:15 Ace (official rig) points at A and mimes two clocks side by side ("at the same time"); the timeline shows the seven-year gap and the clocks fall apart. Each wrong choice gets a family tag: A "time (same moment)", B "contrast", D "restatement", C "cause and effect".
 - 2:15 Choice C slides into the blank and the sentence reads through with a highlight sweep.
-- 2:30 Split card: "On the ACT: underlined, NO CHANGE is A" and "On the SAT: blank, 'Which transition fits best here?'".
+- 2:30 Split card: "On the ACT: underlined, NO CHANGE is A" and "On the SAT: a blank; pick the most logical transition".
 - 2:45 Recap and practice prompt. Ace waves a small "result" flag once (the only celebration).
 
 ## Desmos segment
 None
 
 ## Practice prompt
-SAT format: "The new subway line was expected to reduce traffic downtown. ______ traffic on Main Street fell by 20 percent in the line's first year. Which transition fits best here?"
+SAT-style practice in our own words: "The new subway line was expected to reduce traffic downtown. ______ traffic on Main Street fell by 20 percent in the line's first year. Which transition fits best here?"
 - A. Indeed,
 - B. However,
 - C. Instead,

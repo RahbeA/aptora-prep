@@ -271,11 +271,18 @@ BANNED = ("which choice completes the text so that it conforms to the convention
           "which choice completes the text with the most logical transition")
 
 
+BANNED_SUFFIXES = (".json", ".py", ".md", ".csv", ".txt")
+# The closing quote of one literal, then whitespace or line continuations, then the opening quote
+# (with any prefix) of the next. Removing it joins "a " "b" into "a b".
+ADJACENT_LITERALS = re.compile(r"""["'](?:\s|\\\n)*[rRbBfFuU]{0,2}["']""")
+
+
 def banned(paths):
-    """[(file name, phrase)] for every official phrase in BANNED found in a scanned file or anywhere in
-    backend/learning/content (case and spacing ignored)."""
+    """[(file name, phrase)] for every official phrase in BANNED found in a scanned file or in any .json,
+    .py, .md, .csv or .txt file under backend/learning/content (case and spacing ignored). In .py files,
+    adjacent string literals ("..." "...") are joined first, as Python joins them."""
     out, seen = [], set()
-    for p in list(paths) + sorted(str(f) for f in CORPUS.rglob("*") if f.suffix in (".json", ".py", ".md")):
+    for p in list(paths) + sorted(str(f) for f in CORPUS.rglob("*") if f.suffix in BANNED_SUFFIXES):
         if p in seen:
             continue
         seen.add(p)
@@ -285,6 +292,8 @@ def banned(paths):
                 text = "\n".join(json_strings(json.loads(text)))
             except ValueError:
                 pass
+        elif p.endswith(".py"):
+            text = ADJACENT_LITERALS.sub("", text)
         text = " ".join(text.replace("\\n", " ").lower().split())
         out += [(Path(p).name, b) for b in BANNED if b in text]
     return out
