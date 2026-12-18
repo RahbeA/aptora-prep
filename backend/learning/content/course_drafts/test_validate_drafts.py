@@ -117,7 +117,7 @@ class DraftCorruption(unittest.TestCase):
 
     def test_dash_lesson_allows_em_dashes_only_in_test_text(self):
         l = self.load()
-        sid = l["skill_ids"][0]
+        sid = l["slug"]
         vd.DASH_LESSONS.add(sid)
         try:
             q = next(q for q in l["questions"] if q.get("kind") == "mcq")
@@ -139,6 +139,51 @@ class DraftCorruption(unittest.TestCase):
             self.assertCaught("contains an em dash")
         finally:
             vd.DASH_LESSONS.discard(sid)
+
+    def test_dash_lesson_rejects_dashes_outside_allowed_fields(self):
+        sid = self.load()["slug"]
+        vd.DASH_LESSONS.add(sid)
+        try:
+            def mcq(l):
+                return next(q for q in l["questions"] if q.get("kind") == "mcq")
+
+            def worked(l):
+                return next(st for st in l["steps"] if st.get("kind") == "worked")
+
+            def cheat(l):
+                return next(st for st in l["steps"] if st.get("kind") == "cheatsheet")["sections"][0]["items"][0]
+
+            l = self.load()
+            worked(l)["setup"]["quote"] = "The fog\u2014thick and gray\u2014rolled in."
+            self.save(l)
+            self.assertEqual(self.errors(), [], "a worked-example quote may use em dashes")
+            for name, edit in (
+                ("worked step m", lambda l: worked(l)["steps"][0].__setitem__("m", "a\u2014b")),
+                ("feedback", lambda l: mcq(l)["feedback"].__setitem__(next(iter(mcq(l)["feedback"])), "a\u2014b")),
+                ("cheat sheet", lambda l: cheat(l).__setitem__("d", "a\u2014b")),
+                ("flashcard", lambda l: l["flashcards"][0].__setitem__("back", "a\u2014b")),
+            ):
+                with self.subTest(name):
+                    l = self.load()
+                    edit(l)
+                    self.save(l)
+                    self.assertCaught("contains an em dash")
+            l = self.load()
+            mcq(l)["choices"][0] += " a--b"
+            self.save(l)
+            self.assertCaught("contains a double hyphen (--)")
+        finally:
+            vd.DASH_LESSONS.discard(sid)
+
+    def test_dash_allowlist_keys_off_the_slug(self):
+        l = self.load()
+        vd.DASH_LESSONS.add(l["skill_ids"][0])  # a skill ID alone must not open the allowlist
+        try:
+            next(q for q in l["questions"] if q.get("kind") == "mcq")["prompt"] += " a\u2014b"
+            self.save(l)
+            self.assertCaught("contains an em dash")
+        finally:
+            vd.DASH_LESSONS.discard(l["skill_ids"][0])
 
     def test_em_dash_fails_outside_dash_lessons(self):
         l = self.load()

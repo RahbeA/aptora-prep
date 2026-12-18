@@ -50,7 +50,7 @@ from validate_manifest import DASH_NAMES, DASHES  # noqa: E402
 # Lessons that teach the dash itself: em dashes are allowed in the text a student reads as test content
 # (passages, stems, choices, worked-example quotes, sentence parts), never in explanations, hints, feedback
 # or the idea step, which describe the mark in words ("a pair of dashes").
-DASH_LESSONS = {"BOTH-ENG-U03-S06"}
+DASH_LESSONS = {"both-eng-dashes-and-parentheses"}  # lesson slugs (BOTH-ENG-U03-S06)
 DASH_FIELDS = {"passage", "prompt", "choices", "quote", "segments", "options", "sentences"}
 
 KEY_MIN_ITEMS, KEY_MAX_SHARE, KEY_MIN_SHARE = 8, 0.40, 0.10
@@ -70,7 +70,7 @@ def _strings(o):
 def _dash_checked_text(lesson):
     """The lesson's text that must be dash-free: everything, except, in a DASH_LESSONS lesson, the em dashes in
     DASH_FIELDS of its questions and worked examples."""
-    if not (set(lesson.get("skill_ids") or []) & DASH_LESSONS):
+    if lesson.get("slug") not in DASH_LESSONS:
         return "\n".join(_strings(lesson))
 
     def walk(o, allow):
