@@ -84,6 +84,7 @@ class SkillEvent(models.Model):
     correct = models.BooleanField()
     source = models.CharField(max_length=12, choices=Source.choices)
     seconds = models.PositiveIntegerField(null=True, blank=True)
+    choices = models.PositiveSmallIntegerField(null=True, blank=True)  # as decided by game_choices (0 typed); null on older rows: the backfill asks game_choices(game, None)
     round = models.ForeignKey(EventRound, null=True, blank=True, on_delete=models.CASCADE, related_name="events")
     applied = models.BooleanField(default=True)  # False: over a per-skill cap (per round or per day), logged only
     created_at = models.DateTimeField(default=timezone.now, db_index=True)
@@ -99,3 +100,33 @@ class AppliedAnswer(models.Model):
 
     answer = models.OneToOneField("learning.Answer", on_delete=models.CASCADE, related_name="+")
     applied_at = models.DateTimeField(default=timezone.now)
+
+
+class DailyGoalHit(models.Model):
+    """The student reached their daily goal on `date` (local day). One row per day, so `daily_goal_hit` is
+    tracked once however many requests notice it."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    date = models.DateField()
+    goal_minutes = models.PositiveSmallIntegerField()
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user", "date"], name="one_goal_hit_per_day")]
+
+
+class ContentReport(models.Model):
+    """One run of the weekly content-feedback job (knowledge/feedback.py): per-question and per-lesson stats
+    with review flags. Only the newest feedback.KEEP_REPORTS runs are kept. The ops console reads the latest
+    and serves it as CSV; `knowledge_item_stats --out DIR` also writes CSV files, but only when asked."""
+
+    created_at = models.DateTimeField(default=timezone.now, db_index=True)
+    window_start = models.DateTimeField()
+    window_end = models.DateTimeField()
+    items = models.JSONField(default=list)
+    lessons = models.JSONField(default=list)
+    flagged_items = models.PositiveIntegerField(default=0)
+    flagged_lessons = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["-created_at"]
