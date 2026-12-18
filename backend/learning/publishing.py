@@ -29,9 +29,10 @@ def _questions(lesson, status):
 
 
 def foreign_drafts(lesson):
-    """Draft questions the lesson's steps name that belong to another lesson's skills."""
+    """Draft questions the lesson's steps name that belong to another lesson's skills. An archived draft doesn't
+    count: publishing never brings one back, so there's nothing for its own lesson to publish first."""
     refs = set(question_refs(lesson.steps or []))
-    return sorted(Question.all_objects.filter(slug__in=refs, status=DRAFT).exclude(skill__in=lesson.skills.all())
+    return sorted(Question.all_objects.filter(slug__in=refs, status=DRAFT, archived=False).exclude(skill__in=lesson.skills.all())
                   .values_list("slug", flat=True))
 
 

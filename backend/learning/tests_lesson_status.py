@@ -280,6 +280,17 @@ class DraftQuestionAndPublishTests(TestCase):
         self.qs[0].refresh_from_db()
         self.assertEqual(self.qs[0].status, "draft")
 
+    def test_an_archived_draft_from_another_lesson_doesnt_block(self):
+        from learning.models import Question
+        from learning.publishing import unpublishable
+
+        other = Lesson.objects.exclude(pk=self.lesson.pk).exclude(steps=[]).first()
+        Lesson.all_objects.filter(pk=other.pk).update(
+            status=Lesson.Status.DRAFT, steps=other.steps + [{"kind": "check", "label": "Check", "question": self.qs[0].slug}])
+        other.refresh_from_db()
+        Question.all_objects.filter(pk=self.qs[0].pk).update(archived=True)
+        self.assertEqual(unpublishable(other), [])
+
     def test_a_saved_question_doesnt_open_in_the_tutor_once_its_lesson_is_unpublished(self):
         from learning.models import ReviewItem
         from learning.publishing import set_lesson_status
