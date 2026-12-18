@@ -1,0 +1,598 @@
+{
+  "slug": "both-math-circumference-and-area-of-circles",
+  "title": "Circumference and area of circles",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U11",
+  "skill_ids": [
+    "BOTH-MATH-U11-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "shape"
+  ],
+  "videos": [
+    "BOTH-MATH-U11-S01-EXP-01",
+    "BOTH-MATH-U11-S01-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Check whether you were given the radius or the diameter.",
+      "code": "wrong_quantity",
+      "body": "Both formulas use the radius, but questions often give the diameter. Plugging the diameter into πr^2 makes the area four times too big, and that answer is always waiting in the choices.",
+      "wrong": [
+        {
+          "m": "A circle has a diameter of 14. What is its area?",
+          "note": "the question"
+        },
+        {
+          "m": "π(14)^2 = 196π",
+          "note": "used the diameter as r"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "r = 7, so π(7)^2 = 49π",
+          "note": "halve the diameter first"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Circumference",
+          "d": "C = 2πr = πd"
+        },
+        {
+          "t": "Area",
+          "d": "A = πr^2, always with the radius"
+        },
+        "Given d? Halve it before squaring.",
+        "Given the area? Divide by π, then take the square root to get r."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Everything starts from the radius.",
+      "body": [
+        "**Circumference** is the distance around: C = 2πr, or πd since the diameter d = 2r. It's a length, so its units are plain (cm).",
+        "**Area** is the space inside: A = πr^2. It's measured in square units (cm^2). Only the radius is squared, never π.",
+        "**Going backward:** from C, r = C / (2π). From A, r = the square root of A/π. Find r first, then whatever else is asked.",
+        "**Scaling:** double the radius and the circumference doubles, but the area multiplies by 4. Triple it and the area multiplies by 9."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Given",
+            "Radius",
+            "Circumference",
+            "Area"
+          ],
+          "rows": [
+            [
+              "r = 5",
+              "5",
+              "10π",
+              "25π"
+            ],
+            [
+              "d = 18",
+              "9",
+              "18π",
+              "81π"
+            ],
+            [
+              "A = 36π",
+              "6",
+              "12π",
+              "36π"
+            ],
+            [
+              "C = 22π",
+              "11",
+              "22π",
+              "121π"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** the SAT reference sheet gives both formulas; the ACT doesn't, so memorize them. Answers are usually left in terms of π, so don't multiply by 3.14 unless the choices are decimals."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Circumference and area of circles",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U11-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "C = 2πr = πd. A = πr^2.",
+        "Given the diameter, halve it before you square.",
+        "From area or circumference, solve for r first.",
+        "Double the radius: circumference x 2, area x 4."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Circle explorer",
+      "engine": "shape",
+      "prompt": "Change the radius and watch the circumference and area.",
+      "config": {
+        "modes": [
+          "circle"
+        ],
+        "start": {
+          "mode": "circle",
+          "r": 2
+        },
+        "goals": [
+          {
+            "text": "Make a circle with an area of 16π",
+            "when": {
+              "area_pi": 16
+            }
+          },
+          {
+            "text": "Now double the radius and watch the area",
+            "when": {
+              "doubled": true
+            }
+          }
+        ],
+        "win": "Doubling the radius doubles the circumference but multiplies the area by 4."
+      }
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Halve, then square.",
+      "setup": {
+        "lines": [
+          "A circular rug has a diameter of 10 feet. What is its area, in square feet?",
+          "A. 100π",
+          "B. 10π",
+          "C. 25π",
+          "D. 20π"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Radius.",
+          "m": "10 / 2 = 5"
+        },
+        {
+          "t": "Area.",
+          "m": "π(5)^2 = 25π"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A squares the diameter. B is the circumference. D is 2πr with the diameter as r."
+        },
+        {
+          "t": "Answer",
+          "m": "C. 25π"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Area to circumference.",
+      "setup": {
+        "lines": [
+          "A circle has an area of 64π square centimeters. What is its circumference, in centimeters?",
+          "A. 8π",
+          "B. 16π",
+          "C. 32π",
+          "D. 64π"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Solve for r.",
+          "m": "πr^2 = 64π, so r^2 = 64 and r = 8"
+        },
+        {
+          "t": "Circumference.",
+          "m": "2π(8) = 16π"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A stops at r = 8 and attaches π. C doubles 16π. D reuses the area."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 16π"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Circumference and area of circles: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U11-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a wheel with a radius of 13 inches rolls 50 full turns. How far does it travel?",
+        "One turn covers the circumference: 2π(13) = 26π inches.",
+        "50 turns: 50 x 26π = 1,300π inches.",
+        "That's about 4,084 inches. Using the area, 169π, is the trap."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s01-check-circumference"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s01-check-diameter-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s01-check-scale"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Circles check",
+      "skills": [
+        "BOTH-MATH-U11-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Circumference and area",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Circumference",
+              "d": "C = 2πr = πd"
+            },
+            {
+              "t": "Area",
+              "d": "A = πr^2",
+              "ex": "d = 10: r = 5, A = 25π"
+            },
+            {
+              "t": "From C",
+              "d": "r = C / (2π)"
+            },
+            {
+              "t": "From A",
+              "d": "r = square root of (A / π)"
+            },
+            {
+              "t": "Scale the radius by k",
+              "d": "C x k, A x k^2"
+            },
+            {
+              "t": "Leave π in",
+              "d": "unless the choices are decimals"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U11-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s01-check-circumference",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 25,
+      "prompt": "What is the circumference of a circle with a radius of 9 meters?",
+      "choices": [
+        "18π meters",
+        "81π meters",
+        "9π meters",
+        "36π meters"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "formula_error",
+        "2": "forgot_double",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "1": "81π is the area, πr^2.",
+        "2": "9π is πr. The circumference is 2πr.",
+        "3": "36π uses 2π times the diameter, 18."
+      },
+      "explanation": "C = 2πr = 2π(9) = 18π meters."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s01-check-diameter-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "A circle with a diameter of 16 has an area of ",
+          "256π",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "64π",
+            "256π",
+            "16π"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "wrong_quantity"
+      },
+      "explanation": "The radius is 16 / 2 = 8, so the area is π(8)^2 = 64π. 256π squares the diameter, and 16π is the circumference."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s01-check-scale",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A circle's radius is multiplied as shown. Match each change to what happens to the area.",
+      "data": {
+        "left": [
+          "radius doubled",
+          "radius tripled",
+          "radius halved"
+        ],
+        "right": [
+          "area x 6",
+          "area x 4",
+          "area x 9",
+          "area x 2",
+          "area / 4"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "explanation": "Area depends on r^2, so the area changes by the square of the radius factor: 2^2 = 4, 3^2 = 9 and (1/2)^2 = 1/4."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s01-mastery-area-from-c",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A circle has a circumference of 26π inches. What is its area, in square inches?",
+      "choices": [
+        "676π",
+        "169π",
+        "26π",
+        "52π"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "2": "formula_error",
+        "3": "formula_error"
+      },
+      "feedback": {
+        "0": "676π uses 26 as the radius. 26 is the diameter.",
+        "2": "26π is the circumference itself.",
+        "3": "52π doubles the circumference. Find r = 13 and square it."
+      },
+      "explanation": "2πr = 26π, so r = 13. Area: π(13)^2 = 169π."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s01-mastery-radius-from-a",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A circle has an area of 49π square feet. What is its diameter, in feet?",
+      "choices": [
+        "7",
+        "24.5",
+        "14",
+        "49"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "wrong_operation",
+        "3": "forgot_root"
+      },
+      "feedback": {
+        "0": "7 is the radius. The diameter is twice it.",
+        "1": "24.5 halves 49. Take the square root.",
+        "3": "49 is r^2. Take the square root, then double."
+      },
+      "explanation": "r^2 = 49, so r = 7 and d = 2r = 14."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s01-mastery-ring",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "A path 2 meters wide runs all the way around a circular garden with a radius of 6 meters. How many square meters does the path alone cover?",
+      "choices": [
+        "4π",
+        "64π",
+        "100π",
+        "28π"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "partial_step",
+        "2": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "4π is π(2)^2. The path is the difference of two circles.",
+        "1": "64π is the garden and path together. Subtract the garden.",
+        "2": "100π adds the 2-meter width on both sides. The outer radius is 6 + 2 = 8."
+      },
+      "explanation": "The outer circle has radius 8: 64π. The garden has 36π. The path is 64π - 36π = 28π."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s01-mastery-half",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "A semicircle has a diameter of 12 centimeters. What is its perimeter, including the straight edge?",
+      "choices": [
+        "6π + 12",
+        "12π + 12",
+        "6π",
+        "6π + 6"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "formula_error",
+        "2": "dropped_term",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "1": "12π is the full circumference. A semicircle has half of it.",
+        "2": "Add the straight edge, 12.",
+        "3": "The straight edge is the whole diameter, 12, not the radius."
+      },
+      "explanation": "Half the circumference: (1/2)(12π) = 6π. Add the diameter: 6π + 12."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s01-mastery-scale",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Circle P has a radius 3 times the radius of circle Q. The area of circle Q is 5π. What is the area of circle P?",
+      "choices": [
+        "15π",
+        "45π",
+        "25π",
+        "135π"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "forgot_square",
+        "2": "wrong_operation",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "15π scales by 3. Area scales by 3^2 = 9.",
+        "2": "25π squares the 5. Multiply by 9.",
+        "3": "135π uses 3^3. Area uses the square."
+      },
+      "explanation": "Area scales by 3^2 = 9: 9 x 5π = 45π."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s01-mastery-laps",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "A circular track has a diameter of 70 meters. What is the fewest full laps a runner needs to cover at least 2,000 meters? (Use π ≈ 3.14.)",
+      "choices": [
+        "9",
+        "29",
+        "10",
+        "5"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "rounded_wrong_way",
+        "1": "wrong_quantity",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "9 laps is about 1,978 meters, just short. Round up.",
+        "1": "29 divides by 70. One lap is π times 70.",
+        "3": "5 uses 2π(70). The diameter is 70, so a lap is π(70)."
+      },
+      "explanation": "One lap is π(70) ≈ 219.8 meters. 2,000 / 219.8 ≈ 9.1, so 9 laps fall short and 10 are needed."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s01-mastery-r-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A circle has a circumference of 22π centimeters. Its area is kπ square centimeters. What is the value of k?",
+      "spr_answers": [
+        "121"
+      ],
+      "explanation": "2πr = 22π, so r = 11. Area = π(11)^2 = 121π, so k = 121."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Area of a circle with diameter 20?",
+      "back": "100π"
+    },
+    {
+      "front": "Circumference of a circle with radius 4?",
+      "back": "8π"
+    },
+    {
+      "front": "Area 81π. Radius?",
+      "back": "9"
+    },
+    {
+      "front": "Radius doubled. Area?",
+      "back": "Times 4"
+    },
+    {
+      "front": "Which formula has the squared radius?",
+      "back": "Area: πr^2"
+    }
+  ]
+}

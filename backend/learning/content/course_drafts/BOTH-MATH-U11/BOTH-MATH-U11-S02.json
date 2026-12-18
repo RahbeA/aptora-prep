@@ -1,0 +1,633 @@
+{
+  "slug": "both-math-arc-length-and-sector-area",
+  "title": "Arc length and sector area",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U11",
+  "skill_ids": [
+    "BOTH-MATH-U11-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-geometry-lab"
+  ],
+  "videos": [
+    "BOTH-MATH-U11-S02-EXP-01",
+    "BOTH-MATH-U11-S02-WALK-01",
+    "BOTH-MATH-U11-S02-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Arc length takes a fraction of the circumference, not the area.",
+      "code": "formula_error",
+      "body": "An arc is part of the edge, so it's a fraction of 2πr. A sector is part of the inside, so it's a fraction of πr^2. Mixing them up is the classic slip, and both numbers appear in the choices.",
+      "wrong": [
+        {
+          "m": "Radius 6, central angle 60°. Find the arc length.",
+          "note": "the question"
+        },
+        {
+          "m": "(60/360) x π(6)^2 = 6π",
+          "note": "that's the sector area"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "(60/360) x 2π(6) = 2π",
+          "note": "a fraction of the circumference"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Fraction of the circle",
+          "d": "angle / 360°, or angle / 2π in radians"
+        },
+        {
+          "t": "Arc length",
+          "d": "fraction x 2πr"
+        },
+        {
+          "t": "Sector area",
+          "d": "fraction x πr^2"
+        },
+        "Check: an arc is a length (cm), a sector is an area (cm^2)."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "A sector is a slice of the whole circle.",
+      "body": [
+        "A central angle of θ degrees cuts off θ/360 of the circle. The arc gets that fraction of the circumference, and the sector gets that fraction of the area.",
+        "**Arc length** = (θ/360) x 2πr. **Sector area** = (θ/360) x πr^2.",
+        "**Radians:** a full turn is 2π radians, so 180° = π radians. In radians the formulas shrink: arc length s = rθ and sector area = (1/2)r^2 θ.",
+        "**Working backward:** if you know the arc and the radius, the fraction is arc / circumference. Multiply by 360° for the angle."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "r = 12, θ = 90°",
+            "Fraction",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Arc length",
+              "90/360 = 1/4",
+              "(1/4)(24π) = 6π"
+            ],
+            [
+              "Sector area",
+              "1/4",
+              "(1/4)(144π) = 36π"
+            ],
+            [
+              "Same angle in radians",
+              "π/2",
+              "s = 12(π/2) = 6π"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** both tests use degrees and radians. The SAT likes radian conversions; the ACT likes sectors in word problems like pizza slices or sprinklers."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Arc length and sector area",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U11-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "The central angle gives the fraction: θ/360.",
+        "Arc length: that fraction of 2πr. Sector area: that fraction of πr^2.",
+        "In radians: s = rθ and area = (1/2)r^2 θ.",
+        "180° = π radians."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Fraction of the edge.",
+      "setup": {
+        "lines": [
+          "In a circle with a radius of 9 inches, a central angle measures 80°. What is the length of the arc it cuts off, in inches?",
+          "A. 18π",
+          "B. 4π",
+          "C. 2π",
+          "D. 8π"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Fraction.",
+          "m": "80/360 = 2/9"
+        },
+        {
+          "t": "Circumference.",
+          "m": "2π(9) = 18π"
+        },
+        {
+          "t": "Arc length.",
+          "m": "(2/9)(18π) = 4π"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A is the whole circumference (and, here, also the sector area). C takes the fraction of πr instead of 2πr. D uses 180° as the full turn."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 4π"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Radians make it short.",
+      "setup": {
+        "lines": [
+          "A sector of a circle with a radius of 10 centimeters has a central angle of 3π/5 radians. What is the area of the sector, in square centimeters?",
+          "A. 6π",
+          "B. 60π",
+          "C. 30π",
+          "D. 15π"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Radian sector formula.",
+          "m": "(1/2)r^2 θ"
+        },
+        {
+          "t": "Plug in.",
+          "m": "(1/2)(100)(3π/5)"
+        },
+        {
+          "t": "Simplify.",
+          "m": "50 x 3π/5 = 30π"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A is the arc length, rθ. B forgets the 1/2. D halves twice."
+        },
+        {
+          "t": "Answer",
+          "m": "C. 30π"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Arc length and sector area: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U11-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: an arc of length 5π is cut off in a circle of radius 15. Find the central angle in degrees.",
+        "Circumference: 30π. Fraction: 5π / 30π = 1/6.",
+        "Angle: (1/6)(360°) = 60°.",
+        "In radians: θ = s/r = 5π/15 = π/3, which is 60°."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Arc length and sector area: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U11-S02-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: a sprinkler sprays a 135° sector to a distance of 8 meters. What area does it water?",
+        "Fraction: 135/360 = 3/8.",
+        "Area: (3/8) x π(8)^2 = (3/8)(64π) = 24π square meters.",
+        "About 75.4 square meters."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s02-check-sector"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s02-check-convert"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s02-check-radian-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s02-check-angle-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Arcs and sectors check",
+      "skills": [
+        "BOTH-MATH-U11-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Arc length and sector area",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Fraction",
+              "d": "θ / 360 (degrees) or θ / 2π (radians)"
+            },
+            {
+              "t": "Arc length",
+              "d": "fraction x 2πr; in radians s = rθ",
+              "ex": "r = 9, 80°: (2/9)(18π) = 4π"
+            },
+            {
+              "t": "Sector area",
+              "d": "fraction x πr^2; in radians (1/2)r^2 θ"
+            },
+            {
+              "t": "Degrees to radians",
+              "d": "multiply by π/180"
+            },
+            {
+              "t": "Angle from an arc",
+              "d": "arc / circumference x 360°"
+            },
+            {
+              "t": "Units",
+              "d": "arcs are lengths; sectors are areas"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U11-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s02-check-sector",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "A circle has a radius of 4 meters. What is the area of a sector with a central angle of 45°?",
+      "choices": [
+        "2π",
+        "π",
+        "16π",
+        "4π"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "formula_error",
+        "2": "wrong_quantity",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "1": "π is the arc length: (1/8)(8π). The sector uses the area.",
+        "2": "16π is the whole circle.",
+        "3": "4π uses 45/180. A full circle is 360°."
+      },
+      "explanation": "45/360 = 1/8, and the whole area is 16π. (1/8)(16π) = 2π."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s02-check-convert",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each angle in degrees to radians.",
+      "data": {
+        "left": [
+          "180°",
+          "90°",
+          "60°",
+          "270°"
+        ],
+        "right": [
+          "π/3",
+          "3π/2",
+          "π",
+          "2π/3",
+          "π/2"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "explanation": "Multiply degrees by π/180. 60° x π/180 = π/3, and 270° x π/180 = 3π/2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s02-check-radian-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "In a circle of radius 6, a central angle of 2 radians cuts off an arc of length ",
+          "36",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "12",
+            "6π",
+            "36"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "formula_error"
+      },
+      "explanation": "In radians, s = rθ = 6 x 2 = 12. 36 is the sector area, (1/2)(36)(2)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s02-check-angle-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "A sector of a circle of radius 6 has an area of 9π. What is its central angle in degrees?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Whole area.",
+            "m": "π(6)^2 = 36π"
+          },
+          {
+            "t": "Fraction of the circle.",
+            "m": "9π / 36π = 1/4"
+          },
+          {
+            "t": "Angle.",
+            "m": "(1/4)(180°) = 45°"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "A full circle is 360°, so the angle is (1/4)(360°) = 90°",
+        "trap": "wrong_quantity"
+      },
+      "explanation": "The fraction is of the full turn, 360°, not 180°. (1/4)(360°) = 90°."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s02-mastery-arc",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A circle has a radius of 18 feet. What is the length of the arc cut off by a central angle of 140°?",
+      "choices": [
+        "126π",
+        "36π",
+        "14π",
+        "7π"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "formula_error",
+        "1": "wrong_quantity",
+        "3": "forgot_double"
+      },
+      "feedback": {
+        "0": "126π is the sector area, (7/18)(324π).",
+        "1": "36π is the whole circumference.",
+        "3": "7π takes the fraction of πr, not 2πr."
+      },
+      "explanation": "140/360 = 7/18. Circumference = 36π. (7/18)(36π) = 14π."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s02-mastery-radian-arc",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A central angle of 5π/6 radians is drawn in a circle with a radius of 12. What is the length of the intercepted arc?",
+      "choices": [
+        "10π",
+        "60π",
+        "5π",
+        "24π"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "formula_error",
+        "2": "partial_step",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "1": "60π is the sector area, (1/2)(144)(5π/6).",
+        "2": "5π halves the arc. s = rθ has no 1/2.",
+        "3": "24π is the whole circumference."
+      },
+      "explanation": "s = rθ = 12 x 5π/6 = 10π."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s02-mastery-angle",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "In a circle with a radius of 20, an arc has a length of 8π. What is the measure of its central angle, in degrees?",
+      "choices": [
+        "144°",
+        "36°",
+        "72°",
+        "8°"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "formula_error",
+        "1": "partial_step",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "144° uses 8π/20π, half the circumference. The full circumference is 40π.",
+        "1": "36° uses 180° as the full turn.",
+        "3": "8 is the arc length without π. Divide by the circumference."
+      },
+      "explanation": "Circumference = 40π. 8π / 40π = 1/5, and (1/5)(360°) = 72°."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s02-mastery-pizza",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "A round pizza with a diameter of 16 inches is cut into 8 equal slices. What is the area of one slice, in square inches?",
+      "choices": [
+        "32π",
+        "8π",
+        "2π",
+        "π"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "2": "formula_error",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "32π uses the diameter: 256π / 8. Halve it first.",
+        "2": "2π is the crust length of one slice, 16π / 8.",
+        "3": "π divides by 64. There are 8 slices."
+      },
+      "explanation": "Radius 8, so the whole area is 64π. One of 8 slices: 64π / 8 = 8π."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s02-mastery-shaded",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "A sector of a circle with a radius of 6 has a central angle of 90°. What is the area of the region between the arc and the chord that joins its endpoints?",
+      "secondary_skill_ids": [
+        "BOTH-MATH-U10-S06"
+      ],
+      "choices": [
+        "9π",
+        "9π - 36",
+        "9π - 18",
+        "18 - 9π"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "wrong_quantity",
+        "3": "wrong_order"
+      },
+      "feedback": {
+        "0": "9π is the whole sector. Subtract the triangle.",
+        "1": "The triangle's area is (1/2)(6)(6) = 18, not 36.",
+        "3": "That's negative. The sector is larger than the triangle."
+      },
+      "explanation": "Sector: (1/4)(36π) = 9π. The triangle with two radii as legs: (1/2)(6)(6) = 18. Segment: 9π - 18."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s02-mastery-convert",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "What is 210° in radians?",
+      "choices": [
+        "7π/6",
+        "6π/7",
+        "210π",
+        "7π/12"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "reversed_ratio",
+        "2": "partial_step",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "1": "The fraction is upside down. 210/180 = 7/6.",
+        "2": "Multiply by π/180, not just π.",
+        "3": "7π/12 divides by 360. Use 180° = π."
+      },
+      "explanation": "210 x π/180 = 7π/6."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s02-mastery-sector-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A sector of a circle with a radius of 9 has a central angle of 40°. Its area is kπ. What is the value of k?",
+      "spr_answers": [
+        "9"
+      ],
+      "explanation": "40/360 = 1/9, and the whole area is 81π. (1/9)(81π) = 9π, so k = 9."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Fraction of the circle for 120°?",
+      "back": "1/3"
+    },
+    {
+      "front": "Arc length in radians?",
+      "back": "s = rθ"
+    },
+    {
+      "front": "90° in radians?",
+      "back": "π/2"
+    },
+    {
+      "front": "Sector area for r = 10, θ = 36°?",
+      "back": "10π"
+    },
+    {
+      "front": "Arc or sector: which uses 2πr?",
+      "back": "The arc"
+    }
+  ]
+}
