@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 from django.urls import Resolver404, resolve
 from django.utils import timezone
 
-from . import bkt, content, predictor
+from . import bkt, content, goals, predictor
 from .behavior import PASSAGE_RATIO, behavior_flags
 from .services import WEAK_BELOW, blocking_prerequisites, p_known_map
 
@@ -107,7 +107,7 @@ def context(user, today=None):
     seconds = DailyActivity.objects.filter(user=user, date=today).values_list("seconds", flat=True).first() or 0
     return Context(
         user=user, exam=exam, test=exam.upper(),
-        daily_minutes=(profile.daily_minutes if profile and profile.daily_minutes else 30),
+        daily_minutes=goals.goal_minutes(profile.daily_minutes if profile else None, profile is not None),
         done_minutes=seconds // 60,
         days_left=(test_date - today).days if test_date and test_date >= today else None,
         today=today,

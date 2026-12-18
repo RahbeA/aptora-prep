@@ -383,10 +383,16 @@ Untagged items are skipped, so these two flags stay off until both exist.
 
 ```json
 {"enabled": true, "test": "ACT", "basis": "predicted_points", "daily_minutes": 20, "done_minutes": 0,
- "total_minutes": 22, "items": [{"kind": "lesson", "minutes": 10, "reason": "...", "to": "..."}, ...]}
+ "budget_minutes": 20, "limit_minutes": 23, "total_minutes": 22,
+ "items": [{"kind": "lesson", "minutes": 10, "reason": "...", "to": "..."}, ...]}
 ```
 
 Items take the same shape as the next-up pick.
+
+**Budget and limit.**
+- The budget is what's left of today's goal, the same number next-up fits picks to: the remaining minutes, at least 10 (`ctx.slot`).
+- The hard limit is `floor(budget × 1.15)`. Nothing the fill adds goes past it, including the top-up and its rounding minute.
+- **Daily goal:** the profile's `daily_minutes`, with a floor of 5 minutes (`goals.MIN_GOAL_MINUTES`), so a goal of 0 means 5. The 30-minute default applies only when the student has no profile. `recommender.context()` and `goals.check_daily_goal` use the same rule (`goals.goal_minutes`).
 
 **Item lengths:**
 
@@ -399,12 +405,14 @@ Items take the same shape as the next-up pick.
 | Game | 2 minutes |
 
 **Fill:**
-1. Go down the recommender's ranking. An item goes in when the plan stays within the goal plus 15% (`SLACK_SHARE`). Only one item per skill.
-2. If 4 or more minutes are left, add a top-up: a skill-practice set on the weakest skill that has practice questions. It is the largest length (20, 10 or 5 questions) that fits the remainder, with at most one minute over for rounding.
-3. If nothing fits, the plan is the single best item.
-4. When the diagnostic or a due full-length test is the pick, it is the whole plan.
+1. Go down the recommender's ranking. An item goes in when the plan stays within the limit. Only one item per skill.
+2. If 4 or more minutes of the budget are left, add a top-up: a skill-practice set on the weakest skill that has practice questions. It is the largest length (20, 10 or 5 questions) that fits the remainder plus one minute for rounding, and that still fits under the limit.
+3. If nothing fits, the plan is empty for today. Next-up still offers its single pick.
+4. **Gates:** when the diagnostic or a due full-length test is the pick, it is the whole plan, and it may run past the limit. Each is a single item the student starts deliberately (`FillTests.test_gates_may_run_past_the_limit`).
 
-**Acceptance:** a student with 20 daily minutes gets about 20 minutes of items (`FillTests.test_twenty_daily_minutes_gets_about_twenty_minutes`, within 15%).
+**Acceptance:** a student with 20 daily minutes gets about 20 minutes of items:
+- on test fixtures: `FillTests.test_twenty_daily_minutes_gets_about_twenty_minutes`;
+- on real content (`load_content` lessons and practice plus form A01), for an ACT and an SAT student: `RealContentTests`. The total is between 16 and 23 minutes, and no item belongs to the other exam.
 
 ## 10. Analytics events
 
