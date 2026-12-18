@@ -59,7 +59,8 @@ class PurgeUnderThirteenTests(TestCase):
 
     def test_dry_run_is_the_default_and_changes_nothing(self):
         out = run()
-        self.assertIn(f"Would delete user {self.kid.pk} <kid@example.com>", out)
+        self.assertIn(f"Would delete user {self.kid.pk}, joined ", out)
+        self.assertNotIn("@", out)  # never an email, in a dry run or a delete
         self.assertIn("1 analytics events, 1 waitlist signups, 1 parent invites to this email, 1 contact messages", out)
         self.assertIn("Dry run: 1 under-13 account(s)", out)
         self.assertTrue(User.objects.filter(pk=self.kid.pk).exists())
@@ -70,6 +71,7 @@ class PurgeUnderThirteenTests(TestCase):
         pk = self.kid.pk
         out = run("--delete")
         self.assertIn("Deleted 1 under-13 account(s).", out)
+        self.assertNotIn("@", out)
         self.assertFalse(User.objects.filter(pk=pk).exists())
         self.assertFalse(Profile.objects.filter(user_id=pk).exists())
         self.assertFalse(Notification.objects.filter(user_id=pk).exists())
@@ -93,5 +95,47 @@ class PurgeUnderThirteenTests(TestCase):
         staff = make("staff@example.com")
         record(None, "user.reported_under_13", "user", staff.pk, staff.email, actor_type="system")
         User.objects.filter(pk=staff.pk).update(is_active=False, is_staff=True)
+        root = make("root@example.com")
+        record(None, "user.reported_under_13", "user", root.pk, root.email, actor_type="system")
+        User.objects.filter(pk=root.pk).update(is_active=False, is_superuser=True)
         self.assertIn("Deleted 0 under-13 account(s).", run("--delete"))
-        self.assertEqual(User.objects.filter(pk__in=[self.kid.pk, suspended.pk, admin.pk, staff.pk]).count(), 4)
+        self.assertEqual(User.objects.filter(pk__in=[self.kid.pk, suspended.pk, admin.pk, staff.pk, root.pk]).count(), 5)
+
+    def test_skips_an_account_unsuspended_after_its_report_and_suspended_again(self):
+        record(None, "user.unsuspend", "user", self.kid.pk, "", actor_type="system")
+        record(None, "user.suspend", "user", self.kid.pk, "", actor_type="system")  # closed again, for another reason
+        self.assertIn("Dry run: 0 under-13 account(s)", run())
+        self.assertIn("Deleted 0 under-13 account(s).", run("--delete"))
+        self.assertTrue(User.objects.filter(pk=self.kid.pk).exists())
+
+    def test_a_parents_founding_row_with_the_childs_email_stays(self):
+        WaitlistSignup.objects.filter(email="kid@example.com").update(account=self.parent, founding_100=True)
+        run("--delete")
+        row = WaitlistSignup.objects.get(email="kid@example.com")
+        self.assertEqual((row.account_id, row.founding_100), (self.parent.pk, True))
+
+    def test_the_childs_own_waitlist_row_goes_even_under_another_email(self):
+        WaitlistSignup.objects.filter(email="kid@example.com").update(email="kid-old@example.com", account=self.kid)
+        run("--delete")
+        self.assertFalse(WaitlistSignup.objects.filter(email__startswith="kid").exists())
+
+    def test_rows_under_an_earlier_email_on_record_go_too(self):
+        # The report's audit label keeps the email the account had then; the account has changed it since.
+        User.objects.filter(pk=self.kid.pk).update(email="kid-new@example.com", username="kid-new@example.com")
+        ContactMessage.objects.create(name="K", email="kid-new@example.com", message="again")
+        run("--delete")
+        self.assertFalse(ContactMessage.objects.exists())
+        self.assertEqual(list(WaitlistSignup.objects.values_list("email", flat=True)), ["other@example.com"])
+        self.assertEqual(list(ParentLink.objects.values_list("email", flat=True)), ["other@example.com"])
+
+    def test_an_account_that_changes_after_listing_is_rechecked_before_deleting(self):
+        from ops.management.commands import purge_under_13 as cmd
+
+        User.objects.filter(pk=self.kid.pk).update(is_active=True)
+        self.assertFalse(cmd.Command().purge(self.kid.pk))
+        self.assertTrue(User.objects.filter(pk=self.kid.pk).exists())
+
+    def test_help_says_audit_events_are_kept(self):
+        from ops.management.commands import purge_under_13 as cmd
+
+        self.assertIn("Audit events are kept", cmd.Command.help)
