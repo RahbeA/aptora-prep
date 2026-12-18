@@ -1,4 +1,5 @@
 """Read-only database browser. Only whitelisted tables and fields; private text is masked unless revealed."""
+from config.parsing import ascii_int
 import csv
 import io
 import json
@@ -208,11 +209,8 @@ class TableView(OpsView):
             resp = HttpResponse(buf.getvalue(), content_type="text/csv")
             resp["Content-Disposition"] = f'attachment; filename="aptora-{table}-{timezone.localdate()}.csv"'
             return resp
-        try:
-            page = max(1, int(p.get("page", 1)))
-            size = min(200, max(10, int(p.get("size", 50))))
-        except ValueError:
-            page, size = 1, 50
+        page = min(ascii_int(p.get("page")) or 1, 100_000) or 1
+        size = min(200, max(10, ascii_int(p.get("size")) or 50))
         try:
             total = qs.count()
             items = [row(o, table, gr, cols) for o in qs[(page - 1) * size: page * size]]

@@ -31,8 +31,9 @@ class ProductionSettingsTests(SimpleTestCase):
             self.assertFalse(s["SECURE_HSTS_INCLUDE_SUBDOMAINS"], value)
             self.assertFalse(s["CONTENT_SECURITY_POLICY_REPORT_ONLY"], value)
         self.assertFalse(production_settings({"SECURE_SSL_REDIRECT": "0"})["SECURE_SSL_REDIRECT"])
-        # Note: anything but "1" turns the redirect off, so SECURE_SSL_REDIRECT=yes disables it.
-        self.assertFalse(production_settings({"SECURE_SSL_REDIRECT": "yes"})["SECURE_SSL_REDIRECT"])
+        # The redirect fails closed (#80): only an explicit off value ("0", "false", "no", "off") disables it.
+        self.assertTrue(production_settings({"SECURE_SSL_REDIRECT": "yes"})["SECURE_SSL_REDIRECT"])
+        self.assertFalse(production_settings({"SECURE_SSL_REDIRECT": "off"})["SECURE_SSL_REDIRECT"])
 
     def test_hsts_seconds_from_the_environment(self):
         self.assertEqual(production_settings({"SECURE_HSTS_SECONDS": "0"})["SECURE_HSTS_SECONDS"], 0)
