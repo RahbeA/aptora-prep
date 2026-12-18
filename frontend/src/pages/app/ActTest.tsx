@@ -42,7 +42,29 @@ function Loader() {
   if (error) return <main id="main" className="p-6"><ErrorState title="Couldn't load this test" onRetry={load} /></main>;
   if (!state) return <main id="main" className="p-6 text-slate" aria-busy="true">Loading…</main>;
   if (state.phase === "done") return <Navigate to={paths.actTestResults(state.id)} replace />;
-  return <Runner key={`${state.id}:${state.section!.key}`} state={state} note={extra.note} transition={extra.transition} onState={onState} />;
+  if (!state.started) return <IntroLoader key={`${state.id}:${state.section!.key}`} state={state} transition={extra.transition} note={extra.note} onState={onState} />;
+  return <Runner key={`${state.id}:${state.section!.key}`} state={state} note={extra.note} onState={onState} />;
+}
+
+function IntroLoader({ state, transition, note, onState }: {
+  state: ActTestState;
+  transition: string;
+  note: string;
+  onState: (s: ActTestState, extra?: { note?: string; transition?: string }) => void;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const begin = async () => {
+    setBusy(true);
+    setError("");
+    try {
+      onState(await learning.actTestBegin(state.id), { note });
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "We couldn't start this section. Try again.");
+      setBusy(false);
+    }
+  };
+  return <Intro state={state} message={transition} busy={busy} error={error} onStart={() => void begin()} />;
 }
 
 function Intro({ state, message, busy, error, onStart }: { state: ActTestState; message: string; busy: boolean; error: string; onStart: () => void }) {
@@ -56,7 +78,7 @@ function Intro({ state, message, busy, error, onStart }: { state: ActTestState; 
           Practice test {state.form}{full ? ` · Section ${sec.index + 1} of ${sec.count}` : " · Section test"}
         </p>
         <h1 className="text-[clamp(28px,4vw,36px)] font-extrabold">{SECTION_NAME[sec.key] || sec.name}</h1>
-        <p className="font-semibold text-navy">{state.questions?.length ?? 0} questions · {sec.minutes} minutes</p>
+        <p className="font-semibold text-navy">{state.question_count ?? 0} questions · {sec.minutes} minutes</p>
       </div>
       {sec.directions && <p className="leading-relaxed text-slate-600">{sec.directions}</p>}
       <p className="text-sm text-slate">
@@ -72,10 +94,9 @@ function Intro({ state, message, busy, error, onStart }: { state: ActTestState; 
 
 type Live = { choice: number | null; guessed: boolean; flagged: boolean; started: number };
 
-function Runner({ state, note, transition, onState }: {
+function Runner({ state, note, onState }: {
   state: ActTestState;
   note: string;
-  transition: string;
   onState: (s: ActTestState, extra?: { note?: string; transition?: string }) => void;
 }) {
   const qs = state.questions!;
@@ -90,7 +111,6 @@ function Runner({ state, note, transition, onState }: {
   const [timeLeft, setTimeLeft] = useState(state.remaining_seconds ?? 0);
   const [busy, setBusy] = useState(false);
   const [confirming, setConfirming] = useState(false);
-  const [startError, setStartError] = useState("");
   const [saveError, setSaveError] = useState("");
   const questionRef = useRef<HTMLElement>(null);
   const passageRef = useRef<HTMLDivElement>(null);
@@ -143,7 +163,7 @@ function Runner({ state, note, transition, onState }: {
     setConfirming(false);
     const name = SECTION_NAME[sec.key] || sec.name;
     try {
-      const next = await learning.actTestSubmitSection(state.id);
+      const next = await learning.actTestSubmitSection(state.id, sec.slug);
       onState(next, { transition: timedOut ? `Time was up on ${name}, so it was submitted.` : `${name} submitted.` });
     } catch (e) {
       onState(state, { note: e instanceof ApiError ? e.message : "We couldn't submit that section. Try again." });
@@ -186,18 +206,6 @@ function Runner({ state, note, transition, onState }: {
 
   const passage = useMemo(() => (state.passages || []).find((p) => p.ref === q.passage_ref), [state.passages, q]);
 
-  const begin = async () => {
-    setBusy(true);
-    setStartError("");
-    try {
-      onState(await learning.actTestBegin(state.id), { note });
-    } catch (e) {
-      setStartError(e instanceof ApiError ? e.message : "We couldn't start this section. Try again.");
-    }
-    setBusy(false);
-  };
-
-  if (!started) return <Intro state={state} message={transition} busy={busy} error={startError} onStart={() => void begin()} />;
 
   const blank = qs.filter((item) => answers[item.id]?.choice == null).length;
   const flagged = qs.filter((item) => answers[item.id]?.flagged).length;
@@ -271,9 +279,31 @@ function Runner({ state, note, transition, onState }: {
             </button>
           </>
         }>
-        You've answered {qs.length - blank} of {qs.length} questions{blank ? ` and left ${blank} blank` : ""}
-        {flagged ? `, with ${flagged} flagged for review` : ""}. You can't come back to this section after you submit.
+        <p>
+          You've answered {qs.length - blank} of {qs.length} questions{blank ? ` and left ${blank} blank` : ""}
+          {flagged ? `, with ${flagged} flagged for review` : ""}. You can't come back to this section after you submit.
+        </p>
+        <ReviewList label="Blank" items={qs.map((item, idx) => ({ num: item.num, idx })).filter(({ idx }) => answers[qs[idx].id]?.choice == null)}
+          onGo={(idx) => { setConfirming(false); setI(idx); }} />
+        <ReviewList label="Flagged" items={qs.map((item, idx) => ({ num: item.num, idx })).filter(({ idx }) => answers[qs[idx].id]?.flagged)}
+          onGo={(idx) => { setConfirming(false); setI(idx); }} />
       </Dialog>
+    </div>
+  );
+}
+
+/** Question numbers to go back to before submitting (blank or flagged). */
+function ReviewList({ label, items, onGo }: { label: string; items: { num: number; idx: number }[]; onGo: (idx: number) => void }) {
+  if (!items.length) return null;
+  return (
+    <div className="mt-3" data-testid={`review-${label.toLowerCase()}`}>
+      <p className="text-xs font-semibold text-slate">{label}</p>
+      <div className="mt-1 flex flex-wrap gap-1.5">
+        {items.map(({ num, idx }) => (
+          <button key={idx} type="button" onClick={() => onGo(idx)} aria-label={`Go to question ${num}`}
+            className="size-8 cursor-pointer rounded-lg border border-line bg-white text-xs font-bold hover:border-blue-deep">{num}</button>
+        ))}
+      </div>
     </div>
   );
 }

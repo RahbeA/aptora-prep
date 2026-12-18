@@ -12,6 +12,7 @@ test composite = round(average of English, Math and Reading), halves rounded up.
 from datetime import timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
+from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
 from django.db.models import Count
 from django.utils import timezone
@@ -114,8 +115,9 @@ def start(user, form_code, section=None):
         raise ValidationError("This test has no sections.")
 
     with transaction.atomic():
-        # One open sitting per form/kind/section, even with two tabs racing.
-        list(Attempt.objects.select_for_update().filter(user=user, practice_form=form, status=Attempt.Status.IN_PROGRESS))
+        # One open sitting per form/kind/section, even with tabs racing: lock the user's row (it always exists,
+        # unlike the attempt rows a first start would lock), so concurrent starts queue up here.
+        get_user_model().objects.select_for_update().filter(pk=user.pk).first()
         found = _open_attempt(user, form, kind, only)
         if found:
             return found, True
@@ -177,8 +179,7 @@ def maybe_autosubmit(attempt):
         asec = _open_section(attempt)
         if asec is None or not _expired(asec):
             break
-        submit_section(attempt, timed_out=True)
-        attempt.refresh_from_db()
+        attempt = submit_section(attempt, asec.form_section.section.slug, only_if_expired=True)
     return attempt
 
 
@@ -210,15 +211,17 @@ def state_payload(attempt):
         return {**base, "phase": "done"}
     sections = _sections(attempt)
     asec = next(s for s in sections if s.submitted_at is None)
-    qs = _own_questions(asec)
-    answers = {a.question_id: a for a in Answer.objects.filter(attempt=attempt, question__in=qs)}
+    fs = asec.form_section
+    started = asec.started_at is not None
+    # Questions and passages go out only once the section's clock is running: nothing to read untimed.
+    qs = _own_questions(asec) if started else []
+    answers = {a.question_id: a for a in Answer.objects.filter(attempt=attempt, question__in=qs)} if started else {}
     flagged = set(attempt.marked or [])
     passages, seen = [], set()
     for q in qs:
         if q.form_passage_id and q.form_passage_id not in seen:
             seen.add(q.form_passage_id)
             passages.append(_passage_payload(q.form_passage))
-    fs = asec.form_section
     return {
         **base,
         "phase": "section",
@@ -227,7 +230,8 @@ def state_payload(attempt):
                     "index": sections.index(asec), "count": len(sections)},
         "sections": [{"key": SECTION_KEY.get(s.form_section.section.slug), "name": s.form_section.section.name,
                       "done": s.submitted_at is not None} for s in sections],
-        "started": asec.started_at is not None,
+        "started": started,
+        "question_count": Question.all_objects.filter(form_section=fs).count(),
         "remaining_seconds": remaining_seconds(asec),
         "current": min(attempt.current, max(0, len(qs) - 1)),
         "passages": passages,
@@ -238,20 +242,29 @@ def state_payload(attempt):
 # ---------- Answers ----------
 
 
+class TimeUp(ValidationError):
+    pass
+
+
 def _writable_section(attempt):
+    """Lock the sitting and return (attempt, open section). Call inside a transaction. Grading takes the same
+    lock, so an answer can't land in a section while (or after) it is graded."""
     if attempt.status != Attempt.Status.IN_PROGRESS:
         raise ValidationError("This test is already finished.")
     attempt = maybe_autosubmit(attempt)
+    attempt = Attempt.objects.select_for_update().get(pk=attempt.pk)
     asec = _open_section(attempt)
     if attempt.status != Attempt.Status.IN_PROGRESS or asec is None:
-        raise ValidationError("Time is up for this section.")
+        raise TimeUp("Time is up for this section.")
     if asec.started_at is None:
-        raise ValidationError("Start the section first.")
-    return asec
+        # The section the answer was for has been graded and the next one hasn't started.
+        raise TimeUp("Time is up for this section.")
+    return attempt, asec
 
 
+@transaction.atomic
 def save_answer(attempt, question_id, choice, guessed, flagged, time_ms, current=None):
-    asec = _writable_section(attempt)
+    attempt, asec = _writable_section(attempt)
     q = Question.all_objects.filter(pk=question_id, form_section=asec.form_section).first()
     if q is None:
         raise ValidationError("That question isn't in this section.")
@@ -272,8 +285,9 @@ def save_answer(attempt, question_id, choice, guessed, flagged, time_ms, current
     attempt.save(update_fields=fields)
 
 
+@transaction.atomic
 def save_position(attempt, current):
-    asec = _writable_section(attempt)
+    attempt, asec = _writable_section(attempt)
     n = Question.all_objects.filter(form_section=asec.form_section).count()
     attempt.current = max(0, min(current, n - 1))
     attempt.save(update_fields=["current"])
@@ -283,13 +297,23 @@ def save_position(attempt, current):
 
 
 @transaction.atomic
-def submit_section(attempt, timed_out=False):
-    attempt = Attempt.objects.select_for_update().get(pk=attempt.pk)
+def submit_section(attempt, section, only_if_expired=False):
+    """Grade the open section, but only if it is `section` (a slug or key such as "act-math" or "math").
+    A repeated, late or racing submit for a section that is already graded does nothing, so it can never
+    grade the next section unseen. Returns the attempt, fresh from the database."""
+    attempt = Attempt.objects.select_for_update(of=("self",)).select_related("practice_form").get(pk=attempt.pk)
     if attempt.status != Attempt.Status.IN_PROGRESS:
         return attempt
     asec = _open_section(attempt)
     if asec is None:
         return finish(attempt)
+    slug = asec.form_section.section.slug
+    if section not in (slug, SECTION_KEY.get(slug)):
+        return attempt
+    expired = _expired(asec)
+    if only_if_expired and not expired:
+        return attempt
+    timed_out = expired
     qs = _own_questions(asec)
     key = {q.id: q.answer for q in qs}
     rows = list(Answer.objects.filter(attempt=attempt, question__in=qs).values_list("id", "question_id", "choice"))
@@ -357,7 +381,7 @@ def finish(attempt):
     profile.save(update_fields=["xp"])
     attempt_graded(attempt, "test_complete", {
         "exam": "act", "form": results["form"], "kind": attempt.kind, "composite": comp,
-        "sections": {r["key"]: r["scale"] for r in rows},
+        **{r["key"]: r["scale"] for r in rows},  # flat: english/math/reading scale scores
     })
     return attempt
 

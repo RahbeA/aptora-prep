@@ -95,7 +95,8 @@ class StartDiagnosticView(StudentView):
 
 
 def own_attempt(request, pk):
-    return get_object_or_404(Attempt, pk=pk, user=request.user)
+    """A diagnostic sitting of this user. Practice-test sittings (act_runner) have their own endpoints."""
+    return get_object_or_404(Attempt, pk=pk, user=request.user, kind=Attempt.Kind.DIAGNOSTIC)
 
 
 class AttemptView(StudentView):
@@ -180,10 +181,12 @@ class SubmitAttemptView(StudentView):
 
         if attempt.status == Attempt.Status.IN_PROGRESS and sat_dx.is_sat_dx(attempt):
             # Submitting an adaptive SAT module opens the next one; the last one grades the sitting.
-            done = sat_dx.submit_module(attempt)
+            # "module" names the module being submitted, so a repeated submit can't close the next one.
+            module = request.data.get("module")
+            done = sat_dx.submit_module(attempt, expected=module if isinstance(module, str) and module else None)
             return Response({"id": attempt.id, "done": done})
         if attempt.status == Attempt.Status.IN_PROGRESS:
-            services.grade(attempt)
+            services.grade(attempt)  # locks and re-checks the status itself
         return Response({"id": attempt.id, "done": True})
 
 
@@ -693,7 +696,8 @@ class ActDxSubmitModuleView(ActDxView):
         include = request.data.get("include_science")
         if include is not None:
             include = bool(include)
-        attempt = act_dx.submit_module(attempt, include_science=include)
+        module = request.data.get("module")
+        attempt = act_dx.submit_module(attempt, include_science=include, expected=module if isinstance(module, str) and module else None)
         if attempt.status == Attempt.Status.SUBMITTED:
             return Response({"id": attempt.id, "status": "submitted", "phase": "done"})
         return Response(act_dx.state_payload(attempt))
@@ -823,8 +827,15 @@ class ActTestPositionView(ActTestView):
 
 
 class ActTestSubmitSectionView(ActTestView):
+    """Submit the section named in the body ("section": slug or key). If that section is no longer the open one
+    (a double click, a second tab, or a timer that fired after the server already submitted it), nothing
+    changes and the current state comes back."""
+
     def post(self, request, pk):
-        attempt = act_runner.submit_section(act_runner.maybe_autosubmit(_own_test(request, pk)))
+        section = request.data.get("section")
+        if not isinstance(section, str) or not section:
+            return Response({"detail": "Say which section to submit."}, status=status.HTTP_400_BAD_REQUEST)
+        attempt = act_runner.submit_section(_own_test(request, pk), section)
         return Response(act_runner.state_payload(attempt))
 
 

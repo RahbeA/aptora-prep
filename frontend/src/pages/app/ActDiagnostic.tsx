@@ -266,7 +266,7 @@ function ActDxRunner({
     setBusy(true);
     setConfirming(false);
     try {
-      const next = await learning.actDxSubmitModule(state.id);
+      const next = await learning.actDxSubmitModule(state.id, { module: state.module?.code });
       const stage = state.module?.stage;
       const part = stage === "M1" ? " part 1" : stage === "M2" ? " part 2" : "";
       const label = `${state.module?.section || "Section"}${part}`;

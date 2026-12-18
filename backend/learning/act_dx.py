@@ -238,7 +238,7 @@ def save_answer(attempt, question_id, choice, guessed, flagged, time_ms):
     if not _started(attempt):
         begin_module(attempt)
     elif _expired(attempt, module):
-        submit_module(attempt)
+        submit_module(attempt, expected=attempt.current_module)
         raise ValidationError("Time is up for this module.")
     q = Question.objects.filter(pk=question_id, diagnostic_module=module).first()
     if q is None:
@@ -274,8 +274,13 @@ def _open_science(attempt, responses):
 
 
 @transaction.atomic
-def submit_module(attempt, include_science=None):
+def submit_module(attempt, include_science=None, expected=None):
+    """Close the open module and open the next. Locks the sitting; with `expected` (the module code being
+    submitted), a repeated or racing submit for a module that is already closed changes nothing."""
+    attempt = Attempt.objects.select_for_update().get(pk=attempt.pk)
     if attempt.status != Attempt.Status.IN_PROGRESS:
+        return attempt
+    if expected is not None and attempt.current_module != expected:
         return attempt
     form = active_dx()
     dx = Diagnostic.from_db(form)
@@ -399,7 +404,7 @@ def maybe_autosubmit(attempt):
         return attempt
     module = _module(active_dx(), attempt.current_module)
     if _expired(attempt, module):
-        return submit_module(attempt)
+        return submit_module(attempt, expected=attempt.current_module)
     return attempt
 
 
