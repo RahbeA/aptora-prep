@@ -20,8 +20,9 @@ def spa_page(request):
     route (e.g. /signup) gets the app shell, which renders in the browser. "/" and assets are
     served earlier by WhiteNoise.
     """
-    if request.path != "/" and request.path.endswith("/"):
-        # One canonical URL per page, without the trailing slash (Lane 4, P1). 301 keeps the query string
+    if request.method in ("GET", "HEAD") and request.path != "/" and request.path.endswith("/"):
+        # One canonical URL per page, without the trailing slash (Lane 4, P1). Only GET/HEAD: a 301 would turn
+        # any other method into a GET. 301 keeps the query string
         # (UTM and ref). The path is re-encoded and its leading slashes collapsed, so "//evil.com/",
         # "/%5Cevil.com/" or "/%09/evil.com/" can only ever lead to a path on this site.
         target = "/" + escape_uri_path(request.path).strip("/")

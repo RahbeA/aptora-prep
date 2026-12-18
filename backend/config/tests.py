@@ -249,6 +249,10 @@ class TrailingSlashTests(TestCase):
                          (301, "/diagnostics/math?utm_source=x&ref=abc"))
         self.assertEqual(self.location("/about//"), (301, "/about"))
 
+    def test_only_get_and_head_redirect(self):
+        self.assertEqual(self.client.head("/actillion/").status_code, 301)
+        self.assertNotEqual(self.client.post("/actillion/").status_code, 301)
+
     def test_canonical_forms_are_served(self):
         self.assertEqual(self.client.get("/actillion").status_code, 200)
         self.assertEqual(self.client.get("/diagnostics/math?utm_source=x").status_code, 200)
