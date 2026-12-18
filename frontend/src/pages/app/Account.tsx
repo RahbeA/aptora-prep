@@ -2,6 +2,7 @@ import { CircleCheck, Download, Lock, LogOut } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AppShell } from "../../components/app/AppShell";
+import { SubscriptionCard } from "../../components/app/SubscriptionCard";
 import { Switch } from "../../components/ds/controls";
 import { CardSkeleton, Dialog, ErrorState, useToast } from "../../components/ds/feedback";
 import { useTitle } from "../../components/learn/bits";
@@ -338,18 +339,7 @@ function SettingsBody() {
 
         <ParentCard />
 
-        <Card title="Subscription" id="subscription">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            {user?.founding_100 ? (
-              <p className="text-sm text-slate-600"><strong className="text-navy">Pro, free for good.</strong> You were one of the first 100 people on the waitlist.</p>
-            ) : (
-              <>
-                <p className="text-sm text-slate-600"><strong className="text-navy">Free plan.</strong> Paid plans aren't available yet.</p>
-                <Link to={paths.pricing} className="btn btn-secondary btn-sm">See plans</Link>
-              </>
-            )}
-          </div>
-        </Card>
+        <SubscriptionCard Card={Card} />
 
         <Card title="Privacy" id="privacy">
           <p className="text-sm text-slate-600">Download a copy of everything Aptora stores about you, or delete your account and all of its data.</p>

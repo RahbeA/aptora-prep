@@ -493,8 +493,12 @@ class DeleteAccountView(SignedInView):
         elif (request.data.get("confirm") or "").strip().lower() != user.email.lower():
             # Google-only accounts have no password, so they confirm by typing their email.
             return Response({"confirm": ["Type your account email exactly to confirm."]}, status=status.HTTP_400_BAD_REQUEST)
+        from billing.cancel import cancel_for_deletion
         from ops.audit import record
 
+        if not cancel_for_deletion(user):
+            return Response({"detail": "We couldn't cancel your Pro subscription, so your account wasn't deleted. "
+                                       "Try again, or cancel it under Manage subscription first."}, status=status.HTTP_502_BAD_GATEWAY)
         record(request, "user.self_delete", "user", user.pk, user.email, actor=user, actor_type="user")
         logout(request)
         user.delete()  # cascades to the profile, study data and parent connections
