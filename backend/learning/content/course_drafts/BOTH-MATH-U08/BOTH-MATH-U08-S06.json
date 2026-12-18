@@ -1,0 +1,527 @@
+{
+  "slug": "both-math-sampling-inference-and-margin-of-error",
+  "title": "Sampling, inference and margin of error",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U08",
+  "skill_ids": [
+    "BOTH-MATH-U08-S06"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-sampling-lab"
+  ],
+  "videos": [
+    "BOTH-MATH-U08-S06-EXP-01",
+    "BOTH-MATH-U08-S06-TRAP-01",
+    "BOTH-MATH-U08-S06-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "An estimate comes with a range.",
+      "code": "ignores_margin",
+      "body": "A random sample gives an estimate, not the exact population value. The margin of error turns it into a range of plausible values. Choices that treat the estimate as exact, or that ignore part of the range, are the usual wrong answers.",
+      "wrong": [
+        {
+          "m": "Poll: 53% support, margin of error 4 points",
+          "note": "what range does that give?"
+        },
+        {
+          "m": "So a majority supports the plan",
+          "note": "49% is in the range too"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Plausible: 49% to 57%",
+          "note": "a majority is likely, not certain"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Build the range",
+          "d": "estimate minus and plus the margin of error"
+        },
+        {
+          "t": "Inside the range",
+          "d": "plausible"
+        },
+        {
+          "t": "Who does it describe?",
+          "d": "only the population the sample was drawn from"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Sample, estimate, range.",
+      "body": [
+        "A random sample stands in for a population. The sample's percent or mean is an estimate of the population's value, and the margin of error says how far off it could plausibly be: the population value is likely between the estimate minus the margin and the estimate plus it.",
+        "**Bigger samples, smaller margins.** The margin of error shrinks roughly with the square root of the sample size: four times as many people cuts it about in half.",
+        "**Size can't fix bias.** A huge sample of volunteers, or of people who are easy to reach, still describes only them. The result applies only to the population that was sampled at random.",
+        "**Estimating a count:** multiply the population size by the sample proportion."
+      ],
+      "aside": "Check two things in every choice: does it respect the range, and does it stay inside the sampled population?"
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Sampling, inference and margin of error",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U08-S06-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "A random sample's result estimates the population value.",
+        "Estimate plus or minus the margin of error gives the plausible range.",
+        "Four times the sample size halves the margin of error, roughly.",
+        "A biased sample stays biased however large it is."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Trap: Ignoring the margin of error",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U08-S06-TRAP-01",
+      "minutes": 2,
+      "steps": [
+        "The trap: treating the estimate as exact.",
+        "Build the range before reading the choices.",
+        "A claim is certain only if the whole range supports it."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Turn the estimate into a range.",
+      "setup": {
+        "lines": [
+          "A random sample of 400 students at a college finds that 35% would use a late-night shuttle, with a margin of error of 5 percentage points. Which statement is supported?",
+          "A. Exactly 35% of the college's students would use the shuttle.",
+          "B. Between about 30% and 40% of the college's students would use the shuttle.",
+          "C. Between about 30% and 40% of all college students in the state would use the shuttle.",
+          "D. At least 40% of the college's students would use the shuttle."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Build the range.",
+          "m": "35% - 5% = 30% to 35% + 5% = 40%"
+        },
+        {
+          "t": "Who does it describe?",
+          "m": "students at this college"
+        },
+        {
+          "t": "Match.",
+          "m": "B"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A ignores the margin. C leaves the college. D uses only the top of the range"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Scale the sample up.",
+      "setup": {
+        "lines": [
+          "A town has 12,000 households. In a random sample of 300 of them, 84 have a dog. Based on the sample, about how many households in the town have a dog?",
+          "A. 84",
+          "B. 2,520",
+          "C. 3,360",
+          "D. 8,640"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Sample proportion.",
+          "m": "84 / 300 = 0.28"
+        },
+        {
+          "t": "Multiply by the population.",
+          "m": "0.28 x 12,000 = 3,360: C"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A is the sample count. D counts households without a dog"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Sampling, inference and margin of error: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U08-S06-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a random sample of 250 phones from a day's production has 4 with a cracked screen.",
+        "Sample proportion: 4 / 250 = 1.6%.",
+        "For 20,000 phones that day: 0.016 x 20,000 = 320.",
+        "The estimate describes that day's production only."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s06-check-majority"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s06-check-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s06-check-count"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s06-check-tap"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Sampling check",
+      "skills": [
+        "BOTH-MATH-U08-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Sampling and margin of error",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Plausible range",
+              "d": "estimate minus and plus the margin of error",
+              "ex": "60%, margin 4: 56% to 64%"
+            },
+            {
+              "t": "Certain claims",
+              "d": "only if the whole range supports them"
+            },
+            {
+              "t": "Sample size",
+              "d": "4 times the size, about half the margin"
+            },
+            {
+              "t": "Random sample",
+              "d": "describes the population it was drawn from"
+            },
+            {
+              "t": "Volunteers or convenience",
+              "d": "biased; size doesn't fix it"
+            },
+            {
+              "t": "Estimate a count",
+              "d": "population size x sample proportion"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U08-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s06-check-majority",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A random sample of voters in a city finds that 52% support a new park, with a margin of error of 3 percentage points. Which conclusion is supported?",
+      "choices": [
+        "A majority of the city's voters definitely support the park.",
+        "The true level of support is plausibly between 49% and 55%, so a majority isn't certain.",
+        "Exactly 52% of the city's voters support the park.",
+        "Most likely, fewer than half of the city's voters support the park."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "ignores_margin",
+        "2": "ignores_margin",
+        "3": "wrong_direction"
+      },
+      "explanation": "52% minus and plus 3 gives 49% to 55%. Part of that range is below 50%, so a majority is plausible but not certain.",
+      "feedback": {
+        "0": "49% is inside the range, so a majority isn't guaranteed.",
+        "2": "A sample gives an estimate, not the exact value.",
+        "3": "The estimate is above 50%; most of the range is too."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s06-check-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Each random sample is drawn from the same large population. Put them in order from the smallest expected margin of error to the largest.",
+      "explanation": "Larger random samples have smaller margins of error, so the order runs from 1,600 down to 25.",
+      "data": {
+        "items": [
+          "a random sample of 100",
+          "a random sample of 1,600",
+          "a random sample of 400",
+          "a random sample of 25"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "trap": "wrong_direction"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s06-check-count",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A factory made 5,000 light bulbs on Monday. In a random sample of 250 of them, 6 were defective. Based on the sample, about how many of Monday's bulbs were defective?",
+      "explanation": "The sample proportion is 6/250 = 0.024. Multiply by the population: 0.024 x 5,000 = 120.",
+      "spr_answers": [
+        "120"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s06-check-tap",
+      "kind": "tap_fix",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "explanation": "The margin of error shrinks with the square root of the sample size. The square root of 4 is 2, so it drops to about one half.",
+      "data": {
+        "segments": [
+          "Making a random sample four times as large usually cuts the margin of error to about ",
+          "one fourth",
+          " of what it was."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "one half",
+            "one fourth",
+            "one sixteenth"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "forgot_root"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s06-m-race",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A random-sample poll of likely voters shows Candidate Ruiz at 47% and Candidate Okafor at 44%. Each number has a margin of error of 4 percentage points. Which conclusion is supported?",
+      "choices": [
+        "Ruiz is certain to win.",
+        "Ruiz leads by exactly 3 points.",
+        "Okafor is more likely to win.",
+        "The race is too close to call: either candidate could be ahead."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "ignores_margin",
+        "1": "ignores_margin",
+        "2": "wrong_direction"
+      },
+      "explanation": "Ruiz's range is 43% to 51% and Okafor's is 40% to 48%. The ranges overlap, so either could be ahead.",
+      "feedback": {
+        "0": "Ruiz could be as low as 43% and Okafor as high as 48%.",
+        "1": "Both numbers are estimates.",
+        "2": "Okafor's estimate is lower, not higher."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s06-m-online",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A music website invites visitors to vote online for their favorite genre, and 10,000 visitors respond. Which statement about the results is true?",
+      "choices": [
+        "Because visitors chose whether to respond, the results may not represent all of the site's visitors.",
+        "With 10,000 responses, the results must represent everyone who listens to music.",
+        "With so many responses, the margin of error is tiny, so the results can be trusted.",
+        "The results give the exact preferences of all of the site's visitors."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_population",
+        "2": "wrong_population",
+        "3": "ignores_margin"
+      },
+      "explanation": "Respondents selected themselves, so the sample is biased toward visitors who feel strongly. A large sample doesn't fix that.",
+      "feedback": {
+        "1": "Size doesn't make volunteers representative.",
+        "2": "A margin of error only describes random samples.",
+        "3": "Even a random sample gives an estimate, and this one isn't random."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s06-m-max-count",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "A town has 18,000 adults. In a random sample of 600 of them, 150 say they would ride a new bus line. The margin of error for the percent is 3 percentage points. What is the largest number of the town's adults who would plausibly ride the bus line?",
+      "explanation": "The sample percent is 150/600 = 25%. The top of the range is 25% + 3% = 28%, and 28% of 18,000 is 5,040.",
+      "spr_answers": [
+        "5040",
+        "5,040"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s06-m-mean",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A random sample of 80 trees in a forest has a mean height of 14.2 meters, with a margin of error of 0.6 meters. Which value is a plausible mean height for all the trees in the forest?",
+      "choices": [
+        "13.4 meters",
+        "14.5 meters",
+        "15.0 meters",
+        "13.5 meters"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "ignores_margin",
+        "2": "ignores_margin",
+        "3": "ignores_margin"
+      },
+      "explanation": "The plausible range is 14.2 - 0.6 = 13.6 to 14.2 + 0.6 = 14.8 meters. Only 14.5 is inside it.",
+      "feedback": {
+        "0": "13.4 is below 13.6.",
+        "2": "15.0 is above 14.8.",
+        "3": "13.5 is just below 13.6."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s06-m-shrink",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "A researcher wants a smaller margin of error for a survey of a city's residents. Which change would most likely do that?",
+      "choices": [
+        "Survey only residents who answer the phone during working hours.",
+        "Report the result with more decimal places.",
+        "Draw a larger random sample of the city's residents.",
+        "Survey residents who sign up on the city's website."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_population",
+        "1": "ignores_margin",
+        "3": "wrong_population"
+      },
+      "explanation": "A larger random sample gives a smaller margin of error. The other changes either add bias or change nothing.",
+      "feedback": {
+        "0": "That adds bias: it leaves out people who work during the day.",
+        "1": "More decimal places don't make the estimate more precise.",
+        "3": "Sign-ups are volunteers, so the sample is biased."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s06-m-scope",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "A random sample of 120 ninth graders at Lakeside High finds that 40% ride the bus to school, with a margin of error of 9 percentage points. Which conclusion is supported?",
+      "choices": [
+        "Between about 31% and 49% of all Lakeside students ride the bus.",
+        "Exactly 40% of Lakeside's ninth graders ride the bus.",
+        "Fewer than half of all students at Lakeside ride the bus.",
+        "Between about 31% and 49% of Lakeside's ninth graders ride the bus."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_population",
+        "1": "ignores_margin",
+        "2": "wrong_population"
+      },
+      "explanation": "The sample was drawn from ninth graders only, so the range 40% minus and plus 9, or 31% to 49%, describes Lakeside's ninth graders.",
+      "feedback": {
+        "0": "The sample didn't include other grades.",
+        "1": "The estimate has a margin of error.",
+        "2": "Other grades weren't sampled."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Estimate 62%, margin of error 5 points. Plausible range?",
+      "back": "57% to 67%"
+    },
+    {
+      "front": "When is a claim from a poll certain?",
+      "back": "only if every value in the range supports it"
+    },
+    {
+      "front": "Sample 4 times as large. Margin of error?",
+      "back": "about half as large"
+    },
+    {
+      "front": "Does a huge volunteer sample fix bias?",
+      "back": "no: size doesn't fix how people were chosen"
+    },
+    {
+      "front": "Estimating a count from a sample",
+      "back": "population size x sample proportion",
+      "example": "9 of 300 sampled, 15,000 total: 0.03 x 15,000 = 450"
+    },
+    {
+      "front": "A random sample of one school describes",
+      "back": "that school only"
+    }
+  ]
+}

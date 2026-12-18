@@ -1,0 +1,652 @@
+{
+  "slug": "both-math-factoring-common-factors-difference-of-squares-and-trinomials",
+  "title": "Factoring: common factors, difference of squares and trinomials",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U04",
+  "skill_ids": [
+    "BOTH-MATH-U04-S03"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U04-S03-EXP-01",
+    "BOTH-MATH-U04-S03-DESMOS-01",
+    "BOTH-MATH-U04-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The signs of the two numbers come from the product and the sum.",
+      "code": "sign_error",
+      "body": "To factor x^2 + bx + c, you look for a pair whose product is c and whose sum is b. Students find the right pair but give one the wrong sign, and the choice with the flipped sign is always there.",
+      "wrong": [
+        {
+          "m": "x^2 - 5x - 66",
+          "note": "need product -66, sum -5"
+        },
+        {
+          "m": "= (x - 6)(x + 11)",
+          "note": "product -66, but the sum is +5"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "= (x + 6)(x - 11)",
+          "note": "6 + (-11) = -5"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Product negative",
+          "d": "the numbers have opposite signs"
+        },
+        {
+          "t": "Product positive",
+          "d": "same signs, matching the sign of the sum"
+        },
+        "The larger number gets the sign of the sum.",
+        "Check by multiplying back out."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Factoring is multiplying in reverse.",
+      "body": [
+        "**Common factor first:** pull out the greatest factor every term shares. 6x^3 - 9x^2 = 3x^2(2x - 3). Always look for this before anything else.",
+        "**Difference of squares:** a^2 - b^2 = (a + b)(a - b). It needs a minus sign and two perfect squares. A sum of squares, a^2 + b^2, does not factor over the real numbers.",
+        "**Trinomials x^2 + bx + c:** look for a pair with product c and sum b. With a leading coefficient, ax^2 + bx + c, find two numbers that multiply to ac and add to b, split the middle term, and group.",
+        "**Factors and zeros:** if (x - r) is a factor, the graph crosses the x-axis at x = r. That's why Desmos can find factors: graph the expression and read its x-intercepts."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Expression",
+            "Type",
+            "Factored"
+          ],
+          "rows": [
+            [
+              "6x^3 - 9x^2",
+              "common factor",
+              "3x^2(2x - 3)"
+            ],
+            [
+              "16x^2 - 49",
+              "difference of squares",
+              "(4x + 7)(4x - 7)"
+            ],
+            [
+              "x^2 - 4x - 32",
+              "trinomial",
+              "(x + 4)(x - 8)"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** both tests ask which expression is a factor or which form is equivalent. If the choices are factors, multiplying each back out or checking zeros in Desmos is often faster than factoring from scratch."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Factoring: common factors, difference of squares and trinomials",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U04-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Pull out the greatest common factor first.",
+        "a^2 - b^2 = (a + b)(a - b); a sum of squares doesn't factor.",
+        "x^2 + bx + c: two numbers with product c and sum b.",
+        "With a leading coefficient, use the ac method and group."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two numbers: product c, sum b.",
+      "setup": {
+        "lines": [
+          "Which expression is equivalent to x^2 - 4x - 32?",
+          "A. (x - 4)(x + 8)",
+          "B. (x - 16)(x + 2)",
+          "C. (x + 4)(x - 8)",
+          "D. (x - 4)(x - 8)"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Product -32, so opposite signs.",
+          "m": "pairs: 1 and 32, 2 and 16, 4 and 8"
+        },
+        {
+          "t": "Which pair differs by 4?",
+          "m": "4 and 8"
+        },
+        {
+          "t": "The sum is -4, so the larger gets the minus.",
+          "m": "+4 and -8"
+        },
+        {
+          "t": "Check by multiplying.",
+          "m": "x^2 - 8x + 4x - 32 = x^2 - 4x - 32"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A has the signs flipped (sum +4). B has sum -14. D has product +32."
+        },
+        {
+          "t": "Answer",
+          "m": "C. (x + 4)(x - 8)"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Split the middle with ac.",
+      "setup": {
+        "lines": [
+          "Which of the following is a factor of 3x^2 + 10x - 8?",
+          "A. x - 4",
+          "B. 3x - 2",
+          "C. 3x + 2",
+          "D. x - 2"
+        ]
+      },
+      "steps": [
+        {
+          "t": "ac = 3 x (-8) = -24. Two numbers: product -24, sum 10.",
+          "m": "12 and -2"
+        },
+        {
+          "t": "Split the middle term.",
+          "m": "3x^2 + 12x - 2x - 8"
+        },
+        {
+          "t": "Group.",
+          "m": "3x(x + 4) - 2(x + 4)"
+        },
+        {
+          "t": "Factor out (x + 4).",
+          "m": "(3x - 2)(x + 4)"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A and C come from the right pair with a sign flipped. D is not a factor: 3(2)^2 + 10(2) - 8 = 24, not 0."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 3x - 2"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Factoring: the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U04-S03-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type y=3x^2+10x-8.",
+        "Click the x-intercepts: x = -4 and x = 2/3.",
+        "x = -4 gives the factor x + 4. x = 2/3 gives 3x - 2.",
+        "Check a choice: a factor's zero must be an x-intercept."
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "Graph 2x^2 - 7x - 15. What is its positive x-intercept? Use the intercepts to name both factors.",
+      "expressions": [
+        {
+          "latex": "y=2x^2-7x-15"
+        }
+      ],
+      "viewport": {
+        "xmin": -5,
+        "xmax": 8,
+        "ymin": -25,
+        "ymax": 15
+      },
+      "steps": [
+        "Line 1 already graphs the expression.",
+        "Click the two x-intercepts and read them: x = -1.5 and x = 5.",
+        "x = 5 gives the factor x - 5. x = -1.5 gives 2x + 3 (multiply by 2 to clear the fraction)."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 5
+      },
+      "when_faster": "Desmos is quickest when the leading coefficient isn't 1 and the ac pairs are many; for x^2 + bx + c with small numbers, finding the pair in your head is faster."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Factoring: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U04-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: factor 5x^3 - 45x completely.",
+        "Common factor first: 5x(x^2 - 9).",
+        "x^2 - 9 is a difference of squares: (x + 3)(x - 3).",
+        "Answer: 5x(x + 3)(x - 3). Stopping at 5x(x^2 - 9) isn't complete."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s03-check-gcf"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s03-check-type"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s03-check-sum-squares"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s03-check-complete-order"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Factoring check",
+      "skills": [
+        "BOTH-MATH-U04-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Factoring",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "First",
+              "d": "pull out the greatest common factor",
+              "ex": "6x^3 - 9x^2 = 3x^2(2x - 3)"
+            },
+            {
+              "t": "Difference of squares",
+              "d": "a^2 - b^2 = (a + b)(a - b)"
+            },
+            {
+              "t": "Sum of squares",
+              "d": "a^2 + b^2 does not factor over the reals"
+            },
+            {
+              "t": "x^2 + bx + c",
+              "d": "two numbers: product c, sum b"
+            },
+            {
+              "t": "ax^2 + bx + c",
+              "d": "product ac, sum b; split and group"
+            },
+            {
+              "t": "Factor check",
+              "d": "(x - r) is a factor if x = r gives 0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U04-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s03-check-gcf",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Which expression is equivalent to 12x^3 - 18x^2?",
+      "choices": [
+        "6x^2(2x - 3)",
+        "6x(2x^2 - 18x)",
+        "3x^2(4x - 18)",
+        "6x^2(2x - 18)"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "partial_step",
+        "2": "partial_step",
+        "3": "partial_division"
+      },
+      "feedback": {
+        "1": "6x(2x^2 - 18x) = 12x^3 - 108x^2. Divide every term.",
+        "2": "3x^2(4x - 18) = 12x^3 - 54x^2. Divide every term.",
+        "3": "Divide the 18x^2 by 6x^2 too: it becomes 3."
+      },
+      "explanation": "The greatest common factor is 6x^2: 12x^3 / 6x^2 = 2x and 18x^2 / 6x^2 = 3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s03-check-type",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each expression to its factored form.",
+      "data": {
+        "left": [
+          "x^2 - 81",
+          "x^2 - 18x + 81",
+          "x^2 + 9x",
+          "x^2 - 9x - 36"
+        ],
+        "right": [
+          "x(x + 9)",
+          "(x + 9)(x - 9)",
+          "(x - 9)^2",
+          "(x - 12)(x + 3)",
+          "(x + 9)^2"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "explanation": "Difference of squares; perfect square with sign -; common factor x; and -12 x 3 = -36 with -12 + 3 = -9."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s03-check-sum-squares",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "x^2 + 64 ",
+          "factors as (x + 8)(x - 8)",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "factors as (x + 8)^2",
+            "factors as (x + 8)(x - 8)",
+            "does not factor over the real numbers"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "wrong_operation"
+      },
+      "explanation": "(x + 8)(x - 8) = x^2 - 64 and (x + 8)^2 = x^2 + 16x + 64. A sum of two squares has no real factors."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s03-check-complete-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Put the steps for factoring 2x^3 - 8x completely in order.",
+      "data": {
+        "items": [
+          "Pull out the common factor: 2x(x^2 - 4)",
+          "Factor it: 2x(x + 2)(x - 2)",
+          "Multiply back out to check",
+          "Spot the difference of squares in x^2 - 4"
+        ]
+      },
+      "key": {
+        "order": [
+          0,
+          3,
+          1,
+          2
+        ]
+      },
+      "explanation": "Common factor first, then look inside the parentheses for a pattern, then check."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S03",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u04-s03-mastery-trinomial",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which expression is equivalent to x^2 + 3x - 40?",
+      "choices": [
+        "(x + 5)(x - 8)",
+        "(x - 4)(x + 10)",
+        "(x + 8)(x - 5)",
+        "(x - 8)(x - 5)"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "wrong_quantity",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "That gives a sum of -3. Flip both signs.",
+        "1": "-4 + 10 = 6, not 3.",
+        "3": "The product of -8 and -5 is +40."
+      },
+      "explanation": "Product -40, sum 3: 8 and -5. (x + 8)(x - 5) = x^2 - 5x + 8x - 40 = x^2 + 3x - 40."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s03-mastery-diff-squares",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which expression is equivalent to 25y^2 - 36?",
+      "choices": [
+        "(5y - 6)^2",
+        "(5y + 6)(5y - 6)",
+        "(25y + 6)(y - 6)",
+        "(5y + 18)(5y - 2)"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "forgot_double",
+        "2": "wrong_operation",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "(5y - 6)^2 has a middle term, -60y.",
+        "2": "That multiplies to 25y^2 - 144y - 36.",
+        "3": "That multiplies to 25y^2 + 80y - 36."
+      },
+      "explanation": "25y^2 = (5y)^2 and 36 = 6^2, so 25y^2 - 36 = (5y + 6)(5y - 6)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S03",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u04-s03-mastery-ac",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "Which of the following is a factor of 4x^2 - 4x - 15?",
+      "choices": [
+        "2x + 5",
+        "4x - 5",
+        "2x - 3",
+        "2x - 5"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "wrong_quantity",
+        "2": "sign_error"
+      },
+      "feedback": {
+        "0": "x = -5/2 gives 4(25/4) + 10 - 15 = 20, not 0.",
+        "1": "x = 5/4 doesn't make the expression 0.",
+        "2": "The factors are 2x + 3 and 2x - 5. The sign on the 3 is flipped."
+      },
+      "explanation": "ac = -60. Product -60, sum -4: -10 and 6. 4x^2 - 10x + 6x - 15 = 2x(2x - 5) + 3(2x - 5) = (2x + 3)(2x - 5)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s03-mastery-complete",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "Which expression is the complete factorization of 3x^3 - 48x?",
+      "choices": [
+        "3x(x^2 - 16)",
+        "3x(x - 4)^2",
+        "x(3x + 4)(x - 12)",
+        "3x(x + 4)(x - 4)"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "forgot_double",
+        "2": "wrong_operation"
+      },
+      "feedback": {
+        "0": "x^2 - 16 still factors as a difference of squares.",
+        "1": "(x - 4)^2 has a middle term. x^2 - 16 is (x + 4)(x - 4).",
+        "2": "That multiplies to 3x^3 - 32x^2 - 48x."
+      },
+      "explanation": "Common factor 3x: 3x(x^2 - 16). Then x^2 - 16 = (x + 4)(x - 4)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s03-mastery-find-b",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "If x^2 + bx + 30 = (x + 3)(x + k) for all values of x, what is the value of b?",
+      "choices": [
+        "10",
+        "33",
+        "13",
+        "-13"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "wrong_operation",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "10 is k. The middle coefficient is 3 + k.",
+        "1": "33 adds 3 and 30. Find k first.",
+        "3": "Both numbers are positive, so b is positive."
+      },
+      "explanation": "3k = 30, so k = 10. Then b = 3 + k = 13."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S03",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u04-s03-mastery-not-factor",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which expression has (x - 7) as a factor?",
+      "choices": [
+        "x^2 + 49",
+        "x^2 - 14x - 49",
+        "x^2 - 3x - 28",
+        "x^2 + 7x"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_operation",
+        "1": "sign_error",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "A sum of squares has no real factors. At x = 7 it's 98.",
+        "1": "At x = 7: 49 - 98 - 49 = -98. That's (x - 7)^2 with the wrong constant sign.",
+        "3": "x^2 + 7x = x(x + 7). The factor is x + 7."
+      },
+      "explanation": "(x - 7) is a factor exactly when x = 7 makes the expression 0. 49 - 21 - 28 = 0. The others give 98, -98 and 98."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s03-mastery-gcf-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "The expression 14x^4 - 21x^3 is written as kx^3(2x - 3), where k is a constant. What is the value of k?",
+      "spr_answers": [
+        "7"
+      ],
+      "explanation": "The greatest common factor of 14x^4 and 21x^3 is 7x^3: 7x^3(2x - 3) = 14x^4 - 21x^3."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Factor x^2 - 100",
+      "back": "(x + 10)(x - 10)"
+    },
+    {
+      "front": "Factor x^2 + 9x + 14",
+      "back": "(x + 2)(x + 7)"
+    },
+    {
+      "front": "Does x^2 + 36 factor over the reals?",
+      "back": "No"
+    },
+    {
+      "front": "Factor 4x^2 - 12x",
+      "back": "4x(x - 3)"
+    },
+    {
+      "front": "Is x - 2 a factor of x^2 + x - 6?",
+      "back": "Yes: 4 + 2 - 6 = 0"
+    }
+  ]
+}

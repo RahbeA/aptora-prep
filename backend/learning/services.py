@@ -5,6 +5,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from .models import Answer, Attempt, DailyActivity, Exam, Question, Section, Skill, SkillMastery, StudyProfile
+from .courses import course_info
 
 WEIGHT = {"easy": 1, "medium": 2, "hard": 3}
 XP_PER_CORRECT = 2
@@ -26,6 +27,9 @@ def record_study(user, seconds):
         return
     day, _ = DailyActivity.objects.get_or_create(user=user, date=timezone.localdate())
     DailyActivity.objects.filter(pk=day.pk).update(seconds=day.seconds + seconds)
+    from knowledge.goals import check_daily_goal
+
+    check_daily_goal(user)  # .update() sends no signal: record daily_goal_hit here, the moment the goal is met
 
 
 def streak_info(user, goal_minutes):
@@ -137,7 +141,8 @@ def grade(attempt):
     from .practice import is_correct
 
     for q in ordered:
-        sec, dom, sk = q.skill.domain.section, q.skill.domain, q.skill
+        dom, sk = q.skill.domain, q.skill
+        info = course_info(dom)
         given = answers.get(q.id)
         if q.is_spr:
             text = given if isinstance(given, str) else ""
@@ -150,7 +155,8 @@ def grade(attempt):
             log.append(Answer(user=attempt.user, question=q, attempt=attempt, choice=choice, correct=ok,
                               source=Answer.Source.DIAGNOSTIC))
         correct_total += ok
-        s = sections.setdefault(sec.id, {"id": sec.id, "name": sec.name, "order": sec.order, "w": 0, "wc": 0, "domains": {}})
+        sid = dom.section_id or 0
+        s = sections.setdefault(sid, {"id": sid, "name": info["name"], "order": info["order"], "w": 0, "wc": 0, "domains": {}})
         s["w"] += WEIGHT[q.difficulty]
         s["wc"] += WEIGHT[q.difficulty] * ok
         d = s["domains"].setdefault(dom.id, {"name": dom.name, "order": dom.order, "correct": 0, "total": 0})
@@ -242,7 +248,7 @@ def plan_for(user, profile, latest):
         section = lesson.chapter.domain.section
         items.append({
             "kind": "lesson", "title": f"{'Finish' if resume else 'Lesson'}: {lesson.title}",
-            "meta": f"{section.title or section.name} · {lesson.chapter.name} · about {lesson.minutes} min",
+            "meta": f"{(section.title or section.name) if section else course_info(lesson.chapter.domain)['title']} · {lesson.chapter.name} · about {lesson.minutes} min",
             "to": f"/app/lessons/{lesson.slug}",
         })
     taught = {s.slug for s in lesson.skills.all()} if lesson else set()
@@ -407,8 +413,8 @@ def runner_payload(attempt):
         q = questions.get(qid)
         if q:
             items.append({
-                "id": q.id, "section": q.skill.domain.section.name, "passage": q.passage, "table": q.table,
-                "prompt": q.prompt, "choices": q.choices, "math": q.skill.domain.section.slug.endswith("math"),
+                "id": q.id, "section": course_info(q.skill.domain)["name"], "passage": q.passage, "table": q.table,
+                "prompt": q.prompt, "choices": q.choices, "math": course_info(q.skill.domain)["math"],
                 "spr": q.is_spr,
             })
     shown = {str(i) for i in ids}

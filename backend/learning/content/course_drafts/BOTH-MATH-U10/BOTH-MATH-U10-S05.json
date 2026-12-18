@@ -1,0 +1,488 @@
+{
+  "slug": "both-math-right-triangle-trigonometry",
+  "title": "Right triangle trigonometry",
+  "minutes": 12,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U10",
+  "skill_ids": [
+    "BOTH-MATH-U10-S05"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "unit_circle"
+  ],
+  "videos": [
+    "BOTH-MATH-U10-S05-EXP-01",
+    "BOTH-MATH-U10-S05-TRAP-01",
+    "BOTH-MATH-U10-S05-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Name the sides from the angle you're using.",
+      "code": "wrong_ratio",
+      "body": "A right triangle has legs 7 and 24 and hypotenuse 25. Angle A is across from the 24. Then 24 is opposite A, 7 is adjacent to A, and 25 is the hypotenuse. Cosine is adjacent over hypotenuse.",
+      "wrong": [
+        {
+          "m": "cos A = adjacent / opposite"
+        },
+        {
+          "m": "= 7/24",
+          "note": "that's not cosine"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "cos A = adjacent / hypotenuse = 7/25"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Hypotenuse",
+          "d": "across from the right angle, always the longest"
+        },
+        {
+          "t": "Opposite and adjacent",
+          "d": "depend on which angle you're using"
+        },
+        {
+          "t": "SOH CAH TOA",
+          "d": "sin = O/H, cos = A/H, tan = O/A"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Three ratios, named from one angle.",
+      "body": [
+        "For an acute angle in a right triangle: **sin = opposite / hypotenuse**, **cos = adjacent / hypotenuse**, **tan = opposite / adjacent** (SOH CAH TOA).",
+        "**Finding a side:** opposite = hypotenuse x sin, adjacent = hypotenuse x cos, opposite = adjacent x tan.",
+        "**Finding an angle:** use an inverse, like sin^-1(opposite / hypotenuse).",
+        "**Complementary angles:** the two acute angles add to 90°, and the side opposite one is adjacent to the other. So sin x° = cos(90 - x)°.",
+        "**Angle of elevation** is measured up from the horizontal; **angle of depression** is measured down from it.",
+        "**Check:** sin and cos of an acute angle are always between 0 and 1."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Right triangle trigonometry",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Label opposite, adjacent and hypotenuse from the angle.",
+        "SOH CAH TOA.",
+        "Multiply to find a side; use an inverse to find an angle.",
+        "sin x° = cos(90 - x)°."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Trap: The wrong trig ratio",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S05-TRAP-01",
+      "minutes": 2,
+      "steps": [
+        "Opposite and adjacent swap when the angle changes.",
+        "The hypotenuse never changes.",
+        "Check the ratio against SOH CAH TOA."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Finding a side.",
+      "setup": {
+        "quote": "A right triangle has a 35° angle, and its hypotenuse is 20. Which expression gives the length of the side opposite the 35° angle?\nA. 20 cos 35°\nB. 20 sin 35°\nC. 20 / sin 35°\nD. 20 tan 35°"
+      },
+      "steps": [
+        {
+          "t": "Opposite and hypotenuse: sine.",
+          "m": "sin 35° = opposite / 20"
+        },
+        {
+          "t": "Multiply both sides by 20.",
+          "m": "opposite = 20 sin 35°"
+        },
+        {
+          "t": "Check the size.",
+          "m": "sin 35° is about 0.57, so about 11.5, less than 20"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "20 cos 35° is the adjacent side. 20 / sin 35° is longer than the hypotenuse. 20 tan 35° treats 20 as a leg."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Complementary angles.",
+      "setup": {
+        "quote": "In a right triangle, the two acute angles measure x° and y°. If sin x° = 0.38, what is cos y°?\nA. 0.38\nB. 0.62\nC. 0.92\nD. 2.63"
+      },
+      "steps": [
+        {
+          "t": "The acute angles add to 90°.",
+          "m": "y = 90 - x"
+        },
+        {
+          "t": "The side opposite x is adjacent to y.",
+          "m": "cos y° = sin x°"
+        },
+        {
+          "t": "So.",
+          "m": "cos y° = 0.38"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "0.62 is 1 - 0.38, which isn't an identity. 0.92 is cos x°. 2.63 is 1 / 0.38."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Right triangle trigonometry: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Draw and label the triangle.",
+        "Mark the angle you're using.",
+        "Pick the ratio that links what you know and what you need.",
+        "Solve, then check the size."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s05-check-ratio"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s05-check-cofunction"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s05-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s05-check-fix"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Right triangle trig check",
+      "skills": [
+        "BOTH-MATH-U10-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Right triangle trigonometry",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "SOH CAH TOA",
+              "d": "sin = O/H, cos = A/H, tan = O/A"
+            },
+            {
+              "t": "Side from an angle",
+              "d": "opposite = H sin, adjacent = H cos"
+            },
+            {
+              "t": "Angle from sides",
+              "d": "inverse: sin^-1, cos^-1, tan^-1"
+            },
+            {
+              "t": "Complements",
+              "d": "sin x° = cos(90 - x)°"
+            },
+            {
+              "t": "Elevation",
+              "d": "measured up from horizontal"
+            },
+            {
+              "t": "Sanity check",
+              "d": "sin and cos of an acute angle are between 0 and 1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U10-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s05-check-ratio",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "A right triangle has legs 9 and 40 and hypotenuse 41. Angle θ is across from the leg of length 9. What is tan θ?",
+      "choices": [
+        "40/9",
+        "9/41",
+        "9/40",
+        "40/41"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "reversed_ratio",
+        "1": "wrong_ratio",
+        "3": "wrong_angle"
+      },
+      "explanation": "tan θ = opposite / adjacent = 9/40.",
+      "feedback": {
+        "0": "That's adjacent over opposite. Tangent is opposite over adjacent.",
+        "1": "9/41 is sin θ, opposite over hypotenuse.",
+        "3": "40/41 is the sine of the other acute angle."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-math-u10-s05-check-cofunction",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "In a right triangle, the acute angles measure (2k + 14)° and (4k - 2)°. What is the value of k? Enter a number.",
+      "explanation": "The acute angles add to 90: 6k + 12 = 90, so k = 13. (The angles are 40° and 50°, and sin 40° = cos 50°.)",
+      "spr_answers": [
+        "13"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s05-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A right triangle has legs 33 and 56 and hypotenuse 65. Angle A is across from the leg of length 33. Match each ratio with its value.",
+      "explanation": "Opposite A is 33, adjacent is 56, hypotenuse is 65. sin = 33/65, cos = 56/65, tan = 33/56.",
+      "data": {
+        "left": [
+          "sin A",
+          "cos A",
+          "tan A"
+        ],
+        "right": [
+          "56/65",
+          "33/56",
+          "33/65",
+          "65/33"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s05-check-fix",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A ramp is 15 feet long and makes a 12° angle with the ground. A student wrote an expression for the ramp's height. Tap the mistake and pick the fix.",
+      "explanation": "The ramp is the hypotenuse and the height is opposite the 12° angle, so height = 15 sin 12°.",
+      "data": {
+        "segments": [
+          "height = 15 ",
+          "cos 12°"
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "cos 12°",
+            "sin 12°",
+            "tan 12°"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "wrong_ratio"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-math-u10-s05-m-elevation",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "From a point on level ground 80 meters from the base of a tower, the angle of elevation to the top of the tower is 40°. Which expression gives the tower's height, in meters?",
+      "choices": [
+        "80 sin 40°",
+        "80 / tan 40°",
+        "80 cos 40°",
+        "80 tan 40°"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_ratio",
+        "1": "reversed_ratio",
+        "2": "wrong_ratio"
+      },
+      "explanation": "The 80 m is adjacent to the 40° angle and the height is opposite it: tan 40° = h / 80, so h = 80 tan 40°.",
+      "feedback": {
+        "0": "80 m is a leg along the ground, not the hypotenuse.",
+        "1": "That solves tan 40° = 80 / h, with the sides switched.",
+        "2": "cos uses the hypotenuse, which isn't given."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-math-u10-s05-m-tan",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "In a right triangle, angle A is acute and cos A = 28/53. What is tan A? Enter a fraction or decimal.",
+      "explanation": "Adjacent 28, hypotenuse 53, so opposite = sqrt(53^2 - 28^2) = sqrt(2025) = 45. tan A = 45/28.",
+      "spr_answers": [
+        "45/28",
+        "1.607",
+        "1.6071"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s05-m-adjacent",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "A right triangle has a hypotenuse of 35, and one of its acute angles, A, has sin A = 0.6. How long is the leg next to angle A? Enter a number.",
+      "explanation": "Opposite = 35(0.6) = 21. Adjacent = sqrt(35^2 - 21^2) = sqrt(784) = 28. (Or cos A = 0.8, and 35(0.8) = 28.)",
+      "spr_answers": [
+        "28"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-math-u10-s05-m-ladder",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A 13-foot ladder leans against a vertical wall, and its top touches the wall 9 feet above the level ground. Which expression gives the angle the ladder makes with the ground?",
+      "choices": [
+        "sin^-1(9/13)",
+        "cos^-1(9/13)",
+        "tan^-1(9/13)",
+        "sin^-1(13/9)"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_ratio",
+        "2": "wrong_ratio",
+        "3": "reversed_ratio"
+      },
+      "explanation": "At the ground angle, the 9 ft height is opposite and the 13 ft ladder is the hypotenuse: sin θ = 9/13.",
+      "feedback": {
+        "1": "cos^-1(9/13) is the angle at the top, between the ladder and the wall.",
+        "2": "13 is the hypotenuse, not a leg.",
+        "3": "13/9 is more than 1, so it can't be a sine."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s05-m-identity",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "θ is an acute angle. Which of the following is true for every such θ?",
+      "choices": [
+        "sin θ = cos θ",
+        "sin θ = cos(90° - θ)",
+        "tan θ = cos θ / sin θ",
+        "sin θ + cos θ = 1"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_angle",
+        "2": "reversed_ratio",
+        "3": "trig_identity_error"
+      },
+      "explanation": "The side opposite θ is adjacent to its complement, 90° - θ, so sin θ = cos(90° - θ).",
+      "feedback": {
+        "0": "That holds only at 45°.",
+        "2": "tan θ = sin θ / cos θ; this is flipped.",
+        "3": "sin^2 θ + cos^2 θ = 1; without the squares it's false (at 30°, the sum is about 1.37)."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "SOH CAH TOA",
+      "back": "sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent"
+    },
+    {
+      "front": "Side opposite θ, given hypotenuse h",
+      "back": "h sin θ"
+    },
+    {
+      "front": "sin x° in terms of cosine",
+      "back": "cos(90 - x)°"
+    },
+    {
+      "front": "Angle from opposite and hypotenuse",
+      "back": "sin^-1(opposite / hypotenuse)"
+    },
+    {
+      "front": "Angle of elevation",
+      "back": "Measured up from the horizontal"
+    }
+  ]
+}

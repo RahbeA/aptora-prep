@@ -184,6 +184,25 @@ stay met), checked in the browser, never graded, and a simulator never gates the
 
 `docs/examples/course/sat/sat-math/sat-algebra/course-kit-sims.json` has one working step per engine.
 
+### desmos (live) — guided Desmos activity
+```json
+{"kind": "desmos", "label": "Desmos", "title": "...", "prompt": "Where do the lines cross?",
+ "expressions": [{"latex": "y=4(x-3)"}], "viewport": {"xmin": -5, "xmax": 15, "ymin": -5, "ymax": 25},
+ "steps": ["Type y=x+9 on line 2.", "Click where the lines cross."],
+ "check": {"type": "point", "answer": [7, 16], "tol": 0.01}, "when_faster": "..."}
+```
+The step shows the prompt, the numbered steps and the graphing calculator inline, with `expressions` and
+`viewport` preset. "Check my graph" reads only what the student added (never the preset lines):
+- `point`: a point they typed is at the answer, or two of their equations both pass through it.
+- `value`: one of their expressions evaluates to the answer (for example `g(-3)`).
+- `expression`: one of their lines is the same function (`y = ...`), or, for an equation answer such as a
+  circle, the same equation up to a constant factor. Checked at sample points, so any equivalent form passes.
+
+For `point` and `value` the student can also type what they found instead. `tol` defaults to 0.01.
+Practice only: nothing is recorded and it never gates, so the answer is sent to the browser. Without a Desmos
+key the calculator is hidden and the typed answer (for `point` and `value`) still works. `when_faster` shows
+after the first check.
+
 ## 4. Questions (knowledge-check templates)
 
 Every graded thing is a `Question`, so practice, the mistake review queue, mastery and games work for every

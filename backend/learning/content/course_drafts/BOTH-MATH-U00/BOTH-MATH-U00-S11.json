@@ -173,7 +173,7 @@
       "kind": "desmos",
       "label": "Desmos",
       "title": "Race the pencil.",
-      "prompt": "Solve 4(x - 3) = x + 9 by graphing both sides, then solve it by hand and compare. Both sides are already graphed. Click the point where the lines cross.",
+      "prompt": "Solve 4(x - 3) = x + 9 by graphing both sides, then solve it by hand and compare. Both sides are already graphed. Find the point where the lines cross and type it.",
       "expressions": [
         {
           "latex": "y=4\\left(x-3\\right)"
@@ -189,8 +189,9 @@
         "ymax": 25
       },
       "steps": [
-        "Click the gray point where the two lines cross. Desmos shows (7, 16).",
-        "The solution is the x-coordinate: x = 7.",
+        "Click the gray point where the two lines cross and read its coordinates.",
+        "On a new line, type that point in parentheses, like (x,y) with the numbers you read.",
+        "The solution is the x-coordinate.",
         "Now by hand: 4x - 12 = x + 9, so 3x = 21 and x = 7.",
         "Two lines of algebra did the same job. Save Desmos for curves, systems and answer-choice checks."
       ],

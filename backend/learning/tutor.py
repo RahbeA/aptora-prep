@@ -12,7 +12,7 @@ question, quizzes through practice).
 from django.conf import settings
 from django.utils import timezone
 
-from .courses import course_title, exam_label
+from .courses import course_info, course_title, exam_label
 from .models import Answer, Question, ReviewItem, SkillMastery, TutorConversation, TutorMessage
 from .practice import answer_label, response_label, texts, tidy
 
@@ -66,7 +66,7 @@ def system_prompt(convo):
             lines.append(f"Their test date is {d:%B} {d.day}, {d.year}.")
     q = convo.question
     if q:
-        lines += ["", f"They are asking about this {course_title(q.skill.domain.section)} question ({q.skill.name}):"]
+        lines += ["", f"They are asking about this {course_info(q.skill.domain)["title"]} question ({q.skill.name}):"]
         passage, prompt, _ = texts(q)
         if passage:
             lines.append(f"Passage: {passage}")
@@ -214,12 +214,13 @@ def convo_payload(convo):
 
     msgs = []
     for m in convo.messages.select_related("problem__skill__domain__section"):
-        msgs.append({"id": m.id, "role": m.role, "text": m.text, "problem": public(m.problem) if m.problem else None})
+        msgs.append({"id": m.id, "role": m.role, "text": m.text,
+                     "problem": public(m.problem, f"{convo.user_id}:tutor:{m.id}") if m.problem else None})
     q = convo.question
     return {
         "id": convo.id, "title": convo.title, "hints": convo.hints, "xp": convo.xp, "enabled": configured(),
         "context": {
-            "tag": f"{course_title(q.skill.domain.section)} · {q.skill.name}", "text": tidy(texts(q)[0] or texts(q)[1], 220),
+            "tag": f"{course_info(q.skill.domain)['title']} · {q.skill.name}", "text": tidy(texts(q)[0] or texts(q)[1], 220),
             "yours": convo.context.get("yours"), "correct": answer_label(q), "question": q.id,
         } if q else None,
         "messages": msgs,
