@@ -465,12 +465,12 @@
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 45,
-      "prompt": "Which describes the graph of x = (y - 2)^2 + 1?",
+      "prompt": "Which describes the graph of x = 2(y - 5)^2 - 7?",
       "choices": [
-        "Vertex (2, 1), opens up",
-        "Vertex (1, 2), opens up",
-        "Vertex (1, -2), opens right",
-        "Vertex (1, 2), opens right"
+        "Vertex (5, -7), opens up",
+        "Vertex (-7, 5), opens up",
+        "Vertex (-7, -5), opens right",
+        "Vertex (-7, 5), opens right"
       ],
       "answer": 3,
       "trap_codes": {
@@ -478,11 +478,11 @@
         "1": "wrong_feature",
         "2": "sign_error"
       },
-      "explanation": "With y squared, the parabola opens sideways; the positive coefficient means right. In x = a(y - k)^2 + h, the vertex is (h, k) = (1, 2).",
+      "explanation": "With y squared, the parabola opens sideways; the positive coefficient means right. In x = a(y - k)^2 + h, the vertex is (h, k) = (-7, 5).",
       "feedback": {
-        "0": "That swaps the coordinates and the direction. The 1 is x and the 2 is y.",
+        "0": "That swaps the coordinates and the direction. The -7 is x and the 5 is y.",
         "1": "Only y is squared, so it opens left or right, not up.",
-        "2": "y - 2 means k = 2, not -2."
+        "2": "y - 5 means k = 5, not -5."
       }
     },
     {
