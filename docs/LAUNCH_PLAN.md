@@ -280,3 +280,4 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · decision · — · Lessons get an additive draft/published status before the loader reads `course_drafts/`; drafts are hidden from students; ACT Science drafts stay unloaded until Rahbe confirms Kentucky includes Science (orchestrator).
 - 2026-12-18 · decision · — · Founding 100 spots never reopen once 100 are granted; a late-imported earlier row gets none (the cutover copies the whole waitlist first) (orchestrator).
 - 2026-12-18 · decision · — · Waitlist confirmation emails launch without double opt-in, with no marketing content and the per-IP throttle kept (orchestrator).
+- 2026-12-18 · L5-p1-specs · #25 · 76 priority-1 video specs plus an originality scanner against the practice forms; facts sourced to act.org in `content/videos/facts.md`; specs stay drafts.
