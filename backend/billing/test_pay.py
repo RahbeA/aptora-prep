@@ -2,6 +2,7 @@ import time
 from datetime import timedelta
 from unittest import mock
 
+from django.core import mail
 from django.test import override_settings
 from django.utils import timezone
 
@@ -12,8 +13,10 @@ from .models import PayRequest, Subscription
 from .tests import Base, make_user, sub_event
 
 
-def paid_event(student, parent, req, kind="customer.subscription.created", eid="evt_p1", customer="cus_parent", status="active", created=None):
+def paid_event(student, parent, req, kind="customer.subscription.created", eid="evt_p1", customer="cus_parent", status="active",
+               created=None, sub_id="sub_1"):
     ev = sub_event(student, kind=kind, eid=eid, customer=customer, status=status, created=created)
+    ev["data"]["object"]["id"] = sub_id
     ev["data"]["object"]["metadata"].update({"payer_id": str(parent.pk), "pay_request": str(req.pk)})
     return ev
 
@@ -23,17 +26,39 @@ class PayTests(Base):
     def setUp(self):
         super().setUp()
         self.parent = make_user("dana@example.com", "parent")
+        self.parent.first_name = "Dana"
+        self.parent.save()
 
     def ask(self, note="Please? It's for the SAT in March."):
         self.c.force_login(self.user)
         res = self.c.post("/api/billing/ask/", {"note": note}, format="json")
         self.assertEqual(res.status_code, 201, res.content)
-        return res.json()["url"].rsplit("/", 1)[1]
+        url = res.json()["url"]
+        self.assertTrue(url.startswith("https://example.test/pay#t="), url)  # the token is only in the fragment
+        return url.split("#t=", 1)[1]
+
+    def preview(self, token, user=None):
+        if user is not None:
+            self.c.force_login(user)
+        return self.c.post("/api/billing/pay/preview/", {"token": token}, format="json")
+
+    def checkout(self, token, user=None):
+        if user is not None:
+            self.c.force_login(user)
+        return self.c.post("/api/billing/pay/checkout/", {"token": token}, format="json")
+
+    def parent_paid(self, req, parent=None, sub_id="sub_1", customer="cus_parent"):
+        parent = parent or self.parent
+        Subscription.objects.update_or_create(user=parent, defaults={"stripe_customer_id": customer})
+        cs = {"id": f"evt_cs_{sub_id}", "type": "checkout.session.completed", "created": int(time.time()), "livemode": False,
+              "data": {"object": {"id": "cs_1", "client_reference_id": str(self.user.pk), "customer": customer, "subscription": sub_id,
+                                  "metadata": {"user_id": str(self.user.pk), "payer_id": str(parent.pk), "pay_request": str(req.pk)}}}}
+        self.hook(cs)
+        return self.hook(paid_event(self.user, parent, req, eid=f"evt_{sub_id}", customer=customer, sub_id=sub_id)).json()["result"]
 
     def test_student_makes_a_link_with_a_note_and_only_the_hash_is_stored(self):
         token = self.ask()
         req = PayRequest.objects.get()
-        self.assertNotEqual(req.token_hash, token)
         self.assertEqual(req.token_hash, pay.token_hash(token))
         self.assertEqual(req.note, "Please? It's for the SAT in March.")
         got = self.c.get("/api/billing/ask/").json()["request"]
@@ -43,13 +68,11 @@ class PayTests(Base):
     def test_new_link_replaces_the_old_one_and_cancel_turns_it_off(self):
         old = self.ask()
         new = self.ask()
-        self.c.force_login(self.parent)
-        self.assertEqual(self.c.get(f"/api/billing/pay/{old}/").json()["status"], "cancelled")
-        self.assertEqual(self.c.get(f"/api/billing/pay/{new}/").json()["status"], "open")
+        self.assertEqual(self.preview(old, self.parent).json()["status"], "cancelled")
+        self.assertEqual(self.preview(new).json()["status"], "open")
         self.c.force_login(self.user)
         self.c.post("/api/billing/ask/", {"cancel": True}, format="json")
-        self.c.force_login(self.parent)
-        self.assertEqual(self.c.get(f"/api/billing/pay/{new}/").json()["status"], "cancelled")
+        self.assertEqual(self.preview(new, self.parent).json()["status"], "cancelled")
 
     def test_note_is_cleaned(self):
         self.ask("hi‮ there\x00\n\n  second   line " + "x" * 400)
@@ -67,68 +90,87 @@ class PayTests(Base):
         self.c.logout()
         self.assertEqual(self.c.post("/api/billing/ask/", {"note": ""}, format="json").status_code, 403)
 
-    def test_preview_needs_sign_in_and_shows_first_name_and_note_only(self):
+    def test_name_and_note_only_for_parents_and_the_student_who_made_it(self):
         token = self.ask()
         self.c.logout()
-        self.assertEqual(self.c.get(f"/api/billing/pay/{token}/").status_code, 403)
-        self.c.force_login(self.parent)
-        d = self.c.get(f"/api/billing/pay/{token}/").json()
-        self.assertEqual((d["student"], d["status"], d["can_pay"]), ("Sam", "open", True))
+        self.assertEqual(self.preview(token).status_code, 403)
+        d = self.preview(token, self.parent).json()
+        self.assertEqual((d["student"], d["note"], d["status"], d["can_pay"]), ("Sam", "Please? It's for the SAT in March.", "open", True))
         self.assertNotIn("sam@example.com", str(d))
-        self.assertEqual(self.c.get("/api/billing/pay/not-a-real-token-at-all-xx/").status_code, 404)
+        self.assertEqual(self.preview(token, self.user).json()["note"], "Please? It's for the SAT in March.")
+        other = self.preview(token, make_user("nosy@example.com")).json()
+        self.assertEqual(other["status"], "open")
+        self.assertNotIn("student", other)
+        self.assertNotIn("note", other)
+        self.assertEqual(self.preview("not-a-real-token-at-all-xx", self.parent).status_code, 404)
 
     def test_expired_link(self):
         token = self.ask()
         PayRequest.objects.update(expires_at=timezone.now() - timedelta(minutes=1))
-        self.c.force_login(self.parent)
-        self.assertEqual(self.c.get(f"/api/billing/pay/{token}/").json()["status"], "expired")
-        self.assertEqual(self.c.post(f"/api/billing/pay/{token}/checkout/", {}, format="json").status_code, 400)
+        self.assertEqual(self.preview(token, self.parent).json()["status"], "expired")
+        self.assertEqual(self.checkout(token).status_code, 400)
 
-    def test_parent_checkout_is_for_the_student_and_grants_nothing(self):
+    def test_parent_checkout_is_for_the_student_with_the_parents_own_customer_and_no_token_in_urls(self):
         token = self.ask()
         req = PayRequest.objects.get()
-        self.c.force_login(self.parent)
-        with mock.patch.object(stripe_api, "call", return_value={"url": "https://checkout.stripe.com/c/p"}) as call:
-            res = self.c.post(f"/api/billing/pay/{token}/checkout/", {}, format="json")
-        self.assertEqual(res.json()["url"], "https://checkout.stripe.com/c/p")
-        params = call.call_args.args[2]
+        res = self.checkout(token, self.parent)
+        self.assertEqual(res.json()["url"], "https://checkout.stripe.com/c/1")
+        params = self.stripe.made("POST", "checkout/sessions")[0][2]
         ids = {"user_id": str(self.user.pk), "payer_id": str(self.parent.pk), "pay_request": str(req.pk)}
         self.assertEqual(params["subscription_data"]["metadata"], ids)
         self.assertEqual(params["metadata"], ids)
-        self.assertEqual(params["customer_email"], "dana@example.com")
-        self.assertEqual(params["success_url"], f"https://example.test/pay/{token}?checkout=success")
+        self.assertEqual(params["customer"], "cus_new")
+        self.assertEqual(Subscription.objects.get(user=self.parent).stripe_customer_id, "cus_new")
+        self.assertEqual((params["success_url"], params["cancel_url"]), ("https://example.test/pay?checkout=success", "https://example.test/pay"))
+        self.assertNotIn(token, str(params))
         self.assertFalse(has_pro(self.user))
+
+    def test_one_checkout_per_link_at_a_time(self):
+        token = self.ask()
+        first = self.checkout(token, self.parent)
+        again = self.checkout(token)
+        self.assertEqual((again.status_code, again.json()["code"], again.json()["url"]), (409, "checkout_open", first.json()["url"]))
+        other = self.checkout(token, make_user("dad@example.com", "parent"))
+        self.assertEqual((other.status_code, other.json()["code"]), (409, "someone_paying"))
+        self.assertIn("Someone is already paying", other.json()["detail"])
+        self.assertEqual(len(self.stripe.made("POST", "checkout/sessions")), 1)
+        # Expired: the other parent can start one.
+        self.hook({"id": "evt_x", "type": "checkout.session.expired", "created": int(time.time()),
+                   "data": {"object": {"id": "cs_1", "client_reference_id": str(self.user.pk)}}})
+        self.assertEqual(self.checkout(token, make_user("dad2@example.com", "parent")).status_code, 200)
+
+    def test_two_parents_paying_the_second_is_canceled(self):
+        self.ask()
+        req = PayRequest.objects.get()
+        self.assertEqual(self.parent_paid(req), "applied")
+        dad = make_user("dad@example.com", "parent")
+        self.assertEqual(self.parent_paid(req, dad, sub_id="sub_2", customer="cus_dad"), "canceled")
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_2")), 1)
+        self.assertEqual(Subscription.objects.get(user=self.user).payer, self.parent)
 
     def test_only_verified_parents_pay_and_test_mode_guard(self):
         token = self.ask()
-        with mock.patch.object(stripe_api, "call") as call:
-            self.c.force_login(make_user("other@example.com"))  # a student
-            self.assertEqual(self.c.post(f"/api/billing/pay/{token}/checkout/", {}, format="json").status_code, 403)
-            self.c.force_login(make_user("p2@example.com", "parent", verified=False))
-            self.assertEqual(self.c.post(f"/api/billing/pay/{token}/checkout/", {}, format="json").status_code, 403)
-            with mock.patch.dict("os.environ", {"STRIPE_SECRET_KEY": "sk_live_x"}):
-                self.c.force_login(self.parent)
-                self.assertEqual(self.c.post(f"/api/billing/pay/{token}/checkout/", {}, format="json").status_code, 503)
-            call.assert_not_called()
+        self.assertEqual(self.checkout(token, make_user("other@example.com")).status_code, 403)
+        self.assertEqual(self.checkout(token, make_user("p2@example.com", "parent", verified=False)).status_code, 403)
+        with mock.patch.dict("os.environ", {"STRIPE_SECRET_KEY": "sk_live_x"}):
+            self.assertEqual(self.checkout(token, self.parent).status_code, 503)
+        self.assertEqual(self.stripe.calls, [])
 
     def test_webhook_gives_the_student_pro_records_the_payer_and_closes_the_link(self):
         token = self.ask()
         req = PayRequest.objects.get()
-        cs = {"id": "evt_cs", "type": "checkout.session.completed", "created": int(time.time()), "livemode": False,
-              "data": {"object": {"client_reference_id": str(self.user.pk), "customer": "cus_parent", "subscription": "sub_1",
-                                  "metadata": {"user_id": str(self.user.pk), "payer_id": str(self.parent.pk), "pay_request": str(req.pk)}}}}
-        self.hook(cs)
-        self.hook(paid_event(self.user, self.parent, req))
+        PayRequest.objects.update(checkout_session_id="cs_1", checkout_payer=self.parent,
+                                  checkout_expires_at=timezone.now() + timedelta(minutes=20))
+        self.assertEqual(self.parent_paid(req), "applied")
         self.assertTrue(has_pro(self.user))
         self.assertFalse(has_pro(self.parent))
         req.refresh_from_db()
-        self.assertEqual((req.status, req.paid_by), ("paid", self.parent))
+        self.assertEqual((req.status, req.paid_by, req.checkout_session_id), ("paid", self.parent, ""))
         sub = Subscription.objects.get(user=self.user)
-        self.assertEqual(sub.payer, self.parent)
-        # The student sees who pays and can't open the portal; the parent can.
+        self.assertEqual((sub.payer, sub.stripe_customer_id), (self.parent, ""))  # never the parent's customer
         self.c.force_login(self.user)
         d = self.c.get("/api/billing/").json()
-        self.assertEqual((d["paid_by"], d["can_manage"]), ("Sam", False))  # make_user names everyone Sam
+        self.assertEqual((d["paid_by"], d["can_manage"]), ("Dana", False))
         self.assertEqual(self.c.post("/api/billing/portal/", {}, format="json").status_code, 400)
         self.c.force_login(self.parent)
         d = self.c.get("/api/billing/").json()
@@ -137,37 +179,87 @@ class PayTests(Base):
         with mock.patch.object(stripe_api, "call", return_value={"url": "https://billing.stripe.com/x"}) as call:
             self.assertEqual(self.c.post("/api/billing/portal/", {}, format="json").json()["url"], "https://billing.stripe.com/x")
         self.assertEqual(call.call_args.args[2]["customer"], "cus_parent")
-        self.assertTrue(self.c.get(f"/api/billing/pay/{token}/").json()["paid_by_you"])
+        self.assertTrue(self.preview(token).json()["paid_by_you"])
+
+    def test_portal_uses_the_parents_own_customer_when_paying_for_several(self):
+        self.ask()
+        req = PayRequest.objects.get()
+        self.parent_paid(req)
+        kid2 = make_user("kid2@example.com")
+        Subscription.objects.create(user=kid2, payer=self.parent, stripe_subscription_id="sub_k2", status="canceled")
+        self.c.force_login(self.parent)
+        with mock.patch.object(stripe_api, "call", return_value={"url": "u"}) as call:
+            self.c.post("/api/billing/portal/", {}, format="json")
+        self.assertEqual(call.call_args.args[2]["customer"], "cus_parent")
 
     def test_a_student_cannot_be_named_as_payer(self):
-        token = self.ask()  # noqa: F841
+        self.ask()
         req = PayRequest.objects.get()
         other = make_user("s2@example.com")
-        self.hook(paid_event(self.user, other, req))
+        self.hook(paid_event(self.user, other, req, customer=""))
         self.assertIsNone(Subscription.objects.get(user=self.user).payer)
 
-    def test_parent_takes_over_after_the_students_own_subscription_ended(self):
+    def test_parent_pays_after_the_students_own_subscription_ended(self):
         now = int(time.time())
+        Subscription.objects.create(user=self.user, stripe_customer_id="cus_student")
         self.hook(sub_event(self.user, eid="own", customer="cus_student", created=now))
         self.hook(sub_event(self.user, eid="own_end", customer="cus_student", kind="customer.subscription.deleted", status="canceled", created=now + 1))
         self.ask()
         req = PayRequest.objects.get()
-        self.hook(paid_event(self.user, self.parent, req, customer="cus_parent", created=now + 2))
+        self.assertEqual(self.parent_paid(req, sub_id="sub_p"), "applied")
         sub = Subscription.objects.get(user=self.user)
-        self.assertEqual((sub.stripe_customer_id, sub.payer), ("cus_parent", self.parent))
+        self.assertEqual((sub.stripe_customer_id, sub.stripe_subscription_id, sub.payer), ("cus_student", "sub_p", self.parent))
         self.assertTrue(has_pro(self.user))
 
-    def test_active_own_subscription_is_not_taken_over(self):
+    def test_parent_payment_while_the_student_already_pays_is_canceled(self):
+        Subscription.objects.create(user=self.user, stripe_customer_id="cus_student")
         self.hook(sub_event(self.user, eid="own", customer="cus_student"))
         req = PayRequest.objects.create(student=self.user, token_hash="x" * 64, expires_at=timezone.now() + timedelta(days=1))
-        self.assertEqual(self.hook(paid_event(self.user, self.parent, req, eid="p", customer="cus_parent")).json()["result"], "ignored")
+        self.assertEqual(self.parent_paid(req, sub_id="sub_p"), "canceled")
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_p")), 1)
 
-    def test_deleting_the_parent_cancels_what_they_pay_for(self):
+    def test_deleting_the_parent_cancels_what_they_pay_for_and_tells_the_student(self):
         self.ask()
         req = PayRequest.objects.get()
-        self.hook(paid_event(self.user, self.parent, req))
+        self.parent_paid(req)
+        self.stripe.subs = {"sub_1": "active"}
+        mail.outbox.clear()
         self.c.force_login(self.parent)
-        with mock.patch.object(stripe_api, "call", return_value={}) as call:
-            res = self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json")
+        res = self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json")
         self.assertEqual(res.status_code, 200)
-        call.assert_called_once_with("DELETE", "subscriptions/sub_1")
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
+        self.assertFalse(has_pro(self.user))
+        self.assertEqual([m.to for m in mail.outbox], [["sam@example.com"]])
+        self.assertIn("parent account that paid for your Aptora Pro was deleted", mail.outbox[0].body)
+
+    def test_deleting_the_student_cancels_and_tells_the_parent(self):
+        self.ask()
+        req = PayRequest.objects.get()
+        self.parent_paid(req)
+        mail.outbox.clear()
+        self.c.force_login(self.user)
+        self.assertEqual(self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json").status_code, 200)
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
+        self.assertEqual([m.to for m in mail.outbox], [["dana@example.com"]])
+        self.assertIn("Sam's Aptora account was deleted", mail.outbox[0].body)
+
+    def test_the_email_kill_switch_applies(self):
+        from ops.models import config
+
+        self.ask()
+        req = PayRequest.objects.get()
+        self.parent_paid(req)
+        cfg = config()
+        cfg.email_enabled = False
+        cfg.save()
+        mail.outbox.clear()
+        with override_settings(EMAIL_BACKEND="ops.mail.SwitchableBackend", EMAIL_BACKEND_REAL="django.core.mail.backends.locmem.EmailBackend"):
+            self.c.force_login(self.user)
+            self.assertEqual(self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json").status_code, 200)
+        self.assertEqual(mail.outbox, [])
+
+    def test_parent_with_an_open_pay_checkout_cannot_delete_yet(self):
+        token = self.ask()
+        self.checkout(token, self.parent)
+        res = self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json")
+        self.assertEqual((res.status_code, res.json()["code"]), (409, "checkout_pending"))

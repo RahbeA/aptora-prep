@@ -4,7 +4,9 @@
  * student. Checkout is replaced by a redirect back and Stripe's webhook is sent signed by this test.
  *
  * Run Django with STRIPE_SECRET_KEY=sk_test_e2e, STRIPE_WEBHOOK_SECRET=whsec_e2e, STRIPE_PRICE_PRO=price_e2e
- * and SITE_URL=<this Vite origin>; the same DATABASE_URL in this shell; PYTHON set to the backend's Python.
+ * STRIPE_OFFLINE=1 and SITE_URL=<this Vite origin>; the same DATABASE_URL in this shell; PYTHON set to the backend's Python.
+ *
+ * The link is /pay#t=<token>. After the run, every text column in the database is searched for the tokens.
  */
 import { createHmac } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -34,6 +36,7 @@ function makeUser(email: string, role: "parent" | "student", first: string) {
 }
 
 let seq = 0;
+const tokens: string[] = [];
 async function webhook(page: Page, type: string, object: Record<string, unknown>) {
   const body = JSON.stringify({ id: `evt_b2_${Date.now()}_${++seq}`, type, created: Math.floor(Date.now() / 1000) + seq, livemode: false, data: { object } });
   const t = Math.floor(Date.now() / 1000);
@@ -49,9 +52,12 @@ async function stripePays(page: Page, studentId: string, parentEmail: string) {
     `r = PayRequest.objects.filter(student_id=${studentId}).first(); p = User.objects.get(email="${parentEmail}")\n` +
     `print(json.dumps({"user_id": str(${studentId}), "payer_id": str(p.pk), "pay_request": str(r.pk)}))`,
   ));
-  await webhook(page, "checkout.session.completed", { client_reference_id: studentId, customer: `cus_${studentId}`, subscription: `sub_${studentId}`, metadata: ids });
+  // Real Checkout makes the parent's own Stripe customer first (billing.views.ensure_customer); stand in for that.
+  const customer = `cus_parent_${ids.payer_id}`;
+  shell(`from billing.models import Subscription; Subscription.objects.update_or_create(user_id=${ids.payer_id}, defaults={"stripe_customer_id": "${customer}"}); print("ok")`);
+  await webhook(page, "checkout.session.completed", { client_reference_id: studentId, customer, subscription: `sub_${studentId}`, metadata: ids });
   await webhook(page, "customer.subscription.created", {
-    id: `sub_${studentId}`, object: "subscription", customer: `cus_${studentId}`, status: "active", cancel_at_period_end: false,
+    id: `sub_${studentId}`, object: "subscription", customer, status: "active", cancel_at_period_end: false,
     current_period_end: Math.floor(Date.now() / 1000) + 30 * 86400, metadata: ids,
   });
 }
@@ -74,14 +80,17 @@ async function studentLink(browser: Browser, email: string, note: string) {
   await ask.getByLabel("Note for your parent (optional)").fill(note);
   await ask.getByRole("button", { name: "Make a link" }).click();
   const url = await ask.getByLabel("Pay link").inputValue();
-  expect(url).toMatch(/\/pay\/[A-Za-z0-9_-]{20,}$/);
-  return { student, path: new URL(url).pathname };
+  expect(url).toMatch(/\/pay#t=[A-Za-z0-9_-]{20,}$/);
+  const u = new URL(url);
+  tokens.push(u.hash.slice(3));
+  return { student, path: u.pathname + u.hash };
 }
 
-async function payAsParent(parent: Page, linkPath: string, studentName: string, note: string) {
+async function payAsParent(parent: Page, studentName: string, note: string) {
   await expect(parent.getByRole("heading", { name: `${studentName} asked you to pay for Aptora Pro` })).toBeVisible();
   await expect(parent.getByText(note)).toBeVisible();
-  await parent.route("**/api/billing/pay/*/checkout/", (route) => route.fulfill({ json: { url: `${linkPath}?checkout=success` } }));
+  expect(parent.url()).not.toContain("#t="); // the token left the address bar
+  await parent.route("**/api/billing/pay/checkout/", (route) => route.fulfill({ json: { url: "/pay?checkout=success" } }));
   await parent.getByRole("button", { name: "Pay with Stripe" }).click();
   await expect(parent.getByRole("heading", { name: "Thanks!" })).toBeVisible();
 }
@@ -105,9 +114,9 @@ test("a parent with an account opens the link, pays, and the student gets Pro", 
   await parent.getByLabel("Email").fill(`dana@${DOMAIN}`);
   await parent.getByLabel("Password").fill(PASSWORD);
   await parent.getByRole("button", { name: /log in/i }).click();
-  await parent.waitForURL((u) => u.pathname === linkPath);
+  await parent.waitForURL((u) => u.pathname === "/pay");
 
-  await payAsParent(parent, linkPath, "Jordan", note);
+  await payAsParent(parent, "Jordan", note);
   expect((await (await student.request.get("/api/billing/")).json()).pro).toBe(false); // nothing before the webhook
   await stripePays(parent, studentId, `dana@${DOMAIN}`);
   await expect(parent.getByRole("heading", { name: "Jordan has Pro" })).toBeVisible({ timeout: 15_000 });
@@ -148,9 +157,9 @@ test("a new parent creates an account from the link and comes back to pay", asyn
   const code = shell(`from django.contrib.auth.models import User; from accounts.models import EmailCode; print(EmailCode.issue(User.objects.get(email="${email}")))`);
   for (const [i, d] of [...code].entries()) await parent.getByLabel(`Digit ${i + 1}`).fill(d);
   await parent.getByRole("button", { name: "Verify and continue" }).click();
-  await parent.waitForURL((u) => u.pathname === linkPath);
+  await parent.waitForURL((u) => u.pathname === "/pay");
 
-  await payAsParent(parent, linkPath, "Riley", note);
+  await payAsParent(parent, "Riley", note);
   await stripePays(parent, studentId, email);
   await expect(parent.getByRole("heading", { name: "Riley has Pro" })).toBeVisible({ timeout: 15_000 });
 });
@@ -169,4 +178,31 @@ test("a student can't pay from the link, and a turned-off link stops working", a
   const parent = await signIn(browser, `pat@${DOMAIN}`);
   await parent.goto(linkPath);
   await expect(parent.getByRole("heading", { name: "This link doesn't work anymore" })).toBeVisible();
+});
+
+test("a signed-in student who didn't make the link sees no name or note", async ({ browser }) => {
+  makeUser(`ana@${DOMAIN}`, "student", "Ana");
+  makeUser(`nosy@${DOMAIN}`, "student", "Nosy");
+  const { path: linkPath } = await studentLink(browser, `ana@${DOMAIN}`, "secret note");
+  const other = await signIn(browser, `nosy@${DOMAIN}`);
+  await other.goto(linkPath);
+  await expect(other.getByRole("heading", { name: "Open this with a parent account" })).toBeVisible();
+  await expect(other.getByText("secret note")).toHaveCount(0);
+  await expect(other.getByText("Ana")).toHaveCount(0);
+});
+
+test.afterAll(() => {
+  // No table stores a pay token anywhere: not attribution, analytics, audit, sessions or the request itself.
+  expect(tokens.length).toBeGreaterThan(0);
+  const found = shell(
+    `from django.apps import apps; from django.db.models import CharField, TextField, JSONField; from django.db.models.functions import Cast\n` +
+    `toks = ${JSON.stringify(tokens)}; hits = []\n` +
+    `for m in apps.get_models():\n` +
+    `    for f in m._meta.concrete_fields:\n` +
+    `        if not isinstance(f, (CharField, TextField, JSONField)): continue\n` +
+    `        qs = m.objects.annotate(_t=Cast(f.name, TextField()))\n` +
+    `        hits += [f"{m.__name__}.{f.name}" for t in toks if qs.filter(_t__contains=t).exists()]\n` +
+    `print(len(hits), hits)`,
+  );
+  expect(found).toBe("0 []");
 });

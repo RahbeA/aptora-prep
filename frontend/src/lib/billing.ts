@@ -27,9 +27,10 @@ export const priceLabel = (b: { price: Billing["price"] }) => `$${(b.price.amoun
 
 // ---- B2: ask a parent to pay ----
 export type AskRequest = { status: "open" | "paid" | "cancelled" | "expired"; note: string; created: string; expires: string };
+/** Parents and the student who made the link get the name and note; anyone else only the status. */
 export type PayPreview = {
-  student: string; note: string; status: AskRequest["status"]; student_has_pro: boolean; paid_by_you: boolean;
-  can_pay: boolean; is_parent: boolean; available: boolean; price: Billing["price"];
+  status: AskRequest["status"]; is_parent: boolean; available: boolean; price: Billing["price"];
+  student?: string; note?: string; student_has_pro?: boolean; paid_by_you?: boolean; can_pay?: boolean;
 };
 export type PayingFor = { name: string; active: boolean; status: string; current_period_end: string | null; cancel_at_period_end: boolean };
 
@@ -38,30 +39,39 @@ export const askApi = {
   /** The link is shown only here: the server stores just a hash of it. */
   create: (note: string) => api<{ request: AskRequest; url: string }>("billing/ask/", { note }),
   cancel: () => api<{ request: AskRequest | null }>("billing/ask/", { cancel: true }),
-  preview: (token: string) => api<PayPreview>(`billing/pay/${encodeURIComponent(token)}/`),
-  checkout: (token: string) => api<{ url: string }>(`billing/pay/${encodeURIComponent(token)}/checkout/`, {}),
+  /** The token goes in the request body, never in a URL. */
+  preview: (token: string) => api<PayPreview>("billing/pay/preview/", { token }),
+  checkout: (token: string) => api<{ url: string }>("billing/pay/checkout/", { token }),
 };
 
-/** A parent who opens a pay link signed out comes back to it after signing up and verifying. */
-const PAY_NEXT = "aptora_pay_next";
-export function rememberPayLink(path: string) {
+/**
+ * The pay link is /pay#t=<token>. The token stays in the URL fragment, which browsers never send to a server,
+ * in a Referer header or to analytics. On arrival it moves into this tab's sessionStorage and the fragment is
+ * cleared, so it survives sign-in, sign-up, email verification and the round trip to Stripe Checkout.
+ */
+const PAY_TOKEN = "aptora_pay_token";
+export function stashPayToken() {
+  const m = window.location.hash.match(/^#t=([A-Za-z0-9_-]{20,64})$/);
+  if (!m) return;
   try {
-    sessionStorage.setItem(PAY_NEXT, path);
+    sessionStorage.setItem(PAY_TOKEN, m[1]);
   } catch {
-    /* storage blocked: they can open the link again */
+    /* storage blocked: the page still has the token from the URL this time */
   }
+  window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
 }
-export function payLink(): string | null {
+export function payToken(): string | null {
   try {
-    const p = sessionStorage.getItem(PAY_NEXT);
-    return p && p.startsWith("/pay/") ? p : null;
+    return sessionStorage.getItem(PAY_TOKEN);
   } catch {
     return null;
   }
 }
-export function forgetPayLink() {
+/** Where a parent who came from a pay link goes after signing up and verifying. */
+export const payLink = (): string | null => (payToken() ? "/pay" : null);
+export function forgetPayToken() {
   try {
-    sessionStorage.removeItem(PAY_NEXT);
+    sessionStorage.removeItem(PAY_TOKEN);
   } catch {
     /* nothing to do */
   }

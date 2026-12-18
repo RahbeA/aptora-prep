@@ -279,6 +279,9 @@ class DetailsView(AuthView):
             return Response({"user": s.user_payload(user)})
         if under_13_response(request.data):
             record(request, "user.reported_under_13", "user", user.pk, user.email, actor=user, actor_type="user")
+            from billing.cancel import on_close
+
+            on_close(user, request)  # no charges after closing; a failure is audited for ops
             user.is_active = False
             user.save(update_fields=["is_active"])
             logout(request)
@@ -493,12 +496,12 @@ class DeleteAccountView(SignedInView):
         elif (request.data.get("confirm") or "").strip().lower() != user.email.lower():
             # Google-only accounts have no password, so they confirm by typing their email.
             return Response({"confirm": ["Type your account email exactly to confirm."]}, status=status.HTTP_400_BAD_REQUEST)
-        from billing.cancel import cancel_for_deletion
+        from billing.cancel import before_delete
         from ops.audit import record
 
-        if not cancel_for_deletion(user):
-            return Response({"detail": "We couldn't cancel your Pro subscription, so your account wasn't deleted. "
-                                       "Try again, or cancel it under Manage subscription first."}, status=status.HTTP_502_BAD_GATEWAY)
+        blocked = before_delete(user)
+        if blocked:
+            return Response(blocked[0], status=blocked[1])
         record(request, "user.self_delete", "user", user.pk, user.email, actor=user, actor_type="user")
         logout(request)
         user.delete()  # cascades to the profile, study data and parent connections

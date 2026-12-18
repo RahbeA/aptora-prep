@@ -2,8 +2,11 @@ from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
-# Stripe statuses that keep Pro until the paid period ends. "past_due" is Stripe retrying a failed renewal.
-PRO_STATUSES = ("active", "trialing", "past_due")
+# Stripe statuses that keep Pro until the paid period ends. There's no free trial, so "trialing" isn't here.
+# "past_due" means a renewal payment failed and Stripe is retrying it (Smart Retries, up to the dunning
+# settings in the Stripe dashboard); Pro stays on during that window. If the retries fail, Stripe cancels
+# the subscription and the "deleted" event removes Pro.
+PRO_STATUSES = ("active", "past_due")
 
 
 class Subscription(models.Model):
@@ -20,16 +23,36 @@ class Subscription(models.Model):
     payer = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="paid_subscriptions")
     # `created` of the newest Stripe event applied, so an older event delivered late can't undo a newer one.
     last_event_at = models.PositiveBigIntegerField(default=0)
+    # The Checkout session this user has open, if any. One at a time, so a double click or two tabs can't
+    # start two subscriptions. Cleared when the session completes or expires.
+    checkout_session_id = models.CharField(max_length=80, blank=True)
+    checkout_url = models.TextField(blank=True)
+    checkout_expires_at = models.DateTimeField(null=True, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return f"{self.user_id}: {self.status or 'none'}"
+
+    def open_checkout(self):
+        """True while the stored Checkout session can still be paid."""
+        return bool(self.checkout_session_id and self.checkout_expires_at and self.checkout_expires_at > timezone.now())
 
     @property
     def active(self):
         if self.status not in PRO_STATUSES:
             return False
         return self.current_period_end is None or self.current_period_end > timezone.now()
+
+
+class EndedSubscription(models.Model):
+    """Stripe subscription ids that have been canceled. A canceled subscription can't come back, so no
+    later or same-second event may make one of these active again."""
+
+    stripe_subscription_id = models.CharField(max_length=64, unique=True)
+    ended_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.stripe_subscription_id
 
 
 class StripeEvent(models.Model):
@@ -60,6 +83,11 @@ class PayRequest(models.Model):
     created_at = models.DateTimeField(default=timezone.now)
     expires_at = models.DateTimeField()
     paid_at = models.DateTimeField(null=True, blank=True)
+    # The one Checkout session paying this request. While it's open, no other parent can start one.
+    checkout_session_id = models.CharField(max_length=80, blank=True)
+    checkout_url = models.TextField(blank=True)
+    checkout_payer = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    checkout_expires_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ["-created_at", "-id"]
@@ -70,3 +98,6 @@ class PayRequest(models.Model):
     @property
     def live(self):
         return self.status == self.Status.OPEN and timezone.now() < self.expires_at
+
+    def open_checkout(self):
+        return bool(self.checkout_session_id and self.checkout_expires_at and self.checkout_expires_at > timezone.now())
