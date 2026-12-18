@@ -24,7 +24,7 @@ def waitlist_attribution(request, data):
     body["ref"] = body["ref"] or data.get("referred_by_code")
     found = attribution.clean(body)
     if not any(found.values()):
-        found = attribution.from_cookie(request)
+        found = attribution.safe_from_cookie(request)
     found["referred_by_code"] = found.pop("ref")
     return found
 

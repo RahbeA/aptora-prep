@@ -96,6 +96,13 @@ class WaitlistTests(TestCase):
         s = WaitlistSignup.objects.get()
         self.assertEqual((s.utm_source, s.series, s.ep, s.referred_by_code), ("tiktok", "beat-ace", "4", "MSRIVERA"))
 
+    def test_cookie_error_never_blocks_waitlist_signup(self):
+        self.client.cookies["aptora_ft"] = "x"
+        with mock.patch("accounts.attribution.from_cookie", side_effect=RuntimeError("boom")):
+            res = self.post(first_name="Sam", email="sam@example.com")
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(WaitlistSignup.objects.get().utm_source, "")
+
     def test_repeat_signup_keeps_first_attribution(self):
         self.post(first_name="Sam", email="sam@example.com", **LANDING)
         self.post(first_name="Sam", email="sam@example.com", utm_source="youtube", series="a-or-b", ep="1")
