@@ -41,6 +41,9 @@ SUPERSCRIPTS = str.maketrans("\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u
 SUP_RUN = re.compile("[\u2070\u00b9\u00b2\u00b3\u2074-\u2079]+")
 ABS_BARS = re.compile(r"\|(?=\S)([^|\n]{1,40}?)(?<=\S)\|")  # |2x - 8| but not a table cell like "| x |"
 RELATION = re.compile(r"<=|>=|!=|=|<|>")
+# Course IDs in prose and code comments (ACT-MATH-U01-S01, BOTH-ENG-U02, U03-S03, ACT-ENG-U01-S01-EXP-01, slugs
+# like act-math-u01-s01-check-radio). Lowercased; once the words are split off, "-u01-s01" would look like math.
+COURSE_ID = re.compile(r"\b(?:(?:act|sat|both)-[a-z]+-u\d{2}(?:-s\d{2})?|u\d{2}-s\d{2})(?:-[a-z0-9]+)*\b")
 # short words that sit between math in a sentence ("x is 3", "f of x"); longer words split runs anyway
 GLUE = re.compile(r"\b(?:is|of|to|at|by|or|if|an|as|in|on|be|so|it|we|do|no|up|and|the|for|its|are|has)\b")
 UNICODE = {"\u2212": "-", "\u2013": "-", "\u00d7": "*", "\u00b7": "*", "\u2264": "<=", "\u2265": ">=",
@@ -54,8 +57,19 @@ def norm_math(s):
     return re.sub(r"\s+", "", s)
 
 
-def json_strings(o, skip=("trap_codes", "trap", "kind", "slug", "skill_id", "secondary_skill_ids", "test_format")):
-    """The text a reader sees in a JSON file: string values only, no field names or trap-code maps."""
+# Keys whose values are IDs, slugs, codes or enums, never text a reader sees. Skipped in scanned files and in the
+# corpus: lesson JSON cross-references questions ("question": "act-math-u01-s01-check-...") and a spec that
+# names lesson ACT-MATH-U01-S01 would otherwise "copy" the fragment -u01-s01. `passage` and `items` stay: they
+# hold IDs in some files and reader text in others.
+ID_KEYS = frozenset("""trap_codes trap code kind test_format status slug lesson_slug question id item chapter
+diagnostic template engine skill skills skill_id skill_ids secondary_skill_ids unit_id video_id videos
+interactives behaviors""".split())
+# In the diagnostics, trap_codes maps each code to the explanation students read, so the corpus keeps it.
+CORPUS_SKIP = ID_KEYS - {"trap_codes"}
+
+
+def json_strings(o, skip=ID_KEYS):
+    """The text a reader sees in a JSON file: string values only, no field names, IDs or trap-code maps."""
     if isinstance(o, dict):
         for k, v in o.items():
             if k not in skip:
@@ -75,7 +89,7 @@ def corpus_text():
             continue
         if f.suffix == ".json":
             try:
-                parts.extend(json_strings(json.loads(f.read_text(encoding="utf-8")), skip=()))
+                parts.extend(json_strings(json.loads(f.read_text(encoding="utf-8")), skip=CORPUS_SKIP))
             except ValueError:
                 parts.append(f.read_text(encoding="utf-8", errors="ignore"))
         elif f.suffix == ".py":
@@ -102,6 +116,7 @@ def math_runs(text):
     """The text's math runs, normalized. Short glue words and words of 3+ letters split runs, so prose
     never sticks to an equation ("equivalent to x^2-5x-24" gives x^2-5x-24)."""
     t = SUP_RUN.sub(lambda m: "^" + m.group(0).translate(SUPERSCRIPTS), text.lower())
+    t = COURSE_ID.sub(SEP, t)
     t = ABS_BARS.sub(ABS + r"(\1)", t)
     t = t.replace("abs(", ABS + "(").replace("sqrt", "\u221a")
     t = GLUE.sub(SEP, t)

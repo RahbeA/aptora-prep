@@ -162,13 +162,16 @@ function restoreTool(t: TestTools, from: TestTools, u: ToolUpdate): TestTools {
 }
 
 /** Tool state for one sitting, saved to the server as it changes: one save at a time per question or passage,
- * newest change wins, and a refused save puts that question or passage back to what was last saved. */
-export function useTestTools(initial: TestTools | undefined, send: (u: ToolUpdate) => Promise<unknown>, onError: (msg: string) => void) {
+ * newest change wins, and a refused save puts that question or passage back to what was last saved. A save that
+ * timed out may still have landed, so `reload` (the sitting's tools as the server has them) is read again and that
+ * question or passage shows the server's value. */
+export function useTestTools(initial: TestTools | undefined, send: (u: ToolUpdate, signal: AbortSignal) => Promise<unknown>,
+  onError: (msg: string) => void, reload?: () => Promise<TestTools | undefined>) {
   const [tools, setTools] = useState<TestTools>(() => empty(initial));
   const seeded = useRef(initial);
   const confirmed = useRef<TestTools>(empty(initial)); // what the server has
-  const live = useRef({ send, onError });
-  live.current = { send, onError };
+  const live = useRef({ send, onError, reload });
+  live.current = { send, onError, reload };
   useEffect(() => {
     if (initial && initial !== seeded.current) {
       seeded.current = initial;
@@ -176,19 +179,28 @@ export function useTestTools(initial: TestTools | undefined, send: (u: ToolUpdat
       setTools(empty(initial));
     }
   }, [initial]);
+  const keyOf = (u: ToolUpdate) => (u.tool === "eliminated" ? `e:${u.question}` : `h:${u.passage}`);
   const [save] = useState(() =>
     createKeyedSaver<ToolUpdate>({
-      key: (u) => (u.tool === "eliminated" ? `e:${u.question}` : `h:${u.passage}`),
-      send: (u) => live.current.send(u),
+      key: keyOf,
+      send: (u, signal) => live.current.send(u, signal),
       saved: (u) => {
         confirmed.current = applyTool(confirmed.current, u);
       },
-      failed: (u) => {
+      failed: (u, timedOut) => {
         setTools((t) => restoreTool(t, confirmed.current, u));
         live.current.onError(u.tool === "eliminated" ? "That elimination didn't save." : "That highlight didn't save.");
+        if (timedOut) void resync(u);
       },
     }),
   );
+  // After a timeout: show what the server really has for that question or passage (unless a newer change is saving).
+  const resync = async (u: ToolUpdate) => {
+    const server = await live.current.reload?.().catch(() => undefined);
+    if (!server || save.busy(keyOf(u))) return;
+    confirmed.current = restoreTool(confirmed.current, empty(server), u);
+    setTools((t) => restoreTool(t, confirmed.current, u));
+  };
   const update = useCallback((u: ToolUpdate) => {
     setTools((t) => applyTool(t, u));
     save(u);

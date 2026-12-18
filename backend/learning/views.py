@@ -75,7 +75,7 @@ class ProfileSerializer(serializers.ModelSerializer):
         return data[field] if field in data else getattr(self.instance, field, default)
 
     def validate(self, data):
-        exam = self._current(data, "exam", "sat")
+        exam = self._current(data, "exam", StudyProfile.Goal.ACT)
         lead = self._current(data, "lead_exam", "")
         # The same test decides the score range and which presets apply: ACT, or Both / Not sure leaning ACT.
         act = exam == "act" or (exam in ("both", "unsure") and lead == "act")

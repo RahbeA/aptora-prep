@@ -21,7 +21,7 @@ function Predicted() {
     return (
       <section className="flex flex-col gap-1.5 rounded-[20px] border border-line bg-white p-[22px]">
         <h2 className="text-lg font-bold">{data.label}</h2>
-        <p className="text-sm leading-normal text-slate">Answer a few more questions in lessons or practice and your predicted ACT score shows up here.</p>
+        <p className="text-sm leading-normal text-slate">Answer a few more questions in lessons or practice and your skill-based estimate shows up here.</p>
       </section>
     );
   }
@@ -35,7 +35,7 @@ function PredictedCard({ p }: { p: PredictedScore }) {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h2 id="predicted-h" className="text-lg font-bold">{p.label}</h2>
-          <span className="text-[13px] text-slate">Likely range {c.low}–{c.high}</span>
+          <span className="text-[13px] text-slate">Likely range {c.low}–{c.high} · from {p.answers} answer{p.answers === 1 ? "" : "s"} on {p.skills_seen} skill{p.skills_seen === 1 ? "" : "s"}</span>
         </div>
         <span className="font-display text-[44px] font-extrabold leading-none tracking-[-0.03em] tabular-nums" aria-label={`Predicted composite ${c.score}, range ${c.low} to ${c.high}`}>{c.score}</span>
       </div>
@@ -65,7 +65,10 @@ function PredictedCard({ p }: { p: PredictedScore }) {
           );
         })}
       </div>
-      <p className="text-xs leading-normal text-slate">{p.note} "+" is about how much your section score could rise if you mastered that skill.</p>
+      <p className="text-xs leading-normal text-slate">
+        {p.note} It's a different measure from your Aptora score above, which comes from your diagnostic, so the two can differ until you've practiced more skills.
+        {" "}"+" is about how much your section score could rise if you mastered that skill.
+      </p>
     </section>
   );
 }
