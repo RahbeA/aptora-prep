@@ -140,9 +140,9 @@ def _subscription(kind, obj, created_at):
     if sub_id and current and sub_id != current and status in GONE:
         row.save()
         return "ignored"  # the end of some other subscription, not the one this row tracks
-    if created_at < row.last_event_at:
+    if (not current or sub_id == current) and created_at < row.last_event_at:
         row.save()
-        return "ignored"  # an older state arriving late
+        return "ignored"  # an older state of the same subscription arriving late
     row.stripe_subscription_id = sub_id or current
     row.status = status
     row.current_period_end = _period_end(obj)
