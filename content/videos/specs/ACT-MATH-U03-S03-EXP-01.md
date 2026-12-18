@@ -107,7 +107,7 @@ D. 27
 Answer: A (27 sqrt(3) / 2). Area = (1/2)(6)(9) sin 120 = 27(sqrt(3)/2) = 27 sqrt(3) / 2, about 23.4. sin 120 = sin 60 = sqrt(3)/2. B uses 1/2 for sin 120 (that is the size of cos 120). C forgets the 1/2 in front. D leaves out the sine.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

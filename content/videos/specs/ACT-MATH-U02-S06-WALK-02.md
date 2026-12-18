@@ -85,7 +85,7 @@ D. 1,010
 Answer: D (1,010). Term 5 to term 12 is 7 steps, so 7d = 58 - 23 = 35 and d = 5. Step back 4 steps: a_1 = 23 - 4(5) = 3. Then a_20 = 3 + 19(5) = 98, and S_20 = 20(3 + 98) / 2 = 10(101) = 1,010. A (98) is the 20th term, not the sum. B (912) adds only 19 terms: 19(3 + 93) / 2 = 912. C (2,020) forgets to divide by 2.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

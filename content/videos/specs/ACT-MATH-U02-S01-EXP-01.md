@@ -101,7 +101,7 @@ D. all real numbers
 Answer: B (x > 2). The root needs x - 2 >= 0, and because the root is in the denominator it can't equal 0, so x - 2 > 0 and x > 2. A allows x = 2, which gives 7/0. C forgets the root: x = 0 would mean sqrt(-2). D ignores both restrictions.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

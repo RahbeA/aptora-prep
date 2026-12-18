@@ -103,7 +103,7 @@ D. 45 degrees only
 Answer: B (45 degrees and 135 degrees). Flip: sin x = 1 / sqrt(2) = sqrt(2)/2. The reference angle is 45 degrees, and sine is positive in quadrants I and II: 45 and 180 - 45 = 135. A uses the cosine-positive quadrants. C uses the cosine-negative quadrants. D stops at one solution.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

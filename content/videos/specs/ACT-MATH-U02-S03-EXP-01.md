@@ -97,7 +97,7 @@ Let f(x) = 2x + 10. What is the value of f^-1(4)?
 Answer: -3. f^-1(4) is the input that gives 4: 2x + 10 = 4, so 2x = -6 and x = -3. Check: f(-3) = -6 + 10 = 4. Plugging 4 into f gives 18, which runs the function forward instead of backward.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

@@ -88,7 +88,7 @@ D. 0 < w <= 9
 Answer: C (0 < w <= 5). Area: w(w + 4) <= 45, so w^2 + 4w - 45 <= 0, which factors as (w + 9)(w - 5) <= 0. The parabola is at or below 0 between the roots: -9 <= w <= 5. A width must be positive, so 0 < w <= 5. Check w = 5: 5 x 9 = 45. A forgets that a width cannot be negative. B takes the outside region. D uses 9 from the factor w + 9 as the upper bound.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

@@ -83,7 +83,7 @@ An electric company charges $0.12 per kilowatt-hour (kWh) for the first 500 kWh 
 Answer: 87. The first 500 kWh cost 500 x 0.12 = 60. The other 650 - 500 = 150 kWh cost 150 x 0.18 = 27. Total 60 + 27 = 87. Charging all 650 kWh at the higher rate gives 117, and charging all of it at the lower rate gives 78.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

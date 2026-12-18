@@ -81,7 +81,7 @@ What is the remainder when x^4 - 5x^2 + 2x - 3 is divided by x + 2? (Enter your 
 Answer: -11. Set x + 2 = 0, so c = -2. p(-2) = 16 - 5(4) + 2(-2) - 3 = 16 - 20 - 4 - 3 = -11. Plugging in 2 instead gives 16 - 20 + 4 - 3 = -3, the wrong sign for c. By synthetic division with -2, the row needs a 0 for the missing x^3 term: 1, 0, -5, 2, -3 gives 1, -2, -1, 4 | -11.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

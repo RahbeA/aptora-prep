@@ -94,7 +94,7 @@ Use the graph or the vertex: what is the greatest value in the range of f(x) = -
 Answer: 5. In Desmos, graph y = -x^2 + 4x + 1 and click its highest point: (2, 5), so the range is y <= 5 and the greatest value is 5. By hand: x = -4/(2(-1)) = 2, and f(2) = -4 + 8 + 1 = 5. The x-coordinate 2 is not the answer.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

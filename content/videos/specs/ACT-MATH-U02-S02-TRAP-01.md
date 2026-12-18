@@ -87,7 +87,7 @@ D. x^2 - 6
 Answer: D (x^2 - 6). h is inside, so it runs first: h(x) = x^2. Then k subtracts 6: k(x^2) = x^2 - 6. A is h(k(x)) = (x - 6)^2, the order reversed. B multiplies h(x) by k(x). C reverses the order and also squares (x - 6) as x^2 + 36. Check with x = 2: h(2) = 4 and k(4) = -2, and 2^2 - 6 = -2.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

@@ -84,7 +84,7 @@ D. y <= 5
 Answer: B (y <= 9). The domain is x >= 4. The root is 0 at x = 4 and grows from there, so g starts at 9 - 0 = 9 and only goes down: y <= 9. A forgets that subtracting the root makes the outputs smaller. C gives the domain's boundary, an x-value. D subtracts 4 from 9, treating the number inside the root as an output.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

@@ -81,7 +81,7 @@ What value of x satisfies the equation 8^(2x) = 32^(x + 3)?
 Answer: 15. Base 2: 8 = 2^3 and 32 = 2^5. Left: 2^(6x). Right: 2^(5x + 15). Set equal: 6x = 5x + 15, so x = 15. Check: 8^30 = 2^90 and 32^18 = 2^90. Writing 5(x + 3) as 5x + 3 gives the wrong answer 3.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

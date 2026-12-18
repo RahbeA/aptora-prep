@@ -98,7 +98,7 @@ D. -3 < x < -1 or x > 2
 Answer: A (-3 <= x <= -1 or x >= 2). In Desmos, graph y = x^3 + 2x^2 - 5x - 6; the x-intercepts are (-3, 0), (-1, 0) and (2, 0), and the curve is on or above the axis from -3 to -1 and from 2 on. By hand: x = -1 gives -1 + 2 + 5 - 6 = 0, so the cubic is (x + 1)(x^2 + x - 6) = (x + 1)(x + 3)(x - 2). B is the regions at or below 0. C misses the middle bump. D leaves out the roots, but >= includes them.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

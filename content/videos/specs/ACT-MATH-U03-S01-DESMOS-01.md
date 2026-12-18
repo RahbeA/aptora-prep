@@ -96,7 +96,7 @@ D. 6 pi
 Answer: C (2 pi / 3). The distance between neighboring highest points is the period, 2 pi / 3. In Desmos (Radians), clicking the curve shows highest points at (0, 6) and (2.094, 6); 2 pi / 3 is about 2.094. A reads b as the period. B is half the period, from a peak to the next valley. D multiplies 2 pi by 3 instead of dividing.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

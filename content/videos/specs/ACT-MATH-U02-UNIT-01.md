@@ -220,7 +220,7 @@ Let p(x) = x^3 - 6x^2 + 11x - 6. What is the sum of all the real zeros of p? (En
 Answer: 6. The coefficients add to 1 - 6 + 11 - 6 = 0, so p(1) = 0 and x - 1 is a factor. Synthetic division by 1 gives 1, -5, 6 | 0, so p(x) = (x - 1)(x^2 - 5x + 6) = (x - 1)(x - 2)(x - 3). The zeros are 1, 2 and 3, and their sum is 6.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

@@ -96,7 +96,7 @@ Let g(x) = x^2 when x <= -1, and g(x) = 4 - x when x > -1. How many values of x 
 Answer: 2. In Desmos, type g(x)={x<=-1:x^2, press the right arrow to leave the exponent, then type ,4-x} on line 1 and y=3 on line 2, then click the crossings: about (-1.732, 3) and (1, 3). By hand: x^2 = 3 gives x = sqrt(3) or -sqrt(3); only -sqrt(3), about -1.73, meets x <= -1. 4 - x = 3 gives x = 1, which meets x > -1. So there are 2 solutions; counting sqrt(3) as well would give 3.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

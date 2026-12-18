@@ -83,7 +83,7 @@ D. Minimum -3 and period 2
 Answer: A (minimum -5 and period 2). Amplitude 2 and midline -3, so the minimum is -3 - 2 = -5. The period is 2 pi / pi = 2. B gives the maximum, -3 + 2. C reads b = pi as the period. D gives the midline, not the minimum.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

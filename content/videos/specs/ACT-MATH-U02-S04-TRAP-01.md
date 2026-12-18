@@ -86,7 +86,7 @@ D. {-4}
 Answer: C ({2}). The sum of logs is the log of the product: log_2(x(x + 2)) = 3, so x(x + 2) = 2^3 = 8. Then x^2 + 2x - 8 = 0, (x + 4)(x - 2) = 0, and x = 2 or x = -4. x = -4 makes log_2(-4) undefined, so only 2 is left. Check: log_2(2) + log_2(4) = 1 + 2 = 3. A falls for the trap in reverse: it writes log_2(x + x + 2) = 3, so 2x + 2 = 8 and x = 3 (but log_2(3) + log_2(5) = log_2(15), not 3). B keeps the root that fails the check. D keeps only the failing root.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text
