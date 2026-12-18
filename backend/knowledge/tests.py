@@ -580,7 +580,7 @@ class EventsApiTests(TestCase):
         self.assertEqual(services.game_choices("transition-match", None), 3)
         self.assertEqual(services.game_choices("percent-blitz", 6), 4)  # up to 4: capped
         self.assertEqual(services.game_choices("percent-blitz", 3), 3)  # duplicates removed: fewer is fine
-        self.assertEqual(services.game_choices("percent-blitz", None), 4)
+        self.assertEqual(services.game_choices("percent-blitz", None), services.UPTO_DEFAULT_CHOICES)  # nothing sent: 3
         self.assertEqual(services.game_choices("new-game", 6), services.UNKNOWN_GAME_CHOICES)
         self.assertEqual(services.game_choices("new-game", None), services.UNKNOWN_GAME_CHOICES)
         for game in ("a-or-b", "beat-ace", "new-game"):

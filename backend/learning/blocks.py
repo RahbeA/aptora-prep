@@ -169,6 +169,7 @@ class Block:
     titled: bool = True  # needs a title
     gates: bool = False  # the student must pass it before moving on
     refs: Callable = lambda step: []  # question slugs the step points at
+    rendered: bool = True  # the student app can show it; a lesson with an unrendered step can't be published
 
 
 BLOCKS = {b.kind: b for b in (
