@@ -96,6 +96,24 @@ class WaitlistTests(TestCase):
         s = WaitlistSignup.objects.get()
         self.assertEqual((s.utm_source, s.series, s.ep, s.referred_by_code), ("tiktok", "beat-ace", "4", "MSRIVERA"))
 
+    def test_cookie_error_never_blocks_waitlist_signup(self):
+        self.client.cookies["aptora_ft"] = "x"
+        with mock.patch("accounts.attribution.from_cookie", side_effect=RuntimeError("boom")):
+            res = self.post(first_name="Sam", email="sam@example.com")
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(WaitlistSignup.objects.get().utm_source, "")
+
+    def test_waitlist_join_event_once_with_no_personal_data(self):
+        from analytics.models import Event
+
+        self.post(first_name="Sam", email="sam@example.com", role="student", **LANDING)
+        self.post(first_name="Sam", email="sam@example.com")
+        e = Event.objects.get(name="waitlist_join")
+        self.assertIsNone(e.user)
+        self.assertEqual((e.props["utm_source"], e.props["series"], e.props["ep"], e.props["role"]),
+                         ("tiktok", "beat-ace", "4", "student"))
+        self.assertNotIn("sam", str(e.props).lower())
+
     def test_repeat_signup_keeps_first_attribution(self):
         self.post(first_name="Sam", email="sam@example.com", **LANDING)
         self.post(first_name="Sam", email="sam@example.com", utm_source="youtube", series="a-or-b", ep="1")
@@ -178,12 +196,50 @@ class NotifyTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTrue(WaitlistSignup.objects.filter(email="maya@example.com").exists())
 
-    def test_sends_through_resend(self):
-        with mock.patch("waitlist.notify.urllib.request.urlopen") as urlopen:
-            self.post()
-        request = urlopen.call_args.args[0]
-        self.assertEqual(request.full_url, "https://api.resend.com/emails")
-        self.assertEqual(request.headers["Authorization"], "Bearer test-key")
+    def test_team_alert_and_confirmation_go_through_django_mail(self):
+        from django.core import mail
+
+        self.post()
+        by_to = {tuple(m.to): m for m in mail.outbox}
+        self.assertEqual(set(by_to), {("team@example.com", "other@example.com"), ("maya@example.com",)})
+        confirm = by_to[("maya@example.com",)]
+        self.assertEqual(confirm.subject, "You're on the Aptora waitlist")
+        self.assertIn("Hi Maya", confirm.body)
+        self.assertIn("first 100 signups", confirm.body)  # the first row is a Founding 100 row
+        self.assertIn("You're on the list, Maya.", confirm.alternatives[0][0])
+
+    @override_settings(EMAIL_BACKEND="ops.mail.SwitchableBackend",
+                       EMAIL_BACKEND_REAL="django.core.mail.backends.locmem.EmailBackend")
+    def test_kill_switch_stops_both_emails(self):
+        from django.core import mail
+        from ops.models import SiteConfig
+
+        cfg = SiteConfig.objects.get_or_create(pk=1)[0]
+        cfg.email_enabled = False
+        cfg.save()
+        cache.clear()
+        response = self.post()
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(mail.outbox, [])
+
+    @override_settings(WAITLIST_NOTIFY_EMAILS=[])
+    def test_confirmation_is_sent_without_team_recipients(self):
+        from django.core import mail
+
+        self.post()
+        self.assertEqual([m.to for m in mail.outbox], [["maya@example.com"]])
+
+    def test_after_the_first_100_no_founding_line(self):
+        from django.core import mail
+
+        from .founding import assign
+
+        for i in range(100):
+            WaitlistSignup.objects.create(first_name="F", email=f"f{i}@example.com")
+        assign()
+        self.post()
+        confirm = next(m for m in mail.outbox if m.to == ["maya@example.com"])
+        self.assertNotIn("first 100", confirm.body)
 
     @override_settings(WAITLIST_NOTIFY_EMAILS=[])
     def test_no_recipients_no_email(self):
