@@ -1,0 +1,606 @@
+{
+  "slug": "act-eng-judging-whether-an-essay-meets-a-stated-goal",
+  "title": "Judging whether an essay meets a stated goal",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U01",
+  "skill_ids": [
+    "ACT-ENG-U01-S04"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-essay-editor"
+  ],
+  "videos": [
+    "ACT-ENG-U01-S04-EXP-01",
+    "ACT-ENG-U01-S04-WALK-01",
+    "ACT-ENG-U01-S04-WALK-02",
+    "ACT-ENG-U01-S04-WALK-03"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "True isn't the same as on goal.",
+      "code": "misses_goal",
+      "body": "A goal question names a job and asks whether the whole essay does it. The trap is picking Yes because one true sentence touches the goal's topic. A single mention doesn't make the essay do the job.",
+      "wrong": [
+        {
+          "m": "Goal: explain how maple syrup is made"
+        },
+        {
+          "m": "Essay: a family's yearly pancake breakfast"
+        },
+        {
+          "m": "Picked: Yes, because it says syrup comes from tree sap.",
+          "note": "one true line, not an explanation"
+        }
+      ],
+      "bad": 2,
+      "right": [
+        {
+          "m": "No, because it describes a family tradition, not how syrup is made.",
+          "note": "matches the whole essay"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Shrink the goal",
+          "d": "a few key words: what kind of writing, about what"
+        },
+        {
+          "t": "Headline the essay",
+          "d": "one line on what it mainly does"
+        },
+        {
+          "t": "Decide, then match",
+          "d": "Yes or No first, then the reason that is true"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Compare the goal with the whole essay.",
+      "body": [
+        "These questions usually come at the end of an essay: \"Suppose the writer's primary purpose had been to... Would this essay accomplish that purpose?\" A **primary purpose** is the main job a piece of writing does.",
+        "**1. Shrink the goal** to key words: the kind of writing (explain, describe, argue, compare, tell a story) and what it's about. Every key word has to be met.",
+        "**2. Headline the essay** in one line. What does it mainly do?",
+        "**3. Decide, then match.** If the headline fits the goal, Yes; if the scope or kind of writing is different, No. Two choices say Yes and two say No. Keep your two, then pick the one whose reason is true and about the main focus."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Goal needs",
+            "Essay gives"
+          ],
+          "rows": [
+            [
+              "argue for a change",
+              "a story about one trip"
+            ],
+            [
+              "the whole process",
+              "one stage of it"
+            ],
+            [
+              "a town's system",
+              "one family's evening"
+            ]
+          ],
+          "caption": "A mismatch in kind or scope means No."
+        }
+      },
+      "aside": "**Reasons fail two ways:** they describe something the essay never does, or they treat a real detail as the main point."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Judging whether an essay meets a stated goal",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U01-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Goal questions ask whether the whole essay would do a named job.",
+        "Shrink the goal to key words: the kind of writing and what it's about.",
+        "Headline the essay in one line.",
+        "Decide Yes or No, then keep the reason that is true and about the main focus."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A garden is not a science lesson.",
+      "setup": {
+        "quote": "Every Saturday morning, Mr. Okafor unlocks the gate of the Lindell Street Community Garden at eight o'clock. He hands out gloves, points newcomers to the compost bins, and checks the rain barrels. Last summer, twelve families each tended a small plot. A retired nurse grew so many peppers that she started leaving bags of them on her neighbors' porches. By September, the garden's shared table was crowded with squash, beans and tomatoes.\nSuppose the writer's primary purpose had been to explain how plants use sunlight to make their own food. Would this essay accomplish that purpose?\nA. Yes, because it describes the vegetables the families grew.\nB. Yes, because it explains why the garden opens early on Saturdays.\nC. No, because it describes a neighborhood garden and its gardeners, not how plants make food.\nD. No, because it argues that the garden should be closed to newcomers."
+      },
+      "steps": [
+        {
+          "t": "Shrink the goal.",
+          "m": "explain, plants, sunlight into food"
+        },
+        {
+          "t": "Headline the essay.",
+          "m": "A neighborhood garden has a busy, generous summer."
+        },
+        {
+          "t": "Compare.",
+          "m": "No sunlight, no science, no explanation of how plants make food: No."
+        },
+        {
+          "t": "Cross out A and B.",
+          "m": "Left: C and D."
+        },
+        {
+          "t": "Check the reasons.",
+          "m": "C is true. D is false: the essay never argues anything about closing the garden."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Yes, but for the right reason.",
+      "setup": {
+        "quote": "In 2019, the town of Harwick replaced the gravel path along the Fenn River with a paved trail lined with benches and lights. Before the change, the riverbank was mostly empty after dusk. Within a year, a count by the parks department found that the number of daily trail users had roughly doubled. A bike shop and a small cafe opened on the street beside the trail. Several residents who once drove to a gym across town now jog by the river instead. One bench, carved with the names of local volunteers, has become a favorite spot for photos.\nSuppose the writer's primary purpose had been to show how one improvement changed the way a town uses its riverfront. Would this essay accomplish that purpose?\nA. Yes, because it focuses on the carved bench that has become a popular spot for photos.\nB. Yes, because it shows how the paved trail brought more people, new businesses and new habits to the riverbank.\nC. No, because it compares Harwick's trail with trails in nearby towns.\nD. No, because it mainly explains how the town paid for the trail."
+      },
+      "steps": [
+        {
+          "t": "Shrink the goal.",
+          "m": "show, one improvement, how a town uses its riverfront"
+        },
+        {
+          "t": "Headline the essay.",
+          "m": "A new trail turned an empty riverbank into a busy one."
+        },
+        {
+          "t": "Compare.",
+          "m": "One change (the paved trail), and its effects on how people use the river: Yes."
+        },
+        {
+          "t": "Cross out C and D.",
+          "m": "Left: A and B."
+        },
+        {
+          "t": "Check the reasons.",
+          "m": "A names a real detail, but the bench gets one sentence. B covers the main focus: more users, new shops, new habits."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Judging whether an essay meets a stated goal: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U01-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Read the goal and the essay once.",
+        "Shrink the goal. If it says persuade, the essay must argue for something.",
+        "Headline the essay. A personal story that mentions the topic once is not an argument.",
+        "Decide No, then pick the No reason that is true of the essay."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Judging whether an essay meets a stated goal: worked problem 2",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U01-S04-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Shrink the goal and circle the scope words, like \"one,\" \"full\" or \"history.\"",
+        "Headline the essay and check its scope against the goal's.",
+        "If the essay covers only part of what the goal needs, the answer is No.",
+        "Of the two No choices, cross out the one that claims something the essay never says."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Judging whether an essay meets a stated goal: worked problem 3",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U01-S04-WALK-03",
+      "minutes": 3,
+      "steps": [
+        "Shrink the goal and headline the essay.",
+        "When they match, the answer is Yes.",
+        "Of the two Yes choices, one usually names a small detail as if it were the main point.",
+        "Pick the Yes reason that describes what the essay mainly does."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s04-check-telescopes"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s04-check-reasons"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s04-check-steps"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s04-check-headline"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Essay goal check",
+      "skills": [
+        "ACT-ENG-U01-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Does the essay meet the goal?",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Shrink the goal",
+              "d": "kind of writing + what it's about",
+              "ex": "\"persuade, cities, less light pollution\""
+            },
+            {
+              "t": "Headline the essay",
+              "d": "one line on what it mainly does"
+            },
+            {
+              "t": "Decide",
+              "d": "headline fits the goal: Yes; different scope or kind of writing: No"
+            },
+            {
+              "t": "Match the reason",
+              "d": "of your two choices, the one that is true and about the main focus"
+            },
+            {
+              "t": "A mention is not a match",
+              "d": "one sentence on the topic doesn't make the essay do the job"
+            },
+            {
+              "t": "Two failing reasons",
+              "d": "never in the essay, or a real detail treated as the main point"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s04-check-telescopes",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Suppose the writer's primary purpose had been to argue that public libraries should stop lending anything other than books. Would this essay accomplish that purpose?",
+      "passage": "The Bellmont Public Library started lending telescopes last fall. Each one comes in a padded case with a star map and a booklet of viewing tips. Patrons can keep a telescope for two weeks, just like a book. The waiting list grew to forty names in the first month, so the library bought three more. One fifth grader used hers to spot four of Jupiter's moons from her backyard.",
+      "choices": [
+        "Yes, because it says patrons can keep a telescope for two weeks.",
+        "Yes, because it points out that forty people joined the waiting list.",
+        "No, because it shows a library's telescope program succeeding and never argues against lending items other than books.",
+        "No, because it states that the telescopes cost too much for the library to replace."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "misses_goal",
+        "1": "misses_goal",
+        "3": "wrong_reason"
+      },
+      "explanation": "Goal: argue that libraries should lend only books. The essay describes a telescope program that is so popular the library bought more. It never argues against it, so the answer is No. Of the two No choices, only C gives a reason that is true of the essay.",
+      "feedback": {
+        "0": "True, but a loan period is not an argument. The essay never says libraries should stop lending telescopes.",
+        "1": "True, but a long waiting list shows the program is popular. That works against the goal, not for it.",
+        "3": "Right decision, false reason. The essay never mentions the telescopes' cost; the library even bought more."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s04-check-reasons",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "An essay tells how a bakery owner, Lena, began giving her unsold bread to a shelter every night. One sentence mentions that her bakery opened in 1998. The goal question asks: would the essay show how a small business helped its community? The answer is Yes. Match each reason to the label that describes it.",
+      "data": {
+        "left": [
+          "Yes, because it shows Lena giving her unsold bread to a shelter every night.",
+          "Yes, because it mentions that the bakery opened in 1998.",
+          "No, because it compares Lena's bakery with a large chain store."
+        ],
+        "right": [
+          "Real detail, but not the main focus",
+          "Something the essay never does",
+          "True and about the main focus"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "trap": "wrong_reason"
+      },
+      "explanation": "The bread donations are the essay's main focus, so that reason is the right one. The opening date is a real detail, but it says nothing about helping the community. The essay never compares Lena's bakery with a chain store."
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s04-check-steps",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put the steps for answering a goal question in order.",
+      "data": {
+        "items": [
+          "Decide Yes or No from the whole essay",
+          "Shrink the goal to a few key words",
+          "Of the two choices with your decision, pick the one whose reason is true",
+          "Sum up the essay in a one-line headline and hold it up against the goal's key words"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "trap": "wrong_reason"
+      },
+      "explanation": "Shrink the goal first, so you have key words to hold the essay's headline against. Then decide Yes or No, and pick the true reason from the two choices that share your decision."
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s04-check-headline",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Before you judge a goal, headline the essay. Which sentence best sums up what this essay mainly does?",
+      "data": {
+        "prompt": "Tap the sentence that best states the essay's main focus.",
+        "sentences": [
+          "When the power went out across Dunmore last January, my neighbor Mrs. Ruiz knocked on our door with a lantern.",
+          "She had a woodstove, she said, and a pot of soup big enough for the whole hallway.",
+          "By evening, six families were crowded into her small apartment.",
+          "Someone brought a deck of cards, and her grandson taught us a game he had learned from his cousins.",
+          "The outage lasted two days, but what I remember most is how one neighbor turned a cold building into a community."
+        ]
+      },
+      "key": {
+        "sentences": [
+          4
+        ],
+        "trap": "misread_focus"
+      },
+      "explanation": "The last sentence pulls the story together: one neighbor turned a cold building into a community. The other sentences are details that build toward that point."
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s04-mastery-flood",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "Suppose the writer's primary purpose had been to explain how a town alerts its residents to flooding. Would this essay accomplish that purpose?",
+      "passage": "The river town of Calder Falls has a simple way to warn people when the water rises. Three gauges along the Ash River measure its depth every fifteen minutes and send the readings to the fire station. If the river climbs past twelve feet, a dispatcher sounds the sirens on the town hall roof. At the same time, a text message goes out to every resident who has signed up. Older residents still talk about the flood of 1972, when the only warning was a deputy driving through town with a megaphone. Today, most families have at least an hour to move their cars and pets to higher ground.",
+      "choices": [
+        "Yes, because it describes how river gauges, sirens and text messages work together to warn residents.",
+        "Yes, because it focuses on the flood of 1972 and the deputy with the megaphone.",
+        "No, because it argues that the town's sirens are too loud.",
+        "No, because it describes only how families move their cars and pets to higher ground."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "misread_focus",
+        "2": "not_in_passage",
+        "3": "misread_focus"
+      },
+      "explanation": "Goal: explain how a town warns residents of floods. The essay walks through the system: gauges send readings, sirens sound past twelve feet, and texts go out. That matches the goal, so Yes, and A gives the true main-focus reason.",
+      "feedback": {
+        "1": "The 1972 flood gets one sentence as a contrast. The essay mainly explains today's warning system.",
+        "2": "The essay never complains about the sirens.",
+        "3": "Moving cars and pets is one closing detail. Most of the essay explains the gauges, sirens and texts."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s04-mastery-train",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Suppose the writer's primary purpose had been to compare the costs of traveling by train and by plane. Would this essay accomplish that purpose?",
+      "passage": "At nine o'clock, the overnight train to the coast pulled out of the station with my sister and me in a tiny sleeping cabin. A conductor brought us cups of hot chocolate and showed us how to fold the seats into bunks. I fell asleep somewhere in the mountains and woke to sunlight on the water. My sister still claims her bunk was too short, but she talks about that breakfast view more than anything else from the trip. Flying would have been faster, but we would have missed the mountains.",
+      "choices": [
+        "Yes, because it states that flying would have been faster.",
+        "Yes, because it lists ticket prices for both the train and the plane.",
+        "No, because it argues that trains are less safe than planes.",
+        "No, because it recounts one train trip and never discusses what either kind of travel costs."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "misses_goal",
+        "1": "not_in_passage",
+        "2": "wrong_reason"
+      },
+      "explanation": "Goal: compare train and plane costs. The essay is a story about one night on a train, and it never mentions money. So No, and D is the true reason.",
+      "feedback": {
+        "0": "True, but speed is not cost. One line about flying does not make a cost comparison.",
+        "1": "The essay gives no prices at all.",
+        "2": "Right decision, false reason. The essay says nothing about safety."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s04-mastery-fountains",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "Suppose the writer's primary purpose had been to persuade readers that their city should make drinking water easier to find in its parks. Would this essay accomplish that purpose?",
+      "passage": "Our city's parks have playgrounds, ball fields and picnic tables, but only two of them have a working drinking fountain. On summer afternoons, families either buy bottled water or go without. The city should install refill stations in every park. A station costs less than a new set of swings, and it would cut down on the plastic bottles that pile up in park trash cans. Nearby Fairmont added stations to its parks three years ago, and its parks department reports that bottle litter has dropped noticeably. Clean water should be as easy to find as a bench.",
+      "choices": [
+        "Yes, because it describes the playgrounds and ball fields in the city's parks.",
+        "Yes, because it calls for refill stations in every park and backs the idea with reasons about cost and litter.",
+        "No, because it focuses on Fairmont's parks rather than the writer's own city.",
+        "No, because it never suggests a change the city could make."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "misread_focus",
+        "2": "misread_focus",
+        "3": "contradicts_text"
+      },
+      "explanation": "Goal: persuade the city to make water easier to find in parks. The essay states a clear call (refill stations in every park) and supports it with cost, litter and Fairmont's results. So Yes, and B names that main argument.",
+      "feedback": {
+        "0": "The playgrounds are a setup detail. The essay's job is the call for refill stations.",
+        "2": "Fairmont is one supporting example. The argument is about the writer's own city.",
+        "3": "The essay says outright that the city should install refill stations."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s04-mastery-seeds",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Suppose the writer's primary purpose had been to tell the story of a botanist's life and career. Would this essay accomplish that purpose?",
+      "passage": "Behind a locked door at the Marsh Hollow Agricultural Station sits a room kept as cold as a deep freezer. Inside, rows of sealed foil packets hold seeds from more than 2,000 kinds of local plants. Each packet is dried, labeled and tested every ten years to make sure the seeds can still sprout. If a wildfire or a disease wipes out a plant in the wild, the station can grow it again from its stored seeds. The collection was started in 1985 by a botanist named Ruth Adair, who gathered the first packets herself.",
+      "choices": [
+        "Yes, because it names the botanist who started the collection.",
+        "Yes, because it tells how Ruth Adair trained as a scientist.",
+        "No, because it focuses on how a seed collection works and mentions the botanist only once.",
+        "No, because it suggests that the stored seeds can no longer sprout."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "misses_goal",
+        "1": "not_in_passage",
+        "3": "wrong_reason"
+      },
+      "explanation": "Goal: tell the story of a botanist's life and career. The essay explains how a seed vault works, and Ruth Adair appears only in the last sentence. So No, and C is the true reason.",
+      "feedback": {
+        "0": "True, but one sentence naming her is not the story of her life and career.",
+        "1": "The essay never mentions her training.",
+        "3": "Right decision, false reason. The seeds are tested so that they can still sprout; nothing says they can't."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s04-mastery-cannery",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "Suppose the writer's primary purpose had been to trace how one building's use changed over time. Would this essay accomplish that purpose?",
+      "passage": "The red brick building on Mill Street opened in 1903 as a cannery, where workers sealed peaches into tins. When the cannery closed in the 1950s, a furniture company moved in and used the open floors to store sofas. By the 1980s the building stood empty, its windows boarded. In 2012, a group of artists rented the upper floors as studios, and a farmers market now fills the ground floor every Sunday. Some vendors sell peach jam, a small nod to the building's first job.",
+      "choices": [
+        "Yes, because it follows the building from cannery to furniture storage to art studios and a market.",
+        "Yes, because it focuses mainly on the peach jam sold at the farmers market.",
+        "No, because it describes only the building's present-day farmers market.",
+        "No, because it argues that the building should be torn down."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "misread_focus",
+        "2": "misread_focus",
+        "3": "not_in_passage"
+      },
+      "explanation": "Goal: trace how a building's use changed. The essay moves in time order from 1903 to today, naming each use. So Yes, and A describes that main focus.",
+      "feedback": {
+        "1": "The jam is a closing detail, not the main focus.",
+        "2": "The market is only the latest stage. The essay covers more than a century of uses.",
+        "3": "The essay never argues for tearing anything down."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s04-mastery-puppy",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "Suppose the writer's primary purpose had been to explain the full process of training a guide dog, from puppyhood until the dog is matched with its new partner. Would this essay accomplish that purpose?",
+      "passage": "For one year, our family raised a puppy named Biscuit for the Northfield Guide Dog School. Our job was to teach him good manners: to walk calmly on a leash, to ignore dropped food, and to lie quietly under a restaurant table. We took him to the grocery store, the bus station and even my brother's band concert so that crowds and noise would not startle him. Saying goodbye when he went back to the school for his formal training was the hardest part. Six months later, we got a letter with a photo of Biscuit in his harness, guiding his new partner across a street.",
+      "choices": [
+        "Yes, because it describes teaching Biscuit to stay calm in crowded places.",
+        "Yes, because it explains each stage of the formal training Biscuit received at the school.",
+        "No, because it says guide dogs are not allowed inside restaurants.",
+        "No, because it tells about one family's year raising a puppy and skips the school's formal training."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "misses_goal",
+        "1": "not_in_passage",
+        "2": "wrong_reason"
+      },
+      "explanation": "Goal: the full training process, start to finish. The essay covers only the family's year of puppy raising and jumps over the school's formal training. That is part of the process, not all of it, so No, and D is the true reason.",
+      "feedback": {
+        "0": "True, but that is only the puppy-raising part. The goal asks for the full process.",
+        "1": "The essay skips the formal training: Biscuit goes back to the school, and the next thing we hear is a letter six months later.",
+        "2": "Right decision, false reason. The family taught Biscuit to lie under a restaurant table."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is a primary purpose?",
+      "back": "The main job a piece of writing does: explain, describe, argue, compare or tell a story."
+    },
+    {
+      "front": "Three steps for a goal question",
+      "back": "Shrink the goal, headline the essay, decide and match the reason."
+    },
+    {
+      "front": "Does one sentence on the goal's topic make the answer Yes?",
+      "back": "No. The whole essay has to do the job.",
+      "example": "A story that mentions city lights once doesn't argue against light pollution."
+    },
+    {
+      "front": "Two ways a reason fails",
+      "back": "It describes something the essay never does, or it treats a real detail as the main point."
+    }
+  ]
+}

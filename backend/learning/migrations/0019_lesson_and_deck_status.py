@@ -17,6 +17,10 @@ def shorten_long_slugs(apps, schema_editor):
 
 
 class Migration(migrations.Migration):
+    """Adds status to lessons, decks and questions (existing rows: published).
+
+    Caution: reversing this migration drops the status columns, so re-applying it marks every row published,
+    drafts included. Before reversing on a database with drafts, note their slugs and unpublish them again after."""
 
     dependencies = [
         ('learning', '0018_f6_indexes_unique_dx_answers'),

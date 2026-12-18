@@ -263,7 +263,8 @@ function Editor({ kind, itemKey, lists, onTree, onOpen }: { kind: Kind; itemKey:
   };
 
   const status = it.new ? <Badge tone="amber">new · not published</Badge> : it.archived ? <Badge tone="red">archived</Badge>
-    : it.status === "draft" ? <Badge tone="amber">draft lesson · hidden from students</Badge> : <Badge tone="green">live</Badge>;
+    : it.status === "draft" ? <Badge tone="amber">{({ lesson: "draft lesson", question: "draft question", deck: "draft deck" } as Record<string, string>)[kind] ?? "draft"} · hidden from students{kind === "lesson" ? "" : " until its lesson is published"}</Badge>
+      : <Badge tone="green">live</Badge>;
   const lessonDraft = it.status === "draft";
   return (
     <div className="flex flex-col gap-3">
