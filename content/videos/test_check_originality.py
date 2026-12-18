@@ -16,7 +16,11 @@ The graph of y = x² − 4x + 7 is shown.
 The circle x² + y² − 6x + 4y = 12 has radius r.
 A rectangle has area x² + 9x + 20 square feet.
 What is the sum of the solutions of |2x − 8| = 12?
-Simplify: (3x²)³ = 27x⁶."""
+Simplify: (3x²)³ = 27x⁶.
+Solve |2k + 5| = 9 for k.
+Solve √(m + 42) = m.
+Let g(t) = (t − 4)(t + 2).
+Solve 5(p − 2) = 4p + 5."""
 
 PLANTS = [
     ("Solve 3(x - 4) = 2x + 5. What is x?", "3(x-4)=2x+5"),
@@ -65,6 +69,47 @@ class Plants(unittest.TestCase):
         # practice.py writes "4x \u2212 3y = 5\\n2x + 6y = 10"; the \\n must not glue an n onto 2x
         self.assertTrue(co.in_corpus("2x+6y=10", c_math))
         self.assertFalse(co.in_corpus("n2x+6y=10", c_math))
+
+    def test_deep_catches_rearranged_and_renamed_copies(self):
+        c = co.corpus_canon(CORPUS)
+        for text in ("Find the radius of x^2 - 6x + y^2 + 4y = 12.",   # the ACT-DX1 circle, terms reordered
+                     "Find the radius of 12 = y^2 + 4y + x^2 - 6x.",    # sides swapped
+                     "Its area is n^2 + 9n + 20.",                       # renamed variable
+                     "Solve 2t + 5 = 3(t - 4).",                         # renamed and sides swapped
+                     "Solve |5 + 2w| = 9.",                              # reordered inside absolute value bars
+                     "Solve abs(5+2w)=9 in Desmos.",
+                     "Solve x = sqrt(42 + x).",                          # reordered inside a root, sides swapped
+                     "Let f(x) = (x + 2)(x - 4).",                       # factors swapped
+                     "Solve 5(-2 + n) = 4n + 5."):                       # reordered inside a bracket
+            with self.subTest(text=text):
+                self.assertTrue(any(co.canon(e) in c for e in co.deep_terms(text)), text)
+
+    def test_deep_leaves_new_math_alone(self):
+        c = co.corpus_canon(CORPUS)
+        for text in ("Find the radius of x^2 - 8x + y^2 + 4y = 12.", "Its area is n^2 + 9n + 18.", "f(3) = 11"):
+            with self.subTest(text=text):
+                self.assertFalse(any(co.canon(e) in c for e in co.deep_terms(text)), text)
+
+    def test_deep_leaves_changed_brackets_alone(self):
+        c = co.corpus_canon(CORPUS)
+        for text in ("Solve |5 + 2w| = 7.", "Let f(x) = (x + 2)(x - 5).", "Solve 5(-3 + n) = 4n + 5."):
+            with self.subTest(text=text):
+                self.assertFalse(any(co.canon(e) in c for e in co.deep_terms(text)), text)
+
+    def test_college_board_stem_always_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "lesson.json"
+            f.write_text('{"prompt": "Which choice completes the text so that it conforms to the\\nconventions '
+                         'of Standard English?"}', encoding="utf-8")
+            self.assertEqual(co.banned([str(f)]), [("lesson.json", co.BANNED[0])])
+            self.assertEqual(co.main([str(f)]), 1)
+            f.write_text('{"prompt": "Which choice correctly completes the text?"}', encoding="utf-8")
+            self.assertEqual(co.banned([str(f)]), [])
+
+    def test_deep_mode_runs(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "a.md").write_text("Nothing to see here.\n", encoding="utf-8")
+            self.assertEqual(co.main(["--deep", d]), 0)
 
     def test_directories_expand(self):
         with tempfile.TemporaryDirectory() as d:

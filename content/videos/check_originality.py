@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import itertools
 import json
 import re
 import sys
@@ -143,6 +144,144 @@ def in_corpus(e, c_math):
     return re.search(r"(?<![0-9a-z.^*/+-])" + re.escape(e) + r"(?![0-9a-z.^(*/+-])", c_math) is not None
 
 
+def deep_terms(text):
+    """Looser than equations(): every relation of 6+ characters and every expression of 8+ characters,
+    each with at least two digits and a variable. Used by --deep, which compares canonical forms."""
+    out = set()
+    for run in math_runs(text):
+        e = re.sub(r"^[=<>!+*/^]+|[=<>!+*/^-]+$", "", run.strip("."))
+        if e.count("(") != e.count(")") or sum(c.isdigit() for c in e) < 2:
+            continue
+        if not re.search(r"[a-z]", e.replace("sqrt", "").replace("abs", "")):
+            continue
+        if not re.search(r"[-+]", e[1:]):  # f(3)=11 or r^2=64: too bare to mean anything after renaming
+            continue
+        if (RELATION.search(e) and len(e) >= 6) or len(e) >= 8:
+            out.add(e)
+    return out
+
+
+def _terms(side):
+    """Top-level signed terms: a sign splits only outside brackets and not right after ^ or another sign."""
+    terms, depth, cur = [], 0, ""
+    for ch in side:
+        depth += ch == "("
+        depth -= ch == ")"
+        if ch in "+-" and depth == 0 and cur and cur[-1] not in "^+-":
+            terms.append(cur)
+            cur = ch
+        else:
+            cur += ch
+    terms.append(cur)
+    return [t if t[:1] in "+-" else "+" + t for t in terms if t]
+
+
+def _group(s, i):
+    """(inside of the bracket that opens at s[i], index after its closing bracket)."""
+    depth = 0
+    for j in range(i, len(s)):
+        depth += s[j] == "("
+        depth -= s[j] == ")"
+        if depth == 0:
+            return s[i + 1:j], j + 1
+    return s[i + 1:], len(s)
+
+
+def _atom(s, i):
+    ch = s[i]
+    if ch in "+-":
+        a, j = _atom(s, i + 1) if i + 1 < len(s) else ("", i + 1)
+        return ch + a, j
+    if ch == "(":
+        inner, j = _group(s, i)
+        return "(" + _canon_sum(inner) + ")", j
+    if ch in (ABS, "\u221a"):  # abs(...) and sqrt(...): sort inside, keep the function
+        if i + 1 < len(s):
+            a, j = _atom(s, i + 1)
+            return ch + a, j
+        return ch, i + 1
+    m = re.match(r"\d+(?:\.\d+)?|\.\d+", s[i:])
+    if m:
+        return m.group(0), i + len(m.group(0))
+    return ch, i + 1
+
+
+def _canon_term(t):
+    """One product: every factor (number, variable, bracket, abs, sqrt, with its power) sorted, so
+    5(n-2), (n-2)5 and (x+2)(x-4) against (x-4)(x+2) all come out the same."""
+    factors, i = [], 0
+    while i < len(t):
+        op = ""
+        if t[i] in "*/":
+            op, i = ("/" if t[i] == "/" else ""), i + 1
+            if i >= len(t):
+                break
+        a, i = _atom(t, i)
+        while i < len(t) and t[i] == "^" and i + 1 < len(t):
+            p, i = _atom(t, i + 1)
+            a += "^" + p
+        factors.append(op + a)
+    return "*".join(sorted(factors))
+
+
+def _canon_sum(e):
+    return "".join(sorted(t[0] + _canon_term(t[1:]) for t in _terms(e)))
+
+
+def _canon_form(e):
+    m = re.search(r"<=|>=|!=|=|<|>", e)
+    if not m:
+        return _canon_sum(e)
+    rel, left, right = m.group(0), e[:m.start()], e[m.end():]
+    a, b = _canon_sum(left), _canon_sum(right)
+    if rel in ("=", "!="):
+        a, b = sorted((a, b))
+    elif rel in (">", ">="):  # write every inequality as <
+        a, b, rel = b, a, rel.replace(">", "<")
+    return a + rel + b
+
+
+def canon(e):
+    """The same equation after reordering terms, swapping sides, renaming variables (x/y swaps too) and
+    writing products the same way, at every bracket depth (inside abs and sqrt too, and factors in any order):
+    x^2-6x+y^2+4y=12, 12=y^2+4y+x^2-6x and a^2+b^2-6a+4b=12 all match, and so do 5(-2+n) and 5(n-2).
+    Variables get the names that give the smallest form, so the naming never depends on order."""
+    e = e.replace("*", "").replace("sqrt", "\u221a").replace("abs", ABS)
+    letters = sorted(set(re.findall(r"[a-z]", e)))
+    if len(letters) > 4:
+        return _canon_form(e)
+    best = None
+    for perm in itertools.permutations("abcd"[:len(letters)]):
+        names = dict(zip(letters, perm))
+        form = _canon_form(re.sub(r"[a-z]", lambda m: names[m.group(0)], e))
+        best = form if best is None or form < best else best
+    return best
+
+
+def corpus_canon(raw):
+    """{canonical form: corpus text} for every deep term in the corpus."""
+    out = {}
+    for e in deep_terms(raw):
+        out.setdefault(canon(e), e)
+    return out
+
+
+# Exact official wording that must never appear in our content, reviewed or not.
+BANNED = ("which choice completes the text so that it conforms to the conventions of standard english",)
+
+
+def banned(paths):
+    """[(file name, phrase)] for every official phrase in BANNED found in a file (case and spacing ignored)."""
+    out = []
+    for p in paths:
+        text = Path(p).read_text(encoding="utf-8")
+        if p.endswith(".json"):
+            text = "\n".join(json_strings(json.loads(text)))
+        text = " ".join(text.lower().split())
+        out += [(Path(p).name, b) for b in BANNED if b in text]
+    return out
+
+
 def reviewed():
     if not REVIEWED.exists():
         return set()
@@ -150,10 +289,13 @@ def reviewed():
         return {(r["file"], r["match"]) for r in csv.DictReader(f) if r.get("reason", "").strip()}
 
 
-def scan(paths):
-    """[(file name, kind, match)] for every equation or 8-gram shared with the corpus."""
+def scan(paths, deep=False):
+    """[(file name, kind, match)] for every equation or 8-gram shared with the corpus. With deep, also every
+    equation whose canonical form (terms reordered, variables renamed) matches a corpus one, including short
+    ones like y=2x-1 that the exact scan leaves out."""
     raw = corpus_text()
     c_math = corpus_math(raw)
+    c_canon = corpus_canon(raw) if deep else {}
     c_grams = grams(WORD.findall(norm_math_words(raw)))
     hits = []
     for p in paths:
@@ -161,9 +303,12 @@ def scan(paths):
         text = Path(p).read_text(encoding="utf-8")
         if name.endswith(".json"):
             text = "\n".join(json_strings(json.loads(text)))
-        for e in sorted(equations(text)):
-            if in_corpus(e, c_math):
-                hits.append((name, "math", e))
+        exact = {e for e in equations(text) if in_corpus(e, c_math)}
+        hits += [(name, "math", e) for e in sorted(exact)]
+        if deep:
+            for e in sorted(deep_terms(text) - exact):
+                if canon(e) in c_canon:
+                    hits.append((name, f"deep (corpus: {c_canon[canon(e)]})", e))
         for g in sorted(grams(WORD.findall(norm_math_words(text))) & c_grams):
             if not set(g.split()) <= STOCK:
                 hits.append((name, "8-gram", g))
@@ -180,6 +325,8 @@ def norm_math_words(s):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("paths", nargs="*")
+    ap.add_argument("--deep", action="store_true",
+                    help="also match equations with reordered terms, swapped sides or renamed variables")
     a = ap.parse_args(argv)
     paths = []
     for p in a.paths or [str(SPECS)]:
@@ -192,12 +339,16 @@ def main(argv=None):
             ap.error(f"no such file or folder: {p}")
     if not paths:
         ap.error("no .md or .json files to scan")
-    hits = scan(paths)
-    ok = reviewed()
+    bad = banned(paths)
+    for name, phrase in bad:
+        print(f"{name}: uses the official College Board wording {phrase!r}; write our own (\"Which choice "
+              f"correctly completes the text?\"). This can't be reviewed away.")
+    hits = scan(paths, deep=a.deep)
+    ok = {r for r in reviewed() if not any(b in r[1] for b in BANNED)}
     new = [h for h in hits if (h[0], h[2]) not in ok]
     for name, kind, m in new:
         print(f"{name}: {kind} {m!r} also appears in backend/learning/content")
-    if new:
+    if new or bad:
         print(f"{len(new)} possible copy(ies) in {len(paths)} file(s) ({len(hits) - len(new)} already reviewed); "
               f"rewrite them, or add a row with a reason to {REVIEWED.name}")
         return 1
