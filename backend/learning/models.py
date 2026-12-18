@@ -347,7 +347,16 @@ class Passage(models.Model):
         return f"{parent} {self.ref}"
 
 
+class ContentStatus(models.TextChoices):
+    """Draft content is hidden from students; publishing is an owner action in ops (learning/publishing.py)."""
+
+    DRAFT = "draft", "Draft"
+    PUBLISHED = "published", "Published"
+
+
 class Question(models.Model):
+    Status = ContentStatus
+
     class Kind(models.TextChoices):
         """How the question is answered. See learning/graders.py and docs/course-system.md."""
 
@@ -383,6 +392,9 @@ class Question(models.Model):
     diagnostic = models.BooleanField(default=False)
     order = models.PositiveSmallIntegerField(default=0)
     archived = models.BooleanField(default=False)
+    # A draft lesson's own questions start as drafts: kept out of practice, search, traps and the tutor until
+    # the lesson is published (learning/publishing.py). Everything that existed before the field is published.
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PUBLISHED, db_index=True)
     console_edited = models.BooleanField(default=False)
     source_id = models.SlugField(max_length=32, unique=True, null=True, blank=True)
     form_section = models.ForeignKey(
@@ -491,12 +503,11 @@ class Lesson(models.Model):
     """A short interactive lesson. `steps` is a list of idea / worked / try / check blocks (see docs/course-system.md).
 
     `status`: a draft lesson is hidden from students and the recommender (the default manager and every related
-    manager skip it) but listed in ops. Publishing needs Rahbe, so no code path or loader sets PUBLISHED on a
-    draft; lessons that existed before the field default to PUBLISHED."""
+    manager skip it) but listed in ops. Only the owner-only ops action (learning/publishing.set_lesson_status)
+    changes it, together with the lesson's deck and questions; lessons that existed before the field default to
+    PUBLISHED."""
 
-    class Status(models.TextChoices):
-        DRAFT = "draft", "Draft"
-        PUBLISHED = "published", "Published"
+    Status = ContentStatus
 
     chapter = models.ForeignKey(Chapter, on_delete=models.CASCADE, related_name="lessons")
     slug = models.SlugField(max_length=120, unique=True)  # course-map lesson ids run past 50 characters
