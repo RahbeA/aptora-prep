@@ -1,4 +1,5 @@
 """T1: ACT full-length and section tests on the forms (learning/act_runner.py)."""
+import threading
 from datetime import timedelta
 from unittest.mock import patch
 
@@ -34,8 +35,9 @@ class Sitting:
             body["current"] = current
         return self.c.put(f"{BASE}{self.pk}/answer/", body, content_type="application/json")
 
-    def submit(self):
-        r = self.c.post(f"{BASE}{self.pk}/submit-section/")
+    def submit(self, section=None):
+        section = section or self.state()["section"]["slug"]
+        r = self.c.post(f"{BASE}{self.pk}/submit-section/", {"section": section}, content_type="application/json")
         self.t.assertEqual(r.status_code, 200, r.content)
         return r.json()
 
@@ -241,6 +243,75 @@ class ActRunnerTests(TestCase):
         row = next(r for r in self.client.get("/api/learning/assessments/").json()["rows"] if r["key"] == f"act-{s.pk}")
         self.assertEqual((row["status"], row["to"]), ("progress", f"/app/act-test/{s.pk}"))
 
+    def test_questions_are_hidden_until_the_clock_starts(self):
+        s, _ = self.start()
+        st = s.state()
+        self.assertFalse(st["started"])
+        self.assertEqual((st["questions"], st["passages"], st["question_count"]), ([], [], 50))
+        st = s.begin()
+        self.assertEqual(len(st["questions"]), 50)
+        self.assertTrue(st["passages"])
+        s.submit()
+        st = s.state()  # Math, not started: nothing to read yet
+        self.assertEqual((st["section"]["key"], st["questions"], st["question_count"]), ("math", [], 45))
+
+    def test_double_submit_does_not_skip_a_section(self):
+        s, _ = self.start()
+        qs = s.begin()["questions"]
+        s.answer(qs[0]["id"], self.key(qs[0]["id"]))
+        first = s.submit("act-english")
+        second = s.submit("act-english")  # a double click
+        self.assertEqual((first["section"]["key"], second["section"]["key"]), ("math", "math"))
+        self.assertFalse(second["started"])
+        secs = {a.form_section.section.slug: a for a in AttemptSection.objects.filter(attempt_id=s.pk).select_related("form_section__section")}
+        self.assertEqual(secs["act-english"].raw_score, 1)
+        self.assertIsNone(secs["act-math"].submitted_at)
+        self.assertEqual(self.client.post(f"{BASE}{s.pk}/submit-section/", {}, content_type="application/json").status_code, 400)
+
+    def test_late_timer_submit_after_the_server_autosubmitted(self):
+        s, _ = self.start()
+        s.begin()
+        act_runner.expire_open_section(Attempt.objects.get(pk=s.pk))
+        self.assertEqual(s.state()["section"]["key"], "math")  # the server autosubmitted English on this read
+        late = s.submit("english")  # the sleeping tab's zero-timer submit arrives now
+        self.assertEqual((late["section"]["key"], late["started"]), ("math", False))
+        self.assertIsNone(AttemptSection.objects.get(attempt_id=s.pk, form_section__section__slug="act-math").submitted_at)
+
+    def test_late_timer_submit_before_any_read(self):
+        s, _ = self.start()
+        s.begin()
+        act_runner.expire_open_section(Attempt.objects.get(pk=s.pk))
+        st = s.submit("english")  # nothing read the state in between: this submit grades English, as timed out
+        self.assertEqual((st["section"]["key"], st["started"]), ("math", False))
+        self.assertEqual(Attempt.objects.get(pk=s.pk).results["timed_out"], ["act-english"])
+        self.assertIsNone(AttemptSection.objects.get(attempt_id=s.pk, form_section__section__slug="act-math").submitted_at)
+
+    def test_no_answers_after_a_section_is_graded(self):
+        s, _ = self.start()
+        qs = s.begin()["questions"]
+        s.answer(qs[0]["id"], self.key(qs[0]["id"]))
+        s.submit()
+        r = s.answer(qs[1]["id"], self.key(qs[1]["id"]))
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("Time is up", r.json()[0] if isinstance(r.json(), list) else str(r.json()))
+        self.assertFalse(Answer.objects.filter(attempt_id=s.pk, question_id=qs[1]["id"]).exists())
+        self.assertTrue(Answer.objects.get(attempt_id=s.pk, question_id=qs[0]["id"]).correct)
+
+    def test_generic_attempt_endpoints_refuse_practice_tests(self):
+        s, _ = self.start()
+        s.begin()
+        for method, url in (("get", f"/api/learning/attempts/{s.pk}/"), ("post", f"/api/learning/attempts/{s.pk}/save/"),
+                            ("post", f"/api/learning/attempts/{s.pk}/submit/"), ("get", f"/api/learning/attempts/{s.pk}/results/")):
+            r = getattr(self.client, method)(url, {}, content_type="application/json") if method == "post" else self.client.get(url)
+            self.assertEqual(r.status_code, 404, url)
+        a = Attempt.objects.get(pk=s.pk)
+        self.assertEqual(a.status, "in_progress")
+        self.assertFalse(Answer.objects.filter(attempt=a, source="diagnostic").exists())
+        from learning import services
+
+        with self.assertRaises(ValueError):
+            services.grade(a)
+
 
 class GradedHookTests(TransactionTestCase):
     """knowledge.apply_attempt and analytics events run after commit, and their failures never break grading."""
@@ -258,12 +329,146 @@ class GradedHookTests(TransactionTestCase):
                 patch("learning.hooks._apply_knowledge", side_effect=lambda a: calls.append(("k", a.pk))), \
                 patch("learning.hooks.track", side_effect=lambda n, u, p=None: calls.append((n, p["composite"]))):
             act_runner.begin(attempt)
-            act_runner.submit_section(attempt)
+            act_runner.submit_section(attempt, "english")
         self.assertEqual(calls, [("k", attempt.pk), ("test_complete", None)])
         attempt2, _ = act_runner.start(self.user, "A01", "math")
         with patch("learning.hooks.apps.is_installed", return_value=True), \
                 self.assertLogs("learning.hooks", "WARNING") as logs:
             act_runner.begin(attempt2)
-            act_runner.submit_section(attempt2)  # knowledge / analytics aren't importable here: logged, not raised
+            act_runner.submit_section(attempt2, "math")  # knowledge / analytics aren't importable here: logged, not raised
         self.assertEqual(Attempt.objects.get(pk=attempt2.pk).status, "submitted")
         self.assertTrue(all("Error" in line for line in logs.output))
+
+
+def _threads(n, fn):
+    """Run fn(i) in n threads at once, each with its own database connection. Returns the results."""
+    from django.db import connection
+
+    barrier = threading.Barrier(n)
+    out = [None] * n
+
+    def run(i):
+        try:
+            barrier.wait()
+            out[i] = fn(i)
+        except Exception as e:  # noqa: BLE001 - reported to the test
+            out[i] = e
+        finally:
+            connection.close()
+
+    ts = [threading.Thread(target=run, args=(i,)) for i in range(n)]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    return out
+
+
+class RunnerRaceTests(TransactionTestCase):
+    """Concurrent requests (two tabs, double clicks, retries) can't skip, double-grade or duplicate anything."""
+
+    def setUp(self):
+        load_content()
+        call_command("load_act_forms", form="A01", verbosity=0)
+        self.user = make_user("t1race@example.com")
+        StudyProfile.objects.get_or_create(user=self.user)
+
+    def test_concurrent_starts_make_one_sitting(self):
+        out = _threads(6, lambda i: act_runner.start(self.user, "A01")[0].pk)
+        self.assertEqual(len(set(out)), 1, out)
+        self.assertEqual(Attempt.objects.filter(user=self.user, kind="full_length", status="in_progress").count(), 1)
+
+    def test_concurrent_submits_grade_one_section(self):
+        a, _ = act_runner.start(self.user, "A01")
+        act_runner.begin(a)
+        q = Question.all_objects.get(form_section__form__code="A01", form_section__section__slug="act-english", num=1)
+        act_runner.save_answer(a, q.id, q.answer, False, False, 1000)
+        out = _threads(3, lambda i: act_runner.submit_section(Attempt.objects.get(pk=a.pk), "act-english").pk)
+        self.assertTrue(all(x == a.pk for x in out), out)
+        secs = {x.form_section.section.slug: x for x in AttemptSection.objects.filter(attempt=a).select_related("form_section__section")}
+        self.assertEqual(secs["act-english"].raw_score, 1)
+        self.assertIsNone(secs["act-math"].submitted_at)
+        self.assertIsNone(secs["act-reading"].submitted_at)
+        self.assertEqual(Attempt.objects.get(pk=a.pk).status, "in_progress")
+
+    def test_answers_racing_a_submit_stay_consistent(self):
+        a, _ = act_runner.start(self.user, "A01", "english")
+        act_runner.begin(a)
+        qs = list(Question.all_objects.filter(form_section__form__code="A01", form_section__section__slug="act-english").order_by("num"))
+
+        def work(i):
+            if i == 0:
+                return act_runner.submit_section(Attempt.objects.get(pk=a.pk), "english")
+            for q in qs[(i - 1) * 10:(i - 1) * 10 + 10]:
+                try:
+                    act_runner.save_answer(Attempt.objects.get(pk=a.pk), q.id, q.answer, False, False, 1000)
+                except act_runner.TimeUp:
+                    pass
+            return None
+
+        _threads(6, work)
+        sec = AttemptSection.objects.get(attempt=a)
+        rows = list(Answer.objects.filter(attempt=a).select_related("question"))
+        really_right = sum(1 for r in rows if r.choice == r.question.answer)
+        flagged_right = sum(1 for r in rows if r.correct)
+        self.assertEqual((sec.raw_score, flagged_right), (really_right, really_right))
+
+
+class DiagnosticRaceTests(TransactionTestCase):
+    def setUp(self):
+        load_content()
+        self.user = make_user("dxrace@example.com")
+        StudyProfile.objects.get_or_create(user=self.user)
+
+    def test_concurrent_sat_module_submits_grade_once(self):
+        from learning import sat_dx
+
+        a = sat_dx.start(self.user)
+        sat_dx.begin(a)
+        module = Attempt.objects.get(pk=a.pk).current_module
+        _threads(4, lambda i: sat_dx.submit_module(Attempt.objects.get(pk=a.pk), expected=module))
+        a.refresh_from_db()
+        self.assertEqual(a.served_modules, [module])
+        self.assertNotEqual(a.current_module, module)
+        self.assertEqual(a.status, "in_progress")
+
+    def test_grading_twice_records_answers_once(self):
+        from learning import sat_dx, services
+
+        a = sat_dx.start(self.user)
+        for _ in range(6):
+            a.refresh_from_db()
+            if a.status == "submitted":
+                break
+            sat_dx.submit_module(a, expected=a.current_module)
+        a.refresh_from_db()
+        n = Answer.objects.filter(attempt=a).count()
+        services.grade(a)  # already graded: returns the stored results
+        _threads(3, lambda i: services.grade(Attempt.objects.get(pk=a.pk)))
+        self.assertEqual(Answer.objects.filter(attempt=a).count(), n)
+
+    def test_concurrent_grades_record_one_answer_per_question(self):
+        """F6 (#38) adds a unique (attempt, question) constraint on diagnostic answers. Simulated here: racing
+        grade() calls on an open sitting must grade once, so no question ever gets a second Answer row."""
+        from django.db.models import Count
+
+        from learning import sat_dx, services
+
+        a = sat_dx.start(self.user)
+        for _ in range(6):  # close every module but the last, then race the final grading
+            a.refresh_from_db()
+            nxt = sat_dx.submit_module(a, expected=a.current_module)
+            a.refresh_from_db()
+            if a.status == "submitted":
+                self.fail("graded before the race")
+            if len(a.served_modules) >= 3:
+                break
+        last = a.current_module
+        out = _threads(4, lambda i: services.grade(Attempt.objects.get(pk=a.pk)) if i % 2 else
+                       sat_dx.submit_module(Attempt.objects.get(pk=a.pk), expected=last))
+        self.assertFalse([x for x in out if isinstance(x, Exception)], out)
+        a.refresh_from_db()
+        self.assertEqual(a.status, "submitted")
+        dupes = Answer.objects.filter(attempt=a).values("question").annotate(n=Count("id")).filter(n__gt=1)
+        self.assertFalse(dupes.exists())
+        self.assertEqual(Answer.objects.filter(attempt=a).count(), len(a.question_ids))

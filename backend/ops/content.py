@@ -120,7 +120,7 @@ def validate(kind, data, key=None, new=False):
         pre = data.get("prerequisites") or []
         if key in pre:
             errs.append("A skill can't be its own prerequisite.")
-        missing = set(pre) - set(Skill.objects.filter(slug__in=pre).values_list("slug", flat=True))
+        missing = set(pre) - set(Skill.objects.filter(slug__in=pre, code__isnull=True).values_list("slug", flat=True))
         if missing:
             errs.append(f"Unknown prerequisite: {', '.join(sorted(missing))}.")
         elif key and _creates_cycle(key, pre):
@@ -140,13 +140,13 @@ def validate(kind, data, key=None, new=False):
             lambda slug: Question.objects.filter(slug=slug).exists(),
             trap_exists=lambda c: TrapCode.objects.filter(code=c).exists(),
             deck_exists=lambda d: FlashDeck.objects.filter(slug=d).exists(),
-            skill_exists=lambda k: Skill.objects.filter(slug=k).exists()))
+            skill_exists=lambda k: Skill.objects.filter(slug=k, code__isnull=True).exists()))
     elif kind == "question":
         req("prompt", "Prompt")
         req("explanation", "Explanation")
         if data.get("difficulty") not in ("easy", "medium", "hard"):
             errs.append("Pick a difficulty.")
-        if not Skill.objects.filter(slug=data.get("skill")).exists():
+        if not Skill.objects.filter(slug=data.get("skill"), code__isnull=True).exists():
             errs.append("Pick a skill.")
         if data.get("type") == "spr":
             if not [a for a in data.get("spr_answers") or [] if str(a).strip()]:
@@ -219,7 +219,7 @@ def apply(kind, key, data, new=False):
         sk.save()
         if sk.chapter:
             Chapter.objects.filter(pk=sk.chapter_id).update(name=sk.name)
-        sk.prerequisites.set(Skill.objects.filter(slug__in=data.get("prerequisites") or []))
+        sk.prerequisites.set(Skill.objects.filter(slug__in=data.get("prerequisites") or [], code__isnull=True))
     elif kind == "lesson":
         chapter = Chapter.objects.get(slug=data["chapter"])
         if new:
@@ -229,9 +229,9 @@ def apply(kind, key, data, new=False):
             obj = Lesson.all_objects.get(slug=key)
         obj.chapter, obj.title, obj.minutes, obj.steps, obj.console_edited = chapter, data["title"], int(data.get("minutes") or 8), data["steps"], True
         obj.save()
-        obj.skills.set(Skill.objects.filter(slug__in=data["skills"]))
+        obj.skills.set(Skill.objects.filter(slug__in=data["skills"], code__isnull=True))
     elif kind == "question":
-        skill = Skill.objects.get(slug=data["skill"])
+        skill = Skill.objects.get(slug=data["skill"], code__isnull=True)
         if new:
             key = data["slug"]
             obj = Question(slug=key, order=2000 + Question.all_objects.count())
@@ -474,8 +474,8 @@ class BulkView(OpsView):
             return Response({"detail": "Select some questions."}, status=400)
         if action == "difficulty" and value in ("easy", "medium", "hard"):
             changes = {"difficulty": value}
-        elif action == "move_skill" and Skill.objects.filter(slug=value).exists():
-            changes = {"skill": Skill.objects.get(slug=value)}
+        elif action == "move_skill" and Skill.objects.filter(slug=value, code__isnull=True).exists():
+            changes = {"skill": Skill.objects.get(slug=value, code__isnull=True)}
         elif action in ("archive", "unarchive"):
             changes = {"archived": action == "archive"}
         else:

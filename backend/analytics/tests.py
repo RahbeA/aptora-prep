@@ -66,6 +66,13 @@ class TrackTests(TestCase):
                                         "contact": "(502) 555-0142", "intl": "+44 20 7946 0958"})
         self.assertEqual(Event.objects.get().props, {"step": "exam", "when": "2026-12-17 10:20:30"})
 
+    def test_ids_birth_and_ip_addresses_are_dropped(self):
+        track("onboarding_step", None, {"SSN": "x", "user_ip": "x", "userIp": "x", "client-ip": "x", "clientip": "x",
+                                        "dateOfBirth": "2010-01-01", "dob_year": 2010, "src": "10.0.0.12",
+                                        "v6": "2001:db8::1", "version": "v1.2.3", "id": "5025550142",
+                                        "step": "exam"})
+        self.assertEqual(Event.objects.get().props, {"version": "v1.2.3", "id": "5025550142", "step": "exam"})
+
     def test_oversize_props_are_not_stored(self):
         big = {f"k{i}": "x" * 200 for i in range(15)}
         with self.assertLogs("analytics.tracking", "WARNING"):

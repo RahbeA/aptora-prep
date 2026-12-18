@@ -118,7 +118,15 @@ def score_range(exam, section_scores):
 
 @transaction.atomic
 def grade(attempt):
-    """Score an attempt, update mastery and XP, and store the results. Returns the results dict."""
+    """Score a diagnostic sitting, update mastery and XP, and store the results. Returns the results dict.
+    Locks the sitting: a second (or concurrent) call returns the stored results without grading again."""
+    if attempt.kind != Attempt.Kind.DIAGNOSTIC:
+        raise ValueError("grade() is for diagnostics; practice tests are graded by act_runner.")
+    locked = Attempt.objects.select_for_update().get(pk=attempt.pk)
+    if locked.status == Attempt.Status.SUBMITTED:
+        attempt.refresh_from_db()
+        return locked.results
+    attempt = locked
     questions = {q.id: q for q in Question.objects.filter(id__in=attempt.question_ids).select_related("skill__domain__section")}
     ordered = [questions[i] for i in attempt.question_ids if i in questions]
     answers = {int(k): v for k, v in (attempt.answers or {}).items()}

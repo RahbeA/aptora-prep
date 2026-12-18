@@ -76,6 +76,8 @@ def csp_allow(**extra):
         def desmos_embed(request): ...
 
     Keyword names use underscores for dashes. Works on function views and on `View.as_view()` results.
+    Stacked decorators merge their sources. A page meant to be framed also needs
+    `django.views.decorators.clickjacking.xframe_options_sameorigin`: XFrameOptionsMiddleware sends DENY.
     """
     directives = {k.replace("_", "-"): list(v) for k, v in extra.items()}
 
@@ -83,7 +85,10 @@ def csp_allow(**extra):
         @functools.wraps(view)
         def wrapped(request, *args, **kwargs):
             response = view(request, *args, **kwargs)
-            response.csp_extra = {**getattr(response, "csp_extra", {}), **directives}
+            extra = {k: list(v) for k, v in getattr(response, "csp_extra", {}).items()}
+            for name, sources in directives.items():  # stacked decorators add up, never overwrite
+                extra[name] = [*extra.get(name, []), *(s for s in sources if s not in extra.get(name, []))]
+            response.csp_extra = extra
             return response
 
         return wrapped
