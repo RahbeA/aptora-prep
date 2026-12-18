@@ -6,8 +6,11 @@ Safety rules, each with a test in billing/tests.py:
 - A canceled subscription id is final: no later or same-second event makes it active again. The check runs
   after the row lock, so a `deleted` and an `updated` handled at the same moment can't revive it.
 - One paying subscription per user: a second active one is canceled through Stripe and audited.
-- A subscription whose user or customer no longer exists (account deleted before the webhook), or whose
-  account is closed, is canceled. Canceled duplicates and orphans are audited as needing a refund (by hand).
+- A subscription whose user or customer no longer exists (account deleted before the webhook) is canceled.
+  Canceled duplicates and orphans are audited as needing a refund (by hand).
+- A live subscription on an inactive (closed or suspended) account is recorded and audited as
+  billing.inactive_payer for review, never canceled here: closures cancel through cancel.on_close, and
+  suspension must never stop billing silently.
 If a needed Stripe cancel fails, the event raises, nothing is saved, and Stripe retries it.
 """
 import datetime as dt
@@ -50,8 +53,7 @@ def _owner(obj):
     uid = _user_id(obj)
     customer = obj.get("customer") or ""
     if uid:
-        user = get_user_model().objects.filter(pk=uid).first()
-        if user is None or not user.is_active:  # deleted, or closed (e.g. the under-13 answer)
+        if not get_user_model().objects.filter(pk=uid).exists():
             return None, "orphan"
         row, _ = Subscription.objects.select_for_update().get_or_create(user_id=uid)
         # The customer must be the one Checkout was made with (always created first and stored on the row).
@@ -59,10 +61,8 @@ def _owner(obj):
             return None, "mismatch"
         return row, ""
     if customer:
-        row = Subscription.objects.select_for_update().select_related("user").filter(stripe_customer_id=customer).first()
-        if row is None or not row.user.is_active:
-            return None, "orphan"
-        return row, ""
+        row = Subscription.objects.select_for_update().filter(stripe_customer_id=customer).first()
+        return (row, "") if row else (None, "orphan")
     return None, "unknown"
 
 
@@ -190,4 +190,6 @@ def _subscription(kind, obj, created_at):
     row.cancel_at_period_end = bool(obj.get("cancel_at_period_end"))
     row.last_event_at = max(created_at, row.last_event_at)
     row.save()
+    if status not in GONE and not get_user_model().objects.filter(pk=row.user_id, is_active=True).exists():
+        _audit("billing.inactive_payer", row.user_id, {"subscription": row.stripe_subscription_id, "status": status})
     return "applied"

@@ -780,16 +780,26 @@ class Round3Tests(Base):
         self.assertFalse(cancel.on_close(self.user))
         self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
 
-    # 7. A closed account's live subscription is an orphan.
-    def test_a_live_subscription_for_a_closed_account_is_canceled(self):
+    # 7. A live subscription on an inactive account is recorded and flagged for review, never canceled.
+    def test_a_live_subscription_on_an_inactive_account_is_audited_not_canceled(self):
+        from ops.models import AuditEvent
+
         self.hook(sub_event(self.user, eid="first"))
-        User.objects.filter(pk=self.user.pk).update(is_active=False)
-        res = self.hook(sub_event(self.user, eid="renewal"))
-        self.assertEqual(res.json()["result"], "canceled")
-        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
-        # Its `deleted` event then lands quietly; nothing is canceled twice.
+        self.assertFalse(AuditEvent.objects.filter(action="billing.inactive_payer").exists())
+        User.objects.filter(pk=self.user.pk).update(is_active=False)  # suspended or closed
+        res = self.hook(sub_event(self.user, eid="renewal", period_days=60))
+        self.assertEqual(res.json()["result"], "applied")
+        self.assertEqual(self.stripe.made("DELETE", "subscriptions/sub_1"), [])
+        row = Subscription.objects.get(user=self.user)
+        self.assertEqual(row.status, "active")
+        self.assertGreater(row.current_period_end, timezone.now() + timedelta(days=59))
+        ev = AuditEvent.objects.get(action="billing.inactive_payer")
+        self.assertEqual((ev.target_id, ev.after), (str(self.user.pk), {"subscription": "sub_1", "status": "active"}))
+        self.assertTrue(ev.risk)
+        # Its end is recorded without another flag.
         self.hook(sub_event(self.user, eid="gone", kind="customer.subscription.deleted", status="canceled"))
-        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
+        self.assertEqual(AuditEvent.objects.filter(action="billing.inactive_payer").count(), 1)
+        self.assertEqual(self.stripe.made("DELETE", "subscriptions/sub_1"), [])
 
     # 8. The pre_delete net also expires an open Checkout.
     def test_a_direct_delete_also_expires_the_open_checkout(self):
