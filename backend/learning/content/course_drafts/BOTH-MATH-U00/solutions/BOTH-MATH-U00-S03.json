@@ -1,0 +1,176 @@
+{
+  "unit_id": "BOTH-MATH-U00",
+  "skill_id": "BOTH-MATH-U00-S03",
+  "lesson_slug": "both-math-systems-by-intersections",
+  "questions": [
+    {
+      "slug": "both-math-u00-s03-check-finish",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "x = 2, y = 3 (checks both equations); 2x+y = 7."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "2(2) + 3 = 7."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s03-check-order",
+      "key": {
+        "order": [
+          2,
+          3,
+          0,
+          1
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            2,
+            3,
+            0,
+            1
+          ]
+        },
+        "work": "Type equation 1, type equation 2, click the intersection dot, then compute what the question asks."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            2,
+            3,
+            0,
+            1
+          ]
+        },
+        "work": "Type both equations, click the intersection, then compute what the question asks."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s03-check-spot",
+      "key": {
+        "wrong_step": 2,
+        "fix": "The condition is on x: the solution with x > 0 is (2, 5).",
+        "trap": "wrong_quantity"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "Pick the point with x > 0: (2, 5)."
+        },
+        "work": "The condition is x > 0, not y > 0; both points have positive y."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "Pick the point with x > 0: (2, 5)."
+        },
+        "work": "Both points have positive y; the question asks for x > 0, which is (2, 5)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s03-check-tapfix",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "sign_error"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "x - y = 4 - (-1) = 5."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "x - y = 4 - (-1) = 5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s03-mastery-1",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Eliminate y: 4x+10y=8 and 15x-10y=125 give 19x=133, x=7, y=-2; x+y = 5."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Elimination: 19x = 133, x = 7, y = -2; x + y = 5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s03-mastery-2",
+      "key": [
+        "50"
+      ],
+      "solver_a": {
+        "answer": "50",
+        "work": "-x^2+7x = x+5 gives x^2-6x+5 = 0, x = 1 or 5; larger a = 5, b = 10; ab = 50."
+      },
+      "solver_b": {
+        "answer": "50",
+        "work": "-x^2+7x = x+5 gives x^2-6x+5=0, x = 1 or 5; larger a = 5, b = 10, ab = 50."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s03-mastery-3",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Second equation is y = 3x - 4: same slope, different intercept, parallel; zero solutions."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Substitute: 6x - 2(3x+2) = -4, which never equals 8; parallel lines, no solution."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s03-mastery-4",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "a + c = 140, 12a + 7c = 1380: 5a + 980 = 1380, a = 80."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "a + c = 140, 12a + 7c = 1380 gives 5a = 400, a = 80."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s03-mastery-5",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "y = 4 substitutes instantly to give x = 6; the others are messier."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "y = 4 substitutes instantly: x = 6."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

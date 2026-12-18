@@ -5,6 +5,7 @@ from django.db import IntegrityError, transaction
 from django.utils import timezone
 from rest_framework.exceptions import ValidationError
 
+from learning import test_tools
 from learning.act_diagnostic_scoring import Diagnostic, SCORER_VERSION
 from learning.models import (
     Answer,
@@ -61,7 +62,7 @@ def _started(attempt):
 def _deadline(attempt, module):
     if not _started(attempt):
         return None
-    return attempt.module_started_at + timedelta(seconds=module.time_minutes * 60 + GRACE_SECONDS)
+    return attempt.module_started_at + timedelta(seconds=test_tools.seconds(attempt, module.time_minutes) + GRACE_SECONDS)
 
 
 def _expired(attempt, module):
@@ -70,7 +71,7 @@ def _expired(attempt, module):
 
 
 def remaining_seconds(attempt, module):
-    limit = module.time_minutes * 60
+    limit = test_tools.seconds(attempt, module.time_minutes)
     if not _started(attempt):
         return limit
     elapsed = (timezone.now() - attempt.module_started_at).total_seconds()
@@ -111,6 +112,8 @@ def start(user):
     first = Diagnostic.from_db(form).next_module([], [])
     module = _module(form, first)
     qs = _questions(module)
+    extended = test_tools.extended_pref(user)
+    limit = test_tools.seconds(Attempt(extended_time=extended), module.time_minutes)
     try:
         with transaction.atomic():
             attempt = Attempt.objects.create(
@@ -118,8 +121,9 @@ def start(user):
                 kind=Attempt.Kind.DIAGNOSTIC,
                 exam=Exam.ACT,
                 question_ids=[q.id for q in qs],
-                time_limit=module.time_minutes * 60,
-                time_left=module.time_minutes * 60,
+                extended_time=extended,
+                time_limit=limit,
+                time_left=limit,
                 served_modules=[],
                 current_module=first,
                 module_started_at=None,
@@ -204,9 +208,11 @@ def state_payload(attempt):
             "stage": module.stage,
             "route": module.route,
             "optional": module.optional,
-            "time_minutes": module.time_minutes,
+            "time_minutes": test_tools.seconds(attempt, module.time_minutes) // 60,
             "directions": module.directions,
         },
+        "extended_time": attempt.extended_time,
+        "tools": test_tools.payload(attempt, module.code) if _started(attempt) else {"highlights": {}, "eliminated": {}},
         "passages": passages,
         "questions": [_question_public(q, answers.get(q.id), flagged) for q in qs],
         "remaining_seconds": 0 if expired else remaining_seconds(attempt, module),
@@ -223,7 +229,7 @@ def expire_open_module(attempt):
     if not attempt.current_module:
         return attempt
     module = _module(active_dx(), attempt.current_module)
-    attempt.module_started_at = timezone.now() - timedelta(seconds=module.time_minutes * 60 + GRACE_SECONDS + 1)
+    attempt.module_started_at = timezone.now() - timedelta(seconds=test_tools.seconds(attempt, module.time_minutes) + GRACE_SECONDS + 1)
     attempt.save(update_fields=["module_started_at"])
     return attempt
 
@@ -237,6 +243,19 @@ def save_answer(attempt, question_id, choice, guessed, flagged, time_ms):
             return _save_answer_locked(attempt, question_id, choice, guessed, flagged, time_ms)
         submit_module(attempt, expected=attempt.current_module)
     # Outside the block, so the timed-out submit above commits.
+    raise ValidationError("Time is up for this module.")
+
+
+def save_tools(attempt, data):
+    """An eliminator or highlighter update for the open module (same lock and time check as an answer)."""
+    with transaction.atomic():
+        attempt = Attempt.objects.select_for_update().get(pk=attempt.pk)
+        if attempt.status != Attempt.Status.IN_PROGRESS or not attempt.current_module or not _started(attempt):
+            raise ValidationError("No open module.")
+        if not _expired_now(attempt):
+            qs = _questions(_module(active_dx(), attempt.current_module))
+            refs = {q.form_passage.ref for q in qs if q.form_passage_id}
+            return test_tools.apply(attempt, attempt.current_module, data, {q.id: len(q.choices) for q in qs}, refs)
     raise ValidationError("Time is up for this module.")
 
 
@@ -341,8 +360,7 @@ def _open_module(attempt, form, code):
     attempt.current_module = code
     attempt.module_started_at = None  # clock starts on begin_module
     attempt.question_ids = [q.id for q in qs]
-    attempt.time_limit = module.time_minutes * 60
-    attempt.time_left = module.time_minutes * 60
+    attempt.time_limit = attempt.time_left = test_tools.seconds(attempt, module.time_minutes)
     attempt.current = 0
     attempt.save()
     return attempt

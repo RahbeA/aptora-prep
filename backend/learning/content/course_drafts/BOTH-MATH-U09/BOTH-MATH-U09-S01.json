@@ -353,7 +353,7 @@
       "kind": "match",
       "difficulty": 2,
       "est_seconds": 50,
-      "prompt": "Use the walk/bus table from the idea. Match each question to its probability.",
+      "prompt": "Use the table of how 120 students get to school. Match each question to its probability.",
       "data": {
         "left": [
           "P(bus), any student",
@@ -389,7 +389,36 @@
           ]
         ]
       },
-      "explanation": "\"Any student\" divides by 120. \"From grade 9 only\" divides by the grade 9 row, 60. \"From walkers only\" divides by the walk column, 45."
+      "explanation": "\"Any student\" divides by 120. \"From grade 9 only\" divides by the grade 9 row, 60. \"From walkers only\" divides by the walk column, 45.",
+      "table": {
+        "headers": [
+          "",
+          "Walk",
+          "Bus",
+          "Total"
+        ],
+        "rows": [
+          [
+            "Grade 9",
+            "18",
+            "42",
+            "60"
+          ],
+          [
+            "Grade 10",
+            "27",
+            "33",
+            "60"
+          ],
+          [
+            "Total",
+            "45",
+            "75",
+            "120"
+          ]
+        ],
+        "caption": "How 120 students get to school"
+      }
     },
     {
       "skill_id": "BOTH-MATH-U09-S01",

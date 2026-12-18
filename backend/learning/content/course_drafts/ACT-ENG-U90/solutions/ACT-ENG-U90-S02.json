@@ -1,0 +1,225 @@
+{
+  "unit_id": "ACT-ENG-U90",
+  "skill_id": "ACT-ENG-U90-S02",
+  "lesson_slug": "act-eng-no-penalty-for-wrong-answers-never-leave-a-blank",
+  "questions": [
+    {
+      "slug": "act-eng-u90-s02-check-wrong-vs-blank",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "The ACT has no guessing penalty; a wrong answer and a blank both earn zero."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "The ACT has no wrong-answer penalty; a wrong answer and a blank both earn zero."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u90-s02-check-blind-expected",
+      "key": [
+        "3"
+      ],
+      "solver_a": {
+        "answer": "3",
+        "work": "Each blind guess on a 4-choice question has a 1/4 chance: 12 x 1/4 = 3."
+      },
+      "solver_b": {
+        "answer": "3",
+        "work": "Reading questions have 4 choices, so each blind guess is 1/4: 12 x 1/4 = 3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u90-s02-check-odds",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "work": "Blind = 1/4; one ruled out leaves 3 = 1/3; two ruled out leaves 2 = 1/2; blank = 0."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "work": "Blind 1/4; one out leaves 3 so 1/3; two out leaves 2 so 1/2; blank is 0."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u90-s02-check-spot-plan",
+      "key": {
+        "wrong_step": 2,
+        "fix": "Enter an answer on all 9, because a blank is a sure zero."
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "Guess on all 9; a guess can only help, so never leave them blank."
+        },
+        "work": "Steps 1 and 2 are correct; Step 3 contradicts them by leaving answers blank when guessing has no penalty."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "Since a guess can only help, enter a guess on all 9 instead of leaving them blank."
+        },
+        "work": "Steps 1-2 are correct; step 3 contradicts them by leaving answers blank."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u90-s02-mastery-plans",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Plan A: 8 x 1/4 = 2. Plan B: 4 x 1/2 + 4 x 0 = 2. Equal on average."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Plan A: 8 x 1/4 = 2. Plan B: 4 x 1/2 = 2 plus 4 blanks x 0 = 2. Equal."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u90-s02-mastery-expected-mix",
+      "key": [
+        "2.75",
+        "11/4"
+      ],
+      "solver_a": {
+        "answer": "2.75",
+        "work": "6 x 1/3 = 2 plus 3 x 1/4 = 0.75, total 2.75 (11/4)."
+      },
+      "solver_b": {
+        "answer": "2.75",
+        "work": "6 x 1/3 = 2 plus 3 x 1/4 = 0.75, total 2.75 (11/4). Enhanced ACT Math has 4 choices."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u90-s02-mastery-habit",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "With no penalty, every question should have an answer before time is called."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "No penalty means every question should have an answer before time is called."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u90-s02-mastery-same-raw",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Scores are based on the number right; both got 38 right, so the scores are the same."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Scores come from the number right; both have 38 right, so same score."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u90-s02-mastery-last-minute",
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "Notice 2 minutes left, stop the current question, fill every blank, then use leftover seconds to improve a guess."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "Notice the time, stop the current question, fill every blank, then use leftover seconds to improve a guess."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

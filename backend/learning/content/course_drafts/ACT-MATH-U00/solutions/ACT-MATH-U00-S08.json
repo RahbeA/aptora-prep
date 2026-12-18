@@ -1,0 +1,182 @@
+{
+  "unit_id": "ACT-MATH-U00",
+  "skill_id": "ACT-MATH-U00-S08",
+  "lesson_slug": "act-math-a-guessing-plan-for-the-last-5-minutes",
+  "questions": [
+    {
+      "slug": "act-math-u00-s08-check-no-penalty",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "ACT has no guessing penalty; score counts correct answers only, so a wrong answer costs the same as a blank. No quarter-point deduction, blanks don't help, and you can guess anywhere."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "The ACT has no guessing penalty; score is the count of correct answers, so a wrong answer costs no more than a blank."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s08-check-plan-order",
+      "key": {
+        "order": [
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            2,
+            0
+          ]
+        },
+        "work": "First notice ~5 minutes remain, then fill every blank (eliminating fast), then work the quickest unanswered/marked question, and change a guess if you solve one."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            2,
+            0
+          ]
+        },
+        "work": "Notice time, fill every blank first, then work the quickest question, and change a guess if you solve one."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s08-check-expected-20",
+      "key": [
+        "5"
+      ],
+      "solver_a": {
+        "answer": "5",
+        "work": "Expected correct = 20 x 1/4 = 5."
+      },
+      "solver_b": {
+        "answer": "5",
+        "work": "Each guess is right with probability 1/4; 20 x 1/4 = 5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s08-check-cross-out-two",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Two choices remain, so a random guess is right 1 time in 2."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "2 choices remain, so a random guess is right 1 time in 2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s08-mastery-expected-mix",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "6 x 1/3 = 2 plus 4 x 1/4 = 1, total 3."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "6 x 1/3 = 2 plus 4 x 1/4 = 1, total 3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s08-mastery-what-first",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Blanks score zero for sure and there is no penalty, so guess on all 3 first, then use remaining time on the quickest question."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Blanks score nothing for sure, so guess on them first (no penalty), then work the quickest remaining question."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s08-mastery-expected-12",
+      "key": [
+        "4.25",
+        "17/4"
+      ],
+      "solver_a": {
+        "answer": "4.25",
+        "work": "4 x 1/2 = 2, 3 x 1/3 = 1, 5 x 1/4 = 1.25; total 4.25 (17/4)."
+      },
+      "solver_b": {
+        "answer": "4.25",
+        "work": "4 x 1/2 = 2, 3 x 1/3 = 1, 5 x 1/4 = 1.25; total 4.25 (17/4)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s08-mastery-five-minutes",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "300 s / 67 s ~ 4.5, so about 4 or 5 questions."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "300 s / 67 s is about 4.5 questions."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s08-mastery-rule-out",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "A perimeter can't be negative, so -28 is out immediately (actual answer 2(8+6) = 28)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "A perimeter can't be negative, so -28 is out (actual answer 2(8+6)=28)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s08-mastery-tap-fix-tip",
+      "key": {
+        "segment": 1,
+        "option": 1
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "The bad advice is leaving questions blank; since a wrong answer costs nothing more than a blank, you should put an answer on every question. Segment 3 is already correct."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Since a wrong answer costs nothing more than a blank (segment 3 is true), the advice should be to put an answer on every question."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
