@@ -189,7 +189,7 @@
             {
               "t": "Every condition",
               "d": "a choice must pass all of them",
-              "ex": "(4, 7) fits y = 2x - 1 and x + y = 11"
+              "ex": "(5, 13) fits y = 2x + 3 and x + y = 18"
             },
             {
               "t": "At most 3 tests",
@@ -356,12 +356,12 @@
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 60,
-      "prompt": "Which ordered pair (x, y) satisfies both y = 2x - 1 and x + y = 11?",
+      "prompt": "Which ordered pair (x, y) satisfies both y = 2x + 3 and x + y = 18?",
       "choices": [
-        "(3, 5)",
-        "(6, 5)",
-        "(5, 6)",
-        "(4, 7)"
+        "(3, 9)",
+        "(8, 10)",
+        "(10, 8)",
+        "(5, 13)"
       ],
       "answer": 3,
       "trap_codes": {
@@ -369,11 +369,11 @@
         "1": "partial_check",
         "2": "partial_check"
       },
-      "explanation": "(4, 7): 2(4) - 1 = 7 and 4 + 7 = 11. Both work.",
+      "explanation": "(5, 13): 2(5) + 3 = 13 and 5 + 13 = 18. Both work.",
       "feedback": {
-        "0": "2(3) - 1 = 5 works, but 3 + 5 = 8, not 11.",
-        "1": "6 + 5 = 11 works, but 2(6) - 1 = 11, not 5.",
-        "2": "5 + 6 = 11 works, but 2(5) - 1 = 9, not 6."
+        "0": "2(3) + 3 = 9 works, but 3 + 9 = 12, not 18.",
+        "1": "8 + 10 = 18 works, but 2(8) + 3 = 19, not 10.",
+        "2": "10 + 8 = 18 works, but 2(10) + 3 = 23, not 8."
       }
     },
     {
