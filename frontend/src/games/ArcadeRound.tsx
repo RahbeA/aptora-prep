@@ -1,6 +1,6 @@
 /** Connects the arcade games to the routes and the round API that the repo already has. */
 import { useState, type ComponentType } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 import { loadSummary } from "../lib/learning";
 import { progressApi } from "../lib/progress";
 import { paths } from "../routes";
@@ -8,8 +8,10 @@ import { AOrB } from "./AOrB";
 import { BeatAce } from "./BeatAce";
 import { BoatRace } from "./BoatRace";
 import { BossLevel } from "./BossLevel";
+import { bossUnit } from "./bossUnits";
 import { KartRace } from "./KartRace";
 import { SpeedSprint } from "./SpeedSprint";
+import { reportSkills } from "./report";
 import { Sprite } from "./sprites";
 import { TowerDefense } from "./TowerDefense";
 import { TrapHunter } from "./TrapHunter";
@@ -42,9 +44,13 @@ export function ArcadeRound({ slug, daily }: { slug: string; daily: boolean }) {
   const Game = ARCADE[slug];
   const go = useNavigate();
   const [xp, setXp] = useState<number | null>(null);
+  const [params] = useSearchParams();
+  // Boss Level unit review: ?unit=BOTH-MATH-U01. Picked once, so the questions don't reshuffle mid-fight.
+  const [unit] = useState(() => (slug === "boss-level" ? bossUnit(params.get("unit")) : null));
   const save = async (r: GameResult) => {
     setXp(null);
     if (!r.answered) return;
+    reportSkills(slug, r.results);
     try {
       const saved = await progressApi.round(slug, { score: r.score, correct: r.correct, answered: r.answered, best_streak: r.bestStreak, daily, seconds: r.seconds });
       setXp(saved.xp);
@@ -53,5 +59,7 @@ export function ArcadeRound({ slug, daily }: { slug: string; daily: boolean }) {
       // The finish screen still works without a saved round. It just doesn't show XP.
     }
   };
-  return <Game onFinish={(r) => void save(r)} onExit={() => void go(paths.games)} xp={xp} />;
+  const props = { onFinish: (r: GameResult) => void save(r), onExit: () => void go(paths.games), xp };
+  if (unit) return <BossLevel {...props} questions={unit.questions} final={unit.final} unit={unit.title} />;
+  return <Game {...props} />;
 }

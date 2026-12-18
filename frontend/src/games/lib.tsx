@@ -2,6 +2,7 @@
 import { Check, X, type LucideIcon } from "lucide-react";
 import { useCallback, useEffect, useReducer, useRef, useState, type ReactNode } from "react";
 import { playSound } from "../lib/sound";
+import { SkillLog } from "./skills";
 import type { GameResult, Missed, Question } from "./types";
 
 export const f1 = (n: number) => n.toFixed(1);
@@ -59,8 +60,10 @@ export function useLater() {
 export class Tally {
   score = 0; correct = 0; answered = 0; streak = 0; bestStreak = 0; missed: Missed[] = [];
   private t0 = Date.now();
+  private log = new SkillLog();
   add(q: Question, ok: boolean) {
     this.answered++;
+    this.log.add(q.skill, ok, q.choices ?? q.options.length);
     if (ok) {
       this.correct++;
       this.streak++;
@@ -80,7 +83,7 @@ export class Tally {
     this.done = true;
     if (won) playSound("win");
     const { score, correct, answered, bestStreak, missed } = this;
-    onFinish?.({ score, correct, answered, bestStreak, missed, won, seconds: Math.round((Date.now() - this.t0) / 1000) });
+    onFinish?.({ score, correct, answered, bestStreak, missed, won, seconds: Math.round((Date.now() - this.t0) / 1000), results: this.log.results });
   }
 }
 
