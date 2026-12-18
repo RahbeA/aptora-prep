@@ -6,6 +6,8 @@ from django.views.generic import RedirectView
 
 from .maintenance import status_view
 
+from actillion.views import invite_landing
+
 admin.site.site_header = "Aptora admin"
 
 
@@ -30,7 +32,11 @@ def spa_page(request):
 urlpatterns = [
     path("healthz", lambda request: JsonResponse({"ok": True})),
     path("admin/", admin.site.urls),
+    path("api/actillion/", include("actillion.urls")),
     path("api/", include("waitlist.urls")),
+    # Actillion invite links (must sit before the SPA catch-all).
+    path("actillion/f/<str:code>/", invite_landing),
+    path("actillion/f/<str:code>", invite_landing),
     path("api/auth/", include("accounts.urls")),
     path("api/contact/", include("contact.urls")),
     path("api/learning/", include("learning.urls")),

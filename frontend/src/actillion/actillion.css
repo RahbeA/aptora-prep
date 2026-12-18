@@ -1,0 +1,34 @@
+/* Actillion: keyframes and base rules copied from the design (design/actillion/Actillion.dc.html). */
+@import "@fontsource-variable/jetbrains-mono";
+
+.act-root, .act-root * { box-sizing: border-box; }
+.act-root button, .act-root input { font-family: inherit; }
+.act-root input::placeholder { color: #8ea0c4; }
+.act-root button:focus-visible, .act-root a:focus-visible, .act-root input:focus-visible { outline: 3px solid #ffc53d; outline-offset: 3px; }
+.act-root h1, .act-root h2 { text-wrap: balance; }
+
+.act-rays {
+  position: absolute; inset: -28%; border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255,197,61,0.38) 0 10deg, transparent 10deg 30deg);
+  -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%); mask: radial-gradient(circle, #000 30%, transparent 70%);
+  animation: apt-rays 9s linear infinite;
+}
+
+@keyframes apt-pop { 0% { transform: scale(.3); opacity: 0 } 60% { transform: scale(1.15); opacity: 1 } 100% { transform: scale(1) } }
+@keyframes apt-ace { 0% { transform: scale(.1) rotate(-200deg); opacity: 0 } 55% { transform: scale(1.28) rotate(10deg); opacity: 1 } 72% { transform: scale(.94) rotate(-4deg) } 86% { transform: scale(1.05) } 100% { transform: none } }
+@keyframes apt-drop { 0% { transform: translateY(-40px); opacity: 0 } 70% { transform: translateY(5px); opacity: 1 } 100% { transform: none } }
+@keyframes apt-rays { to { transform: rotate(360deg) } }
+@keyframes apt-rise { 0% { transform: translateY(24px); opacity: 0 } 100% { transform: none; opacity: 1 } }
+@keyframes apt-pulse { 50% { opacity: .5 } }
+@keyframes act-fade { from { opacity: 0 } }
+@keyframes act-modal-in { from { opacity: 0; top: 32px } to { opacity: 1; top: 0 } }
+@keyframes act-grow { from { height: 0 } }
+@keyframes act-launch { 0% { transform: translateY(240px) scale(.8); opacity: 0 } 100% { transform: translateY(-24px) } }
+@keyframes act-streak { from { background-position-y: 0, 0, 0, 0, 0, 0 } to { background-position-y: 600px, 440px, 760px, 360px, 680px, 520px } }
+@keyframes act-jitter { 0%, 100% { transform: translateX(0) } 50% { transform: translateX(1px) } }
+@keyframes act-flame { from { transform: scaleY(.8); opacity: .85 } to { transform: scaleY(1.25); opacity: 1 } }
+
+@media (prefers-reduced-motion: reduce) {
+  .act-root * { animation: none !important; transition: none !important; }
+}
+.act-streaks { animation: act-streak 0.45s linear infinite; }

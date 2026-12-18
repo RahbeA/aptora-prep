@@ -1,0 +1,35 @@
+{% extends "admin/base_site.html" %}
+{% block extrastyle %}{{ block.super }}
+<style>
+  .act-cal { border-collapse: collapse; width: 100%; table-layout: fixed; }
+  .act-cal td, .act-cal th { border: 1px solid var(--hairline-color, #ddd); vertical-align: top; padding: 6px; font-size: 12px; }
+  .act-cal .today { outline: 2px solid var(--primary, #417690); }
+  .act-cal .empty { background: #fff4e5; }
+  .act-cal ol { margin: 4px 0 0 16px; padding: 0; }
+  .act-cal li { margin: 0 0 2px; list-style: decimal; }
+  .act-tag { font-size: 10px; text-transform: uppercase; opacity: .7; }
+</style>
+{% endblock %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> › <a href="{% url 'admin:actillion_puzzle_changelist' %}">Puzzles</a> › Schedule</div>{% endblock %}
+{% block content %}
+<p>
+  <a href="?from={{ prev }}">‹ Earlier</a> · <a href="?">This week</a> · <a href="?from={{ next }}">Later ›</a>
+  {% if missing %}<strong style="color:#b45309"> · {{ missing }} upcoming day(s) in view have no puzzle. Run <code>python manage.py actillion_generate --days 21</code>.</strong>{% endif %}
+</p>
+<table class="act-cal">
+  <tr>{% for d in "MTWTFSS" %}<th>{{ d }}</th>{% endfor %}</tr>
+  {% for week in weeks %}
+  <tr>
+    {% for cell in week %}
+    <td class="{% if cell.today %}today{% endif %} {% if not cell.puzzle %}empty{% endif %}">
+      <strong>{{ cell.date|date:"M j" }}</strong>
+      {% if cell.puzzle %}
+        <a href="{{ cell.url }}">#{{ cell.puzzle.number }}</a> <span class="act-tag">{{ cell.puzzle.status }}</span>
+        <ol>{% for section, prompt in cell.slots %}<li><span class="act-tag">{{ section }}</span> {{ prompt.text }}</li>{% endfor %}</ol>
+      {% else %}<div class="act-tag">nothing scheduled</div>{% endif %}
+    </td>
+    {% endfor %}
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,3 +1,5 @@
+import { ActillionSection } from "../components/ActillionSection";
+import { DiagnosticsSection } from "../components/DiagnosticsSection";
 import { CoursesSection } from "../components/waitlist/CoursesSection";
 import { FAQSection } from "../components/waitlist/FAQSection";
 import { FinalCTA } from "../components/waitlist/FinalCTA";
@@ -14,7 +16,7 @@ import { StudentSection } from "../components/waitlist/StudentSection";
 import { WaitlistSection } from "../components/waitlist/WaitlistSection";
 import { SkipLink } from "./Home";
 
-/** The pre-launch waitlist page (formerly the homepage). Still collects signups via /api/waitlist/. */
+/** The pre-launch waitlist landing: "/" until launch (see LAUNCHED in routes.ts), then /waitlist. Collects signups via /api/waitlist/. */
 export default function Waitlist() {
   return (
     <>
@@ -22,9 +24,11 @@ export default function Waitlist() {
       <Navbar />
       <main id="main">
         <HeroSection />
+        <ActillionSection />
         <ProblemSection />
         <SolutionSection />
         <CoursesSection />
+        <DiagnosticsSection />
         <ProductPreview />
         <StudentSection />
         <ParentSection />
