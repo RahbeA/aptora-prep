@@ -15,6 +15,8 @@ export const paths = {
   sat: "/sat",
   act: "/act",
   parents: "/parents",
+  // P2 draft: not linked anywhere, not pre-rendered, noindex.
+  kentucky: "/kentucky",
   pricing: "/pricing",
   about: "/about",
   faq: "/faq",
@@ -96,6 +98,7 @@ const titles: Record<string, string> = {
   [paths.act]: "ACT prep | Aptora",
   [paths.pricing]: "Pricing | Aptora",
   [paths.parents]: "For parents | Aptora",
+  [paths.kentucky]: "Kentucky state ACT | Aptora",
   [paths.faq]: "FAQ | Aptora",
   [paths.terms]: "Terms of Service | Aptora",
   [paths.privacy]: "Privacy Policy | Aptora",
