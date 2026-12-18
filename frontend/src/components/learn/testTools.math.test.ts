@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createKeyedSaver, toggleRanges, type Range3 } from "./testTools.math.ts";
+import { createKeyedSaver, resyncAfterTimeout, toggleRanges, type Range3 } from "./testTools.math.ts";
 
 test("new highlights merge with overlapping ones in the same paragraph", () => {
   assert.deepEqual(toggleRanges([[0, 0, 5], [1, 3, 8]], [[0, 4, 10]]), [[0, 0, 10], [1, 3, 8]]);
@@ -99,4 +99,73 @@ test("a refused save is reported and drops the change waiting behind it", async 
   assert.equal(h.calls.length, 1);
   h.save({ q: 1, choices: [2] }); // the next change sends at once
   assert.equal(h.calls.length, 2);
+});
+
+test("a successful save hands its server answer to saved", async () => {
+  const got: unknown[] = [];
+  const save = createKeyedSaver<Up>({
+    key: (u) => String(u.q),
+    send: () => Promise.resolve({ tools: { eliminated: { "1": [3] }, highlights: {} } }),
+    saved: (_u, result) => got.push(result),
+    failed: () => {},
+  });
+  save({ q: 1, choices: [3] });
+  await tick();
+  assert.deepEqual(got, [{ tools: { eliminated: { "1": [3] }, highlights: {} } }]);
+});
+
+function resyncHarness() {
+  let stamp = 0;
+  let wake: () => void = () => {};
+  let answer: (v: string | undefined) => void = () => {};
+  let reads = 0;
+  const applied: string[] = [];
+  const run = resyncAfterTimeout<string>({
+    stamp: () => stamp,
+    sleep: () => new Promise<void>((r) => (wake = r)),
+    read: () => {
+      reads++;
+      return new Promise((r) => (answer = r));
+    },
+    apply: (v) => applied.push(v),
+  });
+  return { run, applied, reads: () => reads, bump: () => stamp++, wake: () => wake(), answer: (v?: string) => answer(v) };
+}
+
+test("the re-read waits first, then applies the server's value", async () => {
+  const h = resyncHarness();
+  await tick();
+  assert.equal(h.reads(), 0); // nothing read before the abandoned save has had time to commit
+  h.wake();
+  await tick();
+  assert.equal(h.reads(), 1);
+  h.answer("server");
+  assert.equal(await h.run, true);
+  assert.deepEqual(h.applied, ["server"]);
+});
+
+test("a change during the wait cancels the re-read", async () => {
+  const h = resyncHarness();
+  h.bump();
+  h.wake();
+  assert.equal(await h.run, false);
+  assert.equal(h.reads(), 0);
+});
+
+test("a newer change that saved while the read was out wins over the read", async () => {
+  const h = resyncHarness();
+  h.wake();
+  await tick();
+  h.bump(); // a newer change was made and saved after the GET went out
+  h.answer("stale");
+  assert.equal(await h.run, false);
+  assert.deepEqual(h.applied, []);
+});
+
+test("a failed re-read applies nothing", async () => {
+  const h = resyncHarness();
+  h.wake();
+  await tick();
+  h.answer(undefined);
+  assert.equal(await h.run, false);
 });

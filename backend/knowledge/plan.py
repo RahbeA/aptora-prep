@@ -40,7 +40,7 @@ def _top_up(ctx, catalog, known, left, room, used_skills):
     minute) and never longer than `room`, the minutes left under the hard limit. None if nothing fits."""
     candidates = []
     for code, info in content.skills().items():
-        if info.whole_test or not info.section_on(ctx.test) or known.get(code, bkt.P_INIT) >= recommender.WORKING_BELOW:
+        if info.whole_test or info.section_on(ctx.test) in (None, *recommender.COMING_SOON) or known.get(code, bkt.P_INIT) >= recommender.WORKING_BELOW:
             continue
         slug = next((s for s in content.legacy_skills(code) if s in catalog.practice), None)
         if slug:
