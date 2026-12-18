@@ -187,6 +187,7 @@ RULES = {
     ], B + "U06-S07"),
     "fun.exp_log": ([
         (r"\blog|\bln\b", A + "U02-S04"),
+        (r"value of x satisfies the equation \d+\^", A + "U02-S04"),
         (r"linear[^.]*exponential|exponential[^.]*linear", B + "U06-S03"),
     ], B + "U06-S02"),
     "fun.inverse": ([], A + "U02-S03"),
@@ -223,7 +224,7 @@ RULES = {
     "geo.conics": ([(r"circle", B + "U11-S04")], A + "U04-S01"),
     "geo.solids": ([(r"scale|doubled|tripled|halved|factor of|times as (long|large|tall)", B + "U10-S08")], B + "U10-S07"),
     # ---- Reading
-    "kid.main_idea": ([], BR + "U01-S01"),
+    "kid.main_idea": ([(r"(main|primary) purpose", BR + "U02-S02")], BR + "U01-S01"),
     "kid.detail": ([], BR + "U01-S02"),
     "kid.inference": ([], BR + "U01-S03"),
     "kid.sequence_cause": ([(r"cause|because|result|led to|lead to|why|reason|effect", AR + "U01-S02")], AR + "U01-S01"),
@@ -277,7 +278,7 @@ RULES = {
     "adv.equivalent_expressions": ([(r"factor", B + "U04-S03")], B + "U04-S02"),
     "adv.nonlinear_equations": ([(r"discriminant|how many", B + "U05-S02")], B + "U05-S01"),
     "adv.nonlinear_functions": ([(r"exponential|growth|decay|\^t|\^x", B + "U06-S02")], B + "U06-S07"),
-    "data.ratios_rates": ([], B + "U07-S01"),
+    "data.ratios_rates": ([(r"\bpace\b|\brate\b|per hour|per minute|speed", B + "U07-S02")], B + "U07-S01"),
     "data.percentages": ([(r"increase|decrease|change", B + "U07-S05")], B + "U07-S04"),
     "data.one_var_data": ([(r"median|mean|average", B + "U08-S01")], B + "U08-S02"),
     "data.two_var_data": ([], B + "U08-S04"),

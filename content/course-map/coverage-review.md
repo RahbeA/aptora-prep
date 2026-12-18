@@ -15,6 +15,10 @@ This file records how the course map was checked against the official sources, a
      - The 57 practice/course questions with a blank `subskill_code` are now mapped by hand (`BANK_MAP` in `build_map.py`) instead of by their old skill; 18 of them changed skill.
      - `emi.combine` (combining two experiments) now maps to `ACT-SCI-U01-S03`.
      - In total, 70 question tags changed: 51 form, 1 diagnostic and 18 practice/course questions.
+   - **After the re-review:** 15 more tags changed.
+     - The 11 "what value of x satisfies b^(...) = c^(...)" form questions moved to `ACT-MATH-U02-S04` (solving exponential equations).
+     - "Main purpose of the passage" questions moved to author's purpose (`BOTH-READ-U02-S02`): `act-dx1-r-1`, plus form questions `a01-r-10` and `a01-r-28`, which use the same stem.
+     - The pace question `sat-dx1-m1-2` moved to rates (`BOTH-MATH-U07-S02`).
 4. **Independent second pass.** A separate agent built its own topic list from official sources only, without seeing this map: 511 rows (ACT English 70, Math 205, Reading 41, Science 57; SAT RW 32, Math 106). Section 4 below and `second-pass-diff.csv` resolve every row.
 
 ## 2. Cross-check against our own material
