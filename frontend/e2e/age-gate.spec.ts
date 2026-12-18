@@ -87,3 +87,55 @@ for (const choice of ["skip", "save"] as const) {
     }
   });
 }
+
+function oldAccount(email: string, extra = "") {
+  shell(
+    `from django.contrib.auth.models import User; from accounts.models import Profile; from learning.models import StudyProfile\n` +
+    `u = User.objects.create_user(${JSON.stringify(email)}, ${JSON.stringify(email)}, ${JSON.stringify(PASSWORD)}, first_name="Old")\n` +
+    `p = Profile.objects.create(user=u, role="student", grade="11th", email_verified=True)\n` +
+    `StudyProfile.objects.create(user=u, onboarded=True)\n${extra}print("ok")`,
+  );
+}
+
+test("the app asks again in a new session, and closes the account on an under-13 answer", async ({ browser }) => {
+  const email = `a2-young-${Date.now()}@aptora.test`;
+  oldAccount(email);
+  const page = await (await browser.newContext()).newPage();
+  await page.goto("/login");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password").fill(PASSWORD);
+  await page.getByRole("button", { name: /log in/i }).click();
+  await page.getByRole("button", { name: "Not now" }).click();
+  await page.waitForURL(/\/app/);
+  // "Not now" lasts for this browser session: no dialog in the app.
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.evaluate(() => sessionStorage.clear());
+  await page.reload();
+  const dialog = page.getByRole("dialog", { name: "One quick thing" });
+  await expect(dialog).toBeVisible();
+  await dialog.getByLabel("Birth month").selectOption({ label: "May" });
+  await dialog.getByLabel("Birth year").selectOption(String(YEAR - 11));
+  await dialog.getByRole("checkbox").check();
+  await dialog.getByRole("button", { name: "Save" }).click();
+  const closed = page.getByRole("dialog", { name: "This account is closed" });
+  await expect(closed).toContainText("we've closed this account");
+  expect(profile(email)).toMatchObject({ birth_year: null, terms_at: false });
+  expect(shell(`from django.contrib.auth.models import User; print(User.objects.get(email=${JSON.stringify(email)}).is_active)`)).toBe("False");
+  await closed.getByRole("button", { name: "OK" }).click();
+  await page.waitForURL(/\/login/);
+});
+
+test("a new terms version asks only for the terms", async ({ page }) => {
+  const email = `a2-terms-${Date.now()}@aptora.test`;
+  oldAccount(email, `from accounts.consent import accept_terms\nf = accept_terms(p, 4, ${YEAR - 20}); p.terms_version = "2026-01-old"; p.save()\n`);
+  await page.goto("/login");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password").fill(PASSWORD);
+  await page.getByRole("button", { name: /log in/i }).click();
+  await expect(page.getByText("Our Terms and Privacy Policy have changed.")).toBeVisible();
+  await expect(page.getByLabel("Birth month")).toHaveCount(0);
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Save and continue" }).click();
+  await page.waitForURL(/\/app/);
+  expect(profile(email)).toEqual({ birth_month: 4, birth_year: YEAR - 20, terms_version: "2026-12-draft", terms_at: true });
+});
