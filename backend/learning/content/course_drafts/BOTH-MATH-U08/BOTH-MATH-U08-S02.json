@@ -473,7 +473,7 @@
       "difficulty": 4,
       "est_seconds": 60,
       "prompt": "A data set has a first quartile of 15 and a third quartile of 27. Using the 1.5 x IQR rule, what is the largest value that would not be an outlier?",
-      "explanation": "IQR = 12, and 1.5 x 12 = 18. The upper fence is 27 + 18 = 45; a value of 45 itself is not beyond it.",
+      "explanation": "IQR = 12, and 1.5 x 12 = 18. The upper fence is 27 + 18 = 45. Only values beyond a fence are outliers, so 45 itself is not one.",
       "spr_answers": [
         "45"
       ]
