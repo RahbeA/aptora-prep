@@ -1,0 +1,711 @@
+{
+  "slug": "act-sci-reading-trends-fast",
+  "title": "Reading trends fast",
+  "minutes": 14,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U00",
+  "skill_ids": [
+    "ACT-SCI-U00-S03"
+  ],
+  "behaviors": [
+    "trap_prone",
+    "careless_errors"
+  ],
+  "interactives": [
+    "new-strategy-picker"
+  ],
+  "videos": [
+    "ACT-SCI-U00-S03-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "More isn't always more.",
+      "code": "assumes_trend",
+      "body": "Plant growth rose from 10°C to 30°C. Many students stop reading there and assume it keeps rising. The next row says otherwise.",
+      "wrong": [
+        {
+          "m": "10°C: 4 cm, 20°C: 9 cm, 30°C: 13 cm",
+          "note": "rising so far"
+        },
+        {
+          "m": "So 40°C gives the most growth",
+          "note": "assumed the rise continues"
+        }
+      ],
+      "right": [
+        {
+          "m": "40°C: 8 cm",
+          "note": "the last row falls"
+        },
+        {
+          "m": "Growth rises, peaks at 30°C, then falls"
+        }
+      ],
+      "bad": 1,
+      "fix": [
+        "Read every row, not just the first two",
+        "Name the shape: up, down, up then down, or flat",
+        "Predict beyond the data only when the pattern is steady"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Name the trend in a few words.",
+      "body": [
+        "Say it as: **as X goes up, Y goes ___.** Fill the blank with up, down, up then down, down then up, or stays the same.",
+        "Check every row before you name it. One row that turns around changes the answer.",
+        "**Between two rows,** the value is between their values. **Beyond the data,** extend the pattern only if it's steady."
+      ],
+      "example": {
+        "lines": [
+          "5, 9, 14, 20: goes up",
+          "50, 38, 30, 25: goes down",
+          "4, 9, 13, 8: up, then down"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Reading trends fast",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U00-S03-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "As X goes up, Y goes up, down, up then down, or stays the same.",
+        "Check every row before naming the trend.",
+        "Between rows, stay between their values. Beyond the data, extend only a steady pattern."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A steady rise.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Light intensity (lux)",
+            "Bubbles per minute"
+          ],
+          "rows": [
+            [
+              "200",
+              "8"
+            ],
+            [
+              "400",
+              "15"
+            ],
+            [
+              "600",
+              "23"
+            ],
+            [
+              "800",
+              "30"
+            ]
+          ],
+          "caption": "Table 1"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: describe the trend, and estimate the bubbles per minute at 500 lux.",
+          "m": "Name it, then place 500"
+        },
+        {
+          "t": "Read every row.",
+          "m": "8, 15, 23, 30: goes up every time"
+        },
+        {
+          "t": "Name it.",
+          "m": "As light goes up, bubbles go up"
+        },
+        {
+          "t": "500 lux is between 400 and 600.",
+          "m": "So bubbles are between 15 and 23"
+        },
+        {
+          "t": "Halfway is a fair estimate.",
+          "m": "About 19 per minute"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Up, then down.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Temperature (°C)",
+            "Enzyme activity (units)"
+          ],
+          "rows": [
+            [
+              "10",
+              "12"
+            ],
+            [
+              "20",
+              "25"
+            ],
+            [
+              "30",
+              "38"
+            ],
+            [
+              "40",
+              "31"
+            ],
+            [
+              "50",
+              "9"
+            ]
+          ],
+          "caption": "Table 1"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: describe how activity changes as temperature rises, and predict activity at 60°C.",
+          "m": "Name it, then extend"
+        },
+        {
+          "t": "Read every row.",
+          "m": "12, 25, 38, then 31, 9"
+        },
+        {
+          "t": "Name it.",
+          "m": "Activity rises to a peak at 30°C, then falls"
+        },
+        {
+          "t": "From 30°C on, it falls steadily.",
+          "m": "38, 31, 9"
+        },
+        {
+          "t": "Extend the falling part.",
+          "m": "At 60°C, most likely below 9"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u00-s03-check-name"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u00-s03-check-between"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u00-s03-check-shapes"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Reading trends check",
+      "skills": [
+        "ACT-SCI-U00-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Reading trends fast",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Say it",
+              "d": "as X goes up, Y goes up / down / up then down / stays the same"
+            },
+            {
+              "t": "Every row",
+              "d": "one row that turns around changes the trend"
+            },
+            {
+              "t": "Between rows",
+              "d": "the answer sits between those rows' values",
+              "ex": "500 lux between 15 and 23 bubbles"
+            },
+            {
+              "t": "Beyond the data",
+              "d": "extend only a steady pattern"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s03-check-name",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "According to Table 1, as depth increases, light:",
+      "secondary_skill_ids": [
+        "ACT-SCI-U01-S02"
+      ],
+      "table": {
+        "headers": [
+          "Depth (m)",
+          "Light (% of surface light)"
+        ],
+        "rows": [
+          [
+            "0",
+            "100"
+          ],
+          [
+            "5",
+            "61"
+          ],
+          [
+            "10",
+            "37"
+          ],
+          [
+            "15",
+            "22"
+          ],
+          [
+            "20",
+            "14"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Every row is lower than the one before: 100, 61, 37, 22, 14. Light decreases as depth increases.",
+      "choices": [
+        "increases",
+        "decreases",
+        "increases, then decreases",
+        "stays about the same"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "misread_trend",
+        "2": "misread_trend",
+        "3": "misread_trend"
+      },
+      "feedback": {
+        "0": "Read the light column: 100, 61, 37, 22, 14. It falls.",
+        "2": "It never goes up. Every row is lower than the one before.",
+        "3": "It drops from 100% to 14%, which is a big change."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s03-check-between",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Based on Table 1, the light at a depth of 12.5 m was most likely:",
+      "secondary_skill_ids": [
+        "ACT-SCI-U01-S04"
+      ],
+      "table": {
+        "headers": [
+          "Depth (m)",
+          "Light (% of surface light)"
+        ],
+        "rows": [
+          [
+            "0",
+            "100"
+          ],
+          [
+            "5",
+            "61"
+          ],
+          [
+            "10",
+            "37"
+          ],
+          [
+            "15",
+            "22"
+          ],
+          [
+            "20",
+            "14"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "12.5 m is between 10 m and 15 m, so light is between those rows' values: 37% and 22%.",
+      "choices": [
+        "between 61% and 37%",
+        "between 37% and 22%",
+        "between 22% and 14%",
+        "above 61%"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "interpolation_error",
+        "2": "interpolation_error",
+        "3": "interpolation_error"
+      },
+      "feedback": {
+        "0": "Those are the values at 5 m and 10 m. 12.5 m is past 10 m.",
+        "2": "Those are the values at 15 m and 20 m. 12.5 m comes before 15 m.",
+        "3": "Light falls with depth, so at 12.5 m it's well below the 5 m value."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s03-check-shapes",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Each list shows a measured value as the changed variable goes up. Match each list to its trend.",
+      "secondary_skill_ids": [
+        "ACT-SCI-U01-S02"
+      ],
+      "explanation": "3 to 12 rises every step. 40 to 22 falls every step. 5, 11, 14 rises, then 9 falls. No list falls and then rises.",
+      "data": {
+        "left": [
+          "3, 6, 9, 12",
+          "40, 31, 25, 22",
+          "5, 11, 14, 9"
+        ],
+        "right": [
+          "Increases, then decreases",
+          "Increases",
+          "Decreases, then increases",
+          "Decreases"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s03-mastery-1",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Of the pH values tested in Table 1, which gave the most bacteria colonies?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U01-S02"
+      ],
+      "table": {
+        "headers": [
+          "pH",
+          "Bacteria colonies"
+        ],
+        "rows": [
+          [
+            "4",
+            "18"
+          ],
+          [
+            "5",
+            "44"
+          ],
+          [
+            "6",
+            "71"
+          ],
+          [
+            "7",
+            "65"
+          ],
+          [
+            "8",
+            "30"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Read every row: 18, 44, 71, 65, 30. The peak is 71, at pH 6.",
+      "choices": [
+        "pH 4",
+        "pH 6",
+        "pH 7",
+        "pH 8"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "3": "extreme_value"
+      },
+      "feedback": {
+        "0": "pH 4 gave the fewest colonies, 18.",
+        "2": "pH 7 gave 65, close to the top but below pH 6's 71.",
+        "3": "The highest pH isn't the highest count. Colonies fall after pH 6."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s03-mastery-2",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which statement describes how the number of colonies changed as pH increased from 4 to 8?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U01-S02"
+      ],
+      "table": {
+        "headers": [
+          "pH",
+          "Bacteria colonies"
+        ],
+        "rows": [
+          [
+            "4",
+            "18"
+          ],
+          [
+            "5",
+            "44"
+          ],
+          [
+            "6",
+            "71"
+          ],
+          [
+            "7",
+            "65"
+          ],
+          [
+            "8",
+            "30"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "18, 44, 71 rise; then 65, 30 fall. The count increases up to pH 6, then decreases.",
+      "choices": [
+        "It increased throughout.",
+        "It decreased throughout.",
+        "It increased up to pH 6, then decreased.",
+        "It decreased up to pH 6, then increased."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "assumes_trend",
+        "1": "misread_trend",
+        "3": "misread_trend"
+      },
+      "feedback": {
+        "0": "It falls after pH 6: 71, 65, 30.",
+        "1": "It rises first: 18, 44, 71.",
+        "3": "That's upside down: it rises first, then falls."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s03-mastery-3",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Based on Table 1, the water temperature at 7 minutes was most likely:",
+      "secondary_skill_ids": [
+        "ACT-SCI-U01-S04"
+      ],
+      "table": {
+        "headers": [
+          "Time (min)",
+          "Water temperature (°C)"
+        ],
+        "rows": [
+          [
+            "0",
+            "80"
+          ],
+          [
+            "5",
+            "62"
+          ],
+          [
+            "10",
+            "49"
+          ],
+          [
+            "15",
+            "40"
+          ],
+          [
+            "20",
+            "34"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "7 minutes is between 5 and 10 minutes, so the temperature is between 62°C and 49°C. Only 55°C fits.",
+      "choices": [
+        "45°C",
+        "55°C",
+        "66°C",
+        "71°C"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "interpolation_error",
+        "2": "interpolation_error",
+        "3": "interpolation_error"
+      },
+      "feedback": {
+        "0": "45°C is between the 10-minute and 15-minute values. 7 minutes comes earlier.",
+        "2": "66°C is between the 0-minute and 5-minute values. 7 minutes is past 5.",
+        "3": "71°C is between the 0-minute and 5-minute values. 7 minutes is past 5."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s03-mastery-4",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "If the pattern in Table 1 continues, what would the stretch be for a 250 g mass?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U01-S05"
+      ],
+      "table": {
+        "headers": [
+          "Mass hung (g)",
+          "Spring stretch (cm)"
+        ],
+        "rows": [
+          [
+            "50",
+            "2.0"
+          ],
+          [
+            "100",
+            "4.0"
+          ],
+          [
+            "150",
+            "6.0"
+          ],
+          [
+            "200",
+            "8.0"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "The pattern is steady: every 50 g adds 2.0 cm. 200 g gives 8.0 cm, so 250 g gives 10.0 cm.",
+      "choices": [
+        "8.0 cm",
+        "9.0 cm",
+        "10.0 cm",
+        "12.5 cm"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_row"
+      },
+      "feedback": {
+        "0": "That's the stretch at 200 g, the last row.",
+        "1": "Each 50 g adds 2.0 cm, not 1.0 cm.",
+        "3": "Each 50 g adds 2.0 cm: 8.0 + 2.0 = 10.0."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s03-mastery-5",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "According to Table 1, how many fewer colonies were there at pH 8 than at pH 6?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U01-S01"
+      ],
+      "table": {
+        "headers": [
+          "pH",
+          "Bacteria colonies"
+        ],
+        "rows": [
+          [
+            "4",
+            "18"
+          ],
+          [
+            "5",
+            "44"
+          ],
+          [
+            "6",
+            "71"
+          ],
+          [
+            "7",
+            "65"
+          ],
+          [
+            "8",
+            "30"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "71 colonies at pH 6 and 30 at pH 8: 71 - 30 = 41.",
+      "spr_answers": [
+        "41"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "How do you say a trend?",
+      "back": "As X goes up, Y goes up, down, up then down, or stays the same"
+    },
+    {
+      "front": "Why read every row?",
+      "back": "One row that turns around changes the trend",
+      "example": "4, 9, 13, then 8: up, then down"
+    },
+    {
+      "front": "A value between two rows is...",
+      "back": "Between those two rows' values"
+    },
+    {
+      "front": "When can you predict beyond the data?",
+      "back": "Only when the pattern is steady"
+    }
+  ]
+}

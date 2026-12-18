@@ -74,6 +74,8 @@ test("account signup stores the first touch", async ({ page, context }) => {
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill("Correct-Horse-42");
   await page.getByRole("button", { name: "11th" }).click();
+  await page.getByLabel("Birth month").selectOption({ label: "March" });
+  await page.getByLabel("Birth year").selectOption(String(new Date().getFullYear() - 16));
   await page.getByRole("checkbox").check();
   const sent = page.waitForResponse((r) => r.url().endsWith("/api/auth/signup/"));
   await page.getByRole("button", { name: "Create account" }).click();

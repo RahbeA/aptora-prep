@@ -63,17 +63,17 @@ D. 140
 
 ### Worked example 2 (test level)
 On screen: In a geometric sequence, the second term is 6 and the fifth term is 162. What is the sum of the first 5 terms of the sequence?
-A. 80
+A. 242
 B. 162
 C. 290
-D. 242
+D. 80
 - From term 2 to term 5 is 3 steps: a_5 = a_2 x r^3, so 162 = 6r^3, r^3 = 27, r = 3.
 - Step back once for the first term: a_1 = 6 / 3 = 2.
 - Terms: 2, 6, 18, 54, 162.
 - Sum: 2 + 6 + 18 + 54 + 162 = 242.
 - Formula check: S_5 = 2(1 - 3^5) / (1 - 3) = 2(1 - 243) / (-2) = 2(-242) / (-2) = 242.
-- Answer: D (242).
-- A: 80 is the sum of the first 4 terms, one term short. B: 162 is the 5th term, not the sum. C: 290 treats the sequence as arithmetic (d = (162 - 6) / 3 = 52, terms -46, 6, 58, 110, 162).
+- Answer: A (242).
+- D: 80 is the sum of the first 4 terms, one term short. B: 162 is the 5th term, not the sum. C: 290 treats the sequence as arithmetic (d = (162 - 6) / 3 = 52, terms -46, 6, 58, 110, 162).
 
 ## Traps to call out
 - `off_by_one` at 0:00 and again at 4:20: Ace answers 87 for the 20th term by using 20 steps instead of 19.
