@@ -2,6 +2,7 @@ from django.contrib.auth import get_user_model
 from django.db.models import Q
 from rest_framework.response import Response
 
+from config.parsing import ascii_int
 from learning.models import Lesson, Question, Skill
 
 from . import analytics
@@ -25,8 +26,8 @@ class GlobalSearchView(OpsView):
             return Response({"results": []})
         out = []
         uq = Q(email__icontains=q) | Q(first_name__icontains=q) | Q(last_name__icontains=q)
-        if q.isdigit():
-            uq |= Q(pk=int(q))
+        if (pk := ascii_int(q)) is not None:
+            uq |= Q(pk=pk)
         for u in User.objects.filter(uq).filter(admin_account__isnull=True).select_related("profile")[:6]:
             role = getattr(getattr(u, "profile", None), "role", "")
             out.append({"type": "user", "id": u.id, "label": " ".join(x for x in (u.first_name, u.last_name) if x) or "(no name)",
