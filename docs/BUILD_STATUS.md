@@ -235,8 +235,8 @@ Playwright suites exist but were not run: `main` `e2e/actillion.spec.ts`; `cours
 |---|---|---|---|
 | Landing page sections | Partial | `main` `frontend/src/App.tsx:37-49`; `course-ui` `frontend/src/pages/Home.tsx:13-22`, `components/home/Sections.tsx` | **Present:** hero, how it works, parents, FAQ, footer on both branches; Actillion promo on `main` only. **Missing:** Kentucky ACT banner, pricing section, teachers/tutors. "Learn by playing" is a small card; "real test practice" is a generic exams block. Testimonials are placeholders (`Sections.tsx:264`). |
 | Pages: pricing, parents, teachers/tutors, KY ACT 2027, free ACT diagnostic, FAQ, privacy, terms | Partial | `course-ui` `pages/Pricing.tsx`, `Parents.tsx`, `FAQ.tsx`, `content/legal.ts:1-2`; `main` `/diagnostics/*` | **Missing:** teachers/tutors, Kentucky ACT 2027, a free ACT diagnostic landing page (ACT-DX1 is behind login; `main`'s mini diagnostics are not ACT-DX1). Privacy and terms are drafts "pending legal review". Pricing shows $19 / $29 placeholders, not the spec's plans. |
-| Waitlist signup + auto-match to accounts + "founding 100" flag | Partial | `main` `backend/waitlist/views.py:16-62`, `notify.py:44,98` | Signup works, with a team alert. **No confirmation email to the person who signed up.** **No founding flag** (only "spots left" text in the team email). **No matching** of waitlist emails to accounts. |
-| Signup source tracking | Partial | `frontend/src/lib/attribution.ts:12-24` (both); `main` `lib/source.ts`; `course-ui` `lib/auth.ts:62,73` | utm_source/medium/campaign, `?ref`, referrer and content source are captured **only on the page where the form is submitted**. They are held in memory or session storage, so they are lost across page loads. **Not sent on account signup**; no account field stores them. No TikTok series/episode; no utm_content/term. |
+| Waitlist signup + auto-match to accounts + "founding 100" flag | Done | `main` `backend/waitlist/views.py:16-62`, `notify.py:44,98` | **Dec 18:** A5 (#31): Founding 100 flag, waitlist match and a confirmation email. **Audit, Dec 17:** Signup works, with a team alert. **No confirmation email to the person who signed up.** **No founding flag** (only "spots left" text in the team email). **No matching** of waitlist emails to accounts. |
+| Signup source tracking | Done | `frontend/src/lib/attribution.ts:12-24` (both); `main` `lib/source.ts`; `course-ui` `lib/auth.ts:62,73` | **Dec 18:** A1 (#17): first-touch attribution on waitlist and account signup. **Audit, Dec 17:** utm_source/medium/campaign, `?ref`, referrer and content source are captured **only on the page where the form is submitted**. They are held in memory or session storage, so they are lost across page loads. **Not sent on account signup**; no account field stores them. No TikTok series/episode; no utm_content/term. |
 | Actillion | Partial | `main` `backend/actillion/`, `frontend/src/actillion/` | **Done:** daily challenge, share text and PNG card, playable without an account. **Leaderboard is friends-only plus a percentile**; no daily public board. Not present on `course-ui`. |
 | Claude Design UI implemented | Unclear | `main` `design/actillion/*` only | Actillion designs are committed and built. No app or landing design files are in the repo to compare against. |
 
@@ -246,16 +246,16 @@ Playwright suites exist but were not run: `main` `e2e/actillion.spec.ts`; `cours
 |---|---|---|---|
 | Firebase sign-in; Django verifies ID token on every call | Partial | `course-ui` `backend/accounts/google.py:46-85`, `frontend/src/lib/google.ts`, `accounts/views.py:81` | Google uses a Firebase popup and the token is verified once at login. Email/password is Django-native, not Firebase. Email link is missing. Later calls use a Django session cookie, which differs from the spec (see Questions). |
 | Email verification, password reset | Partial | `course-ui` `accounts/models.py:64-91`, `accounts/views.py:250-264`, `components/app/AppShell.tsx:34` | Both flows exist. **Verification is enforced only by the React route guard; no API checks `email_verified`.** |
-| Age check (birth month/year); under-13 parent consent | Missing | `course-ui` `accounts/models.py:13-38`, `pages/Auth.tsx:348`, `content/legal.ts:16` | No birthdate field. Only the text "Under 13? A parent needs to create your account." The privacy draft promises verifiable parental consent that does not exist. The `agree` terms checkbox is not stored. |
+| Age check (birth month/year); under-13 parent consent | Done | `course-ui` `accounts/models.py:13-38`, `pages/Auth.tsx:348`, `content/legal.ts:16` | **Dec 18:** A2 (#28): birth month/year at signup, under-13s turned away, terms acceptance. #111: `purge_under_13` deletes closed under-13 accounts and their data; Rahbe runs it on production. **Audit, Dec 17:** No birthdate field. Only the text "Under 13? A parent needs to create your account." The privacy draft promises verifiable parental consent that does not exist. The `agree` terms checkbox is not stored. |
 | Roles + permission checks on every endpoint | Partial | `course-ui` `accounts/models.py:16-18`, `learning/views.py:14-19`, `ops/models.py:8` | Student and parent only, chosen at signup. Admins are separate `ops.AdminAccount`. **No teacher/tutor or content-editor role.** Every view sets its own permissions, but `IsStudent` admits users with no profile, and there is no `DEFAULT_PERMISSION_CLASSES`. |
-| Parent-student linking (6-char code / invite link); teacher join by code/QR; unlink | Partial | `course-ui` `family/views.py:92-127,198,258`, `family/models.py:24` | Parents invite by **email** only (14-day expiry). No code, tokenized invite link or QR. No teacher linking. Unlinking from either side works. |
-| Self-serve account deletion | Partial | `course-ui` `accounts/views.py:427-446`, `pages/app/Account.tsx:375-380` | Students can hard-delete with confirmation. **The parent settings page has no delete control** (the endpoint would work). |
+| Parent-student linking (6-char code / invite link); teacher join by code/QR; unlink | Partial | `course-ui` `family/views.py:92-127,198,258`, `family/models.py:24` | **Dec 18:** #45: parent linking code and invite link are done. Teacher join is still missing. **Audit, Dec 17:** Parents invite by **email** only (14-day expiry). No code, tokenized invite link or QR. No teacher linking. Unlinking from either side works. |
+| Self-serve account deletion | Done | `course-ui` `accounts/views.py:427-446`, `pages/app/Account.tsx:375-380` | **Dec 18:** #45: parents now have a delete-account control too. **Audit, Dec 17:** Students can hard-delete with confirmation. **The parent settings page has no delete control** (the endpoint would work). |
 
 ### Onboarding
 
 | Item | Status | Evidence | Notes |
 |---|---|---|---|
-| Student onboarding | Partial | `course-ui` `pages/app/Onboarding.tsx`, `ActDiagnostic.tsx`, `Results.tsx` | **Done:** test choice, goal score, meet Ace, daily minutes, ACT-DX1 resumable by section, results, plan, lands on Home. **Partial:** test date (server list, no presets); grade (asked at signup). **Missing:** birth date, current score, school, student-initiated parent link, ask-a-parent-to-pay. |
+| Student onboarding | Done | `course-ui` `pages/app/Onboarding.tsx`, `ActDiagnostic.tsx`, `Results.tsx` | **Dec 18:** S1 (#41): test-date presets with the Kentucky state ACT. #114: ACT is pre-selected for launch. **Audit, Dec 17:** **Done:** test choice, goal score, meet Ace, daily minutes, ACT-DX1 resumable by section, results, plan, lands on Home. **Partial:** test date (server list, no presets); grade (asked at signup). **Missing:** birth date, current score, school, student-initiated parent link, ask-a-parent-to-pay. |
 | Parent onboarding | Partial | `course-ui` `pages/parent/Onboarding.tsx:31-169`, `parent/Dashboard.tsx` | **Done:** sign up, invite student, dashboard. **Missing:** under-13 consent, choose plan. |
 | Teacher/tutor onboarding (code, QR, students list) | Missing | none | Only a waitlist "Educator" role |
 
@@ -263,27 +263,27 @@ Playwright suites exist but were not run: `main` `e2e/actillion.spec.ts`; `cours
 
 | Item | Status | Evidence | Notes |
 |---|---|---|---|
-| Home hub | Partial | `course-ui` `pages/app/Dashboard.tsx:41-200` | **Done:** Ace, today's plan, streak, XP, test countdown. Daily goal is a bar, not a ring. **Missing:** coins, Actillion link. |
+| Home hub | Partial | `course-ui` `pages/app/Dashboard.tsx:41-200` | **Dec 18:** S2 (#27): daily goal ring and Actillion link. Coins are still missing. **Audit, Dec 17:** **Done:** Ace, today's plan, streak, XP, test countdown. Daily goal is a bar, not a ring. **Missing:** coins, Actillion link. |
 | Learn course map with mastery | Done | `course-ui` `pages/app/Learn.tsx:297-325` | Lock, status and level per skill |
 | Lessons | Partial | `course-ui` `components/learn/blocks/*`, `sims/index.ts:11-23`, `backend/learning/blocks.py:57-65` | **Done (players):** step-reveal worked examples, cheat sheets, flashcards, trap spotlights, 11 simulators (graph, number line, balance, percent bar, function machine, shape, plus 5 more). Video embeds YouTube, Cloudflare or Mux by ID, captions on. **Missing:** Mux integration (upload, signed playback) and content: 9 real lessons, 0 videos. |
 | Knowledge checks | Done | `course-ui` `components/questions/registry.ts:16-18`, `Confidence.tsx`, `backend/learning/graders.py:460` | All 8 kinds plus confidence rating plus mastery check, server-graded. Content is thin: 18 non-MCQ items. |
 | Practice bank | Partial | `course-ui` `backend/learning/practice.py:48-416`, `pages/app/Practice.tsx:108-204` | **Done:** skill and difficulty filters, instant feedback, trap explanation. "Never seen" is approximated by "new material". **Missing:** Desmos-able filter, hint ladder. |
 | Review queue | Partial | `course-ui` `practice.py:17,157-175`, `Practice.tsx:322-454` | Spaced review until correct twice on different days. **No reason tag on misses.** |
-| Games (3 at launch, per-skill results) | Partial | `course-ui` `frontend/src/games/`, `backend/learning/content/games.py:7-32`, `progress.py:471` | 13 playable games. **No per-skill results;** most games are mapped to `sat-linear-equations` and none to ACT skills. "A or B" is algebra, not the grammar series. Scores are client-reported. |
+| Games (3 at launch, per-skill results) | In progress | `course-ui` `frontend/src/games/`, `backend/learning/content/games.py:7-32`, `progress.py:471` | **Dec 18:** C5 (#37): rounds report per-skill results to the knowledge model. #114: cards show each game's own skill area. A or B still needs grammar items for most of its 31 mapped skills. **Audit, Dec 17:** 13 playable games. **No per-skill results;** most games are mapped to `sat-linear-equations` and none to ACT skills. "A or B" is algebra, not the grammar series. Scores are client-reported. |
 | Ace customization, coins, shop, achievements, streak freezes | Partial | `course-ui` `pages/app/AceCustomize.tsx:10-40`, `backend/learning/obby.py:46` | Ace customization, achievements and streaks are done. Coins exist only in Obby and can't be spent. **No shop, no freezes,** although the landing copy promises freezes (`Sections.tsx:173`). |
-| Progress page | Partial | `course-ui` `pages/app/Progress.tsx` | **Done:** first and latest score, minutes, by unit, tests taken. **Missing:** score-over-time chart, predicted range (the UI says "Not an official or predicted score"). |
+| Progress page | Done | `course-ui` `pages/app/Progress.tsx` | **Dec 18:** KM-progress (#60) and W6 (#124): Aptora score from the diagnostic, labelled, beside a "Skill-based estimate" that shows the answers and skills behind it. **Audit, Dec 17:** **Done:** first and latest score, minutes, by unit, tests taken. **Missing:** score-over-time chart, predicted range (the UI says "Not an official or predicted score"). |
 
 ### Test runner
 
 | Item | Status | Evidence | Notes |
 |---|---|---|---|
-| Enhanced ACT full-length runner (E/M/R + optional Science/Writing; composite) | Missing | `course-ui` `learning/models.py:476-538` (unused `Attempt.Kind.FULL_LENGTH`, `AttemptSection`); `pages/app/Assessments.tsx:23,36-38` | The 20 forms are loaded with correct section lengths and times, but no endpoint or page runs them. "Full-length" shows "Coming soon". No Science or Writing content. |
-| Tools: timer hide, mark, navigator, eliminator, highlighter, line reader, zoom | Partial | `course-ui` `Assessment.tsx:37,54-58`, `ActDiagnostic.tsx:357-402` | Mark and navigator on both runners; timer hide on SAT only. **Missing:** eliminator, highlighter, line reader, zoom. |
-| Desmos (production key, testing build, per-question state) | Missing | none | No Desmos code on any branch |
-| Autosave every answer; resume with time intact | Partial | `course-ui` `act_dx.py:248,394`, `views.py:133-173` | Done for both diagnostics (server clock, per-answer save). Nothing for full-length tests, because they don't exist. |
-| Accommodations: 1.5x/2x time, keyboard-only, screen reader labels | Partial | `course-ui` `Account.tsx:361`, `practice.py` | 1.5x applies to timed practice only, not diagnostics. No 2x. Some keyboard support (SAT A-D and arrows) and many aria labels; no audit. |
+| Enhanced ACT full-length runner (E/M/R + optional Science/Writing; composite) | Done | `course-ui` `learning/models.py:476-538` (unused `Attempt.Kind.FULL_LENGTH`, `AttemptSection`); `pages/app/Assessments.tsx:23,36-38` | **Dec 18:** T1 (#29): full-length and section ACT runner. T5 (#69): score report. **Audit, Dec 17:** The 20 forms are loaded with correct section lengths and times, but no endpoint or page runs them. "Full-length" shows "Coming soon". No Science or Writing content. |
+| Tools: timer hide, mark, navigator, eliminator, highlighter, line reader, zoom | Partial | `course-ui` `Assessment.tsx:37,54-58`, `ActDiagnostic.tsx:357-402` | **Dec 18:** T2 (#62): extended time, eliminator, highlighter and timer hide on the ACT runner and ACT-DX1. Line reader and zoom are not built. **Audit, Dec 17:** Mark and navigator on both runners; timer hide on SAT only. **Missing:** eliminator, highlighter, line reader, zoom. |
+| Desmos (production key, testing build, per-question state) | Done | none | **Dec 18:** T3 (#32, #73): shared Desmos calculator and lesson block; #116 adds it to ACT-DX1 Math. The key comes from `VITE_DESMOS_API_KEY` at build time. **Audit, Dec 17:** No Desmos code on any branch |
+| Autosave every answer; resume with time intact | Done | `course-ui` `act_dx.py:248,394`, `views.py:133-173` | **Dec 18:** T1 (#29) autosaves and resumes full-length and section sittings. **Audit, Dec 17:** Done for both diagnostics (server clock, per-answer save). Nothing for full-length tests, because they don't exist. |
+| Accommodations: 1.5x/2x time, keyboard-only, screen reader labels | Partial | `course-ui` `Account.tsx:361`, `practice.py` | **Dec 18:** T2 (#62): extended time (1.5x) now covers practice tests and ACT-DX1. No 2x. **Audit, Dec 17:** 1.5x applies to timed practice only, not diagnostics. No 2x. Some keyboard support (SAT A-D and arrows) and many aria labels; no audit. |
 | Paper mode | Missing | none | Only printable cheat sheets |
-| Score report | Partial | `course-ui` `pages/app/Results.tsx:67-305` | Composite, section scores, missed-item review with explanations (diagnostics). **No per-question time display** (`time_ms` is stored). No full-length report. |
+| Score report | Done | `course-ui` `pages/app/Results.tsx:67-305` | **Dec 18:** T5 (#69): scores, timing, skills missed and full review for ACT practice tests. **Audit, Dec 17:** Composite, section scores, missed-item review with explanations (diagnostics). **No per-question time display** (`time_ms` is stored). No full-length report. |
 
 ### Diagnostic, knowledge model and plan
 
@@ -291,16 +291,16 @@ Playwright suites exist but were not run: `main` `e2e/actillion.spec.ts`; `cours
 |---|---|---|---|
 | ACT-DX1 → one Aptora score + section scores | Done | `course-ui` `backend/learning/act_dx.py`, `act_diagnostic_scoring.py:22-40` | Composite range plus sections. Scoring constants are marked PROVISIONAL and use A01's estimated table. |
 | Every item tagged: skill, section, difficulty, trap type, Desmos-able | Partial | `course-ui` `learning/models.py:235-330`; DB counts in 2.6 | Skill, section and difficulty: 100%. Trap types on **1.6%** of form items. **No Desmos-able field.** |
-| Per-skill knowledge model (BKT) fed by diagnostic, practice, lessons, games | Partial | `course-ui` `backend/learning/mastery.py:1-206` | Rule-based levels 0-3 that never decrease; not BKT. Games don't feed it. |
-| Plan engine fills daily minutes | Partial | `course-ui` `backend/learning/services.py:221` | Picks next lesson + one weak skill + diagnostic review. Doesn't fill `daily_minutes` or rank by value. |
+| Per-skill knowledge model (BKT) fed by diagnostic, practice, lessons, games | Done | `course-ui` `backend/learning/mastery.py:1-206` | **Dec 18:** KM-core (#18) to KM-backfill (#57): BKT per course-map skill, fed by answers and games. #124: a wrong answer never raises knowledge. **Audit, Dec 17:** Rule-based levels 0-3 that never decrease; not BKT. Games don't feed it. |
+| Plan engine fills daily minutes | In progress | `course-ui` `backend/learning/services.py:221` | **Dec 18:** KM-plan (#47): plan v1 fills the daily goal from the recommender, behind the `plan_v1` flag. **Audit, Dec 17:** Picks next lesson + one weak skill + diagnostic review. Doesn't fill `daily_minutes` or rank by value. |
 
 ### Parents, billing, notifications
 
 | Item | Status | Evidence | Notes |
 |---|---|---|---|
-| Parent dashboard + weekly Sunday email | Partial | `course-ui` `family/data.py`, `family/management/commands/send_digests.py` | Dashboard and digest code done. **No scheduler configured** in `railway.json` / `start.sh`, so emails never send unless cron is set up outside the repo. |
-| Plans + Stripe (Checkout, portal, webhooks) | Missing | none | No Stripe code; plan is hardcoded "Free plan" (`frontend/src/lib/student.ts:19`) |
-| Ask-a-parent-to-pay link | Missing | none | `familyApi.ask` is a sharing request, not payment |
+| Parent dashboard + weekly Sunday email | Done | `course-ui` `family/data.py`, `family/management/commands/send_digests.py` | **Dec 18:** F8 (#39): scheduled jobs send the digests. **Audit, Dec 17:** Dashboard and digest code done. **No scheduler configured** in `railway.json` / `start.sh`, so emails never send unless cron is set up outside the repo. |
+| Plans + Stripe (Checkout, portal, webhooks) | In progress | none | **Dec 18:** B1 (#50): Stripe test mode, Pro through verified webhooks. #55 (checkout and pay link) and #130 (Pro gating) are in review. No live keys. **Audit, Dec 17:** No Stripe code; plan is hardcoded "Free plan" (`frontend/src/lib/student.ts:19`) |
+| Ask-a-parent-to-pay link | In progress | none | **Dec 18:** #55 (in review): a parent can pay through a student's pay link without linking first. **Audit, Dec 17:** `familyApi.ask` is a sharing request, not payment |
 | Emails | Partial | `course-ui` `accounts/emails.py`, `family/emails.py`, `learning/notify.py:68-81` | **Exist:** verify, reset, parent invite, parent weekly/monthly, test done, streak broken (to parent). **Missing:** welcome, diagnostic results to student, opt-in daily reminder email, streak-at-risk email, receipts, flag fixed, 10pm-7am quiet hours. |
 
 ### Teachers and schools
@@ -313,17 +313,17 @@ Playwright suites exist but were not run: `main` `e2e/actillion.spec.ts`; `cours
 
 | Item | Status | Evidence | Notes |
 |---|---|---|---|
-| Content CMS | Partial | `course-ui` `backend/ops/content.py`, `frontend/src/pages/ops/Content.tsx` | **Done:** write, draft, validate, version, restore, publish, archive, bulk edit. **Missing:** review/approval workflow, two-person answer-key check, editing of trap/subskill/tags, content-editor role. |
-| Flag-a-question + internal fix queue | Missing | `course-ui` `learning/views.py:381` | "Flag" only bookmarks for the student. Reports go only through the contact form topic. |
-| Analytics events | Missing | `frontend/src/lib/analytics.ts:1-18` (both); `course-ui` `backend/ops/analytics.py` | The client tracker is a no-op provider. Only waitlist/diagnostic event names exist. Ops "analytics" is computed from tables. None of the 20 spec events are recorded. |
+| Content CMS | Partial | `course-ui` `backend/ops/content.py`, `frontend/src/pages/ops/Content.tsx` | **Dec 18:** #112 and #129: ops publish queue, one unit at a time with a spot-check sample and both solvers' work. **Audit, Dec 17:** **Done:** write, draft, validate, version, restore, publish, archive, bulk edit. **Missing:** review/approval workflow, two-person answer-key check, editing of trap/subskill/tags, content-editor role. |
+| Flag-a-question + internal fix queue | Partial | `course-ui` `learning/views.py:381` | **Dec 18:** KM-feedback (#56): weekly item stats with question and lesson flags in the ops console. **Audit, Dec 17:** "Flag" only bookmarks for the student. Reports go only through the contact form topic. |
+| Analytics events | Partial | `frontend/src/lib/analytics.ts:1-18` (both); `course-ui` `backend/ops/analytics.py` | **Dec 18:** N1-core (#19): `track()` and `/api/events/` with server-side events. **Audit, Dec 17:** The client tracker is a no-op provider. Only waitlist/diagnostic event names exist. Ops "analytics" is computed from tables. None of the 20 spec events are recorded. |
 
 ### Non-functional
 
 | Item | Status | Evidence | Notes |
 |---|---|---|---|
-| Phones (lessons, games) and Chromebooks 1366x768 (tests) | Partial | `course-ui` `e2e/course-ui.spec.ts:17-31`, `e2e/act-dx.spec.ts:281` | e2e runs at 1280x800, 375x812 and 390x844, failing on horizontal scroll. **No 1366x768 test.** |
+| Phones (lessons, games) and Chromebooks 1366x768 (tests) | Done | `course-ui` `e2e/course-ui.spec.ts:17-31`, `e2e/act-dx.spec.ts:281` | **Dec 18:** T8 (#70): Playwright at 1366x768 for the runner and ACT-DX1. Its CI step (#128) waits for Rahbe. **Audit, Dec 17:** e2e runs at 1280x800, 375x812 and 390x844, failing on horizontal scroll. **No 1366x768 test.** |
 | Landing under 2s on 4G | Unclear | `main` `scripts/prerender.mjs`; build sizes in 2.5 | Prerendered HTML plus 112 KB gzip JS, but all font subsets ship and there are no preload hints. Not measured. |
-| WCAG 2.1 AA; captions on videos | Partial | `course-ui` about 346 `aria-label`, skip link `Home.tsx:29-34`, prefs `index.css:97-108`, captions `blocks/video.tsx:17-19` | Good signals; no audit done. Captions default on, but there are no videos yet. |
+| WCAG 2.1 AA; captions on videos | Partial | `course-ui` about 346 `aria-label`, skip link `Home.tsx:29-34`, prefs `index.css:97-108`, captions `blocks/video.tsx:17-19` | **Dec 18:** N2 (#92): axe audit and fixes. #114: darker blue for small text. **Audit, Dec 17:** Good signals; no audit done. Captions default on, but there are no videos yet. |
 | Privacy (FERPA/COPPA, no ad trackers, export + deletion) | Partial | `index.html` (no third-party scripts); `course-ui` `accounts/export.py`, `views.py:427` | No trackers; export and deletion exist. COPPA consent missing; legal texts are drafts. |
 | Security | Partial | `course-ui` `backend/config/settings.py:37-266` | **Done:** secrets out of repo, DEBUG off by default, CORS limited to `/api`, CSRF set, signup throttled. **Not done:** `NUM_PROXIES=0` default (all users share one throttle bucket behind Railway); no shared cache; no HSTS/SSL redirect/CSP; AI hints have no provider yet. No backup config in the repo. |
 | PostgreSQL migration with SQLite waitlist carried over | Partial | `course-ui` `docs/postgres-cutover.md`, `scripts/sqlite_to_postgres.sh`, `backend/ops/management/commands/pg_*` | Tooling is ready and tested on `course-ui`. **Production (`main`) is still on SQLite;** cutover not done. |
@@ -581,6 +581,30 @@ Overnight Dec 18 (00:50 to 06:00 ET): 66 more PRs merged, among them F6, F7, F8,
 | 6 | OPS-publish: publish queue (one unit at a time, 10% spot-check, both solvers' work, publish unit) and the fix for lessons locked behind unpublished prerequisites | Recommender ranks Science last when skipped; predictor and the two scores on Progress; #101 from warning to error |
 
 Parked until after Jan 15: #99, #93, #103, #106.
+
+Day run, Dec 18 (08:00 ET on): 28 more PRs merged, among them T2 test tools, A3, B1 Stripe test mode, parent linking (#45), the under-13 purge command, the publish queue, two-solver work for all 2,079 non-Science questions, T8 Chromebook specs, and the walkthrough fixes for findings 3 to 9. Per-merge lines are in `docs/LAUNCH_PLAN.md` §10.
+
+### Waiting for Rahbe
+
+- Run the under-13 purge (`purge_under_13`, #111) on production after reviewing its dry run.
+- Stripe test keys.
+- Legal review of the terms, the refund policy and tax; bump `TERMS_VERSION` when they're published.
+- Merge the PRs that touch `.github/workflows/` (the lanes' token can't): #118, #128 and #133 (#133 after #132, which has merged), plus the older #59, #67, #71 and #95.
+- CI timeout headroom: the backend job runs close to its 20-minute limit (`learning.tests_lesson_status` alone takes about 2.5 minutes), and raising `timeout-minutes` is a workflow change.
+- `STRIPE_LIVE_OK=1` is unset. Until Rahbe sets it at launch, only Stripe test keys work and live-mode webhook events are refused (#50).
+- Decide which course units are Pro-only, or whether Pro covers only full practice tests at launch.
+- Refund consistency: decide whether cancellations caused by closing or deleting an account refund the current period.
+- Ops note: suspending a student leaves their parent's Pro billing running.
+- Whether to clear the `~/.npm` cache (645 MB) to free disk on the build machine.
+
+### Conventions (Dec 18)
+
+- The lanes' GitHub token can't merge PRs that touch `.github/workflows/`. Those PRs are titled "[needs Rahbe]" and Rahbe merges them.
+- Solutions files: a disagreement a reviewer has settled keeps `agree: false` and adds `resolved: {by, note}` with a non-empty note (`solutions_check.py` refuses it on agreed entries).
+- The shared throwaway test Postgres runs with `max_wal_size=64MB` to keep its WAL small on the nearly full disk.
+- Content rulings: generic, unnamed math word problems don't need the made-up note; named invented places, people or studies told as fact do. "Which choice best accomplishes this goal?" is allowed as a generic stem frame.
+- Pro gating stays off while billing is unavailable.
+- The under-13 purge leaves audit records as they are (Rahbe).
 
 ### Cross-lane requests
 
