@@ -176,6 +176,12 @@ jobs:
       - name: Marketing, attribution and home hub
         working-directory: frontend
         run: npx playwright test marketing attribution home-hub --project=chromium --retries=1
+      # T8: Kentucky's school Chromebooks. The ACT practice-test runner and ACT-DX1 at 1366x768: no sideways
+      # scroll, and the timer, navigator, answers and submit controls on screen without scrolling. Last, because
+      # the ACT-DX1 scenarios change the seeded demo students that the steps above read.
+      - name: Chromebook 1366x768 (runner and ACT-DX1)
+        working-directory: frontend
+        run: npx playwright test chromebook act-dx act-runner --project=chromebook
       - name: Server logs on failure
         if: failure()
         run: cat "$RUNNER_TEMP/django.log" "$RUNNER_TEMP/vite.log"
