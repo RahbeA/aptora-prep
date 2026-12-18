@@ -21,3 +21,6 @@ class Command(BaseCommand):
         mode = "dry-run" if options["dry_run"] else "load"
         state = "skipped" if result["skipped"] else ("ok" if result["loaded"] else "nothing")
         self.stdout.write(f"{mode} {state}.")
+        from learning.publishing import skipped_archives_summary
+
+        skipped_archives_summary(self.stderr)

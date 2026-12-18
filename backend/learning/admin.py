@@ -135,7 +135,9 @@ class VideoAdmin(admin.ModelAdmin):
 class LessonAdmin(admin.ModelAdmin):
     list_display = ["title", "slug", "chapter", "minutes", "status", "archived"]
     list_filter = ["chapter__domain__section", "status"]
-    readonly_fields = ["status"]  # only the owner's ops publish action changes it (learning/publishing.py)
+    # status: only the owner's ops publish action changes it (learning/publishing.py). steps and archived: only the
+    # ops console, which validates them (no archived or foreign draft questions in a live lesson).
+    readonly_fields = ["status", "steps", "archived"]
 
     def get_queryset(self, request):
         return Lesson.all_objects.all()

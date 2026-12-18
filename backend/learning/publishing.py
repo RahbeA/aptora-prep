@@ -65,10 +65,23 @@ def lessons_using(slugs, lock=False):
     return out
 
 
+SKIPPED_ARCHIVES = []  # stale questions loaders left live this process; the load commands summarize them at the end
+
+
+def skipped_archives_summary(stderr):
+    """Print, then clear, the loaders' skipped archives: they stay live in their form or diagnostic."""
+    if SKIPPED_ARCHIVES:
+        stderr.write(f"WARNING: {len(SKIPPED_ARCHIVES)} stale question(s) were NOT archived because a published lesson "
+                     f"uses them, so they stay live in their form or diagnostic: {', '.join(SKIPPED_ARCHIVES)}. "
+                     "Remove them from the lesson (ops console), then run this load again.")
+    SKIPPED_ARCHIVES.clear()
+
+
 def archivable(questions, stdout=None):
     """For content loaders: the queryset without questions a published lesson uses, each skipped with a warning
     (they stay live until the lesson stops using them)."""
     used = lessons_using(questions.values_list("slug", flat=True))
+    SKIPPED_ARCHIVES.extend(sorted(used))
     for q, ls in sorted(used.items()):
         msg = f"  WARNING: {q} not archived: published lesson {', '.join(ls)} uses it"
         if stdout:

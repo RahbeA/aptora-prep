@@ -471,6 +471,8 @@ class ItemActionView(OpsView):
             if not draft:
                 return Response({"detail": "There are no changes to publish."}, status=400)
             new = obj is None
+            if kind == "lesson" and obj is not None:  # lock first, so an archive can't slip in between validate and apply
+                list(Lesson.all_objects.select_for_update().filter(pk=obj.pk).order_by().values_list("pk", flat=True))
             errs = validate(kind, draft.data, key, new=new)
             if errs:
                 return Response({"detail": "Fix these before publishing.", "errors": errs}, status=400)
@@ -516,6 +518,14 @@ class ItemActionView(OpsView):
                 used = lessons_using([obj.slug], lock=True)
                 if used:
                     return Response({"detail": archive_refusal(used), "blocking": sorted(used)}, status=409)
+            if action == "unarchive" and kind == "lesson" and obj.status == Lesson.Status.PUBLISHED:
+                from learning.publishing import archived_refs
+
+                list(Lesson.all_objects.select_for_update().filter(pk=obj.pk).order_by().values_list("pk", flat=True))
+                bad = archived_refs(obj)
+                if bad:  # the same blocker as unpublishable: the live lesson would point at archived questions
+                    return Response({"detail": " ".join(f"Question {s} is archived; remove it from the lesson or restore it."
+                                                        for s in bad), "blocking": bad}, status=409)
             obj.archived, obj.console_edited = action == "archive", True
             obj.save(update_fields=["archived", "console_edited"])
             record(request, f"content.{action}", kind, key, label(kind, key, obj), reason)

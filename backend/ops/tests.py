@@ -296,6 +296,58 @@ class ContentTests(Base):
             lessons_using(["x"], lock=True)
         self.assertTrue([q for q in ctx.captured_queries if "learning_lesson" in q["sql"] and "FOR UPDATE" in q["sql"]])
 
+    def test_a_published_lesson_cant_be_unarchived_onto_an_archived_question(self):
+        """Round-2 probe: archive the lesson, archive a question it uses, unarchive the lesson."""
+        from learning.models import Lesson
+        from learning.publishing import archived_refs
+
+        les, q = self._used()
+        self.assertEqual(self.post(f"/api/ops/content/lesson/{les.slug}/archive/", reason="Temporarily hide").status_code, 200)
+        self.assertEqual(self.post(f"/api/ops/content/question/{q.slug}/archive/", reason="Duplicate").status_code, 200)
+        r = self.post(f"/api/ops/content/lesson/{les.slug}/unarchive/", reason="Bring back")
+        self.assertEqual(r.status_code, 409)
+        self.assertEqual(r.json()["blocking"], [q.slug])
+        self.assertIn(f"Question {q.slug} is archived; remove it from the lesson or restore it.", r.json()["detail"])
+        live = Lesson.objects.filter(pk=les.pk).first()
+        self.assertFalse(live is not None and archived_refs(live))
+
+    def test_the_admin_cant_edit_lesson_steps_or_archived(self):
+        from django.contrib import admin as django_admin
+
+        from learning.models import Lesson
+
+        ma = django_admin.site._registry[Lesson]
+        self.assertTrue({"status", "steps", "archived"} <= set(ma.get_readonly_fields(None)))
+
+    def test_publishing_a_lesson_edit_locks_the_lesson_first(self):
+        from django.db import connection
+        from django.test.utils import CaptureQueriesContext
+
+        from learning.models import Lesson
+
+        les = Lesson.objects.exclude(steps=[]).first()
+        item = self.client.get(f"/api/ops/content/lesson/{les.slug}/").json()
+        self.post(f"/api/ops/content/lesson/{les.slug}/", data=dict(item["live"], title="Retitled"))
+        with CaptureQueriesContext(connection) as ctx:
+            self.assertEqual(self.post(f"/api/ops/content/lesson/{les.slug}/publish/", note="x").status_code, 200)
+        sqls = [q["sql"] for q in ctx.captured_queries]
+        lock = next(i for i, s in enumerate(sqls) if "learning_lesson" in s and "FOR UPDATE" in s)
+        first_question_read = next(i for i, s in enumerate(sqls) if "learning_question" in s)
+        self.assertLess(lock, first_question_read)  # locked before validate reads the questions
+
+    def test_a_load_prints_a_summary_of_questions_left_live(self):
+        import io
+
+        from learning import publishing
+
+        _les, q = self._used()
+        publishing.archivable(Question.all_objects.filter(pk=q.pk))
+        err = io.StringIO()
+        publishing.skipped_archives_summary(err)
+        self.assertIn(f"1 stale question(s) were NOT archived", err.getvalue())
+        self.assertIn(q.slug, err.getvalue())
+        self.assertEqual(publishing.SKIPPED_ARCHIVES, [])
+
     def test_the_admin_cant_archive_a_question(self):
         from django.contrib import admin as django_admin
 
