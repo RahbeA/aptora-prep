@@ -139,8 +139,8 @@ def _tell(notices, canceled):
     from django.db import transaction
 
     for sub_id, person, text in notices:
-        if sub_id not in canceled or not person or not person.email:
-            continue
+        if sub_id not in canceled or not person or not person.email or not person.is_active:
+            continue  # nobody to tell, or an inactive (suspended or closed) account, which isn't emailed
         email, name = person.email, person.first_name or "there"
 
         def send(email=email, name=name, text=text):
@@ -208,7 +208,20 @@ def before_delete(user):
 
 def on_close(user, request=None):
     """For a closure that must happen anyway (the under-13 answer): stop any open Checkout and every
-    subscription. Never blocks; a failure goes to the ops audit log to finish by hand."""
+    subscription. Never blocks and never raises: the account is already inactive when this runs, so any
+    failure, an unexpected error included, goes to the ops audit log (billing.cancel_failed) to finish by hand."""
+    try:
+        return _close(user, request)
+    except Exception:
+        log.exception("Billing cleanup failed while closing an account")
+        from ops.audit import record
+
+        record(request, "billing.cancel_failed", "user", user.pk, "", actor_type="system", actor_label="account closure",
+               risk=True)
+        return False
+
+
+def _close(user, request):
     from django.db import transaction
 
     from ops.audit import record
