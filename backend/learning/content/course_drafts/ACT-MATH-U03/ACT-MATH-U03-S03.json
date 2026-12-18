@@ -1,0 +1,529 @@
+{
+  "slug": "act-math-law-of-sines-law-of-cosines-and-triangle-area",
+  "title": "Law of sines, law of cosines and triangle area",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U03",
+  "skill_ids": [
+    "ACT-MATH-U03-S03"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-geometry-lab"
+  ],
+  "videos": [
+    "ACT-MATH-U03-S03-EXP-01",
+    "ACT-MATH-U03-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The cosine term is subtracted on its own.",
+      "code": "formula_error",
+      "body": "In the law of cosines, c² = a² + b² - 2ab cos C, only the last term is multiplied by cos C. Wrapping the whole thing in parentheses and multiplying by cos C gives a wildly wrong side.",
+      "wrong": [
+        {
+          "m": "a = 5, b = 8, C = 60°"
+        },
+        {
+          "m": "c² = (25 + 64 - 80)(0.5) = 4.5",
+          "note": "cos C applied to every term"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "c² = 25 + 64 - 80(0.5) = 49, so c = 7",
+          "note": "only 2ab is multiplied by cos C"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Law of cosines",
+          "d": "c² = a² + b² - 2ab cos C"
+        },
+        {
+          "t": "Order",
+          "d": "work out 2ab cos C first, then subtract it from a² + b²"
+        },
+        {
+          "t": "Obtuse C",
+          "d": "cos C is negative, so the last term adds"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Pick the law that fits what you're given.",
+      "body": [
+        "**Law of sines:** a / sin A = b / sin B = c / sin C. Use it when you know an angle and the side opposite it, plus one more piece (two angles and a side, or two sides and a non-included angle).",
+        "**Law of cosines:** c² = a² + b² - 2ab cos C. Use it with two sides and the angle between them (to find the third side), or with all three sides (to find an angle).",
+        "**Area:** with two sides and the angle between them, area = (1/2)ab sin C. It's the base-times-height formula with the height worked out as b sin C.",
+        "**Two-triangle case:** with two sides and a non-included angle, sin B can match two angles, B and 180° - B. Check whether each one leaves room for the third angle."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "You know",
+            "Use"
+          ],
+          "rows": [
+            [
+              "two angles and a side",
+              "law of sines"
+            ],
+            [
+              "two sides and the angle between them",
+              "law of cosines, or (1/2)ab sin C for area"
+            ],
+            [
+              "three sides",
+              "law of cosines, solved for cos C"
+            ],
+            [
+              "two sides and an angle not between them",
+              "law of sines; check for a second triangle"
+            ]
+          ]
+        }
+      },
+      "aside": "ACT questions often print the law of sines or cosines in a note under the problem. Your job is to choose the right one and put each number in the right place."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Law of sines, law of cosines and triangle area",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U03-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Law of sines needs an angle and its opposite side.",
+        "Law of cosines handles SAS and SSS.",
+        "Only 2ab is multiplied by cos C.",
+        "Area = (1/2)ab sin C with the included angle.",
+        "With SSA, check for a second triangle."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Law of sines for a side.",
+      "setup": {
+        "quote": "In triangle ABC, angle A = 30°, angle B = 45° and side a = 6. What is the length of side b?\nA. 3√2\nB. 6√2\nC. 12\nD. 6√3"
+      },
+      "steps": [
+        {
+          "t": "Set up.",
+          "m": "b / sin 45° = 6 / sin 30°"
+        },
+        {
+          "t": "Solve.",
+          "m": "b = 6 sin 45° / sin 30° = 6(√2/2) / (1/2) = 6√2"
+        },
+        {
+          "t": "Sense check.",
+          "m": "B is larger than A, so b should be longer than 6. 6√2 is about 8.5."
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A flips the ratio. C is 6 / sin 30°, dropping sin 45°. D uses sin 60°."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Law of cosines for an angle.",
+      "setup": {
+        "quote": "A triangle has sides of length 5, 7 and 8. What is the measure of the angle opposite the side of length 7?\nA. 120°\nB. 60°\nC. 45°\nD. 30°"
+      },
+      "steps": [
+        {
+          "t": "Set up.",
+          "m": "7² = 5² + 8² - 2(5)(8) cos C"
+        },
+        {
+          "t": "Simplify.",
+          "m": "49 = 89 - 80 cos C, so 80 cos C = 40"
+        },
+        {
+          "t": "Solve.",
+          "m": "cos C = 1/2, so C = 60°"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A comes from a sign slip that gives cos C = -1/2. C and D come from guessing without solving."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Law of sines, law of cosines and triangle area: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U03-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Two sides are 10 and 12, and the angle between them is 150°.",
+        "Area = (1/2)(10)(12) sin 150°.",
+        "sin 150° = sin 30° = 1/2.",
+        "Area = 60 x 1/2 = 30."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u03-s03-check-cosines"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u03-s03-check-area"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u03-s03-check-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u03-s03-check-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Triangle laws check",
+      "skills": [
+        "ACT-MATH-U03-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Law of sines, law of cosines and triangle area",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Law of sines",
+              "d": "a / sin A = b / sin B",
+              "ex": "AAS, ASA, SSA"
+            },
+            {
+              "t": "Law of cosines",
+              "d": "c² = a² + b² - 2ab cos C",
+              "ex": "3, 5, 120°: c = 7"
+            },
+            {
+              "t": "Angle from 3 sides",
+              "d": "cos C = (a² + b² - c²) / 2ab",
+              "ex": "5, 7, 8: 60°"
+            },
+            {
+              "t": "Area",
+              "d": "(1/2)ab sin C",
+              "ex": "8, 9, 30°: 18"
+            },
+            {
+              "t": "SSA",
+              "d": "check B and 180° - B"
+            },
+            {
+              "t": "Sense check",
+              "d": "the longer side faces the larger angle"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s03-check-cosines",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "In triangle ABC, a = 3, b = 5 and angle C = 120°. What is the length of side c?",
+      "explanation": "c² = 9 + 25 - 2(3)(5) cos 120° = 34 - 30(-1/2) = 34 + 15 = 49, so c = 7. The angle is obtuse, so the last term adds.",
+      "spr_answers": [
+        "7"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s03-check-area",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Two sides of a triangle measure 8 and 9, and the angle between them measures 30°. What is the area of the triangle?",
+      "choices": [
+        "18",
+        "36",
+        "72",
+        "18√3"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "partial_step",
+        "2": "formula_error",
+        "3": "wrong_angle"
+      },
+      "explanation": "Area = (1/2)(8)(9) sin 30° = 36 x 1/2 = 18.",
+      "feedback": {
+        "1": "36 leaves out sin 30°.",
+        "2": "72 is just 8 x 9.",
+        "3": "This uses cos 30° instead of sin 30°."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s03-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "In triangle ABC, angle A = 30°, a = 5 and b = 8. A student started finding angle B. Which step has the first mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "A = 30°, a = 5, b = 8; find sin B"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Law of sines.",
+            "m": "a / sin A = b / sin B"
+          },
+          {
+            "t": "Solve for sin B.",
+            "m": "sin B = a sin A / b = 5(0.5) / 8 = 0.3125"
+          },
+          {
+            "t": "Angle.",
+            "m": "B is about 18.2°"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Cross-multiplying gives sin B = b sin A / a = 8(0.5) / 5 = 0.8, so B is about 53.1° or about 126.9°. Both leave room for a third angle, so two triangles fit.",
+        "trap": "formula_error"
+      },
+      "explanation": "Step 1 is right. Step 2 swaps a and b. A check: b is longer than a, so B must be larger than A, not smaller."
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s03-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match what you know about a triangle to the tool that finishes the job.",
+      "data": {
+        "left": [
+          "two sides and the angle between them; find the third side",
+          "all three sides; find an angle",
+          "two angles and one side; find another side",
+          "two sides and the angle between them; find the area"
+        ],
+        "right": [
+          "(1/2)ab sin C",
+          "law of sines",
+          "law of cosines solved for c",
+          "law of cosines solved for cos C"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "trap": "formula_error"
+      },
+      "explanation": "SAS and SSS go to the law of cosines; an angle with its opposite side goes to the law of sines; SAS area is (1/2)ab sin C."
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s03-mastery-which",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "In triangle PQR, PQ = 9, QR = 12 and angle Q = 50°. Which equation can be used to find PR?",
+      "choices": [
+        "PR² = 9² + 12² - 2(9)(12) cos 50°",
+        "PR / sin 50° = 9 / sin 12°",
+        "PR² = 9² + 12² + 2(9)(12) cos 50°",
+        "PR² = 9² + 12²"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "formula_error",
+        "2": "sign_error",
+        "3": "formula_error"
+      },
+      "explanation": "Angle Q is between sides PQ and QR, so this is SAS: the law of cosines gives the side opposite Q, which is PR.",
+      "feedback": {
+        "1": "The law of sines needs angles, and 12 is a side length, not an angle.",
+        "2": "The law of cosines subtracts the 2ab cos C term.",
+        "3": "That's the Pythagorean theorem, which only works when Q is 90°."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s03-mastery-sin",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Two sides of a triangle measure 6 and 10, and the angle between them is θ. The area of the triangle is 15. What is the value of sin θ?",
+      "explanation": "15 = (1/2)(6)(10) sin θ = 30 sin θ, so sin θ = 1/2.",
+      "spr_answers": [
+        "0.5",
+        "1/2"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s03-mastery-ambig",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "In triangle ABC, angle A = 30°, a = 6 and b = 10. How many different triangles fit these measurements?",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "Infinitely many"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "formula_error",
+        "1": "missed_root",
+        "3": "formula_error"
+      },
+      "explanation": "sin B = 10 sin 30° / 6 = 5/6, about 0.83, so B is about 56.4° or about 123.6°. Both leave room for C (93.6° or 26.4°), so two triangles fit.",
+      "feedback": {
+        "0": "sin B is less than 1, so at least one triangle exists.",
+        "1": "The obtuse angle 180° - 56.4° = 123.6° also works, since 30° + 123.6° < 180°.",
+        "3": "Two sides and an angle fix the triangle up to at most two choices."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s03-mastery-cos",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "A triangle has sides of length 4, 5 and 8. What is the cosine of the angle opposite the side of length 8?",
+      "choices": [
+        "23/40",
+        "-23/20",
+        "55/64",
+        "-23/40"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "formula_error",
+        "2": "wrong_angle"
+      },
+      "explanation": "8² = 4² + 5² - 2(4)(5) cos C gives 64 = 41 - 40 cos C, so cos C = -23/40. It's negative, so the angle is obtuse.",
+      "feedback": {
+        "0": "The sign flipped: 41 - 64 is -23.",
+        "1": "The denominator is 2(4)(5) = 40, not 20.",
+        "2": "This finds the angle opposite the side of length 5."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s03-mastery-sines",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "In triangle ABC, angle A = 45°, angle C = 105° and a = 10. What is the length of side b?",
+      "choices": [
+        "10√2",
+        "5",
+        "5√2",
+        "5√6"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "formula_error",
+        "1": "partial_step",
+        "3": "wrong_angle"
+      },
+      "explanation": "B = 180 - 45 - 105 = 30°. Then b = 10 sin 30° / sin 45° = 5 / (√2/2) = 10/√2 = 5√2.",
+      "feedback": {
+        "0": "This flips the ratio: 10 sin 45° / sin 30°.",
+        "1": "This is 10 sin 30° without dividing by sin 45°.",
+        "3": "This uses sin 60° in place of sin 30°."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Law of sines",
+      "back": "a / sin A = b / sin B = c / sin C. Needs an angle and its opposite side."
+    },
+    {
+      "front": "Law of cosines",
+      "back": "c² = a² + b² - 2ab cos C. For SAS or SSS."
+    },
+    {
+      "front": "Triangle area from SAS",
+      "back": "(1/2)ab sin C, with C between a and b."
+    },
+    {
+      "front": "Obtuse angle in the law of cosines",
+      "back": "cos C is negative, so the last term adds."
+    },
+    {
+      "front": "SSA warning",
+      "back": "sin B may give B or 180° - B. Check both."
+    }
+  ]
+}
