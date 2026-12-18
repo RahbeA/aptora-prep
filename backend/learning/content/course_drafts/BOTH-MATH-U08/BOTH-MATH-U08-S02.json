@@ -1,0 +1,508 @@
+{
+  "slug": "both-math-spread-range-standard-deviation-and-outliers",
+  "title": "Spread: range, standard deviation and outliers",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U08",
+  "skill_ids": [
+    "BOTH-MATH-U08-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "data_explorer"
+  ],
+  "videos": [
+    "BOTH-MATH-U08-S02-EXP-01",
+    "BOTH-MATH-U08-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Shifting moves the center, not the spread.",
+      "code": "transform_spread",
+      "body": "Add the same number to every value and the whole data set slides over: the mean and median move, but the range and standard deviation stay the same. Multiply every value by a number and the spread is multiplied by it too.",
+      "wrong": [
+        {
+          "m": "Every quiz score gets 5 bonus points",
+          "note": "mean 72, SD 8 before"
+        },
+        {
+          "m": "New SD: 8 + 5 = 13",
+          "note": "the scores are no more spread out"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "New mean 77, new SD 8",
+          "note": "the gaps between scores didn't change"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Add c to every value",
+          "d": "center + c; range and SD unchanged"
+        },
+        {
+          "t": "Multiply every value by k",
+          "d": "center, range and SD all times k (for k > 0)"
+        },
+        {
+          "t": "Ask",
+          "d": "did the gaps between values change?"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "How far apart are the values?",
+      "body": [
+        "**Range** = maximum - minimum. Easy to find, but one extreme value controls it.",
+        "**Standard deviation** measures the typical distance of the values from the mean. The test rarely asks you to compute it: compare it by eye. Values bunched near the mean mean a small SD; values far out on both sides mean a large one. If every value is the same, the SD is 0.",
+        "**Outliers** sit far from the rest. A common test: a value below Q1 - 1.5(IQR) or above Q3 + 1.5(IQR) is an outlier.",
+        "**Outlier effects:** an outlier pulls the mean, the range and the SD toward it a lot; the median and IQR barely move. Removing a high outlier lowers the mean; removing a low one raises it."
+      ],
+      "aside": "When the question changes the data, ask what happens to the gaps between values."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Spread: range, standard deviation and outliers",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U08-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Range: maximum minus minimum.",
+        "Standard deviation: the typical distance from the mean.",
+        "Outlier test: beyond 1.5 IQR from the quartiles.",
+        "Outliers move the mean, range and SD; the median barely moves."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "What one outlier does.",
+      "setup": {
+        "lines": [
+          "A data set is 12, 14, 15, 15, 17, 18, 61. If 61 is removed, which statement is true?",
+          "A. The mean decreases and the median stays the same.",
+          "B. The mean and the median both decrease.",
+          "C. The mean stays the same and the median decreases.",
+          "D. The mean increases and the median stays the same."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Median before.",
+          "m": "12, 14, 15, 15, 17, 18, 61: the 4th value is 15"
+        },
+        {
+          "t": "Median after.",
+          "m": "12, 14, 15, 15, 17, 18: (15 + 15) / 2 = 15"
+        },
+        {
+          "t": "Mean.",
+          "m": "152 / 7 is about 21.7; 91 / 6 is about 15.2: it decreases"
+        },
+        {
+          "t": "So.",
+          "m": "A"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B moves the median too. D has the direction backward"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Build the fences.",
+      "setup": {
+        "lines": [
+          "A data set has Q1 = 20 and Q3 = 32. Is a value of 51 an outlier by the 1.5 x IQR rule?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "IQR.",
+          "m": "32 - 20 = 12"
+        },
+        {
+          "t": "1.5 x IQR.",
+          "m": "18"
+        },
+        {
+          "t": "Fences.",
+          "m": "20 - 18 = 2 and 32 + 18 = 50"
+        },
+        {
+          "t": "Compare.",
+          "m": "51 > 50, so 51 is an outlier"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Spread: range, standard deviation and outliers: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U08-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: temperatures in Celsius have mean 20 and SD 5. Convert with F = 1.8C + 32.",
+        "Multiplying by 1.8 multiplies the SD by 1.8: 9.",
+        "Adding 32 slides everything over: the SD stays 9.",
+        "The mean does both: 1.8(20) + 32 = 68."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s02-check-raise"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s02-check-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s02-check-range"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s02-check-tap"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Spread check",
+      "skills": [
+        "BOTH-MATH-U08-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Spread",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Range",
+              "d": "max - min"
+            },
+            {
+              "t": "Standard deviation",
+              "d": "typical distance from the mean; 0 when all values match"
+            },
+            {
+              "t": "Outlier fences",
+              "d": "Q1 - 1.5(IQR) and Q3 + 1.5(IQR)"
+            },
+            {
+              "t": "Outlier pulls",
+              "d": "mean, range and SD a lot; median and IQR barely"
+            },
+            {
+              "t": "Add c to every value",
+              "d": "center + c, spread unchanged"
+            },
+            {
+              "t": "Multiply every value by k",
+              "d": "center and spread times k"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U08-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s02-check-raise",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Each of the 25 employees at a store gets a raise of $2 per hour. How do the mean and the standard deviation of their hourly wages change?",
+      "choices": [
+        "The mean increases by $2, and the standard deviation doesn't change.",
+        "The mean and the standard deviation both increase by $2.",
+        "The mean doesn't change, and the standard deviation increases by $2.",
+        "Neither the mean nor the standard deviation changes."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "transform_spread",
+        "2": "transform_spread",
+        "3": "transform_spread"
+      },
+      "explanation": "Every wage slides up by $2, so the mean goes up $2. The gaps between wages don't change, so the standard deviation stays the same.",
+      "feedback": {
+        "1": "The wages are no more spread out than before.",
+        "2": "Every wage went up, so the mean did too.",
+        "3": "Every wage went up, so the mean did too."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s02-check-order",
+      "kind": "order",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "Put these data sets in order from the smallest standard deviation to the largest.",
+      "explanation": "All four sets have mean 10, so compare how far the values sit from 10: not at all, by 1, by up to 5, and by 4 to 9.",
+      "data": {
+        "items": [
+          "10, 10, 10, 10",
+          "9, 10, 10, 11",
+          "5, 10, 10, 15",
+          "1, 6, 14, 19"
+        ]
+      },
+      "key": {
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "trap": "wrong_statistic"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s02-check-range",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A data set is 8, 13, 13, 16, 21, 40. By how much does the range decrease if the value 40 is removed?",
+      "explanation": "Range with 40: 40 - 8 = 32. Without it: 21 - 8 = 13. The decrease is 32 - 13 = 19.",
+      "spr_answers": [
+        "19"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s02-check-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "explanation": "Multiplying every value by 3 makes every gap 3 times as wide, so both the range and the standard deviation are multiplied by 3.",
+      "data": {
+        "segments": [
+          "If every value in a data set is multiplied by 3, the range is ",
+          "multiplied by 3",
+          " and the standard deviation ",
+          "doesn't change",
+          "."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "multiplied by 3",
+            "multiplied by 9",
+            "unchanged"
+          ],
+          "3": [
+            "is multiplied by 3",
+            "doesn't change",
+            "is multiplied by 9"
+          ]
+        }
+      },
+      "key": {
+        "segment": 3,
+        "option": 0,
+        "trap": "transform_spread"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s02-m-fence",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A data set has a first quartile of 42 and a third quartile of 58. Using the 1.5 x IQR rule, which of these values would be an outlier?",
+      "choices": [
+        "20",
+        "24",
+        "80",
+        "84"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "outlier_rule",
+        "1": "outlier_rule",
+        "2": "outlier_rule"
+      },
+      "explanation": "IQR = 16 and 1.5 x 16 = 24, so the fences are 42 - 24 = 18 and 58 + 24 = 82. Only 84 is outside them.",
+      "feedback": {
+        "0": "The lower fence is 42 - 24 = 18, and 20 is above it.",
+        "1": "Build the fences from the quartiles, not the median: the lower fence is 18.",
+        "2": "Use 1.5 x IQR: the upper fence is 58 + 24 = 82, and 80 is below it."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s02-m-remove",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student's quiz scores are 78, 82, 85, 88, 90, 91 and 34. If the score of 34 is removed, what happens to the mean and the standard deviation?",
+      "choices": [
+        "The mean decreases and the standard deviation increases.",
+        "The mean increases and the standard deviation decreases.",
+        "The mean and the standard deviation both increase.",
+        "The mean stays the same and the standard deviation decreases."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "outlier_effect",
+        "2": "outlier_effect",
+        "3": "outlier_effect"
+      },
+      "explanation": "34 is a low outlier, so it was pulling the mean down: removing it raises the mean. The remaining scores are close together, so the standard deviation falls.",
+      "feedback": {
+        "0": "Removing a low value raises the mean.",
+        "2": "The scores left are bunched together, so the spread shrinks.",
+        "3": "Removing a value far below the others raises the mean."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s02-m-new-max",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The data set 3, 6, 6, 10, 12 has one more value added. After that, the range of the data set is 16. If the new value is greater than 12, what is it?",
+      "explanation": "The minimum stays 3, so the new maximum is 3 + 16 = 19.",
+      "spr_answers": [
+        "19"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s02-m-convert",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "A city's daily high temperatures in June had a mean of 20 degrees Celsius and a standard deviation of 5 degrees Celsius. The temperatures are converted to Fahrenheit with F = 1.8C + 32. What is the standard deviation of the temperatures in degrees Fahrenheit?",
+      "choices": [
+        "41",
+        "5",
+        "9",
+        "68"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "transform_spread",
+        "1": "transform_spread",
+        "3": "wrong_statistic"
+      },
+      "explanation": "Multiplying by 1.8 multiplies the standard deviation by 1.8: 9. Adding 32 shifts every value and doesn't change the spread.",
+      "feedback": {
+        "0": "Adding 32 slides every value; it doesn't widen the gaps.",
+        "1": "Multiplying by 1.8 does widen the gaps.",
+        "3": "68 is the new mean, 1.8(20) + 32."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s02-m-apples",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Two shipments of 100 apples each have the same mean weight, 150 grams. In shipment P every apple weighs between 140 and 160 grams. In shipment Q the weights run from 100 to 200 grams, with many apples near both ends. Which statement is best supported?",
+      "choices": [
+        "Shipment Q has the larger standard deviation.",
+        "The shipments have the same standard deviation, because they have the same mean.",
+        "Shipment P has the larger standard deviation, because its weights stay close to the mean.",
+        "Shipment Q has the larger mean weight."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_statistic",
+        "2": "wrong_statistic",
+        "3": "wrong_statistic"
+      },
+      "explanation": "Standard deviation measures distance from the mean. Shipment Q's weights are much farther from 150 grams.",
+      "feedback": {
+        "1": "Two data sets can share a mean and have very different spreads.",
+        "2": "Values close to the mean mean a small standard deviation.",
+        "3": "Both means are 150 grams."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s02-m-largest-ok",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "A data set has a first quartile of 15 and a third quartile of 27. Using the 1.5 x IQR rule, what is the largest value that would not be an outlier?",
+      "explanation": "IQR = 12, and 1.5 x 12 = 18. The upper fence is 27 + 18 = 45; a value of 45 itself is not beyond it.",
+      "spr_answers": [
+        "45"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Range",
+      "back": "maximum minus minimum"
+    },
+    {
+      "front": "Standard deviation",
+      "back": "the typical distance of values from the mean"
+    },
+    {
+      "front": "Add 10 to every value. SD?",
+      "back": "unchanged"
+    },
+    {
+      "front": "Multiply every value by 2. SD?",
+      "back": "doubled"
+    },
+    {
+      "front": "Outlier fences",
+      "back": "Q1 - 1.5(IQR) and Q3 + 1.5(IQR)"
+    },
+    {
+      "front": "Remove a high outlier: mean and median?",
+      "back": "mean drops noticeably; median barely moves"
+    }
+  ]
+}
