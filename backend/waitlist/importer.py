@@ -29,6 +29,7 @@ TEXT_FIELDS = [
     "source_score",
 ]
 ROLES = {choice for choice, _ in WaitlistSignup.Role.choices}
+EMAIL_MAX = WaitlistSignup._meta.get_field("email").max_length
 MAX_LEN = {name: WaitlistSignup._meta.get_field(name).max_length for name in TEXT_FIELDS}
 
 
@@ -43,6 +44,8 @@ class ImportResult:
 def _row_errors(email, fields, created_raw):
     if not email:
         yield "no email"
+    elif len(email) > EMAIL_MAX:
+        yield f"email is longer than {EMAIL_MAX} characters"
     else:
         try:
             validate_email(email)
@@ -88,7 +91,7 @@ def import_signups(raw: bytes) -> ImportResult:
             rows.append((start, row))
             start = reader.line_num + 1
     except csv.Error as exc:
-        raise ValueError(f"Line {reader.line_num}: {exc}") from exc
+        raise ValueError(f"Line {reader.line_num + 1}: {exc}") from exc
 
     existing = set(WaitlistSignup.objects.values_list("email", flat=True))
     existing |= {e.lower() for e in existing}

@@ -248,9 +248,9 @@ class ImportTests(TestCase):
     def test_problem_rows_are_reported_not_changed(self):
         data = (HEADER + row(email="") + row(email="x@example.com", first_name="") + row(email="y@example.com", role="teacher")
                 + row(email="z@example.com", first_name="n" * 81) + row(email="ok@example.com")
-                + row(email="OK@example.com")).encode()
+                + row(email="OK@example.com") + row(email="a" * 250 + "@example.com")).encode()
         r = import_signups(data)
-        self.assertEqual((r.added, r.duplicates, len(r.errors)), (1, 1, 4))
+        self.assertEqual((r.added, r.duplicates, len(r.errors)), (1, 1, 5))
         self.assertFalse(WaitlistSignup.objects.exclude(email="ok@example.com").exists())
 
     def test_nul_and_broken_csv_do_not_crash(self):

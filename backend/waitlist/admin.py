@@ -77,8 +77,9 @@ class WaitlistSignupAdmin(admin.ModelAdmin):
                     result = import_signups(upload.read())
                 except (ValueError, UnicodeDecodeError) as exc:
                     messages.error(request, f"Could not read that file, so nothing was imported: {exc}")
-                except DatabaseError:
-                    logger.exception("Waitlist CSV import failed in the database")
+                except DatabaseError as exc:
+                    # Log the error type only: the database's message can quote a signup's email.
+                    logger.error("Waitlist CSV import refused by the database: %s", type(exc).__name__)
                     messages.error(request, "The database refused that file, so nothing was imported.")
                 else:
                     summary = (
