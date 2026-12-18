@@ -186,7 +186,7 @@ All of these are logged in `docs/LAUNCH_PLAN.md` §10.
 
 1. **Billing (B1, B2, linking: #45, #50, #55).** Four review rounds so far, no Stripe test keys yet, and Lane 2's paywall gating can't start until #50 merges.
    - **Proposed cut:** launch with everyone on Free plus the Founding 100 on Pro, and turn on checkout once B1 and B2 pass review and you've added test keys. The price-lock copy stays, since it promises nothing that doesn't exist.
-2. **Review throughput.** 15 PRs are open and reviews are the bottleneck: they took up to 4 rounds on the billing and onboarding PRs.
+2. **Review throughput.** 18 PRs are open (4 are workflow PRs for you, 1 is this docs PR) and reviews are the bottleneck: they took up to 4 rounds on the billing and onboarding PRs.
    - **Proposed cut:** these PRs aren't needed for Jan 15: T8 (#70), T3 polish (#103, #106), N3 (#99) and P2 Kentucky (#93). That leaves reviewer time for S1, A3, T2 and billing.
 3. **Kentucky Science and the exact date.** Unknown. If Science is included, ACT Science lessons and videos are needed and haven't started; the 5 Science drafts are unloaded.
    - **Proposed cut:** launch Science as a "coming soon" section. Don't promise it in copy.
