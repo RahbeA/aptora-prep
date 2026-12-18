@@ -50,11 +50,15 @@ export const askApi = {
  * cleared, so it survives sign-in, sign-up, email verification and the round trip to Stripe Checkout.
  */
 const PAY_TOKEN = "aptora_pay_token";
+/** In-memory copy for when storage is blocked: a second call (e.g. React StrictMode running the initializer twice)
+ * finds the fragment already cleared and falls back to this. It lasts until the page reloads. */
+let memoryToken: string | null = null;
 /** Moves a token in the fragment into sessionStorage and returns it (or null if the URL has none), so the
  * page can use it this time even when storage is blocked. */
 export function stashPayToken(): string | null {
   const m = window.location.hash.match(/^#t=([A-Za-z0-9_-]{20,64})$/);
   if (!m) return null;
+  memoryToken = m[1];
   try {
     sessionStorage.setItem(PAY_TOKEN, m[1]);
   } catch {
@@ -65,14 +69,15 @@ export function stashPayToken(): string | null {
 }
 export function payToken(): string | null {
   try {
-    return sessionStorage.getItem(PAY_TOKEN);
+    return sessionStorage.getItem(PAY_TOKEN) ?? memoryToken;
   } catch {
-    return null;
+    return memoryToken;
   }
 }
 /** Where a parent who came from a pay link goes after signing up and verifying. */
 export const payLink = (): string | null => (payToken() ? "/pay" : null);
 export function forgetPayToken() {
+  memoryToken = null;
   try {
     sessionStorage.removeItem(PAY_TOKEN);
   } catch {

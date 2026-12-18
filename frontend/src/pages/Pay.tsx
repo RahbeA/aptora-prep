@@ -17,11 +17,16 @@ export default function Pay() {
   // Move the token out of the URL before anything else runs (see stashPayToken).
   const [token] = useState(() => stashPayToken() ?? payToken() ?? "");
   const { status, user } = useAuth();
+  // Back from Checkout but the token is gone (storage blocked and the page reloaded): the payment itself
+  // doesn't need it, so thank them and point to where Pro shows up.
+  const [params] = useSearchParams();
+  const backPaid = !token && params.get("checkout") === "success";
   return (
     <main id="main" className="flex min-h-svh flex-col items-center justify-center gap-5 bg-canvas px-5 py-14">
       <Link to={paths.home} aria-label="Aptora home"><LogoMark className="h-8 w-auto text-navy" /></Link>
       <section className="flex w-full max-w-[460px] flex-col gap-4 rounded-2xl border border-line bg-white p-6">
         {status === "loading" ? <div className="h-24 animate-pulse rounded-xl bg-slate-100" />
+          : backPaid ? <Notice title="Thanks!">Pro turns on for your student as soon as Stripe confirms your payment. This takes a few seconds. You'll find the subscription in your <Link to={`${paths.parentSettings}#subscription`} className="font-semibold">parent settings</Link>.</Notice>
           : !token ? <Notice title="Open the link again">This page needs the link your student sent you. Open it again from their message, on this device, and you'll come straight back here.</Notice>
             : !user ? <SignedOut />
               : !user.email_verified ? <Notice title="Verify your email first">Finish verifying your email, then open the link again if this page doesn't come back by itself. <Link to={paths.verify} className="font-semibold">Verify now</Link></Notice>
