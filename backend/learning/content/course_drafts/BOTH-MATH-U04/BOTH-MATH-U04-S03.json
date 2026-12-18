@@ -27,19 +27,19 @@
       "body": "To factor x^2 + bx + c, you look for a pair whose product is c and whose sum is b. Students find the right pair but give one the wrong sign, and the choice with the flipped sign is always there.",
       "wrong": [
         {
-          "m": "x^2 - x - 42",
-          "note": "need product -42, sum -1"
+          "m": "x^2 - 3x - 54",
+          "note": "need product -54, sum -3"
         },
         {
-          "m": "= (x - 6)(x + 7)",
-          "note": "product -42, but the sum is +1"
+          "m": "= (x - 6)(x + 9)",
+          "note": "product -54, but the sum is +3"
         }
       ],
       "bad": 1,
       "right": [
         {
-          "m": "= (x + 6)(x - 7)",
-          "note": "6 + (-7) = -1"
+          "m": "= (x + 6)(x - 9)",
+          "note": "6 + (-9) = -3"
         }
       ],
       "fix": [

@@ -488,12 +488,12 @@
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 50,
-      "prompt": "A circle has center (-8, 6) and passes through the origin. Which equation describes the circle?",
+      "prompt": "A circle has center (-5, 12) and passes through the origin. Which equation describes the circle?",
       "choices": [
-        "(x - 8)^2 + (y + 6)^2 = 100",
-        "(x + 8)^2 + (y - 6)^2 = 10",
-        "(x + 8)^2 + (y - 6)^2 = 100",
-        "x^2 + y^2 = 100"
+        "(x - 5)^2 + (y + 12)^2 = 169",
+        "(x + 5)^2 + (y - 12)^2 = 13",
+        "(x + 5)^2 + (y - 12)^2 = 169",
+        "x^2 + y^2 = 169"
       ],
       "answer": 2,
       "trap_codes": {
@@ -502,11 +502,11 @@
         "3": "wrong_quantity"
       },
       "feedback": {
-        "0": "Flip the signs: center (-8, 6) gives x + 8 and y - 6.",
-        "1": "The right side is r^2 = 100, not r = 10.",
+        "0": "Flip the signs: center (-5, 12) gives x + 5 and y - 12.",
+        "1": "The right side is r^2 = 169, not r = 13.",
         "3": "That circle is centered at the origin."
       },
-      "explanation": "r^2 is the squared distance from (-8, 6) to (0, 0): 64 + 36 = 100. The center gives (x + 8) and (y - 6)."
+      "explanation": "r^2 is the squared distance from (-5, 12) to (0, 0): 25 + 144 = 169. The center gives (x + 5) and (y - 12)."
     },
     {
       "skill_id": "BOTH-MATH-U11-S04",

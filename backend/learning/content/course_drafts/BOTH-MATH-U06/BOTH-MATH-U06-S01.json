@@ -60,7 +60,7 @@
         "A function is a rule that turns each input into exactly one output. f(x) is read \"f of x.\" The parentheses hold the input: f(x) is not f times x.",
         "**To evaluate** f(4), replace every x in the rule with (4) and simplify. Keep the parentheses until the arithmetic is done.",
         "**Reading it backward:** f(a) = b means input a gives output b. On the graph of y = f(x), that is the point (a, b). So f(3) = 7 says the graph passes through (3, 7).",
-        "**Solving for the input:** if f(x) = 2x + 5 and f(k) = 17, set 2k + 5 = 17 and solve: k = 6. The question asks for the input, so don't plug 17 in."
+        "**Solving for the input:** if f(x) = 2x + 9 and f(k) = 21, set 2k + 9 = 21 and solve: k = 6. The question asks for the input, so don't plug 17 in."
       ],
       "example": {
         "table": {
@@ -379,18 +379,18 @@
       "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
       "data": {
         "segments": [
-          "To find f(-5) for f(x) = x^2 + 4, write ",
-          "-5^2 + 4",
-          ", which equals 29."
+          "To find f(-5) for f(x) = x^2 + 6, write ",
+          "-5^2 + 6",
+          ", which equals 31."
         ],
         "fixable": [
           1
         ],
         "options": {
           "1": [
-            "-(5^2) + 4",
-            "(-5)^2 + 4",
-            "-5^2 + 4"
+            "-(5^2) + 6",
+            "(-5)^2 + 6",
+            "-5^2 + 6"
           ]
         }
       },
@@ -399,7 +399,7 @@
         "option": 1,
         "trap": "substitution_error"
       },
-      "explanation": "The input is -5, so it is squared with its sign: (-5)^2 + 4 = 25 + 4 = 29. Written as -5^2 + 4 it means -25 + 4 = -21."
+      "explanation": "The input is -5, so it is squared with its sign: (-5)^2 + 6 = 25 + 6 = 31. Written as -5^2 + 6 it means -25 + 6 = -19."
     },
     {
       "skill_id": "BOTH-MATH-U06-S01",
@@ -699,9 +699,9 @@
       "back": "(2, 6)"
     },
     {
-      "front": "f(x) = 3x - 1 and f(k) = 11. What is k?",
-      "back": "4",
-      "example": "3k - 1 = 11, so 3k = 12"
+      "front": "f(x) = 3x - 7 and f(k) = 11. What is k?",
+      "back": "6",
+      "example": "3k - 7 = 11, so 3k = 18"
     },
     {
       "front": "How do you find f(x + 2)?",
