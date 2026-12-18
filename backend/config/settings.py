@@ -287,6 +287,9 @@ CUTOVER_HOLD = os.environ.get("CUTOVER_HOLD", "0") == "1"
 AI_PROVIDER = os.environ.get("AI_PROVIDER", "")
 AI_API_KEY = os.environ.get("AI_API_KEY", "")
 AI_MODEL = os.environ.get("AI_MODEL", "")
+# Ask Ace is off for launch. With FEATURE_TUTOR unset, every tutor endpoint answers 404, matching the hidden
+# UI (VITE_FEATURE_TUTOR). Set FEATURE_TUTOR=1 and VITE_FEATURE_TUTOR=1 together to turn it back on.
+FEATURE_TUTOR = os.environ.get("FEATURE_TUTOR", "0") == "1"
 
 # Where Contact page messages are emailed (they are always saved in the admin too).
 CONTACT_NOTIFY_EMAIL = os.environ.get("CONTACT_NOTIFY_EMAIL", "")

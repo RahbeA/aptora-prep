@@ -237,7 +237,7 @@ def unit_payload(user, domain):
     levels = [learner.level(s.id) for s in skills]
     return {
         "course": {"slug": section.slug, "title": course_title(section), "exam_label": exam_label(section.exam)},
-        "slug": domain.slug, "n": domain.order + 1, "name": domain.name, "weight": domain.weight, "description": domain.description,
+        "slug": domain.slug, "code": domain.code, "n": domain.order + 1, "name": domain.name, "weight": domain.weight, "description": domain.description,
         "pct": course_pct(learner, list(ids)),
         "mastered_pct": round(100 * levels.count(3) / max(1, len(levels))),
         "learning_pct": round(100 * sum(1 for l in levels if 0 < l < 3) / max(1, len(levels))),
