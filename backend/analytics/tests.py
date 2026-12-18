@@ -222,3 +222,12 @@ class OpsEventsTests(OpsBase):
         self.assertEqual((counts["lesson_complete"], counts["landing_view"], counts["checkout_complete"]), (1, 1, 0))
         self.assertEqual([e["name"] for e in data["recent"]], ["lesson_complete"])
         self.assertEqual(sum(d["n"] for d in data["series"]), 1)
+
+
+class EventNameTypeTests(TestCase):
+    def test_a_list_or_object_name_is_a_400_not_a_500(self):
+        """EventView looked `name` up in SERVER_EVENTS before checking its type; a list or dict raised TypeError."""
+        for name in (["landing_view"], {"a": 1}):
+            r = self.client.post("/api/events/", {"name": name}, content_type="application/json")
+            self.assertEqual(r.status_code, 400, repr(name))
+            self.assertEqual(r.json()["name"], ["Unknown event."])

@@ -19,6 +19,7 @@ from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 from rest_framework.response import Response
 
+from config.parsing import ascii_int
 from accounts.emails import send_password_reset
 from accounts.views import issue_code
 from family.models import ParentLink
@@ -116,10 +117,10 @@ class FlagsView(OpsView):
         if "enabled" in request.data:
             f.enabled = bool(request.data["enabled"])
         if "rollout" in request.data:
-            try:
-                f.rollout = max(0, min(100, int(request.data["rollout"])))
-            except (TypeError, ValueError):
+            n = ascii_int(request.data["rollout"])
+            if n is None or n > 100:
                 return Response({"rollout": ["Enter 0 to 100."]}, status=400)
+            f.rollout = n
         f.save()
         record(request, "control.flag", "flag", f.id, f.key, reason, before=before,
                after={"enabled": f.enabled, "rollout": f.rollout, "description": f.description})
@@ -141,8 +142,8 @@ class UserSearchView(OpsView):
         qs = User.objects.filter(admin_account__isnull=True).select_related("profile")
         if q:
             cond = Q(email__icontains=q) | Q(first_name__icontains=q) | Q(last_name__icontains=q)
-            if q.isdigit():
-                cond |= Q(pk=int(q))
+            if (pk := ascii_int(q)) is not None:
+                cond |= Q(pk=pk)
             qs = qs.filter(cond)
         return Response({"users": [user_card(u) for u in qs.order_by("-date_joined")[:20]]})
 

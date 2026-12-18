@@ -1,0 +1,204 @@
+{
+  "unit_id": "BOTH-MATH-U10",
+  "skill_id": "BOTH-MATH-U10-S09",
+  "lesson_slug": "both-math-distance-midpoint-and-partitioning-a-segment",
+  "questions": [
+    {
+      "slug": "both-math-u10-s09-check-midpoint",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Midpoint = ((-4+10)/2, (7-3)/2) = (3, 2)."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Midpoint = ((-4+10)/2, (7-3)/2) = (3, 2)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s09-check-root-tap",
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "forgot_root"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "5^2 + 12^2 = 169, and sqrt(169) = 13."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "The square root of 169 is 13."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s09-check-distance-order",
+      "key": {
+        "order": [
+          2,
+          0,
+          1,
+          3
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ]
+        },
+        "work": "Find the differences, square each, add the squares, then take the square root."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ]
+        },
+        "work": "Distance formula: find the differences, square them, add, then take the square root."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s09-check-ratio-spot",
+      "key": {
+        "wrong_step": 0,
+        "fix": "1:3 splits AB into 1 + 3 = 4 equal parts, so the point is 1/4 of the way: (3, 2)",
+        "trap": "wrong_total"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 0,
+          "fix": "A 1:3 ratio means 1 part of 4, so t = 1/4 and the point is (3, 2)."
+        },
+        "work": "In a 1:3 split the segment has 1+3 = 4 parts, so the point is 1/4 of the way from A, not 1/3. Correct point: (12/4, 8/4) = (3, 2)."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 0,
+          "fix": "A 1:3 ratio means 1/4 of the way from A, so t = 1/4 and the point is (3, 2)"
+        },
+        "work": "Ratio 1:3 splits the segment into 1 + 3 = 4 parts, so the point is 1/4 of the way, not 1/3. Correct point: (12/4, 8/4) = (3, 2)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s09-mastery-distance",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "dx = 9, dy = 12, distance = sqrt(81+144) = sqrt(225) = 15."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Differences 9 and 12; sqrt(81 + 144) = sqrt(225) = 15."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s09-mastery-endpoint",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "B = 2M - A = (4-(-1), 10-9) = (5, 1)."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "B = 2M - A = (4 - (-1), 10 - 9) = (5, 1)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s09-mastery-partition",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "P = (-3 + 0.4*10, 4 + 0.4*(-10)) = (1, 0)."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Change is (10, -10); 2/5 of it is (4, -4). P = (-3+4, 4-4) = (1, 0)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s09-mastery-find-k",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "dx = 6, so (k-2)^2 = 100-36 = 64, k - 2 = 8 (k > 2), k = 10."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "dx = 6, so 36 + (k-2)^2 = 100, (k-2)^2 = 64, k - 2 = 8 (k > 2), k = 10."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s09-mastery-center",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Center is the midpoint: ((2+8)/2, (-1+7)/2) = (5, 3)."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Center is the midpoint: ((2+8)/2, (-1+7)/2) = (5, 3)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s09-mastery-missing-x",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "(-2 + x)/2 = 4 gives x = 10 (check y: (-3+5)/2 = 1)."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "(-2 + x)/2 = 4, so x = 10. Check y: (-3+5)/2 = 1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s09-mastery-distance-spr",
+      "key": [
+        "10"
+      ],
+      "solver_a": {
+        "answer": "10",
+        "work": "dx = 8, dy = 6, distance = sqrt(64+36) = 10."
+      },
+      "solver_b": {
+        "answer": "10",
+        "work": "Differences 8 and 6; sqrt(64 + 36) = 10."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

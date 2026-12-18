@@ -13,6 +13,7 @@ from django.db.models import Count, Q
 from django.utils import timezone
 from rest_framework.response import Response
 
+from config.parsing import ascii_int
 from learning.blocks import Context as BlockContext, validate_steps
 from learning.content.games import GAMES
 from learning.publishing import set_lesson_status, unpublishable
@@ -112,7 +113,7 @@ def validate(kind, data, key=None, new=False):
     elif kind == "domain":
         req("name", "Name")
         w = data.get("weight")
-        if w not in (None, "") and (not str(w).isdigit() or not 0 <= int(w) <= 100):
+        if w not in (None, "") and (ascii_int(w) is None or not 0 <= ascii_int(w) <= 100):
             errs.append("Weight must be 0–100.")
     elif kind == "skill":
         req("name", "Name")
@@ -128,6 +129,9 @@ def validate(kind, data, key=None, new=False):
             errs.append("Those prerequisites would create a loop.")
     elif kind == "lesson":
         req("title", "Title")
+        m = data.get("minutes")
+        if m not in (None, "") and (ascii_int(m) is None or ascii_int(m) > 600):
+            errs.append("Minutes must be a whole number, 600 or less.")
         if not Chapter.objects.filter(slug=data.get("chapter")).exists():
             errs.append("Pick a chapter.")
         if not data.get("skills"):
@@ -191,6 +195,10 @@ def validate(kind, data, key=None, new=False):
                 errs.append(f"Item {i}: choose correct or comma splice.")
             if not binary and (not str(it.get("answer") or "").strip() or len([w for w in it.get("wrong") or [] if str(w).strip()]) < 2):
                 errs.append(f"Item {i} needs the answer and two wrong options.")
+    if kind == "question":
+        seen = [ascii_int(k) for k in (data.get("choice_feedback") or {}) if ascii_int(k) is not None]
+        if len(seen) != len(set(seen)):
+            errs.append("Each choice can have only one feedback text.")
     return errs
 
 
@@ -217,7 +225,7 @@ def apply(kind, key, data, new=False):
                                                 console_edited=True)
     elif kind == "domain":
         w = data.get("weight")
-        Domain.objects.filter(slug=key).update(name=data["name"], description=data.get("description", ""), weight=int(w) if str(w or "").isdigit() else None,
+        Domain.objects.filter(slug=key).update(name=data["name"], description=data.get("description", ""), weight=ascii_int(w),
                                                console_edited=True)
     elif kind == "skill":
         sk = Skill.objects.get(slug=key)
@@ -240,7 +248,10 @@ def apply(kind, key, data, new=False):
             obj = Lesson(slug=key, status=Lesson.Status.DRAFT, order=(Lesson.all_objects.filter(chapter=chapter).count()))
         else:
             obj = Lesson.all_objects.get(slug=key)
-        obj.chapter, obj.title, obj.minutes, obj.steps, obj.console_edited = chapter, data["title"], int(data.get("minutes") or 8), data["steps"], True
+        minutes = ascii_int(data.get("minutes")) or 8
+        if minutes > 600:
+            raise ValueError("Minutes must be 600 or less.")
+        obj.chapter, obj.title, obj.minutes, obj.steps, obj.console_edited = chapter, data["title"], minutes, data["steps"], True
         obj.save()
         obj.skills.set(Skill.objects.filter(slug__in=data["skills"], code__isnull=True))
     elif kind == "question":
@@ -257,7 +268,14 @@ def apply(kind, key, data, new=False):
         obj.choices = [] if spr else [str(c) for c in data["choices"]]
         obj.answer = 0 if spr else data["answer"]
         obj.spr_answers = [str(a).strip() for a in data.get("spr_answers") or [] if str(a).strip()] if spr else None
-        fb = {k: v for k, v in (data.get("choice_feedback") or {}).items() if str(v).strip() and not spr and str(k).isdigit() and int(k) != data["answer"]}
+        fb = {}
+        for k, v in (data.get("choice_feedback") or {}).items():
+            n = ascii_int(k)
+            if not str(v).strip() or spr or n is None or n == data["answer"]:
+                continue
+            if str(n) in fb:  # "1" and "01" name the same choice
+                raise ValueError("Each choice can have only one feedback text.")
+            fb[str(n)] = v
         obj.choice_feedback = fb or None
         obj.diagnostic = bool(data.get("diagnostic"))
         obj.table = data.get("table") or None
@@ -446,9 +464,13 @@ class ItemActionView(OpsView):
             if errs:
                 return Response({"detail": "Fix these before publishing.", "errors": errs}, status=400)
             before = serialize(kind, obj) if obj else None
-            if obj and not ContentVersion.objects.filter(kind=kind, key=key).exists():
-                snapshot(kind, key, before, None, "Before first console edit")
-            final = apply(kind, key, draft.data, new=new)
+            try:
+                with transaction.atomic():  # a refused publish leaves no snapshot and no partial change behind
+                    if obj and not ContentVersion.objects.filter(kind=kind, key=key).exists():
+                        snapshot(kind, key, before, None, "Before first console edit")
+                    final = apply(kind, key, draft.data, new=new)
+            except ValueError as e:  # apply's own checks: a 400 with the reason, never a 500
+                return Response({"detail": "Fix these before publishing.", "errors": [str(e)]}, status=400)
             after = serialize(kind, get_live(kind, final))
             snapshot(kind, final, after, request.user, str(request.data.get("note") or "")[:200])
             draft.delete()

@@ -1,0 +1,228 @@
+{
+  "unit_id": "BOTH-MATH-U06",
+  "skill_id": "BOTH-MATH-U06-S01",
+  "lesson_slug": "both-math-function-notation-and-evaluating-functions",
+  "questions": [
+    {
+      "slug": "both-math-u06-s01-check-minus-two-x",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "f(-3) = 5 - 2(-3) = 5 + 6 = 11."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "f(-3) = 5 - 2(-3) = 5 + 6 = 11."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s01-check-square-tap",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "substitution_error"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "The negative must be squared: (-5)^2 + 6 = 25 + 6 = 31; -5^2 + 6 would give -19."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Substitute with parentheses: (-5)^2 + 6 = 25 + 6 = 31; -5^2 + 6 would equal -19."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s01-check-read-points",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "work": "f(a)=b means the point (a,b): (2,9), (9,2), and f(0)=4 is the y-intercept at 4."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "work": "f(a)=b means the point (a, b): (2,9), (9,2), and f(0)=4 is the y-intercept 4. 'Crosses the x-axis at 4' would need f(4)=0."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s01-check-sum-spot",
+      "key": {
+        "wrong_step": 0,
+        "fix": "3(-1)^2 - (-1) = 3 + 1 = 4, so g(-1) + g(1) = 4 + 2 = 6",
+        "trap": "sign_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 0,
+          "fix": "g(-1) = 3(1) - (-1) = 3 + 1 = 4"
+        },
+        "work": "Subtracting -1 adds 1, so g(-1)=4; then 4 + 2 = 6."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 0,
+          "fix": "g(-1) = 3(1) - (-1) = 3 + 1 = 4, so g(-1) + g(1) = 4 + 2 = 6."
+        },
+        "work": "Step 0 treats -(-1) as -1; it should be +1, giving 4, not 2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s01-mastery-three-term",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "3(4) - 7(-2) + 2 = 12 + 14 + 2 = 28."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "3(4) - 7(-2) + 2 = 12 + 14 + 2 = 28."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s01-mastery-solve-input",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "7a - 4 = 24, 7a = 28, a = 4."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "7a - 4 = 24, so 7a = 28 and a = 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s01-mastery-table",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "f(2) - f(-1) = -4 - 5 = -9."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "f(2) - f(-1) = -4 - 5 = -9."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s01-mastery-find-k",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "2(9) + 3k = 12, 3k = -6, k = -2."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "h(3) = 18 + 3k = 12, so 3k = -6 and k = -2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s01-mastery-shifted-input",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "4(x+2) + 1 = 4x + 9."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "f(x+2) = 4(x+2) + 1 = 4x + 9."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s01-mastery-graph-points",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "f(3) = -2 and f(-4) = 7, sum 5."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "f(3) = -2 and f(-4) = 7, so the sum is 5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s01-mastery-cube",
+      "key": [
+        "-12"
+      ],
+      "solver_a": {
+        "answer": "-12",
+        "work": "(-3)^3 - 5(-3) = -27 + 15 = -12."
+      },
+      "solver_b": {
+        "answer": "-12",
+        "work": "p(-3) = (-3)^3 - 5(-3) = -27 + 15 = -12."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

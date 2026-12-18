@@ -1,4 +1,5 @@
 """Practice sessions, grading, mistake review and the question bank."""
+from config.parsing import ascii_int
 import hashlib
 import re
 from collections import Counter, defaultdict
@@ -355,7 +356,7 @@ def _sections_for(profile_exam, subject):
 def start_session(user, profile, data):
     mode = data.get("mode", "pick")
     exam = profile.primary_exam
-    n = int(data.get("length") or 10)
+    n = ascii_int(data.get("length")) or 10
     n = n if n in LENGTHS else 10
     time_limit = None
     config = {}

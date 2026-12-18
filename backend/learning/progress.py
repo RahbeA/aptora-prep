@@ -3,6 +3,7 @@ import hashlib
 from collections import defaultdict
 from datetime import datetime, time, timedelta
 
+from config.parsing import ascii_int
 from django.db import transaction
 from django.utils import timezone
 
@@ -500,10 +501,11 @@ def record_round(user, slug, data):
 
     if not game_meta(slug):
         return None
-    answered = min(int(data.get("answered") or 0), 120)
-    correct = min(int(data.get("correct") or 0), answered)
-    score = min(int(data.get("score") or 0), correct * MAX_POINTS_PER_ANSWER)
-    streak = min(int(data.get("best_streak") or 0), correct)
+    # Client numbers: ASCII digits only; negatives, junk and huge values count as 0 or are capped.
+    answered = min(ascii_int(data.get("answered")) or 0, 120)
+    correct = min(ascii_int(data.get("correct")) or 0, answered)
+    score = min(ascii_int(data.get("score")) or 0, correct * MAX_POINTS_PER_ANSWER)
+    streak = min(ascii_int(data.get("best_streak")) or 0, correct)
     prev = max(GameRound.objects.filter(user=user, game=slug).values_list("score", flat=True), default=0)
     last_at = GameRound.objects.filter(user=user).values_list("created_at", flat=True).first()  # newest first
     rnd = GameRound.objects.create(user=user, game=slug, score=score, correct=correct, answered=answered, best_streak=streak,
