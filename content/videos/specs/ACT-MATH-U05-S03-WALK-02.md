@@ -41,7 +41,7 @@ ACT-MATH-U05-S03-EXP-01.
 - Each light is not red with probability 1 - 0.4 = 0.6. The lights are independent, so all three not red: 0.6 x 0.6 x 0.6 = 0.216.
 - At least one red: 1 - 0.216 = 0.784.
 - Sense check: a probability can never be more than 1. With three chances to hit red, the answer should be bigger than 0.4 but less than 1. 0.784 fits.
-- On the ACT: 4 choices, and the chance of "none" is almost always one of the wrong choices, because it is the last number you write before subtracting.
+- On the ACT: 4 choices, and the chance of "none" makes a tempting wrong choice, because it is the last number you write before subtracting.
 
 ## Worked examples
 ### The problem

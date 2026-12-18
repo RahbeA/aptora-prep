@@ -74,7 +74,7 @@ D. 130 degrees
 ## Traps to call out
 - `wrong_total` at 1:50: choice C in worked example 1 uses 360 degrees as if it were the interior total.
 - `wrong_total` at 2:40: choice C in worked example 2 uses 720 degrees for exterior angles.
-- `wrong_quantity` at 2:40: choice A in worked example 2 stops at the exterior angle. (This code is mapped to other skills in traps.csv; its meaning fits exactly.)
+- `partial_step` at 2:40: choice A in worked example 2 stops at the exterior angle, one step early. (This code is mapped to other skills in traps.csv; its meaning fits exactly.)
 
 ## Visuals
 - 0:00 Blueprint grid background. A regular octagon (stop sign shape) and a regular 12-sided polygon side by side, each with one corner angle marked "?". Ace tilts his head at the corners, nonverbal.

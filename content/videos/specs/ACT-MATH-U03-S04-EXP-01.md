@@ -78,7 +78,7 @@ D. 225 degrees and 315 degrees
 - `missed_root` at 0:00 and 1:30: Ace stops at 30 degrees (choice C in worked example 1).
 - `wrong_angle` at 1:30: choice B in worked example 1 uses the 60 degree reference angle.
 - `sign_error` at 2:50: choice B in worked example 2 drops the negative sign.
-- `sign_error` at 2:50: choices C and D in worked example 2 use the wrong sign for the quadrants, so they land in the wrong pair.
+- `quadrant_sign` at 2:50: choices C and D in worked example 2 use the wrong pair of quadrants.
 
 ## Visuals
 - 0:00 Blueprint grid background. The hook equation. Ace taps a calculator, reads "30", and writes it down with a flourish.

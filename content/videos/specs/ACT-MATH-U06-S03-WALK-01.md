@@ -40,7 +40,7 @@ ACT-MATH-U06-S03-EXP-01.
 - Read the sign: positive means the real tree is taller than the model said, so the model predicted too low, by 1 foot.
 - Memory hook: actual first, like reality checking the model.
 - Domain: the model fits the years it was built from. Far outside them it can break: at y = 60 it predicts 3 + 72 = 75 feet, but nothing in the data says the tree keeps growing at the same rate for 60 years, so that prediction is not trustworthy. Negative years make no sense at all.
-- On the ACT: 4 choices. Residual questions often pair a number with a meaning, so check both the size and the direction.
+- On the ACT: 4 choices. A residual question may pair a number with a meaning, so check both the size and the direction.
 
 ## Worked examples
 ### The problem

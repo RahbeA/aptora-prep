@@ -52,7 +52,7 @@ D. 1,260
 - B: 40 is the exterior angle in degrees, one step short of the number of sides. C: 7 is 9 - 2, the number of triangles the polygon splits into, not the number of sides. D: 1,260 is the interior angle sum, in degrees, of the 9-sided polygon, not a count of sides.
 
 ## Traps to call out
-- `partial_step` at 1:20: choice B stops at the exterior angle. (This code is mapped to other skills in traps.csv; its meaning fits exactly.)
+- `partial_step` at 1:20: choice B stops at the exterior angle, one step early. (This code is mapped to other skills in traps.csv; its meaning fits exactly.)
 - `wrong_quantity` at 1:20: choices C and D give a different quantity from the same work. (Mapped to other skills in traps.csv; its meaning fits exactly.)
 
 ## Visuals

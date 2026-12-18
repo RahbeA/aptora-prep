@@ -98,7 +98,7 @@ D. 90 degrees and 90 degrees
 - `sign_error` at 5:00: choice B in Problem 1 drops the negative sign, and choice D flips the sign of k.
 - `wrong_transform_axis` at 6:40: choice A in Problem 2 turns in the wrong direction, and choice D flips over an axis instead of turning.
 - `wrong_total` at 8:10: choice C in Problem 3 uses 360 degrees for a pentagon's interior angles.
-- `partial_check` at 9:40: choices B and C in Problem 4 meet only the "neither is obtuse" condition. (This code is mapped to other skills in traps.csv; its meaning fits exactly.)
+- `partial_check` at 9:40: choice B in Problem 4 meets only the "neither is obtuse" condition. (This code is mapped to other skills in traps.csv; its meaning fits exactly.)
 
 ## Visuals
 - 0:00 Blueprint grid background. Four icons in a row: a parabola opening sideways, a dot with a curved turning arrow, a pentagon, and a signpost reading "IF ... THEN ...".

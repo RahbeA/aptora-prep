@@ -45,7 +45,7 @@ ACT-MATH-U05-S05-EXP-01.
 ## Worked examples
 ### The problem
 On screen: The battery life of a type of phone is normally distributed with a mean of 20 hours and a standard deviation of 2 hours. About what percent of these phones have a battery life between 18 and 24 hours?
-A. 13.5%
+A. 95%
 B. 34%
 C. 47.5%
 D. 81.5%
@@ -54,10 +54,10 @@ D. 81.5%
 - 20 to 24: half of 95% = 47.5%.
 - Total: 34% + 47.5% = 81.5%.
 - Answer: D (81.5%).
-- A: 13.5% is 47.5% - 34%, only the piece from 22 to 24. B: 34% is only the piece from 18 to 20. C: 47.5% is only the piece from 20 to 24.
+- A: 95% uses the whole 2-SD band for 18 to 24, but only the upper side reaches 2 SDs; the lower side stops at 1 SD. B: 34% is only the piece from 18 to 20. C: 47.5% is only the piece from 20 to 24.
 
 ## Traps to call out
-- `one_sided_band` at 0:55: using the whole 68% for the piece from 18 to 20, which is only one side of the mean, gives more than 100%.
+- `one_sided_band` at 0:55: choice A uses the whole 95% band, though only the side above the mean reaches 2 SDs.
 - `wrong_quantity` at 1:45: choices A, B and C each give one piece of the region, not the whole region from 18 to 24.
 
 ## Visuals
@@ -67,7 +67,7 @@ D. 81.5%
 - 0:55 The left piece (18 to 20) labeled "half of 68% = 34%".
 - 1:15 The right piece (20 to 24) labeled "half of 95% = 47.5%".
 - 1:30 "34% + 47.5% = 81.5%". Choice D highlighted.
-- 1:45 Red labels on the curve: the strip from 22 to 24 labeled "A: 13.5%", the left piece labeled "B: 34%", the right piece labeled "C: 47.5%".
+- 1:45 Red labels on the curve: a bracket over the whole 16 to 24 band labeled "A: 95%", the left piece labeled "B: 34%", the right piece labeled "C: 47.5%".
 - 2:30 Card: "On the ACT: 4 choices. Lopsided region? Cut at the mean."
 - 2:45 Recap: "Count SDs, cut at the mean, half of each band, add." Practice prompt card.
 

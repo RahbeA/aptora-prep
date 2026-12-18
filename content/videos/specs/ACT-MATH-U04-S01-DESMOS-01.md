@@ -74,7 +74,7 @@ Why the wrong choices are wrong:
 - D. 32: doubles 16 without taking its square root first.
 
 ## Traps to call out
-- `forgot_double` at 1:55: choice A stops at the distance from the center to one end.
+- `forgot_double` at 1:55: choice A stops at the distance from the center to one end. (This code is mapped to other skills in traps.csv; its meaning fits exactly.)
 - `forgot_root` at 1:55: choices C and D use 16, the squared distance.
 - `wrong_feature` at 1:30: reading the shorter (vertical) axis, 4, as the answer.
 

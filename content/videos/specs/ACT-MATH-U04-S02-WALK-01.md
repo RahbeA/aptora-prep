@@ -37,7 +37,7 @@ ACT-MATH-U04-S02-EXP-01.
 - Reflect over the y-axis: the mirror is the vertical axis, so the point jumps to the same distance on the other side. x changes sign, y stays: (-2, 3).
 - Translate 4 units down: subtract 4 from y, x stays: (-2, 3 - 4) = (-2, -1).
 - Order: translating first gives (2, -1), and then reflecting gives (-2, -1), the same point. That happens because the reflection only touches x and the slide only touches y. But a reflection over the y-axis and a slide 4 units right both touch x: reflect then slide sends (2, 3) to (-2, 3) and then (2, 3), while slide then reflect sends it to (6, 3) and then (-6, 3). Different images, so always follow the order given.
-- On the ACT: 4 choices. A quick sketch on scratch paper catches a flip over the wrong axis.
+- On the ACT: 4 choices. A quick sketch on paper catches a flip over the wrong axis.
 
 ## Worked examples
 ### The problem

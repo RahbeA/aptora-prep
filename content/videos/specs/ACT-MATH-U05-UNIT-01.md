@@ -75,14 +75,14 @@ D. 840
 ### Problem 3
 On screen: A student guesses at random on 2 multiple-choice questions. Each question has 4 answer choices, and exactly one choice is correct. What is the probability that the student gets at least one of the 2 questions right?
 A. 1/16
-B. 1/4
+B. 9/16
 C. 3/8
 D. 7/16
 - At least one right is the opposite of none right.
 - Wrong on one question: 3/4. Wrong on both: 3/4 x 3/4 = 9/16.
 - At least one right: 1 - 9/16 = 7/16.
 - Answer: D (7/16).
-- A: 1/16 is 1/4 x 1/4, both right. B: 1/4 is the chance for one question only. C: 3/8 is 2 x 1/4 x 3/4, exactly one right; it leaves out the case where both are right.
+- A: 1/16 is 1/4 x 1/4, both right. B: 9/16 is the chance of none right; it stops before subtracting from 1. C: 3/8 is 2 x 1/4 x 3/4, exactly one right; it leaves out the case where both are right.
 
 ### Problem 4
 On screen: A player pays $6 to roll a fair 4-sided die numbered 1 through 4. The player wins a number of dollars equal to twice the number rolled. What is the player's expected net gain per game?
@@ -113,10 +113,9 @@ D. 85
 - `wrong_operation` at 6:50: choice A in Problem 2 adds instead of multiplying.
 - `order_ignored` at 6:50: choice B in Problem 2 ignores that the president's role makes order count.
 - `order_matters` at 6:50: choice D in Problem 2 counts orders inside the committee.
-- `complement_error` at 8:20: in Problem 3, stopping at 9/16 (none right) instead of subtracting it from 1.
+- `complement_error` at 8:20: choice B in Problem 3 stops at 9/16 (none right) instead of subtracting it from 1.
 - `sign_error` at 9:50: choice B in Problem 4 flips the sign of the net gain.
 - `partial_step` at 9:50: choice D in Problem 4 stops before subtracting the cost.
-- `one_sided_band` at 11:20: in Problem 5, adding the whole 68% to the 50% below the mean gives 118%, more than all the scores.
 
 ## Visuals
 - 0:00 Blueprint grid background. Five small icons in a row: number tiles 1 to 9, a club roster, a quiz sheet, a 4-sided die, a bell curve.

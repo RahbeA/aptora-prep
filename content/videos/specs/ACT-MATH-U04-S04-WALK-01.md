@@ -37,7 +37,7 @@ ACT-MATH-U04-S04-EXP-01.
 - Step 2: rays EC and ED form the straight line CD, so angle CEB and angle BED form a linear pair: m angle CEB + m angle BED = 180 degrees. Same reason.
 - Step 3: both sums equal 180, so m angle AEC + m angle CEB = m angle CEB + m angle BED. Subtract m angle CEB from both sides: m angle AEC = m angle BED. Reason: subtraction property of equality. Equal measures mean the angles are congruent.
 - The angle CEB is the bridge: it appears in both linear pairs, which is why subtracting it works.
-- On the ACT: 4 choices. Proof questions usually ask for a missing step or reason, or for the argument that works.
+- On the ACT: 4 choices. A proof question may ask for a missing step or reason, or for the argument that works.
 
 ## Worked examples
 ### The problem
