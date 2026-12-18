@@ -10,6 +10,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -18,6 +19,7 @@ import validate_drafts as vd  # noqa: E402
 
 REF = "ACT-ENG-U90/ACT-ENG-U90-S01.json"
 PLAYBOOK = "BOTH-MATH-U00/BOTH-MATH-U00-S02.json"
+FAKE_ACT_CODE = "fake_act_only_code"
 
 
 class DraftCorruption(unittest.TestCase):
@@ -45,6 +47,20 @@ class DraftCorruption(unittest.TestCase):
         errs = "\n".join(self.errors())
         for n in needles:
             self.assertIn(n, errs)
+
+    def run_with_fake_act_code(self):
+        """Run the checks with an extra trap code listed only on an ACT-MATH skill, so these tests don't depend on
+        which real codes happen to be ACT-only in traps.csv."""
+        real = vd.Drafts.load_refs
+
+        def load_refs(d):
+            real(d)
+            act = next(s for s, r in d.skills.items()
+                       if r["test"] == "ACT" and r["section"] == "MATH" and not vd.is_strategy(r["unit_id"]))
+            d.traps.add(FAKE_ACT_CODE)
+            d.trap_skills[FAKE_ACT_CODE] = {act}
+
+        return mock.patch.object(vd.Drafts, "load_refs", load_refs)
 
     def first(self, lesson, kind):
         return next(q for q in lesson["questions"] if q["kind"] == kind)
@@ -254,21 +270,45 @@ class DraftCorruption(unittest.TestCase):
         l = self.load(PLAYBOOK)
         q = next(q for q in l["questions"] if q["kind"] == "mcq" and q.get("trap_codes"))
         k = next(iter(q["trap_codes"]))
-        q["trap_codes"][k] = "off_by_one"  # an ACT-only MATH code; the playbook is a BOTH lesson
+        q["trap_codes"][k] = FAKE_ACT_CODE  # listed only on an ACT-MATH skill; the playbook is a BOTH lesson
         self.save(l, PLAYBOOK)
         d = vd.Drafts(self.tmp)
-        d.run()
+        with self.run_with_fake_act_code():
+            d.run()
         self.assertEqual(d.errors, [])
-        self.assertTrue(any(f"question {q['slug']} choice {k}: trap code 'off_by_one'" in w and PLAYBOOK in w
+        self.assertTrue(any(f"question {q['slug']} choice {k}: trap code {FAKE_ACT_CODE!r}" in w and PLAYBOOK in w
                             for w in d.warnings), d.warnings)
+
+    def test_key_trap_warns(self):
+        l = self.load(PLAYBOOK)
+        q = next(q for q in l["questions"] if isinstance(q.get("key"), dict) and q["key"].get("trap"))
+        q["key"]["trap"] = FAKE_ACT_CODE
+        self.save(l, PLAYBOOK)
+        d = vd.Drafts(self.tmp)
+        with self.run_with_fake_act_code():
+            d.run()
+        self.assertEqual(d.errors, [])
+        self.assertTrue(any(f"question {q['slug']} choice key: trap code {FAKE_ACT_CODE!r}" in w for w in d.warnings),
+                        d.warnings)
+
+    def test_trap_step_warns(self):
+        l = self.load(PLAYBOOK)
+        i, st = next((i, st) for i, st in enumerate(l["steps"], 1) if st.get("kind") == "trap")
+        st["code"] = FAKE_ACT_CODE
+        self.save(l, PLAYBOOK)
+        d = vd.Drafts(self.tmp)
+        with self.run_with_fake_act_code():
+            d.run()
+        self.assertEqual(d.errors, [])
+        self.assertTrue(any(f"step {i} (trap): trap code {FAKE_ACT_CODE!r}" in w for w in d.warnings), d.warnings)
 
     def test_main_exits_0_with_warnings(self):
         l = self.load(PLAYBOOK)
         q = next(q for q in l["questions"] if q["kind"] == "mcq" and q.get("trap_codes"))
-        q["trap_codes"][next(iter(q["trap_codes"]))] = "off_by_one"
+        q["trap_codes"][next(iter(q["trap_codes"]))] = FAKE_ACT_CODE
         self.save(l, PLAYBOOK)
         out = io.StringIO()
-        with contextlib.redirect_stdout(out):
+        with self.run_with_fake_act_code(), contextlib.redirect_stdout(out):
             code = vd.main(["--root", str(self.tmp)])
         self.assertEqual(code, 0)
         self.assertIn("Warning: trap codes from another section", out.getvalue())
@@ -319,8 +359,8 @@ class TrapSection(unittest.TestCase):
     def test_strategy_units_may_mix_sections_but_not_tests(self):
         self.assertTrue(self.d.trap_fits("math_code", self.strategy_eng))
         self.d.trap_skills["sat_code"] = {s for s, r in self.d.skills.items() if r["test"] == "SAT"}
-        if self.d.trap_skills["sat_code"]:
-            self.assertFalse(self.d.trap_fits("sat_code", self.strategy_eng))
+        self.assertTrue(self.d.trap_skills["sat_code"], "the course map has no SAT skills")
+        self.assertFalse(self.d.trap_fits("sat_code", self.strategy_eng))
 
     def test_unknown_codes_are_left_to_the_unknown_code_error(self):
         self.assertTrue(self.d.trap_fits("made_up_trap", self.both_math))

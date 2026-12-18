@@ -315,7 +315,9 @@ class Drafts:
                     self.err(where, f"step {i} (desmos) has no title")
                 self.check_desmos(f"{where} step {i}", st)
             elif st["kind"] == "trap" and isinstance(st.get("code"), str) and lesson.get("skill_ids"):
-                self.check_trap_section(f"{where} step {i} (trap)", st["code"], lesson["skill_ids"][0])
+                # the spotlight teaches the lesson as a whole: the code may fit any of its skills
+                if not any(self.trap_fits(st["code"], s) for s in lesson["skill_ids"]):
+                    self.check_trap_section(f"{where} step {i} (trap)", st["code"], lesson["skill_ids"][0])
             elif st["kind"] == "cards":
                 self.err(where, f"step {i}: use the lesson's flashcards list; the deck is made when it loads")
         kinds = [st.get("kind") for st in steps if isinstance(st, dict)]
