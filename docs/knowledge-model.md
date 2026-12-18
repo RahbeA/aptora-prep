@@ -34,7 +34,7 @@ What reaches the model **today**, and what waits for Lane 2:
 - **Contract: grading is final only when the attempt is `submitted`.** `apply_attempt` locks the attempt row, re-reads its status, and does nothing (returns 0, writes no ledger rows) unless it is `submitted`. Before that, rows can still be ACT-DX1 autosaves (`correct=False` on every pick) or per-section grades in the T1 runner that the final submit can still change.
   - SAT-DX1 is graded only once, by `services.grade()` after the last module, so it has no per-module case to handle.
   - An abandoned attempt never updates knowledge.
-- Lane 2 calls it through `learning/hooks.py` `attempt_graded`, on commit, after `services.grade()`, `act_dx.finish()` and the T1 runner's `finish()`. Each of these sets `status = submitted` in the same transaction first, so those call sites need no change.
+- Once #29 (T1) lands, Lane 2 calls it through `learning/hooks.py` `attempt_graded`, on commit, after `services.grade()`, `act_dx.finish()` and the T1 runner's `finish()`. Until then, sitting answers don't update knowledge. Each of these sets `status = submitted` in the same transaction first, so those call sites need no change.
 - Until then, sitting answers simply don't update knowledge. That is safe; counting them before grading would be wrong.
 
 **The ledger.** `AppliedAnswer(answer unique)` records every `learning.Answer` that has been applied, on both paths. It makes the following idempotent:

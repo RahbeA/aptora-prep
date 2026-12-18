@@ -137,9 +137,9 @@ def apply_attempt(attempt):
 
     Contract: an attempt's grading is final only when the attempt is SUBMITTED. Before that, rows can still be
     autosaves (ACT-DX1 writes correct=False on every pick) or per-section grades that the final submit can
-    change, so this does nothing (returns 0) until the attempt, re-read under a row lock, is submitted. Lane 2
-    calls it after the final grade commits (learning/hooks.py attempt_graded: services.grade, act_dx.finish and
-    the T1 runner's finish). Calling it again is a no-op."""
+    change, so this does nothing (returns 0) until the attempt, re-read under a row lock, is submitted. Once
+    #29 (T1) lands, Lane 2 calls it after the final grade commits (learning/hooks.py attempt_graded:
+    services.grade, act_dx.finish and the T1 runner's finish). Calling it again is a no-op."""
     from learning.models import Answer, Attempt
 
     with transaction.atomic():
