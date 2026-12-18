@@ -11,8 +11,8 @@ logger = logging.getLogger(__name__)
 
 def _send(to, subject, body):
     try:
-        send_mail(subject=subject, message=body, from_email=settings.DEFAULT_FROM_EMAIL, recipient_list=[to])
-        return True
+        # 0 means nothing went out (e.g. the ops email switch is off): the caller must not count it as sent.
+        return send_mail(subject=subject, message=body, from_email=settings.DEFAULT_FROM_EMAIL, recipient_list=[to]) > 0
     except Exception:  # never let a mail outage break the request
         logger.exception("Could not send %r to %s", subject, to)
         return False
@@ -33,7 +33,7 @@ def send_invite(link, has_account):
         f"Hi {link.student_name},\n\n"
         f"{who} ({link.parent.email}) wants to see your progress on Aptora.\n\n"
         f"Nothing is shared unless you accept. You choose what they can see from this list, and you can change it or disconnect any time:\n{shared}\n\n"
-        "Tutor chats, notes and your individual answers are never shared.\n\n"
+        "Notes and your individual answers are never shared.\n\n"
         f"{step}\n{where}\n\n"
         f"This invite expires in {INVITE_DAYS} days. If you don't know {who}, you can ignore this email.\n"
     ))

@@ -57,7 +57,7 @@ cd /app/backend
 [ -n "${DATABASE_URL:-}" ] && echo "DATABASE_URL is set" || echo "DATABASE_URL is MISSING"
 ```
 
-It must print `DATABASE_URL is set`.
+From B2 on, it must print `DATABASE_URL is set`. Before B2 (for example in A5), the web service has no `DATABASE_URL` yet, so `DATABASE_URL is MISSING` is expected there and harmless.
 
 **Copying a file to the laptop.** With CLI 5.26 the `--service` option goes before `download`:
 
@@ -107,6 +107,7 @@ Pick the `course-ui` commit you approve, by its full SHA, with CI green. It must
 git fetch origin
 git log --oneline -5 origin/course-ui                      # choose the commit
 export SHA=<full 40-character sha you approve>
+git merge-base --is-ancestor "$SHA" origin/course-ui && echo "on course-ui" || echo "NOT on course-ui: pick a course-ui commit"
 git merge-base --is-ancestor "$(gh pr view 34 --json mergeCommit -q .mergeCommit.oid)" "$SHA" && echo "includes #34" || echo "MISSING #34: pick a later commit"
 gh api "repos/RahbeA/aptora-prep/commits/$SHA/check-runs" -q '.check_runs[] | "\(.name): \(.conclusion)"'   # all success
 git push origin "$SHA:refs/heads/production"
@@ -166,7 +167,7 @@ New services, such as the F8 cron jobs, can't use `railway.json` at all.
 
 This proves that the real data passes every check and tells you the real timings. The production copy lands on your laptop; delete it afterwards (the last command).
 
-Take a consistent copy while the site runs. In the **Railway shell** (after the setup lines):
+Take a consistent copy while the site runs. In the **Railway shell** (after the setup lines; here they print `DATABASE_URL is MISSING`, which is expected before B2):
 
 ```sh
 python -c 'import sqlite3; s = sqlite3.connect("file:/data/db.sqlite3?mode=ro", uri=True); d = sqlite3.connect("/data/rehearsal-copy.sqlite3"); s.backup(d); d.close(); print("ok")'
@@ -256,9 +257,17 @@ Inside the Railway shell, after the setup lines from section 1:
 ```sh
 echo "$SQLITE_PATH"; ls -l /data/                        # expect /data/db.sqlite3
 cd /app
-sh scripts/sqlite_to_postgres.sh /data/db.sqlite3 "$DATABASE_URL" /data/cutover > /data/cutover-load.log 2>&1; echo "exit code $?"
-grep -E "sha256|Preflight|Installed|Rows match|Sequence check|Error|problem" /data/cutover-load.log
+nohup sh -c 'sh scripts/sqlite_to_postgres.sh /data/db.sqlite3 "$DATABASE_URL" /data/cutover; echo "exit code $?"' > /data/cutover-load.log 2>&1 &
+tail -f /data/cutover-load.log                           # Ctrl-C stops watching, not the load
 ```
+
+The load runs in the background (`nohup … &`), so a dropped connection or a closed laptop lid doesn't kill it halfway. If the shell drops, open a new one (setup lines first) and run `tail -f /data/cutover-load.log` again. (`railway ssh --session` gives a tmux session instead, but it installs tmux in the container first, which may not work in this image; `nohup` needs nothing.) Wait for the `exit code` line, then:
+
+```sh
+grep -E "sha256|Preflight|Installed|Rows match|Sequence check|Error|problem|exit code" /data/cutover-load.log
+```
+
+If the load fails partway, the Postgres database holds part of the data. Empty it first ("Start the load again", section C), then run this step again.
 
 The load must end with `exit code 0` and show:
 - `Preflight OK`;
@@ -471,7 +480,7 @@ railway variable list --service "$WEB" --kv | cut -d= -f1 | grep -E '^(CUTOVER_H
 
 If you still must go back:
 1. Put the site in maintenance. In the Railway shell (setup lines first): `python manage.py maintenance on`. It takes effect within 10 seconds, with no deploy.
-2. Save the signups. In the same shell, export the whole waitlist from Postgres (the rows newer than B3's export are the new ones), then download it (section 1, "Copying a file to the laptop"):
+2. Save the signups. In the same shell, export the whole waitlist from Postgres (the rows newer than B4's export are the new ones), then download it (section 1, "Copying a file to the laptop"):
 
    ```sh
    python manage.py export_waitlist_csv /data/waitlist-after-golive.csv
@@ -576,7 +585,7 @@ It must end with `Restore drill passed`. The script:
 | Dec 28, evening | Railway → web service → **Deployments** shows no restarts. `/ops` → Errors is empty or explained. |
 | Dec 29 | A daily backup is listed on the Postgres service (D1). Run the restore drill (D3). |
 | Until Jan 15 | Merges into `course-ui` don't reach production. To update production, move the `production` branch on purpose, then check the deploy: `git push origin <approved-commit>:refs/heads/production`. |
-| Jan 15 (launch), first | **Reopen app sign-ups.** In `/ops` → Control, turn **New sign-ups** on. Or, in the Railway shell from `/app/backend`: `python manage.py shell -c 'from django.core.cache import cache; from ops.models import SiteConfig as S; c = S.objects.get(pk=1); c.signups_open = True; c.save(); cache.delete("ops:config"); print("signups_open", c.signups_open)'`, which must print `signups_open True`. Check from the laptop: `sh scripts/cutover_smoke.sh "$SITE" --signups open` must show `PASS  app sign-ups are open`. Then create a real account at `/app` to be sure. |
+| Jan 15 (launch), first | **Reopen app sign-ups.** In `/ops` → Control, turn **New sign-ups** on. Or, in the Railway shell (setup lines from runbook §1 first): `python manage.py shell -c 'from django.core.cache import cache; from ops.models import SiteConfig as S; c = S.objects.get(pk=1); c.signups_open = True; c.save(); cache.delete("ops:config"); print("signups_open", c.signups_open)'`, which must print `signups_open True`. Check from the laptop: `sh scripts/cutover_smoke.sh "$SITE" --signups open` must show `PASS  app sign-ups are open`. Then create a real account at `/app` to be sure. |
 | Jan 15 (launch) | After merging `course-ui` into `main`, point the service back at `main`: `railway service source connect --repo RahbeA/aptora-prep --branch main --service "$WEB"`. |
 | From Jan 5, if stable | Remove `SQLITE_PATH`. Keep the offline copy from B4. Then detach and delete the `/data` volume. Deleting it also deletes its backups, so download one more copy first (`railway service files --service "$WEB" download /data/db.sqlite3 ./db-final.sqlite3`). |
 

@@ -38,7 +38,7 @@ async function runBot(game: string): Promise<void> {
     TOWER_QUESTIONS: TrapQ[]; KART_QUESTIONS: Q[]; KART_SHORTCUTS: Q[]; BOAT_QUESTIONS: Q[]; BOSS_QUESTIONS: Q[]; BOSS_FINAL: Q; TRAPS: { name: string }[];
   };
   const K = (await load("/src/games/quick.ts")) as {
-    A_OR_B: Q[]; SPRINT: Q[][]; BEAT_ACE: (Q & { ace: number; trap: string; work: Work[] })[];
+    GRAMMAR_RIGHT: string[]; SPRINT: Q[][]; BEAT_ACE: (Q & { ace: number; trap: string; work: Work[] })[];
     TRAP_HUNT: { trap: string; work: Work[] }[]; trapName: (c: string) => string;
   };
   const all: Q[] = [...C.TOWER_QUESTIONS, ...C.KART_QUESTIONS, ...C.KART_SHORTCUTS, ...C.BOAT_QUESTIONS, ...C.BOSS_QUESTIONS, C.BOSS_FINAL, ...K.SPRINT.flat()];
@@ -56,10 +56,8 @@ async function runBot(game: string): Promise<void> {
     if (game === "A or B") {
       const pair = [...document.querySelectorAll<HTMLButtonElement>('button[aria-label^="A:"],button[aria-label^="B:"]')];
       if (pair.length !== 2 || pair[0].getAttribute("aria-disabled") === "true") return;
-      const prompt = (document.querySelector(".bg-navy .font-display") as HTMLElement | null)?.innerText ?? "";
-      const q = K.A_OR_B.find((x) => x.text === prompt);
-      const opts = pair.map((b) => b.getAttribute("aria-label")!.slice(3).split(",")[0]);
-      const i = q ? Math.max(0, opts.indexOf(q.options[q.answer])) : 0;
+      // Grammar pairs: the right answer is the sentence from the correctly punctuated list.
+      const i = Math.max(0, pair.findIndex((b) => K.GRAMMAR_RIGHT.some((r) => b.innerText.includes(r))));
       window.dispatchEvent(new KeyboardEvent("keydown", { key: i ? "ArrowRight" : "ArrowLeft", bubbles: true }));
       return;
     }

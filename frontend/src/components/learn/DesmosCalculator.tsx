@@ -1,5 +1,6 @@
 import { Calculator, GripHorizontal, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { clampPos } from "./desmosPanel.math";
 
 /**
  * The shared Desmos calculator: a "Calculator" button plus a panel.
@@ -38,10 +39,6 @@ const ERRORS: Record<string, string> = {
   "no-key": "The calculator isn't available right now.",
 };
 
-function clampPos(x: number, y: number, w: number) {
-  return { x: Math.min(Math.max(x, 88 - w), window.innerWidth - 80), y: Math.min(Math.max(y, 8), window.innerHeight - 48) };
-}
-
 export function DesmosCalculator({
   storageKey,
   hidden = false,
@@ -76,11 +73,20 @@ export function DesmosCalculator({
     frame.current?.contentWindow?.postMessage({ source: NS, ...msg }, window.location.origin);
   }, []);
 
+  // A smaller window (or a rotated tablet) mustn't strand a moved panel off screen.
+  useEffect(() => {
+    const onResize = () => setPos((p) => (p ? clampPos(p.x, p.y, window.innerWidth, window.innerHeight) : p));
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
   useEffect(() => {
     if (!mounted) return;
     const origin = window.location.origin;
+    let win: Window | null = null; // the frame's window, kept so its last "state" (sent as it unloads) still counts
     const onMessage = (event: MessageEvent) => {
-      if (event.origin !== origin || event.source !== frame.current?.contentWindow) return;
+      win = win ?? frame.current?.contentWindow ?? null;
+      if (event.origin !== origin || !win || event.source !== win) return;
       const d = event.data as Msg | null;
       if (!d || d.source !== NS) return;
       const cur = live.current;
@@ -98,7 +104,9 @@ export function DesmosCalculator({
       }
     };
     window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
+    // On unmount the frame saves its pending graph as it unloads (pagehide) and posts it; listen a moment
+    // longer so that last state reaches onGraph.
+    return () => void setTimeout(() => window.removeEventListener("message", onMessage), 1500);
   }, [mounted, storageKey, post]);
 
   // A new question: the frame saves the old one's graph, then shows this one's.
@@ -108,8 +116,8 @@ export function DesmosCalculator({
     post({ type: "load", tag, state: live.current.graph ?? null });
   }, [tag, status, post]);
 
-  // Leaving the page (or the section): save what's pending.
-  useEffect(() => () => post({ type: "flush" }), [post]);
+  // Leaving the page (or the section): the frame flushes on its own pagehide (see desmos.js), because a message
+  // posted now would arrive after the frame is gone.
 
   // The calculator measures itself; tell it when its panel becomes visible again.
   useEffect(() => {
@@ -144,7 +152,7 @@ export function DesmosCalculator({
     const target = e.currentTarget;
     target.setPointerCapture(e.pointerId);
     if (frame.current) frame.current.style.pointerEvents = "none"; // the iframe would swallow the moves
-    const move = (ev: PointerEvent) => setPos(clampPos(ev.clientX - dx, ev.clientY - dy, box.width));
+    const move = (ev: PointerEvent) => setPos(clampPos(ev.clientX - dx, ev.clientY - dy, window.innerWidth, window.innerHeight));
     const up = () => {
       target.removeEventListener("pointermove", move);
       target.removeEventListener("pointerup", up);
@@ -162,7 +170,7 @@ export function DesmosCalculator({
     const box = panel.current?.getBoundingClientRect();
     if (!d || !box) return;
     e.preventDefault();
-    setPos(clampPos(box.left + d[0], box.top + d[1], box.width));
+    setPos(clampPos(box.left + d[0], box.top + d[1], window.innerWidth, window.innerHeight));
   };
 
   if (!apiKey) return null;
