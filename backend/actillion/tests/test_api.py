@@ -306,7 +306,7 @@ class BoardsAndInvites(ApiBase):
         code = host.post(f"{API}/invite", format="json").json()["code"]
         guest = self.client_for()
         r = guest.get(f"/actillion/f/{code}/")
-        self.assertEqual((r.status_code, r["Location"]), (302, f"/actillion/?from={code}"))
+        self.assertEqual((r.status_code, r["Location"]), (302, f"/actillion?from={code}"))
         self.assertEqual(Friendship.objects.count(), 0)  # a link preview bot stops here
         guest.get(f"{API}/today")
         self.assertEqual(Friendship.objects.count(), 0)  # still no player: nothing to connect
