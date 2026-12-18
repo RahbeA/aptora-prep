@@ -27,7 +27,7 @@ def site_search(user, profile, text):
     if rows:
         groups.append({"key": "lessons", "label": "Lessons", "items": rows})
 
-    skills = list(Skill.objects.filter(Q(name__icontains=text) | Q(domain__name__icontains=text) | Q(description__icontains=text))
+    skills = list(Skill.objects.filter(domain__section__isnull=False).filter(Q(name__icontains=text) | Q(domain__name__icontains=text) | Q(description__icontains=text))
                   .select_related("domain__section").order_by("domain__section__order", "domain__order", "order")[:PER_GROUP])
     levels = dict(SkillMastery.objects.filter(user=user, skill__in=skills).values_list("skill_id", "level"))
     rows = [{"title": s.name, "meta": f"{course_title(s.domain.section)} · {LEVELS[levels.get(s.id, 0)]}", "to": f"/app/skills/{s.slug}"} for s in skills]

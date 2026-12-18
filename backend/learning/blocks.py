@@ -57,6 +57,14 @@ def _extra(step, allowed):
 VIDEO_PROVIDERS = ("youtube", "cloudflare", "mux")
 
 
+def _is_manifest_id(vid):
+    """A course video's manifest ID (e.g. ACT-MATH-U04-S02-EXP-01). The lesson shows it once the Video
+    table has its Mux playback ID; until then it's "coming soon"."""
+    from .models import Video
+
+    return Video.is_manifest_id(vid)
+
+
 def _video(step, ctx):
     errs = _extra(step, ("provider", "video_id", "minutes", "chapters", "captions_url", "practice", "steps"))
     if step.get("provider") not in VIDEO_PROVIDERS:
@@ -64,6 +72,8 @@ def _video(step, ctx):
     vid = step.get("video_id", "")
     if not isinstance(vid, str) or (vid and not re.fullmatch(r"[A-Za-z0-9_-]{4,64}", vid)):
         errs.append("has a video_id with characters a video id can't have (leave it empty for coming soon).")
+    elif _is_manifest_id(vid) and step.get("provider") != "mux":
+        errs.append("points to a manifest video (content/videos/manifest.csv), which plays through Mux: set provider to mux.")
     if not isinstance(step.get("minutes"), int) or not 1 <= step["minutes"] <= 60:
         errs.append("needs minutes from 1 to 60.")
     ch = step.get("chapters", [])
