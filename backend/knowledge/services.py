@@ -265,9 +265,6 @@ def record_round(user, game, round_id, results):
 
 # ---------- Backfill: rebuild one student's knowledge from scratch ----------
 
-DEFAULT_EVENT_CHOICES = 2
-
-
 def _replayable_answers(user):
     """The answers the live paths would have applied: standalone answers (practice, lesson checks...) and
     answers of submitted attempts. Autosaved or in-progress sitting answers are left out, as live."""
@@ -295,14 +292,16 @@ def rebuild_user(user, dry_run=False):
     with transaction.atomic():
         get_user_model().objects.select_for_update().filter(pk=user.pk).first()
         answers = _replayable_answers(user)
-        events = list(SkillEvent.objects.filter(user=user, applied=True).order_by("created_at", "id"))
+        events = list(SkillEvent.objects.filter(user=user, applied=True).select_related("round").order_by("created_at", "id"))
         timeline = sorted([((a.created_at, 0, a.pk), a) for a in answers] + [((e.created_at, 1, e.pk), e) for e in events],
                           key=lambda t: t[0])
         observations = []
         for _, item in timeline:
             if isinstance(item, SkillEvent):
                 if content.is_skill(item.skill):
-                    choices = DEFAULT_EVENT_CHOICES if item.choices is None else item.choices
+                    # Older rows have no `choices`: decide it the way live play does for a client that sent none.
+                    choices = item.choices if item.choices is not None else game_choices(
+                        item.round.game if item.round_id else None, None)
                     observations.append((item.skill, item.correct, 3, choices, GAME_WEIGHT, GAME_CEILING))
             else:
                 tags = content.question_tags(item.question)

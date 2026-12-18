@@ -146,10 +146,38 @@ class BackfillTests(TestCase):
         self.assertTrue(run.ok and run.finished_at)
         self.assertEqual((run.sent, run.triggered_by), (2, "test"))
 
-    def test_older_events_without_choices_replay_as_two_choice(self):
-        services.record_round(self.u, "a-or-b", uuid.uuid4(), [{"skill": COMMAS, "correct": True}])
-        SkillEvent.objects.update(choices=None)
-        services.rebuild_user(self.u)
-        self.assertAlmostEqual(SkillKnowledge.objects.get(user=self.u, skill=COMMAS).p_known,
-                               min(bkt.update(0.3, True, choices=2, weight=services.GAME_WEIGHT), services.GAME_CEILING),
-                               places=9)
+    def test_older_events_without_choices_replay_as_live_play_decides(self):
+        """A null `choices` replays as game_choices(game, None), the value live play uses when a client sends none."""
+        cases = {"a-or-b": 2, "beat-ace": 4, "percent-blitz": services.UPTO_DEFAULT_CHOICES}
+        mapped = {g: frozenset({COMMAS}) for g in cases}
+        with patch.object(content.FixtureProvider, "game_skills", mapped):
+            content.clear_cache()
+            for game, expected in cases.items():
+                SkillEvent.objects.all().delete()
+                SkillKnowledge.objects.all().delete()
+                services.record_round(self.u, game, uuid.uuid4(), [{"skill": COMMAS, "correct": True}])
+                live = SkillKnowledge.objects.get(user=self.u, skill=COMMAS).p_known
+                SkillEvent.objects.update(choices=None)
+                services.rebuild_user(self.u)
+                got = SkillKnowledge.objects.get(user=self.u, skill=COMMAS).p_known
+                self.assertAlmostEqual(got, live, places=9, msg=game)  # backfill matches live play
+                self.assertAlmostEqual(got, min(bkt.update(0.3, True, choices=expected, weight=services.GAME_WEIGHT),
+                                                services.GAME_CEILING), places=9, msg=game)
+        content.clear_cache()
+
+    def test_only_student_accounts_are_rebuilt(self):
+        parent = user("parent@example.com", role="parent")
+        services.observe(parent, FACTORING, True)
+        services.observe(self.u, FACTORING, True)
+        out = StringIO()
+        call_command("knowledge_backfill", yes=True, stdout=out)
+        self.assertIn("for 1 students", out.getvalue())
+        self.assertEqual(len(rows(parent)), 1)  # left alone
+        self.assertEqual(rows(self.u), [])  # rebuilt from nothing
+        with self.assertRaises(CommandError):
+            call_command("knowledge_backfill", yes=True, users=[parent.pk], stdout=StringIO())
+
+    def test_help_says_the_lock_pauses_that_students_writes(self):
+        from knowledge.management.commands.knowledge_backfill import Command
+
+        self.assertIn("pauses that student's knowledge writes", Command.help)

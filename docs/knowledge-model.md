@@ -468,11 +468,13 @@ Rebuilds knowledge from scratch, per student. It is used:
 
 ```
 python manage.py knowledge_backfill --dry-run           # counts only
-python manage.py knowledge_backfill --yes               # every student with answers, events or knowledge rows
+python manage.py knowledge_backfill --yes               # every student account (profile role "student") with answers, events or knowledge rows
 python manage.py knowledge_backfill --yes --user 12     # one student (repeatable)
 ```
 
-For each student, `services.rebuild_user`, in one transaction with the student's row locked:
+Only accounts whose profile role is `student` are rebuilt; naming another account with `--user` is refused.
+
+For each student, `services.rebuild_user`, in one transaction with the student's row locked. The lock pauses that student's knowledge writes (answers, game rounds) until their rebuild finishes; other students aren't affected. The command's help says so.
 1. Collect the answers the live paths would apply:
    - standalone answers (practice, lesson checks, review);
    - answers of **submitted** attempts.
@@ -488,7 +490,7 @@ It never patches incrementally, so knowledge from a deleted answer goes away. A 
 
 Answers within a submitted sitting replay at their own times, not at the submit time. With no other evidence in between, that is the same order as live.
 
-`SkillEvent.choices` (new, nullable) stores what the round posted, so replays use the same guess floor. Rows from before it replay as 2-choice, the posting default.
+`SkillEvent.choices` (new, nullable) stores the value `game_choices` decided for the round, so replays use the same guess floor. Rows from before it replay with `game_choices(game, None)`, the value live play uses when a client sends none (2 for a-or-b, 4 for beat-ace, 3 for an up-to-4 game), so the backfill matches live (`test_older_events_without_choices_replay_as_live_play_decides`).
 
 Every real run records a `JobRun` (`knowledge_backfill`). A run without `--yes` or `--dry-run` refuses.
 
