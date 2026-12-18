@@ -1,0 +1,527 @@
+{
+  "slug": "both-math-checking-answer-choices-by-graphing",
+  "title": "Checking answer choices by graphing",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U00",
+  "skill_ids": [
+    "BOTH-MATH-U00-S09"
+  ],
+  "behaviors": [
+    "desmos_underused",
+    "careless_errors",
+    "trap_prone"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U00-S09-EXP-01",
+    "BOTH-MATH-U00-S09-DESMOS-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "One matching number isn't proof.",
+      "code": "partial_check",
+      "body": "To test 'which is equivalent', students plug in one number, see a match, and stop. A wrong choice can match at one x-value and miss everywhere else.",
+      "wrong": [
+        {
+          "m": "Which is equivalent to (x + 2)(x - 3)?"
+        },
+        {
+          "m": "x = 0: original (2)(-3) = -6, and x^2 - 6 gives -6"
+        },
+        {
+          "m": "So x^2 - 6",
+          "note": "one input can't tell the choices apart"
+        }
+      ],
+      "right": [
+        {
+          "m": "Graph y = (x+2)(x-3) and y = x^2 - 6"
+        },
+        {
+          "m": "They separate, so x^2 - 6 is out"
+        },
+        {
+          "m": "x^2 - x - 6 lands exactly on the original"
+        }
+      ],
+      "bad": 2,
+      "fix": [
+        "Equivalent means equal for every x.",
+        {
+          "t": "In Desmos",
+          "d": "the right choice hides exactly under the original's graph."
+        },
+        {
+          "t": "By hand",
+          "d": "test at least two inputs, or expand."
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Equivalent expressions have the same graph.",
+      "body": [
+        "Two expressions are equivalent when they give the same output for every input, so their graphs are identical.",
+        "Type the original as y = (original) on line 1. Type each choice as y = (choice) on its own line. The equivalent choice disappears into the original's graph; the others separate somewhere.",
+        "Each line has a colored circle on its left. Click it to hide or show that graph, so you can test the choices one at a time. To double-check, make a table (+ menu, table) with a few x_1 values and compare the outputs."
+      ],
+      "aside": "**On the SAT:** Desmos is built into Bluebook for the whole Math section, with a graphing and a scientific mode. **On the ACT:** online testers have Desmos built into the Math section; paper testers bring an approved handheld calculator, so expand by hand, or plug in two or three different numbers."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Checking answer choices by graphing",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U00-S09-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Equivalent means the same output for every x.",
+        "Same output everywhere means the same graph.",
+        "One matching input doesn't prove anything."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Desmos keystrokes: Checking answer choices by graphing",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U00-S09-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type the original on line 1 and each choice on its own line.",
+        "Hide the choices, then show them one at a time.",
+        "Keep the one that lands exactly on the original."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A linear one first.",
+      "setup": {
+        "lines": [
+          "Which of the following is equivalent to 3(x - 4) + 2x?",
+          "A) 5x - 4   B) 5x - 12   C) 3x - 10   D) 5x + 12"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Line 1: the original.",
+          "m": "y = 3(x - 4) + 2x"
+        },
+        {
+          "t": "Lines 2 to 5: the choices. Show them one at a time.",
+          "m": "Only y = 5x - 12 lands on line 1"
+        },
+        {
+          "t": "By hand: distribute, then combine.",
+          "m": "3x - 12 + 2x = 5x - 12"
+        },
+        {
+          "t": "Answer.",
+          "m": "B) 5x - 12"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two choices match at x = 0.",
+      "setup": {
+        "lines": [
+          "Which of the following is equivalent to (3x - 2)^2 - (x + 1)^2?",
+          "A) 8x^2 - 10x + 5   B) 8x^2 + 3   C) 8x^2 - 14x + 3   D) 8x^2 - 14x + 5"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Plug in x = 0 and you get 3 for the original and for B. That's not enough.",
+          "m": "(-2)^2 - 1^2 = 3"
+        },
+        {
+          "t": "Graph y = (3x-2)^2 - (x+1)^2 and each choice.",
+          "m": "B crosses the original only at x = 0"
+        },
+        {
+          "t": "C hides exactly under the original. A and D separate.",
+          "m": "C) 8x^2 - 14x + 3"
+        },
+        {
+          "t": "By hand: expand and subtract every term.",
+          "m": "9x^2 - 12x + 4 - (x^2 + 2x + 1) = 8x^2 - 14x + 3"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Find the choice that hides.",
+      "prompt": "Which of the following is equivalent to (x + 4)(x - 1) - 2x(x - 3)? A) -x^2 - 3x - 4  B) -x^2 + 9x - 4  C) 3x^2 - 3x - 4  D) -x^2 + 9x + 4. The original is on line 1. Type each choice as y = (choice), and keep only the one that lands exactly on line 1.",
+      "expressions": [
+        {
+          "latex": "y=\\left(x+4\\right)\\left(x-1\\right)-2x\\left(x-3\\right)"
+        }
+      ],
+      "viewport": {
+        "xmin": -2,
+        "xmax": 11,
+        "ymin": -16,
+        "ymax": 20
+      },
+      "steps": [
+        "Line 1 shows a downward parabola with its top near (4.5, 16.25).",
+        "On lines 2 to 5 type y=-x^2-3x-4, y=-x^2+9x-4, y=3x^2-3x-4 and y=-x^2+9x+4 (press the right arrow after each exponent).",
+        "Click the colored circles to show one choice at a time. A and C bend away; D runs parallel, 8 units above.",
+        "Only y = -x^2 + 9x - 4 lands exactly on line 1. Delete the other three."
+      ],
+      "check": {
+        "type": "expression",
+        "answer": "y=-x^{2}+9x-4"
+      },
+      "when_faster": "Desmos wins when expanding takes several steps or has a minus sign in front of a bracket; when the expansion is one short distribution, doing it by hand is faster."
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s09-check-cross"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s09-check-steps"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s09-check-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s09-check-sights"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Checking choices check",
+      "skills": [
+        "BOTH-MATH-U00-S09"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Checking choices in Desmos",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Equivalent",
+              "d": "same output for every x, so the same graph"
+            },
+            {
+              "t": "Set up",
+              "d": "original on line 1, each choice as y = (choice) on its own line"
+            },
+            {
+              "t": "Toggle",
+              "d": "click a line's colored circle to hide or show it"
+            },
+            {
+              "t": "One match isn't proof",
+              "d": "graphs that cross once agree at one x only",
+              "ex": "(x + 2)^2 and x^2 + 4 both give 4 at x = 0"
+            },
+            {
+              "t": "Table check",
+              "d": "x_1 values in a table, then compare the outputs"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "slug": "both-math-u00-s09-check-cross",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S09",
+      "difficulty": 2,
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "est_seconds": 40,
+      "prompt": "You graph an original expression and answer choice B in Desmos. The two graphs cross at exactly one point and then separate. What does that tell you?",
+      "choices": [
+        "B is equivalent to the original",
+        "B is equivalent only for positive x",
+        "B is not equivalent: equivalent expressions have the same graph everywhere",
+        "You need to zoom out before you can decide"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_check",
+        "1": "partial_check"
+      },
+      "feedback": {
+        "0": "Matching at one point isn't enough. Equivalent graphs match everywhere.",
+        "1": "If the graphs separate anywhere, the expressions aren't equivalent.",
+        "3": "Once two graphs separate, you already know they aren't the same."
+      },
+      "explanation": "Equivalent expressions give the same output for every x, so their graphs are identical. One crossing means they agree at just one x-value."
+    },
+    {
+      "slug": "both-math-u00-s09-check-steps",
+      "kind": "order",
+      "skill_id": "BOTH-MATH-U00-S09",
+      "difficulty": 1,
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "est_seconds": 40,
+      "prompt": "Put the steps for checking 'which expression is equivalent' in Desmos in order.",
+      "data": {
+        "items": [
+          "Type each answer choice as y = (choice) on its own line",
+          "Type the original as y = (original) on line 1",
+          "Keep the choice whose graph lands exactly on the original",
+          "Hide the choices, then show them one at a time"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          0,
+          3,
+          2
+        ]
+      },
+      "explanation": "Original first, then the choices. Clicking each line's colored circle hides or shows its graph, so you can test one choice at a time."
+    },
+    {
+      "slug": "both-math-u00-s09-check-spot",
+      "kind": "spot_mistake",
+      "skill_id": "BOTH-MATH-U00-S09",
+      "difficulty": 2,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 60,
+      "prompt": "A student checks whether (x + 3)^2 + 2x is equivalent to x^2 + 9. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Original: (x + 3)^2 + 2x. Choice: x^2 + 9. Are they equivalent?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Plug in x = 0 to the original",
+            "m": "(0 + 3)^2 + 2(0) = 9"
+          },
+          {
+            "t": "Plug in x = 0 to the choice",
+            "m": "0^2 + 9 = 9"
+          },
+          {
+            "t": "Compare",
+            "m": "They match, so the expressions are equivalent"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "One match isn't proof: at x = 1 the original is 18 and x^2 + 9 is 10, so they are not equivalent",
+        "trap": "partial_check"
+      },
+      "explanation": "Steps 1 and 2 are correct arithmetic. Step 3 jumps to a conclusion from one input. The original expands to x^2 + 8x + 9. In Desmos the two parabolas touch only at x = 0."
+    },
+    {
+      "slug": "both-math-u00-s09-check-sights",
+      "kind": "match",
+      "skill_id": "BOTH-MATH-U00-S09",
+      "difficulty": 1,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 40,
+      "prompt": "Match what you see in Desmos to what it means.",
+      "data": {
+        "left": [
+          "The choice's graph disappears exactly under the original",
+          "The two graphs cross at one point only",
+          "The choice's graph is the original moved straight up"
+        ],
+        "right": [
+          "Not equivalent: the constant term is off",
+          "Equivalent",
+          "Equivalent only at x = 0",
+          "Not equivalent: they agree at only one x-value"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "explanation": "Same graph means equivalent. A single crossing means one matching x-value. A straight up or down shift means the outputs always differ by the same number, so only the constant is wrong."
+    },
+    {
+      "slug": "both-math-u00-s09-mastery-1",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S09",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 60,
+      "prompt": "Which of the following is equivalent to (2x - 5)(x + 3)?",
+      "choices": [
+        "2x^2 - 15",
+        "2x^2 - x - 15",
+        "2x^2 + 11x - 15",
+        "2x^2 + x - 15"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "dropped_term",
+        "1": "sign_error",
+        "2": "sign_error"
+      },
+      "feedback": {
+        "0": "This drops the middle terms 6x and -5x.",
+        "1": "6x - 5x is +x, not -x.",
+        "2": "This adds 6x and 5x. The middle terms are 6x and -5x, which add to x."
+      },
+      "explanation": "Graph y=(2x-5)(x+3) and each choice; only 2x^2 + x - 15 lands on it. By hand: 2x^2 + 6x - 5x - 15 = 2x^2 + x - 15."
+    },
+    {
+      "slug": "both-math-u00-s09-mastery-2",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S09",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 60,
+      "prompt": "Which of the following is equivalent to 4(x - 2)^2 - 3?",
+      "choices": [
+        "4x^2 - 16x + 13",
+        "4x^2 + 13",
+        "4x^2 - 16x + 1",
+        "16x^2 - 64x + 61"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "dropped_term",
+        "2": "distribution_error",
+        "3": "distribution_error"
+      },
+      "feedback": {
+        "1": "(x - 2)^2 is not x^2 + 4. It has a middle term, -4x.",
+        "2": "The 4 has to multiply the +4 too: 4 times 4 is 16, and 16 - 3 = 13.",
+        "3": "This puts the 4 inside the square, as (4x - 8)^2. The 4 multiplies after squaring."
+      },
+      "explanation": "(x - 2)^2 = x^2 - 4x + 4, so 4(x^2 - 4x + 4) - 3 = 4x^2 - 16x + 13. In Desmos, only that choice lands exactly on y = 4(x-2)^2 - 3."
+    },
+    {
+      "slug": "both-math-u00-s09-mastery-3",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S09",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 60,
+      "prompt": "Which of the following is equivalent to (x + 5)^2 - (x - 5)^2?",
+      "choices": [
+        "0",
+        "50",
+        "20x",
+        "2x^2 + 50"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "dropped_term",
+        "1": "distribution_error",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "This squares each part separately, x^2 + 25 both times, and drops the 10x terms.",
+        "1": "The minus has to reach every term of (x - 5)^2: -(x^2 - 10x + 25) = -x^2 + 10x - 25.",
+        "3": "This adds the squares instead of subtracting."
+      },
+      "explanation": "x^2 + 10x + 25 - (x^2 - 10x + 25) = 20x. In Desmos the original graphs as a straight line through the origin, and only y = 20x lands on it."
+    },
+    {
+      "slug": "both-math-u00-s09-mastery-4",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S09",
+      "difficulty": 4,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 75,
+      "prompt": "For x not equal to -3, which of the following is equivalent to (2x^2 + 7x + 3)/(x + 3)?",
+      "choices": [
+        "2x - 1",
+        "2x + 1",
+        "2x + 3",
+        "x + 1"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error"
+      },
+      "feedback": {
+        "0": "Check the sign: (2x - 1)(x + 3) = 2x^2 + 5x - 3.",
+        "2": "(2x + 3)(x + 3) = 2x^2 + 9x + 9, not the numerator.",
+        "3": "(x + 1)(x + 3) = x^2 + 4x + 3. The leading 2 is missing."
+      },
+      "explanation": "2x^2 + 7x + 3 = (2x + 1)(x + 3), so the fraction is 2x + 1. In Desmos, y=(2x^2+7x+3)/(x+3) looks like a line, and only y=2x+1 lands on it."
+    },
+    {
+      "slug": "both-math-u00-s09-mastery-5",
+      "kind": "spr",
+      "skill_id": "BOTH-MATH-U00-S09",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 60,
+      "prompt": "In Desmos you graph y = (x + 2)^2 and y = x^2 + 4. The graphs meet at exactly one point. What is the x-coordinate of that point?",
+      "spr_answers": [
+        "0"
+      ],
+      "explanation": "(x + 2)^2 = x^2 + 4x + 4, so the graphs meet where x^2 + 4x + 4 = x^2 + 4, which means 4x = 0 and x = 0. That's why plugging in x = 0 alone would wrongly make these look equivalent."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What do equivalent expressions look like in Desmos?",
+      "back": "The same graph: one hides exactly under the other."
+    },
+    {
+      "front": "How do you hide one graph in Desmos?",
+      "back": "Click the colored circle to the left of its line."
+    },
+    {
+      "front": "Is one matching input enough to prove two expressions equivalent?",
+      "back": "No. They must match for every x.",
+      "example": "x^2 + 1 and (x + 1)^2 + 2x both give 1 at x = 0, but not at x = 1."
+    },
+    {
+      "front": "A choice's graph is the original shifted up. What's wrong with it?",
+      "back": "Its constant term is off."
+    }
+  ]
+}

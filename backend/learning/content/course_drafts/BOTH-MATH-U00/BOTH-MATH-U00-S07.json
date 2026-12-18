@@ -1,0 +1,565 @@
+{
+  "slug": "both-math-inequalities-and-shading",
+  "title": "Inequalities and shading",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U00",
+  "skill_ids": [
+    "BOTH-MATH-U00-S07"
+  ],
+  "behaviors": [
+    "desmos_underused",
+    "trap_prone",
+    "careless_errors"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U00-S07-EXP-01",
+    "BOTH-MATH-U00-S07-DESMOS-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A solution has to pass every inequality.",
+      "code": "partial_check",
+      "body": "In a system, students test the first inequality, see 'true', and pick that choice. The answer has to make every inequality true, so it must sit where all the shadings overlap.",
+      "wrong": [
+        {
+          "m": "y > x - 2: is (5, 4) a solution? 4 > 3, true"
+        },
+        {
+          "m": "So (5, 4) is the answer",
+          "note": "never checked the second inequality"
+        }
+      ],
+      "right": [
+        {
+          "m": "y > x - 2: 4 > 3, true"
+        },
+        {
+          "m": "x + 2y <= 10: 5 + 8 = 13, and 13 <= 10 is false"
+        },
+        {
+          "m": "(5, 4) is not a solution"
+        }
+      ],
+      "bad": 1,
+      "fix": [
+        "Test every inequality, not just the first one.",
+        {
+          "t": "In Desmos",
+          "d": "the answer sits in the overlap, where the shadings stack up darker."
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Desmos shades where the inequality is true.",
+      "body": [
+        "An inequality like y > 2x + 1 is true for a whole region of points. Desmos draws the boundary line and shades the side where the statement is true.",
+        "**Strict** (< or >): dashed boundary, so points on the line are not solutions. **Non-strict** (<= or >=): solid boundary, so points on the line are solutions. When you type <= in Desmos, it turns into ≤.",
+        "For a system, the solutions are where all the shadings overlap. Type each answer choice as a point, like (2,3), and see which one lands in the overlap. A point sitting on a boundary is hard to judge by eye, so plug it in."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "You type",
+            "Boundary",
+            "Points on the line count?"
+          ],
+          "rows": [
+            [
+              "y<2x+1",
+              "dashed",
+              "no"
+            ],
+            [
+              "y<=2x+1",
+              "solid",
+              "yes"
+            ],
+            [
+              "y>2x+1",
+              "dashed",
+              "no"
+            ],
+            [
+              "y>=2x+1",
+              "solid",
+              "yes"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the SAT:** Desmos is built into Bluebook for the whole Math section, with a graphing and a scientific mode. **On the ACT:** online testers have Desmos built into the Math section; paper testers bring an approved handheld calculator, so test each answer choice in every inequality by hand."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Inequalities and shading",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U00-S07-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "The shading is every point that makes the inequality true.",
+        "< and > draw a dashed line; <= and >= draw a solid one.",
+        "In a system, the answer is where all the shadings overlap."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Desmos keystrokes: Inequalities and shading",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U00-S07-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type each inequality on its own line.",
+        "Type each answer choice as a point.",
+        "Pick the point in the overlap, and check any point on a boundary by hand."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A point on a solid line.",
+      "setup": {
+        "lines": [
+          "y <= 2x + 1",
+          "Is the point (3, 7) a solution?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Type y<=2x+1. Desmos draws a solid line and shades below it.",
+          "m": "y ≤ 2x + 1"
+        },
+        {
+          "t": "Type (3,7). It lands right on the line, so check it by hand.",
+          "m": "2(3) + 1 = 7"
+        },
+        {
+          "t": "7 <= 7 is true. Solid line means points on it count.",
+          "m": "Yes, (3, 7) is a solution."
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Four choices, one overlap.",
+      "setup": {
+        "lines": [
+          "y > x - 3",
+          "x + 2y <= 8",
+          "Which point (x, y) is a solution to the system?",
+          "A) (0, 5)   B) (3, 0)   C) (2, 3)   D) (6, 4)"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Type y>x-3 (dashed, shaded above) and x+2y<=8 (solid, shaded below).",
+          "m": "Overlap: above the dashed line, on or below the solid one"
+        },
+        {
+          "t": "Type the four points. A and D sit in only the first shading.",
+          "m": "A: 0 + 10 = 10, not <= 8.  D: 6 + 8 = 14, not <= 8."
+        },
+        {
+          "t": "B and C sit on boundary lines. Check them by hand.",
+          "m": "B: 0 > 3 - 3 = 0 is false (dashed line)."
+        },
+        {
+          "t": "C is on the solid line, so it counts.",
+          "m": "C: 3 > -1, true; 2 + 6 = 8 <= 8, true."
+        },
+        {
+          "t": "Only C passes both.",
+          "m": "Answer: C) (2, 3)"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Find the point in the overlap.",
+      "prompt": "Which point (x, y) is a solution to the system y < -2x + 7 and y >= x - 2? A) (2, 3)  B) (0, 8)  C) (1, 4)  D) (-1, -4). The system is already graphed. Type all four points, then leave only the solution plotted.",
+      "expressions": [
+        {
+          "latex": "y<-2x+7"
+        },
+        {
+          "latex": "y\\ge x-2"
+        }
+      ],
+      "viewport": {
+        "xmin": -4,
+        "xmax": 6,
+        "ymin": -6,
+        "ymax": 10
+      },
+      "steps": [
+        "Look at the graph: y < -2x + 7 has a dashed line shaded below; y >= x - 2 has a solid line shaded above. The overlap is the darker region.",
+        "On new lines type (2,3), (0,8), (1,4) and (-1,-4).",
+        "(0, 8) sits above the dashed line, outside the first shading. (-1, -4) sits below the solid line, outside the second.",
+        "(2, 3) sits exactly on the dashed line: 3 < -4 + 7 = 3 is false, so it doesn't count.",
+        "(1, 4) is inside the overlap: 4 < 5 and 4 >= -1. Delete the other three points."
+      ],
+      "check": {
+        "type": "point",
+        "answer": [
+          1,
+          4
+        ]
+      },
+      "when_faster": "Desmos wins when there are two or more inequalities and four points to test, because one look shows the overlap; one inequality and one point is faster by hand, and any point on a boundary needs a by-hand check."
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s07-check-boundaries"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s07-check-dashed"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s07-check-steps"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s07-check-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Inequalities and shading check",
+      "skills": [
+        "BOTH-MATH-U00-S07"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Inequalities in Desmos",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Shading",
+              "d": "every point that makes the inequality true"
+            },
+            {
+              "t": "< or >",
+              "d": "dashed line: points on it are not solutions"
+            },
+            {
+              "t": "<= or >=",
+              "d": "solid line: points on it are solutions",
+              "ex": "type <= and Desmos shows ≤"
+            },
+            {
+              "t": "Systems",
+              "d": "the answer is in the overlap of all the shadings"
+            },
+            {
+              "t": "Answer choices",
+              "d": "type each as a point; plug in any point on a boundary"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "slug": "both-math-u00-s07-check-boundaries",
+      "kind": "match",
+      "skill_id": "BOTH-MATH-U00-S07",
+      "difficulty": 1,
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "est_seconds": 40,
+      "prompt": "Match each inequality to how Desmos draws it.",
+      "data": {
+        "left": [
+          "y < 2x + 1",
+          "y <= 2x + 1",
+          "y > 2x + 1",
+          "y >= 2x + 1"
+        ],
+        "right": [
+          "Solid line, shaded above",
+          "Dashed line, shaded below",
+          "Solid line, no shading",
+          "Solid line, shaded below",
+          "Dashed line, shaded above"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "explanation": "< and > get a dashed line (points on it don't count); <= and >= get a solid line (points on it count). 'y less than' shades below the line and 'y greater than' shades above it. A solid line with no shading is an equation, y = 2x + 1."
+    },
+    {
+      "slug": "both-math-u00-s07-check-dashed",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S07",
+      "difficulty": 2,
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "est_seconds": 40,
+      "prompt": "In Desmos, a point lands exactly on the dashed boundary of y > -3x + 2. Which statement is true?",
+      "choices": [
+        "It is a solution, because it touches the shaded region",
+        "It is not a solution: on the line y equals -3x + 2, and > needs y to be greater",
+        "It is a solution only if its x-coordinate is positive",
+        "You can't tell until you zoom in further"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_inequality"
+      },
+      "feedback": {
+        "0": "Touching isn't enough. On the line, y equals -3x + 2, which fails 'greater than'.",
+        "2": "The sign of x doesn't matter. Every point on a dashed boundary fails a strict inequality.",
+        "3": "Zooming won't change the rule. Plug the point in: equal means not a solution for > or <."
+      },
+      "explanation": "A dashed line marks a strict inequality. Points on it make the two sides equal, and 'greater than' rules out equal, so a point on a dashed boundary is never a solution."
+    },
+    {
+      "slug": "both-math-u00-s07-check-steps",
+      "kind": "order",
+      "skill_id": "BOTH-MATH-U00-S07",
+      "difficulty": 1,
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "est_seconds": 40,
+      "prompt": "Put the Desmos steps for a 'which point is a solution' question in order.",
+      "data": {
+        "items": [
+          "Type each answer choice as a point, like (2,3)",
+          "Type each inequality on its own line",
+          "Plug any point that sits on a boundary into the inequalities by hand",
+          "Find the point in the overlap of all the shadings"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          0,
+          3,
+          2
+        ]
+      },
+      "explanation": "Graph the system first, then the choices. The answer sits where every shading overlaps. Boundary points are hard to judge by eye, so finish with a quick plug-in."
+    },
+    {
+      "slug": "both-math-u00-s07-check-spot",
+      "kind": "spot_mistake",
+      "skill_id": "BOTH-MATH-U00-S07",
+      "difficulty": 2,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 60,
+      "prompt": "A student checks whether (2, 3) solves this system. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "y >= x + 1",
+            "y < 5 - x",
+            "Is (2, 3) a solution?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "First inequality",
+            "m": "3 >= 2 + 1, so 3 >= 3: true"
+          },
+          {
+            "t": "Second inequality",
+            "m": "3 < 5 - 2, so 3 < 3: true, since the point is on the line"
+          },
+          {
+            "t": "Conclusion",
+            "m": "(2, 3) is a solution"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "3 < 3 is false, so (2, 3) is not a solution",
+        "trap": "wrong_inequality"
+      },
+      "explanation": "Step 1 is right: >= allows equal, so 3 >= 3 is true. Step 2 is wrong: 3 < 3 is false. The point sits on the dashed line of y < 5 - x, and a strict inequality doesn't include its line."
+    },
+    {
+      "slug": "both-math-u00-s07-mastery-1",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S07",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 75,
+      "prompt": "y <= -x + 6\ny > 2x - 3\nWhich point (x, y) is a solution to the system of inequalities above?",
+      "choices": [
+        "(3, 3)",
+        "(0, 7)",
+        "(1, 5)",
+        "(4, 1)"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_inequality",
+        "1": "partial_check",
+        "3": "partial_check"
+      },
+      "feedback": {
+        "0": "3 > 2(3) - 3 = 3 is false. (3, 3) sits on the dashed line of the second inequality.",
+        "1": "7 > -3 is true, but 7 <= 0 + 6 is false. Check every inequality.",
+        "3": "1 <= 2 is true, but 1 > 5 is false. Check every inequality."
+      },
+      "explanation": "Graph both inequalities and type the four points. (1, 5) sits on the solid line of y <= -x + 6 and inside the other shading. By hand: 5 <= -1 + 6 = 5, true (equal is allowed); 5 > 2(1) - 3 = -1, true."
+    },
+    {
+      "slug": "both-math-u00-s07-mastery-2",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S07",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 75,
+      "prompt": "y > x^2 - 4\ny <= x + 2\nWhich point (x, y) is a solution to the system of inequalities above?",
+      "choices": [
+        "(-2, 0)",
+        "(2, 1)",
+        "(3, 6)",
+        "(0, -5)"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_inequality",
+        "2": "partial_check",
+        "3": "partial_check"
+      },
+      "feedback": {
+        "0": "0 > (-2)^2 - 4 = 0 is false. The point is on the dashed parabola, so it doesn't count.",
+        "2": "6 > 5 is true, but 6 <= 5 is false. Check the second inequality too.",
+        "3": "-5 <= 2 is true, but -5 > -4 is false. Check the first inequality too."
+      },
+      "explanation": "In Desmos the solutions sit above the dashed parabola and on or below the solid line. (2, 1) is there. By hand: 1 > 4 - 4 = 0, true; 1 <= 2 + 2 = 4, true."
+    },
+    {
+      "slug": "both-math-u00-s07-mastery-3",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S07",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 50,
+      "prompt": "A student's Desmos graph shows a solid line through (0, 2) and (1, 5), with the region above the line shaded. Which inequality did the student type?",
+      "choices": [
+        "y > 3x + 2",
+        "y <= 3x + 2",
+        "y >= 3x + 2",
+        "y >= 2x + 3"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_inequality",
+        "1": "wrong_inequality",
+        "3": "wrong_feature"
+      },
+      "feedback": {
+        "0": "> draws a dashed line. This line is solid.",
+        "1": "<= shades below the line. This graph is shaded above.",
+        "3": "This swaps the slope and the intercept. The line passes through (0, 2), so the intercept is 2."
+      },
+      "explanation": "The slope is (5 - 2)/(1 - 0) = 3 and the y-intercept is 2, so the line is y = 3x + 2. Solid means equal is allowed, and shading above means y is greater: y >= 3x + 2."
+    },
+    {
+      "slug": "both-math-u00-s07-mastery-4",
+      "kind": "spr",
+      "skill_id": "BOTH-MATH-U00-S07",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 90,
+      "prompt": "y < 2x + 1\nx + y >= 4\nHow many of these points are solutions to the system above? (1, 3), (2, 2), (3, 1), (2, 5), (4, 4)",
+      "spr_answers": [
+        "3"
+      ],
+      "explanation": "Three points work: (2, 2), (3, 1) and (4, 4). (1, 3) gives 3 < 3, false; (2, 5) gives 5 < 5, false. Both sit on the dashed line of y < 2x + 1. In Desmos, those two land right on the dashed boundary."
+    },
+    {
+      "slug": "both-math-u00-s07-mastery-5",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S07",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "est_seconds": 40,
+      "prompt": "You've graphed a system of inequalities in Desmos and typed in all four answer choices. Which point should you still check by hand?",
+      "choices": [
+        "A point deep inside the darkest overlap",
+        "A point that lands right on a boundary line",
+        "A point far outside every shaded region",
+        "A point whose coordinates are both whole numbers"
+      ],
+      "answer": 1,
+      "trap_codes": {},
+      "feedback": {
+        "0": "A point deep in the overlap is clearly a solution.",
+        "2": "A point outside every shading clearly isn't a solution.",
+        "3": "Whole-number coordinates don't make a point harder to judge. Its spot on the graph does."
+      },
+      "explanation": "Desmos makes inside and outside obvious, but a point on a boundary depends on the symbol: on a solid line it counts, on a dashed line it doesn't. Plug it in to be sure."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What does a dashed boundary mean?",
+      "back": "A strict inequality (< or >): points on the line are not solutions."
+    },
+    {
+      "front": "What does a solid boundary mean?",
+      "back": "<= or >=: points on the line are solutions."
+    },
+    {
+      "front": "Where is the solution set of a system of inequalities?",
+      "back": "Where all the shadings overlap."
+    },
+    {
+      "front": "A choice lands right on a boundary. What now?",
+      "back": "Plug it into the inequality by hand.",
+      "example": "On y > x - 3, (3, 0) gives 0 > 0: false."
+    }
+  ]
+}

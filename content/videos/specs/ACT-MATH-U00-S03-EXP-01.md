@@ -56,24 +56,24 @@ D. $180.00
 On screen: Which ordered pair (x, y) satisfies both equations below?
 2x + y = 11
 x - 3y = -5
-A. (3, 5)
-B. (4, 3)
+A. (4, 3)
+B. (3, 5)
 C. (5, 1)
 D. (1, 2)
-- Test A: 2(3) + 5 = 11, yes. 3 - 3(5) = -12, not -5. Fails.
-- Test B: 2(4) + 3 = 11, yes. 4 - 3(3) = -5, yes. Both work.
-- Answer: B (4, 3).
-- A: passes the first equation only. C: 2(5) + 1 = 11, but 5 - 3(1) = 2, not -5. D: 1 - 3(2) = -5, but 2(1) + 2 = 4, not 11. A, C and D each pass at most one equation.
+- Test B: 2(3) + 5 = 11, yes. 3 - 3(5) = -12, not -5. Fails.
+- Test A: 2(4) + 3 = 11, yes. 4 - 3(3) = -5, yes. Both work.
+- Answer: A (4, 3).
+- B: passes the first equation only. C: 2(5) + 1 = 11, but 5 - 3(1) = 2, not -5. D: 1 - 3(2) = -5, but 2(1) + 2 = 4, not 11. B, C and D each pass at most one equation.
 
 ## Traps to call out
 - `wrong_direction` at 1:50: Ace picks A in worked example 1 by adding 20% to the sale price instead of working backward.
-- `partial_check` at 2:10: in worked example 2, choices A and C pass the first equation and D passes the second; only B passes both.
+- `partial_check` at 2:10: in worked example 2, choices B and C pass the first equation and D passes the second; only A passes both.
 
 ## Visuals
 - 0:00 Clean white board with worked example 1. The four choices light up one at a time.
 - 0:50 Choice B highlighted. Below: "20% of 45 = 9 | 45 - 9 = 36" with a check mark.
 - 1:50 Ace confidently circles A. A split card shows "36 + 20% of 36 = 43.20" crossed out and "43.20 - 20% = 34.56, not 36". Ace's face falls.
-- 2:10 Worked example 2. A table with columns "Choice | 2x + y = 11? | x - 3y = -5?" and rows A yes no, B yes yes, C yes no, D no yes.
+- 2:10 Worked example 2. A table with columns "Choice | 2x + y = 11? | x - 3y = -5?" and rows A yes yes, B yes no, C yes no, D no yes.
 - 3:20 Callout: "Every condition. Every time."
 - 3:40 Recap card: "Numbers in the choices? Start with B or C. Plug into the original words. Check every condition." Then the practice prompt card.
 
