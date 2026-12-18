@@ -124,10 +124,15 @@ def current_ids(attempt):
 
 
 @transaction.atomic
-def submit_module(attempt):
+def submit_module(attempt, expected=None):
     """Lock the open module and open the next one. Grades the sitting after the last module.
-    Returns True when the whole diagnostic is finished."""
+    Returns True when the whole diagnostic is finished. With `expected` (the module code being submitted),
+    a repeated or racing submit for a module that is already closed changes nothing."""
     from learning.services import grade
+
+    attempt = Attempt.objects.select_for_update().get(pk=attempt.pk)
+    if expected and attempt.status == Attempt.Status.IN_PROGRESS and attempt.current_module != expected:
+        return False
 
     if attempt.status != Attempt.Status.IN_PROGRESS or not attempt.current_module:
         return attempt.status == Attempt.Status.SUBMITTED

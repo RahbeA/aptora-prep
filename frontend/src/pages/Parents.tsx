@@ -4,10 +4,10 @@ import { Ace } from "../components/Ace";
 import { FaqList } from "../components/FaqList";
 import { LogoMark } from "../components/Logo";
 import { PublicPage } from "../components/PublicPage";
+import { LaunchLink } from "../components/home/Plans";
 import { Eyebrow } from "../components/ui";
 import { parentFaqs } from "../content/faq";
 import { paths } from "../routes";
-import { prices } from "./Pricing";
 
 const h2 = "text-[clamp(32px,4vw,48px)] font-extrabold leading-[1.05] tracking-[-0.025em]";
 const parentSignup = `${paths.signup}?role=parent`;
@@ -24,13 +24,17 @@ export default function Parents() {
             <Eyebrow>For parents</Eyebrow>
             <h1 className="text-[clamp(40px,min(5.6vw,8vh),68px)] font-extrabold leading-[1.02] tracking-[-0.03em]">See the progress without hovering over it.</h1>
             <p className="max-w-[540px] text-[clamp(17px,1.6vw,19px)] leading-relaxed text-slate">
-              Parents connect to a student's account only after the student accepts. You get a weekly summary of study time, progress and areas that need attention.
+              Parents connect to a student's account only after the student accepts, and see only the areas the student chooses to share. You get a weekly email summary.
             </p>
             <div className="mt-1.5 flex flex-wrap gap-3">
-              <Link to={parentSignup} className="btn btn-primary min-h-[52px] px-6 text-[17px]">
+              <LaunchLink
+                to={parentSignup}
+                className="btn btn-primary min-h-[52px] px-6 text-[17px]"
+                waitlistLabel={<>Join the waitlist<ArrowRight className="size-[18px]" aria-hidden="true" /></>}
+              >
                 Create a parent account
                 <ArrowRight className="size-[18px]" aria-hidden="true" />
-              </Link>
+              </LaunchLink>
               <a href="#how" className="btn btn-secondary min-h-[52px] px-[22px] text-[17px]">How connecting works</a>
             </div>
             <p className="text-[13px] text-slate">Free to create · The student stays in control of what's shared</p>
@@ -40,14 +44,14 @@ export default function Parents() {
               <div className="flex items-center gap-2.5 border-b border-line bg-slate-50 px-[18px] py-3.5">
                 <LogoMark className="h-[22px] w-auto text-blue" />
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="text-[13px] font-semibold">Jordan's week · Nov 23 – 29</span>
+                  <span className="text-[13px] font-semibold">Week of November 23</span>
                   <span className="text-xs text-slate">Sunday summary from Aptora</span>
                 </span>
               </div>
               <div className="flex flex-col gap-4 px-[18px] py-5">
                 <div className="flex items-center gap-3">
                   <Ace mood="happy" intro="wave" name="pHero" className="size-16 shrink-0" />
-                  <p className="text-[15px] leading-normal"><strong>Jordan is on track</strong> for the March SAT and studied 6 of 7 days this week.</p>
+                  <p className="text-[15px] leading-normal">Jordan studied <strong>4h 03m on 6 days</strong> this week. They finished 3 lessons and mastered 3 skills.</p>
                 </div>
                 <div className="grid grid-cols-2 gap-2.5">
                   <div className="rounded-xl bg-slate-50 p-3">
@@ -62,9 +66,9 @@ export default function Parents() {
                   </div>
                 </div>
                 <div className="rounded-xl border border-[#fde7c2] bg-[#fffaf0] p-3 text-sm leading-normal">
-                  <strong>Needs attention:</strong> Transitions (Reading and Writing). It's in next week's plan.
+                  <strong>Areas for improvement:</strong> Expression of Ideas, 58% correct on 12 medium and hard questions this week.
                 </div>
-                <p className="text-[13px] leading-normal text-slate">A good way to help: ask Jordan to explain one thing they learned this week.</p>
+                <p className="text-[13px] leading-normal text-slate">Example email. Areas for improvement appear only if your student shares them.</p>
               </div>
             </article>
           </div>
@@ -81,7 +85,7 @@ export default function Parents() {
         </div>
         <ol className="mt-12 grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] border-t-2 border-navy">
           {[
-            ["Create your account", "Sign up as a parent and send an invite to your student's email or Aptora username."],
+            ["Create your account", "Sign up as a parent and send an invite to the email your student uses for Aptora."],
             ["Your student accepts", "They choose which areas to share. Nothing is visible until they accept, and they can change it later."],
             ["Get the Sunday summary", "A short weekly email, plus a dashboard you can check any time. No daily alerts unless you turn them on."],
           ].map(([title, body], i) => (
@@ -103,13 +107,13 @@ export default function Parents() {
           <div className="flex flex-wrap gap-4">
             <div className="flex flex-[1_1_320px] flex-col gap-3 rounded-[18px] border border-line bg-white p-[26px]">
               <h3 className="text-[19px] font-bold">Parents can see</h3>
-              {["Weekly study time", "Course and skill progress", "Practice test results", "Goals and streaks"].map((t) => (
+              {["Study time and streaks", "Course and skill progress", "Diagnostic results", "Goals and milestones"].map((t) => (
                 <span key={t} className="flex items-center gap-2.5 text-[15px]"><Check className="size-[18px] text-green-600" aria-hidden="true" />{t}</span>
               ))}
             </div>
             <div className="flex flex-[1_1_320px] flex-col gap-3 rounded-[18px] border border-line bg-white p-[26px]">
               <h3 className="text-[19px] font-bold">Stays private</h3>
-              {["Ace tutor conversations", "Notes and bookmarks", "Individual answers", "Anything the student turns off"].map((t) => (
+              {["Notes and bookmarks", "Individual answers", "Anything the student turns off"].map((t) => (
                 <span key={t} className="flex items-center gap-2.5 text-[15px] text-slate"><Lock className="size-[18px]" aria-hidden="true" />{t}</span>
               ))}
             </div>
@@ -121,16 +125,16 @@ export default function Parents() {
         <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-4">
           <Eyebrow>The parent dashboard</Eyebrow>
           <h2 id="dash-title" className={h2}>One page for the whole week.</h2>
-          <p className="lead">Study time by day, course progress, the latest practice score range, and the one or two skills that need the most work. Each item says what Aptora is already doing about it.</p>
+          <p className="lead">Study time by day, course progress, the latest diagnostic score, and, if your student shares it, the one or two areas with the lowest accuracy.</p>
         </div>
         <div aria-hidden="true" className="flex min-w-0 flex-[1_1_460px] flex-col gap-3.5 rounded-[20px] border border-line bg-slate-50 p-5 shadow-[0_18px_40px_-24px_rgba(37,99,235,0.28)]">
           <div className="flex items-center gap-3">
             <span className="grid size-11 place-items-center rounded-full bg-[#dbe8fe] font-display font-extrabold text-blue-deep">JR</span>
             <div className="flex-1">
               <p className="font-display text-lg font-extrabold">Jordan</p>
-              <p className="text-[13px] text-slate">Grade 11 · SAT on Mar 13 · 104 days</p>
+              <p className="text-[13px] text-slate">SAT on Mar 13 · 104 days</p>
             </div>
-            <span className="rounded-lg bg-green-50 px-[9px] py-[5px] text-xs font-bold text-green-700">On track</span>
+            <span className="rounded-lg bg-green-50 px-[9px] py-[5px] text-xs font-bold text-green-700">6-day streak</span>
           </div>
           <div className="flex flex-col gap-2.5 rounded-[14px] border border-line bg-white p-4">
             <span className="text-[13px] font-semibold">Study this week</span>
@@ -154,7 +158,7 @@ export default function Parents() {
               <span className="flex h-1.5 overflow-hidden rounded-[5px] bg-sky"><span className="w-[30%] bg-navy" /><span className="w-[16%] bg-blue" /></span>
             </div>
             <div className="flex flex-col gap-1.5 rounded-[14px] border border-line bg-white p-3.5">
-              <span className="text-xs text-slate">Practice range</span>
+              <span className="text-xs text-slate">Diagnostic range</span>
               <span className="font-display text-xl font-extrabold">1250–1330</span>
               <span className="text-xs text-slate">Goal 1450</span>
             </div>
@@ -165,14 +169,14 @@ export default function Parents() {
       <section className="px-6 pb-24">
         <div className="mx-auto flex max-w-[1152px] flex-wrap items-center justify-between gap-8 rounded-3xl border border-line bg-slate-50 px-[clamp(24px,5vw,56px)] py-10">
           <div className="flex flex-[1_1_420px] flex-col gap-2.5">
-            <Eyebrow>Family plan</Eyebrow>
-            <h2 className="text-[clamp(28px,3.4vw,40px)] font-extrabold leading-[1.1] tracking-[-0.025em]">Premium for up to 3 students.</h2>
+            <Eyebrow>Pricing</Eyebrow>
+            <h2 className="text-[clamp(28px,3.4vw,40px)] font-extrabold leading-[1.1] tracking-[-0.025em]">Parent accounts are free.</h2>
             <p className="text-[17px] leading-relaxed text-slate">
-              {prices.family.monthly} a month, or {prices.family.yearly} a month billed yearly. A parent account on its own is free.
+              Students can use Aptora on the Free plan, or on Pro at $25 a month with the price locked while subscribed.
             </p>
           </div>
           <Link to={paths.pricing} className="btn btn-secondary min-h-[52px] px-[22px] text-[17px]">
-            Compare plans
+            See pricing
             <ArrowRight className="size-[18px]" aria-hidden="true" />
           </Link>
         </div>
@@ -189,7 +193,7 @@ export default function Parents() {
             <h2 className={h2}>Set it up in two minutes.</h2>
             <p className="text-lg leading-relaxed text-blue-100">Create a parent account and send your student an invite. You'll get the first summary next Sunday.</p>
             <div className="mt-2">
-              <Link to={parentSignup} className="btn min-h-[52px] bg-white px-6 text-[17px] font-bold text-navy shadow-[0_3px_0_#1b46a8] hover:bg-sky">Create a parent account</Link>
+              <LaunchLink to={parentSignup} className="btn min-h-[52px] bg-white px-6 text-[17px] font-bold text-navy shadow-[0_3px_0_#1b46a8] hover:bg-sky" waitlistLabel="Join the waitlist">Create a parent account</LaunchLink>
             </div>
           </div>
           <Ace mood="happy" onView="wave" name="pCta" className="size-[170px] shrink-0 drop-shadow-[0_10px_20px_rgba(16,28,56,0.3)]" />

@@ -1,5 +1,6 @@
 """Recommender (next up), the next-up API, and the game_played / daily_goal_hit analytics events."""
 from datetime import timedelta
+from unittest import skipUnless
 from unittest.mock import patch
 
 from django.core.management import call_command
@@ -9,9 +10,9 @@ from django.utils import timezone
 from analytics.models import Event
 from learning.management.commands.load_content import load_content
 from learning.models import (Attempt, Chapter, DailyActivity, Domain, GameRound, Lesson, LessonProgress, PracticeForm,
-                             PracticeFormSection, ReviewItem, Section, StudyProfile, Video)
+                             PracticeFormSection, Question, ReviewItem, Section, Skill, StudyProfile, Video)
 
-from . import content, recommender
+from . import content, predictor, recommender, services
 from .models import DailyGoalHit, SkillKnowledge
 from .tests import question, user
 from .tests_predict import ACT_MATH_PACE, MATH_SLUGS, answer, sitting
@@ -70,6 +71,22 @@ def map_lesson(code, minutes=10):
     skill, _ = Skill.objects.get_or_create(slug=legacy, defaults={"domain": les.chapter.domain, "name": legacy})
     les.skills.add(skill)
     return les
+
+
+def legacy_content(slug, exam):
+    """A legacy lesson and one practice question for legacy skill `slug`, in an `exam` ("act"/"sat") section."""
+    section, _ = Section.objects.get_or_create(slug=f"km-{exam}-sec", defaults={"exam": exam, "name": "Math"})
+    domain, _ = Domain.objects.get_or_create(slug=f"km-{exam}-dom", defaults={"section": section, "name": "D"})
+    chapter, _ = Chapter.objects.get_or_create(slug=f"km-{exam}-ch", defaults={"domain": domain, "name": "C"})
+    skill, _ = Skill.objects.get_or_create(slug=slug, defaults={"domain": domain, "name": slug})
+    les = Lesson.objects.create(chapter=chapter, slug=f"km-{slug}", title=f"{exam.upper()} lesson", steps=[])
+    les.skills.add(skill)
+    Question.objects.create(skill=skill, slug=f"km-q-{slug}", difficulty="medium", kind="mcq", prompt="?",
+                            choices=["a", "b", "c", "d"], answer=0, explanation="e")
+    return les
+
+
+HAS_DRAFT_GATE = any(f.name == "status" for f in Lesson._meta.get_fields())
 
 
 def one_sentence(text):
@@ -154,7 +171,8 @@ class PredictedPointsTests(TestCase):
         self.assertEqual([(p.skill, p.for_skill) for p in picks if p.skill in (DEP, PRE)], [(PRE, DEP)])
         pick = recommender.next_up(u)["pick"]
         self.assertEqual(pick["skill"], PRE)
-        self.assertGreater(pick["points"], 0)
+        own = predictor.gains(services.p_known_map(u))["skills"].get(PRE, 0.0)
+        self.assertEqual(pick["points"], round(own, 1))  # the prerequisite's own points, not its dependent's
         self.assertIn("could add about", pick["reason"])
         self.assertIn("to your predicted ACT composite", pick["reason"])
         self.assertTrue(all(one_sentence(p.reason) for p in picks))
@@ -252,6 +270,46 @@ class FilterTests(TestCase):
         self.assertEqual(recommender.next_up(self.u)["pick"]["kind"], "lesson")
 
 
+class CrossExamTests(TestCase):
+    """Lessons, practice and games built for the other exam are never picked (the app wouldn't load them)."""
+
+    def check(self, exam, own, other):
+        u = student(f"{exam}@example.com", exam=exam)
+        know(u, **{DEP.replace("-", "_"): 0.3})
+        legacy_content(other, "sat" if exam == "act" else "act")
+        self.assertIsNone(recommender.next_up(u)["pick"])
+        game = [{"id": "km-game", "kind": "game", "name": "Other game", "skills": frozenset({DEP}),
+                 "placements": frozenset({"practice"}), "test": "SAT" if exam == "act" else "ACT", "status": "ready"}]
+        content.clear_cache()
+        with patch.object(content.FixtureProvider, "interactives", game):
+            self.assertIsNone(recommender.next_up(u)["pick"])
+        content.clear_cache()
+        les = legacy_content(own, exam)
+        pick = recommender.next_up(u)["pick"]
+        self.assertEqual((pick["kind"], pick["title"]), ("lesson", f"Lesson: {exam.upper()} lesson"))
+        LessonProgress.objects.create(user=u, lesson=les, completed_at=timezone.now())
+        pick = recommender.next_up(u)["pick"]
+        self.assertEqual((pick["kind"], pick["start"]), ("practice", {"mode": "skill", "skill": own}))
+
+    def test_act_student_gets_act_content_only(self):
+        self.check("act", "act-quadratics", "sat-quadratics")
+
+    def test_sat_student_gets_sat_content_only(self):
+        # sat-quadratics sorts after act-quadratics, so a slug-ordered pick without the exam filter took ACT's
+        self.check("sat", "sat-quadratics", "act-quadratics")
+
+
+class DraftTests(TestCase):
+    @skipUnless(HAS_DRAFT_GATE, "needs #49's draft gate (Lesson.status); runs once #49 is on course-ui")
+    def test_a_draft_lesson_is_never_picked(self):
+        u = student()
+        know(u, **{DEP.replace("-", "_"): 0.3})
+        les = map_lesson(DEP)
+        self.assertEqual(recommender.next_up(u)["pick"]["kind"], "lesson")
+        Lesson.all_objects.filter(pk=les.pk).update(status="draft")
+        self.assertIsNone(recommender.next_up(u)["pick"])
+
+
 class DailyGoalFitTests(TestCase):
     def test_a_pick_that_fits_the_remaining_minutes_wins(self):
         u = student(daily=20)
@@ -281,6 +339,15 @@ class ReviewAndTimedTests(TestCase):
         self.assertEqual(pick["reason"], "2 questions you missed are due for review today.")
         ReviewItem.objects.filter(user=u).update(last_right_on=timezone.localdate())  # already right today
         self.assertIsNone(recommender.next_up(u)["pick"])
+
+    def test_review_counts_this_tests_items_only(self):
+        u = student()
+        know(u)
+        sat_q = legacy_content("km-sat-review", "sat") and Question.objects.get(slug="km-q-km-sat-review")
+        ReviewItem.objects.create(user=u, question=sat_q, times_missed=1, last_missed_at=timezone.now())
+        self.assertIsNone(recommender.next_up(u)["pick"])  # only an SAT item is due: nothing for the ACT student
+        ReviewItem.objects.create(user=u, question=question(MATH_SLUGS[0]), times_missed=1, last_missed_at=timezone.now())
+        self.assertEqual(recommender.next_up(u)["pick"]["reason"], "1 question you missed is due for review today.")
 
     def test_slow_pacing_gets_a_timed_set(self):
         u = student()
@@ -322,6 +389,12 @@ class FullLengthTests(TestCase):
         Attempt.objects.filter(pk=done.pk).update(submitted_at=timezone.now() - timedelta(days=16))
         self.assertEqual(recommender.next_up(self.u)["pick"]["reason"],
                          "Your ACT is in 30 days and your last full practice test was 16 days ago.")
+
+    @patch.object(recommender, "runner_live", return_value=True)
+    def test_none_in_the_last_seven_days(self, _live):
+        for days, kind in ((8, "full_length"), (7, None), (2, None)):
+            StudyProfile.objects.filter(user=self.u).update(test_date=timezone.localdate() + timedelta(days=days))
+            self.assertEqual((recommender.next_up(self.u)["pick"] or {}).get("kind"), kind, days)
 
     @patch.object(recommender, "runner_live", return_value=True)
     def test_not_due_far_from_the_test_or_without_a_date(self, _live):
@@ -385,3 +458,23 @@ class AnalyticsTests(TestCase):
         self.client.force_login(u)
         self.client.get("/api/knowledge/next-up/")
         self.assertEqual(Event.objects.get(name="daily_goal_hit").props["detected"], "later")
+
+
+class ProviderSnapshotTests(TestCase):
+    def tearDown(self):
+        content.end_request()
+        content.clear_cache()
+
+    def test_tables_are_read_before_the_provider_is_shared(self):
+        content.clear_cache()
+        prov = content.provider()
+        for name in ("skills", "prerequisites", "legacy_skills", "interactives"):
+            self.assertIn(name, prov.__dict__)  # cached_property values already computed
+
+    def test_one_request_reads_one_snapshot(self):
+        content.start_request()
+        first = content.provider()
+        content._cached["at"] = 0.0  # the cache expires mid-request
+        self.assertIs(content.provider(), first)
+        content.end_request()
+        self.assertIsNot(content.provider(), first)  # the next request gets the rebuilt one

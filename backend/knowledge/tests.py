@@ -44,7 +44,8 @@ COMMAS = "BOTH-ENG-U02-S05"
 ACT_STRATEGY = "ACT-ENG-U90-S04"  # whole-test unit
 
 
-def user(email="s@example.com", role=None):
+def user(email="s@example.com", role="student"):
+    """A student by default: the API admits only accounts whose profile says student (Lane 1, F6)."""
     u = get_user_model().objects.create_user(username=email, email=email, password="pw-for-tests-only")
     if role:
         Profile.objects.update_or_create(user=u, defaults={"role": role})
@@ -348,14 +349,16 @@ class LedgerTests(TestCase):
         self.assertEqual(self.row()[0], 1)
 
     def test_bulk_created_attempt_answers_apply_once_in_order(self):
-        # learning/services.grade bulk_creates the log (no signal); apply_attempt picks it up.
+        # learning/services.grade bulk_creates the log (no signal); apply_attempt picks it up. A full-length form
+        # (Lane 1 F6: a diagnostic allows one Answer per question per attempt, so two rows for one question here
+        # use the full-length source, which apply_attempt treats the same way).
         att = self.attempt()
         q2 = question("a02-m-42")  # factoring
         t = timezone.now()
         Answer.objects.bulk_create([
-            Answer(user=self.u, question=self.q, attempt=att, choice=1, correct=False, source="diagnostic", created_at=t),
-            Answer(user=self.u, question=q2, attempt=att, choice=0, correct=True, source="diagnostic", created_at=t),
-            Answer(user=self.u, question=self.q, attempt=att, choice=0, correct=True, source="diagnostic",
+            Answer(user=self.u, question=self.q, attempt=att, choice=1, correct=False, source="full_length", created_at=t),
+            Answer(user=self.u, question=q2, attempt=att, choice=0, correct=True, source="full_length", created_at=t),
+            Answer(user=self.u, question=self.q, attempt=att, choice=0, correct=True, source="full_length",
                    created_at=t + timedelta(seconds=1)),
         ])
         self.assertIsNone(self.row())
@@ -496,13 +499,16 @@ class EventsApiTests(TestCase):
 
     def test_one_max_round_cannot_reach_mastered(self):
         # A fresh skill (p_init 0.3), a full round of 60 correct results, for the most informative items a game
-        # can send (typed: guess 0.05; 6 choices) and for A or B. Only 3 apply, at weight 0.5: at most 0.886.
-        for choices in (0, 6, 2):
-            SkillKnowledge.objects.all().delete()
-            res = self.post(self.round([{"skill": COMMAS, "correct": True, "choices": choices}] * services.MAX_RESULTS_PER_ROUND))
-            self.assertEqual(res.status_code, 201)
-            p = SkillKnowledge.objects.get(user=self.u, skill=COMMAS).p_known
-            self.assertLess(services.level_for(p), 3, (choices, p))  # p_known alone, before any prerequisite gate
+        # could send (typed: guess 0.05; 6 choices) and for A or B. Only 3 apply, at weight 0.5: at most 0.886.
+        # A or B is made to accept typed and 6-choice results here, to test the worst case.
+        worst = {**services.GAME_CHOICES, "a-or-b": ("upto", 6)}
+        with patch.object(services, "TYPED_GAMES", frozenset({"a-or-b"})), patch.object(services, "GAME_CHOICES", worst):
+            for choices in (0, 6, 2):
+                SkillKnowledge.objects.all().delete()
+                body = self.round([{"skill": COMMAS, "correct": True, "choices": choices}] * services.MAX_RESULTS_PER_ROUND)
+                self.assertEqual(self.post(body).status_code, 201)
+                p = SkillKnowledge.objects.get(user=self.u, skill=COMMAS).p_known
+                self.assertLess(services.level_for(p), 3, (choices, p))  # p_known alone, before any prerequisite gate
         self.assertEqual(SkillEvent.objects.filter(applied=True).count(), 3 * services.MAX_GAME_UPDATES_PER_SKILL_PER_ROUND)
 
     def test_daily_cap_holds_across_rounds(self):
@@ -544,6 +550,38 @@ class EventsApiTests(TestCase):
         self.assertFalse(SkillEvent.objects.exists())
         self.assertFalse(EventRound.objects.exists())
 
+    def test_forged_choices_do_not_inflate_evidence(self):
+        """C5 review: one correct A or B answer posted as 6-choice or typed must count as the 2-choice item it is."""
+        honest = 0.410081  # 2 choices, weight 0.5 (test_game_event_bkt_update)
+        for forged in (None, 2, 4, 6):
+            SkillKnowledge.objects.all().delete()
+            r = {"skill": COMMAS, "correct": True} | ({} if forged is None else {"choices": forged})
+            self.assertEqual(self.post(self.round([r])).status_code, 201)
+            self.assertAlmostEqual(SkillKnowledge.objects.get(user=self.u, skill=COMMAS).p_known, honest, places=5, msg=forged)
+        self.assertEqual(set(SkillEvent.objects.values_list("round__game", flat=True)), {"a-or-b"})
+        res = self.post(self.round([{"skill": COMMAS, "correct": True, "choices": 0}]))  # typed: A or B has none
+        self.assertEqual(res.status_code, 400)
+        self.assertIn("typed", str(res.json()))
+
+    def test_game_choices_rules(self):
+        self.assertEqual(services.game_choices("a-or-b", 6), 2)  # fixed: the client's value is ignored
+        self.assertEqual(services.game_choices("transition-match", None), 3)
+        self.assertEqual(services.game_choices("percent-blitz", 6), 4)  # up to 4: capped
+        self.assertEqual(services.game_choices("percent-blitz", 3), 3)  # duplicates removed: fewer is fine
+        self.assertEqual(services.game_choices("percent-blitz", None), services.UPTO_DEFAULT_CHOICES)  # nothing sent: 3
+        self.assertEqual(services.game_choices("new-game", 6), services.UNKNOWN_GAME_CHOICES)
+        self.assertEqual(services.game_choices("new-game", None), services.UNKNOWN_GAME_CHOICES)
+        for game in ("a-or-b", "beat-ace", "new-game"):
+            with self.assertRaises(services.RoundError):
+                services.game_choices(game, 0)
+        with patch.object(services, "TYPED_GAMES", frozenset({"new-game"})):
+            self.assertEqual(services.game_choices("new-game", 0), 0)
+
+    def test_every_catalog_game_has_server_choices(self):
+        from learning.content.games import GAMES
+
+        self.assertEqual({g[0] for g in GAMES} - set(services.GAME_CHOICES), set())
+
     def test_non_finite_numbers_are_400_not_500(self):
         for raw in ('1e400', 'Infinity', '-Infinity', 'NaN'):
             body = ('{"game": "a-or-b", "round_id": "%s", "results": [{"skill": "%s", "correct": true, "seconds": %s}]}'
@@ -554,9 +592,11 @@ class EventsApiTests(TestCase):
 
     def test_games_alone_never_reach_mastered(self):
         # 10 correct game results a day used to take a fresh skill to 0.943, and two days to Mastered.
+        # Worst case: as if A or B had typed answers (the strongest game evidence).
         for day in range(5):
             for _ in range(4):
-                self.post(self.round([{"skill": COMMAS, "correct": True, "choices": 0}] * 3))
+                with patch.object(services, "TYPED_GAMES", frozenset({"a-or-b"})):
+                    self.post(self.round([{"skill": COMMAS, "correct": True, "choices": 0}] * 3))
             SkillEvent.objects.update(created_at=timezone.now() - timedelta(days=day + 1))  # next day's cap
         p = SkillKnowledge.objects.get(user=self.u, skill=COMMAS).p_known
         self.assertLessEqual(p, services.GAME_CEILING)
