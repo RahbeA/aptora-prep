@@ -280,6 +280,20 @@ class DraftQuestionAndPublishTests(TestCase):
         self.qs[0].refresh_from_db()
         self.assertEqual(self.qs[0].status, "draft")
 
+    def test_an_archived_question_blocks_with_its_own_message(self):
+        from learning.models import Question
+        from learning.publishing import set_lesson_status, unpublishable
+
+        other = Lesson.objects.exclude(pk=self.lesson.pk).exclude(steps=[]).first()
+        Lesson.all_objects.filter(pk=other.pk).update(
+            status=Lesson.Status.DRAFT, steps=other.steps + [{"kind": "check", "label": "Check", "question": self.qs[0].slug}])
+        other.refresh_from_db()
+        Question.all_objects.filter(pk=self.qs[0].pk).update(archived=True)
+        # Not "publish its lesson first" (nothing would bring it back), but still a blocker of its own.
+        self.assertEqual(unpublishable(other), [f"Question {self.qs[0].slug} is archived; remove it from the lesson or restore it."])
+        with self.assertRaises(ValueError):
+            set_lesson_status(other, "published")
+
     def test_a_saved_question_doesnt_open_in_the_tutor_once_its_lesson_is_unpublished(self):
         from learning.models import ReviewItem
         from learning.publishing import set_lesson_status

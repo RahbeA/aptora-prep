@@ -301,9 +301,18 @@ class PublishTests(Base):
 
     def test_publish_actions_are_throttled(self):
         from django.conf import settings
+        from django.core.cache import cache
+        from rest_framework.throttling import ScopedRateThrottle
 
         self.assertEqual(pq.UnitActionView.throttle_scope, "ops_publish")
         self.assertIn("ops_publish", settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"])
+        self.sign_in()
+        cache.clear()
+        with mock.patch.dict(ScopedRateThrottle.THROTTLE_RATES, {"ops_publish": "2/hour"}):
+            codes = [self.act("ACT-ENG-U01", confirm="wrong").status_code for _ in range(3)]
+        cache.clear()
+        self.assertEqual(codes[:2], [400, 400])  # refused on the confirm, but each one counts
+        self.assertEqual(codes[2], 429)
 
     def test_console_edited_rows_are_left_alone(self):
         self.solve(ENG1)

@@ -309,9 +309,10 @@ class GraphTooBig(APIException):
 
 
 @transaction.atomic
-def save_graph(attempt, question_id, graph):
+def save_graph(attempt, question_id, graph, ordering=None):
     """Keep the student's Desmos graph for one question of the open Math section (or clear it with None).
-    It never touches the answer itself."""
+    It never touches the answer itself. `ordering` is (tab, seq) as for the test tools (test_tools.stale): a
+    tab's older graph save that lands late is ignored."""
     attempt, asec = _writable_section(attempt)
     if SECTION_KEY.get(asec.form_section.section.slug) != "math":
         raise ValidationError("The calculator is only for Math.")
@@ -323,6 +324,12 @@ def save_graph(attempt, question_id, graph):
     q = Question.all_objects.filter(pk=question_id, form_section=asec.form_section).first()
     if q is None:
         raise ValidationError("That question isn't in this section.")
+    tools = dict(attempt.tools or {})
+    if test_tools.stale(tools, f"g:{q.id}", ordering):
+        return
+    if ordering is not None:
+        attempt.tools = tools
+        attempt.save(update_fields=["tools"])  # the sitting is locked (_writable_section)
     source = Answer.Source.FULL_LENGTH if attempt.kind == Attempt.Kind.FULL_LENGTH else Answer.Source.SECTION
     ans, _ = Answer.objects.get_or_create(
         user=attempt.user, attempt=attempt, question=q, defaults={"choice": None, "correct": False, "source": source}

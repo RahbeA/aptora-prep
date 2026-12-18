@@ -153,9 +153,10 @@ export type ActDxReviewItem = {
 /** Test tools kept per sitting (learning/test_tools.py). */
 export type Range3 = [number, number, number]; // [paragraph index, start, end] in the paragraph's text
 export type TestTools = { highlights: Record<string, Range3[]>; eliminated: Record<string, number[]> };
+/** `tab` and `seq` (set when sent) order one tab's writes per question or passage (learning/test_tools.py). */
 export type ToolUpdate =
-  | { tool: "eliminated"; question: number; choices: number[] }
-  | { tool: "highlights"; passage: string; ranges: Range3[] };
+  | { tool: "eliminated"; question: number; choices: number[]; tab?: string; seq?: number }
+  | { tool: "highlights"; passage: string; ranges: Range3[]; tab?: string; seq?: number };
 export type ActDxState = {
   id: number;
   exam: string;
@@ -260,7 +261,8 @@ export const learning = {
   actTestAnswer: (id: number, data: { question: number; choice: number | null; guessed: boolean; flagged: boolean; time_ms: number | null; current: number }) =>
     api<{ ok: true }>(`learning/act-tests/${id}/answer/`, data, "PUT"),
   actTestPosition: (id: number, current: number) => api<{ ok: true }>(`learning/act-tests/${id}/position/`, { current }, "PUT"),
-  actTestGraph: (id: number, question: number, graph: unknown) => api<{ ok: true }>(`learning/act-tests/${id}/graph/`, { question, graph }, "PUT"),
+  actTestGraph: (id: number, question: number, graph: unknown, order?: { tab: string; seq: number }) =>
+    api<{ ok: true }>(`learning/act-tests/${id}/graph/`, { question, graph, ...order }, "PUT"),
   actTestTools: (id: number, update: ToolUpdate, signal?: AbortSignal) => api<{ tools: TestTools }>(`learning/act-tests/${id}/tools/`, update, "PUT", signal),
   actTestSubmitSection: (id: number, section: string) => api<ActTestState>(`learning/act-tests/${id}/submit-section/`, { section }),
   actTestResults: (id: number | string) => api<ActTestResults>(`learning/act-tests/${id}/results/`),
