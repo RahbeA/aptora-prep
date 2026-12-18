@@ -348,3 +348,4 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · L5-stems · #79 · Replaced both College Board stems with our own wording in lessons, practice and the SAT diagnostic; lessons describe the real question without quoting it; the ban scan now joins split string literals and covers .csv and .txt.
 - 2026-12-18 · decision · — · 'The racing game' at launch is Kart Race; the games catalog lists A or B, Beat Ace and Kart Race first, with the daily game pick kept stable (orchestrator).
 - 2026-12-18 · CI-fix · #98 · Fixed red course-ui: ProviderFallbackTests stub DatabaseProvider.load so they stay database-free (reviewed by orchestrator: one test file, CI green).
+- 2026-12-18 · decision · — · billing.inactive_payer is audited once per (subscription, status) state, so a mid-subscription suspension is still flagged (orchestrator).
