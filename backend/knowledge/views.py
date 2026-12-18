@@ -6,7 +6,7 @@ from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
 from rest_framework.views import APIView
 
-from . import content, goals, recommender, services
+from . import content, goals, plan, recommender, services
 
 
 class IsStudent(BasePermission):
@@ -100,3 +100,13 @@ class NextUpView(APIView):
     def get(self, request):
         goals.check_daily_goal(request.user, days=(0, 1))
         return Response(recommender.next_up(request.user))
+
+
+class PlanView(APIView):
+    """GET: today's plan filling the daily goal (plan.py). {"enabled": false, "items": []} while `plan_v1` is off."""
+
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [IsAuthenticated, IsStudent]
+
+    def get(self, request):
+        return Response(plan.today(request.user))

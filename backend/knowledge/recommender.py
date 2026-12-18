@@ -41,7 +41,7 @@ FULL_LENGTH_MIN_DAYS_LEFT = 2
 MIN_SLOT_MINUTES = 10  # anything this short fits, even once the daily goal is met
 REVIEW_MAX_ITEMS = 10  # a mistake-review session serves at most this many
 TIMED_SET_ITEMS = 10  # a timed practice set is 10 questions
-PRACTICE_MINUTES = 10
+PRACTICE_ITEMS = 10  # a skill-practice session's default length
 GAME_MINUTES = 2  # one 60-second round plus the results screen
 TIMED_FLAGS = ("pacing_too_slow", "blanks_left", "passage_time_overrun")
 ACT_RUNNER_URL = "/api/learning/act-tests/"  # T1's runner; full-length picks switch on when it resolves
@@ -251,9 +251,16 @@ def _skill_action(ctx, catalog, code):
         return "game", f"Play {game['name']}", GAME_MINUTES, f"/app/games/{game['id']}", None
     for slug in content.legacy_skills(code):
         if slug in catalog.practice:
-            return ("practice", f"Practice: {info.title}", PRACTICE_MINUTES, f"/app/practice?skill={slug}",
-                    {"mode": "skill", "skill": slug})
+            minutes = practice_minutes(ctx.test, info, PRACTICE_ITEMS)
+            return ("practice", f"Practice: {info.title}", minutes, f"/app/practice?skill={slug}",
+                    {"mode": "skill", "skill": slug, "length": PRACTICE_ITEMS})
     return None
+
+
+def practice_minutes(test, info, n):
+    """n questions at the skill's section pace on `test` (content.DEFAULT_SECONDS), in whole minutes."""
+    pace = content.DEFAULT_SECONDS.get((test, info.section_on(test))) or 75
+    return math.ceil(n * pace / 60)
 
 
 def _ready_skill(code, known):
