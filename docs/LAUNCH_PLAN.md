@@ -375,3 +375,4 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · L2-both-math · #82 · 8 BOTH Math draft lessons (U08 statistics, U10-S08, U11-S05); keys 29/29; new math trap codes incl. misread_association.
 - 2026-12-18 · C-traps2 · #102 · Trap codes outside their section fixed (33 on course-ui plus review retags); general math codes made BOTH; 0 warnings on course-ui.
 - 2026-12-18 · C-traps · #101 · Lesson validator warns when a trap code doesn't fit the lesson's test and section; becomes an error once #87 is clean.
+- 2026-12-18 · T3-block · #73 · Desmos lesson block: inline calculator, graph checks and a typed fallback in lessons (practice-only).
