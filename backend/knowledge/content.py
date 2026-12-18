@@ -244,6 +244,11 @@ class DatabaseProvider:
         return set(Question.all_objects.values_list("id", flat=True))
 
     def _secondary_for(self, question):
+        """From a `prefetch_related("secondary_skills")` if the caller did one, else the bulk map loaded with the
+        provider, else (a question newer than the cache) one query."""
+        prefetched = getattr(question, "_prefetched_objects_cache", {}).get("secondary_skills")
+        if prefetched is not None:
+            return tuple(sorted(s.code for s in prefetched if s.code))
         if question.pk in self._known_questions:
             return self._secondaries.get(question.pk, ())
         return tuple(sorted(question.secondary_skills.filter(code__isnull=False).values_list("code", flat=True)))

@@ -94,6 +94,18 @@ class DatabaseProviderTests(TestCase):
         tags = self.db.question_tags(q)
         self.assertEqual((tags.desmos_able, tags.est_seconds, tags.test_format), (True, 55, "ACT"))
 
+    def test_question_tags_are_not_n_plus_1(self):
+        """Questions newer than the provider's cache read secondaries from the caller's prefetch: a fixed
+        number of queries for any number of questions."""
+        fresh = content.DatabaseProvider()
+        fresh._known_questions = set()  # as if every question arrived after the cache was built
+        fresh.skills, fresh._codes_by_id  # noqa: B018  (load the skill maps up front)
+        qs = Question.all_objects.filter(form_section__form__code="A01").select_related("form_section__form")
+        with self.assertNumQueries(2):  # the questions, then one prefetch of their secondary skills
+            tags = [fresh.question_tags(q) for q in qs.prefetch_related("secondary_skills")]
+        self.assertEqual(tags, [self.fx.question_tags(q) for q in qs])
+        self.assertTrue(any(t.secondary for t in tags))
+
     def test_untagged_question_has_no_tags(self):
         q = Question.all_objects.filter(form_section__form__code="A01").first()
         Question.all_objects.filter(pk=q.pk).update(map_skill=None)

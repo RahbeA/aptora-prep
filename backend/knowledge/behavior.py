@@ -75,6 +75,7 @@ def collect(user, test):
         .filter(Q(attempt__isnull=False) | Q(source__in=ATTEMPT_SOURCES) | Q(time_ms__isnull=False))
         .select_related("question__skill__domain__section", "question__form_section__form",
                         "question__diagnostic_module__diagnostic")
+        .prefetch_related("question__secondary_skills")
         .order_by("-created_at", "-id")[:WINDOW]
     )
     items = []
@@ -113,10 +114,15 @@ def _unanswered(user, test):
                                       kind=Attempt.Kind.DIAGNOSTIC).exclude(served_modules=[]).order_by("-submitted_at")[:3]
     for att in attempts:
         answered = set(Answer.objects.filter(attempt=att).values_list("question_id", flat=True))
-        served = Question.objects.filter(
-            diagnostic_module__code__in=att.served_modules, diagnostic_module__diagnostic__exam=att.exam,
-            diagnostic_module__diagnostic__is_active=True,
-        ).exclude(id__in=answered).select_related("skill__domain__section", "diagnostic_module__diagnostic")
+        served = (
+            Question.objects.filter(
+                diagnostic_module__code__in=att.served_modules, diagnostic_module__diagnostic__exam=att.exam,
+                diagnostic_module__diagnostic__is_active=True,
+            )
+            .exclude(id__in=answered)
+            .select_related("skill__domain__section", "diagnostic_module__diagnostic")
+            .prefetch_related("secondary_skills")
+        )
         for q in served:
             tags = content.question_tags(q)
             info = content.skill(tags.primary) if tags else None
