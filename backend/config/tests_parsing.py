@@ -380,3 +380,44 @@ class Round4HttpTests(TestCase):
 
         with self.assertNoLogs("config.security", "WARNING"):
             self.assertTrue(production_settings({"SECURE_SSL_REDIRECT": "on"})["SECURE_SSL_REDIRECT"])
+
+    def test_a_value_error_inside_apply_is_a_400_and_changes_nothing(self):
+        """The publish guard itself: if apply() raises ValueError after validate() passed, the reply is a 400 and
+        neither the lesson nor the version history changes."""
+        from unittest import mock
+
+        from learning.models import Lesson
+        from ops.models import ContentVersion
+
+        lesson = Lesson.all_objects.filter(status=Lesson.Status.PUBLISHED).first()
+        versions = ContentVersion.objects.count()
+        with mock.patch("ops.content.validate", return_value=[]):
+            r = self.publish("lesson", lesson.slug, minutes=99999)
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("600 or less", " ".join(r.json()["errors"]))
+        self.assertEqual(ContentVersion.objects.count(), versions)
+        minutes = lesson.minutes
+        lesson.refresh_from_db()
+        self.assertEqual(lesson.minutes, minutes)
+
+
+class DaysParamTests(SimpleTestCase):
+    """A typed `days` of 0 or below clamps to 1; it doesn't fall back to 30 like an unreadable value."""
+
+    def test_signed_ascii_int(self):
+        self.assertEqual([ascii_int(v, signed=True) for v in ("-5", "0", " 7 ", "-", "--1", "-٣", "1" * 19)],
+                         [-5, 0, 7, None, None, None, None])
+        self.assertIsNone(ascii_int("-5"))  # unsigned stays the default
+
+    def test_ops_analytics_window(self):
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        from ops.analytics import window
+
+        today = timezone.localdate()
+        for raw, span in (("0", 1), ("-5", 1), ("7", 7), ("99999", 3660), ("²", 30), ("abc", 30), (None, 30)):
+            start, end = window({"days": raw} if raw is not None else {})
+            self.assertEqual((end, (end - start).days + 1), (today, span), raw)
+        self.assertEqual(window({"days": "1"})[0], today - timedelta(days=0))

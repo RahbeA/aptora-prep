@@ -34,7 +34,8 @@ def window(params):
     today = timezone.localdate()
     try:
         end = date.fromisoformat(params.get("to")) if params.get("to") else today
-        days = min(max(ascii_int(params.get("days")) or 30, 1), 3660)  # at most ten years
+        days = ascii_int(params.get("days"), signed=True)  # 0 and negatives clamp to 1; anything unreadable is 30
+        days = 30 if days is None else min(max(days, 1), 3660)  # at most ten years
         start = date.fromisoformat(params.get("from")) if params.get("from") else end - timedelta(days=days - 1)
     except (ValueError, OverflowError):
         end, start = today, today - timedelta(days=29)

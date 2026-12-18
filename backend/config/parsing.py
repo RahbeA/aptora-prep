@@ -2,14 +2,16 @@
 import re
 
 _DIGITS = re.compile(r"[0-9]+")
+_SIGNED = re.compile(r"-?[0-9]+")
 
 
-def ascii_int(value, max_digits=18):
+def ascii_int(value, max_digits=18, signed=False):
     """`value` as an int if it is ASCII digits only (surrounding spaces allowed), else None.
 
     `str.isdigit()` also accepts characters such as '²' that `int()` can't read, and `int()` refuses very long
     strings, so `if s.isdigit(): int(s)` can raise. Ints are accepted as they are when they're not negative;
-    bools and everything else are None. 18 digits fit a 64-bit integer.
+    bools and everything else are None. 18 digits fit a 64-bit integer. `signed=True` also allows a leading "-",
+    for values that are clamped afterwards. 0 is a real result: compare with None, not with `or`.
     """
     if isinstance(value, bool):
         return None
@@ -18,7 +20,7 @@ def ascii_int(value, max_digits=18):
     if not isinstance(value, str):
         return None
     value = value.strip()
-    if not _DIGITS.fullmatch(value) or len(value) > max_digits:
+    if not (_SIGNED if signed else _DIGITS).fullmatch(value) or len(value.lstrip("-")) > max_digits:
         return None
     return int(value)
 

@@ -64,7 +64,8 @@ class OpsEventsView(OpsView):
 
     def get(self, request):
         p = request.query_params
-        days = max(1, min(ascii_int(p.get("days")) or 30, 365))
+        days = ascii_int(p.get("days"), signed=True)  # 0 and negatives clamp to 1; anything unreadable is 30
+        days = 30 if days is None else max(1, min(days, 365))
         name = p.get("name", "")
         since = timezone.now() - timedelta(days=days)
         qs = Event.objects.filter(created_at__gte=since)

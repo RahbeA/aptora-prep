@@ -464,10 +464,10 @@ class ItemActionView(OpsView):
             if errs:
                 return Response({"detail": "Fix these before publishing.", "errors": errs}, status=400)
             before = serialize(kind, obj) if obj else None
-            if obj and not ContentVersion.objects.filter(kind=kind, key=key).exists():
-                snapshot(kind, key, before, None, "Before first console edit")
             try:
-                with transaction.atomic():
+                with transaction.atomic():  # a refused publish leaves no snapshot and no partial change behind
+                    if obj and not ContentVersion.objects.filter(kind=kind, key=key).exists():
+                        snapshot(kind, key, before, None, "Before first console edit")
                     final = apply(kind, key, draft.data, new=new)
             except ValueError as e:  # apply's own checks: a 400 with the reason, never a 500
                 return Response({"detail": "Fix these before publishing.", "errors": [str(e)]}, status=400)
