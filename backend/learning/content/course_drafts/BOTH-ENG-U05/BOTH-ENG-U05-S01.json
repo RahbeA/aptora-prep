@@ -1,0 +1,723 @@
+{
+  "slug": "both-eng-verb-tense-and-aspect",
+  "title": "Verb tense and aspect",
+  "minutes": 18,
+  "status": "draft",
+  "unit_id": "BOTH-ENG-U05",
+  "skill_ids": [
+    "BOTH-ENG-U05-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b"
+  ],
+  "videos": [
+    "BOTH-ENG-U05-S01-EXP-01",
+    "BOTH-ENG-U05-S01-WALK-01",
+    "BOTH-ENG-U05-S01-WALK-02",
+    "BOTH-ENG-U05-S01-WALK-03"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "One verb slips out of the timeline.",
+      "code": "tense_shift",
+      "body": "Each verb sounds fine when you read it alone. The mistake only shows when you check it against the other verbs and the time clues around it.",
+      "wrong": [
+        {
+          "m": "Last summer, my uncle rebuilt the old porch.",
+          "note": "past: last summer"
+        },
+        {
+          "m": "He replaces every board and painted the railings blue.",
+          "note": "\"replaces\" jumps to the present"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "He replaced every board and painted the railings blue.",
+          "note": "every verb stays in the past"
+        }
+      ],
+      "fix": [
+        "Find the time clues: dates, last, now, since, by the time.",
+        {
+          "t": "Check the other verbs",
+          "d": "in the sentence and the ones around it"
+        },
+        "Change tense only when the text really moves to a new time."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Tense says when. Aspect says how.",
+      "body": [
+        "**Tense** places an action in the past, present or future. **Aspect** tells how it unfolds: done once (simple), in progress (progressive: was running), or finished before another point (perfect: has run, had run, will have run).",
+        "**Stay consistent.** Keep the verbs in the time the text sets up. Switch only when a clue (today, now, later, in 1904) shows the time really changes.",
+        "**Read the clues.** \"Since\" and \"for ... so far\" reaching up to now call for **has** or **have** plus the verb. \"By the time\" or \"before\" with a past event calls for **had** plus the verb for the earlier action. \"By\" a future point calls for **will have**. An action interrupted by another calls for **was** or **were** plus the -ing verb.",
+        "**Perfect forms need the right participle.** has gone (not has went), had written, have chosen, had swum."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Form",
+            "Use it when",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Simple past",
+              "finished at a past time",
+              "In 2010, she moved to Ohio."
+            ],
+            [
+              "Present perfect",
+              "past up to now",
+              "She has lived there since 2010."
+            ],
+            [
+              "Past perfect",
+              "before another past event",
+              "She had packed before the truck came."
+            ],
+            [
+              "Past progressive",
+              "in progress when something happened",
+              "She was packing when it rained."
+            ],
+            [
+              "Future perfect",
+              "done before a future point",
+              "By June, she will have moved."
+            ]
+          ]
+        }
+      },
+      "aside": "**Summaries of books and films** are usually told in the present: the hero travels, finds, returns.",
+      "after": [
+        "**On the ACT:** a verb is underlined in an essay, and choice A is NO CHANGE. Check the verbs in the nearby sentences, not just the underlined one.",
+        "**On the SAT:** a short text has a blank, and the question asks which choice correctly completes the text. The time clue is somewhere in the short text."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Verb tense and aspect",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U05-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Circle the time clues: dates, last, now, since, by the time.",
+        "Check the tense of the verbs around the underlined or blank verb.",
+        "Pick the aspect: simple, in progress, or finished before another point.",
+        "Change tense only when the text really moves to a new time."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A story in the past.",
+      "setup": {
+        "lines": [
+          "Last winter, the town council voted to build a skate park, and work [[begins]] the following spring.",
+          "A. NO CHANGE",
+          "B. began",
+          "C. has begun",
+          "D. beginning"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the time clue.",
+          "m": "\"Last winter\" and \"voted\": the story is in the past."
+        },
+        {
+          "t": "Check the underlined verb.",
+          "m": "\"begins\" is present. It jumps out of the timeline."
+        },
+        {
+          "t": "Rule out the rest.",
+          "m": "C (has begun) reaches up to now. D (beginning) isn't a full verb."
+        },
+        {
+          "t": "Keep the simple past.",
+          "m": "Answer: B. began"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two past events.",
+      "setup": {
+        "lines": [
+          "By the time the rescue boat reached the island, the storm ______, and the sea was calm again.",
+          "Which choice correctly completes the text?",
+          "A. passes",
+          "B. has passed",
+          "C. had passed",
+          "D. will pass"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the time clue.",
+          "m": "\"By the time the rescue boat reached\": a past event."
+        },
+        {
+          "t": "Order the events.",
+          "m": "First the storm passed. Then the boat reached the island."
+        },
+        {
+          "t": "Name the form.",
+          "m": "Finished before another past event: past perfect (had + verb)."
+        },
+        {
+          "t": "Rule out the rest.",
+          "m": "A is present, B reaches up to now, D is future."
+        },
+        {
+          "t": "Keep the past perfect.",
+          "m": "Answer: C. had passed"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Verb tense and aspect: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U05-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"Yesterday the ferry leaves late because of thick fog.\"",
+        "Circle the time clue: \"Yesterday.\"",
+        "\"Leaves\" is present, but the trip already happened.",
+        "The fix is the simple past: \"left.\""
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Verb tense and aspect: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U05-S01-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"Ms. Ortiz ______ at the school for twelve years, and she still coaches the debate team.\"",
+        "\"For twelve years\" plus \"still\" means the action started in the past and goes on now.",
+        "Past up to now is the present perfect.",
+        "The answer is \"has taught.\""
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Verb tense and aspect: worked problem 3",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U05-S01-WALK-03",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"When the guests arrived, the cake ______ on the counter for an hour.\"",
+        "Two past events: the cake cooling, then the guests arriving.",
+        "The cooling started first and went on until the guests came.",
+        "Use the past perfect progressive: \"had been cooling.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u05-s01-check-apartment"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u05-s01-check-time-clues"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u05-s01-check-blackout-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u05-s01-check-shipwreck-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u05-s01-check-bridge-railings"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Verb tense check",
+      "skills": [
+        "BOTH-ENG-U05-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Verb tense and aspect",
+      "sections": [
+        {
+          "heading": "The method",
+          "items": [
+            {
+              "t": "Circle the time clues",
+              "d": "dates, last, now, today, since, by the time"
+            },
+            {
+              "t": "Check the neighbors",
+              "d": "match the verbs around the underlined or blank one"
+            },
+            {
+              "t": "Switch only for a reason",
+              "d": "a clue must show the time changes"
+            }
+          ]
+        },
+        {
+          "heading": "The forms",
+          "items": [
+            {
+              "t": "Simple past",
+              "d": "done at a past time",
+              "ex": "In 1904, the town built a library."
+            },
+            {
+              "t": "Present perfect: has or have + verb",
+              "d": "past up to now; since, for",
+              "ex": "has lived there since 1985"
+            },
+            {
+              "t": "Past perfect: had + verb",
+              "d": "earlier of two past events",
+              "ex": "had passed by the time the boat reached"
+            },
+            {
+              "t": "Past progressive: was or were + -ing",
+              "d": "in progress when something happened",
+              "ex": "was reading when the power went out"
+            },
+            {
+              "t": "Future perfect: will have + verb",
+              "d": "done before a future point",
+              "ex": "will have installed by September"
+            }
+          ]
+        },
+        {
+          "heading": "Formats",
+          "items": [
+            {
+              "t": "ACT",
+              "d": "underlined verb in an essay; A is NO CHANGE"
+            },
+            {
+              "t": "SAT",
+              "d": "a blank in a short text; \"Which choice correctly completes the text?\""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-ENG-U05-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u05-s01-check-apartment",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "My grandmother [[has lived]] in the same apartment since 1985, and she still knows every neighbor by name.",
+      "choices": [
+        "NO CHANGE",
+        "lives",
+        "had lived",
+        "will live"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "tense_shift",
+        "2": "tense_shift",
+        "3": "tense_shift"
+      },
+      "explanation": "\"Since 1985\" plus \"still\" means the action started in the past and continues now. That's the present perfect, \"has lived,\" so no change is needed.",
+      "feedback": {
+        "1": "\"Since 1985\" points to a span from the past up to now. That calls for \"has lived,\" not the simple present.",
+        "2": "\"Had lived\" says the living ended before some other past event, but she still lives there.",
+        "3": "\"Will live\" is future, but she has lived there since 1985."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U05-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u05-s01-check-shipwreck-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "One sentence breaks the timeline of this paragraph. Which one?",
+      "data": {
+        "setup": {
+          "text": "A student wrote this paragraph about a diving project."
+        },
+        "steps": [
+          {
+            "t": "Sentence 1",
+            "m": "In 2019, a small team of divers began mapping a shipwreck off the coast."
+          },
+          {
+            "t": "Sentence 2",
+            "m": "Over three summers, they photographed every section of the hull."
+          },
+          {
+            "t": "Sentence 3",
+            "m": "In the cargo hold, they find dozens of clay jars still sealed with wax."
+          },
+          {
+            "t": "Sentence 4",
+            "m": "Today, the jars are on display at a museum in the harbor town."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "In the cargo hold, they found dozens of clay jars still sealed with wax.",
+        "trap": "tense_shift"
+      },
+      "explanation": "The dive happened in the past (2019, three summers), so sentence 3 needs \"found,\" not \"find.\" Sentence 4 switches to the present on purpose: \"Today\" signals a real change in time."
+    },
+    {
+      "skill_id": "BOTH-ENG-U05-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u05-s01-check-time-clues",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Match each sentence to the verb that fits its time clue. Two verbs are left over.",
+      "data": {
+        "left": [
+          "Since last June, the club ______ $400 for the shelter.",
+          "By the time we arrived, the movie ______.",
+          "Right now, the twins ______ their duet in the gym.",
+          "By next May, Dev ______ his first year of college."
+        ],
+        "right": [
+          "will have finished",
+          "raised",
+          "had started",
+          "are practicing",
+          "will start",
+          "has raised"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "trap": "tense_shift"
+      },
+      "explanation": "\"Since last June\" runs from the past up to now: has raised. \"By the time we arrived\" points to something finished before a past event: had started. \"Right now\" is an action in progress: are practicing. \"By next May\" is finished before a future point: will have finished."
+    },
+    {
+      "skill_id": "BOTH-ENG-U05-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u05-s01-check-blackout-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One verb doesn't fit the time of this sentence. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "When the power went out last night, my brother ",
+          "is reading",
+          " in bed, so he ",
+          "grabbed",
+          " a flashlight and kept going."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "is reading",
+            "was reading",
+            "reads"
+          ],
+          "3": [
+            "grabbed",
+            "grabs",
+            "has grabbed"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "tense_shift"
+      },
+      "explanation": "Everything happened last night, and the reading was in progress when the power went out. That's the past progressive, \"was reading.\" \"Grabbed\" already fits the past."
+    },
+    {
+      "skill_id": "BOTH-ENG-U05-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u05-s01-check-bridge-railings",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Workers are repairing the Mill Street bridge this summer. By the time school starts in September, the crew ______ new railings along both sides.",
+      "choices": [
+        "installed",
+        "had installed",
+        "installs",
+        "will have installed"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "tense_shift",
+        "1": "tense_shift",
+        "2": "tense_shift"
+      },
+      "explanation": "\"By the time school starts in September\" is a future deadline, and the railings will be done before it. Finished before a future point is the future perfect: \"will have installed.\"",
+      "feedback": {
+        "0": "\"Installed\" is past, but September hasn't come yet. The work is still ahead.",
+        "1": "\"Had installed\" points to a time before some past event. Here the deadline is in the future.",
+        "2": "\"Installs\" is the simple present. \"By the time school starts\" sets a future deadline."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U05-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u05-s01-mastery-piano",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Marisol [[has practiced]] the piano piece for months before she finally played it for her class last Friday.",
+      "choices": [
+        "NO CHANGE",
+        "practices",
+        "will practice",
+        "had practiced"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "tense_shift",
+        "1": "tense_shift",
+        "2": "tense_shift"
+      },
+      "explanation": "Two past events: months of practice, then the performance last Friday. The earlier one takes the past perfect: \"had practiced.\"",
+      "feedback": {
+        "0": "\"Has practiced\" reaches up to now, but the practicing came before a finished past event (last Friday).",
+        "1": "\"Practices\" is present, but the whole story is in the past.",
+        "2": "\"Will practice\" is future, but she already played the piece last Friday."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U05-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u05-s01-mastery-smoke-alarm",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Kenji ______ the dinner dishes when the smoke alarm suddenly went off, and he almost dropped a plate.",
+      "choices": [
+        "washes",
+        "was washing",
+        "has washed",
+        "will be washing"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "tense_shift",
+        "2": "tense_shift",
+        "3": "tense_shift"
+      },
+      "explanation": "The washing was in progress when another past event interrupted it. An action in progress in the past is the past progressive: \"was washing.\"",
+      "feedback": {
+        "0": "\"Washes\" is present, but the alarm \"went off\" in the past.",
+        "2": "\"Has washed\" means the washing is finished, but he was in the middle of it when the alarm went off.",
+        "3": "\"Will be washing\" is future, but the alarm already went off."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U05-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u05-s01-mastery-cartographer",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "In the novel, a young mapmaker travels north to chart a frozen coastline. Along the way, she [[discovered]] that the old maps she carries are full of errors.",
+      "choices": [
+        "NO CHANGE",
+        "had discovered",
+        "discovers",
+        "will have discovered"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "tense_shift",
+        "1": "tense_shift",
+        "3": "tense_shift"
+      },
+      "explanation": "The summary of the novel is in the present tense (travels, carries, are), so the discovery stays in the present: \"discovers.\"",
+      "feedback": {
+        "0": "\"Discovered\" is past, but the summary is told in the present: travels, carries, are.",
+        "1": "\"Had discovered\" puts the discovery before some past event, but nothing else in the summary is past.",
+        "3": "\"Will have discovered\" is future, and the summary is told in the present."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U05-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u05-s01-mastery-library-sundays",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Since the library extended its weekend hours last fall, the number of visitors on Sundays ______ steadily.",
+      "choices": [
+        "grows",
+        "has grown",
+        "had grown",
+        "will grow"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "tense_shift",
+        "2": "tense_shift",
+        "3": "tense_shift"
+      },
+      "explanation": "\"Since\" marks a span that starts in the past and runs up to now, which calls for the present perfect. \"The number\" is singular, so the verb is \"has grown.\"",
+      "feedback": {
+        "0": "\"Grows\" is the simple present. \"Since last fall\" describes a span from the past up to now.",
+        "2": "\"Had grown\" ends the growth before some other past event, but none is given. The span reaches now.",
+        "3": "\"Will grow\" is future, but the growth started last fall."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U05-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u05-s01-mastery-elm-street",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "In 1904, the town [[built]] its first public library, which still stands on Elm Street today.",
+      "choices": [
+        "NO CHANGE",
+        "has built",
+        "builds",
+        "had been building"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "tense_shift",
+        "2": "tense_shift",
+        "3": "tense_shift"
+      },
+      "explanation": "A finished action at a specific past time (1904) takes the simple past, so \"built\" is right. The library \"still stands today\" in the present, which is a real change in time.",
+      "feedback": {
+        "1": "\"Has built\" connects to the present, but a single date in the past (1904) calls for the simple past.",
+        "2": "\"Builds\" is present, but the building happened in 1904.",
+        "3": "\"Had been building\" needs a later past event to measure against, and the sentence gives none."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U05-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u05-s01-mastery-courtyard",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Archaeologists working at the site last year uncovered a stone courtyard. Before that discovery, most experts ______ that the settlement was only a small farming village.",
+      "choices": [
+        "believe",
+        "have believed",
+        "had believed",
+        "will believe"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "tense_shift",
+        "1": "tense_shift",
+        "3": "tense_shift"
+      },
+      "explanation": "The discovery happened last year (past), and the belief came before it. Earlier past takes the past perfect: \"had believed.\"",
+      "feedback": {
+        "0": "\"Believe\" is present, but the belief came before a past discovery.",
+        "1": "\"Have believed\" reaches up to now, but the discovery last year changed that belief.",
+        "3": "\"Will believe\" is future, but the belief came before last year."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What's the difference between tense and aspect?",
+      "back": "Tense says when (past, present, future). Aspect says how: once, in progress, or finished before another point."
+    },
+    {
+      "front": "Which form goes with \"since\" when the action continues now?",
+      "back": "Present perfect: has or have + verb",
+      "example": "She has lived there since 1985."
+    },
+    {
+      "front": "Two past events. Which form does the earlier one take?",
+      "back": "Past perfect: had + verb",
+      "example": "The storm had passed by the time the boat arrived."
+    },
+    {
+      "front": "An action in progress when something else happened?",
+      "back": "Past progressive: was or were + -ing",
+      "example": "He was reading when the power went out."
+    },
+    {
+      "front": "When is it OK to change tense?",
+      "back": "Only when a clue shows the time really changes",
+      "example": "It was built in 1904 and still stands today."
+    }
+  ]
+}

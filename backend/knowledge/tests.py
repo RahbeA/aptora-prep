@@ -368,6 +368,30 @@ class LedgerTests(TestCase):
         self.assertEqual(SkillKnowledge.objects.get(user=self.u, skill=FACTORING).n_obs, 1)
         self.assertEqual(services.apply_attempt(att), 0)
 
+    def test_a_graph_only_row_is_not_a_wrong_answer(self):
+        # The T1 runner's save_graph creates the row before any pick: choice None, correct False, only the graph.
+        att = self.attempt()
+        Answer.objects.create(user=self.u, question=self.q, attempt=att, choice=None, correct=False, source="full_length",
+                              response={"desmos": {"version": 11}})
+        Attempt.objects.filter(pk=att.pk).update(status=Attempt.Status.SUBMITTED)
+        self.assertEqual(services.apply_attempt(att), 1)  # ledgered
+        self.assertIsNone(self.row())  # but no observation
+        # A typed answer or a structured response still counts.
+        Answer.objects.create(user=self.u, question=self.q, choice=None, text="4", correct=False, source="practice")
+        self.assertEqual(self.row()[0], 1)
+
+    def test_behavior_counts_a_graph_only_row_as_blank(self):
+        from types import SimpleNamespace
+
+        from .behavior import _is_blank
+
+        row = lambda **kw: SimpleNamespace(**{"choice": None, "text": "", "response": None, **kw})
+        self.assertTrue(_is_blank(row()))
+        self.assertTrue(_is_blank(row(response={"desmos": {"version": 11}})))  # a saved graph, no pick
+        self.assertFalse(_is_blank(row(choice=2, response={"desmos": {"version": 11}})))
+        self.assertFalse(_is_blank(row(text="4")))
+        self.assertFalse(_is_blank(row(response={"pairs": [[0, 10001]]})))
+
     def test_attempt_source_without_attempt_waits_too(self):
         Answer.objects.create(user=self.u, question=self.q, choice=0, correct=True, source="full_length")
         self.assertIsNone(self.row())
@@ -568,7 +592,7 @@ class EventsApiTests(TestCase):
         self.assertEqual(services.game_choices("transition-match", None), 3)
         self.assertEqual(services.game_choices("percent-blitz", 6), 4)  # up to 4: capped
         self.assertEqual(services.game_choices("percent-blitz", 3), 3)  # duplicates removed: fewer is fine
-        self.assertEqual(services.game_choices("percent-blitz", None), 4)
+        self.assertEqual(services.game_choices("percent-blitz", None), services.UPTO_DEFAULT_CHOICES)  # nothing sent: 3
         self.assertEqual(services.game_choices("new-game", 6), services.UNKNOWN_GAME_CHOICES)
         self.assertEqual(services.game_choices("new-game", None), services.UNKNOWN_GAME_CHOICES)
         for game in ("a-or-b", "beat-ace", "new-game"):

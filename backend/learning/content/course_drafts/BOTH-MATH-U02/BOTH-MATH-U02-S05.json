@@ -1,0 +1,646 @@
+{
+  "slug": "both-math-interpreting-slope-and-intercepts-in-context",
+  "title": "Interpreting slope and intercepts in context",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U02",
+  "skill_ids": [
+    "BOTH-MATH-U02-S05"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "graph"
+  ],
+  "videos": [
+    "BOTH-MATH-U02-S05-EXP-01",
+    "BOTH-MATH-U02-S05-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The slope is a rate, not a total.",
+      "code": "wrong_quantity",
+      "body": "In a model like C = 45 + 30h, the slope is the change in the output for each 1 unit of the input. It isn't the starting amount, and it isn't the total.",
+      "wrong": [
+        {
+          "m": "A plumber charges C = 45 + 30h dollars for h hours. What does 30 mean?",
+          "note": "the question"
+        },
+        {
+          "m": "The plumber charges $30 in total",
+          "note": "read the rate as a total"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "The charge goes up $30 for each additional hour",
+          "note": "a rate per hour"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Slope",
+          "d": "change in output per 1 unit of input"
+        },
+        {
+          "t": "y-intercept",
+          "d": "the output when the input is 0: the starting value"
+        },
+        {
+          "t": "x-intercept",
+          "d": "the input when the output is 0: often when something runs out"
+        },
+        "Say the units out loud: dollars per hour, liters per minute."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Every number in the model has a job.",
+      "body": [
+        "**Slope:** how much the output changes when the input goes up by 1. Its units are output units per input unit.",
+        "**y-intercept:** the output when the input is 0, usually a starting amount or a flat fee.",
+        "**x-intercept:** the input that makes the output 0, often when something empties or breaks even.",
+        "**Negative slope:** the output decreases, for example fuel left or money still owed."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Model",
+            "Slope means",
+            "Intercept means"
+          ],
+          "rows": [
+            [
+              "V = 600 - 15t (liters left after t minutes)",
+              "drains 15 liters per minute",
+              "600 liters at the start"
+            ],
+            [
+              "P = 2.5n - 40 (profit on n cups sold)",
+              "$2.50 more profit per cup",
+              "-$40: costs before any sales"
+            ],
+            [
+              "L = 0.8d + 12 (length in cm after d days)",
+              "grows 0.8 cm per day",
+              "12 cm on day 0"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** \"best interpretation\" questions are mostly about units. Match each number with its units, and the wrong choices fall away."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Interpreting slope and intercepts in context",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U02-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Slope: change in output for each 1 unit of input.",
+        "y-intercept: the value when the input is 0.",
+        "x-intercept: the input when the output hits 0.",
+        "Use the units to check each meaning."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Draining pond",
+      "engine": "graph",
+      "prompt": "A pond's water depth is y meters after x hours of pumping. Build the line for a pond that starts 6 meters deep and drops 1.5 meters each hour.",
+      "config": {
+        "modes": [
+          "line"
+        ],
+        "start": {
+          "mode": "line",
+          "m": 1,
+          "b": 0
+        },
+        "goals": [
+          {
+            "text": "Set the starting depth to 6 meters",
+            "when": {
+              "b": 6
+            }
+          },
+          {
+            "text": "Make it drop 1.5 meters each hour",
+            "when": {
+              "m": -1.5,
+              "b": 6
+            }
+          },
+          {
+            "text": "The line now hits 0 at x = 4. Keep the start and make the pond take 12 hours to empty",
+            "when": {
+              "m": -0.5,
+              "b": 6
+            }
+          }
+        ],
+        "win": "The y-intercept is the starting depth, the slope is the change per hour, and the x-intercept is when the pond is empty."
+      }
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Read the units.",
+      "setup": {
+        "lines": [
+          "A gym charges a one-time sign-up fee plus a monthly fee. The total cost, in dollars, after m months is C = 25m + 60. What is the best interpretation of 60 in this context?",
+          "A. The cost per month",
+          "B. The one-time sign-up fee",
+          "C. The total cost after 1 month",
+          "D. The number of months"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Set m = 0.",
+          "m": "C = 60 before any months"
+        },
+        {
+          "t": "Name it.",
+          "m": "a cost with no months: the sign-up fee"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A is the slope, 25. C would be 85. D isn't in dollars."
+        },
+        {
+          "t": "Answer",
+          "m": "B. The one-time sign-up fee"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Find and read the x-intercept.",
+      "setup": {
+        "lines": [
+          "A delivery van starts the day with 72 liters of fuel, and the amount left after d kilometers is F = 72 - 0.09d. What does the d-intercept of the graph represent?",
+          "A. The van uses 0.09 liters per kilometer.",
+          "B. The van starts with 72 liters.",
+          "C. The van has driven 72 kilometers.",
+          "D. The van runs out of fuel after 800 kilometers."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Set F = 0.",
+          "m": "0 = 72 - 0.09d"
+        },
+        {
+          "t": "Solve.",
+          "m": "d = 72/0.09 = 800"
+        },
+        {
+          "t": "Name it.",
+          "m": "the distance when the fuel is gone"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A is the slope. B is the F-intercept. C mixes liters and kilometers."
+        },
+        {
+          "t": "Answer",
+          "m": "D. The van runs out of fuel after 800 kilometers."
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Interpreting slope and intercepts in context: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U02-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a candle's height is h = 18 - 1.5t centimeters after t hours. Interpret -1.5.",
+        "It's the slope, so it's per hour.",
+        "Negative means the height goes down.",
+        "So the candle gets 1.5 centimeters shorter each hour."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s05-check-slope-meaning"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s05-check-parts"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s05-check-units-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s05-check-intercept-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Slope and intercepts in context check",
+      "skills": [
+        "BOTH-MATH-U02-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Interpreting slope and intercepts",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Slope",
+              "d": "change in output per 1 unit of input"
+            },
+            {
+              "t": "Units of slope",
+              "d": "output units per input unit",
+              "ex": "dollars per hour"
+            },
+            {
+              "t": "y-intercept",
+              "d": "value when input = 0: start or flat fee"
+            },
+            {
+              "t": "x-intercept",
+              "d": "input when output = 0: runs out or breaks even"
+            },
+            {
+              "t": "Negative slope",
+              "d": "output decreasing"
+            },
+            {
+              "t": "Change over k units",
+              "d": "slope × k"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U02-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s05-check-slope-meaning",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "A tutor's earnings are E = 40h + 15 dollars for an h-hour session, including a travel fee. What does 40 represent?",
+      "choices": [
+        "The amount the tutor earns for each hour",
+        "The travel fee",
+        "The total for a 1-hour session",
+        "The number of hours in a session"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_quantity",
+        "2": "partial_step",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "1": "The fee is the part that doesn't depend on h: 15.",
+        "2": "A 1-hour session pays 40 + 15 = 55.",
+        "3": "h is the hours; 40 is in dollars."
+      },
+      "explanation": "40 multiplies h, so it's dollars per hour."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s05-check-parts",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "W = 500 - 20t is the water, in liters, left in a tank t minutes after a drain opens. Match each part to its meaning.",
+      "data": {
+        "left": [
+          "500",
+          "-20",
+          "t = 25"
+        ],
+        "right": [
+          "liters drained in total",
+          "the tank gains 20 liters each minute",
+          "liters in the tank when the drain opens",
+          "the time when the tank is empty",
+          "the tank loses 20 liters each minute"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "explanation": "500 is W at t = 0. -20 is the change per minute. W = 0 when t = 500/20 = 25."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s05-check-units-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "In D = 65t, where D is miles driven after t hours, 65 is the ",
+          "number of hours driven",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "total miles driven",
+            "miles driven per hour",
+            "number of hours driven"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "wrong_quantity"
+      },
+      "explanation": "65 multiplies t, so it's miles per hour."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s05-check-intercept-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "A company's profit is P = 12n - 300 dollars for n lamps sold. How many lamps must it sell to break even?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Break even means.",
+            "m": "P = 0"
+          },
+          {
+            "t": "Set up.",
+            "m": "0 = 12n - 300"
+          },
+          {
+            "t": "Solve.",
+            "m": "n = 300 - 12 = 288 lamps"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "12n = 300, so n = 25 lamps",
+        "trap": "wrong_operation"
+      },
+      "explanation": "Undo multiplying by 12 with division: n = 300/12 = 25."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s05-mastery-negative-slope",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "The number of tickets still unsold for a concert d days after sales open is modeled by T = 2400 - 160d. What is the best interpretation of 160?",
+      "choices": [
+        "About 160 tickets are sold each day.",
+        "160 tickets are left after the first day.",
+        "Ticket sales last 160 days.",
+        "160 tickets were sold before sales opened."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_quantity",
+        "2": "wrong_feature",
+        "3": "wrong_feature"
+      },
+      "feedback": {
+        "1": "After 1 day, 2400 - 160 = 2240 are left.",
+        "2": "Sales end when T = 0: 2400/160 = 15 days.",
+        "3": "Before sales open, d = 0 and T = 2400."
+      },
+      "explanation": "160 multiplies d, so it's tickets per day, and the minus sign means unsold tickets go down."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s05-mastery-t-intercept",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "A bakery's flour supply, in kilograms, is S = 150 - 6d after d days. How many days does the supply last?",
+      "choices": [
+        "150",
+        "144",
+        "6",
+        "25"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_feature",
+        "1": "wrong_operation",
+        "2": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "150 kg is the starting supply, not a number of days.",
+        "1": "S = 0 means 6d = 150: divide, don't subtract.",
+        "2": "6 is kilograms per day."
+      },
+      "explanation": "0 = 150 - 6d gives d = 25."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s05-mastery-build",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "A taxi charges a fixed pickup fee plus a rate per mile. A 4-mile ride costs $13 and a 10-mile ride costs $25. What is the pickup fee?",
+      "choices": [
+        "$2",
+        "$5",
+        "$13",
+        "$3.25"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "2": "substitution_error",
+        "3": "partial_step"
+      },
+      "feedback": {
+        "0": "$2 is the rate per mile: (25 - 13)/(10 - 4).",
+        "2": "$13 is the cost of the 4-mile ride.",
+        "3": "13/4 ignores the fee; the rate is the change in cost over the change in miles."
+      },
+      "explanation": "Rate (25 - 13)/(10 - 4) = $2 per mile. Then 13 = 2(4) + f, so f = $5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s05-mastery-scale",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "A scientist models an animal's mass, in grams, as M = 3.5w + 42 for w weeks after birth, for 0 ≤ w ≤ 10. By how many grams does the model predict the mass increases over 4 weeks?",
+      "choices": [
+        "56",
+        "3.5",
+        "14",
+        "46"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "wrong_quantity",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "56 is the mass at week 4, including the 42 g at birth.",
+        "1": "That's the gain for 1 week.",
+        "3": "Multiply the rate by 4 weeks; don't add."
+      },
+      "explanation": "The mass grows 3.5 g per week, so over 4 weeks it gains 3.5 × 4 = 14 g."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s05-mastery-negative-intercept",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "A school club's profit, in dollars, from selling n hoodies is P = 18n - 270. What is the best interpretation of -270?",
+      "choices": [
+        "The profit on each hoodie",
+        "The number of hoodies needed to break even",
+        "The loss after selling 18 hoodies",
+        "The club's costs before it sells any hoodies"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "wrong_feature",
+        "2": "substitution_error"
+      },
+      "feedback": {
+        "0": "Profit per hoodie is the slope, $18.",
+        "1": "Break-even is P = 0: n = 15.",
+        "2": "At n = 18, P = 324 - 270 = $54 profit."
+      },
+      "explanation": "At n = 0, P = -270: the club is $270 down before any sales."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s05-mastery-compare",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Plan A for a data plan costs 20 + 4g dollars and Plan B costs 32 + 2.5g dollars, where g is gigabytes used. Which statement is true?",
+      "choices": [
+        "Plan A costs less per gigabyte.",
+        "Plan B has the lower fixed charge.",
+        "Plan B costs less per gigabyte.",
+        "The plans never cost the same."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "wrong_feature",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "Per-gigabyte costs are the slopes: 4 > 2.5.",
+        "1": "Fixed charges are the intercepts: 32 > 20.",
+        "3": "20 + 4g = 32 + 2.5g at g = 8."
+      },
+      "explanation": "The slopes compare the per-gigabyte cost: $2.50 for B versus $4 for A."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s05-mastery-spr",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "A pool holds 3,000 gallons and is filled at a steady rate. After 40 minutes of filling it holds 1,480 gallons, and after 70 minutes it holds 2,320 gallons. How many gallons were in the pool when filling began?",
+      "spr_answers": [
+        "360"
+      ],
+      "explanation": "Rate (2320 - 1480)/(70 - 40) = 28 gallons per minute. Then 1480 = 28(40) + s, so s = 360."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "C = 9n + 30: what is 30?",
+      "back": "The fixed cost, when n = 0"
+    },
+    {
+      "front": "Units of slope for miles vs hours?",
+      "back": "Miles per hour"
+    },
+    {
+      "front": "x-intercept of a draining tank?",
+      "back": "When the tank is empty"
+    },
+    {
+      "front": "Slope -4 for temperature over hours?",
+      "back": "Drops 4 degrees each hour"
+    },
+    {
+      "front": "Change in y = 7x + 2 over 3 units of x?",
+      "back": "21"
+    }
+  ]
+}

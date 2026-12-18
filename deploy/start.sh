@@ -26,25 +26,36 @@ else
   # Shared cache table for throttles and cached config (no-op when it exists).
   python manage.py createcachetable
 
-  optional load_content
+  # Content order (one boot on a fresh database loads everything):
+  #   1. load_content --skip-drafts: sections, skills, questions and lessons from learning/content.
+  #      import_course_map needs its sections (course placement).
+  #   2. load_act_forms before load_act_diagnostic (ACT-DX1 is built from form A01).
+  #   3. import_course_map (and the video manifest), then load_course_drafts: the drafts are keyed by
+  #      course-map IDs, so loading them before the import skips all of them.
+  #   4. apply_skill_crosswalk last: the loaders can create questions with no map_skill and it re-tags them.
+  # SKIP_CONTENT_IMPORT=1 skips the course-map importers and the crosswalk; the drafts still load
+  # against whatever course map is already in the database (none on a fresh one).
+  optional load_content --skip-drafts
   optional load_act_forms
   optional load_act_diagnostic
   optional load_sat_diagnostic
 
-  # Course-map importers (Lane 2, K0). Idempotent upserts from /app/content. Skipped until the
-  # commands exist in this build, and entirely with SKIP_CONTENT_IMPORT=1.
   if [ "$SKIP_CONTENT_IMPORT" = "1" ]; then
     echo "SKIP_CONTENT_IMPORT=1: course-map importers skipped."
+    optional load_course_drafts
   else
+    # Course-map importers (Lane 2, K0). Idempotent upserts from /app/content; each runs only if
+    # this build has the command.
     commands=$(python manage.py help --commands 2>/dev/null || true)
     has() { printf '%s\n' "$commands" | grep -qx "$1"; }
     if has import_course_map; then
       optional import_course_map
-      if has apply_skill_crosswalk; then optional apply_skill_crosswalk; fi
       if has import_video_manifest && [ -f ../content/videos/manifest.csv ]; then
         optional import_video_manifest
       fi
     fi
+    optional load_course_drafts
+    if has apply_skill_crosswalk; then optional apply_skill_crosswalk; fi
   fi
 
   # Optional: create the admin user on first boot. Set DJANGO_SUPERUSER_USERNAME,

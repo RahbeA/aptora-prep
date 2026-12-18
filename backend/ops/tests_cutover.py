@@ -1,4 +1,5 @@
 """Cutover tooling: pg_preflight, pg_check_empty, pg_verify_cutover, pg_reset_sequences, maintenance, cutover hold."""
+import hashlib
 import os
 import shutil
 import sqlite3
@@ -294,6 +295,7 @@ class SqliteToPostgresScriptTests(SimpleTestCase):
         subprocess.run([sys.executable, "manage.py", "shell", "-c", seed], cwd=settings.BASE_DIR, env=on_sqlite,
                        check=True, capture_output=True)
 
+        source_sha = hashlib.sha256(src.read_bytes()).hexdigest()
         s = connection.settings_dict
         name = f"{s['NAME']}_e2e"
         server = dict(host=s["HOST"] or "localhost", port=s["PORT"] or 5432, user=s["USER"], password=s["PASSWORD"])
@@ -321,5 +323,6 @@ class SqliteToPostgresScriptTests(SimpleTestCase):
             self.assertEqual(created.microsecond, 123456)
             # The next user gets an id above the gap's maximum, not a reused one.
             self.assertGreater(pg.execute("SELECT nextval(pg_get_serial_sequence('auth_user', 'id'))").fetchone()[0], 5)
-        # The source file was never written.
+        # The source file was never written: same bytes before and after. The load read a snapshot of it.
+        self.assertEqual(hashlib.sha256(src.read_bytes()).hexdigest(), source_sha)
         self.assertTrue((tmp / "work" / "source-snapshot.sqlite3").exists())

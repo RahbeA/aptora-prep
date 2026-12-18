@@ -347,7 +347,16 @@ class Passage(models.Model):
         return f"{parent} {self.ref}"
 
 
+class ContentStatus(models.TextChoices):
+    """Draft content is hidden from students; publishing is an owner action in ops (learning/publishing.py)."""
+
+    DRAFT = "draft", "Draft"
+    PUBLISHED = "published", "Published"
+
+
 class Question(models.Model):
+    Status = ContentStatus
+
     class Kind(models.TextChoices):
         """How the question is answered. See learning/graders.py and docs/course-system.md."""
 
@@ -383,6 +392,9 @@ class Question(models.Model):
     diagnostic = models.BooleanField(default=False)
     order = models.PositiveSmallIntegerField(default=0)
     archived = models.BooleanField(default=False)
+    # A draft lesson's own questions start as drafts: kept out of practice, search, traps and the tutor until
+    # the lesson is published (learning/publishing.py). Everything that existed before the field is published.
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PUBLISHED, db_index=True)
     console_edited = models.BooleanField(default=False)
     source_id = models.SlugField(max_length=32, unique=True, null=True, blank=True)
     form_section = models.ForeignKey(
@@ -491,12 +503,11 @@ class Lesson(models.Model):
     """A short interactive lesson. `steps` is a list of idea / worked / try / check blocks (see docs/course-system.md).
 
     `status`: a draft lesson is hidden from students and the recommender (the default manager and every related
-    manager skip it) but listed in ops. Publishing needs Rahbe, so no code path or loader sets PUBLISHED on a
-    draft; lessons that existed before the field default to PUBLISHED."""
+    manager skip it) but listed in ops. Only the owner-only ops action (learning/publishing.set_lesson_status)
+    changes it, together with the lesson's deck and questions; lessons that existed before the field default to
+    PUBLISHED."""
 
-    class Status(models.TextChoices):
-        DRAFT = "draft", "Draft"
-        PUBLISHED = "published", "Published"
+    Status = ContentStatus
 
     chapter = models.ForeignKey(Chapter, on_delete=models.CASCADE, related_name="lessons")
     slug = models.SlugField(max_length=120, unique=True)  # course-map lesson ids run past 50 characters
@@ -677,6 +688,12 @@ class StudyProfile(models.Model):
         BOTH = "both", "Both"
         UNSURE = "unsure", "Not sure yet"
 
+    class TestPreset(models.TextChoices):
+        NONE = "", "None"
+        KY_STATE_2027 = "ky_state_2027", "Kentucky state ACT, March 2027"
+        NATIONAL = "national", "A national test date"
+        NOT_BOOKED = "not_booked", "Not booked yet"
+
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="study")
     exam = models.CharField(max_length=6, choices=Goal.choices, default=Goal.SAT)
     test_date = models.DateField(null=True, blank=True)
@@ -684,14 +701,28 @@ class StudyProfile(models.Model):
     study_days = models.CharField(max_length=7, default="1110110")  # Mon..Sun, "1" = studies that day
     daily_minutes = models.PositiveSmallIntegerField(default=30)
     lead_exam = models.CharField(max_length=3, choices=Exam.choices, blank=True)  # which exam leads when exam is "both"
+    # How the test date was chosen. A preset such as the Kentucky state ACT may have no exact test_date yet
+    # (content/test_dates.py PRESETS); "national" means test_date is one of the national dates.
+    test_preset = models.CharField(max_length=16, choices=TestPreset.choices, blank=True, default="")
+    current_score = models.PositiveSmallIntegerField(null=True, blank=True)  # optional, the student's own latest score
+    school = models.CharField(max_length=120, blank=True)  # optional, free text
     xp = models.PositiveIntegerField(default=0)
     onboarded = models.BooleanField(default=False)
     updated_at = models.DateTimeField(auto_now=True)
 
     @property
+    def effective_test_date(self):
+        """The test date to show and count down to. A preset's announced day wins over the stored one, so students
+        who chose the Kentucky preset before its day was set get it as soon as it's added to test_dates.PRESETS."""
+        from .content.test_dates import preset_date
+
+        return preset_date(self.test_preset) or self.test_date
+
+    @property
     def primary_exam(self):
-        """The exam the diagnostic and plan use. "Both" and "Not sure" start with the SAT."""
-        if self.exam == self.Goal.ACT or (self.exam == self.Goal.BOTH and self.lead_exam == Exam.ACT):
+        """The exam the diagnostic and plan use. "Both" and "Not sure" start with the SAT unless they lean ACT,
+        the same rule the profile serializer uses for score ranges and presets."""
+        if self.exam == self.Goal.ACT or (self.exam in (self.Goal.BOTH, self.Goal.UNSURE) and self.lead_exam == Exam.ACT):
             return Exam.ACT
         return Exam.SAT
 

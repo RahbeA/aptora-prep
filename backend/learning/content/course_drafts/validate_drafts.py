@@ -47,6 +47,12 @@ VIDEO_REQUIRED = {"EXP", "WALK", "DESMOS"}
 sys.path.insert(0, str(REPO / "content" / "videos"))
 from validate_manifest import DASH_NAMES, DASHES  # noqa: E402
 
+# Lessons that teach the dash itself: em dashes are allowed in the text a student reads as test content
+# (passages, stems, choices, worked-example quotes, sentence parts), never in explanations, hints, feedback
+# or the idea step, which describe the mark in words ("a pair of dashes").
+DASH_LESSONS = {"both-eng-dashes-and-parentheses"}  # lesson slugs (BOTH-ENG-U03-S06)
+DASH_FIELDS = {"passage", "prompt", "choices", "quote", "segments", "options", "sentences"}
+
 KEY_MIN_ITEMS, KEY_MAX_SHARE, KEY_MIN_SHARE = 8, 0.40, 0.10
 
 
@@ -61,6 +67,38 @@ def _strings(o):
         yield o
 
 
+def _dash_checked_text(lesson):
+    """The lesson's text that must be dash-free: everything, except, in a DASH_LESSONS lesson, the em dashes in
+    DASH_FIELDS of its questions and worked examples."""
+    if lesson.get("slug") not in DASH_LESSONS:
+        return "\n".join(_strings(lesson))
+
+    def walk(o, allow):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k in DASH_FIELDS and allow:
+                    for t in _strings(v):
+                        yield t.replace("\u2014", "")
+                else:
+                    yield from walk(v, allow)
+        elif isinstance(o, list):
+            for v in o:
+                yield from walk(v, allow)
+        elif isinstance(o, str):
+            yield o
+
+    parts = []
+    for k, v in lesson.items():
+        if k == "questions":
+            parts += walk(v, True)
+        elif k == "steps":
+            for st in v if isinstance(v, list) else []:
+                parts += walk(st, isinstance(st, dict) and st.get("kind") == "worked")
+        else:
+            parts += walk(v, False)
+    return "\n".join(parts)
+
+
 def is_strategy(unit_id):
     return bool(STRATEGY_UNIT.search(unit_id or ""))
 
@@ -70,16 +108,22 @@ class Drafts:
         self.root = Path(root)
         self.content = Path(content)
         self.errors = []
+        self.warnings = []
 
     def err(self, where, msg):
         self.errors.append(f"{where}: {msg}")
+
+    def warn(self, where, msg):
+        self.warnings.append(f"{where}: {msg}")
 
     # ---- reference data ----
     def load_refs(self):
         cm = list(csv.DictReader((self.content / "course-map/course-map.csv").read_text(encoding="utf-8").splitlines()))
         self.skills = {r["skill_id"]: r for r in cm}
         self.units = {r["unit_id"] for r in cm}
-        self.traps = {r["trap_code"] for r in csv.DictReader((self.content / "course-map/traps.csv").read_text(encoding="utf-8").splitlines())}
+        trap_rows = list(csv.DictReader((self.content / "course-map/traps.csv").read_text(encoding="utf-8").splitlines()))
+        self.traps = {r["trap_code"] for r in trap_rows}
+        self.trap_skills = {r["trap_code"]: set(filter(None, r["skill_ids"].split(";"))) for r in trap_rows}
         self.inter = {}
         for r in csv.DictReader((self.content / "course-map/interactives.csv").read_text(encoding="utf-8").splitlines()):
             self.inter[r["interactive_id"]] = set(filter(None, r["skill_ids"].split(";")))
@@ -90,6 +134,26 @@ class Drafts:
         for f in (BACKEND / "learning/content/course").glob("*/*/*/*.json"):
             taken |= {q.get("slug") for q in json.loads(f.read_text(encoding="utf-8")).get("questions") or []}
         self.taken = taken
+
+    # ---- trap codes must fit the section (warning for now; an error once the open PRs are clean) ----
+    def trap_fits(self, code, skill_id):
+        """A trap code fits a skill when its traps.csv row lists that skill, or another skill of the same section
+        on a compatible test (the same test, or a BOTH skill, which covers ACT and SAT). Strategy units (U00, U90,
+        U99) mix sections on purpose, so there only the test has to fit."""
+        listed = self.trap_skills.get(code)
+        sk = self.skills.get(skill_id)
+        if listed is None or sk is None or skill_id in listed:
+            return True  # unknown codes and skills are reported elsewhere
+        any_section = is_strategy(sk["unit_id"])
+        return any(o and (any_section or o["section"] == sk["section"]) and o["test"] in (sk["test"], "BOTH")
+                   for o in (self.skills.get(s) for s in listed))
+
+    def check_trap_section(self, where, code, skill_id):
+        if not self.trap_fits(code, skill_id):
+            sk = self.skills[skill_id]
+            fits = sorted({f"{o['test']}-{o['section']}" for o in (self.skills.get(s) for s in self.trap_skills[code]) if o})
+            self.warn(where, f"trap code {code!r} is for {', '.join(fits) or 'no listed'} skills, "
+                             f"not {sk['test']}-{sk['section']} ({skill_id})")
 
     # ---- one question ----
     def check_question(self, where, q, lesson):
@@ -139,6 +203,8 @@ class Drafts:
         for code in [*tc.values(), *([trap] if trap else [])]:
             if code not in self.traps:
                 self.err(where, f"unknown trap code {code!r} (not in traps.csv)")
+        for choice, code in [*tc.items(), *([("key", trap)] if trap else [])]:
+            self.check_trap_section(f"{where} choice {choice}", code, q.get("skill_id"))
 
     # ---- the draft-only Desmos step (pending Lane 2 T3) ----
     def check_desmos(self, where, st):
@@ -248,6 +314,10 @@ class Drafts:
                 if not str(st.get("title") or "").strip():
                     self.err(where, f"step {i} (desmos) has no title")
                 self.check_desmos(f"{where} step {i}", st)
+            elif st["kind"] == "trap" and isinstance(st.get("code"), str) and lesson.get("skill_ids"):
+                # the spotlight teaches the lesson as a whole: the code may fit any of its skills
+                if not any(self.trap_fits(st["code"], s) for s in lesson["skill_ids"]):
+                    self.check_trap_section(f"{where} step {i} (trap)", st["code"], lesson["skill_ids"][0])
             elif st["kind"] == "cards":
                 self.err(where, f"step {i}: use the lesson's flashcards list; the deck is made when it loads")
         kinds = [st.get("kind") for st in steps if isinstance(st, dict)]
@@ -315,7 +385,7 @@ class Drafts:
         if sorted(lesson.get("videos") or []) != sorted(got):
             self.err(where, "videos must list exactly the lesson's video step IDs")
 
-        text = "\n".join(_strings(lesson))
+        text = _dash_checked_text(lesson)
         for d in DASHES:
             if d in text:
                 self.err(where, f"contains {DASH_NAMES[d]}; use a colon, comma, parentheses or dots")
@@ -360,6 +430,10 @@ def main(argv=None):
     a = ap.parse_args(argv)
     d = Drafts(a.root, a.content)
     files = d.run()
+    if d.warnings:
+        print("Warning: trap codes from another section (not yet an error):")
+        print("\n".join(f"  {w}" for w in d.warnings))
+        print(f"{len(d.warnings)} warning(s)")
     if d.errors:
         print("\n".join(d.errors))
         print(f"{len(d.errors)} problem(s) in {len(files)} draft lesson(s)")

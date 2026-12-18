@@ -1,0 +1,643 @@
+{
+  "slug": "both-math-distance-midpoint-and-partitioning-a-segment",
+  "title": "Distance, midpoint and partitioning a segment",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U10",
+  "skill_ids": [
+    "BOTH-MATH-U10-S09"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-geometry-lab"
+  ],
+  "videos": [
+    "BOTH-MATH-U10-S09-EXP-01",
+    "BOTH-MATH-U10-S09-WALK-01",
+    "BOTH-MATH-U10-S09-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Finish with the square root.",
+      "code": "forgot_root",
+      "body": "The distance formula is the Pythagorean theorem: square the legs, add, then take the square root. Stopping after the addition gives the distance squared, and that number is always one of the choices.",
+      "wrong": [
+        {
+          "m": "Distance from (1, 2) to (7, 10)?",
+          "note": "legs 6 and 8"
+        },
+        {
+          "m": "6^2 + 8^2 = 100",
+          "note": "this is the distance squared"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Square root of 100 = 10",
+          "note": "the distance"
+        }
+      ],
+      "fix": [
+        "Subtract to get the horizontal and vertical legs.",
+        "Square each leg and add.",
+        {
+          "t": "Take the square root",
+          "d": "the last step, every time"
+        },
+        "Sanity check: the distance is longer than either leg but shorter than their sum."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Coordinates turn segments into right triangles.",
+      "body": [
+        "**Distance:** the horizontal leg is the change in x and the vertical leg is the change in y. By the Pythagorean theorem, d = square root of ((x_2 - x_1)^2 + (y_2 - y_1)^2).",
+        "**Midpoint:** average the x's and average the y's: ((x_1 + x_2)/2, (y_1 + y_2)/2).",
+        "**Missing endpoint:** the midpoint is halfway, so take the same step again. From A to M is one step; from M, the same step reaches B. Or use B = 2M - A for each coordinate.",
+        "**Partitioning:** the point a fraction t of the way from A to B is A + t(B - A). A ratio of 1:3 splits the segment into 1 + 3 = 4 equal parts, so the point is 1/4 of the way from A."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "A = (1, 2), B = (7, 10)",
+            "Work",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Distance",
+              "square root of (6^2 + 8^2)",
+              "10"
+            ],
+            [
+              "Midpoint",
+              "((1 + 7)/2, (2 + 10)/2)",
+              "(4, 6)"
+            ],
+            [
+              "1/4 of the way from A",
+              "(1 + 6/4, 2 + 8/4)",
+              "(2.5, 4)"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** the ACT asks these directly, often with a missing endpoint. The SAT more often hides them inside circle questions: the center is the midpoint of a diameter, and the radius is a distance."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Distance, midpoint and partitioning a segment",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S09-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Distance: the change in x and the change in y are legs of a right triangle.",
+        "Square them, add, and take the square root.",
+        "Midpoint: average the x's and average the y's.",
+        "A ratio of a:b splits a segment into a + b equal parts."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Legs, then the root.",
+      "setup": {
+        "lines": [
+          "How far apart are the points (1, 2) and (7, 10) in the xy-plane?",
+          "A. 100",
+          "B. 10",
+          "C. 14",
+          "D. the square root of 28"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Horizontal leg.",
+          "m": "7 - 1 = 6"
+        },
+        {
+          "t": "Vertical leg.",
+          "m": "10 - 2 = 8"
+        },
+        {
+          "t": "Square and add.",
+          "m": "36 + 64 = 100"
+        },
+        {
+          "t": "Square root.",
+          "m": "10"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A stops before the root. C adds the legs. D adds them before squaring."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 10"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Take the same step again.",
+      "setup": {
+        "lines": [
+          "The midpoint of segment AB is M(3, -1). Point A is (-2, 4). What are the coordinates of point B?",
+          "A. (0.5, 1.5)",
+          "B. (-7, 9)",
+          "C. (8, -6)",
+          "D. (5, -5)"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Step from A to M.",
+          "m": "x: -2 to 3 is +5; y: 4 to -1 is -5"
+        },
+        {
+          "t": "Take the same step from M.",
+          "m": "(3 + 5, -1 - 5) = (8, -6)"
+        },
+        {
+          "t": "Check: is M the average?",
+          "m": "(-2 + 8)/2 = 3 and (4 + (-6))/2 = -1"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A averages A and M. B steps the wrong way. D is the step itself, not the point."
+        },
+        {
+          "t": "Answer",
+          "m": "C. (8, -6)"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "Find the distance from (-3, 5) to (2, -7) in the calculator.",
+      "expressions": [
+        {
+          "latex": "A=(-3,5)"
+        },
+        {
+          "latex": "B=(2,-7)"
+        }
+      ],
+      "viewport": {
+        "xmin": -10,
+        "xmax": 10,
+        "ymin": -10,
+        "ymax": 10
+      },
+      "steps": [
+        "Lines 1 and 2 already plot A and B.",
+        "On line 3, type distance(A,B). Desmos shows the length at the right.",
+        "For the midpoint, type (A+B)/2 on a new line and Desmos plots it."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 13
+      },
+      "when_faster": "Desmos is quickest when the coordinates are negative or fractional and a sign slip is likely; with small whole-number legs like 6 and 8, the right triangle in your head is faster."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Distance, midpoint and partitioning a segment: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S09-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: A is (2, 1) and B is (14, 9). Find the point 3/4 of the way from A to B.",
+        "Change from A to B: 12 in x and 8 in y.",
+        "3/4 of each: 9 and 6.",
+        "Add to A: (2 + 9, 1 + 6) = (11, 7)."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Distance, midpoint and partitioning a segment: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S09-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: find the distance from (-3, 5) to (2, -7).",
+        "Legs: 2 - (-3) = 5 and -7 - 5 = -12.",
+        "Square and add: 25 + 144 = 169.",
+        "Square root: 13. Squaring makes the negative leg positive."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s09-check-midpoint"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s09-check-root-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s09-check-distance-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s09-check-ratio-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Distance and midpoint check",
+      "skills": [
+        "BOTH-MATH-U10-S09"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Distance, midpoint and partitioning",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Distance",
+              "d": "square root of ((x_2 - x_1)^2 + (y_2 - y_1)^2)"
+            },
+            {
+              "t": "Midpoint",
+              "d": "((x_1 + x_2)/2, (y_1 + y_2)/2)"
+            },
+            {
+              "t": "Missing endpoint",
+              "d": "take the A-to-M step again from M",
+              "ex": "A(-2, 4), M(3, -1): B = (8, -6)"
+            },
+            {
+              "t": "Fraction t of the way",
+              "d": "A + t(B - A)"
+            },
+            {
+              "t": "Ratio a:b",
+              "d": "a + b equal parts; the point is a/(a + b) of the way from A"
+            },
+            {
+              "t": "Last step",
+              "d": "take the square root"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U10-S09",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s09-check-midpoint",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Find the midpoint of the segment joining (-4, 7) and (10, -3).",
+      "choices": [
+        "(7, 5)",
+        "(6, 4)",
+        "(14, -10)",
+        "(3, 2)"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_operation",
+        "1": "partial_step",
+        "2": "wrong_operation"
+      },
+      "feedback": {
+        "0": "(7, 5) halves the differences. The midpoint averages the coordinates.",
+        "1": "(6, 4) adds the coordinates but doesn't divide by 2.",
+        "2": "(14, -10) subtracts the coordinates."
+      },
+      "explanation": "Average the x's: (-4 + 10)/2 = 3. Average the y's: (7 + (-3))/2 = 2. The midpoint is (3, 2)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S09",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s09-check-root-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "The distance from (0, 0) to (5, 12) is the square root of 169, which is ",
+          "169",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "13",
+            "17",
+            "169"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "forgot_root"
+      },
+      "explanation": "5^2 + 12^2 = 169, and the square root of 169 is 13. 17 adds the legs, 5 + 12."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S09",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s09-check-distance-order",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 35,
+      "prompt": "Put the steps for finding the distance between two points in order.",
+      "data": {
+        "items": [
+          "Square each difference",
+          "Add the two squares",
+          "Subtract the x's and subtract the y's",
+          "Take the square root"
+        ]
+      },
+      "key": {
+        "order": [
+          2,
+          0,
+          1,
+          3
+        ]
+      },
+      "explanation": "Legs first, then square, add and take the root: the Pythagorean theorem in coordinates."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S09",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s09-check-ratio-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "A is (0, 0) and B is (12, 8).",
+            "Find the point that divides AB in the ratio 1:3, closer to A."
+          ]
+        },
+        "steps": [
+          {
+            "t": "A ratio of 1:3 means the point is 1/3 of the way from A.",
+            "m": "t = 1/3"
+          },
+          {
+            "t": "Move 1/3 of the change in x and in y.",
+            "m": "(12/3, 8/3) = (4, 8/3)"
+          },
+          {
+            "t": "Answer",
+            "m": "(4, 8/3)"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 0,
+        "fix": "1:3 splits AB into 1 + 3 = 4 equal parts, so the point is 1/4 of the way: (3, 2)",
+        "trap": "wrong_total"
+      },
+      "explanation": "A ratio of 1:3 makes 4 equal parts in all. The point is 1 part from A, so 1/4 of the way: (12/4, 8/4) = (3, 2)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S09",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u10-s09-mastery-distance",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "How far apart are the points (-6, 2) and (3, 14)?",
+      "choices": [
+        "15",
+        "225",
+        "21",
+        "the square root of 21"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "forgot_root",
+        "2": "forgot_square",
+        "3": "forgot_square"
+      },
+      "feedback": {
+        "1": "225 is the distance squared. Take the square root.",
+        "2": "21 adds the legs. Square them first.",
+        "3": "Square each leg before adding: 81 + 144."
+      },
+      "explanation": "Legs: 3 - (-6) = 9 and 14 - 2 = 12. 81 + 144 = 225, and the square root of 225 is 15."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S09",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s09-mastery-endpoint",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The midpoint of segment AB is (2, 5). Point A is (-1, 9). What are the coordinates of point B?",
+      "choices": [
+        "(0.5, 7)",
+        "(-4, 13)",
+        "(5, 1)",
+        "(3, -4)"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_direction",
+        "1": "sign_error",
+        "3": "partial_step"
+      },
+      "feedback": {
+        "0": "(0.5, 7) is the midpoint of A and M. M is already the midpoint.",
+        "1": "(-4, 13) steps away from M in the wrong direction.",
+        "3": "(3, -4) is the step. Add it to the midpoint."
+      },
+      "explanation": "From A to the midpoint is +3 in x and -4 in y. Take the same step again from (2, 5): (5, 1). Check: (-1 + 5)/2 = 2 and (9 + 1)/2 = 5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S09",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s09-mastery-partition",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "Point P lies on the segment from A(-3, 4) to B(7, -6), and P is 2/5 of the way from A to B. What are the coordinates of P?",
+      "choices": [
+        "(3, -2)",
+        "(4, -4)",
+        "(2, -1)",
+        "(1, 0)"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_direction",
+        "1": "partial_step",
+        "2": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "(3, -2) is 2/5 of the way from B. Start at A.",
+        "1": "(4, -4) is the change. Add it to A.",
+        "2": "(2, -1) is the midpoint, 1/2 of the way."
+      },
+      "explanation": "The change from A to B is (10, -10). 2/5 of it is (4, -4). Add it to A: (-3 + 4, 4 - 4) = (1, 0)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S09",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s09-mastery-find-k",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "The points (1, k) and (7, 2) are 10 units apart, and k > 2. What is the value of k?",
+      "choices": [
+        "10",
+        "-6",
+        "8",
+        "12"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "partial_check",
+        "2": "partial_step",
+        "3": "formula_error"
+      },
+      "feedback": {
+        "1": "-6 also makes the distance 10, but the question says k > 2.",
+        "2": "8 is k - 2. Add the 2 back.",
+        "3": "The 10 is the full distance, not the vertical leg. The horizontal leg is 6."
+      },
+      "explanation": "6^2 + (k - 2)^2 = 100, so (k - 2)^2 = 64 and k - 2 = 8 or -8. Since k > 2, k = 10."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S09",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s09-mastery-center",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "The endpoints of a diameter of a circle are (2, -1) and (8, 7). What are the coordinates of the center of the circle?",
+      "secondary_skill_ids": [
+        "BOTH-MATH-U11-S04"
+      ],
+      "choices": [
+        "(6, 8)",
+        "(5, 3)",
+        "(10, 6)",
+        "(3, 4)"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_operation",
+        "2": "partial_step",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "(6, 8) subtracts the endpoints.",
+        "2": "(10, 6) adds the endpoints without dividing by 2.",
+        "3": "(3, 4) is half the differences. Average the coordinates."
+      },
+      "explanation": "The center is the midpoint of any diameter: ((2 + 8)/2, (-1 + 7)/2) = (5, 3)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S09",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s09-mastery-missing-x",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "A segment runs from (-2, -3) to (x, 5), and its midpoint is (4, 1). What is the value of x?",
+      "choices": [
+        "6",
+        "1",
+        "10",
+        "8"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "wrong_direction",
+        "3": "partial_step"
+      },
+      "feedback": {
+        "0": "6 is 8 + (-2). Solve -2 + x = 8: add 2.",
+        "1": "1 averages -2 and 4. The midpoint is already 4.",
+        "3": "8 is twice the midpoint. The endpoint -2 is part of that sum."
+      },
+      "explanation": "(-2 + x)/2 = 4, so -2 + x = 8 and x = 10. Check the y's: (-3 + 5)/2 = 1."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S09",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u10-s09-mastery-distance-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "How long is the segment from (3, -2) to (-5, 4)?",
+      "spr_answers": [
+        "10"
+      ],
+      "explanation": "Legs: 3 - (-5) = 8 and 4 - (-2) = 6. 64 + 36 = 100, and the square root of 100 is 10."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Distance formula",
+      "back": "The square root of (change in x)^2 + (change in y)^2"
+    },
+    {
+      "front": "Midpoint of (2, 6) and (8, -4)?",
+      "back": "(5, 1)"
+    },
+    {
+      "front": "A ratio of 2:3 from A means what fraction of the way?",
+      "back": "2/5"
+    },
+    {
+      "front": "M is the midpoint of AB. How do you find B?",
+      "back": "B = 2M - A, coordinate by coordinate"
+    },
+    {
+      "front": "Distance from (0, 0) to (3, 4)?",
+      "back": "5"
+    }
+  ]
+}

@@ -2,9 +2,16 @@ import { useEffect, useSyncExternalStore } from "react";
 import { api } from "./api";
 
 export type ExamGoal = "sat" | "act" | "both" | "unsure";
+/** A test-date preset from backend learning/content/test_dates.py PRESETS. `date` stays null until the day is announced. */
+export type TestPreset = { key: string; exam: "act" | "sat"; label: string; month: string; date: string | null };
 export type StudyProfile = {
   exam: ExamGoal;
   test_date: string | null;
+  /** "" (not chosen), "national" (test_date is a national date), "not_booked", or a preset key such as "ky_state_2027". */
+  test_preset: string;
+  preset?: TestPreset | null;
+  current_score: number | null;
+  school: string;
   target_score: number | null;
   study_days: string;
   daily_minutes: number;
@@ -14,6 +21,7 @@ export type StudyProfile = {
 export type ProfileResponse = {
   profile: StudyProfile;
   test_dates: Record<"sat" | "act", string[]>;
+  presets: TestPreset[];
   diagnostic: Record<"sat" | "act", { questions: number; minutes: number; domains: number; optional_minutes?: number }>;
 };
 
@@ -205,11 +213,23 @@ export type ActTestResults = {
   form: string;
   status: string;
   composite: number | null;
-  sections: { key: ActTestSectionKey; name: string; raw: number; max_raw: number; scale: number; estimated: boolean; seconds: number | null }[];
+  sections: {
+    key: ActTestSectionKey; name: string; raw: number; max_raw: number; scale: number; estimated: boolean; seconds: number | null;
+    questions: number; answered: number; avg_seconds: number | null; pace_seconds: number | null;
+  }[];
   correct: number;
   total: number;
   timed_out: string[];
   submitted_at: string | null;
+  skills_missed: { slug: string; name: string; page: boolean; missed: number; blank: number; total: number; section: ActTestSectionKey }[];
+  review: ActTestReviewItem[];
+  passages: Record<string, ActDxPassage>;
+};
+export type ActTestReviewItem = {
+  section: ActTestSectionKey; id: number; num: number; stem: string; choices: string[]; letters: string[];
+  choice: number | null; answer: number; correct: boolean; guessed: boolean; flagged: boolean; time_ms: number | null;
+  explanation: string; trap: string | null; passage: string | null; table: Table;
+  skill: { slug: string; name: string; page: boolean };
 };
 
 let actDxStartInflight: Promise<ActDxResults & { resumed?: boolean; status?: string }> | null = null;
@@ -287,3 +307,14 @@ export function useSummary(enabled = true) {
 
 export const fmtDate = (iso: string, opts: Intl.DateTimeFormatOptions = { month: "long", day: "numeric", year: "numeric" }) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", opts);
+
+/**
+ * Month-level countdown for a preset with no exact day: whole weeks until the 1st of its month, as "at least N weeks".
+ * Never a day count, since the day isn't known. Null once the month has started.
+ */
+export function monthCountdown(month: string, now = new Date()): string | null {
+  const [y, m] = month.split("-").map(Number);
+  const weeks = Math.floor((new Date(y, m - 1, 1).getTime() - now.getTime()) / (7 * 86_400_000));
+  if (weeks < 1) return null;
+  return weeks === 1 ? "at least a week away" : `at least ${weeks} weeks away`;
+}

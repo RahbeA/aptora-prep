@@ -32,6 +32,7 @@ urlpatterns = [
     path("content/search/", c.ContentSearchView.as_view()),
     path("content/new/", c.NewItemView.as_view()),
     path("content/bulk/", c.BulkView.as_view()),
+    path("content/lesson/<str:key>/status/", c.LessonStatusView.as_view()),
     path("content/<str:kind>/<str:key>/", c.ItemView.as_view()),
     path("content/<str:kind>/<str:key>/<str:action>/", c.ItemActionView.as_view()),
     # Audit

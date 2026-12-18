@@ -5,10 +5,11 @@ import { AppShell } from "../../components/app/AppShell";
 import { AnswerChoice } from "../../components/ds/controls";
 import { CardSkeleton, ErrorState } from "../../components/ds/feedback";
 import { ApiError } from "../../lib/api";
-import { fmtDate, learning, type ActDxResults, type ActDxReviewItem, type PlanItem, type Results as R } from "../../lib/learning";
+import { fmtDate, learning, type ActDxResults, type PlanItem, type Results as R } from "../../lib/learning";
 import { paths } from "../../routes";
 import { DataTable } from "../../components/ds/table";
 import { Prose, withRadicals } from "../../components/ds/prose";
+import { ReviewPassage, markedText } from "../../components/app/ReviewPassage";
 
 const PLAN_ICON = { lesson: BookOpen, practice: PencilLine, review: RotateCcw };
 
@@ -218,41 +219,6 @@ const titleCase = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const basedOn = (n: number) => `based on ${n} ${n === 1 ? "question" : "questions"}`;
 const SCIENCE_BAND: Record<string, string> = { strong: "Strong", "on track": "On track", developing: "Developing" };
 const scienceBand = (band?: string) => (band && SCIENCE_BAND[band]) || (band ? titleCase(band) : "band");
-
-function markedText(text: string) {
-  const parts = text.split(/(\{\{\d+(?:\|[^}]*)?\}\})/g);
-  return parts.map((part, i) => {
-    const m = part.match(/^\{\{(\d+)(?:\|([^}]*))?\}\}$/);
-    if (!m) return <span key={i}>{withRadicals(part)}</span>;
-    if (m[2] !== undefined) {
-      return (
-        <span key={i} className="underline decoration-2 underline-offset-2">
-          {m[2]}
-          <sup className="ml-0.5 font-sans text-[10px] font-bold no-underline">{m[1]}</sup>
-        </span>
-      );
-    }
-    return (
-      <span key={i} className="mx-0.5 inline-flex size-5 items-center justify-center rounded border border-navy align-text-bottom text-[11px] font-bold">{m[1]}</span>
-    );
-  });
-}
-
-function ReviewPassage({ passage }: { passage: NonNullable<ActDxReviewItem["passage"]> }) {
-  const paras = passage.paragraphs?.length ? passage.paragraphs : (passage.parts || []).flatMap((p) => p.paragraphs || []);
-  const tables = passage.tables || (passage.table ? [passage.table] : []);
-  return (
-    <article className="mt-2 flex flex-col gap-3 text-[15px] leading-[1.8]">
-      {passage.title && <h3 className="font-display text-lg font-extrabold">{passage.title}</h3>}
-      {paras.map((p, i) => (
-        <p key={i} className="font-passage">{markedText(p)}</p>
-      ))}
-      {tables.map((t, i) => (
-        <div key={i} className="max-w-full overflow-x-auto"><DataTable table={t} /></div>
-      ))}
-    </article>
-  );
-}
 
 function ActResultsView({ r }: { r: ActDxResults }) {
   const res = r.result;

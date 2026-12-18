@@ -17,7 +17,7 @@ from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
 from django.db.models import Count
 from django.utils import timezone
-from rest_framework.exceptions import ValidationError
+from rest_framework.exceptions import APIException, ValidationError
 
 from learning import test_tools
 from learning.act_dx import _passage_payload, _question_public
@@ -30,6 +30,7 @@ from learning.models import (
     PracticeForm,
     Question,
     ScoreTable,
+    TrapCode,
 )
 
 GRACE_SECONDS = 10  # network slack after the clock hits zero before an answer is refused
@@ -297,6 +298,14 @@ def _graph(ans):
     return (ans.response or {}).get("desmos") if ans is not None and isinstance(ans.response, dict) else None
 
 
+class GraphTooBig(APIException):
+    """400 with {"detail": ...}, like the view's 413, so the app reads both the same way."""
+
+    status_code = 400
+    default_detail = "That graph is too big to save."
+    default_code = "graph_too_big"
+
+
 @transaction.atomic
 def save_graph(attempt, question_id, graph):
     """Keep the student's Desmos graph for one question of the open Math section (or clear it with None).
@@ -304,8 +313,11 @@ def save_graph(attempt, question_id, graph):
     attempt, asec = _writable_section(attempt)
     if SECTION_KEY.get(asec.form_section.section.slug) != "math":
         raise ValidationError("The calculator is only for Math.")
-    if graph is not None and (not isinstance(graph, dict) or len(json.dumps(graph)) > GRAPH_MAX_CHARS):
-        raise ValidationError("That graph is too big to save.")
+    if graph is not None and not isinstance(graph, dict):
+        raise ValidationError("A graph must be a Desmos state object.")
+    # Characters, as the frame counts them (JSON.stringify: no spaces, "é" as one character).
+    if graph is not None and len(json.dumps(graph, ensure_ascii=False, separators=(",", ":"))) > GRAPH_MAX_CHARS:
+        raise GraphTooBig()
     q = Question.all_objects.filter(pk=question_id, form_section=asec.form_section).first()
     if q is None:
         raise ValidationError("That question isn't in this section.")
@@ -432,10 +444,66 @@ def finish(attempt):
 
 
 def results_payload(attempt):
+    """The score report: composite and section scores, per-question time, the skills missed most, and a review
+    of every question with the student's answer, the key and the explanation. Only for a submitted sitting."""
     r = attempt.results or {}
+    sections, review, passages = [], [], {}
+    traps = {t.code: t.description for t in TrapCode.objects.all()}
+    answers = {a.question_id: a for a in Answer.objects.filter(attempt=attempt)}
+    flagged = set(attempt.marked or [])
+    missed = {}
+    scored = {row.get("slug"): row for row in r.get("sections") or []}
+    for asec in _sections(attempt):
+        fs = asec.form_section
+        key = SECTION_KEY.get(fs.section.slug, fs.section.slug)
+        qs = list(Question.all_objects.filter(form_section=fs).select_related("form_passage", "skill").order_by("num"))
+        times = []
+        for q in qs:
+            ans = answers.get(q.id)
+            choice = None if ans is None else ans.choice
+            ok = bool(ans and ans.correct)
+            letters = q.choice_letters()
+            pref = None
+            if q.form_passage_id:
+                pref = f"{key}:{q.form_passage.ref}"
+                if pref not in passages:
+                    passages[pref] = _passage_payload(q.form_passage)
+            trap = None
+            if choice is not None and not ok:
+                trap = traps.get((q.distractors or {}).get(str(choice)))
+            t = ans.time_ms if ans is not None and ans.time_ms else None
+            if t:
+                times.append(t)
+            review.append({
+                "section": key, "id": q.id, "num": q.num, "stem": q.stem or q.prompt, "choices": q.choices,
+                "letters": letters, "choice": choice, "answer": q.answer, "correct": ok,
+                "guessed": bool(ans and ans.guessed), "flagged": q.id in flagged, "time_ms": t,
+                "explanation": q.explanation, "trap": trap, "passage": pref, "table": q.table,
+                "skill": {"slug": q.skill.slug, "name": q.skill.name, "page": q.skill.code is None},
+            })
+            if not ok:
+                m = missed.setdefault(q.skill_id, {"slug": q.skill.slug, "name": q.skill.name, "page": q.skill.code is None,
+                                                   "missed": 0, "blank": 0, "total": 0, "section": key})
+                m["missed"] += 1
+                m["blank"] += choice is None
+        for q in qs:  # totals per skill, for "missed 3 of 5"
+            if q.skill_id in missed:
+                missed[q.skill_id]["total"] += 1
+        row = scored.get(fs.section.slug) or {}
+        n = len(qs)
+        sections.append({
+            **row, "key": key, "name": fs.section.name, "questions": n,
+            "answered": sum(1 for q in qs if answers.get(q.id) and answers[q.id].choice is not None),
+            "avg_seconds": round(sum(times) / len(times) / 1000) if times else None,
+            "pace_seconds": round(fs.time_minutes * 60 / n) if n else None,  # the official minutes per question
+        })
+    skills = sorted(missed.values(), key=lambda m: (-m["missed"], -m["missed"] / max(1, m["total"]), m["name"]))
     return {
         "id": attempt.id, "kind": attempt.kind, "form": r.get("form"), "status": attempt.status,
-        "composite": r.get("composite"), "sections": r.get("sections") or [], "correct": r.get("correct"),
+        "composite": r.get("composite"), "sections": sections, "correct": r.get("correct"),
         "total": r.get("total"), "timed_out": r.get("timed_out") or [],
         "submitted_at": attempt.submitted_at.isoformat() if attempt.submitted_at else None,
+        "skills_missed": skills[:12],
+        "review": review,
+        "passages": passages,
     }

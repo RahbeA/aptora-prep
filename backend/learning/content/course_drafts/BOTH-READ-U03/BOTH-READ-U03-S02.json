@@ -1,0 +1,874 @@
+{
+  "slug": "both-read-using-data-from-tables-and-graphs-with-a-text",
+  "title": "Using data from tables and graphs with a text",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "BOTH-READ-U03",
+  "skill_ids": [
+    "BOTH-READ-U03-S02"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-reading-lens"
+  ],
+  "videos": [
+    "BOTH-READ-U03-S02-EXP-01",
+    "BOTH-READ-U03-S02-WALK-01",
+    "BOTH-READ-U03-S02-WALK-02",
+    "BOTH-READ-U03-S02-WALK-03"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "True numbers, wrong point.",
+      "code": "wrong_claim",
+      "body": "A text claims that a new bus lane made trips faster. A table shows the average trip time and the number of riders before and after the lane opened. A tempting choice reports a real number from the table, such as the jump in riders. But riders aren't trip time, so that number doesn't support this claim.",
+      "wrong": [
+        {
+          "m": "\"Daily riders rose from 900 to 1,400.\"",
+          "note": "accurate, but it's about riders, not speed"
+        }
+      ],
+      "right": [
+        {
+          "m": "\"Average trip time fell from 38 to 29 minutes.\"",
+          "note": "the column the claim is about"
+        }
+      ],
+      "bad": 0,
+      "fix": [
+        "Underline what the claim says changed",
+        {
+          "t": "Find that column",
+          "d": "read its label and its units"
+        },
+        "Ask of each choice: is it accurate, and is it about THIS claim?"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "The claim tells you where to look.",
+      "body": [
+        "These questions pair a short text with a table or graph. Stems look like \"Which choice most effectively uses data from the table to support the claim\" or \"...to complete the statement\".",
+        "**Step 1, the claim:** underline what the data must show. Many claims have two parts, and the right answer covers both.",
+        "**Step 2, the figure:** read the title, the column labels and the units before any number.",
+        "**Step 3, the numbers:** find the row and column for each part of the claim.",
+        "**Step 4, the choices:** a right answer is accurate AND about the whole claim."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Check",
+            "Why it matters"
+          ],
+          "rows": [
+            [
+              "Title or caption",
+              "tells you what was measured"
+            ],
+            [
+              "Column labels",
+              "pick the column the claim is about"
+            ],
+            [
+              "Units",
+              "\"thousands\" turns 12.1 into 12,100"
+            ],
+            [
+              "Rows",
+              "find the year, group or trial the claim names"
+            ]
+          ]
+        }
+      },
+      "aside": "**Three ways to be wrong:** a number misread from the table, a true number about a different point, or a true number that covers only half the claim.",
+      "after": [
+        "**On the ACT:** some Reading passages come with a table or graph, and a question asks you to connect it to the passage. **On the SAT:** a short text and a figure share one question, often ending with a blank to complete."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Using data from tables and graphs with a text",
+      "provider": "mux",
+      "video_id": "BOTH-READ-U03-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Underline the claim and note every part of it.",
+        "Read the figure's title, labels and units before any number.",
+        "Find the row and column for each part of the claim.",
+        "Keep the choice that is accurate and covers the whole claim."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Compare the right groups.",
+      "setup": {
+        "quote": "(This passage describes a made-up study written for practice. The people and results are invented.) Many school cafeterias try to nudge students toward healthier choices without banning anything. At Lakeview High School, the cafeteria staff ran a simple test. For four weeks, they kept the same menu and the same prices, but they moved the fruit cups. In two of the weeks, the fruit sat at the end of the lunch line, next to the register. In the other two weeks, it sat at the very front, where every student passed it first. The staff counted how many fruit cups students took each day. Their conclusion: when fruit was placed at the front of the line, students took noticeably more of it. Nothing else about the cafeteria changed during the test, so the staff believe the placement made the difference.\nWeek | Where the fruit was | Fruit cups taken per day (average)\n1 | End of line | 42\n2 | Front of line | 77\n3 | End of line | 45\n4 | Front of line | 81\nWhich choice most effectively uses data from the table to support the staff's conclusion?\nA. In week 3, students took an average of 45 fruit cups per day.\nB. Students took an average of 77 and 81 fruit cups per day in the front-of-line weeks, compared with 42 and 45 in the end-of-line weeks.\nC. In week 4, students took an average of 81 cookies per day.\nD. Students took more fruit cups in week 3 than in week 1."
+      },
+      "steps": [
+        {
+          "t": "Underline the claim.",
+          "m": "Fruit at the front of the line means more fruit cups taken."
+        },
+        {
+          "t": "What must the data show?",
+          "m": "Front-of-line weeks compared with end-of-line weeks."
+        },
+        {
+          "t": "Read the rows.",
+          "m": "Front: 77 and 81. End: 42 and 45."
+        },
+        {
+          "t": "Cross out.",
+          "m": "A gives one week with nothing to compare. C misreads the table: it counts fruit cups, not cookies. D compares two end-of-line weeks."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A two-part claim with units.",
+      "setup": {
+        "quote": "(This passage describes a made-up study written for practice. The people and results are invented.) When the city of Port Alder added electric bikes to its bike-share program, some council members predicted that riders would try them once and then go back to the regular bikes, which cost less to rent. Data from the program's first year suggest otherwise. The program kept the same number of bikes of each type all year. The table shows the number of rides taken in three sample months. Regular bike rides followed a familiar seasonal pattern, peaking in the warm summer months and dipping as the weather cooled. E-bike rides, however, grew steadily from spring through fall. A program manager believes the e-bikes have attracted riders who live farther from downtown, for whom a regular bike ride to work would be too long.\nMonth | Regular bike rides (thousands) | E-bike rides (thousands)\nMarch | 42.0 | 8.5\nJune | 51.5 | 19.0\nSeptember | 47.0 | 22.5\nWhich choice most effectively uses data from the table to support the claim that regular bike rides peaked in summer while e-bike rides grew steadily?\nA. E-bike rides rose from 8,500 in March to 22,500 in September.\nB. Regular bike rides rose from 42,000 in March to 51,500 in June.\nC. E-bike rides rose from 8.5 rides in March to 22.5 rides in September, while regular bike rides peaked at 51.5 rides in June.\nD. Regular bike rides went from 42,000 in March to 51,500 in June and then fell to 47,000 in September, while e-bike rides rose from 8,500 to 19,000 to 22,500."
+      },
+      "steps": [
+        {
+          "t": "Underline the claim.",
+          "m": "Part 1: regular rides peaked in summer. Part 2: e-bike rides grew steadily."
+        },
+        {
+          "t": "Check the units.",
+          "m": "Both columns are in thousands: 8.5 means 8,500 rides."
+        },
+        {
+          "t": "Read the columns.",
+          "m": "Regular: 42,000, 51,500, 47,000. E-bike: 8,500, 19,000, 22,500."
+        },
+        {
+          "t": "Cross out.",
+          "m": "A covers only part 2. B covers only the rise, not the peak and dip. C forgets the units."
+        },
+        {
+          "t": "Answer.",
+          "m": "D"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Using data from tables and graphs with a text: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-READ-U03-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Read the claim and say what the data must show.",
+        "Find the matching column by its label.",
+        "Read the right rows and compare them.",
+        "Cross out choices that are true but about something else."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Using data from tables and graphs with a text: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-READ-U03-S02-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Split the claim into its parts.",
+        "Check the units in each label before reading numbers.",
+        "Find a number for each part of the claim.",
+        "Keep the only choice that covers every part with accurate numbers."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Using data from tables and graphs with a text: worked problem 3",
+      "provider": "mux",
+      "video_id": "BOTH-READ-U03-S02-WALK-03",
+      "minutes": 3,
+      "steps": [
+        "When the text describes a trend, check every row, not just the first and last.",
+        "Look for a dip or a jump the text leaves out.",
+        "Pick the choice that matches all the data."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-read-u03-s02-check-library-evening"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-read-u03-s02-check-marsh-contradict"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-read-u03-s02-check-method-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-read-u03-s02-check-seeds-support"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Text and data check",
+      "skills": [
+        "BOTH-READ-U03-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Using data with a text",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Spot it",
+              "d": "\"most effectively uses data from the table/graph\""
+            },
+            {
+              "t": "Step 1",
+              "d": "underline the claim; note every part"
+            },
+            {
+              "t": "Step 2",
+              "d": "read the title, labels and units first"
+            },
+            {
+              "t": "Step 3",
+              "d": "find the row and column for each part"
+            },
+            {
+              "t": "Step 4",
+              "d": "keep the choice that is accurate AND covers the whole claim"
+            },
+            {
+              "t": "Units",
+              "d": "\"(thousands)\" means multiply by 1,000",
+              "ex": "20.4 + 12.1 = 32.5 thousand = 32,500"
+            },
+            {
+              "t": "Cross out",
+              "d": "misread numbers, true numbers about a different point, half the claim"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-READ-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u03-s02-check-library-evening",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) In 2021, the Cedar Falls Public Library began staying open until 9 p.m. on weeknights. Before the change, the building closed at 6 p.m., which meant that many adults who worked during the day could visit only on weekends. Weekend hours stayed the same throughout. The library's director hoped the later hours would bring in new visitors without drawing people away from the daytime programs that families and retirees already enjoyed. The table shows the library's visits by time of day for the first three years of the new schedule. In a report to the town council, the director concluded that the later hours had attracted additional visitors rather than simply shifting existing visitors to a different time of day.",
+      "table": {
+        "headers": [
+          "Year",
+          "Daytime visits (9 a.m. to 6 p.m.)",
+          "Evening visits (6 p.m. to 9 p.m.)",
+          "Total visits"
+        ],
+        "rows": [
+          [
+            "2021",
+            "41,200",
+            "6,800",
+            "48,000"
+          ],
+          [
+            "2022",
+            "40,900",
+            "9,600",
+            "50,500"
+          ],
+          [
+            "2023",
+            "41,500",
+            "12,300",
+            "53,800"
+          ]
+        ],
+        "caption": "Cedar Falls Public Library visits by time of day"
+      },
+      "prompt": "Which choice most effectively uses data from the table to complete the statement? From the first year of the new schedule to the third, evening visits rose from ______.",
+      "choices": [
+        "6,800 to 12,300",
+        "9,600 to 12,300",
+        "41,200 to 41,500",
+        "48,000 to 53,800"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_row",
+        "2": "wrong_column",
+        "3": "wrong_table_value"
+      },
+      "explanation": "The new schedule began in 2021, so its first and third years are 2021 and 2023. In the \"Evening visits\" column, those rows read 6,800 and 12,300.",
+      "feedback": {
+        "1": "9,600 is the 2022 figure. The first year of the new schedule is 2021.",
+        "2": "Those are daytime visits. Read the column labeled \"Evening visits.\"",
+        "3": "Those are the totals, which include daytime visits."
+      }
+    },
+    {
+      "skill_id": "BOTH-READ-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u03-s02-check-marsh-contradict",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "table": {
+        "headers": [
+          "Year",
+          "Red-winged blackbirds",
+          "Great blue herons",
+          "Marsh wrens"
+        ],
+        "rows": [
+          [
+            "2019",
+            "64",
+            "3",
+            "0"
+          ],
+          [
+            "2020",
+            "81",
+            "5",
+            "2"
+          ],
+          [
+            "2021",
+            "97",
+            "4",
+            "7"
+          ],
+          [
+            "2022",
+            "120",
+            "8",
+            "15"
+          ]
+        ],
+        "caption": "June bird count at the Fenn County Park marsh"
+      },
+      "prompt": "(This passage describes a made-up study written for practice. The people and results are invented.) Which sentence in the passage makes a claim that the data in the table contradict?",
+      "explanation": "The heron counts go 3, 5, 4, 8. They rose overall, but they fell from 5 to 4 between 2020 and 2021, so \"rose every year\" is wrong. The blackbird and marsh wren sentences match the table.",
+      "data": {
+        "prompt": "Tap the sentence that the table contradicts.",
+        "sentences": [
+          "In 2018, workers at Fenn County Park removed old drainage pipes from a field that had been farmed for decades, letting rainwater pool again into a shallow marsh.",
+          "The next spring, volunteers began an annual bird count at the site.",
+          "The table shows how many birds of three species they recorded each June.",
+          "Red-winged blackbirds, which nest among cattails, increased in every count.",
+          "Marsh wrens were absent from the first count, appeared in 2020, and became more common in each count after that.",
+          "Great blue herons rose every year as well, a sign that the marsh now holds enough fish and frogs to feed them.",
+          "The count's organizer hopes to add a fourth species, the sora, once volunteers learn to recognize its call."
+        ]
+      },
+      "key": {
+        "sentences": [
+          5
+        ],
+        "trap": "partial_data"
+      }
+    },
+    {
+      "skill_id": "BOTH-READ-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u03-s02-check-method-order",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put the steps for a text-and-data question in order.",
+      "explanation": "Start with the claim, since it tells you what to look for. Then find the matching row and column, read the numbers with their units, and only then test the choices.",
+      "data": {
+        "items": [
+          "Read the numbers there, checking the units",
+          "Cross out choices that get a number wrong or support only part of the claim",
+          "Underline the claim the data must support, and note every part of it",
+          "Find the row and column that match each part of the claim"
+        ]
+      },
+      "key": {
+        "order": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "trap": "partial_support"
+      }
+    },
+    {
+      "skill_id": "BOTH-READ-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u03-s02-check-seeds-support",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Gardeners often say that radishes are among the easiest vegetables to grow, but even radish seeds are picky about temperature. For a science fair project, a student at her local middle school planted 50 radish seeds in each of four trays of soil and kept each tray at a different temperature. She recorded how many days the seeds took, on average, to break through the soil and how many of the 50 seeds sprouted at all. Her results suggested a trade-off. Warmer soil made seeds sprout faster, but the warmest tray was too much of a good thing: far fewer of its seeds sprouted at all. Based on her results, she recommends that home gardeners aim for soil that is warm but not hot.",
+      "table": {
+        "headers": [
+          "Soil temperature (°C)",
+          "Average days to sprout",
+          "Seeds sprouted (out of 50)"
+        ],
+        "rows": [
+          [
+            "10",
+            "9.5",
+            "38"
+          ],
+          [
+            "18",
+            "5.0",
+            "46"
+          ],
+          [
+            "26",
+            "3.5",
+            "45"
+          ],
+          [
+            "34",
+            "3.0",
+            "21"
+          ]
+        ],
+        "caption": "Radish seeds at four soil temperatures"
+      },
+      "prompt": "Which choice most effectively uses data from the table to support the student's claim that warmer soil made seeds sprout faster but that the warmest tray was \"too much of a good thing\"?",
+      "choices": [
+        "At 18°C, 46 of the 50 seeds sprouted, more than at any other temperature.",
+        "Seeds sprouted in 3.0 days on average at 34°C, compared with 9.5 days at 10°C, but only 21 seeds sprouted at 34°C, compared with 45 at 26°C.",
+        "Seeds sprouted in 3.0 days on average at 34°C, compared with 9.5 days at 10°C.",
+        "Only 21 seeds sprouted at 10°C, compared with 46 at 18°C."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_claim",
+        "2": "partial_support",
+        "3": "wrong_row"
+      },
+      "explanation": "The claim has two parts: warmer soil was faster (3.0 days at 34°C against 9.5 at 10°C), and the warmest tray lost many seeds (21 at 34°C against 45 at 26°C). Only B gives both, with the right numbers.",
+      "feedback": {
+        "0": "True, but it says nothing about speed or about the warmest tray.",
+        "2": "True, and it shows warmth speeding things up, but it leaves out the drop in seeds sprouted at 34°C.",
+        "3": "21 is the 34°C row. At 10°C, 38 seeds sprouted."
+      }
+    },
+    {
+      "skill_id": "BOTH-READ-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u03-s02-mastery-seeds-best",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Gardeners often say that radishes are among the easiest vegetables to grow, but even radish seeds are picky about temperature. For a science fair project, a student at her local middle school planted 50 radish seeds in each of four trays of soil and kept each tray at a different temperature. She recorded how many days the seeds took, on average, to break through the soil and how many of the 50 seeds sprouted at all. Her results suggested a trade-off. Warmer soil made seeds sprout faster, but the warmest tray was too much of a good thing: far fewer of its seeds sprouted at all. Based on her results, she recommends that home gardeners aim for soil that is warm but not hot.",
+      "table": {
+        "headers": [
+          "Soil temperature (°C)",
+          "Average days to sprout",
+          "Seeds sprouted (out of 50)"
+        ],
+        "rows": [
+          [
+            "10",
+            "9.5",
+            "38"
+          ],
+          [
+            "18",
+            "5.0",
+            "46"
+          ],
+          [
+            "26",
+            "3.5",
+            "45"
+          ],
+          [
+            "34",
+            "3.0",
+            "21"
+          ]
+        ],
+        "caption": "Radish seeds at four soil temperatures"
+      },
+      "prompt": "Which choice most effectively uses data from the table to complete the statement? Of the temperatures tested, ______ gave the best balance: seeds there sprouted in fewer than four days on average, and at least 40 of the 50 seeds sprouted.",
+      "choices": [
+        "10°C",
+        "18°C",
+        "26°C",
+        "34°C"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_row",
+        "1": "partial_data",
+        "3": "partial_data"
+      },
+      "explanation": "Check both conditions in each row. Only 26°C has fewer than four days (3.5) and at least 40 sprouted (45).",
+      "feedback": {
+        "0": "At 10°C seeds took 9.5 days and only 38 sprouted, so it fails both conditions.",
+        "1": "46 sprouted at 18°C, but the seeds took 5.0 days, not fewer than four.",
+        "3": "34°C was fastest (3.0 days), but only 21 seeds sprouted, well under 40."
+      }
+    },
+    {
+      "skill_id": "BOTH-READ-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u03-s02-mastery-library-director",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) In 2021, the Cedar Falls Public Library began staying open until 9 p.m. on weeknights. Before the change, the building closed at 6 p.m., which meant that many adults who worked during the day could visit only on weekends. Weekend hours stayed the same throughout. The library's director hoped the later hours would bring in new visitors without drawing people away from the daytime programs that families and retirees already enjoyed. The table shows the library's visits by time of day for the first three years of the new schedule. In a report to the town council, the director concluded that the later hours had attracted additional visitors rather than simply shifting existing visitors to a different time of day.",
+      "table": {
+        "headers": [
+          "Year",
+          "Daytime visits (9 a.m. to 6 p.m.)",
+          "Evening visits (6 p.m. to 9 p.m.)",
+          "Total visits"
+        ],
+        "rows": [
+          [
+            "2021",
+            "41,200",
+            "6,800",
+            "48,000"
+          ],
+          [
+            "2022",
+            "40,900",
+            "9,600",
+            "50,500"
+          ],
+          [
+            "2023",
+            "41,500",
+            "12,300",
+            "53,800"
+          ]
+        ],
+        "caption": "Cedar Falls Public Library visits by time of day"
+      },
+      "prompt": "Which choice most effectively uses data from the table to support the director's conclusion?",
+      "choices": [
+        "Daytime visits were more than three times as high as evening visits in every year.",
+        "Evening visits rose from 6,800 in 2021 to 12,300 in 2023.",
+        "Daytime visits fell by more than 1,000 visits each year from 2021 to 2023.",
+        "Evening visits rose by 5,500 from 2021 to 2023, while daytime visits stayed between 40,900 and 41,500 each year."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_claim",
+        "1": "partial_support",
+        "2": "misread_data"
+      },
+      "explanation": "The director's claim has two parts: evening visits grew (6,800 to 12,300, a rise of 5,500), and daytime visits didn't drop to make up for it (they stayed between 40,900 and 41,500). Only D shows both.",
+      "feedback": {
+        "0": "True, but it doesn't show new visitors arriving or daytime visitors staying put.",
+        "1": "True, but it covers only half the claim. If daytime visits had fallen by the same amount, people would just have shifted times.",
+        "2": "Daytime visits went 41,200, then 40,900, then 41,500: down 300, then up 600."
+      }
+    },
+    {
+      "skill_id": "BOTH-READ-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u03-s02-mastery-festival-support",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 70,
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Since 2016, the Bayside Theater Festival has staged plays in two kinds of places: its indoor theaters, where tickets cost between $20 and $45, and a park stage, where performances are free. Some board members worried that the free shows would pull audiences away from the ticketed ones and cut into the festival's income, since ticket sales pay for most of its costs. The park stage seats about 600 people on folding chairs and blankets, and on warm evenings latecomers watch from the grass at its edges. A festival manager reviewed attendance for four seasons, shown in the table, and argued that the worry was unfounded. In her view, the park shows introduced people to the festival who later came back for indoor plays.",
+      "table": {
+        "headers": [
+          "Season",
+          "Indoor audience (thousands)",
+          "Park audience (thousands)"
+        ],
+        "rows": [
+          [
+            "2016",
+            "18.2",
+            "6.5"
+          ],
+          [
+            "2017",
+            "19.0",
+            "9.8"
+          ],
+          [
+            "2018",
+            "20.4",
+            "12.1"
+          ],
+          [
+            "2019",
+            "21.7",
+            "14.6"
+          ]
+        ],
+        "caption": "Bayside Theater Festival audiences"
+      },
+      "prompt": "Which choice most effectively uses data from the table to support the manager's argument that the free park shows did not pull audiences away from the indoor plays?",
+      "choices": [
+        "In every season, the indoor audience was larger than the park audience.",
+        "From 2016 to 2019, the park audience grew from 6,500 to 14,600 people, and the indoor audience grew every season as well, from 18,200 to 21,700.",
+        "The park audience more than doubled from 2016 to 2019.",
+        "From 2016 to 2019, the indoor audience grew from 18,200 to 21,700 people while the park audience shrank."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_claim",
+        "2": "partial_support",
+        "3": "misread_data"
+      },
+      "explanation": "The worry was that free shows would shrink the indoor audience. B shows the park audience growing AND the indoor audience growing every season. The table is in thousands, so 6.5 means 6,500 people.",
+      "feedback": {
+        "0": "True, but a big indoor audience could still have been shrinking. This doesn't speak to the worry.",
+        "2": "True (6.5 thousand to 14.6 thousand), but it says nothing about the indoor plays, which is what the board worried about.",
+        "3": "The park audience grew every season, from 6.5 to 14.6 thousand."
+      }
+    },
+    {
+      "skill_id": "BOTH-READ-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u03-s02-mastery-festival-combined",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Since 2016, the Bayside Theater Festival has staged plays in two kinds of places: its indoor theaters, where tickets cost between $20 and $45, and a park stage, where performances are free. Some board members worried that the free shows would pull audiences away from the ticketed ones and cut into the festival's income, since ticket sales pay for most of its costs. The park stage seats about 600 people on folding chairs and blankets, and on warm evenings latecomers watch from the grass at its edges. A festival manager reviewed attendance for four seasons, shown in the table, and argued that the worry was unfounded. In her view, the park shows introduced people to the festival who later came back for indoor plays.",
+      "table": {
+        "headers": [
+          "Season",
+          "Indoor audience (thousands)",
+          "Park audience (thousands)"
+        ],
+        "rows": [
+          [
+            "2016",
+            "18.2",
+            "6.5"
+          ],
+          [
+            "2017",
+            "19.0",
+            "9.8"
+          ],
+          [
+            "2018",
+            "20.4",
+            "12.1"
+          ],
+          [
+            "2019",
+            "21.7",
+            "14.6"
+          ]
+        ],
+        "caption": "Bayside Theater Festival audiences"
+      },
+      "prompt": "Which choice most effectively uses data from the table to complete the statement? In 2018, the indoor and park shows together drew an audience of about ______.",
+      "choices": [
+        "3,250 people",
+        "8,300 people",
+        "32,500 people",
+        "36,300 people"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "misread_data",
+        "1": "misread_data",
+        "3": "wrong_row"
+      },
+      "explanation": "In the 2018 row, 20.4 thousand + 12.1 thousand = 32.5 thousand, which is 32,500 people.",
+      "feedback": {
+        "0": "Check the units: the table is in thousands, so 32.5 thousand is 32,500, not 3,250.",
+        "1": "8.3 thousand is the indoor audience minus the park audience. \"Together\" means add.",
+        "3": "36.3 thousand is the 2019 total (21.7 + 14.6). The question asks about 2018."
+      }
+    },
+    {
+      "skill_id": "BOTH-READ-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u03-s02-mastery-marsh-herons",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) In 2018, workers at Fenn County Park removed old drainage pipes from a field that had been farmed for decades, letting rainwater pool again into a shallow marsh. The next spring, volunteers began an annual bird count at the site. The table shows how many birds of three species they recorded each June. Red-winged blackbirds, which nest among cattails, increased in every count. Marsh wrens were absent from the first count, appeared in 2020, and became more common in each count after that. Great blue herons rose every year as well, a sign that the marsh now holds enough fish and frogs to feed them. The count's organizer hopes to add a fourth species, the sora, once volunteers learn to recognize its call.",
+      "table": {
+        "headers": [
+          "Year",
+          "Red-winged blackbirds",
+          "Great blue herons",
+          "Marsh wrens"
+        ],
+        "rows": [
+          [
+            "2019",
+            "64",
+            "3",
+            "0"
+          ],
+          [
+            "2020",
+            "81",
+            "5",
+            "2"
+          ],
+          [
+            "2021",
+            "97",
+            "4",
+            "7"
+          ],
+          [
+            "2022",
+            "120",
+            "8",
+            "15"
+          ]
+        ],
+        "caption": "June bird count at the Fenn County Park marsh"
+      },
+      "prompt": "Which choice most accurately describes the great blue heron counts shown in the table?",
+      "choices": [
+        "They rose from 0 in 2019 to 15 in 2022.",
+        "They rose in every count from 2019 to 2022.",
+        "They fell from 8 in 2021 to 4 in 2022.",
+        "They rose overall from 3 to 8, but they dipped from 5 to 4 between 2020 and 2021."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_column",
+        "1": "partial_data",
+        "2": "wrong_row"
+      },
+      "explanation": "The heron column reads 3, 5, 4, 8. The count rose overall, with one dip from 5 to 4 between 2020 and 2021.",
+      "feedback": {
+        "0": "Those are the marsh wren counts. Herons are the middle column.",
+        "1": "That's what the passage claims, but the table shows a dip from 5 to 4 in 2021. Check every row.",
+        "2": "That swaps the years: 4 is the 2021 count and 8 is the 2022 count."
+      }
+    },
+    {
+      "skill_id": "BOTH-READ-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u03-s02-mastery-marsh-newcomers",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 70,
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) In 2018, workers at Fenn County Park removed old drainage pipes from a field that had been farmed for decades, letting rainwater pool again into a shallow marsh. The next spring, volunteers began an annual bird count at the site. The table shows how many birds of three species they recorded each June. Red-winged blackbirds, which nest among cattails, increased in every count. Marsh wrens were absent from the first count, appeared in 2020, and became more common in each count after that. Great blue herons rose every year as well, a sign that the marsh now holds enough fish and frogs to feed them. The count's organizer hopes to add a fourth species, the sora, once volunteers learn to recognize its call.",
+      "table": {
+        "headers": [
+          "Year",
+          "Red-winged blackbirds",
+          "Great blue herons",
+          "Marsh wrens"
+        ],
+        "rows": [
+          [
+            "2019",
+            "64",
+            "3",
+            "0"
+          ],
+          [
+            "2020",
+            "81",
+            "5",
+            "2"
+          ],
+          [
+            "2021",
+            "97",
+            "4",
+            "7"
+          ],
+          [
+            "2022",
+            "120",
+            "8",
+            "15"
+          ]
+        ],
+        "caption": "June bird count at the Fenn County Park marsh"
+      },
+      "prompt": "The count's organizer argues that the restored marsh is drawing species that did not use the site before. Which choice most effectively uses data from the table to support this argument?",
+      "choices": [
+        "Marsh wrens went from 0 in 2019 to 15 in 2022.",
+        "Red-winged blackbirds went from 64 in 2019 to 120 in 2022.",
+        "Marsh wrens went from 2 in 2019 to 15 in 2022.",
+        "Great blue herons went from 3 in 2019 to 8 in 2022."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_claim",
+        "2": "wrong_row",
+        "3": "wrong_claim"
+      },
+      "explanation": "A species that \"did not use the site before\" should start at zero. Marsh wrens were 0 in 2019 and 15 by 2022. Blackbirds and herons grew, but they were there from the start.",
+      "feedback": {
+        "1": "True, but blackbirds were already at the site in the first count. This shows growth, not a new species.",
+        "2": "2 is the 2020 count. In 2019, no marsh wrens were counted.",
+        "3": "True, but herons were already there in 2019, so they aren't a species new to the site."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What do you read before any number in a table?",
+      "back": "The title, the column labels and the units"
+    },
+    {
+      "front": "A choice gives a true number from the table. Is it right?",
+      "back": "Only if it is also about the claim the question names, and covers all of it"
+    },
+    {
+      "front": "The claim has two parts. What does the right answer need?",
+      "back": "Data for both parts",
+      "example": "Faster sprouting AND fewer seeds sprouting in the hottest tray"
+    },
+    {
+      "front": "A column is labeled \"(thousands)\" and shows 14.6. How many is that?",
+      "back": "14,600"
+    },
+    {
+      "front": "The text says a number rose every year. How do you check?",
+      "back": "Read every row in order, not just the first and last"
+    }
+  ]
+}

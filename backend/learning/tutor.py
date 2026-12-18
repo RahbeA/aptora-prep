@@ -12,7 +12,7 @@ question, quizzes through practice).
 from django.conf import settings
 from django.utils import timezone
 
-from .courses import course_title, exam_label
+from .courses import course_info, course_title, exam_label
 from .models import Answer, Question, ReviewItem, SkillMastery, TutorConversation, TutorMessage
 from .practice import answer_label, response_label, texts, tidy
 
@@ -61,12 +61,12 @@ def system_prompt(convo):
         lines += ["This student turned off hints-first: when they ask about a question, explain the full solution directly.", ""]
     if profile:
         lines.append(f"The student is preparing for the {exam_label(profile.primary_exam)}.")
-        if profile.test_date:
-            d = profile.test_date
+        if profile.effective_test_date:
+            d = profile.effective_test_date
             lines.append(f"Their test date is {d:%B} {d.day}, {d.year}.")
     q = convo.question
     if q:
-        lines += ["", f"They are asking about this {course_title(q.skill.domain.section)} question ({q.skill.name}):"]
+        lines += ["", f"They are asking about this {course_info(q.skill.domain)["title"]} question ({q.skill.name}):"]
         passage, prompt, _ = texts(q)
         if passage:
             lines.append(f"Passage: {passage}")
@@ -99,11 +99,18 @@ def latest_miss(user):
 def start(user, kind, question_id=None, text=""):
     """Create a conversation with an opening line from Ace. Openers are fixed text, so they work without AI."""
     if kind == "mistake":
-        item = None
+        from .practice import visible_to
+
+        item, q = None, None
         if question_id:
-            item = ReviewItem.objects.filter(user=user, question_id=question_id).select_related("question__skill").first()
-        item = item or latest_miss(user)
-        q = item.question if item else Question.objects.filter(id=question_id).select_related("skill").first()
+            item = (ReviewItem.objects.filter(user=user, question_id=question_id,
+                                              question__in=Question.all_objects.filter(visible_to(user)))
+                    .select_related("question__skill").first())
+            q = item.question if item else (
+                Question.objects.filter(visible_to(user), id=question_id).select_related("skill").first())
+        if q is None:  # no question asked for, or one this student may not open: their latest miss
+            item = latest_miss(user)
+            q = item.question if item else None
         if not q:
             return None
         yours = response_label(q, item.last_choice, item.last_text) if item and item.times_missed else None
@@ -154,7 +161,7 @@ def similar_problem(convo):
     answered = set(Answer.objects.filter(user=user, question__skill=skill).values_list("question_id", flat=True))
     pool = list(
         # The chat's "try one" card is multiple choice or a typed answer only.
-        Question.objects.filter(skill=skill, diagnostic=False, diagnostic_module__isnull=True, form_section__isnull=True,
+        Question.objects.filter(skill=skill, diagnostic=False, diagnostic_module__isnull=True, form_section__isnull=True, status="published",
                                 kind__in=[Question.Kind.MCQ, Question.Kind.SPR])
         .exclude(id__in=shown)
         .order_by("order")
@@ -172,8 +179,8 @@ def lobby(user):
     exam = profile.primary_exam
     levels = SkillMastery.objects.filter(user=user, level__gt=0).select_related("skill").order_by("-level", "-updated_at")
     facts = []
-    if profile.test_date and profile.test_date >= timezone.localdate():
-        facts.append(f"{exam_label(exam)} on {profile.test_date:%b} {profile.test_date.day}")
+    if profile.effective_test_date and profile.effective_test_date >= timezone.localdate():
+        facts.append(f"{exam_label(exam)} on {profile.effective_test_date:%b} {profile.effective_test_date.day}")
     strong = levels.first()
     if strong:
         facts.append(f"Strong on {strong.skill.name.lower()}")
@@ -207,12 +214,13 @@ def convo_payload(convo):
 
     msgs = []
     for m in convo.messages.select_related("problem__skill__domain__section"):
-        msgs.append({"id": m.id, "role": m.role, "text": m.text, "problem": public(m.problem) if m.problem else None})
+        msgs.append({"id": m.id, "role": m.role, "text": m.text,
+                     "problem": public(m.problem, f"{convo.user_id}:tutor:{m.id}") if m.problem else None})
     q = convo.question
     return {
         "id": convo.id, "title": convo.title, "hints": convo.hints, "xp": convo.xp, "enabled": configured(),
         "context": {
-            "tag": f"{course_title(q.skill.domain.section)} · {q.skill.name}", "text": tidy(texts(q)[0] or texts(q)[1], 220),
+            "tag": f"{course_info(q.skill.domain)['title']} · {q.skill.name}", "text": tidy(texts(q)[0] or texts(q)[1], 220),
             "yours": convo.context.get("yours"), "correct": answer_label(q), "question": q.id,
         } if q else None,
         "messages": msgs,

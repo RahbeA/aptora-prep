@@ -48,8 +48,9 @@ class StartScriptTests(SimpleTestCase):
     def test_normal_boot_order(self):
         r, calls = self.start()
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(calls[:6], ["migrate --noinput", "createcachetable", "load_content", "load_act_forms",
+        self.assertEqual(calls[:6], ["migrate --noinput", "createcachetable", "load_content --skip-drafts", "load_act_forms",
                                      "load_act_diagnostic", "load_sat_diagnostic"])
+        self.assertIn("load_course_drafts", calls)
         self.assertTrue(calls[-1].startswith("gunicorn config.wsgi"))
         self.assertFalse(any(c.startswith(("import_course_map", "apply_skill_crosswalk")) for c in calls))
 
@@ -73,9 +74,28 @@ class StartScriptTests(SimpleTestCase):
                               FAIL="apply_skill_crosswalk")
         self.assertEqual(r.returncode, 0)
         i = calls.index("import_course_map")
-        self.assertEqual(calls[i:i + 3], ["import_course_map", "apply_skill_crosswalk", "import_video_manifest"])
+        self.assertEqual(calls[i:i + 4], ["import_course_map", "import_video_manifest", "load_course_drafts",
+                                          "apply_skill_crosswalk"])
         self.assertGreater(i, calls.index("load_sat_diagnostic"))
         self.assertIn("STARTUP WARNING: 'manage.py apply_skill_crosswalk' failed", r.stderr)
+
+    def test_crosswalk_runs_after_the_loaders_without_the_course_map_importer(self):
+        r, calls = self.start(COMMANDS="migrate apply_skill_crosswalk")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertNotIn("import_course_map", calls)
+        self.assertGreater(calls.index("apply_skill_crosswalk"), calls.index("load_sat_diagnostic"))
+        self.assertTrue(calls[-1].startswith("gunicorn"))
+
+    def test_drafts_load_after_the_course_map_and_before_the_crosswalk(self):
+        # On a fresh database the drafts need the imported course map, so one boot loads everything.
+        r, calls = self.start(COMMANDS="migrate import_course_map apply_skill_crosswalk", FAIL="import_course_map")
+        self.assertEqual(r.returncode, 0)
+        self.assertNotIn("load_content", calls)  # only --skip-drafts
+        self.assertLess(calls.index("load_content --skip-drafts"), calls.index("import_course_map"))
+        self.assertLess(calls.index("load_act_forms"), calls.index("load_act_diagnostic"))
+        self.assertLess(calls.index("import_course_map"), calls.index("load_course_drafts"))
+        self.assertLess(calls.index("load_course_drafts"), calls.index("apply_skill_crosswalk"))
+        self.assertIn("STARTUP WARNING: 'manage.py import_course_map' failed", r.stderr)
 
     def test_video_manifest_needs_its_file(self):
         _, calls = self.start(COMMANDS="import_course_map apply_skill_crosswalk import_video_manifest")
@@ -83,8 +103,10 @@ class StartScriptTests(SimpleTestCase):
         self.assertNotIn("import_video_manifest", calls)
 
     def test_skip_content_import(self):
-        _, calls = self.start(COMMANDS="import_course_map", SKIP_CONTENT_IMPORT="1")
+        _, calls = self.start(COMMANDS="import_course_map apply_skill_crosswalk", SKIP_CONTENT_IMPORT="1")
         self.assertNotIn("import_course_map", calls)
+        self.assertNotIn("apply_skill_crosswalk", calls)
+        self.assertIn("load_course_drafts", calls)  # against the course map already in the database
 
     def test_cutover_hold_touches_nothing(self):
         r, calls = self.start(CUTOVER_HOLD="1")
