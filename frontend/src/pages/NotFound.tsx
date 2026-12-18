@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { Ace } from "../components/Ace";
+import { LaunchLink } from "../components/home/Plans";
 import { PublicPage } from "../components/PublicPage";
 import { useAuth } from "../lib/auth";
 import { homeFor, paths } from "../routes";
@@ -18,7 +19,7 @@ export default function NotFound() {
           {user ? (
             <Link to={homeFor(user.role)} className="btn btn-primary min-h-[46px] px-[18px]">Go to dashboard</Link>
           ) : (
-            <Link to={paths.signup} className="btn btn-primary min-h-[46px] px-[18px]">Get started free</Link>
+            <LaunchLink to={paths.signup} className="btn btn-primary min-h-[46px] px-[18px]" waitlistLabel="Join the waitlist">Get started free</LaunchLink>
           )}
           <Link to={paths.home} className="btn btn-secondary min-h-[46px] px-[18px]">Aptora home</Link>
         </div>
