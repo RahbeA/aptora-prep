@@ -440,7 +440,7 @@
       "key": {
         "wrong_step": 2,
         "fix": "Both shops charge $85 for a 3-hour repair",
-        "trap": "wrong_meaning"
+        "trap": "wrong_quantity"
       },
       "explanation": "h counts hours and c counts dollars. The solution means a 3-hour repair costs $85 at either shop."
     },
@@ -518,8 +518,8 @@
       "answer": 3,
       "trap_codes": {
         "0": "wrong_order",
-        "1": "wrong_meaning",
-        "2": "wrong_claim"
+        "1": "wrong_quantity",
+        "2": "wrong_quantity"
       },
       "feedback": {
         "0": "v comes first: 5 is visits, 70 is dollars.",
