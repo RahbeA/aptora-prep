@@ -44,7 +44,7 @@ class ProfileSerializer(serializers.ModelSerializer):
         return " ".join(value.split())
 
     def validate_test_date(self, value):
-        if value and value < timezone.localdate():
+        if value and value < timezone.localdate() and value != getattr(self.instance, "test_date", None):  # an unchanged date can pass
             raise serializers.ValidationError("Choose a test date that hasn't passed.")
         return value
 
@@ -99,6 +99,11 @@ class ProfileSerializer(serializers.ModelSerializer):
             if "test_date" in data and saved in PRESETS and data["test_date"] in (None, PRESETS[saved]["date"]):
                 # Sending back the date a preset already set (or none, before its day is announced) keeps the preset.
                 preset = data["test_preset"] = saved
+            elif "test_date" in data and data["test_date"] and data["test_date"] == getattr(self.instance, "test_date", None):
+                # The form echoes back an unchanged date. Keep the saved preset and don't recheck the calendar, so an
+                # older off-calendar date (or one that has since left the national list) never blocks other changes.
+                del data["test_date"]
+                return data
             elif "test_date" in data:
                 preset = data["test_preset"] = StudyProfile.TestPreset.NATIONAL if data["test_date"] else StudyProfile.TestPreset.NOT_BOOKED
             else:

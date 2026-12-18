@@ -208,3 +208,43 @@ class ProfilePresetTests(TestCase):
         nat = test_dates.upcoming("act", timezone.localdate())[0]
         self.assertEqual(self.post(test_date=nat.isoformat()).status_code, 200)
         self.assertEqual(self.study().test_preset, "national")
+
+    def test_an_unchanged_off_calendar_date_does_not_block_a_save(self):
+        # Blank preset with a date on no national calendar (left by the backfill), then a form save echoing that date.
+        StudyProfile.objects.get_or_create(user=self.user)
+        StudyProfile.objects.filter(user=self.user).update(exam="act", lead_exam="act", target_score=28, daily_minutes=15,
+                                                            test_preset="", test_date=date(2027, 2, 3), onboarded=True)
+        r = self.post(daily_minutes=45, test_date="2027-02-03")
+        self.assertEqual(r.status_code, 200, r.content)
+        s = self.study()
+        self.assertEqual((s.daily_minutes, s.test_preset, s.test_date), (45, "", date(2027, 2, 3)))
+        # Changing it to another off-calendar date is still refused.
+        self.assertEqual(self.post(test_date="2027-02-10").status_code, 400)
+
+    def test_a_national_date_that_left_the_calendar_does_not_block_a_save(self):
+        day = test_dates.upcoming("act", timezone.localdate())[0]
+        StudyProfile.objects.get_or_create(user=self.user)
+        StudyProfile.objects.filter(user=self.user).update(exam="act", lead_exam="act", target_score=28, daily_minutes=15,
+                                                            test_preset="national", test_date=day, onboarded=True)
+        with patch.dict(test_dates.TEST_DATES, {"act": [d for d in test_dates.TEST_DATES["act"] if d != day]}):
+            r = self.post(daily_minutes=60, test_date=day.isoformat())
+            self.assertEqual(r.status_code, 200, r.content)
+        s = self.study()
+        self.assertEqual((s.daily_minutes, s.test_preset, s.test_date), (60, "national", day))
+
+    def test_a_date_backfilled_from_the_other_exams_calendar_does_not_block_a_save(self):
+        sat_only = next(d for d in test_dates.upcoming("sat", timezone.localdate(), 50) if d not in test_dates.TEST_DATES["act"])
+        StudyProfile.objects.get_or_create(user=self.user)
+        StudyProfile.objects.filter(user=self.user).update(exam="act", lead_exam="act", target_score=28, daily_minutes=15,
+                                                            test_preset="national", test_date=sat_only, onboarded=True)
+        r = self.post(daily_minutes=30, test_date=sat_only.isoformat())
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertEqual((self.study().daily_minutes, self.study().test_date), (30, sat_only))
+
+    def test_an_unchanged_past_date_does_not_block_a_save(self):
+        StudyProfile.objects.get_or_create(user=self.user)
+        StudyProfile.objects.filter(user=self.user).update(exam="act", lead_exam="act", target_score=28, daily_minutes=15,
+                                                            test_preset="national", test_date=date(2025, 6, 14), onboarded=True)
+        self.assertEqual(self.post(daily_minutes=45, test_date="2025-06-14").status_code, 200)
+        self.assertEqual(self.study().daily_minutes, 45)
+        self.assertEqual(self.post(test_date="2025-06-07").status_code, 400, "a new past date is still refused")
