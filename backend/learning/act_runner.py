@@ -332,7 +332,8 @@ def save_graph(attempt, question_id, graph):
         response.pop("desmos", None)
     else:
         response["desmos"] = graph
-    Answer.objects.filter(pk=ans.pk).update(response=response or None)
+    # .update() skips auto_now: set updated_at so a graph edit counts as activity (services.record_timed_study).
+    Answer.objects.filter(pk=ans.pk).update(response=response or None, updated_at=timezone.now())
 
 
 @transaction.atomic

@@ -36,43 +36,58 @@ export function toggleRanges(have: Range3[], add: Range3[]): Range3[] {
   return [...byPara.entries()].flatMap(([p, spans]) => spans.filter(([s, e]) => e > s).map(([s, e]) => [p, s, e] as Range3)).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
 }
 
+export const SAVE_TIMEOUT_MS = 15_000;
+
 /**
  * Saves tool updates one at a time per key (a question's eliminations, a passage's highlights). Each update
  * carries the key's whole list, so two quick changes sent together could land out of order and the older one
  * would win. Here a change made while that key is saving waits, and only the newest waiting change is sent.
- * `saved` runs for each update the server took; `failed` runs when a save is refused, after dropping any
- * change waiting behind it, so the caller can put the screen back to the last saved value.
+ * `saved` runs for each update the server took; `failed` runs when a save is refused or takes longer than
+ * `timeoutMs` (the request is then aborted, so a save that never returns can't block its key), after dropping
+ * any change waiting behind it, so the caller can put the screen back to the last saved value. Aborting stops
+ * only the browser: a timed-out save may still land on the server, so `failed` gets `timedOut` and the caller
+ * should re-read that key from the server (when `busy(key)` is false, so it can't clobber a newer change).
  */
 export function createKeyedSaver<U>(opts: {
   key: (u: U) => string;
-  send: (u: U) => Promise<unknown>;
+  send: (u: U, signal: AbortSignal) => Promise<unknown>;
   saved: (u: U) => void;
-  failed: (u: U) => void;
-}): (u: U) => void {
+  failed: (u: U, timedOut: boolean) => void;
+  timeoutMs?: number;
+}): ((u: U) => void) & { busy: (key: string) => boolean } {
   const inflight = new Set<string>();
   const waiting = new Map<string, U>();
   const flush = (u: U) => {
     const k = opts.key(u);
     inflight.add(k);
-    opts.send(u).then(
-      () => {
-        inflight.delete(k);
-        opts.saved(u);
-        const next = waiting.get(k);
-        if (next !== undefined) {
-          waiting.delete(k);
-          flush(next);
-        }
-      },
-      () => {
-        inflight.delete(k);
+    const ctl = new AbortController();
+    let settled = false;
+    const done = (ok: boolean, timedOut = false) => {
+      if (settled) return; // a late answer after the timeout changes nothing
+      settled = true;
+      clearTimeout(timer);
+      inflight.delete(k);
+      if (!ok) {
         waiting.delete(k);
-        opts.failed(u);
-      },
-    );
+        opts.failed(u, timedOut);
+        return;
+      }
+      opts.saved(u);
+      const next = waiting.get(k);
+      if (next !== undefined) {
+        waiting.delete(k);
+        flush(next);
+      }
+    };
+    const timer = setTimeout(() => {
+      done(false, true);
+      ctl.abort();
+    }, opts.timeoutMs ?? SAVE_TIMEOUT_MS);
+    opts.send(u, ctl.signal).then(() => done(true), () => done(false));
   };
-  return (u: U) => {
+  const save = (u: U) => {
     if (inflight.has(opts.key(u))) waiting.set(opts.key(u), u);
     else flush(u);
   };
+  return Object.assign(save, { busy: (key: string) => inflight.has(key) || waiting.has(key) });
 }
