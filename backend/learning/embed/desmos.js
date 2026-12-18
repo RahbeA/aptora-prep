@@ -237,18 +237,33 @@
     return String(latex || "").replace(/\\left|\\right|\s+/g, "");
   }
 
+  // LaTeX in one spelling: no \left/\right or spaces, \cdot and * dropped, x^{2} as x^2, \le as \leq.
+  function canon(latex) {
+    var s = squash(latex).replace(/\\cdot|\*/g, "").replace(/\\le(?![a-zA-Z])/g, "\\leq").replace(/\\ge(?![a-zA-Z])/g, "\\geq");
+    var prev;
+    do {
+      prev = s;
+      s = s.replace(/([\^_])\{([A-Za-z0-9.])\}/g, "$1$2");
+    } while (s !== prev);
+    return s;
+  }
+
+  function presetLatex() {
+    return calc.getExpressions().filter(function (e) {
+      return String(e.id || "").indexOf(PRESET) === 0 && typeof e.latex === "string";
+    }).map(function (e) {
+      return e.latex;
+    });
+  }
+
   // The student's own lines: not the preset ones, and not a preset line typed again (that's no work done).
   function studentWork() {
     var all = calc.getExpressions().filter(function (e) {
       return e.type === "expression" && typeof e.latex === "string" && e.latex.trim();
     });
-    var presets = all.filter(function (e) {
-      return String(e.id || "").indexOf(PRESET) === 0;
-    }).map(function (e) {
-      return squash(e.latex);
-    });
+    var presets = presetLatex().map(canon);
     return all.filter(function (e) {
-      return String(e.id || "").indexOf(PRESET) !== 0 && presets.indexOf(squash(e.latex)) < 0;
+      return String(e.id || "").indexOf(PRESET) !== 0 && presets.indexOf(canon(e.latex)) < 0;
     });
   }
 
@@ -265,6 +280,24 @@
 
   var XS = [-1.7, -0.6, 0.45, 1.3, 2.2];
   var YS = [0.8, -1.3, 1.9, -0.4, 2.7];
+
+  // lhs - rhs of an equation at each sample point, as latex.
+  function eqSamples(sd) {
+    return XS.map(function (x, i) {
+      return "\\left(" + subst(sd[0], x, YS[i]) + "\\right)-\\left(" + subst(sd[1], x, YS[i]) + "\\right)";
+    });
+  }
+
+  // True on the whole plane (like x=x or 0=0): zero at every sample that has a value.
+  function identity(v) {
+    var n = 0;
+    for (var i = 0; i < v.length; i++) {
+      if (v[i] === null) continue;
+      n++;
+      if (Math.abs(v[i]) > 1e-6) return false;
+    }
+    return n > 0;
+  }
 
   // Equal at every sample (relative tolerance), or, for equations, proportional (k * answer, k not 0).
   // Samples where the answer itself is undefined are skipped; at least two must be left.
@@ -293,10 +326,13 @@
   //
   // Lesson checks read the student's own expressions (not the preset ones, nor a preset retyped):
   //   point {x, y}: the one point the student typed is at (x, y) (typing several points to cover every answer
-  //     choice doesn't count), or two of their equations both pass through it
+  //     choice doesn't count), or two different lines of theirs pass through it (not identities like x=x, not
+  //     a preset line or a multiple of one, not a multiple of each other)
   //   value {equals} (or {latex, equals}): one of their expressions evaluates to the number, or a constant they
   //     set (a slider such as k = -2) has that value
-  //   expression {latex}: one of their expressions is the same function (y = ...) or the same equation
+  //   expression {latex}: their expressions of that shape are all the same function (y = ...) or the same
+  //     equation as the answer (one per answer choice doesn't pass). A preset retyped in another spelling
+  //     (spaces, \\left, x^{2} or x^2) isn't their work.
   function runCheck(id, check) {
     if (!calc || kind !== "graphing" || !check) return post("checked", { id: id, ok: false });
     var tol = typeof check.tol === "number" ? check.tol : 0.01;
@@ -309,22 +345,43 @@
     if (check.kind === "point") {
       var x = Number(check.x), y = Number(check.y);
       if (mine.filter(isPoint).length > 1) return done(false);
+      // Each line gives 3 + XS.length numbers: a point's .x and .y; an equation's lhs - rhs at (x, y), then at the
+      // samples (to tell an identity, a copy or a multiple of another line apart). Unused slots are "0".
+      var W = 3 + XS.length;
+      var zeros = XS.map(function () { return "0"; });
       var lat = [];
       mine.forEach(function (l) {
         var sd = sides(l);
-        // A typed point gives its .x and .y; an equation gives lhs - rhs at (x, y). One number is left blank.
         lat.push(sd ? "0" : "\\left(" + l + "\\right).x", sd ? "0" : "\\left(" + l + "\\right).y");
         lat.push(sd ? "\\left(" + subst(sd[0], x, y) + "\\right)-\\left(" + subst(sd[1], x, y) + "\\right)" : "0");
+        lat.push.apply(lat, sd ? eqSamples(sd) : zeros);
       });
       if (!lat.length) return done(false);
+      var pre = presetLatex().map(sides).filter(Boolean);
+      pre.forEach(function (sd) {
+        lat.push.apply(lat, eqSamples(sd));
+      });
       helperValues(lat, function (v) {
-        var through = 0;
-        for (var i = 0; i < v.length; i += 3) {
-          var eq = sides(mine[i / 3]);
-          if (!eq && near(v[i], x, tol) && near(v[i + 1], y, tol)) return done(true);
-          if (eq && v[i + 2] !== null && Math.abs(v[i + 2]) <= tol) through++;
+        var base = mine.length * W;
+        var presetRows = pre.map(function (_, p) {
+          return v.slice(base + p * XS.length, base + (p + 1) * XS.length);
+        });
+        // Two different lines through the point: not an identity, not a preset (or a multiple of one), and not
+        // a multiple of each other.
+        var lines = [];
+        for (var i = 0; i < mine.length; i++) {
+          var o = i * W, eq = sides(mine[i]);
+          if (!eq && near(v[o], x, tol) && near(v[o + 1], y, tol)) return done(true);
+          if (!eq || v[o + 2] === null || Math.abs(v[o + 2]) > tol) continue;
+          var row = v.slice(o + 3, o + W);
+          if (identity(row)) continue;
+          var same = function (other) {
+            return sameValues(row, other, true);
+          };
+          if (presetRows.some(same) || lines.some(same)) continue;
+          lines.push(row);
         }
-        done(through >= 2);
+        done(lines.length >= 2);
       });
     } else if (check.kind === "value") {
       var want = Number(check.equals);
@@ -359,11 +416,12 @@
         }
       });
       if (!cands.length) return done(false);
+      // Every candidate must be the answer: typing all the answer choices doesn't pass.
       helperValues(lats, function (v) {
         var n = XS.length;
         var ref = v.slice(0, n);
-        for (var c = 1; c <= cands.length; c++) if (sameValues(v.slice(c * n, c * n + n), ref, !!aSides)) return done(true);
-        done(false);
+        for (var c = 1; c <= cands.length; c++) if (!sameValues(v.slice(c * n, c * n + n), ref, !!aSides)) return done(false);
+        done(true);
       });
     } else {
       done(false);
