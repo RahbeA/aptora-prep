@@ -1,0 +1,592 @@
+{
+  "slug": "both-math-linear-vs-exponential-models",
+  "title": "Linear vs exponential models",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U06",
+  "skill_ids": [
+    "BOTH-MATH-U06-S03"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U06-S03-EXP-01",
+    "BOTH-MATH-U06-S03-TRAP-01",
+    "BOTH-MATH-U06-S03-DESMOS-01",
+    "BOTH-MATH-U06-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A percent of growth compounds; a fixed amount doesn't.",
+      "code": "linear_vs_exponential",
+      "body": "\"Grows by 6% a year\" means each year's growth is 6% of a bigger number than the year before. Adding the first year's growth again and again treats it as linear and comes up short.",
+      "wrong": [
+        {
+          "m": "$4,800 earns 6% a year for 3 years"
+        },
+        {
+          "m": "$4,800 + 3($288) = $5,664",
+          "note": "the same $288 added three times"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "$4,800(1.06)³ ≈ $5,716.88",
+          "note": "each 6% is taken of the new balance"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Fixed amount per step",
+          "d": "linear: y = b + mx"
+        },
+        {
+          "t": "Fixed percent per step",
+          "d": "exponential: y = a(1 + r)^x"
+        },
+        {
+          "t": "Check",
+          "d": "differences constant means linear; ratios constant means exponential"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Equal steps add or equal steps multiply.",
+      "body": [
+        "**Linear:** each equal step in x adds the same amount. Differences between outputs are constant. y = mx + b.",
+        "**Exponential:** each equal step in x multiplies by the same factor. Ratios between outputs are constant. y = a · b^x, growing if b > 1 and decaying if 0 < b < 1.",
+        "**From words:** \"by 30 each year\" is linear; \"by 30% each year\" is exponential with factor 1.30. \"Doubles,\" \"halves\" and \"triples\" are exponential too.",
+        "**In the long run** an increasing exponential always passes an increasing linear function, even one that starts far ahead."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "x",
+            "Linear: +3",
+            "Exponential: x1.5"
+          ],
+          "rows": [
+            [
+              "0",
+              "6",
+              "6"
+            ],
+            [
+              "1",
+              "9",
+              "9"
+            ],
+            [
+              "2",
+              "12",
+              "13.5"
+            ],
+            [
+              "3",
+              "15",
+              "20.25"
+            ]
+          ]
+        }
+      },
+      "aside": "\"Percentage points\" are a fixed amount. A battery that drops 8 percentage points an hour falls linearly: 100%, 92%, 84%."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Linear vs exponential models",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Linear: add the same amount each step.",
+        "Exponential: multiply by the same factor each step.",
+        "Check differences, then ratios.",
+        "\"By 30\" is linear; \"by 30%\" is exponential.",
+        "Growing exponentials always pass linear functions eventually."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Linear vs exponential models: the trap",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S03-TRAP-01",
+      "minutes": 2,
+      "steps": [
+        "$4,800 earns 6% a year for 3 years.",
+        "Wrong: $4,800 + $288 + $288 + $288 = $5,664.",
+        "Right: $4,800 x 1.06 x 1.06 x 1.06 ≈ $5,716.88.",
+        "Each percent is taken of the new amount."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Differences or ratios?",
+      "setup": {
+        "quote": "The values of y are 6, 9, 13.5 and 20.25 when x is 0, 1, 2 and 3. Which equation models y?\nA. y = 6 + 3x\nB. y = 6(1.5)^x\nC. y = 6(3)^x\nD. y = 6 + 1.5x"
+      },
+      "steps": [
+        {
+          "t": "Differences.",
+          "m": "3, 4.5, 6.75: not constant, so not linear"
+        },
+        {
+          "t": "Ratios.",
+          "m": "9 / 6 = 1.5, 13.5 / 9 = 1.5, 20.25 / 13.5 = 1.5: constant"
+        },
+        {
+          "t": "Model.",
+          "m": "start 6, factor 1.5: y = 6(1.5)^x"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A fits only the first step. C uses the first difference as the factor. D treats the factor as a slope."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two points, exponential.",
+      "setup": {
+        "quote": "A quantity is 50 when t = 0 and 200 when t = 2. If it grows exponentially, what is its value when t = 3?\nA. 275\nB. 350\nC. 400\nD. 800"
+      },
+      "steps": [
+        {
+          "t": "Factor over 2 steps.",
+          "m": "200 / 50 = 4, so b² = 4"
+        },
+        {
+          "t": "One step.",
+          "m": "b = 2"
+        },
+        {
+          "t": "t = 3.",
+          "m": "50(2)³ = 400"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A treats it as linear, adding 75 a step. B adds the last jump again. D uses 4 as the one-step factor."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Where the exponential pulls ahead",
+      "prompt": "Graph f(x) = 4x + 12 and g(x) = 2^x. For x ≥ 0, click the point where g catches up with f.",
+      "expressions": [],
+      "viewport": {
+        "xmin": -1,
+        "xmax": 8,
+        "ymin": -5,
+        "ymax": 60
+      },
+      "steps": [
+        "Line 1: type f(x)=4x+12.",
+        "Line 2: type g(x)=2^x.",
+        "Click where the two graphs cross to the right of the y-axis.",
+        "Read the coordinates. To the right of that point, g is above f for good."
+      ],
+      "check": {
+        "type": "point",
+        "answer": [
+          5,
+          32
+        ]
+      },
+      "when_faster": "Graphing is faster when you need where an exponential and a linear function cross, since the equation can't be solved with algebra alone; to tell linear from exponential in a table, checking differences and ratios is quicker."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Linear vs exponential models, the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S03-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Graph both models on the same screen.",
+        "Click the crossing point to read it.",
+        "Zoom out to see the exponential pull ahead.",
+        "For a table, use a regression line to compare fits."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Linear vs exponential models: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "A sapling is 3 feet tall and grows 1.5 feet a year. A vine is 0.5 feet long and grows 50% a year.",
+        "Sapling: 3 + 1.5t. Vine: 0.5(1.5)^t.",
+        "t = 8: 15 vs about 12.8. t = 9: 16.5 vs about 19.2.",
+        "The vine passes the sapling during year 9."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s03-check-classify"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s03-check-next"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s03-check-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s03-check-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Linear or exponential check",
+      "skills": [
+        "BOTH-MATH-U06-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Linear vs exponential models",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Linear",
+              "d": "add m each step: y = mx + b",
+              "ex": "400 + 30t"
+            },
+            {
+              "t": "Exponential",
+              "d": "multiply by b each step: y = a · b^x",
+              "ex": "400(1.3)^t"
+            },
+            {
+              "t": "Test a table",
+              "d": "differences constant: linear; ratios constant: exponential"
+            },
+            {
+              "t": "Decay factor",
+              "d": "1 - r",
+              "ex": "lose 6%: 0.94"
+            },
+            {
+              "t": "Two points",
+              "d": "exponential: divide, then take the root",
+              "ex": "50 to 200 in 2 steps: b = 2"
+            },
+            {
+              "t": "Long run",
+              "d": "exponential growth wins"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U06-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s03-check-classify",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Which situation is best modeled by an exponential function?",
+      "choices": [
+        "A parking garage charges $3 plus $2 for each hour.",
+        "A phone's battery drops 8 percentage points each hour.",
+        "A colony of bacteria doubles every 20 minutes.",
+        "A library adds 150 books to its shelves each month."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "linear_vs_exponential",
+        "1": "linear_vs_exponential",
+        "3": "linear_vs_exponential"
+      },
+      "explanation": "Doubling multiplies by the same factor every 20 minutes, which is exponential. The others add or subtract a fixed amount each step.",
+      "feedback": {
+        "0": "Each hour adds the same $2: linear.",
+        "1": "Percentage points are a fixed amount, so the drop is linear.",
+        "3": "The same 150 books each month: linear."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s03-check-next",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "The values of y are 81, 54, 36 and 24 when x is 0, 1, 2 and 3. The pattern continues. What is y when x = 4?",
+      "explanation": "The differences (-27, -18, -12) change, but each value is 2/3 of the one before, so the model is exponential. 24 x 2/3 = 16.",
+      "spr_answers": [
+        "16"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s03-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A town's population of 6,500 grows by 15% each year. A student wrote a model for the population P after t years. Which step has the first mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "start: 6,500; growth: 15% each year"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Start.",
+            "m": "P = 6,500 when t = 0"
+          },
+          {
+            "t": "Yearly factor.",
+            "m": "each year multiplies P by 1 + 0.15 = 1.15"
+          },
+          {
+            "t": "Model.",
+            "m": "P(t) = 6,500 + 1.15t"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "A repeated factor is an exponent: P(t) = 6,500(1.15)^t.",
+        "trap": "linear_vs_exponential"
+      },
+      "explanation": "Steps 0 and 1 are right. Step 2 adds the factor as if it were a slope."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s03-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Each list gives the values of y for x = 0, 1 and 2. Match each list to its equation.",
+      "data": {
+        "left": [
+          "4, 12, 36",
+          "4, 12, 20",
+          "36, 12, 4",
+          "36, 28, 20"
+        ],
+        "right": [
+          "y = 36 - 8x",
+          "y = 4(3)^x",
+          "y = 4 + 8x",
+          "y = 36(1/3)^x"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "trap": "linear_vs_exponential"
+      },
+      "explanation": "4, 12, 36 triples each step; 4, 12, 20 adds 8; 36, 12, 4 multiplies by 1/3; 36, 28, 20 subtracts 8. The first two share 4 and 12, so the third value decides."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s03-mastery-which",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "When x is 1, 2, 3 and 4, the values of y are 5, 11, 17 and 23. Which statement describes the relationship between x and y?",
+      "choices": [
+        "Linear, because y increases by 6 for each increase of 1 in x.",
+        "Exponential, because y roughly doubles for each increase of 1 in x.",
+        "Linear, because y increases by 6% for each increase of 1 in x.",
+        "Exponential, because y increases by 6 for each increase of 1 in x."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "linear_vs_exponential",
+        "2": "factor_vs_rate",
+        "3": "linear_vs_exponential"
+      },
+      "explanation": "The differences are 6, 6 and 6, constant, so the relationship is linear.",
+      "feedback": {
+        "1": "11 / 5, 17 / 11 and 23 / 17 aren't equal, so there's no common factor.",
+        "2": "The change is 6 units, not 6%.",
+        "3": "A constant added amount means linear, not exponential."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S03",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u06-s03-mastery-pass",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "Let f(x) = 200 + 50x and g(x) = 3(1.5)^x. What is the smallest whole number x for which g(x) > f(x)?",
+      "choices": [
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_check",
+        "1": "partial_check",
+        "3": "arithmetic_error"
+      },
+      "explanation": "x = 14: g is about 875.8 and f = 900. x = 15: g is about 1,313.7 and f = 950. So 15 is the first whole number where g is larger.",
+      "feedback": {
+        "0": "At x = 13, g is about 583.9 while f is 850.",
+        "1": "At x = 14, g is about 875.8, still below 900 for f.",
+        "3": "g already passes f at x = 15."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s03-mastery-twopts",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "An exponential function f has f(0) = 3 and f(2) = 75. What is f(3)?",
+      "explanation": "f(x) = 3b^x. Two steps multiply 3 by 25 to reach 75, so each step multiplies by 5. f(3) = 75 x 5 = 375.",
+      "spr_answers": [
+        "375"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s03-mastery-interpret",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A library is thinning its DVD collection. The number of DVDs t years from now is modeled by D = 1,200(0.85)^t. Which statement about the model is true?",
+      "choices": [
+        "The collection loses 85 DVDs each year.",
+        "The collection loses 15% of its DVDs each year.",
+        "The collection loses 15 DVDs each year.",
+        "The collection loses 85% of its DVDs each year."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "linear_vs_exponential",
+        "2": "linear_vs_exponential",
+        "3": "factor_vs_rate"
+      },
+      "explanation": "Each year the count is multiplied by 0.85, so 85% remains and 15% is lost.",
+      "feedback": {
+        "0": "0.85 is a factor, not a number of DVDs.",
+        "2": "The loss is a percent of the current count, so it shrinks each year.",
+        "3": "85% is what remains; 15% is what's lost."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s03-mastery-compare",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "A linear function f and an exponential function g both have the value 100 at x = 0 and 1,600 at x = 4. Which is greater at x = 2?",
+      "choices": [
+        "g(2), which is 400",
+        "g(2), which is 850",
+        "f(2) and g(2) are equal",
+        "f(2), which is 850"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_check",
+        "1": "linear_vs_exponential",
+        "2": "partial_check"
+      },
+      "explanation": "Linear f: halfway from 100 to 1,600 is 850. Exponential g: b⁴ = 16, so b = 2 and g(2) = 100(4) = 400. f(2) is greater.",
+      "feedback": {
+        "0": "g(2) is 400, but f(2) = 850 is greater.",
+        "1": "850 is the halfway value, which only a linear function hits.",
+        "2": "They agree at x = 0 and x = 4, but not in between."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Linear table",
+      "back": "Constant differences: the same amount added each step."
+    },
+    {
+      "front": "Exponential table",
+      "back": "Constant ratios: the same factor each step."
+    },
+    {
+      "front": "Grows 30% a year",
+      "back": "Factor 1.30: y = a(1.30)^t."
+    },
+    {
+      "front": "Percentage points",
+      "back": "A fixed amount, so the change is linear."
+    },
+    {
+      "front": "Linear vs exponential long run",
+      "back": "A growing exponential always passes a growing linear function."
+    }
+  ]
+}
