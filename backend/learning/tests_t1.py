@@ -474,3 +474,77 @@ class DiagnosticRaceTests(TransactionTestCase):
         dupes = Answer.objects.filter(attempt=a).values("question").annotate(n=Count("id")).filter(n__gt=1)
         self.assertFalse(dupes.exists())
         self.assertEqual(Answer.objects.filter(attempt=a).count(), len(a.question_ids))
+
+    def test_sat_saves_racing_the_final_submit_never_reopen_it(self):
+        """One final submit plus 8 autosaves at once: the sitting ends graded once and stays submitted."""
+        from django.test import Client
+
+        from learning import sat_dx
+
+        a = sat_dx.start(self.user)
+        for _ in range(6):
+            a.refresh_from_db()
+            if len(a.served_modules) >= 3:
+                break
+            sat_dx.submit_module(a, expected=a.current_module)
+        a.refresh_from_db()
+        last = a.current_module
+        ids = sat_dx.current_ids(a)
+
+        def work(i):
+            c = Client()
+            c.force_login(self.user)
+            if i == 0:
+                return c.post(f"/api/learning/attempts/{a.pk}/submit/", {"module": last}, content_type="application/json").status_code
+            body = {"answers": {str(q): 0 for q in ids}, "current": i, "time_left": 100}
+            return c.post(f"/api/learning/attempts/{a.pk}/save/", body, content_type="application/json").status_code
+
+        out = _threads(9, work)
+        self.assertFalse([x for x in out if isinstance(x, Exception)], out)
+        self.assertTrue(set(out) <= {200, 409}, out)
+        a.refresh_from_db()
+        self.assertEqual(a.status, "submitted")
+        n = Answer.objects.filter(attempt=a).count()
+        self.assertEqual(n, len(a.question_ids))
+        c = Client()
+        c.force_login(self.user)
+        self.assertEqual(c.post(f"/api/learning/attempts/{a.pk}/submit/", {}, content_type="application/json").status_code, 200)
+        self.assertEqual(Answer.objects.filter(attempt=a).count(), n)
+
+
+class ActDxRaceTests(TransactionTestCase):
+    def setUp(self):
+        load_content()
+        call_command("load_act_forms", form="A01", verbosity=0)
+        call_command("load_act_diagnostic", verbosity=0)
+        self.user = make_user("actdxrace@example.com")
+        StudyProfile.objects.get_or_create(user=self.user)
+
+    def test_late_m1_answers_cannot_reroute_after_m1_closes(self):
+        from learning import act_dx
+
+        a, _ = act_dx.start(self.user)
+        act_dx.begin_module(a)
+        act_dx.submit_module(Attempt.objects.get(pk=a.pk), expected="E")  # English done
+        a.refresh_from_db()
+        self.assertEqual(a.current_module, "M1")
+        act_dx.begin_module(a)
+        m1 = list(Question.objects.filter(diagnostic_module__code="M1", pk__in=a.question_ids))
+
+        # A request that loaded the sitting before M1 closed, then saves after: refused, and nothing is written.
+        stale = Attempt.objects.get(pk=a.pk)
+        snapshot = Attempt.objects.get(pk=a.pk)
+        act_dx.submit_module(snapshot, expected="M1")
+        route_before = Attempt.objects.get(pk=a.pk).current_module
+        from rest_framework.exceptions import ValidationError
+
+        with self.assertRaises(ValidationError):
+            act_dx.save_answer(stale, m1[0].id, m1[0].answer, False, False, 1000)
+        self.assertFalse(Answer.objects.filter(attempt=a, question=m1[0]).exists())
+        self.assertEqual(Attempt.objects.get(pk=a.pk).current_module, route_before)
+        # Finishing the routed module never serves the other M2.
+        other = "M2H" if route_before == "M2E" else "M2E"
+        act_dx.begin_module(Attempt.objects.get(pk=a.pk))
+        act_dx.submit_module(Attempt.objects.get(pk=a.pk), expected=route_before)
+        a.refresh_from_db()
+        self.assertNotIn(other, a.served_modules)
