@@ -113,3 +113,32 @@ class RunnerGraphTests(TestCase):
         self.assertEqual(self.put(pk, {"question": "1", "graph": {}}).status_code, 400)
         self.client.force_login(make_user("other@example.com"))
         self.assertEqual(self.put(pk, {"question": qs[0]["id"], "graph": {}}).status_code, 404)
+
+
+class DesmosFollowUpTests(TestCase):
+    """#32 review follow-ups: the lesson says whether it shows the calculator, and the frame saves on unload."""
+
+    @classmethod
+    def setUpTestData(cls):
+        from learning.tests import load_content
+
+        load_content()
+
+    def setUp(self):
+        from learning.models import StudyProfile
+
+        self.user = make_user("t3f@example.com")
+        StudyProfile.objects.get_or_create(user=self.user)
+        self.client.force_login(self.user)
+
+    def test_lessons_say_whether_they_are_math(self):
+        from learning.models import Lesson
+
+        math = Lesson.objects.filter(chapter__domain__section__slug__endswith="math").first()
+        other = Lesson.objects.exclude(chapter__domain__section__slug__endswith="math").first()
+        self.assertTrue(self.client.get(f"/api/learning/lessons/{math.slug}/").json()["math"])
+        self.assertFalse(self.client.get(f"/api/learning/lessons/{other.slug}/").json()["math"])
+
+    def test_the_frame_saves_its_graph_as_it_unloads(self):
+        js = self.client.get("/api/learning/embed/desmos.js").content.decode()
+        self.assertIn('window.addEventListener("pagehide", flush)', js)

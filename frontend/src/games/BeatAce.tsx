@@ -39,7 +39,8 @@ export function BeatAce({ rounds = BEAT_ACE, onFinish, onExit, xp }: GameProps &
     if (step !== 2) return;
     setTrap(code);
     setStep(3);
-    t.add(r, answer === r.answer && code === r.trap);
+    // The round needs both, but the skill is solving the equation: a right answer with the wrong trap name still counts.
+    t.add(r, answer === r.answer && code === r.trap, answer === r.answer);
   };
   const next = () => {
     if (n + 1 >= deck.length) { setOver(true); t.finish(t.correct > deck.length / 2, onFinish); return; }

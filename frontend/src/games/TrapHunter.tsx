@@ -9,7 +9,7 @@ import type { GameProps, Question } from "./types";
 export const TUNE = { cards: 8 };
 
 /** A Hunt as a Question, so Tally can keep score and list what got away. */
-const asQuestion = (h: Hunt): Question => ({ text: h.text, options: [h.answer], answer: 0, why: h.why });
+const asQuestion = (h: Hunt): Question => ({ text: h.text, options: [h.answer], answer: 0, why: h.why, skill: h.skill, choices: QUICK_TRAPS.length });
 
 /** Eight pieces of wrong work. Name the trap in each. The bad line lights up after you pick. */
 export function TrapHunter({ cards = TRAP_HUNT, onFinish, onExit, xp }: GameProps & { cards?: Hunt[] }) {
