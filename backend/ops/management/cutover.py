@@ -167,12 +167,14 @@ def sqlite_tables_without_model(alias):
     return out
 
 
-def sequence_problems(alias="default"):
+def sequence_problems(alias="default", app_labels=None):
     """Postgres only: every serial/identity sequence must hand out an id above the current MAX(pk)."""
     conn = connections[alias]
     problems = []
     with conn.cursor() as cursor:
         for model, table in copied_models():
+            if app_labels and model._meta.app_label not in app_labels:
+                continue
             pk = model._meta.pk
             if pk.get_internal_type() not in ("AutoField", "BigAutoField", "SmallAutoField"):
                 continue

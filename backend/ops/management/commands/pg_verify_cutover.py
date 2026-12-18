@@ -51,7 +51,7 @@ class Command(BaseCommand):
             raise CommandError(f"Mismatch on {len(mismatches)} table(s). Do not switch over.")
         self.stdout.write(f"Rows match: {tables} tables, {rows} rows, compared field by field.")
 
-        seq = cutover.sequence_problems()
+        seq = cutover.sequence_problems(app_labels=apps_only)
         if seq:
             for line in seq:
                 self.stderr.write(line)

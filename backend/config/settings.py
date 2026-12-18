@@ -156,6 +156,8 @@ def _databases():
 
 
 DATABASES = _databases()
+# Microsecond-exact JSON fixtures for the Postgres cutover (scripts/sqlite_to_postgres.sh).
+SERIALIZATION_MODULES = {"json_exact": "ops.management.exact_json"}
 
 # Shared cache, so throttles and cached config are the same in every gunicorn worker. The table is
 # created by `createcachetable` in deploy/start.sh (and automatically for test databases).

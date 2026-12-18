@@ -166,6 +166,7 @@ class CutoverCommandTests(TestCase):
     def test_verify_can_be_limited_to_some_apps(self):
         self.both(WaitlistSignup, first_name="Ava", email="ava@example.invalid")
         Player.objects.create(invite_code="ONLYPG")  # e.g. a player who arrived after the switch
+        SiteConfig.objects.create(maintenance=True)  # always pk=1, so its sequence never moves
         run("pg_reset_sequences")
         with self.assertRaises(CommandError):
             run("pg_verify_cutover", sqlite=str(self.copy))
@@ -178,6 +179,38 @@ class CutoverCommandTests(TestCase):
         with self.assertRaises(CommandError):
             call_command("pg_verify_cutover", sqlite=str(self.copy), stdout=out, stderr=out)
         self.assertIn("legacy_notes: sqlite=1 rows but no model copies this table", out.getvalue())
+
+
+class ExactJsonFixtureTests(TestCase):
+    def test_datetimes_keep_microseconds_through_dump_and_load(self):
+        row = WaitlistSignup.objects.create(first_name="Ava", email="ava@example.invalid")
+        exact = timezone.now().replace(microsecond=123456)
+        WaitlistSignup.objects.filter(pk=row.pk).update(created_at=exact)
+        path = Path(tempfile.mkdtemp()) / "dump.json_exact"
+        self.addCleanup(shutil.rmtree, path.parent, True)
+        run("dumpdata", "waitlist", format="json_exact", output=str(path))
+        WaitlistSignup.objects.all().delete()
+        run("loaddata", str(path))
+        self.assertEqual(WaitlistSignup.objects.get(pk=row.pk).created_at, exact)
+
+
+class ExportWaitlistCsvTests(TestCase):
+    def test_matches_the_admin_export_and_round_trips(self):
+        from waitlist.admin import export_csv
+        from waitlist.importer import import_signups
+
+        WaitlistSignup.objects.create(first_name="=HYPERLINK(1)", email="a@example.invalid", role="parent")
+        WaitlistSignup.objects.create(first_name="'quoted", email="b@example.invalid", source_score="7/10")
+        path = Path(tempfile.mkdtemp()) / "w.csv"
+        self.addCleanup(shutil.rmtree, path.parent, True)
+        run("export_waitlist_csv", str(path))
+        data = path.read_bytes()
+        self.assertEqual(data, export_csv(None, None, WaitlistSignup.objects.order_by("created_at", "id")).content)
+        before = list(WaitlistSignup.objects.order_by("email").values_list("first_name", "email", "created_at"))
+        WaitlistSignup.objects.all().delete()
+        import_signups(data)
+        after = list(WaitlistSignup.objects.order_by("email").values_list("first_name", "email", "created_at"))
+        self.assertEqual(after, before)
 
 
 class MaintenanceCommandTests(TestCase):

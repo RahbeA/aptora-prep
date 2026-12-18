@@ -82,6 +82,9 @@ def seed_users():
     for i in range(2):
         u = User.objects.create_user(f"staff{i}", f"staff{i}@example.invalid", "Rehearsal-Only-Pw1!", is_staff=True)
         staff.append(u)
+    # A deleted account leaves a gap in user ids; the cutover must keep ids as they are.
+    User.objects.create_user("deleted-later", "gone@example.invalid", "Rehearsal-Only-Pw1!").delete()
+    staff.append(User.objects.create_user("staff2", "staff2@example.invalid", "Rehearsal-Only-Pw1!", is_staff=True))
     for u in [owner, *staff]:  # admin sessions exist in production; the cutover drops them on purpose
         s = SessionStore()
         s["_auth_user_id"] = str(u.pk)
