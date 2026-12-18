@@ -335,3 +335,4 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · L3-read · #68 · 11 Reading draft lessons with the fact_as_opinion trap code; content review solved a 25% sample blind (33/33 keys matched).
 - 2026-12-18 · decision · — · Invented people quoted in news-style practice passages also carry the made-up-study note (orchestrator).
 - 2026-12-18 · decision · — · Stock official-test stem wording (e.g. 'the paragraph would primarily lose') is replaced with our own phrasing, same as the College Board stems (orchestrator).
+- 2026-12-18 · decision · — · Graph save cap is 3 × 200k chars + 4 KB (about 600 KB) so a valid 200k-character UTF-8 state is never refused (orchestrator).
