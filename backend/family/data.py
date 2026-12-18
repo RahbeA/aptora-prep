@@ -475,12 +475,17 @@ def report(link, kind, key=None, today=None):
     subjects = []
     if share["progress"]:
         learner = Learner(student)
-        for sec in Section.objects.filter(exam=exam).prefetch_related("domains__skills").order_by("order"):
+        from learning.courses import COMING_SOON_SECTIONS
+
+        for sec in (Section.objects.filter(exam=exam).exclude(slug__in=COMING_SOON_SECTIONS)
+                    .prefetch_related("domains__skills").order_by("order")):
             ids = [k.id for d in sec.domains.all() for k in d.skills.all()]
             subjects.append({"n": f"{course_title(sec)} course progress", "v": course_pct(learner, ids)})
         lo, hi = local_range(start, end)
         acc = defaultdict(lambda: [0, 0])
-        for did, ok in Answer.objects.filter(user=student, created_at__gte=lo, created_at__lt=hi).values_list("question__skill__domain_id", "correct"):
+        for did, ok in (Answer.objects.filter(user=student, created_at__gte=lo, created_at__lt=hi)
+                        .exclude(question__skill__domain__section__slug__in=COMING_SOON_SECTIONS)
+                        .values_list("question__skill__domain_id", "correct")):
             acc[did][0] += ok
             acc[did][1] += 1
         top = sorted(((v[1], did, round(100 * v[0] / v[1])) for did, v in acc.items() if v[1] >= 3), reverse=True)[:2]

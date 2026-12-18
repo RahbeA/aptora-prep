@@ -66,8 +66,8 @@ def pick_set_prompts(section: str, n: int, day: dt.date, wanted_difficulty: list
 
 @transaction.atomic
 def build_day(day: dt.date, log=print) -> Puzzle | None:
-    """Schedule one day in the section order Math, English, Math, English, Math, Science, Math."""
-    from .daily import SECTION_ORDER, number_for
+    """Schedule one day in SECTION_ORDER (two English slots, the rest Math; no Science while it's coming soon)."""
+    from .daily import SECTION_ORDER, SPARE_SLOT, number_for
     from .loader import schedule
 
     if Puzzle.objects.filter(date=day).exists():
@@ -78,19 +78,19 @@ def build_day(day: dt.date, log=print) -> Puzzle | None:
         return None
     rng = generate.day_rng(day)
     english = pick_set_prompts("English", 2, day, [1, 3], set())
-    science = pick_set_prompts("Science", 1, day, [2], {p.id for p in english})
-    for p in english + science:
+    for p in english:
         if p.last_used and (day - p.last_used).days < SET_REUSE_DAYS:
             log(f"  WARNING {day}: reusing {p.text!r} (last used {p.last_used}). Approve more {p.section} prompts.")
-    missing = (2 - len(english)) + (1 - len(science))
+    missing = 2 - len(english)
     if missing:
-        log(f"  WARNING {day}: {missing} English/Science slot(s) have no approved prompt. Using math templates there.")
+        log(f"  WARNING {day}: {missing} English slot(s) have no approved prompt. Using math templates there.")
     week = _week_template_counts(day)
-    math = _math_prompts(4 + missing, day, rng, week)
-    by_section = {"Math": math, "English": list(english), "Science": list(science)}
+    # 4 core math slots (1, 3, 5, 7) plus spares: the old Science slot (6) and any English slot without a prompt.
+    math = _math_prompts(4 + 1 + missing, day, rng, week)
+    by_section = {"Math": math, "English": list(english)}
     prompts = []
-    for section in SECTION_ORDER:
-        bucket = by_section[section]
+    for i, section in enumerate(SECTION_ORDER):
+        bucket = [] if i == SPARE_SLOT else by_section[section]
         prompts.append(bucket.pop(0) if bucket else math.pop())
     return schedule(prompts, day, number)
 
@@ -132,10 +132,10 @@ def fill_calendar(start: dt.date, days: int, log=print) -> list[Puzzle]:
 
 
 def set_pool_need(start: dt.date, days: int) -> dict[str, int]:
-    """How many more approved English/Science prompts the next `days` would need."""
+    """How many more approved English prompts the next `days` would need (Science has no slot while it's coming soon)."""
     cutoff = start - dt.timedelta(days=SET_REUSE_DAYS)
     need = {}
-    for section, per_day in (("English", 2), ("Science", 1)):
+    for section, per_day in (("English", 2), ("Science", 0)):  # Science: no slot, so never short
         fresh = (
             Prompt.objects.filter(status=Prompt.Status.APPROVED, section=section)
             .annotate(last_used=Max("slots__puzzle__date"))

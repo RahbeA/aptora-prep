@@ -216,14 +216,15 @@ class DraftSaving(TestCase):
         with self.assertRaises(drafts.DraftError):
             drafts.request_drafts(fake, "Science", 1, [])
 
-    def test_generate_command_drafts_when_the_pool_is_low(self):
+    def test_generate_command_never_drafts_science(self):
         fake = FakeClaude([science_draft()], coverage=[])
         out = io.StringIO()
         with mock.patch("actillion.drafts.make_client", return_value=fake):
             call_command("actillion_generate", "--days", "2", "--start", "2026-12-12", stdout=out)
-        self.assertTrue(Prompt.objects.filter(status="draft", text="Name a noble gas").exists())
+        # Science is coming soon: no slot, so the pool is never short and Claude is never asked for Science.
+        self.assertFalse(Prompt.objects.filter(section="Science").exists())
         self.assertEqual(Puzzle.objects.count(), 2)
-        self.assertIn("approves them in the admin", out.getvalue())
+        self.assertNotIn("Drafting 1 Science", out.getvalue())
 
 
 @override_settings(ACTILLION_EPOCH="2026-07-24", ANTHROPIC_API_KEY="")
@@ -263,7 +264,7 @@ class Calendar(TestCase):
                 counts[s.prompt.template_id] = counts.get(s.prompt.template_id, 0) + 1
             self.assertLessEqual(max(counts.values()), 4)
 
-    def test_approved_english_and_science_fill_their_slots(self):
+    def test_approved_english_fills_its_slots_and_science_gets_none(self):
         data = json.loads(loader.FIXTURE.read_text())
         for p in data["prompts"]:
             if p["section"] != "Math":
@@ -272,6 +273,7 @@ class Calendar(TestCase):
         content.fill_calendar(DAY, 1, log=lambda *_: None)
         slots = list(Puzzle.objects.get(date=DAY).slots.select_related("prompt"))
         self.assertEqual([s.prompt.section for s in slots], SECTION_ORDER)
+        self.assertNotIn("Science", [s.prompt.section for s in slots])  # coming soon, even with an approved prompt
 
     def test_emergency_day_is_seven_math_prompts(self):
         prompts = generate.emergency_math_prompts(DAY)
