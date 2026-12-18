@@ -11,7 +11,8 @@ export type Prefs = {
 };
 export type User = { first_name: string; name: string; email: string; role: Role | null; grade: string; email_verified: boolean; joined: string; prefs: Prefs;
   /** False for accounts made with Google that haven't set a password. */ has_password: boolean; google: boolean;
-  /** Made before the age gate: asked once after login for birth month/year and terms. */ needs_details?: boolean };
+  /** No birth month/year or no acceptance of the current terms: asked after login and in the app (skippable). */ needs_details?: boolean;
+  /** Birth month/year not stored yet. When false, needs_details asks only for the current terms. */ needs_birth?: boolean };
 /** Birth month (1-12) and year, asked at signup. Anyone who may be under 13 is turned away. */
 export type Birth = { birth_month: number | null; birth_year: number | null };
 
@@ -59,6 +60,23 @@ export function useAuth() {
 
 /** Replace the signed-in user after an account change (name, email, settings). */
 export const updateUser = (user: User | null) => setUser(user);
+
+/** "Not now" on the details prompt lasts for this browser session, at login and in the app. */
+const DETAILS_LATER = "aptora_details_later";
+export function detailsLater(): boolean {
+  try {
+    return sessionStorage.getItem(DETAILS_LATER) === "1";
+  } catch {
+    return false;
+  }
+}
+export function setDetailsLater() {
+  try {
+    sessionStorage.setItem(DETAILS_LATER, "1");
+  } catch {
+    /* storage blocked: the prompt shows again, which is harmless */
+  }
+}
 export const currentUser = () => state.user;
 
 export const auth = {
@@ -78,8 +96,8 @@ export const auth = {
     if ("user" in r) setUser(r.user);
     return r;
   },
-  /** For accounts made before the age gate. */
-  async details(data: Birth & { agree: boolean }) {
+  /** Birth details (once) and acceptance of the current terms. An under-13 answer closes the account (403 under_13_closed). */
+  async details(data: Partial<Birth> & { agree: boolean }) {
     const r = await api<{ user: User }>("auth/details/", data);
     setUser(r.user);
     return r.user;

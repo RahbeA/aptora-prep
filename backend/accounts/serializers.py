@@ -31,6 +31,7 @@ def user_payload(user):
         "google": hasattr(user, "google_identity"),
         # Accounts made before the age gate are asked once, after login, for birth month/year and terms.
         "needs_details": bool(profile and profile.needs_details),
+        "needs_birth": bool(profile and profile.birth_year is None),
     }
 
 
@@ -90,6 +91,17 @@ def consent_fields(data):
 
 class DetailsSerializer(BirthSerializer):
     """Birth month and year plus terms acceptance for an account made before A2."""
+
+    agree = serializers.BooleanField()
+
+    def validate_agree(self, value):
+        if not value:
+            raise serializers.ValidationError("Please accept the terms to continue.")
+        return value
+
+
+class TermsSerializer(serializers.Serializer):
+    """Terms acceptance only, when birth details are already stored."""
 
     agree = serializers.BooleanField()
 

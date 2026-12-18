@@ -193,47 +193,60 @@ function AgeBlocked() {
   );
 }
 
-/** Accounts made before the age gate: asked once after login. "Not now" always works, so nobody is locked out. */
-function DetailsPrompt({ onDone }: { onDone: () => void }) {
+/** Accounts with no birth details or an older terms acceptance: asked after login. "Not now" always works,
+ * so nobody is locked out. An under-13 answer closes the account (the server signs it out). */
+function DetailsPrompt({ user, onDone }: { user: User | null; onDone: () => void }) {
+  const askBirth = user?.needs_birth !== false;
   const [birth, setBirth] = useState<Birth>(NO_BIRTH);
   const [agree, setAgree] = useState(false);
   const [tried, setTried] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [closed, setClosed] = useState("");
   const [server, setServer] = useState<FieldErrors>({});
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     setTried(true);
-    if (!birth.birth_month || !birth.birth_year || !agree) return;
+    if ((askBirth && (!birth.birth_month || !birth.birth_year)) || !agree) return;
     setBusy(true);
     setError("");
     setServer({});
     try {
-      await auth.details({ ...birth, agree });
+      await auth.details(askBirth ? { ...birth, agree } : { agree });
       return onDone();
     } catch (err) {
-      if (isUnder13(err)) {
-        setError("Aptora is only for people 13 and older. We haven't saved your answer. Please ask a parent or guardian to contact us about this account.");
-      } else {
-        const { message, fields } = errorOf(err);
-        setServer(fields);
-        if (!Object.keys(fields).length) setError(message);
+      if (err instanceof ApiError && err.fields.code === "under_13_closed") {
+        updateUser(null);
+        return setClosed(err.message);
       }
+      const { message, fields } = errorOf(err);
+      setServer(fields);
+      if (!Object.keys(fields).length) setError(message);
     }
     setBusy(false);
   }
 
+  if (closed) {
+    return (
+      <AuthLayout aside="signup-student" mood="sad">
+        <Heading title="This account is closed" sub={closed} />
+        <Link to={paths.home} className="btn btn-secondary min-h-[50px] w-full text-base">Back to the home page</Link>
+      </AuthLayout>
+    );
+  }
   return (
     <AuthLayout aside="login" mood="idle">
-      <Heading title="One quick thing" sub="We now ask everyone for their birth month and year, and to accept our Terms and Privacy Policy." />
+      <Heading title="One quick thing" sub={askBirth
+        ? "We now ask everyone for their birth month and year, and to accept our Terms and Privacy Policy."
+        : "Our Terms and Privacy Policy have changed. Please review and accept them."} />
       {error && <Alert>{error}</Alert>}
       <form onSubmit={submit} noValidate className="flex flex-col gap-4">
-        <BirthPicker birth={birth} setBirth={(b) => { setBirth(b); setServer({}); }} error={birthError(birth, server, tried)} />
+        {askBirth && <BirthPicker birth={birth} setBirth={(b) => { setBirth(b); setServer({}); }} error={birthError(birth, server, tried)} />}
         <AgreeBox agree={agree} setAgree={setAgree} error={server.agree || (tried && !agree ? "Please accept the terms to continue" : "")} />
         <Submit busy={busy} busyLabel="Saving…">Save and continue</Submit>
       </form>
-      <button type="button" onClick={onDone} className="cursor-pointer text-center text-sm font-semibold text-slate hover:text-navy">
+      <button type="button" onClick={() => { setDetailsLater(); onDone(); }} className="cursor-pointer text-center text-sm font-semibold text-slate hover:text-navy">
         Not now
       </button>
     </AuthLayout>
@@ -272,8 +285,8 @@ function Login() {
     }
   }
 
-  if (prompt) return <DetailsPrompt onDone={() => go(prompt)} />;
-  if (g.prompt) return <DetailsPrompt onDone={g.proceed} />;
+  if (prompt) return <DetailsPrompt user={prompt} onDone={() => go(prompt)} />;
+  if (g.prompt) return <DetailsPrompt user={g.prompt} onDone={g.proceed} />;
   if (g.pending) return <GoogleFinish pending={g.pending} onBack={() => g.setPending(null)} onDone={g.finish} />;
 
   return (
@@ -360,7 +373,7 @@ function Signup() {
   );
 
   if (blocked) return <AgeBlocked />;
-  if (g.prompt) return <DetailsPrompt onDone={g.proceed} />;
+  if (g.prompt) return <DetailsPrompt user={g.prompt} onDone={g.proceed} />;
   if (g.pending) return <GoogleFinish pending={g.pending} role={role} onBack={() => g.setPending(null)} onDone={g.finish} />;
 
   if (step === "role") {
