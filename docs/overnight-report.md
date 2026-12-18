@@ -41,6 +41,8 @@ Running all six lanes from 00:50 to 06:00 ET. This file is updated through the n
 - Whether to delete deactivated under-13 accounts outright.
 - Whether to email Founding 100 people already on the waitlist.
 
+- After the next production deploy, check for console-edited questions that still use a College Board stem (`Question.all_objects.filter(prompt__icontains="most logical transition")` and the Standard English conventions stem) and fix them in the console; `load_content` skips console-edited rows.
+
 ## At risk for Jan 15
 
 (Filled in at 06:00.)
