@@ -292,14 +292,14 @@
       "kind": "order",
       "difficulty": 1,
       "est_seconds": 30,
-      "prompt": "Put the steps for evaluating an author's reasoning in order.",
-      "explanation": "Find the claim, sort the support into facts and opinions, find the counterclaim, then judge how well the author answers it.",
+      "prompt": "Put the steps for judging how an author handles the other side in order.",
+      "explanation": "Find the other side's view, find the author's response to it, decide whether the response gives a reason or only a guess, then pick the choice that says so.",
       "data": {
         "items": [
-          "Find any counterclaim the author reports",
-          "Find the author's main claim",
-          "Judge whether the author answers it with a reason or only a guess",
-          "Sort the support into facts and opinions"
+          "Decide whether that response gives a reason or only a guess",
+          "Find a view the author reports from the other side",
+          "Pick the choice that describes the response that way",
+          "Find the sentence where the author responds to it"
         ]
       },
       "key": {

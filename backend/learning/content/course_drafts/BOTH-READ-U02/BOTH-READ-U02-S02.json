@@ -338,21 +338,21 @@
       "difficulty": 1,
       "est_seconds": 30,
       "prompt": "Put the steps for a purpose question in order.",
-      "explanation": "Sum up the parts first, then name the verb and the topic of the whole, then pick the choice that matches both.",
+      "explanation": "Sum up the parts first, use the summaries to pick the verb, add the topic of the whole, then pick the choice that matches both.",
       "data": {
         "items": [
-          "Name the topic of the whole passage",
+          "Pick the choice that matches both the verb and the topic",
           "Sum up each paragraph in a few words",
-          "Pick the choice with the right verb and topic",
-          "Decide whether the author explains, argues, describes or tells"
+          "Using your summaries, decide whether the author explains, argues, describes or tells",
+          "Add the topic of the whole passage to that verb"
         ]
       },
       "key": {
         "order": [
           1,
+          2,
           3,
-          0,
-          2
+          0
         ]
       }
     },
@@ -385,7 +385,7 @@
           },
           {
             "t": "Match.",
-            "m": "Pick the choice about swimming instructions."
+            "m": "Pick the choice that matches the purpose named in step 3."
           }
         ]
       },
