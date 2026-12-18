@@ -1,0 +1,603 @@
+{
+  "slug": "both-math-conditional-probability",
+  "title": "Conditional probability",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U09",
+  "skill_ids": [
+    "BOTH-MATH-U09-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-probability-lab"
+  ],
+  "videos": [
+    "BOTH-MATH-U09-S02-EXP-01",
+    "BOTH-MATH-U09-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "\"Given\" picks the denominator.",
+      "code": "wrong_condition",
+      "body": "In a conditional probability, the group after \"given\" (or \"of the...\") is the whole you divide by. Dividing by the grand total, or by the wrong row, is the trap the choices are built around.",
+      "wrong": [
+        {
+          "m": "150 gym members: 56 take morning classes, and 35 of those are on the annual plan. P(annual given morning)?",
+          "note": "the question"
+        },
+        {
+          "m": "35 / 150",
+          "note": "divided by everyone"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "35 / 56 = 5/8",
+          "note": "divided by the morning members only"
+        }
+      ],
+      "fix": [
+        {
+          "t": "P(A given B)",
+          "d": "(number with A and B) / (number with B)"
+        },
+        "Find the \"given\" group first; that's the denominator.",
+        "P(A given B) and P(B given A) usually differ.",
+        "Without replacement, the second pick has one fewer item."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "A condition shrinks the group you're choosing from.",
+      "body": [
+        "**From a table:** P(A given B) = (count in both A and B) / (count in B). Read the row or column for B, not the grand total.",
+        "**From probabilities:** P(A given B) = P(A and B) / P(B).",
+        "**Order matters:** P(annual given morning) = 35/56, but P(morning given annual) = 35/80.",
+        "**Draws without replacement:** after one item is taken, the second probability changes. Multiply: P(first) × P(second given first)."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "",
+            "Morning classes",
+            "Evening classes",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Monthly plan",
+              "21",
+              "49",
+              "70"
+            ],
+            [
+              "Annual plan",
+              "35",
+              "45",
+              "80"
+            ],
+            [
+              "Total",
+              "56",
+              "94",
+              "150"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** two-way tables with \"if a student is selected at random from those who...\" are common on the SAT. The ACT adds draws without replacement. Always circle the \"given\" group."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Conditional probability",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U09-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "The \"given\" group is the denominator.",
+        "P(A given B) = P(A and B) / P(B).",
+        "Swapping A and B changes the answer.",
+        "Without replacement: the second draw has one fewer item."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Read the right row.",
+      "setup": {
+        "lines": [
+          "A gym has 150 members. Of the 70 on a monthly plan, 21 take morning classes and 49 take evening classes. Of the 80 on an annual plan, 35 take morning classes and 45 take evening classes. One member on the monthly plan is picked at random. Find the probability that this member takes morning classes.",
+          "A. 3/8",
+          "B. 3/10",
+          "C. 7/50",
+          "D. 7/10"
+        ]
+      },
+      "steps": [
+        {
+          "t": "The given group is the monthly plan.",
+          "m": "70 members"
+        },
+        {
+          "t": "Of those, morning classes.",
+          "m": "21"
+        },
+        {
+          "t": "Divide.",
+          "m": "21/70 = 3/10"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A divides by all 56 morning members. C divides by all 150. D is the monthly members in evening classes."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 3/10"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "The second draw changes.",
+      "setup": {
+        "lines": [
+          "A team of 9 players includes 4 goalkeepers. The coach picks 2 different players at random to be captains. Find the probability that both captains are goalkeepers.",
+          "A. 16/81",
+          "B. 4/9",
+          "C. 1/6",
+          "D. 3/8"
+        ]
+      },
+      "steps": [
+        {
+          "t": "First pick.",
+          "m": "4/9"
+        },
+        {
+          "t": "Second pick, given the first was a goalkeeper.",
+          "m": "3/8"
+        },
+        {
+          "t": "Multiply.",
+          "m": "(4/9)(3/8) = 12/72 = 1/6"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A lets the same player be picked twice. B stops after one pick. D is only the second pick."
+        },
+        {
+          "t": "Answer",
+          "m": "C. 1/6"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Conditional probability: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U09-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: from the gym table, find P(morning given annual) and P(annual given morning).",
+        "Given annual: 35 of 80, so 7/16.",
+        "Given morning: 35 of 56, so 5/8.",
+        "Same top number, different bottom: the condition decides."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u09-s02-check-row"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u09-s02-check-denominators"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u09-s02-check-formula-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u09-s02-check-cards-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Conditional probability check",
+      "skills": [
+        "BOTH-MATH-U09-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Conditional probability",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "P(A given B)",
+              "d": "(A and B) / B"
+            },
+            {
+              "t": "Denominator",
+              "d": "the group after \"given\""
+            },
+            {
+              "t": "Order",
+              "d": "P(A given B) ≠ P(B given A) in general"
+            },
+            {
+              "t": "Independent",
+              "d": "P(A given B) = P(A)"
+            },
+            {
+              "t": "Without replacement",
+              "d": "second draw: one fewer item",
+              "ex": "(4/9)(3/8)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U09-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s02-check-row",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "A gym has 150 members. Of the 70 on a monthly plan, 21 take morning classes and 49 take evening classes. Of the 80 on an annual plan, 35 take morning classes and 45 take evening classes. One member on the annual plan is picked at random. Find the probability that this member takes evening classes.",
+      "choices": [
+        "9/16",
+        "45/94",
+        "3/10",
+        "7/16"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_condition",
+        "2": "wrong_condition",
+        "3": "wrong_table_value"
+      },
+      "feedback": {
+        "1": "That divides by all 94 evening members. The given group is the annual plan.",
+        "2": "That divides by all 150 members.",
+        "3": "7/16 is the annual members in morning classes."
+      },
+      "explanation": "80 members are on the annual plan, and 45 of them take evening classes: 45/80 = 9/16."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s02-check-denominators",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "In a survey, students were asked about grade and sport. Match each probability to the group you divide by.",
+      "data": {
+        "left": [
+          "P(sophomore given plays a sport)",
+          "P(plays a sport given sophomore)",
+          "P(sophomore and plays a sport)"
+        ],
+        "right": [
+          "all students who play a sport",
+          "all students surveyed",
+          "all sophomores",
+          "sophomores who play a sport"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "explanation": "The group after \"given\" is the denominator. An \"and\" probability with no condition divides by everyone."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s02-check-formula-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "If P(A and B) = 0.12 and P(B) = 0.4, then P(A given B) is ",
+          "0.048",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "0.048",
+            "0.3",
+            "0.52"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "wrong_operation"
+      },
+      "explanation": "P(A given B) = P(A and B) / P(B) = 0.12 / 0.4 = 0.3. Multiplying gives 0.048."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s02-check-cards-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "A shelf has 3 novels and 8 comics. Two different books are picked at random. Find P(both are novels)."
+          ]
+        },
+        "steps": [
+          {
+            "t": "First pick.",
+            "m": "3/11"
+          },
+          {
+            "t": "Second pick.",
+            "m": "3/11"
+          },
+          {
+            "t": "Multiply.",
+            "m": "9/121"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "One novel is gone: 2/10, so (3/11)(2/10) = 3/55",
+        "trap": "with_replacement"
+      },
+      "explanation": "The second pick has 2 novels left out of 10 books. P = 6/110 = 3/55."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s02-mastery-online-return",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A store records 200 orders: 120 were placed online and 80 in store. Of the online orders, 24 were returned; of the in-store orders, 8 were returned. One online order is picked at random. Find the probability that it was returned.",
+      "choices": [
+        "1/5",
+        "3/4",
+        "3/25",
+        "1/10"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "order_matters",
+        "2": "wrong_condition",
+        "3": "wrong_table_value"
+      },
+      "feedback": {
+        "1": "3/4 is the share of returns that were online. The given group is online orders.",
+        "2": "That divides by all 200 orders.",
+        "3": "1/10 is the return rate for in-store orders."
+      },
+      "explanation": "24 of the 120 online orders were returned: 24/120 = 1/5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s02-mastery-return-online",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A store records 200 orders: 120 were placed online and 80 in store. Of the online orders, 24 were returned; of the in-store orders, 8 were returned. One returned order is picked at random. Find the probability that it was placed online.",
+      "choices": [
+        "1/5",
+        "3/4",
+        "3/5",
+        "3/25"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "order_matters",
+        "2": "wrong_quantity",
+        "3": "wrong_condition"
+      },
+      "feedback": {
+        "0": "1/5 is the share of online orders returned. Here the given group is returned orders.",
+        "2": "3/5 is the share of all orders placed online.",
+        "3": "That divides by all 200 orders."
+      },
+      "explanation": "32 orders were returned, 24 of them online: 24/32 = 3/4."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s02-mastery-kept-store",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "A store records 200 orders: 120 were placed online and 80 in store. Of the online orders, 24 were returned; of the in-store orders, 8 were returned. Of the orders that were kept, what fraction were placed in store?",
+      "choices": [
+        "9/10",
+        "9/25",
+        "2/5",
+        "3/7"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "order_matters",
+        "1": "wrong_condition",
+        "2": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "9/10 is the share of in-store orders kept.",
+        "1": "That divides by all 200 orders.",
+        "2": "2/5 is the share of all orders placed in store."
+      },
+      "explanation": "Kept: 96 online + 72 in store = 168. In store: 72/168 = 3/7."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s02-mastery-independent",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Events A and B are independent, with P(A) = 0.5 and P(B) = 0.3. What is P(A given B)?",
+      "choices": [
+        "0.15",
+        "0.3",
+        "0.5",
+        "0.6"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_operation",
+        "1": "wrong_quantity",
+        "3": "reversed_ratio"
+      },
+      "feedback": {
+        "0": "0.15 is P(A and B).",
+        "1": "0.3 is P(B).",
+        "3": "That divides P(B) by P(A)."
+      },
+      "explanation": "Independent means B doesn't change A's chances: P(A given B) = P(A) = 0.5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s02-mastery-drawer",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A club has 8 juniors and 6 seniors. Two different members are picked at random to give a talk. Find the probability that both are seniors.",
+      "choices": [
+        "9/49",
+        "3/7",
+        "5/13",
+        "15/91"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "with_replacement",
+        "1": "partial_step",
+        "2": "partial_step"
+      },
+      "feedback": {
+        "0": "That lets the same member be picked twice. The second pick is 5 of 13.",
+        "1": "3/7 is only the first pick.",
+        "2": "5/13 is only the second pick."
+      },
+      "explanation": "(6/14)(5/13) = 30/182 = 15/91."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s02-mastery-formula",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "P(B) = 0.25 and P(A and B) = 0.1. What is P(A given B)?",
+      "choices": [
+        "0.025",
+        "0.4",
+        "0.15",
+        "2.5"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_operation",
+        "2": "wrong_operation",
+        "3": "reversed_ratio"
+      },
+      "feedback": {
+        "0": "That multiplies. Divide P(A and B) by P(B).",
+        "2": "That subtracts.",
+        "3": "That divides P(B) by P(A and B). A probability can't be more than 1."
+      },
+      "explanation": "0.1 / 0.25 = 0.4."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s02-mastery-ratio-spr",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "A store records 200 orders: 120 were placed online and 80 in store. Of the online orders, 24 were returned; of the in-store orders, 8 were returned. How many times as likely is an online order to be returned as an in-store order?",
+      "spr_answers": [
+        "2"
+      ],
+      "explanation": "Online: 24/120 = 0.2. In store: 8/80 = 0.1. 0.2 / 0.1 = 2."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "P(A and B) = 0.2, P(B) = 0.5. P(A given B)?",
+      "back": "0.4"
+    },
+    {
+      "front": "Denominator for P(red given large)?",
+      "back": "All the large ones"
+    },
+    {
+      "front": "3 pens and 2 pencils, pick 2 different items. P(both pens)?",
+      "back": "(3/5)(2/4) = 3/10"
+    },
+    {
+      "front": "Independent: P(A given B) = ?",
+      "back": "P(A)"
+    },
+    {
+      "front": "Does order matter in P(A given B)?",
+      "back": "Yes"
+    }
+  ]
+}

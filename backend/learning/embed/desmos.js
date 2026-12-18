@@ -62,7 +62,7 @@
   function currentState() {
     if (!calc || kind !== "graphing") return null;
     var st = calc.getState();
-    var big = JSON.stringify(st).length > MAX_STATE;
+    var big = JSON.stringify(st).length > MAX_STATE; // counts characters, like the server's json.dumps(ensure_ascii=False)
     if (tooLargeEl) tooLargeEl.hidden = !big;
     return big ? undefined : st;
   }
@@ -239,6 +239,7 @@
     else if (!calc) return;
     else if (d.type === "load") {
       flush();
+      if (tooLargeEl) tooLargeEl.hidden = true; // a new question's graph starts with no warning
       tag = typeof d.tag === "string" ? d.tag : "";
       if (kind === "graphing") loadState(d.state || savedState());
       else graphKeep = d.state || savedState();
@@ -246,14 +247,15 @@
       var next = d.calc === "scientific" ? "scientific" : "graphing";
       if (next === kind) return;
       flush();
-      if (next === "scientific") {
-        graphKeep = calc.getState(); // in memory only, so even a graph too large to save survives the switch
-        if (tooLargeEl) tooLargeEl.hidden = true;
-      }
+      if (tooLargeEl) tooLargeEl.hidden = true; // shown again on the next change if the graph is still too large
+      if (next === "scientific") graphKeep = calc.getState(); // in memory only, so even a too-large graph survives
       var keep = next === "graphing" ? graphKeep : null;
       kind = next;
       create(keep);
     } else if (d.type === "check") runCheck(d.id, d.check);
+    else if (d.type === "refused") {
+      if (tooLargeEl && d.tag === tag) tooLargeEl.hidden = false; // the server said this graph is too big to keep
+    }
     else if (d.type === "flush") flush();
     else if (d.type === "resize" && calc.resize) calc.resize();
   });

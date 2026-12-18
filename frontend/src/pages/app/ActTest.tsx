@@ -134,7 +134,8 @@ function Runner({ state, note, onState }: {
     const qid = Number(tag);
     if (!qid || !(qid in graphs.current)) return;
     graphs.current[qid] = graph;
-    learning.actTestGraph(state.id, qid, graph).catch(() => {});
+    // A refused graph (too big) rejects back to the calculator, which shows its "too large" bar.
+    return learning.actTestGraph(state.id, qid, graph);
   }, [state.id]);
   const live = answers[q.id] || { choice: q.choice, guessed: q.guessed, flagged: q.flagged, started: Date.now() };
 

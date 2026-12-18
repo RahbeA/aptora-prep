@@ -17,7 +17,7 @@ from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
 from django.db.models import Count
 from django.utils import timezone
-from rest_framework.exceptions import ValidationError
+from rest_framework.exceptions import APIException, ValidationError
 
 from learning import test_tools
 from learning.act_dx import _passage_payload, _question_public
@@ -298,6 +298,14 @@ def _graph(ans):
     return (ans.response or {}).get("desmos") if ans is not None and isinstance(ans.response, dict) else None
 
 
+class GraphTooBig(APIException):
+    """400 with {"detail": ...}, like the view's 413, so the app reads both the same way."""
+
+    status_code = 400
+    default_detail = "That graph is too big to save."
+    default_code = "graph_too_big"
+
+
 @transaction.atomic
 def save_graph(attempt, question_id, graph):
     """Keep the student's Desmos graph for one question of the open Math section (or clear it with None).
@@ -305,8 +313,11 @@ def save_graph(attempt, question_id, graph):
     attempt, asec = _writable_section(attempt)
     if SECTION_KEY.get(asec.form_section.section.slug) != "math":
         raise ValidationError("The calculator is only for Math.")
-    if graph is not None and (not isinstance(graph, dict) or len(json.dumps(graph)) > GRAPH_MAX_CHARS):
-        raise ValidationError("That graph is too big to save.")
+    if graph is not None and not isinstance(graph, dict):
+        raise ValidationError("A graph must be a Desmos state object.")
+    # Characters, as the frame counts them (JSON.stringify: no spaces, "é" as one character).
+    if graph is not None and len(json.dumps(graph, ensure_ascii=False, separators=(",", ":"))) > GRAPH_MAX_CHARS:
+        raise GraphTooBig()
     q = Question.all_objects.filter(pk=question_id, form_section=asec.form_section).first()
     if q is None:
         raise ValidationError("That question isn't in this section.")

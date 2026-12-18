@@ -1,0 +1,604 @@
+{
+  "slug": "act-eng-relative-pronouns-who-whom-which-and-that",
+  "title": "Relative pronouns: who, whom, which and that",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U04",
+  "skill_ids": [
+    "ACT-ENG-U04-S11"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b"
+  ],
+  "videos": [
+    "ACT-ENG-U04-S11-EXP-01",
+    "ACT-ENG-U04-S11-TRAP-01",
+    "ACT-ENG-U04-S11-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Which sounds formal. It's still wrong for a person.",
+      "code": "which_for_person",
+      "body": "\"Which\" sounds careful and official, so it can seem right anywhere. But \"which\" only refers to things and animals. A clause about a person starts with \"who\" or \"whom.\"",
+      "wrong": [
+        {
+          "m": "The engineer which designed the bridge retired last year.",
+          "note": "an engineer is a person"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "The engineer who designed the bridge retired last year.",
+          "note": "who for people"
+        }
+      ],
+      "fix": [
+        "Find the word the pronoun points back to.",
+        {
+          "t": "Person?",
+          "d": "who or whom"
+        },
+        {
+          "t": "Thing, with commas?",
+          "d": "which"
+        },
+        {
+          "t": "Thing, no commas?",
+          "d": "that"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Pick the pronoun for the person or thing.",
+      "body": [
+        "**Who and whom** refer to people. Use **who** when the person does the action in the clause and **whom** when the person receives it. Test by rewriting the clause with he or him: \"the players admired him\" means whom.",
+        "**Which** refers to things and comes after a comma, adding extra information the sentence could do without: \"The quilt, which my grandmother sewed, is in a museum.\"",
+        "**That** introduces information the sentence needs, with no commas: \"The bike that I bought last week has a flat tire.\" Don't use \"that\" right after a comma.",
+        "\"Who\" and \"whom\" never refer to things, and \"which\" never refers to people."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Pronoun",
+            "Refers to",
+            "Use it when"
+          ],
+          "rows": [
+            [
+              "who",
+              "people",
+              "the person does the action (he)"
+            ],
+            [
+              "whom",
+              "people",
+              "the person receives the action (him)"
+            ],
+            [
+              "which",
+              "things",
+              "extra information, set off by commas"
+            ],
+            [
+              "that",
+              "things or people",
+              "needed information, no commas"
+            ]
+          ]
+        }
+      },
+      "aside": "For who or whom, cover the start of the clause and rewrite it as a sentence: \"(whom) the committee honored\" becomes \"the committee honored him,\" so whom."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Relative pronouns: who, whom, which and that",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S11-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Who and whom for people; which for things.",
+        "Who does the action; whom receives it. Test with he and him.",
+        "Which comes after a comma and adds extra information.",
+        "That adds needed information, with no comma before it.",
+        "Never which for a person, never who for a thing."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Trap: Who for people, which for things",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S11-TRAP-01",
+      "minutes": 2,
+      "steps": [
+        "\"Which\" sounds formal, so it feels safe.",
+        "Example: \"The nurse which helped me was very kind.\"",
+        "A nurse is a person, so \"which\" is wrong.",
+        "Fix: \"The nurse who helped me was very kind.\""
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Person or thing?",
+      "setup": {
+        "lines": [
+          "The volunteers [[which]] cleaned up the beach were thanked by the mayor.",
+          "A. NO CHANGE",
+          "B. who",
+          "C. whom",
+          "D. whose"
+        ]
+      },
+      "steps": [
+        {
+          "t": "What does the pronoun point to?",
+          "m": "\"The volunteers\": people."
+        },
+        {
+          "t": "So it's who or whom.",
+          "m": "A is out."
+        },
+        {
+          "t": "Do the volunteers do the action or receive it?",
+          "m": "They cleaned the beach: they do it."
+        },
+        {
+          "t": "Do-er means who.",
+          "m": "\"Whose\" would show ownership, which makes no sense here."
+        },
+        {
+          "t": "Answer",
+          "m": "B. who"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Who or whom?",
+      "setup": {
+        "lines": [
+          "The scientist [[who]] the committee honored had studied coral reefs for thirty years.",
+          "A. NO CHANGE",
+          "B. whom",
+          "C. which",
+          "D. whose"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the clause.",
+          "m": "\"___ the committee honored\""
+        },
+        {
+          "t": "Rewrite it with he or him.",
+          "m": "\"the committee honored him\""
+        },
+        {
+          "t": "Him means whom.",
+          "m": "The scientist receives the honor."
+        },
+        {
+          "t": "Check C and D.",
+          "m": "\"Which\" is for things; \"whose\" shows ownership."
+        },
+        {
+          "t": "Answer",
+          "m": "B. whom"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Relative pronouns: who, whom, which and that: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S11-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The River Belle, [[that]] carried passengers on the Ohio River for forty years, is now a floating museum.\"",
+        "The pronoun points to a boat: a thing.",
+        "The clause sits between commas and adds extra information.",
+        "Extra information about a thing, after a comma, takes \"which.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s11-check-librarian"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s11-check-uncle-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s11-check-blanks-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s11-check-coach-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Relative pronouns check",
+      "skills": [
+        "ACT-ENG-U04-S11"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Relative pronouns: who, whom, which and that",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "who",
+              "d": "a person doing the action",
+              "ex": "the nurse who helped me"
+            },
+            {
+              "t": "whom",
+              "d": "a person receiving the action",
+              "ex": "the author whom I interviewed"
+            },
+            {
+              "t": "which",
+              "d": "a thing; after a comma; extra information"
+            },
+            {
+              "t": "that",
+              "d": "needed information; no comma before it"
+            },
+            {
+              "t": "He/him test",
+              "d": "rewrite the clause: he → who, him → whom"
+            },
+            {
+              "t": "Never",
+              "d": "which for people, who for things, that after a comma"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U04-S11",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s11-check-librarian",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The librarian [[which]] runs the after-school reading program speaks four languages.",
+      "choices": [
+        "NO CHANGE",
+        "whom",
+        "who",
+        "whose"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "which_for_person",
+        "1": "wrong_case",
+        "3": "wrong_case"
+      },
+      "explanation": "A librarian is a person, and she does the action (runs the program). So the pronoun is \"who.\"",
+      "feedback": {
+        "0": "\"Which\" refers to things, not people.",
+        "1": "\"Whom\" is for a person who receives the action. The librarian runs the program.",
+        "3": "\"Whose\" shows ownership; it doesn't fit before \"runs.\""
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S11",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s11-check-uncle-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One word in this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "My uncle, ",
+          "which",
+          " repairs old radios, ",
+          "lent",
+          " me a toolbox for the science fair."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "which",
+            "who",
+            "whom"
+          ],
+          "3": [
+            "lent",
+            "lended",
+            "lending"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "which_for_person"
+      },
+      "explanation": "An uncle is a person, and he does the repairing, so \"who.\" \"Lent\" is already the right past tense of \"lend.\""
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S11",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s11-check-blanks-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each sentence to the pronoun that fills the blank, using the ACT rule: which after a comma, that with no comma.",
+      "data": {
+        "left": [
+          "The bike ___ I bought last week already has a flat tire.",
+          "My neighbor, ___ trains guide dogs, has three new puppies.",
+          "This old lamp, ___ belonged to my grandmother, still works."
+        ],
+        "right": [
+          "which",
+          "that",
+          "who"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "which_for_person"
+      },
+      "explanation": "The neighbor is a person: who. The lamp is a thing, and the clause sits between commas: which. The bike is a thing, and the clause is needed to say which bike, with no commas: that."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S11",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s11-check-coach-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "The coach [[who]] the players admired most retired last spring.",
+            "A. NO CHANGE",
+            "B. whom",
+            "C. which",
+            "D. whose"
+          ]
+        },
+        "steps": [
+          {
+            "t": "The pronoun refers to the coach, a person.",
+            "m": "who or whom"
+          },
+          {
+            "t": "Find the verb in the clause.",
+            "m": "admired"
+          },
+          {
+            "t": "The coach comes first in the sentence, so the coach is doing the action.",
+            "m": "Keep who: A."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "B. whom: the clause means \"the players admired him,\" so the coach receives the action.",
+        "trap": "wrong_case"
+      },
+      "explanation": "Steps 1 and 2 are right. Step 3 judges by word order instead of meaning. In the clause, the players do the admiring and the coach is admired, so \"whom.\""
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S11",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s11-mastery-curie",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Marie Curie, [[that]] was born in Warsaw in 1867, went on to win Nobel Prizes in both physics and chemistry.",
+      "choices": [
+        "NO CHANGE",
+        "which",
+        "who",
+        "whom"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "that_for_which",
+        "1": "which_for_person",
+        "3": "wrong_case"
+      },
+      "explanation": "Curie is a person, and she is the one who was born, so \"who.\" The clause is set off by commas, which also rules out \"that.\"",
+      "feedback": {
+        "0": "\"That\" can't start a clause set off by commas, and the clause is about a person.",
+        "1": "\"Which\" refers to things, not people.",
+        "3": "Curie is the subject of \"was born,\" so it's \"who,\" not \"whom.\""
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S11",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s11-mastery-firefighters",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The firefighters [[whom]] rescued the family from the flooded house were honored at a ceremony downtown.",
+      "choices": [
+        "NO CHANGE",
+        "who",
+        "which",
+        "whose"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_case",
+        "2": "which_for_person",
+        "3": "wrong_case"
+      },
+      "explanation": "The firefighters did the rescuing, so the pronoun is the subject form, \"who.\"",
+      "feedback": {
+        "0": "\"Whom\" is for someone who receives the action; the firefighters did the rescuing.",
+        "2": "\"Which\" refers to things, not people.",
+        "3": "\"Whose\" shows ownership and doesn't fit before \"rescued.\""
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S11",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s11-mastery-author",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The author [[who]] I interviewed for the school paper has published eleven novels.",
+      "choices": [
+        "NO CHANGE",
+        "which",
+        "whose",
+        "whom"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_case",
+        "1": "which_for_person",
+        "2": "wrong_case"
+      },
+      "explanation": "Rewrite the clause: \"I interviewed him.\" The author receives the action, so the pronoun is \"whom.\"",
+      "feedback": {
+        "0": "In the clause, I do the interviewing; the author is interviewed, so \"whom.\"",
+        "1": "\"Which\" refers to things, not people.",
+        "2": "\"Whose\" shows ownership and doesn't fit here."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S11",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s11-mastery-resident",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Our town's oldest resident, [[who]] turned 104 last month, still walks to the post office every morning.",
+      "choices": [
+        "NO CHANGE",
+        "whom",
+        "which",
+        "that"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_case",
+        "2": "which_for_person",
+        "3": "that_for_which"
+      },
+      "explanation": "The resident is a person who did the turning, and the clause sits between commas. \"Who\" is right. NO CHANGE.",
+      "feedback": {
+        "1": "The resident does the action (turned 104), so \"who,\" not \"whom.\"",
+        "2": "\"Which\" refers to things, not people.",
+        "3": "\"That\" can't start a clause set off by commas."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S11",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s11-mastery-quilt",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The quilt, [[that]] my great-grandmother sewed by hand in 1940, now hangs in the county museum.",
+      "choices": [
+        "NO CHANGE",
+        "who",
+        "whom",
+        "which"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "that_for_which",
+        "1": "who_for_thing",
+        "2": "who_for_thing"
+      },
+      "explanation": "A quilt is a thing, and the clause between the commas adds extra information. Extra information about a thing takes \"which.\"",
+      "feedback": {
+        "0": "\"That\" can't start a clause set off by commas.",
+        "1": "\"Who\" refers to people, not things.",
+        "2": "\"Whom\" also refers only to people."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Who or which for a person?",
+      "back": "Who (or whom). Which is only for things."
+    },
+    {
+      "front": "Who or whom?",
+      "back": "Rewrite the clause with he or him. He means who; him means whom.",
+      "example": "the committee honored him → whom"
+    },
+    {
+      "front": "Which or that?",
+      "back": "Which after a comma, for extra information; that with no comma, for needed information."
+    },
+    {
+      "front": "Fix: \"The quilt, that she sewed, hangs in a museum.\"",
+      "back": "\"The quilt, which she sewed, hangs in a museum.\""
+    },
+    {
+      "front": "Fix: \"The nurse which helped me was kind.\"",
+      "back": "\"The nurse who helped me was kind.\""
+    }
+  ]
+}

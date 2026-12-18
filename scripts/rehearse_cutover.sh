@@ -21,6 +21,14 @@ mkdir -p "$WORK"
 # This run's own PID file: a reused or shared WORK can't point stop() at another run's server, and this run
 # never deletes another run's file.
 PIDFILE="$WORK/server.$$.pid"
+# A WORK that another run is still using would share its log, load, CSV and cookie files: refuse it.
+for f in "$WORK"/server.*.pid; do
+  [ -f "$f" ] || continue
+  other=$(cat "$f" 2>/dev/null || true)
+  if [ -n "$other" ] && kill -0 "$other" 2>/dev/null; then
+    echo "Refusing: WORK $WORK is in use by a running rehearsal (PID $other). Use another WORK." >&2; exit 2
+  fi
+done
 
 case "$DEST" in
   *railway*|*rlwy*|*amazonaws*|*neon.tech*) echo "Refusing a hosted database. Use a local, empty one." >&2; exit 2 ;;
@@ -57,6 +65,8 @@ stop() { [ -f "$PIDFILE" ] || return 0
   for _ in $(seq 1 30); do kill -0 "$pid" 2>/dev/null || return 0; sleep 1; done
   kill -9 "$pid" 2>/dev/null || true; }
 trap stop EXIT
+# dash runs the EXIT trap only on a normal exit, so turn signals into exits that clean up.
+trap 'exit 143' TERM; trap 'exit 130' INT HUP
 manage() { (cd "$ROOT/backend" && $PY manage.py "$@"); }
 
 step "Runbook B2: deploy with CUTOVER_HOLD=1 (empty Postgres, no migrate)"
