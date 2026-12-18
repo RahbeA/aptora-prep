@@ -507,11 +507,25 @@ class ItemActionView(OpsView):
             reason, err = need_reason(request)
             if err:
                 return err
+            if action == "archive" and kind == "question":
+                users = lessons_using(obj.slug)
+                if users:
+                    return Response({"detail": f"Question {obj.slug} is used by published lesson "
+                                               f"{', '.join(users)}. Remove it from the lesson, or unpublish the lesson, "
+                                               "before archiving it."}, status=409)
             obj.archived, obj.console_edited = action == "archive", True
             obj.save(update_fields=["archived", "console_edited"])
             record(request, f"content.{action}", kind, key, label(kind, key, obj), reason)
             return Response(item_payload(kind, key))
         return Response({"detail": "Unknown action."}, status=404)
+
+
+def lessons_using(slug):
+    """Slugs of published, live lessons whose steps name this question: archiving it would break those steps."""
+    from learning.blocks import question_refs
+
+    return sorted(les.slug for les in Lesson.objects.filter(archived=False).only("slug", "steps")
+                  if slug in set(question_refs(les.steps or [])))
 
 
 class LessonStatusView(OwnerView):

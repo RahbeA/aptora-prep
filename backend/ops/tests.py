@@ -239,6 +239,19 @@ class ContentTests(Base):
         self.assertFalse(Question.objects.filter(slug="console-made-q1").exists())
         self.assertTrue(Question.all_objects.filter(slug="console-made-q1", archived=True).exists())
 
+    def test_a_question_a_published_lesson_uses_cant_be_archived(self):
+        from learning.models import Lesson
+
+        les = Lesson.objects.exclude(steps=[]).first()
+        q = Question.objects.exclude(slug__in=[]).first()
+        Lesson.all_objects.filter(pk=les.pk).update(steps=les.steps + [{"kind": "check", "label": "Check", "question": q.slug}])
+        r = self.post(f"/api/ops/content/question/{q.slug}/archive/", reason="Duplicate")
+        self.assertEqual(r.status_code, 409)
+        self.assertIn(f"used by published lesson {les.slug}", r.json()["detail"])
+        self.assertFalse(Question.all_objects.get(pk=q.pk).archived)
+        Lesson.all_objects.filter(pk=les.pk).update(status=Lesson.Status.DRAFT)  # unpublished: archiving is fine
+        self.assertEqual(self.post(f"/api/ops/content/question/{q.slug}/archive/", reason="Duplicate").status_code, 200)
+
     def test_game_bank_edit(self):
         item = self.client.get("/api/ops/content/game/context-clues/").json()
         items = item["live"]["items"][:-1]
