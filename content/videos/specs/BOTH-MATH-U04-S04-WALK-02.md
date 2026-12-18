@@ -28,7 +28,7 @@ BOTH-MATH-U04-S04-EXP-01.
 - 0:35 x: (-2)(-2) = 4; y: (3)(-2) = -6
 - 1:00 Multiply by x^5 y^4: x^9 and y^(-2)
 - 1:20 Rewrite y^(-2) as 1 / y^2
-- 1:35 Check with x = 1, y = 2
+- 1:35 Check with x = 2, y = 2
 - 1:55 Why each wrong choice is tempting
 - 2:35 Recap and practice prompt
 
@@ -37,7 +37,7 @@ BOTH-MATH-U04-S04-EXP-01.
 - (x^(-2) y^3)^(-2): every factor gets the outside exponent. x: (-2)(-2) = +4. y: (3)(-2) = -6. So x^4 y^(-6).
 - Multiply by x^5 y^4: x^(4 + 5) = x^9, y^(-6 + 4) = y^(-2).
 - x^9 y^(-2) = x^9 / y^2.
-- Check with x = 1, y = 2: inside is 1 * 8 = 8, and 8^(-2) = 1/64. Times 1 * 16 gives 16/64 = 1/4. And 1^9 / 2^2 = 1/4.
+- Check with x = 2, y = 2: inside is (1/4)(8) = 2, and 2^(-2) = 1/4. Times 32 * 16 = 512 gives 128. And 2^9 / 2^2 = 512/4 = 128. Choice B gives 2/4 = 1/2, so the check tells them apart.
 
 ## Worked examples
 ### Worked example 1 (test level)
@@ -54,7 +54,7 @@ Steps:
 3. Multiply x's: x^4 * x^5 = x^9.
 4. Multiply y's: y^(-6) * y^4 = y^(-2).
 5. Rewrite: x^9 y^(-2) = x^9 / y^2.
-6. Check at x = 1, y = 2: both sides equal 1/4.
+6. Check at x = 2, y = 2: both sides equal 128 (choice B would give 1/2).
 
 Answer: C) x^9 / y^2.
 
@@ -73,7 +73,7 @@ Why the wrong choices are wrong:
 - 0:35 Two small sign multiplications: (-)(-) = + for x, (+)(-) = - for y.
 - 1:00 Columns for x and y; exponents add down each column.
 - 1:20 y^(-2) slides below a fraction bar and becomes y^2. Answer boxed.
-- 1:35 Check panel with x = 1, y = 2: 1/4 = 1/4. Ace taps the check mark.
+- 1:35 Check panel with x = 2, y = 2: 128 = 128, and choice B gives 1/2. Ace taps the check mark.
 - 1:55 Tags on A, B and D.
 
 ## Desmos segment

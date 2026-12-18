@@ -105,9 +105,9 @@
       "video_id": "BOTH-MATH-U09-S01-EXP-01",
       "minutes": 5,
       "steps": [
-        "P = favorable outcomes over all outcomes.",
-        "P(not A) = 1 - P(A).",
-        "In a table, \"given\" means divide by that row or column only.",
+        "P = favorable outcomes over all outcomes, always between 0 and 1.",
+        "P(not A) = 1 - P(A), and the probabilities of all the outcomes add to 1.",
+        "Working backward: total = known count / its fraction of the total.",
         "Expected count = probability x number of trials."
       ]
     },
@@ -195,10 +195,10 @@
       "video_id": "BOTH-MATH-U09-S01-WALK-01",
       "minutes": 3,
       "steps": [
-        "Problem: a spinner has 8 equal sections numbered 1 to 8. What is P(a multiple of 3)?",
-        "Multiples of 3: 3 and 6. That's 2 outcomes.",
-        "P = 2/8 = 1/4.",
-        "Counting 3, 6 and 9 is the trap: 9 isn't on the spinner."
+        "Problem: 160 play tickets. Matinee: 22 adult, 38 student. Evening: 54 adult, 46 student. One ticket is picked at random. What is P(a student ticket for the evening show)?",
+        "No condition, so the denominator is all 160 tickets.",
+        "The numerator is the one cell that is both student and evening: 46. P = 46/160 = 23/80.",
+        "Dividing by the 100 evening tickets or the 84 student tickets answers a different question."
       ]
     },
     {
@@ -209,10 +209,10 @@
       "video_id": "BOTH-MATH-U09-S01-WALK-02",
       "minutes": 3,
       "steps": [
-        "Problem: a jar has red and blue chips, and P(red) = 3/8. There are 15 red chips. How many chips in all?",
-        "3/8 of the total is 15, so the total is 15 / (3/8) = 40.",
-        "Blue chips: 40 - 15 = 25.",
-        "Answering 25 to \"how many in all\" is the trap."
+        "Problem: a whole number from 1 to 50 is picked at random. What is P(not a multiple of 4 and not a multiple of 6)?",
+        "Multiples of 4: 12. Multiples of 6: 8. Both (multiples of 12): 4. So 4 or 6: 12 + 8 - 4 = 16.",
+        "Neither: 50 - 16 = 34, so P = 34/50 = 17/25.",
+        "16/50 is the opposite event, and skipping the overlap gives 30/50."
       ]
     },
     {
