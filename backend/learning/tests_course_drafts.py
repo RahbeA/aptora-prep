@@ -125,16 +125,23 @@ class CourseDraftTests(TestCase):
         self.assertEqual(Question.all_objects.get(slug=f"{self.slug}-q9").status, "published")
         self.assertEqual(set(qs.values_list("status", flat=True)), {"published"})
 
-    def test_a_lesson_with_a_desmos_step_cant_be_published_yet(self):
+    def test_a_lesson_with_a_desmos_step_publishes_and_sends_the_step(self):
+        from learning.blocks import BLOCKS
         from learning.publishing import set_lesson_status, unpublishable
 
+        self.assertEqual([k for k, b in BLOCKS.items() if not b.rendered], [])  # the app shows every kind
         self.write(lesson(self.slug))
         load_drafts(self.root)
         obj = Lesson.all_objects.get(slug=self.slug)
-        self.assertEqual(unpublishable(obj), ["The app can't show desmos steps yet."])
-        with self.assertRaises(ValueError):
-            set_lesson_status(obj, "published")
-        self.assertEqual(Lesson.all_objects.get(slug=self.slug).status, "draft")
+        self.assertEqual(unpublishable(obj), [])
+        set_lesson_status(obj, "published")
+        user = make_user("desmos@example.com")
+        StudyProfile.objects.get_or_create(user=user)
+        self.client.force_login(user)
+        step = next(s for s in self.client.get(f"/api/learning/lessons/{self.slug}/").json()["steps"] if s["kind"] == "desmos")
+        self.assertEqual(step["check"], {"type": "point", "answer": [2, 5]})  # practice only: the answer is sent
+        self.assertEqual(step["expressions"], [{"latex": "y=2x+1"}, {"latex": "y=-x+7"}])
+        self.assertEqual(step["steps"], ["Type both lines.", "Click the intersection."])
 
     def test_once_published_a_course_map_lesson_renders(self):
         """Course-map units have no legacy section; the lesson page, its chapter and its questions still render."""
