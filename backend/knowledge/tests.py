@@ -368,6 +368,18 @@ class LedgerTests(TestCase):
         self.assertEqual(SkillKnowledge.objects.get(user=self.u, skill=FACTORING).n_obs, 1)
         self.assertEqual(services.apply_attempt(att), 0)
 
+    def test_a_graph_only_row_is_not_a_wrong_answer(self):
+        # The T1 runner's save_graph creates the row before any pick: choice None, correct False, only the graph.
+        att = self.attempt()
+        Answer.objects.create(user=self.u, question=self.q, attempt=att, choice=None, correct=False, source="full_length",
+                              response={"desmos": {"version": 11}})
+        Attempt.objects.filter(pk=att.pk).update(status=Attempt.Status.SUBMITTED)
+        self.assertEqual(services.apply_attempt(att), 1)  # ledgered
+        self.assertIsNone(self.row())  # but no observation
+        # A typed answer or a structured response still counts.
+        Answer.objects.create(user=self.u, question=self.q, choice=None, text="4", correct=False, source="practice")
+        self.assertEqual(self.row()[0], 1)
+
     def test_attempt_source_without_attempt_waits_too(self):
         Answer.objects.create(user=self.u, question=self.q, choice=0, correct=True, source="full_length")
         self.assertIsNone(self.row())

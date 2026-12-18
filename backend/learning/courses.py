@@ -401,6 +401,8 @@ def lesson_payload(user, lesson):
     skills = list(lesson.skills.all())
     return {
         "slug": lesson.slug, "title": lesson.title, "minutes": lesson.minutes, "xp": LESSON_XP,
+        # Shows the Desmos calculator. A course-map unit may have no legacy section: use its section code.
+        "math": section.slug.endswith("math") if section is not None else domain.section_code == "MATH",
         "course": {"slug": section.slug, "title": course_title(section)},
         "unit": {"slug": domain.slug, "name": domain.name},
         "chapter": {"slug": ch.slug, "n": chapter_number(ch), "name": ch.name},

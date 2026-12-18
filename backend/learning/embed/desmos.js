@@ -78,6 +78,9 @@
     post("state", { tag: tag, state: st });
   }
 
+  // The parent removed the frame (left the section or the page): save what's pending before it goes.
+  window.addEventListener("pagehide", flush);
+
   function changed() {
     if (quiet) return;
     if (pending !== null) clearTimeout(pending);
