@@ -77,7 +77,7 @@ D. 96
 
 ### Problem 2
 On screen: Triangle RST ~ triangle UVW. RS = 5, ST = 7 and UV = 15. What is the length of VW?
-A. 35/3
+A. 7/3
 B. 15
 C. 17
 D. 21
@@ -85,7 +85,7 @@ D. 21
 - k = UV / RS = 15 / 5 = 3.
 - VW = 7 x 3 = 21.
 - Answer: D (21).
-- A: 35/3 is 7 x 5/15, the scale factor flipped. B: 15 copies UV. C: 17 adds 10 because UV is 10 more than RS.
+- A: 7/3 is 7 x 5/15, the scale factor flipped. B: 15 copies UV. C: 17 adds 10 because UV is 10 more than RS.
 
 ### Problem 3
 On screen: A right triangle has a hypotenuse of length 17 and one leg of length 8. What is the length of the other leg?

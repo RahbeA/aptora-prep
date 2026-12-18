@@ -57,11 +57,11 @@ D. 4
 - sqrt(8) x sqrt(18) = sqrt(144) = 12: rational.
 - pi - 3: irrational.
 - Answer: C (3).
-- A: 1 counts only the decimal, treating every square root as irrational without simplifying. B: 2 usually misses sqrt(8) x sqrt(18), assuming two irrationals multiply to an irrational, or misses sqrt(0.49). D: 4 counts sqrt(45) or pi - 3 as rational; sqrt(45) = 6.708... on a calculator never ends or repeats.
+- A: 1 counts only the decimal, treating every square root as irrational without simplifying. B: 2 usually misses sqrt(8) x sqrt(18), assuming two irrationals multiply to an irrational, or misses sqrt(0.49). D: 4 counts sqrt(45) or pi - 3 as rational. sqrt(45) simplifies to 3 sqrt(5), a nonzero rational times the irrational sqrt(5), so it is irrational.
 
 ## Traps to call out
 - `irrational_closure` at 1:55: choice B misses that sqrt(8) x sqrt(18) = 12.
-- `partial_check` at 1:55: choice A checks only whether a number is a root, not whether the root simplifies.
+- None from traps.csv at 1:55: choice A treats every square root as irrational without simplifying it first.
 
 ## Visuals
 - 0:00 Blueprint grid background. Problem card with the five numbers in a row and all four choices.

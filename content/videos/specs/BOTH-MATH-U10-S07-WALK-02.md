@@ -39,7 +39,7 @@ BOTH-MATH-U10-S07-EXP-01.
 - Each circle: pi r^2 = pi x 4 = 4 pi. Two circles: 8 pi.
 - Total surface area: 8 pi + 20 pi = 28 pi, about 88.
 - Surface area is in square units, because it is all flat pieces added together.
-- On the ACT: 4 choices. On the SAT: this could be a student-produced response; 28 pi is about 87.96 if a decimal is entered.
+- On the ACT: 4 choices. On the SAT: this could be a student-produced response where you enter your own answer.
 
 ## Worked examples
 ### The problem

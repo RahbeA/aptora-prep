@@ -59,7 +59,7 @@ D. 6
 ## Traps to call out
 - `sign_error` at 1:40: choice A uses ad + bc instead of ad - bc.
 - `distribution_error` at 0:15 and 1:40: choice C multiplies only the x by 4, not the 2.
-- `wrong_table_value` at 1:40: choice D takes the wrong entries for the diagonals.
+- `formula_error` at 1:40: choice D uses the wrong entries in the determinant formula ad - bc.
 
 ## Visuals
 - 0:00 Blueprint grid background. Problem card with the matrix drawn as a grid and all four choices.

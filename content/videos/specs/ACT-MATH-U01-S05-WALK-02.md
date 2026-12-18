@@ -56,7 +56,7 @@ D. 10/3 - (5/4)i
 - Split: 10/25 - (55/25)i = 2/5 - (11/5)i.
 - Check: (2/5 - (11/5)i)(3 + 4i) = 10 - 5i.
 - Answer: A (2/5 - (11/5)i).
-- B: uses 9 - 16 = -7 for the bottom instead of 9 + 16 = 25. C: treats 20i^2 as +20, so the top is 50 - 55i and the real part is 50/25 = 2. D: divides part by part, 10/3 and -5i/(4i), which is not how division by a sum works.
+- B: uses 9 - 16 = -7 for the bottom instead of 9 + 16 = 25. C: treats 20i^2 as +20, so the top is 50 - 55i and the real part is 50/25 = 2. D: divides part by part, real by real (10/3) and the i-coefficient by the i-coefficient (-5/4), keeping the i to get 10/3 - (5/4)i. Division by a sum doesn't split like that.
 
 ## Traps to call out
 - `sign_error` at 1:00 and 2:00: choice B gets the bottom as 9 - 16; choice C treats i^2 as +1.

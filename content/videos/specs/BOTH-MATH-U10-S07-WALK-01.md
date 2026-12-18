@@ -38,7 +38,7 @@ BOTH-MATH-U10-S07-EXP-01.
 - The cone holds one third of that: 72 pi / 3 = 24 pi.
 - Decimal check: 24 pi is about 75.4, and 72 pi is about 226.2. A third of 226 is about 75.
 - Only the radius is squared. Squaring the height instead gives pi x 8^2 x 3 / 3 = 64 pi.
-- On the ACT: 4 choices. On the SAT: this could be a student-produced response; 24 pi is about 75.4 if a decimal is entered.
+- On the ACT: 4 choices. On the SAT: this could be a student-produced response where you enter your own answer.
 
 ## Worked examples
 ### The problem
@@ -53,8 +53,7 @@ D. 96 pi
 - B: 64 pi squares the height and uses the radius as the height: pi x 8^2 x 3 / 3. C: 72 pi is the cylinder, forgetting the one third. D: 96 pi uses 6 (the diameter) as the radius: pi x 36 x 8 / 3.
 
 ## Traps to call out
-- `formula_error` at 1:05 and 1:45: choice C forgets the one third; choice B squares the wrong measurement.
-- `forgot_square` at 1:45: choice B squares the height instead of the radius.
+- `formula_error` at 1:05 and 1:45: choice C forgets the one third; choice B squares the height instead of the radius.
 
 ## Visuals
 - 0:00 Blueprint grid background. Problem card with choices A to D. A cone with the tip up, a radius drawn on the base labeled 3, and a dashed height from the center of the base to the tip labeled 8 with a right angle mark.

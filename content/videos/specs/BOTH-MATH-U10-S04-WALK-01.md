@@ -39,7 +39,7 @@ BOTH-MATH-U10-S04-EXP-01.
 - Divide by sqrt(3): x = 9 / sqrt(3). Rationalize by multiplying top and bottom by sqrt(3): x = 9 sqrt(3) / 3 = 3 sqrt(3). This is the short leg, about 5.2.
 - Hypotenuse = 2x = 6 sqrt(3), about 10.4.
 - Check: the sides are about 5.2, 9 and 10.4. The largest (10.4) is across from the right angle and the smallest (5.2) is across from 30. The order matches the angles.
-- On the ACT: 4 choices. On the SAT: this could be a student-produced response; 6 sqrt(3) is about 10.39 if a decimal is entered.
+- On the ACT: 4 choices. On the SAT: this could be a student-produced response where you enter your own answer.
 
 ## Worked examples
 ### The problem

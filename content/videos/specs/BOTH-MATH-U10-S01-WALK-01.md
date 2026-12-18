@@ -52,7 +52,7 @@ D. 142 degrees
 - Each: 142 / 2 = 71.
 - Check: 38 + 71 + 71 = 180.
 - Answer: C (71 degrees).
-- A: 38 assumes all three angles are equal, which only happens in an equilateral triangle (60 each). B: 52 is 90 - 38, treating the angles as complementary. D: 142 is what both base angles share, not split between the two.
+- A: 38 copies the vertex angle as the base angle. B: 52 is 90 - 38, treating the angles as complementary. D: 142 is what both base angles share, not split between the two.
 
 ## Traps to call out
 - `partial_step` at 1:45: choice D stops at 142 without dividing by 2.
