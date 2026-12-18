@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import type { Confidence as Conf, PQuestion, Reveal } from "../../../lib/practice";
 import { paths } from "../../../routes";
 import { Ace } from "../../Ace";
+import { FEATURE_TUTOR } from "../../../lib/features";
 import { confidenceLine } from "./Confidence";
 import type { KindDef } from "./types";
 
@@ -78,7 +79,7 @@ export function Feedback({ q, def, reveal, confidence, counted, onAsk, hideExpla
               <BookOpen className="size-[15px]" aria-hidden="true" />{reveal.lesson.title}
             </Link>
           )}
-          {onAsk && (
+          {FEATURE_TUTOR && onAsk && (
             <button type="button" onClick={onAsk} className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-[10px] bg-navy px-3 text-white">
               <MessageCircle className="size-[15px]" aria-hidden="true" />Ask Ace
             </button>
