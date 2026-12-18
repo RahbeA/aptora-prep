@@ -81,7 +81,7 @@ D. 24
 Answer: C (12 sqrt(2)). Angle A is between sides AB and AC, so area = (1/2)(6)(8) sin 135 = 24 sin 135. sin 135 = sin 45 = sqrt(2)/2, so the area is 24(sqrt(2)/2) = 12 sqrt(2), about 16.97. A uses 1/2 for sin 135. B forgets the 1/2 in front. D leaves out the sine.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

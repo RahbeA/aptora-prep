@@ -94,7 +94,7 @@ Let p(x) = -x for x < 0, p(x) = x^2 for 0 <= x <= 2, and p(x) = 6 - x for x > 2.
 Answer: 11. p(-5): -5 < 0, so p(-5) = 5. p(2): 2 is in 0 <= x <= 2, so p(2) = 4. p(4): 4 > 2, so p(4) = 2. Total 5 + 4 + 2 = 11. A common slip is writing p(-5) = -5, which forgets that -(-5) = 5 and gives a total of 1.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

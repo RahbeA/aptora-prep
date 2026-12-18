@@ -85,7 +85,7 @@ D. 2
 Answer: D (2). Factor: x^2 + x = x(x + 1) and x^3 - 4x = x(x - 2)(x + 2). The x cancels, leaving (x + 1) / ((x - 2)(x + 2)) with a hole at x = 0. The factors left on the bottom give vertical asymptotes at x = 2 and x = -2. A counts the canceled factor x as an asymptote too. B and C miscount the factors left on the bottom.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

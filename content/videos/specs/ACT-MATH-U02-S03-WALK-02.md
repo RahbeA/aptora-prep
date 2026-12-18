@@ -87,7 +87,7 @@ What is the value of g^-1(2) + g^-1(0)?
 Answer: 9. g^-1(2) is the input whose output is 2: g(6) = 2, so g^-1(2) = 6. g^-1(0): g(3) = 0, so g^-1(0) = 3. Total 6 + 3 = 9. Reading the table forward, g(2) + g(0) = -1 + 6 = 5, answers a different question.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

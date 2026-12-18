@@ -98,7 +98,7 @@ D. y = 8 cos(2x) + 5
 Answer: C (y = 4 cos(2x) + 5). The midline is halfway between 9 and 1: d = 5. The amplitude is half the distance from top to bottom: (9 - 1) / 2 = 4. The period is 2 pi / b = pi, so b = 2. A swaps the amplitude and the midline. B uses b = pi, which gives period 2, not pi. D uses the whole distance 8 as the amplitude.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

@@ -76,7 +76,7 @@ What is the coefficient of x^3 in the expansion of (1 + 2x)^6? (Enter your answe
 Answer: 160. Here a = 1, b = 2x and n = 6. The x^3 term has k = 3: C(6, 3)(1)^3(2x)^3 = 20(8x^3) = 160x^3. A common slip is 20(2) = 40, which forgets to cube the 2.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

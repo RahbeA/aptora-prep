@@ -99,7 +99,7 @@ D. 318.19 degrees
 Answer: B (311.81 degrees). In Desmos (Degrees), graph y = 3cos(x) and y = 2; the crossings in the range are at about (48.19, 2) and (311.81, 2), and the greater is 311.81. By hand: cos x = 2/3, the reference angle is about 48.19 degrees, and cosine is positive in quadrants I and IV: 48.19 and 360 - 48.19 = 311.81. A uses quadrant III, where cosine is negative. C is the smaller solution. D starts from 41.81 degrees, the angle whose sine is 2/3.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

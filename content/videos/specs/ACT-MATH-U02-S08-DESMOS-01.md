@@ -96,7 +96,7 @@ D. y = 3
 Answer: B (y = -2). In Desmos, define g and make a table with x_1 values 1000 and -1000; the g(x_1) column shows about -1.992 and -2.008, both near -2. By hand: the degrees are equal, and the leading coefficients are -4 on top and 2 on the bottom, so y = -4 / 2 = -2. A drops the negative sign of -4x. C divides the constants 6 and 5. D divides 6 by 2, using the constant instead of the leading coefficient.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

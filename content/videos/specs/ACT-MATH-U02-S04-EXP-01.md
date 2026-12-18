@@ -99,7 +99,7 @@ If log_4(x) = 3/2, what is the value of x?
 Answer: 8. Rewrite as an exponent: x = 4^(3/2). The square root of 4 is 2, and 2^3 = 8. Check: 4^(3/2) = (4^(1/2))^3 = 8. Answering 6 multiplies 4 by 3/2, treating the log like a product.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

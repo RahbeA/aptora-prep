@@ -99,7 +99,7 @@ D. 13/5
 Answer: B (-13/12). sin^2 theta = 1 - 25/169 = 144/169, so sin theta is 12/13 or -12/13. In quadrant IV sine is negative: sin theta = -12/13. Then csc theta = 1 / sin theta = -13/12. A ignores the quadrant. C stops at sin theta. D flips cos theta, which gives sec theta.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

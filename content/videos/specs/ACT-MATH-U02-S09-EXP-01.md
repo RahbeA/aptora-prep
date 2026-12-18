@@ -104,7 +104,7 @@ D. -8 < x < 2
 Answer: A (-2 < x < 8). The expression equals 25 when x - 3 = 5 or x - 3 = -5, so the roots are 8 and -2. Expanding and moving the 25 gives an upward parabola, which is negative between its roots: -2 < x < 8. Check x = 0: (0 - 3)^2 = 9 < 25, true. B is the outside regions. C takes only the positive square root, x - 3 < 5, and loses the left end. D flips the signs of the roots.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

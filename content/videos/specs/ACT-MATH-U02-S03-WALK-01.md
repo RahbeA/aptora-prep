@@ -84,7 +84,7 @@ D. 1/(x + 2)
 Answer: A (1/(x - 2)). Swap: x = (2y + 1)/y. Multiply by y: xy = 2y + 1. Collect the y terms: xy - 2y = 1, so y(x - 2) = 1 and y = 1/(x - 2). Check: f(1) = 3, and 1/(3 - 2) = 1. B is the reciprocal of f. C drops the y in the denominator and solves 2y + 1 = x. D flips the sign of the 2.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text

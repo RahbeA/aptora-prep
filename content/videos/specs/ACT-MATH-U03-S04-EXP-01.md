@@ -78,7 +78,7 @@ D. 225 degrees and 315 degrees
 - `missed_root` at 0:00 and 1:30: Ace stops at 30 degrees (choice C in worked example 1).
 - `wrong_angle` at 1:30: choice B in worked example 1 uses the 60 degree reference angle.
 - `sign_error` at 2:50: choice B in worked example 2 drops the negative sign.
-- `quadrant_sign` at 2:50: choices C and D in worked example 2 use the wrong pair of quadrants.
+- `sign_error` at 2:50: choices C and D in worked example 2 use the wrong sign for the quadrants, so they land in the wrong pair.
 
 ## Visuals
 - 0:00 Blueprint grid background. The hook equation. Ace taps a calculator, reads "30", and writes it down with a flourish.
@@ -103,7 +103,7 @@ D. 45 degrees only
 Answer: B (45 degrees and 135 degrees). Flip: sin x = 1 / sqrt(2) = sqrt(2)/2. The reference angle is 45 degrees, and sine is positive in quadrants I and II: 45 and 180 - 45 = 135. A uses the cosine-positive quadrants. C uses the cosine-negative quadrants. D stops at one solution.
 
 ## Accuracy checklist
-- [x] Every number and answer checked by two independent solves
-- [x] Matches the course map skill definition
-- [x] Timing and test facts match the official sources (for STRAT videos)
-- [x] No em dashes in on-screen text
+- [ ] Every number and answer checked by two independent solves
+- [ ] Matches the course map skill definition
+- [ ] Timing and test facts match the official sources (for STRAT videos)
+- [ ] No em dashes in on-screen text
