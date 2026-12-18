@@ -5,7 +5,7 @@ import { Eye, EyeOff, Highlighter, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import type { Range3, TestTools, ToolUpdate } from "../../lib/learning";
 import { AnswerChoice } from "../ds/controls";
-import { createKeyedSaver, toggleRanges } from "./testTools.math.ts";
+import { createKeyedSaver, resyncAfterTimeout, toggleRanges } from "./testTools.math.ts";
 
 export type { Range3 };
 export { toggleRanges };
@@ -163,8 +163,8 @@ function restoreTool(t: TestTools, from: TestTools, u: ToolUpdate): TestTools {
 
 /** Tool state for one sitting, saved to the server as it changes: one save at a time per question or passage,
  * newest change wins, and a refused save puts that question or passage back to what was last saved. A save that
- * timed out may still have landed, so `reload` (the sitting's tools as the server has them) is read again and that
- * question or passage shows the server's value. */
+ * timed out may still have landed, so after a short wait `reload` (the sitting's tools as the server has them) is
+ * read and that question or passage shows the server's value, unless it changed meanwhile. */
 export function useTestTools(initial: TestTools | undefined, send: (u: ToolUpdate, signal: AbortSignal) => Promise<unknown>,
   onError: (msg: string) => void, reload?: () => Promise<TestTools | undefined>) {
   const [tools, setTools] = useState<TestTools>(() => empty(initial));
@@ -180,12 +180,17 @@ export function useTestTools(initial: TestTools | undefined, send: (u: ToolUpdat
     }
   }, [initial]);
   const keyOf = (u: ToolUpdate) => (u.tool === "eliminated" ? `e:${u.question}` : `h:${u.passage}`);
+  const changes = useRef(new Map<string, number>()); // per key: bumped on every edit and every confirmed save
+  const bump = (k: string) => changes.current.set(k, (changes.current.get(k) ?? 0) + 1);
   const [save] = useState(() =>
     createKeyedSaver<ToolUpdate>({
       key: keyOf,
       send: (u, signal) => live.current.send(u, signal),
-      saved: (u) => {
-        confirmed.current = applyTool(confirmed.current, u);
+      saved: (u, result) => {
+        bump(keyOf(u));
+        // The PUT answers with the open unit's tools as stored: take the server's value for this key.
+        const server = (result as { tools?: TestTools } | undefined)?.tools;
+        confirmed.current = server ? restoreTool(confirmed.current, empty(server), u) : applyTool(confirmed.current, u);
       },
       failed: (u, timedOut) => {
         setTools((t) => restoreTool(t, confirmed.current, u));
@@ -194,14 +199,21 @@ export function useTestTools(initial: TestTools | undefined, send: (u: ToolUpdat
       },
     }),
   );
-  // After a timeout: show what the server really has for that question or passage (unless a newer change is saving).
-  const resync = async (u: ToolUpdate) => {
-    const server = await live.current.reload?.().catch(() => undefined);
-    if (!server || save.busy(keyOf(u))) return;
-    confirmed.current = restoreTool(confirmed.current, empty(server), u);
-    setTools((t) => restoreTool(t, confirmed.current, u));
+  // After a timeout: show what the server really has for that question or passage, unless it changed since.
+  const resync = (u: ToolUpdate) => {
+    const k = keyOf(u);
+    return resyncAfterTimeout<TestTools>({
+      stamp: () => changes.current.get(k) ?? 0,
+      read: () => live.current.reload?.() ?? Promise.resolve(undefined),
+      apply: (server) => {
+        if (save.busy(k)) return;
+        confirmed.current = restoreTool(confirmed.current, empty(server), u);
+        setTools((t) => restoreTool(t, confirmed.current, u));
+      },
+    });
   };
   const update = useCallback((u: ToolUpdate) => {
+    bump(keyOf(u));
     setTools((t) => applyTool(t, u));
     save(u);
   }, [save]);

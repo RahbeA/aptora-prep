@@ -99,7 +99,7 @@ Why the wrong choices are wrong:
 1. Click the + at the top left of the expression list and choose table. Students see a table with headers x_1 and y_1.
 2. Enter x_1: 0, 1, 2, 3 and y_1: 2, 1, 6, 17 (press Enter to move down a row). Four points appear on the graph.
 3. On a new line type: `y_1~ax_1^2+bx_1+c`. Keystrokes: y, underscore, 1, right arrow, tilde, a, x, underscore, 1, right arrow, caret, 2, right arrow, +b, x, underscore, 1, right arrow, +c.
-   Students see a parabola through all four points and, below the line, a = 2, b = -3, c = 1 and R^2 = 1.
+   Students see a parabola through all four points and, below the line, a = 3, b = -4, c = 2 and R^2 = 1.
 4. New line: `3(6)^2-4(6)+2`. Students see = 86.
 5. For the linear demo the line is `y_1~mx_1+b` (shows m = 3, b = 5, r^2 = 1). For an exponential the line is `y_1~ab^{x_1}` (type b, caret, x, underscore, 1).
 

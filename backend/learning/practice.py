@@ -10,7 +10,7 @@ from django.db.models import Q
 from django.utils import timezone
 
 from . import graders, mastery
-from .courses import course_info, course_title, exam_label, up_next, weak_slugs
+from .courses import course_info, course_title, exam_label, live_sections, up_next, weak_slugs
 from .models import Answer, PracticeForm, PracticeSession, Question, ReviewItem, Section, Skill, SkillMastery
 
 XP_PER_CORRECT = 2
@@ -279,8 +279,9 @@ def skill_accuracy(user, skill_ids):
 
 
 def weakest_skills(user, exam, n=3, sections=None):
-    """Skills to practice: lowest accuracy among answered ones, then the diagnostic's weak list, then the next lesson."""
-    sections = sections or list(Section.objects.filter(exam=exam))
+    """Skills to practice: lowest accuracy among answered ones, then the diagnostic's weak list, then the next lesson.
+    Coming-soon courses (ACT Science) are left out unless they're the only course asked for."""
+    sections = live_sections(sections or list(Section.objects.filter(exam=exam)))
     with_questions = set(bank(sections).values_list("skill_id", flat=True))
     skills = {s.id: s for s in Skill.objects.filter(id__in=with_questions).select_related("domain__section")}
     levels = dict(SkillMastery.objects.filter(user=user, skill_id__in=skills).values_list("skill_id", "level"))
@@ -296,6 +297,13 @@ def weakest_skills(user, exam, n=3, sections=None):
     ranked += [sid for sid in sorted(skills, key=lambda i: (skills[i].domain.section.order, skills[i].domain.order, skills[i].order))
                if sid not in ranked and levels.get(sid, 0) < 3]
     return [skills[sid] for sid in ranked[:n]]
+
+
+def _weak_or_any(user, exam, n, sections):
+    """weakest_skills, or None (any skill in `sections`) once nothing is left to work on: a student with every
+    live skill Mastered still gets questions, from the live courses only (`sections` never holds Science unless
+    it was asked for)."""
+    return weakest_skills(user, exam, n, sections) or None
 
 
 def _order(user, questions):
@@ -346,10 +354,11 @@ def choose(user, *, sections, skills=None, level="mixed", n=10, focus="weak"):
 
 
 def _sections_for(profile_exam, subject):
+    """The sections a session draws from: one course when it's named, else every live course (never Science)."""
     secs = Section.objects.filter(exam=profile_exam)
     if subject and subject != "both":
-        secs = secs.filter(slug=subject)
-    return list(secs)
+        return list(secs.filter(slug=subject))
+    return live_sections(secs)
 
 
 @transaction.atomic
@@ -379,11 +388,11 @@ def start_session(user, profile, data):
         questions, title = list(Question.objects.filter(id__in=ids).select_related("skill__domain__section")), "Mistake review"
     elif mode == "quick":
         sections = _sections_for(exam, "both")
-        questions = choose(user, sections=sections, skills=weakest_skills(user, exam, 5, sections), n=5)
+        questions = choose(user, sections=sections, skills=_weak_or_any(user, exam, 5, sections), n=5)
         title = "Quick 5"
     elif mode == "timed":
         sections = _sections_for(exam, data.get("subject") or "both")
-        questions = choose(user, sections=sections, skills=weakest_skills(user, exam, 6, sections), n=10, focus="any")
+        questions = choose(user, sections=sections, skills=_weak_or_any(user, exam, 6, sections), n=10, focus="any")
         time_limit = sum(q.skill.domain.section.seconds_per_question for q in questions)
         from accounts.prefs import get as pref
 
@@ -395,7 +404,7 @@ def start_session(user, profile, data):
         if existing:
             return existing, None
         sections = _sections_for(exam, "both")
-        pool = choose(user, sections=sections, skills=weakest_skills(user, exam, 3, sections), n=6, level="mixed")
+        pool = choose(user, sections=sections, skills=_weak_or_any(user, exam, 3, sections), n=6, level="mixed")
         if not pool:
             return None, "No questions available yet."
         seed = int(hashlib.sha256(f"{user.id}:{timezone.localdate()}".encode()).hexdigest(), 16)
@@ -404,7 +413,7 @@ def start_session(user, profile, data):
         subject = data.get("subject") or "both"
         focus = data.get("focus") or "weak"
         sections = _sections_for(exam, subject)
-        skills = weakest_skills(user, exam, 3, sections) if focus == "weak" else None
+        skills = _weak_or_any(user, exam, 3, sections) if focus == "weak" else None
         questions = choose(user, sections=sections, skills=skills, n=n, focus=focus, level=data.get("level") or "mixed")
         title = {"weak": "Weak skills mix", "mistakes": "Mistakes", "new": "New material", "any": "Mixed practice"}.get(focus, "Practice")
     elif mode == "mastery":
@@ -424,7 +433,7 @@ def start_session(user, profile, data):
         config = {"lesson": lesson.slug, "step": i, "skills": step["skills"], "pass_pct": step["pass_pct"]}
     else:  # pick
         sections = _sections_for(exam, "both")
-        questions = choose(user, sections=sections, skills=weakest_skills(user, exam, 3, sections), n=10)
+        questions = choose(user, sections=sections, skills=_weak_or_any(user, exam, 3, sections), n=10)
         title = "Weak skills mix"
     questions = questions[:MAX_SESSION]
     if not questions:
@@ -618,6 +627,7 @@ def home_payload(user, profile):
     exam = profile.primary_exam
     sections = list(Section.objects.filter(exam=exam).order_by("order"))
     picks = weakest_skills(user, exam, 3, sections)
+    live = live_sections(sections)  # the timed set's pace: Science is never in a mixed timed set
     levels = dict(SkillMastery.objects.filter(user=user).values_list("skill_id", "level"))
     counts = Counter(bank(sections).values_list("skill_id", flat=True))
     today = timezone.localdate()
@@ -632,7 +642,7 @@ def home_payload(user, profile):
         "exam_label": exam_label(exam), "total": sum(counts.values()),
         "pick": {"skills": [s.name for s in picks], "length": 10},
         "due": due_items(user).count(), "to_review": open_items(user).count(),
-        "timed": {"questions": 10, "minutes": round(sum(sec.seconds_per_question for sec in sections) / len(sections) * 10 / 60) if sections else 0},
+        "timed": {"questions": 10, "minutes": round(sum(sec.seconds_per_question for sec in live) / len(live) * 10 / 60) if live else 0},
         "subjects": subjects,
         "daily": {"done": bool(daily and daily.finished_at), "started": bool(daily), "streak": daily_streak(user)},
     }

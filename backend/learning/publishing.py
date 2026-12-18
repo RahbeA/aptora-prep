@@ -24,7 +24,8 @@ def _questions(lesson, status):
     come from the lesson's own skills, so publishing one lesson can't publish another lesson's draft question."""
     refs = set(question_refs(lesson.steps or []))
     qs = Question.all_objects.filter(Q(slug__in=refs) | Q(skill__in=lesson.skills.all()), status=status)
-    return qs.filter(skill__in=lesson.skills.all()) if status == DRAFT else qs
+    # An archived draft stays a draft: publishing never brings back a question someone archived.
+    return qs.filter(skill__in=lesson.skills.all(), archived=False) if status == DRAFT else qs
 
 
 def foreign_drafts(lesson):

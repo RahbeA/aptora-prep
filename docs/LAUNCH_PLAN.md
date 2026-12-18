@@ -393,3 +393,37 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
   - Cutover runbook: add explicit steps for the profile check (no user without a profile) and for running `knowledge_backfill` after deploy.
 - 2026-12-18 · Orchestrator: no second-solver work was saved with the 211 loadable drafts. Lane 5 re-solves every question twice, in queue order, and stores both solvers' work for the publish queue.
 - 2026-12-18 · Orchestrator: a local walkthrough of `course-ui` (`docs/walkthrough-2026-12-18.md`) found 11 issues. They are queued across lanes 1, 2, 4 and 6 (see `docs/BUILD_STATUS.md` §8).
+- 2026-12-18 · P0-log · #108 · Overnight Dec 18 report, progress log and BUILD_STATUS update.
+- 2026-12-18 · F7d · #110 · Startup load order (`load_content` after the course-map import, so a fresh database loads the drafts), runbook steps B6a (profile check) and B6b (`knowledge_backfill`), configurable dev API proxy.
+- 2026-12-18 · L5-solve-1 · #109 · Two-solver work for the strategy and Test Week units, plus `solutions_check.py` for the solutions files.
+- 2026-12-18 · L5-p2-read · #96 · 82 priority 2 Reading video specs; generic stem frames ruled OK.
+- 2026-12-18 · L5-solve-2 · #113 · Two-solver work for the top-priority content lessons.
+- 2026-12-18 · T2 · #62 · Test tools on the ACT runner and ACT-DX1: extended time, answer eliminator, highlighter, timer hide; migration `learning/0022_attempt_tools`.
+- 2026-12-18 · A3 · #80 · Non-ASCII digits rejected wherever the API parses numbers.
+- 2026-12-18 · B1 · #50 · Stripe test mode: Pro through verified webhooks, `has_pro` gating helpers. No live keys.
+- 2026-12-18 · L5-solve-3 · #117 · Two-solver work for priority ranks 102 to 148.
+- 2026-12-18 · L5-solve-4 · #120 · Two-solver work for priority ranks 149 to 196.
+- 2026-12-18 · L5-dragon-note · #121 · Made-up note on the Dragon printer vignette.
+- 2026-12-18 · Lane 1 · #111 · `purge_under_13`: deletes closed under-13 accounts and their data (dry run by default). Rahbe runs it on production after reviewing the dry run.
+- 2026-12-18 · Lane 1 · #116 · ACT diagnostic and runner time count toward the daily goal and streak (walkthrough 5); Desmos calculator on ACT-DX1 Math (walkthrough 4).
+- 2026-12-18 · L5-solve-5 · #125 · Two-solver work for the last 463 non-Science questions: all 2,079 non-Science questions now have both solvers' work.
+- 2026-12-18 · C-traps · #122 · A trap code from another section is now a validator error.
+- 2026-12-18 · OPS-publish · #112 · Ops publish queue: one unit at a time, 10% spot-check sample, both solvers' work, publish unit.
+- 2026-12-18 · F7d · #115 · Course-drafts STARTUP WARNING when the course map is skipped; local API on port 8001.
+- 2026-12-18 · OPS-500s · #123 · Ops console returns 400s instead of 500s for odd dates, flag ids and publish errors.
+- 2026-12-18 · Linking · #45 · Parent linking code, invite link, parent delete-account control.
+- 2026-12-18 · P1e · #114 · Darker text blue `blue-ink` (#1a66f5, 4.93:1 on white) for small text, `/app` and `/parent` redirects, in-app 404, game cards show each game's skill area, ACT pre-selected in onboarding (migration `learning/0023`), Science copy reads "coming soon".
+- 2026-12-18 · C-science-last · #119 · ACT Science is never the up-next lesson (walkthrough 3).
+- 2026-12-18 · L5-kestrel · #127 · Kestrel-point rewritten; interested-spot wording fixed.
+- 2026-12-18 · L5-p2-math · #107 · Priority 2 Math video specs, part 1: BOTH-MATH U01 to U07 (139 of 306).
+- 2026-12-18 · T8 · #70 · Playwright at 1366x768 (Chromebook) for the runner and ACT-DX1. Its CI step is #128, which waits for Rahbe (workflow file).
+- 2026-12-18 · Lane 1 · #126 · #116 follow-ups: save timeout, last-change time for timed-out sections, extended-time cap test; migration `learning/0024` after 0023.
+- 2026-12-18 · W6 · #124 · A wrong answer never raises a skill's knowledge, so a near-zero section can't raise the predicted score (walkthrough 6); the prediction is labelled "Skill-based estimate" with the answers and skills behind it.
+- 2026-12-18 · OPS-publish-2 · #129 · Publish queue follow-ups: content-hash stale check, archived drafts, early skill check, throttle.
+- 2026-12-18 · C-originality · #132 · `check_originality` no longer reports lesson IDs as copied content.
+- 2026-12-18 · decision · — · The under-13 purge leaves audit records as they are; older audit events keep the email they recorded (Rahbe: "Leave audit as is").
+- 2026-12-18 · decision · — · Solutions files: a disagreement a reviewer has settled keeps `agree: false` and adds `resolved: {by, note}` with a non-empty note; `resolved` is refused on agreed entries (orchestrator, #125).
+- 2026-12-18 · decision · — · The lanes' GitHub token can't merge PRs that touch `.github/workflows/`. Those PRs are titled "[needs Rahbe]" and Rahbe merges them (orchestrator).
+- 2026-12-18 · decision · — · The shared throwaway test Postgres runs with `max_wal_size=64MB` to keep its WAL small on the nearly full disk (orchestrator).
+- 2026-12-18 · decision · — · Content rulings: generic, unnamed math word problems don't need the made-up note; named invented places, people or studies told as fact do. "Which choice best accomplishes this goal?" is allowed as a generic stem frame (orchestrator, #96 review).
+- 2026-12-18 · decision · — · Pro gating stays off while billing is unavailable, so nothing is locked behind a checkout students can't use (orchestrator, #130 review).

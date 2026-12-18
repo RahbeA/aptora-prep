@@ -100,7 +100,7 @@ export const ops = {
   user: (id: number | string) => api<UserDetail>(`${O}/db/users/${id}/`),
   publishQueue: () => api<PublishQueue>(`${O}/publish-queue/`),
   publishUnit: (unit: string) => api<PublishUnit>(`${O}/publish-queue/${encodeURIComponent(unit)}/`),
-  unitAction: (unit: string, action: "publish" | "unpublish", body: { confirm: string; reason: string; lessons: number; questions: number }) =>
+  unitAction: (unit: string, action: "publish" | "unpublish", body: { confirm: string; reason: string; lessons: number; questions: number; content_hash: string }) =>
     api<PublishUnit & { changed: { lessons: number; questions: number; decks: number } }>(`${O}/publish-queue/${encodeURIComponent(unit)}/${action}/`, body),
   forms: () => api<FormsData>(`${O}/content/forms/`),
   setFormUsage: (codes: string[], usage: FormUsage, reason: string) => api<FormsData & { changed: number }>(`${O}/content/forms/`, { codes, usage, reason }),
@@ -175,7 +175,7 @@ export type PublishUnit = {
   unit: { code: string; name: string; test: string; section: string; strategy: boolean; whole_test: boolean };
   counts: { lessons: number; questions: number; published_lessons: number };
   sample: { questions: string[]; lesson: string | null; percent: number };
-  lessons: LessonReview[]; blockers: string[]; can_publish: boolean; can_unpublish: boolean;
+  lessons: LessonReview[]; blockers: string[]; can_publish: boolean; can_unpublish: boolean; content_hash: string;
 };
 export type FormUsage = "assessment" | "practice";
 export type FormsData = {

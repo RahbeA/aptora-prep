@@ -240,6 +240,7 @@ REST_FRAMEWORK = {
         "family_invite": "20/hour",
         "family_join": "60/hour",  # all join requests; failed codes also have a daily cap (family/linking.py)
         "ops_login": "20/hour",
+        "ops_publish": "30/hour",  # publish or unpublish a whole unit
         "contact": "10/hour",
         "events": os.environ.get("EVENTS_THROTTLE", "120/min"),
         # Signed-out landing_view posts: lower, since each one is a row (purge_events trims old rows).
