@@ -63,7 +63,7 @@ The backfill reconciles against it. A rolled-back answer rolls back its knowledg
   - `seconds` must be a finite number of 0 or more (JSON `1e400`, `Infinity` and `NaN` are rejected); it is capped at 600.
   - `choices` is optional and must be 0 (typed) or 2 to 6. The server decides the value used (`services.GAME_CHOICES`), because fewer options means a bigger guess and weaker evidence, and a client must not inflate it:
     - games with a fixed option count use that count (A or B: 2), whatever the client sends;
-    - games whose items have up to n options (duplicates removed) use the smaller of the client's value and n;
+    - games whose items have up to n options (duplicates removed) use the smaller of the client's value and n, or 3 when the client sends nothing;
     - a game missing from the map counts as 2;
     - 0 (typed) is refused for games without typed answers, which today is all of them.
   - Any bad result rejects the whole round.
@@ -194,6 +194,8 @@ All access to skills, prerequisites, question tags and game mappings goes throug
 - Secondary skills come from one bulk map built with the provider. A caller that `prefetch_related("secondary_skills")` (the predictor and behavior collection do) is read from its prefetch instead, so questions newer than the cache cost no extra query each.
 - Deploy order: the loaders (`load_act_diagnostic` and others) run before `apply_skill_crosswalk` on every boot, so questions they recreate get tagged again. #34's `deploy/start.sh` already runs loaders, then `import_course_map`, then `apply_skill_crosswalk`. A `map_skill` id the provider hasn't seen is looked up once and remembered, a miss included.
 - The choice and the data are cached per process for `CACHE_SECONDS` (300). The importers run in their own process, so web workers pick up a new import within five minutes without a restart. `content.clear_cache()` drops the cache at once in the current process (tests use it).
+- A rebuild reads every table inside the rebuild lock (`provider.load()`) before any thread can see the new provider, so no request builds one lazily.
+- Each HTTP request reads one snapshot: the first `provider()` call in a request pins that provider until `request_finished` (signals connected in `KnowledgeConfig.ready`), so a refresh mid-request can't mix two versions of the course map.
 - Knowledge tests that build questions from CSV slugs force fixtures in `setUpModule`.
 - `tests_db_provider.py` runs only when K0's fields exist. It imports the course map and the A01 crosswalk and checks that the DB provider matches the fixtures exactly:
   - 271 skills and whole-test flags;
@@ -284,7 +286,7 @@ What K0 (#20, merged) provides, and what `DatabaseProvider` reads:
 
 Untagged items are skipped, so these two flags stay off until both exist.
 
-**Capped item time.** `time_ms` comes from the client and has no upper bound, so one question left open in an idle tab could flag a whole section (9 × 60 s plus 1 × 3600 s is a 6.2× ratio). Each item therefore counts for at most `ITEM_TIME_CAP = 3` times its expected seconds, and the pacing ratio leaves out the single slowest item (by capped/expected). With K0's per-question `est_seconds`, one idle 300-second item would otherwise still decide a 10-item section (9 × 30 s plus that item is 2.05×). Lane 2 has also been asked to put a `max_value` on `time_ms`.
+**Capped item time.** `time_ms` comes from the client and has no upper bound, so one question left open in an idle tab could flag a whole section (9 × 60 s plus 1 × 3600 s is a 6.2× ratio). Each item therefore counts for at most `ITEM_TIME_CAP = 3` times its expected seconds, and the pacing ratio leaves out the single slowest and the single fastest item (by capped/expected), so neither one idle question nor one instant guess decides the flag. With K0's per-question `est_seconds`, one idle 300-second item would otherwise still decide a 10-item section (9 × 30 s plus that item is 2.05×). Lane 2 has also been asked to put a `max_value` on `time_ms`.
 
 **Acceptance:** a student who averages 1.5× `est_seconds` on ACT Math gets `pacing_too_slow` for MATH, with `time_ratio` 1.5.
 
@@ -340,20 +342,22 @@ Untagged items are skipped, so these two flags stay off until both exist.
 **Order of decisions.**
 1. **Diagnostic.** If the student has no submitted diagnostic for their test, the pick is the diagnostic: take it, or finish the one in progress. Without one there is no evidence to rank by.
 2. **Full-length test (ACT).** This switches on only once T1's `/api/learning/act-tests/` route resolves. A test in progress is finished first. Otherwise one is due when all of these hold:
-   - the test date is 2 to 56 days away;
+   - the test date is 8 to 56 days away (none in the last 7 days: test week is review and timed work, `FULL_LENGTH_MIN_DAYS_LEFT = 7`);
    - the last full-length was 14 or more days ago, or there hasn't been one;
    - an ACT assessment form exists.
    Its length is the form's English, Math and Reading time.
 3. **Ranked candidates**, by **predicted-point gain**. This is composite points on the ACT reference form, from `predictor.gains()`. With no reference form (the SAT today), they rank by weakness (1 − `p_known`) instead, and the sentence names no number. `basis` says which was used.
    - **Skill work:** every skill on the test under Proficient (`p_known` < 0.7).
-     - **Prerequisite awareness:** a skill with a weak hard prerequisite (< 0.4) is replaced by that prerequisite. The walk goes down until a skill's own hard prerequisites are met (at most 6 steps). The prerequisite ranks by the larger of its own gain and the dependent's, and its sentence names the dependent.
+     - **Prerequisite awareness:** a skill with a weak hard prerequisite (< 0.4) is replaced by that prerequisite. The walk goes down until a skill's own hard prerequisites are met (at most 6 steps). The prerequisite ranks by the larger of its own gain and the dependent's, and its sentence names the dependent. Its `points` are its own gain; the dependent's appear only in the sentence.
      - **Action:** the first of these that exists:
        1. an unfinished live lesson for the skill: the course-map `lesson_slug`, a lesson tagged with the skill, or one tagged with its legacy skill (`Skill.map_skill` or the crosswalk);
        2. a **published** video (with a playback id) inside an existing lesson;
        3. a **`ready`** game from `interactives.csv` (`needs_wiring`, `needs_content` and `new_needed` are never assigned);
        4. skill practice, when the legacy skill has practice questions.
+     - **Same exam only:** lessons (by their unit's section, or the course-map unit's test), videos (`Video.test`), games (`interactives.csv` `test`) and practice skills (their section's exam) must be built for the student's test or BOTH. The app's pages for the other exam wouldn't load them.
+     - **Drafts:** never picked. Lessons come from the default manager, which hides archived lessons and (with #49) drafts.
      - **Skipped:** a skill with none of these. A skill whose prerequisite has nothing to assign is skipped too; it is never offered past a weak prerequisite.
-   - **Mistake review**, when review items are due today (missed, and not answered right today). Gain: the largest gain among their skills. Length: their `est_seconds`, up to 10 items.
+   - **Mistake review**, when review items on the student's test are due today (missed, and not answered right today). Items from the other exam aren't counted. Gain: the largest gain among their skills. Length: their `est_seconds`, up to 10 items.
    - **Timed set**, for a section flagged `pacing_too_slow`, `blanks_left` or `passage_time_overrun`. Gain: the section's points above guessing times the share of items pacing costs. That share is 1 − 1/ratio for slow pacing, the blank rate for blanks, and (1 − 1/1.5) × the share of passages run over.
 4. **Test date and daily goal.**
    - In the last 7 days before the test, no new lessons or videos are offered. Lessons already started can be finished; review, timed sets, games and practice stay.

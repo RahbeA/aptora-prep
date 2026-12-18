@@ -31,11 +31,13 @@ MAX_EVENT_SECONDS = 600
 #   removed), so min(client value, n) is used.
 GAME_CHOICES = {
     "a-or-b": 2, "comma-splice-sprint": 2, "transition-match": 3, "context-clues": 3, "kart-race": 3,
+    # beat-ace: four choices on every item, the player's pick against Ace's; the client value is ignored like all fixed ones
     "beat-ace": 4, "speed-sprint": 4, "trap-hunter": 4, "tower-defense": 4, "boat-race": 4, "boss-level": 4,
     "percent-blitz": ("upto", 4), "cancel-out": ("upto", 4),
 }
 TYPED_GAMES = frozenset()  # games whose answers are typed (choices 0); none yet
 UNKNOWN_GAME_CHOICES = 2  # a game missing above: the weakest multiple-choice evidence, whatever the client says
+UPTO_DEFAULT_CHOICES = 3  # an ("upto", n) game whose client sent nothing: a middle value, not the cap
 
 
 def game_choices(game, claimed):
@@ -47,8 +49,10 @@ def game_choices(game, claimed):
     known = GAME_CHOICES.get(game)
     if isinstance(known, int):
         return known
-    cap = known[1] if known else UNKNOWN_GAME_CHOICES
-    return min(claimed if claimed is not None else cap, cap)
+    if not known:
+        return UNKNOWN_GAME_CHOICES
+    cap = known[1]
+    return min(claimed if claimed is not None else min(UPTO_DEFAULT_CHOICES, cap), cap)
 
 # Answers saved inside a sitting before they are graded. Applied by apply_attempt, never from post_save.
 ATTEMPT_SOURCES = frozenset({"diagnostic", "full_length", "section"})
