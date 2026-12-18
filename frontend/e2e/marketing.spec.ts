@@ -2,7 +2,10 @@ import { expect, test, type Page } from "@playwright/test";
 
 // Launch pricing and copy on the public pages (P1). No backend needed.
 const KY = "Every Kentucky public junior takes the ACT in March 2027";
-const pages = ["/", "/pricing", "/preview/home"];
+const pages = ["/", "/pricing", "/preview/home", "/faq", "/parents", "/about", "/act", "/sat"];
+// Claims that were on these pages and don't match the code (P1, P1b).
+const falseClaims =
+  /AI tutor|tutor conversations|hint at a time|Family|Premium|free trial of|7-day|carry (your )?mastery|count toward both|first unit of every course|20 practice questions|second example|188|3,400|2,800|retake section tests|is on track|next week's plan|Aptora username|Most students choose|refund/i;
 
 /** The banner must be the topmost element where its text sits, not hidden under the fixed header. */
 async function expectBannerUncovered(page: Page) {
@@ -25,10 +28,11 @@ for (const width of [1280, 375]) {
     test.use({ viewport: { width, height: 800 } });
 
     for (const path of pages) {
-      test(`${path} has no trial, old plans or pay links`, async ({ page }) => {
+      test(`${path} has no false claims, old prices or pay links`, async ({ page }) => {
         await page.goto(path);
         const body = page.locator("body");
-        await expect(body).not.toContainText(/7-day|free trial of|Premium|Family plan|\$19|\$29/);
+        await expect(body).not.toContainText(/\$19|\$29/);
+        await expect(body).not.toContainText(falseClaims);
         // Payments aren't live: no link offers to pay or start a trial.
         await expect(body.getByRole("link", { name: /trial|buy|subscribe|upgrade|pay/i })).toHaveCount(0);
       });

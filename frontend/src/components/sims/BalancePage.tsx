@@ -2,6 +2,7 @@ import { Scale } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import { track } from "../../lib/analytics";
 import { recordContentSource } from "../../lib/source";
+import { paths } from "../../routes";
 import { Ace } from "../Ace";
 import { PageShell } from "../PageShell";
 import { WaitlistForm } from "../waitlist/WaitlistForm";
@@ -37,7 +38,7 @@ export function BalancePage() {
   }, []);
 
   return (
-    <PageShell back={{ href: "/diagnostics/", label: "All diagnostics" }}>
+    <PageShell back={{ href: paths.diagnostics, label: "All diagnostics" }}>
       <div className="sheet bg-gradient-to-b from-white to-sky">
         <div className="wrap py-8 sm:py-12">
           <header className="rise mx-auto max-w-2xl text-center">

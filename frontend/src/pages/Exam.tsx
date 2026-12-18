@@ -2,6 +2,7 @@ import { BookOpen, CircleCheck, ListOrdered, Network, PencilLine, TrendingUp } f
 import { Link } from "react-router";
 import { Ace } from "../components/Ace";
 import { PublicPage } from "../components/PublicPage";
+import { LaunchLink } from "../components/home/Plans";
 import { Eyebrow, Pips } from "../components/ui";
 import { exams, type ExamKey } from "../content/exams";
 import { paths } from "../routes";
@@ -31,7 +32,7 @@ export default function Exam({ exam }: { exam: ExamKey }) {
             <h1 className="text-[clamp(40px,5.6vw,68px)] font-extrabold leading-[1.02] tracking-[-0.03em]">{d.title}</h1>
             <p className="max-w-[580px] text-[19px] leading-relaxed text-slate">{d.lead}</p>
             <div className="mt-1.5 flex flex-wrap gap-3">
-              <Link to={paths.signup} className="btn btn-primary min-h-[52px] px-6 text-[17px]">{d.cta}</Link>
+              <LaunchLink to={paths.signup} className="btn btn-primary min-h-[52px] px-6 text-[17px]" waitlistLabel="Join the waitlist">{d.cta}</LaunchLink>
               <a href="#sample" className="btn btn-secondary min-h-[52px] px-5 text-[17px]">See a sample lesson</a>
             </div>
           </div>
@@ -63,7 +64,6 @@ export default function Exam({ exam }: { exam: ExamKey }) {
                 {s.domains.map((dm) => (
                   <li key={dm.n} className="flex justify-between gap-3 border-b border-slate-100 py-2.5 text-sm">
                     <span className="font-semibold">{dm.n}</span>
-                    <span className="whitespace-nowrap text-slate">{dm.c}</span>
                   </li>
                 ))}
               </ul>
@@ -77,12 +77,12 @@ export default function Exam({ exam }: { exam: ExamKey }) {
           <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-4">
             <Eyebrow light>Sample learning experience</Eyebrow>
             <h2 id="sample-title" className={h2}>Every lesson is built around one skill.</h2>
-            <p className="text-[17px] leading-relaxed text-slate-300">A short explanation, a worked example, then a check. Miss the check and the lesson shows a second example before moving on.</p>
+            <p className="text-[17px] leading-relaxed text-slate-300">A short explanation, a worked example, a try-it question, then a check.</p>
             <ul className="mt-2 flex flex-col gap-2.5 text-[15px]">
               {[
-                [BookOpen, "Concept in under 3 minutes"],
+                [BookOpen, "A short concept explanation"],
                 [ListOrdered, "Worked example, one step at a time"],
-                [CircleCheck, "Knowledge check that updates your mastery"],
+                [CircleCheck, "A check that counts toward your mastery"],
               ].map(([Icon, text]) => {
                 const I = Icon as typeof BookOpen;
                 return (
@@ -121,7 +121,7 @@ export default function Exam({ exam }: { exam: ExamKey }) {
         {[
           { Icon: Network, title: "Skill-based learning", body: d.skillText },
           { Icon: PencilLine, title: "Practice and assessments", body: d.practiceText },
-          { Icon: TrendingUp, title: "Diagnostics and tracking", body: "Start with a diagnostic, then retake section tests to see which domains moved. Practice score ranges are estimates, not official scores." },
+          { Icon: TrendingUp, title: "Diagnostics and tracking", body: "Start with a diagnostic to see where you stand in each section, then track every skill's mastery level. Aptora scores are estimates, not official scores." },
         ].map(({ Icon, title, body }) => (
           <div key={title} className="flex flex-col gap-2.5">
             <span className="grid size-11 place-items-center rounded-xl bg-sky text-blue-deep"><Icon className="size-[22px]" aria-hidden="true" /></span>
@@ -137,7 +137,7 @@ export default function Exam({ exam }: { exam: ExamKey }) {
             <Ace mood="happy" name={`exam-${exam}`} className="size-20 shrink-0" />
             <h2 className="max-w-[520px] text-[clamp(26px,3vw,36px)] font-extrabold tracking-[-0.02em]">{d.ctaHead}</h2>
           </div>
-          <Link to={paths.signup} className="btn btn-primary min-h-[52px] px-6 text-[17px]">Get started free</Link>
+          <LaunchLink to={paths.signup} className="btn btn-primary min-h-[52px] px-6 text-[17px]" waitlistLabel="Join the waitlist">Get started free</LaunchLink>
         </div>
       </section>
     </PublicPage>
