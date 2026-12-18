@@ -105,8 +105,8 @@ admin.site.register([Section, Domain, Chapter])
 
 class SkillPrerequisiteInline(admin.TabularInline):
     model = SkillPrerequisite
-    fk_name = "from_skill"
-    raw_id_fields = ["to_skill"]
+    fk_name = "skill"
+    raw_id_fields = ["prerequisite"]
     extra = 0
 
 

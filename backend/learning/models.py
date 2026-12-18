@@ -161,7 +161,7 @@ class Skill(models.Model):
     objectives = models.JSONField(default=list, blank=True)
     prerequisites = models.ManyToManyField(
         "self", symmetrical=False, blank=True, related_name="unlocks",
-        through="SkillPrerequisite", through_fields=("from_skill", "to_skill"),
+        through="SkillPrerequisite", through_fields=("skill", "prerequisite"),
     )
     order = models.PositiveSmallIntegerField(default=0)
     console_edited = models.BooleanField(default=False)
@@ -183,25 +183,26 @@ class Skill(models.Model):
 
 
 class SkillPrerequisite(models.Model):
-    """`from_skill` needs `to_skill`. hard = can't learn it without; soft = helps (content/course-map/prerequisites.csv).
+    """`skill` needs `prerequisite`. hard = can't learn it without; soft = helps (content/course-map/prerequisites.csv).
 
-    The table is the one Django made for `Skill.prerequisites` before strengths existed, so older edges are `hard`.
+    The table is the one Django made for `Skill.prerequisites` before strengths existed (hence the column
+    names), so older edges are `hard`.
     """
 
     class Strength(models.TextChoices):
         HARD = "hard", "Hard"
         SOFT = "soft", "Soft"
 
-    from_skill = models.ForeignKey(Skill, on_delete=models.CASCADE, related_name="prerequisite_links")
-    to_skill = models.ForeignKey(Skill, on_delete=models.CASCADE, related_name="dependent_links")
+    skill = models.ForeignKey(Skill, on_delete=models.CASCADE, related_name="prerequisite_links", db_column="from_skill_id")
+    prerequisite = models.ForeignKey(Skill, on_delete=models.CASCADE, related_name="dependent_links", db_column="to_skill_id")
     strength = models.CharField(max_length=4, choices=Strength.choices, default=Strength.HARD)
 
     class Meta:
         db_table = "learning_skill_prerequisites"
-        unique_together = [("from_skill", "to_skill")]
+        unique_together = [("skill", "prerequisite")]
 
     def __str__(self):
-        return f"{self.from_skill} needs {self.to_skill} ({self.strength})"
+        return f"{self.skill} needs {self.prerequisite} ({self.strength})"
 
 
 class PracticeForm(models.Model):

@@ -47,22 +47,32 @@ class CourseMapImportTests(TestCase):
     def setUpTestData(cls):
         load_content()
         cls.legacy_skills = dict(Skill.objects.values_list("id", "domain_id"))
-        cls.legacy_edges = set(SkillPrerequisite.objects.values_list("from_skill_id", "to_skill_id", "strength"))
+        cls.legacy_edges = set(SkillPrerequisite.objects.values_list("skill_id", "prerequisite_id", "strength"))
         import_course_map()
 
     def test_counts_and_codes(self):
         self.assertEqual(Domain.objects.filter(code__isnull=False).count(), 51)
         self.assertEqual(Skill.objects.filter(code__isnull=False).count(), 271)
-        self.assertEqual(SkillPrerequisite.objects.filter(from_skill__code__isnull=False).count(), 214)
+        self.assertEqual(SkillPrerequisite.objects.filter(skill__code__isnull=False).count(), 214)
         s = Skill.objects.get(code="BOTH-MATH-U02-S01")
         self.assertEqual((s.test, s.section_code, s.domain.code, s.slug), ("BOTH", "MATH", "BOTH-MATH-U02", "both-math-u02-s01"))
         self.assertTrue(s.lesson_slug)
         self.assertIsNotNone(s.priority)
         self.assertIsNone(s.domain.section)  # course-map units live on courses through UnitPlacement
 
+    def test_codes_match_the_course_map_exactly(self):
+        rows = list(csv.DictReader((COURSE_MAP_DIR / "course-map.csv").open()))
+        self.assertEqual(set(Skill.objects.filter(code__isnull=False).values_list("code", flat=True)), {r["skill_id"] for r in rows})
+        got = {s.code: (s.test, s.section_code, s.domain.code, s.name) for s in Skill.objects.filter(code__isnull=False).select_related("domain")}
+        for r in rows:
+            self.assertEqual(got[r["skill_id"]], (r["test"], r["section"], r["unit_id"], r["skill_title"]))
+        edges = {(r["skill_id"], r["prerequisite_skill_id"], r["strength"]) for r in csv.DictReader((COURSE_MAP_DIR / "prerequisites.csv").open())}
+        self.assertEqual(set(SkillPrerequisite.objects.filter(skill__code__isnull=False).values_list(
+            "skill__code", "prerequisite__code", "strength")), edges)
+
     def test_legacy_skills_and_their_prerequisites_are_untouched(self):
         self.assertEqual(dict(Skill.objects.filter(code__isnull=True).values_list("id", "domain_id")), self.legacy_skills)
-        legacy = {e for e in SkillPrerequisite.objects.values_list("from_skill_id", "to_skill_id", "strength") if e[0] in self.legacy_skills}
+        legacy = {e for e in SkillPrerequisite.objects.values_list("skill_id", "prerequisite_id", "strength") if e[0] in self.legacy_skills}
         self.assertEqual(legacy, self.legacy_edges)
         self.assertEqual({e[2] for e in legacy}, {"hard"})  # edges from before strengths existed read as hard
 
@@ -92,16 +102,16 @@ class CourseMapImportTests(TestCase):
     def test_course_order_puts_hard_prerequisites_first(self):
         for test in ("ACT", "SAT"):
             order = dict(UnitPlacement.objects.filter(test=test).values_list("unit_id", "order"))
-            for e in SkillPrerequisite.objects.filter(strength="hard", from_skill__code__isnull=False).select_related("from_skill", "to_skill"):
-                a, b = order.get(e.from_skill.domain_id), order.get(e.to_skill.domain_id)
+            for e in SkillPrerequisite.objects.filter(strength="hard", skill__code__isnull=False).select_related("skill", "prerequisite"):
+                a, b = order.get(e.skill.domain_id), order.get(e.prerequisite.domain_id)
                 if a is not None and b is not None:
                     self.assertLessEqual(b, a, f"{e} on {test}")
 
     def test_prerequisite_strengths(self):
-        e = SkillPrerequisite.objects.get(from_skill__code="BOTH-MATH-U01-S02", to_skill__code="BOTH-MATH-U01-S01")
+        e = SkillPrerequisite.objects.get(skill__code="BOTH-MATH-U01-S02", prerequisite__code="BOTH-MATH-U01-S01")
         self.assertEqual(e.strength, "hard")
-        self.assertEqual(SkillPrerequisite.objects.get(from_skill__code="BOTH-MATH-U01-S04", to_skill__code="BOTH-MATH-U01-S01").strength, "soft")
-        self.assertIn(e.to_skill, e.from_skill.prerequisites.all())
+        self.assertEqual(SkillPrerequisite.objects.get(skill__code="BOTH-MATH-U01-S04", prerequisite__code="BOTH-MATH-U01-S01").strength, "soft")
+        self.assertIn(e.prerequisite, e.skill.prerequisites.all())
 
     def test_second_run_and_dry_run_change_nothing(self):
         before = snapshot()
@@ -125,7 +135,7 @@ class CourseMapImportTests(TestCase):
             tally, _ = import_course_map(root)
         self.assertEqual(tally.counts["prerequisites"]["updated"], 1)
         self.assertEqual(tally.counts["prerequisites"]["deleted"], 1)
-        self.assertFalse(SkillPrerequisite.objects.filter(from_skill__code=rest[0][0], to_skill__code=rest[0][1]).exists())
+        self.assertFalse(SkillPrerequisite.objects.filter(skill__code=rest[0][0], prerequisite__code=rest[0][1]).exists())
 
     def test_bad_map_writes_nothing(self):
         before = snapshot()
@@ -216,6 +226,22 @@ class CrosswalkTests(TestCase):
         self.assertEqual(q_old.map_skill.code, "BOTH-MATH-U02-S01")
         self.assertEqual(report["rules"]["subskill-crosswalk.csv"], 1)
         self.assertTrue(report["unmapped"])  # nothing names the other legacy skills in this fixture
+
+    def test_never_saves_answers(self):
+        """Lane 6 updates knowledge from post_save on Answer; the crosswalk must not fire it."""
+        from django.db.models.signals import post_save, pre_save
+
+        fired = []
+        receiver = lambda sender, **kw: fired.append(kw["instance"])  # noqa: E731
+        for sig in (pre_save, post_save):
+            sig.connect(receiver, sender=Answer, weak=False)
+        try:
+            apply_crosswalk()
+            apply_crosswalk()
+        finally:
+            for sig in (pre_save, post_save):
+                sig.disconnect(receiver, sender=Answer)
+        self.assertEqual(fired, [])
 
     def test_dry_run_writes_nothing_and_second_run_changes_nothing(self):
         before = snapshot()

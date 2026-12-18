@@ -202,12 +202,12 @@ def _apply(units, skills, edges, tally, notes):
             tally.add("skills", "unchanged")
 
     # Prerequisites between course-map skills: exactly prerequisites.csv
-    have = {(p.from_skill.code, p.to_skill.code): p for p in SkillPrerequisite.objects.filter(
-        from_skill__code__isnull=False).select_related("from_skill", "to_skill")}
+    have = {(p.skill.code, p.prerequisite.code): p for p in SkillPrerequisite.objects.filter(
+        skill__code__isnull=False).select_related("skill", "prerequisite")}
     for key, strength in edges.items():
         p = have.get(key)
         if p is None:
-            SkillPrerequisite.objects.create(from_skill=rows[key[0]], to_skill=rows[key[1]], strength=strength)
+            SkillPrerequisite.objects.create(skill=rows[key[0]], prerequisite=rows[key[1]], strength=strength)
             tally.add("prerequisites", "created")
         elif p.strength != strength:
             p.strength = strength

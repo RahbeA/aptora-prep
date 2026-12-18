@@ -160,18 +160,18 @@ class Migration(migrations.Migration):
                     name='SkillPrerequisite',
                     fields=[
                         ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                        ('from_skill', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='prerequisite_links', to='learning.skill')),
-                        ('to_skill', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='dependent_links', to='learning.skill')),
+                        ('skill', models.ForeignKey(db_column='from_skill_id', on_delete=django.db.models.deletion.CASCADE, related_name='prerequisite_links', to='learning.skill')),
+                        ('prerequisite', models.ForeignKey(db_column='to_skill_id', on_delete=django.db.models.deletion.CASCADE, related_name='dependent_links', to='learning.skill')),
                     ],
                     options={
                         'db_table': 'learning_skill_prerequisites',
-                        'unique_together': {('from_skill', 'to_skill')},
+                        'unique_together': {('skill', 'prerequisite')},
                     },
                 ),
                 migrations.AlterField(
                     model_name='skill',
                     name='prerequisites',
-                    field=models.ManyToManyField(blank=True, related_name='unlocks', through='learning.SkillPrerequisite', through_fields=('from_skill', 'to_skill'), to='learning.skill'),
+                    field=models.ManyToManyField(blank=True, related_name='unlocks', through='learning.SkillPrerequisite', through_fields=('skill', 'prerequisite'), to='learning.skill'),
                 ),
             ],
             database_operations=[],
