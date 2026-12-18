@@ -102,12 +102,12 @@ ON, OFF = {"1", "true", "yes"}, {"0", "false", "no", "off"}
 
 
 def env_flag(env, name: str, default: str = "1") -> bool:
-    """A yes/no setting: "1", "true" or "yes" (any case) is on, anything else is off. A value that is neither
-    a known yes nor a known no ("0", "false", "no", "off") logs a warning, since it was probably a typo."""
-    raw = str(env.get(name, default)).strip().lower()
+    """A yes/no setting that fails closed: only "0", "false", "no" or "off" (any case) turn it off. Empty or unset
+    uses `default`. Any other value turns it on and logs a warning, since it was probably a typo."""
+    raw = str(env.get(name) or "").strip().lower() or str(default).strip().lower()
     if raw not in ON | OFF:
-        log.warning("%s=%r isn't a recognized yes/no value; treating it as off", name, raw[:20])
-    return raw in ON
+        log.warning("%s=%r isn't a recognized yes/no value; treating it as on", name, raw[:20])
+    return raw not in OFF
 
 
 def production_settings(env, firebase_auth_domain: str = "") -> dict:

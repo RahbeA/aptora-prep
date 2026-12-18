@@ -131,16 +131,28 @@ class SslRedirectFlagTests(SimpleTestCase):
             self.assertTrue(production_settings({"SECURE_SSL_REDIRECT": v})["SECURE_SSL_REDIRECT"], v)
         self.assertTrue(production_settings({})["SECURE_SSL_REDIRECT"])  # on unless set
 
-    def test_anything_else_is_off_and_unknown_values_warn(self):
+    def test_only_known_no_values_turn_it_off(self):
         from config.security import production_settings
 
-        for v in ("0", "false", "No", "off"):
+        for v in ("0", "false", "No", "off", " OFF "):
             with self.assertNoLogs("config.security", "WARNING"):
                 self.assertFalse(production_settings({"SECURE_SSL_REDIRECT": v})["SECURE_SSL_REDIRECT"], v)
-        for v in ("on", "2", "ture", ""):
+
+    def test_unknown_values_fail_closed_and_warn(self):
+        from config.security import production_settings
+
+        for v in ("on", "2", "ture", "nope", "disabled"):
             with self.assertLogs("config.security", "WARNING") as logs:
-                self.assertFalse(production_settings({"SECURE_SSL_REDIRECT": v})["SECURE_SSL_REDIRECT"], v)
+                self.assertTrue(production_settings({"SECURE_SSL_REDIRECT": v})["SECURE_SSL_REDIRECT"], v)
             self.assertIn("SECURE_SSL_REDIRECT", logs.output[0])
+
+    def test_empty_or_unset_keeps_the_default(self):
+        from config.security import env_flag
+
+        for env in ({}, {"X": ""}, {"X": "  "}):
+            with self.assertNoLogs("config.security", "WARNING"):
+                self.assertTrue(env_flag(env, "X"))
+                self.assertFalse(env_flag(env, "X", default="0"))
 
 
 class Round2SiteTests(TestCase):
@@ -234,3 +246,71 @@ class QuestionFeedbackKeyTests(TestCase):
         content.apply("question", q.slug, data)  # was a 500 on "²"
         q.refresh_from_db()
         self.assertEqual(q.choice_feedback, {"1": "plain"})
+
+
+class Round3BoundsTests(TestCase):
+    """#80 review round 3: typed numbers that used to 500 (bad digits, OverflowError, a smallint column)."""
+
+    @classmethod
+    def setUpTestData(cls):
+        load_content()
+
+    def test_audit_page_never_500s(self):
+        from django.core.cache import cache
+
+        from ops.tests import Base as OpsBase, make_admin
+
+        cache.clear()
+        ops = OpsBase()
+        ops.client, ops.owner = self.client, make_admin()
+        ops.sign_in()
+        for page in ("²", "1e3", "3.5", "-2", "0", "9" * 30, "٣", ""):
+            r = self.client.get("/api/ops/audit/", {"page": page})
+            self.assertEqual(r.status_code, 200, page)
+
+    def test_analytics_days_is_bounded(self):
+        from ops.analytics import window
+
+        for days in ("1" + "0" * 20, "-5", "x", "²"):
+            start, end = window({"days": days})
+            self.assertLessEqual(start, end)
+        start, end = window({"days": "99999"})
+        self.assertEqual((end - start).days, 3659)
+
+    def test_game_round_numbers(self):
+        from learning.content.games import GAMES
+        from learning.progress import record_round
+
+        user = make_user("g@example.com")
+        slug = GAMES[0][0]
+        for bad in (-5, "-5", "²", 10**20, "1e3", None):
+            record_round(user, slug, {"answered": bad, "correct": bad, "score": bad, "best_streak": bad})
+
+    def test_lesson_minutes_over_600_are_refused(self):
+        from learning.models import Lesson
+        from ops import content
+
+        lesson = Lesson.all_objects.select_related("chapter").first()
+        data = {"chapter": lesson.chapter.slug if hasattr(lesson.chapter, "slug") else lesson.chapter_id,
+                "title": lesson.title, "steps": lesson.steps, "skills": [], "minutes": 99999}
+        with self.assertRaisesMessage(ValueError, "600 or less"):
+            content.apply("lesson", lesson.slug, data)
+
+    def test_duplicate_feedback_keys_are_refused(self):
+        from learning.models import Question
+        from ops import content
+
+        q = Question.all_objects.filter(kind="mcq", skill__code__isnull=True).exclude(choices=[]).first()
+        data = {"skill": q.skill.slug, "difficulty": q.difficulty, "prompt": q.prompt, "explanation": q.explanation,
+                "choices": q.choices, "answer": 0, "type": "mcq", "choice_feedback": {"1": "a", "01": "b"}}
+        with self.assertRaisesMessage(ValueError, "only one feedback"):
+            content.apply("question", q.slug, data)
+
+    def test_learning_serializers_refuse_huge_and_non_ascii_numbers(self):
+        from learning import views
+
+        s = views.ActDxAnswerSerializer(data={"question": 1, "time_ms": 10**20})
+        self.assertFalse(s.is_valid())
+        self.assertIn("time_ms", s.errors)
+        for bad in ({"question": "٣"}, {"question": 2**40}, {"question": 1, "choice": "²"}):
+            self.assertFalse(views.ActDxAnswerSerializer(data=bad).is_valid(), bad)

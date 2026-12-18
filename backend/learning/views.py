@@ -10,6 +10,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from config.parsing import AsciiIntegerField, ascii_int
+
+INT_MAX = 2**31 - 1  # a Postgres integer column: anything larger can only be an error
 from config.permissions import IsStudent
 
 from . import courses, services
@@ -124,9 +126,9 @@ class AnswerValueField(serializers.Field):
 class SaveSerializer(serializers.Serializer):
     answers = serializers.DictField(child=AnswerValueField(), required=False)
     begin = serializers.BooleanField(required=False, default=False)
-    marked = serializers.ListField(child=serializers.IntegerField(), required=False)
-    current = serializers.IntegerField(min_value=0, required=False)
-    time_left = serializers.IntegerField(min_value=0, required=False)
+    marked = serializers.ListField(child=AsciiIntegerField(max_value=INT_MAX), required=False)
+    current = AsciiIntegerField(min_value=0, required=False, max_value=INT_MAX)
+    time_left = AsciiIntegerField(min_value=0, required=False, max_value=INT_MAX)
     elapsed = AsciiIntegerField(min_value=0, required=False, default=0)
 
 
@@ -248,11 +250,11 @@ class LessonView(StudentView):
 
 
 class LessonProgressSerializer(serializers.Serializer):
-    step = serializers.IntegerField(min_value=0, required=False)
+    step = AsciiIntegerField(min_value=0, required=False, max_value=INT_MAX)
     elapsed = AsciiIntegerField(min_value=0, required=False, default=0)
     bookmarked = serializers.BooleanField(required=False)
     notes = serializers.CharField(required=False, allow_blank=True, max_length=courses.MAX_NOTES, trim_whitespace=False)
-    watched = serializers.IntegerField(min_value=0, required=False)  # a video step's index
+    watched = AsciiIntegerField(min_value=0, required=False, max_value=INT_MAX)  # a video step's index
 
 
 class LessonProgressView(StudentView):
@@ -264,11 +266,11 @@ class LessonProgressView(StudentView):
 
 
 class LessonCheckSerializer(serializers.Serializer):
-    step = serializers.IntegerField(min_value=0)
-    choice = serializers.IntegerField(min_value=0, required=False)
+    step = AsciiIntegerField(min_value=0, max_value=INT_MAX)
+    choice = AsciiIntegerField(min_value=0, required=False, max_value=INT_MAX)
     response = serializers.JSONField(required=False)  # structured response for any question kind
-    confidence = serializers.IntegerField(min_value=1, max_value=3, required=False)
-    item = serializers.IntegerField(min_value=0, required=False)  # a practice question inside a video or trap step
+    confidence = AsciiIntegerField(min_value=1, max_value=3, required=False)
+    item = AsciiIntegerField(min_value=0, required=False, max_value=INT_MAX)  # a practice question inside a video or trap step
 
     def validate(self, data):
         if "choice" not in data and not isinstance(data.get("response"), dict):
@@ -342,13 +344,13 @@ class SaveQuestionView(StudentView):
 class StartSessionSerializer(serializers.Serializer):
     mode = serializers.ChoiceField(choices=PracticeSession.Mode.values, default="pick")
     skill = serializers.SlugField(required=False)
-    question = serializers.IntegerField(required=False)
+    question = AsciiIntegerField(required=False, max_value=INT_MAX)
     subject = serializers.CharField(required=False, max_length=40)
     focus = serializers.ChoiceField(choices=["weak", "mistakes", "new", "any"], required=False)
-    length = serializers.IntegerField(required=False)
+    length = AsciiIntegerField(required=False, max_value=INT_MAX)
     level = serializers.ChoiceField(choices=["mixed", "easy", "medium", "hard"], required=False)
     lesson = serializers.SlugField(required=False)  # mastery: the lesson and step whose settings to use
-    step = serializers.IntegerField(min_value=0, required=False)
+    step = AsciiIntegerField(min_value=0, required=False, max_value=INT_MAX)
 
 
 class StartSessionView(StudentView):
@@ -371,13 +373,13 @@ class SessionView(StudentView):
 
 
 class SessionAnswerSerializer(serializers.Serializer):
-    question = serializers.IntegerField()
-    choice = serializers.IntegerField(min_value=0, required=False, allow_null=True)
+    question = AsciiIntegerField(max_value=INT_MAX)
+    choice = AsciiIntegerField(min_value=0, required=False, allow_null=True, max_value=INT_MAX)
     text = serializers.CharField(required=False, allow_blank=True, max_length=40)
     response = serializers.JSONField(required=False)  # structured response for any question kind
-    confidence = serializers.IntegerField(min_value=1, max_value=3, required=False)
+    confidence = AsciiIntegerField(min_value=1, max_value=3, required=False)
     elapsed = AsciiIntegerField(min_value=0, required=False, default=0)
-    current = serializers.IntegerField(min_value=0, required=False)
+    current = AsciiIntegerField(min_value=0, required=False, max_value=INT_MAX)
 
 
 class SessionAnswerView(StudentView):
@@ -682,11 +684,11 @@ class ActDxBeginView(ActDxView):
 
 
 class ActDxAnswerSerializer(serializers.Serializer):
-    question = serializers.IntegerField()
-    choice = serializers.IntegerField(allow_null=True, required=False, default=None)
+    question = AsciiIntegerField(max_value=INT_MAX)
+    choice = AsciiIntegerField(allow_null=True, required=False, default=None, max_value=INT_MAX)
     guessed = serializers.BooleanField(required=False, default=False)
     flagged = serializers.BooleanField(required=False, default=False)
-    time_ms = serializers.IntegerField(allow_null=True, required=False, min_value=0, default=None)
+    time_ms = AsciiIntegerField(allow_null=True, required=False, min_value=0, max_value=24 * 3600 * 1000, default=None)
 
 
 class ActDxAnswerView(ActDxView):
@@ -811,12 +813,12 @@ class ActTestBeginView(ActTestView):
 
 
 class ActTestAnswerSerializer(serializers.Serializer):
-    question = serializers.IntegerField()
-    choice = serializers.IntegerField(min_value=0, allow_null=True, required=False)
+    question = AsciiIntegerField(max_value=INT_MAX)
+    choice = AsciiIntegerField(min_value=0, allow_null=True, required=False, max_value=INT_MAX)
     guessed = serializers.BooleanField(required=False, default=False)
     flagged = serializers.BooleanField(required=False, default=False)
-    time_ms = serializers.IntegerField(min_value=0, max_value=24 * 3600 * 1000, required=False, allow_null=True)
-    current = serializers.IntegerField(min_value=0, max_value=200, required=False)
+    time_ms = AsciiIntegerField(min_value=0, max_value=24 * 3600 * 1000, required=False, allow_null=True)
+    current = AsciiIntegerField(min_value=0, max_value=200, required=False)
 
 
 class ActTestAnswerView(ActTestView):

@@ -199,7 +199,7 @@ class AuditView(OpsView):
             resp = HttpResponse(buf.getvalue(), content_type="text/csv")
             resp["Content-Disposition"] = f'attachment; filename="aptora-audit-{timezone.localdate()}.csv"'
             return resp
-        page = max(1, int(p.get("page", 1) or 1))
+        page = min(ascii_int(p.get("page")) or 1, 100_000) or 1  # typed by hand: never a 500, never a huge OFFSET
         size = 50
         total = qs.count()
         items = qs[(page - 1) * size: page * size]
