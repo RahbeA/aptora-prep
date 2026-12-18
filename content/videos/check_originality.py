@@ -33,16 +33,21 @@ STOCK = set("""which choice is best for the underlined portion no change of foll
 what value if then x y is are be that this it as by with from at answer choices question questions passage
 paragraph sentence writer would should could want wants does do not of one two three four""".split())
 WORD = re.compile(r"[a-z0-9]+(?:'[a-z]+)?")
-MATH_RUN = re.compile(r"[0-9a-z()^*/+\-.=<>\u2264\u2265\u2260\u221a\u00b2\u00b3\u2212\u2013\u00d7\u00b7\[\] ]+")
+ABS = "\u01c0"  # stands in for abs( while words are split, then becomes "abs"
+SEP = "\x00"  # splits math runs; can never appear in math
+MATH_RUN = re.compile(r"[0-9a-z()^*/+\-.=<>\u2264\u2265\u2260\u221a\u01c0\u2212\u2013\u00d7\u00b7\[\] ]+")
+SUPERSCRIPTS = str.maketrans("\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079", "0123456789")
+SUP_RUN = re.compile("[\u2070\u00b9\u00b2\u00b3\u2074-\u2079]+")
+ABS_BARS = re.compile(r"\|(?=\S)([^|\n]{1,40}?)(?<=\S)\|")  # |2x - 8| but not a table cell like "| x |"
 RELATION = re.compile(r"<=|>=|!=|=|<|>")
 # short words that sit between math in a sentence ("x is 3", "f of x"); longer words split runs anyway
 GLUE = re.compile(r"\b(?:is|of|to|at|by|or|if|an|as|in|on|be|so|it|we|do|no|up|and|the|for|its|are|has)\b")
 UNICODE = {"\u2212": "-", "\u2013": "-", "\u00d7": "*", "\u00b7": "*", "\u2264": "<=", "\u2265": ">=",
-           "\u2260": "!=", "\u00b2": "^2", "\u00b3": "^3", "\u221a": "sqrt", "[": "(", "]": ")"}
+           "\u2260": "!=", "\u221a": "sqrt", ABS: "abs", "[": "(", "]": ")"}
 
 
 def norm_math(s):
-    s = s.lower()
+    s = SUP_RUN.sub(lambda m: "^" + m.group(0).translate(SUPERSCRIPTS), s.lower())
     for a, b in UNICODE.items():
         s = s.replace(a, b)
     return re.sub(r"\s+", "", s)
@@ -75,7 +80,10 @@ def corpus_text():
         elif f.suffix == ".py":
             t = f.read_text(encoding="utf-8", errors="ignore")
             # practice.py writes math with \\u escapes (\\u2212 for minus); decode them so they compare
-            parts.append(re.sub(r"\\\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), t))
+            t = re.sub(r"\\\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), t)
+            t = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), t)
+            # and writes line breaks inside prompts as \n; decode them so "\n2x" doesn't glue an n onto the math
+            parts.append(t.replace("\\n", "\n").replace("\\t", " "))
     return "\n".join(parts)
 
 
@@ -92,14 +100,17 @@ def _is_math(e):
 def math_runs(text):
     """The text's math runs, normalized. Short glue words and words of 3+ letters split runs, so prose
     never sticks to an equation ("equivalent to x^2-5x-24" gives x^2-5x-24)."""
-    t = GLUE.sub("|", re.sub(r"sqrt", "\u221a", text.lower()))
-    t = re.sub(r"[a-z]{3,}", "|", t)
+    t = SUP_RUN.sub(lambda m: "^" + m.group(0).translate(SUPERSCRIPTS), text.lower())
+    t = ABS_BARS.sub(ABS + r"(\1)", t)
+    t = t.replace("abs(", ABS + "(").replace("sqrt", "\u221a")
+    t = GLUE.sub(SEP, t)
+    t = re.sub(r"[a-z]{3,}", SEP, t)
     return [norm_math(m.group(0)) for m in MATH_RUN.finditer(t)]
 
 
 def corpus_math(raw):
-    """All corpus math runs joined by |, the same way equations() reads a scanned file."""
-    return "|".join(r.strip(".") for r in math_runs(raw) if r.strip("."))
+    """All corpus math runs joined by SEP, the same way equations() reads a scanned file."""
+    return SEP.join(r.strip(".") for r in math_runs(raw) if r.strip("."))
 
 
 def equations(text):
@@ -160,7 +171,7 @@ def scan(paths):
 
 
 def norm_math_words(s):
-    s = s.lower()
+    s = SUP_RUN.sub(lambda m: "^" + m.group(0).translate(SUPERSCRIPTS), s.lower())
     for a, b in UNICODE.items():
         s = s.replace(a, b)
     return s

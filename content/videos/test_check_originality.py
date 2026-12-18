@@ -14,7 +14,9 @@ What is the solution set of −5x + 7 ≥ −18?
 Simplify (4x² − 2x − 4) − (x² + 2x + 8).
 The graph of y = x² − 4x + 7 is shown.
 The circle x² + y² − 6x + 4y = 12 has radius r.
-A rectangle has area x² + 9x + 20 square feet."""
+A rectangle has area x² + 9x + 20 square feet.
+What is the sum of the solutions of |2x − 8| = 12?
+Simplify: (3x²)³ = 27x⁶."""
 
 PLANTS = [
     ("Solve 3(x - 4) = 2x + 5. What is x?", "3(x-4)=2x+5"),
@@ -24,6 +26,9 @@ PLANTS = [
     ("Graph y = x^2 - 4x + 7 in Desmos.", "y=x^2-4x+7"),
     ("Find the radius of x^2 + y^2 - 6x + 4y = 12.", "x^2+y^2-6x+4y=12"),
     ("Its area is x^2 + 9x + 20.", "x^2+9x+20"),
+    ("Solve |2x - 8| = 12 with two cases.", "abs(2x-8)=12"),
+    ("Solve abs(2x - 8) = 12 in Desmos.", "abs(2x-8)=12"),
+    ("The result is (3x^2)^3 = 27x^6 here.", "(3x^2)^3=27x^6"),
 ]
 
 
@@ -40,7 +45,7 @@ class Plants(unittest.TestCase):
 
     def test_words_do_not_glue_onto_math(self):
         self.assertNotIn("equivalent", self.c_math)
-        self.assertIn("|x^2-5x-24", self.c_math)
+        self.assertIn(co.SEP + "x^2-5x-24", self.c_math)
 
     def test_whole_terms_only(self):
         self.assertFalse(co.in_corpus("x^2-5x-2", self.c_math))
@@ -50,6 +55,16 @@ class Plants(unittest.TestCase):
         for text in ("Solve 3(x - 5) = 2x + 9.", "Graph y = x^2 - 6x + 11."):
             for e in co.equations(text):
                 self.assertFalse(co.in_corpus(e, self.c_math), e)
+
+    def test_table_cells_are_not_absolute_values(self):
+        for e in co.equations("| x | 0 | 1 |\n| f(x) | 2x + 3 | 5 |"):
+            self.assertNotIn("abs", e)
+
+    def test_real_corpus_decodes_python_line_breaks(self):
+        c_math = co.corpus_math(co.corpus_text())
+        # practice.py writes "4x \u2212 3y = 5\\n2x + 6y = 10"; the \\n must not glue an n onto 2x
+        self.assertTrue(co.in_corpus("2x+6y=10", c_math))
+        self.assertFalse(co.in_corpus("n2x+6y=10", c_math))
 
     def test_directories_expand(self):
         with tempfile.TemporaryDirectory() as d:
