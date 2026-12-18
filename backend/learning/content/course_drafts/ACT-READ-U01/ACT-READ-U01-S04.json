@@ -1,0 +1,554 @@
+{
+  "slug": "act-read-summarizing-ideas-across-a-text",
+  "title": "Summarizing ideas across a text",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "ACT-READ-U01",
+  "skill_ids": [
+    "ACT-READ-U01-S04"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-reading-lens"
+  ],
+  "videos": [
+    "ACT-READ-U01-S04-EXP-01",
+    "ACT-READ-U01-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A summary covers the whole text, not its most vivid part.",
+      "code": "too_narrow",
+      "body": "Summary questions ask what the whole passage says. Wrong choices often restate one striking paragraph accurately, so they feel safe. A good summary hits the main point of every part, in proportion.",
+      "wrong": [
+        {
+          "m": "Passage: a library lends tools, explains why borrowing makes sense, then describes wider effects.",
+          "note": "three parts"
+        },
+        {
+          "m": "\"A karaoke machine went unused for months.\"",
+          "note": "one detail"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "\"A library's tool shelf proved popular because borrowing saves money and space, and it drew people into other services.\"",
+          "note": "covers every part"
+        }
+      ],
+      "fix": [
+        "Write a few words for each paragraph as you read.",
+        {
+          "t": "Join them",
+          "d": "one sentence that covers every paragraph"
+        },
+        "Match a choice to your sentence, not to a phrase you remember.",
+        "Cross out choices that cover one part, add claims, or go further than the author."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Summarize paragraph by paragraph, then join.",
+      "body": [
+        "A summary restates the main points of a text in fewer words. It covers every part of the passage and adds nothing the passage doesn't say.",
+        "**Paragraph notes:** after each paragraph, jot down its job in a few words (introduces, explains why, gives a doubt). Then join the notes into one sentence.",
+        "Wrong choices are usually **too narrow** (one paragraph), **from the wrong part** (a detail treated as the point), **extreme** (stronger than the author), or **out of scope** (something the passage never discusses)."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Choice",
+            "Verdict"
+          ],
+          "rows": [
+            [
+              "accurate, but covers one paragraph",
+              "too narrow"
+            ],
+            [
+              "stronger than the author's wording",
+              "extreme"
+            ],
+            [
+              "mentions something the passage never discusses",
+              "out of scope"
+            ],
+            [
+              "covers each part in proportion",
+              "right"
+            ]
+          ]
+        }
+      },
+      "aside": "When a passage presents a debate, the summary has to include both sides and where the author lands, not just the most exciting claim."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Summarizing ideas across a text",
+      "provider": "mux",
+      "video_id": "ACT-READ-U01-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "A summary covers every part of the passage.",
+        "Note each paragraph's job in a few words.",
+        "Join the notes into one sentence before reading the choices.",
+        "Wrong: too narrow, extreme, or out of scope.",
+        "For a debate, include both sides and where the author lands."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Join the paragraph notes.",
+      "setup": {
+        "lines": [
+          "(This passage describes a made-up study written for practice. The people and results are invented.) When the Fairview Public Library added a shelf of power drills, ladders and sewing machines, some staff members worried that nobody would use it. Within a year, the tools were checked out more often than most new novels.\n\nThe idea behind a \"library of things\" is simple. Most households need a ladder a few times a year and a pressure washer perhaps once. Buying them means paying for equipment that sits in a garage, and storing it means giving up space that many apartment dwellers don't have. Borrowing spreads the cost across a whole town.\n\nThe shelf has brought other changes too. Librarians report that people who came only for a drill now stay for a repair class or sign up for a library card for their children. Not every item has worked: a karaoke machine sat unused for months. But the head librarian says the lesson is clear. A library, she argues, is not a building full of books so much as a place where a community shares what it owns.",
+          "Which choice best summarizes the passage?",
+          "A. Borrowing tools saves households money and storage space.",
+          "B. A library's tool-lending shelf has been popular because borrowing saves money and space, and it has drawn people into the library's other services.",
+          "C. Libraries should stop buying novels and lend only equipment.",
+          "D. A karaoke machine at the library went unused for months."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Note paragraph 1.",
+          "m": "the tool shelf was a surprise hit"
+        },
+        {
+          "t": "Note paragraph 2.",
+          "m": "why: borrowing saves money and space"
+        },
+        {
+          "t": "Note paragraph 3.",
+          "m": "wider effects; a library shares what a community owns"
+        },
+        {
+          "t": "Check A and D.",
+          "m": "A covers paragraph 2 only; D is one detail. C goes far beyond the passage."
+        },
+        {
+          "t": "Answer",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Include both sides of a debate.",
+      "setup": {
+        "lines": [
+          "Beneath a forest floor, the roots of many trees are wrapped in threads of fungi. These threads, far thinner than a human hair, spread through the soil and connect one root system to another.\n\nThe partnership benefits both sides. The fungi gather water and minerals that roots can't reach and pass them to the trees. In return, the trees feed the fungi sugars made from sunlight.\n\nSome researchers have gone further, suggesting that trees use these networks to share sugar with seedlings growing in deep shade, as if older trees were caring for younger ones. That idea has spread widely in books and films. Other scientists urge caution. They point out that most of the experiments were small, that sugar moving through a network doesn't prove that a tree is sending it on purpose, and that the fungi may simply keep much of what passes through them. For now, the trade between fungi and roots is well established; the idea of trees caring for one another is still being tested.",
+          "Which choice best summarizes the passage?",
+          "A. Trees deliberately feed their seedlings through fungal networks.",
+          "B. Fungal threads are thinner than a human hair.",
+          "C. Fungi and tree roots clearly trade water and minerals for sugar, but the claim that trees use the network to care for each other is still uncertain.",
+          "D. Fungi harm trees by keeping most of the sugar."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Note the parts.",
+          "m": "the network exists; a clear trade; a popular idea and doubts about it"
+        },
+        {
+          "t": "Where does the author land?",
+          "m": "trade established, caring still being tested"
+        },
+        {
+          "t": "Check A.",
+          "m": "States the disputed idea as fact: extreme."
+        },
+        {
+          "t": "Check D.",
+          "m": "The passage says fungi may keep some sugar, not that they harm trees."
+        },
+        {
+          "t": "Answer",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Summarizing ideas across a text: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-READ-U01-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a passage describes a town's first bike-share, the early complaints about broken bikes, and how ridership doubled after repairs.",
+        "Notes: launch, problems, recovery.",
+        "\"Riders complained about broken bikes\" covers only the middle.",
+        "Best: \"After early problems with broken bikes, the town's bike-share recovered and ridership doubled.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u01-s04-check-tools-p3"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u01-s04-check-tools-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u01-s04-check-fungi-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u01-s04-check-fungi-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Summary check",
+      "skills": [
+        "ACT-READ-U01-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Summarizing ideas across a text",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Notes",
+              "d": "a few words per paragraph"
+            },
+            {
+              "t": "Join",
+              "d": "one sentence covering every paragraph"
+            },
+            {
+              "t": "Too narrow",
+              "d": "one part, even if accurate"
+            },
+            {
+              "t": "Extreme",
+              "d": "stronger than the author"
+            },
+            {
+              "t": "Out of scope",
+              "d": "something never discussed"
+            },
+            {
+              "t": "Debates",
+              "d": "both sides plus where the author lands"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-READ-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s04-check-tools-p3",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Which choice best summarizes the third paragraph?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) When the Fairview Public Library added a shelf of power drills, ladders and sewing machines, some staff members worried that nobody would use it. Within a year, the tools were checked out more often than most new novels.\n\nThe idea behind a \"library of things\" is simple. Most households need a ladder a few times a year and a pressure washer perhaps once. Buying them means paying for equipment that sits in a garage, and storing it means giving up space that many apartment dwellers don't have. Borrowing spreads the cost across a whole town.\n\nThe shelf has brought other changes too. Librarians report that people who came only for a drill now stay for a repair class or sign up for a library card for their children. Not every item has worked: a karaoke machine sat unused for months. But the head librarian says the lesson is clear. A library, she argues, is not a building full of books so much as a place where a community shares what it owns.",
+      "choices": [
+        "The tool shelf has drawn people into other library services, even though not every item caught on, and it shows a library is a place for sharing what a community owns.",
+        "A karaoke machine sat unused for months.",
+        "Apartment dwellers don't have room to store tools.",
+        "The library plans to stop lending books."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "too_narrow",
+        "2": "wrong_part",
+        "3": "out_of_scope"
+      },
+      "explanation": "The third paragraph describes the shelf's wider effects (repair classes, new library cards), notes one failure, and ends with the head librarian's view. A covers that.",
+      "feedback": {
+        "1": "One detail, not the paragraph's point.",
+        "2": "This comes from the second paragraph.",
+        "3": "The passage never says this."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s04-check-tools-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Put these notes in the order the passage presents them.",
+      "data": {
+        "items": [
+          "Borrowing saves households money and storage space.",
+          "The tool shelf became more popular than many new novels.",
+          "A library is a place where a community shares what it owns.",
+          "Tool borrowers started using other library services."
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "trap": "wrong_part"
+      },
+      "explanation": "Paragraph 1: the shelf's surprising popularity. Paragraph 2: why borrowing makes sense. Paragraph 3: wider effects, then the closing idea about what a library is."
+    },
+    {
+      "skill_id": "ACT-READ-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s04-check-fungi-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Tap the sentence that best sums up the whole passage.",
+      "data": {
+        "prompt": "Tap the sentence that best sums up the whole passage.",
+        "sentences": [
+          "Beneath a forest floor, the roots of many trees are wrapped in threads of fungi.",
+          "The partnership benefits both sides.",
+          "That idea has spread widely in books and films.",
+          "For now, the trade between fungi and roots is well established; the idea of trees caring for one another is still being tested."
+        ]
+      },
+      "key": {
+        "sentences": [
+          3
+        ],
+        "trap": "too_narrow"
+      },
+      "explanation": "The last sentence pulls together both halves: the trade that's established and the caring idea that isn't. The others each cover one part."
+    },
+    {
+      "skill_id": "ACT-READ-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s04-check-fungi-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "A student summarized the fungi passage. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "Beneath a forest floor, the roots of many trees are wrapped in threads of fungi. These threads, far thinner than a human hair, spread through the soil and connect one root system to another.\n\nThe partnership benefits both sides. The fungi gather water and minerals that roots can't reach and pass them to the trees. In return, the trees feed the fungi sugars made from sunlight.\n\nSome researchers have gone further, suggesting that trees use these networks to share sugar with seedlings growing in deep shade, as if older trees were caring for younger ones. That idea has spread widely in books and films. Other scientists urge caution. They point out that most of the experiments were small, that sugar moving through a network doesn't prove that a tree is sending it on purpose, and that the fungi may simply keep much of what passes through them. For now, the trade between fungi and roots is well established; the idea of trees caring for one another is still being tested.",
+            "Which choice best summarizes the passage?",
+            "A. Trees use fungal networks to care for their young.",
+            "B. Fungi trade minerals for sugar with trees, but whether trees share with each other on purpose is unproven.",
+            "C. Fungi threads are thinner than a hair.",
+            "D. Films about forests are often inaccurate."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Paragraphs 1 and 2 describe the network and the trade.",
+            "m": "the trade"
+          },
+          {
+            "t": "Paragraph 3 introduces the idea that trees care for seedlings.",
+            "m": "the caring idea"
+          },
+          {
+            "t": "The caring idea is the most surprising, so it's the summary: A.",
+            "m": "A"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "B: paragraph 3 also gives scientists' doubts, and the last sentence says the caring idea is still being tested. A summary must include that.",
+        "trap": "extreme"
+      },
+      "explanation": "Steps 1 and 2 are right. Step 3 picks the most exciting claim and drops the doubts the passage gives, so A states as fact what the author calls untested."
+    },
+    {
+      "skill_id": "ACT-READ-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s04-mastery-tools",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "Which choice best describes how the passage is organized?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) When the Fairview Public Library added a shelf of power drills, ladders and sewing machines, some staff members worried that nobody would use it. Within a year, the tools were checked out more often than most new novels.\n\nThe idea behind a \"library of things\" is simple. Most households need a ladder a few times a year and a pressure washer perhaps once. Buying them means paying for equipment that sits in a garage, and storing it means giving up space that many apartment dwellers don't have. Borrowing spreads the cost across a whole town.\n\nThe shelf has brought other changes too. Librarians report that people who came only for a drill now stay for a repair class or sign up for a library card for their children. Not every item has worked: a karaoke machine sat unused for months. But the head librarian says the lesson is clear. A library, she argues, is not a building full of books so much as a place where a community shares what it owns.",
+      "choices": [
+        "It argues against libraries, then admits they have some uses.",
+        "It lists the tools on the shelf from most to least popular.",
+        "It compares two libraries and explains why one is better.",
+        "It reports a surprising success, explains why it worked, then describes its wider effects."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "contradicts_text",
+        "1": "not_in_passage",
+        "2": "not_in_passage"
+      },
+      "explanation": "Paragraph 1: the surprise hit. Paragraph 2: why borrowing makes sense. Paragraph 3: wider effects and a closing view. D follows that order.",
+      "feedback": {
+        "0": "The passage is favorable to the library throughout.",
+        "1": "It never ranks the tools.",
+        "2": "Only one library is described."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s04-mastery-fungi",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "Which choice best describes the author's view of the idea that trees care for one another?",
+      "passage": "Beneath a forest floor, the roots of many trees are wrapped in threads of fungi. These threads, far thinner than a human hair, spread through the soil and connect one root system to another.\n\nThe partnership benefits both sides. The fungi gather water and minerals that roots can't reach and pass them to the trees. In return, the trees feed the fungi sugars made from sunlight.\n\nSome researchers have gone further, suggesting that trees use these networks to share sugar with seedlings growing in deep shade, as if older trees were caring for younger ones. That idea has spread widely in books and films. Other scientists urge caution. They point out that most of the experiments were small, that sugar moving through a network doesn't prove that a tree is sending it on purpose, and that the fungi may simply keep much of what passes through them. For now, the trade between fungi and roots is well established; the idea of trees caring for one another is still being tested.",
+      "choices": [
+        "The author rejects it as a myth spread by films.",
+        "The author says it has been proved by experiments.",
+        "The author doesn't mention it.",
+        "The author treats it as an open question that still needs testing."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "extreme",
+        "1": "contradicts_text",
+        "2": "contradicts_text"
+      },
+      "explanation": "The last sentence says the idea \"is still being tested.\" The author neither accepts nor rejects it.",
+      "feedback": {
+        "0": "The author reports doubts but doesn't call it a myth.",
+        "1": "The passage says the experiments were small and the idea is still being tested.",
+        "2": "The whole third paragraph is about it."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s04-mastery-fungi-p3",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "Which choice best summarizes the third paragraph?",
+      "passage": "Beneath a forest floor, the roots of many trees are wrapped in threads of fungi. These threads, far thinner than a human hair, spread through the soil and connect one root system to another.\n\nThe partnership benefits both sides. The fungi gather water and minerals that roots can't reach and pass them to the trees. In return, the trees feed the fungi sugars made from sunlight.\n\nSome researchers have gone further, suggesting that trees use these networks to share sugar with seedlings growing in deep shade, as if older trees were caring for younger ones. That idea has spread widely in books and films. Other scientists urge caution. They point out that most of the experiments were small, that sugar moving through a network doesn't prove that a tree is sending it on purpose, and that the fungi may simply keep much of what passes through them. For now, the trade between fungi and roots is well established; the idea of trees caring for one another is still being tested.",
+      "choices": [
+        "Some researchers think trees share sugar with seedlings, but other scientists point out weaknesses in that evidence.",
+        "Trees share sugar with seedlings in deep shade.",
+        "Fungi keep most of the sugar that passes through them.",
+        "Most forest experiments are too small to be useful."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "contradicts_text",
+        "2": "extreme",
+        "3": "extreme"
+      },
+      "explanation": "The third paragraph sets out a popular claim and the doubts about it. A captures both.",
+      "feedback": {
+        "1": "Stated as fact, which the paragraph doesn't do.",
+        "2": "The passage says fungi may keep much of it, not that they do.",
+        "3": "The passage says most of those experiments were small, not that forest experiments are useless."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s04-mastery-tools-close",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "Which choice best summarizes the passage's overall view of the tool shelf?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) When the Fairview Public Library added a shelf of power drills, ladders and sewing machines, some staff members worried that nobody would use it. Within a year, the tools were checked out more often than most new novels.\n\nThe idea behind a \"library of things\" is simple. Most households need a ladder a few times a year and a pressure washer perhaps once. Buying them means paying for equipment that sits in a garage, and storing it means giving up space that many apartment dwellers don't have. Borrowing spreads the cost across a whole town.\n\nThe shelf has brought other changes too. Librarians report that people who came only for a drill now stay for a repair class or sign up for a library card for their children. Not every item has worked: a karaoke machine sat unused for months. But the head librarian says the lesson is clear. A library, she argues, is not a building full of books so much as a place where a community shares what it owns.",
+      "choices": [
+        "Libraries should charge fees for borrowing tools.",
+        "Because people no longer read, libraries must lend other things.",
+        "The tool shelf has been a success for the library, even though not every item worked.",
+        "The library's staff was wrong to doubt the shelf, and the shelf has replaced the library's book collection."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "out_of_scope",
+        "1": "contradicts_text",
+        "3": "extreme"
+      },
+      "explanation": "The passage reports a success with one admitted failure. C states that without adding claims.",
+      "feedback": {
+        "0": "Fees are never discussed.",
+        "1": "The passage never says people stopped reading.",
+        "3": "The first half is fair, but nothing says the books were replaced."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u01-s04-mastery-fungi-p2",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "Which choice best summarizes the second paragraph?",
+      "passage": "Beneath a forest floor, the roots of many trees are wrapped in threads of fungi. These threads, far thinner than a human hair, spread through the soil and connect one root system to another.\n\nThe partnership benefits both sides. The fungi gather water and minerals that roots can't reach and pass them to the trees. In return, the trees feed the fungi sugars made from sunlight.\n\nSome researchers have gone further, suggesting that trees use these networks to share sugar with seedlings growing in deep shade, as if older trees were caring for younger ones. That idea has spread widely in books and films. Other scientists urge caution. They point out that most of the experiments were small, that sugar moving through a network doesn't prove that a tree is sending it on purpose, and that the fungi may simply keep much of what passes through them. For now, the trade between fungi and roots is well established; the idea of trees caring for one another is still being tested.",
+      "choices": [
+        "Fungi damage roots by taking their sugar.",
+        "Roots can reach water that fungi cannot.",
+        "Trees and fungi help each other: fungi supply water and minerals, and trees supply sugar.",
+        "Fungi make sugar from sunlight."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "contradicts_text",
+        "1": "contradicts_text",
+        "3": "contradicts_text"
+      },
+      "explanation": "The second paragraph describes a two-way trade. C states it.",
+      "feedback": {
+        "0": "The paragraph says the partnership benefits both sides.",
+        "1": "It's the reverse: fungi reach water roots can't.",
+        "3": "Trees make the sugar from sunlight, not fungi."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What does a good summary cover?",
+      "back": "Every part of the passage, in proportion, adding nothing."
+    },
+    {
+      "front": "How to build one?",
+      "back": "Note each paragraph's job, then join the notes into one sentence."
+    },
+    {
+      "front": "Too narrow?",
+      "back": "An accurate choice that covers only one paragraph or detail."
+    },
+    {
+      "front": "Summarizing a debate?",
+      "back": "Include both sides and where the author lands."
+    },
+    {
+      "front": "Extreme choice?",
+      "back": "States more strongly than the author, like turning \"still being tested\" into fact."
+    }
+  ]
+}

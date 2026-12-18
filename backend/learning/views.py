@@ -850,7 +850,8 @@ class ActTestGraphView(ActTestView):
 
     # The site-wide DATA_UPLOAD_MAX_MEMORY_SIZE (16 KB) would refuse a busy graph before save_graph sees it, so
     # this view reads its own body with a larger cap. save_graph still holds the state to GRAPH_MAX_CHARS.
-    MAX_BODY = 256 * 1024
+    # Room for a full-size state (GRAPH_MAX_CHARS characters) sent as UTF-8, up to 3 bytes each, plus the envelope.
+    MAX_BODY = 3 * act_runner.GRAPH_MAX_CHARS + 4096
 
     def put(self, request, pk):
         try:
