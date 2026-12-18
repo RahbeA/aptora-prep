@@ -6,11 +6,27 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
+from accounts import attribution
+
 from .models import WaitlistSignup
 from .notify import notify_new_signup
 from .serializers import WaitlistSignupSerializer
 
 logger = logging.getLogger(__name__)
+
+
+def waitlist_attribution(request, data):
+    """First-touch values from the body (the form sends them), else from the same-site cookie.
+
+    The body's `ref` is also accepted under its older name `referred_by_code`.
+    """
+    body = {name: data.get(name) for name in attribution.FIELDS}
+    body["ref"] = body["ref"] or data.get("referred_by_code")
+    found = attribution.clean(body)
+    if not any(found.values()):
+        found = attribution.from_cookie(request)
+    found["referred_by_code"] = found.pop("ref")
+    return found
 
 
 class WaitlistSignupView(APIView):
@@ -40,6 +56,7 @@ class WaitlistSignupView(APIView):
             )
 
         fields = dict(serializer.validated_data)
+        fields.update(waitlist_attribution(request, data))
         email = fields.pop("email")
         # get_or_create is safe against double clicks thanks to the unique constraint.
         signup, created = WaitlistSignup.objects.get_or_create(email=email, defaults=fields)

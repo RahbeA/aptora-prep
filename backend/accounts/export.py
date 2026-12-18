@@ -9,6 +9,14 @@ def _iso(v):
     return v.isoformat() if v else None
 
 
+def _signup_source(user):
+    from .attribution import FIELDS
+    from .models import SignupSource
+
+    src = SignupSource.objects.filter(user=user).first()
+    return src and {**{f: getattr(src, f) for f in FIELDS}, "created_at": _iso(src.created_at)}
+
+
 def export_data(user):
     from family.models import ParentLink
     from learning import models as m
@@ -22,6 +30,7 @@ def export_data(user):
             "joined": _iso(user.date_joined), "settings": prefs_mod.effective(profile),
             "google_account": user.google_identity.email if hasattr(user, "google_identity") else None,
         },
+        "signup_source": _signup_source(user),
         "notifications": [
             {"title": n.title, "body": n.body, "created_at": _iso(n.created_at), "read_at": _iso(n.read_at)}
             for n in Notification.objects.filter(user=user)
