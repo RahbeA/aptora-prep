@@ -42,7 +42,13 @@ def validate_behaviors(value):
 
 
 def _codes(skills):
-    return sorted(s.code for s in skills if s.code)
+    """Course-map codes for these skills. A legacy skill counts as the course-map skill it maps to."""
+    codes = set()
+    for s in skills:
+        code = s.code or (s.map_skill.code if s.map_skill_id else None)
+        if code:
+            codes.add(code)
+    return sorted(codes)
 
 
 class Difficulty(models.TextChoices):
@@ -115,7 +121,7 @@ class Domain(models.Model):
 
     @property
     def skill_ids(self):
-        return _codes(self.skills.all())
+        return _codes(self.skills.select_related("map_skill"))
 
 
 class UnitPlacement(models.Model):
@@ -500,7 +506,7 @@ class Lesson(models.Model):
 
     @property
     def skill_ids(self):
-        return _codes(self.skills.all())
+        return _codes(self.skills.select_related("map_skill"))
 
 
 class Video(models.Model):
@@ -518,6 +524,7 @@ class Video(models.Model):
         TRAP = "TRAP", "Trap"
 
     class Status(models.TextChoices):
+        PLANNED = "planned", "Planned (no spec yet)"
         SPEC_READY = "spec_ready", "Spec ready"
         SCRIPTED = "scripted", "Scripted"
         RENDERED = "rendered", "Rendered"
@@ -539,7 +546,7 @@ class Video(models.Model):
     priority = models.PositiveSmallIntegerField(null=True, blank=True)  # 1 launch ... 4 nice to have
     depends_on = models.JSONField(default=list, blank=True)  # video_ids
     # Generation fields: only the manifest sets these.
-    status = models.CharField(max_length=12, choices=Status.choices, default=Status.SPEC_READY)
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.PLANNED)
     spec_path = models.CharField(max_length=200, blank=True)
     mux_playback_id = models.CharField(max_length=100, blank=True)
     updated_at = models.DateField(null=True, blank=True)  # the manifest's date of the last status change
@@ -553,11 +560,12 @@ class Video(models.Model):
 
     @property
     def skill_ids(self):
-        return _codes(self.skills.all())
+        return _codes(self.skills.select_related("map_skill"))
 
     @property
     def playable(self):
-        return bool(self.mux_playback_id) and self.status != self.Status.RETIRED
+        """Only published videos play in lessons."""
+        return bool(self.mux_playback_id) and self.status == self.Status.PUBLISHED
 
     @classmethod
     def is_manifest_id(cls, value):

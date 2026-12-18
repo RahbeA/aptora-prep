@@ -206,26 +206,41 @@ class CrosswalkTests(TestCase):
         legacy = Skill.objects.get(slug="sat-central-ideas")
         self.assertEqual(legacy.map_skill.code, "BOTH-READ-U01-S01")
 
-    def test_fallbacks_and_skipped_example_rows(self):
-        bank = Question.all_objects.filter(form_section__isnull=True, diagnostic_module__isnull=True).order_by("id")
-        q_sub, q_old = bank[0], bank[1]
+    def test_fallbacks_example_rows_and_recomputing(self):
+        bank = list(Question.all_objects.filter(form_section__isnull=True, diagnostic_module__isnull=True).order_by("id"))
+        q_sub, q_old = bank[0], next(q for q in bank[1:] if q.skill_id != bank[0].skill_id)
+        q_ex = next(q for q in bank if q.skill_id not in (q_sub.skill_id, q_old.skill_id))
         Question.all_objects.filter(pk=q_sub.pk).update(subskill_code="test.sub")
-        with TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            with (root / "question-skill-map.csv").open("w", newline="") as f:
-                w = csv.writer(f)
-                w.writerow(["question_slug", "source", "subskill_code", "old_skill_slug", "skill_id", "secondary_skill_ids", "rule"])
-                w.writerow([q_old.slug, "example", "", "", "ACT-SCI-U01-S01", "", "x"])  # example rows are ignored
-                w.writerow(["ex-missing", "example", "", "", "NOT-A-SKILL", "", "x"])
-            (root / "subskill-crosswalk.csv").write_text("subskill_code,new_skill_id,notes\ntest.sub,ACT-MATH-U01-S02,\n")
-            (root / "skill-crosswalk.csv").write_text(f"old_skill_slug,new_skill_id,notes\n{q_old.skill.slug},BOTH-MATH-U02-S01,\n")
-            report = apply_crosswalk(root)
-        q_sub.refresh_from_db()
-        q_old.refresh_from_db()
-        self.assertEqual(q_sub.map_skill.code, "ACT-MATH-U01-S02")
-        self.assertEqual(q_old.map_skill.code, "BOTH-MATH-U02-S01")
+
+        def crosswalk(sub_target):
+            with TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                with (root / "question-skill-map.csv").open("w", newline="") as f:
+                    w = csv.writer(f)
+                    w.writerow(["question_slug", "source", "subskill_code", "old_skill_slug", "skill_id", "secondary_skill_ids", "rule"])
+                    w.writerow([q_ex.slug, "example", "", "", "ACT-SCI-U01-S01", "", "x"])  # used: the question exists
+                    w.writerow(["ex-missing", "example", "", "", "ACT-SCI-U01-S02", "", "x"])  # skipped quietly
+                (root / "subskill-crosswalk.csv").write_text(f"subskill_code,new_skill_id,notes\ntest.sub,{sub_target},\n")
+                (root / "skill-crosswalk.csv").write_text(f"old_skill_slug,new_skill_id,notes\n{q_old.skill.slug},BOTH-MATH-U02-S01,\n")
+                return apply_crosswalk(root)
+
+        report = crosswalk("ACT-MATH-U01-S02")
+        code = lambda q: Question.all_objects.get(pk=q.pk).map_skill.code  # noqa: E731
+        self.assertEqual((code(q_sub), code(q_old), code(q_ex)), ("ACT-MATH-U01-S02", "BOTH-MATH-U02-S01", "ACT-SCI-U01-S01"))
         self.assertEqual(report["rules"]["subskill-crosswalk.csv"], 1)
+        self.assertNotIn("question ex-missing", report["not_in_db"])
         self.assertTrue(report["unmapped"])  # nothing names the other legacy skills in this fixture
+        crosswalk("ACT-MATH-U01-S03")  # a later crosswalk fix reaches fallback-tagged questions
+        self.assertEqual(code(q_sub), "ACT-MATH-U01-S03")
+
+    def test_loaded_lessons_list_course_map_skills(self):
+        apply_crosswalk()
+        lessons = list(Lesson.all_objects.prefetch_related("skills"))
+        self.assertTrue(lessons)
+        for lesson in lessons:
+            want = sorted({s.map_skill.code for s in Skill.objects.filter(lessons=lesson).select_related("map_skill") if s.map_skill_id})
+            self.assertTrue(want, lesson.slug)
+            self.assertEqual(lesson.skill_ids, want)
 
     def test_never_saves_answers(self):
         """Lane 6 updates knowledge from post_save on Answer; the crosswalk must not fire it."""
@@ -305,6 +320,16 @@ class VideoManifestTests(TestCase):
         self.assertEqual(tally.changes(), 0)
         self.assertEqual(snapshot(), after)
 
+    def test_planned_is_valid_and_never_plays_and_empty_status_is_rejected(self):
+        write_manifest(self.path, [video_row(status="planned", spec_path="", mux_playback_id="Mux01")])
+        import_manifest(self.path)
+        v = Video.objects.get()
+        self.assertEqual(v.status, "planned")
+        self.assertFalse(v.playable)
+        write_manifest(self.path, [video_row(status="")])
+        with self.assertRaises(CommandError):
+            import_manifest(self.path)
+
     def test_generation_fields_come_from_the_manifest_and_rows_are_never_deleted(self):
         write_manifest(self.path, [video_row(), video_row("BOTH-MATH-U02-S01-WALK-01")])
         import_manifest(self.path)
@@ -369,6 +394,9 @@ class LessonVideoSlotTests(TestCase):
         import_manifest(self.path)
         self.assertEqual(self.slot()["video_id"], "")  # in the manifest, not uploaded yet
         write_manifest(self.path, [video_row(self.VID, status="uploaded", mux_playback_id="PlaybackXyz123")])
+        import_manifest(self.path)
+        self.assertEqual(self.slot()["video_id"], "")  # uploaded is not published yet
+        write_manifest(self.path, [video_row(self.VID, status="published", mux_playback_id="PlaybackXyz123")])
         import_manifest(self.path)
         self.assertEqual(self.slot()["video_id"], "PlaybackXyz123")
         write_manifest(self.path, [video_row(self.VID, status="retired", mux_playback_id="PlaybackXyz123")])

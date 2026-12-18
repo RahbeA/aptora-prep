@@ -70,7 +70,9 @@ def course_order(units, test, hard_edges=()):
             ready = next(u for u in ordered if u["unit_id"] not in placed)
         out.append(ready)
         placed.add(ready["unit_id"])
-    return out
+    # Whole-test units stay pinned: U90 first and U99 last, whatever the sort did.
+    return ([u for u in out if u["number"] == "90"] + [u for u in out if u["number"] not in ("90", "99")]
+            + [u for u in out if u["number"] == "99"])
 
 
 def parse_map(root):

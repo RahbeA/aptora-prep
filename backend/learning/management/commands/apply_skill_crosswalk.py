@@ -4,10 +4,10 @@
 
 Run import_course_map first. For each question:
   1. question-skill-map.csv (by question slug) sets `map_skill` and exactly its `secondary_skills`.
-     Rows with source=example are skipped (DEBUG-only questions that may not exist).
-  2. Otherwise, a question that has no `map_skill` yet gets one from: its own skill if that is already a
-     course-map skill, else subskill-crosswalk.csv (by subskill_code), else skill-crosswalk.csv (by its old skill).
-     Fallbacks never overwrite a `map_skill` that is already set.
+     Rows with source=example are DEBUG-only questions: used when the question exists, quietly skipped if not.
+  2. Otherwise `map_skill` comes from: its own skill if that is already a course-map skill, else
+     subskill-crosswalk.csv (by subskill_code), else skill-crosswalk.csv (by its old skill). Recomputed on
+     every run, so crosswalk fixes reach these questions too.
 `test_format` is filled in (only where empty) from the exam the question was written for.
 Each legacy skill in skill-crosswalk.csv gets `Skill.map_skill`.
 
@@ -29,14 +29,14 @@ EXAM_FORMAT = {Exam.ACT: CourseTest.ACT, Exam.SAT: CourseTest.SAT}
 
 
 def read_crosswalks(root):
-    qmap = {}
+    qmap, examples = {}, set()
     for r in read_csv(root / "question-skill-map.csv", QMAP_COLUMNS):
-        if r["source"] == "example":
-            continue
         qmap[r["question_slug"]] = (r["skill_id"], split_ids(r["secondary_skill_ids"]))
+        if r["source"] == "example":
+            examples.add(r["question_slug"])
     by_subskill = {r["subskill_code"]: r["new_skill_id"] for r in read_csv(root / "subskill-crosswalk.csv", ["subskill_code", "new_skill_id"])}
     by_old_skill = {r["old_skill_slug"]: r["new_skill_id"] for r in read_csv(root / "skill-crosswalk.csv", ["old_skill_slug", "new_skill_id"])}
-    return qmap, by_subskill, by_old_skill
+    return qmap, examples, by_subskill, by_old_skill
 
 
 def question_exam(q):
@@ -50,7 +50,7 @@ def question_exam(q):
 
 def apply_crosswalk(root=COURSE_MAP_DIR, dry_run=False):
     """Returns a report dict. Raises CommandError on bad input (nothing written)."""
-    qmap, by_subskill, by_old_skill = read_crosswalks(root)
+    qmap, examples, by_subskill, by_old_skill = read_crosswalks(root)
     codes = {s.code: s for s in Skill.objects.filter(code__isnull=False)}
     if not codes:
         raise CommandError("No course-map skills in the database. Run import_course_map first.")
@@ -62,7 +62,7 @@ def apply_crosswalk(root=COURSE_MAP_DIR, dry_run=False):
     report = {"tally": Tally(), "rules": {}, "unmapped": [], "not_in_db": []}
     try:
         with transaction.atomic():
-            _apply(qmap, by_subskill, by_old_skill, codes, report)
+            _apply(qmap, examples, by_subskill, by_old_skill, codes, report)
             _summarize(report)
             if dry_run:
                 raise DryRun
@@ -71,7 +71,7 @@ def apply_crosswalk(root=COURSE_MAP_DIR, dry_run=False):
     return report
 
 
-def _apply(qmap, by_subskill, by_old_skill, codes, report):
+def _apply(qmap, examples, by_subskill, by_old_skill, codes, report):
     tally, rules = report["tally"], report["rules"]
 
     # Legacy skills -> course-map skill
@@ -105,8 +105,6 @@ def _apply(qmap, by_subskill, by_old_skill, codes, report):
             sid, sec = qmap[q.slug]
             target, rule = codes[sid], "question-skill-map.csv"
             want_secondary = {codes[x].id for x in sec if x != sid}
-        elif q.map_skill_id:
-            target, rule = None, "already tagged"
         elif q.skill.code:
             target, rule = q.skill, "own course-map skill"
         elif q.subskill_code in by_subskill:
@@ -145,7 +143,7 @@ def _apply(qmap, by_subskill, by_old_skill, codes, report):
     secondary.objects.bulk_create(add_rows, batch_size=1000)
     for qid, sid in drop:
         secondary.objects.filter(question_id=qid, skill_id=sid).delete()
-    report["not_in_db"] += [f"question {slug}" for slug in sorted(set(qmap) - seen)]
+    report["not_in_db"] += [f"question {slug}" for slug in sorted(set(qmap) - seen - examples)]
 
 
 def _summarize(report):

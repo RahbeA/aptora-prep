@@ -114,8 +114,8 @@ def import_manifest(path=VIDEO_MANIFEST, dry_run=False):
             gone = sorted(set(videos) - set(parsed))
             if gone:
                 notes.append(f"In the database but not in the manifest (left in place): {', '.join(gone)}.")
-            playable = sum(1 for r in parsed.values() if r["values"]["mux_playback_id"] and r["values"]["status"] != "retired")
-            notes.append(f"{len(parsed)} videos in the manifest, {playable} with a Mux ID (playable in lessons).")
+            playable = sum(1 for r in parsed.values() if r["values"]["mux_playback_id"] and r["values"]["status"] == "published")
+            notes.append(f"{len(parsed)} videos in the manifest, {playable} published with a Mux ID (playable in lessons).")
             if dry_run:
                 raise DryRun
     except DryRun:

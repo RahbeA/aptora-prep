@@ -336,8 +336,8 @@ def step_questions(lesson, i):
 
 
 def resolve_video(step):
-    """A step whose video_id is a manifest ID plays the Mux upload the Video table has for it, or shows
-    "coming soon" (empty video_id) until there is one. Other steps keep their provider's own ID."""
+    """A step whose video_id is a manifest ID plays the Video table's Mux upload once the video is
+    published, and shows "coming soon" (empty video_id) until then. Other steps keep their provider's own ID."""
     from .models import Video
 
     vid = step.get("video_id")

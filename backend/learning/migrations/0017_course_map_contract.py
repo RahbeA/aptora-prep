@@ -5,6 +5,18 @@ import learning.models
 from django.db import migrations, models
 
 
+def remove_course_map(apps, schema_editor):
+    Question = apps.get_model('learning', 'Question')
+    Skill = apps.get_model('learning', 'Skill')
+    Domain = apps.get_model('learning', 'Domain')
+    Question.objects.update(map_skill=None)
+    Skill.objects.update(map_skill=None)
+    Domain.objects.filter(code__isnull=False).delete()  # cascades to their skills (and placements, edges)
+    if schema_editor.connection.vendor == 'postgresql':
+        # Fire the deferred FK checks now, or Postgres refuses to ALTER learning_domain in this transaction.
+        schema_editor.execute('SET CONSTRAINTS ALL IMMEDIATE')
+
+
 class Migration(migrations.Migration):
 
     dependencies = [
@@ -112,6 +124,9 @@ class Migration(migrations.Migration):
             name='section',
             field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='domains', to='learning.section'),
         ),
+        # Reverse only: course-map units have no section, so remove what import_course_map and
+        # apply_skill_crosswalk wrote before Domain.section becomes NOT NULL again.
+        migrations.RunPython(migrations.RunPython.noop, remove_course_map),
         migrations.CreateModel(
             name='Video',
             fields=[
@@ -125,7 +140,7 @@ class Migration(migrations.Migration):
                 ('target_minutes', models.FloatField(blank=True, null=True)),
                 ('priority', models.PositiveSmallIntegerField(blank=True, null=True)),
                 ('depends_on', models.JSONField(blank=True, default=list)),
-                ('status', models.CharField(choices=[('spec_ready', 'Spec ready'), ('scripted', 'Scripted'), ('rendered', 'Rendered'), ('uploaded', 'Uploaded'), ('published', 'Published'), ('retired', 'Retired')], default='spec_ready', max_length=12)),
+                ('status', models.CharField(choices=[('planned', 'Planned (no spec yet)'), ('spec_ready', 'Spec ready'), ('scripted', 'Scripted'), ('rendered', 'Rendered'), ('uploaded', 'Uploaded'), ('published', 'Published'), ('retired', 'Retired')], default='planned', max_length=12)),
                 ('spec_path', models.CharField(blank=True, max_length=200)),
                 ('mux_playback_id', models.CharField(blank=True, max_length=100)),
                 ('updated_at', models.DateField(blank=True, null=True)),
