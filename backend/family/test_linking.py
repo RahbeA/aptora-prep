@@ -4,7 +4,8 @@ from unittest import mock
 from django.contrib.auth import get_user_model
 from django.core import signing
 from django.core.cache import cache
-from django.test import TestCase
+from django.test import TestCase, TransactionTestCase
+from django.utils import timezone
 
 from accounts.models import Notification, Profile
 
@@ -230,7 +231,8 @@ class JoinTests(Base):
 
     def test_failed_codes_are_capped_per_ip(self):
         self.code()
-        with mock.patch.object(linking, "FAILS_PER_USER", 1000):
+        self.assertEqual(linking.FAILS_PER_IP, 200)  # one student can't lock out a school network
+        with mock.patch.object(linking, "FAILS_PER_USER", 1000), mock.patch.object(linking, "FAILS_PER_IP", 30):
             for i in range(linking.FAILS_PER_IP):
                 s = self.student if i % 2 else make_user(f"s{i}@example.com")
                 self.post(s, "/api/family/join/", code="ZZZZZZ")
@@ -265,3 +267,97 @@ class DeleteParentAccountTests(Base):
         self.assertTrue(User.objects.filter(pk=self.student.pk).exists())
         self.client.force_login(self.student)
         self.assertEqual(self.client.get("/api/family/parents/").json()["links"], [])
+
+
+class GuessCountTests(Base):
+    def test_right_codes_give_their_attempt_back(self):
+        from .models import JoinGuessCount
+
+        code = self.code()["code"]
+        self.post(self.student, "/api/family/join/", code=code)
+        self.assertEqual(set(JoinGuessCount.objects.values_list("count", flat=True)), {0})
+        self.post(self.student, "/api/family/join/", code="ZZZZZZ")
+        self.assertEqual(JoinGuessCount.objects.get(key=f"u:{self.student.id}").count, 1)
+
+    def test_the_window_resets_after_a_day(self):
+        from .models import JoinGuessCount
+
+        for _ in range(linking.FAILS_PER_USER):
+            self.post(self.student, "/api/family/join/", code="ZZZZZZ")
+        self.assertEqual(self.post(self.student, "/api/family/join/", code="ZZZZZZ").status_code, 429)
+        JoinGuessCount.objects.update(window_start=timezone.now() - timedelta(seconds=linking.FAIL_WINDOW + 1))
+        self.assertEqual(self.post(self.student, "/api/family/join/", code="ZZZZZZ").status_code, 400)
+        self.assertEqual(JoinGuessCount.objects.get(key=f"u:{self.student.id}").count, 1)
+
+    def test_a_refused_attempt_is_not_counted(self):
+        from .models import JoinGuessCount
+
+        for _ in range(linking.FAILS_PER_USER + 5):
+            self.post(self.student, "/api/family/join/", code="ZZZZZZ")
+        self.assertEqual(JoinGuessCount.objects.get(key=f"u:{self.student.id}").count, linking.FAILS_PER_USER)
+
+
+class ConcurrentGuessTests(TransactionTestCase):
+    """Run against Postgres: the row locks are what make the cap hold."""
+
+    def test_concurrent_wrong_guesses_cannot_pass_the_cap(self):
+        import threading
+
+        from django.db import connection
+
+        student = make_user("racer@example.com")
+        results, start = [], threading.Barrier(25)
+
+        def guess():
+            try:
+                start.wait()
+                results.append(linking.reserve(student.id, "203.0.113.9"))
+            finally:
+                connection.close()
+
+        threads = [threading.Thread(target=guess) for _ in range(25)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        self.assertEqual(results.count(True), linking.FAILS_PER_USER)
+        self.assertEqual(results.count(False), 25 - linking.FAILS_PER_USER)
+
+    def test_join_lock_does_not_block_a_link_save_for_the_same_student(self):
+        """JoinView locks the student's user row; a ParentLink saved in another transaction (ParentActionView)
+        needs a key-share lock on that row for its foreign key. With FOR UPDATE they deadlocked."""
+        import threading
+
+        from django.db import connection, transaction
+
+        parent, student = make_user("p2@example.com", "parent"), make_user("s2@example.com")
+        link = ParentLink.objects.create(parent=parent, email=student.email, student_name="S")
+        locked, done, outcome = threading.Event(), threading.Event(), {}
+
+        def joiner():
+            try:
+                with transaction.atomic():
+                    User.objects.select_for_update(no_key=True).filter(pk=student.pk).first()  # as JoinView does
+                    locked.set()
+                    done.wait(10)
+            finally:
+                connection.close()
+
+        def action():
+            try:
+                locked.wait(10)
+                with transaction.atomic():
+                    with connection.cursor() as c:
+                        c.execute("SET LOCAL lock_timeout = '3s'")
+                    ParentLink.objects.filter(pk=link.pk).update(student=student)
+                outcome["ok"] = True
+            except Exception as e:  # noqa: BLE001
+                outcome["error"] = type(e).__name__
+            finally:
+                done.set()
+                connection.close()
+
+        a, b = threading.Thread(target=joiner), threading.Thread(target=action)
+        a.start(), b.start()
+        a.join(), b.join()
+        self.assertEqual(outcome, {"ok": True})

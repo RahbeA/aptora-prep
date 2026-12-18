@@ -5,12 +5,11 @@ The invite link carries a signed token with the parent's profile id and an HMAC 
 never the code itself (signed tokens are readable). Making a new code changes the HMAC, so it turns
 off the old code and every link made with it. Links also expire after INVITE_DAYS.
 
-Guessing is limited per student and per IP (failed attempts only, see `blocked` and `note_failure`)."""
+Guessing is limited per student and per IP (failed attempts only, see `reserve` and `release`)."""
 
 import logging
 import secrets
 
-from django.core.cache import cache
 from django.utils.crypto import constant_time_compare, salted_hmac
 
 from django.core import signing
@@ -95,27 +94,50 @@ def parent_for(code):
 
 
 # ---------- Guess limits ----------
-# Failed lookups only, so a student who connects normally never hits them. The shared DB cache makes the
-# counts the same in every worker. A day is a rolling window from the first failure.
+# Failed lookups only, so a student who connects normally never hits them. Each attempt is counted in the
+# database under a row lock before the lookup (`reserve`) and given back when the code is right (`release`),
+# so concurrent wrong guesses can't all slip past the cap. A window starts at the first attempt after the
+# count was last at zero and lasts a day.
 FAILS_PER_USER = 10
-FAILS_PER_IP = 30
+FAILS_PER_IP = 200  # high enough that one student can't lock out a school network
 FAIL_WINDOW = 24 * 3600
 
 
-def _keys(user_id, ip):
-    return [f"family-join-fail:u:{user_id}", f"family-join-fail:ip:{ip or 'none'}"]
+def _limits(user_id, ip):
+    return [(f"u:{user_id}", FAILS_PER_USER), (f"ip:{ip or 'none'}"[:80], FAILS_PER_IP)]
 
 
-def blocked(user_id, ip):
-    u, i = _keys(user_id, ip)
-    got = cache.get_many([u, i])
-    return got.get(u, 0) >= FAILS_PER_USER or got.get(i, 0) >= FAILS_PER_IP
+def reserve(user_id, ip):
+    """Count one attempt for this student and this IP. False (and nothing counted) if either is at its cap."""
+    from datetime import timedelta
+
+    from django.db.models import F
+    from django.utils import timezone
+
+    from .models import JoinGuessCount
+
+    limits = dict(_limits(user_id, ip))
+    now = timezone.now()
+    with transaction.atomic():
+        JoinGuessCount.objects.bulk_create([JoinGuessCount(key=k, window_start=now) for k in limits], ignore_conflicts=True)
+        rows = list(JoinGuessCount.objects.select_for_update().filter(key__in=limits).order_by("key"))
+        stale = [r.pk for r in rows if r.count == 0 or r.window_start <= now - timedelta(seconds=FAIL_WINDOW)]
+        if stale:
+            JoinGuessCount.objects.filter(pk__in=stale).update(count=0, window_start=now)
+            for r in rows:
+                if r.pk in stale:
+                    r.count = 0
+        if any(r.count >= limits[r.key] for r in rows):
+            return False
+        JoinGuessCount.objects.filter(key__in=limits).update(count=F("count") + 1)
+    return True
 
 
-def note_failure(user_id, ip):
-    for key in _keys(user_id, ip):
-        if not cache.add(key, 1, FAIL_WINDOW):
-            try:
-                cache.incr(key)
-            except ValueError:  # expired between add and incr
-                cache.add(key, 1, FAIL_WINDOW)
+def release(user_id, ip):
+    """Give back the attempt `reserve` counted: the code or link was right."""
+    from django.db.models import F
+
+    from .models import JoinGuessCount
+
+    keys = [k for k, _ in _limits(user_id, ip)]
+    JoinGuessCount.objects.filter(key__in=keys, count__gt=0).update(count=F("count") - 1)

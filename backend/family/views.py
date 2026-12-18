@@ -253,7 +253,7 @@ class JoinView(StudentSideView):
     with `accept` it connects with the chosen sharing. Nothing is stored before the student accepts.
 
     Guessing is limited: every failed lookup gets the same answer, counts toward a per-student and per-IP
-    daily limit (`linking.blocked`), and goes to the ops audit log so spikes show up. The email check runs
+    daily limit (`linking.reserve`), and goes to the ops audit log so spikes show up. The email check runs
     before the lookup so an unverified account can't use this to test codes."""
 
     throttle_classes = [ScopedRateThrottle]
@@ -266,13 +266,14 @@ class JoinView(StudentSideView):
         if not getattr(getattr(user, "profile", None), "email_verified", False):
             return Response({"detail": "Verify your email before connecting to a parent."}, status=403)
         ip = client_ip(request)
-        if linking.blocked(user.id, ip):
+        if not linking.reserve(user.id, ip):  # counts this attempt; given back below if the code is right
             return Response({"detail": "Too many tries. Ask your parent for their invite link, or try again tomorrow.",
                              "code": "too_many"}, status=429)
         token = request.data.get("token")
         parent = linking.parent_from_token(token) if token else linking.parent_for(linking.normalize(request.data.get("code")))
-        if not parent:
-            linking.note_failure(user.id, ip)
+        if parent:
+            linking.release(user.id, ip)
+        else:
             record(request, "family.join_failed", target_type="user", target_id=user.id, risk=False,
                    after={"via": "link" if token else "code"})
             return Response({"detail": BAD_JOIN, "code": "bad_code"}, status=400)
@@ -285,7 +286,9 @@ class JoinView(StudentSideView):
 
         now = timezone.now()
         with transaction.atomic():
-            User.objects.select_for_update().filter(pk=user.pk).first()  # one accept at a time per student
+            # One accept at a time per student. NO KEY UPDATE, so it doesn't block (or deadlock with) a ParentLink
+            # save elsewhere that only needs a key-share lock on this user row for its foreign key.
+            User.objects.select_for_update(no_key=True).filter(pk=user.pk).first()
             if ParentLink.objects.filter(parent=parent, student=user, status=ParentLink.Status.ACTIVE).exists():
                 return Response({"detail": "You're already connected to this parent.", "code": "connected"}, status=400)
             # An open email invite from the same parent becomes this connection instead of a second row.
