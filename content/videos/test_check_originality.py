@@ -164,9 +164,30 @@ class CourseIds(unittest.TestCase):
                   "steps": [{"kind": "check", "question": "act-math-u01-s01-check-radio", "prompt": "Read this."}],
                   "videos": ["ACT-MATH-U01-S01-EXP-01"]}
         self.assertEqual(list(co.json_strings(lesson)), ["Read this."])
-        # the diagnostics' trap_codes map holds student-facing explanations, so the corpus keeps it
-        self.assertEqual(list(co.json_strings({"trap_codes": {"wrong_part": "Picked a part."}}, co.CORPUS_SKIP)),
-                         ["Picked a part."])
+        # a lesson's trap_codes maps choices to codes: IDs
+        self.assertEqual(list(co.json_strings({"trap_codes": {"0": "too_narrow", "2": "extreme"}})), [])
+        # the diagnostics' trap_codes maps codes to the explanations students read: text
+        self.assertEqual(list(co.json_strings({"trap_codes": {"wrong_part": "Picked a part."}})), ["Picked a part."])
+
+    def test_reader_text_nested_under_an_id_key_is_scanned(self):
+        lesson = {"question": {"stem": "A nested stem.", "choices": ["One", "Two"]}, "skills": [{"note": "Hi."}]}
+        self.assertEqual(list(co.json_strings(lesson)), ["A nested stem.", "One", "Two", "Hi."])
+
+    def test_ids_never_eat_unspaced_math(self):
+        cases = {
+            "x=u01-s02+3": "x=u01-s02+3",  # u01 and s02 are variables here
+            "2/u01-s01": "2/u01-s01",
+            "act-math-u01-s01-2x+5=11": "2x+5=11",  # the ID goes, the equation after it stays
+        }
+        for text, math in cases.items():
+            with self.subTest(text=text):
+                self.assertTrue(any(math in e for e in co.equations(text)), co.equations(text))
+
+    def test_ids_in_paths_and_lists_are_dropped(self):
+        for text in ("ACT-ENG-U01/ACT-ENG-U01-S03.json", "# BOTH-MATH-U01-S01, U04-S01: name the mistake",
+                     "both-math-u01-s01-mastery-3 and act-math-u02-s03-check-q27"):
+            with self.subTest(text=text):
+                self.assertNotIn("u0", co.drop_course_ids(text.lower()))
 
     def test_real_copy_beside_ids_is_still_flagged(self):
         stem = json.loads((co.CORPUS / "act/A05/math.json").read_text(encoding="utf-8"))["items"][0]["stem"]
