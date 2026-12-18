@@ -201,6 +201,7 @@ def state_payload(attempt):
         "module": {
             "code": module.code,
             "section": module.section.name,
+            "key": SECTION_KEY.get(module.section.slug, ""),  # the app shows the calculator on "math"
             "stage": module.stage,
             "route": module.route,
             "optional": module.optional,
@@ -311,6 +312,12 @@ def submit_module(attempt, include_science=None, expected=None):
 
     module = _module(form, attempt.current_module)
     code = module.code
+    from learning.services import record_timed_study
+
+    # attempt.time_limit is this module's limit (set in _open_module).
+    record_timed_study(attempt.user, attempt.module_started_at, attempt.time_limit,
+                       Answer.objects.filter(attempt=attempt, question__diagnostic_module=module),
+                       timed_out=_expired(attempt, module))
     served = list(attempt.served_modules)
     if code not in served:
         served.append(code)

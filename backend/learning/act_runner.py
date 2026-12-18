@@ -366,6 +366,10 @@ def submit_section(attempt, section, only_if_expired=False):
     Answer.objects.filter(id__in=right).update(correct=True)
     Answer.objects.filter(attempt=attempt, question__in=qs).exclude(id__in=right).update(correct=False)
     raw = len(right)
+    from learning.services import record_timed_study
+
+    record_timed_study(attempt.user, asec.started_at, _limit(asec), Answer.objects.filter(attempt=attempt, question__in=qs),
+                       timed_out=expired)
     asec.raw_score = raw
     asec.scale_score = scale_for(asec.score_table, raw)
     asec.submitted_at = timezone.now()
