@@ -1,0 +1,631 @@
+{
+  "slug": "act-eng-pronoun-case-and-reflexive-pronouns",
+  "title": "Pronoun case and reflexive pronouns",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U04",
+  "skill_ids": [
+    "ACT-ENG-U04-S09"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b"
+  ],
+  "videos": [
+    "ACT-ENG-U04-S09-EXP-01",
+    "ACT-ENG-U04-S09-TRAP-01",
+    "ACT-ENG-U04-S09-WALK-01",
+    "ACT-ENG-U04-S09-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "\"And I\" sounds polite. It isn't always right.",
+      "code": "wrong_case",
+      "body": "Many people learned that \"me and Ana\" is wrong, so \"Ana and I\" sounds correct everywhere. But when the pair receives the action or follows a word like \"to\" or \"between,\" the pronoun has to be \"me.\"",
+      "wrong": [
+        {
+          "m": "Ms. Lin gave the award to Ana and I.",
+          "note": "\"to I\" if you cover \"Ana and\""
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "Ms. Lin gave the award to Ana and me.",
+          "note": "\"to me\""
+        }
+      ],
+      "fix": [
+        "Cover the other person and \"and.\"",
+        {
+          "t": "Read the pronoun alone",
+          "d": "\"gave the award to I\" sounds wrong; \"to me\" sounds right"
+        },
+        "Use the form that sounds right alone.",
+        "Use myself only if \"I\" already appears in the sentence."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Subject, object or reflexive.",
+      "body": [
+        "**Subject pronouns** (I, he, she, we, they) do the action. **Object pronouns** (me, him, her, us, them) receive the action or come after a preposition such as to, for, with or between.",
+        "**The cover test:** in a pair like \"Ana and I,\" cover the other person and read the pronoun alone. \"I gave\" and \"gave to me\" sound right; \"me gave\" and \"gave to I\" don't.",
+        "**Reflexive pronouns** (myself, himself, herself, ourselves, themselves) point back to someone already named as the subject of the same sentence: \"I fixed it myself.\" They never replace a plain I or me: \"Send it to Ms. Ortiz or myself\" is wrong.",
+        "Words like \"we players\" and \"us players\" follow the same rule. Cover \"players\": \"we went,\" \"took us.\""
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Subject",
+            "Object",
+            "Reflexive"
+          ],
+          "rows": [
+            [
+              "I",
+              "me",
+              "myself"
+            ],
+            [
+              "he",
+              "him",
+              "himself"
+            ],
+            [
+              "she",
+              "her",
+              "herself"
+            ],
+            [
+              "we",
+              "us",
+              "ourselves"
+            ],
+            [
+              "they",
+              "them",
+              "themselves"
+            ]
+          ]
+        }
+      },
+      "aside": "\"Between you and I\" is always wrong. \"Between\" is a preposition, so it takes object pronouns: between you and me."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Pronoun case and reflexive pronouns",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S09-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Subject pronouns do the action: I, he, she, we, they.",
+        "Object pronouns receive it or follow a preposition: me, him, her, us, them.",
+        "Cover the other person in a pair and read the pronoun alone.",
+        "Myself only points back to an I already in the sentence.",
+        "Between you and me, never between you and I."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Trap: Me or I?",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S09-TRAP-01",
+      "minutes": 2,
+      "steps": [
+        "\"Ana and I\" sounds polite, so it feels safe everywhere.",
+        "Example: \"The coach thanked Ana and I.\"",
+        "Cover \"Ana and\": \"thanked I\" is wrong.",
+        "Fix: \"thanked Ana and me.\""
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Cover the other person.",
+      "setup": {
+        "lines": [
+          "My cousin and [[me]] built a birdhouse for the backyard.",
+          "A. NO CHANGE",
+          "B. I",
+          "C. myself",
+          "D. us"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Cover \"My cousin and.\"",
+          "m": "\"me built a birdhouse\""
+        },
+        {
+          "t": "Does it sound right alone?",
+          "m": "No. The pair is doing the building, so it needs a subject pronoun."
+        },
+        {
+          "t": "Check C and D.",
+          "m": "\"Myself built\" and \"us built\" are wrong too."
+        },
+        {
+          "t": "Read it with B.",
+          "m": "My cousin and I built a birdhouse."
+        },
+        {
+          "t": "Answer",
+          "m": "B. I"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "After a preposition.",
+      "setup": {
+        "lines": [
+          "The prize money was split evenly between [[she and I]].",
+          "A. NO CHANGE",
+          "B. her and me",
+          "C. her and I",
+          "D. she and me"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the preposition.",
+          "m": "\"between\""
+        },
+        {
+          "t": "A preposition takes object pronouns.",
+          "m": "her, me"
+        },
+        {
+          "t": "Check each pronoun alone.",
+          "m": "\"between her\" and \"between me\" both work as objects; \"she\" and \"I\" don't."
+        },
+        {
+          "t": "Both pronouns must be objects.",
+          "m": "C and D fix only one of them."
+        },
+        {
+          "t": "Answer",
+          "m": "B. her and me"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Pronoun case and reflexive pronouns: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S09-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"Please send your questions to Mr. Hale or [[myself]].\"",
+        "Is \"I\" already in the sentence? No.",
+        "So \"myself\" has nothing to point back to.",
+        "Cover \"Mr. Hale or\": \"send your questions to me.\" Pick \"me.\""
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Pronoun case and reflexive pronouns: worked problem 2",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S09-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"[[Him and his brother]] opened the bike shop in 2010.\"",
+        "Cover \"and his brother\": \"Him opened the bike shop.\" Wrong.",
+        "The pair is the subject, so it needs \"he.\"",
+        "Fix: \"He and his brother opened the bike shop in 2010.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s09-check-pizza"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s09-check-tamales-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s09-check-blanks-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s09-check-fair-highlight"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Pronoun case check",
+      "skills": [
+        "ACT-ENG-U04-S09"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Pronoun case and reflexive pronouns",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Subject",
+              "d": "I, he, she, we, they: do the action"
+            },
+            {
+              "t": "Object",
+              "d": "me, him, her, us, them: receive it or follow to, for, with, between"
+            },
+            {
+              "t": "Cover test",
+              "d": "hide the other person and read the pronoun alone"
+            },
+            {
+              "t": "Reflexive",
+              "d": "myself points back to I in the same sentence",
+              "ex": "I built it myself."
+            },
+            {
+              "t": "Never",
+              "d": "\"to Ms. Ortiz or myself\": use me"
+            },
+            {
+              "t": "Prepositions",
+              "d": "between you and me"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U04-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s09-check-pizza",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "After the last game of the season, Coach Ellis took [[we]] players out for pizza.",
+      "choices": [
+        "NO CHANGE",
+        "us",
+        "ourselves",
+        "our"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_case",
+        "2": "reflexive_misuse",
+        "3": "wrong_case"
+      },
+      "explanation": "Cover \"players\": \"took us out for pizza.\" The players receive the action, so the object pronoun \"us\" is right.",
+      "feedback": {
+        "0": "\"Took we out\" is wrong; the players receive the action.",
+        "2": "\"Ourselves\" needs a \"we\" as the subject of the sentence, and the subject here is Coach Ellis.",
+        "3": "\"Our players\" would mean the players belong to someone; the sentence needs \"us.\""
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s09-check-tamales-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One pronoun in this sentence is in the wrong form. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "Every December, Grandma ",
+          "taught",
+          " my sister and ",
+          "I",
+          " how to make tamales."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "taught",
+            "teached",
+            "teaching"
+          ],
+          "3": [
+            "I",
+            "me",
+            "myself"
+          ]
+        }
+      },
+      "key": {
+        "segment": 3,
+        "option": 1,
+        "trap": "wrong_case"
+      },
+      "explanation": "Cover \"my sister and\": \"Grandma taught me.\" The pair receives the teaching, so it's \"me.\" \"Taught\" is already the right verb form."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s09-check-blanks-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each sentence to the pronoun that correctly fills the blank.",
+      "data": {
+        "left": [
+          "Jada and ___ walked to school.",
+          "The teacher thanked Jada and ___.",
+          "I painted the sign ___."
+        ],
+        "right": [
+          "me",
+          "myself",
+          "I"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "trap": "wrong_case"
+      },
+      "explanation": "\"I walked\" (subject), \"thanked me\" (object), and \"I painted the sign myself,\" where \"myself\" points back to the \"I\" already in the sentence."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s09-check-fair-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Tap the sentence with a pronoun error.",
+      "data": {
+        "prompt": "Tap the sentence with a pronoun error.",
+        "sentences": [
+          "My brother and I entered the science fair together.",
+          "Our teacher, Mr. Abara, helped him and me test our circuit.",
+          "The judges gave the second-place ribbon to him and myself.",
+          "We hung it on the fridge as soon as we got home."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "reflexive_misuse"
+      },
+      "explanation": "The third sentence has no \"I\" for \"myself\" to point back to. Cover \"him and\": \"gave the ribbon to me.\" The other sentences use I, him and me correctly."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s09-mastery-outage",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "When the power went out, our neighbors checked on Mrs. Diaz and [[me]] before heading home.",
+      "choices": [
+        "NO CHANGE",
+        "I",
+        "myself",
+        "mine"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_case",
+        "2": "reflexive_misuse",
+        "3": "wrong_case"
+      },
+      "explanation": "Cover \"Mrs. Diaz and\": \"checked on me.\" The pronoun follows the preposition \"on,\" so \"me\" is right. NO CHANGE.",
+      "feedback": {
+        "1": "\"Checked on I\" is wrong; after \"on\" the pronoun must be an object.",
+        "2": "No \"I\" is the subject of this sentence, so \"myself\" has nothing to point back to.",
+        "3": "\"Mine\" shows ownership; the neighbors checked on a person."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s09-mastery-teammates",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "[[Her and her teammates]] spent the summer training for the regional finals.",
+      "choices": [
+        "NO CHANGE",
+        "Herself and her teammates",
+        "She and her teammates",
+        "Hers and her teammates"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_case",
+        "1": "reflexive_misuse",
+        "3": "wrong_case"
+      },
+      "explanation": "Cover \"and her teammates\": \"She spent the summer training.\" The pair is the subject, so it needs \"she.\"",
+      "feedback": {
+        "0": "\"Her spent the summer\" is wrong; a subject needs \"she.\"",
+        "1": "\"Herself\" can't be the subject of a sentence.",
+        "3": "\"Hers\" shows ownership and can't be the subject here."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s09-mastery-party",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Just between you and [[I,]] the surprise party for Coach Marsh is on Friday.",
+      "choices": [
+        "NO CHANGE",
+        "myself,",
+        "ourselves,",
+        "me,"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_case",
+        "1": "reflexive_misuse",
+        "2": "reflexive_misuse"
+      },
+      "explanation": "\"Between\" is a preposition, so both pronouns after it must be objects: between you and me.",
+      "feedback": {
+        "0": "\"Between you and I\" sounds formal, but after a preposition the pronoun must be \"me.\"",
+        "1": "No \"I\" is the subject here, so \"myself\" has nothing to point back to.",
+        "2": "\"Ourselves\" needs a \"we\" as the subject, and it doesn't fit after \"you and.\""
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s09-mastery-bookshelf",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "After the movers left, Tomas put the bookshelf together [[himself,]] following the instructions one step at a time.",
+      "choices": [
+        "NO CHANGE",
+        "him,",
+        "he,",
+        "by he,"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_case",
+        "2": "wrong_case",
+        "3": "wrong_case"
+      },
+      "explanation": "\"Himself\" points back to Tomas, the subject of the sentence, and stresses that he did it alone. That's a correct reflexive. NO CHANGE.",
+      "feedback": {
+        "1": "\"Put the bookshelf together him\" doesn't make sense; the sentence needs the reflexive.",
+        "2": "\"He\" is a subject pronoun and has no role at this point in the sentence.",
+        "3": "After \"by,\" a pronoun must be an object, and \"by himself\" is the phrase that fits."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s09-mastery-finalists",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The award committee chose two finalists for the scholarship: Ms. Park and [[I.]]",
+      "choices": [
+        "NO CHANGE",
+        "me.",
+        "myself.",
+        "mine."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_case",
+        "2": "reflexive_misuse",
+        "3": "wrong_case"
+      },
+      "explanation": "The names after the colon rename \"two finalists,\" which is what the committee chose. Cover \"Ms. Park and\": \"chose me.\" So the pronoun must be the object \"me.\"",
+      "feedback": {
+        "0": "\"The committee chose I\" is wrong. The pronoun renames the object of \"chose.\"",
+        "2": "No \"I\" is the subject of the sentence, so \"myself\" has nothing to point back to.",
+        "3": "\"Mine\" shows ownership; the committee chose a person."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s09-mastery-library",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "During the study session, the librarian asked my friends and [[myself]] to keep our voices down.",
+      "choices": [
+        "NO CHANGE",
+        "I",
+        "me",
+        "we"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "reflexive_misuse",
+        "1": "wrong_case",
+        "3": "wrong_case"
+      },
+      "explanation": "Cover \"my friends and\": \"asked me to keep our voices down.\" The pronoun receives the action, so \"me\" is right.",
+      "feedback": {
+        "0": "The subject is the librarian, so \"myself\" has no \"I\" to point back to.",
+        "1": "\"Asked I\" is wrong; the pronoun receives the action.",
+        "3": "\"Asked we\" is wrong; it needs an object pronoun."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Subject or object: me?",
+      "back": "Object. Subject pronouns: I, he, she, we, they. Object: me, him, her, us, them."
+    },
+    {
+      "front": "What is the cover test?",
+      "back": "Cover the other person in a pair and read the pronoun alone.",
+      "example": "gave it to (Ana and) me"
+    },
+    {
+      "front": "When is myself correct?",
+      "back": "Only when I is already the subject of the same sentence, or for emphasis: \"I built it myself.\""
+    },
+    {
+      "front": "Between you and I, or between you and me?",
+      "back": "Between you and me. Between is a preposition."
+    },
+    {
+      "front": "Fix: \"Him and his brother opened the shop.\"",
+      "back": "\"He and his brother opened the shop.\""
+    }
+  ]
+}
