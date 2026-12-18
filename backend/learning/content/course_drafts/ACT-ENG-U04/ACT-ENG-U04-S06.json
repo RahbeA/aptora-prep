@@ -1,0 +1,581 @@
+{
+  "slug": "act-eng-adjectives-and-adverbs",
+  "title": "Adjectives and adverbs",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U04",
+  "skill_ids": [
+    "ACT-ENG-U04-S06"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b"
+  ],
+  "videos": [
+    "ACT-ENG-U04-S06-EXP-01",
+    "ACT-ENG-U04-S06-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "\"She runs quick\" sounds casual, not wrong.",
+      "code": "adj_adv_mixup",
+      "body": "In speech, adjectives often stand in for adverbs (\"drive safe,\" \"he did good\"), so the short form sounds fine. On the ACT, a word that describes a verb, an adjective or another adverb needs the adverb form, usually ending in -ly.",
+      "wrong": [
+        {
+          "m": "The new bridge was built remarkable quickly.",
+          "note": "describes quickly"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "The new bridge was built remarkably quickly.",
+          "note": "adverb for an adverb"
+        }
+      ],
+      "fix": [
+        "Find the word being described.",
+        {
+          "t": "A noun?",
+          "d": "use an adjective: a quick runner"
+        },
+        {
+          "t": "A verb, adjective or adverb?",
+          "d": "use an adverb: runs quickly, remarkably quick"
+        },
+        "After linking verbs (is, seems, feels, looks, tastes), use the adjective: the soup tastes good."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Adjectives describe nouns. Adverbs describe everything else.",
+      "body": [
+        "**Adjectives** describe nouns: a careful driver, a loud crowd.",
+        "**Adverbs** describe verbs (drives carefully), adjectives (surprisingly loud) and other adverbs (very carefully). Most end in -ly.",
+        "**Linking verbs** (is, seems, becomes, feels, looks, sounds, tastes, smells) connect the subject to a description of it, so they take adjectives: \"I feel bad,\" \"the music sounds great.\"",
+        "Good and well: good is the adjective (a good game), well is the adverb (played well). Well can also mean healthy (I feel well)."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Describes",
+            "Form",
+            "Example"
+          ],
+          "rows": [
+            [
+              "a noun",
+              "adjective",
+              "a steady climb"
+            ],
+            [
+              "a verb",
+              "adverb",
+              "climbed steadily"
+            ],
+            [
+              "an adjective",
+              "adverb",
+              "steadily rising"
+            ],
+            [
+              "the subject, after a linking verb",
+              "adjective",
+              "the climb seemed steady"
+            ]
+          ]
+        }
+      },
+      "aside": "Ask how? or how much? about a verb or describing word: the answer is an adverb. Ask what kind? about a noun: the answer is an adjective."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Adjectives and adverbs",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S06-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Adjectives describe nouns.",
+        "Adverbs describe verbs, adjectives and other adverbs.",
+        "Linking verbs (seems, feels, tastes) take adjectives.",
+        "Good is an adjective; well is an adverb.",
+        "Ask how? for adverbs, what kind? for adjectives."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Describing a verb.",
+      "setup": {
+        "lines": [
+          "The orchestra played [[beautiful]] at the outdoor concert.",
+          "A. NO CHANGE",
+          "B. beautifully",
+          "C. more beautiful",
+          "D. beauty"
+        ]
+      },
+      "steps": [
+        {
+          "t": "What is described?",
+          "m": "\"played\": a verb"
+        },
+        {
+          "t": "Verbs take adverbs.",
+          "m": "beautifully"
+        },
+        {
+          "t": "Check C.",
+          "m": "Still an adjective, and there's no comparison."
+        },
+        {
+          "t": "Check D.",
+          "m": "A noun, not a describing word."
+        },
+        {
+          "t": "Answer",
+          "m": "B. beautifully"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "After a linking verb.",
+      "setup": {
+        "lines": [
+          "After the long hike, the cold lemonade tasted [[wonderfully]].",
+          "A. NO CHANGE",
+          "B. wonder",
+          "C. wonderful",
+          "D. more wonderfully"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the verb.",
+          "m": "\"tasted\": a linking verb here"
+        },
+        {
+          "t": "What's described?",
+          "m": "the lemonade, a noun"
+        },
+        {
+          "t": "Linking verbs take adjectives.",
+          "m": "wonderful"
+        },
+        {
+          "t": "Check D.",
+          "m": "Still an adverb."
+        },
+        {
+          "t": "Answer",
+          "m": "C. wonderful"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Adjectives and adverbs: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S06-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The team played [[good]] in the second half.\"",
+        "\"Played\" is an action verb.",
+        "Verbs take the adverb: well.",
+        "Fix: \"The team played well in the second half.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s06-check-speaker"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s06-check-tap-snow"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s06-check-forms-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s06-check-soup-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Adjectives and adverbs check",
+      "skills": [
+        "ACT-ENG-U04-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Adjectives and adverbs",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Adjective",
+              "d": "describes a noun",
+              "ex": "a steady climb"
+            },
+            {
+              "t": "Adverb",
+              "d": "describes a verb, adjective or adverb",
+              "ex": "climbed steadily"
+            },
+            {
+              "t": "Linking verbs",
+              "d": "seems, feels, looks, tastes take adjectives"
+            },
+            {
+              "t": "Good / well",
+              "d": "good describes nouns; well describes actions"
+            },
+            {
+              "t": "Test",
+              "d": "how? = adverb; what kind? = adjective"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U04-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s06-check-speaker",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The guest speaker explained the experiment so [[clear]] that even the youngest students understood it.",
+      "choices": [
+        "NO CHANGE",
+        "clearer",
+        "more clear",
+        "clearly"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "adj_adv_mixup",
+        "1": "adj_adv_mixup",
+        "2": "adj_adv_mixup"
+      },
+      "explanation": "\"So ___\" describes how she explained, a verb, so it takes the adverb \"clearly.\"",
+      "feedback": {
+        "0": "\"Clear\" is an adjective; a verb needs an adverb.",
+        "1": "\"Clearer\" is a comparative adjective.",
+        "2": "\"More clear\" is also an adjective form."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s06-check-tap-snow",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One word in this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "The snow fell ",
+          "steady",
+          " all night, and by morning the town looked ",
+          "quiet",
+          "."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "steady",
+            "steadily",
+            "steadier"
+          ],
+          "3": [
+            "quiet",
+            "quietly",
+            "quieter"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "adj_adv_mixup"
+      },
+      "explanation": "\"Fell\" is an action verb, so it takes \"steadily.\" \"Looked\" is a linking verb here, so \"quiet\" is right."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s06-check-forms-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each sentence to the word that fills the blank.",
+      "data": {
+        "left": [
+          "The kitten moved ___ across the floor.",
+          "The bread smells ___.",
+          "She is a ___ reader."
+        ],
+        "right": [
+          "quick",
+          "silently",
+          "fresh"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "adj_adv_mixup"
+      },
+      "explanation": "\"Moved\" is an action verb, so silently. \"Smells\" links bread to a description, so fresh. \"Reader\" is a noun, so quick."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s06-check-soup-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "After simmering all afternoon, the soup smelled [[deliciously]].",
+            "A. NO CHANGE",
+            "B. delicious",
+            "C. more deliciously",
+            "D. delight"
+          ]
+        },
+        "steps": [
+          {
+            "t": "The word comes right after the verb \"smelled.\"",
+            "m": "after a verb"
+          },
+          {
+            "t": "Words that come after verbs are adverbs.",
+            "m": "adverb"
+          },
+          {
+            "t": "Answer: A.",
+            "m": "A"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "B: \"smelled\" is a linking verb here; it connects the soup to a description, so it takes the adjective \"delicious.\"",
+        "trap": "adj_adv_mixup"
+      },
+      "explanation": "Step 0 is right. Step 1 applies a false rule: linking verbs like smelled, tasted and seemed take adjectives."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s06-mastery-pilot",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The pilot landed the small plane [[smooth]] despite the strong crosswind.",
+      "choices": [
+        "NO CHANGE",
+        "smoothly",
+        "smoother",
+        "smoothness"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "adj_adv_mixup",
+        "2": "adj_adv_mixup",
+        "3": "adj_adv_mixup"
+      },
+      "explanation": "\"Landed\" is an action verb, so it takes the adverb \"smoothly.\"",
+      "feedback": {
+        "0": "\"Smooth\" is an adjective.",
+        "2": "\"Smoother\" is a comparative adjective, and nothing is compared.",
+        "3": "\"Smoothness\" is a noun."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s06-mastery-cold",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Water in the mountain lake was [[surprisingly]] cold for the middle of July.",
+      "choices": [
+        "NO CHANGE",
+        "surprising",
+        "surprised",
+        "surprise"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "adj_adv_mixup",
+        "2": "adj_adv_mixup",
+        "3": "adj_adv_mixup"
+      },
+      "explanation": "The word describes \"cold,\" an adjective, so it takes the adverb \"surprisingly.\" NO CHANGE.",
+      "feedback": {
+        "1": "\"Surprising\" is an adjective; it can't describe another adjective.",
+        "2": "\"Surprised\" describes a feeling, and it's an adjective.",
+        "3": "\"Surprise\" is a noun."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s06-mastery-well",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Our debate team prepared for weeks, and on the day of the tournament we argued [[good]].",
+      "choices": [
+        "NO CHANGE",
+        "best",
+        "goodly",
+        "well"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "adj_adv_mixup",
+        "1": "adj_adv_mixup",
+        "2": "adj_adv_mixup"
+      },
+      "explanation": "\"Argued\" is an action verb, so it takes the adverb \"well.\"",
+      "feedback": {
+        "0": "\"Good\" is an adjective; after an action verb, use well.",
+        "1": "\"Best\" is a superlative, and nothing is compared.",
+        "2": "\"Goodly\" means large, as in a goodly sum; it doesn't mean well."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s06-mastery-calm",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Even during the fire drill, the kindergarten teacher seemed [[calm]] and spoke in a steady voice.",
+      "choices": [
+        "NO CHANGE",
+        "calmly",
+        "calmness",
+        "more calmly"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "adj_adv_mixup",
+        "2": "adj_adv_mixup",
+        "3": "adj_adv_mixup"
+      },
+      "explanation": "\"Seemed\" is a linking verb, so it takes the adjective \"calm.\" NO CHANGE.",
+      "feedback": {
+        "1": "\"Calmly\" is an adverb; linking verbs take adjectives.",
+        "2": "\"Calmness\" is a noun.",
+        "3": "Still an adverb, and nothing is compared."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s06-mastery-river",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The river rose [[dangerous high]] after three days of rain.",
+      "choices": [
+        "NO CHANGE",
+        "dangerously high",
+        "dangerous highly",
+        "dangerously highly"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "adj_adv_mixup",
+        "2": "adj_adv_mixup",
+        "3": "adj_adv_mixup"
+      },
+      "explanation": "\"High\" tells where the river rose to, and \"dangerously\" describes how high. A word that describes another describing word takes the adverb form.",
+      "feedback": {
+        "0": "\"Dangerous\" is an adjective; it can't describe \"high.\"",
+        "2": "This flips the forms; \"highly\" means very much, not a height.",
+        "3": "\"Highly\" means very much; the river rose high, not highly."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Adjective or adverb for a verb?",
+      "back": "Adverb: ran quickly, spoke softly."
+    },
+    {
+      "front": "Adjective or adverb after seems, tastes, feels?",
+      "back": "Adjective: tastes good, seems calm."
+    },
+    {
+      "front": "Good or well after an action verb?",
+      "back": "Well: played well."
+    },
+    {
+      "front": "Describing an adjective?",
+      "back": "Adverb: surprisingly cold."
+    },
+    {
+      "front": "Question test?",
+      "back": "how? or how much? gives an adverb; what kind? gives an adjective."
+    }
+  ]
+}
