@@ -1,12 +1,16 @@
 """Plan v1: today's items filling the daily goal, behind the `plan_v1` flag."""
+from unittest.mock import patch
+
+from django.core.management import call_command
 from django.test import TestCase
 from django.utils import timezone
 
-from learning.models import LessonProgress, Question, ReviewItem, Skill, StudyProfile, Video
+from learning.management.commands.load_content import load_content
+from learning.models import DailyActivity, LessonProgress, Question, ReviewItem, Skill, StudyProfile, Video
 from ops.models import FeatureFlag
 
-from . import content, plan
-from .models import SkillKnowledge
+from . import content, goals, plan, recommender
+from .models import DailyGoalHit, SkillKnowledge
 from .tests import question, user
 from .tests_predict import MATH_SLUGS
 from .tests_recommend import DEP, PRE, know, map_lesson, one_sentence, student
@@ -140,13 +144,94 @@ class FillTests(TestCase):
         StudyProfile.objects.filter(user=u).update(daily_minutes=50)
         self.assertEqual([i["skill"] for i in plan.today(u)["items"]], [DEP, OTHER])
 
-    def test_one_long_item_when_nothing_fits(self):
+    def test_nothing_past_the_limit_even_when_nothing_else_fits(self):
         u = student(daily=10)
         know(u, **{DEP.replace("-", "_"): 0.1})
         map_lesson(DEP, minutes=25)
-        self.assertEqual([i["minutes"] for i in plan.today(u)["items"]], [25])
+        p = plan.today(u)
+        self.assertEqual((p["limit_minutes"], p["items"]), (11, []))  # floor(10 x 1.15); the 25-minute lesson is out
+        self.assertEqual(recommender.next_up(u)["pick"]["minutes"], 25)  # next-up still offers its one pick
+
+    def test_limit_is_floor_of_budget_times_1_15_and_counts_the_top_up(self):
+        self.assertEqual([plan.limit_for(b) for b in (5, 10, 20, 30, 45)], [5, 11, 23, 34, 51])
+        u = student(daily=20)
+        know(u, **{DEP.replace("-", "_"): 0.3, OTHER.replace("-", "_"): 0.6})
+        map_lesson(DEP, minutes=13)
+        practice_questions(OTHER)
+        p = plan.today(u)
+        # 7 minutes left: a 5-question set (6 min) fits 7 + 1 and the 23-minute limit; 10 questions (12) don't
+        self.assertEqual([(i["kind"], i["minutes"]) for i in p["items"]], [("lesson", 13), ("practice", 6)])
+        self.assertLessEqual(p["total_minutes"], p["limit_minutes"])
+
+    def test_top_up_rounding_never_crosses_the_limit(self):
+        u = student(daily=10)
+        know(u, **{DEP.replace("-", "_"): 0.3, OTHER.replace("-", "_"): 0.6})
+        map_lesson(DEP, minutes=6)
+        practice_questions(OTHER)
+        p = plan.today(u)
+        # 4 minutes left, so a 5-question set (6 min) fits 4 + 1? No: 6 > 5. And 6 + 6 > 11 anyway.
+        self.assertEqual([(i["kind"], i["minutes"]) for i in p["items"]], [("lesson", 6)])
+        self.assertLessEqual(p["total_minutes"], p["limit_minutes"])
+
+    def test_gates_may_run_past_the_limit(self):
+        u = student(daily=10, diagnostic=False)
+        with patch.object(recommender, "_diagnostic_minutes", return_value=45):
+            p = plan.today(u)
+        self.assertEqual([i["kind"] for i in p["items"]], ["diagnostic"])
+        self.assertGreater(p["total_minutes"], p["limit_minutes"])  # one item the student starts on purpose
+
+    def test_budget_is_what_is_left_today(self):
+        u = student(daily=30)
+        know(u, **{DEP.replace("-", "_"): 0.3, OTHER.replace("-", "_"): 0.4})
+        map_lesson(DEP, minutes=10), map_lesson(OTHER, minutes=10)
+        self.assertEqual(plan.today(u)["budget_minutes"], 30)
+        DailyActivity.objects.create(user=u, date=timezone.localdate(), seconds=15 * 60)
+        p = plan.today(u)
+        self.assertEqual((p["budget_minutes"], p["limit_minutes"]), (15, 17))
+        self.assertEqual(len(p["items"]), 1)  # two 10-minute lessons no longer fit
+        DailyActivity.objects.filter(user=u).update(seconds=29 * 60)
+        self.assertEqual(plan.today(u)["budget_minutes"], recommender.MIN_SLOT_MINUTES)  # same floor as next-up
+
+    def test_zero_goal_means_five_minutes(self):
+        u = student(daily=0)
+        self.assertEqual(recommender.context(u).daily_minutes, goals.MIN_GOAL_MINUTES)
+        self.assertEqual(recommender.next_up(u)["daily_goal"]["minutes"], 5)
+        DailyActivity.objects.create(user=u, date=timezone.localdate(), seconds=5 * 60)
+        self.assertEqual(len(goals.check_daily_goal(u)), 1)
+        self.assertEqual(DailyGoalHit.objects.get(user=u).goal_minutes, 5)
+
+    def test_no_profile_keeps_the_30_minute_default(self):
+        u = user("noprofile@example.com")
+        self.assertEqual(recommender.context(u).daily_minutes, 30)
+        DailyActivity.objects.create(user=u, date=timezone.localdate(), seconds=29 * 60)
+        self.assertEqual(goals.check_daily_goal(u), [])
 
     def test_no_diagnostic_means_the_plan_is_the_diagnostic(self):
         u = student(daily=20, diagnostic=False)
         map_lesson(DEP)
         self.assertEqual([i["kind"] for i in plan.today(u)["items"]], ["diagnostic"])
+
+
+class RealContentTests(TestCase):
+    """The acceptance check on the shapes the app really has: legacy lessons and practice questions from
+    `load_content`, an ACT form, and skills at their crosswalked legacy tags (no hand-made fixtures)."""
+
+    @classmethod
+    def setUpTestData(cls):
+        load_content()
+        call_command("load_act_forms", form="A01", verbosity=0)
+
+    def setUp(self):
+        flag_on()
+
+    def test_twenty_daily_minutes_gets_about_twenty_minutes_on_real_content(self):
+        for exam in ("act", "sat"):
+            u = student(f"real-{exam}@example.com", exam=exam, daily=20)
+            know(u, default=0.3)
+            p = plan.today(u)
+            self.assertTrue(p["items"], exam)
+            self.assertLessEqual(p["total_minutes"], plan.limit_for(20), exam)
+            self.assertGreaterEqual(p["total_minutes"], 20 - plan.TOP_UP_MIN_MINUTES, exam)
+            self.assertTrue(all(one_sentence(i["reason"]) for i in p["items"]), exam)
+            other = "/sat" if exam == "act" else "/act"
+            self.assertFalse([i for i in p["items"] if other in (i.get("to") or "")], exam)

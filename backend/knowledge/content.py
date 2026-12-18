@@ -105,8 +105,18 @@ class QuestionTags:
     test_format: str | None = None  # ACT or SAT: the exam the question was written for (as K0 fills it)
 
 
+def _load_all(prov):
+    """Read every cached table now (provider() calls this inside its lock, so no request builds one lazily)."""
+    for name in dir(type(prov)):
+        if isinstance(getattr(type(prov), name, None), cached_property):
+            getattr(prov, name)
+    return prov
+
+
 class FixtureProvider:
     """Reads the course-map CSV copies in knowledge/fixtures/. Each file is parsed once per provider."""
+
+    load = _load_all
 
     def __init__(self, folder=FIXTURES):
         self.folder = Path(folder)
@@ -208,6 +218,8 @@ class DatabaseProvider:
     - Game mappings: there is no table for interactives.csv, so they still come from the fixture copy.
     Data is read once per provider instance; call `clear_cache()` after an import.
     """
+
+    load = _load_all
 
     @staticmethod
     def available():
@@ -334,6 +346,7 @@ class DatabaseProvider:
 
 CACHE_SECONDS = 300  # web workers re-read the course map this often, so an import shows up without a restart
 _cached = {"provider": None, "at": 0.0}
+_request = threading.local()
 _rebuild_lock = threading.Lock()
 
 
@@ -341,19 +354,35 @@ def provider():
     """SOURCE "db": K0's tables once the course map is loaded there, else the fixtures (tests, fresh
     databases, branches without K0). SOURCE "fixtures": always the fixtures. Cached per process for
     CACHE_SECONDS: the importers run in their own process and can't clear a web worker's cache."""
+    pinned = getattr(_request, "provider", None)
+    if pinned is not None:
+        return pinned
     current = _cached["provider"]
-    if current is not None and time.monotonic() - _cached["at"] <= CACHE_SECONDS:
-        return current
-    with _rebuild_lock:  # one thread rebuilds; the others wait and reuse its result
-        if _cached["provider"] is None or time.monotonic() - _cached["at"] > CACHE_SECONDS:
-            chosen = DatabaseProvider() if SOURCE == "db" and DatabaseProvider.available() else FixtureProvider()
-            _cached["provider"], _cached["at"] = chosen, time.monotonic()
-        return _cached["provider"]
+    if current is None or time.monotonic() - _cached["at"] > CACHE_SECONDS:
+        with _rebuild_lock:  # one thread rebuilds; the others wait and reuse its result
+            if _cached["provider"] is None or time.monotonic() - _cached["at"] > CACHE_SECONDS:
+                chosen = DatabaseProvider() if SOURCE == "db" and DatabaseProvider.available() else FixtureProvider()
+                chosen.load()  # every table read here, inside the lock, before any thread can see it
+                _cached["provider"], _cached["at"] = chosen, time.monotonic()
+            current = _cached["provider"]
+    if getattr(_request, "active", False):
+        _request.provider = current  # the rest of this request reads the same snapshot
+    return current
+
+
+def start_request(**kwargs):
+    """request_started: pin the provider the request first reads, so a cache refresh mid-request can't mix two."""
+    _request.active, _request.provider = True, None
+
+
+def end_request(**kwargs):
+    _request.active, _request.provider = False, None
 
 
 def clear_cache():
     """Drop cached content (tests, or after a content import in this process)."""
     _cached["provider"] = None
+    _request.provider = None
 
 
 # ---------- The interface the rest of `knowledge` uses ----------
@@ -398,11 +427,18 @@ def est_seconds(tags, test, section):
     return DEFAULT_SECONDS.get((test, section))
 
 
-def ready_interactives(code, kind=None, placement="practice"):
+def ready_interactives(code, kind=None, placement="practice", test=None):
     """Interactives that can be assigned for a skill: status `ready` (they report per-skill results), mapped to
-    the skill, with the placement. `needs_wiring` and planned ones are never returned."""
+    the skill, with the placement, and (given `test`) built for that exam or BOTH. `needs_wiring` and planned
+    ones are never returned."""
     return [i for i in provider().interactives if i["status"] == "ready" and code in i["skills"]
-            and (kind is None or i["kind"] == kind) and placement in i["placements"]]
+            and (kind is None or i["kind"] == kind) and placement in i["placements"]
+            and (test is None or exam_matches(i.get("test"), test))]
+
+
+def exam_matches(exam, test):
+    """True when content tagged `exam` ("act"/"ACT"/"BOTH"/empty) can be served on `test` ("ACT"/"SAT")."""
+    return (exam or "").upper() in ("", "BOTH", test)
 
 
 def legacy_skills(code):

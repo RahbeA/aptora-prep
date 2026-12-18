@@ -11,7 +11,7 @@ const h2 = "font-display text-[clamp(32px,4vw,48px)] font-extrabold leading-[1.0
 export function HowItWorks() {
   const steps = [
     ["Diagnose", "A 30-minute ACT diagnostic, or a 36-minute SAT one, shows where you stand in each section."],
-    ["Learn", "Short lessons with worked examples and checks along the way. You do something every few minutes."],
+    ["Learn", "Short lessons with worked examples and checks along the way (ACT now, SAT after launch). You do something every few minutes."],
     ["Practice", "Questions written in the style of the real exam, each with an explanation."],
     ["Master", "A skill counts as mastered once you get hard questions on it right on two days at least a week apart."],
   ];
@@ -50,7 +50,7 @@ const exams = [
   {
     name: "ACT",
     to: paths.act,
-    meta: "English, Math and Reading · Science and Writing optional",
+    meta: "English, Math and Reading · Science and Writing after launch",
     groups: [
       ["English and Reading", ["Production of Writing", "Conventions of Standard English", "Key Ideas and Details", "Craft and Structure"]],
       ["Math", ["Number and Quantity", "Algebra and Functions", "Geometry", "Statistics and Probability"]],

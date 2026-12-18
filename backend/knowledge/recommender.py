@@ -19,7 +19,7 @@ from django.db.models import Max
 from django.urls import Resolver404, resolve
 from django.utils import timezone
 
-from . import bkt, content, predictor
+from . import bkt, content, goals, predictor
 from .behavior import PASSAGE_RATIO, behavior_flags
 from .services import WEAK_BELOW, blocking_prerequisites, p_known_map
 
@@ -32,7 +32,7 @@ PREREQ_DEPTH = 6  # how far down the hard-prerequisite graph to walk
 TEST_WEEK_DAYS = 7  # no new lessons this close to the test: review and timed work only
 FULL_LENGTH_WINDOW_DAYS = 56
 FULL_LENGTH_EVERY_DAYS = 14
-FULL_LENGTH_MIN_DAYS_LEFT = 2
+FULL_LENGTH_MIN_DAYS_LEFT = 7  # none in the last 7 days (test week = review and timed work); first offered at 8
 MIN_SLOT_MINUTES = 10  # anything this short fits, even once the daily goal is met
 REVIEW_MAX_ITEMS = 10  # a mistake-review session serves at most this many
 TIMED_SET_ITEMS = 10  # a timed practice set is 10 questions
@@ -103,7 +103,7 @@ def context(user, today=None):
     seconds = DailyActivity.objects.filter(user=user, date=today).values_list("seconds", flat=True).first() or 0
     return Context(
         user=user, exam=exam, test=exam.upper(),
-        daily_minutes=(profile.daily_minutes if profile and profile.daily_minutes else 30),
+        daily_minutes=goals.goal_minutes(profile.daily_minutes if profile else None, profile is not None),
         done_minutes=seconds // 60,
         days_left=(test_date - today).days if test_date and test_date >= today else None,
         today=today,
@@ -169,7 +169,7 @@ def _full_length(ctx):
     if open_:
         return Pick("full_length", "Finish your ACT practice test", "You have an ACT practice test in progress.",
                     None, f"/app/act-test/{open_.id}")
-    if ctx.days_left is None or not FULL_LENGTH_MIN_DAYS_LEFT <= ctx.days_left <= FULL_LENGTH_WINDOW_DAYS:
+    if ctx.days_left is None or not FULL_LENGTH_MIN_DAYS_LEFT < ctx.days_left <= FULL_LENGTH_WINDOW_DAYS:
         return None
     last = runs.filter(status=Attempt.Status.SUBMITTED).order_by("-submitted_at").values_list("submitted_at", flat=True).first()
     since = (ctx.today - timezone.localtime(last).date()).days if last else None
@@ -190,17 +190,21 @@ def _full_length(ctx):
 
 
 class Catalog:
-    """What exists to assign, and what the student has done with it, loaded once per call."""
+    """What exists to assign on `test`, and what the student has done with it, loaded once per call. Content
+    built for the other exam is left out: the app's pages for it wouldn't load it for this student."""
 
-    def __init__(self, user, test=None):
+    def __init__(self, user, test):
         from learning.models import Answer, GameRound, Lesson, LessonProgress, Question, Video
         from learning.practice import in_practice_pool
 
-        self.lessons = {}  # slug -> Lesson (live only; archived lessons don't exist for students)
+        self.test = test
+        self.lessons = {}  # slug -> Lesson (live only; archived and draft lessons don't exist for students)
         self.by_skill = {}  # course-map code or legacy slug -> [lesson slug, ...]
         self.strategy = []  # lessons that fix a behavior (Lesson.behaviors or their unit's behaviors)
-        for lesson in (Lesson.objects.select_related("chapter__domain").prefetch_related("skills")
+        for lesson in (Lesson.objects.select_related("chapter__domain__section").prefetch_related("skills")
                        .order_by("order", "id")):
+            if not content.exam_matches(_lesson_exam(lesson), test):
+                continue
             self.lessons[lesson.slug] = lesson
             for s in lesson.skills.all():
                 for key in filter(None, (getattr(s, "code", None), s.slug)):
@@ -212,8 +216,8 @@ class Catalog:
         self.started = set(progress.values_list("lesson__slug", flat=True))
         self.videos = {}  # course-map code -> [(Video, lesson slug)] for published videos in an existing lesson
         self.desmos = []  # [(Video, lesson slug)] published DESMOS-type videos
-        for v in (Video.objects.filter(status=Video.Status.PUBLISHED).exclude(mux_playback_id="")
-                  .prefetch_related("skills").order_by("priority", "video_id")):
+        for v in (Video.objects.filter(status=Video.Status.PUBLISHED, test__in=[test, "BOTH"])
+                  .exclude(mux_playback_id="").prefetch_related("skills").order_by("priority", "video_id")):
             lesson = next((s for s in v.lesson_slugs or [] if s in self.lessons), None)
             if not lesson:
                 continue
@@ -223,7 +227,8 @@ class Catalog:
                 if s.code:
                     self.videos.setdefault(s.code, []).append((v, lesson))
         legacy = {slug for code in content.skills() for slug in content.legacy_skills(code)}
-        self.practice = set(Question.objects.filter(in_practice_pool(), skill__slug__in=legacy)
+        self.practice = set(Question.objects.filter(in_practice_pool(), skill__slug__in=legacy,
+                                                    skill__domain__section__exam=test.lower())
                             .values_list("skill__slug", flat=True).distinct())
 
         # Lesson checks (first attempt per question) and the last practice answer, per course-map skill.
@@ -270,6 +275,12 @@ class Catalog:
         return next(((v, lesson) for v, lesson in self.videos.get(code, []) if v.type == kind), None)
 
 
+def _lesson_exam(lesson):
+    """"act"/"sat" for a legacy lesson (its unit's Section), the unit's test for a course-map one (may be BOTH)."""
+    domain = lesson.chapter.domain
+    return domain.section.exam if domain.section_id else domain.test
+
+
 @dataclass
 class Action:
     kind: str
@@ -294,7 +305,7 @@ def _rotation(ctx, catalog, code, info):
         options.append((catalog.last_practice.get(code), 0, Action(
             "practice", f"Practice: {info.title}", practice_minutes(ctx.test, info, n), f"/app/practice?skill={slug}",
             {"mode": "skill", "skill": slug, "length": n})))
-    for i, game in enumerate(content.ready_interactives(code, kind="game"), start=1):
+    for i, game in enumerate(content.ready_interactives(code, kind="game", test=ctx.test), start=1):
         options.append((catalog.last_game.get(game["id"]), i, Action(
             "game", f"Play {game['name']}", GAME_MINUTES, f"/app/games/{game['id']}")))
     options.sort(key=lambda o: (o[0] is not None, o[0] or 0, o[1]))
@@ -323,7 +334,7 @@ def _skill_action(ctx, catalog, code, p):
             act = _video_action(*exp)
             act.reason = why + "an explainer video is next."
             return act
-        for sim in content.ready_interactives(code, kind="simulator", placement="lesson"):
+        for sim in content.ready_interactives(code, kind="simulator", placement="lesson", test=ctx.test):
             les = next((les for les in lessons), None)
             if les:
                 return Action("simulator", f"Try the {sim['name']} simulator", SIMULATOR_MINUTES,
@@ -508,18 +519,17 @@ def _review_pick(ctx, known, gain):
 
     due = list(due_items(ctx.user).select_related(
         "question__skill__domain__section", "question__form_section__form", "question__diagnostic_module__diagnostic"))
+    due = [item for item in due if (content.question_exam(item.question) or ctx.test) == ctx.test]  # this test's only
     if not due:
         return None
     n = min(len(due), REVIEW_MAX_ITEMS)
     seconds, values = 0, [0.0]
     for item in due[:n]:
-        q = item.question
-        tags = content.question_tags(q)
+        tags = content.question_tags(item.question)
         info = content.skill(tags.primary) if tags else None
-        test = content.question_exam(q) or ctx.test
-        section = info.section_on(test) if info else None
-        seconds += content.est_seconds(tags, test, section) or 75
-        if tags and test == ctx.test:
+        section = info.section_on(ctx.test) if info else None
+        seconds += content.est_seconds(tags, ctx.test, section) or 75
+        if tags:
             values.append(gain(tags.primary) * (1 - known.get(tags.primary, bkt.P_INIT)))
     reason = f"{_plural(len(due), 'question')} you missed {'is' if len(due) == 1 else 'are'} due for review today."
     return Pick("review", "Mistake review", reason, max(1, math.ceil(seconds / 60)), "/app/review",
@@ -577,7 +587,7 @@ def ranked(user, today=None):
             return ctx, None, [pick]
     known = p_known_map(user)
     gain, pace_gain, basis = _gain_functions(ctx, known)
-    catalog = Catalog(user)
+    catalog = Catalog(user, ctx.test)
     numbers = basis == "predicted_points"
     picks = _skill_picks(ctx, catalog, known, gain)
     for pick in picks:

@@ -11,6 +11,7 @@ urlpatterns = [
     path("google/", views.GoogleView.as_view()),
     path("google/link/", views.GoogleLinkView.as_view()),
     path("google/unlink/", views.GoogleUnlinkView.as_view()),
+    path("details/", views.DetailsView.as_view()),
     path("verify/", views.VerifyView.as_view()),
     path("verify/resend/", views.ResendView.as_view()),
     path("password/forgot/", views.ForgotView.as_view()),
