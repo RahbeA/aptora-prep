@@ -59,7 +59,7 @@ function DashboardPeek() {
         <span className="size-2.5 rounded-full bg-line" />
         <span className="size-2.5 rounded-full bg-line" />
         <span className="size-2.5 rounded-full bg-line" />
-        <span className="ml-3.5 text-xs text-slate-400">aptoraprep.com/app/dashboard</span>
+        <span className="ml-3.5 text-xs text-slate">aptoraprep.com/app/dashboard</span>
       </div>
       <div className="flex flex-wrap gap-4 bg-slate-50 p-5">
         <div className="sheet-dark flex min-w-0 flex-[2_1_380px] flex-col gap-2.5 rounded-[14px] bg-navy p-[18px] text-white">

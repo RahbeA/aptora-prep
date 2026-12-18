@@ -140,7 +140,7 @@ function Runner({ session }: { session: Session }) {
         <Link to={session.mastery?.lesson ? `/app/lessons/${session.mastery.lesson}` : session.mode === "review" ? paths.review : paths.practice} aria-label="End session"
           className="grid size-[38px] shrink-0 place-items-center rounded-[10px] border border-line text-slate-600"><X className="size-[18px]" aria-hidden="true" /></Link>
         <div className="flex min-w-0 flex-1 flex-col gap-[5px]">
-          <span className="truncate text-[13px] font-semibold">{session.title} <span className="font-medium text-slate-400">· {N} question{N === 1 ? "" : "s"}</span></span>
+          <span className="truncate text-[13px] font-semibold">{session.title} <span className="font-medium text-slate">· {N} question{N === 1 ? "" : "s"}</span></span>
           <div className="flex max-w-[360px] gap-1">
             {Q.map((_, k) => {
               const c = st[k].submitted ? (deferred ? "bg-blue" : first[k] ? "bg-green-600" : "bg-red-500") : k === i ? "bg-blue-deep" : "bg-line";
