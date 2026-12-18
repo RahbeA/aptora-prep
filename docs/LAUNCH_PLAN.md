@@ -324,3 +324,7 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · decision · — · Refunds for canceled duplicate or orphan subscriptions stay manual (audited, payer emailed) until Rahbe decides on automatic refunds; Stripe events without our environment marker are ignored (orchestrator).
 - 2026-12-18 · decision · — · Desmos lesson steps are practice-only and not scored on the server for launch (a forged result changes nothing); a server-graded check is post-launch (orchestrator).
 - 2026-12-18 · decision · — · Stripe events for an inactive (suspended or closed) user are recorded and audited for manual review, never auto-canceled; closures cancel through on_close (orchestrator).
+- 2026-12-18 · T5 · #69 · ACT score report: 1–36 section and composite scores labelled practice estimates, per-skill breakdown and answer review; other students get 404.
+- 2026-12-18 · T3b · #74 · Desmos follow-ups: graph-only rows don't count as answers, panel stays on screen, graph saves when leaving mid-section.
+- 2026-12-18 · T3c · #83 · Graph saves up to 256 KB (413 above), the 200k state limit is now reachable, and an oversized graph shows an amber bar instead of wiping the last save.
+- 2026-12-18 · decision · — · The ACT score report shows the full answer key and explanations even though A01 can be retaken; accepted for launch (practice forms), revisit post-launch (orchestrator).
