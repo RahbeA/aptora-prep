@@ -83,8 +83,28 @@ class QuestionAdmin(admin.ModelAdmin):
     list_filter = ["skill__domain__section", "difficulty", "status", "diagnostic", "form_section", "subskill_code"]
     # status changes only with its lesson (ops publish action); archived only through the ops console, which
     # refuses to archive a question a published lesson uses.
-    readonly_fields = ["status", "archived"]
+    # slug: lesson steps name questions by slug, so a rename would break them.
+    readonly_fields = ["status", "archived", "slug"]
     search_fields = ["slug", "prompt", "passage", "source_id", "subskill_code"]
+
+    def get_readonly_fields(self, request, obj=None):
+        return self.readonly_fields if obj is not None else ["status", "archived"]  # a new question still gets a slug
+
+    def has_delete_permission(self, request, obj=None):
+        from .publishing import lessons_using
+
+        if obj is not None and lessons_using([obj.slug]):
+            return False  # a published lesson uses it
+        return super().has_delete_permission(request, obj)
+
+    def delete_queryset(self, request, queryset):
+        from .publishing import lessons_using
+
+        used = lessons_using(queryset.values_list("slug", flat=True))
+        if used:
+            self.message_user(request, f"Not deleted, a published lesson uses them: {', '.join(sorted(used))}",
+                              level="warning")
+        super().delete_queryset(request, queryset.exclude(slug__in=used))
 
 
 @admin.register(StudyProfile)

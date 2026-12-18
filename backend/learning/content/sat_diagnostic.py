@@ -147,10 +147,11 @@ def retire_catalog_diagnostic(stdout=None):
                            current_module="", served_modules=[]).delete()
     old = Question.all_objects.filter(diagnostic=True, diagnostic_module__isnull=True, skill__domain__section__exam=Exam.SAT)
     answered = set(Answer.objects.filter(question__in=old).values_list("question_id", flat=True))
-    deleted = old.exclude(id__in=answered)
+    from learning.publishing import archivable
+
+    deleted = archivable(old.exclude(id__in=answered), stdout, verb="deleted")  # never one a published lesson uses
     n_deleted = deleted.count()
     deleted.delete()
-    from learning.publishing import archivable
 
     n_archived = archivable(old.filter(id__in=answered).exclude(archived=True), stdout).update(archived=True)
     if stdout and (n_deleted or n_archived):

@@ -522,7 +522,8 @@ class ItemActionView(OpsView):
                 from learning.publishing import archived_refs
 
                 list(Lesson.all_objects.select_for_update().filter(pk=obj.pk).order_by().values_list("pk", flat=True))
-                bad = archived_refs(obj)
+                obj.refresh_from_db()  # re-read under the lock
+                bad = archived_refs(obj, lock=True)
                 if bad:  # the same blocker as unpublishable: the live lesson would point at archived questions
                     return Response({"detail": " ".join(f"Question {s} is archived; remove it from the lesson or restore it."
                                                         for s in bad), "blocking": bad}, status=409)

@@ -36,9 +36,12 @@ def foreign_drafts(lesson):
                   .values_list("slug", flat=True))
 
 
-def archived_refs(lesson):
-    """Questions the lesson's steps name that are archived: students would get an error on that step."""
+def archived_refs(lesson, lock=False):
+    """Questions the lesson's steps name that are archived: students would get an error on that step. With `lock`
+    (inside a transaction), the named question rows are locked first, so an archive can't land after this check."""
     refs = set(question_refs(lesson.steps or []))
+    if lock:
+        list(Question.all_objects.select_for_update().filter(slug__in=refs).order_by("pk").values_list("pk", flat=True))
     return sorted(Question.all_objects.filter(slug__in=refs, archived=True).values_list("slug", flat=True))
 
 
@@ -77,13 +80,13 @@ def skipped_archives_summary(stderr):
     SKIPPED_ARCHIVES.clear()
 
 
-def archivable(questions, stdout=None):
+def archivable(questions, stdout=None, verb="archived"):
     """For content loaders: the queryset without questions a published lesson uses, each skipped with a warning
-    (they stay live until the lesson stops using them)."""
+    (they stay live until the lesson stops using them). `verb` names what was skipped ("archived", "deleted")."""
     used = lessons_using(questions.values_list("slug", flat=True))
     SKIPPED_ARCHIVES.extend(sorted(used))
     for q, ls in sorted(used.items()):
-        msg = f"  WARNING: {q} not archived: published lesson {', '.join(ls)} uses it"
+        msg = f"  WARNING: {q} not {verb}: published lesson {', '.join(ls)} uses it"
         if stdout:
             stdout.write(msg)
         else:
