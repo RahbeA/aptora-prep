@@ -1,0 +1,572 @@
+{
+  "slug": "act-eng-vague-and-ambiguous-pronouns",
+  "title": "Vague and ambiguous pronouns",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U04",
+  "skill_ids": [
+    "ACT-ENG-U04-S10"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b"
+  ],
+  "videos": [
+    "ACT-ENG-U04-S10-EXP-01",
+    "ACT-ENG-U04-S10-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "You know who \"she\" is. The reader might not.",
+      "code": "vague_pronoun",
+      "body": "When you read a sentence, you already know what it means, so a pronoun like \"she\" or \"it\" seems clear. But if two people or things could fit, or no noun fits at all, the reader is left guessing. The ACT rewards naming the noun.",
+      "wrong": [
+        {
+          "m": "When Maya called Jen, she said the game was canceled.",
+          "note": "Maya or Jen?"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "When Maya called Jen, Maya said the game was canceled.",
+          "note": "names the speaker"
+        }
+      ],
+      "fix": [
+        "Point to the exact noun the pronoun stands for.",
+        {
+          "t": "Two nouns could fit?",
+          "d": "replace the pronoun with the noun"
+        },
+        {
+          "t": "No noun fits?",
+          "d": "(they say..., this shows...) name the thing"
+        },
+        "If only one noun fits, the pronoun is fine."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Every pronoun needs one clear noun.",
+      "body": [
+        "A pronoun (he, she, it, they, this, which) stands in for a noun. The reader has to be able to point to exactly one noun it stands for.",
+        "**Ambiguous:** two nouns could fit. \"The dog chased the cat until it got tired.\" Which one got tired?",
+        "**Vague:** no noun fits. \"At the clinic, they told me to rest.\" Who are they? \"This shows the plan worked.\" This what?",
+        "Fix either kind by naming the noun: \"the nurse told me,\" \"this result shows.\""
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Unclear",
+            "Clear"
+          ],
+          "rows": [
+            [
+              "Sam told Ravi that he had won.",
+              "Sam told Ravi, \"You won.\""
+            ],
+            [
+              "They say the bridge will reopen.",
+              "City officials say the bridge will reopen."
+            ],
+            [
+              "Sales rose 30%. This surprised us.",
+              "Sales rose 30%. This jump surprised us."
+            ]
+          ]
+        }
+      },
+      "aside": "When a choice replaces a pronoun with a noun, it's often right on these questions, but check it names the right noun."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Vague and ambiguous pronouns",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S10-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Every pronoun needs exactly one noun it stands for.",
+        "Ambiguous: two nouns could fit.",
+        "Vague: no noun fits (they say, this shows).",
+        "Fix: name the noun.",
+        "If only one noun fits, the pronoun is fine."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two nouns could fit.",
+      "setup": {
+        "lines": [
+          "Grandpa gave Mateo his old fishing rod after [[he]] retired from the river guide business.",
+          "A. NO CHANGE",
+          "B. they",
+          "C. Grandpa",
+          "D. him"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Who could \"he\" be?",
+          "m": "Grandpa or Mateo"
+        },
+        {
+          "t": "So it's ambiguous.",
+          "m": "name the person"
+        },
+        {
+          "t": "Who retired from guiding?",
+          "m": "the one giving away the rod: Grandpa"
+        },
+        {
+          "t": "Check B and D.",
+          "m": "Wrong number or wrong case, and still unclear."
+        },
+        {
+          "t": "Answer",
+          "m": "C. Grandpa"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "No noun fits.",
+      "setup": {
+        "lines": [
+          "At the city council meeting, [[they]] voted to extend the library's hours.",
+          "A. NO CHANGE",
+          "B. it",
+          "C. the council members",
+          "D. those"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Who is \"they\"?",
+          "m": "No plural noun appears before it."
+        },
+        {
+          "t": "So it's vague.",
+          "m": "name the group"
+        },
+        {
+          "t": "Who voted?",
+          "m": "the council members"
+        },
+        {
+          "t": "Check B and D.",
+          "m": "Still pronouns with nothing to point to."
+        },
+        {
+          "t": "Answer",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Vague and ambiguous pronouns: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S10-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The coach and the referee argued until [[he]] walked off the field.\"",
+        "\"He\" could be the coach or the referee.",
+        "Name the person who walked off.",
+        "Fix: \"until the referee walked off the field.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s10-check-jar"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s10-check-tap-clinic"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s10-check-kinds-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s10-check-fox-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Clear pronouns check",
+      "skills": [
+        "ACT-ENG-U04-S10"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Vague and ambiguous pronouns",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Rule",
+              "d": "every pronoun points to exactly one noun"
+            },
+            {
+              "t": "Ambiguous",
+              "d": "two nouns fit: name the right one"
+            },
+            {
+              "t": "Vague",
+              "d": "no noun fits: name the person or thing"
+            },
+            {
+              "t": "This",
+              "d": "add a noun: this change, this result"
+            },
+            {
+              "t": "Fine",
+              "d": "only one noun fits"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U04-S10",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s10-check-jar",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Elena dropped the glass jar onto the tile floor, and [[it]] cracked down the middle.",
+      "choices": [
+        "NO CHANGE",
+        "they",
+        "this",
+        "the jar"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "vague_pronoun",
+        "1": "pronoun_agreement",
+        "2": "vague_pronoun"
+      },
+      "explanation": "\"It\" could be the jar or the floor, since either could crack. Naming \"the jar\" makes it clear.",
+      "feedback": {
+        "0": "\"It\" could be the jar or the floor.",
+        "1": "\"They\" is plural; there's no plural noun to refer to.",
+        "2": "\"This\" is still unclear: this jar or this floor?"
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S10",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s10-check-tap-clinic",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One word in this sentence is unclear. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "When I visited the clinic, ",
+          "they",
+          " said my wrist was only ",
+          "sprained",
+          "."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "they",
+            "the doctor",
+            "it"
+          ],
+          "3": [
+            "sprained",
+            "spraining",
+            "sprains"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "vague_pronoun"
+      },
+      "explanation": "\"They\" has no noun to point to. Naming \"the doctor\" fixes it. \"Sprained\" is fine."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S10",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s10-check-kinds-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each sentence to its label.",
+      "data": {
+        "left": [
+          "Nora told Ivy that she needed a new bike.",
+          "In the article, it says the dam will be removed.",
+          "The puppy chewed its new toy."
+        ],
+        "right": [
+          "Vague: no noun fits",
+          "Clear",
+          "Ambiguous: two nouns fit"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "trap": "vague_pronoun"
+      },
+      "explanation": "\"She\" could be Nora or Ivy. \"It says\" has no noun to point to. \"Its\" can only be the puppy."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S10",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s10-check-fox-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "The fox chased the rabbit into the hedge, where [[it]] hid until dark.",
+            "A. NO CHANGE",
+            "B. they",
+            "C. the rabbit",
+            "D. that"
+          ]
+        },
+        "steps": [
+          {
+            "t": "\"It\" is singular.",
+            "m": "singular"
+          },
+          {
+            "t": "The nearest singular noun is \"the hedge,\" but a hedge can't hide.",
+            "m": "not the hedge"
+          },
+          {
+            "t": "The sentence is written by someone who knows what happened, so the reader can tell. Keep it.",
+            "m": "A"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "C: \"it\" could be the fox or the rabbit. Naming \"the rabbit\" removes the doubt.",
+        "trap": "vague_pronoun"
+      },
+      "explanation": "Steps 1 and 2 are right. Step 3 forgets the reader: either animal could have hidden, so the pronoun is ambiguous."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S10",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s10-mastery-signs",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The park added new trail signs last spring. [[This]] has cut the number of lost hikers in half.",
+      "choices": [
+        "NO CHANGE",
+        "It",
+        "They",
+        "This change"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "vague_pronoun",
+        "1": "vague_pronoun",
+        "2": "vague_pronoun"
+      },
+      "explanation": "\"This\" alone has no noun. \"This change\" names what cut the number of lost hikers.",
+      "feedback": {
+        "0": "\"This\" points to the whole idea, not a noun.",
+        "1": "\"It\" could be the park or the spring.",
+        "2": "\"They\" seems to point to the signs, but \"has\" needs a singular subject."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S10",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s10-mastery-sisters",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "After Rosa beat her older sister at chess for the first time, [[she]] demanded a rematch.",
+      "choices": [
+        "NO CHANGE",
+        "they",
+        "her sister",
+        "her"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "vague_pronoun",
+        "1": "pronoun_agreement",
+        "3": "vague_pronoun"
+      },
+      "explanation": "\"She\" could be Rosa or her sister. The one who lost would demand a rematch, so \"her sister\" makes it clear.",
+      "feedback": {
+        "0": "\"She\" could be either sister.",
+        "1": "\"They\" is plural; only one person demanded a rematch.",
+        "3": "\"Her\" is the wrong case for a subject and still unclear."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S10",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s10-mastery-report",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The weather service issued a flood warning on Tuesday, and [[the warning]] reached every phone in the county within minutes.",
+      "choices": [
+        "NO CHANGE",
+        "it",
+        "this",
+        "they"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "vague_pronoun",
+        "2": "vague_pronoun",
+        "3": "pronoun_agreement"
+      },
+      "explanation": "Naming \"the warning\" leaves no doubt about what reached every phone. NO CHANGE.",
+      "feedback": {
+        "1": "\"It\" could be the weather service or the warning.",
+        "2": "\"This\" alone has no clear noun.",
+        "3": "\"They\" is plural; the warning is singular."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S10",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s10-mastery-museum",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "In the museum's new guide, [[they]] explain how each fossil was found.",
+      "choices": [
+        "NO CHANGE",
+        "it",
+        "the curators",
+        "those"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "vague_pronoun",
+        "1": "vague_pronoun",
+        "3": "vague_pronoun"
+      },
+      "explanation": "\"They\" has no plural noun to point to. Naming \"the curators\" tells the reader who explains.",
+      "feedback": {
+        "0": "\"They\" doesn't point to any noun.",
+        "1": "\"It\" could only mean the guide, and a guide explaining things itself is vague phrasing.",
+        "3": "\"Those\" is still a pronoun with nothing to point to."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S10",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s10-mastery-pets",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Ms. Lee's class adopted a hamster, and [[the students]] take turns bringing it home on weekends.",
+      "choices": [
+        "NO CHANGE",
+        "they",
+        "she",
+        "it"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "vague_pronoun",
+        "2": "vague_pronoun",
+        "3": "vague_pronoun"
+      },
+      "explanation": "The sentence names \"the students,\" so it's clear who takes the hamster home. NO CHANGE.",
+      "feedback": {
+        "1": "\"They\" has no plural noun before it; \"class\" is singular.",
+        "2": "\"She\" would mean Ms. Lee, which changes the meaning.",
+        "3": "\"It\" could be the class or the hamster."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Ambiguous pronoun?",
+      "back": "Two nouns could fit.",
+      "example": "Maya called Jen, and she..."
+    },
+    {
+      "front": "Vague pronoun?",
+      "back": "No noun fits.",
+      "example": "They say...; This shows..."
+    },
+    {
+      "front": "How to fix either?",
+      "back": "Name the noun."
+    },
+    {
+      "front": "Is \"this\" alone OK?",
+      "back": "Usually not. Add a noun: this change, this result."
+    },
+    {
+      "front": "When is a pronoun fine?",
+      "back": "When exactly one noun fits."
+    }
+  ]
+}

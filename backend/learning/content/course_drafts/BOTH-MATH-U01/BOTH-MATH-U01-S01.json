@@ -1,0 +1,700 @@
+{
+  "slug": "both-math-solving-linear-equations-in-one-variable",
+  "title": "Solving linear equations in one variable",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U01",
+  "skill_ids": [
+    "BOTH-MATH-U01-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "balance",
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U01-S01-EXP-01",
+    "BOTH-MATH-U01-S01-DESMOS-01",
+    "BOTH-MATH-U01-S01-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A minus in front of brackets changes every sign inside.",
+      "code": "distribution_error",
+      "body": "When a negative number multiplies a bracket, it multiplies every term. Students change the first sign and forget the second, and the result is a tidy but wrong answer.",
+      "wrong": [
+        {
+          "m": "7 - 2(x - 4) = 3x",
+          "note": "the question"
+        },
+        {
+          "m": "7 - 2x - 8 = 3x, so x = -0.2",
+          "note": "-2 times -4 written as -8"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "7 - 2x + 8 = 3x, so 15 = 5x and x = 3",
+          "note": "-2 times -4 is +8"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Distribute first",
+          "d": "multiply every term in the bracket"
+        },
+        "Negative times negative is positive.",
+        "Collect x-terms on one side, numbers on the other.",
+        "Check by putting the answer back in."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Keep the equation balanced: do the same thing to both sides.",
+      "body": [
+        "**Order of work:** distribute, combine like terms on each side, move the x-terms to one side and the numbers to the other, then divide.",
+        "**Fractions:** multiply every term by the least common denominator first. For x/4 + 2 = x/6 + 3, multiply by 12: 3x + 24 = 2x + 36, so x = 12.",
+        "**Decimals:** either work with them directly or multiply every term by 10 or 100 to clear them.",
+        "**Check:** substitute the answer into the original equation. Both sides must match."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Step",
+            "Equation"
+          ],
+          "rows": [
+            [
+              "Start",
+              "4(2x - 3) - 5 = 3(x + 1)"
+            ],
+            [
+              "Distribute",
+              "8x - 12 - 5 = 3x + 3"
+            ],
+            [
+              "Combine",
+              "8x - 17 = 3x + 3"
+            ],
+            [
+              "Collect",
+              "5x = 20"
+            ],
+            [
+              "Divide",
+              "x = 4"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** linear equations are the most common math item on both tests. They often ask for an expression like 2x + 3 instead of x, so read the last line of the question twice."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Solving linear equations in one variable",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U01-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Distribute and combine like terms first.",
+        "Move x-terms to one side and numbers to the other.",
+        "Clear fractions by multiplying every term by the LCD.",
+        "Check by substituting back."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Balance scale",
+      "engine": "balance",
+      "prompt": "Take the same thing off both sides until one box is alone.",
+      "config": {
+        "start": {
+          "problem": 0
+        },
+        "problems": [
+          {
+            "left": [
+              5,
+              3
+            ],
+            "right": [
+              2,
+              12
+            ]
+          },
+          {
+            "left": [
+              4,
+              -5
+            ],
+            "right": [
+              1,
+              7
+            ]
+          }
+        ],
+        "goals": [
+          {
+            "text": "Solve 5x + 3 = 2x + 12",
+            "when": {
+              "problem": 0,
+              "solved": true
+            }
+          },
+          {
+            "text": "Solve 4x - 5 = x + 7",
+            "when": {
+              "problem": 1,
+              "solved": true
+            }
+          }
+        ],
+        "win": "Any move made on one side has to be made on the other, and the scale stays level."
+      }
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Collect, then divide.",
+      "setup": {
+        "lines": [
+          "If 6x - 11 = 2x + 9, what is the value of x?",
+          "A. -0.5",
+          "B. 5",
+          "C. 0.5",
+          "D. 20"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Subtract 2x from both sides.",
+          "m": "4x - 11 = 9"
+        },
+        {
+          "t": "Add 11 to both sides.",
+          "m": "4x = 20"
+        },
+        {
+          "t": "Divide by 4.",
+          "m": "x = 5"
+        },
+        {
+          "t": "Check.",
+          "m": "6(5) - 11 = 19 and 2(5) + 9 = 19"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A subtracts 11 instead of adding it. C flips the division. D stops before dividing."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 5"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Clear the fractions, then watch the minus.",
+      "setup": {
+        "lines": [
+          "What value of x satisfies (x + 4)/3 - (x - 2)/5 = 2?",
+          "A. 2",
+          "B. 8",
+          "C. 5",
+          "D. -2"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Multiply every term by 15.",
+          "m": "5(x + 4) - 3(x - 2) = 30"
+        },
+        {
+          "t": "Distribute: -3 times -2 is +6.",
+          "m": "5x + 20 - 3x + 6 = 30"
+        },
+        {
+          "t": "Combine and solve.",
+          "m": "2x + 26 = 30, so x = 2"
+        },
+        {
+          "t": "Check.",
+          "m": "6/3 - 0/5 = 2"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B writes -3(x - 2) as -3x - 6. C forgets to multiply the 2 by 15. D has a sign slip at the end."
+        },
+        {
+          "t": "Answer",
+          "m": "A. 2"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Solving linear equations: the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U01-S01-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type y=0.35(2x-7) and y=1.4+0.15x as two lines.",
+        "Tap where the lines cross.",
+        "The x-coordinate of the crossing, 7, is the solution.",
+        "Great for decimals; for clean integers, solving by hand is just as fast."
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "Solve 0.35(2x - 7) = 1.4 + 0.15x.",
+      "expressions": [
+        {
+          "latex": "y=0.35(2x-7)"
+        },
+        {
+          "latex": "y=1.4+0.15x"
+        }
+      ],
+      "viewport": {
+        "xmin": -2,
+        "xmax": 12,
+        "ymin": -4,
+        "ymax": 6
+      },
+      "steps": [
+        "Each side of the equation is graphed as its own line.",
+        "Tap the point where the lines cross: (7, 2.45).",
+        "The solution is the x-coordinate: x = 7."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 7
+      },
+      "when_faster": "Desmos is fastest when the equation has decimals or awkward fractions; for small integers, two lines of algebra are quicker."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Solving linear equations: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U01-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: solve 4(2x - 3) - 5 = 3(x + 1).",
+        "Distribute: 8x - 12 - 5 = 3x + 3, so 8x - 17 = 3x + 3.",
+        "Collect: 5x = 20, so x = 4.",
+        "Check: 4(5) - 5 = 15 and 3(5) = 15."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s01-check-negative-x"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s01-check-steps"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s01-check-both-sides-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s01-check-fraction-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Linear equations check",
+      "skills": [
+        "BOTH-MATH-U01-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Solving linear equations",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Order",
+              "d": "distribute, combine, collect, divide"
+            },
+            {
+              "t": "Minus before brackets",
+              "d": "changes every sign inside",
+              "ex": "-(3x + 1) = -3x - 1"
+            },
+            {
+              "t": "Fractions",
+              "d": "multiply every term by the LCD"
+            },
+            {
+              "t": "Decimals",
+              "d": "solve directly or multiply by 10 or 100"
+            },
+            {
+              "t": "Check",
+              "d": "substitute into the original"
+            },
+            {
+              "t": "Read the question",
+              "d": "it may ask for 2x + 3, not x"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U01-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s01-check-negative-x",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "What value of x satisfies 9 - 4x = 37?",
+      "choices": [
+        "7",
+        "11.5",
+        "-7",
+        "-11.5"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "wrong_operation",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "-4x = 28 means x is negative.",
+        "1": "That adds 9 to 37. Subtract 9 from both sides.",
+        "3": "Subtract 9, don't add it: -4x = 28."
+      },
+      "explanation": "Subtract 9: -4x = 28. Divide by -4: x = -7."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s01-check-steps",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Put the steps for solving 3(x + 2) = x + 14 in order.",
+      "data": {
+        "items": [
+          "Divide by 2: x = 4",
+          "Subtract 6: 2x = 8",
+          "Distribute: 3x + 6 = x + 14",
+          "Subtract x: 2x + 6 = 14"
+        ]
+      },
+      "key": {
+        "order": [
+          2,
+          3,
+          1,
+          0
+        ]
+      },
+      "explanation": "Distribute first, then collect x-terms, then numbers, then divide. Check: 3(6) = 18 = 4 + 14."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s01-check-both-sides-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "If 5x + 2 = 3x - 10, then x = ",
+          "4",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "4",
+            "-4",
+            "-6"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "sign_error"
+      },
+      "explanation": "Subtract 3x and 2: 2x = -12, so x = -6."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s01-check-fraction-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Solve 3x/4 + 7 = 16."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Multiply every term by 4.",
+            "m": "3x + 7 = 64"
+          },
+          {
+            "t": "Subtract 7.",
+            "m": "3x = 57"
+          },
+          {
+            "t": "Divide by 3.",
+            "m": "x = 19"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 0,
+        "fix": "Multiply every term, including 7: 3x + 28 = 64, so x = 12",
+        "trap": "partial_step"
+      },
+      "explanation": "Multiplying by 4 has to reach the 7 too. Then 3x = 36 and x = 12. Check: 9 + 7 = 16."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s01-mastery-distribute",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "If 3(2x - 5) = 4x + 7, what is the value of x?",
+      "choices": [
+        "11",
+        "6",
+        "-4",
+        "22"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "distribution_error",
+        "2": "sign_error",
+        "3": "partial_step"
+      },
+      "feedback": {
+        "1": "3 multiplies the 5 too: 6x - 15.",
+        "2": "6x - 15 = 4x + 7 gives 2x = 22.",
+        "3": "22 is 2x. Divide by 2."
+      },
+      "explanation": "6x - 15 = 4x + 7, so 2x = 22 and x = 11."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s01-mastery-minus-bracket",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "If 5 - (3x + 1) = 2x - 6, what is the value of x?",
+      "choices": [
+        "2.4",
+        "2",
+        "-2",
+        "10"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "distribution_error",
+        "2": "sign_error",
+        "3": "partial_step"
+      },
+      "feedback": {
+        "0": "The minus reaches the 1: 5 - 3x - 1 = 4 - 3x.",
+        "2": "4 - 3x = 2x - 6 gives 10 = 5x.",
+        "3": "10 is 5x. Divide by 5."
+      },
+      "explanation": "5 - 3x - 1 = 2x - 6, so 4 - 3x = 2x - 6, 10 = 5x and x = 2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s01-mastery-fractions",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "What value of x satisfies (3x - 1)/4 = (x + 5)/2?",
+      "choices": [
+        "3",
+        "6",
+        "-11",
+        "11"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "distribution_error",
+        "2": "sign_error"
+      },
+      "feedback": {
+        "0": "That drops both denominators. Multiply both sides by 4: 3x - 1 = 2(x + 5).",
+        "1": "2 multiplies the 5 too: 2(x + 5) = 2x + 10.",
+        "2": "3x - 1 = 2x + 10 gives x = 11."
+      },
+      "explanation": "Multiply both sides by 4: 3x - 1 = 2x + 10, so x = 11."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s01-mastery-expression",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Given that 6x - 4 = 23, find 2x - 1.",
+      "choices": [
+        "4.5",
+        "9",
+        "8",
+        "19/3"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "partial_step",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "4.5 is x. The question asks for 2x - 1.",
+        "1": "9 is 2x. Subtract 1.",
+        "3": "Add 4 to both sides, don't subtract: 6x = 27."
+      },
+      "explanation": "6x = 27, so 2x = 9 and 2x - 1 = 8."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s01-mastery-decimals",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "What value of x satisfies 0.4(x + 15) = 0.6x + 2?",
+      "choices": [
+        "-20",
+        "65",
+        "2",
+        "20"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "distribution_error",
+        "2": "arithmetic_error"
+      },
+      "feedback": {
+        "0": "0.4x + 6 = 0.6x + 2 gives 4 = 0.2x.",
+        "1": "0.4 multiplies the 15 too: 0.4 × 15 = 6.",
+        "2": "4 / 0.2 = 20."
+      },
+      "explanation": "0.4x + 6 = 0.6x + 2, so 4 = 0.2x and x = 20."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s01-mastery-find-k",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "In the equation 2(x + k) = 5x - 7, k is a constant. If x = 3 is the solution, what is the value of k?",
+      "choices": [
+        "4",
+        "1",
+        "-1",
+        "2"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "2": "sign_error",
+        "3": "distribution_error"
+      },
+      "feedback": {
+        "0": "4 is x + k. Subtract 3.",
+        "2": "2(3 + k) = 8, so 3 + k = 4.",
+        "3": "2 multiplies k too: 6 + 2k = 8."
+      },
+      "explanation": "5(3) - 7 = 8, so 2(3 + k) = 8, 3 + k = 4 and k = 1."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s01-mastery-solve-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "If 7x - 4 = 3x + 22, what is the value of x?",
+      "spr_answers": [
+        "6.5",
+        "13/2"
+      ],
+      "explanation": "4x = 26, so x = 6.5."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Solve 3x + 4 = 19",
+      "back": "x = 5"
+    },
+    {
+      "front": "-2(x - 6) distributes to?",
+      "back": "-2x + 12"
+    },
+    {
+      "front": "Clear x/3 + x/4 = 7 by multiplying by?",
+      "back": "12"
+    },
+    {
+      "front": "x = 4. Value of 3x - 1?",
+      "back": "11"
+    },
+    {
+      "front": "First step for 2(x + 5) = 18?",
+      "back": "Distribute or divide both sides by 2"
+    }
+  ]
+}

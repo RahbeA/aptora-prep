@@ -1,0 +1,619 @@
+{
+  "slug": "both-math-writing-linear-equations-and-inequalities-from-words",
+  "title": "Writing linear equations and inequalities from words",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U01",
+  "skill_ids": [
+    "BOTH-MATH-U01-S04"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-word-problem-builder"
+  ],
+  "videos": [
+    "BOTH-MATH-U01-S04-EXP-01",
+    "BOTH-MATH-U01-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "\"Less than\" flips the order.",
+      "code": "wrong_order",
+      "body": "\"7 less than twice a number\" means start with twice the number and take 7 away: 2n - 7. Writing the words in the order you read them gives 7 - 2n, which is a different expression.",
+      "wrong": [
+        {
+          "m": "Write \"7 less than twice a number n.\"",
+          "note": "the question"
+        },
+        {
+          "m": "7 - 2n",
+          "note": "followed the word order"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "2n - 7",
+          "note": "the 7 is taken away from 2n"
+        }
+      ],
+      "fix": [
+        {
+          "t": "less than / more than",
+          "d": "the second quantity comes first"
+        },
+        {
+          "t": "at least",
+          "d": "≥"
+        },
+        {
+          "t": "no more than / at most",
+          "d": "≤"
+        },
+        "Test with a number: if n = 10, \"7 less than 20\" is 13."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Name the variable, then translate piece by piece.",
+      "body": [
+        "**Define the variable** with units: \"let m be the number of months.\"",
+        "**Fixed plus rate:** most setups are a starting amount plus (or minus) a rate times the variable: total = 45 + 19m.",
+        "**Inequality words:** at least ≥, at most ≤, no more than ≤, fewer than <, more than >, exceeds >.",
+        "**Check with a value:** plug in a small number and see if the expression gives what the story says."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Words",
+            "Math"
+          ],
+          "rows": [
+            [
+              "9 less than 4 times n",
+              "4n - 9"
+            ],
+            [
+              "$45 plus $19 per month",
+              "45 + 19m"
+            ],
+            [
+              "at least 20",
+              "≥ 20"
+            ],
+            [
+              "no more than 1,250",
+              "≤ 1,250"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** the SAT asks \"which equation represents this situation\" in almost every module; the ACT asks you to set up and then solve. Match each number in the story to its role: fixed amount or rate."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Writing linear equations and inequalities from words",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U01-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Define the variable with units.",
+        "Total = fixed amount + rate × variable.",
+        "\"Less than\" and \"more than\" flip the order.",
+        "At least ≥, at most ≤. Check with a number."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Fixed amount plus a rate.",
+      "setup": {
+        "lines": [
+          "A gym charges a $45 sign-up fee plus $19 per month. Which expression gives the total cost, in dollars, for m months?",
+          "A. 19 + 45m",
+          "B. 45 + 19m",
+          "C. 64m",
+          "D. 45m + 19m"
+        ]
+      },
+      "steps": [
+        {
+          "t": "The fee is paid once.",
+          "m": "45"
+        },
+        {
+          "t": "The monthly charge repeats.",
+          "m": "19m"
+        },
+        {
+          "t": "Total.",
+          "m": "45 + 19m"
+        },
+        {
+          "t": "Check with m = 2.",
+          "m": "45 + 38 = 83"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A swaps the fee and the rate. C and D charge the fee every month."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 45 + 19m"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Turn \"at most\" into an inequality.",
+      "setup": {
+        "lines": [
+          "A van can carry at most 1,200 pounds. The driver weighs 180 pounds, and each box weighs 34 pounds. Which inequality gives the possible numbers of boxes, b, the van can carry with the driver?",
+          "A. 180 + 34b ≥ 1,200",
+          "B. 34b ≤ 1,200",
+          "C. 180 + 34b ≤ 1,200",
+          "D. 180b + 34 ≤ 1,200"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Total weight.",
+          "m": "180 + 34b"
+        },
+        {
+          "t": "At most means less than or equal to.",
+          "m": "180 + 34b ≤ 1,200"
+        },
+        {
+          "t": "Check with b = 30.",
+          "m": "180 + 1,020 = 1,200, just allowed"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A flips the sign. B forgets the driver. D swaps the driver's weight and the box weight."
+        },
+        {
+          "t": "Answer",
+          "m": "C. 180 + 34b ≤ 1,200"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Writing linear equations from words: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U01-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a phone plan costs $30 per month plus $0.05 per text. One month's bill was $41.25. How many texts?",
+        "Let t be the number of texts: 30 + 0.05t = 41.25.",
+        "0.05t = 11.25, so t = 225.",
+        "Check: 30 + 0.05(225) = 30 + 11.25 = 41.25."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s04-check-less-than"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s04-check-symbols"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s04-check-plumber-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s04-check-inequality-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Equations from words check",
+      "skills": [
+        "BOTH-MATH-U01-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Writing equations and inequalities",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Variable",
+              "d": "name it with units"
+            },
+            {
+              "t": "Fixed + rate",
+              "d": "total = start + rate × variable",
+              "ex": "45 + 19m"
+            },
+            {
+              "t": "less than",
+              "d": "flip the order: 7 less than x is x - 7"
+            },
+            {
+              "t": "at least / at most",
+              "d": "≥ / ≤"
+            },
+            {
+              "t": "exactly",
+              "d": "="
+            },
+            {
+              "t": "Check",
+              "d": "plug in a small value"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U01-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s04-check-less-than",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 25,
+      "prompt": "Which expression represents 9 less than the product of 4 and a number n?",
+      "choices": [
+        "9 - 4n",
+        "4n - 9",
+        "4(n - 9)",
+        "4 + n - 9"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_order",
+        "2": "wrong_order",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "\"9 less than\" takes 9 away from the product.",
+        "2": "That takes 9 from n before multiplying.",
+        "3": "\"Product\" means multiply."
+      },
+      "explanation": "The product of 4 and n is 4n. 9 less than that is 4n - 9."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s04-check-symbols",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each phrase to its symbol.",
+      "data": {
+        "left": [
+          "at least 20",
+          "no more than 20",
+          "fewer than 20",
+          "more than 20"
+        ],
+        "right": [
+          "< 20",
+          "≥ 20",
+          "≤ 20",
+          "> 20",
+          "= 20"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "explanation": "At least includes 20 and up: ≥. No more than includes 20 and down: ≤. Fewer than and more than leave 20 out."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s04-check-plumber-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "An electrician charges $60 for a visit plus $45 per hour, so the cost of an h-hour visit is ",
+          "60h + 45",
+          " dollars."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "105h",
+            "60 + 45h",
+            "60h + 45"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "wrong_order"
+      },
+      "explanation": "The $60 is charged once and the $45 every hour: 60 + 45h."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s04-check-inequality-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "A student has $200 and spends $15 each week. Write an inequality for the weeks w after which the student has less than $50 left."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Money left after w weeks.",
+            "m": "200 - 15w"
+          },
+          {
+            "t": "Less than $50.",
+            "m": "200 - 15w > 50"
+          },
+          {
+            "t": "Answer",
+            "m": "200 - 15w > 50"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "\"Less than $50\" means 200 - 15w < 50",
+        "trap": "wrong_inequality"
+      },
+      "explanation": "The money left must be below 50, so the sign is <. The student wrote the opposite."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s04-mastery-caterer",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A caterer charges $150 to set up plus $22 per guest. A host can spend no more than $1,250. Which inequality represents the possible numbers of guests, g?",
+      "choices": [
+        "150 + 22g ≤ 1,250",
+        "150g + 22 ≤ 1,250",
+        "150 + 22g ≥ 1,250",
+        "22g ≤ 1,250 + 150"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_order",
+        "2": "wrong_inequality",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "1": "The $150 is charged once; the $22 is per guest.",
+        "2": "\"No more than\" means ≤.",
+        "3": "The setup fee adds to the cost, so it uses up money: 22g ≤ 1,250 - 150."
+      },
+      "explanation": "Cost = 150 + 22g, and it must be at most 1,250."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s04-mastery-number",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "When a number is tripled and then decreased by 8, the result is 4 more than the number. What is the number?",
+      "choices": [
+        "10",
+        "2",
+        "6",
+        "4"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "sign_error",
+        "3": "partial_step"
+      },
+      "feedback": {
+        "0": "10 is the result. The number is 6.",
+        "1": "3n - 8 = n + 4 gives 2n = 12.",
+        "3": "\"4 more than the number\" is n + 4, not 4."
+      },
+      "explanation": "3n - 8 = n + 4, so 2n = 12 and n = 6."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s04-mastery-tank",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A tank holds 500 liters and drains at 12 liters per minute. Which equation gives the volume V, in liters, after t minutes?",
+      "choices": [
+        "V = 12t - 500",
+        "V = 500 - 12t",
+        "V = 500t - 12",
+        "V = 500 + 12t"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_order",
+        "2": "wrong_order",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "At t = 0 the tank holds 500, but this gives -500.",
+        "2": "The 500 is the start, not the rate.",
+        "3": "Draining lowers the volume."
+      },
+      "explanation": "Start at 500 and lose 12 each minute: V = 500 - 12t."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s04-mastery-pencils",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Pencils cost $0.35 each and pens cost $1.20 each. A teacher buys p pencils and q pens and spends exactly $30. Which equation represents this?",
+      "choices": [
+        "1.20p + 0.35q = 30",
+        "0.35p + 1.20q ≤ 30",
+        "(0.35 + 1.20)(p + q) = 30",
+        "0.35p + 1.20q = 30"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_order",
+        "1": "wrong_inequality",
+        "2": "wrong_operation"
+      },
+      "feedback": {
+        "0": "Pencils, p, cost $0.35.",
+        "1": "\"Exactly\" means =.",
+        "2": "That charges every item both prices."
+      },
+      "explanation": "Each pencil adds 0.35 and each pen adds 1.20: 0.35p + 1.20q = 30."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s04-mastery-taxi",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A taxi charges $3.50 plus $2.25 per mile. A ride cost $26.00. How many miles long was the ride?",
+      "choices": [
+        "10",
+        "11.6",
+        "7.4",
+        "13.1"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "partial_step",
+        "2": "wrong_order",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "1": "That divides 26 by 2.25 without taking off the $3.50 first.",
+        "2": "That divides by 3.50, the fixed charge.",
+        "3": "Subtract the $3.50: 26 - 3.50 = 22.50."
+      },
+      "explanation": "3.50 + 2.25m = 26, so 2.25m = 22.50 and m = 10."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s04-mastery-average",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "A student's first four test scores add up to 312. What is the lowest score the student can get on a fifth test to have an average of at least 80 on all five?",
+      "choices": [
+        "80",
+        "78",
+        "96",
+        "88"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "unweighted_mean",
+        "2": "arithmetic_error"
+      },
+      "feedback": {
+        "0": "80 is the target average, not the score needed.",
+        "1": "78 is the current average.",
+        "2": "5 × 80 = 400, and 400 - 312 = 88."
+      },
+      "explanation": "(312 + x)/5 ≥ 80, so 312 + x ≥ 400 and x ≥ 88."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s04-mastery-half-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Seven more than half a number is 19. What is the number?",
+      "spr_answers": [
+        "24"
+      ],
+      "explanation": "n/2 + 7 = 19, so n/2 = 12 and n = 24."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "5 more than a number n?",
+      "back": "n + 5"
+    },
+    {
+      "front": "5 less than a number n?",
+      "back": "n - 5"
+    },
+    {
+      "front": "At least 12?",
+      "back": "≥ 12"
+    },
+    {
+      "front": "Fewer than 12?",
+      "back": "< 12"
+    },
+    {
+      "front": "$8 plus $3 per hour, h hours?",
+      "back": "8 + 3h"
+    }
+  ]
+}

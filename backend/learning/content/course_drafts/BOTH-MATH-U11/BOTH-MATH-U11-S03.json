@@ -1,0 +1,659 @@
+{
+  "slug": "both-math-radians-degrees-and-the-unit-circle",
+  "title": "Radians, degrees and the unit circle",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U11",
+  "skill_ids": [
+    "BOTH-MATH-U11-S03"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "unit_circle"
+  ],
+  "videos": [
+    "BOTH-MATH-U11-S03-EXP-01",
+    "BOTH-MATH-U11-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Degrees to radians is × π/180, not × 180/π.",
+      "code": "reversed_ratio",
+      "body": "Both conversion factors use 180 and π, so they're easy to flip. Radian answers usually have π in them; if yours is a huge number with π underneath, you used the wrong one.",
+      "wrong": [
+        {
+          "m": "Convert 165° to radians.",
+          "note": "the question"
+        },
+        {
+          "m": "165 × 180/π ≈ 9,454",
+          "note": "flipped the factor"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "165 × π/180 = 11π/12",
+          "note": "π/180 takes degrees to radians"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Degrees to radians",
+          "d": "multiply by π/180"
+        },
+        {
+          "t": "Radians to degrees",
+          "d": "multiply by 180/π"
+        },
+        "Sanity check: 180° = π, so 165° is a bit less than π.",
+        "Radians on the test are almost always written with π."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "A full turn is 360°, or 2π radians.",
+      "body": [
+        "**The key fact:** 180° = π radians. Every conversion comes from it.",
+        "**The unit circle:** the circle with radius 1 centered at the origin. The point at angle θ (measured counterclockwise from the positive x-axis) is (cos θ, sin θ).",
+        "**Reference angles:** an angle's reference angle is its acute angle to the x-axis. Its sine and cosine have the same size as the reference angle's; the quadrant decides the signs.",
+        "**Signs by quadrant:** I both positive, II sine positive, III both negative, IV cosine positive."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Degrees",
+            "Radians",
+            "Point (cos θ, sin θ)"
+          ],
+          "rows": [
+            [
+              "0°",
+              "0",
+              "(1, 0)"
+            ],
+            [
+              "60°",
+              "π/3",
+              "(1/2, √3/2)"
+            ],
+            [
+              "90°",
+              "π/2",
+              "(0, 1)"
+            ],
+            [
+              "180°",
+              "π",
+              "(-1, 0)"
+            ],
+            [
+              "270°",
+              "3π/2",
+              "(0, -1)"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** expect conversions, values like sin(5π/6) or cos(4π/3), and angles past 2π or below 0. Find the reference angle, then fix the sign by quadrant."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Radians, degrees and the unit circle",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U11-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "180° = π radians.",
+        "Multiply by π/180 for radians and 180/π for degrees.",
+        "On the unit circle the point at angle θ is (cos θ, sin θ).",
+        "Use the reference angle for the size and the quadrant for the sign."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Unit circle",
+      "engine": "unit_circle",
+      "prompt": "Drag the point around the circle and watch sin, cos and tan change.",
+      "config": {
+        "modes": [
+          "circle"
+        ],
+        "start": {
+          "mode": "circle",
+          "angle": 0
+        },
+        "goals": [
+          {
+            "text": "Move to 5π/6 radians",
+            "when": {
+              "angle": 150
+            }
+          },
+          {
+            "text": "Find the angle in quadrant III where cos θ = -1/2",
+            "when": {
+              "angle": 240
+            }
+          },
+          {
+            "text": "Find the angle in quadrant III where sin θ = cos θ",
+            "when": {
+              "angle": 225,
+              "sin_eq_cos": true
+            }
+          }
+        ],
+        "win": "Angles with the same reference angle share the same numbers; only the signs change from quadrant to quadrant."
+      }
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Convert degrees to radians.",
+      "setup": {
+        "lines": [
+          "Convert 252° to radians.",
+          "A. 7π/5",
+          "B. 5π/7",
+          "C. 7π/10",
+          "D. 14π/5"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Multiply by π/180.",
+          "m": "252 × π/180 = 252π/180"
+        },
+        {
+          "t": "Simplify.",
+          "m": "Divide top and bottom by 36: 7π/5"
+        },
+        {
+          "t": "Sanity check.",
+          "m": "252° is between 180° and 270°, and 7π/5 is between π and 3π/2"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B is upside down. C divides by 360. D divides by 90."
+        },
+        {
+          "t": "Answer",
+          "m": "A. 7π/5"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Reference angle, then sign.",
+      "setup": {
+        "lines": [
+          "What is the value of cos(10π/3)?",
+          "A. 1/2",
+          "B. -1/2",
+          "C. -√3/2",
+          "D. √3/2"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Take off a full turn.",
+          "m": "10π/3 - 2π = 4π/3, the same position"
+        },
+        {
+          "t": "Find the reference angle.",
+          "m": "4π/3 - π = π/3, and cos(π/3) = 1/2"
+        },
+        {
+          "t": "Fix the sign.",
+          "m": "4π/3 is between π and 3π/2, in quadrant III, where cosine is negative"
+        },
+        {
+          "t": "Conclude.",
+          "m": "cos(10π/3) = -1/2"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A forgets the sign. C and D are sine values."
+        },
+        {
+          "t": "Answer",
+          "m": "B. -1/2"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Radians, degrees and the unit circle: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U11-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: find the point on the unit circle at 7π/3.",
+        "Convert: 7π/3 × 180/π = 420°, which is more than a full turn.",
+        "Subtract 360°: 60°, in quadrant I.",
+        "So the point is (cos 60°, sin 60°) = (1/2, √3/2)."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s03-check-convert"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s03-check-pairs"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s03-check-point-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s03-check-sign-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Radians and the unit circle check",
+      "skills": [
+        "BOTH-MATH-U11-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Radians, degrees and the unit circle",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Key fact",
+              "d": "180° = π radians"
+            },
+            {
+              "t": "To radians",
+              "d": "× π/180",
+              "ex": "252° = 7π/5"
+            },
+            {
+              "t": "To degrees",
+              "d": "× 180/π"
+            },
+            {
+              "t": "Unit circle point",
+              "d": "(cos θ, sin θ)"
+            },
+            {
+              "t": "Reference angle",
+              "d": "acute angle to the x-axis: gives the size"
+            },
+            {
+              "t": "Quadrant",
+              "d": "gives the sign: I all +, II sin +, III both -, IV cos +"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U11-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s03-check-convert",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "An angle measures 3π/5 radians. What is its measure in degrees?",
+      "choices": [
+        "0.6°",
+        "540°",
+        "36°",
+        "108°"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "reversed_ratio",
+        "1": "partial_step",
+        "2": "partial_step"
+      },
+      "feedback": {
+        "0": "Multiply by 180/π: the π cancels and 180 stays.",
+        "1": "540 is 3 × 180. Divide by 5.",
+        "2": "36 is 180/5. Multiply by 3."
+      },
+      "explanation": "3π/5 × 180/π = 540/5 = 108°."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s03-check-pairs",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each angle in degrees to its radian measure.",
+      "data": {
+        "left": [
+          "200°",
+          "75°",
+          "36°"
+        ],
+        "right": [
+          "10π/9",
+          "π/5",
+          "9π/10",
+          "12π/5",
+          "5π/12"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "explanation": "Multiply by π/180: 200π/180 = 10π/9, 75π/180 = 5π/12 and 36π/180 = π/5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s03-check-point-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "The point on the unit circle at 5π/6 is ",
+          "(√3/2, 1/2)",
+          ", because 5π/6 is in quadrant II."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "(-1/2, √3/2)",
+            "(-√3/2, 1/2)",
+            "(√3/2, 1/2)"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "sign_error"
+      },
+      "explanation": "5π/6 = 150°, with reference angle 30°. In quadrant II cosine is negative: (-√3/2, 1/2)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s03-check-sign-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Find sin(-π/6)."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Locate it.",
+            "m": "-π/6 turns 30° clockwise, into quadrant IV"
+          },
+          {
+            "t": "Find the reference angle.",
+            "m": "π/6, and sin(π/6) = 1/2"
+          },
+          {
+            "t": "Fix the sign.",
+            "m": "Quadrant IV, where sine is positive, so sin(-π/6) = 1/2"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "Sine is negative in quadrant IV, so sin(-π/6) = -1/2",
+        "trap": "sign_error"
+      },
+      "explanation": "Below the x-axis the y-coordinate, which is the sine, is negative."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s03-mastery-rad",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "An angle measures 288°. Which of the following is its measure in radians?",
+      "choices": [
+        "8π/5",
+        "16π/5",
+        "5π/8",
+        "4π/5"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "arithmetic_error",
+        "2": "reversed_ratio",
+        "3": "wrong_angle"
+      },
+      "feedback": {
+        "1": "288/180 simplifies to 8/5, not 16/5.",
+        "2": "The fraction is upside down.",
+        "3": "4π/5 is 144°."
+      },
+      "explanation": "288 × π/180 = 8π/5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s03-mastery-negative",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "What is the value of sin(-π/3)?",
+      "choices": [
+        "√3/2",
+        "-1/2",
+        "-√3/2",
+        "1/2"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "wrong_angle",
+        "3": "wrong_angle"
+      },
+      "feedback": {
+        "0": "-π/3 points below the x-axis, so sine is negative.",
+        "1": "-1/2 is sin(-π/6).",
+        "3": "1/2 is cos(-π/3)."
+      },
+      "explanation": "-π/3 is -60°, in quadrant IV. Its reference angle is 60°, and sine is negative there: -√3/2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s03-mastery-coterminal",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which angle, between 0 and 2π, has the same terminal side as 17π/6?",
+      "choices": [
+        "π/6",
+        "5π/6",
+        "11π/6",
+        "7π/6"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_angle",
+        "2": "wrong_operation",
+        "3": "wrong_angle"
+      },
+      "feedback": {
+        "0": "π/6 is the reference angle, not the same position.",
+        "2": "Subtract a full turn, 2π = 12π/6, not π.",
+        "3": "7π/6 is in quadrant III."
+      },
+      "explanation": "17π/6 - 12π/6 = 5π/6."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s03-mastery-quadrant",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "An angle θ satisfies π < θ < 3π/2. Which of the following must be true?",
+      "choices": [
+        "sin θ > 0 and cos θ < 0",
+        "sin θ < 0 and cos θ > 0",
+        "sin θ > 0 and cos θ > 0",
+        "sin θ < 0 and cos θ < 0"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_angle",
+        "1": "wrong_angle",
+        "2": "wrong_angle"
+      },
+      "feedback": {
+        "0": "That's quadrant II, between π/2 and π.",
+        "1": "That's quadrant IV, between 3π/2 and 2π.",
+        "2": "That's quadrant I."
+      },
+      "explanation": "Between π and 3π/2 is quadrant III, where both coordinates are negative."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s03-mastery-point",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "The point (-1/2, -√3/2) is on the unit circle at angle θ, where 0 ≤ θ < 2π. What is θ?",
+      "choices": [
+        "4π/3",
+        "5π/3",
+        "7π/6",
+        "2π/3"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "wrong_angle",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "1": "5π/3 gives (1/2, -√3/2).",
+        "2": "7π/6 gives (-√3/2, -1/2).",
+        "3": "2π/3 gives (-1/2, √3/2)."
+      },
+      "explanation": "cos θ = -1/2 and sin θ = -√3/2: reference angle π/3 in quadrant III, so θ = π + π/3 = 4π/3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s03-mastery-tan",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "What is the value of tan(3π/4)?",
+      "choices": [
+        "1",
+        "-1",
+        "-√3",
+        "√2/2"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "wrong_angle",
+        "3": "wrong_ratio"
+      },
+      "feedback": {
+        "0": "In quadrant II sine is positive and cosine is negative.",
+        "2": "-√3 is tan(2π/3).",
+        "3": "√2/2 is sin(3π/4). tan is sin over cos."
+      },
+      "explanation": "3π/4 gives (-√2/2, √2/2), so tan = (√2/2)/(-√2/2) = -1."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s03-mastery-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "An angle measures 7π/9 radians. What is its measure in degrees?",
+      "spr_answers": [
+        "140"
+      ],
+      "explanation": "7π/9 × 180/π = 1,260/9 = 140."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "90° in radians?",
+      "back": "π/2"
+    },
+    {
+      "front": "π/9 in degrees?",
+      "back": "20°"
+    },
+    {
+      "front": "cos(π)?",
+      "back": "-1"
+    },
+    {
+      "front": "Quadrant of 2π/3?",
+      "back": "II"
+    },
+    {
+      "front": "Same terminal side as 5π/2, between 0 and 2π?",
+      "back": "π/2"
+    }
+  ]
+}

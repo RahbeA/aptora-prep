@@ -1,0 +1,570 @@
+{
+  "slug": "act-eng-placing-a-sentence-in-a-paragraph",
+  "title": "Placing a sentence in a paragraph",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U02",
+  "skill_ids": [
+    "ACT-ENG-U02-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-essay-editor"
+  ],
+  "videos": [
+    "ACT-ENG-U02-S01-EXP-01",
+    "ACT-ENG-U02-S01-WALK-01",
+    "ACT-ENG-U02-S01-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "On topic isn't enough. Check both neighbors.",
+      "code": "misplaced_sentence",
+      "body": "Every spot in the paragraph is on the same topic, so the new sentence seems to fit almost anywhere. The real test is whether it connects to the sentence before it and the sentence after it.",
+      "wrong": [
+        {
+          "m": "[1] We found a robin's nest by the porch. [NEW] Every morning we checked whether the eggs had cracked. [2] Inside were four blue eggs.",
+          "note": "\"the eggs\" before any eggs are mentioned"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "[1] We found a robin's nest by the porch. [2] Inside were four blue eggs. [NEW] Every morning we checked whether the eggs had cracked.",
+          "note": "the eggs are introduced first"
+        }
+      ],
+      "fix": [
+        "Find the clue words in the new sentence: it, this, they, the, however, then, later.",
+        {
+          "t": "Ask what must come before",
+          "d": "whatever those words point back to"
+        },
+        "Ask whether the next sentence still follows.",
+        "Read the paragraph with the sentence in place."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Follow the clues in the new sentence.",
+      "body": [
+        "A placement question asks where a new sentence fits best. Every choice keeps it on topic, so the clues inside the sentence decide.",
+        "**Look back:** words like \"it,\" \"this,\" \"these,\" \"they\" and \"the\" point to something already named. The sentence must come after that thing appears.",
+        "**Look ahead:** the sentence after the new one has to follow from it. If adding it breaks the link between two sentences (for example, \"this\" in the next sentence now points to the wrong thing), it's in the wrong spot.",
+        "Time words (first, then, later, finally) and contrast words (however, but, instead) also tell you where the sentence belongs."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Clue in the new sentence",
+            "What it tells you"
+          ],
+          "rows": [
+            [
+              "it, this, these, they, the eggs",
+              "what they point to must come first"
+            ],
+            [
+              "however, instead, but",
+              "it contrasts with the sentence just before"
+            ],
+            [
+              "then, later, after that",
+              "it follows an earlier step in time"
+            ],
+            [
+              "a new name or idea, fully introduced",
+              "it may open the paragraph"
+            ]
+          ]
+        }
+      },
+      "aside": "Read the paragraph once with the sentence in your chosen spot. If any \"it\" or \"this\" now points to the wrong thing, try another spot."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Placing a sentence in a paragraph",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U02-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Every spot is on topic, so use the clues in the new sentence.",
+        "Pointer words like it, this and the need something named before them.",
+        "Time and contrast words show order.",
+        "Check the next sentence still follows.",
+        "Read the paragraph with the sentence in place."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "The clue is \"the eggs.\"",
+      "setup": {
+        "lines": [
+          "[1] Last April, my sister found a robin's nest in the hedge by our porch. [2] Inside were four bright blue eggs. [3] Within two weeks, all four had hatched. [4] By June, the young birds had left the nest.",
+          "The writer wants to add this sentence: \"Every morning, she checked whether any of the eggs had cracked open.\"",
+          "The sentence would most logically be placed:",
+          "A. after Sentence 1.",
+          "B. after Sentence 2.",
+          "C. after Sentence 3.",
+          "D. after Sentence 4."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the clues.",
+          "m": "\"the eggs\" and \"had cracked open\" (they haven't hatched yet)."
+        },
+        {
+          "t": "Look back.",
+          "m": "The eggs are first named in Sentence 2, so the sentence comes after 2."
+        },
+        {
+          "t": "Look ahead.",
+          "m": "After Sentence 3 the eggs have already hatched, so checking whether they cracked would be too late."
+        },
+        {
+          "t": "Read it in place.",
+          "m": "Eggs appear, she checks them, they hatch."
+        },
+        {
+          "t": "Answer",
+          "m": "B. after Sentence 2."
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "The clue is \"before leaving.\"",
+      "setup": {
+        "lines": [
+          "[1] In September 1928, Alexander Fleming returned from a vacation to his lab in London. [2] On one of the dishes, he noticed a patch of mold. [3] Around the mold, the bacteria had died. [4] The mold turned out to be a kind of Penicillium. [5] His discovery led to penicillin, one of the first antibiotics.",
+          "The writer wants to add this sentence: \"Before leaving, he had stacked his dishes of bacteria on a bench instead of cleaning them.\"",
+          "The sentence would most logically be placed:",
+          "A. after Sentence 1.",
+          "B. after Sentence 2.",
+          "C. after Sentence 3.",
+          "D. after Sentence 4."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the clues.",
+          "m": "\"Before leaving\" and \"his dishes of bacteria.\""
+        },
+        {
+          "t": "Look back.",
+          "m": "\"Before leaving\" points to the vacation in Sentence 1."
+        },
+        {
+          "t": "Look ahead.",
+          "m": "Sentence 2 says \"one of the dishes,\" which points back to the stack."
+        },
+        {
+          "t": "Check later spots.",
+          "m": "After 2, 3 or 4, the story would jump back in time and break the chain from the mold to penicillin."
+        },
+        {
+          "t": "Answer",
+          "m": "A. after Sentence 1."
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Placing a sentence in a paragraph: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U02-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a paragraph tells how a town built a skate park: [1] the old lot sat empty, [2] teens asked the council for a park, [3] the council agreed, [4] it opened in May. New sentence: \"They brought drawings and a petition with three hundred names.\"",
+        "Clue: \"They\" must be people already named, and the drawings are for something being asked for.",
+        "That's the teens in Sentence 2.",
+        "Place it after Sentence 2, before the council agrees."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Placing a sentence in a paragraph: worked problem 2",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U02-S01-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: [1] Most cacti store water in thick stems. [2] Their spines protect that water from thirsty animals. [3] The saguaro can hold hundreds of gallons. New sentence: \"Some desert plants, however, survive by dropping their leaves in dry months instead.\"",
+        "Clue: \"however\" and \"instead\" mean it contrasts with storing water.",
+        "It must come after all the sentences about storing water, or it breaks the chain.",
+        "Place it after Sentence 3."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u02-s01-check-hardware"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u02-s01-check-seeds-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u02-s01-check-canoe-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u02-s01-check-desert-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Sentence placement check",
+      "skills": [
+        "ACT-ENG-U02-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Placing a sentence in a paragraph",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Look back",
+              "d": "it, this, these, the: what they point to comes first"
+            },
+            {
+              "t": "Look ahead",
+              "d": "the next sentence must still follow"
+            },
+            {
+              "t": "Time words",
+              "d": "first, then, later, finally show the order"
+            },
+            {
+              "t": "Contrast words",
+              "d": "however, instead: contrast with the sentence before"
+            },
+            {
+              "t": "New names",
+              "d": "a full introduction usually comes early",
+              "ex": "Dana Reyes had wanted..."
+            },
+            {
+              "t": "Final check",
+              "d": "reread the paragraph with the sentence in place"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s01-check-hardware",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "The writer wants to add this sentence: \"These new services brought in customers who had never needed a hammer.\" The sentence would most logically be placed:",
+      "passage": "[1] Mr. Alvarez opened his hardware store on Main Street in 1990. [2] At first, he sold only tools and paint. [3] Over the years, he added garden supplies, key cutting and bike repair. [4] Today, the store fills three connected buildings.",
+      "choices": [
+        "after Sentence 1.",
+        "after Sentence 2.",
+        "after Sentence 3.",
+        "after Sentence 4."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "misplaced_sentence",
+        "1": "misplaced_sentence",
+        "3": "misplaced_sentence"
+      },
+      "explanation": "\"These new services\" points to the services added in Sentence 3, so the new sentence goes right after it. Then Sentence 4 tells the result.",
+      "feedback": {
+        "0": "No new services have been mentioned yet after Sentence 1.",
+        "1": "Sentence 2 lists only tools and paint, which aren't new services.",
+        "3": "After Sentence 4, \"these new services\" would be far from the services it points to, and the paragraph's ending would be lost."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s01-check-seeds-order",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put the sentences in a logical order.",
+      "data": {
+        "items": [
+          "Then she pressed three seeds into the soil, about an inch deep.",
+          "First, Maya filled a clay pot with potting soil.",
+          "Finally, she set the pot on the sunny kitchen windowsill.",
+          "After that, she watered the soil until it was damp but not soaked."
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "trap": "misplaced_sentence"
+      },
+      "explanation": "The time words give the order: First, Then, After that, Finally. The soil also has to be in the pot before seeds go in or water goes on."
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s01-check-canoe-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "The writer wants to add this sentence: \"Even with their help, it took him nine years to finish.\" Tap the sentence it should come right after.",
+      "data": {
+        "prompt": "Tap the sentence the new sentence should come right after.",
+        "sentences": [
+          "In 1990, a science teacher named Sam Ortiz began building a canoe in his garage.",
+          "He started by bending thin strips of cedar over a wooden frame.",
+          "His students often stopped by after school to help sand the hull.",
+          "When the canoe finally touched the water in 1999, half the school came to watch."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "misplaced_sentence"
+      },
+      "explanation": "\"Their help\" points to the students, who first appear in the third sentence. The new sentence then leads straight into the canoe's launch in 1999."
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s01-check-desert-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "A student worked this question. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "[1] Most deserts get less than ten inches of rain a year. [2] Many people picture them as endless stretches of sand. [3] In fact, only about a fifth of the world's deserts are sandy. [4] Most are covered in rock, gravel or dry, cracked plains.",
+            "New sentence: \"Some, such as the Atacama in Chile, can go years without any rain at all.\"",
+            "The sentence would most logically be placed:",
+            "A. after Sentence 1.",
+            "B. after Sentence 2.",
+            "C. after Sentence 3.",
+            "D. after Sentence 4."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Find the clue word.",
+            "m": "\"Some\" needs a group named before it."
+          },
+          {
+            "t": "Sentence 4 says \"Most are covered in rock,\" and \"some\" sounds like it continues that.",
+            "m": "\"Some\" points back to \"most.\""
+          },
+          {
+            "t": "Place it after Sentence 4.",
+            "m": "D"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "A: the new sentence is about rain, so it belongs right after Sentence 1, which is about how little rain deserts get.",
+        "trap": "misplaced_sentence"
+      },
+      "explanation": "Step 1 is right, but step 2 matches \"some\" to the nearest word instead of the topic. The new sentence is about rain, and only Sentence 1 talks about rain. Sentences 2 to 4 are about sand and rock."
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s01-mastery-compass",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The writer wants to add this sentence: \"On those nights, a ship could drift miles off course before dawn.\" The sentence would most logically be placed:",
+      "passage": "[1] For centuries, sailors used the stars to find their way at sea. [2] On cloudy nights, though, the stars were hidden. [3] The compass solved that problem, because it pointed north in any weather. [4] Later, ships carried both, and navigators checked one against the other.",
+      "choices": [
+        "after Sentence 1.",
+        "after Sentence 2.",
+        "after Sentence 3.",
+        "after Sentence 4."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "misplaced_sentence",
+        "2": "misplaced_sentence",
+        "3": "misplaced_sentence"
+      },
+      "explanation": "\"Those nights\" points to the cloudy nights in Sentence 2. Placed there, it also sets up the problem the compass solves in Sentence 3.",
+      "feedback": {
+        "0": "Sentence 1 doesn't mention any particular nights yet.",
+        "2": "This would separate the problem from its solution; the compass has already fixed it.",
+        "3": "\"Those nights\" would be too far from the cloudy nights it refers to."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s01-mastery-channel",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The writer wants to add this sentence: \"Dana Reyes had wanted to swim the English Channel since she was twelve.\" The sentence would most logically be placed:",
+      "passage": "[1] Her first attempt, in 2019, ended when a storm forced her back to shore after nine hours. [2] Two years later, she tried again and reached the French coast in just under fourteen hours. [3] She became the first swimmer from her town to make the crossing.",
+      "choices": [
+        "before Sentence 1.",
+        "after Sentence 1.",
+        "after Sentence 2.",
+        "after Sentence 3."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "misplaced_sentence",
+        "2": "misplaced_sentence",
+        "3": "misplaced_sentence"
+      },
+      "explanation": "Sentence 1 says \"Her first attempt\" without saying who she is or what she attempted. The new sentence names Dana and the English Channel, so it has to come first.",
+      "feedback": {
+        "1": "\"Her first attempt\" would come before we know who she is or what she's attempting.",
+        "2": "The goal would appear after she has already reached the French coast.",
+        "3": "The paragraph would end by going back to her childhood wish, and the earlier sentences would still have no clear subject."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s01-mastery-syrup",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "The writer wants to add this sentence: \"As the water boils away, the sap slowly thickens and turns golden brown.\" The sentence would most logically be placed:",
+      "passage": "[1] Making maple syrup starts in late winter, when days are above freezing but nights are still cold. [2] Farmers drill small holes in maple trunks and hang buckets or run tubes from them. [3] The clear, watery sap that drips out is boiled for hours. [4] It takes about forty gallons of sap to make a single gallon of syrup.",
+      "choices": [
+        "before Sentence 1.",
+        "after Sentence 1.",
+        "after Sentence 2.",
+        "after Sentence 3."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "misplaced_sentence",
+        "1": "misplaced_sentence",
+        "2": "misplaced_sentence"
+      },
+      "explanation": "\"As the water boils away\" follows the boiling in Sentence 3. It explains how clear sap becomes syrup, and Sentence 4 then gives the result in numbers.",
+      "feedback": {
+        "0": "Nothing has been boiled yet at the start of the paragraph.",
+        "1": "No sap has been collected yet after Sentence 1.",
+        "2": "After Sentence 2, the sap hasn't been boiled yet."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s01-mastery-bats",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "The writer wants to add this sentence: \"Many fruit bats, however, do not echolocate at all; instead, they rely on large eyes and keen noses to find ripe fruit.\" The sentence would most logically be placed:",
+      "passage": "[1] Many people think bats are blind. [2] In fact, every kind of bat can see. [3] Many bats also use echolocation, sending out high-pitched calls and listening for the echoes. [4] These echoes tell a bat how far away an insect is and which way it is flying.",
+      "choices": [
+        "after Sentence 1.",
+        "after Sentence 2.",
+        "after Sentence 3.",
+        "after Sentence 4."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "misplaced_sentence",
+        "1": "misplaced_sentence",
+        "2": "misplaced_sentence"
+      },
+      "explanation": "\"However\" and \"instead\" contrast fruit bats with the bats that echolocate, so the new sentence must follow the sentences about echolocation. Placing it after Sentence 3 would cut \"These echoes\" off from the calls it describes.",
+      "feedback": {
+        "0": "Echolocation hasn't come up yet, so there is nothing to contrast.",
+        "1": "Echolocation still hasn't been mentioned after Sentence 2.",
+        "2": "This splits Sentences 3 and 4: \"These echoes\" would then follow a sentence about eyes and noses."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s01-mastery-band",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The writer wants to add this sentence: \"At first, some students complained that the extra practices cut into their weekends.\" The sentence would most logically be placed:",
+      "passage": "[1] The Ridgeway Marching Band had never placed higher than tenth at the state competition. [2] That changed the year Ms. Okonkwo became director. [3] She added a second practice each week and had the band march in full uniform at every rehearsal. [4] That November, the band took second place out of forty schools.",
+      "choices": [
+        "after Sentence 1.",
+        "after Sentence 2.",
+        "after Sentence 3.",
+        "after Sentence 4."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "misplaced_sentence",
+        "1": "misplaced_sentence",
+        "3": "misplaced_sentence"
+      },
+      "explanation": "\"The extra practices\" points to the second weekly practice in Sentence 3. Placed there, the complaint comes before the payoff in Sentence 4.",
+      "feedback": {
+        "0": "No extra practices have been mentioned yet.",
+        "1": "Ms. Okonkwo hasn't added any practices yet after Sentence 2.",
+        "3": "After the band wins, the complaint about practices is out of order and weakens the ending."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What decides where a new sentence goes?",
+      "back": "The clues inside it, and whether both neighbors still connect"
+    },
+    {
+      "front": "What do it, this, these and the tell you?",
+      "back": "What they point to must already be named, right before."
+    },
+    {
+      "front": "The new sentence has \"however.\" What does that mean?",
+      "back": "It contrasts with the sentence just before it."
+    },
+    {
+      "front": "A sentence introduces a person by full name. Where might it go?",
+      "back": "Near the start, before sentences that call the person \"she\" or \"he.\""
+    },
+    {
+      "front": "Final check on a placement question?",
+      "back": "Read the paragraph with the sentence in place. Every pointer word should still point to the right thing."
+    }
+  ]
+}

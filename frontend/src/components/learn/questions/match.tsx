@@ -1,9 +1,14 @@
 import { useRef, useState, type PointerEvent } from "react";
 import { describeLine, MiniGraph, parseLine } from "../graphing";
 import { Say } from "./parts";
-import { int, list, str, type KindDef, type KindProps } from "./types";
+import { int, list, obj, str, type KindDef, type KindProps } from "./types";
 
-const read = (q: KindProps["q"]) => ({ left: list(q.data.left).map(str), right: list(q.data.right).map(str) });
+/** The right column arrives shuffled as {id, text}. The id is opaque (it says nothing about the key); pairs are
+ * [left index, right id] and the server maps ids back. Plain strings (the course kit) keep their position as id. */
+const read = (q: KindProps["q"]) => ({
+  left: list(q.data.left).map(str),
+  right: list(q.data.right).map((x, i) => (typeof x === "string" ? { id: i, text: x } : { id: int(obj(x).id) ?? i, text: str(obj(x).text) })),
+});
 
 /** {left: right} from a pairs list. */
 const toMap = (v: unknown) => {
@@ -24,7 +29,8 @@ function Match({ q, value, onChange, locked, reveal }: KindProps) {
   const [drag, setDrag] = useState<{ i: number; x: number; y: number } | null>(null);
   const g = useRef<{ i: number; x: number; y: number; live: boolean } | null>(null);
   const skip = useRef(false);
-  const lines = d.right.map(parseLine);
+  const lines = d.right.map((x) => parseLine(x.text));
+  const letter = (id: number) => "ABCDEFGH"[Math.max(0, d.right.findIndex((x) => x.id === id))];
   const graphs = lines.length > 0 && lines.every(Boolean);
   const owner = (r: number) => {
     const k = Object.keys(m).find((l) => m[Number(l)] === r);
@@ -106,14 +112,14 @@ function Match({ q, value, onChange, locked, reveal }: KindProps) {
                 <span className={`grid size-[30px] shrink-0 place-items-center rounded-full text-sm font-bold ${on || has ? "bg-blue-deep text-white" : "bg-[#eef4ff] text-blue-700"}`}>{i + 1}</span>
                 <span className="flex min-w-0 flex-col">
                   <span className="font-display text-[17px] font-semibold sm:text-xl">{t}</span>
-                  <span className="text-[13px] text-slate-600">{on ? "Pick a match" : has ? `Matched to ${graphs ? "graph " : ""}${"ABCDEFGH"[m[i]]}` : ""}</span>
+                  <span className="text-[13px] text-slate-600">{on ? "Pick a match" : has ? `Matched to ${graphs ? "graph " : ""}${letter(m[i])}` : ""}</span>
                 </span>
               </button>
             );
           })}
         </div>
         <div className={`grid min-w-0 flex-1 gap-2.5 ${graphs ? "grid-cols-2" : "grid-cols-1"}`}>
-          {d.right.map((t, r) => {
+          {d.right.map(({ id: r, text: t }, pos) => {
             const o = owner(r);
             const want = key ? Number(Object.keys(key).find((l) => key[Number(l)] === r) ?? -1) : -1;
             const isDecoy = key ? want < 0 : false;
@@ -121,12 +127,12 @@ function Match({ q, value, onChange, locked, reveal }: KindProps) {
             const invite = sel !== null && o === null && !locked;
             const label = key
               ? o === null ? (isDecoy ? "Not used" : `✕ Needs ${want + 1}`) : ok ? "✓ Correct" : isDecoy ? "✕ Not a match" : `✕ Needs ${want + 1}`
-              : invite ? "Tap to match" : `${graphs ? "Graph " : ""}${"ABCDEFGH"[r]}`;
-            const line = lines[r];
+              : invite ? "Tap to match" : `${graphs ? "Graph " : ""}${"ABCDEFGH"[pos]}`;
+            const line = lines[pos];
             const graded = key && !(o === null && isDecoy);
             return (
               <button key={r} type="button" data-right={r} onClick={() => tapRight(r)} disabled={locked && !reveal}
-                aria-label={`${graphs ? "Graph" : "Choice"} ${"ABCDEFGH"[r]}: ${graphs && line ? describeLine(line) : t}. ${o === null ? "Not matched" : `Matched to ${d.left[o]}`}${key ? `. ${label.replace(/[✓✕] /, "")}` : ""}`}
+                aria-label={`${graphs ? "Graph" : "Choice"} ${"ABCDEFGH"[pos]}: ${graphs && line ? describeLine(line) : t}. ${o === null ? "Not matched" : `Matched to ${d.left[o]}`}${key ? `. ${label.replace(/[✓✕] /, "")}` : ""}`}
                 className={`relative flex flex-col items-center gap-1.5 rounded-[14px] border-2 p-2.5 text-navy ${locked ? "cursor-default" : "cursor-pointer"} ${invite ? "border-dashed" : "border-solid"} ${
                   graded ? (ok ? "border-green-600 bg-green-50" : "border-red-500 bg-red-50") : invite ? "border-blue-deep bg-sky" : o !== null ? "border-blue-deep bg-white" : "border-slate-300 bg-white"}`}>
                 {graphs && line ? <MiniGraph f={(x) => line.m * x + line.b} className="max-w-[140px] sm:max-w-[168px]" /> : <span className="w-full text-left font-display text-[17px] font-semibold">{t}</span>}
