@@ -1,0 +1,559 @@
+{
+  "slug": "act-math-interpreting-evaluating-and-improving-a-model",
+  "title": "Interpreting, evaluating and improving a model",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U06",
+  "skill_ids": [
+    "ACT-MATH-U06-S03"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-word-problem-builder"
+  ],
+  "videos": [
+    "ACT-MATH-U06-S03-EXP-01",
+    "ACT-MATH-U06-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The rate and the starting value are different jobs.",
+      "code": "wrong_feature",
+      "body": "In a model like C = 25 + 8v, where C is a gym's monthly cost in dollars and v is the number of classes, the 8 and the 25 mean different things. Students often read the starting amount as the rate, or the rate as the starting amount.",
+      "wrong": [
+        {
+          "m": "C = 25 + 8v"
+        },
+        {
+          "m": "each class costs $25",
+          "note": "the starting value read as the rate"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "each class adds $8; with no classes the cost is $25",
+          "note": "rate goes with the variable"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Rate",
+          "d": "the number multiplied by the variable: change per one unit"
+        },
+        {
+          "t": "Starting value",
+          "d": "the output when the variable is 0"
+        },
+        {
+          "t": "Units",
+          "d": "say both with units: dollars per class, dollars"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Read it, test it, fix it.",
+      "body": [
+        "**Interpret:** in y = b + mx, m is the change in y for each 1-unit increase in x, and b is y when x = 0. In y = a(r)^x, a is the starting value and r is the factor y is multiplied by for each 1-unit increase in x.",
+        "**Evaluate:** compare the model's predictions with real data. Residual = actual - predicted. A positive residual means the model predicted too low; a negative residual means it predicted too high.",
+        "**Limits:** a model only makes sense for inputs that fit the situation. A candle can't burn for negative hours or shrink below zero height.",
+        "**Improve:** if the errors grow in one direction, the model type may be wrong. Equal differences in the data suggest a linear model; equal ratios suggest an exponential one."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Model",
+            "Number",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "C = 25 + 8v",
+              "8",
+              "dollars added per class"
+            ],
+            [
+              "C = 25 + 8v",
+              "25",
+              "cost with 0 classes"
+            ],
+            [
+              "V = 12,000(0.85)^t",
+              "0.85",
+              "value kept each year (85%)"
+            ],
+            [
+              "V = 12,000(0.85)^t",
+              "12,000",
+              "value at t = 0"
+            ]
+          ]
+        }
+      },
+      "aside": "If a question asks what a number \"represents,\" answer with units and a situation. \"The slope\" is never a choice on the ACT; \"the cost per class\" is."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Interpreting, evaluating and improving a model",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U06-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Rate: the number multiplied by the variable, per one unit.",
+        "Starting value: the output when the input is 0.",
+        "Residual = actual - predicted.",
+        "Models only work on a sensible domain.",
+        "Equal ratios in the data point to an exponential model."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Read the numbers with units.",
+      "setup": {
+        "quote": "A gym's monthly cost, in dollars, is modeled by C = 25 + 8v, where v is the number of classes taken that month. Which statement is true according to the model?\nA. Each class adds $8 to the monthly cost.\nB. The monthly cost with no classes is $8.\nC. Each class costs $25.\nD. The cost for 8 classes is $25."
+      },
+      "steps": [
+        {
+          "t": "Find the rate.",
+          "m": "8 multiplies v, so each class adds $8."
+        },
+        {
+          "t": "Find the starting value.",
+          "m": "When v = 0, C = 25."
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "B and C swap the two numbers. D reads 8 as a number of classes."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Fix a model that drifts.",
+      "setup": {
+        "quote": "A lab records a bacteria count every hour: 200, 400, 800 and 1,600 at t = 0, 1, 2 and 3. The model N = 200 + 200t fits the first two counts but predicts only 800 at t = 3. Which model fits all four counts?\nA. N = 200 + 400t\nB. N = 200(3)^t\nC. N = 200(2)^t\nD. N = 400(2)^t"
+      },
+      "steps": [
+        {
+          "t": "Look at the pattern.",
+          "m": "400/200 = 2, 800/400 = 2, 1,600/800 = 2: equal ratios."
+        },
+        {
+          "t": "Build it.",
+          "m": "start 200, factor 2: N = 200(2)^t"
+        },
+        {
+          "t": "Check t = 3.",
+          "m": "200(2)^3 = 200(8) = 1,600"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A is still linear and gives 1,400 at t = 3. B triples. D starts at 400."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Interpreting, evaluating and improving a model: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U06-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "A model predicts a tree's height h = 3 + 1.2y feet after y years.",
+        "At y = 5 the tree is 10 feet; the model says 9.",
+        "Residual = 10 - 9 = 1: the model predicted 1 foot too low.",
+        "Check the domain before trusting any prediction."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u06-s03-check-slope"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u06-s03-check-residual"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u06-s03-check-sign"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u06-s03-check-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Model check",
+      "skills": [
+        "ACT-MATH-U06-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Interpreting, evaluating and improving a model",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Rate",
+              "d": "number times the variable, per one unit",
+              "ex": "C = 25 + 8v: $8 per class"
+            },
+            {
+              "t": "Starting value",
+              "d": "output at input 0",
+              "ex": "C = 25 when v = 0"
+            },
+            {
+              "t": "Exponential",
+              "d": "a(r)^x: start a, factor r",
+              "ex": "0.85 keeps 85%, loses 15%"
+            },
+            {
+              "t": "Residual",
+              "d": "actual - predicted",
+              "ex": "47 - 52 = -5: predicted too high"
+            },
+            {
+              "t": "Domain",
+              "d": "inputs that make sense",
+              "ex": "10 - 0.8t ≥ 0 gives t ≤ 12.5"
+            },
+            {
+              "t": "Improve",
+              "d": "equal differences: linear; equal ratios: exponential"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U06-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s03-check-slope",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A plumber's charge, in dollars, for a visit is modeled by C = 65 + 40h, where h is the number of hours worked. In this model, 40 represents:",
+      "choices": [
+        "the fixed charge for a visit",
+        "the total charge for a 1-hour visit",
+        "the charge for each hour of work",
+        "the number of hours worked"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_feature",
+        "1": "wrong_quantity",
+        "3": "wrong_feature"
+      },
+      "explanation": "40 multiplies h, so it is the amount the charge goes up for each hour.",
+      "feedback": {
+        "0": "The fixed charge is 65, the value when h = 0.",
+        "1": "A 1-hour visit costs 65 + 40 = $105.",
+        "3": "h is the number of hours; 40 is dollars per hour."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s03-check-residual",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "A gardener uses h = 4 + 2.5w to estimate a sunflower's height, in inches, w weeks after it sprouts. Four weeks after sprouting, the sunflower measures 13.6 inches. Find the residual for that week: the measured height minus the height the model gives. Enter a decimal.",
+      "explanation": "The model gives 4 + 2.5(4) = 4 + 10 = 14 inches. Residual: 13.6 - 14 = -0.4. The model estimated 0.4 inch too high.",
+      "spr_answers": [
+        "-0.4",
+        "-.4"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s03-check-sign",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A model predicted 52 customers on Saturday, but 47 came. A student found the residual. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "predicted 52, actual 47"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Write the rule.",
+            "m": "residual = actual - predicted"
+          },
+          {
+            "t": "Substitute.",
+            "m": "52 - 47 = 5"
+          },
+          {
+            "t": "Interpret.",
+            "m": "a negative residual means the model predicted too high"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Actual minus predicted is 47 - 52 = -5: the model predicted 5 customers too many.",
+        "trap": "sign_error"
+      },
+      "explanation": "The rule in step 0 is right, but step 1 subtracts in the wrong order, so the sign flips."
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s03-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "A car's value, in dollars, t years after purchase is modeled by V = 12,000(0.85)^t. Match each part of the model to its meaning.",
+      "data": {
+        "left": [
+          "12,000",
+          "0.85",
+          "t",
+          "1 - 0.85 = 0.15"
+        ],
+        "right": [
+          "the value when the car was bought",
+          "the factor the value is multiplied by each year",
+          "years since purchase",
+          "the fraction of value lost each year"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "factor_vs_rate"
+      },
+      "explanation": "The base 0.85 is the factor kept each year. The car loses 1 - 0.85 = 0.15, or 15%, of its value each year."
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s03-mastery-improve",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A town's population was 5,000, 5,500, 6,050 and 6,655 at t = 0, 1, 2 and 3 years. The linear model P = 5,000 + 500t underestimates more each year. Which model fits all four values?",
+      "choices": [
+        "P = 5,000 + 550t",
+        "P = 5,000(1.1)^t",
+        "P = 5,000(0.1)^t",
+        "P = 5,500(1.1)^t"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "linear_vs_exponential",
+        "2": "factor_vs_rate",
+        "3": "wrong_table_value"
+      },
+      "explanation": "The ratios are equal: 5,500/5,000 = 6,050/5,500 = 6,655/6,050 = 1.1. Starting at 5,000 with factor 1.1 gives 5,000, 5,500, 6,050, 6,655.",
+      "feedback": {
+        "0": "A linear model adds the same amount each year, but the increases grow: 500, 550, 605.",
+        "2": "0.1 is the growth rate; the factor is 1 + 0.1 = 1.1.",
+        "3": "At t = 0 the population is 5,000, not 5,500."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s03-mastery-drain",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "The depth, in feet, of water in a draining tank is modeled by D = 18 - 1.5t, where t is hours since draining began. According to the model, how many hours does it take for the tank to empty?",
+      "choices": [
+        "1.5",
+        "16.5",
+        "27",
+        "12"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_feature",
+        "1": "wrong_operation",
+        "2": "wrong_operation"
+      },
+      "explanation": "The tank is empty when D = 0: 18 - 1.5t = 0, so t = 18 / 1.5 = 12 hours.",
+      "feedback": {
+        "0": "1.5 is the number of feet the depth drops each hour.",
+        "1": "16.5 = 18 - 1.5 is the depth after 1 hour.",
+        "2": "27 = 18 x 1.5 multiplies instead of dividing."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s03-mastery-under",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A museum models daily visitors as V = 120 + 15d, where d is the number of days since an exhibit opened. On day 8, 270 people visited. By how many visitors did the model underpredict on day 8?",
+      "explanation": "Predicted: 120 + 15(8) = 120 + 120 = 240. Actual minus predicted: 270 - 240 = 30.",
+      "spr_answers": [
+        "30"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s03-mastery-rate",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "On a hiking trail, the model T = 72 - 0.004h gives the temperature, in degrees Fahrenheit, at an elevation h feet above the trailhead. According to the model, by how many degrees does the temperature drop for every 1,000 feet climbed?",
+      "choices": [
+        "4",
+        "0.004",
+        "68",
+        "40"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_quantity",
+        "2": "wrong_quantity",
+        "3": "arithmetic_error"
+      },
+      "explanation": "The temperature drops 0.004 degrees per foot, so over 1,000 feet it drops 0.004 x 1,000 = 4 degrees.",
+      "feedback": {
+        "1": "0.004 is the drop per foot, not per 1,000 feet.",
+        "2": "68 = 72 - 4 is the temperature at 1,000 feet, not the drop.",
+        "3": "0.004 x 1,000 is 4, not 40."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s03-mastery-domain",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "A candle's height, in inches, is modeled by H = 10 - 0.8t, where t is the number of hours it has burned. For which values of t does the model make sense?",
+      "choices": [
+        "t ≥ 0",
+        "0 ≤ t ≤ 12.5",
+        "0 ≤ t ≤ 10",
+        "0 ≤ t ≤ 8"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_check",
+        "2": "wrong_feature",
+        "3": "arithmetic_error"
+      },
+      "explanation": "Time can't be negative, and the height can't go below 0: 10 - 0.8t ≥ 0 gives t ≤ 10 / 0.8 = 12.5.",
+      "feedback": {
+        "0": "After 12.5 hours the model gives a negative height.",
+        "2": "10 is the starting height in inches, not a time.",
+        "3": "10 / 0.8 is 12.5, not 8."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U06-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u06-s03-mastery-fit",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A data set contains the points (1, 7), (2, 9) and (4, 13). Which model fits all three points exactly?",
+      "choices": [
+        "y = 3x + 4",
+        "y = x + 6",
+        "y = 2x + 3",
+        "y = 2x + 5"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_check",
+        "1": "partial_check",
+        "2": "arithmetic_error"
+      },
+      "explanation": "Check every point in y = 2x + 5: 2(1) + 5 = 7, 2(2) + 5 = 9, 2(4) + 5 = 13. All three match.",
+      "feedback": {
+        "0": "It gives 7 at x = 1 but 10 at x = 2, not 9.",
+        "1": "It gives 7 at x = 1 but 8 at x = 2, not 9.",
+        "2": "It gives 5 at x = 1, not 7."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "In y = b + mx, what is m?",
+      "back": "The change in y for each 1-unit increase in x, with units."
+    },
+    {
+      "front": "In y = b + mx, what is b?",
+      "back": "The value of y when x = 0."
+    },
+    {
+      "front": "Residual",
+      "back": "Actual - predicted. Positive means the model predicted too low."
+    },
+    {
+      "front": "Equal ratios in data?",
+      "back": "Use an exponential model y = a(r)^x."
+    },
+    {
+      "front": "Domain of a model",
+      "back": "Only inputs that make sense: no negative time, no negative height."
+    }
+  ]
+}
