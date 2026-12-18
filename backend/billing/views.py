@@ -63,6 +63,8 @@ def billing_payload(user):
         "can_manage": bool(sub and sub.stripe_customer_id),
         "available": stripe_api.configured(),
         "price": display_price(),
+        # The subscriber's own price while they're on a paid plan (None if Stripe didn't send it).
+        "subscribed_price": sub.price if paid else None,
     }
 
 

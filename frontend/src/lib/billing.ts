@@ -9,8 +9,13 @@ export type Billing = {
   can_manage: boolean;
   /** Stripe is configured (test mode, or live once Rahbe allows it). */
   available: boolean;
-  price: { amount: number; currency: string; interval: string };
+  /** The configured Pro price: what a new subscriber would pay. */
+  price: Price;
+  /** What this subscriber pays, while on a paid plan. Null if Stripe didn't send it. */
+  subscribed_price: Price | null;
 };
+
+export type Price = { amount: number; currency: string; interval: string };
 
 export const billingApi = {
   status: () => api<Billing>("billing/"),
@@ -19,4 +24,4 @@ export const billingApi = {
   portal: () => api<{ url: string }>("billing/portal/", {}),
 };
 
-export const priceLabel = (b: Billing) => `$${(b.price.amount / 100).toFixed(b.price.amount % 100 ? 2 : 0)}/${b.price.interval}`;
+export const priceLabel = (p: Price) => `$${(p.amount / 100).toFixed(p.amount % 100 ? 2 : 0)}/${p.interval}`;
