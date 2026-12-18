@@ -581,6 +581,7 @@ class PayRound4Tests(Base):
         self.assertNotIn("free plan", mail.outbox[0].body)
 
 
+@override_settings(SITE_URL="https://example.test")
 class PayRound5Tests(Base):
     """#55 review round 2 (after round 4): closure order, unknown session states, unsuspended accounts."""
 
