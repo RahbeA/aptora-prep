@@ -239,6 +239,9 @@ SESSION_COOKIE_AGE = 60 * 60 * 24 * 30  # "Keep me logged in" lasts 30 days.
 MAINTENANCE_MODE = os.environ.get("MAINTENANCE_MODE", "0") == "1"
 MAINTENANCE_UNTIL = os.environ.get("MAINTENANCE_UNTIL", "")
 MAINTENANCE_MESSAGE = os.environ.get("MAINTENANCE_MESSAGE", "")
+# Database cutover only (docs/cutover-runbook.md): the site is down and nothing reads the database, which may
+# still be empty. Only /healthz, /api/status/ and static files answer. deploy/start.sh skips migrate and loaders.
+CUTOVER_HOLD = os.environ.get("CUTOVER_HOLD", "0") == "1"
 
 # Ask Ace (AI tutor). Leave AI_API_KEY empty until a provider is chosen: the tutor then says it isn't
 # connected yet, and everything that doesn't need AI keeps working. See learning/tutor.py.
