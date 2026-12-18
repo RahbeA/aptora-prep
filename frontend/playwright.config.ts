@@ -6,6 +6,7 @@ import { defineConfig, devices } from "@playwright/test";
 // The app specs (act-dx, course-ui) expect a backend with content loaded and DEBUG on; run them
 // against your own dev servers, e.g. `npx playwright test --project=chromium`.
 const actillion = /actillion\.spec\.ts/;
+const chromebook = /(act-dx|act-runner|chromebook)\.spec\.ts/;
 
 export default defineConfig({
   testDir: "./e2e",
@@ -26,6 +27,9 @@ export default defineConfig({
     // Actillion, keyboard-only, on a phone and a laptop.
     { name: "phone", testMatch: actillion, use: { viewport: { width: 390, height: 844 } } },
     { name: "desktop", testMatch: actillion, use: { viewport: { width: 1280, height: 800 } } },
+    // T8: the test runner and ACT-DX1 on a 1366x768 Chromebook screen (Kentucky's school laptops).
+    { name: "chromebook", testMatch: chromebook, use: { ...devices["Desktop Chrome"], viewport: { width: 1366, height: 768 } } },
+    { name: "chromebook-chrome", testMatch: chromebook, use: { ...devices["Desktop Chrome"], channel: "chrome", viewport: { width: 1366, height: 768 } } },
   ],
   webServer: [
     { command: "./e2e/start-backend.sh", url: "http://127.0.0.1:8000/healthz", reuseExistingServer: true, timeout: 60_000 },

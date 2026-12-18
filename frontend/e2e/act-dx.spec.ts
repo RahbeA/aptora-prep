@@ -7,13 +7,19 @@ import {
   assertResultsMatchApi,
   debug,
   login,
+  noSideScroll,
   onboardAct,
-  shot,
+  shot as snap,
   sitDiagnostic,
   submitModule,
 } from "./helpers";
 
 const ROOT = path.resolve(process.cwd(), "..");
+// Every screenshot point also checks the page doesn't scroll sideways (T8).
+const shot: typeof snap = async (page, scenario, name) => {
+  await noSideScroll(page);
+  return snap(page, scenario, name);
+};
 const EXAMPLE = JSON.parse(
   fs.readFileSync(path.join(ROOT, "backend/learning/content/act/diagnostic/example_responses.json"), "utf8"),
 ).responses as { item: string; choice: number | null; guessed?: boolean }[];

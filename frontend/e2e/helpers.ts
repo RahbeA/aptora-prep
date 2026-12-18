@@ -6,6 +6,15 @@ export const PASSWORD = "Aptora-demo-77";
 const ROOT = path.resolve(process.cwd(), "..");
 const ART = path.join(ROOT, "e2e", "artifacts");
 
+/** The page doesn't scroll sideways (T8: nothing wider than a 1366px Chromebook screen). */
+export async function noSideScroll(page: Page) {
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), {
+      message: "the page scrolls sideways",
+    })
+    .toBeLessThanOrEqual(0);
+}
+
 export function shot(page: Page, scenario: string, name: string) {
   const dir = path.join(ART, scenario);
   fs.mkdirSync(dir, { recursive: true });
