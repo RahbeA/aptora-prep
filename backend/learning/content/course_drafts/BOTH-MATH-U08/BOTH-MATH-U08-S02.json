@@ -280,7 +280,7 @@
           2,
           3
         ],
-        "trap": "wrong_statistic"
+        "trap": "spread_misjudged"
       }
     },
     {
@@ -362,7 +362,7 @@
       "explanation": "IQR = 16 and 1.5 x 16 = 24, so the fences are 42 - 24 = 18 and 58 + 24 = 82. Only 84 is outside them.",
       "feedback": {
         "0": "The lower fence is 42 - 24 = 18, and 20 is above it.",
-        "1": "Build the fences from the quartiles, not the median: the lower fence is 18.",
+        "1": "24 is 1.5 x IQR, not a fence. Subtract it from Q1: 42 - 24 = 18.",
         "2": "Use 1.5 x IQR: the upper fence is 58 + 24 = 82, and 80 is below it."
       }
     },
@@ -427,7 +427,7 @@
       "trap_codes": {
         "0": "transform_spread",
         "1": "transform_spread",
-        "3": "wrong_statistic"
+        "3": "transform_spread"
       },
       "explanation": "Multiplying by 1.8 multiplies the standard deviation by 1.8: 9. Adding 32 shifts every value and doesn't change the spread.",
       "feedback": {
@@ -453,9 +453,9 @@
       ],
       "answer": 0,
       "trap_codes": {
-        "1": "wrong_statistic",
-        "2": "wrong_statistic",
-        "3": "wrong_statistic"
+        "1": "spread_misjudged",
+        "2": "spread_misjudged",
+        "3": "spread_misjudged"
       },
       "explanation": "Standard deviation measures distance from the mean. Shipment Q's weights are much farther from 150 grams.",
       "feedback": {
