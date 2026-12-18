@@ -173,8 +173,13 @@ def progress_payload(user, profile, exam):
                  "score": attempt_display_score(last), "start_score": attempt_display_score(first),
                  "goal": goal, "scale": SCALE[exam], "count": len(tries),
                  "days_left": (profile.effective_test_date - today).days if profile.effective_test_date and profile.effective_test_date >= today and profile.primary_exam == exam else None}
+    from .courses import COMING_SOON_SECTIONS
+
     sections = domain_accuracy(user, exam)
-    rated = [r for s in sections for r in s["rows"] if r["pct"] is not None and r["answered"] >= 5]
+    for s in sections:
+        s["coming_soon"] = s["course"] in COMING_SOON_SECTIONS
+    live = [s for s in sections if not s["coming_soon"]]  # Science never becomes "Focus next" or "Not started"
+    rated = [r for s in live for r in s["rows"] if r["pct"] is not None and r["answered"] >= 5]
     cards = []
     if rated:
         best = max(rated, key=lambda r: r["pct"])
@@ -184,8 +189,8 @@ def progress_payload(user, profile, exam):
             focus = min(rated, key=lambda r: (r["pct"], -(r["weight"] or 0)))
             cards.append({"kind": "focus", "title": f"{focus['name']} · {focus['pct']}%",
                           "desc": (f"It's about {focus['weight']}% of the section, so it's worth a lot of points." if (focus["weight"] or 0) >= 25
-                                   else "Your lowest accuracy right now."), "course": next(s["course"] for s in sections if focus in s["rows"])})
-    untouched = [r["name"] for s in sections for r in s["rows"] if r["answered"] == 0]
+                                   else "Your lowest accuracy right now."), "course": next(s["course"] for s in live if focus in s["rows"])})
+    untouched = [r["name"] for s in live for r in s["rows"] if r["answered"] == 0]
     if untouched and len(cards) < 3:
         cards.append({"kind": "new", "title": f"{len(untouched)} unit{'s' if len(untouched) != 1 else ''} not started", "desc": ", ".join(untouched[:3]) + ("…" if len(untouched) > 3 else "")})
     st = streak_info(user, profile.daily_minutes)
@@ -380,7 +385,10 @@ def flashcards_payload(user, deck=None):
         return "due" if s.due_on <= today else "later"
 
     decks = []
-    meta = {d.slug: {"name": d.name, "icon": d.icon, "meta": d.meta} for d in FlashDeck.objects.all()}
+    from .courses import COMING_SOON_DECKS
+
+    meta = {d.slug: {"name": d.name, "icon": d.icon, "meta": d.meta}
+            for d in FlashDeck.objects.all() if d.slug not in COMING_SOON_DECKS or d.slug == deck}
     for slug in list(meta) + (["mistakes"] if any(c["deck"] == "mistakes" for c in cards) else []):
         dc = [c for c in cards if c["deck"] == slug]
         strong = sum(1 for c in dc if states.get(c["id"]) and states[c["id"]].interval >= 7)
@@ -389,7 +397,7 @@ def flashcards_payload(user, deck=None):
                       "meta": meta[slug]["meta"] if slug in meta else "Questions you missed in practice",
                       "total": len(dc), "due": sum(1 for c in dc if status(c) == "due"), "new": sum(1 for c in dc if status(c) == "new"),
                       "pct": round(100 * strong / len(dc)) if dc else 0})
-    pool = [c for c in cards if not deck or c["deck"] == deck]
+    pool = [c for c in cards if c["deck"] == deck] if deck else [c for c in cards if c["deck"] not in COMING_SOON_DECKS]
     due = [c for c in pool if status(c) == "due"]
     new = [c for c in pool if status(c) == "new"][:new_left]
     queue = (sorted(due, key=lambda c: states[c["id"]].due_on) + new)[:MAX_QUEUE]

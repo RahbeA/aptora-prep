@@ -55,6 +55,16 @@ def _chapter_locked(learner, ch):
 # Courses that are "coming soon" (ACT Science, until Rahbe confirms Kentucky's state ACT includes it). Their
 # lessons stay open from the course page, but they're never the up-next lesson, here or in the recommender.
 COMING_SOON_SECTIONS = frozenset({"act-science"})
+COMING_SOON_DECKS = frozenset({"science"})  # flashcard decks of coming-soon courses: only shown when opened by name
+
+
+def live_sections(sections):
+    """`sections` without the coming-soon courses, unless those are all that was asked for (a coming-soon
+    course's own page or practice still works)."""
+    sections = list(sections)
+    if any(s.slug not in COMING_SOON_SECTIONS for s in sections):
+        return [s for s in sections if s.slug not in COMING_SOON_SECTIONS]
+    return sections
 
 
 def up_next(user, sections, learner=None, weak_slugs=()):
@@ -62,9 +72,7 @@ def up_next(user, sections, learner=None, weak_slugs=()):
     else the first unlocked chapter the student isn't yet Familiar with. Returns (lesson, resume) or (None, False).
     Across courses, coming-soon ones (COMING_SOON_SECTIONS) are never picked; a coming-soon course's own page
     (asked for on its own) still gets its next lesson."""
-    chapters = ordered_chapters(sections)
-    if any(s.slug not in COMING_SOON_SECTIONS for s in sections):
-        chapters = [ch for ch in chapters if ch.domain.section.slug not in COMING_SOON_SECTIONS]
+    chapters = ordered_chapters(live_sections(sections))
     learner = learner or Learner(user)
     lesson_ids = {l.id for ch in chapters for l in ch.lessons.all()}
     started = (
