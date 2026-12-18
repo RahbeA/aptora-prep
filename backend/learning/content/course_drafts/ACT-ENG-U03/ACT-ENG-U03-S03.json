@@ -1,0 +1,636 @@
+{
+  "slug": "act-eng-precise-word-choice",
+  "title": "Precise word choice",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U03",
+  "skill_ids": [
+    "ACT-ENG-U03-S03"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-essay-editor"
+  ],
+  "videos": [
+    "ACT-ENG-U03-S03-EXP-01",
+    "ACT-ENG-U03-S03-WALK-01",
+    "ACT-ENG-U03-S03-WALK-02",
+    "ACT-ENG-U03-S03-WALK-03"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "It fits the topic, not the sentence.",
+      "code": "wrong_meaning",
+      "body": "A wrong choice often belongs to the right topic. A dental word in a sentence about the dentist feels right, so students pick it without asking whether it makes sense in this sentence.",
+      "wrong": [
+        {
+          "m": "Every six months, the dentist extracted my teeth."
+        },
+        {
+          "m": "\"Extracted\" is a dentist word...",
+          "note": "but nobody loses all their teeth twice a year"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Every six months, the dentist cleaned my teeth.",
+          "note": "fits what actually happens"
+        }
+      ],
+      "fix": [
+        "Cover the choices and read the whole sentence.",
+        {
+          "t": "Predict your own word",
+          "d": "from the clues around the underline"
+        },
+        "Pick the choice that matches your prediction, not the one that matches the topic."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Say exactly what you mean.",
+      "body": [
+        "A precise word says exactly what the sentence means. On the ACT, every choice is a real word, and several fit the topic. Only one fits the sentence's logic.",
+        "**1. Predict.** Cover the underline and use the clues around it (a time phrase, a \"because,\" a contrast word like \"but\") to think of your own word.",
+        "**2. Check the shade.** Some words are close in meaning but feel different. \"Thrifty\" is a compliment; \"stingy\" is an insult. Match the attitude the sentence shows.",
+        "**3. Go specific.** Vague words like \"things,\" \"stuff\" and \"affected\" are rarely the best answer when a choice says exactly what happened."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Clue in the sentence",
+            "Precise word"
+          ],
+          "rows": [
+            [
+              "said so softly that only one person heard",
+              "whispered"
+            ],
+            [
+              "old, sagging and about to fall apart",
+              "dilapidated"
+            ],
+            [
+              "stopped for a moment, unsure what to do",
+              "hesitated"
+            ],
+            [
+              "ran as fast as possible for a short distance",
+              "sprinted"
+            ]
+          ]
+        }
+      },
+      "aside": "When a question says \"Given that all the choices are true,\" every choice is accurate. Pick the one that is most specific about what the question asks."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Precise word choice",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U03-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Precise means the word says exactly what the sentence needs.",
+        "Cover the underline and predict your own word from the clues.",
+        "Watch for words that fit the topic but not the sentence.",
+        "Check the shade: is the sentence praising or criticizing?",
+        "Swap vague words like \"things\" or \"stuff\" for specific ones."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Predict before you peek.",
+      "setup": {
+        "lines": [
+          "To keep the soup from burning, Marco [[decorated]] it every few minutes.",
+          "A. NO CHANGE",
+          "B. stirred",
+          "C. served",
+          "D. tasted"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Cover the choices and read the clue.",
+          "m": "\"To keep the soup from burning\""
+        },
+        {
+          "t": "Predict.",
+          "m": "What keeps soup from burning? You stir it."
+        },
+        {
+          "t": "Check the underline.",
+          "m": "\"Decorated\" doesn't stop burning."
+        },
+        {
+          "t": "Check the soup words.",
+          "m": "\"Served\" and \"tasted\" are about soup, but neither keeps it from burning."
+        },
+        {
+          "t": "Answer",
+          "m": "B. stirred"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Match the shade.",
+      "setup": {
+        "lines": [
+          "The documentary praises the explorer's courage, showing how she [[recklessly]] crossed the frozen lake with only two sled dogs.",
+          "A. NO CHANGE",
+          "B. boldly",
+          "C. carelessly",
+          "D. timidly"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the attitude.",
+          "m": "The documentary praises her courage."
+        },
+        {
+          "t": "Test the underline.",
+          "m": "\"Recklessly\" means without thinking about danger. That's a criticism, not praise."
+        },
+        {
+          "t": "Check C and D.",
+          "m": "\"Carelessly\" is also a criticism. \"Timidly\" means fearfully, the opposite of courage."
+        },
+        {
+          "t": "Predict.",
+          "m": "A word for brave action, said as a compliment."
+        },
+        {
+          "t": "Answer",
+          "m": "B. boldly"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Precise word choice: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U03-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"To thicken the gravy, Ines [[froze]] in a spoonful of flour.\"",
+        "Clue: you're adding flour to a hot sauce to thicken it.",
+        "Predict: you'd mix it in quickly.",
+        "\"Froze\" is a kitchen word, but it doesn't fit \"in a spoonful of flour.\"",
+        "Best fit: \"whisked.\""
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Precise word choice: worked problem 2",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U03-S03-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The coach admired how [[stubborn]] her players were, never giving up even when they trailed by ten points.\"",
+        "Clue: the coach admired it, so the word should be a compliment.",
+        "\"Stubborn\" is close in meaning but sounds negative.",
+        "Best fit: \"determined.\""
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Precise word choice: worked problem 3",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U03-S03-WALK-03",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"Given that all the choices are true, which most precisely says what the volunteers did?\" The sentence: \"On Saturday, the volunteers [[helped out with]] Linden Park.\"",
+        "Every choice is true, so look for the most specific one.",
+        "\"Helped out with\" and \"worked on\" are vague.",
+        "Best fit: \"planted forty oak saplings in.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u03-s03-check-concert"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u03-s03-check-lab-notes"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u03-s03-check-goalie-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u03-s03-check-looking-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Precise word choice check",
+      "skills": [
+        "ACT-ENG-U03-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Precise word choice",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Predict first",
+              "d": "cover the choices and use the clues to think of your own word"
+            },
+            {
+              "t": "Topic trap",
+              "d": "a word from the right topic can still make no sense",
+              "ex": "the dentist extracted my teeth every six months"
+            },
+            {
+              "t": "Opposite trap",
+              "d": "watch for a word that says the reverse",
+              "ex": "a shower parched the fields"
+            },
+            {
+              "t": "Shade",
+              "d": "close words can praise or criticize",
+              "ex": "thrifty (praise) vs. stingy (criticism)"
+            },
+            {
+              "t": "Vague words",
+              "d": "things, stuff, affected, an impact: swap for the specific choice"
+            },
+            {
+              "t": "\"All the choices are true\"",
+              "d": "pick the most specific one for the goal"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s03-check-concert",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Because the forecast called for heavy rain all weekend, the organizers [[celebrated]] the outdoor concert until the following Saturday.",
+      "choices": [
+        "NO CHANGE",
+        "canceled",
+        "postponed",
+        "advertised"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_meaning",
+        "1": "wrong_meaning",
+        "3": "wrong_meaning"
+      },
+      "explanation": "\"Until the following Saturday\" tells you the concert was moved to a later date. That's what \"postponed\" means.",
+      "feedback": {
+        "0": "Concerts get celebrated, but you can't celebrate a show \"until\" a later date because of rain.",
+        "1": "Canceled means called off for good, which doesn't fit \"until the following Saturday.\"",
+        "3": "Advertising is a concert word, but rain isn't a reason to advertise a show until next week."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s03-check-lab-notes",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Dr. Imani Cole's lab notes were so [[meticulous]] that, ten years later, another team repeated her experiment exactly, step by step.",
+      "choices": [
+        "NO CHANGE",
+        "messy",
+        "brief",
+        "colorful"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "opposite_meaning",
+        "2": "wrong_meaning",
+        "3": "wrong_meaning"
+      },
+      "explanation": "Another team could repeat every step exactly, so the notes must have been careful and detailed. \"Meticulous\" means exactly that. NO CHANGE.",
+      "feedback": {
+        "1": "Messy notes would make it hard to repeat an experiment exactly. This is the reverse of what the sentence needs.",
+        "2": "Brief notes would leave steps out, so nobody could repeat the experiment \"step by step.\"",
+        "3": "\"Colorful\" might describe notes, but it has nothing to do with whether someone could repeat the work."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s03-check-goalie-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One word in this sentence doesn't fit the logic of the sentence. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "The goalie ",
+          "blocked",
+          " six shots in the first half, and the home crowd ",
+          "booed",
+          " every save."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "blocked",
+            "allowed",
+            "missed"
+          ],
+          "3": [
+            "booed",
+            "cheered",
+            "ignored"
+          ]
+        }
+      },
+      "key": {
+        "segment": 3,
+        "option": 1,
+        "trap": "opposite_meaning"
+      },
+      "explanation": "A home crowd roots for its own goalie, so it would cheer every save, not boo it. \"Blocked\" is right: a save is a blocked shot."
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s03-check-looking-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each description to the most precise verb. One verb is left over.",
+      "data": {
+        "left": [
+          "Looked down a list quickly, searching for one name",
+          "Read every word slowly and carefully to learn it",
+          "Looked at something for a long time without looking away",
+          "Looked for a moment, then looked away"
+        ],
+        "right": [
+          "glanced",
+          "stared",
+          "ignored",
+          "scanned",
+          "studied"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "trap": "wrong_meaning"
+      },
+      "explanation": "Scanned: a fast search for one thing. Studied: slow, careful reading. Stared: a long, fixed look. Glanced: a quick look. \"Ignored\" means not looking at all, so it matches nothing."
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s03-mastery-paycheck",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Hoping to buy a used car by graduation, Dev [[squandered]] half of every paycheck in a savings account.",
+      "choices": [
+        "NO CHANGE",
+        "deposited",
+        "spent",
+        "borrowed"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "opposite_meaning",
+        "2": "opposite_meaning",
+        "3": "wrong_meaning"
+      },
+      "explanation": "He's saving for a car and the money goes \"in a savings account,\" so he deposited it.",
+      "feedback": {
+        "0": "Squandered means wasted, the opposite of saving for a car.",
+        "2": "Spending money is the opposite of putting it into savings.",
+        "3": "Borrowing is a money word, but you don't borrow your own paycheck into a savings account."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s03-mastery-studies",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The two studies [[agree]] sharply: one finds that the new factory raised pollution in the river, while the other finds that it had no effect at all.",
+      "choices": [
+        "NO CHANGE",
+        "match",
+        "overlap",
+        "differ"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "opposite_meaning",
+        "1": "opposite_meaning",
+        "2": "wrong_meaning"
+      },
+      "explanation": "One study says pollution went up; the other says nothing changed. They reach opposite results, so they \"differ sharply.\"",
+      "feedback": {
+        "0": "The two findings clash, so \"agree\" says the reverse.",
+        "1": "\"Match\" also says the studies line up, but their results are opposites.",
+        "2": "\"Overlap\" suggests they share some results. Here they share none."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s03-mastery-grandpa",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Grandpa Leo was proud of being [[thrifty]]: he patched his own jackets and reused every glass jar, yet he always had enough saved to take the whole family to the county fair.",
+      "choices": [
+        "NO CHANGE",
+        "stingy",
+        "wasteful",
+        "greedy"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_meaning",
+        "2": "opposite_meaning",
+        "3": "wrong_meaning"
+      },
+      "explanation": "He saves carefully, is proud of it, and spends on his family. \"Thrifty\" means careful with money in a good way. NO CHANGE.",
+      "feedback": {
+        "1": "Stingy also means careful with money, but in a bad, unwilling-to-share way. That clashes with \"proud\" and with treating the family to the fair.",
+        "2": "Patching jackets and reusing jars is the opposite of wasteful.",
+        "3": "Greedy means wanting more for yourself. Nothing in the sentence shows that."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s03-mastery-hailstorm",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Given that all the choices are true, which one most precisely describes what the storm did to the orchard?",
+      "passage": "The hailstorm moved through the valley overnight. By morning, [[it had done some bad stuff to]] the Brandt family's apple orchard.",
+      "choices": [
+        "NO CHANGE",
+        "it had affected things in",
+        "it had stripped half the blossoms from",
+        "it had made an impact on"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "misses_goal",
+        "1": "misses_goal",
+        "3": "misses_goal"
+      },
+      "explanation": "The question asks for the most precise description. Only C says exactly what happened: half the blossoms were stripped off. The others are true but vague.",
+      "feedback": {
+        "0": "\"Some bad stuff\" is vague. What did the storm actually do?",
+        "1": "\"Affected things\" could mean almost anything.",
+        "3": "\"Made an impact\" is vague. It doesn't say what the impact was."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s03-mastery-detective",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Slowly and carefully, the detective [[ignored]] every corner of the room, photographing each footprint and labeling every scrap of paper.",
+      "choices": [
+        "NO CHANGE",
+        "glanced at",
+        "disregarded",
+        "examined"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "opposite_meaning",
+        "1": "wrong_meaning",
+        "2": "opposite_meaning"
+      },
+      "explanation": "She photographs footprints and labels scraps \"slowly and carefully,\" so she examined the room.",
+      "feedback": {
+        "0": "Photographing and labeling everything is the opposite of ignoring it.",
+        "1": "A glance is quick, which clashes with \"slowly and carefully.\"",
+        "2": "\"Disregarded\" means paid no attention to, the reverse of what she did."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s03-mastery-shower",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "After six weeks without rain, the farmers cheered when a steady, all-day shower finally [[parched]] their fields.",
+      "choices": [
+        "NO CHANGE",
+        "soaked",
+        "scorched",
+        "plowed"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "opposite_meaning",
+        "2": "wrong_meaning",
+        "3": "wrong_meaning"
+      },
+      "explanation": "An all-day shower after a dry spell would soak the fields, and that's why the farmers cheered.",
+      "feedback": {
+        "0": "Parched means dried out, the opposite of what rain does.",
+        "2": "Scorched means burned. Rain doesn't burn fields.",
+        "3": "Plowing is a farm word, but rain doesn't plow anything."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What's the first step on a word-choice question?",
+      "back": "Cover the choices and predict your own word from the clues."
+    },
+    {
+      "front": "What is the topic trap?",
+      "back": "A word that fits the subject but not the sentence's logic",
+      "example": "the dentist extracted my teeth every six months"
+    },
+    {
+      "front": "Thrifty or stingy: which is a compliment?",
+      "back": "Thrifty. Stingy means careful with money in a selfish way."
+    },
+    {
+      "front": "\"Given that all the choices are true...\" means?",
+      "back": "Every choice is accurate. Pick the most specific one for the goal."
+    },
+    {
+      "front": "Fix the vague phrase: \"The storm did some bad stuff to the orchard.\"",
+      "back": "Say what happened, such as \"stripped half the blossoms from the orchard.\""
+    }
+  ]
+}
