@@ -47,10 +47,17 @@ MARKER = re.compile(r"\{\{(\d+)(?:\|([^}]*))?\}\}")
 
 def in_practice_pool():
     """Questions practice may serve: the catalog bank plus whole ACT forms an admin put in the practice
-    bank. Never diagnostic items, and never forms kept for full-length tests."""
-    return Q(diagnostic=False, diagnostic_module__isnull=True) & (
+    bank. Never diagnostic items, never forms kept for full-length tests, and never a draft lesson's questions."""
+    return Q(diagnostic=False, diagnostic_module__isnull=True, status=Question.Status.PUBLISHED) & (
         Q(form_section__isnull=True) | Q(form_section__form__usage=PracticeForm.Usage.PRACTICE)
     )
+
+
+def visible_to(user):
+    """Questions this student may open outside a lesson or a sitting (save, review, the tutor): anything practice may
+    serve, plus anything they have already answered. Never a draft, diagnostic or held-back form question they
+    haven't seen, however its id is guessed."""
+    return in_practice_pool() | Q(id__in=Answer.objects.filter(user=user).values("question_id"))
 
 
 def _form_passage_text(q):
@@ -205,6 +212,7 @@ def review_payload(user):
     items = list(
         ReviewItem.objects.filter(user=user)
         .filter(Q(times_missed__gt=0, cleared_at__isnull=True) | Q(saved=True))
+        .filter(question__in=Question.all_objects.filter(visible_to(user)))
         .select_related("question__skill__domain__section")
     )
     rows = []

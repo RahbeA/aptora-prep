@@ -67,6 +67,7 @@ export type Kind = "section" | "domain" | "skill" | "lesson" | "question" | "dec
 export type Item = {
   kind: Kind; key: string; label: string; live: Record<string, unknown> | null; draft: Record<string, unknown> | null; draft_by: string | null; draft_at: string | null;
   archived: boolean; edited: boolean; new: boolean; errors: string[]; mode?: "binary" | "choice"; generated?: boolean;
+  status?: "draft" | "published" | null; publish_problems?: string[];
   versions: { number: number; at: string; by: string; note: string; data: Record<string, unknown> }[];
   used_in?: { diagnostic: boolean; lessons: string[]; practice: boolean };
   stats?: { n: number; right: number; n30: number; r30: number; picks: Record<string, number> };
@@ -104,6 +105,8 @@ export const ops = {
   item: (kind: string, key: string) => api<Item>(`${O}/content/${kind}/${key}/`),
   saveDraft: (kind: string, key: string, data: unknown) => api<Item>(`${O}/content/${kind}/${key}/`, { data }),
   itemAction: (kind: string, key: string, action: string, body: Record<string, unknown> = {}) => api<Item>(`${O}/content/${kind}/${key}/${action}/`, body),
+  /** Owner only: show a lesson to students (with its deck and questions) or hide it again. */
+  lessonStatus: (key: string, status: "draft" | "published", reason: string) => api<Item>(`${O}/content/lesson/${key}/status/`, { status, reason }),
   newItem: (kind: string, parent: string) => api<Item>(`${O}/content/new/`, { kind, parent }),
   bulk: (body: Record<string, unknown>) => api<{ updated: number; tree: Tree }>(`${O}/content/bulk/`, body),
   contentSearch: (q: string) => api<{ results: { kind: Kind; key: string; label: string; meta: string }[] }>(`${O}/content/search/?q=${encodeURIComponent(q)}`),
