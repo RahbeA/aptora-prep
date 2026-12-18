@@ -105,6 +105,33 @@ class Plants(unittest.TestCase):
             self.assertEqual(co.main([str(f)]), 1)
             f.write_text('{"prompt": "Which choice correctly completes the text?"}', encoding="utf-8")
             self.assertEqual(co.banned([str(f)]), [])
+            g = Path(d) / "bank.py"
+            g.write_text('PROMPT = "Which choice completes the text\\nwith the most logical transition?"', encoding="utf-8")
+            self.assertEqual(co.banned([str(g)]), [("bank.py", co.BANNED[1])])
+
+    def test_banned_stem_split_across_python_literals_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            g = Path(d) / "bank.py"
+            g.write_text('PROMPT = (\n    "Which choice completes the text so that it conforms "\n'
+                         '    \'to the conventions of \' "Standard English?"\n)\n', encoding="utf-8")
+            self.assertEqual(co.banned([str(g)]), [("bank.py", co.BANNED[0])])
+            g.write_text('A = "Which choice completes the text with the most " \\\n    r"logical transition?"\n',
+                         encoding="utf-8")
+            self.assertEqual(co.banned([str(g)]), [("bank.py", co.BANNED[1])])
+            g.write_text('A = "Which choice completes the text"\nB = "with the most logical transition?"\n',
+                         encoding="utf-8")
+            self.assertEqual(co.banned([str(g)]), [])
+
+    def test_banned_stem_in_csv_and_txt_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            for name in ("items.csv", "notes.txt"):
+                f = Path(d) / name
+                f.write_text('id,prompt\n1,"Which choice completes the text with the most logical transition?"\n',
+                             encoding="utf-8")
+                self.assertEqual(co.banned([str(f)]), [(name, co.BANNED[1])])
+
+    def test_content_tree_has_no_banned_stems(self):
+        self.assertEqual(co.banned([]), [])
 
     def test_deep_mode_runs(self):
         with tempfile.TemporaryDirectory() as d:

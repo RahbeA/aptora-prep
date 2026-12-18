@@ -320,10 +320,16 @@ class GameCapTests(TestCase):
 
 
 class ProviderFallbackTests(SimpleTestCase):
+    """Which provider gets chosen, not what it reads: DatabaseProvider.load() (all K0 tables, read eagerly) is
+    stubbed, so these stay database-free."""
+
     def setUp(self):
         self._source = content.SOURCE
         content.SOURCE = "db"
         content.clear_cache()
+        loader = patch.object(content.DatabaseProvider, "load")
+        loader.start()
+        self.addCleanup(loader.stop)
 
     def tearDown(self):
         content.SOURCE = self._source
