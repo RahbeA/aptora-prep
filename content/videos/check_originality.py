@@ -267,17 +267,25 @@ def corpus_canon(raw):
 
 
 # Exact official wording that must never appear in our content, reviewed or not.
-BANNED = ("which choice completes the text so that it conforms to the conventions of standard english",)
+BANNED = ("which choice completes the text so that it conforms to the conventions of standard english",
+          "which choice completes the text with the most logical transition")
 
 
 def banned(paths):
-    """[(file name, phrase)] for every official phrase in BANNED found in a file (case and spacing ignored)."""
-    out = []
-    for p in paths:
-        text = Path(p).read_text(encoding="utf-8")
+    """[(file name, phrase)] for every official phrase in BANNED found in a scanned file or anywhere in
+    backend/learning/content (case and spacing ignored)."""
+    out, seen = [], set()
+    for p in list(paths) + sorted(str(f) for f in CORPUS.rglob("*") if f.suffix in (".json", ".py", ".md")):
+        if p in seen:
+            continue
+        seen.add(p)
+        text = Path(p).read_text(encoding="utf-8", errors="ignore")
         if p.endswith(".json"):
-            text = "\n".join(json_strings(json.loads(text)))
-        text = " ".join(text.lower().split())
+            try:
+                text = "\n".join(json_strings(json.loads(text)))
+            except ValueError:
+                pass
+        text = " ".join(text.replace("\\n", " ").lower().split())
         out += [(Path(p).name, b) for b in BANNED if b in text]
     return out
 
@@ -342,7 +350,7 @@ def main(argv=None):
     bad = banned(paths)
     for name, phrase in bad:
         print(f"{name}: uses the official College Board wording {phrase!r}; write our own (\"Which choice "
-              f"correctly completes the text?\"). This can't be reviewed away.")
+              f"correctly completes the text?\" or \"Which transition fits best here?\"). This can't be reviewed away.")
     hits = scan(paths, deep=a.deep)
     ok = {r for r in reviewed() if not any(b in r[1] for b in BANNED)}
     new = [h for h in hits if (h[0], h[2]) not in ok]
