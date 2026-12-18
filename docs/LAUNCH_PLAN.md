@@ -379,3 +379,4 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · L3-tests · #76 · 182 edge tests for K0, KM-core and A1 plus the K0 isdigit fix; one expectedFailure (N1 event name) stays until #80 merges, and #80 must drop it in the same push.
 - 2026-12-18 · L1-both-math · #87 · 6 BOTH Math middle lessons (U06-S07, U06-S04, U06-S03, U05-S03, U04-S06, U03-S04); keys solved twice; every trap code is a MATH code.
 - 2026-12-18 · L1-traps2 · #105 · ACT-MATH-U04-S02: Science code wrong_axis replaced by new MATH code wrong_transform_axis.
+- 2026-12-18 · S1 · #41 · Onboarding test-date presets with the Kentucky state ACT (March 2027, date TBC); profile saves keep the preset; migrations 0020/0021; three review rounds.

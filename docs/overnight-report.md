@@ -94,24 +94,25 @@ These are the PRs merged into `course-ui` from 00:50 to 06:00 ET, in merge order
 ### Docs
 - #36 Overnight log.
 
-MERGES_LATE
+### Merged after 05:30
+- #87 6 BOTH Math middle lessons; every key solved twice; every trap code is a math code.
+- #105 ACT-MATH-U04-S02: the Science code `wrong_axis` replaced by a new math code.
+- #41 [S1] Onboarding test-date presets with the Kentucky state ACT: March 2027, exact date TBC, no day countdown. Profile saves keep the preset, and an exam change rechecks the date. Three review rounds.
+
+**Total: 66 PRs merged into `course-ui` during the run.**
 
 ## In progress per lane
 
 | Lane | Done in queue | Open now | Exact next step |
 |---|---|---|---|
 | 1 | 100% of the queue (N1, F4, F6, F7, F8, CI) | #99 [N3] perf budget; #87, #105 lessons (see below); #59 and #71 (workflow, Rahbe) | #99 conflicts with the Ask Ace change in 4 import lines, and its PERFORMANCE.md numbers are stale (the lesson route saves 6.8 KB, not 8). Merge course-ui, keep `FEATURE_TUTOR` and the `practiceHooks` import, re-run `bundle_budget.mjs`, paste the numbers, then review. |
-| 2 | about 85% (K0, T1, T3, T5 and the Desmos block done; T2 and T8 open) | #62 [T2] test tools; #70 [T8] 1366x768; #103 Desmos check fixes; #106 too-large bar | Once #41 merges, re-run #62's CI. It's red only because its migration 0022 needs #41's 0021. Then review #62. For #70: after #62, rebase so the diff is just the 4 e2e files, and make the two `if (count)` checks into real assertions. Review #103 and #106. |
+| 2 | about 85% (K0, T1, T3, T5 and the Desmos block done; T2 and T8 open) | #62 [T2] test tools; #70 [T8] 1366x768; #103 Desmos check fixes; #106 too-large bar | #41 is merged, so re-run #62's CI. It's red only because its migration 0022 needs #41's 0021. Then review #62. For #70: after #62, rebase so the diff is just the 4 e2e files, and make the two `if (count)` checks into real assertions. Review #103 and #106. |
 | 3 | about 75% (A1, A2, A5 done; linking, B1, B2 in review) | #45 linking, #50 B1, #55 B2; #80 A3 round 4 | **First: check #80's CI.** Lane 3's local run hit errors it couldn't pin down. If `ops.tests.DataTests.test_analytics_and_search` fails, suspect the analytics `days` change. #80 must also drop #76's N1 `expectedFailure` in the same push. Then run review round 5 on #45, #50 and #55; all three are green. |
-| 4 | about 95% (P1, S2, C5, Boss done; S1 finishing) | #41 [S1] presets; #93 [P2] Kentucky page (draft) | S41_STATUS |
+| 4 | 100% (P1, S1, S2, C5, Boss) | #93 [P2] Kentucky page (draft, post-launch item) | #41 is merged. Next: #93 (P2 Kentucky page) stays a draft until Rahbe gives the exact date. Then whichever of #41 and #80 is second switches `current_score` to the ASCII-only number field. #80 is second, so #80 does it. |
 | 5 | about 70% (manifest, P1 specs, strategy, Playbook, Test Week and the ACT E/M/R lessons done; P2 specs part-way; ACT Science and SAT lessons not started) | #86 P2 English specs (143); #96 P2 Reading specs (82); #107 P2 Math specs part 1 (139 of 306) | Review #86, #96 and #107; CI on all three was re-running after a course-ui merge. Then write the remaining 167 P2 Math specs: BOTH-MATH U08–U11 and ACT-MATH U00–U06. |
 | 6 | 100% (KM-core through backfill, tests, trap validator) | #95 (workflow, Rahbe) | When #87 is clean on course-ui, switch #101's trap rule from a warning to an error (one line in `validate_drafts.py`). |
 
-Lesson PRs still open at 05:45:
-- **#87:** 6 BOTH-MATH middle lessons; every key was solved twice and matched.
-- **#105:** a new math trap code for ACT-MATH-U04-S02.
-
-Both had passed review and were set to merge automatically once green. Their status is listed under "Merged tonight" or below.
+#87 and #105 merged at 05:46, so course-ui has no trap codes outside their section. Switching #101's rule to an error is a one-line follow-up.
 
 ## Overnight decisions
 
