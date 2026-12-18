@@ -108,6 +108,28 @@ class DraftCorruption(unittest.TestCase):
         self.save(l)
         self.assertCaught("contains an em dash")
 
+    def test_en_dash_and_double_hyphen(self):
+        l = self.load()
+        l["title"] = l["title"] + " \u2013 basics"
+        l["questions"][0]["explanation"] += " A--B"
+        self.save(l)
+        self.assertCaught("contains an en dash", "contains a double hyphen (--)")
+
+    def test_key_balance_per_unit(self):
+        d = vd.Drafts(self.tmp)
+        d.errors, d.keys = [], {"ACT-ENG-U90": list("AAAAAABC"), "ACT-ENG-U99": list("AAAAA")}
+        d.check_key_balance()
+        errs = "\n".join(d.errors)
+        self.assertIn("ACT-ENG-U90: A is the key for 75% of 8", errs)
+        self.assertIn("ACT-ENG-U90: D is the key for 0%", errs)
+        self.assertNotIn("ACT-ENG-U99", errs)  # under 8 keys: not checked yet
+
+    def test_key_balance_ok(self):
+        d = vd.Drafts(self.tmp)
+        d.errors, d.keys = [], {"ACT-ENG-U90": list("ABCDABCD")}
+        d.check_key_balance()
+        self.assertEqual(d.errors, [])
+
     def test_template_order(self):
         l = self.load()
         steps = l["steps"]

@@ -398,22 +398,22 @@
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 50,
-      "prompt": "In the equation x^2 - 10x + c = 0, c is a constant. Which value of c gives the equation no real solutions?",
-      "explanation": "Graph y = x^2 - 10x + c with a slider for c. The parabola leaves the x-axis completely once c is greater than 25. At c = 30 there are no x-intercepts. By hand: the discriminant 100 - 4c is negative when c > 25.",
+      "prompt": "In the equation 2x^2 + 12x + c = 0, c is a constant. Which value of c gives the equation no real solutions?",
+      "explanation": "Graph y = 2x^2 + 12x + c with a slider for c. The vertex is at x = -3, where y = c - 18, so the parabola leaves the x-axis completely once c is greater than 18. At c = 24 there are no x-intercepts. By hand: the discriminant 144 - 8c is negative when c > 18.",
       "choices": [
-        "30",
-        "25",
-        "20",
-        "-30"
+        "24",
+        "18",
+        "12",
+        "-24"
       ],
       "answer": 0,
       "trap_codes": {
         "1": "partial_check"
       },
       "feedback": {
-        "1": "At c = 25 the vertex sits on the x-axis: exactly one solution, x = 5.",
-        "2": "At c = 20 the parabola still crosses the x-axis twice.",
-        "3": "At c = -30 the parabola crosses the x-axis twice."
+        "1": "At c = 18 the vertex sits on the x-axis: exactly one solution, x = -3.",
+        "2": "At c = 12 the parabola still crosses the x-axis twice.",
+        "3": "At c = -24 the parabola crosses the x-axis twice."
       }
     },
     {

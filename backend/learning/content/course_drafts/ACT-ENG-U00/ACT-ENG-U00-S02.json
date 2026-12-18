@@ -214,20 +214,20 @@
       "passage": "My cousin, who trains guide dogs for a living, [[say]] that patience matters more than treats.",
       "choices": [
         "NO CHANGE",
-        "says",
+        "have said",
         "are saying",
-        "have said"
+        "says"
       ],
-      "answer": 1,
+      "answer": 3,
       "trap_codes": {
         "0": "agreement_intervening",
-        "2": "agreement_intervening",
-        "3": "agreement_intervening"
+        "1": "agreement_intervening",
+        "2": "agreement_intervening"
       },
       "feedback": {
         "0": "\"Say\" goes with a plural subject. The subject is \"cousin,\" outside the underline.",
-        "2": "\"Are saying\" is plural. One cousin is doing the saying.",
-        "3": "\"Have said\" is plural. It would need to be \"has said.\""
+        "1": "\"Have said\" is plural. It would need to be \"has said.\"",
+        "2": "\"Are saying\" is plural. One cousin is doing the saying."
       }
     },
     {
@@ -309,17 +309,17 @@
       "prompt": "The underlined portion is just the word \"their.\" Reading only that word, it looks fine. What should you check first?",
       "explanation": "A pronoun has to match the noun it stands for, and that noun is usually outside the underline. Find it first.",
       "choices": [
-        "The noun \"their\" refers to, even if it's outside the underline",
+        "Whether \"their\" is the most formal word available",
         "Which choice is the shortest",
         "Whether the paragraph has a clear main idea",
-        "Whether \"their\" is the most formal word available"
+        "The noun \"their\" refers to, even if it's outside the underline"
       ],
-      "answer": 0,
+      "answer": 3,
       "trap_codes": {},
       "feedback": {
+        "0": "Formal or not, the pronoun must match its noun in number.",
         "1": "Length matters when choices mean the same thing. Here the question is whether \"their\" matches its noun.",
-        "2": "Main idea matters for goal questions. This is a grammar question about one pronoun.",
-        "3": "Formal or not, the pronoun must match its noun in number."
+        "2": "Main idea matters for goal questions. This is a grammar question about one pronoun."
       }
     },
     {
@@ -364,20 +364,20 @@
       "passage": "By the time the guests arrived, the cooks [[finish]] setting every table.",
       "choices": [
         "NO CHANGE",
-        "had finished",
+        "finishes",
         "will finish",
-        "finishes"
+        "had finished"
       ],
-      "answer": 1,
+      "answer": 3,
       "trap_codes": {
         "0": "tense_shift",
-        "2": "tense_shift",
-        "3": "tense_shift"
+        "1": "tense_shift",
+        "2": "tense_shift"
       },
       "feedback": {
         "0": "\"Finish\" is present. The clue \"arrived\" puts the sentence in the past.",
-        "2": "\"Will finish\" is future, but the guests already arrived.",
-        "3": "\"Finishes\" is present, and it doesn't match the plural \"cooks.\""
+        "1": "\"Finishes\" is present, and it doesn't match the plural \"cooks.\"",
+        "2": "\"Will finish\" is future, but the guests already arrived."
       }
     },
     {
@@ -393,20 +393,20 @@
       "passage": "The flavor of the soups that this small restaurant serves on cold [[nights keep]] customers coming back.",
       "choices": [
         "NO CHANGE",
-        "nights keeps",
+        "nights; keeps",
         "nights, keep",
-        "nights; keeps"
+        "nights keeps"
       ],
-      "answer": 1,
+      "answer": 3,
       "trap_codes": {
         "0": "agreement_intervening",
-        "2": "agreement_intervening",
-        "3": "semicolon_misuse"
+        "1": "semicolon_misuse",
+        "2": "agreement_intervening"
       },
       "feedback": {
         "0": "\"Keep\" matches \"nights\" or \"soups,\" not the real subject, \"flavor.\"",
-        "2": "The comma splits the subject from its verb, and \"keep\" still doesn't match \"flavor.\"",
-        "3": "A semicolon needs complete sentences on both sides. Neither side is one."
+        "1": "A semicolon needs complete sentences on both sides. Neither side is one.",
+        "2": "The comma splits the subject from its verb, and \"keep\" still doesn't match \"flavor.\""
       }
     },
     {
@@ -420,17 +420,17 @@
       "prompt": "The underlined portion reads \"which were.\" Before you pick a choice, what do you need from outside the underline?",
       "explanation": "\"Were\" is plural, so it's only right if the noun that \"which\" points back to is plural. That noun is outside the underline.",
       "choices": [
-        "The noun \"which\" refers to, and whether it's singular or plural",
+        "Whether the essay is written in the first person",
         "How many words each choice has",
         "Whether the paragraph states its main idea",
-        "Whether the essay is written in the first person"
+        "The noun \"which\" refers to, and whether it's singular or plural"
       ],
-      "answer": 0,
+      "answer": 3,
       "trap_codes": {},
       "feedback": {
+        "0": "First or third person doesn't change whether \"were\" matches the noun.",
         "1": "Word count helps when choices mean the same thing. First decide whether \"were\" matches its noun.",
-        "2": "The main idea doesn't decide whether a verb is singular or plural.",
-        "3": "First or third person doesn't change whether \"were\" matches the noun."
+        "2": "The main idea doesn't decide whether a verb is singular or plural."
       }
     },
     {

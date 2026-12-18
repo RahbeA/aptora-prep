@@ -379,17 +379,17 @@
       "prompt": "You've used 26 minutes and finished 21 Reading questions. Compared with an even pace, where are you?",
       "explanation": "On pace, each question takes 10/9 of a minute. 21 x 10/9 = 23 1/3 minutes, which is 23:20. You've used 26:00, so you're 2:40 behind.",
       "choices": [
-        "About 2 minutes 40 seconds behind",
+        "Exactly on pace",
         "About 2 minutes 40 seconds ahead",
         "About 5 minutes behind",
-        "Exactly on pace"
+        "About 2 minutes 40 seconds behind"
       ],
-      "answer": 0,
+      "answer": 3,
       "trap_codes": {},
       "feedback": {
+        "0": "On pace would be 23:20, not 26:00.",
         "1": "Right gap, wrong direction. You've used more time than the pace allows.",
-        "2": "That's using 1 minute per question (21:00) as the target. The Reading pace is a bit slower than that.",
-        "3": "On pace would be 23:20, not 26:00."
+        "2": "That's using 1 minute per question (21:00) as the target. The Reading pace is a bit slower than that."
       }
     },
     {
@@ -403,17 +403,17 @@
       "prompt": "One minute is left in the Reading section and 5 questions are still unanswered. What is the best move?",
       "explanation": "There's no penalty for a wrong answer, so a blank can only cost you. Fill every bubble first.",
       "choices": [
-        "Fill in an answer for all 5 right away, then use what's left to check one or two",
+        "Go back and recheck an earlier passage",
         "Answer them carefully one at a time, in order",
         "Leave them blank, since a wrong answer counts against you",
-        "Go back and recheck an earlier passage"
+        "Fill in an answer for all 5 right away, then use what's left to check one or two"
       ],
-      "answer": 0,
+      "answer": 3,
       "trap_codes": {},
       "feedback": {
+        "0": "Rechecking leaves 5 blanks behind.",
         "1": "One minute isn't enough to answer 5 carefully. Some would stay blank.",
-        "2": "A wrong answer doesn't count against you on the ACT. A blank is a sure zero.",
-        "3": "Rechecking leaves 5 blanks behind."
+        "2": "A wrong answer doesn't count against you on the ACT. A blank is a sure zero."
       }
     },
     {
@@ -427,15 +427,15 @@
       "prompt": "Which describes the ACT Reading section?",
       "explanation": "Reading is 36 questions in 40 minutes, and each question has 4 answer choices.",
       "choices": [
-        "36 questions in 40 minutes, 4 choices each",
         "40 questions in 40 minutes, 4 choices each",
+        "36 questions in 40 minutes, 4 choices each",
         "36 questions in 40 minutes, 5 choices each",
         "36 questions in 35 minutes, 4 choices each"
       ],
-      "answer": 0,
+      "answer": 1,
       "trap_codes": {},
       "feedback": {
-        "1": "That's the Science section.",
+        "0": "That's the Science section.",
         "2": "ACT Reading questions have 4 choices, not 5.",
         "3": "35 minutes is the English section's time."
       }

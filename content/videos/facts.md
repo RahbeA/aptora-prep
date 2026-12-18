@@ -7,6 +7,7 @@ Checked 2026-12-17 and 2026-12-18 against these act.org pages:
 - **Scores:** "Understanding your scores", https://www.act.org/content/act/en/products-and-services/the-act/scores/understanding-your-scores.html
 - **Calculators:** the calculator policy, https://www.act.org/content/act/en/products-and-services/the-act/test-day/calculator-policy.html
 - **K-12:** the K-12 enhancements page, https://www.act.org/content/act/en/products-and-services/the-act/test-changes/enhancements/k12.html
+- **Test day:** https://www.act.org/content/act/en/products-and-services/the-act/test-day.html (checked 2026-12-19)
 
 | Fact | Source and wording |
 |---|---|
@@ -22,6 +23,18 @@ Checked 2026-12-17 and 2026-12-18 against these act.org pages:
 | Enhanced ACT: online National from April 2025, paper National from September 2025, State and District Testing from spring 2026 | **FAQ** |
 | Calculators on Math only; online testers have Desmos built in; paper testers bring a permitted calculator; CAS banned (TI-89, TI-92, TI-Nspire CAS; the non-CAS TI-Nspire is allowed); no phones, tablets, laptops, QWERTY keys or sharing | **Calculators** |
 | English, Math and Reading are taken in one sitting; schools may allow a break (no break lengths stated) | **FAQ** |
+| Section order: English, Math, Reading, then Science (if taken) | **Test day**: "The ACT includes multiple-choice sections in English, math, reading, and optional science", listed in that order with each section's timing. **FAQ** (state and district): "The extended break could come after the reading assessment or after the science assessment", so Science follows Reading |
+| Who decides on Science: on national test dates the student chooses; in state and district testing the state or district decides | **FAQ**: "Allowing students to choose to take the ACT with or without science..."; "State and District Testing clients will decide whether they want to continue to have science administered" |
+
+## SAT (Digital SAT)
+
+Checked 2026-12-19 against the College Board calculator policy, https://satsuite.collegeboard.org/sat/what-to-bring-do/calculator-policy
+
+| Fact | Source and wording |
+|---|---|
+| Desmos is built into Bluebook, with graphing and scientific modes | "Bluebook contains an embedded Desmos calculator with 2 options: graphing or scientific" |
+| A calculator is allowed on the whole Math section, and not on Reading and Writing | "Students can toggle between scientific and graphing options at any point in the Math section"; "You may not use a calculator while working on the Reading and Writing section" |
+| Students may bring their own approved handheld calculator instead | "You may use your own approved handheld calculator or take advantage of the Desmos calculator embedded in Bluebook" |
 
 **Not confirmed, so don't state as fact:**
 - Whether a formula sheet is given. Write "don't count on a formula sheet (check act.org for your test)".

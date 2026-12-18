@@ -58,13 +58,13 @@ None. This is the overview; each habit has its own lesson (ACT-ENG-U00-S01 to AC
 ### Demo 1 (habit 1)
 On screen: "The members of the hiking club, who meet every Saturday near the old mill, <u>plans</u> [1] a new route each month."
 - A. NO CHANGE
-- B. plan
+- B. has planned
 - C. is planning
-- D. has planned
+- D. plan
 
 Steps: find the subject by reading the whole sentence: "members." Skip the clause between the commas. "Members" is plural, so the verb is plural: "members plan."
-Answer: B.
-Why the others are wrong: A, C and D are singular verbs; they match "club" or "mill," the nearby nouns, not the subject.
+Answer: D.
+Why the others are wrong: A, B and C are singular verbs; they match "club" or "mill," the nearby nouns, not the subject.
 
 ### Demo 2 (habit 2)
 On screen: "The two friends <u>collaborated together on</u> [2] a mural for the school gym."
@@ -137,11 +137,11 @@ None
 ## Practice prompt
 "The museum <u>first opened its doors to the public for the first time</u> in 1998."
 - A. NO CHANGE
-- B. opened its doors to the public for the first time
+- B. opened its doors, for the first time, to the public initially
 - C. first opened its doors to the public, initially,
-- D. opened its doors, for the first time, to the public initially
+- D. opened its doors to the public for the first time
 
-Answer: B. "First" and "for the first time" say the same thing, and B keeps only one of them while staying grammatical. A says it twice; C adds "initially," a third repeat; D repeats the idea with "initially" and breaks the phrase with commas.
+Answer: D. "First" and "for the first time" say the same thing, and D keeps only one of them while staying grammatical. A says it twice; C adds "initially," a third repeat; B repeats the idea with "initially" and breaks the phrase with commas.
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves

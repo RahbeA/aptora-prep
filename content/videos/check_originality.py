@@ -2,7 +2,9 @@
 
 Two scans of every file under content/videos/specs/ (or the paths given, such as draft lesson JSON) against
 backend/learning/content, leaving out Lane 5's own drafts in backend/learning/content/course_drafts:
-  1. Equations: each math expression with "=" (spaces and minus signs normalized) that also appears in the corpus.
+  1. Math: each equation, inequality or expression (and each side of one) that also appears in the corpus,
+     after normalizing spaces, minus signs, superscripts (x² = x^2) and sqrt. Words in a sentence split the math
+     runs, so "Solve 3(x - 4) = 2x + 5." still yields 3(x-4)=2x+5.
   2. 8-grams: each run of 8 words that also appears in the corpus, after skipping stock test wording
      (question stems like "which choice is best") that every test-prep item shares.
 
@@ -30,28 +32,50 @@ N = 8
 STOCK = set("""which choice is best for the underlined portion no change of following most a an to in on and or
 what value if then x y is are be that this it as by with from at answer choices question questions passage
 paragraph sentence writer would should could want wants does do not of one two three four""".split())
-EQ = re.compile(r"[0-9a-z()^*/+\-. ]*=[0-9a-z()^*/+\-. ]*", re.I)
 WORD = re.compile(r"[a-z0-9]+(?:'[a-z]+)?")
+MATH_RUN = re.compile(r"[0-9a-z()^*/+\-.=<>\u2264\u2265\u2260\u221a\u00b2\u00b3\u2212\u2013\u00d7\u00b7\[\] ]+")
+RELATION = re.compile(r"<=|>=|!=|=|<|>")
+# short words that sit between math in a sentence ("x is 3", "f of x"); longer words split runs anyway
+GLUE = re.compile(r"\b(?:is|of|to|at|by|or|if|an|as|in|on|be|so|it|we|do|no|up|and|the|for|its|are|has)\b")
+UNICODE = {"\u2212": "-", "\u2013": "-", "\u00d7": "*", "\u00b7": "*", "\u2264": "<=", "\u2265": ">=",
+           "\u2260": "!=", "\u00b2": "^2", "\u00b3": "^3", "\u221a": "sqrt", "[": "(", "]": ")"}
 
 
 def norm_math(s):
-    s = s.replace("−", "-").replace("–", "-").replace("×", "*").replace("·", "*")
-    return re.sub(r"\s+", "", s.lower())
+    s = s.lower()
+    for a, b in UNICODE.items():
+        s = s.replace(a, b)
+    return re.sub(r"\s+", "", s)
+
+
+def json_strings(o, skip=("trap_codes", "trap", "kind", "slug", "skill_id", "secondary_skill_ids", "test_format")):
+    """The text a reader sees in a JSON file: string values only, no field names or trap-code maps."""
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k not in skip:
+                yield from json_strings(v, skip)
+    elif isinstance(o, list):
+        for v in o:
+            yield from json_strings(v, skip)
+    elif isinstance(o, str):
+        yield o
 
 
 def corpus_text():
-    """Every string in the content folder's JSON and Python files (unicode escapes decoded)."""
+    """Every string in the content folder's JSON and Python files, one per line."""
     parts = []
     for f in sorted(CORPUS.rglob("*")):
         if DRAFTS in f.parents:
             continue
         if f.suffix == ".json":
             try:
-                parts.append(json.dumps(json.loads(f.read_text(encoding="utf-8")), ensure_ascii=False))
+                parts.extend(json_strings(json.loads(f.read_text(encoding="utf-8")), skip=()))
             except ValueError:
                 parts.append(f.read_text(encoding="utf-8", errors="ignore"))
         elif f.suffix == ".py":
-            parts.append(f.read_text(encoding="utf-8", errors="ignore"))
+            t = f.read_text(encoding="utf-8", errors="ignore")
+            # practice.py writes math with \\u escapes (\\u2212 for minus); decode them so they compare
+            parts.append(re.sub(r"\\\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), t))
     return "\n".join(parts)
 
 
@@ -59,16 +83,42 @@ def grams(words):
     return {" ".join(words[i:i + N]) for i in range(len(words) - N + 1)}
 
 
+def _is_math(e):
+    """Long enough, with a variable (or a root), a number and an operator: not a date, price or word."""
+    return (len(e) >= 7 and re.search(r"\d", e) and re.search(r"[a-z]", e.replace("sqrt", "")) is not None
+            or "sqrt" in e and len(e) >= 7 and re.search(r"\d", e)) and re.search(r"[-+*/^=<>]|sqrt", e)
+
+
 def equations(text):
+    """Every equation, inequality and expression in the text, plus each side of a relation."""
     out = set()
-    for m in EQ.finditer(text):
+    t = GLUE.sub("|", re.sub(r"sqrt", "\u221a", text.lower()))
+    t = re.sub(r"[a-z]{3,}", "|", t)  # words split math runs
+    for m in MATH_RUN.finditer(t):
         e = norm_math(m.group(0)).strip(".")
-        # needs a variable and a number on some side, and some length, to mean anything
-        # (runs of 3+ letters are words, not math)
-        if (len(e) >= 7 and re.search(r"[a-z]", e) and re.search(r"\d", e) and e.count("=") == 1
-                and not e.startswith("=") and not re.search(r"[a-z]{3,}", e)):
+        e = re.sub(r"^[=<>!+*/^]+|[=<>!+*/^-]+$", "", e)
+        if not e or not _is_math(e):
+            continue
+        if e.count("(") != e.count(")"):
+            e = e.strip("()")
+            if e.count("(") != e.count(")"):
+                continue
+        if RELATION.search(e) or len(e) >= 8:  # a bare term like (x+2)^2 is too common to mean anything
             out.add(e)
+        if RELATION.search(e):
+            for side in RELATION.split(e):
+                side = side.strip(".")
+                if (side and len(side) >= 8 and side.count("(") == side.count(")") and _is_math(side)
+                        and re.search(r"[-+*/^]|sqrt", side)):
+                    out.add(side)
     return out
+
+
+def in_corpus(e, c_math):
+    """e appears as a whole term: x^2-2x-1 must not match inside x^2-2x-15 or 3x^2-2x-1."""
+    if e not in c_math:
+        return False
+    return re.search(r"(?<![0-9a-z.^*/+-])" + re.escape(e) + r"(?![0-9a-z.^(*/+-])", c_math) is not None
 
 
 def reviewed():
@@ -90,29 +140,19 @@ def scan(paths):
         if name.endswith(".json"):
             text = "\n".join(json_strings(json.loads(text)))
         for e in sorted(equations(text)):
-            if e in c_math:
-                hits.append((name, "equation", e))
+            if in_corpus(e, c_math):
+                hits.append((name, "math", e))
         for g in sorted(grams(WORD.findall(norm_math_words(text))) & c_grams):
             if not set(g.split()) <= STOCK:
                 hits.append((name, "8-gram", g))
     return hits
 
 
-def json_strings(o):
-    """The text a student reads in a lesson file: string values only, no field names or trap-code maps."""
-    if isinstance(o, dict):
-        for k, v in o.items():
-            if k not in ("trap_codes", "trap", "kind", "slug", "skill_id", "secondary_skill_ids", "test_format"):
-                yield from json_strings(v)
-    elif isinstance(o, list):
-        for v in o:
-            yield from json_strings(v)
-    elif isinstance(o, str):
-        yield o
-
-
 def norm_math_words(s):
-    return s.lower().replace("\u00b2", "^2").replace("\u00b3", "^3").replace("\u2212", "-")
+    s = s.lower()
+    for a, b in UNICODE.items():
+        s = s.replace(a, b)
+    return s
 
 
 def main(argv=None):

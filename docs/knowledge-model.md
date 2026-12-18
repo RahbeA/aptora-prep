@@ -1,0 +1,230 @@
+# Knowledge model (v1)
+
+The knowledge model estimates, for each student and each course-map skill, the probability that the student knows the skill (`p_known`). Later PRs use that estimate for the score predictor, the "next up" recommender and plan v1. This page covers the core: evidence, BKT, prerequisites, the content contract and how the model switches to Lane 2's K0 tables.
+
+Code: `backend/knowledge/`. Tests: `backend/knowledge/tests.py`.
+
+## 1. Skills and keying
+
+- Every skill is a course-map `skill_id`, for example `BOTH-MATH-U05-S02`. The model tracks exactly the 271 skills in `content/course-map/course-map.csv` and nothing else.
+- **Keying decision:** `SkillKnowledge.skill`, `SkillEvent.skill` and `SkillParams.skill` are `CharField(max_length=32)` holding the `skill_id`. They are not foreign keys to `learning.Skill`.
+  - Course-map IDs never change once committed (see `map_data.py`). `learning.Skill` rows are being re-imported and crosswalked by K0, so their primary keys are the unstable part.
+  - With a string key, K0 merging needs **no data migration**: every stored row already holds the code K0 writes to `Skill.code`.
+  - If we later want database-level integrity, add `ForeignKey(learning.Skill, to_field="code", db_column="skill", db_constraint=...)` on the same column. That is a schema-only change: the column and its values stay the same.
+  - Codes are validated against the provider when written (the events API rejects unknown codes).
+- **BOTH skills** have one knowledge row. The ACT view and the SAT view both read it, so an answer on a BOTH skill moves both together.
+- **Whole-test skills** (units `ACT-ENG-U90`, `ACT-ENG-U99`, `SAT-RW-U90`, `SAT-RW-U99`) carry section ENG/RW in the map but are strategy and test-week lessons. They have knowledge rows like any skill, but they are left out of section mastery and will be left out of the predictor. Games can't report them.
+- Section on each test: ACT uses the course-map section. SAT folds `ENG` and `READ` into `RW`.
+
+## 2. Evidence
+
+What reaches the model **today**, and what waits for Lane 2:
+
+| Source | Where it lives | Reaches the model today? |
+|---|---|---|
+| Practice answers and lesson checks (`learning.mastery.record_answer`, `Answer.objects.create` with no attempt) | `learning.Answer` | **Yes.** A `post_save` signal (`knowledge/signals.py`) applies new answers once, through the `AppliedAnswer` ledger. |
+| ACT-DX1 | `learning.Answer` with `attempt` set. Autosaved by `act_dx.save_answer` with `correct=False`; `act_dx.finish` then sets `correct` with `.update()` (no signal). | **No, until Lane 2 calls `apply_attempt`.** `post_save` skips every answer that belongs to an attempt, because at save time it isn't graded yet. |
+| SAT-DX1 and legacy diagnostics | `learning.Answer` written by `Answer.objects.bulk_create` in `services.grade` (no signal) | **No, until Lane 2 calls `apply_attempt`.** |
+| Full-length and section sittings (T1) | `learning.Answer` with `source` `full_length` / `section` | **No, until Lane 2 calls `apply_attempt`** when a sitting is scored. |
+| Game results | `knowledge.SkillEvent` (`source="game"`), grouped by `knowledge.EventRound` | **Yes**, via `POST /api/knowledge/events/`. |
+
+**Sitting answers.** An answer counts as a sitting answer if `attempt_id` is set or its source is `diagnostic`, `full_length` or `section`. Sitting answers are never applied from `post_save`. They are applied once, after grading, by `knowledge.services.apply_attempt(attempt)`:
+- It applies every answer of the attempt that is not yet in the `AppliedAnswer` ledger, oldest first, and records each one there.
+- Calling it again does nothing.
+- **Contract: grading is final only when the attempt is `submitted`.** `apply_attempt` locks the attempt row, re-reads its status, and does nothing (returns 0, writes no ledger rows) unless it is `submitted`. Before that, rows can still be ACT-DX1 autosaves (`correct=False` on every pick) or per-section grades in the T1 runner that the final submit can still change.
+  - SAT-DX1 is graded only once, by `services.grade()` after the last module, so it has no per-module case to handle.
+  - An abandoned attempt never updates knowledge.
+- Once #29 (T1) lands, Lane 2 calls it through `learning/hooks.py` `attempt_graded`, on commit, after `services.grade()`, `act_dx.finish()` and the T1 runner's `finish()`. Until then, sitting answers don't update knowledge. Each of these sets `status = submitted` in the same transaction first, so those call sites need no change.
+- Until then, sitting answers simply don't update knowledge. That is safe; counting them before grading would be wrong.
+
+**The ledger.** `AppliedAnswer(answer unique)` records every `learning.Answer` that has been applied, on both paths. It makes the following idempotent:
+- re-saves
+- `update_or_create` on an existing row
+- a retried hook
+
+The backfill reconciles against it. A rolled-back answer rolls back its knowledge update and its ledger row with it. A knowledge failure inside the signal runs in a savepoint: it is logged, and the answer and the caller's transaction survive.
+
+`SkillEvent` holds evidence that is not an `Answer`. Answers stay in `learning.Answer`, so the later backfill command replays both logs in time order.
+
+### `POST /api/knowledge/events/`
+
+```json
+{"game": "a-or-b", "round_id": "<uuid made by the client>",
+ "results": [{"skill": "BOTH-ENG-U02-S05", "correct": true, "seconds": 4, "choices": 2}]}
+```
+
+- **Permissions:** `IsAuthenticated` plus student-only (parents get 403), set explicitly on the view. Session auth with CSRF.
+- **Throttle:** 30 rounds a minute per user.
+- **Validation:**
+  - `game` must be in the game catalog.
+  - Every `skill` must be a course-map skill and not a whole-test skill.
+  - Once `interactives.csv` lists the game, every `skill` must be mapped to it.
+  - `correct` must be a boolean.
+  - `seconds` must be a finite number of 0 or more (JSON `1e400`, `Infinity` and `NaN` are rejected); it is capped at 600.
+  - `choices` must be 0 (typed) or 2 to 6. It defaults to 2.
+  - Any bad result rejects the whole round.
+- **Caps:**
+  - At most 60 results per round.
+  - Game evidence is applied at **weight 0.5**, the same blend as a secondary skill.
+  - Per skill, at most **3** results per round and **10** per local day update BKT. Results beyond either cap are still logged, with `applied=false`.
+  - A repeated `round_id` returns the existing round (200) and changes nothing.
+  - **Games alone never produce Mastered** (orchestrator decision, Dec 18). Game evidence can't raise `p_known` above `GAME_CEILING = 0.90`; Mastered starts at 0.95.
+    - Without it, 10 correct game results a day took a fresh skill from 0.30 to 0.943, and two days reached Mastered.
+    - A wrong game result still lowers `p_known`.
+    - A correct game result never lowers a value already above 0.90.
+    - Only practice, test and diagnostic answers can cross into Mastered.
+  - Effect per round: one full round takes a fresh skill (0.3) to at most 0.886 (typed items). With A or B it reaches 0.613.
+- **Throttle rate** is set on the view class (`EventsThrottle.rate`), so `config/settings.py` (Lane 1) is not touched.
+- **Response:** `201 {"round", "events", "created": true}`.
+
+`GET /api/knowledge/state/?test=ACT|SAT` returns every skill on that test's course with `p_known`, `n_obs` and the display level, plus section averages without whole-test skills. Progress and the recommender will build on it.
+
+## 3. BKT v1 (`knowledge/bkt.py`)
+
+**Parameters.** Each skill has `p_init`, `p_learn`, `p_slip` and `p_guess`, stored in `SkillParams`. A skill without a row uses the defaults:
+
+| Parameter | Default |
+|---|---|
+| `p_init` | 0.3 |
+| `p_learn` | 0.15 |
+| `p_slip` | 0.1 |
+| `p_guess` | 1 / number of choices; 0.05 for typed answers |
+
+**Difficulty.** Difficulty runs from 1 to 5, and 3 is a typical test item. Each level above 3 adds 25% to slip and takes 15% off guess. Each level below 3 does the opposite.
+- Slip is clamped to 0.02-0.3.
+- Guess is clamped to 0.01-0.6.
+
+**One update.**
+1. Posterior.
+   - After a correct answer: `p(1-s) / (p(1-s) + (1-p)g)`.
+   - After a wrong answer: `p·s / (p·s + (1-p)(1-g))`.
+2. Learning: `p += (1-p)·p_learn`.
+3. Weight. The primary skill gets the full update. Each secondary skill (at most 2) moves half way from its old value to the full update.
+4. Clamp to 0.001-0.999.
+
+**Knowledge goes down, down to a floor.** From 0.9, one wrong answer gives 0.614. From the default 0.3, three wrong answers on a 4-choice item give 0.196, 0.177 and 0.174.
+
+This is standard BKT, which we keep. The learning step adds `(1-p)·p_learn` after every item, so repeated wrong answers settle at a fixed point `p*`, where `update(p*, wrong) = p*`:
+- Above `p*`, a wrong answer always lowers `p`. A property test checks this over every difficulty, choice count and weight.
+- Below `p*`, a wrong answer raises `p` slightly.
+
+`bkt.wrong_fixed_point()` computes it. With the default parameters:
+
+| Item | Difficulty 1 | Difficulty 3 | Difficulty 5 |
+|---|---|---|---|
+| Typed (guess 0.05) | 0.158 | 0.168 | 0.178 |
+| 2 choices | 0.171 | 0.188 | 0.195 |
+| 4 choices | 0.162 | 0.173 | 0.183 |
+| 5 choices | 0.161 | 0.171 | 0.182 |
+
+At weight 0.5 the fixed points are the same. So the lowest `p_known` a struggling student shows is about 0.16-0.20, which is level 0 either way.
+
+**Seeds should not go below the floor.** The ACT-DX1 seeding PR should not set any `p_init` (or starting `p_known`) below the item's fixed point; keep seeds at 0.2 or higher. Otherwise the first wrong answer would *raise* knowledge. `bkt.Params` doesn't enforce this, because the fixed point depends on the item. The seeding PR should check it.
+
+**Validation.** `bkt.Params` raises on out-of-range parameters instead of clamping them:
+- `p_init` must be 0.001-0.999.
+- `p_learn` must be 0-1.
+- `p_slip` must be 0.02-0.3.
+- `p_guess` must be 0.01-0.6, or null.
+
+`SkillParams` has matching database `CheckConstraint`s. The clamps above apply only to the difficulty-adjusted slip and guess.
+
+**Writes.** A batch of observations (one answer with its secondary skills, an attempt, a game round) locks each skill's row once, in code order. It folds the updates in memory and writes them back with one `bulk_update`. The number of queries does not grow with the number of results.
+
+**Concurrency.** The row is locked (`select_for_update`) for each update.
+
+**Game items.** They use difficulty 3 and weight 0.5. A or B has 2 choices, so its guess is 0.5. That makes a single game answer weaker evidence than a 4-choice test item.
+
+**Question tags.** These come from the provider:
+- Difficulty maps from today's `easy`/`medium`/`hard` to 2/3/4.
+- An item counts as typed if it is not an MCQ, or if it has no choices.
+
+### Display levels (the existing 0-3 levels in `learning/mastery.py`)
+
+| p_known | Level |
+|---|---|
+| < 0.4 | 0 Not started |
+| 0.4 to 0.7 | 1 Familiar |
+| 0.7 to 0.95 | 2 Proficient |
+| ≥ 0.95 | 3 Mastered, unless a `hard` prerequisite is below 0.4, in which case 2 |
+
+The existing `SkillMastery` levels are not changed by this PR. Progress switches to these levels in a later PR.
+
+## 4. Prerequisites
+
+`services.prerequisite_first(user, skill)` decides what to study first:
+- If the skill is weak (below 0.4) and at least one of its `hard` prerequisites is also weak, it returns the weakest such prerequisite.
+- Otherwise it returns the skill itself.
+
+Other rules:
+- `soft` edges are ignored.
+- It walks one step only. The recommender decides how far down the graph to go.
+- An unseen skill sits at its `p_init` (0.3), so it counts as weak until there is evidence.
+
+Example, from the real edge `BOTH-MATH-U05-S01 → BOTH-MATH-U04-S03 (hard)`: a student weak on both solving quadratics by factoring and factoring is sent to factoring first.
+
+## 5. Content provider (`knowledge/content.py`)
+
+All access to skills, prerequisites, question tags and game mappings goes through this module:
+
+| Function | Returns |
+|---|---|
+| `skills()` | `{code: SkillInfo(code, test, section, unit_id, title)}`. `SkillInfo` also has `.whole_test`, `.on_test(test)` and `.section_on(test)`. |
+| `skill(code)`, `is_skill(code)` | One skill, or whether a code is a course-map skill |
+| `skills_for_test("ACT"\|"SAT")` | That test's own skills plus every BOTH skill |
+| `prerequisites(code)` | Every edge as `Prerequisite(skill, prerequisite, strength)` |
+| `hard_prerequisites(code)` | The codes of the hard prerequisites |
+| `question_tags(question)` | `QuestionTags(primary, secondary, difficulty 1-5, choices, trap_codes, desmos_able, est_seconds, test_format)`, or `None` if the question has no course-map skill yet |
+| `game_skills(game)` | The set of skills a game is mapped to, or `None` if it isn't mapped yet |
+| `clear_cache()` | Drops cached content |
+
+**Today (`SOURCE = "fixtures"`).** `FixtureProvider` reads exact copies of `course-map.csv`, `prerequisites.csv` and `question-skill-map.csv` in `backend/knowledge/fixtures/`.
+- `content/` is not in the Docker image, which is why the copies exist.
+- `manage.py sync_knowledge_fixtures` refreshes them, and a test fails if they drift from `content/course-map/`.
+- Question tags join `question-skill-map.csv` (by `Question.slug`) with fields `learning.Question` already has: `difficulty`, `kind`, `choices` and `distractors` (the trap codes).
+- `desmos_able` and `est_seconds` are `None` until K0.
+- `test_format` is the primary skill's `test`.
+- Game mappings come from `interactives.csv` once Lane 5 adds it. Until then any non-whole-test course-map skill is accepted.
+
+**After K0 (`SOURCE = "db"`).** `DatabaseProvider` reads the K0 tables and exposes the same attributes. It is a stub today, because it will be written against K0's merged field names. Switching needs no data migration, because rows are keyed on the same codes.
+
+### What K0 must provide (Lane 2)
+
+The original request:
+
+| Need | Table and field |
+|---|---|
+| Skill code | `learning_skill.code`: the course-map `skill_id`, unique |
+| Test | `learning_skill.test`: `ACT`, `SAT` or `BOTH` |
+| Course-map section and unit | Needed to exclude U90/U99 |
+| Prerequisites | A through table with `strength` `hard` / `soft` |
+| Secondary skills | `Question.secondary_skills` (M2M), 0 to 2 |
+| Other tags | `Question.desmos_able`, `Question.est_seconds`, `Question.test_format` |
+| Trap codes | Stay in `Question.distractors` (`{"<choice index>": code}`) |
+| Difficulty | 1-5, or keep `easy`/`medium`/`hard` |
+
+What K0 (#20, in review) does, and what the `DatabaseProvider` PR will read:
+- **Question skill:** K0 keeps `Question.skill_id` as it is and adds `Question.map_skill_id` (FK to the course-map `Skill`). The provider reads `map_skill_id`, not `skill_id`.
+- **Prerequisites:** `SkillPrerequisite(skill, prerequisite, strength)`, filtered on `skill__code__isnull=False`.
+- **Units:** `Domain.code` is the unit. `Domain.is_whole_test` marks U90/U99.
+- **Difficulty:** stays `easy`/`medium`/`hard`, mapped to 2/3/4.
+
+## 6. Not now
+
+- **Seeding `p_init` from ACT-DX1.** A later PR writes each student's starting `p_known` from their diagnostic, by skill.
+- **Fitting parameters per skill with pyBKT.** This waits until there is enough answer data. The fitted values go into `SkillParams`.
+- **Calibrating the score predictor against official scores.** Students' spring 2027 Kentucky ACT results are the first real labels.
+- **Half-life regression** for review timing.
+- **IRT item calibration.** Until then, difficulty stays the authored 1-5 tag.
+- **Notes for the backfill PR:**
+  - Knowledge from deleted answers persists. The `AppliedAnswer` row cascades away, but `p_known` doesn't, so backfill must rebuild from scratch: clear `SkillKnowledge` and the ledger, then replay `Answer`s and applied `SkillEvent`s in time order. It must not patch incrementally.
+  - A `DatabaseProvider` that raises inside the `post_save` signal is only logged. The answer is kept and knowledge silently stops moving, so backfill (and a check after the K0 switch) must catch that.
+- **Later PRs in this lane:**
+  - behavior signals
+  - the score predictor
+  - the recommender
+  - plan v1 (`plan_v1` flag)
+  - the content feedback job
+  - the backfill command
+  - `game_played` / `daily_goal_hit` events
+  - the Progress page switching to these levels

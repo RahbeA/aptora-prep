@@ -27,19 +27,19 @@
       "body": "In (x - h)^2 + (y - k)^2 = r^2, the right side is the radius squared. Students read it as the radius and pick the wrong choice.",
       "wrong": [
         {
-          "m": "(x + 1)^2 + (y - 4)^2 = 36"
+          "m": "(x + 3)^2 + (y - 2)^2 = 64"
         },
         {
-          "m": "radius = 36",
-          "note": "36 is r squared"
+          "m": "radius = 64",
+          "note": "64 is r squared"
         }
       ],
       "right": [
         {
-          "m": "r^2 = 36"
+          "m": "r^2 = 64"
         },
         {
-          "m": "r = 6"
+          "m": "r = 8"
         }
       ],
       "bad": 1,
@@ -47,7 +47,7 @@
         "Take the square root of the right side.",
         {
           "t": "Desmos check",
-          "d": "the circle's width on the grid is 2r, so here it is 12 units wide."
+          "d": "the circle's width on the grid is 2r, so here it is 16 units wide."
         }
       ]
     },
@@ -102,22 +102,22 @@
       "title": "Read it straight from standard form.",
       "setup": {
         "lines": [
-          "(x - 2)^2 + (y + 5)^2 = 49",
+          "(x - 7)^2 + (y + 6)^2 = 81",
           "What are the center and radius?"
         ]
       },
       "steps": [
         {
           "t": "Flip the signs inside the parentheses.",
-          "m": "center (2, -5)"
+          "m": "center (7, -6)"
         },
         {
           "t": "The right side is r^2.",
-          "m": "r = sqrt(49) = 7"
+          "m": "r = sqrt(81) = 9"
         },
         {
-          "t": "Desmos check: the circle runs from x = -5 to x = 9.",
-          "m": "(-5 + 9)/2 = 2, and 9 - 2 = 7"
+          "t": "Desmos check: the circle runs from x = -2 to x = 16.",
+          "m": "(-2 + 16)/2 = 7, and 16 - 7 = 9"
         }
       ]
     },
@@ -258,12 +258,12 @@
       "test_format": "BOTH",
       "desmos_able": true,
       "est_seconds": 40,
-      "prompt": "What is the center of the circle (x + 4)^2 + (y - 1)^2 = 20?",
+      "prompt": "What is the center of the circle (x + 9)^2 + (y - 3)^2 = 20?",
       "choices": [
-        "(4, -1)",
-        "(-4, -1)",
-        "(-4, 1)",
-        "(4, 1)"
+        "(9, -3)",
+        "(-9, -3)",
+        "(-9, 3)",
+        "(9, 3)"
       ],
       "answer": 2,
       "trap_codes": {
@@ -272,11 +272,11 @@
         "3": "sign_error"
       },
       "feedback": {
-        "0": "Both signs are flipped. x + 4 means h = -4.",
-        "1": "y - 1 means k = 1, not -1.",
-        "3": "x + 4 means h = -4. Inside the parentheses, the sign flips."
+        "0": "Both signs are flipped. x + 9 means h = -9.",
+        "1": "y - 3 means k = 3, not -3.",
+        "3": "x + 9 means h = -9. Inside the parentheses, the sign flips."
       },
-      "explanation": "Standard form is (x - h)^2 + (y - k)^2 = r^2. x + 4 is x - (-4), so h = -4; y - 1 gives k = 1. Center (-4, 1). In Desmos, the circle runs from about x = -8.47 to x = 0.47, centered at x = -4."
+      "explanation": "Standard form is (x - h)^2 + (y - k)^2 = r^2. x + 9 is x - (-9), so h = -9; y - 3 gives k = 3. Center (-9, 3). In Desmos, the circle runs from about x = -13.47 to x = -4.53, centered at x = -9."
     },
     {
       "slug": "both-math-u00-s08-check-edges",
@@ -368,11 +368,11 @@
       "test_format": "BOTH",
       "desmos_able": true,
       "est_seconds": 75,
-      "prompt": "The equation x^2 + y^2 - 4x + 10y + 13 = 0 defines a circle in the xy-plane. What is the radius of the circle?",
+      "prompt": "The equation x^2 + y^2 - 6x + 14y + 42 = 0 defines a circle in the xy-plane. What is the radius of the circle?",
       "choices": [
-        "sqrt(13)",
+        "sqrt(42)",
         "4",
-        "13",
+        "42",
         "16"
       ],
       "answer": 1,
@@ -382,11 +382,11 @@
         "3": "forgot_root"
       },
       "feedback": {
-        "0": "This uses the constant 13 without completing the square.",
-        "2": "13 is the constant in the expanded equation, not r or r^2.",
+        "0": "This uses the constant 42 without completing the square.",
+        "2": "42 is the constant in the expanded equation, not r or r^2.",
         "3": "16 is r^2. The radius is its square root."
       },
-      "explanation": "Complete the square: (x^2 - 4x + 4) + (y^2 + 10y + 25) = -13 + 4 + 25, so (x - 2)^2 + (y + 5)^2 = 16 and r = 4. In Desmos the circle runs from x = -2 to x = 6, so the radius is 4."
+      "explanation": "Complete the square: (x^2 - 6x + 9) + (y^2 + 14y + 49) = -42 + 9 + 49, so (x - 3)^2 + (y + 7)^2 = 16 and r = 4. In Desmos the circle runs from x = -1 to x = 7, so the radius is 4."
     },
     {
       "slug": "both-math-u00-s08-mastery-2",
@@ -423,11 +423,11 @@
       "test_format": "BOTH",
       "desmos_able": true,
       "est_seconds": 60,
-      "prompt": "The equation x^2 + y^2 - 8y = 9 defines a circle in the xy-plane. What is the radius of the circle?",
+      "prompt": "The equation x^2 + y^2 - 14y = 15 defines a circle in the xy-plane. What is the radius of the circle?",
       "spr_answers": [
-        "5"
+        "8"
       ],
-      "explanation": "Complete the square in y: x^2 + (y - 4)^2 = 9 + 16 = 25, so r = 5. In Desmos the circle runs from y = -1 to y = 9, a height of 10."
+      "explanation": "Complete the square in y: x^2 + (y - 7)^2 = 15 + 49 = 64, so r = 8. In Desmos the circle runs from y = -1 to y = 15, a height of 16."
     },
     {
       "slug": "both-math-u00-s08-mastery-4",

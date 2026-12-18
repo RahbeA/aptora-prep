@@ -248,20 +248,20 @@
       "explanation": "Paragraph 2 explains the pigment sacs and muscles: the mechanism behind the color change.",
       "passage": "[Paragraph 1] Octopuses can change color in less than a second.\n[Paragraph 2] They do it with thousands of tiny sacs of pigment in their skin, each one ringed by muscles that stretch it open or squeeze it shut.",
       "choices": [
-        "how the color change works",
-        "octopuses are fast swimmers",
         "why octopuses hide from sharks",
+        "octopuses are fast swimmers",
+        "how the color change works",
         "octopus color change is slow"
       ],
-      "answer": 0,
+      "answer": 2,
       "trap_codes": {
+        "0": "out_of_scope",
         "1": "out_of_scope",
-        "2": "out_of_scope",
         "3": "contradicts_text"
       },
       "feedback": {
+        "0": "The passage doesn't mention sharks or hiding.",
         "1": "Swimming speed is never mentioned.",
-        "2": "The passage doesn't mention sharks or hiding.",
         "3": "Paragraph 1 says the change takes less than a second."
       }
     },
@@ -276,17 +276,17 @@
       "prompt": "A question asks about the main idea of the whole passage. What should you use first?",
       "explanation": "You already wrote the main point before the questions. Use it, then check the choices against it.",
       "choices": [
-        "Your one-sentence summary of the main point",
+        "The choice with the most details",
         "A full reread of the passage",
         "The first sentence of the passage only",
-        "The choice with the most details"
+        "Your one-sentence summary of the main point"
       ],
-      "answer": 0,
+      "answer": 3,
       "trap_codes": {},
       "feedback": {
+        "0": "More details often means too narrow. A main idea is broad.",
         "1": "A full reread costs minutes you don't have. Your summary already has the answer.",
-        "2": "The first sentence can be background. The main point covers the whole passage.",
-        "3": "More details often means too narrow. A main idea is broad."
+        "2": "The first sentence can be background. The main point covers the whole passage."
       }
     },
     {
@@ -301,19 +301,19 @@
       "explanation": "A note for Paragraph 2 might read \"early problems: rabbits, dry beds.\" It opens with \"At first, the garden struggled.\"",
       "passage": "[Paragraph 1] The Hollis Street community garden began as an empty lot full of broken glass. In 2016, a group of neighbors cleared it in a single weekend and planted twelve raised beds.\n[Paragraph 2] At first, the garden struggled. Rabbits ate the lettuce, and by July most of the beds had dried out because no one had agreed on who would water them.\n[Paragraph 3] The next spring, the gardeners made a schedule. Each family took one week of watering, and a retired carpenter built a low fence around the beds. That season the garden produced so many tomatoes that the extras went to a food pantry.",
       "choices": [
-        "describe problems the garden faced early on.",
         "explain how the neighbors cleared the lot.",
+        "describe problems the garden faced early on.",
         "show how the gardeners solved the watering problem.",
         "argue that rabbits should be removed from the city."
       ],
-      "answer": 0,
+      "answer": 1,
       "trap_codes": {
-        "1": "wrong_part",
+        "0": "wrong_part",
         "2": "wrong_part",
         "3": "out_of_scope"
       },
       "feedback": {
-        "1": "Clearing the lot is in Paragraph 1.",
+        "0": "Clearing the lot is in Paragraph 1.",
         "2": "The watering schedule is in Paragraph 3.",
         "3": "No one argues for removing rabbits."
       }
@@ -330,20 +330,20 @@
       "explanation": "Notes: P1 lot becomes garden; P2 early problems; P3 schedule and fence fix it. A covers all three.",
       "passage": "[Paragraph 1] The Hollis Street community garden began as an empty lot full of broken glass. In 2016, a group of neighbors cleared it in a single weekend and planted twelve raised beds.\n[Paragraph 2] At first, the garden struggled. Rabbits ate the lettuce, and by July most of the beds had dried out because no one had agreed on who would water them.\n[Paragraph 3] The next spring, the gardeners made a schedule. Each family took one week of watering, and a retired carpenter built a low fence around the beds. That season the garden produced so many tomatoes that the extras went to a food pantry.",
       "choices": [
-        "A neglected lot became a productive garden once the neighbors organized its care.",
-        "Rabbits are the biggest threat to city gardens.",
         "The Hollis Street garden grows more tomatoes than any other garden in the city.",
+        "Rabbits are the biggest threat to city gardens.",
+        "A neglected lot became a productive garden once the neighbors organized its care.",
         "A retired carpenter built a fence around the garden."
       ],
-      "answer": 0,
+      "answer": 2,
       "trap_codes": {
+        "0": "extreme",
         "1": "too_narrow",
-        "2": "extreme",
         "3": "too_narrow"
       },
       "feedback": {
+        "0": "The passage never compares this garden to others.",
         "1": "Rabbits are one problem in one paragraph, and the passage never ranks threats.",
-        "2": "The passage never compares this garden to others.",
         "3": "The fence is one detail in Paragraph 3."
       }
     },
@@ -359,20 +359,20 @@
       "explanation": "\"A different story\" is a turn: the steady-rate assumption is about to be challenged.",
       "passage": "[Paragraph 1] For years, scientists assumed that the Velden glacier was shrinking at a steady rate.\n[Paragraph 2] New measurements told a different story. Between 2010 and 2020, the glacier lost more ice than it had in the previous forty years combined.",
       "choices": [
-        "challenge the assumption described in the first paragraph.",
+        "explain why the glacier is growing.",
         "repeat the claim made in the first paragraph.",
         "describe how the measurements were taken.",
-        "explain why the glacier is growing."
+        "challenge the assumption described in the first paragraph."
       ],
-      "answer": 0,
+      "answer": 3,
       "trap_codes": {
-        "2": "not_in_passage",
-        "3": "contradicts_text"
+        "0": "contradicts_text",
+        "2": "not_in_passage"
       },
       "feedback": {
+        "0": "The glacier lost ice. It isn't growing.",
         "1": "\"Different\" signals a change, not a repeat.",
-        "2": "The paragraph gives results, not methods.",
-        "3": "The glacier lost ice. It isn't growing."
+        "2": "The paragraph gives results, not methods."
       }
     },
     {
@@ -386,15 +386,15 @@
       "prompt": "You're halfway through a passage and realize you don't remember what the last paragraph said. What is the best move?",
       "explanation": "A quick reread of one paragraph fixes the gap without costing the time of a full restart.",
       "choices": [
-        "Reread just that paragraph and write a 3 to 5 word note before moving on",
         "Go straight to the questions and hope it doesn't come up",
+        "Reread just that paragraph and write a 3 to 5 word note before moving on",
         "Start the whole passage over from the beginning",
         "Skip the passage and leave its questions blank"
       ],
-      "answer": 0,
+      "answer": 1,
       "trap_codes": {},
       "feedback": {
-        "1": "If the main point depends on that paragraph, your summary will be wrong.",
+        "0": "If the main point depends on that paragraph, your summary will be wrong.",
         "2": "Starting over costs far more time than one paragraph.",
         "3": "Never leave a blank: a wrong answer costs nothing."
       }
@@ -411,20 +411,20 @@
       "explanation": "She shakes and misses the first chord, restarts, then plays every note to a standing audience.",
       "passage": "Mira had practiced the piano piece for months, but on the night of the recital her hands shook so badly that she missed the first chord. She stopped, took a breath, and started again from the beginning. This time she played every note, and when she finished, the audience was already on its feet.",
       "choices": [
-        "nervous start, recovers, strong finish",
-        "Mira quits the piano",
         "audience leaves early",
+        "Mira quits the piano",
+        "nervous start, recovers, strong finish",
         "how Mira chose the piece"
       ],
-      "answer": 0,
+      "answer": 2,
       "trap_codes": {
+        "0": "contradicts_text",
         "1": "contradicts_text",
-        "2": "contradicts_text",
         "3": "not_in_passage"
       },
       "feedback": {
+        "0": "The audience is \"already on its feet\" cheering, not leaving.",
         "1": "She starts again and finishes. She doesn't quit.",
-        "2": "The audience is \"already on its feet\" cheering, not leaving.",
         "3": "The paragraph never says how she chose the piece."
       }
     }
