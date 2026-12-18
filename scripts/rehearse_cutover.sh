@@ -62,10 +62,18 @@ expect /healthz 200; expect / 503; expect /admin/login/ 200
 step "Runbook B6: checks while still in maintenance"
 manage pg_verify_cutover --sqlite "$WORK/load/migrated-copy.sqlite3" --app waitlist --app actillion --app auth 2>&1 | sed 's/^/  /'
 
+# Runbook B6, approved: close app sign-ups until launch (same one-liner as the runbook).
+manage shell -c 'from django.core.cache import cache; from ops.models import SiteConfig as S; c = S.objects.get(pk=1); c.signups_open = False; c.save(); cache.delete("ops:config"); print("  ok   signups_open", c.signups_open)' 2>>"$LOG"
+
 step "Runbook B7: maintenance off, public smoke test, new signup, Actillion play"
 manage maintenance off 2>>"$LOG"
 sleep 11  # the cached site config lives 10 s
-sh "$ROOT/scripts/cutover_smoke.sh" "$BASE" --signup "rehearsal-new@example.invalid" | sed 's/^/  /'
+sh "$ROOT/scripts/cutover_smoke.sh" "$BASE" --signup "rehearsal-new@example.invalid" --signups closed --xff-probe | sed 's/^/  /'
+manage shell -c "
+from ops.models import AuditEvent as A
+ip = A.objects.filter(action='admin.sign_in_failed', actor_label='xff-probe@example.invalid').latest('at').ip
+print('  ok   proxy check recorded', ip, '(locally there is no edge proxy, so any address but a missing row is fine)')
+" 2>>"$LOG"
 manage shell -c "
 from waitlist.models import WaitlistSignup as W
 new = W.objects.get(email='rehearsal-new@example.invalid')
@@ -79,5 +87,9 @@ curl -s -b "actillion_player=$token" -X POST "$BASE/api/actillion/plays/$play/ro
 res=$(curl -s -b "actillion_player=$token" -X POST -H 'Content-Type: application/json' --data '{"raw": "zzz-not-an-answer"}' \
   "$BASE/api/actillion/plays/$play/rounds/1/answer")
 echo "  ok   new Actillion play $play, round 1 answer -> $(echo "$res" | head -c 80)"
+
+# Section F, Jan 15: reopen sign-ups, and the smoke check sees it.
+manage shell -c 'from django.core.cache import cache; from ops.models import SiteConfig as S; c = S.objects.get(pk=1); c.signups_open = True; c.save(); cache.delete("ops:config"); print("  ok   signups_open", c.signups_open)' 2>>"$LOG"
+sh "$ROOT/scripts/cutover_smoke.sh" "$BASE" --signups open | grep -E "sign-ups|passed|FAIL" | sed 's/^/  /'
 
 step "Done. Log and files: $WORK"

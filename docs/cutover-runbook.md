@@ -19,7 +19,7 @@ The whole move was rehearsed locally from a production-shaped database (see "Wha
 - `course-ui` refuses SQLite when `DJANGO_DEBUG` is off. That's why the database and the code move together.
 - `/` is still the waitlist landing page, because `LAUNCHED = false`.
 - `/app` (sign up, diagnostic, lessons) **can be reached by URL from Dec 28**, though nothing links to it.
-- If you don't want sign-ups before Jan 15, turn sign-ups off in step B6. This is your call.
+- **Decided (approved by Rahbe 2026-12-18):** app sign-ups stay closed from the cutover until launch. Step B6 closes them, and section F reopens them on Jan 15. The waitlist on `/` keeps taking signups the whole time.
 
 **How writes are frozen.** `main` has no maintenance mode. The first deploy of the new code uses `CUTOVER_HOLD=1`:
 - the old container stops, so SQLite gets no more writes;
@@ -77,6 +77,8 @@ Also open the **web** service (it holds the `/data` volume), go to **Backups**, 
 
 ### A3. Pick the release commit and give it a branch (laptop)
 
+**Approved by Rahbe 2026-12-18.**
+
 Use the `course-ui` commit you approve, with CI green and nothing else merging that day. The service will deploy from a branch called `production`. That way a push to `main` or a merge into `course-ui` can't change production by accident.
 
 ```sh
@@ -123,6 +125,8 @@ The site starts without them.
 The new build sends HSTS (one year) and redirects HTTP to HTTPS. The site is already HTTPS-only on Railway, so nothing changes for visitors.
 
 ### A4b. Copy `railway.json` into the dashboard (before Jan 1)
+
+**Approved by Rahbe 2026-12-18.** Do it even if Railway's cutoff moves: the dashboard values match `railway.json`, so nothing changes while the file is still read.
 
 Railway stops reading `railway.json` (Config as Code) on **2027-01-01**. That's a hard cutoff in Railway's docs. After it, the web service falls back to its dashboard settings. Set them now so nothing changes on New Year's Day. In the web service, open **Settings → Deploy**:
 - **Healthcheck Path:** `/healthz`
@@ -345,11 +349,16 @@ Optional, in the same Railway shell: create your ops console account. It prompts
 python manage.py create_owner you@yourdomain.com --name "Rahbe"
 ```
 
-Optional, same shell: close app sign-ups until launch (section 0). Do it now, before going live. You can reopen them later in `/ops` → Control.
+**Close app sign-ups until launch. Approved by Rahbe 2026-12-18.** Same shell, before going live:
 
 ```sh
-python manage.py shell -c 'from ops.models import SiteConfig as S; c = S.objects.get(pk=1); c.signups_open = False; c.save(); print("signups_open", c.signups_open)'
+python manage.py shell -c 'from django.core.cache import cache; from ops.models import SiteConfig as S; c = S.objects.get(pk=1); c.signups_open = False; c.save(); cache.delete("ops:config"); print("signups_open", c.signups_open)'
 ```
+
+It must print `signups_open False`. What it changes:
+- **Closed:** new accounts at `/app` (email sign-up and first-time Google sign-in). Both answer "New sign-ups are paused right now."
+- **Still open:** the waitlist form on `/`, Actillion, and signing in to existing accounts, including `/admin` and `/ops`.
+- It's the same switch as **New sign-ups** in `/ops` → Control, so either place shows and changes it. B7 checks that it's closed. Section F reopens it on Jan 15.
 
 ### B7. Go live (Railway shell, laptop)
 
@@ -364,10 +373,10 @@ On the **laptop**:
 
 ```sh
 sleep 15     # the site config is cached for 10 seconds
-sh scripts/cutover_smoke.sh "$SITE" --signup "you+cutover-check@yourdomain.com"
+sh scripts/cutover_smoke.sh "$SITE" --signup "you+cutover-check@yourdomain.com" --signups closed
 ```
 
-Every line must say `PASS`. Then in a browser:
+Every line must say `PASS`, including `app sign-ups are closed`. If that line fails, run the B6 sign-up step again. The check posts an empty sign-up form, which never creates an account. Then in a browser:
 - the waitlist page loads;
 - play today's Actillion: the number is the one you expect, a round accepts an answer, and the leaderboard and Friends board still show history;
 - sign in at `/admin/`;
@@ -528,6 +537,7 @@ It must end with `Restore drill passed`. The script:
 | Dec 28, evening | Railway → web service → **Deployments** shows no restarts. `/ops` → Errors is empty or explained. |
 | Dec 29 | A daily backup is listed on the Postgres service (D1). Run the restore drill (D3). |
 | Until Jan 15 | Merges into `course-ui` don't reach production. To update production, move the `production` branch on purpose, then check the deploy: `git push origin <approved-commit>:refs/heads/production`. |
+| Jan 15 (launch), first | **Reopen app sign-ups.** In `/ops` → Control, turn **New sign-ups** on. Or, in the Railway shell from `/app/backend`: `python manage.py shell -c 'from django.core.cache import cache; from ops.models import SiteConfig as S; c = S.objects.get(pk=1); c.signups_open = True; c.save(); cache.delete("ops:config"); print("signups_open", c.signups_open)'`, which must print `signups_open True`. Check from the laptop: `sh scripts/cutover_smoke.sh "$SITE" --signups open` must show `PASS  app sign-ups are open`. Then create a real account at `/app` to be sure. |
 | Jan 15 (launch) | After merging `course-ui` into `main`, point the service back at `main`: `railway service source connect --repo RahbeA/aptora-prep --branch main --service "$WEB"`. |
 | From Jan 5, if stable | Remove `SQLITE_PATH`. Keep the offline copy from B4. Then detach and delete the `/data` volume. Deleting it also deletes its backups, so download one more copy first (`railway service files download /data/db.sqlite3 ...`). |
 
@@ -577,3 +587,4 @@ Fixed on the way. Each would have failed or quietly damaged the real cutover:
 5. **There was no way to freeze writes,** because `main` has no maintenance mode. That's why the `CUTOVER_HOLD` deploy exists.
 6. **The old verify only compared row counts and wrote a probe signup into production.** It now compares every row field by field, checks every sequence, and is read-only.
 7. **A content-loader error would have crash-looped production** (`start.sh` runs with `set -e`). Content steps now log a `STARTUP WARNING` and the site starts.
+8. **The proxy probe never reached the audit log.** Auth endpoints check CSRF even when you're signed out, so a bare POST was refused. The smoke script now fetches a CSRF token first, as the app does, and fails loudly if the probe is refused.
