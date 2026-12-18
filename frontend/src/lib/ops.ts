@@ -98,6 +98,10 @@ export const ops = {
   row: (t: string, id: number | string) => api<{ row: Row; related: { table: string; label: string; field: string; count: number }[]; private: string[]; owner: number | null; messages?: { role: string; text: string; at: string }[] }>(`${O}/db/${t}/${id}/`),
   reveal: (table: string, row_id: string | number, reason: string) => api<{ expires: string }>(`${O}/db/reveal/`, { table, row_id, reason }),
   user: (id: number | string) => api<UserDetail>(`${O}/db/users/${id}/`),
+  publishQueue: () => api<PublishQueue>(`${O}/publish-queue/`),
+  publishUnit: (unit: string) => api<PublishUnit>(`${O}/publish-queue/${encodeURIComponent(unit)}/`),
+  unitAction: (unit: string, action: "publish" | "unpublish", body: { confirm: string; reason: string; lessons: number; questions: number }) =>
+    api<PublishUnit & { changed: { lessons: number; questions: number; decks: number } }>(`${O}/publish-queue/${encodeURIComponent(unit)}/${action}/`, body),
   forms: () => api<FormsData>(`${O}/content/forms/`),
   setFormUsage: (codes: string[], usage: FormUsage, reason: string) => api<FormsData & { changed: number }>(`${O}/content/forms/`, { codes, usage, reason }),
   tree: () => api<Tree>(`${O}/content/tree/`),
@@ -145,6 +149,33 @@ export type UserDetail = {
   notifications: { title: string; at: string; read: boolean }[]; audit: { id: number; at: string; action: string; actor: string; reason: string }[];
   private: { revealed: boolean; tutor_chats: number; notes: number; goals: number; items: { kind: string; text: string; id: number }[] };
   stats: { answers: number; lessons: number; minutes: number };
+};
+export type SolverState = "ok" | "missing" | "disagree" | "key_changed";
+export type QueueUnit = {
+  code: string; name: string; test: string; section: string; group: number; points: number; dependents: number; priority: number | null;
+  lessons: number; questions: number; blockers: number; ready: boolean;
+  solver: { ok: number; missing: number; disagree: number; key_changed: number; total: number };
+};
+export type PublishQueue = { rule: string; basis: string; current: QueueUnit | null; upcoming: QueueUnit[] };
+export type Solver = { answer: unknown; work: string } | null;
+export type PQuestionReview = {
+  slug: string; kind: string; difficulty: string; skill: string; status: string; console_edited: boolean;
+  passage: string; prompt: string; table: { headers: string[]; rows: string[][] } | null; choices: string[]; answer: number;
+  spr_answers: string[] | null; data: unknown; key: unknown; key_text: string; explanation: string;
+  feedback: Record<string, string>; trap_codes: Record<string, string>;
+  solver: { state: SolverState; problems: string[]; warnings: string[]; a: Solver; b: Solver; agree: boolean | null; notes: string; stored_key: unknown };
+};
+export type StepText = { kind: string; label: string; title: string; fields: { name: string; lines: string[] }[] };
+export type LessonReview = {
+  slug: string; title: string; minutes: number; status: string; console_edited: boolean; skills: string[];
+  solutions_file: { path: string; state: string }; problems: string[]; steps: StepText[];
+  flashcards: { front: string; back: string; example: string }[]; questions: PQuestionReview[];
+};
+export type PublishUnit = {
+  unit: { code: string; name: string; test: string; section: string; strategy: boolean; whole_test: boolean };
+  counts: { lessons: number; questions: number; published_lessons: number };
+  sample: { questions: string[]; lesson: string | null; percent: number };
+  lessons: LessonReview[]; blockers: string[]; can_publish: boolean; can_unpublish: boolean;
 };
 export type FormUsage = "assessment" | "practice";
 export type FormsData = {

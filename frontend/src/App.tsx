@@ -67,6 +67,7 @@ const OpsItemStats = lazy(() => import("./pages/ops/ItemStats"));
 const OpsDatabase = lazy(() => import("./pages/ops/Database"));
 const OpsUserDetail = lazy(() => import("./pages/ops/UserDetail"));
 const OpsContent = lazy(() => import("./pages/ops/Content"));
+const OpsPublish = lazy(() => import("./pages/ops/Publish"));
 const OpsForms = lazy(() => import("./pages/ops/Forms"));
 const OpsAudit = lazy(() => import("./pages/ops/Audit"));
 const OpsControl = lazy(() => import("./pages/ops/Control"));
@@ -176,6 +177,8 @@ export default function App() {
         <Route path="/ops/database/users/:id" element={<OpsUserDetail />} />
         <Route path="/ops/database/:table" element={<OpsDatabase />} />
         <Route path="/ops/content" element={<OpsContent />} />
+        <Route path="/ops/publish" element={<OpsPublish />} />
+        <Route path="/ops/publish/:unit" element={<OpsPublish />} />
         <Route path="/ops/forms" element={<OpsForms />} />
         <Route path="/ops/audit" element={<OpsAudit />} />
         <Route path="/ops/control" element={<OpsControl />} />
