@@ -20,7 +20,7 @@ export default function AssessmentsPage() {
           <Ace skin="student" mood="focused" intro="nod" name="page" className="size-[60px] shrink-0" />
           <div>
             <h1 className="text-[34px] font-extrabold tracking-[-0.025em]">Tests</h1>
-            <p className="mt-1.5 text-slate">Diagnostics now, with section tests and full-length practice exams on the way. Scores are practice estimates, not official SAT or ACT scores.</p>
+            <p className="mt-1.5 text-slate">Diagnostics, and full-length ACT practice tests you can also take one section at a time. Scores are practice estimates, not official SAT or ACT scores.</p>
           </div>
         </div>
         <Body />
@@ -123,7 +123,7 @@ function Body() {
                     <td className="px-[18px] py-3.5"><span className={`rounded-md px-2 py-[3px] text-xs font-semibold ${tone}`}>{label}</span></td>
                     <td className="px-[18px] py-3.5 font-semibold">{date ? `${fmtDate(date, { month: "short", day: "numeric" })} · ${range}` : r.status === "soon" ? "" : range || "—"}</td>
                     <td className="px-[18px] py-3.5 text-right">
-                      {r.to ? <Link to={r.to} className="text-[13px] font-semibold">{r.status === "done" ? "View results" : "Resume"}</Link>
+                      {r.to ? <Link to={r.to} className="text-[13px] font-semibold">{r.cta || (r.status === "done" ? "View results" : "Resume")}</Link>
                         : r.start ? <button type="button" disabled={busy} onClick={() => start(r.start!)} className="cursor-pointer text-[13px] font-semibold text-blue-deep">Start</button> : null}
                     </td>
                   </tr>

@@ -2,6 +2,7 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.db import models
+from django.db.models.functions import Upper
 from django.utils import timezone
 
 SHARE_KEYS = ("time", "progress", "tests", "goals", "attention")
@@ -45,6 +46,7 @@ class ParentLink(models.Model):
 
     class Meta:
         ordering = ["created_at", "id"]
+        indexes = [models.Index(Upper("email"), name="parentlink_email_upper_idx")]  # email__iexact lookups
 
     def __str__(self):
         return f"{self.parent.email} → {self.email} ({self.status})"

@@ -1,4 +1,5 @@
 import json
+from datetime import date
 from unittest import mock
 from urllib.parse import quote
 
@@ -80,6 +81,14 @@ class CleanTests(TestCase):
         self.assertEqual((out["landing_path"], out["referrer"], out["utm_term"]), ("", "", ""))
         self.assertEqual(out["ref"], "%E0%A4%A")  # undecodable text is kept, not an error
 
+    def test_drops_multiply_encoded_emails(self):
+        out = attribution.clean({"utm_term": "sam%2540gmail.com", "ref": "sam%252540gmail.com", "series": "50%25-off"})
+        self.assertEqual((out["utm_term"], out["ref"], out["series"]), ("", "", "50%25-off"))
+
+    def test_ipv6_referrer_keeps_brackets(self):
+        self.assertEqual(attribution.clean({"referrer": "http://[::1]:80/a?q=1"})["referrer"], "http://[::1]:80/a")
+        self.assertEqual(attribution.clean({"referrer": "https://[2001:db8::1]/x"})["referrer"], "https://[2001:db8::1]/x")
+
     def test_huge_number_is_dropped(self):
         self.assertEqual(attribution.clean({"ep": 10**5000})["ep"], "")
 
@@ -106,7 +115,8 @@ class AccountSignupTests(TestCase):
         return self.c.post(url, data, format="json", HTTP_X_CSRFTOKEN=self.c.cookies["csrftoken"].value)
 
     def signup(self, **over):
-        data = dict(role="student", first_name="Jordan", email="jordan@example.com", password=STRONG, grade="11th", agree=True)
+        data = dict(role="student", first_name="Jordan", email="jordan@example.com", password=STRONG, grade="11th", agree=True,
+                    birth_month=3, birth_year=date.today().year - 16)
         data.update(over)
         return self.post("/api/auth/signup/", **data)
 
@@ -145,6 +155,29 @@ class AccountSignupTests(TestCase):
         self.assertIn("RuntimeError", logs.output[0])
         self.assertNotIn("boom", logs.output[0])
 
+    def test_signup_source_db_error_never_blocks_signup(self):
+        from django.db import DatabaseError
+
+        self.c.cookies[attribution.COOKIE] = cookie_value(LANDING)
+        with mock.patch.object(SignupSource.objects, "create", side_effect=DatabaseError("boom")), \
+                self.assertLogs("accounts.attribution", "WARNING") as logs:
+            self.assertEqual(self.signup().status_code, 201)
+        self.assertTrue(User.objects.filter(email="jordan@example.com").exists())
+        self.assertFalse(SignupSource.objects.exists())
+        self.assertIn("DatabaseError", logs.output[0])
+        self.assertNotIn("boom", logs.output[0])
+
+    @override_settings(**FB)
+    def test_google_signup_source_integrity_error_is_not_a_409(self):
+        from django.db import IntegrityError
+
+        with mock.patch.object(google, "_decode", return_value=claims()), \
+                mock.patch.object(SignupSource.objects, "create", side_effect=IntegrityError("dup")):
+            res = self.post("/api/auth/google/", id_token="t", role="student", grade="11th", agree=True,
+                            birth_month=3, birth_year=date.today().year - 16)
+        self.assertEqual(res.status_code, 201)
+        self.assertTrue(User.objects.filter(email="kim@gmail.com").exists())
+
     def test_failed_signup_stores_nothing(self):
         self.c.cookies[attribution.COOKIE] = cookie_value(LANDING)
         self.assertEqual(self.signup(password="short").status_code, 400)
@@ -163,7 +196,8 @@ class AccountSignupTests(TestCase):
         with mock.patch.object(google, "_decode", return_value=claims()):
             self.assertEqual(self.post("/api/auth/google/", id_token="t").json()["needs_profile"], True)
             self.assertFalse(SignupSource.objects.exists())
-            res = self.post("/api/auth/google/", id_token="t", role="student", grade="11th", agree=True)
+            res = self.post("/api/auth/google/", id_token="t", role="student", grade="11th", agree=True,
+                             birth_month=3, birth_year=date.today().year - 16)
         self.assertEqual(res.status_code, 201)
         src = SignupSource.objects.get(user__email="kim@gmail.com")
         self.assertEqual({f: getattr(src, f) for f in attribution.FIELDS}, LANDING)
@@ -198,3 +232,41 @@ class SourceForTests(TestCase):
         self.assertEqual(attribution.source_for(self.make()), "direct")
         self.assertEqual(attribution.source_for(User.objects.create_user("old@example.com")), "")
         self.assertEqual(attribution.source_for(None), "")
+
+
+class AnalyticsTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.c = APIClient(enforce_csrf_checks=True)
+        self.c.get("/api/auth/me/")
+
+    def post(self, url, **data):
+        return self.c.post(url, data, format="json", HTTP_X_CSRFTOKEN=self.c.cookies["csrftoken"].value)
+
+    def test_signup_complete_event_carries_signup_source(self):
+        from analytics.models import Event
+
+        self.c.cookies[attribution.COOKIE] = cookie_value(LANDING)
+        self.post("/api/auth/signup/", role="student", first_name="Jordan", email="jordan@example.com", password=STRONG,
+                  grade="11th", agree=True, birth_month=3, birth_year=date.today().year - 16)
+        e = Event.objects.get(name="signup_complete")
+        self.assertEqual((e.user.email, e.role, e.signup_source, e.props), ("jordan@example.com", "student", "tiktok",
+                                                                           {"method": "password", "role": "student"}))
+
+    @override_settings(**FB)
+    def test_google_signup_complete_event(self):
+        from analytics.models import Event
+
+        with mock.patch.object(google, "_decode", return_value=claims()):
+            self.post("/api/auth/google/", id_token="t", role="parent", agree=True, birth_month=3, birth_year=date.today().year - 40)
+            self.post("/api/auth/logout/")
+            self.post("/api/auth/google/", id_token="t")  # signing in again is not a signup
+        e = Event.objects.get(name="signup_complete")
+        self.assertEqual((e.props, e.signup_source), ({"method": "google", "role": "parent"}, "direct"))
+
+    def test_blocked_signup_records_nothing(self):
+        from analytics.models import Event
+
+        self.post("/api/auth/signup/", role="student", first_name="Kid", email="kid@example.com", password=STRONG,
+                  grade="8th", agree=True, birth_month=12, birth_year=date.today().year - 12)
+        self.assertFalse(Event.objects.exists())

@@ -294,7 +294,7 @@
       "trap_codes": {
         "0": "wrong_part",
         "1": "out_of_scope",
-        "3": "not_in_passage"
+        "3": "wrong_part"
       },
       "explanation": "Anchor: \"train depot\". The sentences around it give the reason: the floors above the store \"had begun to sag under the weight of all that stone,\" and the depot's floor \"had been built to hold heavy freight.\" C restates that.",
       "feedback": {
@@ -340,7 +340,7 @@
       "difficulty": 3,
       "est_seconds": 70,
       "prompt": "A student summed up the passage in one sentence. One part misstates what the passage says. Tap that part and choose the fix.",
-      "passage": "Marine biologist Teodor Nkemelu tracked forty sea otters in Harrow Bay for two years, fitting each one with a small tag that logged its dives. He found that the otters spent about a third of each day eating, mostly sea urchins and crabs. Because otters have no layer of blubber, they stay warm by burning food quickly, so an adult must eat roughly a quarter of its body weight every day. Nkemelu also noticed that mothers with pups made shorter dives than other adults, often surfacing after less than a minute. Young pups cannot dive yet, and a mother who stayed down too long would leave her pup floating alone on the surface, where gulls and eagles could reach it.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Marine biologist Teodor Nkemelu tracked forty sea otters in Harrow Bay for two years, fitting each one with a small tag that logged its dives. He found that the otters spent about a third of each day eating, mostly sea urchins and crabs. Because otters have no layer of blubber, they stay warm by burning food quickly, so an adult must eat roughly a quarter of its body weight every day. Nkemelu also noticed that mothers with pups made shorter dives than other adults, often surfacing after less than a minute. Young pups cannot dive yet, and a mother who stayed down too long would leave her pup floating alone on the surface, where gulls and eagles could reach it.",
       "data": {
         "segments": [
           "Sea otters eat about a quarter of their body weight each day ",
@@ -477,7 +477,7 @@
       "trap_codes": {
         "0": "wrong_part",
         "2": "wrong_part",
-        "3": "out_of_scope"
+        "3": "wrong_part"
       },
       "explanation": "Anchor: \"sawdust\" in paragraph 2: the gap was \"packed with sawdust from the mill in town.\" B restates it.",
       "feedback": {
@@ -495,7 +495,7 @@
       "difficulty": 3,
       "est_seconds": 70,
       "prompt": "According to the passage, when a hermit crab found an empty shell that was too large for it, the crab often:",
-      "passage": "[1] When a hermit crab outgrows its shell, it cannot grow a new one. It has to find an empty shell of a better size. On one stretch of beach, biologist Maren Ostby noticed that the crabs did not always search alone. A crab that found an empty shell too large for it often waited beside the shell, sometimes for hours. Other crabs gathered, and they lined up from largest to smallest, each one holding on to the crab in front of it.\n[2] The moment the largest crab in line moved into the empty shell, the next crab took the shell the first had just left, and so on down the line. In a few seconds, a dozen crabs could each trade up to a better fit. Lines formed most often at low tide, when the crabs could cross the wet sand without drying out. Ostby found that crabs that joined these lines were more likely to end up in a well-fitting shell than crabs that searched on their own.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) [1] When a hermit crab outgrows its shell, it cannot grow a new one. It has to find an empty shell of a better size. On one stretch of beach, biologist Maren Ostby noticed that the crabs did not always search alone. A crab that found an empty shell too large for it often waited beside the shell, sometimes for hours. Other crabs gathered, and they lined up from largest to smallest, each one holding on to the crab in front of it.\n[2] The moment the largest crab in line moved into the empty shell, the next crab took the shell the first had just left, and so on down the line. In a few seconds, a dozen crabs could each trade up to a better fit. Lines formed most often at low tide, when the crabs could cross the wet sand without drying out. Ostby found that crabs that joined these lines were more likely to end up in a well-fitting shell than crabs that searched on their own.",
       "choices": [
         "waited beside the shell while other crabs gathered.",
         "moved into the shell anyway and grew to fit it.",
@@ -524,7 +524,7 @@
       "difficulty": 4,
       "est_seconds": 80,
       "prompt": "According to the passage, in what order did the crabs in a line take new shells?",
-      "passage": "[1] When a hermit crab outgrows its shell, it cannot grow a new one. It has to find an empty shell of a better size. On one stretch of beach, biologist Maren Ostby noticed that the crabs did not always search alone. A crab that found an empty shell too large for it often waited beside the shell, sometimes for hours. Other crabs gathered, and they lined up from largest to smallest, each one holding on to the crab in front of it.\n[2] The moment the largest crab in line moved into the empty shell, the next crab took the shell the first had just left, and so on down the line. In a few seconds, a dozen crabs could each trade up to a better fit. Lines formed most often at low tide, when the crabs could cross the wet sand without drying out. Ostby found that crabs that joined these lines were more likely to end up in a well-fitting shell than crabs that searched on their own.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) [1] When a hermit crab outgrows its shell, it cannot grow a new one. It has to find an empty shell of a better size. On one stretch of beach, biologist Maren Ostby noticed that the crabs did not always search alone. A crab that found an empty shell too large for it often waited beside the shell, sometimes for hours. Other crabs gathered, and they lined up from largest to smallest, each one holding on to the crab in front of it.\n[2] The moment the largest crab in line moved into the empty shell, the next crab took the shell the first had just left, and so on down the line. In a few seconds, a dozen crabs could each trade up to a better fit. Lines formed most often at low tide, when the crabs could cross the wet sand without drying out. Ostby found that crabs that joined these lines were more likely to end up in a well-fitting shell than crabs that searched on their own.",
       "choices": [
         "The smallest crab moved first, then each larger crab in turn.",
         "The crab that found the empty shell chose which crab moved next.",
@@ -564,7 +564,7 @@
       "trap_codes": {
         "0": "wrong_part",
         "2": "wrong_part",
-        "3": "out_of_scope"
+        "3": "contradicts_text"
       },
       "explanation": "Anchor: \"Mr. Petrakis\" in paragraph 1. The next sentence gives the reason: \"She needed the room silent enough to hear the faint beating between two strings that were almost, but not quite, in tune.\" B restates it.",
       "feedback": {
@@ -592,7 +592,7 @@
       "answer": 3,
       "trap_codes": {
         "0": "contradicts_text",
-        "1": "out_of_scope",
+        "1": "wrong_part",
         "2": "wrong_part"
       },
       "explanation": "Anchor: \"spring gala\" in paragraph 2. She walked to the loading dock, where Cyril \"let her in on the condition that she tell no one.\" D restates it.",
