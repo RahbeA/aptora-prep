@@ -1,0 +1,561 @@
+{
+  "slug": "act-read-humanities-passages",
+  "title": "Humanities passages",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "ACT-READ-U04",
+  "skill_ids": [
+    "ACT-READ-U04-S03"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-reading-lens"
+  ],
+  "videos": [
+    "ACT-READ-U04-S03-EXP-01",
+    "ACT-READ-U04-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Humanities authors have opinions. Find them.",
+      "code": "misread_focus",
+      "body": "Humanities passages are often personal essays or arguments about art, music, writing or ideas. The author usually takes a position, sometimes quietly, near the end. Wrong choices describe the passage as neutral information or pin the author to a view that someone else in the passage holds.",
+      "wrong": [
+        {
+          "m": "The quilt essay describes a quilt, then museums, then makes a point.",
+          "note": "the structure"
+        },
+        {
+          "m": "\"The author mainly explains how quilts are made.\"",
+          "note": "treats an essay as a manual"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "\"The author argues that a quilt's value includes being used.\"",
+          "note": "the author's position"
+        }
+      ],
+      "fix": [
+        "Find the sentences with \"I think,\" \"I believe,\" \"strikes me,\" or a strong judgment word.",
+        {
+          "t": "Ask",
+          "d": "what is the author for or against?"
+        },
+        "Read anecdotes as support for that position.",
+        "Reject choices that make the passage neutral when the author clearly takes a side."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Read for the author's stance and how the story supports it.",
+      "body": [
+        "Humanities passages cover the arts, literature, philosophy, language and cultural history. Many are written in the first person and mix a personal story with a broader idea.",
+        "**Find the stance:** look for opinion signals such as \"I think,\" \"what strikes me,\" \"something is lost,\" or a final sentence that judges. The stance is often in the last paragraph.",
+        "**Read the anecdote as evidence:** a memory or example earlier in the passage usually exists to support the stance. Questions often ask what a story or detail \"serves to\" do.",
+        "When the author reports a debate, separate each side from the author's own view, which may be neither side."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Signal",
+            "What it tells you"
+          ],
+          "rows": [
+            [
+              "\"I think\", \"I believe\"",
+              "the author's own view follows"
+            ],
+            [
+              "\"I understand why. But...\"",
+              "author grants a point, then disagrees"
+            ],
+            [
+              "\"Some critics argued... Others...\"",
+              "a debate; the author's view comes separately"
+            ],
+            [
+              "final judging sentence",
+              "often the main point"
+            ]
+          ]
+        }
+      },
+      "aside": "\"I understand why. But\" is one of the most useful patterns in humanities passages. What comes after \"But\" is what the author really thinks."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Humanities passages",
+      "provider": "mux",
+      "video_id": "ACT-READ-U04-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Humanities passages: arts, literature, ideas, often first person.",
+        "Find the author's stance; it's often near the end.",
+        "Read anecdotes as support for the stance.",
+        "\"I understand why. But...\": the view after \"But\" is the author's.",
+        "In a debate, the author's view may be neither side."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Find the stance after \"But.\"",
+      "setup": {
+        "lines": [
+          "For most of my childhood, the quilt on my grandmother's bed was simply the thing I pulled over my head during thunderstorms. I never looked at it closely. It was faded, a little lumpy, and stitched from scraps that didn't match: a square of blue work shirt beside a square of yellow kitchen curtain beside a square of something that might once have been a flour sack.\n\nIt was only years later, after I had spent a semester studying textiles in a museum archive, that I saw the quilt again and understood what I had been sleeping under. The squares were not random. Each was cut from cloth the family had already worn out, and together they made a kind of record: my grandfather's shirts, my mother's first school dress, the curtains from a house they had lost.\n\nMuseums often hang quilts like this on walls, lit carefully, behind ropes. I understand why. But I think something is lost when a quilt can no longer be used. My grandmother's quilt was made to be slept under, to be dragged onto a porch, to be pulled over the head of a frightened child. That was not a lesser life for a work of art. It was the point.",
+          "The author's attitude toward museums hanging quilts on walls is best described as:",
+          "A. enthusiastic approval.",
+          "B. complete indifference.",
+          "C. understanding mixed with disagreement.",
+          "D. anger at museum staff."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the lines.",
+          "m": "\"I understand why. But I think something is lost...\""
+        },
+        {
+          "t": "Grant, then disagree.",
+          "m": "understanding plus disagreement"
+        },
+        {
+          "t": "Check D.",
+          "m": "No anger, and no staff are criticized."
+        },
+        {
+          "t": "Answer",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Separate the author from the debate.",
+      "setup": {
+        "lines": [
+          "Few arguments in the art world have been as heated as the one over cleaning old paintings. Over centuries, the surface of a painting gathers smoke, dirt and layers of varnish that turn yellow and brown. Removing them can reveal colors no one has seen in generations.\n\nWhen conservators cleaned Michelangelo's frescoes in the Sistine Chapel in the 1980s and early 1990s, the results startled many viewers. Figures that had looked solemn and shadowy for centuries suddenly appeared in bright pinks, greens and oranges. Some critics argued that the cleaning had gone too far and stripped away final touches the artist himself had added. Others welcomed the change, saying that the dark ceiling people had admired was never really Michelangelo's work at all, but the work of time.\n\nWhat strikes me about the debate is that both sides claim to be protecting the artist. Perhaps the honest answer is that we can never fully see a painting as its maker did. Every generation sees it through its own layer of something, whether that is varnish or expectation.",
+          "Which choice best describes the author's view of the Sistine Chapel debate?",
+          "A. The critics were right that the cleaning went too far.",
+          "B. Both sides care about the artist, and no one can fully see a painting as its maker did.",
+          "C. Old paintings should never be cleaned.",
+          "D. The supporters of the cleaning were right."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the author.",
+          "m": "\"What strikes me...\" starts the author's own view"
+        },
+        {
+          "t": "What is it?",
+          "m": "both sides claim to protect the artist; we always see through our own layer"
+        },
+        {
+          "t": "Check A and D.",
+          "m": "Each is one side of the debate, not the author's view."
+        },
+        {
+          "t": "Answer",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Humanities passages: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-READ-U04-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: an essay recalls a violin teacher who made students play one note for a whole lesson, then argues that patience is the core of music.",
+        "Question: why does the author include the teacher?",
+        "The memory supports the stance about patience.",
+        "Best: \"to illustrate the author's claim that patience is central to learning music.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u04-s03-check-quilt-purpose"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u04-s03-check-quilt-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u04-s03-check-clean-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u04-s03-check-clean-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Humanities check",
+      "skills": [
+        "ACT-READ-U04-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Humanities passages",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Stance",
+              "d": "find the author's view, often at the end"
+            },
+            {
+              "t": "Signals",
+              "d": "I think, what strikes me, But"
+            },
+            {
+              "t": "Anecdotes",
+              "d": "support the stance"
+            },
+            {
+              "t": "Debates",
+              "d": "each side, then the author separately"
+            },
+            {
+              "t": "Tone",
+              "d": "judge it from word choice, not topic"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-READ-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s03-check-quilt-purpose",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "The description of the mismatched squares in the first two paragraphs mainly serves to:",
+      "passage": "For most of my childhood, the quilt on my grandmother's bed was simply the thing I pulled over my head during thunderstorms. I never looked at it closely. It was faded, a little lumpy, and stitched from scraps that didn't match: a square of blue work shirt beside a square of yellow kitchen curtain beside a square of something that might once have been a flour sack.\n\nIt was only years later, after I had spent a semester studying textiles in a museum archive, that I saw the quilt again and understood what I had been sleeping under. The squares were not random. Each was cut from cloth the family had already worn out, and together they made a kind of record: my grandfather's shirts, my mother's first school dress, the curtains from a house they had lost.\n\nMuseums often hang quilts like this on walls, lit carefully, behind ropes. I understand why. But I think something is lost when a quilt can no longer be used. My grandmother's quilt was made to be slept under, to be dragged onto a porch, to be pulled over the head of a frightened child. That was not a lesser life for a work of art. It was the point.",
+      "choices": [
+        "show that the author was a careless child.",
+        "show that the quilt was made from cloth the family had used, which the author only recognized later.",
+        "explain how flour sacks were made.",
+        "argue that matching fabric makes better quilts."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "misread_focus",
+        "2": "out_of_scope",
+        "3": "contradicts_text"
+      },
+      "explanation": "The mismatched scraps turn out to be a family record: shirts, a school dress, curtains from a lost house.",
+      "feedback": {
+        "0": "The detail is about the quilt, not the child's character.",
+        "2": "Flour sacks are mentioned, not explained.",
+        "3": "The author values the mismatched scraps."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s03-check-quilt-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Tap the sentence where the author most directly states her own view.",
+      "data": {
+        "prompt": "Tap the sentence where the author most directly states her own view.",
+        "sentences": [
+          "Museums often hang quilts like this on walls, lit carefully, behind ropes.",
+          "I understand why.",
+          "But I think something is lost when a quilt can no longer be used.",
+          "My grandmother's quilt was made to be slept under, to be dragged onto a porch, to be pulled over the head of a frightened child."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "wrong_part"
+      },
+      "explanation": "\"But I think\" introduces the author's own view. The sentences around it describe museums or support the view."
+    },
+    {
+      "skill_id": "ACT-READ-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s03-check-clean-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Match each view to who holds it in the cleaning passage.",
+      "data": {
+        "left": [
+          "The cleaning removed touches the artist added.",
+          "The dark ceiling was the work of time, not of the artist.",
+          "Every generation sees a painting through its own layer of something.",
+          "Removing old varnish can reveal colors unseen for generations."
+        ],
+        "right": [
+          "some critics",
+          "the cleaning's supporters",
+          "the author",
+          "a general fact the passage states"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "wrong_text"
+      },
+      "explanation": "The passage reports two sides of a debate, then gives the author's own view in the last paragraph."
+    },
+    {
+      "skill_id": "ACT-READ-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s03-check-clean-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "A student answered a question about the cleaning passage. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "Few arguments in the art world have been as heated as the one over cleaning old paintings. Over centuries, the surface of a painting gathers smoke, dirt and layers of varnish that turn yellow and brown. Removing them can reveal colors no one has seen in generations.\n\nWhen conservators cleaned Michelangelo's frescoes in the Sistine Chapel in the 1980s and early 1990s, the results startled many viewers. Figures that had looked solemn and shadowy for centuries suddenly appeared in bright pinks, greens and oranges. Some critics argued that the cleaning had gone too far and stripped away final touches the artist himself had added. Others welcomed the change, saying that the dark ceiling people had admired was never really Michelangelo's work at all, but the work of time.\n\nWhat strikes me about the debate is that both sides claim to be protecting the artist. Perhaps the honest answer is that we can never fully see a painting as its maker did. Every generation sees it through its own layer of something, whether that is varnish or expectation.",
+            "The last sentence of the passage mainly suggests that:",
+            "A. varnish should be left on all paintings.",
+            "B. people's expectations shape how they see art, just as varnish does.",
+            "C. the critics of the cleaning were wrong.",
+            "D. modern viewers see paintings more clearly than earlier ones."
+          ]
+        },
+        "steps": [
+          {
+            "t": "The sentence says every generation sees a painting through its own layer.",
+            "m": "the sentence"
+          },
+          {
+            "t": "It names two kinds of layer: varnish and expectation.",
+            "m": "two layers"
+          },
+          {
+            "t": "Since varnish is a layer that hides things, the author wants it left on: A.",
+            "m": "A"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "B: the sentence compares expectation to varnish; it doesn't argue for keeping varnish.",
+        "trap": "extreme"
+      },
+      "explanation": "Steps 0 and 1 read the sentence correctly. Step 2 turns a comparison into a rule about all paintings that the author never states."
+    },
+    {
+      "skill_id": "ACT-READ-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s03-mastery-quilt-claim",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "Which choice best states the main claim of the passage?",
+      "passage": "For most of my childhood, the quilt on my grandmother's bed was simply the thing I pulled over my head during thunderstorms. I never looked at it closely. It was faded, a little lumpy, and stitched from scraps that didn't match: a square of blue work shirt beside a square of yellow kitchen curtain beside a square of something that might once have been a flour sack.\n\nIt was only years later, after I had spent a semester studying textiles in a museum archive, that I saw the quilt again and understood what I had been sleeping under. The squares were not random. Each was cut from cloth the family had already worn out, and together they made a kind of record: my grandfather's shirts, my mother's first school dress, the curtains from a house they had lost.\n\nMuseums often hang quilts like this on walls, lit carefully, behind ropes. I understand why. But I think something is lost when a quilt can no longer be used. My grandmother's quilt was made to be slept under, to be dragged onto a porch, to be pulled over the head of a frightened child. That was not a lesser life for a work of art. It was the point.",
+      "choices": [
+        "Quilts belong in museums, where they can be protected.",
+        "The author regrets not studying textiles sooner.",
+        "Part of a quilt's value comes from being used in everyday life.",
+        "Old fabrics are too fragile to be used."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "contradicts_text",
+        "1": "out_of_scope",
+        "3": "out_of_scope"
+      },
+      "explanation": "The final paragraph says something is lost when a quilt can't be used, and that use \"was the point.\"",
+      "feedback": {
+        "0": "The author understands museums but disagrees.",
+        "1": "No regret is expressed.",
+        "3": "Fragility is never discussed."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s03-mastery-quilt-archive",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "The reference to the semester spent in a museum archive mainly serves to:",
+      "passage": "For most of my childhood, the quilt on my grandmother's bed was simply the thing I pulled over my head during thunderstorms. I never looked at it closely. It was faded, a little lumpy, and stitched from scraps that didn't match: a square of blue work shirt beside a square of yellow kitchen curtain beside a square of something that might once have been a flour sack.\n\nIt was only years later, after I had spent a semester studying textiles in a museum archive, that I saw the quilt again and understood what I had been sleeping under. The squares were not random. Each was cut from cloth the family had already worn out, and together they made a kind of record: my grandfather's shirts, my mother's first school dress, the curtains from a house they had lost.\n\nMuseums often hang quilts like this on walls, lit carefully, behind ropes. I understand why. But I think something is lost when a quilt can no longer be used. My grandmother's quilt was made to be slept under, to be dragged onto a porch, to be pulled over the head of a frightened child. That was not a lesser life for a work of art. It was the point.",
+      "choices": [
+        "explain why the author stopped sleeping under the quilt.",
+        "show that the author dislikes museums.",
+        "suggest that the quilt was valuable only because experts studied it.",
+        "explain how the author came to understand what the quilt's squares meant."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "out_of_scope",
+        "1": "contradicts_text",
+        "2": "extreme"
+      },
+      "explanation": "After studying textiles, the author \"saw the quilt again and understood\" what the squares were.",
+      "feedback": {
+        "0": "The passage never says when or why she stopped.",
+        "1": "She worked in a museum archive and understands museums' choices.",
+        "2": "The author's point is that use gave the quilt its value."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s03-mastery-quilt-lesser",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "In the final paragraph, the author's statement that use \"was the point\" most nearly means that:",
+      "passage": "For most of my childhood, the quilt on my grandmother's bed was simply the thing I pulled over my head during thunderstorms. I never looked at it closely. It was faded, a little lumpy, and stitched from scraps that didn't match: a square of blue work shirt beside a square of yellow kitchen curtain beside a square of something that might once have been a flour sack.\n\nIt was only years later, after I had spent a semester studying textiles in a museum archive, that I saw the quilt again and understood what I had been sleeping under. The squares were not random. Each was cut from cloth the family had already worn out, and together they made a kind of record: my grandfather's shirts, my mother's first school dress, the curtains from a house they had lost.\n\nMuseums often hang quilts like this on walls, lit carefully, behind ropes. I understand why. But I think something is lost when a quilt can no longer be used. My grandmother's quilt was made to be slept under, to be dragged onto a porch, to be pulled over the head of a frightened child. That was not a lesser life for a work of art. It was the point.",
+      "choices": [
+        "being used every day was the quilt's purpose, not a lesser fate.",
+        "the quilt was not a real work of art.",
+        "the quilt should be hung on a wall.",
+        "children should not be frightened of storms."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "contradicts_text",
+        "2": "contradicts_text",
+        "3": "literal_meaning"
+      },
+      "explanation": "\"That was not a lesser life for a work of art. It was the point.\" Use was the purpose.",
+      "feedback": {
+        "1": "The author calls it a work of art.",
+        "2": "That's the museum approach she disagrees with.",
+        "3": "The frightened child is an example of use, not the claim."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s03-mastery-clean-critics",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "According to the passage, some critics objected to the Sistine Chapel cleaning because they believed:",
+      "passage": "Few arguments in the art world have been as heated as the one over cleaning old paintings. Over centuries, the surface of a painting gathers smoke, dirt and layers of varnish that turn yellow and brown. Removing them can reveal colors no one has seen in generations.\n\nWhen conservators cleaned Michelangelo's frescoes in the Sistine Chapel in the 1980s and early 1990s, the results startled many viewers. Figures that had looked solemn and shadowy for centuries suddenly appeared in bright pinks, greens and oranges. Some critics argued that the cleaning had gone too far and stripped away final touches the artist himself had added. Others welcomed the change, saying that the dark ceiling people had admired was never really Michelangelo's work at all, but the work of time.\n\nWhat strikes me about the debate is that both sides claim to be protecting the artist. Perhaps the honest answer is that we can never fully see a painting as its maker did. Every generation sees it through its own layer of something, whether that is varnish or expectation.",
+      "choices": [
+        "the ceiling had never been dirty.",
+        "the cleaning removed final touches added by the artist himself.",
+        "the colors revealed were too dull.",
+        "the ceiling should be repainted."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "contradicts_text",
+        "2": "contradicts_text",
+        "3": "out_of_scope"
+      },
+      "explanation": "Some critics argued the cleaning \"stripped away final touches the artist himself had added.\"",
+      "feedback": {
+        "0": "The passage describes centuries of buildup.",
+        "2": "The colors were bright, not dull.",
+        "3": "Repainting is never suggested."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s03-mastery-clean-tone",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "In the final paragraph, the author's tone is best described as:",
+      "passage": "Few arguments in the art world have been as heated as the one over cleaning old paintings. Over centuries, the surface of a painting gathers smoke, dirt and layers of varnish that turn yellow and brown. Removing them can reveal colors no one has seen in generations.\n\nWhen conservators cleaned Michelangelo's frescoes in the Sistine Chapel in the 1980s and early 1990s, the results startled many viewers. Figures that had looked solemn and shadowy for centuries suddenly appeared in bright pinks, greens and oranges. Some critics argued that the cleaning had gone too far and stripped away final touches the artist himself had added. Others welcomed the change, saying that the dark ceiling people had admired was never really Michelangelo's work at all, but the work of time.\n\nWhat strikes me about the debate is that both sides claim to be protecting the artist. Perhaps the honest answer is that we can never fully see a painting as its maker did. Every generation sees it through its own layer of something, whether that is varnish or expectation.",
+      "choices": [
+        "angry at the conservators.",
+        "certain that the critics were right.",
+        "reflective, finding something shared in both sides of the argument.",
+        "uninterested in the outcome."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "contradicts_text",
+        "1": "wrong_text",
+        "3": "contradicts_text"
+      },
+      "explanation": "\"What strikes me\" and \"Perhaps the honest answer\" show a thoughtful tone that finds common ground.",
+      "feedback": {
+        "0": "No anger is directed at anyone.",
+        "1": "That's the critics' view; the author takes neither side.",
+        "3": "The author has thought carefully about the debate."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Where's the author's stance in a humanities passage?",
+      "back": "Often near the end, after \"I think\" or a judging word."
+    },
+    {
+      "front": "\"I understand why. But...\"",
+      "back": "The author grants a point, then gives their real view after \"But.\""
+    },
+    {
+      "front": "Why is an anecdote there?",
+      "back": "Usually to support the author's stance."
+    },
+    {
+      "front": "Author reports a debate?",
+      "back": "The author's view may be neither side. Look for their own words."
+    },
+    {
+      "front": "Typical humanities topics",
+      "back": "Art, music, literature, language, philosophy, cultural history."
+    }
+  ]
+}
