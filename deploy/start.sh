@@ -40,11 +40,12 @@ else
     has() { printf '%s\n' "$commands" | grep -qx "$1"; }
     if has import_course_map; then
       optional import_course_map
-      if has apply_skill_crosswalk; then optional apply_skill_crosswalk; fi
       if has import_video_manifest && [ -f ../content/videos/manifest.csv ]; then
         optional import_video_manifest
       fi
     fi
+    # Last, after the loaders above and the course map if there is one; it doesn't need K0's importer (Lane 6).
+    if has apply_skill_crosswalk; then optional apply_skill_crosswalk; fi
   fi
 
   # Optional: create the admin user on first boot. Set DJANGO_SUPERUSER_USERNAME,
