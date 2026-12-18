@@ -294,7 +294,7 @@
       "trap_codes": {
         "0": "wrong_part",
         "1": "out_of_scope",
-        "3": "out_of_scope"
+        "3": "wrong_part"
       },
       "explanation": "Anchor: \"train depot\". The sentences around it give the reason: the floors above the store \"had begun to sag under the weight of all that stone,\" and the depot's floor \"had been built to hold heavy freight.\" C restates that.",
       "feedback": {
@@ -477,7 +477,7 @@
       "trap_codes": {
         "0": "wrong_part",
         "2": "wrong_part",
-        "3": "out_of_scope"
+        "3": "wrong_part"
       },
       "explanation": "Anchor: \"sawdust\" in paragraph 2: the gap was \"packed with sawdust from the mill in town.\" B restates it.",
       "feedback": {
@@ -564,7 +564,7 @@
       "trap_codes": {
         "0": "wrong_part",
         "2": "wrong_part",
-        "3": "out_of_scope"
+        "3": "contradicts_text"
       },
       "explanation": "Anchor: \"Mr. Petrakis\" in paragraph 1. The next sentence gives the reason: \"She needed the room silent enough to hear the faint beating between two strings that were almost, but not quite, in tune.\" B restates it.",
       "feedback": {
@@ -592,7 +592,7 @@
       "answer": 3,
       "trap_codes": {
         "0": "contradicts_text",
-        "1": "out_of_scope",
+        "1": "wrong_part",
         "2": "wrong_part"
       },
       "explanation": "Anchor: \"spring gala\" in paragraph 2. She walked to the loading dock, where Cyril \"let her in on the condition that she tell no one.\" D restates it.",
