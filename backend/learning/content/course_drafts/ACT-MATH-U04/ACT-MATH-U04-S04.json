@@ -1,0 +1,525 @@
+{
+  "slug": "act-math-logical-reasoning-proof-and-constructions",
+  "title": "Logical reasoning, proof and constructions",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U04",
+  "skill_ids": [
+    "ACT-MATH-U04-S04"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-geometry-lab"
+  ],
+  "videos": [
+    "ACT-MATH-U04-S04-EXP-01",
+    "ACT-MATH-U04-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Flipping a true statement can make it false.",
+      "code": "converse_error",
+      "body": "\"If a number is divisible by 6, then it is divisible by 3\" is true. Its converse, \"If a number is divisible by 3, then it is divisible by 6,\" swaps the two parts, and 9 shows it's false. Only the contrapositive is guaranteed to match the original.",
+      "wrong": [
+        {
+          "m": "If divisible by 6, then divisible by 3."
+        },
+        {
+          "m": "so: if divisible by 3, then divisible by 6",
+          "note": "converse; 9 breaks it"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "so: if not divisible by 3, then not divisible by 6",
+          "note": "contrapositive; always equivalent"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Converse",
+          "d": "swap: if q, then p (may be false)"
+        },
+        {
+          "t": "Inverse",
+          "d": "negate both: if not p, then not q (may be false)"
+        },
+        {
+          "t": "Contrapositive",
+          "d": "swap and negate: if not q, then not p (same truth as the original)"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Statements, counterexamples, reasons and constructions.",
+      "body": [
+        "**Conditionals:** \"If p, then q.\" The contrapositive, \"If not q, then not p,\" is always true when the original is. The converse and inverse might not be.",
+        "**Counterexamples:** one case where p is true and q is false disproves an \"if p, then q\" claim. Examples that agree with a claim never prove it for every case.",
+        "**Proof steps:** every statement needs a reason: given, a definition, or a theorem (vertical angles are congruent, angles in a linear pair add to 180°, SAS, and so on).",
+        "**Constructions:** compass-and-straightedge steps work because of equal distances. For example, two arcs of the same radius from each end of a segment cross at points equally far from both ends, and the line through them is the perpendicular bisector."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Form",
+            "Example: if a shape is a square, it has 4 sides"
+          ],
+          "rows": [
+            [
+              "converse",
+              "if it has 4 sides, it is a square (false)"
+            ],
+            [
+              "inverse",
+              "if it is not a square, it does not have 4 sides (false)"
+            ],
+            [
+              "contrapositive",
+              "if it does not have 4 sides, it is not a square (true)"
+            ]
+          ]
+        }
+      },
+      "aside": "To test a counterexample, check two things: the \"if\" part is true for it, and the \"then\" part is false. Many wrong choices fail the first check."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Logical reasoning, proof and constructions",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U04-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Converse swaps; inverse negates; contrapositive does both.",
+        "Only the contrapositive always matches the original.",
+        "A counterexample makes the \"if\" true and the \"then\" false.",
+        "Every proof step needs a reason.",
+        "Constructions rely on equal distances."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Find the equivalent statement.",
+      "setup": {
+        "quote": "Which statement is logically equivalent to \"If a triangle is equilateral, then it is isosceles\"?\nA. If a triangle is isosceles, then it is equilateral.\nB. If a triangle is not equilateral, then it is not isosceles.\nC. If a triangle is not isosceles, then it is not equilateral.\nD. A triangle is equilateral if and only if it is isosceles."
+      },
+      "steps": [
+        {
+          "t": "Name the parts.",
+          "m": "p: equilateral; q: isosceles"
+        },
+        {
+          "t": "Contrapositive.",
+          "m": "if not q, then not p: if not isosceles, then not equilateral"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A is the converse. B is the inverse. D claims both directions, but an isosceles triangle with a 50° vertex angle isn't equilateral."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Test a counterexample twice.",
+      "setup": {
+        "quote": "Which value of n is a counterexample to the claim \"If n squared is greater than 4, then n is greater than 2\"?\nA. n = 3\nB. n = -3\nC. n = 1\nD. n = 2"
+      },
+      "steps": [
+        {
+          "t": "A counterexample needs.",
+          "m": "n squared greater than 4, and n not greater than 2"
+        },
+        {
+          "t": "Check B.",
+          "m": "(-3)^2 = 9 > 4, and -3 is not greater than 2: both conditions hold"
+        },
+        {
+          "t": "Why the others fail.",
+          "m": "A agrees with the claim. C gives 1, not greater than 4. D gives 4, which is not greater than 4."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Logical reasoning, proof and constructions: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U04-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Lines AB and CD cross at E. Prove angle AEC is congruent to angle BED.",
+        "Angle AEC + angle CEB = 180° (linear pair).",
+        "Angle CEB + angle BED = 180° (linear pair).",
+        "Subtract angle CEB from both: angle AEC = angle BED."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u04-s04-check-contra"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u04-s04-check-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u04-s04-check-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u04-s04-check-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Logic and proof check",
+      "skills": [
+        "ACT-MATH-U04-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Logical reasoning, proof and constructions",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Converse",
+              "d": "if q, then p",
+              "ex": "may be false"
+            },
+            {
+              "t": "Inverse",
+              "d": "if not p, then not q",
+              "ex": "may be false"
+            },
+            {
+              "t": "Contrapositive",
+              "d": "if not q, then not p",
+              "ex": "always equivalent"
+            },
+            {
+              "t": "Counterexample",
+              "d": "if true, then false",
+              "ex": "x = -7 for \"x^2 = 49 means x = 7\""
+            },
+            {
+              "t": "Proof",
+              "d": "every step gets a reason"
+            },
+            {
+              "t": "SAS vs SSA",
+              "d": "the angle must be between the two sides"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s04-check-contra",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "The statement \"If it is raining, then the game is canceled\" is true. Which statement must also be true?",
+      "choices": [
+        "If the game is not canceled, then it is not raining.",
+        "If the game is canceled, then it is raining.",
+        "If it is not raining, then the game is not canceled.",
+        "The game is canceled only when it is raining."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "converse_error",
+        "2": "converse_error",
+        "3": "converse_error"
+      },
+      "explanation": "The contrapositive of \"if raining, then canceled\" is \"if not canceled, then not raining,\" and it is always true when the original is.",
+      "feedback": {
+        "1": "This is the converse. The game might be canceled for another reason.",
+        "2": "This is the inverse. The game might be canceled even on a dry day.",
+        "3": "This says rain is the only cause, which is the converse in other words."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s04-check-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Lines AB and CD intersect at point E. Put the steps of a proof that angle AEC is congruent to angle BED in order.",
+      "data": {
+        "items": [
+          "So m∠AEC + m∠CEB = m∠CEB + m∠BED.",
+          "∠AEC and ∠CEB form a linear pair, so m∠AEC + m∠CEB = 180°.",
+          "Subtract m∠CEB from both sides: m∠AEC = m∠BED.",
+          "∠CEB and ∠BED form a linear pair, so m∠CEB + m∠BED = 180°."
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "trap": "wrong_order"
+      },
+      "explanation": "State both linear pairs first, set the two sums equal because both are 180°, then subtract the shared angle."
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s04-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A student tested the claim \"If x squared equals 49, then x equals 7.\" Which step has the first mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "claim: if x^2 = 49, then x = 7"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Goal.",
+            "m": "a counterexample would have x^2 = 49 but x ≠ 7"
+          },
+          {
+            "t": "Try x = 7.",
+            "m": "7^2 = 49 and x = 7, so this case agrees"
+          },
+          {
+            "t": "Conclude.",
+            "m": "the claim is true"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "x = -7 also gives 49 but isn't 7, so the claim is false. One agreeing example never proves a claim.",
+        "trap": "partial_check"
+      },
+      "explanation": "Steps 1 and 2 are fine. Step 3 treats one example that fits as a proof and misses x = -7."
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s04-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "The original statement is \"If a polygon is a square, then it has four sides.\" Match each form to its statement.",
+      "data": {
+        "left": [
+          "Converse",
+          "Inverse",
+          "Contrapositive"
+        ],
+        "right": [
+          "If a polygon does not have four sides, then it is not a square.",
+          "A polygon is a square if and only if it has four sides.",
+          "If a polygon has four sides, then it is a square.",
+          "If a polygon is not a square, then it does not have four sides."
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "converse_error"
+      },
+      "explanation": "Converse swaps the parts; inverse negates both; contrapositive swaps and negates. The \"if and only if\" statement claims both directions and isn't any of the three."
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s04-mastery-bisector",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "To construct the perpendicular bisector of segment PQ, a student sets a compass to more than half the length of PQ and draws arcs centered at P and at Q, above and below the segment. Why must the compass opening be more than half of PQ?",
+      "choices": [
+        "So the bisector will be longer than PQ.",
+        "So the arcs drawn from P and from Q cross each other at two points.",
+        "So the line passes through point P.",
+        "So each arc passes through the midpoint of PQ."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_feature",
+        "2": "wrong_feature",
+        "3": "partial_step"
+      },
+      "explanation": "Arcs with a radius of exactly half of PQ would only touch at the midpoint, and smaller ones wouldn't meet at all. More than half gives two crossing points, and the line through them is the perpendicular bisector.",
+      "feedback": {
+        "0": "A line has no length; the opening only decides whether the arcs meet.",
+        "2": "The bisector passes through the midpoint, not through P.",
+        "3": "With exactly half, the arcs meet only at the midpoint, which gives one point instead of the two needed for a line."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s04-mastery-reason",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Lines p and q are parallel, and a third line, t, crosses both of them. Angle 1 is at the intersection of p and t, and angle 5 is at the intersection of q and t. Both angles are above their line and to the right of t. Which reason justifies the statement \"angle 1 is congruent to angle 5\"?",
+      "choices": [
+        "Vertical angles are congruent.",
+        "Alternate interior angles are congruent.",
+        "Same-side interior angles are supplementary.",
+        "Corresponding angles are congruent."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_angle",
+        "1": "wrong_angle",
+        "2": "wrong_angle"
+      },
+      "explanation": "Angles in the same relative position at each intersection are corresponding angles, and with parallel lines they are congruent.",
+      "feedback": {
+        "0": "Vertical angles share a vertex; these are at two different intersections.",
+        "1": "Alternate interior angles are between the lines and on opposite sides of the transversal.",
+        "2": "That rule gives a sum of 180°, not congruence."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s04-mastery-sas",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "In triangles ABC and DEF, AB = DE = 5, BC = EF = 7, and angle B is congruent to angle E. Which reason shows that triangle ABC is congruent to triangle DEF?",
+      "choices": [
+        "SSS",
+        "SAS",
+        "ASA",
+        "The triangles can't be shown congruent with this information."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_check",
+        "2": "wrong_angle",
+        "3": "formula_error"
+      },
+      "explanation": "Angle B is between sides AB and BC, and angle E is between DE and EF. Two sides and the included angle match, so SAS applies.",
+      "feedback": {
+        "0": "Only two pairs of sides are known.",
+        "2": "ASA needs two angles; only one is known.",
+        "3": "The angle is the included one, so SAS works. It's SSA, with the angle not between the sides, that fails."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s04-mastery-counter",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 90,
+      "prompt": "Consider the claim \"For every positive integer n, the number n^2 + n + 11 is prime.\" What is the smallest positive integer n that is a counterexample to the claim?",
+      "explanation": "n = 1 to 9 give 13, 17, 23, 31, 41, 53, 67, 83 and 101, all prime. n = 10 gives 100 + 10 + 11 = 121 = 11 x 11, which is not prime.",
+      "spr_answers": [
+        "10"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s04-mastery-valid",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "All members of a school's chess club are in ninth grade. Priya is in ninth grade. Which conclusion is valid?",
+      "choices": [
+        "Priya is in the chess club.",
+        "Priya is not in the chess club.",
+        "Priya may or may not be in the chess club.",
+        "All ninth graders are in the chess club."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "converse_error",
+        "1": "converse_error",
+        "3": "converse_error"
+      },
+      "explanation": "The statement says chess club means ninth grade, not that ninth grade means chess club. Knowing Priya is in ninth grade settles nothing.",
+      "feedback": {
+        "0": "This uses the converse: ninth grade, so chess club.",
+        "1": "Nothing rules her out; plenty of ninth graders could be members.",
+        "3": "This is the converse of the given statement."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Converse of \"if p, then q\"",
+      "back": "If q, then p. It may be false."
+    },
+    {
+      "front": "Inverse",
+      "back": "If not p, then not q. It may be false."
+    },
+    {
+      "front": "Contrapositive",
+      "back": "If not q, then not p. Always the same truth as the original."
+    },
+    {
+      "front": "Counterexample",
+      "back": "The \"if\" part is true and the \"then\" part is false."
+    },
+    {
+      "front": "Why compass arcs work",
+      "back": "Equal radii make points equally far from both ends."
+    }
+  ]
+}

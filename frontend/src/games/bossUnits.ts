@@ -13,6 +13,13 @@ const UNIT_TITLES: Record<string, string> = {
   "BOTH-MATH-U01": "Linear equations",
   "BOTH-MATH-U04": "Expressions, Exponents and Polynomials",
 };
+/** End-screen lines for units whose review isn't about minus signs. The Sign Snatcher's own lines are the default. */
+const UNIT_END: Record<string, { won: string; lost: string }> = {
+  "BOTH-MATH-U04": {
+    won: "Every term inside the brackets got its share of the multiplier.",
+    lost: "Distributing is where the points went. Multiply every term inside the brackets, signs included, and come back.",
+  },
+};
 /** Fewer distinct questions than this and the six hits would mostly be repeats. */
 export const MIN_POOL = 6;
 
@@ -33,7 +40,7 @@ export function bossPool(): Question[] {
   return [...seen.values()];
 }
 
-export type BossUnit = { unit: string; title: string; questions: Question[]; final: Question };
+export type BossUnit = { unit: string; title: string; questions: Question[]; final: Question; end?: { won: string; lost: string } };
 
 /**
  * The questions for one unit's review, shuffled, with the hardest one saved for the final hit: a no-solution
@@ -45,7 +52,7 @@ export function bossUnit(unit: string | null | undefined): BossUnit | null {
   if (pool.length < MIN_POOL) return null;
   const special = pool.filter((q) => /no solution|infinitely many/i.test(q.text));
   const final = special[0] ?? [...pool].sort((a, b) => b.text.length - a.text.length)[0];
-  return { unit, title: UNIT_TITLES[unit], questions: shuffle(pool.filter((q) => q !== final)), final };
+  return { unit, title: UNIT_TITLES[unit], questions: shuffle(pool.filter((q) => q !== final)), final, end: UNIT_END[unit] };
 }
 
 /** Units with a review ready today, for links from the course pages. */
