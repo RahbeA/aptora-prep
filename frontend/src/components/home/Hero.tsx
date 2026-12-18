@@ -11,10 +11,11 @@ const mastery = [
   { skill: "Geometry and Trig", filled: 0 },
 ];
 
+// The first screen is the viewport minus the 4rem nav and the 2.5rem Kentucky banner above the hero.
 export function Hero() {
   return (
-    <section className="overflow-hidden bg-linear-to-b from-white to-sky md:h-[calc(100svh-4rem)] md:min-h-[620px]">
-      <div className="wrap flex h-full min-h-[calc(100svh-4rem)] flex-col items-center pt-[clamp(20px,4vh,56px)] text-center md:min-h-0">
+    <section className="overflow-hidden bg-linear-to-b from-white to-sky md:h-[calc(100svh-6.5rem)] md:min-h-[620px]">
+      <div className="wrap flex h-full min-h-[calc(100svh-6.5rem)] flex-col items-center pt-[clamp(20px,4vh,56px)] text-center md:min-h-0">
         <Ace intro="wave" name="hero" className="size-[clamp(72px,12vh,120px)] shrink-0" />
         <h1 className="rise mt-[clamp(8px,1.6vh,16px)] max-w-[860px] text-[clamp(36px,min(6.4vw,7.4vh),76px)] font-extrabold leading-[1.02] tracking-[-0.03em]">
           Your next big score starts with a{" "}
