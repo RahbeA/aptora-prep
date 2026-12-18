@@ -5,6 +5,7 @@ unless STRIPE_LIVE_OK=1, which Rahbe sets himself at launch. Nothing here logs k
 """
 import hashlib
 import hmac
+import http.client
 import json
 import logging
 import os
@@ -114,7 +115,9 @@ def call(method, path, params=None, idempotency_key=None):
             pass
         log.error("Stripe %s %s failed: HTTP %s %s", method, path.split("/")[0], e.code, code)
         raise StripeError(f"HTTP {e.code}", status=e.code, code=code) from None
-    except (urllib.error.URLError, TimeoutError, ValueError) as e:
+    except (OSError, http.client.HTTPException, ValueError) as e:
+        # OSError covers URLError, timeouts and dropped connections (ConnectionResetError); HTTPException a
+        # malformed or cut-off response (RemoteDisconnected, IncompleteRead). Any of them is a failed call.
         log.error("Stripe %s %s failed: %s", method, path.split("/")[0], type(e).__name__)
         raise StripeError(type(e).__name__) from None
 

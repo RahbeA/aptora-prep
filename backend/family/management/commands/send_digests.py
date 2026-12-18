@@ -121,7 +121,10 @@ class Command(BaseCommand):
                     lines[-1] += " (not sent, will retry)"
             return ok
 
-        links = list(ParentLink.objects.filter(status=ParentLink.Status.ACTIVE).select_related("parent", "student"))
+        # Active accounts only, on both sides: an inactive (suspended or closed under-13) account is never
+        # emailed, and a parent gets no report about a student whose account is inactive.
+        links = list(ParentLink.objects.filter(status=ParentLink.Status.ACTIVE, parent__is_active=True,
+                                               student__is_active=True).select_related("parent", "student"))
 
         # Sunday sends the week that ends today; Monday catches up whatever of that week is still unclaimed.
         week_end = today if today.weekday() == 6 else today - timedelta(days=1) if today.weekday() == 0 else None
@@ -137,7 +140,7 @@ class Command(BaseCommand):
                                 notify(link.student, f"summary:{link.id}:{week}", Notification.Category.ACCOUNT,
                                    f"Weekly summary sent to {parent_name(link.parent)}",
                                    "They see only what you share. You control this in Settings.", "/app/settings#parent", "users")
-            for sp in StudyProfile.objects.filter(onboarded=True).select_related("user"):
+            for sp in StudyProfile.objects.filter(onboarded=True, user__is_active=True).select_related("user"):
                 user = sp.user
                 if prefs.get(user, "n_weekly") and claim(user, "student-weekly", week):
                     what, claimed = f"student weekly → {user.email}", (user, "student-weekly", week)

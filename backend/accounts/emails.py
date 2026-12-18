@@ -2,8 +2,12 @@
 from django.conf import settings
 from django.core.mail import send_mail
 
+from .mailing import can_email
+
 
 def send_verification_code(user, code):
+    if not can_email(user):
+        return
     send_mail(
         subject=f"{code} is your Aptora verification code",
         message=(
@@ -17,6 +21,8 @@ def send_verification_code(user, code):
 
 
 def send_password_reset(user, link):
+    if not can_email(user):
+        return
     send_mail(
         subject="Reset your Aptora password",
         message=(

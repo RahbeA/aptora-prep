@@ -4,6 +4,8 @@ import logging
 from django.conf import settings
 from django.core.mail import send_mail
 
+from accounts.mailing import can_email, can_email_address
+
 from .models import INVITE_DAYS, SHARE_LABELS
 
 logger = logging.getLogger(__name__)
@@ -23,6 +25,8 @@ def parent_name(user):
 
 
 def send_invite(link, has_account):
+    if not can_email_address(link.email):
+        return False  # an inactive (suspended or closed under-13) account owns this address: never emailed
     who = parent_name(link.parent)
     where = (f"{settings.SITE_URL}/app/settings#parent" if has_account
              else f"{settings.SITE_URL}/signup?email={link.email}")
@@ -40,6 +44,8 @@ def send_invite(link, has_account):
 
 
 def send_report(parent, student, kind, text):
+    if not can_email(parent):
+        return False
     word = "Weekly" if kind == "weekly" else "Monthly"
     return _send(parent.email, f"{word} Aptora report for {student.first_name or 'your student'}", (
         f"Hi {parent.first_name},\n\n{text}\n\n"
@@ -49,6 +55,8 @@ def send_report(parent, student, kind, text):
 
 
 def send_student_weekly(student, text):
+    if not can_email(student):
+        return False
     return _send(student.email, "Your week on Aptora", (
         f"Hi {student.first_name},\n\n{text}\n\nKeep going: {settings.SITE_URL}/app/dashboard\n\n"
         "Turn this email off in Settings > Notifications.\n"
@@ -56,6 +64,8 @@ def send_student_weekly(student, text):
 
 
 def send_test_done(parent, student, exam, low, high):
+    if not can_email(parent):
+        return False
     return _send(parent.email, f"{student.first_name or 'Your student'} finished a practice test", (
         f"Hi {parent.first_name},\n\n{student.first_name or 'Your student'} finished the {exam} diagnostic. "
         f"Their practice range is {low}–{high}. Practice ranges are estimates, not official scores.\n\n"
@@ -64,6 +74,8 @@ def send_test_done(parent, student, exam, low, high):
 
 
 def send_streak_broken(parent, student):
+    if not can_email(parent):
+        return False
     return _send(parent.email, f"{student.first_name or 'Your student'} hasn't studied in 2 days", (
         f"Hi {parent.first_name},\n\n{student.first_name or 'Your student'} hasn't logged study time on Aptora for the last two days. "
         "A short, low-pressure check-in usually helps more than a reminder about the test.\n\n"
