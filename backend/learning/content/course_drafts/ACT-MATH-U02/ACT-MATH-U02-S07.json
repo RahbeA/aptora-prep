@@ -1,0 +1,473 @@
+{
+  "slug": "act-math-polynomial-division-and-the-remainder-theorem",
+  "title": "Polynomial division and the remainder theorem",
+  "minutes": 10,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U02",
+  "skill_ids": [
+    "ACT-MATH-U02-S07"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-algebra-tiles"
+  ],
+  "videos": [
+    "ACT-MATH-U02-S07-EXP-01",
+    "ACT-MATH-U02-S07-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Divide by x + 2? Plug in -2.",
+      "code": "remainder_sign",
+      "body": "The remainder theorem says the remainder of p(x) / (x - c) is p(c). Dividing by x + 2 means x - (-2), so c = -2. For p(x) = 2x^3 - x^2 + 4x - 5, that's a very different number from p(2).",
+      "wrong": [
+        {
+          "m": "remainder = p(2) = 16 - 4 + 8 - 5"
+        },
+        {
+          "m": "= 15",
+          "note": "used +2"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "remainder = p(-2) = -16 - 4 - 8 - 5 = -33"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Set the divisor to 0",
+          "d": "x + 2 = 0 gives x = -2"
+        },
+        {
+          "t": "Plug that in",
+          "d": "p(-2) is the remainder"
+        },
+        {
+          "t": "Remainder 0",
+          "d": "means the divisor is a factor"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Plugging in a number tells you the remainder.",
+      "body": [
+        "**Division:** p(x) = (divisor)(quotient) + remainder. Dividing by a linear x - c leaves a number as the remainder.",
+        "**Remainder theorem:** the remainder of p(x) / (x - c) is p(c).",
+        "**Factor theorem:** x - c is a factor of p(x) exactly when p(c) = 0.",
+        "**Synthetic division** by x - c: write the coefficients, with 0 for any missing power. Bring down the first, multiply by c, add down the column, repeat.",
+        "**Reading the result:** the last number is the remainder; the others are the quotient's coefficients, one degree lower.",
+        "**Long division** works for any divisor, the same way as with numbers: divide, multiply, subtract, bring down."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Polynomial division and the remainder theorem",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S07-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "The remainder of p(x) / (x - c) is p(c).",
+        "Remainder 0 means a factor.",
+        "Synthetic division: bring down, multiply, add.",
+        "Use a 0 for every missing power."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Synthetic division.",
+      "setup": {
+        "quote": "What are the quotient and remainder when x^3 - 4x^2 + 7 is divided by x - 3?\nA. x^2 - x - 3, remainder -2\nB. x^2 - 7x + 21, remainder -56\nC. x - 1, remainder 4\nD. x^2 - x - 3, remainder 2"
+      },
+      "steps": [
+        {
+          "t": "Coefficients, with 0 for the missing x term.",
+          "m": "1, -4, 0, 7; divide by x - 3, so use 3"
+        },
+        {
+          "t": "Bring down, multiply by 3, add.",
+          "m": "1; then -4 + 3 = -1; then 0 + (-3) = -3; then 7 + (-9) = -2"
+        },
+        {
+          "t": "Read it.",
+          "m": "quotient x^2 - x - 3, remainder -2"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "x^2 - 7x + 21 uses -3. x - 1 skips the 0 for the missing x term. Remainder 2 drops a sign."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Factor theorem.",
+      "setup": {
+        "quote": "For what value of k is x - 2 a factor of x^3 + kx^2 - 5x + 6?\nA. -1\nB. 1\nC. -4\nD. 4"
+      },
+      "steps": [
+        {
+          "t": "A factor means the remainder is 0.",
+          "m": "p(2) = 0"
+        },
+        {
+          "t": "Plug in 2.",
+          "m": "8 + 4k - 10 + 6 = 4k + 4"
+        },
+        {
+          "t": "Solve 4k + 4 = 0.",
+          "m": "k = -1"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "1 drops a sign. -4 and 4 stop at 4k + 4 without solving."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Polynomial division and the remainder theorem: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S07-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Find c from the divisor x - c.",
+        "For a remainder, evaluate p(c).",
+        "For a quotient, use synthetic division.",
+        "Check: divisor times quotient plus remainder."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s07-check-remainder"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s07-check-plus"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s07-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s07-check-fix"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Polynomial division check",
+      "skills": [
+        "ACT-MATH-U02-S07"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Polynomial division",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Remainder theorem",
+              "d": "p(x) / (x - c) leaves p(c)"
+            },
+            {
+              "t": "Factor theorem",
+              "d": "x - c is a factor exactly when p(c) = 0"
+            },
+            {
+              "t": "x + a",
+              "d": "plug in -a"
+            },
+            {
+              "t": "Synthetic division",
+              "d": "bring down, multiply by c, add"
+            },
+            {
+              "t": "Missing powers",
+              "d": "write a 0 coefficient"
+            },
+            {
+              "t": "Check",
+              "d": "p(x) = (divisor)(quotient) + remainder"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s07-check-remainder",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "What is the remainder when x^4 - 3x^2 + x + 2 is divided by x - 2?",
+      "choices": [
+        "8",
+        "4",
+        "0",
+        "2"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "remainder_sign",
+        "2": "wrong_condition",
+        "3": "partial_step"
+      },
+      "explanation": "The remainder is p(2) = 16 - 12 + 2 + 2 = 8.",
+      "feedback": {
+        "1": "4 is p(-2). Dividing by x - 2 means plugging in 2.",
+        "2": "A remainder of 0 would make x - 2 a factor. Work out p(2).",
+        "3": "2 is the constant term. Evaluate the whole polynomial at x = 2."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s07-check-plus",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "What is the remainder when 2x^3 + 5x^2 - x + 1 is divided by x + 3? Enter a number.",
+      "explanation": "x + 3 = 0 at x = -3. p(-3) = 2(-27) + 5(9) + 3 + 1 = -54 + 45 + 3 + 1 = -5.",
+      "spr_answers": [
+        "-5"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s07-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Let p(x) = x^2 + 5x + 1. Match each division with its remainder.",
+      "explanation": "p(1) = 1 + 5 + 1 = 7. p(-1) = 1 - 5 + 1 = -3. p(2) = 4 + 10 + 1 = 15.",
+      "data": {
+        "left": [
+          "p(x) / (x - 1)",
+          "p(x) / (x + 1)",
+          "p(x) / (x - 2)"
+        ],
+        "right": [
+          "-3",
+          "7",
+          "15",
+          "3"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s07-check-fix",
+      "kind": "tap_fix",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A student set up synthetic division to divide 6x^3 - 2x^2 + 9 by x - 1. Tap the mistake and pick the fix.",
+      "explanation": "There is no x term, so its coefficient is 0: 6, -2, 0, 9. That gives 6x^2 + 4x + 4, remainder 13.",
+      "data": {
+        "segments": [
+          "Coefficients: ",
+          "6, -2, 9",
+          "; divide using 1."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "6, -2, 9",
+            "6, -2, 0, 9",
+            "6, 2, 0, -9"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "dropped_term"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s07-m-quotient",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "What is the quotient when x^3 - 8 is divided by x - 2?",
+      "choices": [
+        "x^2 - 2x + 4",
+        "x^2 + 4",
+        "x^2 + 2x - 4",
+        "x^2 + 2x + 4"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "dropped_term",
+        "2": "sign_error"
+      },
+      "explanation": "Coefficients 1, 0, 0, -8 with 2: 1; 0 + 2 = 2; 0 + 4 = 4; -8 + 8 = 0. Quotient x^2 + 2x + 4, remainder 0.",
+      "feedback": {
+        "0": "Check: (x - 2)(x^2 - 2x + 4) = x^3 - 4x^2 + 8x - 8.",
+        "1": "That skips the middle step; the x term is 2x.",
+        "2": "Check: (x - 2)(x^2 + 2x - 4) = x^3 - 8x + 8."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s07-m-factor",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which of the following is a factor of x^3 + 2x^2 - 13x + 10?",
+      "choices": [
+        "x + 1",
+        "x - 5",
+        "x + 2",
+        "x - 2"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_condition",
+        "1": "remainder_sign",
+        "2": "remainder_sign"
+      },
+      "explanation": "Test each: p(2) = 8 + 8 - 26 + 10 = 0, so x - 2 is a factor.",
+      "feedback": {
+        "0": "p(-1) = -1 + 2 + 13 + 10 = 24, not 0.",
+        "1": "p(5) = 125 + 50 - 65 + 10 = 120. (p(-5) = 0, so x + 5 is a factor.)",
+        "2": "p(-2) = -8 + 8 + 26 + 10 = 36. (p(2) = 0, so it's x - 2.)"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s07-m-rebuild",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "When p(x) is divided by x - 4, the quotient is x^2 + 3 and the remainder is 5. What is p(1)? Enter a number.",
+      "explanation": "p(x) = (x - 4)(x^2 + 3) + 5. p(1) = (-3)(4) + 5 = -7.",
+      "spr_answers": [
+        "-7"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s07-m-find-a",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "When 3x^3 + ax - 4 is divided by x - 2, the remainder is 10. What is a? Enter a number.",
+      "explanation": "The remainder is p(2) = 24 + 2a - 4 = 20 + 2a. Set 20 + 2a = 10: a = -5.",
+      "spr_answers": [
+        "-5"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s07-m-zero",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "For a polynomial p, p(-3) = 0. Which of the following must be true?",
+      "choices": [
+        "x + 3 is a factor of p(x).",
+        "x - 3 is a factor of p(x).",
+        "p(3) = 0",
+        "The remainder of p(x) / x is 3."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "remainder_sign",
+        "2": "sign_error",
+        "3": "wrong_condition"
+      },
+      "explanation": "By the factor theorem, p(-3) = 0 means x - (-3) = x + 3 is a factor.",
+      "feedback": {
+        "1": "x - 3 would need p(3) = 0.",
+        "2": "Nothing says p(3) = 0; p(x) = x + 3 has p(3) = 6.",
+        "3": "The remainder of p(x) / x is p(0), which isn't given."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Remainder of p(x) / (x - c)",
+      "back": "p(c)"
+    },
+    {
+      "front": "x - c is a factor when",
+      "back": "p(c) = 0"
+    },
+    {
+      "front": "Dividing by x + 5",
+      "back": "Use c = -5"
+    },
+    {
+      "front": "Missing powers in synthetic division",
+      "back": "Write 0 for each"
+    },
+    {
+      "front": "Division check",
+      "back": "p(x) = (divisor)(quotient) + remainder"
+    }
+  ]
+}
