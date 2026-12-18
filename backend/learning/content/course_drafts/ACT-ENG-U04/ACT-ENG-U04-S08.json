@@ -1,0 +1,588 @@
+{
+  "slug": "act-eng-commonly-confused-words",
+  "title": "Commonly confused words",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U04",
+  "skill_ids": [
+    "ACT-ENG-U04-S08"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b"
+  ],
+  "videos": [
+    "ACT-ENG-U04-S08-EXP-01",
+    "ACT-ENG-U04-S08-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Sound-alikes pass the ear test.",
+      "code": "confused_word",
+      "body": "Words like then and than, or affect and effect, sound the same or almost the same. Reading the sentence in your head won't catch the mistake, because both versions sound right. You have to check what each word means.",
+      "wrong": [
+        {
+          "m": "The new phone is lighter then the old one.",
+          "note": "then is about time"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "The new phone is lighter than the old one.",
+          "note": "than compares"
+        }
+      ],
+      "fix": [
+        "When choices differ by one sound-alike word, stop trusting your ear.",
+        {
+          "t": "Ask what the sentence needs",
+          "d": "a time, a comparison, an action, a result?"
+        },
+        "Match that meaning to the word.",
+        "Read the sentence again with your pick."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Same sound, different meaning.",
+      "body": [
+        "The ACT tests a short list of pairs that sound alike but mean different things. Learn the meaning of each, not the sound.",
+        "**Affect** is usually a verb (the rain affected the game). **Effect** is usually a noun (the rain had an effect).",
+        "**Than** compares (taller than). **Then** tells when (first we ate, then we left).",
+        "**Accept** means to take or agree (accept the award). **Except** means leaving out (everyone except Sam).",
+        "**Lose** means to misplace or not win. **Loose** means not tight."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Word",
+            "Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "affect",
+              "to change (verb)",
+              "The cold affected the crops."
+            ],
+            [
+              "effect",
+              "a result (noun)",
+              "The cold had a bad effect."
+            ],
+            [
+              "than",
+              "compares",
+              "faster than a bike"
+            ],
+            [
+              "then",
+              "next, at that time",
+              "We ate, then left."
+            ],
+            [
+              "accept",
+              "take, agree to",
+              "accept the offer"
+            ],
+            [
+              "except",
+              "leave out",
+              "all except one"
+            ],
+            [
+              "principal",
+              "main; head of a school",
+              "the principal reason"
+            ],
+            [
+              "principle",
+              "a rule or belief",
+              "a principle of fairness"
+            ]
+          ]
+        }
+      },
+      "aside": "For affect and effect, try \"the\" in front: \"the effect\" works, \"the affect\" doesn't. If the word follows \"the\" or \"an,\" it's almost always effect."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Commonly confused words",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S08-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Sound-alikes pass the ear test, so check meaning.",
+        "Affect is the action; effect is the result.",
+        "Than compares; then tells when.",
+        "Accept means take; except means leave out.",
+        "Principal is main or the head of a school; principle is a rule."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Comparison or time?",
+      "setup": {
+        "lines": [
+          "The storm caused more damage [[then]] anyone had predicted.",
+          "A. NO CHANGE",
+          "B. than",
+          "C. that",
+          "D. as"
+        ]
+      },
+      "steps": [
+        {
+          "t": "What does the sentence do?",
+          "m": "It compares the damage to the prediction."
+        },
+        {
+          "t": "Comparing takes \"than.\"",
+          "m": "more damage than"
+        },
+        {
+          "t": "Check A.",
+          "m": "\"Then\" is about time."
+        },
+        {
+          "t": "Check C and D.",
+          "m": "\"More ... that\" and \"more ... as\" don't complete a comparison."
+        },
+        {
+          "t": "Answer",
+          "m": "B. than"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Action or result?",
+      "setup": {
+        "lines": [
+          "The coach hoped the new drills would have a positive [[affect]] on the team's defense.",
+          "A. NO CHANGE",
+          "B. affects",
+          "C. effect",
+          "D. effects"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Look before the blank.",
+          "m": "\"a positive ___\""
+        },
+        {
+          "t": "After \"a\" and an adjective, you need a noun.",
+          "m": "a result"
+        },
+        {
+          "t": "The noun is \"effect.\"",
+          "m": "A and B are verb forms."
+        },
+        {
+          "t": "Singular or plural?",
+          "m": "\"a\" means one, so not D."
+        },
+        {
+          "t": "Answer",
+          "m": "C. effect"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Commonly confused words: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S08-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"Everyone [[accept]] the goalie wore a blue jersey.\"",
+        "The sentence leaves the goalie out of the group.",
+        "Leaving out takes \"except.\"",
+        "Fix: \"Everyone except the goalie wore a blue jersey.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s08-check-ferry"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s08-check-tap-bolt"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s08-check-pairs-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s08-check-letter-highlight"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Confused words check",
+      "skills": [
+        "ACT-ENG-U04-S08"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Commonly confused words",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Ear test fails",
+              "d": "sound-alikes all sound right; check meaning"
+            },
+            {
+              "t": "affect / effect",
+              "d": "action / result",
+              "ex": "the effect (after the or an)"
+            },
+            {
+              "t": "than / then",
+              "d": "compare / when"
+            },
+            {
+              "t": "accept / except",
+              "d": "take / leave out"
+            },
+            {
+              "t": "principal / principle",
+              "d": "main or school head / rule"
+            },
+            {
+              "t": "lose / loose",
+              "d": "misplace / not tight"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U04-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s08-check-ferry",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The ferry ride took longer [[then]] we expected, so we missed the first bus into town.",
+      "choices": [
+        "NO CHANGE",
+        "that",
+        "when",
+        "than"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "confused_word",
+        "1": "confused_word",
+        "2": "confused_word"
+      },
+      "explanation": "The sentence compares the ride to what was expected, so it needs \"than.\"",
+      "feedback": {
+        "0": "\"Then\" tells when, but this is a comparison.",
+        "1": "\"Longer that\" doesn't complete a comparison.",
+        "2": "\"Longer when\" doesn't complete a comparison."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s08-check-tap-bolt",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One word in this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "A ",
+          "lose",
+          " bolt on the swing set worried the parents, so the ",
+          "principal",
+          " closed the playground."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "lose",
+            "loose",
+            "lost"
+          ],
+          "3": [
+            "principal",
+            "principle",
+            "principals"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "confused_word"
+      },
+      "explanation": "A bolt that isn't tight is \"loose.\" \"Principal\" is right: the head of the school."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s08-check-pairs-match",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Match each word to its meaning.",
+      "data": {
+        "left": [
+          "accept",
+          "except",
+          "principle"
+        ],
+        "right": [
+          "a rule or belief",
+          "to take or agree to",
+          "leaving out"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "confused_word"
+      },
+      "explanation": "Accept means to take or agree to. Except means leaving out. A principle is a rule or belief."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s08-check-letter-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Tap the sentence with a confused word.",
+      "data": {
+        "prompt": "Tap the sentence with a confused word.",
+        "sentences": [
+          "Dear Ms. Alvarez, thank you for visiting our class last week.",
+          "Your talk about rivers had a big effect on all of us.",
+          "We decided to accept your challenge to test the creek near school.",
+          "We tested the water first and than wrote down our results."
+        ]
+      },
+      "key": {
+        "sentences": [
+          3
+        ],
+        "trap": "confused_word"
+      },
+      "explanation": "The last sentence tells what happened next, so it needs \"then,\" not \"than.\" \"Effect\" and \"accept\" are used correctly."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s08-mastery-drought",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The long drought [[affected]] nearly every farm in the valley, and many families had to sell their cattle.",
+      "choices": [
+        "NO CHANGE",
+        "effected",
+        "effect",
+        "affect"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "confused_word",
+        "2": "confused_word",
+        "3": "tense_shift"
+      },
+      "explanation": "The drought did something to the farms, so the verb \"affected\" is right. The past tense matches \"had to sell.\" NO CHANGE.",
+      "feedback": {
+        "1": "\"Effected\" means brought about, which doesn't fit here.",
+        "2": "\"Effect\" is a noun; the sentence needs a verb.",
+        "3": "\"Affect\" is present tense, but the sentence is in the past."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s08-mastery-tickets",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The theater sold every seat [[accept]] the two in the back row that were broken.",
+      "choices": [
+        "NO CHANGE",
+        "except",
+        "expect",
+        "excepting that"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "confused_word",
+        "2": "confused_word",
+        "3": "wordy"
+      },
+      "explanation": "The sentence leaves out the two broken seats, so it needs \"except.\"",
+      "feedback": {
+        "0": "\"Accept\" means to take or agree to.",
+        "2": "\"Expect\" means to think something will happen.",
+        "3": "\"Excepting that\" is wordy and doesn't fit before a noun."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s08-mastery-principle",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Our club runs on one simple [[principal]]: every member gets a vote on every decision.",
+      "choices": [
+        "NO CHANGE",
+        "principals",
+        "principally",
+        "principle"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "confused_word",
+        "1": "confused_word",
+        "2": "confused_word"
+      },
+      "explanation": "A rule that the club runs on is a \"principle.\"",
+      "feedback": {
+        "0": "\"Principal\" means main, or the head of a school.",
+        "1": "\"Principals\" is plural and still means school heads.",
+        "2": "\"Principally\" means mainly; the sentence needs a noun."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s08-mastery-keys",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "If you keep your keys in that torn pocket, you're going to [[loose]] them.",
+      "choices": [
+        "NO CHANGE",
+        "lose",
+        "loss",
+        "lost"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "confused_word",
+        "2": "confused_word",
+        "3": "wrong_verb_form"
+      },
+      "explanation": "Misplacing something is \"lose.\" After \"going to,\" the base form of the verb fits.",
+      "feedback": {
+        "0": "\"Loose\" means not tight.",
+        "2": "\"Loss\" is a noun.",
+        "3": "\"Going to lost\" uses the past form where the base form belongs."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s08-mastery-garden",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The new garden had an immediate [[effect]] on the neighborhood: within a month, more people were out walking in the evenings.",
+      "choices": [
+        "NO CHANGE",
+        "affect",
+        "affection",
+        "effecting"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "confused_word",
+        "2": "confused_word",
+        "3": "confused_word"
+      },
+      "explanation": "After \"an immediate,\" the sentence needs a noun meaning result: \"effect.\" NO CHANGE.",
+      "feedback": {
+        "1": "\"Affect\" is the verb; after \"an immediate\" you need a noun.",
+        "2": "\"Affection\" means fondness, which isn't the meaning here.",
+        "3": "\"Effecting\" is a verb form and doesn't fit after \"an immediate.\""
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Affect or effect?",
+      "back": "Affect is the action (verb); effect is the result (noun).",
+      "example": "The rain affected the game. The rain had an effect."
+    },
+    {
+      "front": "Than or then?",
+      "back": "Than compares; then tells when."
+    },
+    {
+      "front": "Accept or except?",
+      "back": "Accept means take or agree; except means leave out."
+    },
+    {
+      "front": "Principal or principle?",
+      "back": "Principal: main, or head of a school. Principle: a rule or belief."
+    },
+    {
+      "front": "Lose or loose?",
+      "back": "Lose: misplace or not win. Loose: not tight."
+    }
+  ]
+}

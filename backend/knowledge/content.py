@@ -19,7 +19,7 @@ from pathlib import Path
 
 log = logging.getLogger(__name__)
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
-FIXTURE_FILES = ("course-map.csv", "prerequisites.csv", "question-skill-map.csv")
+FIXTURE_FILES = ("course-map.csv", "prerequisites.csv", "question-skill-map.csv", "skill-crosswalk.csv")
 OPTIONAL_FIXTURE_FILES = ("interactives.csv",)  # Lane 5's games/simulators map; used once it exists
 
 SOURCE = "db"  # K0's tables when the course map is loaded there, else the fixtures; "fixtures" forces the CSVs
@@ -67,6 +67,7 @@ class SkillInfo:
     unit_id: str
     title: str
     is_whole_test: bool | None = None  # from K0 (Skill.is_whole_test); None: derived from the unit ID
+    lesson_slug: str = ""  # the course-map lesson for this skill (it may not be written yet)
 
     @property
     def whole_test(self):
@@ -104,8 +105,18 @@ class QuestionTags:
     test_format: str | None = None  # ACT or SAT: the exam the question was written for (as K0 fills it)
 
 
+def _load_all(prov):
+    """Read every cached table now (provider() calls this inside its lock, so no request builds one lazily)."""
+    for name in dir(type(prov)):
+        if isinstance(getattr(type(prov), name, None), cached_property):
+            getattr(prov, name)
+    return prov
+
+
 class FixtureProvider:
     """Reads the course-map CSV copies in knowledge/fixtures/. Each file is parsed once per provider."""
+
+    load = _load_all
 
     def __init__(self, folder=FIXTURES):
         self.folder = Path(folder)
@@ -122,7 +133,7 @@ class FixtureProvider:
         """{code: SkillInfo}"""
         return {
             r["skill_id"]: SkillInfo(r["skill_id"], r["test"], r["section"], r["unit_id"], r["skill_title"],
-                                     is_whole_test=r["unit_id"] in WHOLE_TEST_UNITS)
+                                     is_whole_test=r["unit_id"] in WHOLE_TEST_UNITS, lesson_slug=r["lesson_slug"])
             for r in self._rows("course-map.csv")
         }
 
@@ -143,6 +154,25 @@ class FixtureProvider:
                 continue
             secondary = tuple(s for s in (r.get("secondary_skill_ids") or "").split(";") if s)
             out[r["question_slug"]] = (r["skill_id"], secondary[:2])
+        return out
+
+    @cached_property
+    def interactives(self):
+        """Every interactives.csv row: {"id", "kind", "name", "skills", "placements", "test", "status"}."""
+        return [
+            {"id": r["interactive_id"], "kind": r["kind"], "name": r["name"],
+             "skills": frozenset(x for x in r["skill_ids"].split(";") if x),
+             "placements": frozenset(x for x in r["placements"].split(";") if x), "test": r["test"], "status": r["status"]}
+            for r in self._rows("interactives.csv")
+        ]
+
+    @cached_property
+    def legacy_skills(self):
+        """{course-map code: [old learning.Skill slug, ...]} from skill-crosswalk.csv (legacy app skills whose
+        lessons and practice map onto the course-map skill)."""
+        out = {}
+        for r in self._rows("skill-crosswalk.csv"):
+            out.setdefault(r["new_skill_id"], []).append(r["old_skill_slug"])
         return out
 
     @cached_property
@@ -189,6 +219,8 @@ class DatabaseProvider:
     Data is read once per provider instance; call `clear_cache()` after an import.
     """
 
+    load = _load_all
+
     @staticmethod
     def available():
         """True when K0's schema exists, import_course_map has loaded the course map, and apply_skill_crosswalk
@@ -220,9 +252,22 @@ class DatabaseProvider:
         rows = Skill.objects.filter(code__isnull=False).select_related("domain").order_by("code")
         return {
             s.code: SkillInfo(s.code, s.test, s.section_code, (s.domain.code or "") if s.domain else "", s.name,
-                              is_whole_test=bool(s.is_whole_test or (s.domain and s.domain.is_whole_test)))
+                              is_whole_test=bool(s.is_whole_test or (s.domain and s.domain.is_whole_test)),
+                              lesson_slug=s.lesson_slug or "")
             for s in rows
         }
+
+    @cached_property
+    def legacy_skills(self):
+        """{course-map code: [legacy learning.Skill slug, ...]} from `Skill.map_skill` (apply_skill_crosswalk);
+        the crosswalk CSV if that hasn't run."""
+        from learning.models import Skill
+
+        out = {}
+        rows = Skill.objects.filter(map_skill__code__isnull=False).values_list("map_skill__code", "slug").order_by("slug")
+        for code, slug in rows:
+            out.setdefault(code, []).append(slug)
+        return out or FixtureProvider().legacy_skills
 
     @cached_property
     def _codes_by_id(self):
@@ -271,6 +316,10 @@ class DatabaseProvider:
     def game_skills(self):
         return FixtureProvider().game_skills
 
+    @cached_property
+    def interactives(self):
+        return FixtureProvider().interactives  # no table for interactives.csv
+
     def question_tags(self, question):
         sid = question.map_skill_id
         if sid in self._codes_by_id:
@@ -297,6 +346,7 @@ class DatabaseProvider:
 
 CACHE_SECONDS = 300  # web workers re-read the course map this often, so an import shows up without a restart
 _cached = {"provider": None, "at": 0.0}
+_request = threading.local()
 _rebuild_lock = threading.Lock()
 
 
@@ -304,19 +354,35 @@ def provider():
     """SOURCE "db": K0's tables once the course map is loaded there, else the fixtures (tests, fresh
     databases, branches without K0). SOURCE "fixtures": always the fixtures. Cached per process for
     CACHE_SECONDS: the importers run in their own process and can't clear a web worker's cache."""
+    pinned = getattr(_request, "provider", None)
+    if pinned is not None:
+        return pinned
     current = _cached["provider"]
-    if current is not None and time.monotonic() - _cached["at"] <= CACHE_SECONDS:
-        return current
-    with _rebuild_lock:  # one thread rebuilds; the others wait and reuse its result
-        if _cached["provider"] is None or time.monotonic() - _cached["at"] > CACHE_SECONDS:
-            chosen = DatabaseProvider() if SOURCE == "db" and DatabaseProvider.available() else FixtureProvider()
-            _cached["provider"], _cached["at"] = chosen, time.monotonic()
-        return _cached["provider"]
+    if current is None or time.monotonic() - _cached["at"] > CACHE_SECONDS:
+        with _rebuild_lock:  # one thread rebuilds; the others wait and reuse its result
+            if _cached["provider"] is None or time.monotonic() - _cached["at"] > CACHE_SECONDS:
+                chosen = DatabaseProvider() if SOURCE == "db" and DatabaseProvider.available() else FixtureProvider()
+                chosen.load()  # every table read here, inside the lock, before any thread can see it
+                _cached["provider"], _cached["at"] = chosen, time.monotonic()
+            current = _cached["provider"]
+    if getattr(_request, "active", False):
+        _request.provider = current  # the rest of this request reads the same snapshot
+    return current
+
+
+def start_request(**kwargs):
+    """request_started: pin the provider the request first reads, so a cache refresh mid-request can't mix two."""
+    _request.active, _request.provider = True, None
+
+
+def end_request(**kwargs):
+    _request.active, _request.provider = False, None
 
 
 def clear_cache():
     """Drop cached content (tests, or after a content import in this process)."""
     _cached["provider"] = None
+    _request.provider = None
 
 
 # ---------- The interface the rest of `knowledge` uses ----------
@@ -359,6 +425,25 @@ def est_seconds(tags, test, section):
     if tags is not None and tags.est_seconds:
         return tags.est_seconds
     return DEFAULT_SECONDS.get((test, section))
+
+
+def ready_interactives(code, kind=None, placement="practice", test=None):
+    """Interactives that can be assigned for a skill: status `ready` (they report per-skill results), mapped to
+    the skill, with the placement, and (given `test`) built for that exam or BOTH. `needs_wiring` and planned
+    ones are never returned."""
+    return [i for i in provider().interactives if i["status"] == "ready" and code in i["skills"]
+            and (kind is None or i["kind"] == kind) and placement in i["placements"]
+            and (test is None or exam_matches(i.get("test"), test))]
+
+
+def exam_matches(exam, test):
+    """True when content tagged `exam` ("act"/"ACT"/"BOTH"/empty) can be served on `test` ("ACT"/"SAT")."""
+    return (exam or "").upper() in ("", "BOTH", test)
+
+
+def legacy_skills(code):
+    """Old learning.Skill slugs that map to a course-map skill (skill-crosswalk.csv; K0: Skill.map_skill)."""
+    return list(provider().legacy_skills.get(code, []))
 
 
 def game_skills(game):
