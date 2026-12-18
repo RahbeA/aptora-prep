@@ -10,7 +10,7 @@ from django.db.models import Q
 from django.utils import timezone
 
 from . import graders, mastery
-from .courses import course_info, course_title, exam_label, up_next, weak_slugs
+from .courses import course_info, course_title, exam_label, live_sections, up_next, weak_slugs
 from .models import Answer, PracticeForm, PracticeSession, Question, ReviewItem, Section, Skill, SkillMastery
 
 XP_PER_CORRECT = 2
@@ -279,8 +279,9 @@ def skill_accuracy(user, skill_ids):
 
 
 def weakest_skills(user, exam, n=3, sections=None):
-    """Skills to practice: lowest accuracy among answered ones, then the diagnostic's weak list, then the next lesson."""
-    sections = sections or list(Section.objects.filter(exam=exam))
+    """Skills to practice: lowest accuracy among answered ones, then the diagnostic's weak list, then the next lesson.
+    Coming-soon courses (ACT Science) are left out unless they're the only course asked for."""
+    sections = live_sections(sections or list(Section.objects.filter(exam=exam)))
     with_questions = set(bank(sections).values_list("skill_id", flat=True))
     skills = {s.id: s for s in Skill.objects.filter(id__in=with_questions).select_related("domain__section")}
     levels = dict(SkillMastery.objects.filter(user=user, skill_id__in=skills).values_list("skill_id", "level"))
@@ -346,10 +347,11 @@ def choose(user, *, sections, skills=None, level="mixed", n=10, focus="weak"):
 
 
 def _sections_for(profile_exam, subject):
+    """The sections a session draws from: one course when it's named, else every live course (never Science)."""
     secs = Section.objects.filter(exam=profile_exam)
     if subject and subject != "both":
-        secs = secs.filter(slug=subject)
-    return list(secs)
+        return list(secs.filter(slug=subject))
+    return live_sections(secs)
 
 
 @transaction.atomic

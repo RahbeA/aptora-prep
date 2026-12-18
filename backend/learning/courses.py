@@ -57,14 +57,21 @@ def _chapter_locked(learner, ch):
 COMING_SOON_SECTIONS = frozenset({"act-science"})
 
 
+def live_sections(sections):
+    """`sections` without the coming-soon courses, unless those are all that was asked for (a coming-soon
+    course's own page or practice still works)."""
+    sections = list(sections)
+    if any(s.slug not in COMING_SOON_SECTIONS for s in sections):
+        return [s for s in sections if s.slug not in COMING_SOON_SECTIONS]
+    return sections
+
+
 def up_next(user, sections, learner=None, weak_slugs=()):
     """The lesson to do next in these courses: one already started, else a weak skill from the diagnostic,
     else the first unlocked chapter the student isn't yet Familiar with. Returns (lesson, resume) or (None, False).
     Across courses, coming-soon ones (COMING_SOON_SECTIONS) are never picked; a coming-soon course's own page
     (asked for on its own) still gets its next lesson."""
-    chapters = ordered_chapters(sections)
-    if any(s.slug not in COMING_SOON_SECTIONS for s in sections):
-        chapters = [ch for ch in chapters if ch.domain.section.slug not in COMING_SOON_SECTIONS]
+    chapters = ordered_chapters(live_sections(sections))
     learner = learner or Learner(user)
     lesson_ids = {l.id for ch in chapters for l in ch.lessons.all()}
     started = (
