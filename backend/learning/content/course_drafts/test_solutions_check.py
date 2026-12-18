@@ -101,6 +101,11 @@ class SolutionsCheck(unittest.TestCase):
         self.assertTrue(sc.matches("spr", "0.5", ["1/2"]))
         self.assertFalse(sc.matches("spr", "2", ["20"]))
 
+    def test_highlight_accepts_any_key_sentence(self):
+        self.assertTrue(sc.matches("highlight", {"sentences": [6]}, {"sentences": [6, 7]}))
+        self.assertFalse(sc.matches("highlight", {"sentences": [5]}, {"sentences": [6, 7]}))
+        self.assertFalse(sc.matches("highlight", {"sentences": []}, {"sentences": [6]}))
+
 
 if __name__ == "__main__":
     unittest.main()

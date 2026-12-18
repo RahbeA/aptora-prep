@@ -5,7 +5,8 @@ Stdlib only:  python3 -I backend/learning/content/course_drafts/solutions_check.
 Each solutions file must parse, name a lesson that exists, and list exactly that lesson's
 questions (same slugs, same order) with the lesson's current key:
   mcq -> `answer` (choice index), spr -> `spr_answers` (list), other kinds -> `key` (object).
-`agree: true` is only allowed when both solvers' answers match the key. A disagreement needs notes.
+`agree: true` is only allowed when both solvers' answers match the key (for highlight, every sentence
+a solver picks must be one the key accepts). A disagreement needs notes.
 Prints a per-unit summary: questions, agreed, disagreed.
 """
 import argparse
@@ -55,7 +56,9 @@ def matches(kind, ans, key):
         if kind == "spot_mistake":
             return ans.get("wrong_step") == key["wrong_step"]
         if kind == "highlight":
-            return sorted(ans.get("sentences") or []) == sorted(key["sentences"])
+            # The grader takes one tapped sentence and accepts any listed in the key.
+            picked = ans.get("sentences") or []
+            return bool(picked) and all(i in key["sentences"] for i in picked)
         if kind == "tap_fix":
             return ans.get("segment") == key["segment"] and ans.get("option") == key["option"]
     except (KeyError, TypeError):

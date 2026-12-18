@@ -52,7 +52,7 @@
             ]
           ]
         },
-        "work": "AMBIGUOUS: ACT also lets online testers bring a permitted handheld calculator, so 'You bring your own permitted calculator' is arguably not paper-only. Intended: Desmos = online only, bring your own = paper only, no penalty = both."
+        "work": "On the enhanced ACT, the online test has a built-in Desmos calculator, while paper testers can use only their own permitted calculator. Neither format penalizes wrong answers."
       },
       "solver_b": {
         "answer": {
@@ -71,10 +71,10 @@
             ]
           ]
         },
-        "work": "AMBIGUOUS: ACT lets online testers also bring their own permitted calculator, so 'bring your own' isn't strictly paper only; best intended match is paper only. Desmos built in is online only; no penalty is both."
+        "work": "AMBIGUOUS: the two formats are not named; read as the ACT on paper vs online. Desmos is built into the online test only; on paper your own permitted calculator is the only one available; neither format penalizes wrong answers, so Both."
       },
-      "agree": false,
-      "notes": "Both solvers matched the key but flagged a fact: ACT also lets online testers bring a permitted handheld calculator, so 'You bring your own permitted calculator' is not strictly 'Paper only'. Suggest rewording the left item (for example 'Your own calculator is the only calculator you get') before publishing. Not changed here."
+      "agree": true,
+      "notes": "Reworded in this PR. First solve: both solvers matched the key but flagged that online testers may also bring a permitted calculator, so 'You bring your own permitted calculator' wasn't strictly 'Paper only'. The left item is now 'Your own permitted calculator is the only calculator you can use' and the explanation says online testers may also bring one. Key unchanged. Solver answers here are a fresh two-solver solve of the reworded question; both match."
     },
     {
       "slug": "act-eng-u90-s07-check-paper-plan",
