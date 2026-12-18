@@ -1,0 +1,491 @@
+{
+  "slug": "act-read-tackling-paired-passages",
+  "title": "Tackling paired passages",
+  "minutes": 12,
+  "status": "draft",
+  "unit_id": "ACT-READ-U00",
+  "skill_ids": [
+    "ACT-READ-U00-S04"
+  ],
+  "behaviors": [
+    "trap_prone",
+    "passage_time_overrun"
+  ],
+  "interactives": [
+    "new-strategy-picker"
+  ],
+  "videos": [
+    "ACT-READ-U00-S04-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Whose view is it?",
+      "code": "wrong_text",
+      "body": "On paired passages, students answer \"How would Author B respond?\" with a point Author A made. It's in the passages, so it feels supported, but it belongs to the wrong author.",
+      "wrong": [
+        {
+          "m": "Question: How would B respond to A?"
+        },
+        {
+          "m": "Picked: Photos help visitors remember paintings.",
+          "note": "that's A's point"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Flashes can fade paintings, and crowds block the view.",
+          "note": "from B's column"
+        }
+      ],
+      "fix": [
+        "Keep two columns: what A thinks, what B thinks.",
+        "Answer from the column the question names."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "One passage at a time, then both.",
+      "body": [
+        "A paired set is two shorter passages on one topic, by different authors.",
+        "**Read Passage A** and answer the questions about A only. **Then read Passage B** and answer the questions about B only. **Then** answer the questions about both.",
+        "Keep a two-column note: what Author A thinks, what Author B thinks. For \"How would B respond to A?\", the answer comes from B's column. For \"Both would agree,\" it has to be in both columns."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Author A thinks",
+            "Author B thinks"
+          ],
+          "rows": [
+            [
+              "fresh herbs taste brighter",
+              "dried herbs are stronger in long cooking"
+            ],
+            [
+              "(both) herbs change how food tastes",
+              "(both) herbs change how food tastes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Tackling paired passages",
+      "provider": "mux",
+      "video_id": "ACT-READ-U00-S04-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Read A and answer its questions.",
+        "Read B and answer its questions.",
+        "Then answer the questions about both, using a two-column note."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "What both authors share.",
+      "setup": {
+        "quote": "Passage A (by a chef): Fresh herbs give a dish a bright flavor that dried herbs can't match. I grow basil and mint on my windowsill and pick them right before cooking.\nPassage B (by a food scientist): Dried herbs get a bad reputation. Drying removes water, so the flavor is more concentrated, and a teaspoon of dried oregano can stand up to a long-simmering sauce better than fresh leaves, which fade with heat.\nBoth authors would most likely agree that:\nA. herbs affect the flavor of a dish.  B. dried herbs are always better than fresh.  C. fresh herbs are best in sauces that simmer for hours.  D. herbs should be grown at home."
+      },
+      "steps": [
+        {
+          "t": "Two-column note.",
+          "m": "A: fresh is brighter. B: dried is stronger in long cooking."
+        },
+        {
+          "t": "\"Both\" means it has to be in both columns.",
+          "m": "Both talk about how herbs change flavor."
+        },
+        {
+          "t": "Check each choice.",
+          "m": "B is only B's side (and \"always\" goes too far). C contradicts B. D is only A."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "How would B respond?",
+      "setup": {
+        "quote": "Passage A (by a museum director): Our museum should let visitors take photos of the paintings. Photos help people remember what they saw, and when visitors post them online, new people learn about our collection.\nPassage B (by a conservator): Many phones fire a flash automatically, and over years, thousands of bright flashes can fade delicate paint. Visitors also crowd the paintings to frame their shots, blocking the view for everyone else.\nThe author of Passage B would most likely respond to Passage A's claim that photos help visitors by pointing out that:\nA. photos posted online bring in new visitors.\nB. camera flashes can fade paint, and crowds block the view.\nC. museums should ban phones entirely.\nD. visitors remember paintings better without photos."
+      },
+      "steps": [
+        {
+          "t": "The claim being answered.",
+          "m": "A: photos help visitors."
+        },
+        {
+          "t": "Look only in B's column.",
+          "m": "flashes fade paint; crowds block the view"
+        },
+        {
+          "t": "Match.",
+          "m": "B restates B's own points."
+        },
+        {
+          "t": "Rule out the rest.",
+          "m": "A is Passage A's point. C goes further than B. D is never said."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u00-s04-check-routine"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u00-s04-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u00-s04-check-which"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u00-s04-check-rail"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Paired passages check",
+      "skills": [
+        "ACT-READ-U00-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Paired passages",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Order",
+              "d": "A and its questions, then B and its questions, then both"
+            },
+            {
+              "t": "Two columns",
+              "d": "what Author A thinks, what Author B thinks"
+            },
+            {
+              "t": "\"How would B respond\"",
+              "d": "answer from B's column"
+            },
+            {
+              "t": "\"Both would agree\"",
+              "d": "must be in both columns"
+            },
+            {
+              "t": "Trap",
+              "d": "giving one author's view to the other"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-READ-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s04-check-routine",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 35,
+      "prompt": "Put the paired-passage approach in order.",
+      "explanation": "One passage at a time: A and its questions, then B and its questions, then the questions about both.",
+      "data": {
+        "items": [
+          "Answer the questions about Passage A only",
+          "Read Passage A",
+          "Answer the questions about both passages",
+          "Read Passage B and answer the questions about B only"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          0,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s04-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each statement to where it appears.",
+      "explanation": "Burnout is Passage A's point. Practice hours are Passage B's. Neither author says kids should stop playing.",
+      "passage": "Passage A (by a coach): Kids should try many sports before picking one. Playing different sports builds all-around strength and helps prevent burnout.\nPassage B (by a trainer): Kids who pick one sport early get thousands of extra hours of practice in it, and those hours are what top athletes need.",
+      "data": {
+        "left": [
+          "Trying many sports helps prevent burnout",
+          "Picking one sport early gives more hours of practice",
+          "Kids should stop playing sports by high school"
+        ],
+        "right": [
+          "Passage A only",
+          "Passage B only",
+          "Both passages",
+          "Neither passage"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s04-check-which",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "A question asks how the author of Passage A would view a claim made in Passage B. Where do you look for the answer?",
+      "explanation": "The question is about Author A's view, so the answer comes from A's column. Passage B only tells you what claim A is reacting to.",
+      "choices": [
+        "In your notes on Passage A, then in Passage A's text",
+        "In Passage B, since the claim is there",
+        "In whichever passage has more detail",
+        "In the short introduction above the passages"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_text",
+        "2": "wrong_text"
+      },
+      "feedback": {
+        "1": "Passage B shows the claim, but Author A's reaction has to come from Passage A.",
+        "2": "The amount of detail doesn't matter. Whose view is asked for does.",
+        "3": "The introduction names the authors. Their views are in the passages."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s04-check-rail",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "The authors of both passages would most likely agree that the old rail line:",
+      "explanation": "A wants a bike path for getting to work; B wants a commuter train. Both want the line reused to move people.",
+      "passage": "Passage A (by a city council member): Our town should turn the old rail line into a bike path. It would give people a safe way to ride to work and would bring visitors to downtown shops.\nPassage B (by a rail historian): The old rail line could carry trains again. A commuter train would move far more people than a bike path, and the tracks are still in good shape.",
+      "choices": [
+        "could be put to a new use that helps people get around.",
+        "should become a bike path.",
+        "should carry trains again.",
+        "is in poor condition."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_text",
+        "2": "wrong_text",
+        "3": "contradicts_text"
+      },
+      "feedback": {
+        "1": "Only Passage A wants a bike path.",
+        "2": "Only Passage B wants trains.",
+        "3": "Passage B says the tracks are still in good shape."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s04-mastery-books-b",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "The author of Passage B would most likely respond to Passage A's claim about printed books by noting that:",
+      "explanation": "B's column: e-reader tools (bigger text, tap to define) help struggling readers. That's how B would answer A.",
+      "passage": "Passage A (by a teacher): Students should read printed books in class. On paper, readers remember more of what they read, and they are less tempted to drift to games and messages.\nPassage B (by a librarian): E-readers let students enlarge the text, look up a word with a tap, and carry a hundred books in one device. For many struggling readers, those tools make the difference.",
+      "choices": [
+        "readers remember more of what they read on paper.",
+        "e-readers have tools that make the difference for many struggling readers.",
+        "printed books should be banned from classrooms.",
+        "e-readers keep students from drifting to games."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_text",
+        "2": "extreme",
+        "3": "not_in_passage"
+      },
+      "feedback": {
+        "0": "That's Passage A's own point, not B's response.",
+        "2": "B praises e-readers but never calls for banning books.",
+        "3": "B never says this. Drifting to games is A's worry."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s04-mastery-books-a",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which statement would the author of Passage A most likely agree with?",
+      "explanation": "A's column: on paper, readers remember more and are less tempted to drift. That's staying focused.",
+      "passage": "Passage A (by a teacher): Students should read printed books in class. On paper, readers remember more of what they read, and they are less tempted to drift to games and messages.\nPassage B (by a librarian): E-readers let students enlarge the text, look up a word with a tap, and carry a hundred books in one device. For many struggling readers, those tools make the difference.",
+      "choices": [
+        "Reading on paper helps students stay focused.",
+        "Struggling readers are helped most by e-readers.",
+        "Students should carry a hundred books in one device.",
+        "Students shouldn't read at all during class."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_text",
+        "2": "wrong_text",
+        "3": "contradicts_text"
+      },
+      "feedback": {
+        "1": "That's Passage B's view.",
+        "2": "That's an e-reader feature from Passage B.",
+        "3": "A wants students reading printed books in class, not reading less."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s04-mastery-hedges",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Both authors would most likely agree that:",
+      "explanation": "A: tree rows protect soil. B: hedgerows bring pollinators and pest-eaters. Both see a benefit to farms.",
+      "passage": "Passage A (by a farmer): Planting rows of trees between crop fields slows the wind and keeps soil from blowing away.\nPassage B (by an ecologist): Hedgerows between fields give birds and bees places to nest, and those animals help pollinate crops and eat pests.",
+      "choices": [
+        "planting between crop fields can benefit farms.",
+        "the main value of these plantings is stopping soil loss.",
+        "birds are the most important part of any farm.",
+        "fields should have nothing planted between them."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_text",
+        "2": "extreme",
+        "3": "contradicts_text"
+      },
+      "feedback": {
+        "1": "Soil is only Passage A's point. B focuses on animals.",
+        "2": "B says birds help, but never calls them the most important part.",
+        "3": "Both authors favor planting between fields."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s04-mastery-plan",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "You're starting a paired-passage set. Which plan follows the paired-passage approach?",
+      "explanation": "One passage at a time keeps each author's view clear, and the questions about both come last when you know both views.",
+      "choices": [
+        "Read A and answer its questions, then do the same for B, and save the questions about both for last",
+        "Read both passages, then answer every question in printed order",
+        "Answer the questions about both passages first, then read A and B",
+        "Read only Passage B, since its questions come later"
+      ],
+      "answer": 0,
+      "trap_codes": {},
+      "feedback": {
+        "1": "Holding two passages in your head before any questions makes it easy to mix up who said what.",
+        "2": "You can't compare two views before you've read either one.",
+        "3": "Skipping Passage A leaves its questions and the questions about both unanswerable."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s04-mastery-trails",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "The author of Passage A would most likely respond to Passage B's suggestion to explore off the trail by pointing out that:",
+      "explanation": "A's column: shortcuts trample plants that hold the soil and turn into muddy ditches. That's A's answer to B.",
+      "passage": "Passage A (by a park ranger): Visitors should stay on marked trails. Every shortcut tramples plants that hold the soil, and one person's path soon becomes a muddy ditch.\nPassage B (by a hiker): Marked trails are crowded on weekends. Exploring off the trail lets hikers find quiet spots and see wildlife that the crowds scare away.",
+      "choices": [
+        "walking off the trail damages the plants that hold the soil.",
+        "crowds scare wildlife away from marked trails.",
+        "marked trails are crowded on weekends.",
+        "hikers should stay home on weekends."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_text",
+        "2": "wrong_text",
+        "3": "out_of_scope"
+      },
+      "feedback": {
+        "1": "That's Passage B's point.",
+        "2": "That's also Passage B's point.",
+        "3": "Neither author says this."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Order for a paired set?",
+      "back": "Passage A and its questions, Passage B and its questions, then both"
+    },
+    {
+      "front": "What note helps on paired passages?",
+      "back": "Two columns: what A thinks, what B thinks"
+    },
+    {
+      "front": "\"How would B respond to A?\" Answer from...",
+      "back": "B's column"
+    },
+    {
+      "front": "\"Both authors would agree\" means...",
+      "back": "The point appears in both columns"
+    }
+  ]
+}

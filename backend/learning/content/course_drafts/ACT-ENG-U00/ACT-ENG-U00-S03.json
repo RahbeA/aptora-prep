@@ -1,0 +1,472 @@
+{
+  "slug": "act-eng-when-the-shortest-correct-answer-wins",
+  "title": "When the shortest correct answer wins",
+  "minutes": 12,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U00",
+  "skill_ids": [
+    "ACT-ENG-U00-S03"
+  ],
+  "behaviors": [
+    "trap_prone",
+    "careless_errors"
+  ],
+  "interactives": [
+    "new-strategy-picker"
+  ],
+  "videos": [
+    "ACT-ENG-U00-S03-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "More words isn't more correct.",
+      "code": "redundant",
+      "body": "The longest choice can sound careful and complete. On the ACT, extra words that repeat an idea are an error, not a bonus.",
+      "wrong": [
+        {
+          "m": "At 6 a.m. in the morning, the bakery opens.",
+          "note": "a.m. already means morning"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "At 6 a.m., the bakery opens."
+        }
+      ],
+      "fix": [
+        "Same meaning + more words = repeated words.",
+        {
+          "t": "Shortest CORRECT",
+          "d": "not just shortest: test it in the sentence"
+        },
+        "A short choice that breaks the grammar or drops meaning is out."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Shortest correct choice wins.",
+      "body": [
+        "When several choices are grammatical and mean the same thing, the shortest one is usually right. The longer ones repeat the idea or pad it.",
+        "Two checks come first. **Correct:** a short choice that breaks the grammar is wrong. **Same meaning:** a short choice that drops information the sentence needs is wrong.",
+        "Routine: sort the choices by length, then test from the shortest up. Stop at the first one that is fully correct. \"DELETE the underlined portion\" counts as the shortest choice."
+      ],
+      "aside": "**Repeats to watch for:** return back, repeat again, each and every, small in size."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "When the shortest correct answer wins",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U00-S03-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Same meaning and correct grammar: pick the shortest.",
+        "A short choice that breaks grammar or drops meaning is out.",
+        "Sort by length, test from the shortest up."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Cut the repeat.",
+      "setup": {
+        "quote": "The festival will [[take place and happen]] on the first Saturday in June.\nA. NO CHANGE  B. take place  C. take place, happening  D. be happening and take place"
+      },
+      "steps": [
+        {
+          "t": "Sort by length.",
+          "m": "B (2 words) is shortest."
+        },
+        {
+          "t": "Test B in the sentence.",
+          "m": "The festival will take place on the first Saturday in June."
+        },
+        {
+          "t": "It's correct and keeps the meaning.",
+          "m": "\"Happen\" only repeated \"take place.\""
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "When the shortest breaks.",
+      "setup": {
+        "quote": "The ferry was late, [[so we]] missed the first show.\nA. NO CHANGE  B. we  C. and so therefore we  D. so, as a result, we"
+      },
+      "steps": [
+        {
+          "t": "Test the shortest, B.",
+          "m": "The ferry was late, we missed the first show."
+        },
+        {
+          "t": "Two complete sentences joined by only a comma.",
+          "m": "That's a comma splice, so B is out."
+        },
+        {
+          "t": "Test the next shortest, A.",
+          "m": "The ferry was late, so we missed the first show."
+        },
+        {
+          "t": "Comma plus \"so\" joins them correctly.",
+          "m": "C and D add \"therefore\" and \"as a result,\" which repeat \"so.\""
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s03-check-shed"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s03-check-routine"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s03-check-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s03-check-which"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Shortest-correct check",
+      "skills": [
+        "ACT-ENG-U00-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Shortest correct wins",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "The rule",
+              "d": "same meaning + correct grammar: pick the shortest"
+            },
+            {
+              "t": "Correct first",
+              "d": "a short choice with a grammar error is out",
+              "ex": "Because it rained, closed early. (no subject)"
+            },
+            {
+              "t": "Meaning second",
+              "d": "a short choice that drops needed information is out"
+            },
+            {
+              "t": "Routine",
+              "d": "sort by length, test from the shortest up, stop at the first correct one"
+            },
+            {
+              "t": "DELETE",
+              "d": "counts as the shortest choice; test it like any other"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s03-check-shed",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Which choice works best for the underlined portion?",
+      "explanation": "\"Small\" and \"little\" mean the same thing, so one is enough. \"Small\" is the shortest choice and it's correct.",
+      "passage": "Our neighbor built a [[small, little]] shed for his garden tools.",
+      "choices": [
+        "NO CHANGE",
+        "small",
+        "small in size",
+        "tiny, small"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "redundant",
+        "2": "redundant",
+        "3": "redundant"
+      },
+      "feedback": {
+        "0": "\"Small\" and \"little\" say the same thing twice.",
+        "2": "\"In size\" repeats what \"small\" already means.",
+        "3": "\"Tiny\" and \"small\" say the same thing twice."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s03-check-routine",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 35,
+      "prompt": "Put the shortest-correct routine in order.",
+      "explanation": "Sort, test the shortest, move up one at a time if it fails, and stop at the first fully correct choice.",
+      "data": {
+        "items": [
+          "If it breaks the grammar or drops needed meaning, test the next shortest",
+          "Sort the choices from shortest to longest",
+          "Pick the first choice that is fully correct",
+          "Test the shortest choice in the full sentence"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s03-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "explanation": "Shortest only wins if it's correct. B leaves the main clause without a subject. A is the shortest choice that works.",
+      "data": {
+        "setup": {
+          "lines": [
+            "Since the gym was closed, [[the team practiced]] in the parking lot.",
+            "A. NO CHANGE",
+            "B. practiced",
+            "C. the team, they practiced",
+            "D. the team practiced outdoors outside"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Sort by length.",
+            "m": "B is shortest, then A, then C and D."
+          },
+          {
+            "t": "Pick the shortest, since shortest always wins.",
+            "m": "B"
+          },
+          {
+            "t": "Answer.",
+            "m": "B"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Test B in the sentence first: \"Since the gym was closed, practiced in the parking lot\" has no subject, so B is out and A is the answer.",
+        "trap": "fragment"
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s03-check-which",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 25,
+      "prompt": "All four choices are grammatically correct and mean the same thing. Which should you pick?",
+      "explanation": "When choices are all correct and say the same thing, the extra words in the longer ones only repeat or pad the idea. The shortest wins.",
+      "choices": [
+        "The shortest one",
+        "The one that sounds most formal",
+        "The longest one, since it has the most detail",
+        "NO CHANGE, every time this happens"
+      ],
+      "answer": 0,
+      "trap_codes": {},
+      "feedback": {
+        "1": "Formal-sounding often means wordy. Extra words that add no meaning are a mistake on the ACT.",
+        "2": "If they all mean the same thing, the longer ones add no detail, just extra words.",
+        "3": "NO CHANGE wins here only if it happens to be the shortest choice."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s03-mastery-raise",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Which choice works best for the underlined portion?",
+      "explanation": "\"Raise\" and \"collect\" mean the same thing here. \"Raise\" is the shortest choice and it's correct.",
+      "passage": "The team's goal is to [[raise and collect]] $500 for new uniforms.",
+      "choices": [
+        "NO CHANGE",
+        "raise",
+        "raise, collecting",
+        "raise and also gather"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "redundant",
+        "2": "redundant",
+        "3": "redundant"
+      },
+      "feedback": {
+        "0": "\"Raise and collect\" says the same action twice.",
+        "2": "\"Collecting\" repeats \"raise\" and makes the sentence clumsy.",
+        "3": "\"Gather\" repeats \"raise.\""
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s03-mastery-rangers",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "explanation": "Shortest first: \"closed\" leaves the main clause with no subject. Next: \"the rangers closed\" is complete and correct.",
+      "passage": "Because the trail was flooded, [[the rangers, they closed]] it for the day.",
+      "choices": [
+        "NO CHANGE",
+        "closed",
+        "the rangers closed",
+        "the rangers who closed"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "redundant",
+        "1": "fragment",
+        "3": "fragment"
+      },
+      "feedback": {
+        "0": "\"The rangers, they\" names the subject twice.",
+        "1": "\"Because the trail was flooded, closed it for the day\" has no subject. Shortest, but broken.",
+        "3": "\"The rangers who closed it for the day\" has no main verb, so the sentence is a fragment."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s03-mastery-mural",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "explanation": "\"Repainted\" already means painted again, so \"a second time\" and \"again\" repeat it. \"Repainted the mural\" is the shortest correct choice.",
+      "passage": "The artist [[repainted the mural a second time]] after the first coat peeled.",
+      "choices": [
+        "NO CHANGE",
+        "repainted the mural",
+        "repainted the mural again",
+        "painted the mural over again a second time"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "redundant",
+        "2": "redundant",
+        "3": "redundant"
+      },
+      "feedback": {
+        "0": "\"A second time\" repeats what \"repainted\" already says.",
+        "2": "\"Again\" repeats the \"re-\" in \"repainted.\"",
+        "3": "\"Over again\" and \"a second time\" both repeat the same idea."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s03-mastery-doc",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "explanation": "A documentary is a film, so the extra phrase tells the reader nothing new. \"The documentary follows three runners across Kenya\" is the shortest choice and it's correct.",
+      "passage": "The [[documentary, which is a film,]] follows three runners across Kenya.",
+      "choices": [
+        "NO CHANGE",
+        "documentary, a film that it is,",
+        "documentary, which is a movie film,",
+        "documentary"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "redundant",
+        "1": "redundant",
+        "2": "redundant"
+      },
+      "feedback": {
+        "0": "\"Which is a film\" adds nothing: every documentary is a film.",
+        "1": "\"A film that it is\" is wordy and adds nothing new.",
+        "2": "\"Movie film\" repeats itself, and the whole phrase adds nothing."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s03-mastery-delete",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 40,
+      "prompt": "The shortest choice is \"DELETE the underlined portion.\" Without the underlined words, the sentence no longer says when the fair took place, and the next sentence begins \"On that date, ...\" What should you do?",
+      "explanation": "Shortest wins only when nothing needed is lost. The next sentence points back to the date, so the date has to stay.",
+      "choices": [
+        "Pick DELETE, since the shortest choice always wins",
+        "Rule out DELETE because it drops needed meaning, then test the next shortest choice",
+        "Pick the longest choice to be safe",
+        "Leave the question blank"
+      ],
+      "answer": 1,
+      "trap_codes": {},
+      "feedback": {
+        "0": "Shortest wins only among choices that are correct and keep the meaning. Here DELETE loses the date that \"On that date\" needs.",
+        "2": "Longest isn't safe. It's usually the wordy one.",
+        "3": "There's no penalty for a wrong answer, so never leave a blank."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Choices all correct and same meaning?",
+      "back": "Pick the shortest"
+    },
+    {
+      "front": "When does the shortest choice lose?",
+      "back": "When it breaks the grammar or drops needed meaning"
+    },
+    {
+      "front": "What's wrong with \"returned back\"?",
+      "back": "It's redundant: returned already means went back"
+    },
+    {
+      "front": "How do you treat \"DELETE the underlined portion\"?",
+      "back": "As the shortest choice: test it in the sentence first"
+    }
+  ]
+}

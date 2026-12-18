@@ -28,8 +28,8 @@ BOTH-MATH-U00-S01 (video BOTH-MATH-U00-S01-DESMOS-01). Course prerequisite: BOTH
 - 0:00 Hook: the quadratic table on screen, and Ace extending the last jump with a ruler
 - 0:15 Making a table: the + menu, then table; columns x_1 and y_1
 - 0:35 Quick linear demo: y_1 ~ m x_1 + b gives m = 3, b = 5
-- 1:05 Worked example: quadratic table, y_1 ~ a x_1^2 + b x_1 + c gives a = 2, b = -3, c = 1
-- 1:40 Use the model: q(6) = 55
+- 1:05 Worked example: quadratic table, y_1 ~ a x_1^2 + b x_1 + c gives a = 3, b = -4, c = 2
+- 1:40 Use the model: q(6) = 86
 - 2:00 By-hand check with differences, and the wrong choices
 - 2:35 Recap (which model to type for which shape) and practice prompt
 
@@ -60,47 +60,47 @@ Why the others are wrong: B swaps slope and intercept. C uses the first y-value 
 ### Worked example 2 (test level)
 On screen:
 | x | 0 | 1 | 2 | 3 |
-| q(x) | 1 | 0 | 3 | 10 |
+| q(x) | 2 | 1 | 6 | 17 |
 The table shows four values of the quadratic function q. What is the value of q(6)?
-A) 31
-B) 36
-C) 55
-D) 72
+A) 50
+B) 57
+C) 86
+D) 108
 
 Steps:
-1. New table: x_1 values 0, 1, 2, 3; y_1 values 1, 0, 3, 10.
-2. Type y_1 ~ a x_1^2 + b x_1 + c. Desmos shows a = 2, b = -3, c = 1, R^2 = 1.
-3. So q(x) = 2x^2 - 3x + 1. On a new line type 2(6)^2 - 3(6) + 1: Desmos shows 55.
+1. New table: x_1 values 0, 1, 2, 3; y_1 values 2, 1, 6, 17.
+2. Type y_1 ~ a x_1^2 + b x_1 + c. Desmos shows a = 3, b = -4, c = 2, R^2 = 1.
+3. So q(x) = 3x^2 - 4x + 2. On a new line type 3(6)^2 - 4(6) + 2: Desmos shows 86.
 
-Answer: C) 55.
+Answer: C) 86.
 
-By-hand check: first differences -1, 3, 7; second difference 4 each time. Continue: next first differences 11, 15, 19, so q(4) = 21, q(5) = 36, q(6) = 55. Or directly: 72 - 18 + 1 = 55.
+By-hand check: first differences -1, 5, 11; second difference 6 each time. Continue: next first differences 17, 23, 29, so q(4) = 34, q(5) = 57, q(6) = 86. Or directly: 108 - 24 + 2 = 86.
 
 Why the wrong choices are wrong:
-- A) 31: extends the last straight-line jump (slope 7 from x = 2 to 3) to x = 6: 10 + 21. Quadratics do not grow at a constant rate.
-- B) 36: that is q(5), one step short.
-- D) 72: only the 2x^2 term.
+- A) 50: extends the last straight-line jump (slope 11 from x = 2 to 3) to x = 6: 17 + 33. Quadratics do not grow at a constant rate.
+- B) 57: that is q(5), one step short.
+- D) 108: only the 3x^2 term.
 
 ## Traps to call out
 - `off_by_one` at 2:00: choice B stops at q(5).
-- `dropped_term` at 2:00: choice D keeps only 2x^2.
+- `dropped_term` at 2:00: choice D keeps only 3x^2.
 - `wrong_operation` at 0:00 and 1:40: Ace's ruler adds a constant jump (a straight-line extension) where the quadratic's jumps keep growing; choice A.
 
 ## Visuals
-- 0:00 Quadratic table card. Ace lines up a ruler along the last two points (2, 3) and (3, 10) and draws the line out to x = 6, landing at 31; he looks satisfied.
+- 0:00 Quadratic table card. Ace lines up a ruler along the last two points (2, 6) and (3, 17) and draws the line out to x = 6, landing at 50; he looks satisfied.
 - 0:15 Desmos: + menu opening, "table" highlighted, an empty table with headers x_1 and y_1.
 - 0:35 Linear table entered, four points on screen (window x from 0 to 16, y from 0 to 50), the fitted line through all four, parameter box m = 3, b = 5, r^2 = 1.
-- 1:05 Quadratic table entered (window x from -1 to 7, y from -5 to 60), fitted parabola through all four points, parameter box a = 2, b = -3, c = 1, R^2 = 1.
-- 1:40 The parabola extended to (6, 55) with a dot; Ace's ruler line ending at (6, 31) shown in gray, well below. Ace looks at the gap and lowers the ruler.
-- 2:00 Difference ladder: 1, 0, 3, 10, 21, 36, 55 with first differences -1, 3, 7, 11, 15, 19 and second differences 4.
+- 1:05 Quadratic table entered (window x from -1 to 7, y from -5 to 95), fitted parabola through all four points, parameter box a = 3, b = -4, c = 2, R^2 = 1.
+- 1:40 The parabola extended to (6, 86) with a dot; Ace's ruler line ending at (6, 50) shown in gray, well below. Ace looks at the gap and lowers the ruler.
+- 2:00 Difference ladder: 2, 1, 6, 17, 34, 57, 86 with first differences -1, 5, 11, 17, 23, 29 and second differences 6.
 - 2:35 Recap card with three lines: y_1 ~ m x_1 + b, y_1 ~ a x_1^2 + b x_1 + c, y_1 ~ a b^{x_1}.
 
 ## Desmos segment
 1. Click the + at the top left of the expression list and choose table. Students see a table with headers x_1 and y_1.
-2. Enter x_1: 0, 1, 2, 3 and y_1: 1, 0, 3, 10 (press Enter to move down a row). Four points appear on the graph.
+2. Enter x_1: 0, 1, 2, 3 and y_1: 2, 1, 6, 17 (press Enter to move down a row). Four points appear on the graph.
 3. On a new line type: `y_1~ax_1^2+bx_1+c`. Keystrokes: y, underscore, 1, right arrow, tilde, a, x, underscore, 1, right arrow, caret, 2, right arrow, +b, x, underscore, 1, right arrow, +c.
    Students see a parabola through all four points and, below the line, a = 2, b = -3, c = 1 and R^2 = 1.
-4. New line: `2(6)^2-3(6)+1`. Students see = 55.
+4. New line: `3(6)^2-4(6)+2`. Students see = 86.
 5. For the linear demo the line is `y_1~mx_1+b` (shows m = 3, b = 5, r^2 = 1). For an exponential the line is `y_1~ab^{x_1}` (type b, caret, x, underscore, 1).
 
 ## Practice prompt
