@@ -108,13 +108,9 @@ class Drafts:
         self.root = Path(root)
         self.content = Path(content)
         self.errors = []
-        self.warnings = []
 
     def err(self, where, msg):
         self.errors.append(f"{where}: {msg}")
-
-    def warn(self, where, msg):
-        self.warnings.append(f"{where}: {msg}")
 
     # ---- reference data ----
     def load_refs(self):
@@ -135,7 +131,7 @@ class Drafts:
             taken |= {q.get("slug") for q in json.loads(f.read_text(encoding="utf-8")).get("questions") or []}
         self.taken = taken
 
-    # ---- trap codes must fit the section (warning for now; an error once the open PRs are clean) ----
+    # ---- trap codes must fit the section ----
     def trap_fits(self, code, skill_id):
         """A trap code fits a skill when its traps.csv row lists that skill, or another skill of the same section
         on a compatible test (the same test, or a BOTH skill, which covers ACT and SAT). Strategy units (U00, U90,
@@ -152,7 +148,7 @@ class Drafts:
         if not self.trap_fits(code, skill_id):
             sk = self.skills[skill_id]
             fits = sorted({f"{o['test']}-{o['section']}" for o in (self.skills.get(s) for s in self.trap_skills[code]) if o})
-            self.warn(where, f"trap code {code!r} is for {', '.join(fits) or 'no listed'} skills, "
+            self.err(where, f"trap code {code!r} is for {', '.join(fits) or 'no listed'} skills, "
                              f"not {sk['test']}-{sk['section']} ({skill_id})")
 
     # ---- one question ----
@@ -430,10 +426,6 @@ def main(argv=None):
     a = ap.parse_args(argv)
     d = Drafts(a.root, a.content)
     files = d.run()
-    if d.warnings:
-        print("Warning: trap codes from another section (not yet an error):")
-        print("\n".join(f"  {w}" for w in d.warnings))
-        print(f"{len(d.warnings)} warning(s)")
     if d.errors:
         print("\n".join(d.errors))
         print(f"{len(d.errors)} problem(s) in {len(files)} draft lesson(s)")

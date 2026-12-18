@@ -1,0 +1,221 @@
+{
+  "unit_id": "BOTH-MATH-U10",
+  "skill_id": "BOTH-MATH-U10-S08",
+  "lesson_slug": "both-math-scale-factors-and-their-effect-on-area-and-volume",
+  "questions": [
+    {
+      "slug": "both-math-u10-s08-check-area",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Areas of similar figures scale by the square of the side ratio, so 3^2 = 9 and 10 x 9 = 90. Choice 30 multiplies by the side ratio alone, and 270 uses the cube, which applies to volume."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "For similar figures, area scales by the square of the length ratio: 3^2 = 9, and 9 x 10 = 90. 30 uses the length ratio alone. 270 cubes the ratio, which is how volume scales, not area."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s08-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "forgot_square"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "Volume scales by the cube of the length factor: 2^3 = 8, and (1/2)^3 = 1/8 for the halved cube. Area scales by the square, so tripling a square's side gives 3^2 = 9. Circumference is a length, so it simply scales by 5; 25 would be the area factor, a tempting distractor."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "Volume scales with the cube of the factor: 2^3 = 8 and (1/2)^3 = 1/8. Area scales with the square: 3^2 = 9. Circumference is linear in the radius, so it is multiplied by 5, not 25. 25 and 1/2 are left over."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s08-check-map",
+      "key": [
+        "24"
+      ],
+      "solver_a": {
+        "answer": "24",
+        "work": "Each map centimeter is 2 km, so each square centimeter covers 2 x 2 = 4 square km. Then 6 x 4 = 24; the trap answer 12 forgets to square the scale."
+      },
+      "solver_b": {
+        "answer": "24",
+        "work": "Length scales by 2 km per cm, so area scales by 2^2 = 4 square km per square cm. 6 x 4 = 24. The tempting 12 uses the linear factor for an area."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s08-check-tap",
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "wrong_operation"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "Surface area is two-dimensional, so tripling the edges multiplies it by 3^2 = 9, while volume goes up by 3^3 = 27. The second 27 is correct, so the first 27 (surface area) is the one to change to 9; 3 would be the factor for edge length only."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "Surface area scales with the square of the edge factor: 3^2 = 9, so the first '27' is wrong. Volume scales with the cube, 3^3 = 27, so the second '27' stays. Choosing '3' would treat area as linear."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s08-m-area-to-length",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Area ratio 45/20 = 9/4, so the length ratio is sqrt(9/4) = 3/2. The larger width is 4 x 3/2 = 6. Choice 9 applies the area ratio directly to a length."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Area ratio 45/20 = 9/4, so the length scale is sqrt(9/4) = 3/2, and the width is 4 x 3/2 = 6. Choice 9 uses the area ratio as if it were the linear scale (4 x 9/4)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s08-m-volume-to-length",
+      "key": [
+        "20"
+      ],
+      "solver_a": {
+        "answer": "20",
+        "work": "Same material means volume ratio 250/54 = 125/27, so the height ratio is the cube root, 5/3. Height = 12 x 5/3 = 20; using the volume ratio straight would wrongly give about 55."
+      },
+      "solver_b": {
+        "answer": "20",
+        "work": "For similar solids, volume ratio is the cube of the length ratio: 250/54 = 125/27, so the length ratio is 5/3. Height = 12 x 5/3 = 20. Using the volume ratio directly would wrongly give about 55.6."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s08-m-photo",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "New sides are 4 x 2.5 = 10 and 6 x 2.5 = 15, giving 10 x 15 = 150 square inches. Choice 60 multiplies the original 24 by 2.5 only once instead of by 2.5^2 = 6.25."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "New sides are 4 x 2.5 = 10 and 6 x 2.5 = 15, so the area is 150. Equivalently 24 x 2.5^2 = 150. 60 multiplies the area by 2.5 only once, and 375 multiplies it by 2.5 cubed."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s08-m-percent",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Each dimension becomes 1.1 times larger, so volume is multiplied by 1.1^3 = 1.331, a 33.1% increase. 30% wrongly adds the three 10% increases, and 21% is the area result 1.1^2."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Volume multiplies all three lengths: 1.1 x 1.1 x 1.1 = 1.331, which is about a 33.1% increase. 30% wrongly adds 10% three times, and 21% is the increase for area (two dimensions)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s08-m-model",
+      "key": [
+        "60"
+      ],
+      "solver_a": {
+        "answer": "60",
+        "work": "Lengths scale by 20 from model to real car, so surface area scales by 20^2 = 400. Then 0.15 x 400 = 60 square meters; multiplying by 20 alone would give only 3."
+      },
+      "solver_b": {
+        "answer": "60",
+        "work": "Areas scale by the square of the length scale: 20^2 = 400, so the real area is 0.15 x 400 = 60 square meters. Multiplying by 20 alone (3) would treat area like length."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s08-m-cylinder",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "V = pi r^2 h, so doubling r multiplies volume by 4 and halving h multiplies by 1/2, giving 4 x 1/2 = 2. Choice 4 forgets the halved height."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "V = pi r^2 h; new volume = pi (2r)^2 (h/2) = 4 * 1/2 * pi r^2 h = 2 times the original. Choice 4 forgets the height was halved; 8 cubes the doubling."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

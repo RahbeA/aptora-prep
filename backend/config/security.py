@@ -5,6 +5,7 @@ production values are checked whatever DEBUG the test run uses.
 """
 import functools
 import ipaddress
+import logging
 
 from django.conf import settings
 
@@ -96,12 +97,25 @@ def csp_allow(**extra):
     return decorate
 
 
+log = logging.getLogger(__name__)
+ON, OFF = {"1", "true", "yes", "on"}, {"0", "false", "no", "off"}
+
+
+def env_flag(env, name: str, default: str = "1") -> bool:
+    """A yes/no setting that fails closed: only "0", "false", "no" or "off" (any case) turn it off. Empty or unset
+    uses `default`. Any other value turns it on and logs a warning, since it was probably a typo."""
+    raw = str(env.get(name) or "").strip().lower() or str(default).strip().lower()
+    if raw not in ON | OFF:
+        log.warning("%s=%r isn't a recognized yes/no value; treating it as on", name, raw[:20])
+    return raw not in OFF
+
+
 def production_settings(env, firebase_auth_domain: str = "") -> dict:
     """Settings applied when DEBUG is off. `env` is a mapping such as os.environ."""
     return {
         # Railway terminates TLS and forwards X-Forwarded-Proto.
         "SECURE_PROXY_SSL_HEADER": ("HTTP_X_FORWARDED_PROTO", "https"),
-        "SECURE_SSL_REDIRECT": env.get("SECURE_SSL_REDIRECT", "1") == "1",
+        "SECURE_SSL_REDIRECT": env_flag(env, "SECURE_SSL_REDIRECT"),
         # Railway's health check calls over plain HTTP inside its network.
         "SECURE_REDIRECT_EXEMPT": [r"^healthz$"],
         "SECURE_HSTS_SECONDS": int(env.get("SECURE_HSTS_SECONDS", str(60 * 60 * 24 * 365))),

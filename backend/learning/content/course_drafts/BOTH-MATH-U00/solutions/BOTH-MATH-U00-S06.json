@@ -1,0 +1,206 @@
+{
+  "unit_id": "BOTH-MATH-U00",
+  "skill_id": "BOTH-MATH-U00-S06",
+  "lesson_slug": "both-math-sliders-for-what-value-of-k-and-solution-count-questions",
+  "questions": [
+    {
+      "slug": "both-math-u00-s06-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "work": "One crossing = one solution; parallel = none; same line = infinitely many."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "work": "One crossing: one solution; parallel: none; same line: infinitely many."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s06-check-exact",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Typing -3 sets k exactly; dragging gives only approximately -3."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Typing -3 exactly is reliable; dragging only gets close."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s06-check-order",
+      "key": {
+        "order": [
+          2,
+          4,
+          0,
+          3,
+          1
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            2,
+            4,
+            0,
+            3,
+            1
+          ]
+        },
+        "work": "Type the equation with k, add slider, drag to explore, type each choice into the slider box, pick the one that fits."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            2,
+            4,
+            0,
+            3,
+            1
+          ]
+        },
+        "work": "Type the equation, add slider, drag to explore, type each choice exactly, pick the one that works."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s06-check-k",
+      "key": [
+        "3"
+      ],
+      "solver_a": {
+        "answer": "3",
+        "work": "No solution needs parallel lines: same slope 3 with different intercepts (5 vs -1), so k = 3."
+      },
+      "solver_b": {
+        "answer": "3",
+        "work": "No solution needs equal slopes and different intercepts: k = 3 (5 != -1)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s06-mastery-1",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Second equation / 2.5 gives 2x + 4y = 6, identical when k = 4."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Second equation is 2.5 times the first: 2(2.5) = 5, 6(2.5) = 15, so k(2.5) = 10, k = 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s06-mastery-2",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Discriminant 144 - 8c < 0 needs c > 18; only 24 works."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Discriminant 144 - 8c < 0 means c > 18; only 24 works."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s06-mastery-3",
+      "key": [
+        "-8"
+      ],
+      "solver_a": {
+        "answer": "-8",
+        "work": "x^2-6x+(1-k) = 0 with one root: 36 - 4(1-k) = 0, k = -8."
+      },
+      "solver_b": {
+        "answer": "-8",
+        "work": "x^2 - 6x + (1 - k) = 0 needs discriminant 36 - 4(1 - k) = 0, so k = -8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s06-mastery-4",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Parallel when k/3 = -4/2, so k = -6; constants 7 vs 6 not proportional (7/6 != -2), so no solution."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Parallel: k/3 = -4/2, k = -6; constants 7 vs 6(-2)=-12 differ, so no solution."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s06-mastery-5",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "With k = 7, the second equation is exactly twice the first: same line, infinitely many solutions."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "With k = 7, the second equation is exactly twice the first: same line."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

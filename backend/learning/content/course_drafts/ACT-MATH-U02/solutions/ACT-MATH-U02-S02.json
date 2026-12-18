@@ -1,0 +1,194 @@
+{
+  "unit_id": "ACT-MATH-U02",
+  "skill_id": "ACT-MATH-U02-S02",
+  "lesson_slug": "act-math-composite-functions",
+  "questions": [
+    {
+      "slug": "act-math-u02-s02-check-order",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "g(3) = 9 - 2 = 7, f(7) = 14 + 7 = 21."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "g(3) = 9 - 2 = 7, f(7) = 14 + 7 = 21."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s02-check-value",
+      "key": [
+        "8"
+      ],
+      "solver_a": {
+        "answer": "8",
+        "work": "r(-10) = 6 - (-10) = 16, s(16) = 8."
+      },
+      "solver_b": {
+        "answer": "8",
+        "work": "r(-10) = 6 + 10 = 16, s(16) = 8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s02-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "m(k(x)) = (x-3)^2 = x^2 - 6x + 9; k(m(x)) = x^2 - 3; k(k(x)) = (x-3) - 3 = x - 6."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "m(k(x)) = (x - 3)^2 = x^2 - 6x + 9; k(m(x)) = x^2 - 3; k(k(x)) = x - 6."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s02-check-fix",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "distribution_error"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "5(x + 2) = 5x + 10; the 5 must multiply the 2 as well."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "5(x + 2) = 5x + 10; the 5 must multiply the 2 as well."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s02-m-solve",
+      "key": [
+        "5"
+      ],
+      "solver_a": {
+        "answer": "5",
+        "work": "u(v(a)) = 3(a + 6) - 8 = 3a + 10 = 25, so a = 5."
+      },
+      "solver_b": {
+        "answer": "5",
+        "work": "u(v(a)) = 3(a + 6) - 8 = 3a + 10 = 25, so a = 5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s02-m-decompose",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Inner function g(x) = 5x + 9 then outer f(x) = sqrt(x) gives sqrt(5x + 9). Choice A gives 5sqrt(x)+9; C gives sqrt(5x+45); D gives sqrt(5x)+9."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Inner g(x) = 5x + 9, outer f(x) = sqrt(x) gives sqrt(5x + 9). Choice C gives sqrt(5x + 45); D gives sqrt(5x) + 9."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s02-m-abs",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "w(1) = |1 - 4| = 3, z(3) = 9 + 2 = 11."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "w(1) = |1 - 4| = 3, z(3) = 11."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s02-m-self",
+      "key": [
+        "52"
+      ],
+      "solver_a": {
+        "answer": "52",
+        "work": "t(2) = 4 + 3 = 7, t(7) = 49 + 3 = 52."
+      },
+      "solver_b": {
+        "answer": "52",
+        "work": "t(2) = 7, t(7) = 49 + 3 = 52."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s02-m-domain",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "n(c(x)) = 1/((x+3) - 2) = 1/(x + 1), undefined at x = -1."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "n(c(x)) = 1/(x + 3 - 2) = 1/(x + 1), undefined at x = -1."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

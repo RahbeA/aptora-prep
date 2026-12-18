@@ -1,0 +1,228 @@
+{
+  "unit_id": "BOTH-MATH-U02",
+  "skill_id": "BOTH-MATH-U02-S01",
+  "lesson_slug": "both-math-slope-from-points-graphs-and-tables",
+  "questions": [
+    {
+      "slug": "both-math-u02-s01-check-points",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Slope = (6 - (-4))/(8 - 3) = 10/5 = 2."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Slope = (6 - (-4))/(8 - 3) = 10/5 = 2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s01-check-lines",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "work": "Horizontal line has slope 0. (0,0) to (4,2): 2/4 = 1/2. (0,5) to (2,1): (1-5)/2 = -2."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "work": "Horizontal line has slope 0. (0,0)-(4,2): 2/4 = 1/2. (0,5)-(2,1): (1-5)/2 = -2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s01-check-rate-tap",
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "wrong_quantity"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "Slope = (205 - 85)/(4 - 1) = 120/3 = 40 dollars per hour, not 51.25 (which is 205/4)."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "Slope = (205 - 85)/(4 - 1) = 120/3 = $40 per hour. $51.25 is 205/4, which ignores the fixed fee."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s01-check-order-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "Use the same order as the y's: -2 - 4 = -6, so the slope is 3/(-6) = -1/2",
+        "trap": "sign_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Change in x must use the same order: -2 - 4 = -6, so slope = 3/(-6) = -1/2."
+        },
+        "work": "Step 0 took y2 - y1 using (-2, 9) as point 2, so x must be -2 - 4 = -6. Step 1 reversed the order, giving the wrong sign."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Change in x must match the order used for y: -2 - 4 = -6, so slope = 3/(-6) = -1/2."
+        },
+        "work": "Step 0 used 9 - 6 (second point minus first), so x must be -2 - 4 = -6, not 4 - (-2). Correct slope is -1/2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s01-mastery-missing",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "(11 - k)/(5 - 1) = 3/2, so 11 - k = 6 and k = 5."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "(11 - k)/(5 - 1) = 3/2 gives 11 - k = 6, so k = 5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s01-mastery-context",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Slope = (67 - 34)/(5 - 2) = 33/3 = 11 dollars per hour."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Slope = (67 - 34)/(5 - 2) = 33/3 = 11 dollars per hour."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s01-mastery-table",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Slope = (3 - 9)/(2 - (-2)) = -6/4 = -3/2."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Slope = (3 - 9)/(2 - (-2)) = -6/4 = -3/2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s01-mastery-collinear",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Slope from (0,4) to (3,10) is 2, so at x = 6, t = 4 + 2(6) = 16."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Slope from (0,4) to (3,10) is 2, so t = 4 + 2(6) = 16."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s01-mastery-graph",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Falls 5 (rise -5) over run 2: slope = -5/2."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Falls 5 (rise -5) over run 2: slope = -5/2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s01-mastery-units",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Change = 1,150 - 1,450 = -300 m over 2.5 hours = -120 m per hour, so down 120 m/h."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Change = 1150 - 1450 = -300 m over 2.5 hours = -120 m per hour, so down 120 m/h."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s01-mastery-slope-spr",
+      "key": [
+        "2"
+      ],
+      "solver_a": {
+        "answer": "2",
+        "work": "Slope = (7 - (-5))/(0 - (-6)) = 12/6 = 2."
+      },
+      "solver_b": {
+        "answer": "2",
+        "work": "Slope = (7 - (-5))/(0 - (-6)) = 12/6 = 2."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "unit_id": "BOTH-MATH-U05",
+  "skill_id": "BOTH-MATH-U05-S02",
+  "lesson_slug": "both-math-the-quadratic-formula-and-the-discriminant",
+  "questions": [
+    {
+      "slug": "both-math-u05-s02-check-discriminant",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "b^2 - 4ac = 25 - 4(2)(-3) = 25 + 24 = 49."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "(-5)^2 - 4(2)(-3) = 25 + 24 = 49."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s02-check-count-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "work": "x^2 - 6x + 9: D = 36 - 36 = 0, one. x^2 + 3x + 7: D = 9 - 28 < 0, none. x^2 + 3x - 7: D = 9 + 28 > 0, two."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "work": "Discriminants: 36 - 36 = 0 (one); 9 - 28 < 0 (none); 9 + 28 > 0 (two)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s02-check-minus-b-tap",
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "sign_error"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "The formula uses -b = -9: x = (-9 ± sqrt(81 - 80))/8 = (-9 ± 1)/8."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "x = (-b ± sqrt(b^2 - 4ac))/(2a) with b = 9 gives -9; discriminant 81 - 80 = 1 checks."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s02-check-c-sign-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "16 - 4(1)(-3) = 16 + 12 = 28, so x = (-4 ± √28)/2 = -2 ± √7",
+        "trap": "sign_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Discriminant = 16 - 4(1)(-3) = 16 + 12 = 28, so x = -2 ± sqrt7."
+        },
+        "work": "With c = -3, -4ac = +12, so the discriminant is 28, not 4."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Discriminant = 16 - 4(1)(-3) = 16 + 12 = 28."
+        },
+        "work": "With c = -3, -4ac = +12, so the discriminant is 28 and x = -2 ± sqrt7."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s02-mastery-solve",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "x = (8 ± sqrt(64 - 44))/2 = (8 ± 2sqrt5)/2 = 4 ± sqrt5."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "x = (8 ± sqrt(64 - 44))/2 = (8 ± 2sqrt5)/2 = 4 ± sqrt5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s02-mastery-one",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "D = 144 - 4(9)(4) = 0, so one real solution (x = 2/3; it is (3x - 2)^2)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Discriminant 144 - 144 = 0; (3x - 2)^2 = 0, one real solution."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s02-mastery-none-k",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "No real solutions needs 36 - 4k < 0, so k > 9. Only 10 works (9 gives one solution)."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Need 36 - 4k < 0, so k > 9. Only 10 works."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s02-mastery-sum",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Sum = -b/a = 7/2 (roots 9/2 and -1)."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Sum = -b/a = 7/2 (roots 9/2 and -1)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s02-mastery-crossings",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "D = 9 - 4(-2)(4) = 9 + 32 = 41 > 0, so two crossings."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Discriminant 9 + 32 = 41 > 0, two x-intercepts."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s02-mastery-larger",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "x = (4 ± sqrt(16 + 112))/8 = (4 ± 8sqrt2)/8 = (1 ± 2sqrt2)/2; the larger is (1 + 2sqrt2)/2."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "x = (4 ± sqrt(16 + 112))/8 = (4 ± 8sqrt2)/8 = (1 ± 2sqrt2)/2; larger is (1 + 2sqrt2)/2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s02-mastery-spr",
+      "key": [
+        "4/3",
+        "1.333",
+        "1.334"
+      ],
+      "solver_a": {
+        "answer": "4/3",
+        "work": "3x^2 + 2x - 8 = (3x - 4)(x + 2) = 0, so x = 4/3 or -2. Positive: 4/3."
+      },
+      "solver_b": {
+        "answer": "4/3",
+        "work": "(3x - 4)(x + 2) = 0, so x = 4/3 or -2; positive is 4/3."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

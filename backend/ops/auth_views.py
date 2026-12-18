@@ -217,7 +217,7 @@ class EmailConfirmView(SettingsView):
 
     def post(self, request):
         admin = self.admin
-        code = "".join(c for c in str(request.data.get("code") or "") if c.isdigit())
+        code = "".join(c for c in str(request.data.get("code") or "") if c in "0123456789")
         if not admin.pending_email or not admin.email_code_expires or timezone.now() > admin.email_code_expires:
             return Response({"detail": "The code expired. Start the change again."}, status=400)
         if hashlib.sha256(code.encode()).hexdigest() != admin.email_code:

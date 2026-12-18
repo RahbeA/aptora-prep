@@ -396,7 +396,7 @@
       "difficulty": 3,
       "est_seconds": 60,
       "prompt": "A student works out the author's attitude toward octopuses. Which step is wrong?",
-      "explanation": "Step 3 judges the tone from the first sentence alone. Read as a whole, the passage admires octopuses (\"a little admiration\") and urges caution about reading human traits into them.",
+      "explanation": "Step 2 collects the right evidence, but Step 3 ignores most of it and names the tone from the playful first line alone. The evidence points to admiration (\"a little admiration\") plus caution about reading human traits into octopuses (\"we should be careful\"), not mockery.",
       "data": {
         "setup": {
           "quote": "Octopuses have a talent for embarrassing their keepers. Aquariums report animals that unscrew jar lids from the inside, squirt water at staff members they seem to dislike, and slip out of their tanks at night. In 2016, an octopus named Inky escaped from the National Aquarium of New Zealand, apparently by squeezing through a gap at the top of his tank, crossing the floor and sliding down a drainpipe to the sea. It is hard to read such stories without a little admiration. An octopus has around 500 million neurons, and about two thirds of them are in its arms rather than its head. Still, we should be careful about what we conclude. An animal that solves a puzzle is not necessarily thinking the way we do, and calling an octopus \"clever\" or \"mischievous\" may tell us more about ourselves than about the octopus. The honest answer is that its mind is built so differently from ours that we are only beginning to learn which questions to ask."
@@ -408,7 +408,7 @@
           },
           {
             "t": "Collect the evidence.",
-            "m": "\"embarrassing their keepers\""
+            "m": "\"embarrassing their keepers\", \"a little admiration\" and \"we should be careful about what we conclude\""
           },
           {
             "t": "Name it.",
@@ -422,7 +422,7 @@
       },
       "key": {
         "wrong_step": 2,
-        "fix": "Admiring but cautious, based on \"a little admiration\" and \"we should be careful.\"",
+        "fix": "Admiring but cautious: the evidence shows admiration (\"a little admiration\") and caution (\"we should be careful\"), not mockery.",
         "trap": "wrong_part"
       }
     },

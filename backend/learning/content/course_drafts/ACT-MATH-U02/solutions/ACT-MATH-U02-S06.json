@@ -1,0 +1,182 @@
+{
+  "unit_id": "ACT-MATH-U02",
+  "skill_id": "ACT-MATH-U02-S06",
+  "lesson_slug": "act-math-arithmetic-and-geometric-sequences-and-series",
+  "questions": [
+    {
+      "slug": "act-math-u02-s06-check-sixth-term",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Ratio 3: a_6 = 4(3^5) = 4(243) = 972."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "r = 3, so a_6 = 4(3^5) = 4(243) = 972."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s06-check-falling",
+      "key": [
+        "-16"
+      ],
+      "solver_a": {
+        "answer": "-16",
+        "work": "a_12 = 50 + 11(-6) = 50 - 66 = -16."
+      },
+      "solver_b": {
+        "answer": "-16",
+        "work": "a_12 = 50 + 11(-6) = 50 - 66 = -16."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s06-check-spot-sum",
+      "key": {
+        "wrong_step": 1,
+        "fix": "Term 20 is 19 steps after term 1: a_20 = 2 + 19(3) = 59, so S_20 = 20(2 + 59) / 2 = 610.",
+        "trap": "off_by_one"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "a_20 = 2 + 19(3) = 59"
+        },
+        "work": "The nth term uses n - 1 differences; then S_20 = 20(2 + 59)/2 = 610."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "a_20 = 2 + 19(3) = 59, so S_20 = 20(2 + 59)/2 = 610."
+        },
+        "work": "The nth term uses (n-1)d, not nd, so a_20 is 59, not 62."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s06-check-order",
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "Find d = 4, then a_20 = 83, plug into the sum formula, simplify to 900."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "Find d = 4, then a_20 = 83, then plug into n(a_1 + a_n)/2, then simplify to 900."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s06-m-jar",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "25 + 29(15) = 25 + 435 = 460 (week 1 plus 29 later weeks)."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Week 30 total = 25 + 29(15) = 25 + 435 = 460."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s06-m-geo-sum",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "S_8 = 3(2^8 - 1)/(2 - 1) = 3(255) = 765."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "S_8 = 3(2^8 - 1)/(2 - 1) = 3(255) = 765."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s06-m-first-term",
+      "key": [
+        "4"
+      ],
+      "solver_a": {
+        "answer": "4",
+        "work": "r^2 = 108/12 = 9, r = 3, so a_1 = 12/3 = 4."
+      },
+      "solver_b": {
+        "answer": "4",
+        "work": "a_4/a_2 = r^2 = 108/12 = 9, so r = 3 (positive terms) and a_1 = 12/3 = 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s06-m-infinite",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "18/(1 - r) = 27 gives 1 - r = 2/3, r = 1/3."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "18/(1 - r) = 27, so 1 - r = 2/3 and r = 1/3 (|r| < 1, as required)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s06-m-count",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "n = (143 - 7)/4 + 1 = 34 + 1 = 35."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "n = (143 - 7)/4 + 1 = 34 + 1 = 35."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s06-m-bounce",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "81(2/3)^4 = 81(16/81) = 16 feet."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Height after 4th bounce = 81(2/3)^4 = 81(16/81) = 16 feet."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

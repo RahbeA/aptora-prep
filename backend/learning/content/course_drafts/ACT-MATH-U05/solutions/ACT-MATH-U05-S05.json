@@ -1,0 +1,207 @@
+{
+  "unit_id": "ACT-MATH-U05",
+  "skill_id": "ACT-MATH-U05-S05",
+  "lesson_slug": "act-math-normal-distributions",
+  "questions": [
+    {
+      "slug": "act-math-u05-s05-check-z",
+      "key": [
+        "2.5"
+      ],
+      "solver_a": {
+        "answer": "2.5",
+        "work": "z = (52.5 - 40)/5 = 2.5."
+      },
+      "solver_b": {
+        "answer": "2.5",
+        "work": "z = (52.5 - 40)/5 = 12.5/5 = 2.5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s05-check-half",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "150 to 162 is mean to 1 SD above, about 34%."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "150 to 162 is the mean to 1 SD above, about half of 68% = 34%."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s05-check-below",
+      "key": {
+        "wrong_step": 2,
+        "fix": "Below the mean is 50%, and 34% of that lies between 85 and 100, so below 85 is 50% - 34% = 16%.",
+        "trap": "wrong_operation"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "Below 85 = 50% - 34% = 16%"
+        },
+        "work": "Below the mean is 50%; subtract the 34% between 85 and 100 to get about 16%."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "Below 85 = 50% - 34% = 16%"
+        },
+        "work": "z = -1 and 34% between 85 and 100 are right. Below 85 is the lower half minus that 34%: 50 - 34 = 16%, not 84%."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s05-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "one_sided_band"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "68-95-99.7 rule: within 1 SD 68%, within 2 SD 95%, mean to +1 SD 34%, above +2 SD (100 - 95)/2 = 2.5%."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "68-95-99.7 rule: within 1 SD 68%, within 2 SD 95%, mean to +1 SD 34%, above +2 SD (100 - 95)/2 = 2.5%."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s05-mastery-compare",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Ana z = (82 - 74)/4 = 2; Ben z = (90 - 80)/8 = 1.25, so Ana did better relatively."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Ana z = (82 - 74)/4 = 2; Ben z = (90 - 80)/8 = 1.25. Ana is further above her mean in SD units."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s05-mastery-bulbs",
+      "key": [
+        "50"
+      ],
+      "solver_a": {
+        "answer": "50",
+        "work": "1,400 is 2 SD above the mean; about 2.5% are above, and 0.025 x 2000 = 50."
+      },
+      "solver_b": {
+        "answer": "50",
+        "work": "1,400 is 2 SD above the mean; about 2.5% lie above that; 0.025(2000) = 50."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s05-mastery-spread",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Same mean, larger SD for Q, so Q's curve is wider and flatter."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Same center, larger SD for Q means Q is more spread out, so its curve is wider and flatter (area stays 1)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s05-mastery-range",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "95% is within 2 SD: 64 ± 5 gives 59 and 69."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "95% is within 2 SD: 64 +/- 2(2.5) = 59 to 69."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s05-mastery-value",
+      "key": [
+        "21"
+      ],
+      "solver_a": {
+        "answer": "21",
+        "work": "x = 30 + (-1.5)(6) = 21."
+      },
+      "solver_b": {
+        "answer": "21",
+        "work": "x = 30 + (-1.5)(6) = 30 - 9 = 21."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

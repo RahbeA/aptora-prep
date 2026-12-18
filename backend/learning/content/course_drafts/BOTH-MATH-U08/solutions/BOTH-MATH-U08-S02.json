@@ -1,0 +1,185 @@
+{
+  "unit_id": "BOTH-MATH-U08",
+  "skill_id": "BOTH-MATH-U08-S02",
+  "lesson_slug": "both-math-spread-range-standard-deviation-and-outliers",
+  "questions": [
+    {
+      "slug": "both-math-u08-s02-check-raise",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Adding a constant shifts the mean by 2 but leaves spread unchanged."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Adding a constant shifts the mean by 2 but leaves spread (SD) unchanged."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s02-check-order",
+      "key": {
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "trap": "spread_misjudged"
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "work": "All have mean 10. Deviations: all 0; (1,0,0,1); (5,0,0,5); (9,4,4,9). Spread increases in that order."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "work": "All have mean 10; deviations: all 0; 1,0,0,1; 5,0,0,5; 9,4,4,9. So SD increases in the given order."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s02-check-range",
+      "key": [
+        "19"
+      ],
+      "solver_a": {
+        "answer": "19",
+        "work": "Range with 40: 40-8 = 32; without: 21-8 = 13; decrease 19."
+      },
+      "solver_b": {
+        "answer": "19",
+        "work": "Range 40 - 8 = 32 becomes 21 - 8 = 13; decrease 19."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s02-check-tap",
+      "key": {
+        "segment": 3,
+        "option": 0,
+        "trap": "transform_spread"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 3,
+          "option": 0
+        },
+        "work": "Multiplying by 3 multiplies range and standard deviation by 3, so 'doesn't change' is wrong; range part is correct."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 3,
+          "option": 0
+        },
+        "work": "Multiplying every value by 3 multiplies all spread measures by 3, so the SD is multiplied by 3 too; the range part is already correct."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s02-m-fence",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "IQR = 16, 1.5*IQR = 24; fences 18 and 82. Only 84 is outside (20 and 80 are inside, 24 is inside)."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "IQR = 16, 1.5*IQR = 24; fences 18 and 82. Only 84 is outside."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s02-m-remove",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Removing a low outlier raises the mean and reduces spread."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "34 is a low outlier: removing it raises the mean and reduces spread, so SD decreases."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s02-m-new-max",
+      "key": [
+        "19"
+      ],
+      "solver_a": {
+        "answer": "19",
+        "work": "Minimum stays 3, so max = 3 + 16 = 19."
+      },
+      "solver_b": {
+        "answer": "19",
+        "work": "Minimum stays 3; range 16 means max = 19, which is greater than 12."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s02-m-convert",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "SD scales by 1.8 and ignores +32: 1.8*5 = 9."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Adding 32 does not affect SD; multiplying by 1.8 gives 5 * 1.8 = 9."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s02-m-apples",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Q's weights spread far from 150 with many near the ends, so Q has larger SD; equal means say nothing about SD."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Q's weights are spread widely with many near the extremes, so Q has the larger SD; same mean says nothing about spread."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s02-m-largest-ok",
+      "key": [
+        "45"
+      ],
+      "solver_a": {
+        "answer": "45",
+        "work": "IQR = 12, upper fence = 27 + 18 = 45; 45 itself is not an outlier."
+      },
+      "solver_b": {
+        "answer": "45",
+        "work": "IQR = 12, 1.5*IQR = 18; upper fence 27 + 18 = 45, and 45 itself is not an outlier."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

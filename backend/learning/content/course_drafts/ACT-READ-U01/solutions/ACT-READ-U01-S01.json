@@ -1,0 +1,208 @@
+{
+  "unit_id": "ACT-READ-U01",
+  "skill_id": "ACT-READ-U01-S01",
+  "lesson_slug": "act-read-sequence-of-events",
+  "questions": [
+    {
+      "slug": "act-read-u01-s01-check-nora-first",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Order: found letter (March), second letter (May), mother calls Ruth, then waiting on platform (now). Finding the letter is first."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "She found the letter in March, before her reply, the second letter in May, the call and the train."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u01-s01-check-nora-order",
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "trap": "contradicts_text"
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "Reply left in book, then second letter in May, then mother calls library and Ruth, then present: waiting for the train."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "Reply left in book, then six weeks later the second letter, then mother calls library and Ruth, then the platform wait (present)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u01-s01-check-bridge-before",
+      "key": {
+        "sentences": [
+          0,
+          1
+        ],
+        "trap": "contradicts_text"
+      },
+      "solver_a": {
+        "answer": {
+          "sentences": [
+            1
+          ]
+        },
+        "work": "Work started in 1870, and John Roebling died 'before construction had even begun,' so his death came first. The 1869 foot injury sentence would also work; the caisson sentences describe events during construction."
+      },
+      "solver_b": {
+        "answer": {
+          "sentences": [
+            0,
+            1
+          ]
+        },
+        "work": "Construction began in 1870 ('Work started in 1870'). Sentence 0 (the 1869 survey accident) and sentence 1 ('He died ... before construction had even begun') both describe events before that. Sentences 2 to 8 describe the start of work or later."
+      },
+      "agree": true,
+      "notes": "Reworded in this PR. The old index 2 (\"His son Washington took charge, and work started in 1870\") could be argued as before work started. It now reads \"Work started in 1870, with his son Washington in charge,\" so only indexes 0 and 1 describe events before work began. The key [0, 1] is unchanged. This is a fresh two-solver solve of the reworded question, and both answers are graded correct."
+    },
+    {
+      "slug": "act-read-u01-s01-check-paper-mistake",
+      "key": {
+        "wrong_step": 1,
+        "fix": "Soak the strips overnight, then blend them into pulp and stir it into a tub of water.",
+        "trap": "contradicts_text"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "The strips were soaked overnight first, then the soggy strips were blended into pulp."
+        },
+        "work": "The passage says the strips soaked overnight on Monday and the soggy strips were blended on Tuesday; the student reversed soaking and blending."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Soak the strips overnight, then blend the soggy strips into pulp."
+        },
+        "work": "The passage says the strips were soaked overnight on Monday and blended when soggy on Tuesday; the student reversed soaking and blending."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u01-s01-check-bridge-after",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Washington fell ill by 1872, and then he 'watched the work through a telescope' while Emily carried his instructions. The injury, John's death and the start of work in 1870 all came before his illness."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Washington was ill 'by 1872.' Afterward, he watched through a telescope 'while his wife, Emily Warren Roebling, carried his instructions to the engineers.' The foot injury (1869), John's death (1869) and the start of work (1870) all came before 1872."
+      },
+      "agree": true,
+      "notes": "Re-solved because the shared passage was reworded in this PR (see bridge-before). The key is unchanged."
+    },
+    {
+      "slug": "act-read-u01-s01-mastery-nora-begin",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "It opens on the platform waiting for the train (the present, near the end), then flashes back to March."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "It opens on the train platform (the latest moment in time) and then flashes back to March."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u01-s01-mastery-nora-gap",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "'For six weeks, nothing happened' after she left her reply."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "'For six weeks, nothing happened.'"
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u01-s01-mastery-nora-call",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "The mother called after the May letter invited Nora, and the trip is happening now."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "The call happened after the May letter and before the trip now underway."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u01-s01-mastery-bridge-list",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "John was injured in 1869, work started in 1870, Washington fell ill by 1872, and the bridge opened in 1883. The third choice puts his illness before work began, but he caught caisson disease working in the caissons."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Dates in the passage: John is injured in 1869, work starts in 1870, Washington falls ill by 1872, and the bridge opens in 1883. B puts the start of work before the injury. C puts Washington's illness before the start of construction, which is wrong because he got sick working in the caissons."
+      },
+      "agree": true,
+      "notes": "Re-solved because the shared passage was reworded in this PR (see bridge-before). The key is unchanged."
+    },
+    {
+      "slug": "act-read-u01-s01-mastery-paper-next",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Right after stirring the pulp in, 'Then came the part...' they slid the screen in and lifted it out level."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Right after the pulp went into the tub, they slid the framed screen in and lifted it out level."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u01-s01-mastery-paper-day",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Pulp and screening happened Tuesday, and the sheets dried over Wednesday and Thursday, so pressing most likely happened Tuesday."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Pulp was made Tuesday and the screening/pressing followed; sheets dried Wednesday and Thursday, so pressing was most likely Tuesday."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "unit_id": "ACT-MATH-U02",
+  "skill_id": "ACT-MATH-U02-S10",
+  "lesson_slug": "act-math-the-binomial-theorem",
+  "questions": [
+    {
+      "slug": "act-math-u02-s10-check-pascal",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Row 5 of Pascal's triangle: 1, 5, 10, 10, 5, 1."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Row 5 of Pascal's triangle: 1, 5, 10, 10, 5, 1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s10-check-coef",
+      "key": [
+        "240"
+      ],
+      "solver_a": {
+        "answer": "240",
+        "work": "x^2 term: C(6, 4) x^2 2^4 = 15 x 16 = 240."
+      },
+      "solver_b": {
+        "answer": "240",
+        "work": "x^2 term: C(6,2) x^2 2^4 = 15 x 16 = 240."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s10-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "C(6,2) = 15, C(7,0) = 1, C(8,3) = 56."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "C(6,2) = 15; C(7,0) = 1; C(8,3) = 56."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s10-check-fix",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "sign_error"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "C(3,1) = 3, and 3 x (-4) = -12, so -12x^2."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "3 x x^2 x (-4) = -12x^2; the sign was dropped."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s10-m-constant",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Term C(4,k) x^(4-k) (3/x)^k is constant when k = 2: C(4,2) x 9 = 54."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Term C(4,k) x^(4-k) (3/x)^k is constant when k = 2: 6 x 9 = 54."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s10-m-third",
+      "key": [
+        "60"
+      ],
+      "solver_a": {
+        "answer": "60",
+        "work": "Third term (k = 2): C(6,2) a^4 (2b)^2 = 15 x 4 a^4 b^2 = 60 a^4 b^2."
+      },
+      "solver_b": {
+        "answer": "60",
+        "work": "Third term: C(6,2) a^4 (2b)^2 = 15 x 4 = 60."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s10-m-sum",
+      "key": [
+        "16"
+      ],
+      "solver_a": {
+        "answer": "16",
+        "work": "Set x = 1: (3 - 1)^4 = 16."
+      },
+      "solver_b": {
+        "answer": "16",
+        "work": "Set x = 1: (3 - 1)^4 = 16."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s10-m-which",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "x^4 = (x^2)^2: C(5,2)(x^2)^2(1)^3 = 10x^4."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "(x^2)^k gives x^4 at k = 2: C(5,2) = 10, so 10x^4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s10-m-find-n",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "C(n,2) = n(n - 1)/2 = 28, so n(n - 1) = 56, n = 8."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "C(n,2) = n(n - 1)/2 = 28 gives n(n - 1) = 56, n = 8."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

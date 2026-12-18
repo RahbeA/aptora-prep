@@ -1,0 +1,205 @@
+{
+  "unit_id": "ACT-MATH-U04",
+  "skill_id": "ACT-MATH-U04-S02",
+  "lesson_slug": "act-math-geometric-transformations",
+  "questions": [
+    {
+      "slug": "act-math-u04-s02-check-translate",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "(2 - 5, -3 + 4) = (-3, 1)."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "(2 - 5, -3 + 4) = (-3, 1)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s02-check-area",
+      "key": [
+        "100"
+      ],
+      "solver_a": {
+        "answer": "100",
+        "work": "Image side = 4(2.5) = 10, area = 100 (or 16 x 2.5^2 = 100)."
+      },
+      "solver_b": {
+        "answer": "100",
+        "work": "Image side = 4(2.5) = 10, area = 100 (or 16 * 2.5^2 = 100)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s02-check-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "Moving right changes x: (1 + 3, -4) = (4, -4).",
+        "trap": "wrong_transform_axis"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Moving right changes x: (1 + 3, -4) = (4, -4)."
+        },
+        "work": "A horizontal translation adds 3 to x, not y, so the image is (4, -4)."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Translate right adds 3 to x: (1 + 3, -4) = (4, -4)"
+        },
+        "work": "The reflection (1, -4) is right. Moving right changes x, not y, so the image is (4, -4)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s02-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "trap": "wrong_transform_axis"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "work": "x-axis: (x, -y); y-axis: (-x, y); 180°: (-x, -y); y = x: (y, x)."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "work": "x-axis: (x, -y); y-axis: (-x, y); 180 rotation: (-x, -y); line y = x: (y, x)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s02-mastery-clockwise",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "90° clockwise: (x, y) -> (y, -x), so (-2, 5) -> (5, 2)."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "90 deg clockwise: (x, y) -> (y, -x) = (5, 2)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s02-mastery-congruent",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Translations, reflections and rotations are rigid; a dilation by 3 changes size."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Translations, reflections and rotations are rigid motions; a dilation with factor 3 changes size, so not congruent."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s02-mastery-center",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "(1,1) + 2[(4,3) - (1,1)] = (1,1) + (6,4) = (7, 5)."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Image = center + 2(P - center) = (1,1) + 2(3,2) = (7, 5)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s02-mastery-which",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Reflection over y = -x maps (x, y) to (-y, -x): (1,2)->(-2,-1) and (3,1)->(-1,-3). Translation fails for B ((3,1)->(0,-2)); 180° rotation gives (-1,-2)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Reflection over y = -x sends (x, y) to (-y, -x): (1,2)->(-2,-1) and (3,1)->(-1,-3). 180 rotation would give (-1,-2); translation fails for B; y = x gives positive coords."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s02-mastery-half",
+      "key": [
+        "3"
+      ],
+      "solver_a": {
+        "answer": "3",
+        "work": "Area scales by (1/2)^2 = 1/4, so 12/4 = 3."
+      },
+      "solver_b": {
+        "answer": "3",
+        "work": "Area scales by (1/2)^2 = 1/4: 12/4 = 3."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

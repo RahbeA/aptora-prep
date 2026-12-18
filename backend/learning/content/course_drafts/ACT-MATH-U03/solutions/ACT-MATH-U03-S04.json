@@ -1,0 +1,195 @@
+{
+  "unit_id": "ACT-MATH-U03",
+  "skill_id": "ACT-MATH-U03-S04",
+  "lesson_slug": "act-math-solving-trig-equations-and-reciprocal-trig-functions",
+  "questions": [
+    {
+      "slug": "act-math-u03-s04-check-solve",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "sin x = 1/2 gives x = 30° and 150° in [0°, 360°)."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "sin x = 1/2 at 30 deg and 180 - 30 = 150 deg."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u03-s04-check-recip",
+      "key": [
+        "2.5",
+        "5/2"
+      ],
+      "solver_a": {
+        "answer": "2.5",
+        "work": "sec θ = 1/cos θ = 1/0.4 = 2.5."
+      },
+      "solver_b": {
+        "answer": "2.5",
+        "work": "sec = 1/cos = 1/0.4 = 2.5 (5/2)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u03-s04-check-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "Tangent is negative in II and IV, so x = 120° or 360 - 60 = 300°.",
+        "trap": "sign_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Tangent is negative in quadrants II and IV, so x = 120° and 300°."
+        },
+        "work": "Tangent is positive in III, so step 1 is the first error; solutions are 180 - 60 = 120° and 360 - 60 = 300°."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "tangent is negative in quadrants II and IV, so x = 120 deg and 300 deg"
+        },
+        "work": "Reference angle 60 is right. Tangent is negative in II and IV, not III (tan is positive in III), so the answers are 120 and 300, not 240."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u03-s04-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "trap": "trig_identity_error"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "csc = 1/sin; sec = 1/cos; cot = cos/sin."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "csc = 1/sin, sec = 1/cos, cot = cos/sin."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u03-s04-mastery-count",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "2x ranges over [0°, 720°): 2x = 30, 150, 390, 510, so x = 15, 75, 195, 255: 4 solutions."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "2x ranges over [0, 720); sin 2x = 1/2 at 2x = 30, 150, 390, 510, giving x = 15, 75, 195, 255: 4 solutions."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u03-s04-mastery-sec",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "sec x = 2 means cos x = 1/2, so x = 60° and 300°."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "sec x = 2 means cos x = 1/2, so x = 60 and 300 deg."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u03-s04-mastery-quad",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "(2cos x + 1)(cos x - 1) = 0, so cos x = 1 (x = 0°) or cos x = -1/2 (x = 120°, 240°)."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Factor: (2cos x + 1)(cos x - 1) = 0. cos x = 1 gives 0; cos x = -1/2 gives 120 and 240."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u03-s04-mastery-cot",
+      "key": [
+        "9/40",
+        "0.225"
+      ],
+      "solver_a": {
+        "answer": "9/40",
+        "work": "sin θ = 40/41, cos θ = 9/41 (since 41^2 - 40^2 = 81), so cot θ = 9/40."
+      },
+      "solver_b": {
+        "answer": "9/40",
+        "work": "sin = 40/41, so adjacent = sqrt(41^2 - 40^2) = 9; cot = adj/opp = 9/40."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u03-s04-mastery-radian",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "cos x = √3/2 gives x = π/6 and 11π/6."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "cos x = sqrt3/2 at pi/6 and 2pi - pi/6 = 11pi/6."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

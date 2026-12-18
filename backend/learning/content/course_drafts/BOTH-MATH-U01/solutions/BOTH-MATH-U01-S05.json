@@ -1,0 +1,228 @@
+{
+  "unit_id": "BOTH-MATH-U01",
+  "skill_id": "BOTH-MATH-U01-S05",
+  "lesson_slug": "both-math-solving-a-formula-for-one-variable",
+  "questions": [
+    {
+      "slug": "both-math-u01-s05-check-isolate",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "p - 3 = 4s, so s = (p-3)/4."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "p - 3 = 4s, so s = (p - 3)/4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s05-check-pairs",
+      "key": {
+        "pairs": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "t = d/r, R = V/I, F = W/d."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "t = d/r; R = V/I; F = W/d."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s05-check-undo-tap",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "sign_error"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Multiply by 4: 4y = x + 5, so x = 4y - 5."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Multiply by 4: 4y = x + 5, so x = 4y - 5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s05-check-negative-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "Dividing -6x by -2 gives +3x: y = -5 + 3x, so y = 3x - 5",
+        "trap": "sign_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "y = -5 + 3x"
+        },
+        "work": "Dividing 10 - 6x by -2 gives -5 + 3x, not -5 - 3x; the final answer should be y = 3x - 5."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "y = -5 + 3x (dividing -6x by -2 gives +3x)"
+        },
+        "work": "From -2y = 10 - 6x, dividing by -2 gives y = -5 + 3x, i.e. y = 3x - 5; the student kept -3x."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s05-mastery-density",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "DV = m, so V = m/D."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "DV = m, so V = m/D."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s05-mastery-sequence",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "a_n - a_1 = (n-1)d, so d = (a_n - a_1)/(n-1). Choices 0 and 2 have wrong grouping."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "a_n - a_1 = (n - 1)d, so d = (a_n - a_1)/(n - 1). The other forms misplace parentheses or signs."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s05-mastery-twice",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "kx - 2x = k + 3, x(k-2) = k+3, x = (k+3)/(k-2)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "kx - 2x = k + 3, x(k - 2) = k + 3, x = (k + 3)/(k - 2)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s05-mastery-tax",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "T/p = 1 + r, so r = T/p - 1 = (T-p)/p."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "T/p = 1 + r, so r = T/p - 1 = (T - p)/p."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s05-mastery-two-letters",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "-4b = 2c - 3a, so b = (3a - 2c)/4."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "-4b = 2c - 3a, so b = (3a - 2c)/4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s05-mastery-reciprocal",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "1/z = (x+y)/(xy), so z = xy/(x+y)."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "1/z = (x + y)/(xy), so z = xy/(x + y)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s05-mastery-spr",
+      "key": [
+        "27"
+      ],
+      "solver_a": {
+        "answer": "27",
+        "work": "t = 3K + 6 = 3(7) + 6 = 27."
+      },
+      "solver_b": {
+        "answer": "27",
+        "work": "t = 3K + 6 = 3(7) + 6 = 27."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

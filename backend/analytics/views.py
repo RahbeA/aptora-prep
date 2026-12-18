@@ -1,3 +1,4 @@
+from config.parsing import ascii_int
 from datetime import timedelta
 
 from django.db.models import Count
@@ -39,7 +40,7 @@ class EventView(APIView):
         data = request.data if isinstance(request.data, dict) else {}
         name = data.get("name")
         if not isinstance(name, str) or name not in CLIENT_EVENTS:
-            detail = "This event can only be recorded by the server." if name in SERVER_EVENTS else "Unknown event."
+            detail = "This event can only be recorded by the server." if isinstance(name, str) and name in SERVER_EVENTS else "Unknown event."
             return Response({"name": [detail]}, status=400)
         if not request.user.is_authenticated and name not in ANONYMOUS_CLIENT_EVENTS:
             return Response({"detail": "Sign in to record this event."}, status=403)
@@ -63,10 +64,8 @@ class OpsEventsView(OpsView):
 
     def get(self, request):
         p = request.query_params
-        try:
-            days = max(1, min(int(p.get("days", 30)), 365))
-        except ValueError:
-            days = 30
+        days = ascii_int(p.get("days"), signed=True)  # 0 and negatives clamp to 1; anything unreadable is 30
+        days = 30 if days is None else max(1, min(days, 365))
         name = p.get("name", "")
         since = timezone.now() - timedelta(days=days)
         qs = Event.objects.filter(created_at__gte=since)

@@ -1,0 +1,196 @@
+{
+  "unit_id": "ACT-MATH-U02",
+  "skill_id": "ACT-MATH-U02-S01",
+  "lesson_slug": "act-math-domain-and-range",
+  "questions": [
+    {
+      "slug": "act-math-u02-s01-check-root",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Need 2x - 7 >= 0, so x >= 7/2 (equality allowed since sqrt(0) = 0)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "2x - 7 >= 0 gives x >= 7/2. Zero is allowed under a square root."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s01-check-undefined",
+      "key": [
+        "3/2",
+        "1.5",
+        "6/4"
+      ],
+      "solver_a": {
+        "answer": "3/2",
+        "work": "Undefined when 4x - 6 = 0, x = 3/2 (1.5)."
+      },
+      "solver_b": {
+        "answer": "3/2",
+        "work": "Undefined when 4x - 6 = 0, x = 3/2 = 1.5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s01-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "x^2 >= 0 gives y >= 7; |x| >= 0 gives y >= -2; -x^2 <= 0 gives y <= 5."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "x^2 + 7 has min 7; |x| - 2 has min -2; 5 - x^2 has max 5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s01-check-fix",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "partial_step"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "3^x > 0, so 3^x + 1 > 1. The value 1 is never reached, so y > 1."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "3^x > 0 (never 0), so 3^x + 1 > 1. Range y > 1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s01-m-two-limits",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Need x + 4 >= 0 and x - 2 != 0: x >= -4 and x != 2."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Need x + 4 >= 0 and x - 2 != 0: x >= -4 and x != 2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s01-m-find-c",
+      "key": [
+        "13"
+      ],
+      "solver_a": {
+        "answer": "13",
+        "work": "Vertex at x = 3: f(3) = 9 - 18 + c = c - 9 = 4, so c = 13."
+      },
+      "solver_b": {
+        "answer": "13",
+        "work": "Vertex at x = 3: f(3) = 9 - 18 + c = c - 9 = 4, so c = 13."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s01-m-interval",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "f is increasing; f(-2) = -11 and f(5) = 17, so -11 <= y <= 17."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Increasing linear: f(-2) = -11, f(5) = 17. Range -11 <= y <= 17."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s01-m-which",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "|x - 3| is defined for all x with range y >= 0. sqrt(x) needs x >= 0; 1/x^2 excludes x = 0 and never reaches 0; x^2 - 1 has range y >= -1."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "|x - 3| is defined for all reals with range y >= 0. sqrt(x) needs x >= 0; 1/x^2 excludes 0 and never hits 0; x^2 - 1 has range y >= -1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s01-m-bound",
+      "key": [
+        "4"
+      ],
+      "solver_a": {
+        "answer": "4",
+        "work": "12 - 3x >= 0 gives x <= 4."
+      },
+      "solver_b": {
+        "answer": "4",
+        "work": "12 - 3x >= 0 gives x <= 4."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

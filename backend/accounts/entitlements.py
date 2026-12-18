@@ -35,5 +35,14 @@ def match_waitlist(user):
 
 
 def has_pro(user) -> bool:
+    """The Pro entitlement: Founding 100, or a paid subscription that Stripe's verified webhooks say is
+    active (billing.models.Subscription). The one check for every Pro gate."""
+    if not getattr(user, "is_authenticated", False):
+        return False
     profile = getattr(user, "profile", None)
-    return bool(profile and profile.founding_100)
+    if profile and profile.founding_100:
+        return True
+    from billing.models import Subscription
+
+    sub = Subscription.objects.filter(user_id=user.pk).first()
+    return bool(sub and sub.active)
