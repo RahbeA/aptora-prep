@@ -122,4 +122,6 @@ It checks:
 - **Equations:** each normalized equation, for example `3(x-4)=2x+5`, that also appears there.
 - **8-grams:** each run of 8 words that also appears there. Runs made only of stock words are skipped.
 
+**What the scan can't see:** it compares text, so a copy that is rearranged (`x^2 + y^2 - 6x + 4y = 12` written as `(x - 3)^2 + (y + 2)^2 = 25`), uses renamed variables, or is written out in words will pass. Every writer checks by eye that no equation they write is a rearrangement of a corpus item. Absolute values (`|2x - 8|` or `abs(2x - 8)`), superscripts (`27x⁶`) and the line breaks inside `practice.py` prompts are read correctly.
+
 A hit is a lead, not proof. Rewrite real copies, including a known item with only its constants changed. A hit that a person checked and judged fine, such as a stock stem ("Which choice best states the main idea of the text?") or a rule statement, goes in `originality_reviewed.csv` (`file,match,reason`) and then passes. Run the scan on every new batch of specs or lessons before marking it ready. For draft lessons, pass the files: `python3 -I content/videos/check_originality.py backend/learning/content/course_drafts/*/*.json` (the drafts folder is never part of the corpus).
