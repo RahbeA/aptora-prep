@@ -12,64 +12,65 @@ visual_style: blueprint-lab
 ---
 
 ## Goal
-The student accepts a cause-and-effect conclusion when the treatment was randomly assigned, and limits it to subjects like those studied when they weren't a random sample.
+The student sees that a pattern in an observational study, where people chose their own groups, supports only an association, and saves cause and effect for studies with random assignment.
 
 ## Concepts
-"Correlation is not causation" is a rule about observational studies, where the groups formed themselves.
-In an experiment with random assignment, the groups are alike except for the treatment, so a difference too large for chance is an effect of the treatment.
-Random assignment answers "was it the treatment?"; random sampling answers "for whom?"
-Volunteers randomly assigned to treatments support a cause-and-effect conclusion for people like the volunteers, not for everyone.
+In an observational study the subjects choose their own groups, so the groups can differ in many ways besides the one being studied.
+Any of those other differences could explain the pattern, so the study shows an association, not a cause.
+A large group or a strong pattern doesn't change this. Only random assignment of the treatment allows a cause-and-effect conclusion.
+Random sampling answers a different question: who the result applies to.
 
 ## Prerequisites
 BOTH-MATH-U08-S07-EXP-01.
 
 ## Outline
 - 0:00 The question on screen; viewer gets a few seconds to pick
-- 0:12 Ace remembers "correlation is not causation" and picks A
-- 0:25 Reveal: the researchers flipped the coin, not the volunteers
-- 0:45 Why: random assignment is exactly what allows a cause
-- 1:00 The fix, worked in full: ask both questions
+- 0:12 Ace sees "fewer injuries" and picks A
+- 0:25 Reveal: the members chose whether to join the class
+- 0:45 Why: the groups can differ in other ways, so only an association is supported
+- 1:05 The fix, worked in full: ask how the groups were formed, then who was studied
 - 1:30 Fix in one sentence, and practice prompt
 
 ## Script notes
-- Ace's rule is a good rule in the wrong place. "Correlation is not causation" warns about groups that chose themselves. Here the researchers assigned the nap at random.
-- Random assignment spreads everything else (sleep the night before, coffee, age) evenly between the two groups, on average. So when the nap group makes clearly fewer errors, and the difference is too large to be explained by chance, the nap gets the credit.
-- The second question is who the result applies to. The subjects were volunteers, not a random sample of all adults, so the conclusion covers people like these volunteers.
-- Choice C claims too much (all adults). Choice D invents a difference between the groups that random assignment was designed to remove.
-- The fix in one sentence: if the treatment was randomly assigned, a cause is allowed; then check the sampling to see for whom.
+- Ace's reading sounds natural: the class members got hurt less, so the class must protect them. But nobody assigned the class. Members chose it.
+- Members who choose a stretching class may already be more careful, more experienced, or doing gentler workouts. Any of those could explain the fewer injuries, so the study can't credit the class.
+- Choice C has the same mistake with a reason that sounds scientific: 120 members is a fair-sized group, but size doesn't replace random assignment.
+- Choice D claims too much about who: the 120 members were not a random sample of anyone, so the association describes only them.
+- The flip side, in one line: if the gym had randomly assigned members to take the class or not, a cause would be allowed.
+- The fix in one sentence: if the subjects chose their groups, say "associated with", never "causes".
 
 ## Worked examples
 ### Worked example 1 (test level)
 On screen:
-Sixty adult volunteers were randomly assigned to two groups. One group took a 20-minute nap after lunch, and the other group did not nap. On an afternoon test, the nap group made fewer errors on average, and the difference was too large to be explained by chance. Which conclusion is best supported?
-A) No cause-and-effect conclusion is possible, because the study shows only a correlation.
-B) For people like these volunteers, the nap led to fewer errors on the test.
-C) For all adults, a 20-minute nap after lunch leads to fewer afternoon errors.
-D) The nap group made fewer errors because its members were more rested before the study began.
+A gym tracked 120 of its members for a year. Each member chose whether to join a weekly stretching class. Members who joined the class reported fewer injuries than members who did not. Which conclusion is best supported?
+A) Joining the stretching class causes gym members to have fewer injuries.
+B) Among these 120 members, joining the class is associated with fewer injuries.
+C) Because 120 members were studied, the class can be said to cause fewer injuries.
+D) For gym members across the country, joining a stretching class is associated with fewer injuries.
 
 Steps:
-1. How were the groups formed? The researchers assigned them at random, so cause and effect is allowed.
-2. How were the subjects chosen? They were volunteers, so the result applies to people like them.
-3. Put together: the nap caused fewer errors, for people like these volunteers.
+1. How were the groups formed? The members chose, so there was no random assignment: no cause can be concluded.
+2. How were the subjects chosen? They were not a random sample of any larger group, so the result describes only these 120 members.
+3. Put together: an association, among these 120 members.
 
-Answer: B) For people like these volunteers, the nap led to fewer errors.
+Answer: B) Among these 120 members, joining the class is associated with fewer injuries.
 
 Why the wrong choices are wrong:
-- A) No cause possible: ignores the random assignment, which is what allows a cause-and-effect conclusion.
-- C) All adults: the subjects were volunteers, not a random sample of all adults.
-- D) More rested to begin with: random assignment makes the groups alike on average before the treatment, so there is no reason to expect this difference.
+- A) Causes: calls a pattern a cause. The members who chose the class may differ in other ways.
+- C) 120 members: the size of the group doesn't replace random assignment.
+- D) Across the country: the 120 members were not a random sample of gym members anywhere.
 
 ## Traps to call out
-- `ignores_random_assignment` at 0:12 and 0:45: Ace refuses a cause that random assignment supports (choice A).
-- `wrong_population` at 1:00: choice C extends the result from volunteers to all adults.
+- `correlation_as_cause` at 0:12 and 0:45: Ace reads a cause into a pattern from self-chosen groups (choice A, and choice C with a sample-size excuse).
+- `wrong_population` at 1:05: choice D extends the result beyond the members studied.
 
 ## Visuals
 - 0:00 Blueprint grid background. Question card with choices A to D and a 5 second countdown ring.
-- 0:12 Ace writes "correlation is not causation" on a whiteboard, underlines it twice, and taps A.
-- 0:25 A coin flips over a row of 60 volunteer icons and sorts them into two groups: one with a pillow icon, one without. A label: "assigned by the researchers". Ace's smile drops.
-- 0:45 The two groups side by side with mixed tags (coffee, late night, early riser) spread evenly in both: "everything else balances out".
-- 1:00 Two questions on a card, "Assigned at random? yes: cause" and "Sampled at random? no: people like these volunteers". Choice B highlighted.
-- 1:30 Fix card: "Random assignment allows a cause. Random sampling says for whom."
+- 0:12 Ace points at "fewer injuries", nods, and taps A.
+- 0:25 A row of 120 member icons. Each icon walks itself to one of two doors, "stretching class" or "no class". Label: "chosen by the members". Ace's smile drops.
+- 0:45 The class group shows extra tags (careful, experienced, light workouts) that the other group has fewer of: "other differences could explain it".
+- 1:05 Two questions on a card, "Assigned at random? no: association only" and "Sampled at random? no: these 120 members". Choice B highlighted.
+- 1:30 Fix card: "Groups chose themselves? Say associated, not causes."
 
 ## Desmos segment
 None.
