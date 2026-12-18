@@ -5,7 +5,7 @@ import { Eye, EyeOff, Highlighter, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import type { Range3, TestTools, ToolUpdate } from "../../lib/learning";
 import { AnswerChoice } from "../ds/controls";
-import { createKeyedSaver, resyncAfterTimeout, toggleRanges } from "./testTools.math.ts";
+import { afterFailedSave, createKeyedSaver, createTabOrder, resyncAfterTimeout, toggleRanges } from "./testTools.math.ts";
 
 export type { Range3 };
 export { toggleRanges };
@@ -182,31 +182,64 @@ export function useTestTools(initial: TestTools | undefined, send: (u: ToolUpdat
   const keyOf = (u: ToolUpdate) => (u.tool === "eliminated" ? `e:${u.question}` : `h:${u.passage}`);
   const changes = useRef(new Map<string, number>()); // per key: bumped on every edit and every confirmed save
   const bump = (k: string) => changes.current.set(k, (changes.current.get(k) ?? 0) + 1);
+  // Keys whose last outcome is unknown: a save timed out and may still land. Cleared by a save or a re-read.
+  const uncertain = useRef(new Set<string>());
+  const alive = useRef(true);
+  const sleeps = useRef(new Set<ReturnType<typeof setTimeout>>());
+  const [order] = useState(() => createTabOrder());
   const [save] = useState(() =>
     createKeyedSaver<ToolUpdate>({
       key: keyOf,
-      send: (u, signal) => live.current.send(u, signal),
+      // tab + seq: the server ignores a write older than this tab's last one for its key, so a slow save that timed out
+      // here can't land later and undo a newer one.
+      send: (u, signal) => live.current.send({ ...u, tab: order.tab, seq: order.next() }, signal),
       saved: (u, result) => {
-        bump(keyOf(u));
+        const k = keyOf(u);
+        bump(k);
+        uncertain.current.delete(k);
         // The PUT answers with the open unit's tools as stored: take the server's value for this key.
         const server = (result as { tools?: TestTools } | undefined)?.tools;
         confirmed.current = server ? restoreTool(confirmed.current, empty(server), u) : applyTool(confirmed.current, u);
+        if (server && !save.busy(k)) setTools((t) => restoreTool(t, confirmed.current, u));
       },
       failed: (u, timedOut) => {
-        setTools((t) => restoreTool(t, confirmed.current, u));
+        const k = keyOf(u);
+        const next = afterFailedSave(timedOut, uncertain.current.has(k));
+        if (timedOut) uncertain.current.add(k);
+        if (next.rollback) setTools((t) => restoreTool(t, confirmed.current, u));
         live.current.onError(u.tool === "eliminated" ? "That elimination didn't save." : "That highlight didn't save.");
-        if (timedOut) void resync(u);
+        if (next.reread) void resync(u);
       },
     }),
   );
+  useEffect(() => {
+    alive.current = true;
+    save.resume();
+    return () => {
+      // Leaving the page or the section: no more timers, state reads or setTools.
+      alive.current = false;
+      save.dispose();
+      for (const t of sleeps.current) clearTimeout(t);
+      sleeps.current.clear();
+    };
+  }, [save]);
   // After a timeout: show what the server really has for that question or passage, unless it changed since.
   const resync = (u: ToolUpdate) => {
     const k = keyOf(u);
     return resyncAfterTimeout<TestTools>({
       stamp: () => changes.current.get(k) ?? 0,
+      alive: () => alive.current,
+      sleep: (ms) => new Promise<void>((done) => {
+        const t = setTimeout(() => {
+          sleeps.current.delete(t);
+          done();
+        }, ms);
+        sleeps.current.add(t);
+      }),
       read: () => live.current.reload?.() ?? Promise.resolve(undefined),
       apply: (server) => {
         if (save.busy(k)) return;
+        uncertain.current.delete(k);
         confirmed.current = restoreTool(confirmed.current, empty(server), u);
         setTools((t) => restoreTool(t, confirmed.current, u));
       },

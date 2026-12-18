@@ -1,11 +1,15 @@
 """Test tools shared by the ACT runner and ACT-DX1: time and a half, the answer eliminator and the passage
 highlighter. The tools never change an answer; they only keep what the student marked so it survives a reload."""
+import re
+
 from rest_framework.exceptions import ValidationError
 
 EXTENDED = 1.5
 MAX_HIGHLIGHTS = 300  # per passage
 MAX_PARAGRAPHS = 500
 MAX_OFFSET = 100_000
+MAX_SEQ = 2**53  # a tab's counter is a JS number
+TAB = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 
 
 def extended_pref(user):
@@ -35,6 +39,35 @@ def payload(attempt, unit, question_ids):
     }
 
 
+def _order(data):
+    """(tab, seq) from an update, or None for a client that sends neither. Both or neither."""
+    tab, seq = data.get("tab"), data.get("seq")
+    if tab is None and seq is None:
+        return None
+    if not isinstance(tab, str) or not TAB.match(tab):
+        raise ValidationError("That update's tab id isn't valid.")
+    if not isinstance(seq, int) or isinstance(seq, bool) or not 0 <= seq < MAX_SEQ:
+        raise ValidationError("That update's sequence number isn't valid.")
+    return tab, seq
+
+
+def _stale(tools, key, order):
+    """True when this write is older than the last one *from the same tab* for `key`; otherwise records it.
+
+    Ordering is per tab (a random id and a counter that only goes up), never by clock, so a tab with a wrong
+    clock can't lock others out. A write from another tab always applies: last writer wins across tabs."""
+    if order is None:
+        return False
+    tab, seq = order
+    seqs = dict(tools.get("seq") or {})
+    last = seqs.get(key)
+    if isinstance(last, list) and len(last) == 2 and last[0] == tab and seq <= last[1]:
+        return True
+    seqs[key] = [tab, seq]
+    tools["seq"] = seqs
+    return False
+
+
 def _ints(v):
     return isinstance(v, list) and all(isinstance(x, int) and not isinstance(x, bool) for x in v)
 
@@ -43,17 +76,25 @@ def apply(attempt, unit, data, questions, passage_refs):
     """Validate one tool update for the open section or module and merge it into the (already locked) attempt.
     `questions` maps question id to its number of choices; `passage_refs` are the open unit's passages.
     data is {"tool": "eliminated", "question": id, "choices": [k]} or
-    {"tool": "highlights", "passage": ref, "ranges": [[paragraph, start, end]]}."""
+    {"tool": "highlights", "passage": ref, "ranges": [[paragraph, start, end]]}, plus optional "tab" and "seq".
+
+    "tab" (a random id per browser tab) and "seq" (that tab's counter) order one tab's writes per question or
+    passage: each update carries the whole list, so a slow request the browser gave up on could land after a
+    newer one from the same tab and undo it. Such a write is ignored (the current tools are returned). Writes
+    from other tabs, and from clients that send neither field, always apply."""
     if not isinstance(data, dict):
         raise ValidationError("Send a tool update.")
     tools = dict(attempt.tools or {})
     tool = data.get("tool")
+    order = _order(data)
     if tool == "eliminated":
         qid, choices = data.get("question"), data.get("choices")
         if not isinstance(qid, int) or isinstance(qid, bool) or qid not in questions:
             raise ValidationError("That question isn't in this section.")
         if not _ints(choices) or any(not 0 <= k < questions[qid] for k in choices):
             raise ValidationError("Those answer choices don't exist.")
+        if _stale(tools, f"e:{qid}", order):
+            return payload(attempt, unit, questions)
         out = dict(tools.get("eliminated") or {})
         if choices:
             out[str(qid)] = sorted(set(choices))
@@ -71,6 +112,8 @@ def apply(attempt, unit, data, questions, passage_refs):
             if not (_ints(r) and len(r) == 3 and 0 <= r[0] < MAX_PARAGRAPHS and 0 <= r[1] < r[2] <= MAX_OFFSET):
                 raise ValidationError("That highlight isn't valid.")
             clean.add(tuple(r))
+        if _stale(tools, f"h:{unit}:{ref}", order):
+            return payload(attempt, unit, questions)
         out = dict(tools.get("highlights") or {})
         key = f"{unit}:{ref}"
         if clean:

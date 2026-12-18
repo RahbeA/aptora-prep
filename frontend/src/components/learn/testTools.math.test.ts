@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createKeyedSaver, resyncAfterTimeout, toggleRanges, type Range3 } from "./testTools.math.ts";
+import { afterFailedSave, createKeyedSaver, createTabOrder, resyncAfterTimeout, toggleRanges, type Range3 } from "./testTools.math.ts";
 
 test("new highlights merge with overlapping ones in the same paragraph", () => {
   assert.deepEqual(toggleRanges([[0, 0, 5], [1, 3, 8]], [[0, 4, 10]]), [[0, 0, 10], [1, 3, 8]]);
@@ -168,4 +168,86 @@ test("a failed re-read applies nothing", async () => {
   await tick();
   h.answer(undefined);
   assert.equal(await h.run, false);
+});
+
+test("leaving the page mid-save: open and queued saves still finish, but nothing calls back", async () => {
+  const calls: { u: Up; signal: AbortSignal; resolve: () => void }[] = [];
+  const reported: string[] = [];
+  const save = createKeyedSaver<Up>({
+    key: (u) => String(u.q),
+    send: (u, signal) => new Promise<void>((resolve) => calls.push({ u, signal, resolve })),
+    saved: (u) => reported.push(`saved ${u.choices}`),
+    failed: (u) => reported.push(`failed ${u.choices}`),
+  });
+  save({ q: 1, choices: [0] });
+  save({ q: 1, choices: [0, 1] }); // queued behind the first
+  save.dispose();
+  assert.equal(calls[0].signal.aborted, false); // not aborted
+  calls[0].resolve();
+  await tick();
+  assert.deepEqual(calls.map((c) => c.u.choices), [[0], [0, 1]]); // the queued edit still went out
+  calls[1].resolve();
+  await tick();
+  assert.deepEqual(reported, []);
+});
+
+test("after a StrictMode resume, saves from before dispose stay silent and new ones report", async () => {
+  const pending: { u: Up; reject: () => void; resolve: () => void }[] = [];
+  const reported: string[] = [];
+  const save = createKeyedSaver<Up>({
+    key: (u) => String(u.q),
+    send: (u) => new Promise<void>((resolve, reject) => pending.push({ u, resolve, reject: () => reject(new Error("aborted")) })),
+    saved: (u) => reported.push(`saved ${u.q}`),
+    failed: (u) => reported.push(`failed ${u.q}`),
+  });
+  save({ q: 1, choices: [0] });
+  save.dispose();
+  save.resume();
+  pending[0].reject(); // a rejection that arrives after the remount
+  save({ q: 2, choices: [0] });
+  pending[1].resolve();
+  await tick();
+  assert.deepEqual(reported, ["saved 2"]); // no spurious "didn't save" for question 1
+});
+
+test("a re-read stops if the page goes away during the wait or the read", async () => {
+  for (const when of ["wait", "read"] as const) {
+    let alive = true;
+    let reads = 0;
+    const applied: string[] = [];
+    const run = resyncAfterTimeout<string>({
+      stamp: () => 0,
+      alive: () => alive,
+      sleep: async () => {
+        if (when === "wait") alive = false;
+      },
+      read: async () => {
+        reads++;
+        if (when === "read") alive = false;
+        return "server";
+      },
+      apply: (v) => applied.push(v),
+    });
+    assert.equal(await run, false);
+    assert.equal(reads, when === "wait" ? 0 : 1);
+    assert.deepEqual(applied, []);
+  }
+});
+
+test("a refused save on a key whose earlier save timed out re-reads instead of rolling back", () => {
+  assert.deepEqual(afterFailedSave(true, false), { rollback: true, reread: true });
+  assert.deepEqual(afterFailedSave(true, true), { rollback: true, reread: true });
+  assert.deepEqual(afterFailedSave(false, true), { rollback: false, reread: true });
+  assert.deepEqual(afterFailedSave(false, false), { rollback: true, reread: false });
+});
+
+test("a tab's order is a random id and a counter that only goes up, with no clock", () => {
+  const a = createTabOrder(() => "tab-aaaaaaaa");
+  assert.equal(a.tab, "tab-aaaaaaaa");
+  assert.deepEqual([a.next(), a.next(), a.next()], [1, 2, 3]);
+  const b = createTabOrder();
+  const c = createTabOrder();
+  assert.match(b.tab, /^[A-Za-z0-9_-]{8,64}$/); // what the server accepts
+  assert.notEqual(b.tab, c.tab); // each tab (and each reload) is its own
+  assert.equal(b.next(), 1);
 });
