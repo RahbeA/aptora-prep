@@ -1,0 +1,650 @@
+{
+  "slug": "both-math-rational-and-radical-equations",
+  "title": "Rational and radical equations",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U06",
+  "skill_ids": [
+    "BOTH-MATH-U06-S05"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U06-S05-EXP-01",
+    "BOTH-MATH-U06-S05-DESMOS-01",
+    "BOTH-MATH-U06-S05-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Squaring can add a solution: check every one.",
+      "code": "extraneous_root",
+      "body": "Squaring both sides, or multiplying by an expression with x in it, can create answers the original equation doesn't allow. A square root is never negative, and a denominator can't be zero, so test each answer in the original.",
+      "wrong": [
+        {
+          "m": "√(2x + 7) = x - 4. Solve.",
+          "note": "the question"
+        },
+        {
+          "m": "Square: 2x + 7 = x^2 - 8x + 16, so x^2 - 10x + 9 = 0 and x = 1 or x = 9",
+          "note": "kept both"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "x = 1 gives 3 on the left but 1 - 4 = -3 on the right. Only x = 9 works: 5 on both sides",
+          "note": "checked each root"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Extraneous solution",
+          "d": "an answer the algebra produces that fails the original equation"
+        },
+        {
+          "t": "Radical check",
+          "d": "the side equal to the root can't be negative"
+        },
+        "Rational check: no answer may make a denominator 0.",
+        "Plug every answer back into the original, not a later line."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Clear the root or the fractions, solve, then check.",
+      "body": [
+        "**Radical equations:** get the root alone on one side, square both sides, and solve what's left.",
+        "**Rational equations:** multiply every term by the common denominator so the fractions disappear, then solve.",
+        "**Always check:** squaring and clearing denominators can add answers. Throw out any that fail the original or make a denominator 0.",
+        "**No solution is a real answer:** if every candidate fails, the equation has no solution."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Equation",
+            "First move",
+            "Watch for"
+          ],
+          "rows": [
+            [
+              "√(x + 10) + 2 = x",
+              "subtract 2, then square",
+              "a root that makes x - 2 negative"
+            ],
+            [
+              "8/x + 2/(x - 4) = 3",
+              "multiply by x(x - 4)",
+              "x = 0 or x = 4"
+            ],
+            [
+              "5/(x + 1) = 2/(x - 2)",
+              "cross-multiply",
+              "x = -1 or x = 2"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** answer choices often include the extraneous value, sometimes in a choice listing both answers. Checking takes ten seconds and is where these questions are won."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Rational and radical equations",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Isolate the root, then square both sides.",
+        "Clear fractions by multiplying by the common denominator.",
+        "Solve the equation that's left.",
+        "Check every answer in the original equation."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Isolate, square, check.",
+      "setup": {
+        "lines": [
+          "√(x + 10) + 2 = x\nWhich set contains every solution of the equation above, and nothing else?",
+          "A. {6}",
+          "B. {-1}",
+          "C. {-1, 6}",
+          "D. {1, -6}"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Isolate the root.",
+          "m": "√(x + 10) = x - 2"
+        },
+        {
+          "t": "Square both sides.",
+          "m": "x + 10 = x^2 - 4x + 4"
+        },
+        {
+          "t": "Solve.",
+          "m": "x^2 - 5x - 6 = 0, so (x - 6)(x + 1) = 0 and x = 6 or x = -1"
+        },
+        {
+          "t": "Check x = 6.",
+          "m": "The root of 16 is 4, and 4 + 2 = 6. It works"
+        },
+        {
+          "t": "Check x = -1.",
+          "m": "The root of 9 is 3, and 3 + 2 = 5, not -1. Throw it out"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B and C keep the extraneous root. D flips both signs."
+        },
+        {
+          "t": "Answer",
+          "m": "A. {6}"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Clear the denominators, then check.",
+      "setup": {
+        "lines": [
+          "x/(x - 3) = 3/(x - 3) + 2\nWhat are all the solutions of the equation above?",
+          "A. 3",
+          "B. 0",
+          "C. -3",
+          "D. There is no solution."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Multiply every term by x - 3.",
+          "m": "x = 3 + 2(x - 3)"
+        },
+        {
+          "t": "Solve.",
+          "m": "x = 2x - 3, so x = 3"
+        },
+        {
+          "t": "Check.",
+          "m": "x = 3 makes both denominators 0, so it isn't allowed"
+        },
+        {
+          "t": "Conclude.",
+          "m": "The only candidate fails, so there is no solution"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A is the extraneous value. B and C fail when you plug them in: 0 isn't 1, and 1/2 isn't 3/2."
+        },
+        {
+          "t": "Answer",
+          "m": "D. There is no solution."
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Rational and radical equations, the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S05-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Graph each side as its own function: y = √(3x + 4) and y = x - 2.",
+        "Desmos only draws the root where it exists.",
+        "The graphs cross once, at (7, 5).",
+        "The algebra also gives x = 0, but the graphs don't meet there: it's extraneous."
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "Solve √(3x + 4) = x - 2. What is x?",
+      "expressions": [
+        {
+          "latex": "y=\\sqrt{3x+4}"
+        },
+        {
+          "latex": "y=x-2"
+        }
+      ],
+      "viewport": {
+        "xmin": -3,
+        "xmax": 10,
+        "ymin": -4,
+        "ymax": 8
+      },
+      "steps": [
+        "Line 1 graphs the left side and line 2 the right side.",
+        "Tap the crossing point: (7, 5).",
+        "There is only one crossing, so x = 7 is the only solution."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 7
+      },
+      "when_faster": "Graphing skips the check entirely, because extraneous answers never show up as crossings. By hand is fine when the numbers are small."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Rational and radical equations: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: solve 8/x + 2/(x - 4) = 3.",
+        "Multiply by x(x - 4): 8(x - 4) + 2x = 3x(x - 4), so 10x - 32 = 3x^2 - 12x.",
+        "Then 3x^2 - 22x + 32 = 0, so (3x - 16)(x - 2) = 0 and x = 2 or x = 16/3.",
+        "Check: neither makes a denominator 0. x = 2 gives 4 - 1 = 3 and x = 16/3 gives 1.5 + 1.5 = 3. Both work."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s05-check-extraneous"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s05-check-steps"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s05-check-multiply-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s05-check-cross-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Rational and radical equations check",
+      "skills": [
+        "BOTH-MATH-U06-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Rational and radical equations",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Radical",
+              "d": "isolate the root, square, solve",
+              "ex": "√(x + 10) = x - 2"
+            },
+            {
+              "t": "Rational",
+              "d": "multiply by the common denominator"
+            },
+            {
+              "t": "Cross-multiply",
+              "d": "when one fraction equals one fraction"
+            },
+            {
+              "t": "Check",
+              "d": "every answer in the original equation"
+            },
+            {
+              "t": "Throw out",
+              "d": "negative root values and zero denominators"
+            },
+            {
+              "t": "No solution",
+              "d": "when every candidate fails"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U06-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s05-check-extraneous",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Solving √(x + 3) = x - 3 by squaring gives x = 1 and x = 6. Which of these solves the original equation?",
+      "choices": [
+        "1 only",
+        "6 only",
+        "1 and 6",
+        "Neither"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "extraneous_root",
+        "2": "extraneous_root",
+        "3": "partial_check"
+      },
+      "feedback": {
+        "0": "At x = 1 the right side is -2, but a square root can't be negative.",
+        "2": "Check both: x = 1 gives 2 on the left and -2 on the right.",
+        "3": "x = 6 gives 3 on both sides. It works."
+      },
+      "explanation": "x = 6: the root of 9 is 3, and 6 - 3 = 3. x = 1: the root of 4 is 2, but 1 - 3 = -2, so 1 is extraneous."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s05-check-steps",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Put the steps for solving √(3x - 2) + 4 = 8 in order.",
+      "data": {
+        "items": [
+          "Subtract 4: √(3x - 2) = 4",
+          "Square: 3x - 2 = 16",
+          "Check: √16 + 4 = 8",
+          "Solve: x = 6"
+        ]
+      },
+      "key": {
+        "order": [
+          0,
+          1,
+          3,
+          2
+        ]
+      },
+      "explanation": "Isolate the root first, then square, solve and check."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s05-check-multiply-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "To solve 6/(x - 2) = 3, multiply both sides by ",
+          "x",
+          ", so 6 = 3x - 6 and x = 4."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "x - 2",
+            "3",
+            "x"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "wrong_operation"
+      },
+      "explanation": "Multiply by the whole denominator, x - 2: 6 = 3(x - 2). Then x = 4, and 6/2 = 3 checks."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s05-check-cross-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Solve 5/(x + 1) = 2/(x - 2)."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Cross-multiply.",
+            "m": "5(x - 2) = 2(x + 1)"
+          },
+          {
+            "t": "Distribute.",
+            "m": "5x - 2 = 2x + 2"
+          },
+          {
+            "t": "Solve.",
+            "m": "3x = 4, so x = 4/3"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "5x - 10 = 2x + 2, so 3x = 12 and x = 4",
+        "trap": "distribution_error"
+      },
+      "explanation": "The 5 multiplies both terms. Then x = 4, and 5/5 = 2/2 checks."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s05-mastery-radical",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "3√(x + 4) = x\nWhich set contains every solution of the equation above, and nothing else?",
+      "choices": [
+        "{12}",
+        "{-3, 12}",
+        "{-3}",
+        "{3, -12}"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "extraneous_root",
+        "2": "extraneous_root",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "1": "x = -3 gives 3 on the left but -3 on the right.",
+        "2": "-3 is the extraneous root. 12 is the one that works.",
+        "3": "x^2 - 9x - 36 = 0 has roots 12 and -3."
+      },
+      "explanation": "Square both sides: 9(x + 4) = x^2, so x^2 - 9x - 36 = 0 and x = 12 or x = -3. Only x = 12 checks: 3 × 4 = 12."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s05-mastery-common-denominator",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "x/(x + 2) + 4/(x + 2) = 3\nWhat value of x satisfies the equation above?",
+      "choices": [
+        "1",
+        "-2",
+        "-1",
+        "2"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "distribution_error",
+        "1": "extraneous_root",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "3(x + 2) is 3x + 6, not 3x + 2.",
+        "1": "-2 makes the denominator 0.",
+        "3": "x + 4 = 3x + 6 gives 2x = -2."
+      },
+      "explanation": "Multiply by x + 2: x + 4 = 3x + 6, so x = -1. The denominator is 1, so it's allowed."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s05-mastery-count",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "How many real solutions does √(x + 14) = x - 6 have?",
+      "choices": [
+        "None",
+        "Exactly two",
+        "Infinitely many",
+        "Exactly one"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_check",
+        "1": "extraneous_root",
+        "2": "wrong_condition"
+      },
+      "feedback": {
+        "0": "x = 11 gives 5 on both sides. It works.",
+        "1": "x = 2 gives 4 on the left but -4 on the right.",
+        "2": "Squaring gives a quadratic, with at most two candidates."
+      },
+      "explanation": "Square: x + 14 = x^2 - 12x + 36, so x^2 - 13x + 22 = 0 and x = 2 or x = 11. Only 11 checks."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s05-mastery-lcd",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "1/x + 1/(3x) = 2\nWhat is the value of x?",
+      "choices": [
+        "1/3",
+        "2/3",
+        "3/2",
+        "4"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "arithmetic_error",
+        "2": "reversed_ratio",
+        "3": "partial_step"
+      },
+      "feedback": {
+        "0": "Multiplying 1/x by 3x gives 3, not 1.",
+        "2": "6x = 4 gives x = 4/6.",
+        "3": "4 is 6x. Divide by 6."
+      },
+      "explanation": "Multiply by 3x: 3 + 1 = 6x, so x = 4/6 = 2/3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s05-mastery-constant",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "√(x - a) = 3\nIn the equation above, a is a constant. If x = 11 is a solution, what is the value of a?",
+      "choices": [
+        "8",
+        "-2",
+        "20",
+        "2"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_operation",
+        "1": "sign_error",
+        "2": "wrong_operation"
+      },
+      "feedback": {
+        "0": "Square the 3 first: 11 - a = 9.",
+        "1": "11 - a = 9 gives a = 2.",
+        "2": "11 - a = 9, so subtract: a = 11 - 9."
+      },
+      "explanation": "√(11 - a) = 3, so 11 - a = 9 and a = 2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s05-mastery-proportion",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "1/(x - 2) = 3/(2x + 1)\nWhat is the value of x?",
+      "choices": [
+        "-7",
+        "5",
+        "7",
+        "3"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "wrong_quantity",
+        "3": "distribution_error"
+      },
+      "feedback": {
+        "0": "2x + 1 = 3x - 6 gives x = 7.",
+        "1": "5 is x - 2.",
+        "3": "3(x - 2) is 3x - 6, not 3x - 2."
+      },
+      "explanation": "Cross-multiply: 2x + 1 = 3(x - 2) = 3x - 6, so x = 7. Check: 1/5 = 3/15."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s05-mastery-spr",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "√(3x + 1) = x - 3\nWhat is the solution of the equation above?",
+      "spr_answers": [
+        "8"
+      ],
+      "explanation": "Square: 3x + 1 = x^2 - 6x + 9, so x^2 - 9x + 8 = 0 and x = 1 or x = 8. x = 1 gives 2 = -2, which fails. x = 8 gives 5 = 5."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "√x = -4. Solutions?",
+      "back": "None: a square root is never negative"
+    },
+    {
+      "front": "First step for √(x - 1) + 5 = 8?",
+      "back": "Subtract 5"
+    },
+    {
+      "front": "Can x = 2 solve 1/(x - 2) = 4?",
+      "back": "No: it makes the denominator 0"
+    },
+    {
+      "front": "√(x + 1) = 5. x?",
+      "back": "24"
+    },
+    {
+      "front": "What is an extraneous solution?",
+      "back": "An answer the algebra gives that fails the original equation"
+    }
+  ]
+}

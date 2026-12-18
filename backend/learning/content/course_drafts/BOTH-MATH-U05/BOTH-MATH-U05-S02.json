@@ -1,0 +1,659 @@
+{
+  "slug": "both-math-the-quadratic-formula-and-the-discriminant",
+  "title": "The quadratic formula and the discriminant",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U05",
+  "skill_ids": [
+    "BOTH-MATH-U05-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U05-S02-EXP-01",
+    "BOTH-MATH-U05-S02-DESMOS-01",
+    "BOTH-MATH-U05-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "-b means the opposite of b, even when b is already negative.",
+      "code": "sign_error",
+      "body": "The formula starts with -b. When b is negative, -b is positive. Copying b straight into the formula flips both answers.",
+      "wrong": [
+        {
+          "m": "x^2 - 10x + 7 = 0. Use the quadratic formula.",
+          "note": "the question"
+        },
+        {
+          "m": "x = (-10 ± √72)/2 = -5 ± 3√2",
+          "note": "copied b instead of -b"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "b = -10, so -b = 10: x = (10 ± √72)/2 = 5 ± 3√2",
+          "note": "took the opposite of b"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Quadratic formula",
+          "d": "solutions of ax^2 + bx + c = 0 are (-b ± √(b^2 - 4ac)) / (2a)"
+        },
+        {
+          "t": "Discriminant",
+          "d": "b^2 - 4ac, the part under the root"
+        },
+        "Write a, b and c with their signs before you plug in.",
+        "Divide the whole top by 2a, not just one term."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "The formula solves any quadratic; the discriminant counts the solutions.",
+      "body": [
+        "**The formula:** when ax^2 + bx + c = 0 doesn't factor nicely, the solutions are still (-b ± √(b^2 - 4ac)) / (2a), the plus giving one and the minus the other.",
+        "**The discriminant:** b^2 - 4ac. If it's positive, there are two real solutions. If it's 0, there's exactly one. If it's negative, there are none.",
+        "**On a graph:** the number of real solutions is the number of times y = ax^2 + bx + c meets the x-axis.",
+        "**Simplify last:** reduce the root, then divide every term on top by 2a."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Equation",
+            "b^2 - 4ac",
+            "Real solutions"
+          ],
+          "rows": [
+            [
+              "x^2 + 6x + 2 = 0",
+              "36 - 8 = 28",
+              "two"
+            ],
+            [
+              "4x^2 - 12x + 9 = 0",
+              "144 - 144 = 0",
+              "one"
+            ],
+            [
+              "x^2 + 2x + 5 = 0",
+              "4 - 20 = -16",
+              "none"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** the SAT reference sheet doesn't list the quadratic formula, so learn it. Questions ask for the solutions, the number of solutions, or a constant that makes the discriminant 0 or negative."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "The quadratic formula and the discriminant",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U05-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "x = (-b ± √(b^2 - 4ac)) / (2a).",
+        "Write a, b and c with their signs first.",
+        "The discriminant b^2 - 4ac says two, one or no real solutions.",
+        "Simplify the root, then divide the whole top by 2a."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Plug in, then simplify.",
+      "setup": {
+        "lines": [
+          "What are the solutions of 3x^2 - 2x - 4 = 0?",
+          "A. (1 ± √13)/3",
+          "B. (-1 ± √13)/3",
+          "C. (1 ± √13)/6",
+          "D. (2 ± √13)/3"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Name a, b and c.",
+          "m": "a = 3, b = -2, c = -4"
+        },
+        {
+          "t": "Discriminant.",
+          "m": "(-2)^2 - 4(3)(-4) = 4 + 48 = 52"
+        },
+        {
+          "t": "Formula.",
+          "m": "x = (2 ± √52)/6"
+        },
+        {
+          "t": "Simplify.",
+          "m": "√52 = 2√13, so x = (2 ± 2√13)/6 = (1 ± √13)/3"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B uses b instead of -b. C halves only the top. D halves only the root."
+        },
+        {
+          "t": "Answer",
+          "m": "A. (1 ± √13)/3"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Set the discriminant to 0.",
+      "setup": {
+        "lines": [
+          "2x^2 + 12x + c = 0\nIn the equation above, c is a constant. The equation has exactly one real solution. What is c?",
+          "A. 18",
+          "B. 36",
+          "C. 72",
+          "D. 6"
+        ]
+      },
+      "steps": [
+        {
+          "t": "One solution means a zero discriminant.",
+          "m": "b^2 - 4ac = 0"
+        },
+        {
+          "t": "Plug in.",
+          "m": "144 - 4(2)(c) = 0, so 144 - 8c = 0"
+        },
+        {
+          "t": "Solve.",
+          "m": "c = 18"
+        },
+        {
+          "t": "Check.",
+          "m": "2x^2 + 12x + 18 = 2(x + 3)^2, which is 0 only at x = -3"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B ignores a = 2. C is 144/2. D is 12/2."
+        },
+        {
+          "t": "Answer",
+          "m": "A. 18"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "The quadratic formula and the discriminant, the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U05-S02-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type y=0.5x^2+1.5x-20.",
+        "The x-intercepts are the solutions of 0.5x^2 + 1.5x - 20 = 0.",
+        "Tap them: (-8, 0) and (5, 0).",
+        "No intercepts means no real solutions; a parabola that just touches the axis means one."
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "What is the positive solution of 0.5x^2 + 1.5x - 20 = 0?",
+      "expressions": [
+        {
+          "latex": "y=0.5x^2+1.5x-20"
+        }
+      ],
+      "viewport": {
+        "xmin": -12,
+        "xmax": 10,
+        "ymin": -25,
+        "ymax": 10
+      },
+      "steps": [
+        "Line 1 graphs the left side.",
+        "Tap the x-intercepts: (-8, 0) and (5, 0).",
+        "The positive solution is 5."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 5
+      },
+      "when_faster": "Graphing beats the formula when the coefficients are decimals. When they're small whole numbers, the formula or factoring is just as fast."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "The quadratic formula and the discriminant: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U05-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: how many real solutions does 5x^2 - 3x + 1 = 0 have?",
+        "a = 5, b = -3, c = 1.",
+        "Discriminant: 9 - 20 = -11, which is negative.",
+        "No real solutions: the graph of y = 5x^2 - 3x + 1 never reaches the x-axis."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u05-s02-check-discriminant"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u05-s02-check-count-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u05-s02-check-minus-b-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u05-s02-check-c-sign-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Quadratic formula check",
+      "skills": [
+        "BOTH-MATH-U05-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "The quadratic formula and the discriminant",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Formula",
+              "d": "x = (-b ± √(b^2 - 4ac)) / (2a)"
+            },
+            {
+              "t": "Signs",
+              "d": "write a, b, c with signs; -b flips b"
+            },
+            {
+              "t": "Discriminant > 0",
+              "d": "two real solutions"
+            },
+            {
+              "t": "Discriminant = 0",
+              "d": "one real solution",
+              "ex": "4x^2 - 12x + 9 = 0"
+            },
+            {
+              "t": "Discriminant < 0",
+              "d": "no real solutions"
+            },
+            {
+              "t": "Simplify",
+              "d": "reduce the root, then divide the whole top by 2a"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U05-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s02-check-discriminant",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "What is the discriminant of 2x^2 - 5x - 3 = 0?",
+      "choices": [
+        "1",
+        "25",
+        "49",
+        "-1"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "partial_step",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "c = -3, so -4ac = -4(2)(-3) = +24.",
+        "1": "25 is b^2. Subtract 4ac too.",
+        "3": "b^2 = (-5)^2 = 25, which is positive."
+      },
+      "explanation": "b^2 - 4ac = 25 - 4(2)(-3) = 25 + 24 = 49."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s02-check-count-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each equation to its number of real solutions.",
+      "data": {
+        "left": [
+          "x^2 - 6x + 9 = 0",
+          "x^2 + 3x + 7 = 0",
+          "x^2 + 3x - 7 = 0"
+        ],
+        "right": [
+          "none",
+          "exactly one",
+          "infinitely many",
+          "two",
+          "three"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "explanation": "Discriminants: 36 - 36 = 0, 9 - 28 = -19 and 9 + 28 = 37."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s02-check-minus-b-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "For 4x^2 + 9x + 5 = 0, the quadratic formula gives x = (",
+          "9",
+          " ± √1)/8."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "81",
+            "9",
+            "-9"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "sign_error"
+      },
+      "explanation": "The formula starts with -b, and b = 9, so it's (-9 ± 1)/8: x = -1 or x = -5/4."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s02-check-c-sign-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Solve x^2 + 4x - 3 = 0."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Name a, b and c.",
+            "m": "a = 1, b = 4, c = -3"
+          },
+          {
+            "t": "Discriminant.",
+            "m": "16 - 12 = 4"
+          },
+          {
+            "t": "Formula.",
+            "m": "x = (-4 ± 2)/2, so x = -1 or x = -3"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "16 - 4(1)(-3) = 16 + 12 = 28, so x = (-4 ± √28)/2 = -2 ± √7",
+        "trap": "sign_error"
+      },
+      "explanation": "c is negative, so -4ac is positive. Check: x = -1 gives 1 - 4 - 3 = -6, not 0."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s02-mastery-solve",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which of the following gives the solutions of x^2 - 8x + 11 = 0?",
+      "choices": [
+        "-4 ± √5",
+        "4 ± √5",
+        "8 ± √5",
+        "4 ± √20"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "partial_step",
+        "3": "radical_error"
+      },
+      "feedback": {
+        "0": "-b = 8, so the center is +4.",
+        "2": "Divide the 8 by 2 as well.",
+        "3": "√20/2 = 2√5/2 = √5."
+      },
+      "explanation": "x = (8 ± √(64 - 44))/2 = (8 ± √20)/2 = 4 ± √5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s02-mastery-one",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which statement about the equation 9x^2 - 12x + 4 = 0 is true?",
+      "choices": [
+        "It has exactly one real solution.",
+        "It has two real solutions.",
+        "It has no real solutions.",
+        "It has infinitely many solutions."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_condition",
+        "2": "arithmetic_error",
+        "3": "wrong_condition"
+      },
+      "feedback": {
+        "1": "The discriminant is 0, not positive.",
+        "2": "144 - 4(9)(4) = 144 - 144 = 0, not negative.",
+        "3": "A quadratic equation has at most two solutions."
+      },
+      "explanation": "b^2 - 4ac = 144 - 144 = 0, so there's exactly one real solution, x = 2/3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s02-mastery-none-k",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "x^2 + 6x + k = 0\nIn the equation above, k is a constant. If the equation has no real solutions, which of the following could be the value of k?",
+      "choices": [
+        "9",
+        "-10",
+        "3",
+        "10"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_inequality",
+        "1": "sign_error",
+        "2": "wrong_inequality"
+      },
+      "feedback": {
+        "0": "k = 9 makes the discriminant 0: one solution.",
+        "1": "36 - 4k < 0 needs k > 9.",
+        "2": "k = 3 gives 36 - 12 = 24, which is positive."
+      },
+      "explanation": "No real solutions means 36 - 4k < 0, so k > 9. Only 10 works."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s02-mastery-sum",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "What is the sum of the solutions of 2x^2 - 7x - 9 = 0?",
+      "choices": [
+        "-7/2",
+        "9/2",
+        "7/2",
+        "-9/2"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "wrong_quantity",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "The solutions are 9/2 and -1, which add to 7/2.",
+        "1": "9/2 is the larger solution alone.",
+        "3": "-9/2 is the product of the solutions."
+      },
+      "explanation": "x = (7 ± √(49 + 72))/4 = (7 ± 11)/4, so x = 9/2 or x = -1. The sum is 7/2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s02-mastery-crossings",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 40,
+      "prompt": "How many times does the graph of y = -2x^2 + 3x + 4 cross the x-axis?",
+      "choices": [
+        "Zero",
+        "Two",
+        "One",
+        "Three"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "wrong_condition",
+        "3": "wrong_condition"
+      },
+      "feedback": {
+        "0": "a = -2, so -4ac = -4(-2)(4) = +32.",
+        "2": "The discriminant is 41, not 0.",
+        "3": "A parabola meets a line at most twice."
+      },
+      "explanation": "b^2 - 4ac = 9 + 32 = 41, which is positive, so there are two x-intercepts."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s02-mastery-larger",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "What is the larger solution of 4x^2 - 4x - 7 = 0?",
+      "choices": [
+        "(1 - 2√2)/2",
+        "(-1 + 2√2)/2",
+        "1 + 2√2",
+        "(1 + 2√2)/2"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "sign_error",
+        "2": "partial_step"
+      },
+      "feedback": {
+        "0": "That's the smaller one: 2√2 is about 2.8, so this is negative.",
+        "1": "-b = 4, so the top starts with +4.",
+        "2": "Divide the whole top by 2a = 8."
+      },
+      "explanation": "x = (4 ± √(16 + 112))/8 = (4 ± 8√2)/8 = (1 ± 2√2)/2. The larger uses +."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s02-mastery-spr",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "What is the positive solution of 3x^2 + 2x - 8 = 0?",
+      "spr_answers": [
+        "4/3",
+        "1.333",
+        "1.334"
+      ],
+      "explanation": "x = (-2 ± √(4 + 96))/6 = (-2 ± 10)/6, so x = 4/3 or x = -2."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Discriminant of x^2 + x + 1?",
+      "back": "-3: no real solutions"
+    },
+    {
+      "front": "b^2 - 4ac = 0 means?",
+      "back": "Exactly one real solution"
+    },
+    {
+      "front": "-b when b = -7?",
+      "back": "7"
+    },
+    {
+      "front": "Real solutions of x^2 - 5 = 0?",
+      "back": "Two: x = ±√5"
+    },
+    {
+      "front": "Where do the real solutions show on a graph?",
+      "back": "The x-intercepts"
+    }
+  ]
+}
