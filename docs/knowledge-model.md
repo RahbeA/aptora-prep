@@ -346,19 +346,29 @@ Untagged items are skipped, so these two flags stay off until both exist.
    - the last full-length was 14 or more days ago, or there hasn't been one;
    - an ACT assessment form exists.
    Its length is the form's English, Math and Reading time.
-3. **Ranked candidates**, by **predicted-point gain**. This is composite points on the ACT reference form, from `predictor.gains()`. With no reference form (the SAT today), they rank by weakness (1 − `p_known`) instead, and the sentence names no number. `basis` says which was used.
-   - **Skill work:** every skill on the test under Proficient (`p_known` < 0.7).
-     - **Prerequisite awareness:** a skill with a weak hard prerequisite (< 0.4) is replaced by that prerequisite. The walk goes down until a skill's own hard prerequisites are met (at most 6 steps). The prerequisite ranks by the larger of its own gain and the dependent's, and its sentence names the dependent. Its `points` are its own gain; the dependent's appear only in the sentence.
-     - **Action:** the first of these that exists:
-       1. an unfinished live lesson for the skill: the course-map `lesson_slug`, a lesson tagged with the skill, or one tagged with its legacy skill (`Skill.map_skill` or the crosswalk);
-       2. a **published** video (with a playback id) inside an existing lesson;
-       3. a **`ready`** game from `interactives.csv` (`needs_wiring`, `needs_content` and `new_needed` are never assigned);
-       4. skill practice, when the legacy skill has practice questions: 10 questions, timed at the section's official pace.
-     - **Same exam only:** lessons (by their unit's section, or the course-map unit's test), videos (`Video.test`), games (`interactives.csv` `test`) and practice skills (their section's exam) must be built for the student's test or BOTH. The app's pages for the other exam wouldn't load them.
+3. **Ranked candidates** (LAUNCH_PLAN §4, completed in [KM-rec2]). The value is **predicted points × (1 − `p_known`)**. Predicted points are composite points on the ACT reference form if the skill were mastered, from `predictor.gains()`. With no reference form (the SAT today), points count as 1, so the value is the weakness alone, and the sentence names no number. `basis` says which was used.
+   - **Habit fixes first.** Each behavior flag (section 6) that has content inserts one pick, ranked ahead of skill work until it is done. A habit costs points on every question of the section.
+     - **Strategy unit:** an unfinished lesson whose `behaviors`, or its unit's `Domain.behaviors`, include the flag. Units for the flagged section come first, then a whole-test strategy unit.
+     - **Desmos flags:** `desmos_underused` and `desmos_overused` get a published `DESMOS`-type video for the test instead.
+     - **Order among habit fixes:** by the section's points above guessing × the share of items the habit costs. A flag with no content adds nothing; pacing flags still give a timed set.
+   - **Skill work:** every skill on the test short of Mastered (`p_known` < 0.95).
+     - **Prerequisite awareness:** a skill with a weak hard prerequisite (< 0.4) is replaced by that prerequisite. The walk goes down until a skill's own hard prerequisites are met (at most 6 steps). The prerequisite ranks by the larger of the two values, and its sentence names the dependent.
+     - **Action ladder:** the first step whose content exists.
+       1. **Failing checks:** the first-try lesson checks on the skill are failing (at least 2, under half right) and its lesson was started. Lesson checks and last-practice dates come from the last 90 days only (`HISTORY_DAYS`), since this is read on every request. Next is the skill's published **EXP** video, else a `ready` simulator mapped to the skill.
+       2. **Lesson in progress:** finish it.
+       3. **Lesson not started** (`p_known` < 0.8, not in the test week): the lesson. It is found by the course-map `lesson_slug`, a skill tag, or a legacy skill tag.
+       4. **`p_known` < 0.4 with the lesson done:** a **WALK** video, else the **EXP** video.
+       5. **`p_known` < 0.8:** skill practice (10 questions at the section pace) or a `ready` game, rotating. The option used least recently goes first, judged by the last practice answer on the skill and the last round of each game; never-used counts as oldest.
+       6. **`p_known` ≥ 0.8:** a timed set on the skill's section, one per section. When a pacing flag also asks for a timed set on that section, the pacing one (with its why) replaces it.
+     - **Same exam only:** lessons (by their unit's section, or the course-map unit's test), videos (`Video.test`), games and simulators (`interactives.csv` `test`) and practice skills (their section's exam) must be built for the student's test or BOTH. The app's pages for the other exam wouldn't load them.
      - **Drafts:** never picked. Lessons come from the default manager, which hides archived lessons and (with #49) drafts.
-     - **Skipped:** a skill with none of these. A skill whose prerequisite has nothing to assign is skipped too; it is never offered past a weak prerequisite.
-   - **Mistake review**, when review items on the student's test are due today (missed, and not answered right today). Items from the other exam aren't counted. Gain: the largest gain among their skills. Length: their `est_seconds`, up to 10 items.
-   - **Timed set**, for a section flagged `pacing_too_slow`, `blanks_left` or `passage_time_overrun`. Gain: the section's points above guessing times the share of items pacing costs. That share is 1 − 1/ratio for slow pacing, the blank rate for blanks, and (1 − 1/1.5) × the share of passages run over.
+     - **Points:** a prerequisite pick's `points` are its own gain; the dependent's appear only in the sentence.
+     - **What is never assigned:** only published videos with a playback id and `ready` interactives (`needs_wiring`, `needs_content` and `new_needed` never). A skill with nothing to assign is skipped, and it is never offered past a weak prerequisite.
+   - **Mistake review**, when review items on the student's test are due today (missed, and not answered right today). Items from the other exam aren't counted. Value: the largest value among their skills. Length: their `est_seconds`, up to 10 items.
+   - **Timed set from pacing flags**, for a section flagged `pacing_too_slow`, `blanks_left` or `passage_time_overrun`. Value: the section's points above guessing × the share of items pacing costs. That share is:
+     - 1 − 1/ratio for slow pacing;
+     - the blank rate for blanks;
+     - (1 − 1/1.5) × the share of passages run over.
 4. **Test date and daily goal.**
    - In the last 7 days before the test, no new lessons or videos are offered. Lessons already started can be finished; review, timed sets, games and practice stay.
    - Candidates longer than the minutes left in today's goal (at least 10) rank after those that fit.
@@ -370,8 +380,12 @@ Untagged items are skipped, so these two flags stay off until both exist.
 - "Your recent ACT Math answers took 1.5 times the expected time."
 - "Mastering Linear equations could add about 0.6 points to your predicted ACT composite."
 - "You haven't reached Proficient in Transitions yet." (when there is no predictor)
+- "You missed 2 of 2 lesson checks on Solving quadratics by factoring, so an explainer video is next."
+- "You're Proficient in Linear equations, so timed questions are next."
+- "You used Desmos on 20% of recent ACT Math questions where it's a shortcut."
 
 **Acceptance:**
+- LAUNCH_PLAN §4: a seeded student gets a lesson first; after failing its checks they get the explainer video; with `pacing_too_slow` they get the section's strategy unit. Covered by `tests_rec2.AcceptanceTests`.
 - A student whose hard prerequisite is weak gets the prerequisite skill, not the dependent one: `PrerequisiteTests.test_weak_hard_prerequisite_comes_first`, plus the predicted-points variant.
 - A brand-new student gets the diagnostic: `DiagnosticTests.test_brand_new_student_gets_the_diagnostic`.
 

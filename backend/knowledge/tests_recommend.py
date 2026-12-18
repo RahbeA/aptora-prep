@@ -44,8 +44,8 @@ def student(email="s@example.com", exam="act", daily=30, test_in=None, diagnosti
     return u
 
 
-def know(u, default=0.9, **codes):
-    """Every course-map skill at `default`, then the given ones (keys use _ for -)."""
+def know(u, default=0.96, **codes):
+    """Every course-map skill at `default` (Mastered: not a candidate), then the given ones (keys use _ for -)."""
     rows = [SkillKnowledge(user=u, skill=c, p_known=default, n_obs=5) for c in content.skills()]
     SkillKnowledge.objects.bulk_create(rows)
     for key, p in codes.items():
@@ -173,7 +173,7 @@ class PredictedPointsTests(TestCase):
         pick = recommender.next_up(u)["pick"]
         self.assertEqual(pick["skill"], PRE)
         own = predictor.gains(services.p_known_map(u))["skills"].get(PRE, 0.0)
-        self.assertEqual(pick["points"], round(own, 1))  # the prerequisite's own points, not its dependent's
+        self.assertEqual(pick.get("points"), round(own, 1) if own >= 0.05 else None)  # its own points, not its dependent's
         self.assertIn("could add about", pick["reason"])
         self.assertIn("to your predicted ACT composite", pick["reason"])
         self.assertTrue(all(one_sentence(p.reason) for p in picks))
