@@ -116,7 +116,7 @@ function ScienceOptIn({ id, onDone }: { id: number; onDone: (s: ActDxState, extr
 }
 
 /** Passage text with {{n}} / {{n|text}} question markers. The marker for `current` is highlighted. */
-function markedText(text: string, current?: number) {
+export function markedText(text: string, current?: number) {
   const parts = text.split(/(\{\{\d+(?:\|[^}]*)?\}\})/g);
   return parts.map((part, i) => {
     const m = part.match(/^\{\{(\d+)(?:\|([^}]*))?\}\}$/);
@@ -137,7 +137,7 @@ function markedText(text: string, current?: number) {
   });
 }
 
-function PassageView({ passage, questions, current }: { passage: ActDxPassage; questions: ActDxQuestion[]; current: number }) {
+export function PassageView({ passage, questions, current }: { passage: ActDxPassage; questions: ActDxQuestion[]; current: number }) {
   const paras = passage.paragraphs?.length ? passage.paragraphs : (passage.parts || []).flatMap((p) => p.paragraphs || []);
   const numbered = questions.some((q) => q.passage_ref === passage.ref) && paras.length > 1;
   const tables = passage.tables || (passage.table ? [passage.table] : []);

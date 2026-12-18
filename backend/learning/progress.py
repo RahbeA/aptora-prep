@@ -59,14 +59,13 @@ def assessments(user, profile):
                          "length": length, "status": "new", "result": "", "start": exam})
         if done:
             latest[exam] = done
+    act_rows = _act_test_rows(user)
     soon = [
         ("SAT full-length practice test", "SAT", "Full-length", "2 hr 14 min · 98 Qs"),
-        ("SAT Reading and Writing section test", "SAT", "Section test", "64 min · 54 Qs"),
-        ("SAT Math section test", "SAT", "Section test", "70 min · 44 Qs"),
-        ("ACT full-length practice test", "ACT", "Full-length", ""),
     ]
-    for name, ex, typ, length in sorted(soon, key=lambda r: r[1] != exam_label(primary)):
-        rows.append({"key": name, "name": name, "exam": ex, "type": typ, "length": length, "status": "soon", "result": "Coming soon"})
+    soon_rows = [{"key": name, "name": name, "exam": ex, "type": typ, "length": length, "status": "soon", "result": "Coming soon"}
+                 for name, ex, typ, length in soon]
+    rows += act_rows + soon_rows if primary == Exam.ACT else soon_rows + act_rows
 
     exam = primary if primary in latest else next(iter(latest), None)
     last = None
@@ -92,6 +91,39 @@ def assessments(user, profile):
                "meta": f"Last taken {days} day{'s' if days != 1 else ''} ago. A retake shows how far you've come; it means the most after a few weeks of lessons and practice.",
                "cta": "Retake", "start": primary}
     return {"rows": rows, "latest": last, "next": nxt}
+
+
+def _act_test_rows(user):
+    """ACT practice tests on the forms: open and finished sittings, then a row to pick a new one."""
+    from . import act_runner
+
+    forms = act_runner.forms()
+    if not forms:
+        return []
+    rows = []
+    sittings = Attempt.objects.filter(user=user, exam=Exam.ACT, kind__in=act_runner.KINDS).select_related("practice_form").order_by("started_at")
+    for a in sittings:
+        r = a.results or {}
+        only = r.get("only")
+        name = f"ACT practice test {a.practice_form.code}" + (f" · {act_runner.SECTION_KEY.get(only, only).title()}" if only else "")
+        typ = "Section test" if a.kind == Attempt.Kind.SECTION else "Full-length"
+        if a.status == Attempt.Status.IN_PROGRESS:
+            rows.append({"key": f"act-{a.id}", "name": name, "exam": "ACT", "type": typ, "length": "", "status": "progress",
+                         "result": "Your answers and time are saved.", "to": f"/app/act-test/{a.id}", "cta": "Resume"})
+        else:
+            secs = r.get("sections") or []
+            shown = r.get("composite") if r.get("composite") is not None else (secs[0]["scale"] if secs else "")
+            rows.append({"key": f"act-{a.id}", "name": name, "exam": "ACT", "type": typ, "length": "", "status": "done",
+                         "result": f"{_day(a.submitted_at)}|{shown}", "to": f"/app/act-test/{a.id}/results", "cta": "View results"})
+    n = len(forms)
+    full = sum(fs.time_minutes for fs in forms[0].form_sections.all() if fs.section.slug in act_runner.COMPOSITE_SECTIONS)
+    rows.append({"key": "act-full-new", "name": f"ACT full-length practice tests ({n})", "exam": "ACT", "type": "Full-length",
+                 "length": f"{full // 60} hr {full % 60} min" if full >= 60 else f"{full} min", "status": "new", "result": "",
+                 "to": "/app/act-tests", "cta": "Choose a test"})
+    times = sorted(fs.time_minutes for fs in forms[0].form_sections.all() if fs.section.slug in act_runner.COMPOSITE_SECTIONS)
+    rows.append({"key": "act-section-new", "name": "ACT section tests: English, Math, Reading", "exam": "ACT", "type": "Section test",
+                 "length": f"{times[0]} to {times[-1]} min" if times else "", "status": "new", "result": "", "to": "/app/act-tests", "cta": "Choose a section"})
+    return rows
 
 
 # ---------- Progress ----------

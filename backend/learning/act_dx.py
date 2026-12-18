@@ -387,7 +387,10 @@ def finish(attempt):
     attempt.save()
     from family.events import test_completed
 
+    from learning.hooks import attempt_graded
+
     transaction.on_commit(lambda: test_completed(attempt))
+    attempt_graded(attempt, "diagnostic_complete", {"exam": "act", "low": results["low"], "high": results["high"]})
     return attempt
 
 

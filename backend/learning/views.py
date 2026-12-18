@@ -746,3 +746,91 @@ class ActDxDebugView(ActDxView):
             return Response(status=status.HTTP_404_NOT_FOUND)
         attempt = act_dx.expire_open_module(_own_act(request, pk))
         return Response({"ok": True, "module": attempt.current_module})
+
+
+# ---------- ACT practice tests (forms A01-A20): full-length and section sittings ----------
+
+from . import act_runner  # noqa: E402
+
+
+class ActTestView(APIView):
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [IsAuthenticated, IsStudent]
+    throttle_classes = [_Scoped]
+    throttle_scope = "learning"
+
+
+def _own_test(request, pk):
+    return get_object_or_404(Attempt.objects.select_related("practice_form"), pk=pk, user=request.user,
+                             kind__in=act_runner.KINDS, exam=Exam.ACT)
+
+
+class ActTestCatalogView(ActTestView):
+    def get(self, request):
+        return Response({"forms": act_runner.catalog(request.user)})
+
+
+class ActTestStartSerializer(serializers.Serializer):
+    form = serializers.CharField(max_length=8)
+    section = serializers.CharField(max_length=20, required=False, allow_blank=True)
+
+
+class ActTestStartView(ActTestView):
+    def post(self, request):
+        ser = ActTestStartSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        attempt, resumed = act_runner.start(request.user, ser.validated_data["form"], ser.validated_data.get("section") or None)
+        return Response({"id": attempt.id, "resumed": resumed}, status=status.HTTP_200_OK if resumed else status.HTTP_201_CREATED)
+
+
+class ActTestStateView(ActTestView):
+    def get(self, request, pk):
+        return Response(act_runner.state_payload(_own_test(request, pk)))
+
+
+class ActTestBeginView(ActTestView):
+    """Start the open section's clock when the student leaves its intro screen."""
+
+    def post(self, request, pk):
+        return Response(act_runner.state_payload(act_runner.begin(_own_test(request, pk))))
+
+
+class ActTestAnswerSerializer(serializers.Serializer):
+    question = serializers.IntegerField()
+    choice = serializers.IntegerField(min_value=0, allow_null=True, required=False)
+    guessed = serializers.BooleanField(required=False, default=False)
+    flagged = serializers.BooleanField(required=False, default=False)
+    time_ms = serializers.IntegerField(min_value=0, max_value=24 * 3600 * 1000, required=False, allow_null=True)
+    current = serializers.IntegerField(min_value=0, max_value=200, required=False)
+
+
+class ActTestAnswerView(ActTestView):
+    def put(self, request, pk):
+        ser = ActTestAnswerSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        d = ser.validated_data
+        act_runner.save_answer(_own_test(request, pk), d["question"], d.get("choice"), d["guessed"], d["flagged"], d.get("time_ms"), d.get("current"))
+        return Response({"ok": True})
+
+
+class ActTestPositionView(ActTestView):
+    def put(self, request, pk):
+        current = request.data.get("current")
+        if not isinstance(current, int) or current < 0:
+            return Response({"detail": "current must be a question index."}, status=status.HTTP_400_BAD_REQUEST)
+        act_runner.save_position(_own_test(request, pk), current)
+        return Response({"ok": True})
+
+
+class ActTestSubmitSectionView(ActTestView):
+    def post(self, request, pk):
+        attempt = act_runner.submit_section(act_runner.maybe_autosubmit(_own_test(request, pk)))
+        return Response(act_runner.state_payload(attempt))
+
+
+class ActTestResultsView(ActTestView):
+    def get(self, request, pk):
+        attempt = act_runner.maybe_autosubmit(_own_test(request, pk))
+        if attempt.status != Attempt.Status.SUBMITTED:
+            return Response({"detail": "This test hasn't been submitted yet."}, status=status.HTTP_409_CONFLICT)
+        return Response(act_runner.results_payload(attempt))

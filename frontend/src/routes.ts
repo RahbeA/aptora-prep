@@ -41,6 +41,9 @@ export const paths = {
   flashcards: "/app/flashcards",
   assessments: "/app/assessments",
   actDiagnostic: "/app/act-diagnostic",
+  actTests: "/app/act-tests",
+  actTest: (id: number | string) => `/app/act-test/${id}`,
+  actTestResults: (id: number | string) => `/app/act-test/${id}/results`,
   games: "/app/games",
   tutor: "/app/tutor",
   progress: "/app/progress",
@@ -136,7 +139,7 @@ export function titleFor(pathname: string, postTitle?: (slug: string) => string 
   const path = pathname.replace(/(.)\/$/, "$1");
   if (titles[path]) return titles[path];
   const app = (
-    [[/^\/app\/(courses|chapters)\//, "Learn"], [/^\/app\/lessons\//, "Lesson"], [/^\/app\/skills\//, "Skill"], [/^\/app\/(assessments|act-diagnostic)\//, "Diagnostic"], [/^\/app\/results\//, "Results"], [/^\/app\/practice\//, "Practice"], [/^\/app\/tutor\//, "Ask Ace"], [/^\/app\/games\//, "Games"]] as const
+    [[/^\/app\/(courses|chapters)\//, "Learn"], [/^\/app\/lessons\//, "Lesson"], [/^\/app\/skills\//, "Skill"], [/^\/app\/(assessments|act-diagnostic)\//, "Diagnostic"], [/^\/app\/act-tests?\b/, "Practice test"], [/^\/app\/results\//, "Results"], [/^\/app\/practice\//, "Practice"], [/^\/app\/tutor\//, "Ask Ace"], [/^\/app\/games\//, "Games"]] as const
   ).find(([re]) => re.test(path));
   if (app) return `${app[1]} | Aptora`;
   const post = path.match(/^\/blog\/([^/]+)$/);
