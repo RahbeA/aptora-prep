@@ -1,5 +1,6 @@
 import { Calculator, GripHorizontal, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ApiError } from "../../lib/api";
 import { clampPos } from "./desmosPanel.math";
 
 /**
@@ -53,7 +54,8 @@ export function DesmosCalculator({
   className?: string;
   tag?: string;
   graph?: unknown;
-  onGraph?: (tag: string, graph: unknown) => void;
+  /** Save a graph. A promise that rejects with an ApiError of status 400 or 413 shows the "too large" bar. */
+  onGraph?: (tag: string, graph: unknown) => void | Promise<unknown>;
   preset?: DesmosPreset;
 }) {
   const [open, setOpen] = useState(false);
@@ -100,7 +102,11 @@ export function DesmosCalculator({
         setStatus("error");
         setError(ERRORS[d.reason || ""] || ERRORS.load);
       } else if (d.type === "state" && typeof d.tag === "string") {
-        cur.onGraph?.(d.tag, d.state ?? null);
+        const t = d.tag;
+        const saving = cur.onGraph?.(t, d.state ?? null);
+        if (saving) saving.catch((e: unknown) => {
+          if (e instanceof ApiError && (e.status === 400 || e.status === 413)) post({ type: "refused", tag: t });
+        });
       }
     };
     window.addEventListener("message", onMessage);
