@@ -5,7 +5,9 @@
 - Sundays: weekly reports to parents who want them, and the weekly email to students who turned it on.
 - The 1st of each month: last month's report to parents who want it.
 - Every day: "hasn't studied in 2 days" alerts for parents who turned them on.
-Each email is logged in DigestLog, so running the command twice in a day sends nothing new.
+Each email is logged in DigestLog, so running the command twice in a day sends nothing new. An email that
+doesn't go out releases its DigestLog row, so the next run tries again. With email switched off in the ops
+console, the run claims nothing and says so.
 """
 from datetime import date, timedelta
 
@@ -44,8 +46,16 @@ class Command(BaseCommand):
         from ops.audit import record
         from ops.models import JobRun
 
+        from ops.models import config
+
         dry = bool(opts.get("dry_run"))
         run = JobRun.objects.create(job="send_digests", dry_run=dry, triggered_by=opts.get("triggered_by") or "schedule")
+        if not dry and not config().email_enabled:
+            # Claiming now would mark these emails as sent and lose them for good. Leave them for a later run.
+            run.sent, run.finished_at, run.output = 0, timezone.now(), "Email is off (ops console), so nothing was sent or claimed."
+            run.save()
+            self.stdout.write("Email is off: sent 0 email(s), claimed nothing.")
+            return
         lines = []
         try:
             sent = self.run(opts, dry, lines)
@@ -69,9 +79,15 @@ class Command(BaseCommand):
                 return not DigestLog.objects.filter(user=user, kind=kind, period=period).exists()
             return claim_once(user, kind, period)
 
-        def deliver(fn, *args, what=""):
+        def deliver(fn, *args, what="", claimed=None):
             lines.append(what)
-            return True if dry else fn(*args)
+            if dry:
+                return True
+            ok = fn(*args)
+            if not ok and claimed:  # not sent: release the claim so the next run retries it
+                DigestLog.objects.filter(user=claimed[0], kind=claimed[1], period=claimed[2]).delete()
+                lines[-1] += " (not sent, will retry)"
+            return ok
 
         links = list(ParentLink.objects.filter(status=ParentLink.Status.ACTIVE).select_related("parent", "student"))
 
@@ -80,7 +96,8 @@ class Command(BaseCommand):
             for link in links:
                 if prefs.get(link.parent, "n_weekly") and claim(link.parent, f"weekly:{link.id}", week):
                     text = data.plain_report(link, "weekly", week, today)
-                    if text and deliver(send_report, link.parent, link.student, "weekly", text, what=f"weekly report → {link.parent.email}"):
+                    if text and deliver(send_report, link.parent, link.student, "weekly", text, what=f"weekly report → {link.parent.email}",
+                                        claimed=(link.parent, f"weekly:{link.id}", week)):
                         sent += 1
                         if not dry:
                                 notify(link.student, f"summary:{link.id}:{week}", Notification.Category.ACCOUNT,
@@ -93,14 +110,16 @@ class Command(BaseCommand):
                     text = (f"This week: {data.hm(s['seconds'])} of study on {data.plural(s['days'], 'day')}, "
                             f"{data.plural(s['lessons'], 'lesson')} finished and {data.plural(s['questions'], 'question')} answered"
                             + (f" ({s['correct_pct']}% correct)." if s["questions"] else "."))
-                    sent += bool(deliver(send_student_weekly, user, text, what=f"student weekly → {user.email}"))
+                    sent += bool(deliver(send_student_weekly, user, text, what=f"student weekly → {user.email}",
+                                         claimed=(user, "student-weekly", week)))
 
         if today.day == 1:  # last month's report
             start = (today - timedelta(days=1)).replace(day=1)
             for link in links:
                 if prefs.get(link.parent, "n_monthly") and claim(link.parent, f"monthly:{link.id}", start.isoformat()):
                     text = data.plain_report(link, "monthly", start.isoformat(), today)
-                    if text and deliver(send_report, link.parent, link.student, "monthly", text, what=f"monthly report → {link.parent.email}"):
+                    if text and deliver(send_report, link.parent, link.student, "monthly", text, what=f"monthly report → {link.parent.email}",
+                                        claimed=(link.parent, f"monthly:{link.id}", start.isoformat())):
                         sent += 1
 
         # Streak alerts: studied before, then nothing yesterday or the day before. Sent once per gap.
@@ -110,5 +129,6 @@ class Command(BaseCommand):
             last = (DailyActivity.objects.filter(user=link.student, seconds__gte=60, date__lt=today)
                     .order_by("-date").values_list("date", flat=True).first())
             if last and (today - last).days == 3 and claim(link.parent, f"streak:{link.id}", last.isoformat()):
-                sent += bool(deliver(send_streak_broken, link.parent, link.student, what=f"streak alert → {link.parent.email}"))
+                sent += bool(deliver(send_streak_broken, link.parent, link.student, what=f"streak alert → {link.parent.email}",
+                                     claimed=(link.parent, f"streak:{link.id}", last.isoformat())))
         return sent

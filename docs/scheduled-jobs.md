@@ -15,28 +15,29 @@ Railway runs cron schedules in **UTC**. Both times fall on the same Eastern date
 ## What each job does, and why running it twice is safe
 
 - **`send_digests`** records every email in `DigestLog`, which has a unique row per (user, kind, period), *before* sending it. A second run the same day, a Railway retry, or **Run send_digests now** in `/ops` → Control sends nothing new. Each run is also logged as a `JobRun` with the number sent. `/ops` → Control shows the latest cron run as **last scheduled** run (`triggered_by = schedule`), next to any runs started from the console.
-  - It's at-most-once: if the email provider fails for a message, that message isn't retried. The failure is logged as an email error in the ops console.
+  - An email that doesn't go out (the provider fails or refuses it) releases its `DigestLog` row, so the next run tries it again.
+  - With email switched off in `/ops` → Control, the run claims nothing and records "Email is off" in its `JobRun`. Nothing is lost: once email is back on, the next run sends whatever is still due that day. A weekly report is due only on its Sunday, so a switch that stays off all Sunday skips that week's report.
+  - **Timing:** the Sunday weekly report covers Monday to Sunday and goes out at 18:00 or 19:00 ET. Study later that Sunday evening isn't in any weekly report (the next one starts on Monday); it still counts everywhere else. To catch the whole Sunday, use the schedule `55 3 * * *` (22:55 EST / 23:55 EDT, still Sunday in ET), at the cost of reports arriving late at night.
 - **`actillion_nightly`** freezes each finished day once (one `DailySnapshot` per puzzle) and learns answer priors from it. It also warns in the log if fewer than 14 days are scheduled.
 - **`actillion_generate --days 21`** creates puzzles only for days that have none, from today through 20 days ahead. Run daily, the calendar always shows 21 days ahead.
   - When the approved English/Science prompt pool runs short, it drafts new prompts with Claude, at most 12 a run. Drafts wait for approval in the admin.
   - Without `ANTHROPIC_API_KEY` it just schedules, using math templates for any slot that has no approved prompt.
 
-`deploy/cron.sh` adds three guards:
-- It **never migrates**. If the database has unapplied migrations (the web service hasn't finished deploying new code), it stops with `CRON ERROR` and exit code 1. The next day's run picks up.
-- With `CUTOVER_HOLD=1` it does nothing (see `docs/cutover-runbook.md`).
-- `actillion_generate` still runs when `actillion_nightly` fails, because an unscheduled day is worse than a late snapshot. The run is then marked failed.
+`deploy/cron.sh` and `manage.py run_cron` add these guards:
+- They **never migrate**. If `migrate --check` fails (the web service hasn't finished deploying new code, or the database is unreachable), the run stops with `CRON ERROR`, exit code 1, and the check's own output, which says which it was. The next day's run picks up.
+- With `CUTOVER_HOLD=1` the script does nothing (see `docs/cutover-runbook.md`).
+- Each job holds a Postgres advisory lock while it runs. A second copy started at the same time (a manual run, a Railway retry) prints `already running` and exits.
+- `actillion_generate` still runs when `actillion_nightly` fails, because an unscheduled day is worse than a late snapshot. The run is then marked failed. Each day is scheduled in one transaction, so a failure never leaves half a day.
 
 The tests are in `backend/config/tests_scheduled_jobs.py`:
 - a digest run on a Sunday that's also the 1st sends 4 emails, and a second run sends 0;
 - five nights of cron runs keep 21 days scheduled, and a rerun the same night changes nothing;
-- the script's guards.
+- an email that doesn't go out is retried by the next run, and with email off nothing is claimed;
+- the advisory lock, and the script's guards.
 
 ## Setting it up (Railway dashboard, once, after the cutover)
 
-**Do this after step A4b of the cutover runbook,** that is, after the web service's health check is set in the dashboard rather than in `railway.json`:
-- The repo's `railway.json` sets `healthcheckPath: /healthz` for every service built from this repo.
-- A cron container doesn't serve HTTP, so while Railway still reads that file (until 2027-01-01), a cron deploy can fail its health check.
-- If you set them up before then and the deploy shows **Healthcheck failed**, that's the reason. Wait until Jan 1, or remove `railway.json` after A4b.
+**Set everything in the dashboard.** New Railway services can't use Config as Code, so `railway.json` doesn't apply to them: the cron services take only the settings below. This matches runbook step A4b, which moves the web service's settings into the dashboard too.
 
 For each row of the table above:
 
@@ -67,14 +68,14 @@ The first time, run each job by hand instead of waiting for the schedule. Go to 
   - `cron-digests` ends with `Sent N email(s).`
   - No line starts with `CRON ERROR`.
 - **`/ops` → Control** shows the run under `send_digests` as the last scheduled run.
-- **Run it again** (Run now, or the same command in a Railway shell on the web service):
+- **Run it again** (Run now, or the same command in a Railway shell on the web service, setup lines from runbook §1 first):
   - digests prints `Sent 0 email(s).`;
   - actillion prints `Scheduled 0 new day(s). 21 day(s) ready from today.`
 
-From a Railway shell on the web service, you can always run a job by hand. These are the same commands, and they're safe at any time:
+From a Railway shell on the web service (paste the setup lines from runbook §1 first), you can always run a job by hand. These are the same commands, and they're safe at any time:
 
 ```sh
-cd /app/backend
+python manage.py run_cron digests                 # exactly what the cron service runs
 python manage.py send_digests --dry-run            # what would go out today, sends nothing
 python manage.py send_digests --triggered-by manual
 python manage.py actillion_nightly

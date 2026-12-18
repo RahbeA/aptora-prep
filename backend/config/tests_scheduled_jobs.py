@@ -6,10 +6,12 @@ import stat
 import subprocess
 import tempfile
 from pathlib import Path
-from unittest import mock
+from unittest import mock, skipUnless
 
 from django.core import mail
 from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.db import connection, connections
 from django.test import SimpleTestCase, TestCase, override_settings
 
 from actillion import content, daily
@@ -95,7 +97,7 @@ class CronScriptTests(SimpleTestCase):
                 "#!/bin/sh\n"
                 f'echo "$*" >> "{log}"\n'
                 'case " $* " in\n'
-                + "".join(f'  *" {f} "*) exit 1 ;;\n' for f in fail)
+                + "".join(f'  *" {f} "*) echo "fake failure: {f}" >&2; exit 1 ;;\n' for f in fail)
                 + "esac\nexit 0\n"
             )
             fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
@@ -108,29 +110,101 @@ class CronScriptTests(SimpleTestCase):
     def test_digests(self):
         r, calls = self.run_cron("digests")
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(calls, ["manage.py migrate --check", "manage.py send_digests"])
+        self.assertEqual(calls, ["manage.py migrate --check", "manage.py run_cron digests"])
 
-    def test_actillion_runs_nightly_then_generate(self):
+    def test_actillion(self):
         r, calls = self.run_cron("actillion")
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(calls[1:], ["manage.py actillion_nightly", "manage.py actillion_generate --days 21"])
+        self.assertEqual(calls[1:], ["manage.py run_cron actillion"])
 
-    def test_generate_still_runs_when_nightly_fails_and_the_run_is_marked_failed(self):
-        r, calls = self.run_cron("actillion", fail=["actillion_nightly"])
-        self.assertEqual(r.returncode, 1)
-        self.assertIn("manage.py actillion_generate --days 21", calls)
-        self.assertIn("actillion_nightly failed", r.stderr)
-
-    def test_unapplied_migrations_stop_the_job(self):
+    def test_failed_migrate_check_stops_the_job_and_shows_why(self):
         r, calls = self.run_cron("digests", fail=["--check"])
         self.assertEqual(r.returncode, 1)
         self.assertEqual(calls, ["manage.py migrate --check"])
-        self.assertIn("unapplied migrations", r.stderr)
+        self.assertIn("migrate --check' failed", r.stderr)
+        self.assertIn("fake failure: --check", r.stderr)  # the real reason is shown
 
     def test_cutover_hold_skips_everything(self):
         r, calls = self.run_cron("digests", env={"CUTOVER_HOLD": "1"})
         self.assertEqual((r.returncode, calls), (0, []))
 
     def test_unknown_or_missing_job(self):
-        self.assertEqual(self.run_cron("nope")[0].returncode, 2)
-        self.assertEqual(self.run_cron("")[0].returncode, 2)
+        for job in ("nope", ""):
+            r, calls = self.run_cron(job)
+            self.assertEqual((r.returncode, calls), (2, []))
+
+
+class RunCronCommandTests(TestCase):
+    def test_actillion_runs_generate_even_when_nightly_fails(self):
+        ran = []
+
+        def fake(name, *args, **kwargs):
+            ran.append(name)
+            if name == "actillion_nightly":
+                raise RuntimeError("boom")
+
+        with mock.patch("ops.management.commands.run_cron.call_command", side_effect=fake):
+            with self.assertRaises(CommandError):
+                call_command("run_cron", "actillion", stdout=io.StringIO(), stderr=io.StringIO())
+        self.assertEqual(ran, ["actillion_nightly", "actillion_generate"])
+
+    @skipUnless(connection.vendor == "postgresql", "advisory locks are Postgres")
+    def test_second_copy_exits_while_the_first_holds_the_lock(self):
+        from ops.management.commands.run_cron import lock_key
+
+        other = connections.create_connection("default")  # a separate session, like a second container
+        try:
+            with other.cursor() as cur:
+                cur.execute("SELECT pg_advisory_lock(%s)", [lock_key("digests")])
+            out = io.StringIO()
+            with mock.patch("ops.management.commands.run_cron.call_command") as cc:
+                call_command("run_cron", "digests", stdout=out)
+            cc.assert_not_called()
+            self.assertIn("already running", out.getvalue())
+        finally:
+            other.close()  # releases the lock
+        with mock.patch("ops.management.commands.run_cron.call_command") as cc:
+            call_command("run_cron", "digests", stdout=io.StringIO())
+        cc.assert_called_once()
+
+
+class DigestEmailFailureTests(FamilyBase):
+    def setUp(self):
+        super().setUp()
+        self.connect(share={"time": True, "progress": True, "tests": True, "goals": True, "attention": True})
+        self.as_(self.parent)
+        self.post("/api/auth/prefs/", n_weekly=True)
+        self.day = dt.date.today() + dt.timedelta(days=(6 - dt.date.today().weekday()))  # next Sunday
+        DailyActivity.objects.update_or_create(user=self.student, date=self.day - dt.timedelta(days=2),
+                                               defaults={"seconds": 900})
+        mail.outbox.clear()
+
+    def run_digests(self):
+        out = io.StringIO()
+        call_command("send_digests", date=self.day.isoformat(), stdout=out)
+        return out.getvalue()
+
+    def test_email_switched_off_claims_nothing_and_a_later_run_sends(self):
+        from django.core.cache import cache
+        from ops.models import SiteConfig
+
+        SiteConfig.objects.update_or_create(pk=1, defaults={"email_enabled": False})
+        cache.clear()
+        self.assertIn("Email is off", self.run_digests())
+        self.assertEqual((DigestLog.objects.count(), len(mail.outbox)), (0, 0))
+        self.assertIn("Email is off", JobRun.objects.latest("started_at").output)
+        SiteConfig.objects.filter(pk=1).update(email_enabled=True)
+        cache.clear()
+        self.assertIn("Sent 1 email(s).", self.run_digests())
+        self.assertEqual(DigestLog.objects.count(), 1)
+
+    def test_an_email_that_does_not_go_out_is_retried_next_run(self):
+        with mock.patch("family.emails.send_mail", return_value=0):
+            self.assertIn("Sent 0 email(s).", self.run_digests())
+        self.assertEqual(DigestLog.objects.count(), 0)  # claim released
+        with mock.patch("family.emails.send_mail", side_effect=OSError("smtp down")):
+            self.assertIn("Sent 0 email(s).", self.run_digests())
+        self.assertEqual(DigestLog.objects.count(), 0)
+        self.assertIn("Sent 1 email(s).", self.run_digests())
+        self.assertEqual(DigestLog.objects.count(), 1)
+        self.assertIn("Sent 0 email(s).", self.run_digests())  # and only once
