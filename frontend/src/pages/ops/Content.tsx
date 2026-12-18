@@ -13,7 +13,7 @@ import { Badge, Empty, Failed, field, inputCls, Loading, OpsShell, Panel, Reason
 import { ApiError } from "../../lib/api";
 import { useLoad } from "../../lib/courses";
 import type { PQuestion } from "../../lib/practice";
-import { num, ops, when, type ContentNode, type Item, type Kind, type Lists, type Tree } from "../../lib/ops";
+import { num, ops, useAdmin, when, type ContentNode, type Item, type Kind, type Lists, type Tree } from "../../lib/ops";
 
 type Data = Record<string, unknown>;
 const ta = `${inputCls} h-auto py-2 leading-relaxed`;
@@ -188,6 +188,8 @@ function Editor({ kind, itemKey, lists, onTree, onOpen }: { kind: Kind; itemKey:
   const [publishing, setPublishing] = useState(false);
   const [note, setNote] = useState("");
   const [archiving, setArchiving] = useState(false);
+  const [releasing, setReleasing] = useState(false);
+  const { admin } = useAdmin();
   const [history, setHistory] = useState(false);
   const [preview, setPreview] = useState(true);
   const it = item ?? data;
@@ -260,7 +262,10 @@ function Editor({ kind, itemKey, lists, onTree, onOpen }: { kind: Kind; itemKey:
     setDirty(false);
   };
 
-  const status = it.new ? <Badge tone="amber">new · not published</Badge> : it.archived ? <Badge tone="red">archived</Badge> : <Badge tone="green">live</Badge>;
+  const status = it.new ? <Badge tone="amber">new · not published</Badge> : it.archived ? <Badge tone="red">archived</Badge>
+    : it.status === "draft" ? <Badge tone="amber">{({ lesson: "draft lesson", question: "draft question", deck: "draft deck" } as Record<string, string>)[kind] ?? "draft"} · hidden from students{kind === "lesson" ? "" : " until its lesson is published"}</Badge>
+      : <Badge tone="green">live</Badge>;
+  const lessonDraft = it.status === "draft";
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-white px-4 py-3">
@@ -275,6 +280,12 @@ function Editor({ kind, itemKey, lists, onTree, onOpen }: { kind: Kind; itemKey:
         <div className="flex flex-wrap items-center gap-1.5">
           {(kind === "question" || kind === "lesson") && <button type="button" onClick={() => setPreview(!preview)} aria-pressed={preview} className="btn btn-secondary btn-sm"><Eye className="size-3.5" />Preview</button>}
           <button type="button" onClick={() => setHistory(!history)} aria-pressed={history} className="btn btn-secondary btn-sm"><History className="size-3.5" />History ({it.versions.length})</button>
+          {!it.new && kind === "lesson" && admin?.role === "owner" && (
+            <button type="button" onClick={() => setReleasing(true)} disabled={lessonDraft && !!it.publish_problems?.length}
+              title={lessonDraft ? it.publish_problems?.join(" ") || undefined : undefined} className="btn btn-secondary btn-sm disabled:opacity-50">
+              {lessonDraft ? "Publish lesson" : "Unpublish lesson"}
+            </button>
+          )}
           {!it.new && (kind === "question" || kind === "lesson") && <button type="button" onClick={() => setArchiving(true)} className="btn btn-secondary btn-sm">{it.archived ? "Unarchive" : "Archive"}</button>}
           {(it.draft || dirty) && <button type="button" onClick={discard} className="btn btn-secondary btn-sm"><RotateCcw className="size-3.5" />Discard</button>}
           <button type="button" onClick={saveDraft} disabled={busy || !dirty} className="btn btn-secondary btn-sm disabled:opacity-50">Save draft</button>
@@ -309,6 +320,11 @@ function Editor({ kind, itemKey, lists, onTree, onOpen }: { kind: Kind; itemKey:
                     : kind === "game" ? <GameEditor d={work} set={set} mode={it.mode ?? "choice"} />
                       : null}
 
+      <ReasonDialog open={releasing} title={lessonDraft ? "Publish lesson" : "Unpublish lesson"} danger={!lessonDraft} cta={lessonDraft ? "Publish" : "Unpublish"} onClose={() => setReleasing(false)}
+        changes={lessonDraft
+          ? <>Students will see this lesson, its flashcard deck, and its questions in practice, search and the tutor.</>
+          : <>Hidden from students again, with its deck and the course-map questions no other published lesson uses. Progress is kept.</>}
+        onConfirm={async (reason) => { const r = await ops.lessonStatus(itemKey, lessonDraft ? "published" : "draft", reason); setItem(r); onTree(); }} />
       <ReasonDialog open={archiving} title={it.archived ? "Unarchive" : "Archive"} danger={!it.archived} cta={it.archived ? "Unarchive" : "Archive"} onClose={() => setArchiving(false)}
         changes={it.archived ? <>Students will see this again.</> : <>Hidden from students everywhere (practice, diagnostics, lessons). Answer history is kept. You can unarchive later.</>}
         onConfirm={async (reason) => { const r = await ops.itemAction(kind, itemKey, it.archived ? "unarchive" : "archive", { reason }); setItem(r); onTree(); }} />

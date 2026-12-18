@@ -1,4 +1,8 @@
+import json
+
+from django.conf import settings
 from django.db import transaction
+from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import serializers, status
@@ -329,7 +333,7 @@ class QuestionSearchView(StudentView):
 
 class SaveQuestionView(StudentView):
     def post(self, request, pk):
-        q = get_object_or_404(QuestionModel, pk=pk)
+        q = get_object_or_404(QuestionModel.objects.filter(practice.visible_to(request.user)), pk=pk)
         practice.toggle_saved(request.user, q, bool(request.data.get("saved", True)))
         return Response({"ok": True})
 
@@ -415,13 +419,22 @@ class TutorThrottle(ScopedRateThrottle):
     scope = "tutor"
 
 
-class TutorLobbyView(StudentView):
+class TutorView(StudentView):
+    """Every tutor endpoint 404s while Ask Ace is off (settings.FEATURE_TUTOR), before auth or any lookup."""
+
+    def initial(self, request, *args, **kwargs):
+        if not settings.FEATURE_TUTOR:
+            raise Http404
+        super().initial(request, *args, **kwargs)
+
+
+class TutorLobbyView(TutorView):
     def get(self, request):
         services.get_profile(request.user)
         return Response(tutor.lobby(request.user))
 
 
-class TutorStartView(StudentView):
+class TutorStartView(TutorView):
     def post(self, request):
         kind = request.data.get("kind", "free")
         if kind not in ("mistake", "concept", "plan", "free"):
@@ -438,7 +451,7 @@ def own_convo(request, pk):
     return get_object_or_404(TutorConversation.objects.select_related("question__skill__domain__section"), pk=pk, user=request.user)
 
 
-class TutorConversationView(StudentView):
+class TutorConversationView(TutorView):
     def get(self, request, pk):
         return Response(tutor.convo_payload(own_convo(request, pk)))
 
@@ -447,7 +460,7 @@ UNAVAILABLE = {"detail": "Ace's chat isn't connected yet. Hints from saved expla
                "code": "tutor_unavailable"}
 
 
-class TutorMessageView(StudentView):
+class TutorMessageView(TutorView):
     throttle_classes = [TutorThrottle]
 
     def post(self, request, pk):
@@ -471,7 +484,7 @@ class TutorMessageView(StudentView):
         return Response(tutor.convo_payload(convo))
 
 
-class TutorActionView(StudentView):
+class TutorActionView(TutorView):
     """Things Ace can do without AI: show the stored answer, or serve a similar problem."""
 
     def post(self, request, pk, action):
@@ -483,7 +496,7 @@ class TutorActionView(StudentView):
         return Response(tutor.convo_payload(convo))
 
 
-class TutorCheckView(StudentView):
+class TutorCheckView(TutorView):
     """Grade a 'try one' problem shown in a chat."""
 
     def post(self, request, pk):
@@ -835,11 +848,28 @@ class ActTestPositionView(ActTestView):
 class ActTestGraphView(ActTestView):
     """PUT {"question": id, "graph": <Desmos state> | null}: the Math calculator's graph for that question."""
 
+    # The site-wide DATA_UPLOAD_MAX_MEMORY_SIZE (16 KB) would refuse a busy graph before save_graph sees it, so
+    # this view reads its own body with a larger cap. save_graph still holds the state to GRAPH_MAX_CHARS.
+    MAX_BODY = 256 * 1024
+
     def put(self, request, pk):
-        q = request.data.get("question")
+        try:
+            declared = int(request.META.get("CONTENT_LENGTH") or 0)
+        except ValueError:
+            declared = 0
+        if declared > self.MAX_BODY:
+            return Response({"detail": "That graph is too big to save."}, status=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE)
+        raw = request._request.read(self.MAX_BODY + 1)  # the raw stream: request.body would apply the 16 KB cap
+        if len(raw) > self.MAX_BODY:
+            return Response({"detail": "That graph is too big to save."}, status=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE)
+        try:
+            data = json.loads(raw or b"{}")
+        except ValueError:
+            return Response({"detail": "Send JSON."}, status=status.HTTP_400_BAD_REQUEST)
+        q = data.get("question") if isinstance(data, dict) else None
         if not isinstance(q, int) or isinstance(q, bool):
             return Response({"detail": "question must be a question id."}, status=status.HTTP_400_BAD_REQUEST)
-        act_runner.save_graph(_own_test(request, pk), q, request.data.get("graph"))
+        act_runner.save_graph(_own_test(request, pk), q, data.get("graph"))
         return Response({"ok": True})
 
 

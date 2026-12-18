@@ -3,6 +3,7 @@ import { useParentUnread } from "../../lib/account";
 import { Link, useLocation } from "react-router";
 import type { User as AuthUser } from "../../lib/auth";
 import type { StudentSummary } from "../../lib/student";
+import { FEATURE_TUTOR } from "../../lib/features";
 import { paths } from "../../routes";
 import { Ace } from "../Ace";
 import { LogoMark } from "../Logo";
@@ -13,7 +14,7 @@ const STUDENT: Item[] = [
   { label: "Home", short: "Home", Icon: House, to: paths.dashboard, match: [paths.dashboard] },
   { label: "Learn", short: "Learn", Icon: Map, to: paths.courses, match: [paths.courses, "/app/chapters", "/app/lessons"] },
   { label: "Practice", short: "Practice", Icon: PencilLine, to: paths.practice, match: [paths.practice, paths.review, paths.assessments, paths.flashcards, paths.games, "/app/results"] },
-  { label: "Ask Ace", short: "Ace", Icon: MessageCircle, to: paths.tutor, match: [paths.tutor] },
+  ...(FEATURE_TUTOR ? [{ label: "Ask Ace", short: "Ace", Icon: MessageCircle, to: paths.tutor, match: [paths.tutor] }] : []),
   { label: "Progress", short: "Progress", Icon: TrendingUp, to: paths.progress, match: [paths.progress, paths.skills, paths.goals, paths.achievements] },
 ];
 

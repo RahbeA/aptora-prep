@@ -17,6 +17,7 @@ import { mmss, practiceApi, type Confidence, type Finish, type QResponse, type R
 import { paths } from "../../routes";
 import NotFound from "../NotFound";
 import { useAskAce, useStartSession } from "./Practice";
+import { FEATURE_TUTOR } from "../../lib/features";
 
 export default function PracticeSessionPage() {
   return <Guard role="student">{() => <Loader />}</Guard>;
@@ -168,7 +169,7 @@ function Runner({ session }: { session: Session }) {
           reveal={showFeedback && s.reveal ? s.reveal : null} counted={s.counted} busy={busy}
           error={err} onRetry={err ? () => void submit() : undefined}
           savedNote={s.submitted && deferred ? <p className="rounded-xl bg-sky p-3.5 text-[15px] text-slate-700">Saved. You'll see answers and explanations when you finish.</p> : undefined}
-          onAsk={session.mastery ? undefined : () => ask(q.id)} onSubmit={s.submitted ? undefined : () => void submit()} hideExplanation={hideExplanation} onShowExplanation={() => setOpenExp(i)} />
+          onAsk={session.mastery || !FEATURE_TUTOR ? undefined : () => ask(q.id)} onSubmit={s.submitted ? undefined : () => void submit()} hideExplanation={hideExplanation} onShowExplanation={() => setOpenExp(i)} />
       </main>
 
       <footer className="sticky bottom-0 flex items-center justify-between gap-3 border-t border-line bg-white px-5 py-3">

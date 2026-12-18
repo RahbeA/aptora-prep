@@ -80,6 +80,8 @@ export type SkillRef = { slug: string; name: string; level: MasteryLevel };
 export type Unit = {
   course: CourseRef;
   slug: string;
+  /** Course-map unit id (e.g. BOTH-MATH-U01), or null for a unit not on the course map. */
+  code: string | null;
   n: number;
   name: string;
   weight: number | null;
@@ -159,6 +161,7 @@ export type Lesson = {
   title: string;
   minutes: number;
   xp: number;
+  math: boolean; // shows the Desmos calculator
   course: CourseRef;
   unit: { slug: string; name: string };
   chapter: { slug: string; n: string; name: string };

@@ -79,8 +79,9 @@ admin.site.register(TrapCode, list_display=["code", "description"])
 
 @admin.register(Question)
 class QuestionAdmin(admin.ModelAdmin):
-    list_display = ["slug", "skill", "difficulty", "diagnostic", "form_section", "subskill_code"]
-    list_filter = ["skill__domain__section", "difficulty", "diagnostic", "form_section", "subskill_code"]
+    list_display = ["slug", "skill", "difficulty", "status", "diagnostic", "form_section", "subskill_code"]
+    list_filter = ["skill__domain__section", "difficulty", "status", "diagnostic", "form_section", "subskill_code"]
+    readonly_fields = ["status"]  # changes only with its lesson, through the ops publish action
     search_fields = ["slug", "prompt", "passage", "source_id", "subskill_code"]
 
 
@@ -130,8 +131,12 @@ class VideoAdmin(admin.ModelAdmin):
 
 @admin.register(Lesson)
 class LessonAdmin(admin.ModelAdmin):
-    list_display = ["title", "slug", "chapter", "minutes"]
-    list_filter = ["chapter__domain__section"]
+    list_display = ["title", "slug", "chapter", "minutes", "status", "archived"]
+    list_filter = ["chapter__domain__section", "status"]
+    readonly_fields = ["status"]  # only the owner's ops publish action changes it (learning/publishing.py)
+
+    def get_queryset(self, request):
+        return Lesson.all_objects.all()
 
 
 admin.site.register(LessonProgress, list_display=["user", "lesson", "step", "passed_steps", "completed_at", "bookmarked"], raw_id_fields=["user"])
