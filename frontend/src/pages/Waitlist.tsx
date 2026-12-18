@@ -6,8 +6,10 @@ import { FinalCTA } from "../components/waitlist/FinalCTA";
 import { Footer } from "../components/waitlist/Footer";
 import { HeroSection } from "../components/waitlist/HeroSection";
 import { HowItWorks } from "../components/waitlist/HowItWorks";
+import { KentuckyBanner } from "../components/home/KentuckyBanner";
 import { Navbar } from "../components/waitlist/Navbar";
 import { ParentSection } from "../components/waitlist/ParentSection";
+import { PricingSection } from "../components/waitlist/PricingSection";
 import { ProblemSection } from "../components/waitlist/ProblemSection";
 import { ProductPreview } from "../components/waitlist/ProductPreview";
 import { SolutionSection } from "../components/waitlist/SolutionSection";
@@ -21,6 +23,7 @@ export default function Waitlist() {
   return (
     <>
       <SkipLink />
+      <KentuckyBanner />
       <Navbar />
       <main id="main">
         <HeroSection />
@@ -33,6 +36,7 @@ export default function Waitlist() {
         <StudentSection />
         <ParentSection />
         <HowItWorks />
+        <PricingSection />
         <WaitlistSection />
         <FAQSection />
         <FinalCTA />

@@ -81,6 +81,14 @@ class CleanTests(TestCase):
         self.assertEqual((out["landing_path"], out["referrer"], out["utm_term"]), ("", "", ""))
         self.assertEqual(out["ref"], "%E0%A4%A")  # undecodable text is kept, not an error
 
+    def test_drops_multiply_encoded_emails(self):
+        out = attribution.clean({"utm_term": "sam%2540gmail.com", "ref": "sam%252540gmail.com", "series": "50%25-off"})
+        self.assertEqual((out["utm_term"], out["ref"], out["series"]), ("", "", "50%25-off"))
+
+    def test_ipv6_referrer_keeps_brackets(self):
+        self.assertEqual(attribution.clean({"referrer": "http://[::1]:80/a?q=1"})["referrer"], "http://[::1]:80/a")
+        self.assertEqual(attribution.clean({"referrer": "https://[2001:db8::1]/x"})["referrer"], "https://[2001:db8::1]/x")
+
     def test_huge_number_is_dropped(self):
         self.assertEqual(attribution.clean({"ep": 10**5000})["ep"], "")
 
@@ -146,6 +154,29 @@ class AccountSignupTests(TestCase):
         self.assertEqual(SignupSource.objects.get().utm_source, "")
         self.assertIn("RuntimeError", logs.output[0])
         self.assertNotIn("boom", logs.output[0])
+
+    def test_signup_source_db_error_never_blocks_signup(self):
+        from django.db import DatabaseError
+
+        self.c.cookies[attribution.COOKIE] = cookie_value(LANDING)
+        with mock.patch.object(SignupSource.objects, "create", side_effect=DatabaseError("boom")), \
+                self.assertLogs("accounts.attribution", "WARNING") as logs:
+            self.assertEqual(self.signup().status_code, 201)
+        self.assertTrue(User.objects.filter(email="jordan@example.com").exists())
+        self.assertFalse(SignupSource.objects.exists())
+        self.assertIn("DatabaseError", logs.output[0])
+        self.assertNotIn("boom", logs.output[0])
+
+    @override_settings(**FB)
+    def test_google_signup_source_integrity_error_is_not_a_409(self):
+        from django.db import IntegrityError
+
+        with mock.patch.object(google, "_decode", return_value=claims()), \
+                mock.patch.object(SignupSource.objects, "create", side_effect=IntegrityError("dup")):
+            res = self.post("/api/auth/google/", id_token="t", role="student", grade="11th", agree=True,
+                            birth_month=3, birth_year=date.today().year - 16)
+        self.assertEqual(res.status_code, 201)
+        self.assertTrue(User.objects.filter(email="kim@gmail.com").exists())
 
     def test_failed_signup_stores_nothing(self):
         self.c.cookies[attribution.COOKIE] = cookie_value(LANDING)
