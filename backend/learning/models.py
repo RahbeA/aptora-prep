@@ -671,6 +671,14 @@ class StudyProfile(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     @property
+    def effective_test_date(self):
+        """The test date to show and count down to. A preset's announced day wins over the stored one, so students
+        who chose the Kentucky preset before its day was set get it as soon as it's added to test_dates.PRESETS."""
+        from .content.test_dates import preset_date
+
+        return preset_date(self.test_preset) or self.test_date
+
+    @property
     def primary_exam(self):
         """The exam the diagnostic and plan use. "Both" and "Not sure" start with the SAT."""
         if self.exam == self.Goal.ACT or (self.exam == self.Goal.BOTH and self.lead_exam == Exam.ACT):

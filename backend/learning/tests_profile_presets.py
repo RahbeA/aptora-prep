@@ -28,7 +28,7 @@ class ProfilePresetTests(TestCase):
     def test_get_offers_the_kentucky_preset_by_month_only(self):
         presets = self.client.get(URL).json()["presets"]
         ky = next(p for p in presets if p["key"] == "ky_state_2027")
-        self.assertEqual(ky, {"key": "ky_state_2027", "exam": "act", "label": "Kentucky state ACT, March 2027 (exact date TBC)",
+        self.assertEqual(ky, {"key": "ky_state_2027", "exam": "act", "label": "Kentucky state ACT, March 2027 (TBC)",
                               "month": "2027-03", "date": None})
 
     def test_a_new_act_student_can_pick_the_kentucky_preset(self):
@@ -70,3 +70,51 @@ class ProfilePresetTests(TestCase):
         self.assertIn("school", self.post(exam="act", school="x" * 121).json())
         body = self.post(exam="act", current_score=None, school="").json()["profile"]
         self.assertEqual((body["current_score"], body["school"]), (None, ""))
+
+    # Review of #41: the announced day reaches students who saved the preset earlier; ACT-ness is checked one way.
+
+    def test_a_student_who_saved_the_preset_before_the_day_existed_gets_it(self):
+        self.post(exam="act", test_preset="ky_state_2027", target_score=28)
+        self.assertIsNone(self.study().test_date)
+        summary = "/api/learning/summary/"
+        self.assertIsNone(self.client.get(summary).json()["test_date"])
+        with patch.dict(test_dates.PRESETS["ky_state_2027"], {"date": date(2027, 3, 9)}), \
+                patch("django.utils.timezone.localdate", return_value=date(2027, 3, 1)):
+            s = self.client.get(summary).json()
+            self.assertEqual((s["test_date"], s["days_left"]), ("2027-03-09", 8))
+            profile = self.client.get(URL).json()
+            self.assertEqual(profile["profile"]["test_date"], "2027-03-09")
+            ky = next(p for p in profile["presets"] if p["key"] == "ky_state_2027")
+            self.assertEqual(ky["label"], "Kentucky state ACT, March 9, 2027", "TBC drops off once the day is set")
+        self.assertIsNone(self.study().test_date, "nothing had to be migrated: the day is read from PRESETS")
+
+    def test_kentucky_needs_an_effective_act_student(self):
+        self.assertEqual(self.post(exam="unsure", lead_exam="act", test_preset="ky_state_2027").status_code, 200)
+        self.assertEqual(self.post(exam="both", lead_exam="act", test_preset="ky_state_2027").status_code, 200)
+        self.assertIn("test_preset", self.post(exam="both", lead_exam="sat", test_preset="ky_state_2027").json())
+        self.assertIn("test_preset", self.post(exam="unsure", lead_exam="", test_preset="ky_state_2027").json())
+
+    def test_changing_the_exam_revalidates_the_saved_preset_and_score(self):
+        self.assertEqual(self.post(exam="act", test_preset="ky_state_2027", current_score=24).status_code, 200)
+        r = self.post(exam="sat")
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(set(r.json()), {"current_score"}, "the saved ACT 24 is out of the SAT range")
+        r = self.post(exam="sat", current_score=None)
+        self.assertIn("test_preset", r.json(), "the saved Kentucky preset needs an ACT student")
+        self.assertEqual(self.post(exam="sat", current_score=None, test_preset="not_booked").status_code, 200)
+
+    def test_unsure_leaning_act_uses_the_act_score_range(self):
+        body = self.post(exam="unsure", lead_exam="act", current_score=25, target_score=30).json()["profile"]
+        self.assertEqual((body["current_score"], body["target_score"]), (25, 30))
+        self.assertIn("target_score", self.post(exam="unsure", lead_exam="act", target_score=1400).json())
+        self.assertIn("current_score", self.post(exam="unsure", lead_exam="act", current_score=1200, target_score=30).json())
+
+    def test_national_must_be_a_listed_date(self):
+        self.assertIn("test_date", self.post(exam="act", test_preset="national", test_date="2027-03-03").json())
+        sat_day = test_dates.upcoming("sat", timezone.localdate())[0].isoformat()
+        self.assertIn("test_date", self.post(exam="act", test_preset="national", test_date=sat_day).json())
+        self.assertIn("test_date", self.post(exam="sat", test_date="2027-03-03").json(), "an old client's date is checked too")
+
+    def test_sat_current_score_is_a_multiple_of_ten(self):
+        self.assertIn("current_score", self.post(exam="sat", current_score=1205).json())
+        self.assertEqual(self.post(exam="sat", current_score=1210).json()["profile"]["current_score"], 1210)

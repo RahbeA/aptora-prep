@@ -3,7 +3,7 @@ import { login } from "./helpers";
 
 // S1: a student can pick the Kentucky state ACT preset in onboarding. It's stored by month only, so nothing shows a
 // day count for it. Needs Django with seed_demo_students (dx1.known is an onboarded ACT student).
-const KY = "Kentucky state ACT, March 2027 (exact date TBC)";
+const KY = "Kentucky state ACT, March 2027 (TBC)";
 
 test("an ACT student picks the Kentucky preset, with an optional current score and school", async ({ page }) => {
   test.setTimeout(120_000);

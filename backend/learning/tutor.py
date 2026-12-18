@@ -61,8 +61,8 @@ def system_prompt(convo):
         lines += ["This student turned off hints-first: when they ask about a question, explain the full solution directly.", ""]
     if profile:
         lines.append(f"The student is preparing for the {exam_label(profile.primary_exam)}.")
-        if profile.test_date:
-            d = profile.test_date
+        if profile.effective_test_date:
+            d = profile.effective_test_date
             lines.append(f"Their test date is {d:%B} {d.day}, {d.year}.")
     q = convo.question
     if q:
@@ -172,8 +172,8 @@ def lobby(user):
     exam = profile.primary_exam
     levels = SkillMastery.objects.filter(user=user, level__gt=0).select_related("skill").order_by("-level", "-updated_at")
     facts = []
-    if profile.test_date and profile.test_date >= timezone.localdate():
-        facts.append(f"{exam_label(exam)} on {profile.test_date:%b} {profile.test_date.day}")
+    if profile.effective_test_date and profile.effective_test_date >= timezone.localdate():
+        facts.append(f"{exam_label(exam)} on {profile.effective_test_date:%b} {profile.effective_test_date.day}")
     strong = levels.first()
     if strong:
         facts.append(f"Strong on {strong.skill.name.lower()}")
