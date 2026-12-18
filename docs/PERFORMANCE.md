@@ -18,9 +18,9 @@ the CSS. Later navigations only fetch the new route's chunk. The script isn't wi
 
 | Route | JS gzip (raw) | JS files | CSS gzip (raw) |
 |---|---|---|---|
-| Landing `/` (waitlist until launch) | 156.8 KB (517 KB) | 1 | 24.9 KB (142 KB) |
-| `/app/dashboard` | 168.8 KB (552 KB) | 8 | 24.9 KB |
-| Lesson `/app/lessons/:slug` | 213.8 KB (681 KB) | 37 | 24.9 KB |
+| Landing `/` (waitlist until launch) | 156.9 KB (517 KB) | 1 | 24.9 KB (142 KB) |
+| `/app/dashboard` | 168.9 KB (552 KB) | 8 | 24.9 KB |
+| Lesson `/app/lessons/:slug` | 214.4 KB (682 KB) | 39 | 24.9 KB |
 
 There is one CSS file (Tailwind) shared by every page.
 
@@ -28,7 +28,7 @@ Largest chunks (gzip):
 
 | Chunk | Size | Loaded |
 |---|---|---|
-| `index` (entry) | 156.8 KB | every page |
+| `index` (entry) | 156.9 KB | every page |
 | `Games` | 47.7 KB | `/app/games` only |
 | firebase/auth | 35.0 KB | only when Google sign-in starts (dynamic import) |
 | `ActillionApp` | 24.4 KB | `/actillion` |
@@ -63,8 +63,8 @@ pulls in the whole page. Shared hooks belong in `src/lib/`.
 
 ## Changes in this PR
 
-- **Lesson first load: 222.1 KB to 213.8 KB gzip (37 JS files, down from 39).** Lesson checks, Tutor,
-  Search and PracticeSession imported `useStartSession` / `useAskAce` from `pages/app/Practice.tsx`,
+- **Lesson first load: about 8 KB gzip smaller (222.1 to 213.8 KB before the latest course-ui merge).** Lesson
+  checks, Tutor, Search, PracticeSession and the new KnowledgeProgress card imported `useStartSession` / `useAskAce` from `pages/app/Practice.tsx`,
   which pulled the whole Practice page (17.5 KB gzip) into every lesson. The hooks now live in
   `src/lib/practiceHooks.ts`.
 - **Images:** every `<img>` now has a size. Tutor's mascot and the ops 2FA QR code got `width`/`height`.
