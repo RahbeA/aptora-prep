@@ -238,6 +238,7 @@ REST_FRAMEWORK = {
         "auth_email": "6/hour",
         "auth_account": "30/hour",
         "family_invite": "20/hour",
+        "family_join": "60/hour",  # all join requests; failed codes also have a daily cap (family/linking.py)
         "ops_login": "20/hour",
         "ops_publish": "30/hour",  # publish or unpublish a whole unit
         "contact": "10/hour",

@@ -47,6 +47,11 @@ class ParentLink(models.Model):
     class Meta:
         ordering = ["created_at", "id"]
         indexes = [models.Index(Upper("email"), name="parentlink_email_upper_idx")]  # email__iexact lookups
+        constraints = [
+            # Backstop for the student-row lock in JoinView / ParentActionView: one active link per pair.
+            models.UniqueConstraint(fields=["parent", "student"], condition=models.Q(status="active"),
+                                    name="parentlink_one_active_per_pair"),
+        ]
 
     def __str__(self):
         return f"{self.parent.email} → {self.email} ({self.status})"
@@ -77,3 +82,16 @@ class DigestLog(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["user", "kind", "period"], name="one_digest_per_period")]
+
+
+class JoinGuessCount(models.Model):
+    """Join attempts per student or per IP in the current window (family/linking.py). A row is counted up
+    under a row lock before the code is looked up and counted down when the code turns out right, so
+    concurrent wrong guesses can't get past the cap."""
+
+    key = models.CharField(max_length=80, unique=True)  # "u:<user id>" or "iph:<keyed hash of the IP>"
+    count = models.PositiveIntegerField(default=0)
+    window_start = models.DateTimeField(default=timezone.now)
+
+    def __str__(self):
+        return f"{self.key}: {self.count}"
