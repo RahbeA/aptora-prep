@@ -39,7 +39,7 @@ class EventView(APIView):
         data = request.data if isinstance(request.data, dict) else {}
         name = data.get("name")
         if not isinstance(name, str) or name not in CLIENT_EVENTS:
-            detail = "This event can only be recorded by the server." if name in SERVER_EVENTS else "Unknown event."
+            detail = "This event can only be recorded by the server." if isinstance(name, str) and name in SERVER_EVENTS else "Unknown event."
             return Response({"name": [detail]}, status=400)
         if not request.user.is_authenticated and name not in ANONYMOUS_CLIENT_EVENTS:
             return Response({"detail": "Sign in to record this event."}, status=403)

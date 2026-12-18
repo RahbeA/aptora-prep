@@ -119,3 +119,23 @@ class DomainWeightTests(TestCase):
         content.apply("domain", d.slug, {"name": d.name, "weight": "40"})
         d.refresh_from_db()
         self.assertEqual(d.weight, 40)
+
+
+class SslRedirectFlagTests(SimpleTestCase):
+    def test_yes_values_turn_the_redirect_on_in_any_case(self):
+        from config.security import production_settings
+
+        for v in ("1", "true", "TRUE", "True", "yes", "YES", " yes "):
+            self.assertTrue(production_settings({"SECURE_SSL_REDIRECT": v})["SECURE_SSL_REDIRECT"], v)
+        self.assertTrue(production_settings({})["SECURE_SSL_REDIRECT"])  # on unless set
+
+    def test_anything_else_is_off_and_unknown_values_warn(self):
+        from config.security import production_settings
+
+        for v in ("0", "false", "No", "off"):
+            with self.assertNoLogs("config.security", "WARNING"):
+                self.assertFalse(production_settings({"SECURE_SSL_REDIRECT": v})["SECURE_SSL_REDIRECT"], v)
+        for v in ("on", "2", "ture", ""):
+            with self.assertLogs("config.security", "WARNING") as logs:
+                self.assertFalse(production_settings({"SECURE_SSL_REDIRECT": v})["SECURE_SSL_REDIRECT"], v)
+            self.assertIn("SECURE_SSL_REDIRECT", logs.output[0])
