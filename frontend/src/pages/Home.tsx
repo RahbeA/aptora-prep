@@ -9,8 +9,8 @@ export default function Home() {
   return (
     <>
       <SkipLink />
-      <KentuckyBanner />
       <SiteNav />
+      <KentuckyBanner />
       <main id="main">
         <Hero />
         <HowItWorks />

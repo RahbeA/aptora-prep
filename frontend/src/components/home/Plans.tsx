@@ -1,4 +1,5 @@
 import { Check, Clock } from "lucide-react";
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { LAUNCHED, paths } from "../../routes";
 
@@ -31,8 +32,16 @@ export const proFeatures: { text: string; live: boolean }[] = [
   { text: `${PRO_PRICE} a month, locked in for as long as you stay subscribed`, live: true },
 ];
 
-/** Where plan buttons go. Before launch "/" is the waitlist page, so its form is at /#waitlist. */
-const waitlistHref = LAUNCHED ? paths.waitlist : "/#waitlist";
+/** Before launch "/" is the waitlist page, so its form is at /#waitlist. Plan buttons only point there before launch. */
+const waitlistHref = "/#waitlist";
+
+/**
+ * A sign-up CTA that follows LAUNCHED: before launch it goes to the waitlist form with `waitlistLabel`,
+ * after launch to `to` (a signup path) with `children`.
+ */
+export function LaunchLink({ to, className, waitlistLabel, children }: { to: string; className: string; waitlistLabel: ReactNode; children: ReactNode }) {
+  return LAUNCHED ? <Link to={to} className={className}>{children}</Link> : <a href={waitlistHref} className={className}>{waitlistLabel}</a>;
+}
 
 function Feature({ text, live = true }: { text: string; live?: boolean }) {
   return (
@@ -90,7 +99,7 @@ export function PlanCards({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
       <div className="sheet-dark flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-navy p-6 text-left text-white">
         <div className="flex max-w-[640px] flex-col gap-1.5">
           <span className="text-xs font-bold uppercase tracking-[0.08em] text-blue-300">Founding 100</span>
-          <p className="font-display text-xl font-bold">The first 100 people on the waitlist get Pro free, for good.</p>
+          <p className="font-display text-xl font-bold">The first 100 people on the waitlist get Pro free, for good, while spots remain.</p>
           <p className="text-sm text-slate-300">Create your account with the same email you joined with, and Pro is on us. No card needed.</p>
         </div>
         {!LAUNCHED && (

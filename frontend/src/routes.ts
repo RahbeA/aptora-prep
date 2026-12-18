@@ -1,3 +1,4 @@
+// Already in the main bundle (App.tsx imports findPost from it eagerly), so the meta adds no bytes.
 import { posts } from "./content/blog";
 import { diagnostics } from "./diagnostics";
 
@@ -173,7 +174,7 @@ export const pageMeta: Record<string, PageMeta> = {
     ? {
         [paths.home]: {
           description:
-            "ACT and SAT prep that teaches each skill with a lesson, then tracks it to mastery. Start with a free diagnostic. Free plan, or Pro at $25 a month.",
+            "ACT and SAT prep with lessons, practice and mastery tracking, built around a daily plan. Start with a free diagnostic. Free plan, or Pro at $25 a month.",
         },
         [paths.waitlist]: {
           description: "Join the Aptora waitlist for news about ACT and SAT prep. The first 100 people on the list get Aptora Pro free, for good.",

@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { paths } from "../../routes";
 import { Ace } from "../Ace";
 import { Eyebrow, Pips } from "../ui";
-import { PlanCards } from "./Plans";
+import { LaunchLink, PlanCards } from "./Plans";
 import { TryQuestion } from "./TryQuestion";
 
 const h2 = "font-display text-[clamp(32px,4vw,48px)] font-extrabold leading-[1.05] tracking-[-0.025em]";
@@ -108,7 +108,7 @@ export function Mastery() {
       <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-[18px]">
         <Eyebrow>Mastery, not minutes</Eyebrow>
         <h2 id="mastery-title" className={h2}>Watching a video doesn't count. Getting it right does.</h2>
-        <p className="lead">Each skill moves through three levels. You level up by getting harder questions right, on days apart.</p>
+        <p className="lead">Each skill moves through three levels. You level up by getting harder questions right, and mastery takes doing it again a week later.</p>
         <ul className="mt-2 flex flex-col">
           {levels.map((l, i) => (
             <li key={l.name} className={`flex items-center gap-3.5 py-3 ${i < levels.length - 1 ? "border-b border-line" : ""}`}>
@@ -127,8 +127,8 @@ export function Mastery() {
 export function DailyPlan() {
   const features = [
     { Icon: Route, title: "Your next lesson, ready to go", body: "Today's plan picks up the next lesson in your course, so you never spend time deciding where to start." },
-    { Icon: Crosshair, title: "Practice on your weakest skill", body: "Your plan adds practice on the skill where your accuracy is lowest." },
-    { Icon: RotateCcw, title: "Mistakes come back", body: "Every question you miss goes to Mistake review. It clears once you get it right on two different days." },
+    { Icon: Crosshair, title: "Practice on your weakest skill", body: "Your plan adds practice on the skill where your diagnostic was weakest." },
+    { Icon: RotateCcw, title: "Mistakes come back", body: "Every practice or diagnostic question you miss goes to Mistake review. It clears once you get it right on two different days." },
   ];
   return (
     <section className="sheet-dark bg-navy text-white" aria-labelledby="plan-title">
@@ -215,7 +215,7 @@ export function ForParents() {
           </div>
           <h2 id="parents-title" className={h2}>See the progress without hovering over it.</h2>
           <p className="lead">Parents connect to a student's account only after the student accepts, and see only the areas the student chooses to share. Connected parents get a weekly email summary.</p>
-          <Link to={`${paths.signup}?role=parent`} className="btn btn-secondary mt-2 self-start">Create a parent account</Link>
+          <LaunchLink to={`${paths.signup}?role=parent`} className="btn btn-secondary mt-2 self-start" waitlistLabel="Join the waitlist as a parent">Create a parent account</LaunchLink>
           <Link to={paths.parents} className="inline-flex items-center gap-1.5 self-start text-[15px] font-semibold text-blue-deep hover:text-[#1d54d0]">
             More for parents
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -269,12 +269,12 @@ export function FinalCTA() {
     <section className="px-6 pb-24">
       <div className="sheet-light mx-auto flex max-w-[1152px] flex-wrap items-center gap-8 rounded-3xl bg-blue-deep px-[clamp(24px,5vw,64px)] py-14 text-white">
         <div className="flex flex-[1_1_420px] flex-col gap-3.5">
-          <h2 className={h2}>Find out where you stand in about 30 minutes.</h2>
+          <h2 className={h2}>Find out where you stand in 30 to 36 minutes.</h2>
           <p className="text-lg leading-relaxed text-blue-100">Take the free diagnostic and get a daily plan for what to study next.</p>
           <div className="mt-2 flex flex-wrap gap-3">
-            <Link to={paths.signup} className="btn min-h-[52px] bg-white px-6 text-[17px] font-bold text-navy shadow-[0_3px_0_#1b46a8] hover:bg-sky">
+            <LaunchLink to={paths.signup} className="btn min-h-[52px] bg-white px-6 text-[17px] font-bold text-navy shadow-[0_3px_0_#1b46a8] hover:bg-sky" waitlistLabel="Join the waitlist">
               Create a free account
-            </Link>
+            </LaunchLink>
             <Link to={paths.pricing} className="btn min-h-[52px] px-5 text-[17px] text-white hover:text-blue-100">See pricing</Link>
           </div>
         </div>
