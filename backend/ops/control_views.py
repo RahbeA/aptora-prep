@@ -196,6 +196,11 @@ class UserActionView(OpsView):
         elif action == "delete":
             if str(request.data.get("confirm") or "").strip().lower() != u.email.lower():
                 return Response({"confirm": ["Type the account's email to confirm."]}, status=400)
+            from billing.cancel import before_delete
+
+            blocked = before_delete(u)
+            if blocked:
+                return Response(blocked[0], status=blocked[1])
             before = user_card(u, full=True)
             end_sessions(u)
             u.delete()

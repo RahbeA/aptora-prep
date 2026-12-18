@@ -79,6 +79,7 @@ INSTALLED_APPS = [
     "actillion",
     "knowledge",
     "analytics",
+    "billing",
 ]
 
 MIDDLEWARE = [
