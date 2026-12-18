@@ -159,7 +159,7 @@ class InviteActionView(ParentView):
 
 
 class CodeView(ParentView):
-    """The parent's 8-character code and invite link token. POST makes a new code, which turns off the old
+    """The parent's 6-character code and invite link token. POST makes a new code, which turns off the old
     code and every link made with it."""
 
     throttle_classes = [ScopedRateThrottle]

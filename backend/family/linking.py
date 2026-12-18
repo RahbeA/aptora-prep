@@ -1,4 +1,4 @@
-"""Parent codes and invite links: a student connects by typing a parent's 8-character code or opening
+"""Parent codes and invite links: a student connects by typing a parent's 6-character code or opening
 the parent's invite link. Nothing is created until the student accepts and picks what to share.
 
 The invite link carries a signed token with the parent's profile id and an HMAC of the current code,
@@ -24,7 +24,7 @@ log = logging.getLogger(__name__)
 
 # No 0/O, 1/I/L or U, so codes read cleanly aloud and over text.
 ALPHABET = "ABCDEFGHJKMNPQRSTVWXYZ23456789"
-LENGTH = 8  # 30^8 is about 6.6e11
+LENGTH = 6  # 30^6 is about 7.3e8; guesses are capped below (LAUNCH_PLAN fixes the length at 6)
 SALT = "family.parent-link"
 MAX_AGE = INVITE_DAYS * 24 * 3600
 

@@ -621,7 +621,7 @@ function ParentCard() {
         <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); if (code.trim()) void look({ code }); }}>
           <label className="flex flex-[0_1_220px] flex-col gap-1.5 text-[13px] font-semibold">Parent code
             <input className="input h-11 font-mono uppercase tracking-[0.12em]" value={code} maxLength={9} autoComplete="off" autoCapitalize="characters" spellCheck={false}
-              placeholder="ABCD-2345" aria-invalid={!!codeErr} aria-describedby={codeErr ? "parent-code-err" : undefined} onChange={(e) => { setCode(e.target.value); setCodeErr(""); }} />
+              placeholder="ABC-123" aria-invalid={!!codeErr} aria-describedby={codeErr ? "parent-code-err" : undefined} onChange={(e) => { setCode(e.target.value); setCodeErr(""); }} />
           </label>
           <button type="submit" disabled={busy || !code.trim()} className="btn btn-secondary btn-sm h-11">Connect</button>
         </form>

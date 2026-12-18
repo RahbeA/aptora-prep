@@ -24,8 +24,8 @@ export type ParentCode = { code: string; token: string; days: number };
  * rides in the URL fragment, which browsers never send to a server or in a Referer header. */
 export const inviteUrl = (token: string, origin = typeof window === "undefined" ? "" : window.location.origin) =>
   `${origin}/app/settings#parent=${encodeURIComponent(token)}`;
-/** 8 characters with a dash in the middle for reading aloud: "K7PR-4QXM". */
-export const showCode = (code: string) => (code.length === 8 ? `${code.slice(0, 4)}-${code.slice(4)}` : code);
+/** 6 characters with a dash in the middle for reading aloud: "K7P-4QX". */
+export const showCode = (code: string) => (code.length === 6 ? `${code.slice(0, 3)}-${code.slice(3)}` : code);
 
 const LINK_KEY = "aptora_parent_link";
 /** Moves an invite token out of the fragment (#parent=<token>) into this tab's sessionStorage, so it

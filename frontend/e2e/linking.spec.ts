@@ -49,7 +49,7 @@ async function signIn(browser: Browser, email: string): Promise<Page> {
 async function parentCode(parent: Page) {
   await parent.goto("/parent/settings#code");
   const shown = (await parent.getByTestId("parent-code").textContent())!;
-  expect(shown).toMatch(/^[A-Z0-9]{4}-[A-Z0-9]{4}$/);
+  expect(shown).toMatch(/^[A-Z0-9]{3}-[A-Z0-9]{3}$/);
   return shown;
 }
 
@@ -59,7 +59,7 @@ test("a student connects with the parent's code after accepting", async ({ brows
 
   const student = await signIn(browser, `jordan@${DOMAIN}`);
   await student.goto("/app/settings#parent");
-  await student.getByLabel("Parent code").fill("ZZZZ-ZZZZ");
+  await student.getByLabel("Parent code").fill("ZZZ-ZZZ");
   await student.getByRole("button", { name: "Connect", exact: true }).click();
   await expect(student.getByRole("alert")).toContainText("doesn't work");
 
