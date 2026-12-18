@@ -48,24 +48,24 @@ What the course content and the question bank are missing, per skill, in the cou
 | 56 | `BOTH-READ-U03-S01` | Comparing paired passages and cross-text connections | 71 | 1 | 0 | ok | 3 | **none**; planned `new-reading-lens` | 2 | 20 |
 | 57 | `BOTH-READ-U03-S02` | Using data from tables and graphs with a text | 65 | 2 | 0 | ok | 8 | **none**; planned `new-reading-lens` | 2 | 20 |
 | 58 | `ACT-ENG-U03-S04` | Consistent style and tone | 58 | 0 | 0 | ok | 0 | **none**; planned `new-essay-editor` | 2 | 20 |
-| 59 | `BOTH-ENG-U04-S01` | Subject-verb agreement | 56 | 1 | 0 | ok | 1 | `a-or-b` (needs_content) | 2 | 20 |
+| 59 | `BOTH-ENG-U04-S01` | Subject-verb agreement | 56 | 1 | 0 | ok | 1 | `a-or-b` (needs_wiring) | 2 | 20 |
 | 60 | `ACT-ENG-U03-S03` | Precise word choice | 44 | 0 | 0 | ok | 1 | **none**; planned `new-essay-editor` | 2 | 20 |
-| 61 | `BOTH-ENG-U05-S01` | Verb tense and aspect | 44 | 0 | 0 | ok | 1 | `a-or-b` (needs_content) | 2 | 20 |
+| 61 | `BOTH-ENG-U05-S01` | Verb tense and aspect | 44 | 0 | 0 | ok | 1 | `a-or-b` (needs_wiring) | 2 | 20 |
 | 62 | `ACT-READ-U01-S02` | Cause and effect | 43 | 1 | 0 | ok | 2 | **none**; planned `new-reading-lens` | 2 | 20 |
-| 63 | `ACT-ENG-U04-S01` | Parallel structure | 38 | 0 | 0 | ok | 1 | `a-or-b` (needs_content) | 2 | 20 |
+| 63 | `ACT-ENG-U04-S01` | Parallel structure | 38 | 0 | 0 | ok | 1 | `a-or-b` (needs_wiring) | 2 | 20 |
 | 64 | `BOTH-MATH-U06-S01` | Function notation and evaluating functions | 38 | 0 | 0 | ok | 1 | `graph` (needs_wiring), `function_machine` (needs_wiring) | 1 | 20 |
-| 65 | `BOTH-ENG-U06-S02` | Plural and possessive nouns | 37 | 4 | 1 | ok | 1 | `a-or-b` (needs_content) | 2 | 19 |
+| 65 | `BOTH-ENG-U06-S02` | Plural and possessive nouns | 37 | 4 | 1 | ok | 1 | `a-or-b` (needs_wiring) | 2 | 19 |
 | 66 | `ACT-MATH-U02-S06` | Arithmetic and geometric sequences and series | 36 | 1 | 0 | ok | 2 | **none**; planned `new-function-lab` | 1 | 20 |
 | 67 | `BOTH-MATH-U08-S01` | Mean, median and mode | 36 | 2 | 1 | ok | 3 | `data_explorer` (needs_wiring) | 1 | 19 |
 | 68 | `ACT-ENG-U02-S03` | Conclusions and closing sentences | 35 | 0 | 0 | ok | 0 | **none**; planned `new-essay-editor` | 2 | 20 |
 | 69 | `ACT-ENG-U02-S01` | Placing a sentence in a paragraph | 33 | 0 | 0 | ok | 0 | **none**; planned `new-essay-editor` | 2 | 20 |
 | 70 | `BOTH-MATH-U07-S04` | Percents | 33 | 2 | 1 | ok | 1 | `percent_bar` (needs_wiring), `percent-blitz` (needs_wiring) | 1 | 19 |
 | 71 | `ACT-READ-U02-S02` | Tone and the author's attitude | 30 | 0 | 0 | ok | 0 | **none**; planned `new-reading-lens` | 2 | 20 |
-| 72 | `BOTH-ENG-U06-S01` | Modifier placement: dangling and misplaced modifiers | 29 | 1 | 0 | ok | 1 | `a-or-b` (needs_content) | 2 | 20 |
+| 72 | `BOTH-ENG-U06-S01` | Modifier placement: dangling and misplaced modifiers | 29 | 1 | 0 | ok | 1 | `a-or-b` (needs_wiring) | 2 | 20 |
 | 73 | `ACT-ENG-U01-S02` | Adding detail that supports a point | 28 | 0 | 0 | ok | 2 | **none**; planned `new-essay-editor` | 2 | 20 |
 | 74 | `ACT-READ-U03-S01` | Identifying a central claim | 2 | 0 | 0 | thin | 0 | `passage_annotator` (needs_wiring) | 2 | 20 |
 | 75 | `ACT-READ-U03-S02` | How evidence supports an argument | 28 | 1 | 0 | ok | 2 | `passage_annotator` (needs_wiring) | 2 | 20 |
-| 76 | `BOTH-ENG-U03-S03` | Commas around nonessential elements and appositives | 27 | 0 | 2 | ok | 1 | `a-or-b` (needs_content), `comma-splice-sprint` (needs_wiring) | 2 | 18 |
+| 76 | `BOTH-ENG-U03-S03` | Commas around nonessential elements and appositives | 27 | 0 | 2 | ok | 1 | `a-or-b` (needs_wiring), `comma-splice-sprint` (needs_wiring) | 2 | 18 |
 | 77 | `ACT-ENG-U03-S01` | Concision: cutting wordiness | 26 | 0 | 0 | ok | 1 | **none**; planned `new-essay-editor` | 2 | 20 |
 | 78 | `ACT-MATH-U01-S05` | Complex numbers | 26 | 1 | 0 | ok | 1 | **none**; planned `new-number-lab` | 2 | 20 |
 | 79 | `BOTH-MATH-U10-S06` | Area and perimeter | 26 | 1 | 0 | ok | 1 | `shape` (needs_wiring) | 2 | 20 |
@@ -82,32 +82,32 @@ What the course content and the question bank are missing, per skill, in the cou
 | 90 | `ACT-MATH-U01-S06` | Matrices | 22 | 0 | 0 | ok | 0 | **none**; planned `new-number-lab` | 2 | 20 |
 | 91 | `BOTH-MATH-U11-S01` | Circumference and area of circles | 0 | 0 | 0 | **zero** | 2 | `shape` (needs_wiring) | 2 | 20 |
 | 92 | `BOTH-MATH-U11-S02` | Arc length and sector area | 22 | 1 | 0 | ok | 3 | **none**; planned `new-geometry-lab` | 2 | 20 |
-| 93 | `BOTH-ENG-U06-S03` | Possessive determiners and contractions | 21 | 0 | 0 | ok | 1 | `a-or-b` (needs_content) | 2 | 20 |
-| 94 | `BOTH-ENG-U02-S01` | Complete sentences and fragments | 4 | 1 | 1 | thin | 2 | `sentence_builder` (needs_wiring), `a-or-b` (needs_content) | 2 | 19 |
-| 95 | `BOTH-ENG-U02-S03` | Semicolons between independent clauses | 19 | 0 | 1 | ok | 1 | `sentence_builder` (needs_wiring), `a-or-b` (needs_content), `comma-splice-sprint` (needs_wiring) | 2 | 19 |
+| 93 | `BOTH-ENG-U06-S03` | Possessive determiners and contractions | 21 | 0 | 0 | ok | 1 | `a-or-b` (needs_wiring) | 2 | 20 |
+| 94 | `BOTH-ENG-U02-S01` | Complete sentences and fragments | 4 | 1 | 1 | thin | 2 | `sentence_builder` (needs_wiring), `a-or-b` (needs_wiring) | 2 | 19 |
+| 95 | `BOTH-ENG-U02-S03` | Semicolons between independent clauses | 19 | 0 | 1 | ok | 1 | `sentence_builder` (needs_wiring), `a-or-b` (needs_wiring), `comma-splice-sprint` (needs_wiring) | 2 | 19 |
 | 96 | `BOTH-MATH-U09-S01` | Probability of a single event | 19 | 1 | 0 | ok | 3 | **none**; planned `new-probability-lab` | 2 | 20 |
 | 97 | `BOTH-MATH-U06-S02` | Exponential growth and decay | 11 | 1 | 0 | ok | 2 | **none**; planned `desmos-block` | 2 | 20 |
 | 98 | `ACT-MATH-U02-S04` | Logarithms and solving exponential equations | 18 | 1 | 0 | ok | 2 | **none**; planned `desmos-block` | 2 | 20 |
 | 99 | `BOTH-MATH-U10-S01` | Angles, parallel lines and triangle angle sums | 18 | 1 | 0 | ok | 2 | `geometry` (needs_wiring) | 2 | 20 |
 | 100 | `ACT-READ-U02-S01` | Point of view and the narrator | 18 | 0 | 0 | ok | 0 | **none**; planned `new-reading-lens` | 2 | 20 |
-| 101 | `BOTH-ENG-U02-S02` | Run-ons and comma splices | 17 | 2 | 3 | ok | 3 | `sentence_builder` (needs_wiring), `a-or-b` (needs_content), `comma-splice-sprint` (needs_wiring) | 2 | 17 |
+| 101 | `BOTH-ENG-U02-S02` | Run-ons and comma splices | 17 | 2 | 3 | ok | 3 | `sentence_builder` (needs_wiring), `a-or-b` (needs_wiring), `comma-splice-sprint` (needs_wiring) | 2 | 17 |
 | 102 | `BOTH-MATH-U02-S01` | Slope from points, graphs and tables | 11 | 0 | 1 | ok | 1 | `graph` (needs_wiring), `function_machine` (needs_wiring) | 2 | 19 |
 | 103 | `BOTH-MATH-U02-S04` | Parallel and perpendicular lines | 17 | 0 | 0 | ok | 1 | `graph` (needs_wiring) | 2 | 20 |
 | 104 | `BOTH-MATH-U06-S06` | Graph transformations | 17 | 0 | 0 | ok | 1 | `graph` (needs_wiring) | 2 | 20 |
-| 105 | `ACT-ENG-U04-S09` | Pronoun case and reflexive pronouns | 16 | 1 | 0 | ok | 1 | `a-or-b` (needs_content) | 2 | 20 |
+| 105 | `ACT-ENG-U04-S09` | Pronoun case and reflexive pronouns | 16 | 1 | 0 | ok | 1 | `a-or-b` (needs_wiring) | 2 | 20 |
 | 106 | `ACT-MATH-U04-S01` | Conic sections: parabolas, ellipses and hyperbolas | 16 | 0 | 0 | ok | 1 | `graph` (needs_wiring) | 2 | 20 |
 | 107 | `BOTH-MATH-U07-S02` | Rates and unit rates | 16 | 1 | 0 | ok | 3 | **none**; planned `new-word-problem-builder` | 2 | 20 |
 | 108 | `ACT-READ-U01-S03` | Comparative relationships | 16 | 0 | 0 | ok | 1 | **none**; planned `new-reading-lens` | 2 | 20 |
 | 109 | `ACT-MATH-U02-S03` | Inverse functions | 15 | 0 | 0 | ok | 0 | **none**; planned `new-function-lab` | 2 | 20 |
 | 110 | `ACT-MATH-U05-S03` | Compound events: and, or, complements and independence | 15 | 0 | 0 | ok | 1 | **none**; planned `new-probability-lab` | 2 | 20 |
-| 111 | `BOTH-ENG-U03-S06` | Dashes and parentheses | 14 | 0 | 0 | ok | 1 | `a-or-b` (needs_content) | 2 | 20 |
+| 111 | `BOTH-ENG-U03-S06` | Dashes and parentheses | 14 | 0 | 0 | ok | 1 | `a-or-b` (needs_wiring) | 2 | 20 |
 | 112 | `ACT-MATH-U05-S01` | Counting principle and Venn diagrams | 14 | 0 | 0 | ok | 1 | **none**; planned `new-probability-lab` | 2 | 20 |
 | 113 | `ACT-MATH-U05-S04` | Expected value | 14 | 0 | 0 | ok | 0 | **none**; planned `new-probability-lab` | 2 | 20 |
 | 114 | `BOTH-MATH-U04-S05` | Rational exponents and radicals | 14 | 0 | 0 | ok | 2 | **none**; planned `new-exponent-lab` | 2 | 20 |
 | 115 | `BOTH-MATH-U05-S04` | Quadratic functions: vertex, zeros and forms | 14 | 0 | 0 | ok | 1 | `graph` (needs_wiring) | 2 | 20 |
 | 116 | `BOTH-MATH-U07-S03` | Unit conversion | 14 | 0 | 0 | ok | 1 | **none**; planned `new-word-problem-builder` | 2 | 20 |
 | 117 | `BOTH-MATH-U09-S02` | Conditional probability | 14 | 1 | 0 | ok | 2 | **none**; planned `new-probability-lab` | 2 | 20 |
-| 118 | `BOTH-ENG-U03-S05` | Unnecessary punctuation | 13 | 1 | 0 | ok | 2 | `a-or-b` (needs_content) | 2 | 20 |
+| 118 | `BOTH-ENG-U03-S05` | Unnecessary punctuation | 13 | 1 | 0 | ok | 2 | `a-or-b` (needs_wiring) | 2 | 20 |
 | 119 | `ACT-MATH-U05-S02` | Permutations and combinations | 13 | 1 | 0 | ok | 3 | **none**; planned `new-probability-lab` | 2 | 20 |
 | 120 | `BOTH-MATH-U01-S01` | Solving linear equations in one variable | 13 | 2 | 5 | ok | 5 | `graph` (needs_wiring), `balance` (needs_wiring), `beat-ace` (needs_wiring) +6 | 2 | 15 |
 | 121 | `BOTH-MATH-U01-S04` | Writing linear equations and inequalities from words | 11 | 0 | 0 | ok | 3 | **none**; planned `new-word-problem-builder` | 2 | 20 |
@@ -122,16 +122,16 @@ What the course content and the question bank are missing, per skill, in the cou
 | 130 | `BOTH-MATH-U06-S05` | Rational and radical equations | 12 | 0 | 0 | ok | 1 | **none**; planned `desmos-block` | 2 | 20 |
 | 131 | `BOTH-MATH-U11-S03` | Radians, degrees and the unit circle | 12 | 0 | 0 | ok | 0 | `unit_circle` (needs_wiring) | 2 | 20 |
 | 132 | `ACT-READ-U01-S01` | Sequence of events | 12 | 0 | 1 | ok | 0 | **none**; planned `new-reading-lens` | 2 | 19 |
-| 133 | `BOTH-ENG-U02-S04` | Colons | 11 | 0 | 1 | ok | 1 | `a-or-b` (needs_content) | 2 | 19 |
-| 134 | `BOTH-ENG-U03-S02` | Commas and semicolons in a series | 11 | 0 | 0 | ok | 2 | `a-or-b` (needs_content) | 2 | 20 |
-| 135 | `BOTH-ENG-U04-S02` | Pronoun-antecedent agreement | 10 | 0 | 0 | ok | 1 | `a-or-b` (needs_content) | 2 | 20 |
-| 136 | `BOTH-ENG-U05-S02` | Verb finiteness: verbs, gerunds, participles and infinitives | 9 | 0 | 0 | thin | 0 | `a-or-b` (needs_content) | 2 | 20 |
+| 133 | `BOTH-ENG-U02-S04` | Colons | 11 | 0 | 1 | ok | 1 | `a-or-b` (needs_wiring) | 2 | 19 |
+| 134 | `BOTH-ENG-U03-S02` | Commas and semicolons in a series | 11 | 0 | 0 | ok | 2 | `a-or-b` (needs_wiring) | 2 | 20 |
+| 135 | `BOTH-ENG-U04-S02` | Pronoun-antecedent agreement | 10 | 0 | 0 | ok | 1 | `a-or-b` (needs_wiring) | 2 | 20 |
+| 136 | `BOTH-ENG-U05-S02` | Verb finiteness: verbs, gerunds, participles and infinitives | 9 | 0 | 0 | thin | 0 | `a-or-b` (needs_wiring) | 2 | 20 |
 | 137 | `BOTH-MATH-U05-S02` | The quadratic formula and the discriminant | 9 | 1 | 1 | ok | 3 | **none**; planned `desmos-block` | 2 | 19 |
 | 138 | `BOTH-MATH-U10-S02` | Similar and congruent triangles | 9 | 0 | 0 | thin | 1 | **none**; planned `new-geometry-lab` | 2 | 20 |
 | 139 | `BOTH-MATH-U10-S03` | The Pythagorean theorem | 0 | 0 | 0 | **zero** | 2 | **none**; planned `new-geometry-lab` | 2 | 20 |
 | 140 | `BOTH-MATH-U10-S05` | Right triangle trigonometry | 9 | 1 | 0 | ok | 4 | `unit_circle` (needs_wiring) | 2 | 20 |
 | 141 | `ACT-MATH-U03-S01` | Graphs of sine and cosine: amplitude and period | 8 | 0 | 0 | thin | 0 | `unit_circle` (needs_wiring) | 2 | 20 |
-| 142 | `BOTH-ENG-U02-S05` | Commas with coordinating conjunctions | 7 | 0 | 2 | thin | 1 | `sentence_builder` (needs_wiring), `a-or-b` (needs_content), `comma-splice-sprint` (needs_wiring) | 2 | 18 |
+| 142 | `BOTH-ENG-U02-S05` | Commas with coordinating conjunctions | 7 | 0 | 2 | thin | 1 | `sentence_builder` (needs_wiring), `a-or-b` (needs_wiring), `comma-splice-sprint` (needs_wiring) | 2 | 18 |
 | 143 | `BOTH-MATH-U01-S05` | Solving a formula for one variable | 7 | 0 | 0 | thin | 1 | **none**; planned `new-word-problem-builder` | 2 | 20 |
 | 144 | `BOTH-MATH-U08-S02` | Spread: range, standard deviation and outliers | 7 | 0 | 0 | thin | 1 | `data_explorer` (needs_wiring) | 2 | 20 |
 | 145 | `BOTH-READ-U02-S02` | Author's purpose | 6 | 2 | 0 | thin | 3 | **none**; planned `new-reading-lens` | 2 | 20 |
@@ -139,24 +139,24 @@ What the course content and the question bank are missing, per skill, in the cou
 | 147 | `BOTH-MATH-U01-S06` | Absolute value equations and inequalities | 5 | 0 | 0 | thin | 2 | `number_line` (needs_wiring) | 2 | 20 |
 | 148 | `ACT-READ-U03-S03` | Evaluating reasoning: facts, opinions, counterclaims and bias | 5 | 0 | 0 | thin | 0 | `passage_annotator` (needs_wiring) | 2 | 20 |
 | 149 | `ACT-READ-U02-S03` | Figurative and connotative language | 3 | 0 | 0 | thin | 1 | **none**; planned `new-reading-lens` | 2 | 20 |
-| 150 | `ACT-ENG-U04-S11` | Relative pronouns: who, whom, which and that | 2 | 0 | 0 | thin | 1 | `a-or-b` (needs_content) | 2 | 20 |
-| 151 | `BOTH-ENG-U03-S01` | Commas after introductory elements | 2 | 0 | 0 | thin | 0 | `sentence_builder` (needs_wiring), `a-or-b` (needs_content) | 2 | 20 |
+| 150 | `ACT-ENG-U04-S11` | Relative pronouns: who, whom, which and that | 2 | 0 | 0 | thin | 1 | `a-or-b` (needs_wiring) | 2 | 20 |
+| 151 | `BOTH-ENG-U03-S01` | Commas after introductory elements | 2 | 0 | 0 | thin | 0 | `sentence_builder` (needs_wiring), `a-or-b` (needs_wiring) | 2 | 20 |
 | 152 | `BOTH-MATH-U10-S04` | Special right triangles | 2 | 1 | 0 | thin | 1 | `unit_circle` (needs_wiring), `geometry` (needs_wiring) | 2 | 20 |
 | 153 | `BOTH-READ-U02-S04` | Overall text structure | 2 | 0 | 0 | thin | 0 | **none**; planned `new-reading-lens` | 2 | 20 |
-| 154 | `ACT-ENG-U04-S03` | Irregular verbs, past participles and 'would have' | 1 | 0 | 0 | thin | 0 | `a-or-b` (needs_content) | 2 | 20 |
-| 155 | `ACT-ENG-U04-S05` | Comparatives and superlatives | 1 | 0 | 0 | thin | 0 | `a-or-b` (needs_content) | 2 | 20 |
-| 156 | `ACT-ENG-U04-S08` | Commonly confused words | 1 | 0 | 0 | thin | 0 | `a-or-b` (needs_content) | 2 | 20 |
-| 157 | `BOTH-ENG-U03-S04` | Essential elements: when not to use commas | 1 | 0 | 0 | thin | 1 | `a-or-b` (needs_content) | 2 | 20 |
+| 154 | `ACT-ENG-U04-S03` | Irregular verbs, past participles and 'would have' | 1 | 0 | 0 | thin | 0 | `a-or-b` (needs_wiring) | 2 | 20 |
+| 155 | `ACT-ENG-U04-S05` | Comparatives and superlatives | 1 | 0 | 0 | thin | 0 | `a-or-b` (needs_wiring) | 2 | 20 |
+| 156 | `ACT-ENG-U04-S08` | Commonly confused words | 1 | 0 | 0 | thin | 0 | `a-or-b` (needs_wiring) | 2 | 20 |
+| 157 | `BOTH-ENG-U03-S04` | Essential elements: when not to use commas | 1 | 0 | 0 | thin | 1 | `a-or-b` (needs_wiring) | 2 | 20 |
 | 158 | `ACT-ENG-U01-S03` | Purpose of a word, phrase or sentence | 0 | 0 | 0 | **zero** | 1 | **none**; planned `new-essay-editor` | 2 | 20 |
 | 159 | `ACT-ENG-U01-S05` | Strongest support for a claim and answering a counterclaim | 0 | 0 | 0 | **zero** | 1 | `passage_annotator` (needs_wiring) | 2 | 20 |
 | 160 | `ACT-ENG-U02-S04` | Where to divide or join paragraphs | 0 | 0 | 0 | **zero** | 0 | **none**; planned `new-essay-editor` | 2 | 20 |
 | 161 | `ACT-ENG-U02-S05` | Transition sentences between paragraphs | 0 | 0 | 0 | **zero** | 1 | **none**; planned `new-essay-editor` | 2 | 20 |
-| 162 | `ACT-ENG-U04-S02` | Verb mood: conditional and subjunctive | 0 | 0 | 0 | **zero** | 0 | `a-or-b` (needs_content) | 2 | 20 |
-| 163 | `ACT-ENG-U04-S04` | Shifts in verb voice and pronoun person | 0 | 0 | 0 | **zero** | 0 | `a-or-b` (needs_content) | 2 | 20 |
-| 164 | `ACT-ENG-U04-S06` | Adjectives and adverbs | 0 | 0 | 0 | **zero** | 0 | `a-or-b` (needs_content) | 2 | 20 |
-| 165 | `ACT-ENG-U04-S10` | Vague and ambiguous pronouns | 0 | 0 | 0 | **zero** | 0 | `a-or-b` (needs_content) | 2 | 20 |
-| 166 | `BOTH-ENG-U02-S06` | Conjunctive adverbs and their punctuation | 0 | 0 | 1 | thin | 2 | `sentence_builder` (needs_wiring), `a-or-b` (needs_content), `comma-splice-sprint` (needs_wiring) | 2 | 19 |
-| 167 | `BOTH-ENG-U02-S07` | Subordination and coordination | 0 | 0 | 0 | **zero** | 2 | `sentence_builder` (needs_wiring), `a-or-b` (needs_content), `comma-splice-sprint` (needs_wiring) | 2 | 20 |
+| 162 | `ACT-ENG-U04-S02` | Verb mood: conditional and subjunctive | 0 | 0 | 0 | **zero** | 0 | `a-or-b` (needs_wiring) | 2 | 20 |
+| 163 | `ACT-ENG-U04-S04` | Shifts in verb voice and pronoun person | 0 | 0 | 0 | **zero** | 0 | `a-or-b` (needs_wiring) | 2 | 20 |
+| 164 | `ACT-ENG-U04-S06` | Adjectives and adverbs | 0 | 0 | 0 | **zero** | 0 | `a-or-b` (needs_wiring) | 2 | 20 |
+| 165 | `ACT-ENG-U04-S10` | Vague and ambiguous pronouns | 0 | 0 | 0 | **zero** | 0 | `a-or-b` (needs_wiring) | 2 | 20 |
+| 166 | `BOTH-ENG-U02-S06` | Conjunctive adverbs and their punctuation | 0 | 0 | 1 | thin | 2 | `sentence_builder` (needs_wiring), `a-or-b` (needs_wiring), `comma-splice-sprint` (needs_wiring) | 2 | 19 |
+| 167 | `BOTH-ENG-U02-S07` | Subordination and coordination | 0 | 0 | 0 | **zero** | 2 | `sentence_builder` (needs_wiring), `a-or-b` (needs_wiring), `comma-splice-sprint` (needs_wiring) | 2 | 20 |
 | 168 | `ACT-MATH-U01-S01` | Number properties: factors, multiples and primes | 0 | 1 | 0 | thin | 1 | **none**; planned `new-number-lab` | 2 | 20 |
 | 169 | `ACT-MATH-U01-S03` | Rational and irrational numbers | 0 | 0 | 0 | **zero** | 0 | **none**; planned `new-number-lab` | 2 | 20 |
 | 170 | `ACT-MATH-U01-S04` | Scientific notation | 0 | 0 | 0 | **zero** | 0 | **none**; planned `new-exponent-lab` | 2 | 20 |
@@ -206,7 +206,7 @@ What the course content and the question bank are missing, per skill, in the cou
 
 | Rank | Skill | Title | Form | Dx | Bank | Questions | Traps | Interactive | Video priority | To write |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 210 | `ACT-ENG-U04-S07` | Idioms and prepositions | 12 | 0 | 0 | ok | 0 | `a-or-b` (needs_content) | 4 | 20 |
+| 210 | `ACT-ENG-U04-S07` | Idioms and prepositions | 12 | 0 | 0 | ok | 0 | `a-or-b` (needs_wiring) | 4 | 20 |
 | 211 | `ACT-ENG-U02-S06` | Ordering paragraphs in an essay (legacy item type) | 0 | 0 | 0 | **zero** | 0 | **none**; planned `new-essay-editor` | 4 | 20 |
 
 ## 3. ACT Science (post-launch unless Kentucky's test includes Science)

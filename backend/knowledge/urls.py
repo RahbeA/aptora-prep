@@ -1,0 +1,10 @@
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path("events/", views.EventsView.as_view()),
+    path("state/", views.StateView.as_view()),
+    path("behaviors/", views.BehaviorView.as_view()),
+    path("predicted-score/", views.PredictedScoreView.as_view()),
+]
