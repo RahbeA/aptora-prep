@@ -567,6 +567,21 @@ Decisions in `docs/LAUNCH_PLAN.md` section 2 answer the questions in section 7 a
 
 Merged into `course-ui`: #11-#16 (Phase 0), #21 P1, #23 F4, #24 log, #22 L5-manifest, #17 A1, #19 N1-core, #20 K0, #27 S2. Full per-merge log: `docs/LAUNCH_PLAN.md` §10. Overnight run: `docs/overnight-report.md`.
 
+Overnight Dec 18 (00:50 to 06:00 ET): 66 more PRs merged, among them F6, F7, F8, T1, T3, T5, the Desmos block, A2, A5, P1b to P1d, S1, C5, Boss Level, N2, the whole knowledge model (KM-core to KM-progress), the course-map draft loader, the trap-code validator and 216 draft lessons (211 load; 5 ACT Science drafts stay unloaded) (ACT English, Math and Reading, BOTH English, Math and Reading, strategy and Test Week). Still open: billing (#45, #50, #55), A3 (#80), T2 (#62), T8 (#70), N3 (#99), P2 specs (#86, #96, #107). See `docs/overnight-report.md`.
+
+### Day run, Dec 18 (lane queues after Rahbe's decisions)
+
+| Lane | Now | Then |
+|---|---|---|
+| 1 | F7d: startup order, cutover-runbook steps for the profile check and `knowledge_backfill`, `SITE_URL` on staging, configurable dev proxy | Command to delete deactivated under-13 accounts and their data (dry run by default; Rahbe runs it on production); CI and test hardening |
+| 2 | #62 T2 CI fix | #70 T8 (keep); calculator in the ACT diagnostic; ACT diagnostic and runner time counted toward the daily goal |
+| 3 | #80 A3 CI fix | Billing round 5 (#45, #50, #55); parent pays by pay link without linking, and unlinking doesn't cancel; draft Free and Pro terms in `legal.ts` |
+| 4 | P1e: darker blue for small text, `/app` redirect, 404 inside the app, game-card skill labels, ACT pre-selected, Science copy audit | Fix #96's review findings if Lane 5 is busy |
+| 5 | L5-solve-1: two-solver work for U90, U99, the U00 strategy units and the Desmos Playbook | Fix #96 (made-up-study notes, stock stems); next units in queue order; #86 and #107 reviews; 167 priority 2 Math specs |
+| 6 | OPS-publish: publish queue (one unit at a time, 10% spot-check, both solvers' work, publish unit) and the fix for lessons locked behind unpublished prerequisites | Recommender ranks Science last when skipped; predictor and the two scores on Progress; #101 from warning to error |
+
+Parked until after Jan 15: #99, #93, #103, #106.
+
 ### Cross-lane requests
 
 Lanes add one line here when they need a change in files another lane owns: `date | from lane | to lane | request | status`.
@@ -611,3 +626,4 @@ Lanes add one line here when they need a change in files another lane owns: `dat
 | 2026-12-18 | Lane 4 (C5) | Lane 5 | **Skill tags in the game banks.** Comma Splice Sprint items are tagged by key in `frontend/src/games/skills.ts` (`SPLICE_SKILLS`), and Transition Match and Context Clues have one skill each. A new bank item has no tag until it's added there, so it isn't reported. Better: add a `skill_id` to each item in `game_items.py` and return it from `/games/<slug>/items/`; the frontend will prefer it. That needs a `GameItem` field, which is Lane 2's model. | Open |
 | 2026-12-18 | Lane 4 (C5) | Lane 5 | **Boss Level unit reviews need items.** `/app/games/boss-level?unit=<unit id>` only uses that unit's skills and opens once a unit has 6 distinct tagged questions (`frontend/src/games/bossUnits.ts`). Today that's only `BOTH-MATH-U01`; `BOTH-MATH-U04` has 3 distribution questions. More units need game items mapped to `boss-level` in `interactives.csv`. | Open |
 | 2026-12-18 | Lane 4 (C5) | Lane 2 (Learn pages) | Link the Boss Level unit review from the end of a unit: `/app/games/boss-level?unit=<course-map unit id>`, for the units `bossUnits()` in `frontend/src/games/bossUnits.ts` returns (today `BOTH-MATH-U01`, Linear Equations and Inequalities). | Done in [L2] Boss Level link (lane/2-boss-link): the unit page shows a "Unit review: Boss Level" card under its chapters for any unit whose code `bossUnits()` returns. |
+| 2026-12-18 | Lane 2 (T2) | Lane 4 | `Account.tsx` Extended time row: the description says it adds 50% to timed practice sets; with T2 it also gives time and a half on ACT practice tests and the ACT diagnostic (fixed when a sitting starts). Suggested: "Adds 50% time to timed practice sets, practice tests and the ACT diagnostic (not official accommodations)". | Open |

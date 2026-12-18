@@ -1,0 +1,228 @@
+{
+  "unit_id": "BOTH-MATH-U10",
+  "skill_id": "BOTH-MATH-U10-S01",
+  "lesson_slug": "both-math-angles-parallel-lines-and-triangle-angle-sums",
+  "questions": [
+    {
+      "slug": "both-math-u10-s01-check-triangle",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "180 - 47 - 88 = 45."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "180 - 47 - 88 = 45°."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s01-check-pairs",
+      "key": {
+        "pairs": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "Corresponding angles are equal (72°); same-side interior angles are supplementary (108°); the four angles around a point sum to 360°."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "Corresponding angles are equal (72°); same-side interior angles add to 180, giving 108°; the four angles around a point add to 360°."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s01-check-exterior-tap",
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "wrong_angle"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "The exterior angle equals the sum of the remote interior angles: 35 + 80 = 115°. 65° is the interior angle."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "The exterior angle equals the sum of the remote interior angles: 35 + 80 = 115°. 65° is the interior angle."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s01-check-isosceles-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "Subtract both base angles: 180 - 64 - 64 = 52°",
+        "trap": "partial_step"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "180 - 64 - 64 = 52, so the vertex angle is 52°"
+        },
+        "work": "Both base angles must be subtracted from 180: 180 - 128 = 52°. Step 1 subtracts only one."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "180 - 64 - 64 = 52, so the vertex angle is 52°"
+        },
+        "work": "Step 0 is right, but step 1 subtracts only one base angle. Both must be subtracted: 180 - 128 = 52°."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s01-mastery-algebra",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "x + 2x + 5 + 3x - 11 = 180 gives 6x = 186, x = 31. Angles 31°, 67°, 82°; the largest is 82°."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "x + 2x + 5 + 3x - 11 = 180 gives 6x = 186, x = 31. Angles 31, 67, 82, so the largest is 82°."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s01-mastery-same-side",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Same-side interior angles are supplementary: 8y + 4 = 180, y = 22."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Same-side interior angles add to 180: 8y + 4 = 180, so y = 22."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s01-mastery-exterior-x",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Exterior angle = sum of remote interiors: 3x + 15 = 4x - 20, x = 35."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Exterior angle = sum of remote interiors: x + 15 + 2x = 4x - 20, so x = 35."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s01-mastery-two-triangles",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "By alternate interior angles, angle A = 49° and angle B = 58° (or the three angles at C on the line sum to 180°), so angle ACB = 180 - 49 - 58 = 73°."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The three angles at C on the straight line add to 180: 49 + ACB + 58 = 180, so ACB = 73° (alternate interior angles equal A and B)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s01-mastery-vertical",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Four angles total 360°, so the others sum to 360 - 134 = 226°."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "The four angles add to 360, so the other three add to 360 - 134 = 226°."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s01-mastery-isosceles",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "b + b + 3b = 180, b = 36, vertex = 108°."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "b + b + 3b = 180, so b = 36 and the vertex angle = 108°."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s01-mastery-linear-spr",
+      "key": [
+        "22"
+      ],
+      "solver_a": {
+        "answer": "22",
+        "work": "Linear pair sums to 180: 8x + 4 = 180, x = 22."
+      },
+      "solver_b": {
+        "answer": "22",
+        "work": "6x - 4 + 2x + 8 = 180 gives 8x = 176, so x = 22."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

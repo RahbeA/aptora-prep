@@ -1,0 +1,211 @@
+{
+  "unit_id": "BOTH-MATH-U00",
+  "skill_id": "BOTH-MATH-U00-S10",
+  "lesson_slug": "both-math-reading-points-and-tables",
+  "questions": [
+    {
+      "slug": "both-math-u00-s10-check-tools",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "Typing f(6) gives one exact value; a table with x_1 and f(x_1) gives many outputs at once; clicking the curve shows gray points at the x-intercepts."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "An exact single value: type f(6). Many inputs: a table with x_1 and f(x_1). X-intercepts: click the curve and read the gray points. Dragging and estimating is imprecise."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s10-check-sum",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "f(3) = 8 - 3 = 5 and f(0) = 1 - 0 = 1, so the sum is 6."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "f(3) = 8-3 = 5 and f(0) = 1-0 = 1, so the sum is 6."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s10-check-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "(-3)^2 = 9, so g(-3) = 18 - 3 = 15",
+        "trap": "substitution_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "(-3)^2 = 9, so g(-3) = 2(9) - 3 = 15."
+        },
+        "work": "Squaring a negative gives a positive: (-3)^2 = 9, not -9. Then g(-3) = 18 - 3 = 15."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "(-3)^2 = 9, so g(-3) = 2(9) - 3 = 15."
+        },
+        "work": "Squaring a negative gives a positive: (-3)^2 = 9, not -9. Step 0 substitution is correct. Correct value is 15."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s10-check-table",
+      "key": {
+        "order": [
+          3,
+          1,
+          0,
+          2
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            3,
+            1,
+            0,
+            2
+          ]
+        },
+        "work": "Add the table and head the second column f(x_1), enter inputs in x_1, read the outputs, then spot-check one by hand."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            3,
+            1,
+            0,
+            2
+          ]
+        },
+        "work": "Add the table and head the second column f(x_1), enter inputs in x_1, read the outputs, then spot-check one by hand (f(2) = 4-1 = 3)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s10-mastery-1",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "f(6) = 36 - 42 + 4 = -2 and f(-2) = 4 + 14 + 4 = 22, so f(6) - f(-2) = -24."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "f(6) = 36-42+4 = -2; f(-2) = 4+14+4 = 22; -2-22 = -24."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s10-mastery-2",
+      "key": [
+        "10"
+      ],
+      "solver_a": {
+        "answer": "10",
+        "work": "g(1) = 4 - 1 = 3, g(2) = 8 - 4 = 4, g(3) = 12 - 9 = 3; sum = 10."
+      },
+      "solver_b": {
+        "answer": "10",
+        "work": "g(1) = 3, g(2) = 4, g(3) = 3; sum = 10."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s10-mastery-3",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "p(0) = 1 + 3 = 4, p(1) = 5, p(2) = 7, p(3) = 11."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "2^0+3=4, 2^1+3=5, 2^2+3=7, 2^3+3=11."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s10-mastery-4",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Typing f(2.5) on its own line returns the exact value; clicking or reading the graph only gives estimates, and gray points appear only at special points like intercepts and extrema."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Typing f(2.5) gives the exact computed value; clicking or reading the graph is approximate, and gray points only appear at special points."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s10-mastery-5",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Vertex at x = -b/(2a) = 1, and y = 1 - 2 - 8 = -9, so the minimum is (1, -9)."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Vertex at x = -b/(2a) = 1; y = 1-2-8 = -9. (0,-8) is the y-intercept and (-2,0) an x-intercept."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "unit_id": "ACT-MATH-U00",
+  "skill_id": "ACT-MATH-U00-S07",
+  "lesson_slug": "act-math-when-to-use-the-calculator-and-desmos",
+  "questions": [
+    {
+      "slug": "act-math-u00-s07-check-pick-tool",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "20% of 45 = 9 in your head; messy decimal product by calculator with an estimate; cubic solution count by graphing (3 intersections)."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "20% of 45 = 9 in your head; messy decimals: calculator with an estimate; counting real solutions of a cubic: graph it."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s07-check-rules",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "ACT allows calculators only on Math (not Science). Paper testers have no Desmos; the TI-89 is a banned CAS model; no sharing."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "ACT calculators are allowed only on Math. Paper testers don't get Desmos, the TI-89 (CAS) is banned, and sharing is not allowed."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s07-check-spot-estimate",
+      "key": {
+        "wrong_step": 2,
+        "fix": "6,120 is about 10 times the estimate, so a decimal slipped. Retype: 48 x 12.75 = 612, so $612.",
+        "trap": "arithmetic_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "6,120 is about 10 times the estimate of 650, so a key slipped; the total is 48 x 12.75 = $612."
+        },
+        "work": "The estimate should have flagged the result."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "6,120 is about ten times the 650 estimate, so a key slipped; the total is 48 x 12.75 = $612."
+        },
+        "work": "The estimate should flag the result as off by a factor of 10."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s07-check-by-hand",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "3/4 of 64 = 48 mentally."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "3/4 of 64 = 48 mentally; the others need a calculator or graph."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s07-mastery-count-solutions",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "x^3 - 2x - 1 = (x + 1)(x^2 - x - 1): x = -1 and (1 ± √5)/2, three real roots."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "x^3 - 2x - 1 = (x + 1)(x^2 - x - 1); x = -1 and x = (1 +/- sqrt5)/2: three real solutions."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s07-mastery-closest-x",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "At x = 1.9: 3^1.9 ≈ 8.06 vs 10 - 1.9 = 8.1 (nearly equal); at 2.1: 10.05 vs 7.9. Root ≈ 1.90."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Solve 3^x + x = 10: at x = 1.9, 3^1.9 is about 8.06, sum about 9.96; at 2 it's 11. Root about 1.90."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s07-mastery-paper-calc",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Non-CAS TI-Nspire is permitted; TI-89 (CAS), phones and sharing are banned."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Non-CAS TI-Nspire is permitted; TI-89 (CAS) and phones are banned, and sharing is not allowed."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s07-mastery-trust-estimate",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Estimate 0.5 x 300 = 150; 1,512 is 10x too big; correct product 151.2."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Estimate 0.5 x 300 = 150, so 1,512 is off by 10; the real product is 151.2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s07-mastery-head-math",
+      "key": [
+        "30"
+      ],
+      "solver_a": {
+        "answer": "30",
+        "work": "12.5% = 1/8; 240/8 = 30."
+      },
+      "solver_b": {
+        "answer": "30",
+        "work": "12.5% = 1/8; 240 / 8 = 30."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s07-mastery-desmos-wins",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Intersection of an exponential and a line has no easy algebraic solution; graphing finds it fast."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Intersection of an exponential and a line has no easy algebraic solution; graphing finds it fast."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "unit_id": "BOTH-MATH-U08",
+  "skill_id": "BOTH-MATH-U08-S01",
+  "lesson_slug": "both-math-mean-median-and-mode",
+  "questions": [
+    {
+      "slug": "both-math-u08-s01-check-mode",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "9 appears three times, more than any other value."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "9 appears three times, more than any other value."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s01-check-median-tap",
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "unsorted_median"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "Sorted: 3, 5, 6, 8, 11; the middle value is 6."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "Sorted: 3, 5, 6, 8, 11, so the median is 6; 11 is the max."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s01-check-weighted-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "(10 x 20 + 30 x 12) / 40 = 560 / 40 = $14",
+        "trap": "unweighted_mean"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Weight by quantity: (10*20 + 30*12)/40 = 560/40 = $14"
+        },
+        "work": "Different numbers of shirts were sold at each price, so a simple average of the two prices is wrong."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Weight by quantity: (10*20 + 30*12)/40 = 560/40 = $14."
+        },
+        "work": "Averaging the two prices ignores that more $12 shirts were sold; the mean is $14."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s01-check-names",
+      "key": {
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "work": "Middle value = median; sum/count = mean; most frequent = mode; range is left over."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "work": "Middle value = median; sum over count = mean; most frequent = mode; range left over."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s01-mastery-missing-value",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Total = 60; 60 - (12 + 20 + 9) = 60 - 41 = 19."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Total = 4(15) = 60; 60 - (12 + 20 + 9) = 60 - 41 = 19."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s01-mastery-even-median",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Sorted: 3, 6, 11, 14, 17, 22; median = (11 + 14)/2 = 12.5."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Sorted: 3, 6, 11, 14, 17, 22; median = (11 + 14)/2 = 12.5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s01-mastery-frequency-table",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "(0*6 + 1*8 + 2*4 + 3*2)/20 = 22/20 = 1.1."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Total books = 0(6) + 1(8) + 2(4) + 3(2) = 22; 22/20 = 1.1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s01-mastery-outlier",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Sum rises by 50 over 5 values, so the mean rises by 10; the middle value stays 15."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "The sum rises by 50, so the mean rises by 50/5 = 10; the middle value stays 15."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s01-mastery-combine-groups",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "(3*10 + 5*18)/8 = 120/8 = 15."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Totals 30 + 90 = 120; 120/8 = 15."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s01-mastery-mean-equals-median",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Median is x; (36 + x)/5 = x gives 36 = 4x, x = 9, which fits between 8 and 10."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Median is x, so (3 + 8 + x + 10 + 15)/5 = x gives 36 + x = 5x, x = 9, which fits between 8 and 10."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s01-mastery-remove-value",
+      "key": [
+        "5.6",
+        "28/5"
+      ],
+      "solver_a": {
+        "answer": "5.6",
+        "work": "Sum = 48; 48 - 20 = 28; 28/5 = 5.6."
+      },
+      "solver_b": {
+        "answer": "5.6",
+        "work": "Total = 6(8) = 48; 48 - 20 = 28; 28/5 = 5.6."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

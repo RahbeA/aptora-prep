@@ -757,6 +757,11 @@ class Attempt(models.Model):
     served_modules = models.JSONField(default=list)  # diagnostic module codes in the order served
     current_module = models.CharField(max_length=8, blank=True)
     module_started_at = models.DateTimeField(null=True, blank=True)
+    # ACT runner and ACT-DX1: time and a half from the student's own setting, fixed when the sitting starts.
+    extended_time = models.BooleanField(default=False)
+    # Test tools the student left behind: {"highlights": {"<section>:<passage ref>": [[para, start, end]]},
+    # "eliminated": {"<question id>": [choice index]}}. Written only through learning.test_tools.
+    tools = models.JSONField(default=dict, blank=True)
     started_at = models.DateTimeField(auto_now_add=True)
     submitted_at = models.DateTimeField(null=True, blank=True)
 

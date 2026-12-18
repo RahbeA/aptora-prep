@@ -1,0 +1,239 @@
+{
+  "unit_id": "BOTH-MATH-U00",
+  "skill_id": "BOTH-MATH-U00-S01",
+  "lesson_slug": "both-math-typing-equations-and-functions-correctly",
+  "questions": [
+    {
+      "slug": "both-math-u00-s01-check-keystrokes",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Parentheses keep x+8 in the numerator; typing x+8/4 only puts 8 over 4."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Parentheses put the whole x+8 in the numerator."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s01-check-order",
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "Type f(x)=2x^3, arrow out, -x; check typeset; type f(-3) on new line; read the value."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "Define f, check the typeset line, type f(-3), read the value."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s01-check-spot",
+      "key": {
+        "wrong_step": 0,
+        "fix": "Type (-4)^2-6(-4), or define g(x)=x^2-6x and type g(-4). Either way Desmos shows 40.",
+        "trap": "substitution_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 0,
+          "fix": "Type (-4)^2-6(-4); -4^2 means -16. Correct value g(-4) = 16 + 24 = 40."
+        },
+        "work": "Without parentheses Desmos squares only 4 and negates, giving -16+24 = 8 instead of 40."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 0,
+          "fix": "Type (-4)^2-6(-4), which equals 16 + 24 = 40, so g(-4) = 40."
+        },
+        "work": "Without parentheses -4^2 is -16, giving 8 instead of the correct 40."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s01-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "Typing / then 5x keeps x in the denominator; right arrow exits the fraction; parentheses put x+1 on top; in x+1/5 only the 1 goes over 5."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "Typing / puts the preceding term on top and the cursor stays in the denominator until right arrow; parentheses group the numerator."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s01-mastery-1",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "(-4+12)/4 = 2, (-4)^2 = 16, total 18."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "(−4+12)/4 + 16 = 2 + 16 = 18."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s01-mastery-2",
+      "key": [
+        "-19"
+      ],
+      "solver_a": {
+        "answer": "-19",
+        "work": "(2(-4)-1)/3 = -9/3 = -3; -3 - 16 = -19."
+      },
+      "solver_b": {
+        "answer": "-19",
+        "work": "(2(-4)-1)/3 - 16 = -9/3 - 16 = -3 - 16 = -19."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s01-mastery-3",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Without arrows, everything after / stays in the denominator: 1/(3x+6)."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "After / the cursor stays in the denominator, so 3x+6 all goes below: 1/(3x+6)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s01-mastery-4",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "g(-2) = -6+2 = -4; f(-4) = 16-1 = 15."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "g(-2) = -4; f(-4) = 16 - 1 = 15."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s01-mastery-5",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "The messy cubic at a fraction is where typing f once and evaluating saves real time; the others are one-step mental math."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The messy cubic at a fraction is where typing f once and evaluating saves the most effort and errors."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s01-mastery-6",
+      "key": [
+        "20"
+      ],
+      "solver_a": {
+        "answer": "20",
+        "work": "50/45 min per question x 18 = 20 minutes."
+      },
+      "solver_b": {
+        "answer": "20",
+        "work": "50/45 x 18 = 20 minutes."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

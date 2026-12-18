@@ -12,6 +12,9 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from config.parsing import AsciiIntegerField, ascii_int
+
+INT_MAX = 2**31 - 1  # a Postgres integer column: anything larger can only be an error
 from config.permissions import IsStudent
 
 from . import courses, services
@@ -31,6 +34,8 @@ class SummaryView(StudentView):
 
 class ProfileSerializer(serializers.ModelSerializer):
     finish = serializers.BooleanField(write_only=True, required=False, default=False)
+    target_score = AsciiIntegerField(min_value=0, max_value=32767, required=False, allow_null=True)
+    current_score = AsciiIntegerField(min_value=0, max_value=32767, required=False, allow_null=True)
     preset = serializers.SerializerMethodField()  # the chosen preset's label and month, from content/test_dates.py
 
     class Meta:
@@ -197,10 +202,10 @@ class AnswerValueField(serializers.Field):
 class SaveSerializer(serializers.Serializer):
     answers = serializers.DictField(child=AnswerValueField(), required=False)
     begin = serializers.BooleanField(required=False, default=False)
-    marked = serializers.ListField(child=serializers.IntegerField(), required=False)
-    current = serializers.IntegerField(min_value=0, required=False)
-    time_left = serializers.IntegerField(min_value=0, required=False)
-    elapsed = serializers.IntegerField(min_value=0, required=False, default=0)
+    marked = serializers.ListField(child=AsciiIntegerField(max_value=INT_MAX), required=False)
+    current = AsciiIntegerField(min_value=0, required=False, max_value=INT_MAX)
+    time_left = AsciiIntegerField(min_value=0, required=False, max_value=INT_MAX)
+    elapsed = AsciiIntegerField(min_value=0, required=False, default=0)
 
 
 class SaveAttemptView(StudentView):
@@ -235,14 +240,15 @@ class SaveAttemptView(StudentView):
         if "answers" in data:
             spr = set(QuestionModel.objects.filter(id__in=ids, spr_answers__isnull=False).exclude(spr_answers=[])
                       .values_list("id", flat=True))
-            kept = {k: v for k, v in (attempt.answers or {}).items() if not (k.isdigit() and int(k) in ids)}
+            kept = {k: v for k, v in (attempt.answers or {}).items() if ascii_int(k) not in ids}
             for k, v in data["answers"].items():
-                if not (k.isdigit() and int(k) in ids):
+                qid = ascii_int(k)  # ASCII digits only: "²" or "٣" is not a question id
+                if qid not in ids:
                     continue
-                if int(k) in spr and isinstance(v, str) and v:
-                    kept[k] = v
-                elif int(k) not in spr and isinstance(v, int) and v < 6:
-                    kept[k] = v
+                if qid in spr and isinstance(v, str) and v:
+                    kept[str(qid)] = v
+                elif qid not in spr and isinstance(v, int) and v < 6:
+                    kept[str(qid)] = v
             attempt.answers = kept
         if "marked" in data:
             others = [q for q in attempt.marked if q not in ids]
@@ -320,11 +326,11 @@ class LessonView(StudentView):
 
 
 class LessonProgressSerializer(serializers.Serializer):
-    step = serializers.IntegerField(min_value=0, required=False)
-    elapsed = serializers.IntegerField(min_value=0, required=False, default=0)
+    step = AsciiIntegerField(min_value=0, required=False, max_value=INT_MAX)
+    elapsed = AsciiIntegerField(min_value=0, required=False, default=0)
     bookmarked = serializers.BooleanField(required=False)
     notes = serializers.CharField(required=False, allow_blank=True, max_length=courses.MAX_NOTES, trim_whitespace=False)
-    watched = serializers.IntegerField(min_value=0, required=False)  # a video step's index
+    watched = AsciiIntegerField(min_value=0, required=False, max_value=INT_MAX)  # a video step's index
 
 
 class LessonProgressView(StudentView):
@@ -336,11 +342,11 @@ class LessonProgressView(StudentView):
 
 
 class LessonCheckSerializer(serializers.Serializer):
-    step = serializers.IntegerField(min_value=0)
-    choice = serializers.IntegerField(min_value=0, required=False)
+    step = AsciiIntegerField(min_value=0, max_value=INT_MAX)
+    choice = AsciiIntegerField(min_value=0, required=False, max_value=INT_MAX)
     response = serializers.JSONField(required=False)  # structured response for any question kind
-    confidence = serializers.IntegerField(min_value=1, max_value=3, required=False)
-    item = serializers.IntegerField(min_value=0, required=False)  # a practice question inside a video or trap step
+    confidence = AsciiIntegerField(min_value=1, max_value=3, required=False)
+    item = AsciiIntegerField(min_value=0, required=False, max_value=INT_MAX)  # a practice question inside a video or trap step
 
     def validate(self, data):
         if "choice" not in data and not isinstance(data.get("response"), dict):
@@ -414,13 +420,13 @@ class SaveQuestionView(StudentView):
 class StartSessionSerializer(serializers.Serializer):
     mode = serializers.ChoiceField(choices=PracticeSession.Mode.values, default="pick")
     skill = serializers.SlugField(required=False)
-    question = serializers.IntegerField(required=False)
+    question = AsciiIntegerField(required=False, max_value=INT_MAX)
     subject = serializers.CharField(required=False, max_length=40)
     focus = serializers.ChoiceField(choices=["weak", "mistakes", "new", "any"], required=False)
-    length = serializers.IntegerField(required=False)
+    length = AsciiIntegerField(required=False, max_value=INT_MAX)
     level = serializers.ChoiceField(choices=["mixed", "easy", "medium", "hard"], required=False)
     lesson = serializers.SlugField(required=False)  # mastery: the lesson and step whose settings to use
-    step = serializers.IntegerField(min_value=0, required=False)
+    step = AsciiIntegerField(min_value=0, required=False, max_value=INT_MAX)
 
 
 class StartSessionView(StudentView):
@@ -443,13 +449,13 @@ class SessionView(StudentView):
 
 
 class SessionAnswerSerializer(serializers.Serializer):
-    question = serializers.IntegerField()
-    choice = serializers.IntegerField(min_value=0, required=False, allow_null=True)
+    question = AsciiIntegerField(max_value=INT_MAX)
+    choice = AsciiIntegerField(min_value=0, required=False, allow_null=True, max_value=INT_MAX)
     text = serializers.CharField(required=False, allow_blank=True, max_length=40)
     response = serializers.JSONField(required=False)  # structured response for any question kind
-    confidence = serializers.IntegerField(min_value=1, max_value=3, required=False)
-    elapsed = serializers.IntegerField(min_value=0, required=False, default=0)
-    current = serializers.IntegerField(min_value=0, required=False)
+    confidence = AsciiIntegerField(min_value=1, max_value=3, required=False)
+    elapsed = AsciiIntegerField(min_value=0, required=False, default=0)
+    current = AsciiIntegerField(min_value=0, required=False, max_value=INT_MAX)
 
 
 class SessionAnswerView(StudentView):
@@ -479,7 +485,7 @@ class SessionFlagView(StudentView):
 
 class SessionFinishView(StudentView):
     def post(self, request, pk):
-        elapsed = int(request.data.get("elapsed") or 0) if str(request.data.get("elapsed", "0")).isdigit() else 0
+        elapsed = ascii_int(request.data.get("elapsed")) or 0
         return Response(practice.finish(request.user, own_session(request, pk), elapsed))
 
 
@@ -763,11 +769,11 @@ class ActDxBeginView(ActDxView):
 
 
 class ActDxAnswerSerializer(serializers.Serializer):
-    question = serializers.IntegerField()
-    choice = serializers.IntegerField(allow_null=True, required=False, default=None)
+    question = AsciiIntegerField(max_value=INT_MAX)
+    choice = AsciiIntegerField(allow_null=True, required=False, default=None, max_value=INT_MAX)
     guessed = serializers.BooleanField(required=False, default=False)
     flagged = serializers.BooleanField(required=False, default=False)
-    time_ms = serializers.IntegerField(allow_null=True, required=False, min_value=0, default=None)
+    time_ms = AsciiIntegerField(allow_null=True, required=False, min_value=0, max_value=24 * 3600 * 1000, default=None)
 
 
 class ActDxAnswerView(ActDxView):
@@ -778,6 +784,13 @@ class ActDxAnswerView(ActDxView):
         d = ser.validated_data
         act_dx.save_answer(attempt, d["question"], d.get("choice"), d["guessed"], d["flagged"], d.get("time_ms"))
         return Response({"ok": True})
+
+
+class ActDxToolsView(ActDxView):
+    """PUT an eliminator or highlighter update for the open module (see learning.test_tools.apply)."""
+
+    def put(self, request, pk):
+        return Response({"tools": act_dx.save_tools(_own_act(request, pk), request.data)})
 
 
 class ActDxSubmitModuleView(ActDxView):
@@ -892,12 +905,12 @@ class ActTestBeginView(ActTestView):
 
 
 class ActTestAnswerSerializer(serializers.Serializer):
-    question = serializers.IntegerField()
-    choice = serializers.IntegerField(min_value=0, allow_null=True, required=False)
+    question = AsciiIntegerField(max_value=INT_MAX)
+    choice = AsciiIntegerField(min_value=0, allow_null=True, required=False, max_value=INT_MAX)
     guessed = serializers.BooleanField(required=False, default=False)
     flagged = serializers.BooleanField(required=False, default=False)
-    time_ms = serializers.IntegerField(min_value=0, max_value=24 * 3600 * 1000, required=False, allow_null=True)
-    current = serializers.IntegerField(min_value=0, max_value=200, required=False)
+    time_ms = AsciiIntegerField(min_value=0, max_value=24 * 3600 * 1000, required=False, allow_null=True)
+    current = AsciiIntegerField(min_value=0, max_value=200, required=False)
 
 
 class ActTestAnswerView(ActTestView):
@@ -945,6 +958,13 @@ class ActTestGraphView(ActTestView):
             return Response({"detail": "question must be a question id."}, status=status.HTTP_400_BAD_REQUEST)
         act_runner.save_graph(_own_test(request, pk), q, data.get("graph"))
         return Response({"ok": True})
+
+
+class ActTestToolsView(ActTestView):
+    """PUT an eliminator or highlighter update for the open section (see learning.test_tools.apply)."""
+
+    def put(self, request, pk):
+        return Response({"tools": act_runner.save_tools(_own_test(request, pk), request.data)})
 
 
 class ActTestSubmitSectionView(ActTestView):
