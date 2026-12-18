@@ -28,6 +28,10 @@ Running all six lanes from 00:50 to 06:00 ET. This file is updated through the n
 - Cutover on Dec 28 per the cutover runbook (in open PR #34): production branch, Railway dashboard settings before Jan 1, `SITE_URL`, `NUM_PROXIES`, daily backups. Approved 2026-12-18; Rahbe runs it.
 - Publishing: every lesson and video spec stays a draft until Rahbe publishes.
 - Merging `course-ui` into `main`.
+- Merge #59 (Actillion Playwright CI job; reviewed and green). GitHub refused the merge from here because the CLI token lacks the `workflow` scope. Either merge it in the GitHub UI, or run `gh auth refresh -s workflow` yourself.
+- Stripe test-mode account and keys (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`), the customer portal, and billing terms for `legal.ts` before live keys.
+- Run `knowledge_backfill` on production after the knowledge model ships (it rebuilds every student's skill estimates).
+- Before deploying F6: confirm no production user lacks a profile (`User.objects.filter(profile__isnull=True, admin_account__isnull=True).count()` should be 0).
 - Whether to delete deactivated under-13 accounts outright.
 - Whether to email Founding 100 people already on the waitlist.
 

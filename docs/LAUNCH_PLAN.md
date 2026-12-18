@@ -297,3 +297,4 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · decision · — · The originality scanner gains a canonicalizing --deep mode (term order, renamed variables, ×, superscripts, x/y swaps), ported from Lane 6's check; every lesson PR runs it before review (orchestrator).
 - 2026-12-18 · KM-db · #35 · Knowledge model reads the course map from the database once K0's importers and crosswalk have run, falling back to the bundled fixtures (with a warning) on any partial load; identical results on 2,761 questions.
 - 2026-12-18 · KM-fix · #61 · Game evidence strength (number of choices) set per game on the server, so a client can't inflate mastery.
+- 2026-12-18 · Lane 1 · #48 · CI runs the marketing, attribution and home-hub Playwright specs (40 tests) against seeded Postgres; flakes show as flaky, real failures fail the job.
