@@ -4,6 +4,7 @@ import logging
 from django.conf import settings
 from django.core.mail import send_mail
 
+from accounts.mailing import can_email
 from config.security import client_ip as _client_ip
 
 from .models import AdminAccount, AuditEvent
@@ -43,8 +44,8 @@ def record(request, action, target_type="", target_id="", target_label="", reaso
 def _alert(ev):
     """Email admins who asked for high-risk alerts (except the one who did it)."""
     for a in AdminAccount.objects.select_related("user"):
-        if not (a.prefs or {}).get("alert_risk") or a.user_id == ev.actor_id:
-            continue
+        if not (a.prefs or {}).get("alert_risk") or a.user_id == ev.actor_id or not can_email(a.user):
+            continue  # (a suspended admin isn't alerted)
         try:
             send_mail(f"Aptora admin: {ev.action}", (
                 f"{ev.actor_label} · {ev.action} · {ev.target_type} {ev.target_label}\n"
