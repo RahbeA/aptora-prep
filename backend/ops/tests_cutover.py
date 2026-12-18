@@ -7,6 +7,7 @@ import sys
 import tempfile
 from io import StringIO
 from pathlib import Path
+from unittest import skipUnless
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -14,7 +15,8 @@ from django.core.cache import cache
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.db.backends.base.base import BaseDatabaseWrapper
-from django.test import TestCase, override_settings
+from django.db import connection
+from django.test import SimpleTestCase, TestCase, override_settings
 from django.utils import timezone
 
 from actillion.models import Player, Puzzle
@@ -267,3 +269,57 @@ def _auto_now(model, row):
         if getattr(f, "auto_now_add", False) or getattr(f, "auto_now", False)
     }
 
+
+
+@skipUnless(connection.vendor == "postgresql", "the load targets Postgres")
+class SqliteToPostgresScriptTests(SimpleTestCase):
+    """End to end: scripts/sqlite_to_postgres.sh from a SQLite file into a fresh, empty Postgres database."""
+
+    def test_load_keeps_ids_with_gaps_and_microseconds(self):
+        import psycopg
+
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, True)
+        src = tmp / "prod.sqlite3"
+        on_sqlite = {**os.environ, "DJANGO_DEBUG": "1", "SQLITE_PATH": str(src), "DATABASE_URL": ""}
+        subprocess.run([sys.executable, "manage.py", "migrate", "-v0"], cwd=settings.BASE_DIR, env=on_sqlite,
+                       check=True, capture_output=True)
+        seed = (
+            "import datetime as dt; from django.contrib.auth.models import User; from waitlist.models import WaitlistSignup as W\n"
+            "for pk in (1, 2, 5):\n"
+            "    User.objects.create_user(pk=pk, username=f'u{pk}@example.com', email=f'u{pk}@example.com', password='x')\n"
+            "w = W.objects.create(email='first@example.com', first_name='First', role='student')\n"
+            "W.objects.filter(pk=w.pk).update(created_at=dt.datetime(2026, 12, 1, 9, 30, 15, 123456, tzinfo=dt.timezone.utc))\n"
+        )
+        subprocess.run([sys.executable, "manage.py", "shell", "-c", seed], cwd=settings.BASE_DIR, env=on_sqlite,
+                       check=True, capture_output=True)
+
+        s = connection.settings_dict
+        name = f"{s['NAME']}_e2e"
+        server = dict(host=s["HOST"] or "localhost", port=s["PORT"] or 5432, user=s["USER"], password=s["PASSWORD"])
+        with psycopg.connect(dbname="postgres", autocommit=True, **server) as admin:
+            admin.execute(f'DROP DATABASE IF EXISTS "{name}"')
+            admin.execute(f'CREATE DATABASE "{name}"')
+
+        def drop():
+            with psycopg.connect(dbname="postgres", autocommit=True, **server) as admin:
+                admin.execute(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)')
+
+        self.addCleanup(drop)
+        url = f"postgres://{server['user']}:{server['password']}@{server['host']}:{server['port']}/{name}"
+        env = {k: v for k, v in os.environ.items() if k not in ("SQLITE_PATH", "CUTOVER_HOLD")}
+        env.update(PYTHON=sys.executable, DJANGO_SECRET_KEY=env.get("DJANGO_SECRET_KEY") or "test-only")
+        r = subprocess.run(["sh", str(settings.BASE_DIR.parent / "scripts" / "sqlite_to_postgres.sh"), str(src), url,
+                            str(tmp / "work")], env=env, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout[-3000:] + r.stderr[-3000:])
+        self.assertIn("Rows match", r.stdout)
+        self.assertIn("Sequence check OK", r.stdout)
+
+        with psycopg.connect(dbname=name, **server) as pg:
+            self.assertEqual([row[0] for row in pg.execute("SELECT id FROM auth_user ORDER BY id")], [1, 2, 5])
+            created = pg.execute("SELECT created_at FROM waitlist_waitlistsignup").fetchone()[0]
+            self.assertEqual(created.microsecond, 123456)
+            # The next user gets an id above the gap's maximum, not a reused one.
+            self.assertGreater(pg.execute("SELECT nextval(pg_get_serial_sequence('auth_user', 'id'))").fetchone()[0], 5)
+        # The source file was never written.
+        self.assertTrue((tmp / "work" / "source-snapshot.sqlite3").exists())

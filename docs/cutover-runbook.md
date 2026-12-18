@@ -5,7 +5,7 @@ For Rahbe. You run every step yourself. Nothing here has been run against produc
 Each command block says where it runs:
 
 - **Laptop**: your Mac, in a checkout of `aptora-prep`, with the Railway CLI linked to the Aptora project.
-- **Railway shell**: inside the running web container. Open it from the laptop with `railway ssh --service "$WEB"`, type the commands at its prompt, and leave with `exit`. A redeploy ends the session; just open a new one.
+- **Railway shell**: inside the running web container. Open it from the laptop with `railway ssh --service "$WEB"`, then **paste the setup lines from section 1 first**. Type the commands at its prompt and leave with `exit`. A redeploy ends the session; open a new one and paste the setup again.
 
 The whole move was rehearsed locally from a production-shaped database (see "What the rehearsal showed" at the end).
 
@@ -49,6 +49,28 @@ export PG="Postgres"              # the database service's name after step A1 (R
 export SITE="https://www.aptoraprep.com"   # the address people use: www or the apex, whichever is live
 ```
 
+**Railway shell setup.** Paste these lines first in every Railway shell. It isn't documented whether `railway ssh` gives the shell the service's variables, so the snippet loads them from the running app (process 1) when they're missing. Values are quoted safely, and nothing is printed except whether `DATABASE_URL` is set:
+
+```sh
+cd /app/backend
+[ -n "${DATABASE_URL:-}" ] || eval "$(python -c 'import shlex; env = (l.split("=", 1) for l in open("/proc/1/environ").read().split("\0") if "=" in l); print("\n".join("export %s=%s" % (k, shlex.quote(v)) for k, v in env if k.isidentifier()))')"
+[ -n "${DATABASE_URL:-}" ] && echo "DATABASE_URL is set" || echo "DATABASE_URL is MISSING"
+```
+
+It must print `DATABASE_URL is set`.
+
+**Copying a file to the laptop.** With CLI 5.26 the `--service` option goes before `download`:
+
+```sh
+railway service files --service "$WEB" download /data/some-file ./some-file
+```
+
+If that refuses a path on the volume, stream it through `railway ssh` instead. The result is byte-identical:
+
+```sh
+railway ssh --service "$WEB" -- base64 /data/some-file | base64 -d > ./some-file
+```
+
 ---
 
 ## Part A. Before Dec 28 (no downtime)
@@ -79,12 +101,16 @@ Also open the **web** service (it holds the `/data` volume), go to **Backups**, 
 
 **Approved by Rahbe 2026-12-18.**
 
-Use the `course-ui` commit you approve, with CI green and nothing else merging that day. The service will deploy from a branch called `production`. That way a push to `main` or a merge into `course-ui` can't change production by accident.
+Pick the `course-ui` commit you approve, by its full SHA, with CI green. It must include this runbook's PR (#34), which adds the hold mode and the load scripts. The service will deploy from a branch called `production` that points at exactly that commit, so a push to `main` or a merge into `course-ui` can't change production by accident.
 
 ```sh
 git fetch origin
-git log --oneline -1 origin/course-ui     # the commit you're approving
-git push origin origin/course-ui:refs/heads/production
+git log --oneline -5 origin/course-ui                      # choose the commit
+export SHA=<full 40-character sha you approve>
+git merge-base --is-ancestor "$(gh pr view 34 --json mergeCommit -q .mergeCommit.oid)" "$SHA" && echo "includes #34" || echo "MISSING #34: pick a later commit"
+gh api "repos/RahbeA/aptora-prep/commits/$SHA/check-runs" -q '.check_runs[] | "\(.name): \(.conclusion)"'   # all success
+git push origin "$SHA:refs/heads/production"
+git ls-remote origin refs/heads/production                 # must show exactly $SHA
 ```
 
 ### A4. Check the variables (laptop)
@@ -126,11 +152,11 @@ The new build sends HSTS (one year) and redirects HTTP to HTTPS. The site is alr
 
 ### A4b. Copy `railway.json` into the dashboard (before Jan 1)
 
-**Approved by Rahbe 2026-12-18.** Do it even if Railway's cutoff moves: the dashboard values match `railway.json`, so nothing changes while the file is still read.
+**Approved by Rahbe 2026-12-18.** Do it even if Railway's cutoff moves: the dashboard values match the release's `railway.json`, so nothing changes while the file is still read.
 
-Railway stops reading `railway.json` (Config as Code) on **2027-01-01**. That's a hard cutoff in Railway's docs. After it, the web service falls back to its dashboard settings. Set them now so nothing changes on New Year's Day. In the web service, open **Settings → Deploy**:
+Railway stops reading `railway.json` (Config as Code) on **2027-01-01**, a hard cutoff: https://docs.railway.com/guides/config-as-code. After it, the web service falls back to its dashboard settings. Set them now so nothing changes on New Year's Day. In the web service, open **Settings → Deploy**:
 - **Healthcheck Path:** `/healthz`
-- **Healthcheck Timeout:** `60`
+- **Healthcheck Timeout:** `300`. The start script runs `migrate` and the content loaders and importers before the web server listens. With a volume attached, Railway stops the old container first, so a deploy that misses its healthcheck window is an outage. `railway.json` in the release also says 300. A5 prints the measured boot time, which must be well under it.
 - **Restart Policy:** On Failure, max retries `5`
 - The builder stays the Dockerfile, which Railway detects without configuration.
 
@@ -140,7 +166,7 @@ New services, such as the F8 cron jobs, can't use `railway.json` at all.
 
 This proves that the real data passes every check and tells you the real timings. The production copy lands on your laptop; delete it afterwards (the last command).
 
-Take a consistent copy while the site runs. In the **Railway shell**:
+Take a consistent copy while the site runs. In the **Railway shell** (after the setup lines):
 
 ```sh
 python -c 'import sqlite3; s = sqlite3.connect("file:/data/db.sqlite3?mode=ro", uri=True); d = sqlite3.connect("/data/rehearsal-copy.sqlite3"); s.backup(d); d.close(); print("ok")'
@@ -150,7 +176,9 @@ exit
 Then on the **laptop**:
 
 ```sh
-railway service files download /data/rehearsal-copy.sqlite3 ./prod-copy.sqlite3 --service "$WEB"
+railway service files --service "$WEB" download /data/rehearsal-copy.sqlite3 ./prod-copy.sqlite3 \
+  || railway ssh --service "$WEB" -- base64 /data/rehearsal-copy.sqlite3 | base64 -d > ./prod-copy.sqlite3
+sqlite3 ./prod-copy.sqlite3 'PRAGMA integrity_check'    # must print ok
 railway ssh --service "$WEB" -- rm /data/rehearsal-copy.sqlite3
 
 # Local Postgres, then a fresh empty database for the rehearsal
@@ -168,7 +196,7 @@ docker compose exec db dropdb -U aptora aptora_rehearsal
 rm ./prod-copy.sqlite3
 ```
 
-The rehearsal must end with `Done.`. Every line must say `ok` or `PASS`, and you should see `Rows match` and `Sequence check OK`. If preflight lists problems, stop and send me the output. Nothing about production has changed at that point.
+The rehearsal must end with `Done.`. It stops at the first failed step with a `FAIL` line. You should see `Rows match`, `Sequence check OK` and two `booted in Ns` lines. The second boot (with the loaders and importers) must be well under the 300 s healthcheck timeout; tell me if it's over 120 s. If preflight lists problems, stop and send me the output. Nothing about production has changed at that point.
 
 ### A6. Pick the window
 
@@ -193,7 +221,7 @@ sh scripts/cutover_smoke.sh "$SITE"             # today's site answers (the /log
 Set the variables without deploying:
 
 ```sh
-railway variable set CUTOVER_HOLD=1 "MAINTENANCE_UNTIL=7:00 AM ET" --service "$WEB" --skip-deploys
+railway variable set CUTOVER_HOLD=1 --service "$WEB" --skip-deploys
 railway variable set 'DATABASE_URL=${{Postgres.DATABASE_URL}}' --service "$WEB" --skip-deploys
 ```
 
@@ -205,7 +233,7 @@ Then switch the web service to the `production` branch. This starts the deploy:
 railway service source connect --repo RahbeA/aptora-prep --branch production --service "$WEB"
 ```
 
-Watch it in the dashboard: **Deployments** shows Building, then Deploying, then Active. The build takes a few minutes while the old site stays up. Downtime starts when the old container stops.
+If no new deployment appears within a minute, start it: `railway redeploy --service "$WEB" --from-source -y`. Watch it in the dashboard: **Deployments** shows Building, then Deploying, then Active. The build takes a few minutes while the old site stays up. Downtime starts when the old container stops.
 
 When it's Active:
 
@@ -223,20 +251,13 @@ If `/` still returns 200 with the old page, the new deploy isn't live yet. Wait 
 railway ssh --service "$WEB"
 ```
 
-Inside the Railway shell:
+Inside the Railway shell, after the setup lines from section 1:
 
 ```sh
 echo "$SQLITE_PATH"; ls -l /data/                        # expect /data/db.sqlite3
-test -n "$DATABASE_URL" && echo "DATABASE_URL is set"     # must print the line
 cd /app
 sh scripts/sqlite_to_postgres.sh /data/db.sqlite3 "$DATABASE_URL" /data/cutover > /data/cutover-load.log 2>&1; echo "exit code $?"
 grep -E "sha256|Preflight|Installed|Rows match|Sequence check|Error|problem" /data/cutover-load.log
-```
-
-If `DATABASE_URL is set` didn't print, load the variables first, then run the `sh scripts/...` line again:
-
-```sh
-export $(tr '\0' '\n' < /proc/1/environ | grep -E '^(DATABASE_URL|DJANGO_SECRET_KEY)=' | xargs)
 ```
 
 The load must end with `exit code 0` and show:
@@ -261,10 +282,9 @@ If anything fails, it's a **no-go**: go to section C. If preflight lists problem
 
 The export comes from the new code, deployed in B2, so it uses the new formula guard. That's what makes the CSV re-import exactly (F2 #13).
 
-In the **Railway shell**: export from the SQLite copy and from Postgres. The two files must be identical.
+In the **Railway shell** (setup lines first): export from the SQLite copy and from Postgres. The two files must be identical.
 
 ```sh
-cd /app/backend
 DJANGO_DEBUG=1 DATABASE_URL= SQLITE_PATH=/data/cutover/migrated-copy.sqlite3 python manage.py export_waitlist_csv /data/cutover/waitlist-from-sqlite.csv
 python manage.py export_waitlist_csv /data/cutover/waitlist-from-postgres.csv
 cmp /data/cutover/waitlist-from-sqlite.csv /data/cutover/waitlist-from-postgres.csv && echo "WAITLIST CSV IDENTICAL"
@@ -276,46 +296,41 @@ On the **laptop**: download the offline copies. Keep them somewhere private and 
 
 ```sh
 mkdir -p ~/aptora-cutover-2026-12-28 && cd ~/aptora-cutover-2026-12-28
-railway service files download /data/cutover/source-snapshot.sqlite3 ./source-snapshot.sqlite3 --service "$WEB"
-railway service files download /data/cutover/dump.json_exact ./dump.json_exact --service "$WEB"
-railway service files download /data/cutover/waitlist-from-postgres.csv ./waitlist.csv --service "$WEB"
-railway service files download /data/cutover-load.log ./cutover-load.log --service "$WEB"
+for f in cutover/source-snapshot.sqlite3 cutover/dump.json_exact cutover/waitlist-from-postgres.csv cutover-load.log; do
+  railway service files --service "$WEB" download "/data/$f" "./$(basename "$f")" \
+    || railway ssh --service "$WEB" -- base64 "/data/$f" | base64 -d > "./$(basename "$f")"
+done
 shasum -a 256 source-snapshot.sqlite3      # must equal the sha256 printed in B3 and above
 cd -
 ```
 
-If `railway service files download` refuses a path on the volume, stream the file through the shell instead and check the sha256 the same way:
-
-```sh
-railway ssh --service "$WEB" -- base64 /data/cutover/source-snapshot.sqlite3 | base64 -d > source-snapshot.sqlite3
-```
+These copies hold signups' emails and users' password hashes. The copies on the volume are deleted in B9, once you've checked these.
 
 ### B5. Start the app normally, still in maintenance (Railway shell, then laptop)
 
-In the **Railway shell**, turn on the database maintenance switch. It keeps the site down after `CUTOVER_HOLD` is removed:
+In the **Railway shell** (setup lines first), turn on the database maintenance switch. It keeps the site down after `CUTOVER_HOLD` is switched off:
 
 ```sh
-cd /app/backend
 python manage.py maintenance on --until "7:00 AM ET" --message "We are moving to a new database. Back in a few minutes."
 exit
 ```
 
 It must print `Console maintenance is ON`.
 
-On the **laptop**, remove the hold. This redeploys, and the start script runs:
+On the **laptop**, switch the hold off and redeploy once. The start script then runs:
 - `migrate` (nothing new);
 - the cache table;
 - the content loaders;
-- the course-map importers, once K0 is merged.
+- the course-map importers (`import_course_map`, `apply_skill_crosswalk`, `import_video_manifest`).
 
-You're approving that run here.
+You're approving that run here. `variable delete` has no `--skip-deploys` and every deploy restarts the site, so set the variable to `0` instead of deleting it:
 
 ```sh
-railway variable delete CUTOVER_HOLD --service "$WEB"
-railway variable delete MAINTENANCE_UNTIL --service "$WEB"
+railway variable set CUTOVER_HOLD=0 --service "$WEB" --skip-deploys
+railway redeploy --service "$WEB" -y
 ```
 
-If the delete doesn't start a deploy, run `railway redeploy --service "$WEB" -y`.
+If the redeploy still serves the hold page (`/admin/login/` returns 503 below), deploy the staged change from the dashboard (**Deploy** button), or run `railway redeploy --service "$WEB" --from-source -y`.
 
 When the deploy is Active:
 
@@ -329,17 +344,22 @@ A `STARTUP WARNING` means a content step failed. The site still started with the
 
 ### B6. Checks while still in maintenance (Railway shell, browser)
 
-In a new **Railway shell**:
+In a new **Railway shell** (setup lines first):
 
 ```sh
-cd /app/backend
 python manage.py pg_verify_cutover --sqlite /data/cutover/migrated-copy.sqlite3 --app waitlist --app actillion --app auth
 ```
 
 It must print `Rows match` and `Sequence check OK`. Only these three apps are checked, because the content loaders have now added rows that were never in SQLite.
 
+Then print the row counts to compare with the admin:
+
+```sh
+python manage.py shell -c 'from django.apps import apps; [print(f"{m._meta.label:40} {m.objects.count()}") for app in ("waitlist", "actillion", "auth") for m in apps.get_app_config(app).get_models()]'
+```
+
 In the browser, sign in to `$SITE/admin/` with your usual admin account (sessions were reset). Then check:
-- the waitlist count matches the `Rows match` numbers;
+- the waitlist count in the admin matches `waitlist.WaitlistSignup` above;
 - the newest signups look right;
 - Actillion puzzles, plays and players are there.
 
@@ -362,7 +382,9 @@ It must print `signups_open False`. What it changes:
 
 ### B7. Go live (Railway shell, laptop)
 
-In the **Railway shell** (still in `/app/backend`):
+**This is the point of no return.** From `maintenance off`, people write to Postgres only. You can still go back to SQLite within **30 minutes** (section C, "After go-live"), losing what's listed there. After 30 minutes, fix forward.
+
+Note the time. In the **Railway shell** (still in `/app/backend`):
 
 ```sh
 python manage.py maintenance off
@@ -392,10 +414,9 @@ On the **laptop**:
 sh scripts/cutover_smoke.sh "$SITE" --xff-probe
 ```
 
-Then in the **Railway shell**:
+Then in the **Railway shell** (setup lines first):
 
 ```sh
-cd /app/backend
 python manage.py shell -c 'from ops.models import AuditEvent as A; print(A.objects.filter(action="admin.sign_in_failed", actor_label="xff-probe@example.invalid").latest("at").ip)'
 ```
 
@@ -403,13 +424,21 @@ The printed address must be **your own public IP**. Your router's status page, o
 - If it prints `1.2.3.4`, the edge didn't add a hop and throttles can be spoofed. Tell me. It doesn't block the cutover.
 - If Cloudflare is in front (A4), `NUM_PROXIES` must be 2. Setting it to 1 would make it print a Cloudflare address.
 
-### B9. Tidy up (laptop)
+### B9. Tidy up (Railway shell, laptop)
+
+Once the B4 downloads are on your laptop and their sha256 matched, delete the cutover files from the production volume. They hold signups' emails and users' password hashes. In the **Railway shell**:
 
 ```sh
-railway variable list --service "$WEB" --kv | cut -d= -f1 | grep -E '^(CUTOVER_HOLD|MAINTENANCE_MODE)$' && echo "REMOVE THESE" || echo "clean"
+rm -rf /data/cutover /data/cutover-load.log && ls /data      # only db.sqlite3 is left
 ```
 
-Keep `SQLITE_PATH` and the `/data` volume until part F.
+`CUTOVER_HOLD=0` is harmless. Delete it with your next planned deploy, because every `variable delete` starts a deploy:
+
+```sh
+railway variable list --service "$WEB" --kv | cut -d= -f1 | grep -E '^(CUTOVER_HOLD|MAINTENANCE_MODE)$' || echo "clean"
+```
+
+`MAINTENANCE_MODE` must not be set. Keep `SQLITE_PATH` and the `/data` volume until part F.
 
 ---
 
@@ -423,28 +452,36 @@ Keep `SQLITE_PATH` and the `/data` volume until part F.
    railway service source connect --repo RahbeA/aptora-prep --branch main --service "$WEB"
    ```
 
-   This rebuilds `main`. That's a few minutes, while the hold page keeps showing. For something faster, use the dashboard: **Deployments**, then the last deployment from before B2, then **⋮ → Redeploy**. Then still run the command above, so the next push deploys `main`.
-2. `main` ignores `DATABASE_URL`, `CUTOVER_HOLD` and the maintenance switch, and reads `/data/db.sqlite3`. Delete the cutover variables anyway, so the next attempt starts clean:
+   This rebuilds `main`. That's a few minutes, while the hold page keeps showing. If no deployment starts, run `railway redeploy --service "$WEB" --from-source -y`. For something faster, use the dashboard: **Deployments**, then the last deployment from before B2, then **⋮ → Redeploy**. Then still run the command above, so the next push deploys `main`.
+2. `main` ignores `DATABASE_URL`, `CUTOVER_HOLD` and the maintenance switch, and reads `/data/db.sqlite3`. Once `main` is up, delete the cutover variables, so the next attempt starts clean. Each delete restarts the site for a few seconds:
 
    ```sh
    railway variable delete CUTOVER_HOLD --service "$WEB"
-   railway variable delete MAINTENANCE_UNTIL --service "$WEB"
    railway variable delete DATABASE_URL --service "$WEB"
    ```
 3. Run `sh scripts/cutover_smoke.sh "$SITE"`. Expect the waitlist page and Actillion to pass; the `/login` and learning checks don't exist on `main`.
 4. Send me `/data/cutover-load.log`. Before the next attempt, empty the Postgres database (see "Start the load again").
 
-**After go-live (B7 on).** New signups and plays are only in Postgres, so prefer fixing forward.
-- First put the site back in maintenance: in the Railway shell, `cd /app/backend && python manage.py maintenance on`. It takes effect within 10 seconds, with no deploy.
-- If you still must go back to SQLite:
-  1. In `/admin/`, filter **Waitlist signups** by created date (today) and export them as CSV.
-  2. Do the steps "Before go-live" above.
-  3. Re-add those signups by hand or with the import once it's on `main`.
-- Actillion plays made after go-live are lost on rollback.
+**After go-live (B7 on): only within 30 minutes of `maintenance off`.** After that, fix forward. Everything written since B7 exists only in Postgres, and `main` can't read it or import it:
+- new waitlist signups;
+- new Actillion players, plays, rounds, answer counts and friendships (players lose today's progress and new players their invite codes);
+- any `/app` accounts (only if sign-ups were open) and their activity;
+- ops console data: the owner account from B6, audit log, site settings;
+- content the B5 loaders and importers added (`main` doesn't use it).
+
+If you still must go back:
+1. Put the site in maintenance. In the Railway shell (setup lines first): `python manage.py maintenance on`. It takes effect within 10 seconds, with no deploy.
+2. Save the signups. In the same shell, export the whole waitlist from Postgres (the rows newer than B3's export are the new ones), then download it (section 1, "Copying a file to the laptop"):
+
+   ```sh
+   python manage.py export_waitlist_csv /data/waitlist-after-golive.csv
+   ```
+3. Do the steps "Before go-live" above.
+4. Tell me. Those signups are re-added after the next attempt, from that CSV. `main` has no importer, so don't add them by hand on `main`.
 
 ### Start the load again
 
-Only use this on the new database, before go-live. It deletes everything in the target database. Never run it after B7.
+Only use this on the new database. It deletes everything in it. After B7, only after a rollback with the signups saved (section C, "After go-live", step 2).
 
 In the dashboard, the simplest way is to delete the Postgres service and repeat A1 and A2. That gives a new, empty database, and the reference variable follows the name. Or, on the **laptop**:
 
@@ -514,17 +551,19 @@ It must end with `Restore drill passed`. The script:
 - [ ] A5 dress rehearsal on a copy taken within the last 2 days ended in `Done.` with no FAIL.
 - [ ] Postgres exists (A1), and daily backups are on (A2).
 - [ ] The manual volume backup of the web service exists (A2).
-- [ ] The `production` branch points at the approved `course-ui` commit, with CI green on that commit (A3).
-- [ ] Variables are checked: `SITE_URL` is right and `NUM_PROXIES` is set (A4). The healthcheck and restart policy are copied into the dashboard (A4b).
+- [ ] Variables are checked: `SITE_URL` is right and `NUM_PROXIES` is set (A4). The healthcheck (300 s) and restart policy are copied into the dashboard (A4b).
+- [ ] A5's second boot took well under 300 s.
+- [ ] `git ls-remote origin refs/heads/production` shows the approved SHA, which includes #34 (A3).
 - [ ] You have 60 minutes without interruptions, and the Railway CLI is logged in (`railway whoami`).
 
 **Stop and roll back (C) if any of these happen:**
 - The B2 deploy doesn't become Active within 15 minutes, or `/` doesn't return 503.
+- The B5 deploy fails its healthcheck (300 s).
 - B3 doesn't end with `exit code 0`, `Rows match` and `Sequence check OK`.
 - In B4, the two CSVs differ, or the sha256 values differ.
 - B5 `migrate` fails (the deploy crashes and restarts).
 - B6 `pg_verify_cutover` doesn't pass.
-- B7 has any `FAIL`, or the admin waitlist count is wrong.
+- B7 has any `FAIL`, or the admin waitlist count is wrong, noticed within 30 minutes of `maintenance off`. After that, fix forward.
 
 **Not a reason to roll back (tell me afterwards):** a `STARTUP WARNING` from a content step, or the B8 proxy check printing the wrong address.
 
@@ -539,7 +578,7 @@ It must end with `Restore drill passed`. The script:
 | Until Jan 15 | Merges into `course-ui` don't reach production. To update production, move the `production` branch on purpose, then check the deploy: `git push origin <approved-commit>:refs/heads/production`. |
 | Jan 15 (launch), first | **Reopen app sign-ups.** In `/ops` → Control, turn **New sign-ups** on. Or, in the Railway shell from `/app/backend`: `python manage.py shell -c 'from django.core.cache import cache; from ops.models import SiteConfig as S; c = S.objects.get(pk=1); c.signups_open = True; c.save(); cache.delete("ops:config"); print("signups_open", c.signups_open)'`, which must print `signups_open True`. Check from the laptop: `sh scripts/cutover_smoke.sh "$SITE" --signups open` must show `PASS  app sign-ups are open`. Then create a real account at `/app` to be sure. |
 | Jan 15 (launch) | After merging `course-ui` into `main`, point the service back at `main`: `railway service source connect --repo RahbeA/aptora-prep --branch main --service "$WEB"`. |
-| From Jan 5, if stable | Remove `SQLITE_PATH`. Keep the offline copy from B4. Then detach and delete the `/data` volume. Deleting it also deletes its backups, so download one more copy first (`railway service files download /data/db.sqlite3 ...`). |
+| From Jan 5, if stable | Remove `SQLITE_PATH`. Keep the offline copy from B4. Then detach and delete the `/data` volume. Deleting it also deletes its backups, so download one more copy first (`railway service files --service "$WEB" download /data/db.sqlite3 ./db-final.sqlite3`). |
 
 ---
 
@@ -554,7 +593,7 @@ These are local rehearsal timings on a production-shaped copy (1,500 signups, ab
 | B2 swap to hold mode | **down from here** | 2 s | 1-2 min |
 | B3 load (snapshot, migrate, preflight, dump, load, verify) | down | 15-20 s (first run with a cold start: about 2 min) | 1-4 min |
 | B4 CSV export and downloads | down | 1 s | 2-5 min |
-| B5 redeploy (build, migrate, content loaders) | down | 8-45 s boot | 4-10 min |
+| B5 redeploy (migrate, content loaders, importers) | down | 15 s boot (loaders and importers) | 2-6 min |
 | B6 checks | down | 1 s | 5 min |
 | B7 go live and smoke test | **up** | 12 s | 5 min |
 | **Total downtime** | | | **about 15-30 min** |
@@ -571,7 +610,7 @@ The rehearsal used `scripts/seed_prod_shaped_sqlite.py`, which runs `main` at `5
 - admin sessions.
 
 Then `scripts/rehearse_cutover.sh` ran sections B2-B7 against an empty Postgres 16. The restore drill ran against the result. All passed:
-- 74 tables and 15,906 rows were identical field by field;
+- 80 tables and 15,906 rows were identical field by field;
 - the sequences were right, and a new signup got id 1501;
 - the user id gap was kept;
 - the waitlist CSV exports were identical;
@@ -588,3 +627,4 @@ Fixed on the way. Each would have failed or quietly damaged the real cutover:
 6. **The old verify only compared row counts and wrote a probe signup into production.** It now compares every row field by field, checks every sequence, and is read-only.
 7. **A content-loader error would have crash-looped production** (`start.sh` runs with `set -e`). Content steps now log a `STARTUP WARNING` and the site starts.
 8. **The proxy probe never reached the audit log.** Auth endpoints check CSRF even when you're signed out, so a bare POST was refused. The smoke script now fetches a CSRF token first, as the app does, and fails loudly if the probe is refused.
+9. **The healthcheck window was 60 s,** but the start script runs the loaders and importers before the server listens, and the old container is already gone. It's now 300 s (`railway.json` and A4b), and the rehearsal prints the boot time.
