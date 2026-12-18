@@ -64,7 +64,7 @@ def primary(q):
     return content.question_tags(q).primary
 
 
-@override_settings(KNOWLEDGE_SEED_SINCE="2000-01-01")
+@override_settings(KNOWLEDGE_SEED_SINCE="2000-01-01T00:00:00Z")
 class SeedTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -188,7 +188,7 @@ class SeedTests(TestCase):
             seed.forget(u)
             self.assertEqual(seed.seeds_for(u), ({}, set()))
 
-    def test_a_failed_solve_is_stored_and_not_retried(self):
+    def test_a_failed_solve_is_stored_and_not_retried_at_once(self):
         u = user("seedfail@example.com")
         with patch.object(seed, "solve", side_effect=RuntimeError("boom")):
             dx = diagnostic(u, 20, 20, 20)
@@ -198,6 +198,57 @@ class SeedTests(TestCase):
         seed.forget(u)
         with patch.object(seed, "solve", side_effect=AssertionError("retried")):
             self.assertEqual(seed.seeds_for(u)[0], {})
+
+    def test_a_failed_solve_is_retried_after_the_cool_down(self):
+        u = user("seedretry@example.com")
+        with patch.object(seed, "solve", side_effect=RuntimeError("boom")):
+            dx = diagnostic(u, 20, 20, 20)
+            seed.seeds_for(u)
+        dx.refresh_from_db()
+        self.assertTrue(dx.results["knowledge_seed"]["failed"])
+        old = (timezone.now() - seed.RETRY_AFTER - timedelta(minutes=1)).isoformat()
+        Attempt.objects.filter(pk=dx.pk).update(results={**dx.results, "knowledge_seed": {
+            **dx.results["knowledge_seed"], "failed_at": old}})
+        seed.forget(u)
+        self.assertEqual(set(seed.seeds_for(u)[0]), {"ENG", "MATH", "READ"})
+        dx.refresh_from_db()
+        self.assertNotIn("failed", dx.results["knowledge_seed"])
+
+    def test_a_bad_setting_turns_seeding_off_and_never_raises(self):
+        u = user("seedbad@example.com")
+        diagnostic(u, 30, 30, 30)
+        for raw in ("2026-02-30T00:00:00Z", "2026-12-28", "2026-12-28T09:00:00", "soon", "2026-13-01T00:00:00+00:00"):
+            with self.subTest(raw=raw), override_settings(KNOWLEDGE_SEED_SINCE=raw):
+                seed.parse_since.cache_clear()
+                seed.forget(u)
+                with self.assertLogs("knowledge.seed", "WARNING"):
+                    self.assertIsNone(seed.seed_since())
+                self.assertEqual(set(services.p_known_map(u).values()), {bkt.P_INIT})
+                predictor.predict(u)  # the plan, predictor and recommender all read through p_known_map
+        self.assertIsNotNone(seed.parse_since("2026-12-28T09:00:00-05:00"))
+
+    def test_a_remap_then_backfill_doesnt_bring_the_double_count_back(self):
+        """The diagnostic's question moves to another skill; knowledge_backfill (rebuild_user) must see that skill as
+        tested by the diagnostic, not seed it and then apply the diagnostic's answer on top."""
+        u, ref = user("seedremap@example.com"), user("seedremapref@example.com")
+        q, other = question(MATH[0]), question(MATH[5])
+        self.assertNotEqual(primary(q), primary(other))
+        diagnostic(u, 34, 34, 34, answers=[(q, True)])
+        with override_settings(KNOWLEDGE_SEED_SINCE=""):
+            diagnostic(ref, 34, 34, 34, answers=[(q, True)])
+        real = content.question_tags
+
+        def remapped(question_):
+            return real(other) if question_.slug == q.slug else real(question_)
+
+        with patch.object(content, "question_tags", side_effect=remapped):
+            services.rebuild_user(u)
+            with override_settings(KNOWLEDGE_SEED_SINCE=""):
+                services.rebuild_user(ref)
+        moved = primary(other)
+        self.assertAlmostEqual(SkillKnowledge.objects.get(user=u, skill=moved).p_known,
+                               SkillKnowledge.objects.get(user=ref, skill=moved).p_known, places=6)
+        self.assertIn(moved, Attempt.objects.get(user=u).results["knowledge_seed"]["tested"])
 
     def test_the_seed_is_looked_up_once_per_user_object(self):
         u = user("seedcache@example.com")

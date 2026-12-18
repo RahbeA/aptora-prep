@@ -456,6 +456,28 @@ Run it after this deploy, and again after any later deploy that changes the BKT 
 
 **If it fails:** it records `ok False` with the error and raises. The site keeps working: students rebuilt before the error keep their new knowledge, the rest keep what they had. Send me the error. Running it again is safe: it gives the same result every time.
 
+### B6c. Diagnostic-seeded starting levels: `KNOWLEDGE_SEED_SINCE` (dashboard)
+
+This setting turns on starting skill levels from the ACT diagnostic (`docs/knowledge-model.md`, section 4a). Only diagnostics submitted at or after it seed. While it's unset, seeding is off.
+
+**Recommendation:** set it to the time this release goes live, and **don't backfill**:
+- Existing students' estimates don't move without new activity. Their older diagnostics never seed, and `knowledge_backfill` gives them the same rows as before.
+- New diagnostics seed from then on.
+
+To seed existing students as well, set an earlier time and run `knowledge_backfill` (B6b). Their scores will move once. This is Rahbe's decision.
+
+The value must be an ISO date and time **with an offset**:
+- for example `2026-12-28T09:00:00-05:00` (Eastern), or `2026-12-28T14:00:00Z`;
+- a date alone, a time with no offset, or an impossible date logs a warning and leaves seeding off.
+
+Check it in the **Railway shell**:
+
+```sh
+python manage.py shell -c 'from knowledge.seed import seed_since; print("seeding from", seed_since())'
+```
+
+It prints the time, or `None` (off).
+
 ### B7. Go live (Railway shell, laptop)
 
 **This is the point of no return.** From `maintenance off`, people write to Postgres only. You can still go back to SQLite within **30 minutes** (section C, "After go-live"), losing what's listed there. After 30 minutes, fix forward.

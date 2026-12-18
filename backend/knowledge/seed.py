@@ -20,13 +20,15 @@ observation), from the latest eligible diagnostic submitted by then:
 - Rows that already exist keep their value: a seed only ever applies to a row being created.
 - rebuild_user replays with the same rule, each skill's start taken as of its first observation's time.
 
-Eligible: submitted at or after settings.KNOWLEDGE_SEED_SINCE (env KNOWLEDGE_SEED_SINCE, an ISO date or time).
-Unset, nothing is seeded. Diagnostics from before it never seed, so existing students' estimates don't move.
+Eligible: submitted at or after settings.KNOWLEDGE_SEED_SINCE (env KNOWLEDGE_SEED_SINCE, an ISO date and time with
+an explicit offset). Unset or unparseable, nothing is seeded. Diagnostics from before it never seed, so existing students' estimates don't move.
 
 Seeds and the tested skills are computed once per diagnostic and stored in its `results["knowledge_seed"]` (no
 migration), keyed by SEED_VERSION; a failed solve stores `failed` so it isn't retried on every request.
 """
+import functools
 import logging
+from datetime import timedelta
 
 from . import content
 
@@ -38,22 +40,36 @@ DX_SECTIONS = {"english": "ENG", "math": "MATH", "reading": "READ"}
 BISECT_STEPS = 24
 
 
-def seed_since():
-    """The earliest diagnostic submit time that seeds (aware datetime), or None: seeding is off."""
-    from datetime import datetime, time
+RETRY_AFTER = timedelta(hours=1)  # a failed solve is tried again after this long, not on every request
 
-    from django.conf import settings
-    from django.utils import timezone
-    from django.utils.dateparse import parse_date, parse_datetime
 
-    raw = (getattr(settings, "KNOWLEDGE_SEED_SINCE", "") or "").strip()
+@functools.lru_cache(maxsize=8)
+def parse_since(raw):
+    """KNOWLEDGE_SEED_SINCE -> aware datetime, or None (seeding off). It must be an ISO date and time with an
+    explicit offset, e.g. 2026-12-28T09:00:00-05:00 or 2026-12-28T14:00:00Z. Anything else, including a date with
+    no time, a time with no offset or an impossible date, logs one warning and turns seeding off; it never raises."""
+    from django.utils.dateparse import parse_datetime
+
+    raw = (raw or "").strip()
     if not raw:
         return None
-    when = parse_datetime(raw) or (datetime.combine(parse_date(raw), time.min) if parse_date(raw) else None)
-    if when is None:
-        log.warning("knowledge: KNOWLEDGE_SEED_SINCE %r isn't a date; diagnostic seeding is off", raw)
+    try:
+        when = parse_datetime(raw)
+    except (ValueError, TypeError):
+        when = None
+    if when is None or when.tzinfo is None:
+        log.warning("knowledge: KNOWLEDGE_SEED_SINCE %r isn't an ISO date and time with an offset "
+                    "(e.g. 2026-12-28T09:00:00-05:00); diagnostic seeding is off", raw)
         return None
-    return timezone.make_aware(when) if timezone.is_naive(when) else when
+    return when
+
+
+def seed_since():
+    """The earliest diagnostic submit time that seeds (aware datetime), or None: seeding is off. Parsed once per
+    value (checked at startup by KnowledgeConfig.ready)."""
+    from django.conf import settings
+
+    return parse_since(getattr(settings, "KNOWLEDGE_SEED_SINCE", "") or "")
 
 
 def _latest_act_diagnostic(user, as_of=None):
@@ -142,13 +158,33 @@ def solve(target_scores, form_code=None):
     return seeds
 
 
-def _stored(dx):
-    """(seeds, tested) for one diagnostic, solving and storing them the first time."""
+def _usable(stored):
+    """A stored record to read back as is: this SEED_VERSION, and either a success or a failure still inside its
+    RETRY_AFTER cool-down (a cooled-down failure is solved again)."""
+    from django.utils import timezone
+    from django.utils.dateparse import parse_datetime
+
+    if not isinstance(stored, dict) or stored.get("version") != SEED_VERSION:
+        return False
+    if not stored.get("failed"):
+        return True
+    at = parse_datetime(stored.get("failed_at") or "")
+    return at is not None and timezone.now() - at < RETRY_AFTER
+
+
+def _stored(dx, refresh=False):
+    """(seeds, tested) for one diagnostic, solving and storing them the first time. `refresh` (rebuild_user)
+    recomputes them from today's question mapping and parameters and stores them again."""
+    from django.db import transaction
+    from django.utils import timezone
+
+    from learning.models import Attempt
+
     from . import predictor
 
     results = dx.results or {}
     stored = results.get("knowledge_seed")
-    if isinstance(stored, dict) and stored.get("version") == SEED_VERSION:  # computed once per diagnostic
+    if not refresh and _usable(stored):
         return ({k: float(v) for k, v in (stored.get("sections") or {}).items()}, set(stored.get("tested") or []))
     want = targets(results)
     record = {"version": SEED_VERSION, "sections": {}, "tested": []}
@@ -158,13 +194,16 @@ def _stored(dx):
             record.update(form=form.code, sections=solve(want, form.code), tested=sorted(tested_skills(dx)))
         except predictor.NoReferenceForm:
             return {}, set()  # not stored: a form loaded later should still seed
-        except Exception:  # never let seeding break a page; remember the failure so it isn't retried every request
+        except Exception:  # never let seeding break a page; retried after RETRY_AFTER, not on every request
             log.exception("knowledge: diagnostic seed failed for attempt %s", dx.pk)
-            record = {"version": SEED_VERSION, "failed": True, "sections": {}, "tested": []}
-    from learning.models import Attempt
-
-    Attempt.objects.filter(pk=dx.pk).update(results={**results, "knowledge_seed": record})
-    dx.results = {**results, "knowledge_seed": record}
+            record = {"version": SEED_VERSION, "failed": True, "failed_at": timezone.now().isoformat(),
+                      "sections": {}, "tested": []}
+    with transaction.atomic():  # re-read under a lock, so a concurrent write to results isn't lost
+        row = Attempt.objects.select_for_update().filter(pk=dx.pk).only("id", "results").first()
+        if row is not None:
+            row.results = {**(row.results or {}), "knowledge_seed": record}
+            row.save(update_fields=["results"])
+            dx.results = row.results
     return dict(record["sections"]), set(record["tested"])
 
 
@@ -184,7 +223,7 @@ def seeds_for(user, as_of=None):
 
 
 def forget(user):
-    """Drop the cached seed (after a diagnostic is submitted)."""
+    """Drop the cached seed. learning.hooks.attempt_graded calls it on every submit (act_dx.finish included)."""
     user.__dict__.pop("_knowledge_seed", None)
 
 
@@ -197,10 +236,12 @@ def priors_at(user, first_at, params):
     dxs = [] if since is None else list(
         Attempt.objects.filter(user=user, exam="act", kind=Attempt.Kind.DIAGNOSTIC, status=Attempt.Status.SUBMITTED,
                                submitted_at__gte=since).order_by("submitted_at", "id"))
-    out = {}
+    out, fresh = {}, {}
     for c, when in first_at.items():
         dx = next((d for d in reversed(dxs) if d.submitted_at <= when), None)
-        seeds, tested = _stored(dx) if dx is not None else ({}, set())
+        if dx is not None and dx.pk not in fresh:  # recomputed from today's mapping, once per diagnostic
+            fresh[dx.pk] = _stored(dx, refresh=True)
+        seeds, tested = fresh[dx.pk] if dx is not None else ({}, set())
         info = content.skill(c) if seeds and c not in tested else None
         sec = info.section_on("ACT") if info and not info.whole_test else None
         out[c] = seeds.get(sec, params[c].p_init) if sec else params[c].p_init

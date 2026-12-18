@@ -163,9 +163,23 @@ The existing `SkillMastery` levels are not changed by this PR. Progress switches
 Other rules:
 - `soft` edges are ignored.
 - It walks one step only. The recommender decides how far down the graph to go.
-- An unseen skill sits at its `p_init` (0.3), so it counts as weak until there is evidence.
+- An unseen skill sits at its prior: `p_init` (0.3), or its diagnostic seed when seeding is on (section 4a). With either one, it counts as weak until there is evidence, unless the seed is above 0.4.
 
 Example, from the real edge `BOTH-MATH-U05-S01 → BOTH-MATH-U04-S03 (hard)`: a student weak on both solving quadratics by factoring and factoring is sent to factoring first.
+
+## 4a. Starting levels from the ACT diagnostic (`knowledge/seed.py`)
+
+When `KNOWLEDGE_SEED_SINCE` is set, a skill's starting `p_known` can come from the student's ACT diagnostic instead of `p_init`:
+- **Seed.** For each composite section of the diagnostic (English, Math, Reading), the seed is the one `p_known` that makes the predictor's expected section score on the reference form equal the diagnostic's section score. It's clamped to 0.2-0.9, above the wrong-answer fixed point.
+- **Which diagnostic.** A skill's start is decided once, when its `SkillKnowledge` row is created. It uses the latest ACT diagnostic submitted by then, and at or after `KNOWLEDGE_SEED_SINCE`.
+- **Which skills.**
+  - Skills that diagnostic tested start at `p_init` and learn from its answers, so its evidence is never counted twice.
+  - Every other ACT English, Math or Reading skill starts at the section seed.
+  - Science, whole-test skills and SAT-only skills keep `p_init`.
+  - Existing rows are never changed.
+- **Storage.** Seeds and the tested skills are stored in the diagnostic's `results["knowledge_seed"]`. `rebuild_user` (`knowledge_backfill`) recomputes them from today's mapping and parameters, and uses each skill's first-observation time, so a rebuild equals live.
+- **The setting.** `KNOWLEDGE_SEED_SINCE` is an ISO date and time with an offset, for example `2026-12-28T09:00:00-05:00`. When it's unset or unparseable, seeding is off; a bad value logs a warning and never raises.
+- **Shared rows.** Knowledge rows are shared across tests, so a BOTH student's SAT view shows the ACT seed on BOTH skills.
 
 ## 5. Content provider (`knowledge/content.py`)
 
@@ -507,7 +521,7 @@ Every real run records a `JobRun` (`knowledge_backfill`). A run without `--yes` 
 
 ## 13. Not now
 
-- **Seeding `p_init` from ACT-DX1.** A later PR writes each student's starting `p_known` from their diagnostic, by skill.
+- **Seeding from ACT-DX1.** Done: see section 4a.
 - **Fitting parameters per skill with pyBKT.** This waits until there is enough answer data. The fitted values go into `SkillParams`.
 - **Calibrating the score predictor against official scores.** Students' spring 2027 Kentucky ACT results are the first real labels.
 - **Half-life regression** for review timing.

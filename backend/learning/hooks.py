@@ -38,6 +38,9 @@ def attempt_graded(attempt, event, props=None):
     """After an attempt is graded: update the knowledge model and record the analytics event."""
 
     def run():
+        from knowledge.seed import forget
+
+        forget(attempt.user)  # a just-submitted diagnostic may change the seed this user object has cached
         _apply_knowledge(attempt)
         track(event, attempt.user, props)
 
