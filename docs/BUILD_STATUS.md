@@ -567,6 +567,8 @@ Decisions in `docs/LAUNCH_PLAN.md` section 2 answer the questions in section 7 a
 
 Merged into `course-ui`: #11-#16 (Phase 0), #21 P1, #23 F4, #24 log, #22 L5-manifest, #17 A1, #19 N1-core, #20 K0, #27 S2. Full per-merge log: `docs/LAUNCH_PLAN.md` §10. Overnight run: `docs/overnight-report.md`.
 
+Overnight Dec 18 (00:50 to 06:00 ET): 66 more PRs merged, among them F6, F7, F8, T1, T3, T5, the Desmos block, A2, A5, P1b to P1d, S1, C5, Boss Level, N2, the whole knowledge model (KM-core to KM-progress), the course-map draft loader, the trap-code validator and 210 draft lessons (ACT English, Math and Reading, BOTH English, Math and Reading, strategy and Test Week). Still open: billing (#45, #50, #55), A3 (#80), T2 (#62), T8 (#70), N3 (#99), P2 specs (#86, #96, #107). See `docs/overnight-report.md`.
+
 ### Cross-lane requests
 
 Lanes add one line here when they need a change in files another lane owns: `date | from lane | to lane | request | status`.
