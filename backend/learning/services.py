@@ -279,7 +279,9 @@ def plan_for(user, profile, latest):
             "to": f"/app/lessons/{lesson.slug}",
         })
     taught = {s.slug for s in lesson.skills.all()} if lesson else set()
-    by_slug = {s.slug: s for s in Skill.objects.filter(slug__in=weak)}
+    from .courses import COMING_SOON_SECTIONS
+
+    by_slug = {s.slug: s for s in Skill.objects.filter(slug__in=weak).exclude(domain__section__slug__in=COMING_SOON_SECTIONS)}
     practice = next((by_slug[w] for w in weak if w in by_slug and w not in taught), None)
     if practice:
         items.append({"kind": "practice", "title": f"Practice: {practice.name}", "meta": "One of your weakest skills · 10 min",
