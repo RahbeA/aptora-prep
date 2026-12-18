@@ -19,3 +19,25 @@ TEST_DATES = {
 
 def upcoming(exam, today, limit=6):
     return [d for d in TEST_DATES.get(exam, []) if d >= today][:limit]
+
+
+# Test-date presets that aren't a single national date. Keep the Kentucky date here and only here:
+# when the exact day is announced, set "date" and everything that shows the preset switches to it.
+# Until then nothing may show a day count for it, only the month.
+PRESETS = {
+    "ky_state_2027": {
+        "exam": "act",
+        "label": "Kentucky state ACT, March 2027 (exact date TBC)",
+        "month": "2027-03",
+        "date": None,  # e.g. date(2027, 3, 9) once confirmed
+    },
+}
+
+
+def preset_info(key):
+    """The preset as JSON for the app: label, month ("YYYY-MM") and the exact date if known (ISO or None)."""
+    p = PRESETS.get(key)
+    if not p:
+        return None
+    return {"key": key, "exam": p["exam"], "label": p["label"], "month": p["month"],
+            "date": p["date"].isoformat() if p["date"] else None}

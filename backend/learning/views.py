@@ -1,3 +1,5 @@
+from datetime import date
+
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import serializers, status
@@ -7,7 +9,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from . import courses, services
-from .content.test_dates import upcoming
+from .content.test_dates import PRESETS, preset_info, upcoming
 from .models import Answer, Attempt, Chapter, Domain, Exam, Lesson, Section, Skill, StudyProfile
 
 
@@ -31,11 +33,19 @@ class SummaryView(StudentView):
 
 class ProfileSerializer(serializers.ModelSerializer):
     finish = serializers.BooleanField(write_only=True, required=False, default=False)
+    preset = serializers.SerializerMethodField()  # the chosen preset's label and month, from content/test_dates.py
 
     class Meta:
         model = StudyProfile
-        fields = ["exam", "lead_exam", "test_date", "target_score", "study_days", "daily_minutes", "onboarded", "finish"]
+        fields = ["exam", "lead_exam", "test_date", "test_preset", "preset", "target_score", "current_score", "school",
+                  "study_days", "daily_minutes", "onboarded", "finish"]
         read_only_fields = ["onboarded"]
+
+    def get_preset(self, obj):
+        return preset_info(obj.test_preset)
+
+    def validate_school(self, value):
+        return " ".join(value.split())
 
     def validate_test_date(self, value):
         if value and value < timezone.localdate():
@@ -55,12 +65,33 @@ class ProfileSerializer(serializers.ModelSerializer):
     def validate(self, data):
         exam = data.get("exam", getattr(self.instance, "exam", "sat"))
         lead = data.get("lead_exam", getattr(self.instance, "lead_exam", ""))
+        act = exam == "act" or (exam == "both" and lead == "act")
+        lo, hi = (1, 36) if act else (400, 1600)
         score = data.get("target_score")
-        if score is not None:
-            act = exam == "act" or (exam == "both" and lead == "act")
-            lo, hi = (1, 36) if act else (400, 1600)
-            if not lo <= score <= hi:
-                raise serializers.ValidationError({"target_score": f"Choose a target between {lo} and {hi}."})
+        if score is not None and not lo <= score <= hi:
+            raise serializers.ValidationError({"target_score": f"Choose a target between {lo} and {hi}."})
+        current = data.get("current_score")
+        if current is not None and not lo <= current <= hi:
+            raise serializers.ValidationError({"current_score": f"Enter a score between {lo} and {hi}."})
+        return self._apply_preset(data, exam)
+
+    def _apply_preset(self, data, exam):
+        """Keep test_preset and test_date consistent. A preset with no announced day stores no test_date."""
+        preset = data.get("test_preset")
+        if preset is None:  # an older client sending only test_date
+            if "test_date" in data:
+                data["test_preset"] = StudyProfile.TestPreset.NATIONAL if data["test_date"] else StudyProfile.TestPreset.NOT_BOOKED
+            return data
+        if preset in PRESETS:
+            if exam == "sat":
+                raise serializers.ValidationError({"test_preset": "That date is for the ACT. Choose the ACT, or a SAT date."})
+            info = preset_info(preset)
+            data["test_date"] = date.fromisoformat(info["date"]) if info["date"] else None
+        elif preset == StudyProfile.TestPreset.NATIONAL:
+            if not data.get("test_date", getattr(self.instance, "test_date", None)):
+                raise serializers.ValidationError({"test_date": "Choose a test date."})
+        else:  # not booked, or cleared
+            data["test_date"] = None
         return data
 
     def update(self, instance, data):
@@ -78,6 +109,7 @@ class ProfileView(StudentView):
         return Response({
             "profile": ProfileSerializer(services.get_profile(request.user)).data,
             "test_dates": {e: [d.isoformat() for d in upcoming(e, today)] for e in ("sat", "act")},
+            "presets": [preset_info(k) for k in PRESETS],
             "diagnostic": {e: services.diagnostic_overview(e) for e in (Exam.SAT, Exam.ACT)},
         })
 

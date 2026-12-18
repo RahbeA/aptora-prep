@@ -648,6 +648,12 @@ class StudyProfile(models.Model):
         BOTH = "both", "Both"
         UNSURE = "unsure", "Not sure yet"
 
+    class TestPreset(models.TextChoices):
+        NONE = "", "None"
+        KY_STATE_2027 = "ky_state_2027", "Kentucky state ACT, March 2027"
+        NATIONAL = "national", "A national test date"
+        NOT_BOOKED = "not_booked", "Not booked yet"
+
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="study")
     exam = models.CharField(max_length=6, choices=Goal.choices, default=Goal.SAT)
     test_date = models.DateField(null=True, blank=True)
@@ -655,6 +661,11 @@ class StudyProfile(models.Model):
     study_days = models.CharField(max_length=7, default="1110110")  # Mon..Sun, "1" = studies that day
     daily_minutes = models.PositiveSmallIntegerField(default=30)
     lead_exam = models.CharField(max_length=3, choices=Exam.choices, blank=True)  # which exam leads when exam is "both"
+    # How the test date was chosen. A preset such as the Kentucky state ACT may have no exact test_date yet
+    # (content/test_dates.py PRESETS); "national" means test_date is one of the national dates.
+    test_preset = models.CharField(max_length=16, choices=TestPreset.choices, blank=True, default="")
+    current_score = models.PositiveSmallIntegerField(null=True, blank=True)  # optional, the student's own latest score
+    school = models.CharField(max_length=120, blank=True)  # optional, free text
     xp = models.PositiveIntegerField(default=0)
     onboarded = models.BooleanField(default=False)
     updated_at = models.DateTimeField(auto_now=True)

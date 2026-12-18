@@ -4,8 +4,9 @@ import { Ace, AceEngine, type AceMood } from "../../components/Ace";
 import { Guard } from "../../components/app/AppShell";
 import { CardSkeleton, ErrorState } from "../../components/ds/feedback";
 import { LogoMark } from "../../components/Logo";
+import { track } from "../../lib/analytics";
 import { ApiError } from "../../lib/api";
-import { fmtDate, learning, loadSummary, type ExamGoal, type ProfileResponse, type StudyProfile } from "../../lib/learning";
+import { fmtDate, learning, loadSummary, monthCountdown, type ExamGoal, type ProfileResponse, type StudyProfile } from "../../lib/learning";
 import { paths } from "../../routes";
 
 const STEPS = 4;
@@ -55,6 +56,17 @@ function OnboardingFlow() {
   const isAct = p?.exam === "act" || ((p?.exam === "both" || p?.exam === "unsure") && (lead || p?.lead_exam) === "act");
   const needsChoose = p?.exam === "both" || p?.exam === "unsure";
   const dates = data && p ? data.test_dates[isAct ? "act" : "sat"] : [];
+  const presets = (data?.presets ?? []).filter((x) => x.exam === (isAct ? "act" : "sat"));
+  const preset = presets.find((x) => x.key === p?.test_preset);
+  // The select's value: a preset key, a national date, or "not_booked".
+  const dateChoice = preset ? preset.key : p?.test_date ?? "not_booked";
+  const pickDate = (v: string) => {
+    const pre = presets.find((x) => x.key === v);
+    if (pre) update({ test_preset: pre.key, test_date: pre.date });
+    else if (v === "not_booked") update({ test_preset: "not_booked", test_date: null });
+    else update({ test_preset: "national", test_date: v });
+  };
+  const scoreRange = isAct ? [1, 36] : [400, 1600];
   const dx = data && p ? data.diagnostic[isAct ? "act" : "sat"] : null;
   const dayCount = p ? [...p.study_days].filter((d) => d === "1").length : 0;
   const weekly = p ? dayCount * p.daily_minutes : 0;
@@ -75,8 +87,19 @@ function OnboardingFlow() {
     }
   }
 
+  /** onboarding_step: which step was finished, and what kind of answer (never the school name or a score). */
+  const trackStep = (extra: Record<string, string | number | boolean> = {}) => {
+    if (!p) return;
+    track("onboarding_step", {
+      step, exam: p.exam,
+      ...(step === 2 ? { test_preset: p.test_preset || "none", has_current_score: p.current_score !== null, has_school: Boolean(p.school) } : {}),
+      ...extra,
+    });
+  };
+
   async function next() {
     if (!(await save())) return;
+    trackStep();
     setStep((s) => s + 1);
     setTimeout(() => AceEngine.emit(step === 1 ? "hop" : "nod", { target: "onboard" }), 40);
   }
@@ -96,6 +119,7 @@ function OnboardingFlow() {
       return;
     }
     setBusy(false);
+    trackStep({ start_diagnostic: startDiagnostic });
     await loadSummary(true);
     if (!startDiagnostic) return nav(paths.dashboard);
     setBusy(true);
@@ -152,7 +176,7 @@ function OnboardingFlow() {
                       aria-checked={p.exam === x.value}
                       onClick={() => {
                         const switching = (x.value === "act") !== (p.exam === "act");
-                        update({ exam: x.value, ...(switching ? { target_score: x.value === "act" ? 28 : 1400, test_date: null } : {}) });
+                        update({ exam: x.value, ...(switching ? { target_score: x.value === "act" ? 28 : 1400, current_score: null, test_date: null, test_preset: "" } : {}) });
                         AceEngine.emit("perk", { target: "onboard" });
                       }}
                       className={`flex cursor-pointer flex-col gap-1.5 rounded-2xl border-2 p-5 text-left text-navy transition ${p.exam === x.value ? "border-blue-deep bg-sky" : "border-line bg-white hover:border-slate-300"}`}
@@ -168,13 +192,19 @@ function OnboardingFlow() {
                 <div className="flex flex-col gap-[22px] rounded-2xl border border-line bg-white p-6">
                   <label className="flex flex-col gap-2 text-sm font-semibold">
                     Test date
-                    <select className="input" value={p.test_date ?? ""} onChange={(e) => update({ test_date: e.target.value || null })}>
-                      <option value="">I haven't registered yet</option>
+                    <select className="input" value={dateChoice} onChange={(e) => pickDate(e.target.value)}>
+                      <option value="not_booked">Not booked yet</option>
+                      {presets.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}
                       {dates.map((d) => {
                         const n = daysUntil(d);
                         return <option key={d} value={d}>{fmtDate(d)} · {n} day{n === 1 ? "" : "s"}{n < 30 ? ", tight" : ""}</option>;
                       })}
                     </select>
+                    {preset && !preset.date && (
+                      <span className="text-[13px] font-normal text-slate" data-testid="preset-note">
+                        We'll add the exact day once it's announced{monthCountdown(preset.month) ? `. For now: ${monthCountdown(preset.month)}.` : "."}
+                      </span>
+                    )}
                   </label>
                   <div className="flex flex-col gap-2.5">
                     <label htmlFor="target" className="flex justify-between text-sm font-semibold">
@@ -196,6 +226,21 @@ function OnboardingFlow() {
                   <p className="rounded-[10px] bg-slate-50 px-3 py-2.5 text-[13px] text-slate">
                     Not sure? Students often aim for the middle 50% at the schools they're considering. You can change this later.
                   </p>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <label className="flex flex-col gap-2 text-sm font-semibold">
+                      <span>Current score <span className="font-normal text-slate">(optional)</span></span>
+                      <input
+                        className="input" type="number" inputMode="numeric" min={scoreRange[0]} max={scoreRange[1]} step={isAct ? 1 : 10}
+                        placeholder={isAct ? "e.g. 21" : "e.g. 1150"} value={p.current_score ?? ""}
+                        onChange={(e) => update({ current_score: e.target.value === "" ? null : Number(e.target.value) })}
+                      />
+                      <span className="text-xs font-normal text-slate">Your latest real or practice {isAct ? "ACT" : "SAT"} score, if you have one.</span>
+                    </label>
+                    <label className="flex flex-col gap-2 text-sm font-semibold">
+                      <span>School <span className="font-normal text-slate">(optional)</span></span>
+                      <input className="input" type="text" maxLength={120} autoComplete="organization" value={p.school} onChange={(e) => update({ school: e.target.value })} />
+                    </label>
+                  </div>
                 </div>
               )}
 
