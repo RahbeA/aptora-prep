@@ -24,7 +24,7 @@ def load_content():
     """Catalog plus the SAT diagnostic (SAT-DX1), which the SAT student flows need."""
     _load_content()
     _load_sat_dx()
-from learning.models import Answer, Attempt, DailyActivity, Exam, PracticeForm, Question, ScoreTable, Skill, SkillMastery
+from learning.models import Answer, Attempt, DailyActivity, Domain, Exam, PracticeForm, Question, ScoreTable, Skill, SkillMastery
 
 
 def _sit_sat_dx(client, fill="right", stop_after=None):
@@ -371,6 +371,8 @@ class CourseAndLessonTests(TestCase):
     def test_unit_and_chapter(self):
         u = self.client.get("/api/learning/units/sat-algebra/").json()
         self.assertEqual(len(u["chapters"]), 5)
+        self.assertIn("code", u)  # the course-map unit id; the unit page links Boss Level's unit review by it
+        self.assertEqual(u["code"], Domain.objects.get(slug="sat-algebra").code)
         c = self.client.get("/api/learning/chapters/ch-sat-linear-functions/").json()
         self.assertTrue(c["locked"])
         self.assertTrue(c["prerequisites"][0]["blocking"])

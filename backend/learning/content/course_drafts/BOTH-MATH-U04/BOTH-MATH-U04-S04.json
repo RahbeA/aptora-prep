@@ -1,0 +1,671 @@
+{
+  "slug": "both-math-exponent-rules",
+  "title": "Exponent rules",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U04",
+  "skill_ids": [
+    "BOTH-MATH-U04-S04"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-exponent-lab"
+  ],
+  "videos": [
+    "BOTH-MATH-U04-S04-EXP-01",
+    "BOTH-MATH-U04-S04-WALK-01",
+    "BOTH-MATH-U04-S04-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Multiplying powers adds the exponents.",
+      "code": "exponent_rule",
+      "body": "x^5 times x^3 is eight x's multiplied together, so it's x^8. Students multiply the exponents (x^15) because the problem says multiply. Multiplying exponents is the rule for a power raised to a power, (x^5)^3.",
+      "wrong": [
+        {
+          "m": "x^5 · x^3",
+          "note": "two powers of x, multiplied"
+        },
+        {
+          "m": "= x^15",
+          "note": "multiplied the exponents"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "= x^8",
+          "note": "5 x's times 3 x's is 8 x's"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Same base, multiplied",
+          "d": "add the exponents"
+        },
+        {
+          "t": "Same base, divided",
+          "d": "subtract the exponents"
+        },
+        {
+          "t": "Power of a power",
+          "d": "multiply the exponents"
+        },
+        "Not sure? Write out a small case: x^2 · x^3 = (x x)(x x x) = x^5."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Exponents count repeated factors.",
+      "body": [
+        "x^4 means x · x · x · x. Every rule comes from counting the x's.",
+        "**Same base:** x^a · x^b = x^(a + b), and x^a / x^b = x^(a - b).",
+        "**Powers of powers and products:** (x^a)^b = x^(ab), and (xy)^a = x^a y^a, so every factor inside the parentheses gets the power, numbers included: (2x^3)^4 = 16x^12.",
+        "**Zero and negative exponents:** x^0 = 1, and x^-a = 1/x^a. A negative exponent means \"reciprocal\", never \"negative\".",
+        "**Different bases:** rewrite them with the same base first: 8 = 2^3, 9 = 3^2, 25 = 5^2."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Rule",
+            "Example"
+          ],
+          "rows": [
+            [
+              "x^a · x^b = x^(a + b)",
+              "x^5 · x^3 = x^8"
+            ],
+            [
+              "x^a / x^b = x^(a - b)",
+              "x^9 / x^4 = x^5"
+            ],
+            [
+              "(x^a)^b = x^(ab)",
+              "(x^4)^3 = x^12"
+            ],
+            [
+              "(xy)^a = x^a y^a",
+              "(3x)^2 = 9x^2"
+            ],
+            [
+              "x^0 = 1",
+              "7^0 = 1"
+            ],
+            [
+              "x^-a = 1/x^a",
+              "5^-2 = 1/25"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** both tests ask \"which expression is equivalent\". The SAT also writes these as student-produced responses, like \"if 2^x · 8 = 2^10, what is x?\""
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Exponent rules",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U04-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Multiplying the same base adds the exponents; dividing subtracts them.",
+        "Raise a power to a power: multiply the exponents.",
+        "A power of a product goes to every factor, numbers too.",
+        "x^0 = 1, and a negative exponent means a reciprocal.",
+        "Different bases? Rewrite them with the same base first."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Same base: add.",
+      "setup": {
+        "lines": [
+          "Simplify x^5 · x^3.",
+          "A. x^15",
+          "B. x^8",
+          "C. x^2",
+          "D. 2x^8"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Same base, multiplied, so add the exponents.",
+          "m": "5 + 3 = 8"
+        },
+        {
+          "t": "Write it out to check.",
+          "m": "(x x x x x)(x x x) = x^8"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A multiplies the exponents. C subtracts them. D adds a coefficient that isn't there."
+        },
+        {
+          "t": "Answer",
+          "m": "B. x^8"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Every factor gets the power.",
+      "setup": {
+        "lines": [
+          "For x ≠ 0, which expression is equivalent to (2x^3)^4 / (4x^5)?",
+          "A. 2x^7",
+          "B. 4x^17",
+          "C. 4x^7",
+          "D. 8x^7"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Raise each factor in the parentheses to the 4th power.",
+          "m": "2^4 = 16 and (x^3)^4 = x^12, so 16x^12"
+        },
+        {
+          "t": "Divide the numbers.",
+          "m": "16 / 4 = 4"
+        },
+        {
+          "t": "Divide the powers of x: subtract the exponents.",
+          "m": "x^12 / x^5 = x^7"
+        },
+        {
+          "t": "Put it together.",
+          "m": "4x^7"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A doesn't raise the 2 to the 4th. B adds the exponents. D uses 2 x 4 = 8 for 2^4."
+        },
+        {
+          "t": "Answer",
+          "m": "C. 4x^7"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "Check which expression matches (2x^3)^4 / (4x^5) by graphing.",
+      "expressions": [
+        {
+          "latex": "y=\\frac{(2x^3)^4}{4x^5}"
+        }
+      ],
+      "viewport": {
+        "xmin": -2,
+        "xmax": 2,
+        "ymin": -50,
+        "ymax": 50
+      },
+      "steps": [
+        "Line 1 already graphs the original expression.",
+        "On line 2, type one answer choice, like y=4x^7.",
+        "If the new graph lands exactly on top of the first, the two are equivalent. If not, try the next choice."
+      ],
+      "check": {
+        "type": "expression",
+        "answer": "4x^7"
+      },
+      "when_faster": "Graphing is a safe check when the exponents are messy or negative; for one-step problems like x^5 · x^3, the rule is faster than typing."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Exponent rules: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U04-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: if 2^x · 8 = 2^10, what is x?",
+        "Rewrite 8 with base 2: 8 = 2^3.",
+        "Same base, multiplied: 2^(x + 3) = 2^10.",
+        "So x + 3 = 10 and x = 7."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Exponent rules: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U04-S04-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: simplify 3a^-2 b^3 / (a^4 b^-1), with positive exponents.",
+        "a's: a^-2 / a^4 = a^(-2 - 4) = a^-6.",
+        "b's: b^3 / b^-1 = b^(3 - (-1)) = b^4.",
+        "Answer: 3a^-6 b^4 = 3b^4 / a^6."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s04-check-power-power"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s04-check-rules"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s04-check-negative-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s04-check-product-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Exponent rules check",
+      "skills": [
+        "BOTH-MATH-U04-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Exponent rules",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Multiply, same base",
+              "d": "add the exponents",
+              "ex": "x^5 · x^3 = x^8"
+            },
+            {
+              "t": "Divide, same base",
+              "d": "subtract the exponents"
+            },
+            {
+              "t": "Power of a power",
+              "d": "multiply the exponents",
+              "ex": "(x^4)^3 = x^12"
+            },
+            {
+              "t": "Power of a product",
+              "d": "every factor gets the power",
+              "ex": "(2x^3)^4 = 16x^12"
+            },
+            {
+              "t": "Zero and negative",
+              "d": "x^0 = 1; x^-a = 1/x^a"
+            },
+            {
+              "t": "Different bases",
+              "d": "rewrite them: 4 = 2^2, 8 = 2^3, 9 = 3^2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U04-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s04-check-power-power",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 25,
+      "prompt": "Simplify (x^4)^3.",
+      "choices": [
+        "x^7",
+        "x^64",
+        "x^12",
+        "3x^4"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "exponent_rule",
+        "1": "exponent_rule",
+        "3": "exponent_rule"
+      },
+      "feedback": {
+        "0": "x^7 adds the exponents. That rule is for x^4 · x^3.",
+        "1": "x^64 treats the exponent 4 as the base: 4^3 = 64.",
+        "3": "The 3 is an exponent, not a coefficient."
+      },
+      "explanation": "Raising a power to a power means multiplying the exponents: (x^4)^3 = x^(4 x 3) = x^12. Three groups of four x's is twelve x's."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s04-check-rules",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Match each expression to its simplified form.",
+      "data": {
+        "left": [
+          "x^a · x^b",
+          "x^a / x^b",
+          "(x^a)^b",
+          "x^0"
+        ],
+        "right": [
+          "x^(a + b)",
+          "x^(ab)",
+          "1",
+          "0",
+          "x^(a - b)"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "explanation": "Multiply: add exponents. Divide: subtract. Power of a power: multiply. Any nonzero number to the 0 power is 1, not 0."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s04-check-negative-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this line is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "5^-2 = ",
+          "-25",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "-10",
+            "1/25",
+            "-25"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "exponent_rule"
+      },
+      "explanation": "A negative exponent means reciprocal: 5^-2 = 1/5^2 = 1/25. It never makes the number negative."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s04-check-product-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Simplify (3x^4)^3."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Power of a product: raise each factor.",
+            "m": "3^3 · (x^4)^3"
+          },
+          {
+            "t": "Power of a power: multiply the exponents.",
+            "m": "3^3 · x^12"
+          },
+          {
+            "t": "Evaluate 3^3.",
+            "m": "9x^12"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "3^3 = 3 · 3 · 3 = 27, so the answer is 27x^12",
+        "trap": "exponent_rule"
+      },
+      "explanation": "3^3 is 27, not 3 x 3 = 9. The answer is 27x^12."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s04-mastery-mixed",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "For x ≠ 0, which expression is equivalent to x^7 · x^-3 / x^2?",
+      "choices": [
+        "x^2",
+        "x^12",
+        "x^8",
+        "x^-2"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "exponent_rule",
+        "2": "sign_error",
+        "3": "exponent_rule"
+      },
+      "feedback": {
+        "1": "x^12 adds all three exponents. Dividing subtracts.",
+        "2": "x^8 treats x^-3 as x^3. Adding -3 lowers the exponent.",
+        "3": "Start from 7: 7 - 3 - 2 = 2."
+      },
+      "explanation": "Multiply: add exponents, 7 + (-3) = 4. Divide: subtract, 4 - 2 = 2. The result is x^2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s04-mastery-same-base",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "If 2^x · 4^3 = 2^11, what is the value of x?",
+      "choices": [
+        "8",
+        "5",
+        "17",
+        "14"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "exponent_rule",
+        "2": "sign_error",
+        "3": "exponent_rule"
+      },
+      "feedback": {
+        "0": "8 uses 3 as the power of 2, but 4^3 is 2^6.",
+        "2": "x + 6 = 11 means x = 5, not 11 + 6.",
+        "3": "Rewrite 4^3 as 2^6 before comparing exponents."
+      },
+      "explanation": "Rewrite 4^3 with base 2: 4^3 = (2^2)^3 = 2^6. Then 2^(x + 6) = 2^11, so x + 6 = 11 and x = 5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S04",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u04-s04-mastery-two-variables",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 70,
+      "prompt": "For nonzero a and b, which expression is equivalent to (4a^3 b^-2)^2 / (2ab^2)?",
+      "choices": [
+        "8a^5 / b^2",
+        "4a^5 / b^6",
+        "8a^6 / b^6",
+        "8a^5 / b^6"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "exponent_rule",
+        "2": "exponent_rule"
+      },
+      "feedback": {
+        "0": "-4 - 2 is -6, not -2.",
+        "1": "Square the 4 too: 4^2 = 16, and 16 / 2 = 8.",
+        "2": "Divide the a's: a^6 / a = a^5."
+      },
+      "explanation": "Square each factor: 16a^6 b^-4. Divide by 2ab^2: 16 / 2 = 8, a^(6 - 1) = a^5, and b^(-4 - 2) = b^-6. So the result is 8a^5 b^-6 = 8a^5 / b^6."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s04-mastery-rewrite-base",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "What is the value of 9^4 / 3^5?",
+      "choices": [
+        "27",
+        "1/3",
+        "3",
+        "81"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "exponent_rule",
+        "2": "exponent_rule",
+        "3": "exponent_rule"
+      },
+      "feedback": {
+        "1": "1/3 subtracts 4 - 5 without first rewriting 9 as 3^2.",
+        "2": "You can't divide the bases and subtract the exponents. Rewrite 9 as 3^2.",
+        "3": "81 is 3^4. 8 - 5 = 3, so the answer is 3^3."
+      },
+      "explanation": "9^4 = (3^2)^4 = 3^8. Then 3^8 / 3^5 = 3^3 = 27."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s04-mastery-substitute",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "If 3^a = 5, what is the value of 3^(2a + 1)?",
+      "choices": [
+        "11",
+        "75",
+        "26",
+        "30"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "exponent_rule",
+        "2": "exponent_rule",
+        "3": "exponent_rule"
+      },
+      "feedback": {
+        "0": "11 is 2(5) + 1. The exponent is 2a + 1, not the value.",
+        "2": "26 adds 1 to 25. The + 1 in the exponent multiplies by 3.",
+        "3": "30 is 2 x 5 x 3. (3^a)^2 is 5^2 = 25."
+      },
+      "explanation": "3^(2a + 1) = 3^(2a) · 3^1 = (3^a)^2 · 3 = 5^2 · 3 = 75."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s04-mastery-negative-power",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "For nonzero x and y, which expression is equivalent to (x^2 y)^-3?",
+      "choices": [
+        "-x^6 y^3",
+        "1 / (x^6 y)",
+        "x^-1 y^-3",
+        "1 / (x^6 y^3)"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "exponent_rule",
+        "1": "exponent_rule",
+        "2": "exponent_rule"
+      },
+      "feedback": {
+        "0": "A negative exponent means reciprocal, not negative.",
+        "1": "The y is cubed too.",
+        "2": "x^-1 adds 2 + (-3). A power of a power multiplies: x^-6."
+      },
+      "explanation": "(x^2 y)^-3 = x^-6 y^-3 = 1 / (x^6 y^3)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s04-mastery-solve-exponent",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "If 2^(3n) = 64, what is the value of n?",
+      "spr_answers": [
+        "2"
+      ],
+      "explanation": "64 = 2^6, so 3n = 6 and n = 2."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "x^a · x^b = ?",
+      "back": "x^(a + b)"
+    },
+    {
+      "front": "(x^a)^b = ?",
+      "back": "x^(ab)"
+    },
+    {
+      "front": "What is 2^-3?",
+      "back": "1/8"
+    },
+    {
+      "front": "What is (5x^2)^2?",
+      "back": "25x^4",
+      "example": "the 5 is squared too"
+    },
+    {
+      "front": "Write 8^2 as a power of 2.",
+      "back": "2^6",
+      "example": "(2^3)^2"
+    }
+  ]
+}
