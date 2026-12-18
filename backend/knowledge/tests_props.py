@@ -12,7 +12,7 @@ from django.db import DatabaseError
 from django.test import SimpleTestCase, TestCase
 from django.utils import timezone
 
-from . import bkt, content, services
+from . import bkt, content, predictor, services
 from .models import SkillEvent, SkillKnowledge
 from .tests import COMMAS, user
 
@@ -119,6 +119,51 @@ class BktBoundsTests(SimpleTestCase):
             for c in (0, 2, 3, 4, 5, 6):
                 fp = bkt.wrong_fixed_point(difficulty=d, choices=c)
                 self.assertTrue(bkt.P_RANGE[0] <= fp < bkt.P_INIT, (d, c, fp))
+
+
+class ReadPathTests(SimpleTestCase):
+    """Pure functions the predictor and the levels are built on."""
+
+    def test_levels_are_monotone_with_exact_band_edges(self):
+        grid = [i / 1000 for i in range(0, 1001)]
+        levels = [services.level_for(p) for p in grid]
+        self.assertEqual(levels, sorted(levels))
+        for level, floor in services.LEVEL_FLOORS:
+            self.assertEqual(services.level_for(floor), level)
+            self.assertEqual(services.level_for(floor - 1e-9), level - 1)
+
+    def test_server_choices_never_exceed_a_game_and_typed_needs_a_typed_game(self):
+        for game, known in [*services.GAME_CHOICES.items(), ("unlisted-game", None)]:
+            cap = known if isinstance(known, int) else (known[1] if known else services.UNKNOWN_GAME_CHOICES)
+            for claimed in (None, 2, 3, 4, 5, 6):
+                got = services.game_choices(game, claimed)
+                self.assertTrue(2 <= got <= cap, (game, claimed, got))
+            with self.assertRaises(services.RoundError):
+                services.game_choices(game, 0)
+
+    def test_p_correct_is_bounded_and_rises_with_knowledge(self):
+        tags = content.QuestionTags(primary=COMMAS, secondary=(OTHER,), difficulty=3, choices=4, trap_codes={},
+                                    desmos_able=False, est_seconds=None, test_format="ACT")
+        slip, guess = bkt.item_slip_guess(bkt.Params(), 3, 4)
+        prev = -1.0
+        for i in range(0, 101):
+            p = i / 100
+            got = predictor.p_correct(tags, {COMMAS: p, OTHER: p}, {})
+            self.assertTrue(guess - 1e-12 <= got <= 1 - slip * predictor.PREDICT_SLIP_SCALE + 1e-12, (p, got))
+            self.assertGreaterEqual(got, prev)
+            prev = got
+
+    def test_to_scale_stays_on_the_table_and_rounds_half_up(self):
+        table = [1, 3, 5, 8, 10, 12, 15, 18, 21, 24, 27, 30, 33, 36]
+        prev = None
+        for i in range(-20, 160):
+            got = predictor.to_scale(table, i / 10)
+            self.assertTrue(table[0] <= got <= table[-1], (i, got))
+            if prev is not None:
+                self.assertGreaterEqual(got, prev)
+            prev = got
+        self.assertEqual(predictor.to_scale(table, 3), 8)
+        self.assertEqual((predictor.half_up(20.5), predictor.half_up(21.5), predictor.half_up(20.49)), (21, 22, 20))
 
 
 # ---------- GAME_CEILING ----------
