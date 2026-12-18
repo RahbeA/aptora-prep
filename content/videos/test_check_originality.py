@@ -1,4 +1,5 @@
 """Regression tests for check_originality.py: planted copies must be caught.  python3 -I content/videos/test_check_originality.py"""
+import json
 import sys
 import tempfile
 import unittest
@@ -146,6 +147,41 @@ class Plants(unittest.TestCase):
     def test_missing_path_is_rejected(self):
         with self.assertRaises(SystemExit):
             co.main(["/no/such/folder"])
+
+
+class CourseIds(unittest.TestCase):
+    """Lesson IDs and question cross-references aren't content, but a real copied sentence next to them is."""
+
+    IDS = "See ACT-MATH-U01-S01, BOTH-ENG-U02 and U03-S03; video ACT-ENG-U01-S01-EXP-01, slug act-math-u01-s01-check-radio."
+
+    def test_ids_are_not_math(self):
+        self.assertEqual(co.equations(self.IDS), set())
+        self.assertEqual(co.deep_terms(self.IDS), set())
+        self.assertNotIn("u01", co.corpus_math(self.IDS))
+
+    def test_id_keys_are_skipped_but_text_is_kept(self):
+        lesson = {"slug": "act-math-u01-s01", "skill_id": "ACT-MATH-U01-S01", "unit_id": "ACT-MATH-U01",
+                  "steps": [{"kind": "check", "question": "act-math-u01-s01-check-radio", "prompt": "Read this."}],
+                  "videos": ["ACT-MATH-U01-S01-EXP-01"]}
+        self.assertEqual(list(co.json_strings(lesson)), ["Read this."])
+        # the diagnostics' trap_codes map holds student-facing explanations, so the corpus keeps it
+        self.assertEqual(list(co.json_strings({"trap_codes": {"wrong_part": "Picked a part."}}, co.CORPUS_SKIP)),
+                         ["Picked a part."])
+
+    def test_real_copy_beside_ids_is_still_flagged(self):
+        stem = json.loads((co.CORPUS / "act/A05/math.json").read_text(encoding="utf-8"))["items"][0]["stem"]
+        copied = " ".join(stem.split()[:12])
+        with tempfile.TemporaryDirectory() as d:
+            md = Path(d) / "spec.md"
+            md.write_text(f"{self.IDS}\n\n{copied}\n", encoding="utf-8")
+            js = Path(d) / "lesson.json"
+            js.write_text(json.dumps({"slug": "act-math-u01-s01", "questions": [
+                {"slug": "act-math-u01-s01-check-radio", "prompt": copied}],
+                "steps": [{"kind": "check", "question": "act-math-u01-s01-check-radio"}]}), encoding="utf-8")
+            hits = co.scan([str(md), str(js)])
+        for name in ("spec.md", "lesson.json"):
+            self.assertTrue(any(h[0] == name and h[1] == "8-gram" for h in hits), (name, hits))
+        self.assertFalse([h for h in hits if "u01" in h[2]], hits)
 
 
 if __name__ == "__main__":
