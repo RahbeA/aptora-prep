@@ -9,8 +9,11 @@ dropped if it looks like an email address, so no PII is stored. Referrer and lan
 the origin and path, never a query string.
 """
 import json
+import logging
 import re
 from urllib.parse import unquote, urlsplit
+
+logger = logging.getLogger(__name__)
 
 COOKIE = "aptora_ft"
 COOKIE_MAX_CHARS = 4096
@@ -30,15 +33,25 @@ MAX_LEN = {
 }
 FIELDS = list(MAX_LEN)
 
-_CONTROL = re.compile(r"[\x00-\x1f\x7f]")
+# Control characters, lone UTF-16 surrogates (Postgres can't store them) and invisible
+# bidi/format characters that could disguise a value in the admin.
+_STRIP = re.compile(r"[\x00-\x1f\x7f\ud800-\udfff\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]")
 _EMAIL = re.compile(r"[^\s@/]+@[^\s@/]+\.[a-z]{2,}", re.IGNORECASE)
+
+
+def _has_email(value):
+    # Also catch a percent-encoded address, e.g. /u/sam%40gmail.com.
+    return bool(_EMAIL.search(value) or _EMAIL.search(unquote(value, errors="replace")))
 
 
 def _text(value, max_len):
     if not isinstance(value, (str, int)) or isinstance(value, bool):
         return ""
-    value = _CONTROL.sub("", str(value)).strip()
-    if _EMAIL.search(value):
+    try:
+        value = _STRIP.sub("", str(value)).strip()
+    except ValueError:  # an int too long to turn into text
+        return ""
+    if _has_email(value):
         return ""
     return value[:max_len].strip()
 
@@ -47,11 +60,11 @@ def _referrer(value):
     value = _text(value, 2000)
     try:
         parts = urlsplit(value)
+        if parts.scheme not in ("http", "https") or not parts.hostname:
+            return ""
+        host = parts.hostname + (f":{parts.port}" if parts.port else "")  # .port raises on a bad port
     except ValueError:
         return ""
-    if parts.scheme not in ("http", "https") or not parts.hostname:
-        return ""
-    host = parts.hostname + (f":{parts.port}" if parts.port else "")
     return f"{parts.scheme}://{host}{parts.path}"[: MAX_LEN["referrer"]]
 
 
@@ -88,7 +101,12 @@ def record_signup_source(user, request):
     """Store the first-touch values for a brand-new account. Call inside its creation transaction."""
     from .models import SignupSource
 
-    return SignupSource.objects.create(user=user, **from_cookie(request))
+    try:
+        values = from_cookie(request)
+    except Exception as exc:  # attribution must never block an account; log the type only (no values)
+        logger.warning("Ignoring unreadable attribution cookie: %s", type(exc).__name__)
+        values = clean({})
+    return SignupSource.objects.create(user=user, **values)
 
 
 def source_for(user) -> str:

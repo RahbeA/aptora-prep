@@ -79,6 +79,15 @@ class WaitlistTests(TestCase):
         self.assertEqual((len(s.utm_source), s.ep, s.utm_term, len(s.referred_by_code)), (100, "9" * 16, "", 64))
         self.assertEqual((s.referrer, s.landing_path), ("https://www.google.com/search", "/x"))
 
+    def test_lone_surrogate_or_bad_port_is_not_a_server_error(self):
+        # Sent as raw JSON so the half surrogate pair reaches the server as the browser would send it.
+        body = '{"first_name":"Sam","email":"sam@example.com","utm_source":"tiktok\\ud83d","series":"beat\\u200b-ace",' \
+               '"referrer":"http://x.com:99999/"}'
+        res = self.client.post(URL, body, content_type="application/json")
+        self.assertEqual(res.status_code, 200)
+        s = WaitlistSignup.objects.get()
+        self.assertEqual((s.utm_source, s.series, s.referrer), ("tiktok", "beat-ace", ""))
+
     def test_attribution_falls_back_to_the_first_touch_cookie(self):
         from accounts.test_attribution import cookie_value
 

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cleanReferrer, encodeCookie, fromLanding, parseCookie } from "./attribution.ts";
+import { choose, cleanReferrer, encodeCookie, fromLanding, hasCampaign, parseCookie } from "./attribution.ts";
+
+const wellFormed = (s: string) => !/[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/.test(s);
 
 test("reads every first-touch field from the landing URL", () => {
   const a = fromLanding(
@@ -36,4 +38,36 @@ test("cookie round-trips and stays small", () => {
   assert.ok(encodeCookie(big).length <= 3000);
   assert.equal(parseCookie("%7Bbroken"), null);
   assert.equal(parseCookie(encodeURIComponent("[1]")), null);
+});
+
+test("caps by code point, never leaving half an emoji", () => {
+  const a = fromLanding(`?utm_source=${"a".repeat(99)}${encodeURIComponent("😀")}x&series=${encodeURIComponent("beat​-‮ace⁩")}`, "/", "");
+  assert.equal(a.utm_source, "a".repeat(99) + "😀");
+  assert.equal(a.series, "beat-ace");
+  for (const v of Object.values(a)) assert.ok(wellFormed(v), v);
+  const lone = parseCookie(encodeURIComponent('{"utm_source":"tiktok\\ud83d","ep":"4"}'));
+  assert.equal(lone?.utm_source, "tiktok");
+  const big = Object.fromEntries(Object.keys(a).map((k) => [k, "😀".repeat(39) + "é".repeat(200)])) as typeof a;
+  const shortened = parseCookie(encodeCookie(big))!;
+  for (const v of Object.values(shortened)) assert.ok(wellFormed(v), v);
+});
+
+test("drops percent-encoded emails", () => {
+  const a = fromLanding("?utm_term=sam%2540gmail.com&ref=%25E0%25A4%25A", "/u/sam%40gmail.com", "https://x.com/u/sam%40gmail.com");
+  assert.equal(a.utm_term, "");
+  assert.equal(a.landing_path, "");
+  assert.equal(a.referrer, "");
+  assert.equal(a.ref, "%E0%A4%A"); // not decodable: kept, no error
+});
+
+test("first touch wins, but a campaign replaces a direct visit", () => {
+  const direct = fromLanding("", "/", "");
+  const tiktok = fromLanding("?utm_source=tiktok&series=beat-ace&ep=4", "/", "");
+  const youtube = fromLanding("?utm_source=youtube&series=a-or-b&ep=9", "/faq", "");
+  assert.deepEqual(choose(null, direct), { value: direct, write: true });
+  assert.deepEqual(choose(direct, fromLanding("", "/about", "")), { value: direct, write: false });
+  assert.deepEqual(choose(direct, tiktok), { value: tiktok, write: true });
+  assert.deepEqual(choose(tiktok, youtube), { value: tiktok, write: false });
+  assert.deepEqual(choose(tiktok, direct), { value: tiktok, write: false });
+  assert.ok(hasCampaign(fromLanding("?ep=2", "/", "")));
 });

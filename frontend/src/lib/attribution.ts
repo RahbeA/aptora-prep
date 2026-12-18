@@ -1,6 +1,8 @@
 /**
  * First-touch attribution. On a visitor's first visit we note where they came from in a first-party
  * cookie that lasts 30 days. A later visit with new UTMs does not overwrite it while it lives.
+ * One exception: if the stored touch has no campaign signal (a direct visit: every utm_*, ref, series
+ * and ep blank) and this visit has one, the campaign replaces it, with a fresh 30 days from that visit.
  *
  * The waitlist form sends these values in its body; account signup (password or Google) sends the
  * cookie itself, which the server reads. The server cleans and caps everything again (accounts/attribution.py).
@@ -34,12 +36,37 @@ const QUERY: [keyof Attribution, number][] = [
   ["ep", 16],
 ];
 const FIELDS: (keyof Attribution)[] = [...QUERY.map(([k]) => k), "landing_path", "referrer"];
+const MAX = Object.fromEntries([...QUERY, ["landing_path", 200], ["referrer", 300]]) as Record<keyof Attribution, number>;
+const CAMPAIGN = QUERY.map(([k]) => k);
 const EMAIL = /[^\s@/]+@[^\s@/]+\.[a-z]{2,}/i;
+// Control characters, lone surrogates and invisible bidi/format characters (same set as the server).
+const STRIP = /[\x00-\x1f\x7f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]|[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g;
+
+/** Slice by code point, so an emoji at the cut is dropped whole instead of split in half. */
+const take = (s: string, max: number) => Array.from(s).slice(0, max).join("");
+
+function hasEmail(s: string) {
+  if (EMAIL.test(s)) return true;
+  try {
+    return EMAIL.test(decodeURIComponent(s)); // catches /u/sam%40gmail.com
+  } catch {
+    return false;
+  }
+}
 
 const clip = (v: string, max: number) => {
-  const s = v.replace(/[\x00-\x1f\x7f]/g, "").trim();
-  return EMAIL.test(s) ? "" : s.slice(0, max);
+  const s = v.replace(STRIP, "").trim();
+  return hasEmail(s) ? "" : take(s, max).trim();
 };
+
+/** True if any utm_*, ref, series or ep is set. */
+export const hasCampaign = (a: Attribution) => CAMPAIGN.some((k) => a[k] !== "");
+
+/** First touch wins, except that a campaign visit replaces a stored direct visit. */
+export function choose(stored: Attribution | null, current: Attribution): { value: Attribution; write: boolean } {
+  if (stored && (hasCampaign(stored) || !hasCampaign(current))) return { value: stored, write: false };
+  return { value: current, write: true };
+}
 
 /** Origin and path only: a referrer's query string can carry search terms or tokens. */
 export function cleanReferrer(raw: string): string {
@@ -66,7 +93,7 @@ export function parseCookie(raw: string): Attribution | null {
   try {
     const data = JSON.parse(decodeURIComponent(raw));
     if (!data || typeof data !== "object" || Array.isArray(data)) return null;
-    return Object.fromEntries(FIELDS.map((k) => [k, typeof data[k] === "string" ? data[k] : ""])) as Attribution;
+    return Object.fromEntries(FIELDS.map((k) => [k, typeof data[k] === "string" ? clip(data[k], MAX[k]) : ""])) as Attribution;
   } catch {
     return null;
   }
@@ -76,7 +103,7 @@ export function parseCookie(raw: string): Attribution | null {
 export function encodeCookie(a: Attribution): string {
   const value = encodeURIComponent(JSON.stringify(a));
   if (value.length <= MAX_COOKIE) return value;
-  return encodeURIComponent(JSON.stringify(Object.fromEntries(FIELDS.map((k) => [k, a[k].slice(0, 40)]))));
+  return encodeURIComponent(JSON.stringify(Object.fromEntries(FIELDS.map((k) => [k, take(a[k], 40)]))));
 }
 
 function readCookie(): Attribution | null {
@@ -94,16 +121,14 @@ let cached: Attribution | null = null;
 /** The visitor's first touch. main.tsx calls this at load, which records it on the first visit. */
 export function getAttribution(): Attribution {
   if (cached) return cached;
-  const stored = readCookie();
-  if (stored) {
-    cached = stored;
-  } else {
-    cached = fromLanding(window.location.search, window.location.pathname, document.referrer);
-    try {
-      writeCookie(cached);
-    } catch {
-      /* cookies blocked: this page load still sends what it saw */
-    }
+  const current = fromLanding(window.location.search, window.location.pathname, document.referrer);
+  try {
+    const { value, write } = choose(readCookie(), current);
+    cached = value;
+    if (write) writeCookie(value);
+  } catch {
+    /* cookies blocked (or a sandboxed frame): this page load still sends what it saw */
+    cached = current;
   }
   return cached;
 }

@@ -63,6 +63,26 @@ class CleanTests(TestCase):
         for bad in ("diagnostic", "//evil.com/x", "https://evil.com/"):
             self.assertEqual(attribution.clean({"landing_path": bad})["landing_path"], "", bad)
 
+    def test_strips_lone_surrogates_and_invisible_characters(self):
+        out = attribution.clean({"utm_source": "tik\ud83dtok", "series": "\udc00beat\u200b-\u202eace\u2069", "ep": "4\ufeff"})
+        self.assertEqual((out["utm_source"], out["series"], out["ep"]), ("tiktok", "beat-ace", "4"))
+        for value in out.values():
+            value.encode("utf-8")  # storable by Postgres
+
+    def test_bad_port_in_referrer_is_dropped(self):
+        for bad in ("http://x.com:99999/", "http://x.com:abc/", "https://x.com:-1/"):
+            self.assertEqual(attribution.clean({"referrer": bad})["referrer"], "", bad)
+        self.assertEqual(attribution.clean({"referrer": "http://x.com:8080/a?q=1"})["referrer"], "http://x.com:8080/a")
+
+    def test_drops_percent_encoded_emails(self):
+        out = attribution.clean({"landing_path": "/u/sam%40gmail.com", "referrer": "https://x.com/u/sam%40gmail.com",
+                                 "utm_term": "sam%40gmail.com", "ref": "%E0%A4%A"})
+        self.assertEqual((out["landing_path"], out["referrer"], out["utm_term"]), ("", "", ""))
+        self.assertEqual(out["ref"], "%E0%A4%A")  # undecodable text is kept, not an error
+
+    def test_huge_number_is_dropped(self):
+        self.assertEqual(attribution.clean({"ep": 10**5000})["ep"], "")
+
     def test_from_cookie(self):
         rf = RequestFactory()
         req = rf.get("/")
@@ -108,6 +128,22 @@ class AccountSignupTests(TestCase):
         self.assertEqual(self.signup().status_code, 201)
         src = SignupSource.objects.get()
         self.assertEqual((len(src.utm_source), len(src.ep), src.utm_term), (100, 16, ""))
+
+    def test_cookie_with_lone_surrogate_still_signs_up(self):
+        # A JS string sliced through an emoji leaves half a surrogate pair; JSON carries it as \\ud83d.
+        self.c.cookies[attribution.COOKIE] = quote('{"utm_source":"tiktok\\ud83d","series":"beat-ace"}', safe="")
+        self.assertEqual(self.signup().status_code, 201)
+        src = SignupSource.objects.get()
+        self.assertEqual((src.utm_source, src.series), ("tiktok", "beat-ace"))
+
+    def test_attribution_error_never_blocks_signup(self):
+        self.c.cookies[attribution.COOKIE] = cookie_value(LANDING)
+        with mock.patch.object(attribution, "from_cookie", side_effect=RuntimeError("boom")), \
+                self.assertLogs("accounts.attribution", "WARNING") as logs:
+            self.assertEqual(self.signup().status_code, 201)
+        self.assertEqual(SignupSource.objects.get().utm_source, "")
+        self.assertIn("RuntimeError", logs.output[0])
+        self.assertNotIn("boom", logs.output[0])
 
     def test_failed_signup_stores_nothing(self):
         self.c.cookies[attribution.COOKIE] = cookie_value(LANDING)

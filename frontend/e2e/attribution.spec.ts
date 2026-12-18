@@ -27,8 +27,14 @@ function stored(model: "waitlist" | "account", email: string): Record<string, st
   return JSON.parse(out.trim().split("\n").pop()!);
 }
 
-/** First visit from TikTok, then two more pages. The second has its own UTMs, which must not win. */
+/**
+ * A direct visit first (which must not lock out a later campaign), then the TikTok landing, then two more
+ * pages. The last has its own UTMs, which must not win: campaign to campaign stays first touch.
+ */
 async function landAndBrowse(page: Page, context: BrowserContext) {
+  await page.goto("/");
+  const direct = (await context.cookies()).find((c) => c.name === "aptora_ft");
+  expect(JSON.parse(decodeURIComponent(direct!.value))).toMatchObject({ utm_source: "", series: "", landing_path: "/" });
   await page.goto(LANDING, { referer: "https://www.tiktok.com/@aptora?lang=en" });
   await page.goto("/about");
   await page.goto("/faq?utm_source=youtube&series=a-or-b&ep=9");
