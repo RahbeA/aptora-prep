@@ -1,0 +1,21 @@
+import { expect, test } from "@playwright/test";
+import { login } from "./helpers";
+
+// S2: the dashboard shows a daily goal ring and a link to Actillion. Needs Django with seed_demo_students.
+for (const width of [1280, 375]) {
+  test(`dashboard home hub at ${width}`, async ({ page }) => {
+    test.setTimeout(120_000); // the dev server compiles the app chunks on first load
+    await page.setViewportSize({ width, height: 900 });
+    await login(page, "dx1.strong@aptora.test");
+    await page.goto("/app/dashboard");
+    const ring = page.getByTestId("goal-ring-card");
+    await expect(ring).toBeVisible({ timeout: 60_000 });
+    await expect(ring.getByRole("img", { name: /of \d+ minutes today/ })).toBeVisible();
+    await expect(ring).toHaveAttribute("href", "/app/goals");
+    const actillion = page.getByTestId("actillion-card");
+    await expect(actillion).toBeVisible();
+    await expect(actillion).toHaveAttribute("href", "/actillion");
+    await actillion.click();
+    await expect(page).toHaveURL(/\/actillion$/);
+  });
+}
