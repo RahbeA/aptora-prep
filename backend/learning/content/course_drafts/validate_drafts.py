@@ -23,6 +23,12 @@ sys.path.insert(0, str(BACKEND))
 
 from learning import graders  # noqa: E402
 from learning.blocks import BLOCKS, Context, validate_steps  # noqa: E402
+from learning import blocks as _blocks  # noqa: E402
+
+# blocks._is_manifest_id asks the Video model, which needs Django. The check is only a pattern match,
+# so use the same pattern here and keep this validator stdlib-only (manifest membership is checked below).
+_MANIFEST_ID = re.compile(r"(ACT|SAT|BOTH)-(ENG|MATH|READ|SCI|RW)-U\d{2}(-S\d{2})?-(STRAT|UNIT|EXP|WALK|DESMOS|TRAP)-\d{2}")
+_blocks._is_manifest_id = lambda vid: isinstance(vid, str) and _MANIFEST_ID.fullmatch(vid) is not None
 
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 VIDEO_ID = re.compile(r"^(ACT|SAT|BOTH)-(ENG|MATH|READ|SCI|RW)-U\d{2}(-S\d{2})?-[A-Z]+-\d{2}$")
