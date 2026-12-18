@@ -486,3 +486,53 @@ class DuplicateActiveLinkMigrationTests(TransactionTestCase):
         self.assertEqual([status[l.id] for l in newer], ["ended", "ended"])
         self.assertEqual((status[other.id], status[ended.id]), ("active", "ended"))
         self.assertTrue(all(ParentLink.objects.get(pk=l.id).ended_at for l in newer))
+
+
+class ReviewLowsTests(Base):
+    """#45 review lows: odd join bodies, a strict `accept`, no raw IPs kept, the code race."""
+
+    def test_a_join_body_that_is_not_an_object_is_a_400(self):
+        self.client.force_login(self.student)
+        for body in ("[]", '["x"]', '"x"', "5"):
+            r = self.client.post("/api/family/join/", body, content_type="application/json")
+            self.assertEqual(r.status_code, 400, body)
+
+    def test_accept_must_be_a_real_boolean(self):
+        code = self.code()["code"]
+        for accept in ("false", "true", 1, 0, None, [], {}):
+            r = self.post(self.student, "/api/family/join/", code=code, accept=accept, share={})
+            self.assertEqual(r.status_code, 400, repr(accept))
+        self.assertFalse(ParentLink.objects.filter(status=ParentLink.Status.ACTIVE).exists())
+        r = self.post(self.student, "/api/family/join/", code=code, accept=False)
+        self.assertEqual((r.status_code, "parent" in r.json()), (200, True))  # a preview, nothing made
+        self.assertFalse(ParentLink.objects.filter(status=ParentLink.Status.ACTIVE).exists())
+
+    def test_ip_counts_are_hashed_and_expire(self):
+        from .models import JoinGuessCount
+
+        self.post(self.student, "/api/family/join/", code="ZZZZZZ")  # from the test client's 127.0.0.1
+        keys = list(JoinGuessCount.objects.values_list("key", flat=True))
+        self.assertTrue(any(k.startswith("iph:") for k in keys), keys)
+        self.assertFalse(any("127.0.0.1" in k or k.startswith("ip:") for k in keys), keys)
+        JoinGuessCount.objects.update(window_start=timezone.now() - timedelta(seconds=linking.FAIL_WINDOW + 1))
+        other = make_user("casey@example.com", "student", "Casey")
+        self.post(other, "/api/family/join/", code="ZZZZZZ")
+        self.assertFalse(JoinGuessCount.objects.filter(key=f"u:{self.student.id}").exists())  # its day is over
+
+    def test_deleting_the_account_deletes_its_guess_row(self):
+        from .models import JoinGuessCount
+
+        self.post(self.student, "/api/family/join/", code="ZZZZZZ")
+        key = f"u:{self.student.id}"
+        self.assertTrue(JoinGuessCount.objects.filter(key=key).exists())
+        self.student.delete()
+        self.assertFalse(JoinGuessCount.objects.filter(key=key).exists())
+
+    def test_a_first_code_is_never_overwritten_by_a_second_request(self):
+        prof = Profile.objects.get(user=self.parent)
+        stale = Profile.objects.get(pk=prof.pk)  # a second request that read the profile before the code existed
+        first = linking.set_code(prof)
+        self.assertIsNone(stale.parent_code)
+        self.assertEqual(linking.set_code(stale), first)
+        self.assertEqual(Profile.objects.get(pk=prof.pk).parent_code, first)
+        self.assertNotEqual(linking.set_code(stale, rotate=True), first)  # rotating still makes a new one

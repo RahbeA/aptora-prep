@@ -14,6 +14,7 @@ from django.utils.crypto import constant_time_compare, salted_hmac
 
 from django.core import signing
 from django.db import IntegrityError, transaction
+from django.db.models import Q
 
 from accounts.models import Profile
 
@@ -41,17 +42,28 @@ def _new_code():
 
 
 def set_code(profile, rotate=False):
-    """The parent's code, making one if there is none (or a new one when rotating)."""
+    """The parent's code, making one if there is none (or a new one when rotating).
+
+    Without `rotate` it only fills an empty code, so two first-time requests at once agree on one code: the
+    one that loses the race reads back the winner's code instead of overwriting it."""
     if profile.parent_code and not rotate:
         return profile.parent_code
     for _ in range(10):
         code = _new_code()
         if code == profile.parent_code:
             continue
+        rows = Profile.objects.filter(pk=profile.pk)
+        if not rotate:
+            rows = rows.filter(Q(parent_code__isnull=True) | Q(parent_code=""))
         try:
             with transaction.atomic():
-                Profile.objects.filter(pk=profile.pk).update(parent_code=code)
+                changed = rows.update(parent_code=code)
         except IntegrityError:  # taken by another parent: try again
+            continue
+        if not changed:  # another request made the code first: use that one
+            profile.parent_code = Profile.objects.filter(pk=profile.pk).values_list("parent_code", flat=True).first()
+            if profile.parent_code:
+                return profile.parent_code
             continue
         profile.parent_code = code
         return code
@@ -103,8 +115,13 @@ FAILS_PER_IP = 200  # high enough that one student can't lock out a school netwo
 FAIL_WINDOW = 24 * 3600
 
 
+def ip_key(ip):
+    """The guess-count key for an IP: a keyed hash, so the table never stores a raw address."""
+    return "iph:" + salted_hmac(SALT + ".ip", ip or "none").hexdigest()[:40]
+
+
 def _limits(user_id, ip):
-    return [(f"u:{user_id}", FAILS_PER_USER), (f"ip:{ip or 'none'}"[:80], FAILS_PER_IP)]
+    return [(f"u:{user_id}", FAILS_PER_USER), (ip_key(ip), FAILS_PER_IP)]
 
 
 def reserve(user_id, ip):
@@ -118,6 +135,9 @@ def reserve(user_id, ip):
 
     limits = dict(_limits(user_id, ip))
     now = timezone.now()
+    # Rows past their window would be reset on next use anyway, so deleting them changes no limit; it keeps the
+    # table to the last day's attempts.
+    JoinGuessCount.objects.filter(window_start__lte=now - timedelta(seconds=FAIL_WINDOW)).delete()
     with transaction.atomic():
         JoinGuessCount.objects.bulk_create([JoinGuessCount(key=k, window_start=now) for k in limits], ignore_conflicts=True)
         rows = list(JoinGuessCount.objects.select_for_update().filter(key__in=limits).order_by("key"))

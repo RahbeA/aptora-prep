@@ -89,7 +89,7 @@ class JoinGuessCount(models.Model):
     under a row lock before the code is looked up and counted down when the code turns out right, so
     concurrent wrong guesses can't get past the cap."""
 
-    key = models.CharField(max_length=80, unique=True)  # "u:<user id>" or "ip:<address>"
+    key = models.CharField(max_length=80, unique=True)  # "u:<user id>" or "iph:<keyed hash of the IP>"
     count = models.PositiveIntegerField(default=0)
     window_start = models.DateTimeField(default=timezone.now)
 

@@ -272,6 +272,11 @@ class JoinView(StudentSideView):
         from ops.audit import client_ip, record
 
         user = request.user
+        if not isinstance(request.data, dict):
+            return Response({"detail": "Send the code or link as a JSON object."}, status=400)
+        accept = request.data.get("accept", False)
+        if not isinstance(accept, bool):  # a strict JSON boolean: the string "false" must never connect anyone
+            return Response({"accept": ["Must be true or false."]}, status=400)
         if not getattr(getattr(user, "profile", None), "email_verified", False):
             return Response({"detail": "Verify your email before connecting to a parent."}, status=403)
         ip = client_ip(request)
@@ -293,7 +298,7 @@ class JoinView(StudentSideView):
             return Response({"detail": "You can't connect to yourself."}, status=400)
         if ParentLink.objects.filter(parent=parent, student=user, status=ParentLink.Status.ACTIVE).exists():
             return Response({"detail": "You're already connected to this parent.", "code": "connected"}, status=400)
-        if not request.data.get("accept"):
+        if not accept:
             return Response({"parent": {"name": _preview_name(parent), "initials": data.initials(parent)}})
 
         now = timezone.now()
