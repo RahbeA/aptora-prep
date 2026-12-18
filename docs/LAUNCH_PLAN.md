@@ -364,3 +364,5 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · L6-both-math · #84 · BOTH Math U10 right-triangle lesson drafts (S02–S05); review passed with one low (u10-s02-m-solve-x choice 2 trap code) left for Lane 6.
 - 2026-12-18 · L1-traps · #104 · ACT-MATH-U05-S05 mastery-compare: two Reading trap codes retagged to wrong_quantity (orchestrator verified the 2-line trap-only diff).
 - 2026-12-18 · decision · — · traps.csv merge order: no other trap-touching PR merges while a big lesson PR (#52) is mid merge-up; it goes in first (orchestrator).
+- 2026-12-18 · T3d · #88 · Desmos polish: graph size counted the way the frame counts it, refused saves show the amber bar.
+- 2026-12-18 · L2 · #100 · record_study fires daily_goal_hit live, once per day, with no double fire.
