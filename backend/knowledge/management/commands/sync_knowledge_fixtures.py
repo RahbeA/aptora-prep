@@ -11,16 +11,18 @@ COURSE_MAP = Path(settings.BASE_DIR).parent / "content" / "course-map"
 
 
 class Command(BaseCommand):
-    help = "Refresh knowledge/fixtures/ from content/course-map/."
+    help = "Refresh knowledge/fixtures/ from content/course-map/. Optional files whose source is gone are deleted."
 
     def handle(self, *args, **options):
         if not COURSE_MAP.is_dir():
             raise CommandError(f"{COURSE_MAP} not found")
         for name in FIXTURE_FILES + OPTIONAL_FIXTURE_FILES:
-            src = COURSE_MAP / name
-            if not src.is_file():
-                if name in FIXTURE_FILES:
-                    raise CommandError(f"{src} is missing")
-                continue
-            shutil.copyfile(src, FIXTURES / name)
-            self.stdout.write(f"copied {name}")
+            src, dst = COURSE_MAP / name, FIXTURES / name
+            if src.is_file():
+                shutil.copyfile(src, dst)
+                self.stdout.write(f"copied {name}")
+            elif name in FIXTURE_FILES:
+                raise CommandError(f"{src} is missing")
+            elif dst.exists():
+                dst.unlink()
+                self.stdout.write(f"deleted {name} (no source)")

@@ -23,6 +23,19 @@ class SkillParams(models.Model):
     p_guess = models.FloatField(null=True, blank=True)  # null: 1 / choices per item, or 0.05 for typed answers
     updated_at = models.DateTimeField(auto_now=True)
 
+    class Meta:
+        # Same bounds as bkt.Params, which raises instead of clamping.
+        constraints = [
+            models.CheckConstraint(condition=models.Q(p_init__gte=bkt.P_RANGE[0], p_init__lte=bkt.P_RANGE[1]),
+                                   name="skillparams_p_init_range"),
+            models.CheckConstraint(condition=models.Q(p_learn__gte=0, p_learn__lte=1), name="skillparams_p_learn_range"),
+            models.CheckConstraint(condition=models.Q(p_slip__gte=bkt.SLIP_RANGE[0], p_slip__lte=bkt.SLIP_RANGE[1]),
+                                   name="skillparams_p_slip_range"),
+            models.CheckConstraint(
+                condition=models.Q(p_guess__isnull=True) | models.Q(p_guess__gte=bkt.GUESS_RANGE[0], p_guess__lte=bkt.GUESS_RANGE[1]),
+                name="skillparams_p_guess_range"),
+        ]
+
     def as_params(self):
         return bkt.Params(self.p_init, self.p_learn, self.p_slip, self.p_guess)
 
@@ -72,9 +85,17 @@ class SkillEvent(models.Model):
     source = models.CharField(max_length=12, choices=Source.choices)
     seconds = models.PositiveIntegerField(null=True, blank=True)
     round = models.ForeignKey(EventRound, null=True, blank=True, on_delete=models.CASCADE, related_name="events")
-    applied = models.BooleanField(default=True)  # False: over the per-skill cap for its round, logged only
+    applied = models.BooleanField(default=True)  # False: over a per-skill cap (per round or per day), logged only
     created_at = models.DateTimeField(default=timezone.now, db_index=True)
 
     class Meta:
         ordering = ["created_at", "id"]
         indexes = [models.Index(fields=["user", "skill"], name="skillevent_user_skill")]
+
+
+class AppliedAnswer(models.Model):
+    """Ledger: this learning.Answer has been applied to knowledge. Makes every apply path idempotent (re-saves,
+    a re-graded attempt, a retried hook) and lets the backfill reconcile which answers were counted."""
+
+    answer = models.OneToOneField("learning.Answer", on_delete=models.CASCADE, related_name="+")
+    applied_at = models.DateTimeField(default=timezone.now)

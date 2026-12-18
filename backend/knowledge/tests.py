@@ -1,20 +1,26 @@
 import filecmp
 import uuid
+from datetime import timedelta
+from io import StringIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
+from django.core.management import call_command
+from django.db import IntegrityError, connection, transaction
 from django.test import SimpleTestCase, TestCase
+from django.utils import timezone
 
 from accounts.models import Profile
-from learning.models import Answer, Domain, Question, Section, Skill
+from learning.models import Answer, Attempt, Domain, Question, Section, Skill
 from learning.mastery import record_answer
 
 from . import bkt, content, services
-from .content import FIXTURE_FILES, FIXTURES
-from .models import EventRound, SkillEvent, SkillKnowledge, SkillParams
+from .content import FIXTURE_FILES, FIXTURES, OPTIONAL_FIXTURE_FILES
+from .models import AppliedAnswer, EventRound, SkillEvent, SkillKnowledge, SkillParams
 
 # Real course-map IDs (content/course-map/course-map.csv, prerequisites.csv)
 FACTORING = "BOTH-MATH-U04-S03"  # Factoring: common factors, difference of squares and trinomials
@@ -94,6 +100,34 @@ class BktMathTests(SimpleTestCase):
             self.assertAlmostEqual(got, want, places=5)
         self.assertTrue(0.3 > seen[0] > seen[1] > seen[2])
 
+    def test_wrong_answer_floor_is_the_fixed_point(self):
+        # Standard BKT: repeated wrong answers settle where update(p, wrong) == p (about 0.173 with defaults).
+        fp = bkt.wrong_fixed_point(choices=4)
+        self.assertAlmostEqual(fp, 0.1730, places=3)
+        self.assertAlmostEqual(bkt.update(fp, False, choices=4), fp, places=6)
+        p = 0.3
+        for _ in range(200):
+            p = bkt.update(p, False, choices=4)
+        self.assertAlmostEqual(p, fp, places=6)
+
+    def test_property_above_the_fixed_point_a_wrong_answer_lowers_p(self):
+        grid = [i / 200 for i in range(1, 200)]
+        for difficulty in range(1, 6):
+            for choices in (0, 2, 3, 4, 5, 6):
+                for weight in (1.0, 0.5):
+                    fp = bkt.wrong_fixed_point(difficulty=difficulty, choices=choices, weight=weight)
+                    self.assertLess(fp, bkt.P_INIT, (difficulty, choices, weight))  # p_init must sit above the floor
+                    for p in grid:
+                        if p > fp + 1e-9:
+                            self.assertLess(bkt.update(p, False, difficulty=difficulty, choices=choices, weight=weight), p,
+                                            (p, difficulty, choices, weight))
+
+    def test_params_are_validated_not_clamped(self):
+        for bad in ({"p_guess": 0.9}, {"p_guess": 0.0}, {"p_slip": 0.5}, {"p_init": 1.5}, {"p_learn": -0.1}):
+            with self.assertRaises(ValueError, msg=bad):
+                bkt.Params(**bad)
+        bkt.Params(p_guess=0.6, p_slip=0.3)
+
     def test_knowledge_goes_down_from_high(self):
         # p 0.9, wrong: posterior = 0.09 / (0.09 + 0.1*0.75) = 0.545455; learn = 0.545455 + 0.454545*0.15 = 0.613636
         self.assertAlmostEqual(bkt.update(0.9, False, choices=4), 0.613636, places=5)
@@ -110,6 +144,28 @@ class ContentProviderTests(SimpleTestCase):
         for name in FIXTURE_FILES:
             self.assertTrue(filecmp.cmp(course_map / name, FIXTURES / name, shallow=False),
                             f"{name} drifted: run manage.py sync_knowledge_fixtures")
+        for name in OPTIONAL_FIXTURE_FILES:
+            src, copy = course_map / name, FIXTURES / name
+            if src.is_file():
+                self.assertTrue(copy.is_file() and filecmp.cmp(src, copy, shallow=False),
+                                f"{name} drifted: run manage.py sync_knowledge_fixtures")
+            else:
+                self.assertFalse(copy.exists(), f"{name} has no source any more: run manage.py sync_knowledge_fixtures")
+
+    def test_sync_deletes_an_optional_copy_without_source(self):
+        from knowledge.management.commands import sync_knowledge_fixtures as cmd
+
+        with TemporaryDirectory() as tmp:
+            src, dst = Path(tmp) / "src", Path(tmp) / "dst"
+            src.mkdir()
+            dst.mkdir()
+            for name in FIXTURE_FILES:
+                (src / name).write_text("a,b\n")
+            (dst / "interactives.csv").write_text("stale\n")
+            with patch.object(cmd, "COURSE_MAP", src), patch.object(cmd, "FIXTURES", dst):
+                call_command("sync_knowledge_fixtures", stdout=StringIO())
+            self.assertFalse((dst / "interactives.csv").exists())
+            self.assertEqual(sorted(p.name for p in dst.iterdir()), sorted(FIXTURE_FILES))
 
     def test_skills_and_edges(self):
         self.assertEqual(len(content.skills()), 271)
@@ -176,6 +232,11 @@ class AnswerUpdateTests(TestCase):
         # posterior = 0.5*0.9 / (0.45 + 0.5*0.2) = 0.45 / 0.55 = 0.818182; no learning
         self.assertAlmostEqual(self.p(QUADRATICS), 0.818182, places=5)
 
+    def test_skill_params_db_checks(self):
+        for bad in ({"p_guess": 0.9}, {"p_slip": 0.5}, {"p_init": 1.5}, {"p_learn": 2}):
+            with self.assertRaises(IntegrityError, msg=bad), transaction.atomic():
+                SkillParams.objects.create(skill=f"X-{len(bad)}-{list(bad)[0]}", **bad)
+
     def test_unmapped_question_changes_nothing(self):
         record_answer(self.u, question("not-in-the-map"), 0, Answer.Source.PRACTICE)
         self.assertFalse(SkillKnowledge.objects.exists())
@@ -193,6 +254,110 @@ class AnswerUpdateTests(TestCase):
         self.assertEqual(p(after["ACT"]), p(after["SAT"]))
         self.assertGreater(after["ACT"]["sections"]["MATH"]["p_known"], before["ACT"]["sections"]["MATH"]["p_known"])
         self.assertGreater(after["SAT"]["sections"]["MATH"]["p_known"], before["SAT"]["sections"]["MATH"]["p_known"])
+
+
+# ---------- The AppliedAnswer ledger and attempts ----------
+
+
+class LedgerTests(TestCase):
+    def setUp(self):
+        self.u = user()
+        self.q = question("a01-m-04")  # BOTH-MATH-U05-S01, 4 choices, medium
+
+    def row(self):
+        return SkillKnowledge.objects.filter(user=self.u, skill=QUADRATICS).values_list("n_obs", "p_known").first()
+
+    def practice(self, right=True):
+        return Answer.objects.create(user=self.u, question=self.q, choice=0 if right else 1, correct=right, source="practice")
+
+    def test_resave_does_not_double_count(self):
+        a = self.practice()
+        before = self.row()
+        a.correct = False
+        a.save()
+        self.assertEqual(self.row(), before)
+        self.assertEqual(AppliedAnswer.objects.count(), 1)
+
+    def test_update_or_create_on_existing_row(self):
+        a = self.practice()
+        before = self.row()
+        Answer.objects.update_or_create(id=a.id, defaults={"choice": 1})
+        self.assertEqual(self.row(), before)
+
+    def test_rolled_back_create_leaves_nothing(self):
+        with self.assertRaises(RuntimeError), transaction.atomic():
+            self.practice()
+            raise RuntimeError("roll back")
+        self.assertIsNone(self.row())
+        self.assertFalse(AppliedAnswer.objects.exists())
+
+    def test_raw_save_is_ignored(self):
+        Answer(user=self.u, question=self.q, choice=0, correct=True, source="practice").save_base(raw=True)
+        self.assertIsNone(self.row())
+
+    def test_failure_is_isolated_and_keeps_the_answer(self):
+        def boom(*args, **kwargs):
+            with connection.cursor() as c:
+                c.execute("SELECT 1/0")
+
+        with patch("knowledge.services.apply_observations", boom), self.assertLogs("knowledge.signals", "ERROR"):
+            with transaction.atomic():
+                a = self.practice()
+                a.refresh_from_db()  # the outer transaction is still usable
+        self.assertTrue(Answer.objects.filter(pk=a.pk).exists())
+        self.assertIsNone(self.row())
+        self.assertFalse(AppliedAnswer.objects.exists())
+
+    def attempt(self):
+        return Attempt.objects.create(user=self.u, exam="act", kind=Attempt.Kind.DIAGNOSTIC, question_ids=[self.q.id],
+                                      time_limit=60, time_left=60)
+
+    def test_act_dx1_autosave_applies_nothing_until_graded(self):
+        att = self.attempt()
+        # What learning/act_dx.py save_answer does on every pick: correct=False until scoring.
+        for _ in range(2):
+            Answer.objects.update_or_create(user=self.u, attempt=att, question=self.q,
+                                            defaults={"choice": self.q.answer, "correct": False, "source": "diagnostic"})
+        self.assertIsNone(self.row())
+        Answer.objects.filter(attempt=att, question=self.q).update(correct=True)  # what act_dx.finish does
+        self.assertEqual(services.apply_attempt(att), 1)
+        n_obs, p = self.row()
+        self.assertEqual(n_obs, 1)
+        self.assertAlmostEqual(p, 0.665730, places=5)  # counted as the right answer it was
+        self.assertEqual(services.apply_attempt(att), 0)  # idempotent
+        self.assertEqual(self.row()[0], 1)
+
+    def test_bulk_created_attempt_answers_apply_once_in_order(self):
+        # learning/services.grade bulk_creates the log (no signal); apply_attempt picks it up.
+        att = self.attempt()
+        q2 = question("a02-m-42")  # factoring
+        t = timezone.now()
+        Answer.objects.bulk_create([
+            Answer(user=self.u, question=self.q, attempt=att, choice=1, correct=False, source="diagnostic", created_at=t),
+            Answer(user=self.u, question=q2, attempt=att, choice=0, correct=True, source="diagnostic", created_at=t),
+            Answer(user=self.u, question=self.q, attempt=att, choice=0, correct=True, source="diagnostic",
+                   created_at=t + timedelta(seconds=1)),
+        ])
+        self.assertIsNone(self.row())
+        self.assertEqual(services.apply_attempt(att), 3)
+        self.assertAlmostEqual(self.row()[1], bkt.update(bkt.update(0.3, False, choices=4), True, choices=4), places=9)
+        self.assertEqual(SkillKnowledge.objects.get(user=self.u, skill=FACTORING).n_obs, 1)
+        self.assertEqual(services.apply_attempt(att), 0)
+
+    def test_attempt_source_without_attempt_waits_too(self):
+        Answer.objects.create(user=self.u, question=self.q, choice=0, correct=True, source="full_length")
+        self.assertIsNone(self.row())
+
+    def test_queries_per_round_do_not_grow_with_results(self):
+        from django.test.utils import CaptureQueriesContext
+
+        def count(n):
+            body = [{"skill": COMMAS, "correct": True}, {"skill": "BOTH-ENG-U05-S02", "correct": False}] * n
+            with CaptureQueriesContext(connection) as ctx:
+                services.record_round(self.u, "a-or-b", uuid.uuid4(), body)
+            return len(ctx.captured_queries)
+
+        self.assertEqual(count(1), count(20))
 
 
 # ---------- Levels, mastery gate, whole-test skills ----------
@@ -304,8 +469,33 @@ class EventsApiTests(TestCase):
 
     def test_game_event_bkt_update(self):
         # A or B: 2 choices -> guess 0.5. posterior = 0.27 / (0.27 + 0.7*0.5) = 0.435484; learn -> 0.520161
+        # Game weight 0.5: 0.3 + 0.5*(0.520161 - 0.3) = 0.410081
         self.post(self.round([{"skill": COMMAS, "correct": True}]))
-        self.assertAlmostEqual(SkillKnowledge.objects.get(user=self.u, skill=COMMAS).p_known, 0.520161, places=5)
+        self.assertAlmostEqual(SkillKnowledge.objects.get(user=self.u, skill=COMMAS).p_known, 0.410081, places=5)
+
+    def test_one_max_round_cannot_reach_mastered(self):
+        # A fresh skill (p_init 0.3), a full round of 60 correct results, for the most informative items a game
+        # can send (typed: guess 0.05; 6 choices) and for A or B. Only 3 apply, at weight 0.5: at most 0.886.
+        for choices in (0, 6, 2):
+            SkillKnowledge.objects.all().delete()
+            res = self.post(self.round([{"skill": COMMAS, "correct": True, "choices": choices}] * services.MAX_RESULTS_PER_ROUND))
+            self.assertEqual(res.status_code, 201)
+            p = SkillKnowledge.objects.get(user=self.u, skill=COMMAS).p_known
+            self.assertLess(services.level_for(p), 3, (choices, p))  # p_known alone, before any prerequisite gate
+        self.assertEqual(SkillEvent.objects.filter(applied=True).count(), 3 * services.MAX_GAME_UPDATES_PER_SKILL_PER_ROUND)
+
+    def test_daily_cap_holds_across_rounds(self):
+        applied = []
+        for _ in range(5):
+            self.post(self.round([{"skill": COMMAS, "correct": True}] * 3))
+            applied.append(SkillEvent.objects.filter(applied=True).count())
+        self.assertEqual(applied, [3, 6, 9, 10, 10])
+        self.assertEqual(SkillKnowledge.objects.get(user=self.u, skill=COMMAS).n_obs, 10)
+        self.assertEqual(SkillEvent.objects.count(), 15)
+        # Yesterday's events don't count toward today's cap.
+        SkillEvent.objects.update(created_at=timezone.now() - timedelta(days=1))
+        self.post(self.round([{"skill": COMMAS, "correct": True}] * 3))
+        self.assertEqual(SkillEvent.objects.filter(applied=True).count(), 13)
 
     def test_replayed_round_counts_once(self):
         body = self.round([{"skill": COMMAS, "correct": True}])
@@ -337,9 +527,9 @@ class EventsApiTests(TestCase):
         self.assertEqual(self.post(self.round(too_many)).status_code, 400)
         res = self.post(self.round([{"skill": COMMAS, "correct": True, "seconds": 99999}] * 15))
         self.assertEqual(res.status_code, 201)
-        self.assertEqual(SkillEvent.objects.filter(applied=True).count(), services.MAX_UPDATES_PER_SKILL_PER_ROUND)
-        self.assertEqual(SkillEvent.objects.filter(applied=False).count(), 5)
-        self.assertEqual(SkillKnowledge.objects.get(user=self.u, skill=COMMAS).n_obs, services.MAX_UPDATES_PER_SKILL_PER_ROUND)
+        self.assertEqual(SkillEvent.objects.filter(applied=True).count(), 3)
+        self.assertEqual(SkillEvent.objects.filter(applied=False).count(), 12)
+        self.assertEqual(SkillKnowledge.objects.get(user=self.u, skill=COMMAS).n_obs, 3)
         self.assertEqual(SkillEvent.objects.first().seconds, services.MAX_EVENT_SECONDS)
 
     def test_throttled(self):

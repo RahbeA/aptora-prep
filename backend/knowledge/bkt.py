@@ -7,7 +7,10 @@ One observation (an answer or a game result on a skill):
 4. Weight: a secondary skill moves half way from its old value to the full update (weight 0.5).
 
 Knowledge goes down after wrong answers: a wrong answer from a student who knows the skill needs a slip,
-which is rare, so the posterior drops.
+which is rare, so the posterior drops. Standard BKT has a floor, though: the learning step adds
+(1 - p) * p_learn after every item, so repeated wrong answers settle at a fixed point p* where
+update(p*, wrong) == p* (about 0.17 with the defaults on a 4-choice item). Above p*, a wrong answer always
+lowers p; below it, a wrong answer raises p a little. `wrong_fixed_point` computes p*. Never seed p_init below it.
 """
 from dataclasses import dataclass
 
@@ -29,6 +32,15 @@ class Params:
     p_learn: float = P_LEARN
     p_slip: float = P_SLIP
     p_guess: float | None = None  # None: from the item (1 / choices, or 0.05 typed)
+
+    def __post_init__(self):
+        """Out-of-range parameters are an error, never silently clamped. SkillParams has matching DB checks."""
+        for name, value, (lo, hi) in (("p_init", self.p_init, P_RANGE), ("p_learn", self.p_learn, (0.0, 1.0)),
+                                      ("p_slip", self.p_slip, SLIP_RANGE)):
+            if not lo <= value <= hi:
+                raise ValueError(f"{name}={value} is outside {lo}..{hi}")
+        if self.p_guess is not None and not GUESS_RANGE[0] <= self.p_guess <= GUESS_RANGE[1]:
+            raise ValueError(f"p_guess={self.p_guess} is outside {GUESS_RANGE[0]}..{GUESS_RANGE[1]}")
 
 
 def _clamp(x, lo_hi):
@@ -63,3 +75,16 @@ def update(p, correct, params=Params(), difficulty=3, choices=0, weight=1.0):
     post = posterior(p, correct, slip, guess)
     full = post + (1 - post) * params.p_learn
     return _clamp(p + weight * (full - p), P_RANGE)
+
+
+def wrong_fixed_point(params=Params(), difficulty=3, choices=0, weight=1.0):
+    """The p_known that repeated wrong answers settle at (update(p, False) == p). Found by bisection: the
+    update is increasing in p, and update(p) - p is positive below p* and negative above it."""
+    lo, hi = P_RANGE
+    for _ in range(100):
+        mid = (lo + hi) / 2
+        if update(mid, False, params, difficulty, choices, weight) > mid:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2

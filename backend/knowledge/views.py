@@ -18,7 +18,8 @@ class IsStudent(BasePermission):
 
 
 class EventsThrottle(UserRateThrottle):
-    """Games post one request per round; a round takes at least several seconds."""
+    """Games post one request per round; a round takes at least several seconds. The rate lives here, not in
+    DEFAULT_THROTTLE_RATES, because config/settings.py belongs to Lane 1."""
 
     scope = "knowledge_events"
     rate = "30/min"

@@ -1,10 +1,12 @@
 """Knowledge updates and reads. Content (skills, prerequisites, tags) comes only from knowledge.content."""
 import uuid
+from datetime import datetime, time
 
 from django.db import IntegrityError, transaction
+from django.utils import timezone
 
 from . import bkt, content
-from .models import EventRound, SkillEvent, SkillKnowledge, SkillParams
+from .models import AppliedAnswer, EventRound, SkillEvent, SkillKnowledge, SkillParams
 
 SECONDARY_WEIGHT = 0.5
 WEAK_BELOW = 0.4  # a skill under this is weak; a hard prerequisite under this blocks Mastered
@@ -13,8 +15,13 @@ LEVEL_FLOORS = ((3, 0.95), (2, 0.7), (1, 0.4))
 LEVEL_NAMES = ["Not started", "Familiar", "Proficient", "Mastered"]
 
 MAX_RESULTS_PER_ROUND = 60
-MAX_UPDATES_PER_SKILL_PER_ROUND = 10  # more results on one skill in one round are logged but don't move BKT
+GAME_WEIGHT = 0.5  # game results are quick, low-stakes items: the same blend as a secondary skill
+MAX_GAME_UPDATES_PER_SKILL_PER_ROUND = 3  # more results on one skill are logged (applied=False), not applied
+MAX_GAME_UPDATES_PER_SKILL_PER_DAY = 10  # across rounds, per local day
 MAX_EVENT_SECONDS = 600
+
+# Answers saved inside a sitting before they are graded. Applied by apply_attempt, never from post_save.
+ATTEMPT_SOURCES = frozenset({"diagnostic", "full_length", "section"})
 
 
 # ---------- Parameters and state ----------
@@ -34,39 +41,96 @@ def p_known_map(user, codes=None):
     return {c: stored[c] if c in stored else params[c].p_init for c in codes}
 
 
-def observe(user, code, correct, difficulty=3, choices=0, weight=1.0, params=None):
-    """Apply one observation to one skill. Locks the row so concurrent answers don't lose updates."""
-    params = params or params_for([code])[code]
+def _lock_rows(user, codes, params):
+    """Create missing rows at p_init, then lock every row (in code order, so concurrent writers can't deadlock)."""
+    SkillKnowledge.objects.bulk_create(
+        [SkillKnowledge(user=user, skill=c, p_known=params[c].p_init) for c in codes], ignore_conflicts=True)
+    return {r.skill: r for r in SkillKnowledge.objects.select_for_update().filter(user=user, skill__in=codes).order_by("skill")}
+
+
+def apply_observations(user, observations):
+    """Fold observations into knowledge, in order. `observations`: [(code, correct, difficulty, choices, weight)].
+    Each skill's row is locked once, its updates are folded in memory, and all rows are written in one
+    statement. Returns {code: p_known}."""
+    codes = sorted({o[0] for o in observations})
+    if not codes:
+        return {}
+    params = params_for(codes)
     with transaction.atomic():
-        row = SkillKnowledge.objects.select_for_update().filter(user=user, skill=code).first()
-        if row is None:
-            try:
-                with transaction.atomic():
-                    row = SkillKnowledge.objects.create(user=user, skill=code, p_known=params.p_init)
-            except IntegrityError:  # created by a concurrent request
-                row = SkillKnowledge.objects.select_for_update().get(user=user, skill=code)
-        row.p_known = bkt.update(row.p_known, correct, params, difficulty=difficulty, choices=choices, weight=weight)
-        row.n_obs += 1
-        row.save(update_fields=["p_known", "n_obs", "updated_at"])
-    return row.p_known
+        rows = _lock_rows(user, codes, params)
+        for code, correct, difficulty, choices, weight in observations:
+            row = rows[code]
+            row.p_known = bkt.update(row.p_known, correct, params[code], difficulty=difficulty, choices=choices, weight=weight)
+            row.n_obs += 1
+        now = timezone.now()
+        for row in rows.values():
+            row.updated_at = now
+        SkillKnowledge.objects.bulk_update(list(rows.values()), ["p_known", "n_obs", "updated_at"])
+    return {c: rows[c].p_known for c in codes}
 
 
-def apply_tags(user, tags, correct):
-    """An answer on a tagged question: primary skill at full weight, each secondary at half weight.
-    Returns {code: new p_known}."""
-    out = {}
+def observe(user, code, correct, difficulty=3, choices=0, weight=1.0):
+    """Apply one observation to one skill. Returns the new p_known."""
+    return apply_observations(user, [(code, correct, difficulty, choices, weight)])[code]
+
+
+def tag_observations(tags, correct):
+    """An answer on a tagged question: primary skill at full weight, each secondary at half weight."""
+    out = []
     for code, weight in [(tags.primary, 1.0)] + [(s, SECONDARY_WEIGHT) for s in tags.secondary if s != tags.primary]:
         if content.is_skill(code):
-            out[code] = observe(user, code, correct, tags.difficulty, tags.choices, weight)
+            out.append((code, correct, tags.difficulty, tags.choices, weight))
     return out
 
 
+# ---------- Answers (learning.Answer), through the AppliedAnswer ledger ----------
+
+
+def belongs_to_attempt(answer):
+    """Sitting answers are saved before they are graded (ACT-DX1 autosaves correct=False, then grading sets
+    `correct` with .update()), so they must wait for apply_attempt."""
+    return bool(answer.attempt_id) or answer.source in ATTEMPT_SOURCES
+
+
+def apply_answers(answers):
+    """Apply graded learning.Answers that aren't in the AppliedAnswer ledger yet, oldest first, and record them
+    there. Answers on questions without a course-map skill are recorded too (nothing to apply).
+    Returns how many answers were newly applied."""
+    answers = sorted(answers, key=lambda a: (a.created_at, a.pk))
+    if not answers:
+        return 0
+    with transaction.atomic():
+        done = set(AppliedAnswer.objects.filter(answer_id__in=[a.pk for a in answers]).values_list("answer_id", flat=True))
+        fresh = [a for a in answers if a.pk not in done]
+        if not fresh:
+            return 0
+        # A concurrent caller that recorded one of these first makes this raise and roll back: nothing counts twice.
+        AppliedAnswer.objects.bulk_create([AppliedAnswer(answer_id=a.pk) for a in fresh])
+        by_user = {}
+        for a in fresh:
+            tags = content.question_tags(a.question)
+            if tags is not None:
+                by_user.setdefault(a.user_id, (a.user, []))[1].extend(tag_observations(tags, a.correct))
+        for user, observations in by_user.values():
+            apply_observations(user, observations)
+    return len(fresh)
+
+
 def apply_answer(answer):
-    """Update knowledge from a learning.Answer. Questions without a course-map skill are skipped."""
-    tags = content.question_tags(answer.question)
-    if tags is None:
-        return {}
-    return apply_tags(answer.user, tags, answer.correct)
+    """A standalone answer (practice, lesson check), from post_save. Sitting answers are left to apply_attempt."""
+    if belongs_to_attempt(answer):
+        return 0
+    return apply_answers([answer])
+
+
+def apply_attempt(attempt):
+    """Apply every graded answer of a learning.Attempt, once. Lane 2 calls this right after grading (see the
+    cross-lane request in docs/BUILD_STATUS.md). Calling it again is a no-op. Returns answers newly applied."""
+    from learning.models import Answer, Attempt
+
+    with transaction.atomic():
+        Attempt.objects.select_for_update().filter(pk=attempt.pk).first()
+        return apply_answers(list(Answer.objects.filter(attempt_id=attempt.pk).select_related("question", "user")))
 
 
 # ---------- Game events ----------
@@ -104,6 +168,7 @@ def record_round(user, game, round_id, results):
 
     `results`: [{"skill": course-map skill_id, "correct": bool, "seconds": number?, "choices": int?}].
     `choices` defaults to 2 (A or B); 0 means a typed answer. Raises RoundError on bad input.
+    Applied at GAME_WEIGHT, capped per skill per round and per day; results over a cap are logged applied=False.
     Returns (EventRound, created). A repeated round_id returns the existing round and changes nothing.
     """
     from learning.progress import game_meta  # read-only: the game catalog
@@ -127,17 +192,26 @@ def record_round(user, game, round_id, results):
                 rnd = EventRound.objects.create(user=user, game=game, round_id=round_id)
         except IntegrityError:
             return EventRound.objects.get(user=user, round_id=round_id), False
-        params = params_for({c for c, *_ in cleaned})
-        per_skill = {}
-        events = []
+        codes = sorted({c for c, *_ in cleaned})
+        params = params_for(codes)
+        _lock_rows(user, codes, params)  # held until commit, so the daily count below can't race another round
+        day_start = timezone.make_aware(datetime.combine(timezone.localdate(), time.min))
+        today = dict.fromkeys(codes, 0)
+        applied_today = SkillEvent.objects.filter(user=user, skill__in=codes, applied=True, created_at__gte=day_start)
+        for code in applied_today.values_list("skill", flat=True):
+            today[code] += 1
+        in_round = dict.fromkeys(codes, 0)
+        events, observations = [], []
         for code, correct, seconds, choices in cleaned:
-            per_skill[code] = per_skill.get(code, 0) + 1
-            applied = per_skill[code] <= MAX_UPDATES_PER_SKILL_PER_ROUND
+            applied = in_round[code] < MAX_GAME_UPDATES_PER_SKILL_PER_ROUND and today[code] < MAX_GAME_UPDATES_PER_SKILL_PER_DAY
+            if applied:
+                in_round[code] += 1
+                today[code] += 1
+                observations.append((code, correct, 3, choices, GAME_WEIGHT))
             events.append(SkillEvent(user=user, skill=code, correct=correct, source=SkillEvent.Source.GAME,
                                      seconds=seconds, round=rnd, applied=applied))
-            if applied:
-                observe(user, code, correct, difficulty=3, choices=choices, params=params[code])
         SkillEvent.objects.bulk_create(events)
+        apply_observations(user, observations)
     return rnd, True
 
 
