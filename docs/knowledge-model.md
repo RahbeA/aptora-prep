@@ -354,12 +354,12 @@ Untagged items are skipped, so these two flags stay off until both exist.
    - **Skill work:** every skill on the test short of Mastered (`p_known` < 0.95).
      - **Prerequisite awareness:** a skill with a weak hard prerequisite (< 0.4) is replaced by that prerequisite. The walk goes down until a skill's own hard prerequisites are met (at most 6 steps). The prerequisite ranks by the larger of the two values, and its sentence names the dependent.
      - **Action ladder:** the first step whose content exists.
-       1. **Failing checks:** the first-try lesson checks on the skill are failing (at least 2, under half right) and its lesson was started. Next is the skill's published **EXP** video, else a `ready` simulator mapped to the skill.
+       1. **Failing checks:** the first-try lesson checks on the skill are failing (at least 2, under half right) and its lesson was started. Lesson checks and last-practice dates come from the last 90 days only (`HISTORY_DAYS`), since this is read on every request. Next is the skill's published **EXP** video, else a `ready` simulator mapped to the skill.
        2. **Lesson in progress:** finish it.
        3. **Lesson not started** (`p_known` < 0.8, not in the test week): the lesson. It is found by the course-map `lesson_slug`, a skill tag, or a legacy skill tag.
        4. **`p_known` < 0.4 with the lesson done:** a **WALK** video, else the **EXP** video.
        5. **`p_known` < 0.8:** skill practice (10 questions at the section pace) or a `ready` game, rotating. The option used least recently goes first, judged by the last practice answer on the skill and the last round of each game; never-used counts as oldest.
-       6. **`p_known` ≥ 0.8:** a timed set on the skill's section, one per section.
+       6. **`p_known` ≥ 0.8:** a timed set on the skill's section, one per section. When a pacing flag also asks for a timed set on that section, the pacing one (with its why) replaces it.
      - **Same exam only:** lessons (by their unit's section, or the course-map unit's test), videos (`Video.test`), games and simulators (`interactives.csv` `test`) and practice skills (their section's exam) must be built for the student's test or BOTH. The app's pages for the other exam wouldn't load them.
      - **Drafts:** never picked. Lessons come from the default manager, which hides archived lessons and (with #49) drafts.
      - **Points:** a prerequisite pick's `points` are its own gain; the dependent's appear only in the sentence.
@@ -396,7 +396,7 @@ Untagged items are skipped, so these two flags stay off until both exist.
 `GET /api/knowledge/plan/` (students only) returns today's items filling the daily goal. While the ops feature flag `plan_v1` is off for the student, it returns `{"enabled": false, "items": []}` and the home hub keeps its current plan. The flag check follows the same rollout rule as `/api/status/`: `knowledge/flags.py`.
 
 ```json
-{"enabled": true, "test": "ACT", "basis": "predicted_points", "daily_minutes": 20, "done_minutes": 0,
+{"enabled": true, "test": "ACT", "basis": "predicted_points", "daily_minutes": 20, "done_minutes": 0, "goal_met": false,
  "budget_minutes": 20, "limit_minutes": 23, "total_minutes": 22,
  "items": [{"kind": "lesson", "minutes": 10, "reason": "...", "to": "..."}, ...]}
 ```
@@ -404,8 +404,9 @@ Untagged items are skipped, so these two flags stay off until both exist.
 Items take the same shape as the next-up pick.
 
 **Budget and limit.**
-- The budget is what's left of today's goal, the same number next-up fits picks to: the remaining minutes, at least 10 (`ctx.slot`).
-- The hard limit is `floor(budget × 1.15)`. Nothing the fill adds goes past it, including the top-up and its rounding minute.
+- While today's goal isn't met, the budget is `max(remaining minutes, 10)`, the same number next-up fits picks to (`ctx.slot`).
+- Once the goal is met, the plan is empty and `goal_met` is true, so the hub can say the goal is done. Next-up still offers one optional pick (`FillTests.test_goal_met_means_an_empty_plan_but_next_up_still_offers_one`).
+- The hard limit is `floor(budget × 1.15)`, measured against that budget, floor included: 4 minutes left gives a budget of 10 and a limit of 11 (`FillTests.test_cap_is_measured_against_the_floored_budget`). Nothing the fill adds goes past it, including the top-up and its rounding minute.
 - **Daily goal:** the profile's `daily_minutes`, with a floor of 5 minutes (`goals.MIN_GOAL_MINUTES`), so a goal of 0 means 5. The 30-minute default applies only when the student has no profile. `recommender.context()` and `goals.check_daily_goal` use the same rule (`goals.goal_minutes`).
 
 **Item lengths:**
@@ -426,13 +427,15 @@ Items take the same shape as the next-up pick.
 
 **Acceptance:** a student with 20 daily minutes gets about 20 minutes of items:
 - on test fixtures: `FillTests.test_twenty_daily_minutes_gets_about_twenty_minutes`;
-- on real content (`load_content` lessons and practice plus form A01), for an ACT and an SAT student: `RealContentTests`. The total is between 16 and 23 minutes, and no item belongs to the other exam.
+- on real content (`load_content` lessons and practice plus form A01), for an ACT and an SAT student: `RealContentTests`. The total is between 16 and 23 minutes, and no item belongs to the other exam: not its `to` path, its `start.skill`, a practice URL's `skill=` or a lesson URL's slug, checked over the plan and every ranked pick.
 
 ## 10. Content feedback (`knowledge/feedback.py`, weekly)
 
-CONTENT_PLAN section 8. `python manage.py knowledge_item_stats [--days 7] [--out DIR] [--no-csv]` runs once a week. Each run:
-- stores a `ContentReport`, which the ops console shows at `/ops/item-stats` (API: `GET /api/knowledge/ops/item-stats/`, ops admins only; `?flagged=1` for flagged rows only, `?download=items|lessons` for CSV);
-- writes `content/reports/item-stats.csv` and `lesson-stats.csv`;
+CONTENT_PLAN section 8. `python manage.py knowledge_item_stats [--days 7] [--out DIR]` runs once a week. Each run:
+- stores a `ContentReport`, keeping the newest 12 (`KEEP_REPORTS`) and pruning older ones. The ops console shows it at `/ops/item-stats` (API: `GET /api/knowledge/ops/item-stats/`, ops admins only; `?flagged=1` for flagged rows only, `?download=items|lessons` for CSV);
+- writes `item-stats.csv` and `lesson-stats.csv` only when `--out` is given. The scheduled run on Railway writes nothing to disk; the report in the DB has everything, and the ops page downloads it as CSV;
+- guards CSV cells, in files and downloads, against formula injection: text starting with `=`, `+`, `-` or `@` gets a leading `'`;
+- reads answers as plain values in chunks and loads each Question once, so memory stays flat as answers grow;
 - records a `JobRun` (`knowledge_item_stats`).
 
 **What counts.** Answers in the window, each student's **first** answer to each question only. Blanks are counted apart.
