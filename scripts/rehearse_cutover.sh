@@ -18,6 +18,7 @@ BASE="http://127.0.0.1:$PORT"
 WORK=${WORK:-$(mktemp -d)}
 LOG="$WORK/rehearsal.log"
 mkdir -p "$WORK"
+rm -f "$WORK/server.pid"  # a reused WORK must not point stop() at an old PID
 
 case "$DEST" in
   *railway*|*rlwy*|*amazonaws*|*neon.tech*) echo "Refusing a hosted database. Use a local, empty one." >&2; exit 2 ;;
@@ -46,8 +47,13 @@ serve() {
 fail() { echo "  FAIL $*"; exit 1; }
 # Run a command, indent its output, keep its exit code (a pipe into sed would hide it).
 indented() { if out=$("$@" 2>&1); then rc=0; else rc=$?; fi; printf '%s\n' "$out" | sed 's/^/  /'; return "$rc"; }
-stop() { pkill -f "gunicorn config.wsgi --bind 0.0.0.0:$PORT" 2>/dev/null || true
-  for _ in $(seq 1 30); do curl -s -o /dev/null --max-time 1 "$BASE/healthz" || return 0; sleep 1; done; }
+# Stop only the server this run started (start.sh execs gunicorn, so the saved PID is its master).
+# No PID file means this run never started one: leave whatever is on the port alone.
+stop() { [ -f "$WORK/server.pid" ] || return 0
+  pid=$(cat "$WORK/server.pid"); rm -f "$WORK/server.pid"
+  kill "$pid" 2>/dev/null || return 0
+  for _ in $(seq 1 30); do kill -0 "$pid" 2>/dev/null || return 0; sleep 1; done
+  kill -9 "$pid" 2>/dev/null || true; }
 trap stop EXIT
 manage() { (cd "$ROOT/backend" && $PY manage.py "$@"); }
 
@@ -95,7 +101,9 @@ print('  ok   proxy check recorded', ip, '(locally there is no edge proxy, so an
 manage shell -c "
 from waitlist.models import WaitlistSignup as W
 new = W.objects.get(email='rehearsal-new@example.invalid')
-print('  ok   new signup id', new.id, '> previous max', W.objects.exclude(pk=new.pk).order_by('-id').first().id)
+prev = W.objects.exclude(pk=new.pk).order_by('-id').first()
+assert prev is None or new.id > prev.id, (new.id, prev.id)
+print('  ok   new signup id', new.id, '> previous max', prev.id if prev else '(no earlier signups)')
 " 2>>"$LOG"
 JAR="$WORK/cookies"
 play=$(curl -s -c "$JAR" -X POST "$BASE/api/actillion/plays" | $PY -c "import json,sys; print(json.load(sys.stdin)['playId'])")
