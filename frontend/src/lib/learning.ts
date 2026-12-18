@@ -185,6 +185,10 @@ export type ActDxResults = {
 };
 
 export type ActTestSectionKey = "english" | "math" | "reading" | "science";
+/** Free: one full-length test (resumable any time). Pro and Founding 100: all of them. The server decides. */
+/** `available`: Pro can be bought; while it can't (no Stripe keys), nothing is gated and can_start_full is true. */
+export type ActTestAccess = { available: boolean; pro: boolean; free_full_tests: number; full_tests_started: number; can_start_full: boolean };
+
 export type ActTestForm = {
   code: string;
   sections: { key: ActTestSectionKey; slug: string; name: string; minutes: number; questions: number }[];
@@ -253,7 +257,7 @@ export const learning = {
   actDxSubmitModule: (id: number, data: { include_science?: boolean; module?: string } = {}) =>
     api<ActDxState>(`learning/act-diagnostic/${id}/submit-module/`, data),
   actDxResults: (id: number | string) => api<ActDxResults>(`learning/act-diagnostic/${id}/results/`),
-  actTests: () => api<{ forms: ActTestForm[] }>("learning/act-tests/"),
+  actTests: () => api<{ forms: ActTestForm[]; access: ActTestAccess }>("learning/act-tests/"),
   actTestStart: (form: string, section?: ActTestSectionKey) =>
     api<{ id: number; resumed: boolean }>("learning/act-tests/start/", section ? { form, section } : { form }),
   actTestState: (id: number | string) => api<ActTestState>(`learning/act-tests/${id}/`),

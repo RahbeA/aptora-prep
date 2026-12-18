@@ -125,7 +125,14 @@ def start(user, form_code, section=None):
         get_user_model().objects.select_for_update().filter(pk=user.pk).first()
         found = _open_attempt(user, form, kind, only)
         if found:
-            return found, True
+            return found, True  # a sitting already started stays open to its student, whatever their plan
+        if kind == Attempt.Kind.FULL_LENGTH:
+            from billing import gating
+
+            # Counted under the user lock above, so two tabs can't both start a "first" free test. No gate while
+            # billing is unavailable (Pro can't be bought yet).
+            if gating.full_test_gated(user):
+                raise gating.ProRequired(gating.FULL_TEST_PRO)
         tables = {}
         for fs in sections:
             table = ScoreTable.objects.filter(form_section=fs, is_active=True).first()

@@ -9,6 +9,7 @@ import { withRadicals } from "../../components/ds/prose";
 import { DataTable } from "../../components/ds/table";
 import { useTitle } from "../../components/learn/bits";
 import { useLoad } from "../../lib/courses";
+import { ApiError } from "../../lib/api";
 import { learning, type ActDxPassage, type ActTestForm, type ActTestResults, type ActTestReviewItem, type ActTestSectionKey } from "../../lib/learning";
 import { paths } from "../../routes";
 import { ReviewPassage, markedText as reviewText } from "../../components/app/ReviewPassage";
@@ -40,28 +41,50 @@ function Catalog() {
   const navigate = useNavigate();
   const toast = useToast();
   const [busy, setBusy] = useState("");
+  const [needsPro, setNeedsPro] = useState(false);
   useTitle("ACT practice tests");
   if (error) return <ErrorState title="Couldn't load the practice tests" onRetry={reload} />;
   if (!data) return <CardSkeleton />;
+  // Never locked while Pro can't be bought: "Upgrade" would lead to "Paid plans aren't available yet".
+  // A pro_required reply is the server's word, so it locks even if the loaded access is stale.
+  const locked = needsPro || (data.access.available && !data.access.can_start_full);
   const start = async (form: string, section?: ActTestSectionKey) => {
     setBusy(`${form}:${section || "full"}`);
     try {
       const { id } = await learning.actTestStart(form, section);
       navigate(paths.actTest(id));
-    } catch {
-      toast.show({ tone: "dark", text: "Couldn't start the test. Try again." });
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 403 && e.fields.code === "pro_required") {
+        setNeedsPro(true);
+        reload(); // fresh access counts, so the lock and the note match the server
+      } else toast.show({ tone: "dark", text: "Couldn't start the test. Try again." });
       setBusy("");
     }
   };
   if (!data.forms.length) return <p className="text-slate">No practice tests are available yet.</p>;
   return (
-    <section className="grid gap-3.5 [grid-template-columns:repeat(auto-fill,minmax(300px,1fr))]">
-      {data.forms.map((f) => <FormCard key={f.code} form={f} busy={busy} onStart={start} />)}
-    </section>
+    <>
+      {locked && <UpgradeNote free={data.access.free_full_tests} />}
+      <section className="grid gap-3.5 [grid-template-columns:repeat(auto-fill,minmax(300px,1fr))]">
+        {data.forms.map((f) => <FormCard key={f.code} form={f} busy={busy} onStart={start} fullLocked={locked} />)}
+      </section>
+    </>
   );
 }
 
-function FormCard({ form, busy, onStart }: { form: ActTestForm; busy: string; onStart: (form: string, section?: ActTestSectionKey) => void }) {
+/** Shown once the free full-length test is used: what Pro adds, and where to get it. */
+function UpgradeNote({ free }: { free: number }) {
+  return (
+    <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-line bg-sky/60 p-5" data-testid="full-test-upgrade">
+      <p className="text-sm text-navy">
+        <strong>You've used your free full-length test.</strong> The Free plan includes {free === 1 ? "one" : free}. Upgrade to Pro to take every full-length test. Section tests and any test you've already started stay open to you.
+      </p>
+      <Link to={`${paths.settings}#subscription`} className="btn btn-primary btn-sm">See Pro</Link>
+    </div>
+  );
+}
+
+function FormCard({ form, busy, onStart, fullLocked }: { form: ActTestForm; busy: string; onStart: (form: string, section?: ActTestSectionKey) => void; fullLocked: boolean }) {
   const scored = form.sections.filter((s) => s.key !== "science");
   const minutes = scored.reduce((n, s) => n + s.minutes, 0);
   const questions = scored.reduce((n, s) => n + s.questions, 0);
@@ -76,6 +99,8 @@ function FormCard({ form, busy, onStart }: { form: ActTestForm; busy: string; on
       <p className="text-sm text-slate">{hm(minutes)} · {questions} questions</p>
       {openFull ? (
         <Link to={paths.actTest(openFull.id)} className="btn btn-primary min-h-11">Resume full test</Link>
+      ) : fullLocked ? (
+        <Link to={`${paths.settings}#subscription`} className="btn btn-secondary min-h-11" aria-label={`Full test ${form.code} is part of Pro. See Pro.`}>Full test · Pro</Link>
       ) : (
         <button type="button" disabled={!!busy} aria-busy={busy === `${form.code}:full`} onClick={() => onStart(form.code)} className="btn btn-primary min-h-11">
           {busy === `${form.code}:full` ? "Starting…" : "Start full test"}
