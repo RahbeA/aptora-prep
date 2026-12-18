@@ -14,6 +14,7 @@
   var origin = window.location.origin;
   var root = document.getElementById("calculator");
   var statusEl = document.getElementById("status");
+  var tooLargeEl = document.getElementById("toolarge");
   var calc = null;
   var kind = "graphing";
   var tag = "";
@@ -56,10 +57,14 @@
     };
   }
 
+  // The graph, or undefined when it's over MAX_STATE: then nothing is saved (the last saved graph stays, rather
+  // than being cleared) and the student sees why.
   function currentState() {
     if (!calc || kind !== "graphing") return null;
     var st = calc.getState();
-    return JSON.stringify(st).length <= MAX_STATE ? st : null;
+    var big = JSON.stringify(st).length > MAX_STATE;
+    if (tooLargeEl) tooLargeEl.hidden = !big;
+    return big ? undefined : st;
   }
 
   function flush() {
@@ -68,6 +73,7 @@
     pending = null;
     if (kind !== "graphing") return;
     var st = currentState();
+    if (st === undefined) return;
     if (storageKey) {
       try {
         sessionStorage.setItem(storageKey + ":" + tag, JSON.stringify(st));
@@ -77,6 +83,9 @@
     }
     post("state", { tag: tag, state: st });
   }
+
+  // The parent removed the frame (left the section or the page): save what's pending before it goes.
+  window.addEventListener("pagehide", flush);
 
   function changed() {
     if (quiet) return;
@@ -237,7 +246,10 @@
       var next = d.calc === "scientific" ? "scientific" : "graphing";
       if (next === kind) return;
       flush();
-      if (next === "scientific") graphKeep = currentState();
+      if (next === "scientific") {
+        graphKeep = calc.getState(); // in memory only, so even a graph too large to save survives the switch
+        if (tooLargeEl) tooLargeEl.hidden = true;
+      }
       var keep = next === "graphing" ? graphKeep : null;
       kind = next;
       create(keep);

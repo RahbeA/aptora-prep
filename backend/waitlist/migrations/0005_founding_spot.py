@@ -4,11 +4,28 @@ import django.db.models.deletion
 from django.db import migrations, models
 
 
+FOUNDING_SPOTS = 100
+
+
+def grant(signup_model, spot_model, limit=FOUNDING_SPOTS):
+    """Frozen copy of waitlist.founding.grant as of this migration, so later edits to the app code can't
+    change what this migration does. Flags the earliest unflagged rows while spots remain."""
+    open_spots = limit - spot_model.objects.count()
+    if open_spots <= 0:
+        return 0
+    new = list(
+        signup_model.objects.select_for_update().filter(founding_100=False).order_by("created_at", "id").values_list("id", flat=True)[:open_spots]
+    )
+    if new:
+        signup_model.objects.filter(pk__in=new).update(founding_100=True)
+        spot_model.objects.bulk_create([spot_model(signup_id=pk) for pk in new])
+    return len(new)
+
+
 def assign_existing(apps, schema_editor):
     """Give rows flagged before this migration their spot, then run the assignment for existing rows.
-    Sends no email: retroactive Founding emails are Rahbe's call."""
-    from waitlist.founding import grant
-
+    Sends no email: retroactive Founding emails are Rahbe's call. Linked accounts get Pro at their next
+    sign-in (accounts/entitlements.py)."""
     Signup = apps.get_model("waitlist", "WaitlistSignup")
     Spot = apps.get_model("waitlist", "FoundingSpot")
     flagged = Signup.objects.filter(founding_100=True, founding_spot__isnull=True).order_by("created_at", "id")

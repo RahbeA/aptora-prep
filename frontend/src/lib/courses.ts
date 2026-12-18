@@ -159,6 +159,7 @@ export type Lesson = {
   title: string;
   minutes: number;
   xp: number;
+  math: boolean; // shows the Desmos calculator
   course: CourseRef;
   unit: { slug: string; name: string };
   chapter: { slug: string; n: string; name: string };

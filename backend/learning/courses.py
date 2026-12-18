@@ -444,6 +444,7 @@ def lesson_payload(user, lesson):
     return {
         "slug": lesson.slug, "title": lesson.title, "minutes": lesson.minutes, "xp": LESSON_XP,
         "course": _course_ref(section, domain),
+        "math": course_info(domain)["math"],  # shows the Desmos calculator
         "unit": {"slug": domain.slug, "name": domain.name},
         "chapter": {"slug": ch.slug, "n": chapter_number(ch), "name": ch.name},
         "steps": steps, "outline": outline,
