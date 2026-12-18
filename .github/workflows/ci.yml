@@ -60,6 +60,10 @@ jobs:
           python -I content/course-map/validate.py
           python -I content/videos/validate_manifest.py
           (cd content/videos && python -m unittest -v)
+          python -I backend/learning/content/course_drafts/validate_drafts.py
+          python -I backend/learning/content/course_drafts/test_validate_drafts.py -v
+          python -I content/videos/check_originality.py --deep
+          python -I content/videos/check_originality.py --deep backend/learning/content/course_drafts
 
   frontend:
     name: Frontend (tsc, unit tests, build)
