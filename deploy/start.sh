@@ -5,6 +5,8 @@ set -e
 cd /app/backend
 
 python manage.py migrate --noinput
+# Shared cache table for throttles and cached config (no-op when it exists).
+python manage.py createcachetable
 python manage.py load_content
 python manage.py load_act_forms
 python manage.py load_act_diagnostic
