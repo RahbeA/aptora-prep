@@ -62,18 +62,18 @@ D) stayed exactly the same.
 
 ### Worked example 2 (test level)
 Question: "According to the passage, why had many borrowers stopped visiting the library before 2019?"
-A) Their accounts were blocked until they paid their unpaid fines.
+A) They lived too far from the nearest branch.
 B) Their accounts had been blocked because they had stopped visiting the library.
 C) The library had stopped lending children's books.
-D) They lived too far from the nearest branch.
+D) Their accounts were blocked until they paid their unpaid fines.
 - Step 1: go to paragraph 3: "many borrowers with unpaid fines had stopped visiting, because their accounts were blocked until the fines were paid."
 - Step 2: draw the arrow: unpaid fines, account blocked, stopped visiting.
-- Answer: A.
-- B) runs the arrow backward: in the passage the blocking came first and caused the staying away. C) the passage never says the library stopped lending children's books; children's checkouts are mentioned only as rising after 2019. D) living far from a branch is a possibility Whitcomb raises in paragraph 4 about a different town, not the reason in this city.
+- Answer: D.
+- A) living far from a branch is a possibility Whitcomb raises in paragraph 4 about a different town, not the reason in this city. B) runs the arrow backward: in the passage the blocking came first and caused the staying away. C) the passage never says the library stopped lending children's books; children's checkouts are mentioned only as rising after 2019.
 
 ## Traps to call out
 - `reversed_logic` at 3:05: choice B turns "blocked, so they stopped visiting" into "stopped visiting, so they were blocked".
-- `wrong_part` at 2:30: choice C in worked example 1 uses the paragraph 3 figure for late returns; at 3:05, choice D uses paragraph 4's other town.
+- `wrong_part` at 2:30: choice C in worked example 1 uses the paragraph 3 figure for late returns; at 3:05, choice A uses paragraph 4's other town.
 - `out_of_scope` at 3:05: choice C, a lending change the passage never discusses.
 
 ## Visuals
@@ -82,7 +82,7 @@ D) They lived too far from the nearest branch.
 - 0:50 Three tracker cards: "WHO says it?", "NUMBER + LABEL", "CAUSE ARROW", and a fourth small tag "LIMITS".
 - 1:40 The passage on cream cards; margin notes appear per paragraph. A two-column strip builds beside paragraph 2: "Late returns | before 9% | after 10%".
 - 2:30 The strip glows; choices A to D with tags: A "swapped", C "children's books, paragraph 3", D "changed by about 1 point".
-- 3:05 An arrow is drawn on screen: "unpaid fine → account blocked → stopped visiting". Ace taps B; the arrow flips the wrong way under it and turns red. He frowns and moves to A. C gets "never said"; D gets "another town, paragraph 4".
+- 3:05 An arrow is drawn on screen: "unpaid fine → account blocked → stopped visiting". Ace taps B; the arrow flips the wrong way under it and turns red. He frowns and moves to D. A gets "another town, paragraph 4"; C gets "never said".
 - 4:20 Recap card with the three trackers and the limits tag. Ace draws one confident arrow in the air and gives a small fist pump (the one celebration).
 
 ## Desmos segment

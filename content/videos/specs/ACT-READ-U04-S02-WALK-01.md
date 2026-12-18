@@ -35,7 +35,7 @@ ACT-READ-U04-S02-EXP-01
 - The measurement: fruit taken per day, 40 on average before the move and 95 after.
 - The survey: most students said nothing had changed, and several said they ate fruit because they "felt like it".
 - "Choice architecture" is defined in the passage: the way the setup of a place shapes the decisions people make there, often without their noticing. When a passage defines a term, use its definition, not an outside one.
-- Result sentence before the choices: moving the bowl raised fruit taking, and most students did not notice the move.
+- Result sentence before the choices: moving the bowl raised fruit taking, and most of the students asked did not notice the move.
 - Cause arrow: bowl moved, then more fruit taken. The passage never says students asked for the move.
 
 ## Worked examples
@@ -47,7 +47,7 @@ Passage on screen:
 [3] Ruiz did not stop there. She asked a sample of students whether anything about the cafeteria had changed. Most said no. Several said they had started eating fruit because they 'felt like it.'
 [4] To Ruiz, those answers were the most interesting result of all. The students believed they were choosing freely, and in a sense they were: no one forced them to take an apple. But the place where the fruit sat had made one choice easier than the others."
 Question: "Based on the passage, the results of Ruiz's study most strongly suggest that:"
-A) moving the fruit bowl to the front of the line increased the amount of fruit students took, even though most students did not notice the change.
+A) moving the fruit bowl to the front of the line increased the amount of fruit students took, even though most of the students asked did not notice the change.
 B) students took more fruit because posters and lectures had taught them about vitamins.
 C) students who had started eating more fruit asked the cafeteria to move the fruit bowl to the front.
 D) placing healthy food at the front of a lunch line will make every student in every school eat better.
@@ -75,11 +75,11 @@ None
 ## Practice prompt
 On screen: the same cafeteria passage.
 Question: "In paragraph 2, the term 'choice architecture' is used to mean:"
-A) the way the setup of a place shapes the decisions people make there.
+A) a class in which students learn to choose healthy food.
 B) the design of new cafeteria buildings at a school.
-C) a class in which students learn to choose healthy food.
+C) the way the setup of a place shapes the decisions people make there.
 D) a survey that asks people why they made their choices.
-Answer (revealed in the lesson): A. Paragraph 2 defines it: "the way the setup of a place shapes the decisions people make there, often without their noticing." B) "architecture" usually means buildings, but the passage gives the term its own meaning, and no new building is mentioned. C) the passage says there were "no lectures". D) a survey appears in paragraph 3, but it is one of Ruiz's methods, not the meaning of the term.
+Answer (revealed in the lesson): C. Paragraph 2 defines it: "the way the setup of a place shapes the decisions people make there, often without their noticing." A) the passage says there were "no lectures". B) "architecture" usually means buildings, but the passage gives the term its own meaning, and no new building is mentioned. D) a survey appears in paragraph 3, but it is one of Ruiz's methods, not the meaning of the term.
 
 ## Accuracy checklist
 - [ ] Every number and answer checked by two independent solves

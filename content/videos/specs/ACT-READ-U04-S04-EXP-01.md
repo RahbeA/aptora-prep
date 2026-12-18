@@ -92,11 +92,11 @@ None
 ## Practice prompt
 On screen: the same wood frog passage.
 Question: "In paragraph 4, the idea about storing human organs is presented as:"
-A) a hope some people have about what the research might lead to.
+A) a method doctors already use with wood frog glucose.
 B) a proven result of research on wood frogs.
 C) the reason wood frogs freeze in the winter.
-D) a method doctors already use with wood frog glucose.
-Answer (revealed in the lesson): A. "Some hope that what they learn could one day help doctors store human organs." B) the research is still going on: "Biologists are still working out exactly how the frog restarts." C) the frog's freezing is described in paragraphs 1 to 3 with no link to organs. D) the passage says organs "today can be kept outside the body for only a short time", and it never says doctors use wood frog glucose.
+D) a hope some people have about what the research might lead to.
+Answer (revealed in the lesson): D. "Some hope that what they learn could one day help doctors store human organs." A) the passage says organs "today can be kept outside the body for only a short time", and it never says doctors use wood frog glucose. B) the research is still going on: "Biologists are still working out exactly how the frog restarts." C) the frog's freezing is described in paragraphs 1 to 3 with no link to organs.
 
 ## Accuracy checklist
 - [ ] Every number and answer checked by two independent solves

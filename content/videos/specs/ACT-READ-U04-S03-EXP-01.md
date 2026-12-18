@@ -50,14 +50,14 @@ ACT-READ-U00-S02 (ACT-READ-U00-S02-EXP-01, the passage-reading approach)
 
 ### Worked example 1 (easy)
 Question: "How does the author feel about the idea that silent films should be studied without music?"
-A) The author understands the idea but disagrees with it.
+A) The author reports the idea without giving any opinion of it.
 B) The author fully accepts the idea and wishes more people held it.
 C) The author blames the idea for the poor sound of old clips online.
-D) The author reports the idea without giving any opinion of it.
+D) The author understands the idea but disagrees with it.
 - Step 1: the idea belongs to OTHERS: "Some film historians argue..."
 - Step 2: the author's NOW view follows: "I understand the argument, but I think it misses something."
-- Answer: A.
-- B) "but I think it misses something" is disagreement, not full acceptance. C) the passage never links the historians' idea to the online clips. D) the author gives an opinion in the very next sentence.
+- Answer: D.
+- A) the author gives an opinion in the very next sentence. B) "but I think it misses something" is disagreement, not full acceptance. C) the passage never links the historians' idea to the online clips.
 
 ### Worked example 2 (test level)
 Question: "The main purpose of paragraph 2 is to:"
@@ -80,7 +80,7 @@ D) show that audiences in the 1920s laughed more than audiences do today.
 - 0:25 Card "HUMANITIES = arts and ideas" with small icons: a film reel, a music note, a paintbrush, an open book, a column (architecture).
 - 0:50 Three colored voice tags: gray "OLD", orange "OTHERS", blue "NOW". The hook line gets the gray "OLD" tag, and Ace stops nodding and tilts his head.
 - 1:40 The passage on cream cards; margin notes appear per paragraph; the tags land on "I used to think" (OLD), "Some film historians argue" (OTHERS), and "I think it misses something" (NOW).
-- 2:30 "I understand the argument, but" is underlined, with "grants" over the first half and "disagrees" over the second. Choice tags: B "but = disagree", C "never linked", D "opinion right there".
+- 2:30 "I understand the argument, but" is underlined, with "grants" over the first half and "disagrees" over the second. Choice tags: A "opinion right there", B "but = disagree", C "never linked".
 - 3:15 The word "Then" at the start of paragraph 2 gets a circle and the label "turn". A small before/after strip: "OLD: fish tank" and "NOW: half the performers missing". Choice tags: B "no sheet music", C "no ranking", D "no comparison of eras".
 - 4:20 Recap card with the three voice tags and "Then = the turn". Ace mimes playing a quick trill on a piano and takes a tiny bow (the one celebration).
 
@@ -90,11 +90,11 @@ None
 ## Practice prompt
 On screen: the same silent film passage.
 Question: "Which choice best states the author's main claim?"
-A) Silent films lose an essential part of the performance when they are shown without live music.
+A) Pianists in the 1920s were more skilled than pianists today.
 B) Silent films should be replaced by films with recorded sound.
-C) Pianists in the 1920s were more skilled than pianists today.
+C) Silent films lose an essential part of the performance when they are shown without live music.
 D) Online clips are the best way to learn about silent films.
-Answer (revealed in the lesson): A. Paragraph 4: "A film from that era was never only its images. To watch one in silence is to see a performance with half the performers missing." B) the author argues for showing silent films with music, not replacing them. C) the passage never compares pianists from different times. D) the author's old view came from online clips, and the essay shows that view was mistaken.
+Answer (revealed in the lesson): C. Paragraph 4: "A film from that era was never only its images. To watch one in silence is to see a performance with half the performers missing." A) the passage never compares pianists from different times. B) the author argues for showing silent films with music, not replacing them. D) the author's old view came from online clips, and the essay shows that view was mistaken.
 
 ## Accuracy checklist
 - [ ] Every number and answer checked by two independent solves

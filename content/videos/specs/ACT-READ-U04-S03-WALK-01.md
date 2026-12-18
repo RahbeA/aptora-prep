@@ -74,11 +74,11 @@ None
 ## Practice prompt
 On screen: the same translation passage.
 Question: "In paragraph 2, the example of 'river' and 'stream' mainly serves to:"
-A) show how a translator might change a word in order to keep a rhyme.
+A) show that the author prefers translations that keep the exact meaning.
 B) prove that 'stream' is a more accurate word than 'river.'
 C) explain why rivers appear so often in poems.
-D) show that the author prefers translations that keep the exact meaning.
-Answer (revealed in the lesson): A. The example follows "Some translators keep the rhyme and bend the meaning to fit it": 'stream' replaces 'river' "because 'stream' rhymes with 'dream.'" B) the swap bends the meaning, so 'stream' is the less accurate word, not the more accurate one. C) the passage never discusses how often rivers appear in poems. D) the author's own preference comes in paragraph 3, and the example describes what some translators do.
+D) show how a translator might change a word in order to keep a rhyme.
+Answer (revealed in the lesson): D. The example follows "Some translators keep the rhyme and bend the meaning to fit it": 'stream' replaces 'river' "because 'stream' rhymes with 'dream.'" A) the author's own preference comes in paragraph 3, and the example describes what some translators do. B) the swap bends the meaning, so 'stream' is the less accurate word, not the more accurate one. C) the passage never discusses how often rivers appear in poems.
 
 ## Accuracy checklist
 - [ ] Every number and answer checked by two independent solves

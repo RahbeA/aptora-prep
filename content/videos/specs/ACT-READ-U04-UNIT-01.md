@@ -55,14 +55,14 @@ ACT-READ-U04-S01-EXP-01, ACT-READ-U04-S02-EXP-01, ACT-READ-U04-S03-EXP-01, ACT-R
 
 ### Problem 1 (ACT-READ-U04-S01)
 Question: "The last sentence of the passage most strongly suggests that Nadia:"
-A) has become a more skilled rower through the Saturdays she spent rowing at her grandfather's direction.
+A) has always loved rowing more than anything else she does on Saturdays.
 B) is relieved that she no longer has to row on Saturdays.
 C) plans to sell the boat now that her grandfather cannot use it.
-D) has always loved rowing more than anything else she does on Saturdays.
+D) has become a more skilled rower through the Saturdays she spent rowing at her grandfather's direction.
 - The last sentence echoes her grandfather's words: he told her "You're fighting the water," and now "she was not fighting the water at all."
 - One short step: the Saturdays of practice under his directions have made her better at it.
-- Answer: A.
-- B) she still rows on a Saturday when her grandfather cannot come, so she has not stopped, and the passage never says she is relieved. C) the passage never mentions selling the boat. D) she "had other plans for her Saturdays" and "counted the strokes until they could turn back".
+- Answer: D.
+- A) she "had other plans for her Saturdays" and "counted the strokes until they could turn back". B) she still rows on a Saturday when her grandfather cannot come, so she has not stopped, and the passage never says she is relieved. C) the passage never mentions selling the boat.
 
 ### Passage 2 (social science, on screen for problems 2 and 3)
 "(This passage describes a made-up study written for practice. The people and results are invented.)
@@ -72,13 +72,13 @@ D) has always loved rowing more than anything else she does on Saturdays.
 
 ### Problem 2 (ACT-READ-U04-S02)
 Question: "Haddad mentions the new office park mainly to:"
-A) point out another change that may help explain the rise in biking.
+A) show that the rise in biking led the town to paint the bike lanes.
 B) argue that the office park should have been built farther from downtown.
-C) show that the rise in biking led the town to paint the bike lanes.
+C) point out another change that may help explain the rise in biking.
 D) prove that the bike lanes had no effect on how people got to work.
 - The park appears right after "Haddad is careful about what the numbers show," and his quote ends "they were not the only thing that changed."
-- Answer: A.
-- B) the passage never argues about where the park should be. C) the lanes were painted in 2018, before the rise in biking was measured; the arrow runs from lanes to biking, not back. D) Haddad says "The lanes almost certainly helped."
+- Answer: C.
+- A) the lanes were painted in 2018, before the rise in biking was measured; the arrow runs from lanes to biking, not back. B) the passage never argues about where the park should be. D) Haddad says "The lanes almost certainly helped."
 
 ### Problem 3 (ACT-READ-U04-S02)
 Question: "Which statement about the survey results is accurate?"
@@ -97,14 +97,14 @@ D) The share of workers who drove alone rose after the lanes were painted.
 
 ### Problem 4 (ACT-READ-U04-S03)
 Question: "Over the course of the passage, the author's attitude toward kintsugi changes from:"
-A) seeing it as a clever trick to valuing it as a way of recording an object's history.
+A) ignoring it to learning how to repair pottery with it.
 B) admiring it to deciding that it costs too much to be worth doing.
 C) doubting it to believing that every broken object should be repaired with gold.
-D) ignoring it to learning how to repair pottery with it.
+D) seeing it as a clever trick to valuing it as a way of recording an object's history.
 - OLD: "I took it for a clever trick, a way to make damage look expensive."
 - NOW: "I have since come to see it differently... Kintsugi records it. The gold lines show exactly where the bowl broke."
-- Answer: A.
-- B) the order is reversed: the author first thought it was a trick and now values it, and cost is never weighed. C) "I do not think every broken thing should be mended this way." D) the author saw it in a museum case; learning to do it is never mentioned.
+- Answer: D.
+- A) the author saw it in a museum case; learning to do it is never mentioned. B) the order is reversed: the author first thought it was a trick and now values it, and cost is never weighed. C) "I do not think every broken thing should be mended this way."
 
 ### Passage 4 (natural science, on screen for problem 5)
 "[1] Many bats hunt insects in complete darkness by using echolocation. A bat sends out short, high-pitched calls, many of them too high for human ears to hear, and listens for the echoes that bounce back.
@@ -123,9 +123,9 @@ D) Bats use echolocation because they are unable to see.
 - A) "Not all bats use echolocation. Many large fruit bats find their food mainly by sight and smell." C) the passage says "the longer the wait, the farther the object". D) the passage never says bats cannot see, and it says fruit bats find food "mainly by sight".
 
 ## Traps to call out
-- `contradicts_text` at 4:30: problem 1, choices B and D; at 9:00, problem 5, choice C reverses the echo rule.
+- `contradicts_text` at 4:30: problem 1, choices A and B; at 9:00, problem 5, choice C reverses the echo rule.
 - `out_of_scope` at 4:30: problem 1, choice C (selling the boat), and at 9:00, problem 5, choice D.
-- `reversed_logic` at 5:50: problem 2, choice C runs the arrow from biking to lanes.
+- `reversed_logic` at 5:50: problem 2, choice A runs the arrow from biking to lanes.
 - `not_in_passage` at 5:50: problem 2, choice B claims an argument the passage never makes.
 - `extreme` at 7:50: problem 4, choice C turns one kind of repair into "every broken object".
 - `overgeneralize` at 9:00: problem 5, choice A applies echolocation to all bats, though the passage excludes many fruit bats.
@@ -150,11 +150,11 @@ None
 ## Practice prompt
 On screen: Passage 1, the rowing story.
 Question: "Which choice best describes Nadia's attitude toward the Saturday trips at the start of the passage?"
-A) Reluctant: she would rather be doing other things, so she rows in silence and counts the strokes until they can turn back.
+A) Frightened: she is afraid of the deep water in the middle of the lake.
 B) Eager: she looks forward to the trips all week.
-C) Frightened: she is afraid of the deep water in the middle of the lake.
+C) Reluctant: she would rather be doing other things, so she rows in silence and counts the strokes until they can turn back.
 D) Angry: she argues with her grandfather about his directions.
-Answer (revealed in the lesson): A. Paragraph 2: Nadia "had other plans for her Saturdays, rowed in silence and counted the strokes until they could turn back." B) counting strokes until they can turn back is the opposite of eager. C) fear of the water is never mentioned. D) she rows "in silence"; she never argues.
+Answer (revealed in the lesson): C. Paragraph 2: Nadia "had other plans for her Saturdays, rowed in silence and counted the strokes until they could turn back." A) fear of the water is never mentioned. B) counting strokes until they can turn back is the opposite of eager. D) she rows "in silence"; she never argues.
 
 ## Accuracy checklist
 - [ ] Every number and answer checked by two independent solves

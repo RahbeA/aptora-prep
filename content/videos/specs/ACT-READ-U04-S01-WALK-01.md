@@ -73,11 +73,11 @@ None
 ## Practice prompt
 On screen: the same bakery passage.
 Question: "Which statement about Teo's speech is best supported by the passage?"
-A) He had practiced a polite speech for quitting, but he did not give it that morning.
+A) He wrote the speech with his mother's help.
 B) He gave the speech, and Aunt Rosa asked him to stay.
-C) He wrote the speech with his mother's help.
+C) He had practiced a polite speech for quitting, but he did not give it that morning.
 D) He planned to tell Aunt Rosa that his bread was better than hers.
-Answer (revealed in the lesson): A. Paragraph 2: "he practiced what he would say when he quit: something polite"; paragraph 4: "Teo did not quit that morning." B) he never gives the speech, and Aunt Rosa never speaks. C) his mother is mentioned only as the reason he may have been hired. D) the speech was "something about school starting soon", not a claim about his bread.
+Answer (revealed in the lesson): C. Paragraph 2: "he practiced what he would say when he quit: something polite"; paragraph 4: "Teo did not quit that morning." A) his mother is mentioned only as the reason he may have been hired. B) he never gives the speech, and Aunt Rosa never speaks. D) the speech was "something about school starting soon", not a claim about his bread.
 
 ## Accuracy checklist
 - [ ] Every number and answer checked by two independent solves
