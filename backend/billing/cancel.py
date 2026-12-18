@@ -103,14 +103,20 @@ def _stop(user):
 
 
 def _other_side(user, verb="deleted"):
-    """(subscription id, person to tell, message) for each live subscription between this user and someone else (B2)."""
+    """(subscription id, person to tell, message) for each live subscription between this user and someone else (B2).
+    `verb` None: the account wasn't removed after all (a delete that failed part way), so the message only says
+    the subscription was canceled."""
     from django.db.models import Q
 
     out = []
     for row in Subscription.objects.filter(Q(user_id=user.pk) | Q(payer_id=user.pk)).exclude(payer=None).select_related("user__profile", "payer"):
         if not row.active or row.payer_id == row.user_id:
             continue
-        if row.user_id == user.pk:
+        if row.user_id == user.pk and verb is None:
+            out.append((row.stripe_subscription_id, row.payer,
+                        f"The Pro subscription you paid for on {user.first_name or 'your student'}'s Aptora account has "
+                        "been canceled at their request. You won't be charged for it again."))
+        elif row.user_id == user.pk:
             out.append((row.stripe_subscription_id, row.payer,
                         f"{user.first_name or 'Your student'}'s Aptora account was {verb}, so the Pro subscription you "
                         "paid for has been canceled. You won't be charged for it again."))
@@ -118,9 +124,9 @@ def _other_side(user, verb="deleted"):
             founding = bool(getattr(getattr(row.user, "profile", None), "founding_100", False))
             after = ("You still have Pro for free as one of the Founding 100." if founding
                      else "Your account is back on the free plan.")
-            out.append((row.stripe_subscription_id, row.user,
-                        f"The parent account that paid for your Aptora Pro was {verb}, so that subscription has been "
-                        f"canceled. {after} Your progress is all still there."))
+            why = (f"The parent account that paid for your Aptora Pro was {verb}, so that subscription has been canceled."
+                   if verb else "The Aptora Pro subscription a parent account paid for has been canceled at their request.")
+            out.append((row.stripe_subscription_id, row.user, f"{why} {after} Your progress is all still there."))
     return out
 
 
@@ -156,7 +162,10 @@ def closed_for_good(user_id) -> bool:
 
     if get_user_model().objects.filter(pk=user_id, is_active=True).exists():
         return False
-    return AuditEvent.objects.filter(action="user.reported_under_13", target_type="user", target_id=str(user_id)).exists()
+    # The latest report counts unless ops reinstated the account after it (as purge_under_13 reads it).
+    events = AuditEvent.objects.filter(target_type="user", target_id=str(user_id))
+    report = events.filter(action="user.reported_under_13").order_by("-at").values_list("at", flat=True).first()
+    return report is not None and not events.filter(action="user.unsuspend", at__gt=report).exists()
 
 
 def expire_checkout(user) -> bool:
@@ -186,9 +195,11 @@ def before_delete(user):
         return PARENT_JUST_PAID, 409
     if links == pay.UNREACHABLE:
         return NOT_CANCELED, 502
-    notices = _other_side(user)
+    notices, partial = _other_side(user), _other_side(user, None)
     ok, canceled = _stop(user)
-    _tell(notices, canceled)  # whoever's subscription did get canceled is told, even if another cancel failed
+    # Whoever's subscription did get canceled is told, even if another cancel failed; but then the account
+    # stays, so they're not told it was deleted.
+    _tell(notices if ok else partial, canceled)
     if not ok:
         return NOT_CANCELED, 502
     user._billing_stopped = True  # the pre_delete net (billing/signals.py) skips Stripe then

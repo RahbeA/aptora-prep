@@ -397,16 +397,19 @@ class PayRound4Tests(Base):
         self.parent.first_name = "Dana"
         self.parent.save()
 
-    def complete_on_stripe(self):
-        """Stripe has completed cs_1: it refuses the expire with a 4xx and reports the session as complete."""
-        self.stripe.fail[("POST", "checkout/sessions/cs_1/expire")] = stripe_api.StripeError("complete", status=400)
+    def complete_on_stripe(self, state="complete", expire_error=None):
+        """Stripe refuses to expire cs_1 (a 4xx unless `expire_error`) and reports the session as `state`
+        (None: the GET fails too, with `expire_error`)."""
+        self.stripe.fail[("POST", "checkout/sessions/cs_1/expire")] = expire_error or stripe_api.StripeError(state, status=400)
         fake = self.stripe
         orig = fake.__class__.__call__
 
         def call(method, path, params=None, idempotency_key=None):
             if (method, path) == ("GET", "checkout/sessions/cs_1"):
                 fake.calls.append((method, path, params))
-                return {"id": "cs_1", "status": "complete"}
+                if state is None:
+                    raise expire_error
+                return {"id": "cs_1", "status": state}
             return orig(fake, method, path, params, idempotency_key)
 
         patcher = mock.patch.object(stripe_api, "call", call)
@@ -449,7 +452,8 @@ class PayRound4Tests(Base):
         self.close_under_13()
         mail.outbox.clear()
         with self.captureOnCommitCallbacks(execute=True):
-            self.assertEqual(self.parent_paid(req), "canceled")
+            # The Checkout event cancels it (round 2 M1); the subscription event that follows is then ignored.
+            self.assertEqual(self.parent_paid(req), "ignored")
         self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
         self.assertEqual([m.to for m in mail.outbox], [[self.parent.email]])
         self.assertIn("closed", mail.outbox[0].body)
@@ -531,7 +535,7 @@ class PayRound4Tests(Base):
     def test_an_already_expired_checkout_still_counts_as_none_open(self):
         token = self.ask()
         self.checkout(token, self.parent)
-        self.stripe.fail[("POST", "checkout/sessions/cs_1/expire")] = stripe_api.StripeError("expired", status=400)
+        self.complete_on_stripe("expired")
         self.c.force_login(self.user)
         self.assertEqual(self.c.post("/api/billing/ask/", {"cancel": True}, format="json").status_code, 200)
         self.assertEqual(PayRequest.objects.get().status, PayRequest.Status.CANCELLED)
@@ -558,6 +562,7 @@ class PayRound4Tests(Base):
         self.assertEqual(res.status_code, 502)
         self.assertEqual([m.to for m in mail.outbox], [[self.user.email]])  # sub_a was canceled; sub_b wasn't
         self.assertIn("back on the free plan", mail.outbox[0].body)
+        self.assertNotIn("deleted", mail.outbox[0].body)  # round 2 L3: the account wasn't deleted after all
         self.assertEqual(Subscription.objects.get(user=self.user).status, "canceled")
 
     def test_a_founding_100_student_is_not_told_they_are_on_the_free_plan(self):
@@ -574,3 +579,96 @@ class PayRound4Tests(Base):
             self.assertEqual(self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json").status_code, 200)
         self.assertIn("Founding 100", mail.outbox[0].body)
         self.assertNotIn("free plan", mail.outbox[0].body)
+
+
+class PayRound5Tests(Base):
+    """#55 review round 2 (after round 4): closure order, unknown session states, unsuspended accounts."""
+
+    customer_on_row = False
+    ask, preview, checkout, parent_paid = PayTests.ask, PayTests.preview, PayTests.checkout, PayTests.parent_paid
+    complete_on_stripe, close_under_13 = PayRound4Tests.complete_on_stripe, PayRound4Tests.close_under_13
+
+    def setUp(self):
+        super().setUp()
+        self.parent = make_user("dana@example.com", "parent")
+        self.parent.first_name = "Dana"
+        self.parent.save()
+
+    # M1: the account is inactive before on_close calls Stripe, and a Checkout that completes then is canceled.
+    def test_a_webhook_during_closure_already_sees_a_closed_account(self):
+        from billing.cancel import closed_for_good
+
+        seen = []
+        real = stripe_api.call
+
+        def call(method, path, *a, **kw):
+            seen.append(closed_for_good(self.user.pk))
+            return real(method, path, *a, **kw)
+
+        token = self.ask()
+        self.checkout(token, self.parent)
+        with mock.patch.object(stripe_api, "call", call):
+            self.close_under_13()
+        self.assertTrue(seen)
+        self.assertTrue(all(seen))
+
+    def test_the_checkout_event_alone_cancels_a_closed_accounts_payment(self):
+        from ops.models import AuditEvent
+
+        token = self.ask()
+        self.checkout(token, self.parent)
+        req = PayRequest.objects.get()
+        self.complete_on_stripe()
+        self.close_under_13()
+        Subscription.objects.update_or_create(user=self.parent, defaults={"stripe_customer_id": "cus_parent"})
+        cs = {"id": "evt_cs_only", "type": "checkout.session.completed", "created": int(time.time()), "livemode": False,
+              "data": {"object": {"id": "cs_1", "client_reference_id": str(self.user.pk), "customer": "cus_parent",
+                                  "subscription": "sub_9", "metadata": meta(user_id=str(self.user.pk),
+                                                                            payer_id=str(self.parent.pk), pay_request=str(req.pk))}}}
+        mail.outbox.clear()
+        with self.captureOnCommitCallbacks(execute=True):
+            self.assertEqual(self.hook(cs).json()["result"], "canceled")
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_9")), 1)
+        self.assertEqual([m.to for m in mail.outbox], [[self.parent.email]])
+        self.assertTrue(AuditEvent.objects.filter(action="billing.closed_account_canceled").exists())
+        self.assertFalse(has_pro(type(self.user).objects.get(pk=self.user.pk)))
+
+    # M2: only "complete" and "expired" are answers; anything else means we can't tell.
+    def test_a_session_we_cannot_read_is_unreachable_not_expired(self):
+        cases = [("open", None), (None, stripe_api.StripeError("server", status=500)),
+                 (None, stripe_api.StripeError("slow down", status=429)), (None, stripe_api.StripeError("offline"))]
+        from billing import pay
+
+        token = self.ask()
+        self.checkout(token, self.parent)
+        req = PayRequest.objects.get()
+        fake = self.stripe
+        for state, err in cases:
+            with self.subTest(state=state, err=err and err.status):
+                def call(method, path, params=None, idempotency_key=None, state=state, err=err):
+                    fake.calls.append((method, path, params))
+                    if path.endswith("/expire"):
+                        raise err or stripe_api.StripeError("refused", status=400)
+                    if state is None:
+                        raise err
+                    return {"id": "cs_1", "status": state}
+
+                with mock.patch.object(stripe_api, "call", call):
+                    self.assertEqual(pay.expire_link_checkout(req), pay.UNREACHABLE)
+                req.refresh_from_db()
+                self.assertEqual((req.status, req.checkout_session_id), (PayRequest.Status.OPEN, "cs_1"))  # kept
+
+    # L2: ops reinstating an account after an under-13 report means it's no longer closed for good.
+    def test_an_unsuspended_account_is_not_closed_for_good(self):
+        from billing.cancel import closed_for_good
+        from ops.models import AuditEvent
+
+        self.close_under_13()
+        self.assertTrue(closed_for_good(self.user.pk))
+        AuditEvent.objects.create(action="user.unsuspend", target_type="user", target_id=str(self.user.pk),
+                                  at=timezone.now() + timedelta(seconds=1))
+        self.assertFalse(closed_for_good(self.user.pk))  # inactive again later = a suspension: billing carries on
+        AuditEvent.objects.create(action="user.reported_under_13", target_type="user", target_id=str(self.user.pk),
+                                  at=timezone.now() + timedelta(seconds=2))
+        self.assertTrue(closed_for_good(self.user.pk))  # a new report closes it again
+

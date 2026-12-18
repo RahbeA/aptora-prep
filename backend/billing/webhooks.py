@@ -213,6 +213,25 @@ def handle(event) -> str:
         return _subscription(kind, obj, _stamp(event.get("created")) or 0)
 
 
+def _cancel_closed(row, sub_id, obj):
+    """A closed (under-13) account is never charged: a payment that still went through (a Checkout finished just
+    before the closure) is canceled and flagged for a refund, and the parent who paid is told. Recorded as ended,
+    so whichever of the Checkout and subscription events comes second is ignored."""
+    if EndedSubscription.objects.filter(stripe_subscription_id=sub_id).exists():
+        row.save()
+        return "ignored"  # already canceled by the other event
+    _cancel_or_retry(sub_id)
+    EndedSubscription.objects.get_or_create(stripe_subscription_id=sub_id)
+    _audit("billing.closed_account_canceled", row.user_id, {"subscription": sub_id, "needs_refund": True})
+    payer = _meta_id(obj, "payer_id")
+    if payer and payer != row.user_id:
+        _tell_payer(payer, ORPHAN_SUBJECT, CLOSED_BODY)
+    if not row.stripe_subscription_id or row.stripe_subscription_id == sub_id:
+        row.stripe_subscription_id, row.status = sub_id, "canceled"
+    row.save()
+    return "canceled"
+
+
 def _checkout(kind, obj):
     _close_pay_session(kind, obj)
     row, why = _owner(obj)
@@ -229,6 +248,8 @@ def _checkout(kind, obj):
         row.stripe_customer_id = str(obj["customer"])[:64]  # the student's own customer, never a parent's
     if obj.get("id") and obj["id"] == row.checkout_session_id:
         row.checkout_session_id, row.checkout_url, row.checkout_expires_at = "", "", None
+    if kind == "checkout.session.completed" and sub_id and closed_for_good(row.user_id):
+        return _cancel_closed(row, sub_id, obj)
     current = row.stripe_subscription_id
     ended = not current or row.status in GONE or EndedSubscription.objects.filter(stripe_subscription_id=current).exists()
     if kind == "checkout.session.completed" and sub_id and sub_id != current and ended:
@@ -271,18 +292,7 @@ def _subscription(kind, obj, created_at):
         log.warning("Stripe %s for an unknown user or customer (%s)", kind, why or "no owner")
         return "ignored"
     if sub_id and status not in GONE and closed_for_good(row.user_id):
-        # A closed (under-13) account is never charged: a payment that still went through (a Checkout finished
-        # just before the closure) is canceled and flagged for a refund, and the parent who paid is told.
-        _cancel_or_retry(sub_id)
-        EndedSubscription.objects.get_or_create(stripe_subscription_id=sub_id)
-        _audit("billing.closed_account_canceled", row.user_id, {"subscription": sub_id, "needs_refund": True})
-        payer = _meta_id(obj, "payer_id")
-        if payer and payer != row.user_id:
-            _tell_payer(payer, ORPHAN_SUBJECT, CLOSED_BODY)
-        if not row.stripe_subscription_id or row.stripe_subscription_id == sub_id:
-            row.stripe_subscription_id, row.status = sub_id, "canceled"
-        row.save()
-        return "canceled"
+        return _cancel_closed(row, sub_id, obj)
     if obj.get("customer") and not row.stripe_customer_id and not _meta_id(obj, "payer_id"):
         row.stripe_customer_id = str(obj["customer"])[:64]
     current = row.stripe_subscription_id
