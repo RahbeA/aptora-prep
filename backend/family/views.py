@@ -12,6 +12,7 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from accounts.models import Notification
+from config.permissions import IsStudent
 from accounts.notify import notify
 
 from . import data
@@ -33,13 +34,6 @@ class IsParent(BasePermission):
 
     def has_permission(self, request, view):
         return role_of(request.user) == "parent"
-
-
-class IsStudent(BasePermission):
-    message = "This area is for student accounts."
-
-    def has_permission(self, request, view):
-        return role_of(request.user) != "parent"
 
 
 class ParentView(APIView):
