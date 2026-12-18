@@ -185,7 +185,8 @@ export type ActDxResults = {
 
 export type ActTestSectionKey = "english" | "math" | "reading" | "science";
 /** Free: one full-length test (resumable any time). Pro and Founding 100: all of them. The server decides. */
-export type ActTestAccess = { pro: boolean; free_full_tests: number; full_tests_started: number; can_start_full: boolean };
+/** `available`: Pro can be bought; while it can't (no Stripe keys), nothing is gated and can_start_full is true. */
+export type ActTestAccess = { available: boolean; pro: boolean; free_full_tests: number; full_tests_started: number; can_start_full: boolean };
 
 export type ActTestForm = {
   code: string;

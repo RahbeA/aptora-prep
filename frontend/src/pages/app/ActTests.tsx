@@ -45,7 +45,8 @@ function Catalog() {
   useTitle("ACT practice tests");
   if (error) return <ErrorState title="Couldn't load the practice tests" onRetry={reload} />;
   if (!data) return <CardSkeleton />;
-  const locked = needsPro || !data.access.can_start_full;
+  // Never locked while Pro can't be bought: "Upgrade" would lead to "Paid plans aren't available yet".
+  const locked = data.access.available && (needsPro || !data.access.can_start_full);
   const start = async (form: string, section?: ActTestSectionKey) => {
     setBusy(`${form}:${section || "full"}`);
     try {

@@ -129,8 +129,9 @@ def start(user, form_code, section=None):
         if kind == Attempt.Kind.FULL_LENGTH:
             from billing import gating
 
-            # Counted under the user lock above, so two tabs can't both start a "first" free test.
-            if not gating.may_start_full_test(user, gating.full_tests_started(user)):
+            # Counted under the user lock above, so two tabs can't both start a "first" free test. No gate while
+            # billing is unavailable (Pro can't be bought yet).
+            if gating.full_test_gated(user):
                 raise gating.ProRequired(gating.FULL_TEST_PRO)
         tables = {}
         for fs in sections:

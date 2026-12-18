@@ -411,6 +411,27 @@ class FullLengthTests(TestCase):
         pick = recommender.next_up(self.u)["pick"]
         self.assertEqual((pick["title"], pick["to"]), ("Finish your ACT practice test", f"/app/act-test/{a.id}"))
 
+    @patch.object(recommender, "runner_live", return_value=True)
+    def test_a_free_student_who_used_their_full_test_gets_a_section_test(self, _live):
+        from unittest import mock
+
+        from accounts.models import Profile
+
+        done = Attempt.objects.create(user=self.u, exam="act", kind=Attempt.Kind.FULL_LENGTH, time_limit=1, time_left=0,
+                                      status=Attempt.Status.SUBMITTED)
+        Attempt.objects.filter(pk=done.pk).update(submitted_at=timezone.now() - timedelta(days=16))
+        on = {"STRIPE_SECRET_KEY": "sk_test_r", "STRIPE_WEBHOOK_SECRET": "whsec_r"}
+        with mock.patch.dict("os.environ", on):
+            pick = recommender.next_up(self.u)["pick"]
+            self.assertEqual((pick["kind"], pick["to"], pick["minutes"]), ("full_length", "/app/act-tests", 35))
+            self.assertIn("section test", pick["title"])
+            self.assertNotIn("full", pick["title"].lower())
+            Profile.objects.filter(user=self.u).update(founding_100=True)  # Pro: the full test again
+            self.assertEqual(recommender.next_up(self.u)["pick"]["title"], "Take a full ACT practice test")
+        Profile.objects.filter(user=self.u).update(founding_100=False)
+        with mock.patch.dict("os.environ", {"STRIPE_SECRET_KEY": "", "STRIPE_WEBHOOK_SECRET": ""}):
+            self.assertEqual(recommender.next_up(self.u)["pick"]["title"], "Take a full ACT practice test")  # billing off
+
     def test_sat_students_never_get_the_act_runner(self):
         u = student("sat@example.com", exam="sat", test_in=30)
         with patch.object(recommender, "runner_live", return_value=True):

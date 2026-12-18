@@ -1,5 +1,6 @@
 """Pro gating wired into the ACT practice tests (billing/gating.py, learning/act_runner.start)."""
 from datetime import timedelta
+from unittest import mock
 
 from django.core.management import call_command
 from django.test import TestCase
@@ -12,15 +13,23 @@ from learning.tests import load_content, make_user
 from .models import Subscription
 
 BASE = "/api/learning/act-tests/"
+# Billing available (test-mode keys), as the Subscription card's `available` sees it.
+BILLING_ON = {"STRIPE_SECRET_KEY": "sk_test_gate", "STRIPE_WEBHOOK_SECRET": "whsec_gate", "STRIPE_PRICE_PRO": "price_pro"}
+BILLING_OFF = {"STRIPE_SECRET_KEY": "", "STRIPE_WEBHOOK_SECRET": ""}
 
 
 class FullTestGatingTests(TestCase):
+    env = BILLING_ON
+
     @classmethod
     def setUpTestData(cls):
         load_content()
         call_command("load_act_forms", form="A01", verbosity=0)
 
     def setUp(self):
+        patcher = mock.patch.dict("os.environ", self.env)
+        patcher.start()
+        self.addCleanup(patcher.stop)
         self.user = make_user("gate@example.com")
         StudyProfile.objects.get_or_create(user=self.user)
         self.client.force_login(self.user)
@@ -45,7 +54,8 @@ class FullTestGatingTests(TestCase):
         self.assertIn("one full-length practice test", r.json()["detail"])
         self.assertEqual(Attempt.objects.filter(user=self.user, kind=Attempt.Kind.FULL_LENGTH).count(), 1)
         a = self.access()
-        self.assertEqual((a["can_start_full"], a["full_tests_started"], a["free_full_tests"], a["pro"]), (False, 1, 1, False))
+        self.assertEqual((a["available"], a["can_start_full"], a["full_tests_started"], a["free_full_tests"], a["pro"]),
+                         (True, False, 1, 1, False))
 
     def test_an_abandoned_free_test_does_not_give_a_second_one(self):
         self.assertEqual(self.start().status_code, 201)
@@ -85,3 +95,20 @@ class FullTestGatingTests(TestCase):
         sub.status = "canceled"
         sub.save()
         self.assertEqual(self.start().status_code, 403)
+
+
+class NoGateWhileBillingIsOffTests(FullTestGatingTests):
+    """Until Stripe keys are set, Pro can't be bought, so nothing is gated (M3)."""
+
+    env = BILLING_OFF
+
+    def test_free_students_keep_every_full_test_while_pro_cannot_be_bought(self):
+        for _ in range(3):
+            self.assertEqual(self.start().status_code, 201)
+            self.finish_open()
+        a = self.access()
+        self.assertEqual((a["available"], a["can_start_full"], a["full_tests_started"]), (False, True, 3))
+
+    # The gated cases above don't apply here.
+    test_free_gets_one_full_test_then_an_upgrade_prompt = None
+    test_a_paid_subscription_counts_as_pro_and_a_lapsed_one_does_not = None

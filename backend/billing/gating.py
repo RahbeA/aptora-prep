@@ -3,6 +3,8 @@ and paid subscriptions unlock the same things.
 
 Wired in: full-length ACT practice tests (learning/act_runner.start). Free: one full-length sitting, which can
 be resumed any time (abandoning it doesn't give a second one). Pro: every full-length test.
+While billing is unavailable (no Stripe keys, so Pro can't be bought: stripe_api.configured(), the same check
+the Subscription card uses) nothing is gated: a limit nobody can pay to lift would just lock students out.
 Not wired in yet: course units. The course map marks no unit as Pro (its "locked" means prerequisites not met,
 which is not a plan limit), so may_open_unit has nothing to check until Rahbe decides which units are Pro.
 """
@@ -41,12 +43,26 @@ def full_tests_started(user) -> int:
     return Attempt.objects.filter(user=user, kind=Attempt.Kind.FULL_LENGTH).count()
 
 
+def billing_available() -> bool:
+    """Pro can be bought right now (Stripe is configured). The Subscription card's `available` uses the same check."""
+    from billing import stripe_api
+
+    return stripe_api.configured()
+
+
+def full_test_gated(user) -> bool:
+    """True when a new full-length test needs Pro for this user: billing is on, and their free one is used."""
+    return billing_available() and not may_start_full_test(user, full_tests_started(user))
+
+
 def full_test_access(user) -> dict:
-    """For the practice-test page: whether a new full-length test can start, and why not."""
+    """For the practice-test page: whether a new full-length test can start, and why not. `available`: Pro can
+    be bought; while it can't, nothing is gated."""
+    available = billing_available()
     pro = has_pro(user)
     started = full_tests_started(user)
-    return {"pro": pro, "free_full_tests": FREE_FULL_TESTS, "full_tests_started": started,
-            "can_start_full": may_start_full_test(user, started)}
+    return {"available": available, "pro": pro, "free_full_tests": FREE_FULL_TESTS, "full_tests_started": started,
+            "can_start_full": not available or may_start_full_test(user, started)}
 
 
 def may_start_full_test(user, full_tests_started: int, resuming: bool = False) -> bool:

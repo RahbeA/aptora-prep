@@ -180,6 +180,19 @@ def _full_length(ctx):
     form = PracticeForm.objects.filter(exam="act", usage=PracticeForm.Usage.ASSESSMENT).order_by("code").first()
     if form is None:
         return None
+    from billing.gating import full_test_gated
+
+    if full_test_gated(ctx.user):
+        # Free plan, free full test used: a timed section test is what they can start. Same slot, so the plan
+        # still treats it as the day's test practice.
+        sections = [fs for fs in form.form_sections.select_related("section").order_by("order")
+                    if fs.section.slug in predictor.SECTIONS]
+        if not sections:
+            return None
+        fs = sections[0]
+        return Pick("full_length", f"Take a timed {fs.section.name.replace('ACT ', '')} section test",
+                    f"Your ACT is in {_plural(ctx.days_left, 'day')}. A timed section test keeps you practicing at test pace.",
+                    fs.time_minutes or None, "/app/act-tests")
     minutes = sum(fs.time_minutes for fs in form.form_sections.select_related("section")
                   if fs.section.slug in predictor.SECTIONS) or None
     days = _plural(ctx.days_left, "day")
