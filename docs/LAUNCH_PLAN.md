@@ -247,3 +247,9 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 ## 10. Progress log
 
 (Append one line per merge: date, task ID, PR, one-line result.)
+
+- 2026-12-17 · F3 · #14 · CI on every PR to `course-ui`/`main`: backend tests on Postgres 16, tsc + unit tests + production build, Playwright smoke (about 3 min).
+- 2026-12-17 · P0-docs · #11 · LAUNCH_PLAN, CONTENT_PLAN and the BUILD_STATUS audit added to `docs/`, with the cross-lane requests table.
+- 2026-12-17 · F1 · #12 · `main` merged into `course-ui`. `/` stays the waitlist until launch (`LAUNCHED` in `routes.ts`); Actillion counts are exact on Postgres (row locks, race tests). 262 backend tests.
+- 2026-12-17 · — · tag · `archive/prototype` → edf1dd5 (the `prototype` branch is kept until Rahbe approves deleting it).
+- 2026-12-17 · F2 · #13 · Admin CSV import for waitlist signups: exact round trip, every skipped row reported, bulk insert. Deploy it before taking the cutover export.
