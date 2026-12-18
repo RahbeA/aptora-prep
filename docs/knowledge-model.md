@@ -319,6 +319,15 @@ Untagged items are skipped, so these two flags stay off until both exist.
 - `p_known = 0` everywhere predicts 9, which is chance: Σ 1/choices raw converts to 9-10.
 - The top skill is the section's most frequent weak skill.
 
+**On the Progress page** (`components/app/KnowledgeProgress.tsx`):
+- **Aptora predicted score (ACT).** The composite with its range, each section with its range, and up to 3 skills per section worth at least 0.1 section points if mastered. The note says it isn't an official ACT score.
+  - `predicted-score/` also returns `evidence` (the sum of `n_obs`) and `ready`. `ready` is False below `SHOW_FROM_OBSERVATIONS` (10).
+  - Until then the page says to answer a few more questions; it never shows a score with no evidence behind it.
+- **Test habits.** `behaviors/` also returns `habits` (`recommender.habits`). Each raised flag comes with its label, the same one-sentence evidence the recommender uses, and its fix:
+  - the strategy unit or Desmos video;
+  - otherwise a timed set, for pacing flags.
+  The section is hidden until the student has timed answers on that test.
+
 ## 8. Recommender (`knowledge/recommender.py`)
 
 `GET /api/knowledge/next-up/` (students only) returns one pick for the home hub:

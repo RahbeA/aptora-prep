@@ -13,7 +13,7 @@ Order of decisions:
    review and pacing timed sets. Full rules: docs/knowledge-model.md section 8.
 """
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from django.db.models import Max
 from django.urls import Resolver404, resolve
@@ -475,6 +475,24 @@ def _strategy_for(ctx, catalog, flag, section):
     return min(options)[-1] if options else None
 
 
+def _habit_fix(ctx, catalog, section, flag, used):
+    """The content that fixes `flag` in `section`, as an Action, or None: a DESMOS video for the Desmos flags,
+    else the strategy unit. `used` (slugs and video ids) keeps one item from fixing two flags."""
+    if flag in DESMOS_FLAGS:
+        vid = next(((v, les) for v, les in catalog.desmos
+                    if v.test in (ctx.test, "BOTH") and les not in catalog.completed), None)
+        if vid and vid[0].video_id not in used:
+            used.add(vid[0].video_id)
+            return _video_action(*vid)
+        return None
+    les = _strategy_for(ctx, catalog, flag, section)
+    if les and les.slug not in used:
+        used.add(les.slug)
+        verb = "Finish" if les.slug in catalog.started else "Strategy"
+        return Action("strategy", f"{verb}: {les.title}", les.minutes, f"/app/lessons/{les.slug}")
+    return None
+
+
 def _behavior_picks(ctx, catalog, flags, pace_gain):
     """One pick per raised flag that has content: its strategy unit, or a DESMOS video for Desmos flags.
     These go ahead of skill work (a habit costs points on every question) until they're done."""
@@ -485,22 +503,43 @@ def _behavior_picks(ctx, catalog, flags, pace_gain):
             if not found:
                 continue
             share, reason = found
-            if flag in DESMOS_FLAGS:
-                vid = next(((v, les) for v, les in catalog.desmos
-                            if v.test in (ctx.test, "BOTH") and les not in catalog.completed), None)
-                if vid and vid[0].video_id not in used:
-                    used.add(vid[0].video_id)
-                    act = _video_action(*vid)
-                    picks.append(Pick(act.kind, act.title, reason, act.minutes, act.to, value=pace_gain(section, share),
-                                      extra={"priority": 1, "behavior": flag}))
-                continue
-            les = _strategy_for(ctx, catalog, flag, section)
-            if les and les.slug not in used:
-                used.add(les.slug)
-                verb = "Finish" if les.slug in catalog.started else "Strategy"
-                picks.append(Pick("strategy", f"{verb}: {les.title}", reason, les.minutes, f"/app/lessons/{les.slug}",
-                                  value=pace_gain(section, share), extra={"priority": 1, "behavior": flag}))
+            act = _habit_fix(ctx, catalog, section, flag, used)
+            if act:
+                picks.append(Pick(act.kind, act.title, reason, act.minutes, act.to, value=pace_gain(section, share),
+                                  extra={"priority": 1, "behavior": flag}))
     return picks
+
+
+HABIT_LABEL = {
+    "pacing_too_slow": "Slow pacing", "pacing_too_fast": "Rushing", "blanks_left": "Blank answers",
+    "passage_time_overrun": "Over time on passages", "careless_errors": "Careless misses",
+    "trap_prone": "Falling for traps", "desmos_underused": "Desmos underused", "desmos_overused": "Desmos overused",
+}
+
+def habits(user, test, flags=None):
+    """The Progress page's habit list: every raised behavior flag on `test`, with the one-sentence evidence and
+    the content that fixes it (strategy unit or Desmos video; a timed set for pacing flags without one).
+    [{"section", "section_name", "flag", "label", "sentence", "fix": {"kind", "title", "minutes", "to", "start"}|None}].
+    `flags`: behavior_flags(user, test), if the caller already has it."""
+    ctx = replace(context(user), test=test, exam=test.lower())
+    flags = (flags or behavior_flags(user, test))["sections"]
+    catalog = Catalog(user, test) if any(d["flags"] for d in flags.values()) else None
+    out, used = [], set()
+    for section, data in flags.items():
+        for flag, detail in data["flags"].items():
+            found = _flag_share_and_reason(ctx, section, flag, detail, data["items"])
+            if not found:
+                continue
+            act = _habit_fix(ctx, catalog, section, flag, used)
+            fix = None
+            if act:
+                fix = {"kind": act.kind, "title": act.title, "minutes": act.minutes, "to": act.to, "start": None}
+            elif flag in TIMED_FLAGS and (test, section) in APP_SECTION:
+                fix = {"kind": "timed_set", "title": f"Timed set: {test} {SECTION_NAME[section]}", "minutes": None,
+                       "to": "/app/practice", "start": {"mode": "timed", "subject": APP_SECTION[(test, section)]}}
+            out.append({"section": section, "section_name": SECTION_NAME.get(section, section), "flag": flag,
+                        "label": HABIT_LABEL.get(flag, flag), "sentence": found[1], "fix": fix})
+    return out
 
 
 def _review_pick(ctx, known, gain):

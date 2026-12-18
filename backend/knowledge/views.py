@@ -9,6 +9,7 @@ from rest_framework.views import APIView
 from ops.core import IsAdmin as IsOpsAdmin
 
 from . import content, goals, plan, recommender, services
+from .models import SkillKnowledge
 
 
 class IsStudent(BasePermission):
@@ -60,7 +61,8 @@ class StateView(APIView):
 
 
 class BehaviorView(APIView):
-    """GET ?test=ACT|SAT: behavior flags per section, with the evidence behind each."""
+    """GET ?test=ACT|SAT: behavior flags per section, with the evidence behind each, and `habits`: each flag
+    as a sentence with the content that fixes it (recommender.habits), for the Progress page."""
 
     authentication_classes = [SessionAuthentication]
     permission_classes = [IsAuthenticated, IsStudent]
@@ -71,11 +73,13 @@ class BehaviorView(APIView):
         test = (request.query_params.get("test") or "").upper()
         if test not in content.TESTS:
             return Response({"detail": "test must be ACT or SAT."}, status=status.HTTP_400_BAD_REQUEST)
-        return Response(behavior_flags(request.user, test))
+        flags = behavior_flags(request.user, test)
+        return Response({**flags, "habits": recommender.habits(request.user, test, flags)})
 
 
 class PredictedScoreView(APIView):
-    """GET ?form=A01 (optional): the Aptora predicted ACT score, its range, and the top skills per section."""
+    """GET ?form=A01 (optional): the Aptora predicted ACT score, its range, and the top skills per section.
+    `evidence` counts the knowledge updates behind it; `ready` is False until there are SHOW_FROM_OBSERVATIONS."""
 
     authentication_classes = [SessionAuthentication]
     permission_classes = [IsAuthenticated, IsStudent]
@@ -87,8 +91,13 @@ class PredictedScoreView(APIView):
         if test != "ACT":
             return Response({"detail": "Predicted scores are ACT only for now (no SAT practice forms yet)."},
                             status=status.HTTP_404_NOT_FOUND)
+        from django.db.models import Sum
+
+        evidence = SkillKnowledge.objects.filter(user=request.user).aggregate(n=Sum("n_obs"))["n"] or 0
         try:
-            return Response(predictor.predict(request.user, request.query_params.get("form") or None))
+            body = predictor.predict(request.user, request.query_params.get("form") or None)
+            # The Progress page shows the score only once there is evidence behind it, never for a blank state.
+            return Response({**body, "evidence": evidence, "ready": evidence >= predictor.SHOW_FROM_OBSERVATIONS})
         except predictor.NoReferenceForm as e:
             return Response({"detail": str(e)}, status=status.HTTP_404_NOT_FOUND)
 
