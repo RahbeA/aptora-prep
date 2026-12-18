@@ -1,0 +1,564 @@
+{
+  "slug": "act-eng-where-to-divide-or-join-paragraphs",
+  "title": "Where to divide or join paragraphs",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U02",
+  "skill_ids": [
+    "ACT-ENG-U02-S04"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-essay-editor"
+  ],
+  "videos": [
+    "ACT-ENG-U02-S04-EXP-01",
+    "ACT-ENG-U02-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A new detail isn't a new topic.",
+      "code": "wrong_break",
+      "body": "When asked where to start a new paragraph, many students pick the first sentence with a new fact or a number in it. But a paragraph break belongs where the topic, the time or the speaker changes, not wherever a fresh detail appears.",
+      "wrong": [
+        {
+          "m": "Point 2: \"The bakery opened in 1990. [break] Its first loaf cost a dollar.\"",
+          "note": "same topic"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "Point 4: \"...still uses her recipe. [break] Ten years later, a fire closed the bakery.\"",
+          "note": "time and topic shift"
+        }
+      ],
+      "fix": [
+        "Sum up each sentence in a few words.",
+        {
+          "t": "Look for the turn",
+          "d": "a new topic, a jump in time or place, or a new speaker"
+        },
+        "The new paragraph starts at the first sentence of the turn.",
+        "To join paragraphs, check that the second one continues the same topic."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "One paragraph, one topic.",
+      "body": [
+        "A paragraph holds one main idea. A new paragraph starts when the writing turns: to a new topic or a new step in an argument, to a new time or place, or (in dialogue) to a new speaker.",
+        "**Dividing:** find the sentence where the turn happens. Signal words often mark it: Later, Years after, Meanwhile, However, In contrast. But check the meaning, not only the word.",
+        "**Joining:** two short paragraphs should be one if the second keeps going with the same idea. If it turns to something new, leave them apart."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Signal of a turn",
+            "Example"
+          ],
+          "rows": [
+            [
+              "time jump",
+              "Twenty years later, ..."
+            ],
+            [
+              "new place",
+              "Across the river, ..."
+            ],
+            [
+              "new topic or side",
+              "The costs, however, ..."
+            ],
+            [
+              "new speaker",
+              "\"I don't think so,\" said Ana."
+            ]
+          ]
+        }
+      },
+      "aside": "Test a break by giving each half a title. If both halves get the same title, they belong together."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Where to divide or join paragraphs",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U02-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "One paragraph, one main idea.",
+        "Start a new paragraph at the turn: new topic, time, place or speaker.",
+        "A new fact or number isn't a turn by itself.",
+        "Join two paragraphs only if the second continues the same idea.",
+        "Title test: same title, same paragraph."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Find the turn.",
+      "setup": {
+        "lines": [
+          "(1) The Erie Canal opened in 1825 and linked the Hudson River to the Great Lakes. (2) It was 363 miles long. (3) Mules walked along a towpath, pulling the boats. (4) Within a few decades, though, railroads began carrying goods faster and more cheaply. (5) Traffic on the canal slowly declined.",
+          "The writer wants to divide this paragraph into two. The best place to begin the new paragraph is:",
+          "A. Sentence 2",
+          "B. Sentence 3",
+          "C. Sentence 4",
+          "D. Sentence 5"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Sum up 1 to 3.",
+          "m": "the canal opens and how it worked"
+        },
+        {
+          "t": "Sum up 4 and 5.",
+          "m": "railroads replace it"
+        },
+        {
+          "t": "Where's the turn?",
+          "m": "Sentence 4: a time jump (\"Within a few decades\") and a new topic."
+        },
+        {
+          "t": "Check A and B.",
+          "m": "Still describing the canal."
+        },
+        {
+          "t": "Answer",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Should these be joined?",
+      "setup": {
+        "lines": [
+          "Paragraph 1: \"Our first campsite sat beside a lake so clear we could see fish near the bottom.\"",
+          "Paragraph 2: \"Each evening, loons called across that same water while we cooked dinner.\"",
+          "Should the writer combine these into one paragraph?",
+          "A. Yes, because the second continues describing the lakeside campsite.",
+          "B. Yes, because both paragraphs are short.",
+          "C. No, because the second paragraph introduces loons.",
+          "D. No, because the second paragraph is about dinner."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Topic of 1?",
+          "m": "the lakeside campsite"
+        },
+        {
+          "t": "Topic of 2?",
+          "m": "more about the same lake and campsite"
+        },
+        {
+          "t": "Same idea, so join.",
+          "m": "A or B"
+        },
+        {
+          "t": "Why?",
+          "m": "Shortness alone isn't a reason; continuing the topic is."
+        },
+        {
+          "t": "Answer",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Where to divide or join paragraphs: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U02-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a paragraph tells how Lena learned to swim as a child, then says \"Now, at sixty, she coaches the town's swim team.\"",
+        "Sentences before: childhood lessons.",
+        "\"Now, at sixty\" jumps decades ahead to a new topic, coaching.",
+        "Start the new paragraph there."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u02-s04-check-volcano"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u02-s04-check-cafe-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u02-s04-check-join-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u02-s04-check-orchard-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Paragraph breaks check",
+      "skills": [
+        "ACT-ENG-U02-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Where to divide or join paragraphs",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "One paragraph",
+              "d": "one main idea"
+            },
+            {
+              "t": "Break at the turn",
+              "d": "new topic, time, place or speaker"
+            },
+            {
+              "t": "Not a turn",
+              "d": "a new fact or number on the same topic"
+            },
+            {
+              "t": "Join",
+              "d": "only if the second continues the same idea"
+            },
+            {
+              "t": "Dialogue",
+              "d": "new speaker, new paragraph"
+            },
+            {
+              "t": "Title test",
+              "d": "same title means same paragraph"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s04-check-volcano",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "The writer wants to divide this paragraph into two. The best place to begin the new paragraph is:",
+      "passage": "(1) Paricutin, a volcano in Mexico, appeared in a cornfield in 1943. (2) A farmer saw the ground crack open and smoke rise. (3) Within a week, the cone stood taller than a ten-story building. (4) Today, the volcano is quiet, and visitors hike to its peak. (5) Guides lead tours past a church half buried by lava.",
+      "choices": [
+        "Sentence 2",
+        "Sentence 3",
+        "Sentence 5",
+        "Sentence 4"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_break",
+        "1": "wrong_break",
+        "2": "wrong_break"
+      },
+      "explanation": "Sentences 1 to 3 tell how the volcano was born. Sentence 4 jumps to today and to a new topic, visiting it.",
+      "feedback": {
+        "0": "Sentence 2 continues the story of the volcano's birth.",
+        "1": "Sentence 3 is still the first week.",
+        "2": "Sentence 5 continues the topic Sentence 4 starts."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s04-check-cafe-tap",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Tap the sentence that should begin a new paragraph.",
+      "data": {
+        "prompt": "Tap the sentence that should begin a new paragraph.",
+        "sentences": [
+          "My aunt opened her cafe on a quiet corner in 2015.",
+          "She baked everything herself, starting at four each morning.",
+          "Her cinnamon rolls sold out by nine.",
+          "Last spring, a highway exit opened two blocks away, and everything changed.",
+          "Lines now stretch out the door."
+        ]
+      },
+      "key": {
+        "sentences": [
+          3
+        ],
+        "trap": "wrong_break"
+      },
+      "explanation": "The first three sentences describe the cafe's early days. \"Last spring\" jumps in time and turns to what changed."
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s04-check-join-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each pair of short paragraphs to the right decision.",
+      "data": {
+        "left": [
+          "P1: The museum's top floor holds dinosaur bones. P2: Its biggest skeleton, a sauropod, fills the whole hall.",
+          "P1: The museum's top floor holds dinosaur bones. P2: The gift shop, meanwhile, sells mostly postcards.",
+          "P1: \"Are we lost?\" asked Mom. P2: \"Not yet,\" Dad said."
+        ],
+        "right": [
+          "Keep apart: new speaker",
+          "Join: same topic",
+          "Keep apart: new topic"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "wrong_break"
+      },
+      "explanation": "The sauropod continues the dinosaur floor, so join. The gift shop is a new topic. In dialogue, each new speaker gets a new paragraph."
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s04-check-orchard-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "A student worked this question. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "(1) Grandpa planted the orchard in 1970. (2) He chose twelve kinds of apples. (3) One tree, a Winesap, still bears fruit. (4) After he retired, my mother took over the orchard. (5) She added pears and a farm stand.",
+            "The writer wants to divide this paragraph into two. The best place to begin the new paragraph is:",
+            "A. Sentence 2",
+            "B. Sentence 3",
+            "C. Sentence 4",
+            "D. Sentence 5"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Sentences 1 and 2 are about Grandpa planting the orchard.",
+            "m": "one topic"
+          },
+          {
+            "t": "Sentence 3 brings in a new fact: one tree still bears fruit.",
+            "m": "new detail"
+          },
+          {
+            "t": "A new fact means a new paragraph, so the break goes before Sentence 3.",
+            "m": "B"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "C: the turn is Sentence 4, where the time and the person change. Sentence 3 is still about Grandpa's trees.",
+        "trap": "wrong_break"
+      },
+      "explanation": "Steps 0 and 1 are right. Step 2 treats a new detail as a new topic. The orchard's story turns at Sentence 4, when the mother takes over."
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s04-mastery-bridge",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "The writer wants to divide this paragraph into two. The best place to begin the new paragraph is:",
+      "passage": "(1) The old covered bridge on Mill Road was built in 1868. (2) Its wooden roof kept snow off the deck. (3) Farmers drove cattle across it to market. (4) In 2011, a flood tore the bridge from its stone supports. (5) Volunteers spent four years rebuilding it with the original beams.",
+      "choices": [
+        "Sentence 4",
+        "Sentence 2",
+        "Sentence 3",
+        "Sentence 5"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_break",
+        "2": "wrong_break",
+        "3": "wrong_break"
+      },
+      "explanation": "Sentences 1 to 3 describe the bridge in its early years. Sentence 4 jumps to 2011 and the flood, so the new paragraph starts there.",
+      "feedback": {
+        "1": "Sentence 2 still describes the original bridge.",
+        "2": "Sentence 3 is still about how the bridge was used.",
+        "3": "Sentence 5 continues the story Sentence 4 begins."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s04-mastery-octopus",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "The writer wants to divide this paragraph into two. The best place to begin the new paragraph is:",
+      "passage": "(1) An octopus can change the color of its skin in less than a second. (2) It uses this skill to hide from sharks and eels. (3) It can also change the texture of its skin to look like rock or coral. (4) Octopuses are also skilled escape artists. (5) In aquariums, some have slipped out of their tanks at night through gaps the size of a coin.",
+      "choices": [
+        "Sentence 2",
+        "Sentence 3",
+        "Sentence 5",
+        "Sentence 4"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_break",
+        "1": "wrong_break",
+        "2": "wrong_break"
+      },
+      "explanation": "Sentences 1 to 3 are about camouflage. Sentence 4 turns to a new topic, escaping.",
+      "feedback": {
+        "0": "Sentence 2 explains why it changes color, the same topic.",
+        "1": "Sentence 3 is another kind of camouflage.",
+        "2": "Sentence 5 is an example of the topic Sentence 4 introduces."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s04-mastery-join",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Should the writer combine these two paragraphs?",
+      "passage": "Paragraph 1: \"The town's first library was a single shelf in the post office.\" Paragraph 2: \"Ninety years later, the library is a three-story building with a recording studio.\"",
+      "choices": [
+        "Yes, because a paragraph can never be only one sentence long.",
+        "No, because the second paragraph jumps ninety years ahead to describe a very different library.",
+        "Yes, because both paragraphs mention a building.",
+        "No, because the second paragraph mentions a recording studio."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_break",
+        "2": "wrong_break",
+        "3": "wrong_break"
+      },
+      "explanation": "The second paragraph jumps ninety years and describes the library now, which is a turn in time. Keeping them apart marks it.",
+      "feedback": {
+        "0": "One-sentence paragraphs are allowed; length isn't the test.",
+        "2": "Sharing a word isn't a reason to join; the time and focus change.",
+        "3": "The studio is one detail; the reason is the time jump."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s04-mastery-dialogue",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Where, if anywhere, should a new paragraph begin?",
+      "passage": "(1) The ranger pointed to the sky. (2) \"Storm's coming in an hour,\" she said. (3) \"We'll be off the trail by then,\" Marcus answered. (4) He wasn't sure that was true.",
+      "choices": [
+        "Sentence 2",
+        "Sentence 4",
+        "Sentence 3",
+        "Nowhere; it should stay one paragraph."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_break",
+        "1": "wrong_break",
+        "3": "wrong_break"
+      },
+      "explanation": "Sentences 1 and 2 belong to the ranger. Sentence 3 is a new speaker, Marcus, so it starts a new paragraph, and Sentence 4 stays with him.",
+      "feedback": {
+        "0": "Sentence 2 is the ranger speaking, the same person as Sentence 1.",
+        "1": "Sentence 4 is still about Marcus, who started speaking in Sentence 3.",
+        "3": "In dialogue, a new speaker starts a new paragraph."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s04-mastery-bees",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "The writer wants to divide this paragraph into two. The best place to begin the new paragraph is:",
+      "passage": "(1) The school's rooftop beehives were installed in 2021. (2) Two science teachers took a beekeeping class to prepare. (3) They also trained a team of student helpers for the first season. (4) Last fall, the hives produced forty pounds of honey. (5) The money from selling it paid for new microscopes.",
+      "choices": [
+        "Sentence 4",
+        "Sentence 2",
+        "Sentence 3",
+        "Sentence 5"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_break",
+        "2": "wrong_break",
+        "3": "wrong_break"
+      },
+      "explanation": "Sentences 1 to 3 describe setting up the hives. Sentence 4 turns to what the hives produced and what that paid for.",
+      "feedback": {
+        "1": "Sentence 2 is still about setting up the hives.",
+        "2": "Sentence 3 is still about getting the hives started.",
+        "3": "Sentence 5 follows from Sentence 4's honey."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "When does a new paragraph start?",
+      "back": "At a turn: new topic, time, place, or speaker."
+    },
+    {
+      "front": "Is a new fact a reason to break?",
+      "back": "No. A new detail on the same topic stays."
+    },
+    {
+      "front": "When should two paragraphs be joined?",
+      "back": "When the second continues the same idea."
+    },
+    {
+      "front": "Dialogue rule?",
+      "back": "Each new speaker gets a new paragraph."
+    },
+    {
+      "front": "Title test?",
+      "back": "If both halves get the same title, they belong together."
+    }
+  ]
+}

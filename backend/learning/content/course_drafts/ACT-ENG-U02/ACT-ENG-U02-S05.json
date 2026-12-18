@@ -1,0 +1,573 @@
+{
+  "slug": "act-eng-transition-sentences-between-paragraphs",
+  "title": "Transition sentences between paragraphs",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U02",
+  "skill_ids": [
+    "ACT-ENG-U02-S05"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-essay-editor"
+  ],
+  "videos": [
+    "ACT-ENG-U02-S05-EXP-01",
+    "ACT-ENG-U02-S05-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A bridge needs both banks.",
+      "code": "one_sided_transition",
+      "body": "A transition sentence links two paragraphs. Wrong choices often fit one paragraph perfectly, by summing up the last one or opening the next one, so they sound right. The best choice touches both.",
+      "wrong": [
+        {
+          "m": "Before: our town's river was too polluted to swim in. Next: the cleanup volunteers.",
+          "note": "two paragraphs"
+        },
+        {
+          "m": "\"The river runs for forty miles.\"",
+          "note": "links neither"
+        },
+        {
+          "m": "\"Many volunteers are retired teachers.\"",
+          "note": "next paragraph only"
+        }
+      ],
+      "bad": 2,
+      "right": [
+        {
+          "m": "\"Tired of a river they couldn't use, a group of neighbors decided to clean it up.\"",
+          "note": "back and forward"
+        }
+      ],
+      "fix": [
+        "Sum up the paragraph before in a few words.",
+        "Sum up the paragraph after in a few words.",
+        {
+          "t": "Pick the choice that names both",
+          "d": "or clearly leads from one to the other"
+        },
+        "Check the logic: does it add, contrast, or show cause?"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Look back, then point ahead.",
+      "body": [
+        "A transition sentence sits at the start of a paragraph (or the end of the one before). Its job is to connect what was said to what comes next.",
+        "The best choice usually picks up an idea from the paragraph before and leads into the new paragraph's topic. Choices that only repeat the last paragraph or only introduce the next one are weaker.",
+        "The link must have the right logic. If the new paragraph turns to a problem, the transition should signal a contrast; if it continues, it should signal addition."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Choice",
+            "Verdict"
+          ],
+          "rows": [
+            [
+              "sums up the paragraph before only",
+              "one-sided"
+            ],
+            [
+              "introduces the next paragraph only",
+              "one-sided"
+            ],
+            [
+              "connects both, with the wrong logic",
+              "wrong transition"
+            ],
+            [
+              "picks up the old idea and leads to the new one",
+              "right"
+            ]
+          ]
+        }
+      },
+      "aside": "A good transition often has two halves: a phrase that points back (\"Despite all that practice,\") and a clause that points ahead (\"the team lost its first game.\")."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Transition sentences between paragraphs",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U02-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "A transition links two paragraphs.",
+        "Sum up the paragraph before and the one after.",
+        "The best choice touches both.",
+        "Choices that fit only one side are weaker.",
+        "Check the logic: addition, contrast, or cause."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Touch both paragraphs.",
+      "setup": {
+        "lines": [
+          "Previous paragraph: how the narrator practiced piano for months before the recital.",
+          "This paragraph: \"[Blank] My hands shook so badly that I missed the first three notes.\"",
+          "Which choice provides the best transition from the previous paragraph to this one?",
+          "A. Pianos have eighty-eight keys.",
+          "B. All those months of practice didn't stop my nerves on recital night.",
+          "C. I had practiced for months.",
+          "D. My hands shook."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Before?",
+          "m": "months of practice"
+        },
+        {
+          "t": "After?",
+          "m": "nerves at the recital"
+        },
+        {
+          "t": "Check C and D.",
+          "m": "C only looks back; D only repeats what follows."
+        },
+        {
+          "t": "Check B.",
+          "m": "practice (back) + nerves (ahead), with a contrast."
+        },
+        {
+          "t": "Answer",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Check the logic.",
+      "setup": {
+        "lines": [
+          "Previous paragraph: the benefits of the town's new bus line.",
+          "This paragraph: complaints from riders about late buses.",
+          "Which choice provides the best transition from the previous paragraph to this one?",
+          "A. For these reasons, riders love the new buses.",
+          "B. Riders also enjoy the free wifi.",
+          "C. Not every rider, however, is pleased with the new service.",
+          "D. The bus line has six routes."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Before?",
+          "m": "benefits"
+        },
+        {
+          "t": "After?",
+          "m": "complaints"
+        },
+        {
+          "t": "The relation is a contrast.",
+          "m": "\"however\" fits"
+        },
+        {
+          "t": "Check A and B.",
+          "m": "Both keep praising; wrong logic."
+        },
+        {
+          "t": "Answer",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Transition sentences between paragraphs: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U02-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: one paragraph describes a girl collecting rocks as a child; the next describes her work as a geologist.",
+        "\"Rocks come in many colors\" links neither paragraph's point.",
+        "\"Geologists study the earth\" looks only ahead.",
+        "Best: \"Years later, that childhood hobby became her career.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u02-s05-check-garden"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u02-s05-check-sides-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u02-s05-check-robot-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u02-s05-check-storm-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Transition sentences check",
+      "skills": [
+        "ACT-ENG-U02-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Transition sentences between paragraphs",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Job",
+              "d": "link the paragraph before to the one after"
+            },
+            {
+              "t": "Step 1",
+              "d": "sum up both paragraphs"
+            },
+            {
+              "t": "Best choice",
+              "d": "touches both"
+            },
+            {
+              "t": "One-sided",
+              "d": "only looks back or only points ahead"
+            },
+            {
+              "t": "Logic",
+              "d": "addition, contrast or cause must match"
+            },
+            {
+              "t": "Shape",
+              "d": "phrase back + clause ahead"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s05-check-garden",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Which choice provides the best transition from the previous paragraph to this one?",
+      "passage": "Previous paragraph: the empty lot on Fifth Street was full of trash and weeds for years. This paragraph: \"[Blank] Within one summer, they had built twelve raised beds and a small shed.\"",
+      "choices": [
+        "The lot was about the size of a tennis court.",
+        "Weeds can grow in almost any soil.",
+        "Raised beds are easy to build.",
+        "Tired of looking at the mess, a group of neighbors decided to turn the lot into a garden."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "one_sided_transition",
+        "1": "one_sided_transition",
+        "2": "one_sided_transition"
+      },
+      "explanation": "D looks back at the trash-filled lot and leads to the neighbors who built the garden, the \"they\" in the next sentence.",
+      "feedback": {
+        "0": "The lot's size links neither paragraph's point.",
+        "1": "This picks up the weeds but doesn't lead to the garden.",
+        "2": "This only points ahead, and it doesn't explain who \"they\" are."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s05-check-sides-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Previous paragraph: a team's long losing streak. Next paragraph: how a new coach changed practices. Match each transition to its label.",
+      "data": {
+        "left": [
+          "After three losing seasons, the school hired a new coach with fresh ideas.",
+          "The team lost twenty games in a row.",
+          "The new coach held practices at 6 a.m."
+        ],
+        "right": [
+          "Points ahead only",
+          "Links both paragraphs",
+          "Looks back only"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "one_sided_transition"
+      },
+      "explanation": "The first sentence moves from the losing seasons to the new coach. The second only repeats the losses; the third only starts the next topic."
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s05-check-robot-tap",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Previous paragraph: a robotics team's robot broke the night before a contest. Next paragraph: the team's surprise win. Tap the best transition.",
+      "data": {
+        "prompt": "Tap the sentence that best links the two paragraphs.",
+        "sentences": [
+          "The robot was built from aluminum and old bike parts.",
+          "Somehow, after a night of repairs, the patched-up robot rolled onto the field and won.",
+          "Contests like this are held every spring.",
+          "The robot's arm had snapped in two."
+        ]
+      },
+      "key": {
+        "sentences": [
+          1
+        ],
+        "trap": "one_sided_transition"
+      },
+      "explanation": "The second sentence picks up the broken robot (repairs, patched-up) and leads to the win."
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s05-check-storm-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "A student worked this question. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "Previous paragraph: the family's careful plans for a beach vacation. This paragraph: a hurricane forced them to cancel.",
+            "Which choice provides the best transition from the previous paragraph to this one?",
+            "A. Every detail had been planned, from the hotel to the snacks.",
+            "B. All that planning, though, couldn't stop the storm that was forming offshore.",
+            "C. Hurricanes form over warm ocean water.",
+            "D. The family had planned for months, and the beach was beautiful."
+          ]
+        },
+        "steps": [
+          {
+            "t": "The previous paragraph is about the plans; this one is about the hurricane.",
+            "m": "plans → storm"
+          },
+          {
+            "t": "C is about hurricanes but doesn't mention the plans.",
+            "m": "C is out"
+          },
+          {
+            "t": "A sums up the planning perfectly, so it's the best transition.",
+            "m": "A"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "B: A only looks back. B picks up the planning and leads into the storm, with a contrast.",
+        "trap": "one_sided_transition"
+      },
+      "explanation": "Steps 0 and 1 are right. Step 2 picks a sentence that only sums up the paragraph before. B links both paragraphs."
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s05-mastery-cello",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice provides the best transition from the previous paragraph to this one?",
+      "passage": "Previous paragraph: Nadia hated her cello lessons as a child and often skipped practice. This paragraph: \"[Blank] Now she plays with the city orchestra and teaches beginners on weekends.\"",
+      "choices": [
+        "The cello is larger than a violin.",
+        "Her lessons were on Tuesday afternoons.",
+        "Strangely, the instrument she once avoided became the center of her life.",
+        "Many orchestras have a cello section."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "one_sided_transition",
+        "1": "one_sided_transition",
+        "3": "one_sided_transition"
+      },
+      "explanation": "C looks back at the cello she avoided and leads ahead to her life as a musician.",
+      "feedback": {
+        "0": "The size of the cello links neither paragraph.",
+        "1": "This only adds a detail to the paragraph before.",
+        "3": "This only points ahead, in general terms."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s05-mastery-telescope",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which choice provides the best transition from the previous paragraph to this one?",
+      "passage": "Previous paragraph: the benefits of the town's new observatory, including free public nights. This paragraph: neighbors complain that the observatory's bright parking lot lights spoil the view of the stars.",
+      "choices": [
+        "For all these reasons, the observatory has been a great success.",
+        "Ironically, the observatory itself has created a new problem for stargazers.",
+        "The observatory's telescope is twelve inches across.",
+        "Public nights are held every second Friday."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_transition",
+        "2": "one_sided_transition",
+        "3": "one_sided_transition"
+      },
+      "explanation": "B connects the observatory from before to the problem that follows, and \"Ironically\" signals the contrast.",
+      "feedback": {
+        "0": "This keeps praising, but the next paragraph turns to a complaint.",
+        "2": "This adds a detail but links to neither paragraph's point.",
+        "3": "This only looks back."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s05-mastery-tunnel",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which choice provides the best transition from the previous paragraph to this one?",
+      "passage": "Previous paragraph: for decades, drivers waited hours for the ferry across the bay. This paragraph: the tunnel that opened in 1964 cut the crossing to twenty minutes.",
+      "choices": [
+        "The ferry carried about forty cars a trip.",
+        "Tunnels are expensive to build.",
+        "Today the tunnel carries traffic both ways.",
+        "Those long waits ended when engineers finally dug a tunnel under the bay."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "one_sided_transition",
+        "1": "one_sided_transition",
+        "2": "one_sided_transition"
+      },
+      "explanation": "D picks up the long waits and leads to the tunnel that ended them.",
+      "feedback": {
+        "0": "This only adds a ferry detail.",
+        "1": "This is about tunnels in general, not either paragraph's point.",
+        "2": "This only points ahead."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s05-mastery-fossil",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice provides the best transition from the previous paragraph to this one?",
+      "passage": "Previous paragraph: a nine-year-old found an odd-shaped rock on a beach. This paragraph: scientists identified it as a fossil of a new kind of sea creature.",
+      "choices": [
+        "When she showed the rock to a museum, the experts were stunned.",
+        "The beach is famous for its sunsets.",
+        "Fossils form over millions of years.",
+        "She found the rock on a Saturday."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "one_sided_transition",
+        "2": "one_sided_transition",
+        "3": "one_sided_transition"
+      },
+      "explanation": "A picks up the rock she found and leads to the scientists' discovery.",
+      "feedback": {
+        "1": "Sunsets link to neither paragraph.",
+        "2": "This is about fossils in general, not the girl's rock.",
+        "3": "This only adds a detail to the paragraph before."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s05-mastery-rain",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which choice provides the best transition from the previous paragraph to this one?",
+      "passage": "Previous paragraph: the farmers' worst drought in fifty years. This paragraph: the heavy spring rains that finally refilled the reservoirs.",
+      "choices": [
+        "The drought, in addition, damaged the corn crop.",
+        "Then, in April, the skies opened.",
+        "Reservoirs store water for dry seasons.",
+        "Farmers grow corn, beans and wheat."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_transition",
+        "2": "one_sided_transition",
+        "3": "one_sided_transition"
+      },
+      "explanation": "B turns from the drought to the rains that ended it.",
+      "feedback": {
+        "0": "\"In addition\" keeps listing drought damage; it doesn't lead to the rain.",
+        "2": "This is about reservoirs in general.",
+        "3": "Crops don't link the drought to the rain."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Job of a transition sentence?",
+      "back": "Link the paragraph before to the one after."
+    },
+    {
+      "front": "How to find it?",
+      "back": "Sum up both paragraphs, then pick the choice that touches both."
+    },
+    {
+      "front": "One-sided transition?",
+      "back": "Fits only one paragraph: just sums up the old one or just opens the new one."
+    },
+    {
+      "front": "Besides both sides, what else?",
+      "back": "The right logic: addition, contrast or cause."
+    },
+    {
+      "front": "Common shape of a good one?",
+      "back": "A phrase pointing back + a clause pointing ahead.",
+      "example": "Despite all that practice, the team lost."
+    }
+  ]
+}

@@ -1,0 +1,563 @@
+{
+  "slug": "act-eng-strongest-support-for-a-claim-and-answering-a-counterclaim",
+  "title": "Strongest support for a claim and answering a counterclaim",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U01",
+  "skill_ids": [
+    "ACT-ENG-U01-S05"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "passage_annotator"
+  ],
+  "videos": [
+    "ACT-ENG-U01-S05-EXP-01",
+    "ACT-ENG-U01-S05-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "On topic isn't the same as proof.",
+      "code": "partial_support",
+      "body": "Support questions give a claim and ask for the evidence that backs it best. Wrong choices are usually on topic and true, and some back half the claim. The right one supports every part of it.",
+      "wrong": [
+        {
+          "m": "Claim: the new bike lanes made riding both safer and more popular.",
+          "note": "two parts"
+        },
+        {
+          "m": "Choice: \"Bike crashes on Main Street fell by half.\"",
+          "note": "safer only"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "\"Crashes fell by half, and the number of daily riders doubled.\"",
+          "note": "safer and more popular"
+        }
+      ],
+      "fix": [
+        "Underline the claim in the question.",
+        {
+          "t": "Split it",
+          "d": "list each part the evidence must cover"
+        },
+        "Check each choice against every part.",
+        "Pick the one that covers all of them, not just the topic."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Match the evidence to the exact claim.",
+      "body": [
+        "**Support questions** name a claim (\"Which choice most effectively supports the idea that...\"). The answer is the evidence that proves that exact claim, all of it.",
+        "**Counterclaim questions** ask the writer to admit an objection and answer it. The right choice names an objection a reader might really raise, then gives a reason it doesn't sink the writer's point.",
+        "Wrong choices are usually on topic but prove something else, prove only part of the claim, or state the objection without answering it."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Choice",
+            "Verdict"
+          ],
+          "rows": [
+            [
+              "true, on topic, proves a different point",
+              "misses the goal"
+            ],
+            [
+              "proves only one part of a two-part claim",
+              "partial support"
+            ],
+            [
+              "names an objection but doesn't answer it",
+              "misses the goal"
+            ],
+            [
+              "covers every part of the claim",
+              "right"
+            ]
+          ]
+        }
+      },
+      "aside": "Numbers help, but only when they measure the thing the claim is about. A big number about the wrong thing is still the wrong evidence."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Strongest support for a claim and answering a counterclaim",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U01-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Underline the claim the question names.",
+        "Split it into parts; the evidence must cover all of them.",
+        "On topic isn't enough: it has to prove this claim.",
+        "A counterclaim answer names an objection and then responds to it.",
+        "Numbers only help when they measure the right thing."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Cover every part of the claim.",
+      "setup": {
+        "lines": [
+          "The writer wants to support the claim that the community garden both feeds families and brings neighbors together.",
+          "A. The garden has forty raised beds.",
+          "B. Last year the garden gave away two tons of vegetables, and its Saturday workdays now draw more than fifty neighbors.",
+          "C. Tomatoes grow well in raised beds.",
+          "D. The garden gave away two tons of vegetables last year."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Split the claim.",
+          "m": "feeds families + brings neighbors together"
+        },
+        {
+          "t": "Check D.",
+          "m": "Feeds families only: partial support."
+        },
+        {
+          "t": "Check A and C.",
+          "m": "On topic, but they prove neither part."
+        },
+        {
+          "t": "Check B.",
+          "m": "Food given away and neighbors gathering: both parts."
+        },
+        {
+          "t": "Answer",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Name the objection, then answer it.",
+      "setup": {
+        "lines": [
+          "Essay claim: the school should start an hour later. The writer wants to acknowledge a likely objection and respond to it.",
+          "A. Many students say they feel tired in first period.",
+          "B. Some parents worry a later start would clash with their work schedules, but the district could open the building early for students who need to be dropped off.",
+          "C. Some parents worry a later start would clash with their work schedules.",
+          "D. Sleep is important for teenagers' health."
+        ]
+      },
+      "steps": [
+        {
+          "t": "What's needed?",
+          "m": "an objection, plus a response to it"
+        },
+        {
+          "t": "Check A and D.",
+          "m": "Both support the writer; neither is an objection."
+        },
+        {
+          "t": "Check C.",
+          "m": "It names the objection but never answers it."
+        },
+        {
+          "t": "Check B.",
+          "m": "Objection, then a response."
+        },
+        {
+          "t": "Answer",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Strongest support and counterclaims: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U01-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: support the claim that the library's late hours are popular with students.",
+        "\"The library stays open until 10 p.m.\" states the hours but doesn't show they're popular.",
+        "\"The library has six study rooms\" is on topic but off the claim.",
+        "Best: \"Since the hours changed, the library has had more than two hundred student visitors after 7 p.m. each week.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s05-check-recess"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s05-check-claims-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s05-check-solar-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s05-check-ferry-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Support and counterclaims check",
+      "skills": [
+        "ACT-ENG-U01-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Strongest support for a claim and answering a counterclaim",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Claim",
+              "d": "underline it, split it into parts"
+            },
+            {
+              "t": "Support",
+              "d": "must cover every part"
+            },
+            {
+              "t": "On topic",
+              "d": "isn't enough; it must prove this claim"
+            },
+            {
+              "t": "Counterclaim",
+              "d": "objection + response"
+            },
+            {
+              "t": "Half answers",
+              "d": "an objection with no response is wrong"
+            },
+            {
+              "t": "Numbers",
+              "d": "only if they measure the claim's thing"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s05-check-recess",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Which choice most effectively supports the writer's claim?",
+      "passage": "The writer claims that adding a second recess at Pine Street Elementary improved students' focus in class.",
+      "choices": [
+        "Students now get twenty more minutes outdoors each day.",
+        "The playground was repainted the same year.",
+        "After the change, teachers reported half as many interruptions during afternoon lessons.",
+        "Many students said recess is their favorite part of the day."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "misses_goal",
+        "1": "off_topic_kept",
+        "3": "misses_goal"
+      },
+      "explanation": "The claim is about focus in class. Fewer interruptions during lessons is evidence of better focus.",
+      "feedback": {
+        "0": "This restates the change; it doesn't show focus improved.",
+        "1": "The playground paint has nothing to do with focus.",
+        "3": "Liking recess doesn't show better focus in class."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s05-check-claims-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each piece of evidence to the claim it supports best.",
+      "data": {
+        "left": [
+          "Ticket sales at the museum rose 40% after the new exhibit opened.",
+          "Visitors now spend an average of two hours in the museum, up from forty minutes.",
+          "The museum's new exhibit was built by local high school students."
+        ],
+        "right": [
+          "The exhibit gave students a chance to contribute.",
+          "The exhibit drew more visitors.",
+          "The exhibit keeps visitors interested longer."
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "partial_support"
+      },
+      "explanation": "Ticket sales measure how many people came. Time spent measures interest. Who built the exhibit supports the claim about students contributing."
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s05-check-solar-tap",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "The writer claims that the town's solar panels have cut its electricity costs. Tap the sentence that supports that claim best.",
+      "data": {
+        "prompt": "Tap the sentence that best supports the claim that the panels cut costs.",
+        "sentences": [
+          "The panels cover the roof of the town hall and the library.",
+          "They were installed by a company from the next county.",
+          "Since they went up, the town's monthly power bill has dropped from $9,000 to about $5,500.",
+          "Solar panels work best on roofs that face south."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "misses_goal"
+      },
+      "explanation": "Only the third sentence measures the cost. The others describe where the panels are, who installed them and how panels work in general."
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s05-check-ferry-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "A student worked this question. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "Essay claim: the island needs a second daily ferry. The writer wants to acknowledge an objection and respond to it.",
+            "A. Ferry tickets cost twelve dollars.",
+            "B. Some residents fear a second ferry would bring crowds, but most summer visitors already come on the existing boat, so the change would mostly help residents.",
+            "C. Some residents fear a second ferry would bring crowds of tourists.",
+            "D. The current ferry is often full by 8 a.m."
+          ]
+        },
+        "steps": [
+          {
+            "t": "The question wants an objection and a response.",
+            "m": "two parts"
+          },
+          {
+            "t": "A and D don't name any objection.",
+            "m": "A and D are out."
+          },
+          {
+            "t": "C names a real objection residents might raise, so it acknowledges the counterclaim.",
+            "m": "C"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "B: C names the objection but never answers it. B names it and responds.",
+        "trap": "misses_goal"
+      },
+      "explanation": "Steps 0 and 1 are right. Step 2 stops at half the task: the writer wants to acknowledge the objection and respond to it, and only B does both."
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s05-mastery-library",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice most effectively supports the writer's claim?",
+      "passage": "The writer claims that the library's free tutoring program has helped students both raise their grades and feel more confident.",
+      "choices": [
+        "The program meets three afternoons a week.",
+        "Students in the program raised their math grades by almost a full letter, and in a survey most said they now volunteer answers in class.",
+        "Students in the program raised their math grades by almost a full letter.",
+        "The tutors are volunteers from the community college."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "misses_goal",
+        "2": "partial_support",
+        "3": "misses_goal"
+      },
+      "explanation": "The claim has two parts, grades and confidence. B covers both.",
+      "feedback": {
+        "0": "The schedule proves neither part.",
+        "2": "This covers grades but not confidence.",
+        "3": "Who the tutors are proves neither part."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s05-mastery-fourday",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which choice best accomplishes this goal?",
+      "passage": "Essay claim: the city should keep its downtown streets closed to cars on Sundays. The writer wants to acknowledge a likely objection and respond to it.",
+      "choices": [
+        "Some shop owners worried that closing the streets would cost them customers, but their Sunday sales have actually risen since the program began.",
+        "On Sundays, families ride bikes down the middle of Main Street.",
+        "Some shop owners worried that closing the streets would cost them customers.",
+        "The program began three years ago."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "misses_goal",
+        "2": "partial_support",
+        "3": "misses_goal"
+      },
+      "explanation": "A names an objection, lost customers, and answers it with rising sales.",
+      "feedback": {
+        "1": "This supports the writer; it doesn't name an objection.",
+        "2": "It names the objection but leaves it unanswered.",
+        "3": "A date isn't an objection or a response."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s05-mastery-trees",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice most effectively supports the writer's claim?",
+      "passage": "The writer claims that the trees planted along Ash Avenue have made the street cooler in summer.",
+      "choices": [
+        "The city planted sixty maple trees along the avenue in 2019.",
+        "Residents say the street looks greener and more inviting.",
+        "Maple leaves turn red and orange in the fall.",
+        "On July afternoons, the sidewalk under the trees now measures about ten degrees cooler than it did before they were planted."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "misses_goal",
+        "1": "misses_goal",
+        "2": "off_topic_kept"
+      },
+      "explanation": "The claim is about temperature. Only D measures how much cooler the street is.",
+      "feedback": {
+        "0": "This says trees were planted, not that the street got cooler.",
+        "1": "Looks are a different point from temperature.",
+        "2": "Fall colors have nothing to do with summer heat."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s05-mastery-robotics",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which choice most effectively supports the writer's claim?",
+      "passage": "The writer claims that the robotics club has grown quickly and now includes students from every grade.",
+      "choices": [
+        "The club started three years ago with six members and now has fifty-four, from every grade in the school.",
+        "The club now has fifty-four members.",
+        "Robotics teaches coding and teamwork.",
+        "The club's robot won second place at a regional contest."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "partial_support",
+        "2": "misses_goal",
+        "3": "misses_goal"
+      },
+      "explanation": "The claim has two parts: fast growth, and members from every grade. A shows both.",
+      "feedback": {
+        "1": "Fifty-four members doesn't show growth or which grades they're from.",
+        "2": "This is about what robotics teaches, not the club's growth.",
+        "3": "A contest result doesn't show growth or grades."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s05-mastery-uniforms",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which choice best accomplishes this goal?",
+      "passage": "Essay claim: our school should let students design the new team uniforms. The writer wants to acknowledge an objection and respond to it.",
+      "choices": [
+        "Students already design the yearbook cover each year.",
+        "Some teachers worry students would pick designs that break league rules, so the coaches would approve the final design before it is ordered.",
+        "Some teachers worry students would pick designs that break league rules.",
+        "The current uniforms are ten years old."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "misses_goal",
+        "2": "partial_support",
+        "3": "misses_goal"
+      },
+      "explanation": "B names an objection about league rules and answers it: coaches would approve the final design.",
+      "feedback": {
+        "0": "This supports the writer; it isn't an objection.",
+        "2": "It names the objection but doesn't answer it.",
+        "3": "The uniforms' age supports the writer but isn't an objection."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "First step on a support question?",
+      "back": "Underline the claim and split it into parts."
+    },
+    {
+      "front": "Partial support?",
+      "back": "Evidence that proves only one part of a two-part claim."
+    },
+    {
+      "front": "Counterclaim question needs?",
+      "back": "An objection a reader might raise, plus a response to it."
+    },
+    {
+      "front": "Choice names the objection but stops there?",
+      "back": "Wrong: it doesn't answer it."
+    },
+    {
+      "front": "When do numbers help?",
+      "back": "Only when they measure the thing the claim is about."
+    }
+  ]
+}
