@@ -323,3 +323,4 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · decision · — · Parent-link guess caps: 10 failed tries per student per day stays; the per-IP cap rises to 200 per day so one student can't lock out a school network; counters are atomic (orchestrator).
 - 2026-12-18 · decision · — · Refunds for canceled duplicate or orphan subscriptions stay manual (audited, payer emailed) until Rahbe decides on automatic refunds; Stripe events without our environment marker are ignored (orchestrator).
 - 2026-12-18 · decision · — · Desmos lesson steps are practice-only and not scored on the server for launch (a forged result changes nothing); a server-graded check is post-launch (orchestrator).
+- 2026-12-18 · decision · — · Stripe events for an inactive (suspended or closed) user are recorded and audited for manual review, never auto-canceled; closures cancel through on_close (orchestrator).
