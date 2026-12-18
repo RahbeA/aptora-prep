@@ -333,8 +333,8 @@
       "kind": "highlight",
       "difficulty": 2,
       "est_seconds": 50,
-      "prompt": "Here is the third paragraph of the passage above. Tap the sentence that explains why the town started asking swimmers to wear water shoes.",
-      "passage": "[1] For most of the twentieth century, Lake Arden was so murky that swimmers could not see their own feet in waist-deep water. Tiny floating algae clouded the water every summer, fed by fertilizer that washed in from nearby farms.\n[2] Around 2005, zebra mussels arrived, probably carried on the hull of a boat. Each mussel can filter about a liter of water a day, straining out algae as it feeds. Within five years, the mussels had spread across the lake bottom, and the water had cleared so much that divers could see the bottom at fifteen feet.\n",
+      "prompt": "Read the whole passage. Then tap the sentence in paragraph 3 that explains why the town started asking swimmers to wear water shoes.",
+      "passage": "[1] For most of the twentieth century, Lake Arden was so murky that swimmers could not see their own feet in waist-deep water. Tiny floating algae clouded the water every summer, fed by fertilizer that washed in from nearby farms.\n[2] Around 2005, zebra mussels arrived, probably carried on the hull of a boat. Each mussel can filter about a liter of water a day, straining out algae as it feeds. Within five years, the mussels had spread across the lake bottom, and the water had cleared so much that divers could see the bottom at fifteen feet.\n[3] Clearer water did not mean a healthier lake, however. Sunlight now reached deeper, and thick beds of rooted weeds spread across areas that had been bare mud. The weeds tangled boat propellers, and the town began paying crews to cut them back every July. Meanwhile, the mussels' sharp shells piled up along the beaches. The town started asking swimmers to wear water shoes.",
       "data": {
         "prompt": "Tap the sentence that explains why the town started asking swimmers to wear water shoes.",
         "sentences": [
@@ -372,7 +372,7 @@
       "answer": 3,
       "trap_codes": {
         "0": "reversed_logic",
-        "1": "out_of_scope",
+        "1": "contradicts_text",
         "2": "contradicts_text"
       },
       "explanation": "Paragraph 1: her A string snapped that morning, and the store didn't open until noon, after the eleven o'clock recital. D restates that cause.",
