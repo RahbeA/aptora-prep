@@ -2,6 +2,7 @@
 
 Drafts and solver files are written to temporary folders here; Lane 5's real files are never read."""
 import json
+import shutil
 import tempfile
 from pathlib import Path
 from unittest import mock
@@ -11,7 +12,7 @@ from django.test import TestCase
 
 from learning.course_drafts import load_drafts
 from learning.management.commands.import_course_map import import_course_map
-from learning.models import FlashDeck, Lesson, Question, Skill, StudyProfile
+from learning.models import Domain, FlashDeck, Lesson, Question, Skill, StudyProfile
 from learning.publishing import set_lesson_status
 from learning.tests import load_content, make_user
 
@@ -309,3 +310,43 @@ class PrerequisiteLockTests(Base):
         self.assertTrue(r["locked"])
         self.assertEqual([b["slug"] for b in r["blocking"]], [self.pre.slug])
         self.assertEqual(self.client.get(f"/api/learning/skills/{self.pre.slug}/").status_code, 200)
+
+
+REAL_SOLUTIONS = Path(__file__).resolve().parent / "fixtures" / "publish_queue"  # copies of Lane 5's U99 files (PR #109)
+
+
+class RealSolutionsTests(TestCase):
+    """The real ACT-ENG-U99 drafts with Lane 5's solver files: every kind reads, no false "key changed"."""
+
+    @classmethod
+    def setUpTestData(cls):
+        load_content()
+        import_course_map()
+        cls.tmp = tempfile.TemporaryDirectory()
+        shutil.copytree(Path(pq.DRAFTS_DIR) / "ACT-ENG-U99", Path(cls.tmp.name) / "ACT-ENG-U99",
+                        ignore=shutil.ignore_patterns("solutions"))
+        _n, _nq, problems = load_drafts(Path(cls.tmp.name))
+        assert not problems, problems
+
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        cls.tmp.cleanup()
+
+    def test_u99_matches_solutions_check(self):
+        with mock.patch.object(pq, "SOLUTIONS_ROOT", REAL_SOLUTIONS):
+            p = pq.unit_payload(Domain.objects.get(code="ACT-ENG-U99"))
+        qs = [x for l in p["lessons"] for x in l["questions"]]
+        kinds = {x["kind"] for x in qs}
+        self.assertEqual(kinds, {"mcq", "spr", "order", "match", "highlight", "tap_fix", "spot_mistake"})
+        states = {}
+        for x in qs:
+            states.setdefault(x["solver"]["state"], []).append(x["slug"])
+        self.assertEqual(len(qs), 48)
+        self.assertEqual(states.get("disagree"), ["act-eng-u99-s04-check-wake"])
+        self.assertNotIn("key_changed", states)
+        self.assertNotIn("missing", states)
+        self.assertEqual(len(states["ok"]), 47)
+        self.assertEqual([x["slug"] for x in qs if x["solver"]["warnings"] and x["solver"]["state"] == "ok"], [])
+        self.assertFalse(p["can_publish"])
+        self.assertEqual(len(p["blockers"]), 1)

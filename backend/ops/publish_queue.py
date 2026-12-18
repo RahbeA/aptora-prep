@@ -22,6 +22,7 @@ load_content keeps skipping those rows.
 import json
 import math
 import random
+from fractions import Fraction
 from pathlib import Path
 
 from django.db import transaction
@@ -110,7 +111,9 @@ def _norm(v):
 
 
 def key_matches(q, value):
-    """Does `value` (a stored key or a solver's answer) name the question's current key? None = can't tell."""
+    """Does a solutions file's stored `key` still match the question's current key? None = can't tell.
+    Lane 5 stores the lesson's own form (mcq: the choice index; spr: the spr_answers list; other kinds: the key
+    object); a letter, a digit string or the choice text are also read for mcq."""
     if value is None or value == "":
         return None
     if q.kind == Question.Kind.MCQ:
@@ -132,6 +135,44 @@ def key_matches(q, value):
         return _norm(value) in accepted
     strip = lambda d: {k: v for k, v in d.items() if k != "trap"} if isinstance(d, dict) else d  # noqa: E731
     return strip(value) == strip(q.key or {})
+
+
+def _num(x):
+    try:
+        return Fraction(str(x).strip().replace(",", ""))
+    except (ValueError, ZeroDivisionError):
+        return None
+
+
+def answer_matches(q, ans):
+    """Is a solver's answer the question's key? Same rules as course_drafts/solutions_check.py (the highlight
+    grader accepts any listed sentence; spr compares as numbers where it can). None = no answer to compare."""
+    if ans is None or ans == "":
+        return None
+    if q.kind in (Question.Kind.MCQ, Question.Kind.SPR):
+        if q.kind == Question.Kind.SPR and not isinstance(ans, list):
+            n = _num(ans)
+            if n is not None and any(_num(k) == n for k in q.spr_answers or []):
+                return True
+        return key_matches(q, ans)
+    key = q.key or {}
+    if not isinstance(ans, dict):
+        return False
+    try:
+        if q.kind == Question.Kind.MATCH:
+            return sorted(map(tuple, ans.get("pairs") or [])) == sorted(map(tuple, key["pairs"]))
+        if q.kind == Question.Kind.ORDER:
+            return list(ans.get("order") or []) == list(key["order"])
+        if q.kind == Question.Kind.SPOT_MISTAKE:
+            return ans.get("wrong_step") == key["wrong_step"]  # the fix is free text
+        if q.kind == Question.Kind.HIGHLIGHT:
+            picked = ans.get("sentences") or []
+            return bool(picked) and all(i in key["sentences"] for i in picked)
+        if q.kind == Question.Kind.TAP_FIX:
+            return ans.get("segment") == key["segment"] and ans.get("option") == key["option"]
+    except (KeyError, TypeError):
+        return False
+    return strip_trap(ans) == strip_trap(key)
 
 
 def key_text(q):
@@ -191,7 +232,7 @@ def solver_check(q, entry, file_state):
             state = "key_changed"
     warnings = []
     for name, s in (("A", out["a"]), ("B", out["b"])):
-        if isinstance(s, dict) and key_matches(q, s.get("answer")) is False:
+        if isinstance(s, dict) and answer_matches(q, s.get("answer")) is False:
             warnings.append(f"Solver {name}'s answer doesn't match the key.")
     return {**out, "state": state, "problems": problems, "warnings": warnings}
 
