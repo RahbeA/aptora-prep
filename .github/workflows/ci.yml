@@ -131,9 +131,9 @@ jobs:
           python manage.py load_sat_diagnostic
           python manage.py load_course_examples
           python manage.py seed_demo_students
-      - name: Start Django on :8000
+      - name: Start Django on :8001
         working-directory: backend
-        run: nohup python manage.py runserver 127.0.0.1:8000 --noreload > "$RUNNER_TEMP/django.log" 2>&1 &
+        run: nohup python manage.py runserver 127.0.0.1:8001 --noreload > "$RUNNER_TEMP/django.log" 2>&1 &
       - name: Install frontend
         working-directory: frontend
         run: npm ci
@@ -157,7 +157,7 @@ jobs:
       - name: Wait for servers
         run: |
           for i in $(seq 1 60); do
-            if curl -fsS -o /dev/null http://localhost:5173/ && curl -fsS -o /dev/null http://127.0.0.1:8000/healthz; then exit 0; fi
+            if curl -fsS -o /dev/null http://localhost:5173/ && curl -fsS -o /dev/null http://127.0.0.1:8001/healthz; then exit 0; fi
             sleep 2
           done
           echo "servers did not start"; cat "$RUNNER_TEMP/django.log" "$RUNNER_TEMP/vite.log"; exit 1

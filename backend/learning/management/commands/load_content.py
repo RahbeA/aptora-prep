@@ -131,7 +131,7 @@ def load_content():
 
 
 def report_drafts(cmd):
-    """Load the course-map drafts (learning/course_drafts.py) and report what happened."""
+    """Load the course-map drafts (learning/course_drafts.py), report what happened and return the problems."""
     from learning.course_drafts import load_drafts
 
     stats = {}
@@ -144,6 +144,7 @@ def report_drafts(cmd):
     for name, ps in problems.items():
         for p in ps:
             cmd.stderr.write(f"  skipped {name}: {p}")
+    return problems
 
 
 class Command(BaseCommand):
