@@ -459,17 +459,49 @@ Both go through `analytics.track()` into our own Event table (decision 10):
   - Study time lands through `learning.services.record_study`, which uses `.update()` and fires no signal. So `knowledge.goals.check_daily_goal(user)` runs from `next-up/` and `state/`, checking today and yesterday.
   - Lane 2 is asked to call it right after `record_study`. Then `detected` is `"live"` on the same day; `"later"` means it was noticed on a later request.
 
-## 12. Not now
+## 12. Backfill (`manage.py knowledge_backfill`)
+
+Rebuilds knowledge from scratch, per student. It is used:
+- after a BKT parameter change (`SkillParams`);
+- after a content mapping change (the crosswalk or the K0 switch);
+- to repair knowledge after a failed live update (a provider error in the signal is only logged, so knowledge silently stops moving).
+
+```
+python manage.py knowledge_backfill --dry-run           # counts only
+python manage.py knowledge_backfill --yes               # every student account (profile role "student") with answers, events or knowledge rows
+python manage.py knowledge_backfill --yes --user 12     # one student (repeatable)
+```
+
+Only accounts whose profile role is `student` are rebuilt; naming another account with `--user` is refused.
+
+For each student, `services.rebuild_user`, in one transaction with the student's row locked. The lock pauses that student's knowledge writes (answers, game rounds) until their rebuild finishes; other students aren't affected. The command's help says so.
+1. Collect the answers the live paths would apply:
+   - standalone answers (practice, lesson checks, review);
+   - answers of **submitted** attempts.
+   Autosaves of open sittings and sitting-source answers with no attempt are left out, as live.
+2. Collect the game events with `applied=True`. The per-round and per-day caps stay as recorded.
+3. Delete the student's `SkillKnowledge` rows and `AppliedAnswer` ledger rows.
+4. Replay everything in **time order**:
+   - answers by `created_at`, then pk; events by `created_at`, then id; an answer goes first on a tie;
+   - answers use today's question tags; events use `GAME_WEIGHT` under `GAME_CEILING`.
+5. Re-ledger every replayed answer.
+
+It never patches incrementally, so knowledge from a deleted answer goes away. A student left with no evidence ends with no rows (the default `p_init`).
+
+Answers within a submitted sitting replay at their own times, not at the submit time. With no other evidence in between, that is the same order as live.
+
+`SkillEvent.choices` (new, nullable) stores the value `game_choices` decided for the round, so replays use the same guess floor. Rows from before it replay with `game_choices(game, None)`, the value live play uses when a client sends none (2 for a-or-b, 4 for beat-ace, 3 for an up-to-4 game), so the backfill matches live (`test_older_events_without_choices_replay_as_live_play_decides`).
+
+Every real run records a `JobRun` (`knowledge_backfill`). A run without `--yes` or `--dry-run` refuses.
+
+**Acceptance:** running it twice gives the same result: identical `SkillKnowledge` rows and ledger, compared exactly (`tests_backfill.BackfillTests.test_running_it_twice_gives_the_same_result`). A rebuild also matches what the live updates produced for the same history.
+
+## 13. Not now
 
 - **Seeding `p_init` from ACT-DX1.** A later PR writes each student's starting `p_known` from their diagnostic, by skill.
 - **Fitting parameters per skill with pyBKT.** This waits until there is enough answer data. The fitted values go into `SkillParams`.
 - **Calibrating the score predictor against official scores.** Students' spring 2027 Kentucky ACT results are the first real labels.
 - **Half-life regression** for review timing.
 - **IRT item calibration.** Until then, difficulty stays the authored 1-5 tag.
-- **Notes for the backfill PR:**
-  - Knowledge from deleted answers persists. The `AppliedAnswer` row cascades away, but `p_known` doesn't, so backfill must rebuild from scratch: clear `SkillKnowledge` and the ledger, then replay `Answer`s and applied `SkillEvent`s in time order. It must not patch incrementally.
-  - A `DatabaseProvider` that raises inside the `post_save` signal is only logged. The answer is kept and knowledge silently stops moving, so backfill (and a check after the K0 switch) must catch that.
 - **Later PRs in this lane:**
-  - the content feedback job
-  - the backfill command
   - the Progress page switching to these levels
