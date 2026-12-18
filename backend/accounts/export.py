@@ -29,6 +29,10 @@ def export_data(user):
             "role": profile.role if profile else None, "grade": profile.grade if profile else "",
             "joined": _iso(user.date_joined), "settings": prefs_mod.effective(profile),
             "google_account": user.google_identity.email if hasattr(user, "google_identity") else None,
+            "birth_month": profile.birth_month if profile else None, "birth_year": profile.birth_year if profile else None,
+            "terms_accepted_at": _iso(profile.terms_accepted_at) if profile else None,
+            "terms_version": profile.terms_version if profile else "",
+            "founding_100": bool(profile and profile.founding_100),
         },
         "signup_source": _signup_source(user),
         "notifications": [

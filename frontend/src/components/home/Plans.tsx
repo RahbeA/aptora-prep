@@ -27,6 +27,7 @@ export const freeFeatures = [
  */
 export const proFeatures: { text: string; live: boolean }[] = [
   { text: "Everything in Free", live: true },
+  // Set live: true once B1 lands (with T1's runner); until then it shows "Planned for launch".
   { text: "All 20 full-length ACT practice tests (Free includes the first)", live: false },
   { text: "Every course unit, including the ones Free keeps locked", live: false },
   { text: `${PRO_PRICE} a month, locked in for as long as you stay subscribed`, live: true },
