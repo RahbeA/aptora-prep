@@ -319,3 +319,6 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · L5-lessons · #72 · The remaining nine BOTH-ENG draft lessons; every BOTH-ENG skill now has a draft.
 - 2026-12-18 · P1c · #46 · Removed tutor-chat claims from parent, account and email copy (the AI tutor is post-launch).
 - 2026-12-18 · decision · — · Boss Level opens a U04 review now that distribution questions are tagged correctly (at least 6 U04-S01 items), as the boss-unit design intends (orchestrator).
+- 2026-12-18 · A2b · #66 · Account hardening: under-13 closure signs out every device, waitlist privacy text covers role and quiz score, founding and linked emails locked in admin, linked accounts get Pro at once.
+- 2026-12-18 · decision · — · Parent-link guess caps: 10 failed tries per student per day stays; the per-IP cap rises to 200 per day so one student can't lock out a school network; counters are atomic (orchestrator).
+- 2026-12-18 · decision · — · Refunds for canceled duplicate or orphan subscriptions stay manual (audited, payer emailed) until Rahbe decides on automatic refunds; Stripe events without our environment marker are ignored (orchestrator).
