@@ -75,6 +75,7 @@ INSTALLED_APPS = [
     "learning",
     "family",
     "ops",
+    "actillion",
 ]
 
 MIDDLEWARE = [
@@ -141,7 +142,13 @@ def _databases():
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
             "NAME": path,
-            "OPTIONS": {"timeout": 20, "transaction_mode": "IMMEDIATE"},
+            "OPTIONS": {
+                "timeout": 20,
+                "transaction_mode": "IMMEDIATE",
+                "init_command": "PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;",
+            },
+            # A file, not memory, so concurrency tests see real SQLite locking.
+            "TEST": {"NAME": os.environ.get("SQLITE_TEST_PATH", str(BASE_DIR / "test_db.sqlite3"))},
         }
     }
 
@@ -200,10 +207,27 @@ REST_FRAMEWORK = {
         "contact": "10/hour",
         "tutor": "60/hour",
         "learning": "10000/min" if DEBUG or "test" in sys.argv else "120/min",
+        "actillion_burst": "10/second",
+        "actillion_sustained": "200/minute",
+        "actillion_ip": os.environ.get("ACTILLION_IP_THROTTLE", "6000/minute"),
     },
     # Number of reverse proxies in front of Django, so throttling sees the real client IP.
     "NUM_PROXIES": int(os.environ.get("NUM_PROXIES", "0")),
 }
+
+# Actillion: puzzle #1 is played on this ET date. Number = (date - epoch).days + 1.
+ACTILLION_EPOCH = os.environ.get("ACTILLION_EPOCH", "2026-07-24")
+ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+
+# Email alert to the team for every new waitlist signup (see waitlist/notify.py).
+WAITLIST_NOTIFY_EMAILS = env_list("WAITLIST_NOTIFY_EMAILS")
+WAITLIST_NOTIFY_FROM = os.environ.get("WAITLIST_NOTIFY_FROM", "Aptora Waitlist <onboarding@resend.dev>")
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "1") == "1"
+EMAIL_TIMEOUT = 10
 
 DATA_UPLOAD_MAX_MEMORY_SIZE = 16 * 1024
 

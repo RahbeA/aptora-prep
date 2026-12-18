@@ -1,3 +1,12 @@
+import { diagnostics } from "./diagnostics";
+
+/**
+ * Launch switch. Until launch day (Jan 15, 2027) "/" is the pre-launch waitlist landing (with the
+ * Actillion promo and free diagnostics) and the app's new homepage is previewable at /preview/home.
+ * On launch day flip this to true: "/" becomes the app homepage and the waitlist page stays at /waitlist.
+ */
+export const LAUNCHED = false;
+
 /** Every URL in the app, so links never drift from the router. */
 export const paths = {
   home: "/",
@@ -56,10 +65,21 @@ export const paths = {
   gameKit: "/dev/game-kit",
   courseKit: "/dev/course-kit",
   waitlist: "/waitlist",
+  homePreview: "/preview/home",
+  // Free pre-launch tools (from the waitlist site)
+  diagnostics: "/diagnostics",
+  diagnostic: (slug: string) => `/diagnostics/${slug}`,
+  balanceSim: "/simulators/balance",
+  actillion: "/actillion",
 } as const;
 
 const titles: Record<string, string> = {
-  [paths.home]: "Aptora | SAT and ACT prep built on mastery",
+  [paths.home]: LAUNCHED ? "Aptora | SAT and ACT prep built on mastery" : "Aptora | A Smarter Way to Prepare for the ACT & SAT",
+  [paths.homePreview]: "Aptora | SAT and ACT prep built on mastery",
+  [paths.diagnostics]: "Free ACT & SAT Diagnostics | Aptora",
+  [paths.balanceSim]: "The Balance Scale: Free Algebra Simulator | Aptora",
+  [paths.actillion]: "Actillion: The Daily ACT & SAT Climb | Aptora",
+  ...Object.fromEntries(diagnostics.map((d) => [`/diagnostics/${d.slug}`, `${d.title}: Free ${d.subject} Diagnostic | Aptora`])),
   [paths.about]: "About | Aptora",
   [paths.blog]: "Blog | Aptora",
   [paths.login]: "Log in | Aptora",
@@ -128,3 +148,44 @@ export const onboardingFor = (role: string | null | undefined) => (role === "par
 
 /** Only same-site paths are allowed as a post-login destination. */
 export const safeNext = (next: string | null) => (next && next.startsWith("/") && !next.startsWith("//") ? next : null);
+
+/** Per-page description and share image for pre-rendered pages. Pages without an entry keep index.html's defaults. */
+export type PageMeta = {
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  /** Canonical path when it isn't the page's own path (e.g. a duplicate of another page). */
+  canonical?: string;
+  /** Keep the page out of search results. */
+  noindex?: boolean;
+};
+export const pageMeta: Record<string, PageMeta> = {
+  ...(LAUNCHED
+    ? {}
+    : {
+        [paths.home]: {
+          description:
+            "Aptora is an upcoming ACT and SAT study platform with structured courses, online practice questions and progress tracking. Join the waitlist for early access.",
+        },
+        // Until launch /waitlist duplicates "/", and the new homepage is only a preview.
+        [paths.waitlist]: {
+          canonical: paths.home,
+          description:
+            "Aptora is an upcoming ACT and SAT study platform with structured courses, online practice questions and progress tracking. Join the waitlist for early access.",
+        },
+        [paths.homePreview]: { noindex: true },
+      }),
+  [paths.diagnostics]: {
+    description: "Free 10-question diagnostics in math, English, reading and science. Find your strengths and weak spots in minutes.",
+  },
+  [paths.balanceSim]: {
+    description: "Solve equations by keeping a scale level. A free interactive simulator from Aptora's ACT and SAT courses.",
+  },
+  [paths.actillion]: {
+    description:
+      "7 prompts a day, 25 seconds each. Name a right answer nobody else thought of and fly higher. A free daily ACT and SAT game from Aptora.",
+    image: "/og-actillion.png",
+    imageAlt: "Actillion: the daily ACT and SAT climb. Ace rides a rocket trail into space.",
+  },
+  ...Object.fromEntries(diagnostics.map((d) => [`/diagnostics/${d.slug}`, { description: `${d.tagline} ${d.blurb}` }])),
+};

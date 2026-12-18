@@ -208,7 +208,8 @@ Set `CONTACT_NOTIFY_EMAIL` to also get each one by email (needs the `EMAIL_HOST`
 ## API
 
 `POST /api/waitlist/` with JSON `first_name`, `email`, optional `role` (student, parent, educator),
-`signup_location`, `utm_source`, `utm_medium`, `utm_campaign`, `referrer`, `referred_by_code`.
+`signup_location`, `utm_source`, `utm_medium`, `utm_campaign`, `referrer`, `referred_by_code`,
+`source_content` (a slug such as `diagnostic_math`), `source_score` (such as `7/10`).
 
 Returns `200 {"ok": true}` (also for repeat emails, so nobody can probe who signed up),
 `400` with `errors`, or `429` when rate limited (60/hour per IP, `WAITLIST_THROTTLE` to change).
@@ -216,6 +217,43 @@ Rate limits are counted per gunicorn worker; use a shared cache if you need them
 
 To use your existing Django project instead, copy the `waitlist` app into it, add it,
 `rest_framework` and the throttle rate to settings, include `waitlist.urls` under `api/`, and migrate.
+
+## Free diagnostics and content attribution
+
+`/diagnostics/` lists four free 10-question diagnostics: `/diagnostics/math/` ("Can You Beat Ace?"),
+`/diagnostics/english/`, `/diagnostics/reading/` and `/diagnostics/science/`, plus the balance-scale
+simulator from the course at `/simulators/balance/` (`frontend/src/components/sims/`, copied from the
+`course-ui` branch). Each ends with a waitlist form.
+
+Every signup records which content brought the person in:
+
+| Column | Example | Meaning |
+| --- | --- | --- |
+| `source_content` | `diagnostic_math`, `simulator_balance` | Last diagnostic (or other content) they finished in that tab. Blank = came straight to the waitlist. |
+| `source_score` | `9/10` | Their result on it. |
+| `signup_location` | `diagnostic_math_results` | Which form they used. |
+
+If someone finishes a diagnostic and then signs up from the home page, `source_content` still
+credits the diagnostic. For a repeat email, the first source is kept. In the admin, filter by
+**source content**, or export to CSV.
+
+To add new content (for example a simulator): give it a page, call
+`recordContentSource("simulator_<name>", score)` from `frontend/src/lib/source.ts` when the user
+finishes, and end it with `<WaitlistForm location="simulator_<name>_results" source={{ content: "simulator_<name>", score }} />`.
+Add the page to `frontend/src/routes.ts` so it gets pre-rendered.
+
+## Email alert for every new signup
+
+Each brand-new signup emails the team (repeat signups don't). Set these on Railway:
+
+| Variable | Value |
+| --- | --- |
+| `WAITLIST_NOTIFY_EMAILS` | Comma-separated addresses to alert |
+| `RESEND_API_KEY` | API key from [resend.com](https://resend.com) (Railway blocks SMTP on free plans, so this goes over HTTPS) |
+| `SITE_URL` | Optional, defaults to `https://www.aptoraprep.com`; used for the email's images and admin link |
+| `WAITLIST_NOTIFY_FROM` | Sender, e.g. `Aptora <waitlist@aptoraprep.com>`. Its domain must be verified in Resend |
+
+With no `WAITLIST_NOTIFY_EMAILS`, nothing is sent. Without Resend, Django's SMTP settings (`EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_PORT`) are used instead. Sending happens after the signup is saved, on a background thread, so a failing email never blocks a signup. See `backend/waitlist/notify.py`.
 
 ## Where to change things
 
@@ -225,6 +263,8 @@ To use your existing Django project instead, copy the `waitlist` app into it, ad
 | API base URL | `VITE_API_BASE_URL` (see `frontend/.env.example`) |
 | API calls | `frontend/src/lib/waitlist.ts` |
 | Analytics provider | `frontend/src/lib/analytics.ts` |
+| Diagnostic questions | `frontend/src/diagnostics/*.ts` |
+| Pages and their titles | `frontend/src/routes.ts` |
 | Ace and his animations | `frontend/src/components/Ace.tsx`, `src/index.css` |
 | Confirmation email / email tool sync | marked hook in `backend/waitlist/views.py` |
 | Referral program | `?ref=` is already stored; add a referral code field to the model |

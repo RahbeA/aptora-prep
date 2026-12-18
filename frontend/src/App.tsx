@@ -1,5 +1,10 @@
 import { lazy, Suspense, useEffect } from "react";
-import { Navigate, Route, Routes, useLocation } from "react-router";
+import { Navigate, Route, Routes, useLocation, useParams } from "react-router";
+import { ActillionPage } from "./actillion/ActillionPage";
+import { DiagnosticPage } from "./components/diagnostic/DiagnosticPage";
+import { DiagnosticsHub } from "./components/diagnostic/DiagnosticsHub";
+import { BalancePage } from "./components/sims/BalancePage";
+import { findDiagnostic } from "./diagnostics";
 import { ToastProvider } from "./components/ds/feedback";
 import { findPost } from "./content/blog";
 import { PrefsEffects } from "./lib/account";
@@ -14,7 +19,7 @@ import NotFound from "./pages/NotFound";
 import Parents from "./pages/Parents";
 import Pricing from "./pages/Pricing";
 import Waitlist from "./pages/Waitlist";
-import { paths, titleFor } from "./routes";
+import { LAUNCHED, paths, titleFor } from "./routes";
 
 const Assessment = lazy(() => import("./pages/app/Assessment"));
 const ActDiagnostic = lazy(() => import("./pages/app/ActDiagnostic"));
@@ -78,7 +83,9 @@ export default function App() {
       {/* Signed-in and auth pages load on demand, so public pages stay small. */}
       <Suspense fallback={<div className="grid min-h-svh place-items-center text-slate" role="status">Loading…</div>}>
       <Routes>
-        <Route path={paths.home} element={<Home />} />
+        {/* Until launch, "/" is the waitlist landing; the new homepage is previewable (see LAUNCHED). */}
+        <Route path={paths.home} element={LAUNCHED ? <Home /> : <Waitlist />} />
+        {!LAUNCHED && <Route path={paths.homePreview} element={<Home />} />}
         <Route path={paths.sat} element={<Exam exam="sat" />} />
         <Route path={paths.act} element={<Exam exam="act" />} />
         <Route path={paths.pricing} element={<Pricing />} />
@@ -96,6 +103,11 @@ export default function App() {
         <Route path={paths.reset} element={<Auth view="reset" />} />
         <Route path={paths.verify} element={<Auth view="verify" />} />
         <Route path={paths.waitlist} element={<Waitlist />} />
+        {/* Free pre-launch tools: diagnostics, the balance simulator and the Actillion daily game. */}
+        <Route path={paths.diagnostics} element={<DiagnosticsHub />} />
+        <Route path="/diagnostics/:slug" element={<DiagnosticRoute />} />
+        <Route path={paths.balanceSim} element={<BalancePage />} />
+        <Route path={paths.actillion} element={<ActillionPage />} />
 
         {/* Student app */}
         <Route path={paths.dashboard} element={<Dashboard />} />
@@ -164,6 +176,11 @@ export default function App() {
       </Suspense>
     </ToastProvider>
   );
+}
+
+function DiagnosticRoute() {
+  const d = findDiagnostic(useParams().slug ?? "");
+  return d ? <DiagnosticPage key={d.slug} d={d} /> : <NotFound />;
 }
 
 /** On client-side navigation: update the tab title and start at the top (or at #hash). */

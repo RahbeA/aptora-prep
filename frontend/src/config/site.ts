@@ -7,7 +7,9 @@ export const site = {
 };
 
 export const navLinks = [
+  { label: "Daily Game", href: "/actillion" },
   { label: "Courses", href: "#courses" },
+  { label: "Diagnostics", href: "#diagnostics" },
   { label: "How It Works", href: "#how-it-works" },
   { label: "For Students", href: "#students" },
   { label: "For Parents", href: "#parents" },

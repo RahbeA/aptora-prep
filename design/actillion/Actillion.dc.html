@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Actillion daily climb</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&amp;family=Inter:wght@400..800&amp;family=JetBrains+Mono:wght@400..800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#101c38}*{box-sizing:border-box}button,input{font-family:inherit}input::placeholder{color:#8ea0c4}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffc53d;outline-offset:3px}
+@keyframes apt-pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+@keyframes apt-ace{0%{transform:scale(.1) rotate(-200deg);opacity:0}55%{transform:scale(1.28) rotate(10deg);opacity:1}72%{transform:scale(.94) rotate(-4deg)}86%{transform:scale(1.05)}100%{transform:none}}
+@keyframes apt-drop{0%{transform:translateY(-40px);opacity:0}70%{transform:translateY(5px);opacity:1}100%{transform:none}}
+@keyframes apt-rays{to{transform:rotate(360deg)}}
+@keyframes apt-rise{0%{transform:translateY(24px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes apt-pulse{50%{opacity:.5}}
+@keyframes act-rise{0%{transform:translateY(340px)}100%{transform:translateY(-22px)}}
+@keyframes act-grow{from{height:0}}
+@keyframes act-launch{0%{transform:translateY(240px) scale(.8);opacity:0}100%{transform:translateY(-24px)}}
+@keyframes act-streak{from{background-position-y:0,0,0,0,0,0}to{background-position-y:600px,440px,760px,360px,680px,520px}}
+@keyframes act-jitter{0%,100%{transform:translateX(0)}50%{transform:translateX(1px)}}
+@keyframes act-flame{from{transform:scaleY(.8);opacity:.85}to{transform:scaleY(1.25);opacity:1}}
+@keyframes act-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px) rotate(-2deg)}75%{transform:translateX(3px) rotate(2deg)}}
+[data-still="1"] *{animation-delay:0s!important;animation-duration:1ms!important;animation-iteration-count:1!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+</helmet>
+<div ref="{{ root }}" data-still="{{ stillA }}" style="width:100%;min-height:{{ minH }};display:flex;flex-direction:column;position:relative;overflow:hidden;background:#101c38;color:#fff;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5">
+
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
+    <div style="position:absolute;inset:0;background:{{ skyBg }}"></div>
+    <div style="position:absolute;inset:0;opacity:{{ stars }};background-position-y:{{ starY }};background-image:radial-gradient(1.6px 1.6px at 12% 18%,#fff 60%,transparent 62%),radial-gradient(1.2px 1.2px at 68% 9%,#fff 60%,transparent 62%),radial-gradient(1.4px 1.4px at 84% 41%,#fff 60%,transparent 62%),radial-gradient(1px 1px at 33% 57%,#fff 60%,transparent 62%),radial-gradient(1.6px 1.6px at 52% 77%,#fff 60%,transparent 62%),radial-gradient(1.1px 1.1px at 8% 86%,#fff 60%,transparent 62%),radial-gradient(1.3px 1.3px at 91% 72%,#fff 60%,transparent 62%),radial-gradient(1px 1px at 44% 31%,#fff 60%,transparent 62%);background-size:260px 300px"></div>
+    <div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,0.035) 0 1px,transparent 1px 4px)"></div>
+    <sc-for list="{{ motes }}" as="m" hint-placeholder-count="3"><span style="position:absolute;top:{{ m.top }};left:{{ m.left }};width:{{ m.s }};height:{{ m.h }};border-radius:99px;background:#fff;opacity:{{ m.op }}"></span></sc-for>
+    <sc-for list="{{ clouds }}" as="c" hint-placeholder-count="3"><span style="position:absolute;top:{{ c.top }};left:{{ c.left }};width:{{ c.w }};height:{{ c.h }};border-radius:999px;background:#fff;opacity:{{ c.op }};box-shadow:{{ c.sh }}"></span></sc-for>
+    <sc-for list="{{ objs }}" as="b" hint-placeholder-count="3"><span style="position:absolute;top:{{ b.top }};left:{{ b.left }};display:flex;color:#e6efff;opacity:0.85"><dc-import name="Icon" i="{{ b.i }}" size="{{ b.s }}" hint-size="{{ b.s }}px,{{ b.s }}px"></dc-import></span></sc-for>
+    <div style="position:absolute;inset:0;opacity:{{ streak }};background-image:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,0.8),rgba(255,255,255,0)),linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,0.6),rgba(255,255,255,0)),linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,0.7),rgba(255,255,255,0)),linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,0.5),rgba(255,255,255,0)),linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,0.75),rgba(255,255,255,0)),linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,0.55),rgba(255,255,255,0));background-size:2px 150px,1.5px 110px,2px 190px,1.5px 90px,2px 170px,1.5px 130px;background-repeat:repeat-y;background-position-x:9%,23%,41%,63%,79%,91%;animation:act-streak 0.45s linear infinite"></div>
+    <sc-if value="{{ ground }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:0;right:0;bottom:0;height:{{ groundH }};background:linear-gradient(180deg,#1f3a2e 0,#16283a 18px,#101c38 60px);border-top:3px solid #2f5b46"></div></sc-if>
+    <sc-if value="{{ ruler }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;top:0;bottom:0;right:0;width:{{ rulerW }};border-left:1px solid rgba(255,255,255,0.28);background:rgba(11,20,48,0.18)">
+      <sc-for list="{{ ticks }}" as="k" hint-placeholder-count="3"><span style="position:absolute;top:{{ k.top }};left:0;right:0;display:flex;align-items:center;gap:2px;transform:translateY(-50%)"><span style="width:6px;height:1px;background:#e6efff"></span><span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#e6efff;background:rgba(11,20,48,0.72);padding:0 2px;white-space:nowrap">{{ k.t }}</span></span></sc-for>
+    </div></sc-if>
+    <sc-for list="{{ facts }}" as="f" hint-placeholder-count="3"><span style="position:absolute;top:{{ f.top }};left:{{ f.left }};right:{{ f.right }};transform:translateY(-50%);display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.04em;color:#e6efff;white-space:nowrap"><span style="width:18px;height:1px;background:rgba(230,239,255,0.7)"></span><span style="background:rgba(11,20,48,0.72);padding:1px 6px;border-radius:4px;font-weight:{{ f.w }}">{{ f.t }}</span></span></sc-for>
+  </div>
+
+  <sc-if value="{{ hud }}" hint-placeholder-val="{{ true }}"><div style="position:relative;z-index:3;display:flex;align-items:flex-start;gap:8px;padding:{{ hudPad }}">
+    <button type="button" onClick="{{ quit }}" aria-label="Quit today’s run" style="width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;background:rgba(11,20,48,0.9);border:1.5px solid rgba(90,169,255,0.45);color:#fff;cursor:pointer;padding:0"><dc-import name="Icon" i="x" size="18" hint-size="18px,18px"></dc-import></button>
+    <div style="display:flex;flex-direction:column;gap:1px;padding:6px 10px;background:rgba(11,20,48,0.9);border:1.5px solid rgba(90,169,255,0.45);clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3;font-size:10px">ALTITUDE</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:{{ hudS }};font-weight:700;color:#7cc4ff;line-height:1.1;white-space:nowrap">{{ altT }}</span></div>
+    <div style="flex:1;display:flex;justify-content:center"><div style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 8px 5px;background:rgba(11,20,48,0.9)"><div role="img" aria-label="{{ stageLab }}" style="display:flex;gap:3px"><sc-for list="{{ sq }}" as="d" hint-placeholder-count="3"><span style="width:11px;height:11px;border-radius:2px;background:{{ d.bg }};border:1.5px solid {{ d.b }}"></span></sc-for></div><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3;font-size:10px;letter-spacing:0.1em;white-space:nowrap;color:#cfe0ff">{{ stage }}</span></div></div>
+    <div style="display:flex;flex-direction:column;gap:1px;padding:6px 10px;background:rgba(11,20,48,0.9);border:1.5px solid rgba(90,169,255,0.45);clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);align-items:flex-end"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3;font-size:10px">SCORE</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:{{ hudS }};font-weight:700;color:#ffc53d;line-height:1.1">{{ scoreT }}</span></div>
+  </div></sc-if>
+
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><main style="position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;padding:{{ homePad }}">
+    <div style="width:100%;max-width:{{ colW }};display:flex;justify-content:space-between;align-items:center">
+      <a href="#" onClick="{{ goBoards }}" aria-label="Leaderboards" style="width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;background:rgba(11,20,48,0.9);border:1.5px solid rgba(90,169,255,0.45);color:#fff;cursor:pointer;padding:0;text-decoration:none"><dc-import name="Icon" i="trophy" size="18" hint-size="18px,18px"></dc-import></a>
+      <span role="img" aria-label="{{ streakLab }}" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;background:rgba(11,20,48,0.86);border:1.5px solid rgba(255,179,71,0.6);color:#ffb347;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;font-size:16px"><dc-import name="Icon" i="flame" size="17" hint-size="17px,17px"></dc-import>{{ streakN }}</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:{{ wordTop }};text-align:center">
+      <h1 aria-label="Actillion" style="margin:0;font-family:Gabarito,sans-serif;font-weight:900;font-size:{{ wordS }};line-height:0.95;letter-spacing:0.02em;color:#101c38;text-shadow:0 3px 0 rgba(255,255,255,0.75)"><span style="color:#1b46a8">ACT</span>ILLION</h1>
+      <p style="margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;font-size:15px;letter-spacing:0.32em;color:#101c38">THE DAILY CLIMB</p>
+      <p style="margin:2px 0 0;padding:2px 10px;background:rgba(255,255,255,0.78);color:#101c38;font-size:13px;font-weight:600;white-space:nowrap">7 prompts · 25 seconds · rarer answers fly higher</p>
+    </div>
+    <div style="flex:1;min-height:12px"></div>
+    <div style="display:flex;justify-content:center;margin-bottom:-6px"><span style="display:block;flex:0 0 {{ homeAce }};width:{{ homeAce }};height:{{ homeAce }}"><x-import component-from-global-scope="ace-mascot" from="./ace-engine.js" mood="{{ homeMood }}" intro="{{ homeIntro }}" track="false" style="width:{{ homeAce }};height:{{ homeAce }}" hint-size="80px,80px"></x-import></span></div>
+    <div style="width:100%;max-width:{{ colW }};display:flex;flex-direction:column;gap:10px">
+      <div style="background:rgba(11,20,48,0.97);border:1.5px solid rgba(90,169,255,0.45);box-shadow:0 0 0 1px rgba(11,20,48,0.6),0 10px 30px rgba(7,13,31,0.35);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);padding:4px 14px">
+        <button type="button" onClick="{{ toggleHow }}" aria-expanded="{{ how }}" style="width:100%;min-height:44px;display:flex;align-items:center;gap:8px;background:none;border:0;color:#cfe0ff;cursor:pointer;padding:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;font-weight:700;letter-spacing:0.18em">{{ howIc }} HOW TO PLAY</button>
+        <sc-if value="{{ how }}" hint-placeholder-val="{{ true }}"><ol style="margin:0 0 12px;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px"><sc-for list="{{ rules }}" as="r" hint-placeholder-count="3"><li style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;line-height:1.5;letter-spacing:0.03em;color:#e6efff;text-transform:uppercase">{{ r }}</li></sc-for></ol></sc-if>
+      </div>
+      <sc-if value="{{ broken }}" hint-placeholder-val="{{ true }}"><div style="background:rgba(11,20,48,0.97);border:1.5px solid rgba(90,169,255,0.45);box-shadow:0 0 0 1px rgba(11,20,48,0.6),0 10px 30px rgba(7,13,31,0.35);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);padding:12px 14px;display:flex;gap:12px;align-items:center;border-color:rgba(255,140,192,0.55)"><span style="display:flex;color:#ff8cc0"><dc-import name="Icon" i="flame-kindling" size="22" hint-size="22px,22px"></dc-import></span><div style="display:flex;flex-direction:column"><span style="font-weight:700">Your 12-day streak ended</span><span style="font-size:14px;color:#a9b6d3">Best so far: 12. Today starts a new one.</span></div></div></sc-if>
+      <a href="#" onClick="{{ goParty }}" style="background:rgba(11,20,48,0.97);border:1.5px solid rgba(90,169,255,0.45);box-shadow:0 0 0 1px rgba(11,20,48,0.6),0 10px 30px rgba(7,13,31,0.35);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);padding:10px 14px;display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;border-color:rgba(255,197,61,0.55)">
+        <span style="width:44px;height:44px;flex-shrink:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe08a,#ffc53d 55%,#e09b12);display:grid;place-items:center;color:#101c38;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:9px;font-weight:800;line-height:1;text-align:center">POP<br>QUIZ</span>
+        <span style="display:flex;flex-direction:column;min-width:0;flex:1"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:0.16em;color:#ffc53d">NEW · CLASSROOM MODE</span><span style="font-family:Gabarito,sans-serif;font-weight:900;font-size:20px;line-height:1.15">Pop Quiz Party</span></span>
+        <span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#a9b6d3;white-space:nowrap">2–40 players</span>
+      </a>
+      <sc-if value="{{ fresh }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ launch }}" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;background:rgba(11,20,48,0.92);border:2px solid #5aa9ff;box-shadow:0 0 18px rgba(90,169,255,0.35);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;letter-spacing:0.2em;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:64px;font-size:18px">▲ LAUNCH ▲</button></sc-if>
+      <sc-if value="{{ played }}" hint-placeholder-val="{{ true }}"><div style="background:rgba(11,20,48,0.97);border:1.5px solid rgba(90,169,255,0.45);box-shadow:0 0 0 1px rgba(11,20,48,0.6),0 10px 30px rgba(7,13,31,0.35);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);padding:14px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:baseline;gap:10px"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3">RUN #142 COMPLETE</span><span style="flex:1"></span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:26px;font-weight:800;color:#ffc53d">{{ dayScore }}</span></div>
+        <div role="img" aria-label="Your 7 tiers today" style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px"><sc-for list="{{ tiles }}" as="t" hint-placeholder-count="3"><span title="{{ t.l }}" style="aspect-ratio:1;background:{{ t.bg }};color:{{ t.ink }};display:grid;place-items:center"><dc-import name="Icon" i="{{ t.i }}" size="16" hint-size="16px,16px"></dc-import></span></sc-for></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" onClick="{{ goResults }}" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;background:rgba(11,20,48,0.92);border:2px solid #5aa9ff;box-shadow:0 0 18px rgba(90,169,255,0.35);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;letter-spacing:0.2em;cursor:pointer;text-decoration:none;white-space:nowrap;font-size:13px;min-height:48px">SEE RESULTS</button><button type="button" onClick="{{ copy }}" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#3478f6;border:0;box-shadow:inset 0 -4px 0 #1b46a8,0 0 18px rgba(52,120,246,0.45);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;letter-spacing:0.16em;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:48px;font-size:13px">COPY RESULT</button></div>
+        <p style="margin:0;text-align:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.12em;color:#a9b6d3">NEXT ACTILLION IN <span role="timer" style="color:#fff">{{ nextIn }}</span></p>
+      </div></sc-if>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3;font-size:11px;color:#cfe0ff">ACTILLION #142</span><span style="flex:1"></span><a href="#" onClick="{{ goBoards }}" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1.5px solid rgba(207,224,255,0.45);background:rgba(11,20,48,0.85);color:#e6efff;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:0.12em;text-decoration:none;white-space:nowrap;cursor:pointer">LEADERBOARD</a><a href="#" onClick="{{ goInvite }}" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1.5px solid rgba(207,224,255,0.45);background:rgba(11,20,48,0.85);color:#e6efff;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:0.12em;text-decoration:none;white-space:nowrap;cursor:pointer">FRIENDS</a></div>
+    </div>
+  </main></sc-if>
+
+  <sc-if value="{{ isQ }}" hint-placeholder-val="{{ true }}"><main style="position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding:{{ qPad }}">
+    <div style="background:rgba(11,20,48,0.97);border:1.5px solid rgba(90,169,255,0.45);box-shadow:0 0 0 1px rgba(11,20,48,0.6),0 10px 30px rgba(7,13,31,0.35);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);width:100%;max-width:{{ promptW }};align-self:center;padding:{{ cardPad }};display:flex;flex-direction:column;gap:8px">
+      <span style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.18em;color:#ff8cc0"><dc-import name="Icon" i="{{ secI }}" size="14" hint-size="14px,14px"></dc-import>{{ qn }} · {{ sec }}</span>
+      <h2 style="margin:0;font-family:Gabarito,sans-serif;font-weight:900;font-size:{{ promptS }};line-height:1.2">{{ prompt }}</h2>
+      <span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.12em;color:#a9b6d3">▲ rarer answers fly higher ▲</span>
+    </div>
+    <div style="flex:1"></div>
+  </main></sc-if>
+  <sc-if value="{{ isCount }}" hint-placeholder-val="{{ true }}"><main style="position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding:{{ qPad }}">
+    <div style="background:rgba(11,20,48,0.97);border:1.5px solid rgba(90,169,255,0.45);box-shadow:0 0 0 1px rgba(11,20,48,0.6),0 10px 30px rgba(7,13,31,0.35);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);width:100%;max-width:{{ promptW }};align-self:center;padding:{{ cardPad }};display:flex;flex-direction:column;gap:8px;animation:apt-rise 0.5s both">
+      <span style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.18em;color:#ff8cc0"><dc-import name="Icon" i="{{ secI }}" size="14" hint-size="14px,14px"></dc-import>{{ qn }} · {{ sec }}</span>
+      <h2 style="margin:0;font-family:Gabarito,sans-serif;font-weight:900;font-size:{{ promptS }};line-height:1.2">{{ prompt }}</h2>
+      <span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:0.12em;color:#a9b6d3">▲ rarer answers fly higher ▲</span>
+    </div>
+    <div style="flex:1"></div>
+    <div style="align-self:center;margin-bottom:{{ cdBot }};padding:10px 18px;background:rgba(11,20,48,0.9);border:1px solid rgba(90,169,255,0.4);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#cfe0ff;white-space:nowrap">launching · the clock starts in <span style="color:#7cc4ff;font-weight:800">{{ cd }}</span></div>
+  </main></sc-if>
+  <sc-if value="{{ inQ }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;z-index:2;top:{{ aceTop }};left:{{ aceL }}"><span style="display:block;flex:0 0 {{ qAce }};width:{{ qAce }};height:{{ qAce }}"><x-import component-from-global-scope="ace-mascot" from="./ace-engine.js" mood="{{ qMood }}" intro="{{ qIntro }}" track="false" style="width:{{ qAce }};height:{{ qAce }}" hint-size="80px,80px"></x-import></span></div></sc-if>
+
+  <sc-if value="{{ isQ }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;z-index:3;left:0;right:0;bottom:0;padding:{{ barPad }};background:linear-gradient(180deg,rgba(11,20,48,0) 0,rgba(11,20,48,0.92) 34px);display:flex;flex-direction:column;align-items:center;gap:8px">
+    <div style="width:100%;max-width:{{ promptW }};display:flex;flex-direction:column;gap:8px">
+      <sc-if value="{{ hasMsg }}" hint-placeholder-val="{{ true }}"><p role="status" style="margin:0;text-align:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.04em;line-height:1.4">
+        <sc-if value="{{ msgNo }}" hint-placeholder-val="{{ true }}"><span style="color:#ffb347">{{ msgT }}</span></sc-if>
+        <sc-if value="{{ msgFix }}" hint-placeholder-val="{{ true }}"><span style="color:#9fd0ff">{{ msgT }}</span><br><span style="color:#a9b6d3">tap confirm to keep it, or edit</span></sc-if>
+      </p></sc-if>
+      <sc-if value="{{ sym }}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="Math symbols" style="display:flex;gap:6px;justify-content:center"><sc-for list="{{ syms }}" as="k" hint-placeholder-count="3"><button type="button" onClick="{{ k.go }}" aria-label="{{ k.l }}" style="min-width:44px;height:44px;padding:0 10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.22);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:18px;font-weight:700;cursor:pointer">{{ k.t }}</button></sc-for></div></sc-if>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div role="timer" aria-label="{{ tLab }}" style="position:relative;width:52px;height:52px;flex-shrink:0;animation:{{ ringAnim }}"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="rgba(11,20,48,0.9)" stroke="rgba(255,255,255,0.14)" stroke-width="4"/><circle cx="26" cy="26" r="22" fill="none" stroke="{{ ringC }}" stroke-width="4" stroke-dasharray="138.2" stroke-dashoffset="{{ ringOff }}" transform="rotate(-90 26 26)" style="transition:stroke-dashoffset 0.25s linear"/></svg><span style="position:absolute;inset:0;display:grid;place-items:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:17px;font-weight:800;color:{{ ringC }}">{{ ts }}</span></div>
+        <input value="{{ ans }}" onChange="{{ typed }}" onKeyDown="{{ keyDown }}" aria-label="Your answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="{{ hint }}" style="flex:1;min-width:0;height:52px;padding:0 14px;background:rgba(11,20,48,0.95);border:1.5px solid #5aa9ff;color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:17px;font-weight:700;outline-offset:2px">
+        <button type="button" onClick="{{ fire }}" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#3478f6;border:0;box-shadow:inset 0 -4px 0 #1b46a8,0 0 18px rgba(52,120,246,0.45);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;letter-spacing:0.16em;cursor:pointer;text-decoration:none;white-space:nowrap;height:52px;padding:0 14px;font-size:14px;opacity:{{ canFire }}">{{ fireT }}</button>
+      </div>
+      <div aria-hidden="true" style="height:4px;background:rgba(255,255,255,0.12)"><div style="width:{{ barW }};height:100%;background:{{ ringC }};transition:width 0.25s linear"></div></div>
+    </div>
+  </div></sc-if>
+
+  <sc-if value="{{ isFly }}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position:absolute;z-index:2;inset:0">
+    <sc-for list="{{ lines }}" as="l" hint-placeholder-count="3"><div style="position:absolute;left:0;right:{{ rulerW }};top:{{ l.top }};opacity:{{ l.op }};display:flex;align-items:center;gap:8px;padding:0 10px 0 {{ sidePad }}"><span style="flex:1;border-top:{{ l.bw }} dashed {{ l.c }};box-shadow:{{ l.glow }}"></span><span style="display:inline-flex;align-items:center;gap:5px;padding:2px 7px;background:rgba(11,20,48,0.86);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:0.08em;color:{{ l.c }};white-space:nowrap;box-shadow:{{ l.glow }}"><dc-import name="Icon" i="{{ l.i }}" size="12" hint-size="12px,12px"></dc-import>{{ l.t }}</span></div></sc-for>
+    <div style="position:absolute;left:50%;top:{{ chipTop }};width:0;display:flex;justify-content:center">
+      <div style="display:flex;flex-direction:column;align-items:center;transform:translateY(-24px);animation:act-launch 0.5s cubic-bezier(.2,.9,.3,1) both">
+        <span style="padding:9px 16px;background:#101c38;border:2px solid {{ chipC }};box-shadow:0 0 22px {{ chipC }};font-family:'JetBrains Mono',ui-monospace,monospace;font-size:18px;font-weight:800;color:#fff;white-space:nowrap;animation:act-jitter 0.16s linear infinite">{{ chip }} ▲</span>
+        <span style="width:14px;height:22px;margin-top:-2px;border-radius:0 0 50% 50%;background:radial-gradient(ellipse at 50% 0,#fff 0,#ffe08a 30%,#ff8a3d 65%,rgba(255,95,40,0) 72%);animation:act-flame 0.12s linear infinite alternate"></span>
+        <span style="width:4px;height:{{ trail }};background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0));filter:blur(0.5px)"></span>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;z-index:2;top:{{ flyAce }};left:{{ aceL }}"><span style="display:block;flex:0 0 {{ rAce }};width:{{ rAce }};height:{{ rAce }}"><x-import component-from-global-scope="ace-mascot" from="./ace-engine.js" mood="excited" intro="look" track="false" style="width:{{ rAce }};height:{{ rAce }}" hint-size="80px,80px"></x-import></span></div></sc-if>
+
+  <sc-if value="{{ isRev }}" hint-placeholder-val="{{ true }}"><main style="position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:{{ revPad }}">
+    <div style="background:rgba(11,20,48,0.97);border:1.5px solid rgba(90,169,255,0.45);box-shadow:0 0 0 1px rgba(11,20,48,0.6),0 10px 30px rgba(7,13,31,0.35);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);width:100%;max-width:{{ revW }};padding:{{ revCard }};display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+      <div style="position:relative;width:{{ medS }};height:{{ medS }};display:grid;place-items:center">
+        <sc-if value="{{ isAce }}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position:absolute;inset:-28%;background:repeating-conic-gradient(rgba(255,197,61,0.38) 0 10deg,transparent 10deg 30deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:apt-rays 9s linear infinite"></div></sc-if>
+        <span aria-hidden="true" style="position:relative;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;color:{{ tierC }};background:radial-gradient(circle,{{ glow }},rgba(16,28,56,0) 70%);animation:{{ medAnim }}"><dc-import name="Icon" i="{{ tierI }}" size="{{ medI }}" hint-size="{{ medI }}px,{{ medI }}px"></dc-import></span>
+      </div>
+      <p style="margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:{{ tierS }};font-weight:800;letter-spacing:0.12em;line-height:1.05;color:{{ tierC }}">{{ tierN }}</p>
+      <p style="margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:18px;font-weight:700">{{ ansQ }}</p>
+      <p style="margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:16px;font-weight:700"><span style="color:{{ tierC }}">{{ ptsT }}</span> · {{ climbT }}</p>
+      <p style="margin:0;font-size:15px;color:#cfe0ff">{{ line }}</p>
+      <p style="margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.06em;color:#a9b6d3">{{ who }}</p>
+    </div>
+    <div style="height:{{ revGap }}"></div>
+    <button type="button" onClick="{{ next }}" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;background:rgba(11,20,48,0.92);border:2px solid #5aa9ff;box-shadow:0 0 18px rgba(90,169,255,0.35);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;letter-spacing:0.2em;cursor:pointer;text-decoration:none;white-space:nowrap;min-width:200px;min-height:56px">{{ nextT }}</button>
+  </main>
+  <div style="position:absolute;z-index:2;top:{{ revAceTop }};left:{{ aceL }}"><span style="display:block;flex:0 0 {{ rAce }};width:{{ rAce }};height:{{ rAce }}"><x-import component-from-global-scope="ace-mascot" from="./ace-engine.js" mood="{{ rMood }}" intro="{{ rIntro }}" track="false" style="width:{{ rAce }};height:{{ rAce }}" hint-size="80px,80px"></x-import></span></div></sc-if>
+
+  <sc-if value="{{ isPage }}" hint-placeholder-val="{{ true }}"><main style="position:relative;z-index:2;flex:1;display:flex;justify-content:center;padding:{{ pagePad }};background:rgba(7,13,31,0.55)">
+  <div style="width:100%;max-width:{{ pageW }};display:flex;flex-direction:column;gap:22px">
+
+  <sc-if value="{{ isRes }}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{ notKey }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;align-items:center;gap:8px"><a href="#" onClick="{{ goHome }}" aria-label="Actillion home" style="display:flex;align-items:center;min-height:44px;text-decoration:none;font-family:Gabarito,sans-serif;font-weight:900;font-size:24px;letter-spacing:0.03em;color:#fff"><span style="color:#5aa9ff">ACT</span>ILLION</a><span style="flex:1"></span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3;color:#cfe0ff">RUN #142 COMPLETE</span></div>
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <div style="display:flex;align-items:flex-end;gap:12px"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:72px;font-weight:800;line-height:0.9;color:#fff">{{ total }}</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:15px;font-weight:700;color:#7cc4ff;padding-bottom:6px;white-space:nowrap">{{ altRes }}</span><span style="flex:1"></span><span style="padding:4px 10px;margin-bottom:4px;border:1px solid rgba(255,197,61,0.6);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.1em;color:#ffc53d">{{ landNU }}</span></div>
+      <div style="position:relative;height:120px;margin-top:10px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%" role="img" aria-label="{{ curveLab }}"><defs><linearGradient id="actc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3478f6" stop-opacity="0.55"/><stop offset="1" stop-color="#3478f6" stop-opacity="0.05"/></linearGradient></defs><path d="{{ curve }}" fill="url(#actc)"/><path d="{{ curveL }}" fill="none" stroke="#5aa9ff" stroke-width="1.4" vector-effect="non-scaling-stroke"/><line x1="{{ youXn }}" y1="{{ youYn }}" x2="{{ youXn }}" y2="96" stroke="#ff8cc0" stroke-width="2" vector-effect="non-scaling-stroke"/><line x1="0" y1="96" x2="100" y2="96" stroke="rgba(255,255,255,0.3)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><span style="position:absolute;left:{{ youX }};top:{{ youY }};width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#ff8cc0;box-shadow:0 0 10px #ff8cc0"></span></div>
+      <div aria-hidden="true" style="position:relative;height:16px"><sc-for list="{{ axis }}" as="a" hint-placeholder-count="3"><span style="position:absolute;left:{{ a.l }};transform:translateX(-50%);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;color:#a9b6d3">{{ a.t }}</span></sc-for><span style="position:absolute;left:{{ youX }};top:14px;transform:translateX(-50%);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;font-weight:800;color:#ff8cc0">YOU</span></div>
+      <p style="margin:14px 0 0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;font-weight:700;letter-spacing:0.1em;color:#7cc4ff">{{ better }}</p>
+    </div>
+    <section style="display:flex;flex-direction:column;gap:10px"><p style="margin:0;display:flex;align-items:center;gap:10px"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3;color:#cfe0ff">CLIMB LOG</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3;font-size:10px">HIGHER = RARER</span><span style="flex:1;border-top:1px dashed rgba(255,255,255,0.18)"></span></p>
+      <div role="list" aria-label="Points by round" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:130px;padding-bottom:2px;border-bottom:1px solid rgba(255,255,255,0.25)"><sc-for list="{{ log }}" as="b" hint-placeholder-count="3"><div role="listitem" aria-label="{{ b.l }}" style="height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px"><span aria-hidden="true" style="display:flex;color:{{ b.c }}"><dc-import name="Icon" i="{{ b.i }}" size="14" hint-size="14px,14px"></dc-import></span><span style="width:100%;max-width:28px;height:{{ b.h }};background:{{ b.c }};animation:act-grow 0.7s both"></span></div></sc-for></div>
+      <div aria-hidden="true" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px"><sc-for list="{{ log }}" as="b" hint-placeholder-count="3"><span style="text-align:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#a9b6d3">{{ b.n }}</span></sc-for></div>
+    </section>
+    <section style="display:flex;flex-direction:column;gap:8px"><p style="margin:0;display:flex;align-items:center;gap:10px"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3;color:#cfe0ff">WHERE YOU LANDED</span><span style="flex:1;border-top:1px dashed rgba(255,255,255,0.18)"></span></p>
+      <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px"><sc-for list="{{ bands }}" as="b" hint-placeholder-count="3"><li style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:baseline;padding:6px 10px;background:{{ b.bg }};border:1px solid {{ b.bd }}"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;color:{{ b.c }}">{{ b.r }}</span><span style="font-size:14px;color:{{ b.ink }}"><strong style="color:{{ b.c }}">{{ b.n }}.</strong> {{ b.d }}</span></li></sc-for></ul>
+    </section>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button type="button" onClick="{{ copy }}" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#3478f6;border:0;box-shadow:inset 0 -4px 0 #1b46a8,0 0 18px rgba(52,120,246,0.45);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;letter-spacing:0.16em;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:56px;font-size:15px"><dc-import name="Icon" i="copy" size="17" hint-size="17px,17px"></dc-import>COPY RESULT</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><a href="#" onClick="{{ goBoards }}" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;background:rgba(11,20,48,0.92);border:2px solid #5aa9ff;box-shadow:0 0 18px rgba(90,169,255,0.35);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;letter-spacing:0.2em;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:48px;font-size:12px">LEADERBOARD</a><a href="#" onClick="{{ goInvite }}" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;background:rgba(11,20,48,0.92);border:2px solid #5aa9ff;box-shadow:0 0 18px rgba(90,169,255,0.35);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;letter-spacing:0.2em;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:48px;font-size:12px">INVITE FRIENDS</a></div>
+    </div>
+    <div style="background:rgba(11,20,48,0.97);border:1.5px solid rgba(90,169,255,0.45);box-shadow:0 0 0 1px rgba(11,20,48,0.6),0 10px 30px rgba(7,13,31,0.35);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);padding:14px;display:flex;gap:12px;align-items:center;border-color:rgba(255,179,71,0.6)"><span style="display:flex;color:#ffb347"><dc-import name="Icon" i="flame" size="24" hint-size="24px,24px"></dc-import></span><div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:700">Save your 13-day streak</span><span style="font-size:14px;color:#a9b6d3">Free account. Keeps it on every device.</span></div><a href="#" onClick="{{ goSignup }}" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1.5px solid rgba(207,224,255,0.45);background:rgba(11,20,48,0.85);color:#e6efff;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:0.12em;text-decoration:none;white-space:nowrap;cursor:pointer;border-color:#ffb347;color:#ffb347">SAVE</a></div>
+    <a href="#" onClick="{{ goParty }}" style="background:rgba(11,20,48,0.97);border:1.5px solid rgba(90,169,255,0.45);box-shadow:0 0 0 1px rgba(11,20,48,0.6),0 10px 30px rgba(7,13,31,0.35);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);padding:14px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#fff;border-color:rgba(255,197,61,0.55)"><span style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:0.16em;color:#ffc53d"><span>NEW · CLASSROOM MODE</span><span style="color:#a9b6d3">2–40 PLAYERS</span></span><span style="font-family:Gabarito,sans-serif;font-weight:900;font-size:24px;line-height:1.1">Pop Quiz Party</span><span style="font-size:14px;color:#cfe0ff">Hot potato with a balloon. Answer and pass it before it pops. Last one standing wins.</span><span style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1.5px solid rgba(207,224,255,0.45);background:rgba(11,20,48,0.85);color:#e6efff;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:0.12em;text-decoration:none;white-space:nowrap;cursor:pointer;align-self:flex-start;border-color:#ffc53d;color:#ffc53d">PLAY POP QUIZ PARTY</span></a>
+    </sc-if>
+    <section style="display:flex;flex-direction:column;gap:8px"><p style="margin:0;display:flex;align-items:center;gap:10px"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3;color:#cfe0ff;white-space:nowrap">THE ANSWER KEY</span><span style="flex:1;border-top:1px dashed rgba(255,255,255,0.18)"></span></p><p style="margin:-4px 0 0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3;font-size:10px">TAP A ROUND FOR EVERY ANSWER</p>
+      <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px"><sc-for list="{{ keyRows }}" as="k" hint-placeholder-count="3"><li style="background:rgba(11,20,48,0.8);border:1px solid rgba(255,255,255,0.1)">
+        <button type="button" onClick="{{ k.toggle }}" aria-expanded="{{ k.open }}" aria-label="{{ k.lab }}" style="width:100%;display:grid;grid-template-columns:22px minmax(0,1fr) auto 18px;gap:10px;align-items:center;padding:10px 12px;background:none;border:0;color:#fff;cursor:pointer;text-align:left">
+          <span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;font-weight:800;color:#ff8cc0">{{ k.n }}</span>
+          <span style="display:flex;flex-direction:column;min-width:0"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:0.06em;color:#a9b6d3;line-height:1.35">{{ k.p }}</span><span style="font-weight:700;font-size:16px">{{ k.a }}</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#7cc4ff">{{ k.who }}</span></span>
+          <span style="display:inline-flex;align-items:center;gap:4px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:15px;font-weight:800;color:{{ k.c }}"><dc-import name="Icon" i="{{ k.i }}" size="14" hint-size="14px,14px"></dc-import>{{ k.pts }}</span>
+          <span aria-hidden="true" style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:18px;color:#a9b6d3">{{ k.sign }}</span>
+        </button>
+        <sc-if value="{{ k.open }}" hint-placeholder-val="{{ true }}"><div style="padding:0 12px 12px;display:flex;flex-direction:column;gap:8px">
+          <div role="group" aria-label="Filter by tier" style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ k.chips }}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{ c.go }}" aria-pressed="{{ c.on }}" style="min-height:44px;padding:0 10px;background:{{ c.bg }};border:1.5px solid {{ c.c }};color:{{ c.c }};font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap">{{ c.t }}</button></sc-for></div>
+          <input value="{{ k.kq }}" onChange="{{ k.search }}" aria-label="Search every answer" placeholder="Search every answer…" style="height:44px;padding:0 12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:15px">
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column"><sc-for list="{{ k.list }}" as="a" hint-placeholder-count="3"><li style="display:grid;grid-template-columns:18px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 4px;border-bottom:1px solid rgba(255,255,255,0.07);background:{{ a.bg }}"><span style="display:flex;color:{{ a.c }}"><dc-import name="Icon" i="{{ a.i }}" size="14" hint-size="14px,14px"></dc-import></span><span style="font-size:15px;font-weight:{{ a.w }}">{{ a.t }}{{ a.you }}</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#a9b6d3">{{ a.pc }}</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;font-weight:800;color:{{ a.c }}">{{ a.p }}</span></li></sc-for></ul>
+          <sc-if value="{{ k.empty }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:14px;color:#a9b6d3">No answers match that.</p></sc-if>
+          <p style="margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#a9b6d3">{{ k.more }}</p>
+        </div></sc-if>
+      </li></sc-for></ol>
+    </section>
+    <section style="display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding-bottom:20px"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3;color:#cfe0ff">LOGBOOK</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.08em">{{ logbook }}</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.12em;color:#a9b6d3">NEXT ACTILLION IN <span role="timer" style="color:#fff">{{ nextIn }}</span></span></section>
+  </sc-if>
+
+  <sc-if value="{{ isShare }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;align-items:center;gap:8px"><a href="#" onClick="{{ goResults }}" aria-label="Back to results" style="width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;background:rgba(11,20,48,0.9);border:1.5px solid rgba(90,169,255,0.45);color:#fff;cursor:pointer;padding:0;text-decoration:none"><dc-import name="Icon" i="arrow-left" size="18" hint-size="18px,18px"></dc-import></a><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3;color:#cfe0ff">SHARE</span></div>
+    <sc-if value="{{ copied }}" hint-placeholder-val="{{ true }}"><p role="status" style="margin:0;align-self:center;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:rgba(74,222,128,0.14);border:1px solid #4ade80;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;font-weight:700;letter-spacing:0.1em;color:#4ade80"><dc-import name="Icon" i="check" size="16" hint-size="16px,16px"></dc-import>COPIED TO CLIPBOARD</p></sc-if>
+    <div style="align-self:center;width:{{ cardW }};aspect-ratio:1;position:relative;overflow:hidden;background:linear-gradient(180deg,#070d1f 0%,#16285e 55%,#3d8bf5 100%);border:2px solid #5aa9ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px">
+      <div aria-hidden="true" style="position:absolute;inset:0;background-image:radial-gradient(1.4px 1.4px at 14% 20%,#fff 60%,transparent 62%),radial-gradient(1.2px 1.2px at 70% 12%,#fff 60%,transparent 62%),radial-gradient(1.4px 1.4px at 86% 36%,#fff 60%,transparent 62%),radial-gradient(1px 1px at 30% 44%,#fff 60%,transparent 62%);background-size:180px 180px;opacity:0.8"></div>
+      <span style="position:relative;font-family:Gabarito,sans-serif;font-weight:900;font-size:34px;letter-spacing:0.03em"><span style="color:#7cc4ff">ACT</span>ILLION <span style="color:#ffc53d">#142</span></span>
+      <span style="position:relative;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:64px;font-weight:800;line-height:1">{{ total }}</span>
+      <span style="position:relative;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;font-weight:700;letter-spacing:0.1em;color:#cfe0ff">{{ altRes }} · {{ landNU }}</span>
+      <div role="img" aria-label="Your 7 tiers" style="position:relative;display:flex;gap:6px"><sc-for list="{{ emo }}" as="e" hint-placeholder-count="3"><span style="width:34px;height:34px;background:{{ e.bg }};color:{{ e.ink }};display:grid;place-items:center"><dc-import name="Icon" i="{{ e.i }}" size="17" hint-size="17px,17px"></dc-import></span></sc-for></div>
+      <span style="position:relative;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.1em;color:#fff">aptoraprep.com/actillion</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3">WHAT GOT COPIED</span><pre style="margin:0;padding:12px 14px;background:rgba(11,20,48,0.9);border:1px solid rgba(255,255,255,0.14);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;line-height:1.5;white-space:pre-wrap"><sc-for list="{{ shareTxt }}" as="l" hint-placeholder-count="3">{{ l }}
+</sc-for></pre></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" onClick="{{ copy }}" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;background:rgba(11,20,48,0.92);border:2px solid #5aa9ff;box-shadow:0 0 18px rgba(90,169,255,0.35);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;letter-spacing:0.2em;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:52px;font-size:12px">COPY AGAIN</button><button type="button" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#3478f6;border:0;box-shadow:inset 0 -4px 0 #1b46a8,0 0 18px rgba(52,120,246,0.45);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;letter-spacing:0.16em;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:52px;font-size:12px"><dc-import name="Icon" i="share-2" size="16" hint-size="16px,16px"></dc-import>SHARE IMAGE</button></div>
+  </sc-if>
+
+  <sc-if value="{{ isSign }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;align-items:center;gap:8px"><a href="#" onClick="{{ goResults }}" aria-label="Back to results" style="width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;background:rgba(11,20,48,0.9);border:1.5px solid rgba(90,169,255,0.45);color:#fff;cursor:pointer;padding:0;text-decoration:none"><dc-import name="Icon" i="arrow-left" size="18" hint-size="18px,18px"></dc-import></a><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3;color:#cfe0ff">SAVE YOUR STREAK</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center"><span style="display:block;flex:0 0 {{ signAce }};width:{{ signAce }};height:{{ signAce }}"><x-import component-from-global-scope="ace-mascot" from="./ace-engine.js" mood="happy" intro="hop" track="false" style="width:{{ signAce }};height:{{ signAce }}" hint-size="80px,80px"></x-import></span><h1 style="margin:0;font-family:Gabarito,sans-serif;font-weight:900;font-size:30px;line-height:1.15">Keep your 13-day streak</h1><p style="margin:0;color:#cfe0ff">Right now it only lives in this browser. Save it and you’ll also show up on your school’s board.</p></div>
+    <button type="button" style="display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;background:#fff;color:#101c38;border:0;font-weight:700;font-size:16px;cursor:pointer"><span style="font-family:Gabarito,sans-serif;font-weight:900;font-size:20px;color:#2563eb">G</span>Continue with Google</button>
+    <p style="margin:0;display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#a9b6d3"><span style="flex:1;border-top:1px solid rgba(255,255,255,0.18)"></span>OR<span style="flex:1;border-top:1px solid rgba(255,255,255,0.18)"></span></p>
+    <sc-for list="{{ fields }}" as="f" hint-placeholder-count="3"><label style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3;color:#cfe0ff">{{ f.l }}</span><input type="{{ f.type }}" value="{{ f.v }}" onChange="{{ f.on }}" autocomplete="{{ f.ac }}" placeholder="{{ f.ph }}" style="height:50px;padding:0 14px;background:rgba(11,20,48,0.95);border:1.5px solid rgba(90,169,255,0.6);color:#fff;font-size:16px"></label></sc-for>
+    <button type="button" onClick="{{ save }}" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#3478f6;border:0;box-shadow:inset 0 -4px 0 #1b46a8,0 0 18px rgba(52,120,246,0.45);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;letter-spacing:0.16em;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:56px;font-size:15px">SAVE MY STREAK</button>
+    <a href="#" onClick="{{ goResults }}" style="align-self:center;min-height:44px;display:flex;align-items:center;color:#a9b6d3;font-size:15px">Not now</a>
+  </sc-if>
+
+  <sc-if value="{{ isBoards }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;align-items:center;gap:8px"><a href="#" onClick="{{ goHome }}" aria-label="Actillion home" style="width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;background:rgba(11,20,48,0.9);border:1.5px solid rgba(90,169,255,0.45);color:#fff;cursor:pointer;padding:0;text-decoration:none"><dc-import name="Icon" i="arrow-left" size="18" hint-size="18px,18px"></dc-import></a><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3;color:#cfe0ff">LEADERBOARDS · #142</span></div>
+    <div role="tablist" aria-label="Leaderboards" style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:4px"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.go }}" style="min-height:44px;padding:0 6px;background:{{ t.bg }};border:1.5px solid {{ t.b }};color:{{ t.c }};font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:0.08em;cursor:pointer">{{ t.l }}</button></sc-for></div>
+    <sc-if value="{{ bList }}" hint-placeholder-val="{{ true }}"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3">{{ bHead }}</span><ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px"><sc-for list="{{ bRows }}" as="r" hint-placeholder-count="3"><li style="display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:10px;align-items:center;min-height:50px;padding:0 12px;background:{{ r.bg }};border:1px solid {{ r.bd }}"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;color:{{ r.rc }}">{{ r.rank }}</span><span style="font-weight:700">{{ r.n }}</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;color:#7cc4ff">{{ r.alt }}</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;font-size:17px;min-width:36px;text-align:right">{{ r.s }}</span></li></sc-for></ol></sc-if>
+    <sc-if value="{{ bFriends }}" hint-placeholder-val="{{ true }}"><a href="#" onClick="{{ goInvite }}" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;background:rgba(11,20,48,0.92);border:2px solid #5aa9ff;box-shadow:0 0 18px rgba(90,169,255,0.35);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;letter-spacing:0.2em;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:50px;font-size:12px"><dc-import name="Icon" i="user-plus" size="16" hint-size="16px,16px"></dc-import>INVITE FRIENDS</a></sc-if>
+    <sc-if value="{{ bVs }}" hint-placeholder-val="{{ true }}"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3">SCHOOLS · AVERAGE SCORE TODAY</span><ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px"><sc-for list="{{ vsRows }}" as="r" hint-placeholder-count="3"><li style="display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:{{ r.bg }};border:1px solid {{ r.bd }}"><span style="display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:baseline"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;color:#a9b6d3">{{ r.rank }}</span><span style="font-weight:700">{{ r.n }}</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;font-size:17px">{{ r.s }}</span></span><span style="display:flex;align-items:center;gap:10px;padding-left:34px"><span style="flex:1;height:6px;background:rgba(255,255,255,0.1)"><span style="display:block;width:{{ r.w }};height:100%;background:#5aa9ff"></span></span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#a9b6d3;white-space:nowrap">{{ r.p }}</span></span></li></sc-for></ol></sc-if>
+    <sc-if value="{{ bEmpty }}" hint-placeholder-val="{{ true }}"><div style="background:rgba(11,20,48,0.97);border:1.5px solid rgba(90,169,255,0.45);box-shadow:0 0 0 1px rgba(11,20,48,0.6),0 10px 30px rgba(7,13,31,0.35);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);padding:20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span style="display:block;flex:0 0 {{ signAce }};width:{{ signAce }};height:{{ signAce }}"><x-import component-from-global-scope="ace-mascot" from="./ace-engine.js" mood="curious" intro="look" track="false" style="width:{{ signAce }};height:{{ signAce }}" hint-size="80px,80px"></x-import></span><h2 style="margin:0;font-family:Gabarito,sans-serif;font-weight:900;font-size:24px">You’re Riverside High’s first player today</h2><p style="margin:0;color:#cfe0ff">The board fills in as classmates play. Send them the link and the school race starts.</p><a href="#" onClick="{{ goInvite }}" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#3478f6;border:0;box-shadow:inset 0 -4px 0 #1b46a8,0 0 18px rgba(52,120,246,0.45);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;letter-spacing:0.16em;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:50px;font-size:13px;padding:0 18px;align-self:stretch">INVITE CLASSMATES</a></div></sc-if>
+  </sc-if>
+
+  <sc-if value="{{ isInvite }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;align-items:center;gap:8px"><a href="#" onClick="{{ goBoards }}" aria-label="Back to leaderboards" style="width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;background:rgba(11,20,48,0.9);border:1.5px solid rgba(90,169,255,0.45);color:#fff;cursor:pointer;padding:0;text-decoration:none"><dc-import name="Icon" i="arrow-left" size="18" hint-size="18px,18px"></dc-import></a><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3;color:#cfe0ff">INVITE FRIENDS</span></div>
+    <div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-family:Gabarito,sans-serif;font-weight:900;font-size:30px;line-height:1.15">Race your friends to space</h1><p style="margin:0;color:#cfe0ff">Anyone who joins from your link shows up on your Friends board, and you show up on theirs.</p></div>
+    <div style="display:flex;gap:6px"><span style="flex:1;min-width:0;display:flex;align-items:center;height:52px;padding:0 12px;background:rgba(11,20,48,0.95);border:1.5px solid rgba(90,169,255,0.6);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">{{ link }}</span><button type="button" onClick="{{ copyLink }}" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#3478f6;border:0;box-shadow:inset 0 -4px 0 #1b46a8,0 0 18px rgba(52,120,246,0.45);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;letter-spacing:0.16em;cursor:pointer;text-decoration:none;white-space:nowrap;height:52px;padding:0 14px;font-size:12px">{{ linkT }}</button></div>
+    <div style="background:rgba(11,20,48,0.97);border:1.5px solid rgba(90,169,255,0.45);box-shadow:0 0 0 1px rgba(11,20,48,0.6),0 10px 30px rgba(7,13,31,0.35);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);padding:14px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:0.16em;color:#a9b6d3;line-height:1.3;color:#ffc53d">THEY’LL SEE THIS</span><p style="margin:0;font-weight:700">Rahbe hit 405 on Actillion #142 and reached the Mesosphere. Can you go higher?</p><p style="margin:0;font-size:14px;color:#a9b6d3">Spoiler-free: no prompts or answers until they play.</p></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><button type="button" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;background:rgba(11,20,48,0.92);border:2px solid #5aa9ff;box-shadow:0 0 18px rgba(90,169,255,0.35);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;letter-spacing:0.2em;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:50px;font-size:11px;padding:0 8px;letter-spacing:0.1em"><dc-import name="Icon" i="message-circle" size="16" hint-size="16px,16px"></dc-import>TEXT</button><button type="button" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;background:rgba(11,20,48,0.92);border:2px solid #5aa9ff;box-shadow:0 0 18px rgba(90,169,255,0.35);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;letter-spacing:0.2em;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:50px;font-size:11px;padding:0 8px;letter-spacing:0.1em"><dc-import name="Icon" i="instagram" size="16" hint-size="16px,16px"></dc-import>STORY</button><button type="button" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;background:rgba(11,20,48,0.92);border:2px solid #5aa9ff;box-shadow:0 0 18px rgba(90,169,255,0.35);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;letter-spacing:0.2em;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:50px;font-size:11px;padding:0 8px;letter-spacing:0.1em"><dc-import name="Icon" i="qr-code" size="16" hint-size="16px,16px"></dc-import>QR CODE</button></div>
+  </sc-if>
+
+  </div></main></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"view": {"editor": "enum", "options": ["home", "howto", "countdown", "q1", "reject", "confirm", "urgent", "fly", "revAce", "revRare", "revOver", "timeout", "land", "results", "resKey", "share", "signup", "boards", "boardsVs", "boardsFriends", "boardsEmpty", "invite", "played", "broken"], "default": "home", "tsType": "string"}, "$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = this.init(p.view || 'home'); }
+  componentDidUpdate(prev) { if (prev && prev.view !== this.props.view) this.setState(this.init(this.props.view || 'home')); }
+  componentWillUnmount() { clearInterval(this.t); cancelAnimationFrame(this.raf); if (this.ro) this.ro.disconnect(); }
+  root = el => {
+    if (this.ro) { this.ro.disconnect(); this.ro = null; }
+    if (el && window.ResizeObserver) { this.ro = new ResizeObserver(es => { const ph = es[0].contentRect.width < 640; if (es[0].contentRect.width && ph !== this.state.ph) this.setState({ ph }); }); this.ro.observe(el); }
+  };
+  renderVals() {
+    const s = this.state, set = o => this.setState(o), ph = this.props.phone ?? s.ph ?? window.innerWidth < 640;
+    const nb = v => typeof v === 'string' ? (v.includes('calc') ? v : v.replace(/ ([=+−→]) /g, ' $1 ')) : Array.isArray(v) ? v.map(nb) : v && v.constructor === Object && !v.$$typeof ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, nb(x)])) : v;
+    return { root: this.root, minH: this.props.minh || '100vh', phone: ph, wide: !ph, pSize: ph ? '20px' : '24px', pad: ph ? '20px 16px 28px' : '32px 40px 40px', gut: ph ? '16px' : '40px', mPad: ph ? '11px' : '16px', simPad: ph ? '0' : '32px 40px 40px', simR: ph ? '0' : '20px', hPad: ph ? '18px 16px' : '20px 24px', vPad: ph ? '16px' : '24px', simDir: ph ? 'column' : 'row', simW: ph ? 'auto' : '360px', simB: ph ? '0' : '1px solid #e2e8f0', simT: ph ? '1px solid #e2e8f0' : '0', reset: () => this.setState(this.init(this.home || 'start')), ...nb(this.vals(s, set, ph)) };
+  }
+  PLAYERS = 48213;
+  KM = 0.15;
+  T = [
+    { k: 'common', n: 'Common', p: 10, c: '#a9b6d3', i: 'cloud', e: '☁️', line: 'Half the room said it too.' },
+    { k: 'over', n: 'Overthought', p: 15, c: '#c4b5fd', i: 'brain', e: '🧠', line: 'Felt clever. So did the rest of the class.' },
+    { k: 'sharp', n: 'Sharp', p: 30, c: '#5aa9ff', i: 'zap', e: '⚡', line: 'Solid. Right there with the pack.' },
+    { k: 'rare', n: 'Rare', p: 60, c: '#5eead4', i: 'plane', e: '✈️', line: 'Not many people got there. Nice pull.' },
+    { k: 'curve', n: 'Curve Breaker', p: 85, c: '#ff8cc0', i: 'rocket', e: '🚀', line: 'That one wrecks the curve.' },
+    { k: 'ace', n: 'Ace Level', p: 100, c: '#ffc53d', i: 'crown', e: '👑', line: 'Ace has barely seen that answer. Unreal.' },
+  ];
+  SEC = { Math: 'calculator', English: 'pen-line', Science: 'flask-conical' };
+  Q = [
+    { sec: 'Math', kind: 'frac', p: 'Name a fraction equal to 0.75', dist: [['3/4', 46, 'common'], ['75/100', 15, 'over'], ['6/8', 11, 'sharp'], ['9/12', 5, 'sharp'], ['12/16', 2.4, 'rare'], ['30/40', 1.6, 'rare'], ['15/20', 1.2, 'rare'], ['300/400', 0.5, 'curve'], ['21/28', 0.4, 'curve'], ['27/36', 0.3, 'curve']] },
+    { sec: 'English', kind: 'word', p: 'Name a transition that shows contrast', dist: [['However', 38, 'common'], ['Nevertheless', 15, 'over'], ['Although', 9, 'sharp'], ['On the other hand', 8, 'sharp'], ['But', 6, 'sharp'], ['Yet', 5, 'sharp'], ['Conversely', 3, 'rare'], ['Nonetheless', 3, 'rare'], ['Whereas', 2, 'rare'], ['Even so', 1.5, 'rare'], ['In contrast', 1.2, 'rare'], ['Still', 0.9, 'curve'], ['Though', 0.8, 'curve'], ['By contrast', 0.7, 'curve'], ['Instead', 0.6, 'curve'], ['Despite this', 0.5, 'curve'], ['Regardless', 0.4, 'curve'], ['Notwithstanding', 0.3, 'curve'], ['All the same', 0.08, 'ace'], ['That said', 0.06, 'ace'], ['Granted', 0.05, 'ace']], no: { therefore: 'Therefore shows a result, not a contrast.', because: 'Because shows a cause, not a contrast.', also: 'Also adds on. You need a contrast.', furthermore: 'Furthermore adds on. You need a contrast.', and: 'And adds on. You need a contrast.' } },
+    { sec: 'Math', kind: 'prime', p: 'Name a prime number between 50 and 100', dist: [['53', 30, 'common'], ['97', 17, 'over'], ['59', 11, 'sharp'], ['61', 9, 'sharp'], ['67', 8, 'sharp'], ['71', 7, 'sharp'], ['73', 6, 'sharp'], ['79', 3, 'rare'], ['83', 1.4, 'rare'], ['89', 0.6, 'curve']] },
+    { sec: 'English', kind: 'word', p: 'Name one word that means very happy', dist: [['Ecstatic', 27, 'common'], ['Elated', 15, 'over'], ['Overjoyed', 10, 'sharp'], ['Thrilled', 9, 'sharp'], ['Joyful', 7, 'sharp'], ['Delighted', 5, 'sharp'], ['Euphoric', 3, 'rare'], ['Jubilant', 2.4, 'rare'], ['Gleeful', 1.5, 'rare'], ['Exuberant', 1.1, 'rare'], ['Blissful', 0.9, 'curve'], ['Giddy', 0.7, 'curve'], ['Ebullient', 0.2, 'curve'], ['Exultant', 0.06, 'ace'], ['Rapturous', 0.05, 'ace']], no: { happy: 'That’s the word itself. Go bigger.', sad: 'That’s the opposite.', glad: 'Glad is happy, not very happy.', content: 'Content is calm, not very happy.' } },
+    { sec: 'Math', kind: 'line', p: 'Name a point (x, y) on the line y = 2x + 1', dist: [['(1, 3)', 33, 'common'], ['(0, 1)', 19, 'over'], ['(2, 5)', 11, 'sharp'], ['(3, 7)', 6, 'sharp'], ['(−1, −1)', 4, 'sharp'], ['(10, 21)', 2, 'rare'], ['(−2, −3)', 1.5, 'rare'], ['(5, 11)', 1.2, 'rare'], ['(100, 201)', 0.5, 'curve'], ['(0.5, 2)', 0.4, 'curve'], ['(−0.5, 0)', 0.3, 'curve']] },
+    { sec: 'Science', kind: 'word', p: 'Name an element that’s a gas at room temperature', dist: [['Oxygen', 36, 'common'], ['Hydrogen', 18, 'over'], ['Nitrogen', 12, 'over'], ['Helium', 11, 'sharp'], ['Neon', 4, 'sharp'], ['Chlorine', 3, 'rare'], ['Argon', 2.5, 'rare'], ['Fluorine', 1.4, 'rare'], ['Krypton', 1.1, 'rare'], ['Xenon', 0.8, 'curve'], ['Radon', 0.5, 'curve']], no: { 'carbon dioxide': 'That’s a compound, not an element.', co2: 'That’s a compound, not an element.', water: 'That’s a compound, and a liquid.', air: 'Air is a mix of gases, not one element.', mercury: 'Mercury is a liquid at room temperature.', bromine: 'Bromine is a liquid at room temperature.' } },
+    { sec: 'Math', kind: 'sq', p: 'Name an integer x where x² > 50', dist: [['8', 38, 'common'], ['10', 19, 'over'], ['9', 11, 'sharp'], ['100', 6, 'sharp'], ['−8', 2.5, 'rare'], ['1000', 2, 'rare'], ['50', 1.5, 'rare'], ['−10', 1, 'rare'], ['−100', 0.4, 'curve'], ['−9', 0.3, 'curve']] },
+  ];
+  DAY = [{ a: '33/44' }, { a: 'Conversely' }, { a: '97' }, { a: 'Ebullient' }, { out: true }, { a: 'Argon' }, { a: '−9' }];
+  FACTS = [[0.4, 'most clouds float down here'], [5.5, 'half the air is now below you'], [8.8, 'Everest’s peak, 8,849 m'], [11, 'jets cruise around here'], [12, 'THE STRATOSPHERE'], [18, 'the Concorde cruised up here'], [21, 'U-2 spy planes fly here'], [25, 'the ozone layer is thickest here'], [33, 'weather balloons pop by here'], [39, 'Felix Baumgartner jumped from 39 km'], [41.4, 'highest skydive ever, 41.4 km'], [50, 'THE MESOSPHERE'], [60, 'the sky is almost black'], [80, 'most meteors burn up here'], [85, 'THE THERMOSPHERE'], [100, 'THE KÁRMÁN LINE: space starts here'], [105, 'a perfect run ends here']];
+  SKY = [[0, [220, 239, 255]], [3, [168, 211, 255]], [8, [111, 176, 255]], [12, [61, 139, 245]], [20, [37, 99, 235]], [32, [27, 63, 158]], [45, [22, 40, 94]], [60, [16, 28, 56]], [80, [11, 20, 48]], [100, [7, 13, 31]]];
+  BANDS = [[0, 80, 'Troposphere', 'Still under the jets. Plenty of sky left.'], [81, 330, 'Stratosphere', 'Above the weather. Solid run.'], [331, 566, 'Mesosphere', 'Meteors burn up around here. Seriously high.'], [567, 666, 'Thermosphere', 'The sky is black. Almost there.'], [667, 700, 'Space', 'Past the Kármán line. An Ace Level run.']];
+  tk(k) { return this.T.find(t => t.k === k); }
+  norm(v) { return String(v).replace(/[−–]/g, '-').replace(/[’']/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  num(v) { const s = this.norm(v); if (/^-?\d*\.?\d+$/.test(s)) return Number(s); const m = s.match(/^(-?\d+)\s*\/\s*(-?\d+)$/); return m && Number(m[2]) ? Number(m[1]) / Number(m[2]) : null; }
+  pt(v) { const m = this.norm(v).replace(/[()]/g, '').match(/^(-?[\d./]+)\s*,\s*(-?[\d./]+)$/); if (!m) return null; const x = this.num(m[1]), y = this.num(m[2]); return x === null || y === null ? null : [x, y]; }
+  lev(a, b) { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
+  same(q, a, b) {
+    if (q.kind === 'word') return this.norm(a) === this.norm(b);
+    if (q.kind === 'line') { const p = this.pt(a), r = this.pt(b); return !!p && !!r && Math.abs(p[0] - r[0]) < 1e-9 && Math.abs(p[1] - r[1]) < 1e-9; }
+    if (q.kind === 'frac') return this.norm(a).replace(/\s/g, '') === this.norm(b).replace(/\s/g, '');
+    return this.num(a) !== null && this.num(a) === this.num(b);
+  }
+  // returns {ok, hit, tier} or {ok:false, msg} or {fix}
+  check(qi, raw, sure) {
+    const q = this.Q[qi], a = this.norm(raw);
+    if (!a) return { ok: false, msg: 'type one answer first' };
+    const hit = q.dist.findIndex(d => this.same(q, d[0], raw));
+    if (hit >= 0) return { ok: true, hit, tier: this.tk(q.dist[hit][2]), shown: q.dist[hit][0] };
+    if (q.kind === 'word') {
+      if (q.no && q.no[a]) return { ok: false, msg: q.no[a] };
+      const near = q.dist.find(d => this.lev(a, this.norm(d[0])) <= 2 && a.length > 3);
+      if (near && !sure) return { fix: near[0] };
+      if (near && sure) return this.check(qi, near[0]);
+      return { ok: false, msg: 'not on the answer key' };
+    }
+    if (q.kind === 'frac') {
+      const m = a.replace(/\s/g, '').match(/^(-?\d+)\/(-?\d+)$/);
+      if (!m) return { ok: false, msg: /^-?\d*\.\d+$/.test(a) ? 'that’s a decimal. write it as a/b' : 'write it as a fraction, like a/b' };
+      if (Number(m[2]) === 0) return { ok: false, msg: 'you can’t divide by 0' };
+      const v = Number(m[1]) / Number(m[2]);
+      if (Math.abs(v - 0.75) > 1e-12) return { ok: false, msg: raw.trim() + ' = ' + (Math.round(v * 1000) / 1000) + ', not 0.75' };
+      return { ok: true, hit: -1, tier: this.tk('ace'), shown: raw.trim().replace(/\s/g, '') };
+    }
+    if (q.kind === 'prime') {
+      const n = this.num(raw);
+      if (n === null || !Number.isInteger(n)) return { ok: false, msg: 'it has to be a whole number' };
+      if (n <= 50 || n >= 100) return { ok: false, msg: 'it has to be between 50 and 100' };
+      for (let p = 2; p * p <= n; p++) if (n % p === 0) return { ok: false, msg: n + ' = ' + p + ' × ' + n / p + ', so it isn’t prime' };
+      return { ok: true, hit: -1, tier: this.tk('ace'), shown: String(n) };
+    }
+    if (q.kind === 'line') {
+      const p = this.pt(raw);
+      if (!p) return { ok: false, msg: 'type it like (2, 5)' };
+      const y = 2 * p[0] + 1;
+      if (Math.abs(y - p[1]) > 1e-9) return { ok: false, msg: '2(' + this.fmt(p[0]) + ') + 1 = ' + this.fmt(y) + ', not ' + this.fmt(p[1]) };
+      return { ok: true, hit: -1, tier: this.tk('ace'), shown: '(' + this.fmt(p[0]) + ', ' + this.fmt(p[1]) + ')' };
+    }
+    const n = this.num(raw);
+    if (n === null || !Number.isInteger(n)) return { ok: false, msg: 'it has to be an integer' };
+    if (n * n <= 50) return { ok: false, msg: this.fmt(n) + '² = ' + n * n + ', not more than 50' };
+    return { ok: true, hit: -1, tier: this.tk('ace'), shown: this.fmt(n) };
+  }
+  fmt(n) { return String(Math.round(n * 1000) / 1000).replace('-', '−'); }
+  grade(qi, r) { if (!r || r.out) return { ok: false, out: true, tier: null }; return this.check(qi, r.a, true); }
+  sky(a) { const S = this.SKY; let i = 0; while (i < S.length - 2 && a > S[i + 1][0]) i++; const [a0, c0] = S[i], [a1, c1] = S[i + 1], f = Math.max(0, Math.min(1, (a - a0) / (a1 - a0))); return 'rgb(' + c0.map((c, j) => Math.round(c + (c1[j] - c) * f)).join(',') + ')'; }
+  km(a) { return a.toFixed(1) + ' km'; }
+  init(v) {
+    const base = { v: 'home', qi: 0, ans: '', t: 25, cd: 0, res: [], msg: null, fix: '', how: false, tab: 'school', copied: false, f: { n: '', e: '', h: '' }, streak: 12, key: -1, ktab: 'all', kq: '' };
+    const d = this.DAY;
+    const S = {
+      home: {}, howto: { how: true }, played: { played: true, res: d }, broken: { broken: true, streak: 0 },
+      countdown: { v: 'count', qi: 0, cd: 2 },
+      q1: { v: 'q', qi: 0, ans: '33/44', t: 18 },
+      reject: { v: 'q', qi: 2, ans: '51', t: 21, res: d.slice(0, 2), msg: { k: 'no', t: '51 = 3 × 17, so it isn’t prime. try again' } },
+      confirm: { v: 'q', qi: 3, ans: 'Ebullient', t: 9, res: d.slice(0, 3), fix: 'Ebullient', msg: { k: 'fix', t: '“ebulient” → “Ebullient”' } },
+      urgent: { v: 'q', qi: 4, ans: '(2, 6', t: 3.4, res: d.slice(0, 4) },
+      fly: { v: 'fly', qi: 0, res: d.slice(0, 1), cam: { a: 8.6, sp: 13, an: 0.6 }, vel: 0.85 },
+      revRare: { v: 'rev', qi: 1, res: d.slice(0, 2) },
+      revOver: { v: 'rev', qi: 2, res: d.slice(0, 3) },
+      revAce: { v: 'rev', qi: 0, res: d.slice(0, 1) },
+      timeout: { v: 'rev', qi: 4, res: d.slice(0, 5) },
+      land: { v: 'rev', qi: 6, res: d, land: true },
+      results: { v: 'res', res: d }, resKey: { v: 'res', res: d, keyOnly: true, key: 1 },
+      share: { v: 'share', res: d, copied: true }, signup: { v: 'sign', res: d, f: { n: 'Rahbe', e: '', h: 'Riverside High' } },
+      boards: { v: 'boards', res: d }, boardsVs: { v: 'boards', tab: 'vs', res: d }, boardsFriends: { v: 'boards', tab: 'friends', res: d }, boardsEmpty: { v: 'boards', tab: 'empty', res: d },
+      invite: { v: 'invite', res: d },
+    };
+    const o = { ...base, ...(S[v] || {}), view: v };
+    return o;
+  }
+  anc(a) { const t = Math.max(0, Math.min(1, a / 6)); return 0.97 - 0.37 * t * t * (3 - 2 * t); }
+  rnd(k, n) { const x = Math.sin(k * 127.1 + n * 311.7) * 43758.5453; return x - Math.floor(x); }
+  tween(from, to, ms, done) {
+    cancelAnimationFrame(this.raf);
+    if (this.props.still) { this.setState({ cam: null, vel: 0 }); return done && done(); }
+    const t0 = performance.now(), ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const step = now => {
+      const t = Math.min(1, (now - t0) / ms), e = ease(t), dt = Math.min(1, (now - t0 + 16) / ms);
+      const a = from.a + (to.a - from.a) * e, sp = from.sp + (to.sp - from.sp) * e;
+      const an = to.an === undefined ? this.anc(a) : from.an + (to.an - from.an) * e;
+      const vel = Math.min(1, Math.abs(ease(dt) - e) * 60 * Math.max(1, Math.abs(to.a - from.a) / 4 + Math.abs(to.sp - from.sp) / 6));
+      this.setState({ cam: { a, sp, an }, vel });
+      if (t < 1) this.raf = requestAnimationFrame(step); else { this.setState({ cam: { a: to.a, sp: to.sp, an: to.an === undefined ? this.anc(to.a) : to.an }, vel: 0 }); done && done(); }
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+  every(ms, f) { clearInterval(this.t); if (!this.props.still) this.t = setInterval(f, ms); }
+  stop() { clearInterval(this.t); clearTimeout(this.to); }
+  later(ms, f) { clearTimeout(this.to); if (!this.props.still) this.to = setTimeout(f, ms); }
+  start(qi, res) {
+    const lift = this.state.v === 'home';
+    this.stop(); this.setState({ v: 'count', qi, cd: 3, ans: '', res, msg: null, fix: '', t: 25, cam: lift ? { a: 0, sp: 4, an: 0.825 } : null });
+    if (lift) this.tween({ a: 0, sp: 4, an: 0.825 }, { a: 0, sp: 13, an: this.anc(0) }, 1900, () => this.setState({ cam: null }));
+    this.every(800, () => { const cd = this.state.cd - 1; if (cd > 0) this.setState({ cd }); else this.ask(); });
+  }
+  ask() { this.stop(); this.setState({ v: 'q', t: 25, cd: 0 }); this.every(200, () => { const t = Math.max(0, this.state.t - 0.2); if (t <= 0) this.lock({ out: true }); else this.setState({ t }); }); }
+  submit() {
+    const s = this.state, raw = s.ans;
+    const r = this.check(s.qi, raw, s.fix && this.norm(raw) === this.norm(s.fix));
+    if (r.fix) return this.setState({ fix: r.fix, msg: { k: 'fix', t: '“' + raw.trim() + '” → “' + r.fix + '”' }, ans: r.fix });
+    if (!r.ok) return this.setState({ msg: { k: 'no', t: r.msg.replace(/\.$/, '') + '. try again' }, fix: '' });
+    this.lock({ a: r.shown });
+  }
+  lock(r) {
+    this.stop(); const s = this.state;
+    const res = [...s.res.slice(0, s.qi), { ...r, sec: 25 - s.t }];
+    if (r.out) return this.setState({ v: 'rev', res, land: s.qi === 6 });
+    const before = s.res.slice(0, s.qi).reduce((a, x, i) => { const gr = this.grade(i, x); return a + (gr.ok ? gr.tier.p : 0); }, 0) * this.KM;
+    const gain = this.check(s.qi, r.a, true).tier.p * this.KM, ms = Math.min(2600, 1300 + gain * 90);
+    this.setState({ v: 'fly', res, land: s.qi === 6, cam: { a: before, sp: 13, an: this.anc(before) }, vel: 0 });
+    this.later(380, () => this.tween({ a: before, sp: 13, an: this.anc(before) }, { a: before + gain, sp: 13 }, ms, () => this.later(450, () => this.setState({ v: 'rev', cam: null }))));
+  }
+  go(v, x) { this.stop(); cancelAnimationFrame(this.raf); this.setState({ v, cam: null, vel: 0, ...(x || {}) }); }
+  vals(s, set, ph) {
+    const W = !ph, res = s.res || [], q = this.Q[s.qi] || this.Q[0];
+    const g = res.map((r, i) => this.grade(i, r)), pts = x => x.ok ? x.tier.p : 0;
+    const scoreAt = n => g.slice(0, n).reduce((a, x) => a + pts(x), 0);
+    const score = scoreAt(g.length);
+    const inQ = ['count', 'q'].includes(s.v);
+    const before = inQ || s.v === 'fly' ? scoreAt(s.qi) : score;
+    const alt = s.v === 'home' ? 0 : before * this.KM;
+    const hx = (c, a) => c + Math.round(a * 255).toString(16).padStart(2, '0');
+    const goto = (v, x) => e => { if (e && e.preventDefault) e.preventDefault(); this.go(v, x); };
+    // world
+    const cam = s.cam || (s.v === 'home' ? { a: 0, sp: 4, an: 0.825 } : { a: alt, sp: 13, an: this.anc(alt) });
+    const span = cam.sp, high = cam.a + span * cam.an, low = high - span, vel = s.vel || 0;
+    const yOf = a => ((high - a) / span * 100).toFixed(2) + '%';
+    const yp = a => (high - a) / span * 100, band = ['count', 'q'].includes(s.v) ? [[30, 72]] : s.v === 'rev' ? [[13, 24], [80, 94]] : [];
+    const facts = this.FACTS.filter(f => band.some(([a, b]) => yp(f[0]) >= a && yp(f[0]) <= b)).map((f, i) => ({ t: f[1], top: yOf(f[0]), left: i % 2 && ph ? 'auto' : ph ? '10px' : 'auto', right: ph ? (i % 2 ? '52px' : 'auto') : '76px', w: /^[A-Z ]+[A-Z:]/.test(f[1]) ? '800' : '500' }));
+    const step = span > 6 ? (span > 20 ? 5 : 2) : 1;
+    const ruler = ['count', 'q', 'fly', 'rev'].includes(s.v), ticks = []; if (ruler) for (let a = Math.ceil(low / step) * step; a < high; a += step) if (a >= 0 && (high - a) / span > 0.1) ticks.push({ top: yOf(a), t: a + ' km' });
+    const clouds = []; for (let k = Math.max(1, Math.floor(low / 0.8)); k * 0.8 < Math.min(high + 0.5, 12.5); k++) { const a = k * 0.8 + this.rnd(k, 1) * 0.4, w = 70 + this.rnd(k, 2) * 110, thin = a > 6; clouds.push({ top: yOf(a), left: (this.rnd(k, 3) * 92 - 8).toFixed(1) + '%', w: Math.round(thin ? w * 1.5 : w) + 'px', h: Math.round(thin ? w * 0.12 : w * 0.32) + 'px', op: (thin ? 0.55 : 0.9).toFixed(2), sh: thin ? 'none' : '18px -10px 0 4px rgba(255,255,255,0.9),-14px -6px 0 0 rgba(255,255,255,0.85)' }); }
+    const motes = []; if (s.v !== 'home') for (let k = Math.floor(Math.max(0.2, low) / 0.3); k * 0.3 < high; k++) { const a = k * 0.3 + this.rnd(k, 4) * 0.25; if (a < 0.2) continue; const sz = 1.5 + this.rnd(k, 5) * 2; motes.push({ top: yOf(a), left: (this.rnd(k, 6) * 100).toFixed(1) + '%', s: sz.toFixed(1) + 'px', h: (sz + vel * 26).toFixed(1) + 'px', op: (0.35 + Math.min(0.5, a / 60) + vel * 0.2).toFixed(2) }); }
+    const objs = [[10.6, '72%', 'plane', 26], [33, '20%', 'circle-dot', 22], [104, '64%', 'satellite', 30]].filter(x => x[0] > low && x[0] < high).map(x => ({ top: yOf(x[0]), left: x[1], i: x[2], s: String(x[3]) }));
+    const o = {
+      stillA: this.props.still ? '1' : '0', wide: W,
+      skyBg: 'linear-gradient(180deg,' + this.sky(high) + ' 0%,' + this.sky((high + low) / 2) + ' 50%,' + this.sky(Math.max(0, low)) + ' 100%)',
+      stars: Math.max(0, Math.min(1, (cam.a - 25) / 35)).toFixed(2), starY: Math.round(cam.a * 9) + 'px', facts, ticks, clouds, motes, objs, ruler, streak: (vel * 0.9).toFixed(2), youTop: yOf(cam.a), ground: low < 0, groundH: ((0 - low) / span * 100).toFixed(2) + '%',
+      colW: ph ? '100%' : '640px', sidePad: ph ? '16px' : '32px', rulerW: ph ? '44px' : '60px', hudPad: ph ? '12px 12px 0' : '18px 76px 0 32px', hudS: ph ? '16px' : '22px',
+      homePad: ph ? '14px 16px 18px' : '24px 32px 28px', wordTop: ph ? '28px' : '24px', goParty: e => { if (e && e.preventDefault) e.preventDefault(); },
+      qPad: ph ? '16px 52px 0 16px' : '28px 76px 0 32px', promptW: ph ? '100%' : '640px', cardPad: ph ? '16px 18px' : '24px 28px', cdBot: ph ? '64px' : '90px', inQ, barPad: ph ? '24px 52px 14px 16px' : '36px 76px 24px 32px',
+      revPad: ph ? '12px 52px 28px 16px' : '24px 76px 40px 32px', revW: ph ? '310px' : '480px', revCard: ph ? '18px 16px' : '26px 28px', revGap: ph ? '16px' : '22px', revAceTop: ph ? '84px' : '24%',
+      isPage: ['res', 'share', 'sign', 'boards', 'invite'].includes(s.v), pagePad: ph ? '16px 16px 28px' : '28px 32px 40px', pageW: ph ? '100%' : s.v === 'res' ? '600px' : '520px', signAce: ph ? '84px' : '104px',
+      goHome: goto('home', { how: false }), goBoards: goto('boards'), goResults: goto('res', { keyOnly: false }), goShare: goto('share', { copied: false }), goSignup: goto('sign'), goInvite: goto('invite'),
+      streakN: String(s.broken ? 0 : s.played || ['res', 'share', 'sign', 'boards', 'invite'].includes(s.v) ? 13 : s.streak),
+    };
+    o.streakLab = o.streakN + ' day streak';
+    const sq = this.Q.map((_, i) => { const x = g[i], done = i < g.length && (!inQ || i < s.qi) && !(s.v === 'fly' && i === s.qi); return done ? (x.ok ? { bg: x.tier.c, b: x.tier.c } : { bg: '#3b4a6e', b: '#56658a' }) : i === s.qi && s.v !== 'home' ? { bg: 'transparent', b: '#ffffff' } : { bg: 'rgba(255,255,255,0.12)', b: 'rgba(255,255,255,0.18)' }; });
+    const stage = inQ ? 'PROMPT ' + (s.qi + 1) + ' OF 7' : s.v === 'fly' || s.v === 'rev' ? (s.land ? 'RUN COMPLETE' : 'PROMPT ' + Math.min(7, s.qi + 2) + ' OF 7') : '';
+    Object.assign(o, { hud: ['count', 'q', 'fly', 'rev'].includes(s.v), sq, stage, stageLab: (stage || 'Today’s run') + ', ' + g.filter((x, i) => i < s.qi || s.v === 'rev').length + ' of 7 answered', altT: this.km(s.cam && s.v === 'fly' ? cam.a : s.v === 'rev' ? score * this.KM : alt), scoreT: String(s.v === 'rev' ? score : s.v === 'fly' ? before + Math.max(0, Math.round((cam.a - alt) / this.KM)) : before), quit: goto('home', { how: false }), promptS: ph ? (q.p.length > 40 ? '22px' : '24px') : '34px', aceTop: ph ? '46%' : '44%', aceL: ph ? '10px' : '6%' });
+    // home
+    const tilesFrom = gg => gg.map(x => x.ok ? { bg: x.tier.c, i: x.tier.i, ink: '#101c38', l: x.tier.n } : { bg: 'rgba(255,255,255,0.1)', i: 'minus', ink: '#a9b6d3', l: 'No answer' });
+    Object.assign(o, {
+      isHome: s.v === 'home', fresh: s.v === 'home' && !s.played, played: !!s.played && s.v === 'home', broken: !!s.broken && s.v === 'home', how: !!s.how,
+      toggleHow: () => set({ how: !s.how }), howIc: s.how ? '▾' : '▸', wordS: ph ? '52px' : '84px', homeAce: ph ? '96px' : '128px',
+      rules: ['7 prompts a day. Same 7 for everyone.', '25 seconds to name one right answer.', 'Rare answers fly high. Obvious ones barely leave the ground.', 'The pick that feels clever? Half the class thought of it too.', 'Every point lifts Ace 150 metres. 700 reaches space.', 'One run a day. No second tries.'],
+      launch: () => this.start(0, []), tiles: tilesFrom(this.DAY.map((r, i) => this.grade(i, r))), dayScore: String(this.DAY.reduce((a, r, i) => a + pts(this.grade(i, r)), 0)),
+      homeMood: s.played ? 'happy' : s.broken ? 'encouraging' : 'idle', homeIntro: s.broken ? 'nod' : 'look',
+    });
+    // question
+    if (inQ) {
+      const t = s.t, urgent = t <= 5, warn = t <= 10, msg = s.msg;
+      const C = 2 * Math.PI * 22;
+      Object.assign(o, {
+        isQ: s.v === 'q', isCount: s.v === 'count', cd: String(s.cd), qn: 'PROMPT ' + (s.qi + 1) + ' OF 7', sec: q.sec.toUpperCase(), secI: this.SEC[q.sec], prompt: q.p,
+        ringOff: (C * (1 - t / 25)).toFixed(1), ringC: urgent ? '#ff5fa8' : warn ? '#ffc53d' : '#5aa9ff', ringAnim: urgent ? 'apt-pulse 0.5s infinite' : 'none', ts: String(Math.ceil(t)), tLab: Math.ceil(t) + ' seconds left', barW: (t / 25 * 100).toFixed(1) + '%',
+        ans: s.ans, typed: e => set({ ans: e.target.value, msg: s.msg && s.msg.k === 'fix' ? s.msg : null }), keyDown: e => { if (e.key === 'Enter') { e.preventDefault(); this.submit(); } }, fire: () => this.submit(), canFire: s.ans.trim() ? 1 : 0.5,
+        hasMsg: !!msg, msgT: msg ? msg.t : '', msgFix: !!msg && msg.k === 'fix', msgNo: !!msg && msg.k === 'no', fireT: msg && msg.k === 'fix' ? 'CONFIRM' : 'LAUNCH',
+        sym: ['frac', 'line', 'sq'].includes(q.kind), syms: (q.kind === 'line' ? ['(', ',', ')', '−', '.'] : q.kind === 'frac' ? ['/', '−'] : ['−']).map(k => ({ t: k, l: { '(': 'Open bracket', ')': 'Close bracket', ',': 'Comma', '−': 'Minus', '.': 'Decimal point', '/': 'Fraction bar' }[k], go: () => set({ ans: s.ans + (k === ',' ? ', ' : k) }) })),
+        qMood: urgent ? 'surprised' : warn ? 'focused' : s.qi === 0 ? 'excited' : 'curious', qIntro: urgent ? 'glance' : s.v === 'count' && s.qi === 0 ? 'cheer' : '', qAce: ph ? '64px' : '96px',
+        hint: q.kind === 'line' ? 'type it like (2, 5)' : q.kind === 'frac' ? 'type it like a/b' : 'type one answer…',
+      });
+    }
+    // fly + reveal
+    if (s.v === 'fly' || s.v === 'rev') {
+      const x = g[s.qi] || { out: true }, t = x.ok ? x.tier : null, ace = t && t.k === 'ace';
+      const base = scoreAt(s.qi) * this.KM, lineY = p => yOf(base + p * this.KM);
+      Object.assign(o, {
+        isFly: s.v === 'fly', isRev: s.v === 'rev', chip: x.ok ? '“' + x.shown + '”' : '', chipTop: (cam.an * 100).toFixed(2) + '%', trail: Math.round(60 + vel * 220) + 'px', flyAce: (cam.an * 100 - 4).toFixed(2) + '%', chipC: t ? t.c : '#fff', chipTo: t ? lineY(t.p) : '80%',
+        lines: this.T.map(m => { const la = base + m.p * this.KM, passed = la < cam.a - 0.05, hit = !!t && m.k === t.k && Math.abs(la - cam.a) < 0.4; return { top: lineY(m.p), t: m.n.toUpperCase() + ' · ' + m.p, c: m.c, i: m.i, op: passed ? '0.4' : '1', bw: hit ? '3px' : '1.5px', glow: hit ? '0 0 14px ' + m.c : 'none' }; }),
+        out: !x.ok, tierN: t ? t.n.toUpperCase() : 'NO ANSWER', tierC: t ? t.c : '#7d8bab', tierI: t ? t.i : 'timer-off', isAce: !!ace,
+        ansQ: x.ok ? '“' + x.shown + '”' : '—', ptsT: t ? '+' + t.p + ' PTS' : '+0 PTS', climbT: t ? 'climb ' + this.km(t.p * this.KM) : 'no climb', line: t ? t.line : 'the clock won that one.',
+        who: x.ok ? (x.hit >= 0 ? (q.dist[x.hit][1] < 1 ? 'under 1%' : q.dist[x.hit][1] + '%') + ' of players said this' : 'nobody else said this today') : 'most players said ' + q.dist[0][0],
+        medS: ph ? (ace ? '132px' : '112px') : (ace ? '168px' : '140px'), medI: ph ? (ace ? '60' : '50') : (ace ? '76' : '64'), glow: t ? hx(t.c, ace ? 0.75 : 0.45) : 'transparent', tierS: ph ? (ace ? '40px' : '34px') : (ace ? '56px' : '46px'),
+        medAnim: ace ? 'apt-ace 1.1s both' : t ? 'apt-pop 0.55s both' : 'apt-drop 0.6s both',
+        rMood: !x.ok ? 'encouraging' : ace ? 'proud' : t.k === 'curve' || t.k === 'rare' ? 'happy' : t.k === 'over' ? 'thinking' : 'idle', rIntro: !x.ok ? 'nod' : ace ? 'celebrate' : t.p >= 60 ? 'cheer' : t.k === 'over' ? 'think' : 'nod', rAce: ph ? '72px' : '96px',
+        nextT: s.land ? 'LAND ▼' : 'CLIMB ▲', next: () => { if (s.land) { this.stop(); this.setState({ v: 'res', played: true, keyOnly: false }); } else this.start(s.qi + 1, res); },
+        flyMood: 'excited', flyIntro: 'look',
+      });
+    }
+    // results
+    const lands = this.BANDS.find(b => score >= b[0] && score <= b[1]) || this.BANDS[0];
+    const mu = 280, sd = 105, xs = [...Array(71)].map((_, i) => i * 10), pdf = v => Math.exp(-((v - mu) ** 2) / (2 * sd * sd));
+    const cx = v => (v / 700 * 100).toFixed(2), cy = v => (96 - pdf(v) * 84).toFixed(2);
+    const erf = z => { const t1 = 1 / (1 + 0.3275911 * Math.abs(z)), y = 1 - (((((1.061405429 * t1 - 1.453152027) * t1) + 1.421413741) * t1 - 0.284496736) * t1 + 0.254829592) * t1 * Math.exp(-z * z); return z >= 0 ? y : -y; };
+    const better = Math.round(50 * (1 + erf((score - mu) / (sd * Math.SQRT2))));
+    const keyRows = this.Q.map((qq, i) => {
+      const x = g[i] || { out: true }, open = s.key === i, cnt = x.ok && x.hit >= 0 ? Math.round(qq.dist[x.hit][1] / 100 * this.PLAYERS) : 0;
+      const counts = this.T.map(m => [m, qq.dist.filter(d => d[2] === m.k).length]).filter(z => z[1]);
+      const list = qq.dist.filter(d => (s.ktab === 'all' || d[2] === s.ktab) && (!s.kq || this.norm(d[0]).includes(this.norm(s.kq)))).slice().sort((a, b) => a[1] - b[1]).map(d => { const m = this.tk(d[2]); const me = x.ok && x.hit >= 0 && qq.dist[x.hit][0] === d[0]; return { t: d[0], p: '+' + m.p, c: m.c, i: m.i, pc: d[1] < 1 ? '<1%' : d[1] + '%', me, bg: me ? 'rgba(52,120,246,0.2)' : 'transparent', w: me ? '800' : '500', you: me ? '  · you' : '' }; });
+      return {
+        n: String(i + 1), p: qq.p.toUpperCase(), a: x.ok ? x.shown : '—', who: x.ok ? (cnt ? cnt.toLocaleString('en-US') + ' other players said this' : 'nobody else said this') : 'no answer', pts: x.ok ? String(x.tier.p) : '0', c: x.ok ? x.tier.c : '#7d8bab', i: x.ok ? x.tier.i : 'minus',
+        open, sign: open ? '−' : '+', toggle: () => set({ key: open ? -1 : i, ktab: 'all', kq: '' }), lab: 'Round ' + (i + 1) + ', ' + (open ? 'hide' : 'show') + ' every answer',
+        chips: [{ t: 'All ' + qq.dist.length, on: s.ktab === 'all', c: '#ffffff', bg: s.ktab === 'all' ? 'rgba(255,255,255,0.16)' : 'transparent', go: () => set({ ktab: 'all' }) }, ...counts.reverse().map(([m, n]) => ({ t: m.n + ' ' + n, on: s.ktab === m.k, c: m.c, bg: s.ktab === m.k ? hx(m.c, 0.2) : 'transparent', go: () => set({ ktab: m.k }) }))],
+        list, empty: !list.length, kq: s.kq, search: e => set({ kq: e.target.value }), more: 'Any other right answer you find counts as Ace Level.',
+      };
+    });
+    Object.assign(o, {
+      isRes: s.v === 'res', notKey: !s.keyOnly, keyOnly: !!s.keyOnly, total: String(score), altRes: '+' + this.km(score * this.KM), better: 'BETTER THAN ' + better + '% OF TODAY’S PLAYERS',
+      curve: 'M0,96 ' + xs.map(v => 'L' + cx(v) + ',' + cy(v)).join(' ') + ' L100,96 Z', curveL: 'M0,' + cy(0) + ' ' + xs.map(v => 'L' + cx(v) + ',' + cy(v)).join(' '), youX: cx(score) + '%', youY: cy(score) + '%', youXn: cx(score), youYn: cy(score),
+      axis: [0, 100, 200, 300, 400, 500, 600, 700].map(v => ({ t: String(v), l: (v / 7) + '%' })),
+      log: g.map((x, i) => ({ n: String(i + 1), h: x.ok ? x.tier.p + '%' : '3%', c: x.ok ? x.tier.c : '#56658a', i: x.ok ? x.tier.i : 'minus', l: 'Round ' + (i + 1) + ': ' + (x.ok ? x.tier.n + ', ' + x.tier.p + ' points' : 'no answer') })),
+      bands: this.BANDS.map(b => ({ r: b[0] + '–' + b[1], n: b[2], d: b[3], on: b === lands, ink: b === lands ? '#ffffff' : '#cfe0ff', c: b === lands ? '#ffc53d' : '#a9b6d3', bg: b === lands ? 'rgba(255,197,61,0.1)' : 'transparent', bd: b === lands ? 'rgba(255,197,61,0.5)' : 'rgba(255,255,255,0.08)' })),
+      landN: lands[2], landNU: lands[2].toUpperCase(), curveLab: 'Score spread of today’s players. You beat ' + better + '% of them.', keyRows, copy: () => { const txt = this.shareText(g, score); try { const pr = navigator.clipboard && navigator.clipboard.writeText(txt); if (pr && pr.catch) pr.catch(() => { }); } catch (e) { } this.go('share', { copied: true }); },
+      logbook: 'STREAK 13 · PLAYED 41 · AVG 312 · BEST 520', nextIn: '09:24:51',
+    });
+    // share
+    Object.assign(o, {
+      isShare: s.v === 'share', copied: !!s.copied, shareTxt: this.shareText(g, score).split('\n'), emo: g.map(x => ({ bg: x.ok ? x.tier.c : 'rgba(255,255,255,0.1)', i: x.ok ? x.tier.i : 'minus', ink: x.ok ? '#101c38' : '#a9b6d3' })),
+      cardW: ph ? '100%' : '420px',
+    });
+    // signup
+    const fields = [['n', 'First name', 'text', 'given-name', 'Your first name'], ['e', 'Email', 'email', 'email', 'you@example.com'], ['h', 'School', 'text', 'organization', 'Start typing your school']];
+    Object.assign(o, { isSign: s.v === 'sign', fields: fields.map(([k, l, ty, ac, phd]) => ({ l, type: ty, ac, ph: phd, v: s.f[k], on: e => set({ f: { ...s.f, [k]: e.target.value } }) })), save: goto('boards') });
+    // boards
+    const tab = s.tab, me = { n: 'You', s: score, me: true };
+    const school = [['Maya R.', 520], ['Jordan T.', 485], ['Priya K.', 470], ['Leo M.', 430], me, ['Ava S.', 395], ['Sam W.', 360], ['Noor A.', 340]];
+    const friends = [['Dev P.', 470], me, ['Chris L.', 345], ['Tasha B.', 300], ['Omar H.', 255]];
+    const vs = [['Northview High', 336, 412], ['Riverside High', 329, 268], ['Eastwood Academy', 318, 190], ['Lincoln Prep', 302, 233], ['Central Magnet', 296, 341], ['St. Mary’s', 281, 97]];
+    const rowsFrom = L => L.map((r, i) => { const m = !!r.me, sc = m ? r.s : r[1]; return { rank: String(i + 1), n: m ? 'You' : r[0], s: String(sc), alt: this.km(sc * this.KM), me: m, bg: m ? 'rgba(52,120,246,0.22)' : 'rgba(255,255,255,0.04)', bd: m ? '#5aa9ff' : 'rgba(255,255,255,0.08)', top: i < 3, rc: ['#ffc53d', '#e2e8f0', '#f0a35e'][i] || '#a9b6d3' }; });
+    Object.assign(o, {
+      isBoards: s.v === 'boards', tabs: [['school', 'MY SCHOOL'], ['friends', 'FRIENDS'], ['vs', 'SCHOOL VS SCHOOL']].map(([k, l]) => { const on = tab === k || (k === 'school' && tab === 'empty'); return { l, on, bg: on ? 'rgba(52,120,246,0.28)' : 'rgba(11,20,48,0.8)', b: on ? '#5aa9ff' : 'rgba(255,255,255,0.18)', c: on ? '#ffffff' : '#cfe0ff', go: () => set({ tab: k }) }; }),
+      bList: tab === 'empty' ? false : tab !== 'vs', bVs: tab === 'vs', bEmpty: tab === 'empty', bFriends: tab === 'friends',
+      bRows: rowsFrom(tab === 'friends' ? friends : school), bHead: tab === 'friends' ? 'FRIENDS · TODAY' : 'RIVERSIDE HIGH · TODAY · 268 PLAYERS',
+      vsRows: vs.map((r, i) => ({ rank: String(i + 1), n: r[0], s: String(r[1]), p: r[2] + ' players', me: r[0] === 'Riverside High', w: (r[1] / 340 * 100).toFixed(1) + '%', bg: r[0] === 'Riverside High' ? 'rgba(52,120,246,0.22)' : 'rgba(255,255,255,0.04)', bd: r[0] === 'Riverside High' ? '#5aa9ff' : 'rgba(255,255,255,0.08)' })),
+    });
+    // invite
+    Object.assign(o, { isInvite: s.v === 'invite', link: 'aptoraprep.com/actillion/f/rahbe', copyLink: () => set({ copied: true }), linkT: s.copied ? 'COPIED' : 'COPY LINK' });
+    return o;
+  }
+  shareText(g, score) { return 'Actillion #142 🚀\n' + score + '\n' + g.map(x => x.ok ? x.tier.e : '⬛').join('') + '\naptoraprep.com/actillion'; }
+}
+</script>
+</body>
+</html>
