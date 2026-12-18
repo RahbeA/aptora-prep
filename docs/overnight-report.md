@@ -14,14 +14,22 @@ Running all six lanes from 00:50 to 06:00 ET. This file is updated through the n
 
 - 00:55 · `node_modules` in worktrees of merged work (A1, S2, N1) replaced with symlinks to the shared `aptora-f1` copy to keep disk above 4 GB; lockfiles were identical.
 
+- 01:02 · Existing accounts that answer under 13 are deactivated and logged out, not left active.
+- 01:02 · Lesson loader gets a draft gate before reading `course_drafts/`; ACT Science drafts stay unloaded.
+- 01:04 · Founding 100 is frozen at 100 grants; late-imported earlier rows get none.
+- 01:04 · Waitlist confirmation email ships without double opt-in (no marketing content, throttle kept).
+- 01:10 · Synced `knowledge/fixtures/interactives.csv` on #25 myself; course-map edits must sync fixtures in the same commit.
+
 ## Waiting for Rahbe
 
 - Exact date of Kentucky's March 2027 state ACT (onboarding shows "exact date TBC" until then).
 - Whether Kentucky's March 2027 state ACT includes Science (decides ACT Science lesson priority).
 - Delete the `prototype` branch (tag `archive/prototype` already points at it).
-- Cutover on Dec 28 per `docs/cutover-runbook.md` (#34): production branch, Railway dashboard settings before Jan 1, `SITE_URL`, `NUM_PROXIES`, daily backups. Approved 2026-12-18; Rahbe runs it.
+- Cutover on Dec 28 per the cutover runbook (in open PR #34): production branch, Railway dashboard settings before Jan 1, `SITE_URL`, `NUM_PROXIES`, daily backups. Approved 2026-12-18; Rahbe runs it.
 - Publishing: every lesson and video spec stays a draft until Rahbe publishes.
 - Merging `course-ui` into `main`.
+- Whether to delete deactivated under-13 accounts outright.
+- Whether to email Founding 100 people already on the waitlist.
 
 ## At risk for Jan 15
 
