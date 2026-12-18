@@ -111,7 +111,7 @@
       "label": "Worked example",
       "title": "Net value with a cost.",
       "setup": {
-        "quote": "A school sells 200 raffle tickets at $5 each. One ticket wins $300 and two tickets win $50 each. What is the expected net gain for a person who buys one ticket?\nA. $2.00\nB. -$3.00\nC. $3.00\nD. $1.75"
+        "quote": "A school sells 200 raffle tickets at $5 each. One ticket wins $300 and two tickets win $50 each. For one ticket, what is the expected value of the prize money minus the $5 price?\nA. $2.00\nB. -$3.00\nC. $3.00\nD. $1.75"
       },
       "steps": [
         {
@@ -369,8 +369,8 @@
       "kind": "spr",
       "difficulty": 4,
       "est_seconds": 60,
-      "prompt": "A game costs $3 to play, and the $3 is never returned. A fair 6-sided die is rolled, and the player receives a prize of $k on a 1 or a 2 and no prize otherwise. For what value of k are the expected net winnings $0? Enter a number.",
-      "explanation": "Fair means the expected prize equals the cost. P(1 or 2) = 1/3, so k(1/3) = 3 and k = 9.",
+      "prompt": "At a school fair, Dev pays $3 for one roll of a fair 6-sided die, and the $3 is kept whatever the roll. A roll of 1 or 2 earns a gift card worth $k, and any other roll earns nothing. For what value of k does Dev break even on average? Enter a number.",
+      "explanation": "Breaking even on average means the expected prize equals the $3 paid. P(1 or 2) = 1/3, so k(1/3) = 3 and k = 9.",
       "spr_answers": [
         "9"
       ]
