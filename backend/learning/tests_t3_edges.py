@@ -1,6 +1,5 @@
 """#32 (T3) Desmos graph saves: the size limit at its edge, saves after grading, and other users."""
 import json
-import unittest
 
 from django.core.management import call_command
 from django.test import TestCase
@@ -57,11 +56,8 @@ class GraphEdgeTests(TestCase):
         pk, qs = self.sitting()
         self.assertEqual(self.put(pk, {"question": qs[0]["id"], "graph": graph_of(10_000)}).status_code, 200)
 
-    @unittest.expectedFailure
     def test_a_graph_under_the_limit_saves_over_http(self):
-        """BUG: the site-wide DATA_UPLOAD_MAX_MEMORY_SIZE is 16 KB, so any graph PUT over about 16 KB is refused
-        (400) before save_graph runs. The 200,000-character limit shared with the frame (desmos.js MAX_STATE)
-        can't be reached, and a busy graph between 16 KB and 200 KB is silently lost."""
+        """A graph just under the 200,000-character limit gets past the site-wide 16 KB body cap (fixed in #83)."""
         pk, qs = self.sitting()
         r = self.put(pk, {"question": qs[0]["id"], "graph": graph_of(act_runner.GRAPH_MAX_CHARS - 100)})
         self.assertEqual(r.status_code, 200)
