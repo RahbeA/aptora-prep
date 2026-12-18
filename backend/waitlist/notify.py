@@ -67,6 +67,8 @@ def build_message(signup):
             ("Email", signup.email),
             ("Signed up on", signup.signup_location),
             ("UTM", " / ".join(v for v in (signup.utm_source, signup.utm_medium, signup.utm_campaign) if v)),
+            ("Series", " ep ".join(v for v in (signup.series, signup.ep) if v)),
+            ("Landing page", signup.landing_path),
             ("Referrer", signup.referrer),
             ("Referred by code", signup.referred_by_code),
             ("Time", when),

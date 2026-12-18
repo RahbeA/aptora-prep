@@ -25,6 +25,11 @@ TEXT_FIELDS = [
     "utm_campaign",
     "referrer",
     "referred_by_code",
+    "utm_content",
+    "utm_term",
+    "series",
+    "ep",
+    "landing_path",
     "source_content",
     "source_score",
 ]
