@@ -285,3 +285,4 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · P1b · #26 · Remaining false claims removed site-wide (SAT lessons, Science/Writing, SAT full-length); goal 0 no longer reads as met or NaN%.
 - 2026-12-18 · decision · — · Lane 4's queue is empty, so it drafts ACT Math lessons from rank 64; Lane 5 keeps English and Reading (orchestrator).
 - 2026-12-18 · KM-predict · #30 · Behavior signals (pacing capped per item, blanks as a rate, careless errors only on known skills) and the score predictor with a composite range from summed variances.
+- 2026-12-18 · decision · — · The recommender ships as #44 plus a KM-rec2 follow-up that completes the LAUNCH_PLAN §4 ranking, action ladder and behavior inserts; KM-rec2 goes before content feedback (orchestrator).
