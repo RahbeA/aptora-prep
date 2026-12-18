@@ -6,13 +6,15 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
+from django.http import HttpResponse
 from django.urls import URLPattern, URLResolver, get_resolver, include, path
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.throttling import SimpleRateThrottle
 from rest_framework.views import APIView
 
-from config.security import build_csp, client_ip, production_settings
+from config.security import build_csp, client_ip, csp_allow, production_settings
+from config.settings import _caches
 
 
 class MaintenanceTests(TestCase):
@@ -46,7 +48,16 @@ class _NoPermsView(APIView):
         return Response({"ok": True})
 
 
-urlpatterns = [path("t/no-perms/", _NoPermsView.as_view()), path("", include("config.urls"))]
+@csp_allow(script_src=["'unsafe-eval'"], frame_ancestors=["'self'"])
+def _csp_embed(request):
+    return HttpResponse("embed")
+
+
+urlpatterns = [
+    path("t/no-perms/", _NoPermsView.as_view()),
+    path("t/csp-embed/", _csp_embed),
+    path("", include("config.urls")),
+]
 
 # Every DRF endpoint anyone can call signed out. Adding one? Give it `permission_classes = [AllowAny]`
 # on purpose, add it here, and tell Lane 1.
@@ -59,6 +70,7 @@ PUBLIC_API = {
     "api/auth/me/", "api/auth/signup/", "api/auth/login/", "api/auth/logout/", "api/auth/providers/", "api/auth/google/",
     "api/auth/password/forgot/", "api/auth/password/reset/check/", "api/auth/password/reset/",
     "api/contact/",
+    "api/events/",
     "api/ops/auth/login/", "api/ops/auth/logout/", "api/ops/auth/invite/",
 }
 # Plain Django views: DRF permissions don't apply, so each is public by design.
@@ -86,14 +98,21 @@ class PermissionDefaultsTests(TestCase):
         self.assertEqual(self.client.get("/t/no-perms/").status_code, 200)
 
     def test_public_endpoints_are_exactly_the_listed_ones(self):
-        public_api, plain = set(), set()
+        public_api, plain, unclear = set(), set(), set()
         for route, cb in _routes(get_resolver().url_patterns):
             cls = getattr(cb, "view_class", None) or getattr(cb, "cls", None)
             if cls is not None and issubclass(cls, APIView):
-                if any(p is AllowAny or (isinstance(p, type) and issubclass(p, AllowAny)) for p in cls.permission_classes):
+                perms = list(cls.permission_classes)
+                if cls.get_permissions is not APIView.get_permissions:
+                    unclear.add(f"{route}: overrides get_permissions")
+                elif any(not isinstance(p, type) for p in perms):
+                    unclear.add(f"{route}: composed permission (e.g. A | B) in permission_classes")
+                elif not perms or any(issubclass(p, AllowAny) for p in perms):
                     public_api.add(route)
             else:
                 plain.add(route)
+        # These can't be judged statically; use plain permission classes or extend this test.
+        self.assertEqual(unclear, set(), "Permissions this test can't classify")
         self.assertEqual(public_api, PUBLIC_API, "A DRF endpoint became public or closed; update PUBLIC_API on purpose.")
         self.assertEqual(plain, PUBLIC_PLAIN, "A plain Django view was added or removed; it is public; update PUBLIC_PLAIN.")
 
@@ -133,7 +152,8 @@ class ProductionHeadersTests(TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r["Strict-Transport-Security"], "max-age=31536000")
         csp = r["Content-Security-Policy"]
-        self.assertIn("script-src 'self' 'unsafe-eval' https://www.desmos.com https://apis.google.com", csp)
+        self.assertIn("script-src 'self' https://www.desmos.com https://apis.google.com;", csp)
+        self.assertNotIn("unsafe-eval", csp)
         self.assertNotIn("'unsafe-inline'", csp.split("script-src")[1].split(";")[0])  # no inline scripts
         self.assertIn("https://aptora-demo.firebaseapp.com", csp)
         self.assertIn("frame-ancestors 'none'", csp)
@@ -154,6 +174,20 @@ class ProductionHeadersTests(TestCase):
             r = self.client.get("/healthz")
         self.assertIn("Content-Security-Policy-Report-Only", r.headers)
         self.assertNotIn("Content-Security-Policy", r.headers)
+
+    @override_settings(DEBUG=False, ROOT_URLCONF=__name__, **PROD)
+    def test_per_view_override_adds_sources_to_that_response_only(self):
+        r = self.client.get("/t/csp-embed/", secure=True)
+        csp = r["Content-Security-Policy"]
+        self.assertIn("script-src 'self' https://www.desmos.com https://apis.google.com 'unsafe-eval';", csp)
+        self.assertIn("frame-ancestors 'self'", csp)  # 'none' is replaced, not extended
+        self.assertNotIn("'none' 'self'", csp)
+        self.assertNotIn("unsafe-eval", self.client.get("/t/no-perms/", secure=True)["Content-Security-Policy"])
+
+    def test_report_uri(self):
+        self.assertNotIn("report-uri", production_settings({})["CONTENT_SECURITY_POLICY"])
+        csp = production_settings({"CSP_REPORT_URI": "https://example.invalid/csp"})["CONTENT_SECURITY_POLICY"]
+        self.assertTrue(csp.endswith("; report-uri https://example.invalid/csp"))
 
     def test_csp_never_contains_a_desmos_key(self):
         self.assertNotIn("apiKey", build_csp("x.firebaseapp.com"))
@@ -202,3 +236,12 @@ class ClientIpTests(SimpleTestCase):
 
         with override_settings(REST_FRAMEWORK={**settings.REST_FRAMEWORK, "NUM_PROXIES": 1}):
             self.assertEqual(audit_ip(self.req("6.6.6.6, 203.0.113.5")), "203.0.113.5")
+
+
+class CacheSettingsTests(SimpleTestCase):
+    def test_db_cache_keeps_enough_entries_for_throttles(self):
+        cfg = _caches({}, debug=False)["default"]
+        self.assertEqual(cfg["BACKEND"], "django.core.cache.backends.db.DatabaseCache")
+        self.assertEqual(cfg["OPTIONS"], {"MAX_ENTRIES": 200_000, "CULL_FREQUENCY": 10})
+        self.assertIn("LocMemCache", _caches({}, debug=True)["default"]["BACKEND"])
+        self.assertIn("DatabaseCache", _caches({"DJANGO_CACHE": "db"}, debug=True)["default"]["BACKEND"])

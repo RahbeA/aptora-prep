@@ -53,6 +53,15 @@ jobs:
       - name: No missing migrations
         run: python manage.py makemigrations --check --dry-run
       - run: python manage.py test --noinput
+      # Content validators (no database). The video manifest validator arrives with Lane 5's #22.
+      - name: Validate course content
+        working-directory: .
+        run: |
+          python content/course-map/validate.py
+          if [ -f content/videos/validate_manifest.py ]; then
+            python content/videos/validate_manifest.py
+            (cd content/videos && python -m unittest -v)
+          fi
 
   frontend:
     name: Frontend (tsc, unit tests, build)
