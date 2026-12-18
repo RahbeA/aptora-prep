@@ -1,0 +1,208 @@
+{
+  "unit_id": "ACT-READ-U01",
+  "skill_id": "ACT-READ-U01-S01",
+  "lesson_slug": "act-read-sequence-of-events",
+  "questions": [
+    {
+      "slug": "act-read-u01-s01-check-nora-first",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Order: found letter (March), second letter (May), mother calls Ruth, then waiting on platform (now). Finding the letter is first."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "She found the letter in March, before her reply, the second letter in May, the call and the train."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u01-s01-check-nora-order",
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "trap": "contradicts_text"
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "Reply left in book, then second letter in May, then mother calls library and Ruth, then present: waiting for the train."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "Reply left in book, then six weeks later the second letter, then mother calls library and Ruth, then the platform wait (present)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u01-s01-check-bridge-before",
+      "key": {
+        "sentences": [
+          0,
+          1
+        ],
+        "trap": "contradicts_text"
+      },
+      "solver_a": {
+        "answer": {
+          "sentences": [
+            0,
+            1
+          ]
+        },
+        "work": "AMBIGUOUS: Sentence 0 (foot crushed in 1869) and sentence 1 (his death 'before construction had even begun') both describe events before work started in 1870; either should count, and the format says one sentence is enough. Sentence 0 is the safest single pick."
+      },
+      "solver_b": {
+        "answer": {
+          "sentences": [
+            0
+          ]
+        },
+        "work": "Sentence 0: John Roebling's 1869 injury happened while surveying, before work began in 1870 (sentence 1, his death, would also qualify)."
+      },
+      "agree": true,
+      "notes": "The key accepts sentence 1 or 2. Solver A listed both, and Solver B tapped sentence 1. The grader marks both answers correct."
+    },
+    {
+      "slug": "act-read-u01-s01-check-paper-mistake",
+      "key": {
+        "wrong_step": 1,
+        "fix": "Soak the strips overnight, then blend them into pulp and stir it into a tub of water.",
+        "trap": "contradicts_text"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "The strips were soaked overnight first, then the soggy strips were blended into pulp."
+        },
+        "work": "The passage says the strips soaked overnight on Monday and the soggy strips were blended on Tuesday; the student reversed soaking and blending."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Soak the strips overnight, then blend the soggy strips into pulp."
+        },
+        "work": "The passage says the strips were soaked overnight on Monday and blended when soggy on Tuesday; the student reversed soaking and blending."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u01-s01-check-bridge-after",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Washington fell ill by 1872; afterwards Emily carried his instructions. The injury, death and start of work (1869-1870) came before."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Washington fell ill by 1872; afterward Emily carried his instructions. The other events came before 1872."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u01-s01-mastery-nora-begin",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "It opens on the platform waiting for the train (the present, near the end), then flashes back to March."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "It opens on the train platform (the latest moment in time) and then flashes back to March."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u01-s01-mastery-nora-gap",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "'For six weeks, nothing happened' after she left her reply."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "'For six weeks, nothing happened.'"
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u01-s01-mastery-nora-call",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "The mother called after the May letter invited Nora, and the trip is happening now."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "The call happened after the May letter and before the trip now underway."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u01-s01-mastery-bridge-list",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "1869 injury, 1870 work starts, 1872 Washington ill, 1883 opening."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "John injured 1869; work starts 1870; Washington ill by 1872; bridge opens 1883."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u01-s01-mastery-paper-next",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Right after stirring the pulp in, 'Then came the part...' they slid the screen in and lifted it out level."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Right after the pulp went into the tub, they slid the framed screen in and lifted it out level."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u01-s01-mastery-paper-day",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Pulp and screening happened Tuesday, and the sheets dried over Wednesday and Thursday, so pressing most likely happened Tuesday."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Pulp was made Tuesday and the screening/pressing followed; sheets dried Wednesday and Thursday, so pressing was most likely Tuesday."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
