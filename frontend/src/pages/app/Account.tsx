@@ -377,7 +377,7 @@ function SettingsBody() {
           <button type="button" onClick={() => setDialog(null)} className="btn btn-secondary btn-sm">Keep it</button>
           <button type="button" onClick={remove} disabled={busy} aria-busy={busy} className="btn btn-danger btn-sm">Delete account</button>
         </>}>
-        <p>This permanently deletes your progress, notes, Ask Ace chats and parent connections. It can't be undone. Download your data first if you want a copy.</p>
+        <p>This permanently deletes your progress, notes and parent connections. It can't be undone. Download your data first if you want a copy.</p>
         {user?.has_password === false ? (
           <label className="mt-3 flex flex-col gap-1.5 text-[13px] font-semibold text-navy">Type your email ({user.email}) to confirm
             <input type="email" autoComplete="off" value={pw} onChange={(e) => setPw(e.target.value)} aria-invalid={!!pwErr} className="input h-11" />
@@ -553,7 +553,7 @@ function ParentCard() {
       {d && !d.links.length && !d.invites.length && (
         <p className="text-sm leading-relaxed text-slate-600">No parent is connected. A parent or guardian can create a free parent account and invite <strong className="text-navy">your account email</strong>. You'll see the invite here and choose what to share.</p>
       )}
-      <p className="flex items-center gap-1.5 text-xs text-slate"><Lock className="size-[13px] shrink-0" aria-hidden="true" />Ask Ace chats, notes and individual answers are never shared.</p>
+      <p className="flex items-center gap-1.5 text-xs text-slate"><Lock className="size-[13px] shrink-0" aria-hidden="true" />Notes and individual answers are never shared.</p>
       <Dialog open={!!leaving} title={`Disconnect ${leaving?.parent ?? ""}?`} onClose={() => setConfirm(null)}
         actions={<>
           <button type="button" onClick={() => setConfirm(null)} className="btn btn-secondary btn-sm">Keep it</button>

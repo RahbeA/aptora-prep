@@ -14,7 +14,7 @@ export const privacy = [
   { h: "What we collect", p: "Account details (name, email, grade, exam and target date), learning activity (answers, time spent, mastery), and basic device data for security." },
   { h: "How we use it", p: "To personalize your study plan, show your progress, and improve our content. We do not sell personal data and do not show third-party ads." },
   { h: "Students under 18", p: "Our audience includes minors. We collect only what is needed to provide the service, and students under 13 require verifiable parental consent." },
-  { h: "Parent access", p: "Connected parents see only the categories a student chooses to share. Tutor conversations, notes and individual answers are never shared." },
+  { h: "Parent access", p: "Connected parents see only the categories a student chooses to share. Notes and individual answers are never shared." },
   { h: "Your choices", p: "Download or delete your data from Settings, then Privacy. Deleting an account removes learning history within 30 days." },
   { h: "Contact", p: "Questions about privacy can be sent through the Contact page." },
 ];
