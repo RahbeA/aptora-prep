@@ -19,15 +19,10 @@ const SIZES = [
 ] as const;
 
 /** Console errors and page errors, checked at the end of every test. */
-/** Games post per-skill results to the knowledge endpoint (Lane 6, #18). Until that's deployed it 404s, which the
- * game ignores, so the browser's log line for it isn't an error here; any other failure status still is. */
-const KNOWLEDGE = "/api/knowledge/events/";
-
 function watch(page: Page) {
   const errors: string[] = [];
-  page.on("console", (m) => { if (m.type() === "error" && !m.location().url.includes(KNOWLEDGE)) errors.push(m.text()); });
+  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("response", (r) => { if (r.url().includes(KNOWLEDGE) && r.status() >= 400 && r.status() !== 404) errors.push(`${KNOWLEDGE} ${r.status()}`); });
   return errors;
 }
 

@@ -2,9 +2,8 @@ import { expect, test, type Request } from "@playwright/test";
 import { GRAMMAR_RIGHT, GRAMMAR_WRONG } from "../src/games/quick.ts";
 import { login } from "./helpers";
 
-// C5: a finished game round sends per-skill results to the knowledge model. Needs Django with seed_demo_students.
-// The payload is checked against the browser's request; the server's answer is checked once the knowledge
-// endpoint is deployed (Lane 6). Until then it 404s, which the game must shrug off.
+// C5: a finished game round sends per-skill results to the knowledge model (Lane 6). Needs Django with
+// seed_demo_students. Checks the browser's request and the server's answer.
 const WRONG_SKILLS = new Set(GRAMMAR_WRONG.map(([, skill]) => skill));
 
 test("A or B sends one grammar result per answer when the round ends", async ({ page }) => {
@@ -41,9 +40,6 @@ test("A or B sends one grammar result per answer when the round ends", async ({ 
     expect(Number.isFinite(r.seconds) && r.seconds >= 0).toBe(true);
   }
 
-  const res = await req.response();
-  if (res?.status() === 404) test.info().annotations.push({ type: "note", description: "knowledge endpoint not deployed here; payload checked only" });
-  else expect(res?.status()).toBe(201);
-  // The game is done either way.
+  expect((await req.response())?.status()).toBe(201);
   await expect(page.getByRole("heading", { name: "Time’s up" })).toBeVisible();
 });
