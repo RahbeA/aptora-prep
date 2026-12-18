@@ -1,5 +1,6 @@
 import tempfile
 from pathlib import Path
+from urllib.parse import unquote
 from unittest import mock
 
 from django.conf import settings
@@ -222,6 +223,64 @@ class DevRoutesTests(TestCase):
     def test_dev_routes_served_in_debug(self):
         with override_settings(DEBUG=True, FRONTEND_DIST=self.dist):
             self.assertEqual(self.client.get("/dev/game-kit").status_code, 200)
+
+
+class TrailingSlashTests(TestCase):
+    """SPA pages have one canonical form, without a trailing slash; the other form 301s to it."""
+
+    def setUp(self):
+        self.dist = Path(tempfile.mkdtemp())
+        (self.dist / "app.html").write_text("<!doctype html><div id=root></div>")
+        (self.dist / "_pages").mkdir()
+        (self.dist / "_pages" / "actillion.html").write_text("<!doctype html>actillion")
+        self.settings_ctx = override_settings(FRONTEND_DIST=self.dist)
+        self.settings_ctx.enable()
+        self.addCleanup(self.settings_ctx.disable)
+
+    def location(self, url):
+        # Set PATH_INFO the way a WSGI server does (percent-decoded, latin-1), so "//evil.com/" stays a path
+        # instead of being read as a host by the test client.
+        path, _, query = url.partition("?")
+        r = self.client.get("/", PATH_INFO=unquote(path, encoding="latin-1"), QUERY_STRING=query)
+        return r.status_code, r.headers.get("Location")
+
+    def test_slash_form_redirects_permanently_and_keeps_the_query(self):
+        self.assertEqual(self.location("/actillion/"), (301, "/actillion"))
+        self.assertEqual(self.location("/diagnostics/math/?utm_source=x&ref=abc"),
+                         (301, "/diagnostics/math?utm_source=x&ref=abc"))
+        self.assertEqual(self.location("/about//"), (301, "/about"))
+
+    def test_only_get_and_head_redirect(self):
+        self.assertEqual(self.client.head("/actillion/").status_code, 301)
+        self.assertNotEqual(self.client.post("/actillion/").status_code, 301)
+
+    def test_canonical_forms_are_served(self):
+        self.assertEqual(self.client.get("/actillion").status_code, 200)
+        self.assertEqual(self.client.get("/diagnostics/math?utm_source=x").status_code, 200)
+        self.assertEqual(self.client.get("/").status_code in (200, 404), True)  # "/" is WhiteNoise's; never redirected
+
+    def test_invite_links_are_untouched(self):
+        status, where = self.location("/actillion/f/abc123/")
+        self.assertEqual(status, 302)
+        self.assertTrue(where.startswith("/actillion?from=abc123"), where)
+
+    def test_no_open_redirects(self):
+        # Paths that end like a file name (".com/") never reach spa_page: they 404. The rest must redirect
+        # to a path on this site.
+        for url in ("//evil.com/", "///evil.com/", "/\\evil.com/", "/%5Cevil.com/", "/%09/evil.com/",
+                    "/%2F%2Fevil.com/", "/\\/evil.com/", "/ /evil.com/",
+                    "//evil/", "///evil/", "/\\evil/", "/%5C%5Cevil/", "/%09/evil/", "/%2F%2Fevil/", "/\\/evil/"):
+            status, where = self.location(url)
+            self.assertIn(status, (301, 404), url)
+            if status == 301:
+                self.assertTrue(where.startswith("/"), (url, where))
+                self.assertNotIn(where[1:2], ("/", "\\", "\t", " "), (url, where))
+        self.assertEqual(self.location("//evil/"), (301, "/evil"))
+        self.assertEqual(self.location("/\\/evil/"), (301, "/%5C/evil"))
+
+    def test_encoded_characters_stay_encoded(self):
+        self.assertEqual(self.location("/p%C3%A1gina/"), (301, "/p%C3%A1gina"))
+        self.assertEqual(self.location("/a%3Fb/?c=1"), (301, "/a%3Fb?c=1"))
 
 
 class ClientIpTests(SimpleTestCase):
