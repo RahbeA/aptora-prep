@@ -438,9 +438,9 @@
       ],
       "answer": 0,
       "trap_codes": {
-        "1": "misread_trend",
+        "1": "wrong_feature",
         "2": "wrong_feature",
-        "3": "wrong_axis"
+        "3": "wrong_quantity"
       },
       "explanation": "The vertex is at x = -(-6) / 2 = 3. The parabola opens up, so f falls to the left of x = 3.",
       "feedback": {
@@ -508,7 +508,7 @@
       ],
       "answer": 3,
       "trap_codes": {
-        "0": "misread_data",
+        "0": "wrong_quantity",
         "1": "wrong_feature",
         "2": "wrong_feature"
       },
@@ -536,8 +536,8 @@
       ],
       "answer": 1,
       "trap_codes": {
-        "0": "sign_error",
-        "2": "sign_error",
+        "0": "wrong_feature",
+        "2": "wrong_feature",
         "3": "sign_error"
       },
       "explanation": "The zeros are -2, 1 and 4. Test a point in each gap: f(0) = (2)(-1)(-4) = 8 > 0, so f is positive for -2 < x < 1. f(2) = (4)(1)(-2) < 0, and f(-3) = (-1)(-4)(-7) < 0.",
