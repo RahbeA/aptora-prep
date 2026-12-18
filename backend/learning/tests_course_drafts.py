@@ -163,6 +163,62 @@ class CourseDraftTests(TestCase):
         cards = next(s for s in body["steps"] if s["kind"] == "cards")
         self.assertEqual(cards["count"], 3)  # the deck was published with the lesson
 
+    def test_a_missed_course_map_question_renders_everywhere(self):
+        """Course-map units have no legacy section. Missing one of their questions must not 500 review, the tutor,
+        search, the unit and skill pages, skill practice or the services that score and show sittings."""
+        from learning import services
+        from learning.models import Attempt
+        from learning.publishing import set_lesson_status
+
+        data = lesson(self.slug)
+        data["steps"] = [s for s in data["steps"] if s["kind"] != "desmos"]
+        self.write(data)
+        stats = {}
+        load_drafts(self.root, stats=stats)
+        self.assertEqual(stats, {"new_lessons": 1, "new_questions": 6})
+        load_drafts(self.root, stats=stats)
+        self.assertEqual(stats, {"new_lessons": 0, "new_questions": 0})
+        set_lesson_status(Lesson.all_objects.get(slug=self.slug), "published")
+        user = make_user("missed@example.com")
+        StudyProfile.objects.get_or_create(user=user)
+        self.client.force_login(user)
+        post = lambda url, **body: self.client.post(url, body, content_type="application/json")
+        q = Question.objects.get(slug=f"{self.slug}-q1")
+
+        sid = post("/api/learning/practice/sessions/", mode="question", question=q.id).json()["id"]
+        r = post(f"/api/learning/practice/sessions/{sid}/answer/", question=q.id, choice=(q.answer + 1) % 4)
+        self.assertEqual(r.status_code, 200, r.content[:300])
+        self.assertFalse(r.json()["correct"])
+
+        r = self.client.get("/api/learning/review/")
+        self.assertEqual(r.status_code, 200, r.content[:300])
+        row = next(i for i in r.json()["items"] if i["question"] == q.id)
+        self.assertEqual(row["exam"], "ACT")
+        r = post("/api/learning/tutor/conversations/", kind="mistake", question=q.id)
+        self.assertIn(r.status_code, (200, 201), r.content[:300])
+        convo = self.client.get(f"/api/learning/tutor/conversations/{r.json()['id']}/")
+        self.assertEqual(convo.status_code, 200, convo.content[:300])
+        self.assertTrue(convo.json()["context"]["tag"].startswith("ACT"))
+        from learning.models import TutorConversation
+        from learning.tutor import system_prompt
+
+        self.assertIn("ACT", system_prompt(TutorConversation.objects.get(pk=r.json()["id"])))
+        r = self.client.get("/api/learning/search/", {"q": "pacing"})
+        self.assertEqual(r.status_code, 200, r.content[:300])
+        r = self.client.get("/api/learning/units/act-eng-u90/")
+        self.assertEqual(r.status_code, 200, r.content[:300])
+        self.assertEqual(r.json()["course"]["slug"], "")
+        skill = Skill.objects.get(code=SKILL)
+        r = self.client.get(f"/api/learning/skills/{skill.slug}/")
+        self.assertEqual(r.status_code, 200, r.content[:300])
+        r = post("/api/learning/practice/sessions/", mode="skill", skill=skill.slug)
+        self.assertEqual(r.status_code, 201, r.content[:300])  # a session with no questions is refused with a 400
+
+        a = Attempt.objects.create(user=user, exam="ACT", question_ids=[q.id], answers={str(q.id): q.answer},
+                                   time_limit=60, time_left=60)
+        self.assertEqual(services.runner_payload(a)["questions"][0]["math"], False)
+        self.assertEqual(services.grade(a)["sections"][0]["name"], "English")
+
     def test_reloading_keeps_status_and_updates_content(self):
         self.write(lesson(self.slug))
         load_drafts(self.root)

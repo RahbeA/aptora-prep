@@ -17,7 +17,6 @@ See docs/course-system.md for the data and key shapes.
 """
 from __future__ import annotations
 
-import hashlib
 import math
 import random
 import re
@@ -30,10 +29,29 @@ NO_ANSWER = "No answer"
 # ---------- small helpers ----------
 
 
+def shuffled(q, seed, tag, n, avoid=()):
+    """A layout of n items for one student: a permutation of range(n). Seeded through SECRET_KEY, so the order
+    can't be recomputed from the public question id and seed and walked back to the key. A layout that comes out
+    as one of `avoid` (the original order, or the solved one) is rolled once more; a single re-roll isn't a
+    derangement, so it never forces the answer (with two items either layout can still come up)."""
+    from django.utils.crypto import salted_hmac
+
+    order = list(range(n))
+    rng = random.Random(salted_hmac("aptora.graders.shuffle", f"{tag}:{getattr(q, 'pk', '')}:{seed}").hexdigest())
+    rng.shuffle(order)
+    if n >= 2 and any(order == list(a) for a in avoid):
+        rng.shuffle(order)
+    return order
+
+
 def opaque_ids(q, n, tag):
     """Ids for a question's movable items that say nothing about their position in the key: a keyed hash
     (SECRET_KEY) of the question and index. The same for every student and seed, so the server can map them
-    back without knowing which shuffle the student saw. Always 10000 or more, so a raw index never matches."""
+    back without knowing which shuffle the student saw. Always 10000 or more, so a raw index never matches.
+
+    Keyed by question, not by student (orchestrator decision): the shuffle is secret, so ids say nothing about
+    the key on their own, and a solution one student copies out of a reveal is no worse than that student
+    sharing their answers."""
     from django.utils.crypto import salted_hmac
 
     ids, seen = [], set()
@@ -357,11 +375,10 @@ class Order(Grader):
         return self._label(q, _key(q).get("order"))
 
     def public_data(self, q, seed=""):
-        ids = self._ids(q)
-        items = [(ids[i], t) for i, t in enumerate(_data(q).get("items") or [])]
-        # One plain shuffle. (Avoiding the answer as the start would leak it: with two items it forces it.)
-        random.Random(hashlib.sha256(f"{getattr(q, 'pk', '')}:{seed}".encode()).hexdigest()).shuffle(items)
-        return {**_data(q), "items": [{"id": i, "text": t} for i, t in items]}
+        ids, items = self._ids(q), _data(q).get("items") or []
+        solved = _key(q).get("order") or []
+        layout = shuffled(q, seed, "order", len(items), avoid=(range(len(items)), solved))
+        return {**_data(q), "items": [{"id": ids[i], "text": items[i]} for i in layout]}
 
 
 class Graph(Grader):
@@ -510,11 +527,9 @@ class Match(Grader):
 
     def public_data(self, q, seed=""):
         d = _data(q)
-        ids = self._ids(q)
-        right = [(ids[i], t) for i, t in enumerate(d.get("right") or [])]
-        # One plain shuffle: steering answers off their prompt's row would leak them (and force them with two).
-        random.Random(hashlib.sha256(f"{getattr(q, 'pk', '')}:{seed}:match".encode()).hexdigest()).shuffle(right)
-        return {**d, "right": [{"id": i, "text": t} for i, t in right]}
+        ids, right = self._ids(q), d.get("right") or []
+        layout = shuffled(q, seed, "match", len(right), avoid=(range(len(right)),))
+        return {**d, "right": [{"id": ids[i], "text": right[i]} for i in layout]}
 
     def response_label(self, q, response):
         v = _get(response, "pairs")
