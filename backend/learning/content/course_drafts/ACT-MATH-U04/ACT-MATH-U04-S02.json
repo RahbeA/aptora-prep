@@ -20,7 +20,7 @@
       "kind": "trap",
       "label": "Trap spotlight",
       "title": "Reflecting over the x-axis changes y.",
-      "code": "wrong_axis",
+      "code": "wrong_transform_axis",
       "body": "A reflection over the x-axis flips a point up or down, so its y-coordinate changes sign and its x-coordinate stays. Students often change the coordinate whose letter matches the axis.",
       "wrong": [
         {
@@ -274,7 +274,7 @@
       "trap_codes": {
         "0": "sign_error",
         "2": "sign_error",
-        "3": "wrong_axis"
+        "3": "wrong_transform_axis"
       },
       "explanation": "Left 5 subtracts 5 from x: 2 - 5 = -3. Up 4 adds 4 to y: -3 + 4 = 1.",
       "feedback": {
@@ -330,7 +330,7 @@
       "key": {
         "wrong_step": 1,
         "fix": "Moving right changes x: (1 + 3, -4) = (4, -4).",
-        "trap": "wrong_axis"
+        "trap": "wrong_transform_axis"
       },
       "explanation": "Step 1 is right. Step 2 adds the 3 to y, which would move the point up, not right."
     },
@@ -376,7 +376,7 @@
             1
           ]
         ],
-        "trap": "wrong_axis"
+        "trap": "wrong_transform_axis"
       },
       "explanation": "The x-axis reflection flips y; the y-axis reflection flips x; 180° flips both; y = x swaps the coordinates."
     },
@@ -397,7 +397,7 @@
       ],
       "answer": 2,
       "trap_codes": {
-        "0": "wrong_axis",
+        "0": "wrong_transform_axis",
         "1": "wrong_angle",
         "3": "sign_error"
       },
