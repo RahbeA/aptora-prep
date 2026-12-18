@@ -1,7 +1,7 @@
 import { ArrowRight, Rocket, Timer, Users } from "lucide-react";
 
 const STEPS = [
-  { icon: Timer, title: "7 prompts, 25 seconds each", body: "Math, English and science, the way the ACT and SAT test them." },
+  { icon: Timer, title: "7 prompts, 25 seconds each", body: "Math and English, the way the ACT and SAT test them." },
   { icon: Rocket, title: "Rarer answers fly higher", body: "Name a right answer nobody else thought of and climb toward space." },
   { icon: Users, title: "Race your friends", body: "Send your link and see who climbs highest, every day." },
 ];

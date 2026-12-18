@@ -33,7 +33,10 @@ from .models import (
 
 logger = logging.getLogger(__name__)
 ET = ZoneInfo("America/New_York")
-SECTION_ORDER = ["Math", "English", "Math", "English", "Math", "Science", "Math"]
+# ACT Science is "coming soon" (learning.courses.COMING_SOON_SECTIONS): its slot is Math until it launches.
+# Days already scheduled keep their slots.
+SECTION_ORDER = ["Math", "English", "Math", "English", "Math", "Math", "Math"]
+SPARE_SLOT = 5  # 0-based: the old Science slot, filled with a spare math template like an empty English slot
 ROUNDS = 7
 BANDS = [
     (0, 80, "Troposphere", "Still under the jets. Plenty of sky left."),

@@ -29,10 +29,17 @@ def _questions(lesson, status):
 
 
 def foreign_drafts(lesson):
-    """Draft questions the lesson's steps name that belong to another lesson's skills."""
+    """Draft questions the lesson's steps name that belong to another lesson's skills. An archived draft doesn't
+    count: publishing never brings one back, so there's nothing for its own lesson to publish first."""
     refs = set(question_refs(lesson.steps or []))
-    return sorted(Question.all_objects.filter(slug__in=refs, status=DRAFT).exclude(skill__in=lesson.skills.all())
+    return sorted(Question.all_objects.filter(slug__in=refs, status=DRAFT, archived=False).exclude(skill__in=lesson.skills.all())
                   .values_list("slug", flat=True))
+
+
+def archived_refs(lesson):
+    """Questions the lesson's steps name that are archived: students would get an error on that step."""
+    refs = set(question_refs(lesson.steps or []))
+    return sorted(Question.all_objects.filter(slug__in=refs, archived=True).values_list("slug", flat=True))
 
 
 def unpublishable(lesson):
@@ -40,7 +47,8 @@ def unpublishable(lesson):
     kinds = sorted({s.get("kind") for s in lesson.steps or [] if isinstance(s, dict)
                     and s.get("kind") in BLOCKS and not BLOCKS[s.get("kind")].rendered})
     return [f"The app can't show {k} steps yet." for k in kinds] + [
-        f"Question {s} is a draft; publish its lesson first." for s in foreign_drafts(lesson)]
+        f"Question {s} is a draft; publish its lesson first." for s in foreign_drafts(lesson)] + [
+        f"Question {s} is archived; remove it from the lesson or restore it." for s in archived_refs(lesson)]
 
 
 @transaction.atomic
