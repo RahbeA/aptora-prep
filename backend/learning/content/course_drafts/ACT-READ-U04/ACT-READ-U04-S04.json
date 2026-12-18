@@ -337,11 +337,11 @@
       "kind": "spot_mistake",
       "difficulty": 3,
       "est_seconds": 60,
-      "prompt": "A student sorts the firefly passage into what, how and why. Which step is wrong?",
-      "explanation": "Step 3 is wrong. The passage says \"almost none of the energy is lost as heat,\" which is why it's called cold light.",
+      "prompt": "A student takes notes on the firefly passage. Which note is wrong?",
+      "explanation": "Step 3 is wrong. The passage says \"very little of the energy is given off as heat,\" which is why it's called cold light.",
       "data": {
         "setup": {
-          "quote": "On a summer evening, the blinking of fireflies can look like random sparks, but each flash is a carefully controlled chemical reaction. Inside a firefly's lantern, a compound called luciferin combines with oxygen with the help of an enzyme called luciferase, and the reaction gives off light. Almost none of the energy is lost as heat, which is why the glow is often called cold light; a bulb that worked as efficiently would barely be warm to the touch. The flashes are not random either. In many species, males fly and flash in a pattern of their own, and females answer from the grass after a set delay. Because each species has its own pattern, the flashes work like a signal that only the right partner will answer. Some predatory fireflies even copy the answering flashes of other species to lure males in and eat them."
+          "quote": "On a summer evening, the blinking of fireflies can look like random sparks, but each flash is a carefully controlled chemical reaction. Inside a firefly's lantern, a compound called luciferin combines with oxygen with the help of an enzyme called luciferase, and the reaction gives off light. Very little of the energy is given off as heat, which is why the glow is often called cold light; unlike an old-fashioned bulb, a firefly's lantern stays cool. The flashes are not random either. In many species, males fly and flash in a pattern of their own, and females answer from the grass after a set delay. Because each species has its own pattern, the flashes work like a signal that only the right partner will answer. Some predatory fireflies even copy the answering flashes of other species to lure males in and eat them."
         },
         "steps": [
           {
@@ -353,7 +353,7 @@
             "m": "Luciferin combines with oxygen, helped by the enzyme luciferase."
           },
           {
-            "t": "Energy.",
+            "t": "Heat.",
             "m": "Most of the energy becomes heat, so the lantern is warm."
           },
           {
@@ -364,7 +364,7 @@
       },
       "key": {
         "wrong_step": 2,
-        "fix": "Almost none of the energy becomes heat; it's cold light.",
+        "fix": "Very little of the energy becomes heat; it's cold light.",
         "trap": "contradicts_text"
       }
     },
@@ -376,7 +376,7 @@
       "kind": "mcq",
       "difficulty": 2,
       "est_seconds": 55,
-      "passage": "On a summer evening, the blinking of fireflies can look like random sparks, but each flash is a carefully controlled chemical reaction. Inside a firefly's lantern, a compound called luciferin combines with oxygen with the help of an enzyme called luciferase, and the reaction gives off light. Almost none of the energy is lost as heat, which is why the glow is often called cold light; a bulb that worked as efficiently would barely be warm to the touch. The flashes are not random either. In many species, males fly and flash in a pattern of their own, and females answer from the grass after a set delay. Because each species has its own pattern, the flashes work like a signal that only the right partner will answer. Some predatory fireflies even copy the answering flashes of other species to lure males in and eat them.",
+      "passage": "On a summer evening, the blinking of fireflies can look like random sparks, but each flash is a carefully controlled chemical reaction. Inside a firefly's lantern, a compound called luciferin combines with oxygen with the help of an enzyme called luciferase, and the reaction gives off light. Very little of the energy is given off as heat, which is why the glow is often called cold light; unlike an old-fashioned bulb, a firefly's lantern stays cool. The flashes are not random either. In many species, males fly and flash in a pattern of their own, and females answer from the grass after a set delay. Because each species has its own pattern, the flashes work like a signal that only the right partner will answer. Some predatory fireflies even copy the answering flashes of other species to lure males in and eat them.",
       "prompt": "The detail about predatory fireflies mainly shows that:",
       "choices": [
         "all fireflies flash in the same pattern.",
@@ -521,13 +521,13 @@
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 60,
-      "passage": "On a summer evening, the blinking of fireflies can look like random sparks, but each flash is a carefully controlled chemical reaction. Inside a firefly's lantern, a compound called luciferin combines with oxygen with the help of an enzyme called luciferase, and the reaction gives off light. Almost none of the energy is lost as heat, which is why the glow is often called cold light; a bulb that worked as efficiently would barely be warm to the touch. The flashes are not random either. In many species, males fly and flash in a pattern of their own, and females answer from the grass after a set delay. Because each species has its own pattern, the flashes work like a signal that only the right partner will answer. Some predatory fireflies even copy the answering flashes of other species to lure males in and eat them.",
+      "passage": "On a summer evening, the blinking of fireflies can look like random sparks, but each flash is a carefully controlled chemical reaction. Inside a firefly's lantern, a compound called luciferin combines with oxygen with the help of an enzyme called luciferase, and the reaction gives off light. Very little of the energy is given off as heat, which is why the glow is often called cold light; unlike an old-fashioned bulb, a firefly's lantern stays cool. The flashes are not random either. In many species, males fly and flash in a pattern of their own, and females answer from the grass after a set delay. Because each species has its own pattern, the flashes work like a signal that only the right partner will answer. Some predatory fireflies even copy the answering flashes of other species to lure males in and eat them.",
       "prompt": "The glow of fireflies is called \"cold light\" because:",
       "choices": [
         "fireflies flash only on cold nights.",
         "the light is blue.",
         "luciferin must be kept cold to work.",
-        "almost none of the reaction's energy is lost as heat."
+        "very little of the reaction's energy is given off as heat."
       ],
       "answer": 3,
       "trap_codes": {
@@ -535,7 +535,7 @@
         "1": "not_in_passage",
         "2": "not_in_passage"
       },
-      "explanation": "\"Almost none of the energy is lost as heat, which is why the glow is often called cold light.\"",
+      "explanation": "\"Very little of the energy is given off as heat, which is why the glow is often called cold light.\"",
       "feedback": {
         "0": "The passage describes summer evenings; \"cold\" refers to heat, not weather.",
         "1": "The light's color is never given.",
@@ -550,7 +550,7 @@
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 60,
-      "passage": "On a summer evening, the blinking of fireflies can look like random sparks, but each flash is a carefully controlled chemical reaction. Inside a firefly's lantern, a compound called luciferin combines with oxygen with the help of an enzyme called luciferase, and the reaction gives off light. Almost none of the energy is lost as heat, which is why the glow is often called cold light; a bulb that worked as efficiently would barely be warm to the touch. The flashes are not random either. In many species, males fly and flash in a pattern of their own, and females answer from the grass after a set delay. Because each species has its own pattern, the flashes work like a signal that only the right partner will answer. Some predatory fireflies even copy the answering flashes of other species to lure males in and eat them.",
+      "passage": "On a summer evening, the blinking of fireflies can look like random sparks, but each flash is a carefully controlled chemical reaction. Inside a firefly's lantern, a compound called luciferin combines with oxygen with the help of an enzyme called luciferase, and the reaction gives off light. Very little of the energy is given off as heat, which is why the glow is often called cold light; unlike an old-fashioned bulb, a firefly's lantern stays cool. The flashes are not random either. In many species, males fly and flash in a pattern of their own, and females answer from the grass after a set delay. Because each species has its own pattern, the flashes work like a signal that only the right partner will answer. Some predatory fireflies even copy the answering flashes of other species to lure males in and eat them.",
       "prompt": "According to the passage, a female firefly helps a male of her species find her by:",
       "choices": [
         "glowing as brightly as possible.",
@@ -591,7 +591,7 @@
     },
     {
       "front": "Why are firefly flashes \"cold light\"?",
-      "back": "Almost none of the energy is lost as heat"
+      "back": "Very little of the energy is given off as heat"
     }
   ]
 }
