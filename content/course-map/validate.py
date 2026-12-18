@@ -44,6 +44,13 @@ SKILL_ID = re.compile(r"^(ACT|SAT|BOTH)-(ENG|MATH|READ|SCI|RW)-U(\d{2})-S(\d{2})
 UNIT_ID = re.compile(r"^(ACT|SAT|BOTH)-(ENG|MATH|READ|SCI|RW)-U(\d{2})$")
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 FORM_QUESTION_TOTAL = 2620
+TRAP_COLUMNS = ["trap_code", "test", "section", "skill_ids", "description", "example_wrong_answer",
+                "why_students_fall_for_it"]
+INTERACTIVE_COLUMNS = ["interactive_id", "kind", "name", "skill_ids", "placements", "test", "status", "notes"]
+INTERACTIVE_KINDS = {"simulator", "game"}
+PLACEMENTS = {"lesson", "practice", "unit_review", "reward"}
+INTERACTIVE_STATUSES = {"ready", "needs_wiring", "needs_content", "new_needed"}
+TRAP_CODE = re.compile(r"^[a-z][a-z0-9_]*$")
 
 errors = []
 
@@ -295,6 +302,114 @@ def check_second_pass(ids):
         err("second-pass-diff.csv: rows are not numbered 1..N without gaps")
 
 
+def db_trap_codes():
+    """{code: description} for the trap codes the database loads (the diagnostics plus trap_codes.json)."""
+    base = os.path.join(HERE, "..", "..", "backend", "learning", "content")
+    files = [os.path.join(base, "act", "diagnostic", "act_diagnostic_dx1.json"),
+             os.path.join(base, "sat", "diagnostic", "sat_diagnostic_dx1.json"), os.path.join(base, "trap_codes.json")]
+    if not all(os.path.exists(f) for f in files):
+        return None
+    import json
+    codes = {}
+    for f in files:
+        with open(f, encoding="utf-8") as fh:
+            for k, v in (json.load(fh).get("trap_codes") or {}).items():
+                codes.setdefault(k, v)
+    return codes
+
+
+def test_for(tests):
+    """ACT or SAT when every skill belongs to that test only, otherwise BOTH."""
+    tests = set(tests)
+    return next(iter(tests)) if tests in ({"ACT"}, {"SAT"}) else "BOTH"
+
+
+def check_traps(skills):
+    """traps.csv (CONTENT_PLAN section 7): every database trap code is listed, mapped to real skills."""
+    path = os.path.join(HERE, "traps.csv")
+    if not os.path.exists(path):
+        err("traps.csv is missing")
+        return
+    rows = read("traps.csv", TRAP_COLUMNS)
+    codes = []
+    for r in rows:
+        where = f"traps.csv line {r['_line']}"
+        code = r["trap_code"]
+        if not TRAP_CODE.match(code):
+            err(f"{where}: bad trap_code {code!r}")
+        if code in codes:
+            err(f"{where}: duplicate trap_code {code}")
+        codes.append(code)
+        ids = [s for s in r["skill_ids"].split(";") if s]
+        if not ids:
+            err(f"{where}: {code} has no skill_ids")
+        if len(set(ids)) != len(ids):
+            err(f"{where}: {code} lists a skill twice")
+        missing = [s for s in ids if s not in skills]
+        for s in missing:
+            err(f"{where}: {s} is not in the course map")
+        if ids and not missing:
+            if r["test"] != test_for(skills[s]["test"] for s in ids):
+                err(f"{where}: test {r['test']} doesn't match its skills (ACT, SAT, or BOTH when mixed or shared)")
+            if r["section"] != skills[ids[0]]["section"]:
+                err(f"{where}: section {r['section']} isn't the section of its first skill {ids[0]}")
+        for col in ("description", "example_wrong_answer", "why_students_fall_for_it"):
+            if not r[col].strip():
+                err(f"{where}: empty {col}")
+            if "\u2014" in r[col]:
+                err(f"{where}: em dash in {col}")
+    if codes != sorted(codes):
+        err("traps.csv: rows are not sorted by trap_code")
+    db = db_trap_codes()
+    if db is not None:
+        for c in sorted(set(db) - set(codes)):
+            err(f"traps.csv: database trap code {c} is missing")
+        for r in rows:
+            if r["trap_code"] in db and r["description"] != db[r["trap_code"]]:
+                err(f"traps.csv line {r['_line']}: description differs from the database's for {r['trap_code']}")
+
+
+def check_interactives(skills):
+    """interactives.csv (CONTENT_PLAN section 9): real skills, allowed values, and every skill has an interactive."""
+    path = os.path.join(HERE, "interactives.csv")
+    if not os.path.exists(path):
+        err("interactives.csv is missing")
+        return
+    rows = read("interactives.csv", INTERACTIVE_COLUMNS)
+    seen, covered = set(), set()
+    for r in rows:
+        where = f"interactives.csv line {r['_line']}"
+        iid = r["interactive_id"]
+        if not SLUG.match(iid.replace("_", "-")):
+            err(f"{where}: bad interactive_id {iid!r}")
+        if iid in seen:
+            err(f"{where}: duplicate interactive_id {iid}")
+        seen.add(iid)
+        if r["kind"] not in INTERACTIVE_KINDS:
+            err(f"{where}: kind must be simulator or game")
+        if r["status"] not in INTERACTIVE_STATUSES:
+            err(f"{where}: status must be one of {', '.join(sorted(INTERACTIVE_STATUSES))}")
+        places = [p for p in r["placements"].split(";") if p]
+        if not places or set(places) - PLACEMENTS or len(set(places)) != len(places):
+            err(f"{where}: placements must be one or more of {', '.join(sorted(PLACEMENTS))}")
+        ids = [x for x in r["skill_ids"].split(";") if x]
+        if len(set(ids)) != len(ids):
+            err(f"{where}: {iid} lists a skill twice")
+        if not ids and places != ["reward"]:
+            err(f"{where}: {iid} has no skill_ids (only a reward-only interactive may have none)")
+        missing = [x for x in ids if x not in skills]
+        for x in missing:
+            err(f"{where}: {x} is not in the course map")
+        expected = test_for(skills[x]["test"] for x in ids) if ids and not missing else "BOTH"
+        if not missing and r["test"] != expected:
+            err(f"{where}: test {r['test']} doesn't match its skills (expected {expected})")
+        if not r["name"].strip() or not r["notes"].strip():
+            err(f"{where}: name and notes are required")
+        covered |= set(ids)
+    for sid in sorted(set(skills) - covered):
+        err(f"interactives.csv: skill {sid} has no interactive (add it to one, or to a new_needed row)")
+
+
 def main():
     map_rows = read("course-map.csv", MAP_COLUMNS)
     ids = check_map(map_rows)
@@ -306,13 +421,15 @@ def main():
     sub_codes = check_subskill_crosswalk(read("subskill-crosswalk.csv", SUBSKILL_COLUMNS), ids)
     check_question_map(skills, sub_codes)
     check_second_pass(ids)
+    check_traps(skills)
+    check_interactives(skills)
     if errors:
         print(f"FAIL: {len(errors)} problem(s)")
         for e in errors:
             print(" -", e)
         sys.exit(1)
     print(f"OK: {len(ids)} skills; prerequisites (no cycles, hard prerequisites ranked first), crosswalks, "
-          "question map and second-pass diff all resolve")
+          "question map, second-pass diff, traps and interactives all resolve")
 
 
 if __name__ == "__main__":
