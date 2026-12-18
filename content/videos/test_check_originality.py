@@ -183,6 +183,33 @@ class CourseIds(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertTrue(any(math in e for e in co.equations(text)), co.equations(text))
 
+    def test_free_text_under_an_id_key_is_scanned(self):
+        self.assertEqual(list(co.json_strings({"question": "Solve 2x+5=11"})), ["Solve 2x+5=11"])
+        prose = "Picked something true of a different part of the passage"
+        self.assertEqual(list(co.json_strings({"trap_codes": {"0": prose, "1": "extreme"}})), [prose, "extreme"])
+        self.assertEqual(list(co.json_strings({"skills": ["alg.quadratic", "Two words"]})), ["alg.quadratic", "Two words"])
+
+    def test_a_map_with_non_numeric_keys_is_scanned(self):
+        self.assertEqual(list(co.json_strings({"trap_codes": {"wrong_part": "too_narrow"}})), ["too_narrow"])
+
+    def test_bracketed_ids_are_dropped_unless_math_lies_beyond(self):
+        self.assertEqual(co.drop_course_ids("see the sprint set (u01-s02)."), f"see the sprint set ({co.SEP}).")
+        for math in ("2(u01-s02)", "(u01-s02)+3", "f(u01-s02)"):
+            with self.subTest(math=math):
+                self.assertEqual(co.drop_course_ids(math), math)
+        with tempfile.TemporaryDirectory() as d:  # games.py has "(u01-s02)" in a comment
+            md = Path(d) / "spec.md"
+            md.write_text("See the sprint set (U01-S02) for practice.\n", encoding="utf-8")
+            self.assertEqual(co.scan([str(md)]), [])
+
+    def test_tail_is_capped_at_four_segments(self):
+        self.assertEqual(co.drop_course_ids("act-math-u01-s01-check-radio-a-b"), co.SEP)
+        self.assertEqual(co.drop_course_ids("act-math-u01-s01-check-radio-a-b-c-d"), co.SEP + "-c-d")
+
+    def test_long_id_chains_take_one_pass(self):
+        chain = "/".join(["act-eng-u01"] * 20000)
+        self.assertEqual(co.drop_course_ids(chain), "/".join([co.SEP] * 20000))
+
     def test_ids_in_paths_and_lists_are_dropped(self):
         for text in ("ACT-ENG-U01/ACT-ENG-U01-S03.json", "# BOTH-MATH-U01-S01, U04-S01: name the mistake",
                      "both-math-u01-s01-mastery-3 and act-math-u02-s03-check-q27"):

@@ -43,24 +43,39 @@ ABS_BARS = re.compile(r"\|(?=\S)([^|\n]{1,40}?)(?<=\S)\|")  # |2x - 8| but not a
 RELATION = re.compile(r"<=|>=|!=|=|<|>")
 # Course IDs in prose and code comments (ACT-MATH-U01-S01, BOTH-ENG-U02, U03-S03, ACT-ENG-U01-S01-EXP-01, slugs
 # like act-math-u01-s01-check-radio). Lowercased; once the words are split off, "-u01-s01" would look like math.
-# Never next to math: no operator, =, bracket or word character on either side (x=u01-s02+3 stays math), and a
-# "/" counts only beside a digit or bracket, so paths like act-eng-u01/act-eng-u01-s03.json still match. The tail
-# is at most 4 segments, each starting with a letter (check, mastery, exp, q27) or all digits (01, 5), so it
-# never takes a term like -2x from act-math-u01-s01-2x+5=11.
-_OP = "=<>+*^(\u2212\u00d7\u00b7\u2264\u2265\u2260"
-COURSE_ID = re.compile(rf"(?<![\w{_OP}-])(?<![0-9)]/)"
-                       r"(?:(?:act|sat|both)-[a-z]+-u\d{2}(?:-s\d{2})?|u\d{2}-s\d{2})(?:-(?:[a-z]+\d*|\d{1,3})){0,4}"
-                       rf"(?![\w{_OP}])(?!/[0-9(])")
+# Never next to math: no operator, = or word character on either side (x=u01-s02+3 stays math). Brackets are
+# separators unless math lies beyond them: "(u01-s02)" in prose goes, 2(u01-s02) and (u01-s02)+3 stay. A "/" counts
+# only beside a digit or bracket, unless an ID ends right at it, so paths like act-eng-u01/act-eng-u01-s03.json
+# still go. The tail is at most 4 segments, each starting with a letter (check, mastery, exp, q27) or all digits
+# (01, 5), so it never takes a term like -2x from act-math-u01-s01-2x+5=11.
+_OP = "=<>+*^\u2212\u00d7\u00b7\u2264\u2265\u2260"
+COURSE_ID = re.compile(r"(?:(?:act|sat|both)-[a-z]+-u\d{2}(?:-s\d{2})?|u\d{2}-s\d{2})(?:-(?:[a-z]+\d*|\d{1,3})){0,4}"
+                       rf"(?![\w{_OP}(])(?!/[0-9(])(?!\)[\w{_OP}(])")
+_MATH_SIDE = re.compile(rf"[\w{_OP})-]")  # a character that makes the ID's left neighbour part of math
+
+
+def _left_ok(t, i, prev_end):
+    """Whether an ID starting at t[i] is clear of math on its left (prev_end: where the last dropped ID ended)."""
+    if i == 0:
+        return True
+    c = t[i - 1]
+    if c == "(":
+        return i < 2 or not _MATH_SIDE.match(t[i - 2])
+    if c == "/":
+        return i - 1 == prev_end or i < 2 or t[i - 2] not in "0123456789)"
+    return not _MATH_SIDE.match(c)
 
 
 def drop_course_ids(t):
-    """Course IDs replaced by SEP. Repeats until nothing changes, so in a path the next ID matches once the one
-    before it (ending in a digit, so its "/" looked like division) is gone."""
-    while True:
-        n = COURSE_ID.sub(SEP, t)
-        if n == t:
-            return t
-        t = n
+    """Course IDs replaced by SEP, in one pass."""
+    out, last, prev_end = [], 0, -1
+    for m in COURSE_ID.finditer(t):
+        if _left_ok(t, m.start(), prev_end):
+            out += [t[last:m.start()], SEP]
+            last = prev_end = m.end()
+    return "".join(out) + t[last:]
+
+
 # short words that sit between math in a sentence ("x is 3", "f of x"); longer words split runs anyway
 GLUE = re.compile(r"\b(?:is|of|to|at|by|or|if|an|as|in|on|be|so|it|we|do|no|up|and|the|for|its|are|has)\b")
 UNICODE = {"\u2212": "-", "\u2013": "-", "\u00d7": "*", "\u00b7": "*", "\u2264": "<=", "\u2265": ">=",
@@ -82,19 +97,22 @@ ID_KEYS = frozenset("""trap_codes trap code kind test_format status slug lesson_
 diagnostic template engine skill skills skill_id skill_ids secondary_skill_ids unit_id video_id videos
 interactives behaviors""".split())
 CHOICE = re.compile(r"\d+")
+TOKEN = re.compile(r"[\w.:-]{1,80}")  # one ID, slug or code: no spaces
+
+
+def _is_token(x):
+    return isinstance(x, str) and TOKEN.fullmatch(x) is not None
 
 
 def _is_ids(v):
-    """An ID value: a string, a list of strings, or a choice-to-code map like a lesson's trap_codes {"0": "too_narrow"}.
-    Anything else under an ID key (a code-to-explanation map like the diagnostics' trap_codes, or a future
-    "question": {"stem": ...}) is reader text and gets scanned."""
-    if isinstance(v, str):
-        return True
+    """An ID value: a token, a list of tokens, or a choice-to-code map like a lesson's trap_codes {"0": "too_narrow"}.
+    Anything else under an ID key is reader text and gets scanned: prose ("question": "Solve 2x + 5 = 11"), a
+    code-to-explanation map like the diagnostics' trap_codes, or a future "question": {"stem": ...}."""
     if isinstance(v, list):
-        return all(isinstance(x, str) for x in v)
+        return all(_is_token(x) for x in v)
     if isinstance(v, dict):
-        return all(CHOICE.fullmatch(k) and isinstance(x, str) for k, x in v.items())
-    return False
+        return all(CHOICE.fullmatch(k) and _is_token(x) for k, x in v.items())
+    return _is_token(v)
 
 
 def json_strings(o, skip=ID_KEYS):
