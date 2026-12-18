@@ -158,9 +158,14 @@ railway variable list --service "<staging web service>" --environment staging --
 Optional variables the app reads:
 - `FIREBASE_PROJECT_ID`, `FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_APP_ID` (Google sign-in in `/app`);
 - `RESEND_API_KEY`, `WAITLIST_NOTIFY_EMAILS` (signup alerts, unchanged from today);
-- `DEFAULT_FROM_EMAIL`.
+- `DEFAULT_FROM_EMAIL`;
+- `KNOWLEDGE_SEED_SINCE` (diagnostic-seeded starting levels; see B6c for its value and format).
 
-The site starts without them.
+The site starts without them. To check the seed setting (one value only):
+
+```sh
+railway variable list --service "$WEB" --kv | grep '^KNOWLEDGE_SEED_SINCE='
+```
 
 The new build sends HSTS (one year) and redirects HTTP to HTTPS. The site is already HTTPS-only on Railway, so nothing changes for visitors.
 
@@ -455,6 +460,36 @@ Run it after this deploy, and again after any later deploy that changes the BKT 
    It must print `ok True finished True`, the student count and the same summary line.
 
 **If it fails:** it records `ok False` with the error and raises. The site keeps working: students rebuilt before the error keep their new knowledge, the rest keep what they had. Send me the error. Running it again is safe: it gives the same result every time.
+
+### B6c. Diagnostic-seeded starting levels: `KNOWLEDGE_SEED_SINCE` (dashboard)
+
+This setting turns on starting skill levels from the ACT diagnostic (`docs/knowledge-model.md`, section 4a). Only diagnostics submitted at or after it seed. While it's unset, seeding is off.
+
+**Recommendation:** set it to the time this release goes live, and don't run an extra backfill for it:
+- Existing students' estimates don't move without new activity. Their older diagnostics never seed, and `knowledge_backfill` gives them the same rows as before.
+- New diagnostics seed from then on.
+
+B6b's `knowledge_backfill` still runs as written. On the first cutover there are no students yet, so it changes nothing. Later, with the setting at the deploy time, a backfill also leaves existing students as they were, because their diagnostics predate it.
+
+To seed existing students as well, set an earlier time and run `knowledge_backfill` (B6b). Their scores will move once. This is Rahbe's decision.
+
+**Changing it needs a redeploy.** The value is read when the app starts. Setting it with `--skip-deploys` does nothing until the next deploy or restart:
+
+```sh
+railway variable set "KNOWLEDGE_SEED_SINCE=2026-12-28T09:00:00-05:00" --service "$WEB"   # this redeploys
+```
+
+The value must be an ISO date and time **with an offset**:
+- for example `2026-12-28T09:00:00-05:00` (Eastern), or `2026-12-28T14:00:00Z`;
+- a date alone, a time with no offset, or an impossible date logs a warning and leaves seeding off.
+
+Check it in the **Railway shell**:
+
+```sh
+python manage.py shell -c 'from knowledge.seed import seed_since; print("seeding from", seed_since())'
+```
+
+It prints the time, or `None` (off).
 
 ### B7. Go live (Railway shell, laptop)
 

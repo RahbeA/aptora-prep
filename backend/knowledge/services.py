@@ -67,22 +67,33 @@ def params_for(codes):
     return {c: rows.get(c, bkt.Params()) for c in codes}
 
 
+def priors(user, codes, params=None):
+    """{code: starting p_known} for skills with no row yet, as of now: the ACT diagnostic seed (knowledge/seed.py)
+    for skills the diagnostic didn't test, else p_init."""
+    from .seed import priors as seeded
+
+    codes = list(codes)
+    return seeded(user, codes, params or params_for(codes))
+
+
 def p_known_map(user, codes=None):
-    """{code: p_known} for the given skills (all course-map skills by default). Unseen skills sit at p_init."""
+    """{code: p_known} for the given skills (all course-map skills by default). Unseen skills sit at their prior."""
     codes = list(codes) if codes is not None else list(content.skills())
     stored = dict(SkillKnowledge.objects.filter(user=user, skill__in=codes).values_list("skill", "p_known"))
-    params = params_for([c for c in codes if c not in stored])
-    return {c: stored[c] if c in stored else params[c].p_init for c in codes}
+    start = priors(user, [c for c in codes if c not in stored])
+    return {c: stored[c] if c in stored else start[c] for c in codes}
 
 
-def _lock_rows(user, codes, params):
-    """Create missing rows at p_init, then lock every row (in code order, so concurrent writers can't deadlock)."""
+def _lock_rows(user, codes, params, start=None):
+    """Create missing rows at their prior (or at `start[code]`, given by rebuild_user), then lock every row (in code
+    order, so concurrent writers can't deadlock)."""
+    start = start or priors(user, codes, params)  # the same queries every time, whether rows exist or not
     SkillKnowledge.objects.bulk_create(
-        [SkillKnowledge(user=user, skill=c, p_known=params[c].p_init) for c in codes], ignore_conflicts=True)
+        [SkillKnowledge(user=user, skill=c, p_known=start[c]) for c in codes], ignore_conflicts=True)
     return {r.skill: r for r in SkillKnowledge.objects.select_for_update().filter(user=user, skill__in=codes).order_by("skill")}
 
 
-def apply_observations(user, observations):
+def apply_observations(user, observations, start=None):
     """Fold observations into knowledge, in order. `observations`: [(code, correct, difficulty, choices, weight)]
     or the same with a sixth item, `ceiling`: an observation with a ceiling can't raise p_known above it (it
     never lowers a value already above it either; wrong answers still count). Each skill's row is locked once,
@@ -92,7 +103,7 @@ def apply_observations(user, observations):
         return {}
     params = params_for(codes)
     with transaction.atomic():
-        rows = _lock_rows(user, codes, params)
+        rows = _lock_rows(user, codes, params, start)
         for code, correct, difficulty, choices, weight, *rest in observations:
             row = rows[code]
             new = bkt.update(row.p_known, correct, params[code], difficulty=difficulty, choices=choices, weight=weight)
@@ -297,7 +308,7 @@ def _replayable_answers(user):
     standalone = Q(attempt__isnull=True) & ~Q(source__in=ATTEMPT_SOURCES)
     graded = Q(attempt__status=Attempt.Status.SUBMITTED)
     return list(Answer.objects.filter(user=user).filter(standalone | graded)
-                .select_related("question").prefetch_related("question__secondary_skills").order_by("created_at", "pk"))
+                .select_related("question", "attempt").prefetch_related("question__secondary_skills").order_by("created_at", "pk"))
 
 
 def rebuild_user(user, dry_run=False):
@@ -317,8 +328,12 @@ def rebuild_user(user, dry_run=False):
         events = list(SkillEvent.objects.filter(user=user, applied=True).select_related("round").order_by("created_at", "id"))
         timeline = sorted([((a.created_at, 0, a.pk), a) for a in answers] + [((e.created_at, 1, e.pk), e) for e in events],
                           key=lambda t: t[0])
-        observations = []
+        observations, first_at = [], {}
         for _, item in timeline:
+            # When live applies it: a sitting's answers at its submit, the rest as they're saved. A skill's row
+            # is created (and its starting value decided) at its first one.
+            when = item.attempt.submitted_at if getattr(item, "attempt_id", None) and item.attempt.submitted_at else item.created_at
+            before = len(observations)
             if isinstance(item, SkillEvent):
                 if content.is_skill(item.skill):
                     # Older rows have no `choices`: decide it the way live play does for a client that sent none.
@@ -329,12 +344,20 @@ def rebuild_user(user, dry_run=False):
                 tags = content.question_tags(item.question)
                 if tags is not None:
                     observations.extend(tag_observations(tags, item.correct))
+            for o in observations[before:]:
+                first_at[o[0]] = min(first_at.get(o[0], when), when)
         skills = len({o[0] for o in observations})
         if not dry_run:
+            from .seed import forget, priors_at
+
+            # Before the delete: priors_at locks the diagnostics (seed write), and apply_attempt takes the
+            # diagnostic's lock before knowledge rows, so the same order here can't deadlock.
+            start = priors_at(user, first_at, params_for(list(first_at)))
             SkillKnowledge.objects.filter(user=user).delete()
             AppliedAnswer.objects.filter(answer__user=user).delete()
             AppliedAnswer.objects.bulk_create([AppliedAnswer(answer_id=a.pk) for a in answers])
-            apply_observations(user, observations)
+            apply_observations(user, observations, start=start)
+            forget(user)
     return {"answers": len(answers), "events": len(events), "skills": skills}
 
 

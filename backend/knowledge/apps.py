@@ -12,3 +12,7 @@ class KnowledgeConfig(AppConfig):
 
         request_started.connect(content.start_request, dispatch_uid="knowledge-content-start")
         request_finished.connect(content.end_request, dispatch_uid="knowledge-content-end")
+
+        from .seed import seed_since
+
+        seed_since()  # parse KNOWLEDGE_SEED_SINCE once at startup: a bad value logs a warning and turns seeding off
