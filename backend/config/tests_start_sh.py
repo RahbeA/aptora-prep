@@ -73,9 +73,16 @@ class StartScriptTests(SimpleTestCase):
                               FAIL="apply_skill_crosswalk")
         self.assertEqual(r.returncode, 0)
         i = calls.index("import_course_map")
-        self.assertEqual(calls[i:i + 3], ["import_course_map", "apply_skill_crosswalk", "import_video_manifest"])
+        self.assertEqual(calls[i:i + 3], ["import_course_map", "import_video_manifest", "apply_skill_crosswalk"])
         self.assertGreater(i, calls.index("load_sat_diagnostic"))
         self.assertIn("STARTUP WARNING: 'manage.py apply_skill_crosswalk' failed", r.stderr)
+
+    def test_crosswalk_runs_after_the_loaders_without_the_course_map_importer(self):
+        r, calls = self.start(COMMANDS="migrate apply_skill_crosswalk")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertNotIn("import_course_map", calls)
+        self.assertGreater(calls.index("apply_skill_crosswalk"), calls.index("load_sat_diagnostic"))
+        self.assertTrue(calls[-1].startswith("gunicorn"))
 
     def test_video_manifest_needs_its_file(self):
         _, calls = self.start(COMMANDS="import_course_map apply_skill_crosswalk import_video_manifest")
@@ -83,8 +90,9 @@ class StartScriptTests(SimpleTestCase):
         self.assertNotIn("import_video_manifest", calls)
 
     def test_skip_content_import(self):
-        _, calls = self.start(COMMANDS="import_course_map", SKIP_CONTENT_IMPORT="1")
+        _, calls = self.start(COMMANDS="import_course_map apply_skill_crosswalk", SKIP_CONTENT_IMPORT="1")
         self.assertNotIn("import_course_map", calls)
+        self.assertNotIn("apply_skill_crosswalk", calls)
 
     def test_cutover_hold_touches_nothing(self):
         r, calls = self.start(CUTOVER_HOLD="1")

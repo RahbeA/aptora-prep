@@ -31,7 +31,9 @@ COPY content/ content/
 COPY scripts/ scripts/
 COPY --from=frontend /app/frontend/dist frontend/dist
 COPY deploy/start.sh deploy/start.sh
-RUN chmod +x deploy/start.sh
+# Railway cron services run this instead of start.sh (docs/scheduled-jobs.md).
+COPY deploy/cron.sh deploy/cron.sh
+RUN chmod +x deploy/start.sh deploy/cron.sh
 
 # collectstatic needs a key to import settings; this one is only used at build time.
 RUN cd backend && DJANGO_SECRET_KEY=build-only DJANGO_DEBUG=1 python manage.py collectstatic --noinput \

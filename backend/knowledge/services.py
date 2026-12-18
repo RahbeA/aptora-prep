@@ -127,6 +127,15 @@ def belongs_to_attempt(answer):
     return bool(answer.attempt_id) or answer.source in ATTEMPT_SOURCES
 
 
+def _answered(answer):
+    """False for a row that holds no answer: a sitting's Desmos graph saved before (or without) a pick is an Answer
+    with choice None, no text and only {"desmos": ...} as its response. It must not count as a wrong answer."""
+    if answer.choice is not None or (answer.text or "").strip():
+        return True
+    response = answer.response if isinstance(answer.response, dict) else {}
+    return any(k != "desmos" for k in response)
+
+
 def apply_answers(answers):
     """Apply graded learning.Answers that aren't in the AppliedAnswer ledger yet, oldest first, and record them
     there. Answers on questions without a course-map skill are recorded too (nothing to apply).
@@ -143,6 +152,8 @@ def apply_answers(answers):
         AppliedAnswer.objects.bulk_create([AppliedAnswer(answer_id=a.pk) for a in fresh])
         by_user = {}
         for a in fresh:
+            if not _answered(a):  # ledgered anyway, so it's never looked at again
+                continue
             tags = content.question_tags(a.question)
             if tags is not None:
                 by_user.setdefault(a.user_id, (a.user, []))[1].extend(tag_observations(tags, a.correct))
