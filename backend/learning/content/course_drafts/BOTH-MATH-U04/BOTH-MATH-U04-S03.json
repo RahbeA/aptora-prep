@@ -84,9 +84,9 @@
               "(4x + 7)(4x - 7)"
             ],
             [
-              "x^2 - 2x - 24",
+              "x^2 - 4x - 32",
               "trinomial",
-              "(x + 4)(x - 6)"
+              "(x + 4)(x - 8)"
             ]
           ]
         }
@@ -113,37 +113,37 @@
       "title": "Two numbers: product c, sum b.",
       "setup": {
         "lines": [
-          "Which expression is equivalent to x^2 - 2x - 24?",
-          "A. (x - 4)(x + 6)",
-          "B. (x - 8)(x + 3)",
-          "C. (x + 4)(x - 6)",
-          "D. (x - 4)(x - 6)"
+          "Which expression is equivalent to x^2 - 4x - 32?",
+          "A. (x - 4)(x + 8)",
+          "B. (x - 16)(x + 2)",
+          "C. (x + 4)(x - 8)",
+          "D. (x - 4)(x - 8)"
         ]
       },
       "steps": [
         {
-          "t": "Product -24, so opposite signs.",
-          "m": "pairs: 1 and 24, 2 and 12, 3 and 8, 4 and 6"
+          "t": "Product -32, so opposite signs.",
+          "m": "pairs: 1 and 32, 2 and 16, 4 and 8"
         },
         {
-          "t": "Which pair differs by 2?",
-          "m": "4 and 6"
+          "t": "Which pair differs by 4?",
+          "m": "4 and 8"
         },
         {
-          "t": "The sum is -2, so the larger gets the minus.",
-          "m": "+4 and -6"
+          "t": "The sum is -4, so the larger gets the minus.",
+          "m": "+4 and -8"
         },
         {
           "t": "Check by multiplying.",
-          "m": "x^2 - 6x + 4x - 24 = x^2 - 2x - 24"
+          "m": "x^2 - 8x + 4x - 32 = x^2 - 4x - 32"
         },
         {
           "t": "Check the traps.",
-          "m": "A has the signs flipped (sum +2). B has sum -5. D has product +24."
+          "m": "A has the signs flipped (sum +4). B has sum -14. D has product +32."
         },
         {
           "t": "Answer",
-          "m": "C. (x + 4)(x - 6)"
+          "m": "C. (x + 4)(x - 8)"
         }
       ]
     },
@@ -637,7 +637,7 @@
       "back": "(x + 2)(x + 7)"
     },
     {
-      "front": "Does x^2 + 25 factor over the reals?",
+      "front": "Does x^2 + 36 factor over the reals?",
       "back": "No"
     },
     {
