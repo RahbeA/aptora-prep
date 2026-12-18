@@ -590,16 +590,29 @@ class Video(models.Model):
         return isinstance(value, str) and re.fullmatch(cls.ID_PATTERN, value) is not None
 
 
+class PublishedDeckManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(status=Lesson.Status.PUBLISHED)
+
+
 class FlashDeck(models.Model):
+    """`status` works like Lesson.status: a draft lesson's deck is a draft too, hidden from students' flashcards
+    and search, listed in ops. Existing decks default to published."""
+
     slug = models.SlugField(unique=True)
     name = models.CharField(max_length=80)
     icon = models.CharField(max_length=40, default="layers")
     meta = models.CharField(max_length=120, blank=True)
     order = models.PositiveSmallIntegerField(default=0)
     console_edited = models.BooleanField(default=False)
+    status = models.CharField(max_length=10, choices=Lesson.Status.choices, default=Lesson.Status.PUBLISHED, db_index=True)
+
+    objects = PublishedDeckManager()
+    all_objects = models.Manager()
 
     class Meta:
         ordering = ["order"]
+        base_manager_name = "all_objects"
 
     def __str__(self):
         return self.name

@@ -4,7 +4,7 @@ import json
 
 from django.test import TestCase
 
-from learning.models import Lesson, LessonProgress, StudyProfile
+from learning.models import FlashCard, FlashDeck, Lesson, LessonProgress, StudyProfile
 from learning.tests import load_content, make_user
 
 
@@ -58,6 +58,24 @@ class LessonStatusTests(TestCase):
         Lesson.all_objects.create(chapter=self.lesson.chapter, slug=slug, title="Long", status=Lesson.Status.DRAFT)
         self.assertEqual(Lesson.all_objects.get(slug=slug).status, "draft")
         self.assertFalse(Lesson.objects.filter(slug=slug).exists())
+
+    def test_a_draft_deck_stays_out_of_flashcards_and_search(self):
+        from ops.content import tree_payload
+
+        deck = FlashDeck.all_objects.create(slug="act-eng-u90-s01", name="Draft deck", status="draft")
+        FlashCard.objects.create(deck=deck, key="c1", front="Zebrafront", back="Zebraback")
+        self.assertEqual(deck.status, "draft")
+        self.assertTrue(FlashDeck.all_objects.filter(pk=deck.pk).exists())
+        self.assertFalse(FlashDeck.objects.filter(pk=deck.pk).exists())
+        cards = json.dumps(self.client.get("/api/learning/flashcards/").json())
+        self.assertNotIn("Zebrafront", cards)
+        self.assertNotIn("act-eng-u90-s01", cards)
+        self.assertEqual(self.client.get("/api/learning/search/", {"q": "Zebrafront"}).json()["groups"], [])
+        entry = next(e for e in _walk(tree_payload()) if isinstance(e, dict) and e.get("key") == "act-eng-u90-s01")
+        self.assertEqual(entry["status"], "draft")
+        FlashDeck.all_objects.filter(pk=deck.pk).update(status="published")  # (only Rahbe does this)
+        self.assertIn("act-eng-u90-s01", [d["slug"] for d in self.client.get("/api/learning/flashcards/").json()["decks"]])
+        self.assertTrue(self.client.get("/api/learning/search/", {"q": "Zebrafront"}).json()["groups"])
 
 
 def _walk(x):

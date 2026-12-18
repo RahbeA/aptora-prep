@@ -42,7 +42,7 @@ def get_live(kind, key):
     if kind == "question":
         return Question.all_objects.filter(slug=key).first()
     if kind == "deck":
-        return FlashDeck.objects.filter(slug=key).first()
+        return FlashDeck.all_objects.filter(slug=key).first()
     if kind == "game":
         return key if key in BANK_GAMES else None
     return None
@@ -139,7 +139,7 @@ def validate(kind, data, key=None, new=False):
         errs += validate_steps(steps, BlockContext(
             lambda slug: Question.objects.filter(slug=slug).exists(),
             trap_exists=lambda c: TrapCode.objects.filter(code=c).exists(),
-            deck_exists=lambda d: FlashDeck.objects.filter(slug=d).exists(),
+            deck_exists=lambda d: FlashDeck.all_objects.filter(slug=d).exists(),
             skill_exists=lambda k: Skill.objects.filter(slug=k).exists()))
     elif kind == "question":
         req("prompt", "Prompt")
@@ -251,7 +251,7 @@ def apply(kind, key, data, new=False):
         obj.console_edited = True
         obj.save()
     elif kind == "deck":
-        deck = FlashDeck.objects.get(slug=key)
+        deck = FlashDeck.all_objects.get(slug=key)
         deck.name, deck.meta, deck.icon, deck.console_edited = data["name"], data.get("meta", ""), data.get("icon") or "layers", True
         deck.save()
         keep = []
@@ -363,8 +363,8 @@ def tree_payload():
                     for sk in dom.skills.all()]})
             secs.append({"key": sec.slug, "label": f"{sec.title or sec.name}", "draft": ("section", sec.slug) in drafts, "domains": doms})
         exams.append({"exam": exam, "label": exam.upper(), "sections": secs})
-    decks = [{"key": d.slug, "label": d.name, "count": d.n, "draft": ("deck", d.slug) in drafts}
-             for d in FlashDeck.objects.annotate(n=Count("cards", filter=Q(cards__archived=False)))]
+    decks = [{"key": d.slug, "label": d.name, "count": d.n, "draft": ("deck", d.slug) in drafts, "status": d.status}
+             for d in FlashDeck.all_objects.annotate(n=Count("cards", filter=Q(cards__archived=False)))]
     games = [{"key": slug, "label": name, "bank": slug in BANK_GAMES, "count": GameItem.objects.filter(game=slug).count(),
               "draft": ("game", slug) in drafts} for slug, name, *_ in GAMES]
     return {"exams": exams, "decks": decks, "games": games, "drafts": len(drafts)}
