@@ -876,7 +876,9 @@ def _own_test(request, pk):
 
 class ActTestCatalogView(ActTestView):
     def get(self, request):
-        return Response({"forms": act_runner.catalog(request.user)})
+        from billing.gating import full_test_access
+
+        return Response({"forms": act_runner.catalog(request.user), "access": full_test_access(request.user)})
 
 
 class ActTestStartSerializer(serializers.Serializer):

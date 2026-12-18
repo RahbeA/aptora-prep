@@ -1,0 +1,87 @@
+"""Pro gating wired into the ACT practice tests (billing/gating.py, learning/act_runner.start)."""
+from datetime import timedelta
+
+from django.core.management import call_command
+from django.test import TestCase
+from django.utils import timezone
+
+from accounts.models import Profile
+from learning.models import Attempt, StudyProfile
+from learning.tests import load_content, make_user
+
+from .models import Subscription
+
+BASE = "/api/learning/act-tests/"
+
+
+class FullTestGatingTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        load_content()
+        call_command("load_act_forms", form="A01", verbosity=0)
+
+    def setUp(self):
+        self.user = make_user("gate@example.com")
+        StudyProfile.objects.get_or_create(user=self.user)
+        self.client.force_login(self.user)
+
+    def start(self, section=None):
+        body = {"form": "A01", **({"section": section} if section else {})}
+        return self.client.post(f"{BASE}start/", body, content_type="application/json")
+
+    def finish_open(self):
+        Attempt.objects.filter(user=self.user, status=Attempt.Status.IN_PROGRESS).update(
+            status=Attempt.Status.SUBMITTED, submitted_at=timezone.now())
+
+    def access(self):
+        return self.client.get(BASE).json()["access"]
+
+    def test_free_gets_one_full_test_then_an_upgrade_prompt(self):
+        self.assertTrue(self.access()["can_start_full"])
+        self.assertEqual(self.start().status_code, 201)
+        self.finish_open()
+        r = self.start()
+        self.assertEqual((r.status_code, r.json()["code"]), (403, "pro_required"))
+        self.assertIn("one full-length practice test", r.json()["detail"])
+        self.assertEqual(Attempt.objects.filter(user=self.user, kind=Attempt.Kind.FULL_LENGTH).count(), 1)
+        a = self.access()
+        self.assertEqual((a["can_start_full"], a["full_tests_started"], a["free_full_tests"], a["pro"]), (False, 1, 1, False))
+
+    def test_an_abandoned_free_test_does_not_give_a_second_one(self):
+        self.assertEqual(self.start().status_code, 201)
+        Attempt.objects.filter(user=self.user).update(started_at=timezone.now() - timedelta(days=30))  # never finished
+        r = self.start()
+        self.assertEqual(r.status_code, 200)  # it resumes the open one instead
+        self.assertTrue(r.json()["resumed"])
+
+    def test_a_started_test_stays_open_even_after_the_free_one_is_used(self):
+        """A sitting begun before gating (or before Pro lapsed) can always be resumed."""
+        first = self.start().json()["id"]
+        self.finish_open()
+        Attempt.objects.create(user=self.user, kind=Attempt.Kind.FULL_LENGTH, exam="act",
+                               practice_form=Attempt.objects.get(pk=first).practice_form, time_limit=60, time_left=60)
+        r = self.start()
+        self.assertEqual((r.status_code, r.json()["resumed"]), (200, True))
+
+    def test_section_tests_are_not_gated(self):
+        self.start()
+        self.finish_open()
+        self.assertEqual(self.start("act-math").status_code, 201)
+
+    def test_founding_100_counts_as_pro(self):
+        Profile.objects.filter(user=self.user).update(founding_100=True)
+        self.start()
+        self.finish_open()
+        self.assertEqual(self.start().status_code, 201)
+        self.assertTrue(self.access()["can_start_full"])
+
+    def test_a_paid_subscription_counts_as_pro_and_a_lapsed_one_does_not(self):
+        sub = Subscription.objects.create(user=self.user, stripe_customer_id="cus_g", stripe_subscription_id="sub_g",
+                                          status="active", current_period_end=timezone.now() + timedelta(days=10))
+        self.start()
+        self.finish_open()
+        self.assertEqual(self.start().status_code, 201)
+        self.finish_open()
+        sub.status = "canceled"
+        sub.save()
+        self.assertEqual(self.start().status_code, 403)
