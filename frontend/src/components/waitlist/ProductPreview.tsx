@@ -14,9 +14,18 @@ const tabs = [
 type Tab = (typeof tabs)[number]["name"];
 type Test = "ACT" | "SAT";
 
+// SAT lessons come after launch, so the SAT view shows practice and the diagnostic, never a lesson.
 const data = {
-  ACT: { course: "ACT Mathematics", done: 42, lesson: "Functions: reading a graph", next: "Geometry: similar triangles", topics: [["Algebra", 82], ["Functions", 55], ["Geometry", 30], ["Statistics", 12]] },
-  SAT: { course: "SAT Reading and Writing", done: 35, lesson: "Punctuation: commas and clauses", next: "Craft and structure: words in context", topics: [["Grammar and Punctuation", 74], ["Information and Ideas", 48], ["Craft and Structure", 26], ["Expression of Ideas", 10]] },
+  ACT: {
+    course: "ACT Mathematics", done: 42, current: "Continue learning", lesson: "Functions: reading a graph", nextLabel: "Recommended next lesson", next: "Geometry: similar triangles",
+    activity: ["Finished a 10-question practice set", "Completed a lesson", "Reviewed 3 missed questions"], tip: "One lesson today keeps your plan on track.",
+    topics: [["Algebra", 82], ["Functions", 55], ["Geometry", 30], ["Statistics", 12]],
+  },
+  SAT: {
+    course: "SAT Reading and Writing", done: 35, current: "Continue practicing", lesson: "Punctuation: commas and clauses", nextLabel: "Recommended next practice", next: "Craft and structure: words in context",
+    activity: ["Finished a 10-question practice set", "Took the SAT diagnostic", "Reviewed 3 missed questions"], tip: "One practice set today keeps your plan on track.",
+    topics: [["Grammar and Punctuation", 74], ["Information and Ideas", 48], ["Craft and Structure", 26], ["Expression of Ideas", 10]],
+  },
 } as const;
 
 function Topics({ test }: { test: Test }) {
@@ -93,7 +102,7 @@ function Panel({ tab, test }: { tab: Tab; test: Test }) {
     <div className="grid gap-3 md:grid-cols-[1.3fr_1fr]">
       <div className="space-y-3">
         <div className="rounded-xl bg-blue-deep p-5 text-white">
-          <p className="text-sm text-blue-100">Continue learning</p>
+          <p className="text-sm text-blue-100">{d.current}</p>
           <p className="mt-1 font-display text-xl font-bold">{d.lesson}</p>
           <div className="mt-4 h-2 rounded-full bg-white/25">
             <div className="h-full rounded-full bg-white" style={{ width: `${d.done}%` }} />
@@ -101,13 +110,13 @@ function Panel({ tab, test }: { tab: Tab; test: Test }) {
           <p className="mt-2 text-sm">{d.course}: {d.done}% complete</p>
         </div>
         <div className={box}>
-          <p className="text-sm text-slate">Recommended next lesson</p>
+          <p className="text-sm text-slate">{d.nextLabel}</p>
           <p className="mt-1 font-display font-semibold">{d.next}</p>
         </div>
         <div className={box}>
           <p className="font-display font-semibold">Recent activity</p>
           <ul className="mt-2 space-y-2 text-sm">
-            {["Finished a 10-question practice set", "Completed a lesson", "Reviewed 3 missed questions"].map((a) => (
+            {d.activity.map((a) => (
               <li key={a} className="flex items-center gap-2">
                 <CheckCircle2 className="size-4 shrink-0 text-green-600" aria-hidden="true" />
                 {a}
@@ -121,7 +130,7 @@ function Panel({ tab, test }: { tab: Tab; test: Test }) {
         <Topics test={test} />
         <div className="mt-4 flex items-center gap-2 rounded-xl bg-sky p-2">
           <Ace className="w-14 shrink-0" />
-          <p className="text-sm">One lesson today keeps your plan on track.</p>
+          <p className="text-sm">{d.tip}</p>
         </div>
       </div>
     </div>

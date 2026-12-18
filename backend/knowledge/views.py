@@ -1,20 +1,14 @@
 """Knowledge API. Every view sets its permissions explicitly (the project default is changing)."""
 from rest_framework import status
 from rest_framework.authentication import SessionAuthentication
-from rest_framework.permissions import BasePermission, IsAuthenticated
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
 from rest_framework.views import APIView
 
+from config.permissions import IsStudent
+
 from . import content, services
-
-
-class IsStudent(BasePermission):
-    message = "This area is for student accounts."
-
-    def has_permission(self, request, view):
-        profile = getattr(request.user, "profile", None)
-        return not profile or profile.role != "parent"
 
 
 class EventsThrottle(UserRateThrottle):
@@ -54,3 +48,37 @@ class StateView(APIView):
         if test not in content.TESTS:
             return Response({"detail": "test must be ACT or SAT."}, status=status.HTTP_400_BAD_REQUEST)
         return Response(services.test_view(request.user, test))
+
+
+class BehaviorView(APIView):
+    """GET ?test=ACT|SAT: behavior flags per section, with the evidence behind each."""
+
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [IsAuthenticated, IsStudent]
+
+    def get(self, request):
+        from .behavior import behavior_flags
+
+        test = (request.query_params.get("test") or "").upper()
+        if test not in content.TESTS:
+            return Response({"detail": "test must be ACT or SAT."}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(behavior_flags(request.user, test))
+
+
+class PredictedScoreView(APIView):
+    """GET ?form=A01 (optional): the Aptora predicted ACT score, its range, and the top skills per section."""
+
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [IsAuthenticated, IsStudent]
+
+    def get(self, request):
+        from . import predictor
+
+        test = (request.query_params.get("test") or "ACT").upper()
+        if test != "ACT":
+            return Response({"detail": "Predicted scores are ACT only for now (no SAT practice forms yet)."},
+                            status=status.HTTP_404_NOT_FOUND)
+        try:
+            return Response(predictor.predict(request.user, request.query_params.get("form") or None))
+        except predictor.NoReferenceForm as e:
+            return Response({"detail": str(e)}, status=status.HTTP_404_NOT_FOUND)
