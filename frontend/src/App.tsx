@@ -68,11 +68,11 @@ const OpsControl = lazy(() => import("./pages/ops/Control"));
 const OpsAdmins = lazy(() => import("./pages/ops/Admins"));
 const OpsSettings = lazy(() => import("./pages/ops/Settings"));
 const Auth = lazy(() => import("./pages/Auth"));
-const DesignSystem = lazy(() => import("./pages/dev/Showcase").then((m) => ({ default: m.DesignSystem })));
-const GameKit = lazy(() => import("./games/Gallery"));
-// Dev builds only: its fixtures carry answer keys for the example questions.
+// /dev/* pages exist in dev builds only (production 404s them; the backend does too). CourseKit's fixtures carry answer keys.
+const DesignSystem = import.meta.env.DEV ? lazy(() => import("./pages/dev/Showcase").then((m) => ({ default: m.DesignSystem }))) : null;
+const GameKit = import.meta.env.DEV ? lazy(() => import("./games/Gallery")) : null;
 const CourseKit = import.meta.env.DEV ? lazy(() => import("./pages/dev/CourseKit")) : null;
-const States = lazy(() => import("./pages/dev/Showcase").then((m) => ({ default: m.States })));
+const States = import.meta.env.DEV ? lazy(() => import("./pages/dev/Showcase").then((m) => ({ default: m.States }))) : null;
 
 export const pageTitle = (pathname: string) => titleFor(pathname, (slug) => findPost(slug)?.title);
 
@@ -153,9 +153,9 @@ export default function App() {
 
         {/* System */}
         <Route path={paths.maintenance} element={<Maintenance />} />
-        <Route path={paths.designSystem} element={<DesignSystem />} />
-        <Route path={paths.states} element={<States />} />
-        <Route path={paths.gameKit} element={<GameKit />} />
+        {DesignSystem && <Route path={paths.designSystem} element={<DesignSystem />} />}
+        {States && <Route path={paths.states} element={<States />} />}
+        {GameKit && <Route path={paths.gameKit} element={<GameKit />} />}
         {CourseKit && <Route path={paths.courseKit} element={<CourseKit />} />}
         {/* Admin console (separate admin accounts with two-factor) */}
         <Route path="/ops" element={<Navigate to="/ops/analytics" replace />} />

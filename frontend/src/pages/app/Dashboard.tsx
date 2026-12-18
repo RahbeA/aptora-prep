@@ -152,7 +152,7 @@ function DashboardBody() {
         ) : (
           <Link to={`${paths.onboarding}?step=2`} className="flex flex-col justify-center gap-1 rounded-[20px] border-[1.5px] border-dashed border-slate-400 bg-white p-5 text-navy hover:border-slate-500">
             <span className="font-display text-[17px] font-bold">Add your test date</span>
-            <span className="text-[13px] text-slate">Your plan paces itself to finish two weeks before test day.</span>
+            <span className="text-[13px] text-slate">See a countdown to test day here.</span>
           </Link>
         )}
       </div>
