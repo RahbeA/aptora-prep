@@ -392,6 +392,17 @@ class CanceledIsFinalTests(Base):
         self.assertTrue(has_pro(self.user))
 
 
+class NewSubscriptionClockTests(Base):
+    def test_a_new_subscription_is_not_judged_by_the_old_ones_timestamps(self):
+        t = int(time.time())
+        self.hook(sub_event(self.user, eid="a", created=t + 100))
+        self.hook(sub_event(self.user, eid="b", kind="customer.subscription.deleted", status="canceled", created=t + 101))
+        ev = sub_event(self.user, eid="c", kind="customer.subscription.created", created=t)
+        ev["data"]["object"]["id"] = "sub_2"
+        self.assertEqual(self.hook(ev).json()["result"], "applied")
+        self.assertTrue(has_pro(self.user))
+
+
 class DuplicateSubscriptionTests(Base):
     def second(self, eid="evt_2", status="active"):
         ev = sub_event(self.user, eid=eid, kind="customer.subscription.created", status=status, created=int(time.time()) + 5)
