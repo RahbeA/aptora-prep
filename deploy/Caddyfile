@@ -1,5 +1,7 @@
 # One domain for the site and the API, with automatic HTTPS.
 # Adjust /srv/aptora to wherever you put the project.
+# Run Django with NUM_PROXIES=1 behind this (2 if Cloudflare is in front), or every client looks like
+# 127.0.0.1 to throttles and the audit log. See README "Other hosts".
 aptoraprep.com {
 	encode gzip zstd
 

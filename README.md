@@ -85,7 +85,11 @@ with one and scale workers via `WEB_CONCURRENCY` once the cutover is done.
 ### Other hosts
 
 `deploy/Caddyfile` is still here for a plain VPS: build `frontend/dist`, run
-`deploy/start.sh` (or `gunicorn config.wsgi`), and point Caddy at it.
+`deploy/start.sh` (or `gunicorn config.wsgi`), and point Caddy at it. **Set `NUM_PROXIES=1` behind Caddy.**
+Without it (the default off Railway is `0`) every request appears to come from `127.0.0.1`, so per-IP limits
+(sign-in throttles, the parent-code guess cap) treat all visitors as one address and the audit log loses
+real IPs. Caddy's `reverse_proxy` appends the client address to `X-Forwarded-For`, which is the one hop
+Django then trusts. Use `2` if another proxy (e.g. Cloudflare) sits in front of Caddy.
 
 ## Accounts
 

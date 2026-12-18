@@ -1,3 +1,4 @@
+import time
 from datetime import timedelta
 from unittest import mock
 
@@ -297,6 +298,30 @@ class GuessCountTests(Base):
         self.assertEqual(JoinGuessCount.objects.get(key=f"u:{self.student.id}").count, linking.FAILS_PER_USER)
 
 
+class Round4Tests(Base):
+    def test_a_valid_invite_link_works_even_after_the_guess_cap(self):
+        token = self.code()["token"]
+        for _ in range(linking.FAILS_PER_USER):
+            self.post(self.student, "/api/family/join/", code="ZZZZZZ")
+        r = self.post(self.student, "/api/family/join/", code=self.code()["code"])
+        self.assertEqual((r.status_code, r.json()["code"]), (429, "too_many"))
+        self.assertIn("invite link", r.json()["detail"])
+        self.assertEqual(self.post(self.student, "/api/family/join/", token=token, accept=True, share=SHARE).status_code, 200)
+        # A bad token still counts and is still capped.
+        self.assertEqual(self.post(self.student, "/api/family/join/", token="garbage" * 4).status_code, 429)
+
+    def test_the_database_allows_one_active_link_per_parent_and_student(self):
+        from django.db import IntegrityError, transaction
+
+        ParentLink.objects.create(parent=self.parent, student=self.student, email=self.student.email, student_name="J",
+                                  status=ParentLink.Status.ACTIVE)
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            ParentLink.objects.create(parent=self.parent, student=self.student, email=self.student.email, student_name="J",
+                                      status=ParentLink.Status.ACTIVE)
+        ParentLink.objects.create(parent=self.parent, student=self.student, email=self.student.email, student_name="J",
+                                  status=ParentLink.Status.ENDED)  # ended rows don't count
+
+
 class ConcurrentGuessTests(TransactionTestCase):
     """Run against Postgres: the row locks are what make the cap hold."""
 
@@ -361,3 +386,50 @@ class ConcurrentGuessTests(TransactionTestCase):
         a.start(), b.start()
         a.join(), b.join()
         self.assertEqual(outcome, {"ok": True})
+
+
+class ConcurrentAcceptTests(TransactionTestCase):
+    """Accepting an email invite and joining with the code at the same moment made two ACTIVE links in 13 of
+    20 review runs. Both views now lock the student row first, so exactly one connection results. The accept is
+    held open (inside its transaction, after saving) while the join arrives, so the race happens every time."""
+
+    def test_invite_accept_and_code_join_at_once_make_one_link(self):
+        import threading
+
+        from django.db import connection
+        from django.test import Client
+
+        parent = make_user("p@example.com", "parent", "Dana")
+        student = make_user("s@example.com", "student", "Jordan")
+        pc = Client()
+        pc.force_login(parent)
+        pc.post("/api/family/invites/", {"name": "Jordan", "email": student.email}, content_type="application/json")
+        code = pc.get("/api/family/code/").json()["code"]
+        invite = ParentLink.objects.get(parent=parent)
+        saved, codes, real_notify = threading.Event(), {}, linking_views.notify
+
+        def slow_notify(*a, **k):
+            if threading.current_thread().name == "accept":
+                saved.set()  # the invite is ACTIVE but not committed yet
+                time.sleep(1.0)
+            return real_notify(*a, **k)
+
+        def go(name, url, body, wait=None):
+            try:
+                c = Client()
+                c.force_login(student)
+                if wait:
+                    wait.wait(10)
+                codes[name] = c.post(url, body, content_type="application/json").status_code
+            finally:
+                connection.close()
+
+        threads = [threading.Thread(target=go, name="accept", args=("accept", f"/api/family/parents/{invite.id}/accept/", {"share": SHARE})),
+                   threading.Thread(target=go, name="join", args=("join", "/api/family/join/", {"code": code, "accept": True, "share": SHARE}, saved))]
+        with mock.patch.object(linking_views, "notify", slow_notify):
+            for t in threads:
+                t.start()
+            for t in threads:
+                t.join()
+        self.assertEqual(ParentLink.objects.filter(parent=parent, student=student, status=ParentLink.Status.ACTIVE).count(), 1)
+        self.assertEqual(codes, {"accept": 200, "join": 400})  # the join sees the connection; no 500 from the backstop

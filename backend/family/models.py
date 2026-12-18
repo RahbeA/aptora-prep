@@ -47,6 +47,11 @@ class ParentLink(models.Model):
     class Meta:
         ordering = ["created_at", "id"]
         indexes = [models.Index(Upper("email"), name="parentlink_email_upper_idx")]  # email__iexact lookups
+        constraints = [
+            # Backstop for the student-row lock in JoinView / ParentActionView: one active link per pair.
+            models.UniqueConstraint(fields=["parent", "student"], condition=models.Q(status="active"),
+                                    name="parentlink_one_active_per_pair"),
+        ]
 
     def __str__(self):
         return f"{self.parent.email} → {self.email} ({self.status})"

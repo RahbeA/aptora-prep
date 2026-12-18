@@ -246,6 +246,8 @@ def _preview_name(user):
 
 
 BAD_JOIN = "That code or link doesn't work. Check the code, or ask your parent for a new one."
+TOO_MANY = ("Too many wrong codes today. Ask your parent to send you their invite link (it still works), or try "
+            "a code again tomorrow.")
 
 
 class JoinView(StudentSideView):
@@ -266,14 +268,17 @@ class JoinView(StudentSideView):
         if not getattr(getattr(user, "profile", None), "email_verified", False):
             return Response({"detail": "Verify your email before connecting to a parent."}, status=403)
         ip = client_ip(request)
-        if not linking.reserve(user.id, ip):  # counts this attempt; given back below if the code is right
-            return Response({"detail": "Too many tries. Ask your parent for their invite link, or try again tomorrow.",
-                             "code": "too_many"}, status=429)
         token = request.data.get("token")
-        parent = linking.parent_from_token(token) if token else linking.parent_for(linking.normalize(request.data.get("code")))
-        if parent:
-            linking.release(user.id, ip)
-        else:
+        # A valid signed invite link can't be guessed, so it never counts and is never capped.
+        parent = linking.parent_from_token(token) if token else None
+        if parent is None:
+            if not linking.reserve(user.id, ip):  # counts this attempt; given back below if the code is right
+                return Response({"detail": TOO_MANY, "code": "too_many"}, status=429)
+            if not token:
+                parent = linking.parent_for(linking.normalize(request.data.get("code")))
+            if parent:
+                linking.release(user.id, ip)
+        if parent is None:
             record(request, "family.join_failed", target_type="user", target_id=user.id, risk=False,
                    after={"via": "link" if token else "code"})
             return Response({"detail": BAD_JOIN, "code": "bad_code"}, status=400)
@@ -313,6 +318,8 @@ class ParentActionView(StudentSideView):
     @transaction.atomic
     def post(self, request, pk, action):
         user = request.user
+        # The student row first, as JoinView does: one accept at a time per student, in one lock order.
+        User.objects.select_for_update(no_key=True).filter(pk=user.pk).first()
         link = get_object_or_404(ParentLink.objects.select_for_update().select_related("parent"), pk=pk)
         name = user.first_name or "Your student"
         if action in ("accept", "decline"):
