@@ -9,6 +9,7 @@ export type AssessmentRow = {
   status: "done" | "progress" | "new" | "soon";
   result: string;
   to?: string;
+  cta?: string;
   start?: "sat" | "act";
 };
 export type Assessments = {

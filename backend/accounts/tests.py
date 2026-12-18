@@ -1,4 +1,5 @@
 import re
+from datetime import date
 
 from django.contrib.auth import get_user_model
 from django.core import mail
@@ -23,7 +24,8 @@ class AuthFlowTests(TestCase):
         return self.c.post(url, data, format="json", HTTP_X_CSRFTOKEN=token)
 
     def signup(self, **over):
-        data = dict(role="student", first_name="Jordan", email="Jordan@Example.com", password=STRONG, grade="11th", agree=True)
+        data = dict(role="student", first_name="Jordan", email="Jordan@Example.com", password=STRONG, grade="11th", agree=True,
+                    birth_month=3, birth_year=date.today().year - 16)
         data.update(over)
         return self.post("/api/auth/signup/", **data)
 

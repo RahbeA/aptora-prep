@@ -4,6 +4,7 @@ import { diagnostics, type Diagnostic, type DiagnosticQuestion } from "../../dia
 import type { Table } from "../../diagnostics/types";
 import { track } from "../../lib/analytics";
 import { recordContentSource } from "../../lib/source";
+import { paths } from "../../routes";
 import { Ace, type AceMood } from "../Ace";
 import { PageShell } from "../PageShell";
 import { WaitlistForm } from "../waitlist/WaitlistForm";
@@ -43,7 +44,7 @@ export function DiagnosticPage({ d }: { d: Diagnostic }) {
   }
 
   return (
-    <PageShell back={{ href: "/diagnostics/", label: "All diagnostics" }}>
+    <PageShell back={{ href: paths.diagnostics, label: "All diagnostics" }}>
       <div ref={top} className="sheet min-h-[70svh] scroll-mt-16 bg-gradient-to-b from-white to-sky">
         <div className="wrap py-8 sm:py-12">
           {phase === "intro" && <Intro d={d} onStart={start} />}
@@ -468,7 +469,7 @@ function Results({ d, picks, onRetake }: { d: Diagnostic; picks: (number | null)
         <p className="text-sm text-slate">Try another subject:</p>
         <div className="flex flex-wrap justify-center gap-2">
           {others.map((o) => (
-            <a key={o.slug} href={`/diagnostics/${o.slug}/`} className="btn btn-secondary min-h-10! text-sm!">
+            <a key={o.slug} href={paths.diagnostic(o.slug)} className="btn btn-secondary min-h-10! text-sm!">
               {o.title}
             </a>
           ))}

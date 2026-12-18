@@ -61,7 +61,11 @@ The backfill reconciles against it. A rolled-back answer rolls back its knowledg
   - Once `interactives.csv` lists the game, every `skill` must be mapped to it.
   - `correct` must be a boolean.
   - `seconds` must be a finite number of 0 or more (JSON `1e400`, `Infinity` and `NaN` are rejected); it is capped at 600.
-  - `choices` must be 0 (typed) or 2 to 6. It defaults to 2.
+  - `choices` is optional and must be 0 (typed) or 2 to 6. The server decides the value used (`services.GAME_CHOICES`), because fewer options means a bigger guess and weaker evidence, and a client must not inflate it:
+    - games with a fixed option count use that count (A or B: 2), whatever the client sends;
+    - games whose items have up to n options (duplicates removed) use the smaller of the client's value and n;
+    - a game missing from the map counts as 2;
+    - 0 (typed) is refused for games without typed answers, which today is all of them.
   - Any bad result rejects the whole round.
 - **Caps:**
   - At most 60 results per round.
@@ -174,19 +178,45 @@ All access to skills, prerequisites, question tags and game mappings goes throug
 | `skills_for_test("ACT"\|"SAT")` | That test's own skills plus every BOTH skill |
 | `prerequisites(code)` | Every edge as `Prerequisite(skill, prerequisite, strength)` |
 | `hard_prerequisites(code)` | The codes of the hard prerequisites |
-| `question_tags(question)` | `QuestionTags(primary, secondary, difficulty 1-5, choices, trap_codes, desmos_able, est_seconds, test_format)`, or `None` if the question has no course-map skill yet |
+| `question_tags(question)` | `QuestionTags(primary, secondary, difficulty 1-5, choices, trap_codes, desmos_able, est_seconds, test_format)`, or `None` if the question has no course-map skill yet. `test_format` is the exam the question was written for, `ACT` or `SAT`, never `BOTH`. That is the same rule K0 uses (`question_exam`). |
+| `est_seconds(tags, test, section)` | The tag, else the section's official pace (`DEFAULT_SECONDS`) |
 | `game_skills(game)` | The set of skills a game is mapped to, or `None` if it isn't mapped yet |
 | `clear_cache()` | Drops cached content |
 
-**Today (`SOURCE = "fixtures"`).** `FixtureProvider` reads exact copies of `course-map.csv`, `prerequisites.csv` and `question-skill-map.csv` in `backend/knowledge/fixtures/`.
+**Fixtures.** `FixtureProvider` reads exact copies of `course-map.csv`, `prerequisites.csv` and `question-skill-map.csv` in `backend/knowledge/fixtures/`.
 - `content/` is not in the Docker image, which is why the copies exist.
 - `manage.py sync_knowledge_fixtures` refreshes them, and a test fails if they drift from `content/course-map/`.
 - Question tags join `question-skill-map.csv` (by `Question.slug`) with fields `learning.Question` already has: `difficulty`, `kind`, `choices` and `distractors` (the trap codes).
 - `desmos_able` and `est_seconds` are `None` until K0.
-- `test_format` is the primary skill's `test`.
 - Game mappings come from `interactives.csv` once Lane 5 adds it. Until then any non-whole-test course-map skill is accepted.
 
-**After K0 (`SOURCE = "db"`).** `DatabaseProvider` reads the K0 tables and exposes the same attributes. It is a stub today, because it will be written against K0's merged field names. Switching needs no data migration, because rows are keyed on the same codes.
+**Source selection (`SOURCE = "db"`, the default).** `provider()` returns `DatabaseProvider` when K0's schema exists, `import_course_map` has loaded course-map skills, **and** `apply_skill_crosswalk` has tagged the questions: no question that `question-skill-map.csv` maps may have a null `map_skill`. Between the two importers, or if the crosswalk failed, the database would tag nothing (the reviewer saw a composite of 17 instead of 32). So the fixtures stay the source, and the log says how many questions are untagged. Otherwise it falls back to `FixtureProvider`, which covers a fresh database, the test database and a branch without K0. `SOURCE = "fixtures"` forces the CSVs.
+- Secondary skills come from one bulk map built with the provider. A caller that `prefetch_related("secondary_skills")` (the predictor and behavior collection do) is read from its prefetch instead, so questions newer than the cache cost no extra query each.
+- Deploy order: the loaders (`load_act_diagnostic` and others) run before `apply_skill_crosswalk` on every boot, so questions they recreate get tagged again. #34's `deploy/start.sh` already runs loaders, then `import_course_map`, then `apply_skill_crosswalk`. A `map_skill` id the provider hasn't seen is looked up once and remembered, a miss included.
+- The choice and the data are cached per process for `CACHE_SECONDS` (300). The importers run in their own process, so web workers pick up a new import within five minutes without a restart. `content.clear_cache()` drops the cache at once in the current process (tests use it).
+- Knowledge tests that build questions from CSV slugs force fixtures in `setUpModule`.
+- `tests_db_provider.py` runs only when K0's fields exist. It imports the course map and the A01 crosswalk and checks that the DB provider matches the fixtures exactly:
+  - 271 skills and whole-test flags;
+  - 214 prerequisite edges, with legacy edges ignored;
+  - tags for all 131 A01 questions;
+  - the same prediction.
+
+**`DatabaseProvider` (K0, as merged in #20):**
+
+| Data | Where it comes from |
+|---|---|
+| Skills | `Skill` rows with `code` not null (62 legacy rows have none). Section from `Skill.section_code`, unit from `Skill.domain.code`, whole-test from `Skill.is_whole_test` or `Domain.is_whole_test`. |
+| Prerequisites | `SkillPrerequisite.skill` / `.prerequisite` / `.strength` (DB columns `from_skill_id` / `to_skill_id`), where both ends have a code. The table also holds 41 legacy edges. |
+| Question skill | `Question.map_skill.code`, not `Question.skill` (that stays the legacy app skill) |
+| Secondary skills | `Question.secondary_skills` with a code |
+| Other question tags | `desmos_able`, `est_seconds` (null until Lane 5 tags them; see `est_seconds()`), `test_format` (ACT or SAT, filled from the exam; the fixtures now follow the same rule) |
+| Trap codes | `Question.distractors` |
+| Difficulty | easy/medium/hard, mapped to 2/3/4 |
+| Game mappings | No table exists for `interactives.csv`, so they still come from the fixture copy |
+
+For the recommender, two things still to note:
+- The skill-to-lesson link is `Skill.lesson_slug`.
+- Only videos with `status == "published"` count as available.
 
 ### What K0 must provide (Lane 2)
 
@@ -203,13 +233,97 @@ The original request:
 | Trap codes | Stay in `Question.distractors` (`{"<choice index>": code}`) |
 | Difficulty | 1-5, or keep `easy`/`medium`/`hard` |
 
-What K0 (#20, in review) does, and what the `DatabaseProvider` PR will read:
+What K0 (#20, merged) provides, and what `DatabaseProvider` reads:
 - **Question skill:** K0 keeps `Question.skill_id` as it is and adds `Question.map_skill_id` (FK to the course-map `Skill`). The provider reads `map_skill_id`, not `skill_id`.
 - **Prerequisites:** `SkillPrerequisite(skill, prerequisite, strength)`, filtered on `skill__code__isnull=False`.
 - **Units:** `Domain.code` is the unit. `Domain.is_whole_test` marks U90/U99.
 - **Difficulty:** stays `easy`/`medium`/`hard`, mapped to 2/3/4.
+- **Legacy rows:** skills need `code__isnull=False`, because 62 legacy rows have no code. `SkillPrerequisite` also holds 41 legacy edges, so filter on both ends having a code. The attributes are `skill`/`prerequisite`/`strength`; the DB columns are `from_skill_id`/`to_skill_id`.
+- **Sections and whole-test:** section is `Skill.section_code`. Whole-test is `Skill.is_whole_test` or `Domain.is_whole_test`.
+- **`test_format`:** K0 fills it from the exam, so it is ACT or SAT, never BOTH. The fixture provider now does the same (`question_exam`).
+- **Tags still null:** `desmos_able` and `est_seconds` stay null until Lane 5 tags them. Pacing uses the section's official pace instead, and the Desmos flags skip untagged items.
+- **Recommender inputs:** the lesson for a skill is `Skill.lesson_slug`. Only `Video.status == "published"` counts as available.
+- **Game mappings:** no DB table exists for `interactives.csv`, so the CSV fixture stays.
+- **Where the provider lives:** `DatabaseProvider` (with `SOURCE = "db"` and fallback to the fixtures) shipped in [KM-db] after K0 merged.
 
-## 6. Not now
+## 6. Behavior signals (`knowledge/behavior.py`)
+
+`GET /api/knowledge/behaviors/?test=ACT|SAT` returns the flags per section, with the evidence behind each one. The flags are the fixed list from CONTENT_PLAN section 8.
+
+**Evidence.** The student's most recent 200 answers on that test:
+- **Sittings:** any answer with an `attempt`, or source `diagnostic`, `full_length` or `section`.
+- **Timed practice:** practice answers that carry `time_ms`.
+- **Excluded:** untimed practice, other tests' questions (by `test_format`), and whole-test skills.
+- **Blanks in ACT-DX1:** ACT-DX1 writes an answer row only when a choice is picked. So in a submitted diagnostic, questions from served modules that have no row count as blanks.
+
+**Expected time.** A question's `est_seconds`. Until Lane 5 tags it (null everywhere today), the section's official pace from `content.DEFAULT_SECONDS` is used instead:
+
+| Test | Section | Format | Seconds per question |
+|---|---|---|---|
+| ACT | English | 50 questions in 35 min | 42 |
+| ACT | Math | 45 questions in 50 min | 67 |
+| ACT | Reading | 36 questions in 40 min | 67 |
+| ACT | Science | 40 questions in 40 min | 60 |
+| SAT | RW | 54 questions in 64 min | 71 |
+| SAT | Math | 44 questions in 70 min | 95 |
+
+| Flag | Rule (per section) |
+|---|---|
+| `pacing_too_slow` | At least 10 timed answers, and Σ actual / Σ expected ≥ 1.25, with each item's time capped at 3× its expected time |
+| `pacing_too_fast` | At least 10 timed answers, ratio ≤ 0.6, and accuracy under 70% |
+| `blanks_left` | 2 or more blanks (neither test penalizes a guess) that are at least 5% of the section's items |
+| `careless_errors` | At least 8 "should get it" items, where the item's skill has `p_known` ≥ 0.7 (an easy miss on a weak skill is weakness, not carelessness); at least 3 misses; miss rate ≥ 20% |
+| `trap_prone` | The same trap code (from `Question.distractors`) picked 3 or more times |
+| `desmos_underused` | At least 5 `desmos_able = true` items with recorded Desmos use, used on under 30% of them |
+| `desmos_overused` | At least 5 `desmos_able = false` items with recorded use, used on 50% or more of them |
+| `passage_time_overrun` | 2 or more passages (3+ timed questions each, in one sitting) taking ≥ 1.5× their expected time (item times capped as for pacing) |
+
+**Desmos flags need two things that don't exist yet:**
+- The `desmos_able` tag, which is null until Lane 5 fills it.
+- A per-answer record of Desmos use, `Answer.response["desmos_used"]` (bool). This is requested from Lane 2's runner.
+
+Untagged items are skipped, so these two flags stay off until both exist.
+
+**Capped item time.** `time_ms` comes from the client and has no upper bound, so one question left open in an idle tab could flag a whole section (9 × 60 s plus 1 × 3600 s is a 6.2× ratio). Each item therefore counts for at most `ITEM_TIME_CAP = 3` times its expected seconds, and the pacing ratio leaves out the single slowest item (by capped/expected). With K0's per-question `est_seconds`, one idle 300-second item would otherwise still decide a 10-item section (9 × 30 s plus that item is 2.05×). Lane 2 has also been asked to put a `max_value` on `time_ms`.
+
+**Acceptance:** a student who averages 1.5× `est_seconds` on ACT Math gets `pacing_too_slow` for MATH, with `time_ratio` 1.5.
+
+## 7. Score predictor (`knowledge/predictor.py`)
+
+`GET /api/knowledge/predicted-score/?form=A01` is labeled "Aptora predicted score". It carries a note that it is an estimate on the ACT 1-36 scale and not an official ACT score (decision 11). It is ACT only, because there are no SAT practice forms yet.
+
+**Reference form.** `form` if given, else A01, else the first ACT form with active English, Math and Reading score tables.
+
+**P(correct) per question:**
+- `P = p_eff·(1 − slip) + (1 − p_eff)·guess`.
+- `p_eff` is the primary skill's `p_known`, times `(0.5 + 0.5·p_known)` for each secondary skill (half weight, as in updates).
+- Slip and guess are the item's difficulty-adjusted values (section 3).
+- **Predictive slip is `PREDICT_SLIP_SCALE = 0.2` times the tracking slip**, so 0.02 on a typical item.
+  - **Why tracking slip is pessimistic:** BKT's tracking slip (0.1) is deliberately high. It absorbs noise in practice data and keeps one wrong answer from collapsing a strong estimate.
+  - **Why prediction needs its own:** prediction needs a calibrated P(correct). A student who has truly mastered a skill misses its test items far less often than 1 in 10. With the tracking slip, mastering everything would predict about 90% raw, which is about 31 on A01.
+  - **Result:** with the scaled slip, `p_known = 1` predicts 35 on A01 (E 35, M 36, R 35).
+  - **Calibration:** the constant is a launch guess. It gets calibrated, together with the rest of the predictor, against students' spring 2027 Kentucky ACT results (section 8).
+
+**Section score.**
+- Expected raw = Σ P, and variance = Σ P(1 − P).
+- The scale score is read from the form's active `ScoreTable`, linear between whole raw scores.
+- The range is the expected raw ± 1 standard deviation.
+- `.5` rounds up.
+
+**Composite.** The rounded average of the E, M and R scores. Science is left out, per decision 5. The range is ± 1 composite SD around the unrounded mean, where composite SD = √(Σ section variances) / 3 in scale space. Each section's scale SD is half the scale width of its ± 1 SD raw range. Averaging the section bounds would assume the three sections move together and overstate the range. The bounds always include the score and stay within 1–36.
+
+**Most points if mastered.**
+- For each skill on the section (primary or secondary), the scale-point gain if its `p_known` were 1.
+- The top 3 are listed, with gain, number of questions and `p_known`.
+- Frequent, weak skills win.
+- Whole-test skills are never listed.
+
+**Acceptance on A01:**
+- `p_known = 1` everywhere predicts 35.
+- `p_known = 0` everywhere predicts 9, which is chance: Σ 1/choices raw converts to 9-10.
+- The top skill is the section's most frequent weak skill.
+
+## 8. Not now
 
 - **Seeding `p_init` from ACT-DX1.** A later PR writes each student's starting `p_known` from their diagnostic, by skill.
 - **Fitting parameters per skill with pyBKT.** This waits until there is enough answer data. The fitted values go into `SkillParams`.
