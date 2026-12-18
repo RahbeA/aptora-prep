@@ -44,7 +44,8 @@ COMMAS = "BOTH-ENG-U02-S05"
 ACT_STRATEGY = "ACT-ENG-U90-S04"  # whole-test unit
 
 
-def user(email="s@example.com", role=None):
+def user(email="s@example.com", role="student"):
+    """A student by default: the API admits only accounts whose profile says student (Lane 1, F6)."""
     u = get_user_model().objects.create_user(username=email, email=email, password="pw-for-tests-only")
     if role:
         Profile.objects.update_or_create(user=u, defaults={"role": role})
@@ -348,14 +349,16 @@ class LedgerTests(TestCase):
         self.assertEqual(self.row()[0], 1)
 
     def test_bulk_created_attempt_answers_apply_once_in_order(self):
-        # learning/services.grade bulk_creates the log (no signal); apply_attempt picks it up.
+        # learning/services.grade bulk_creates the log (no signal); apply_attempt picks it up. A full-length form
+        # (Lane 1 F6: a diagnostic allows one Answer per question per attempt, so two rows for one question here
+        # use the full-length source, which apply_attempt treats the same way).
         att = self.attempt()
         q2 = question("a02-m-42")  # factoring
         t = timezone.now()
         Answer.objects.bulk_create([
-            Answer(user=self.u, question=self.q, attempt=att, choice=1, correct=False, source="diagnostic", created_at=t),
-            Answer(user=self.u, question=q2, attempt=att, choice=0, correct=True, source="diagnostic", created_at=t),
-            Answer(user=self.u, question=self.q, attempt=att, choice=0, correct=True, source="diagnostic",
+            Answer(user=self.u, question=self.q, attempt=att, choice=1, correct=False, source="full_length", created_at=t),
+            Answer(user=self.u, question=q2, attempt=att, choice=0, correct=True, source="full_length", created_at=t),
+            Answer(user=self.u, question=self.q, attempt=att, choice=0, correct=True, source="full_length",
                    created_at=t + timedelta(seconds=1)),
         ])
         self.assertIsNone(self.row())

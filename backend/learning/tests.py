@@ -545,7 +545,7 @@ class ProgressGoalsCardsGamesTests(TestCase):
     def test_assessments_and_act_diagnostic(self):
         r = self.client.get("/api/learning/assessments/").json()
         self.assertEqual(r["next"]["start"], "sat")
-        self.assertTrue(any(row["status"] == "soon" for row in r["rows"]))
+        self.assertFalse(any(row["status"] == "soon" for row in r["rows"]))
         a = self.diagnostic("act")
         self.assertEqual(Attempt.objects.get(pk=a).exam, "act")
         r = self.client.get("/api/learning/assessments/").json()

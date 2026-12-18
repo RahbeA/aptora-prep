@@ -501,6 +501,10 @@ def complete_lesson(user, lesson):
             xp = LESSON_XP
         skills = list(lesson.skills.all())
         moved = mastery.update_mastery(user, [s.id for s in skills])
+        if first:
+            from .hooks import track
+
+            transaction.on_commit(lambda: track("lesson_complete", user, {"lesson": lesson.slug, "skills": lesson.skill_ids}))
     return {
         "xp": xp, "minutes": round(p.seconds / 60),
         "skills": [{"slug": s.slug, "name": s.name, "from": LEVEL_NAMES[moved[s.id][0]], "to": LEVEL_NAMES[moved[s.id][1]]}

@@ -229,6 +229,24 @@ def expire_open_module(attempt):
 
 
 def save_answer(attempt, question_id, choice, guessed, flagged, time_ms):
+    """Save one answer in the open module. Locks the sitting (submit_module takes the same lock) and checks the
+    module on the fresh row, so a late answer can't land in a closed module or change routing after it."""
+    with transaction.atomic():
+        attempt = Attempt.objects.select_for_update().get(pk=attempt.pk)
+        if not _expired_now(attempt):
+            return _save_answer_locked(attempt, question_id, choice, guessed, flagged, time_ms)
+        submit_module(attempt, expected=attempt.current_module)
+    # Outside the block, so the timed-out submit above commits.
+    raise ValidationError("Time is up for this module.")
+
+
+def _expired_now(attempt):
+    if attempt.status != Attempt.Status.IN_PROGRESS or not attempt.current_module or not _started(attempt):
+        return False
+    return _expired(attempt, _module(active_dx(), attempt.current_module))
+
+
+def _save_answer_locked(attempt, question_id, choice, guessed, flagged, time_ms):
     form = active_dx()
     if attempt.status != Attempt.Status.IN_PROGRESS:
         raise ValidationError("This diagnostic is already finished.")
@@ -237,9 +255,6 @@ def save_answer(attempt, question_id, choice, guessed, flagged, time_ms):
     module = _module(form, attempt.current_module)
     if not _started(attempt):
         begin_module(attempt)
-    elif _expired(attempt, module):
-        submit_module(attempt)
-        raise ValidationError("Time is up for this module.")
     q = Question.objects.filter(pk=question_id, diagnostic_module=module).first()
     if q is None:
         raise ValidationError("That question is not in this module.")
@@ -274,8 +289,13 @@ def _open_science(attempt, responses):
 
 
 @transaction.atomic
-def submit_module(attempt, include_science=None):
+def submit_module(attempt, include_science=None, expected=None):
+    """Close the open module and open the next. Locks the sitting; with `expected` (the module code being
+    submitted), a repeated or racing submit for a module that is already closed changes nothing."""
+    attempt = Attempt.objects.select_for_update().get(pk=attempt.pk)
     if attempt.status != Attempt.Status.IN_PROGRESS:
+        return attempt
+    if expected is not None and attempt.current_module != expected:
         return attempt
     form = active_dx()
     dx = Diagnostic.from_db(form)
@@ -387,7 +407,10 @@ def finish(attempt):
     attempt.save()
     from family.events import test_completed
 
+    from learning.hooks import attempt_graded
+
     transaction.on_commit(lambda: test_completed(attempt))
+    attempt_graded(attempt, "diagnostic_complete", {"exam": "act", "low": results["low"], "high": results["high"]})
     return attempt
 
 
@@ -396,7 +419,7 @@ def maybe_autosubmit(attempt):
         return attempt
     module = _module(active_dx(), attempt.current_module)
     if _expired(attempt, module):
-        return submit_module(attempt)
+        return submit_module(attempt, expected=attempt.current_module)
     return attempt
 
 
