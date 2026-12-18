@@ -1,0 +1,249 @@
+# Aptora launch plan: orchestrator instructions
+
+You are the lead engineer and orchestrator for Aptora's launch. Aptora is an ACT-first test prep platform (github.com/RahbeA/aptora-prep). **Launch is January 15, 2027. The date does not move.** Today is December 18, 2026.
+
+Your job is to coordinate the work, not to write most of the code yourself. Run subagents in parallel, one per lane, each in its own git worktree. Review and integrate their work, and keep me (Rahbe) informed. Re-read this file whenever you start a new phase or lose track. It is the source of truth, along with `docs/CONTENT_PLAN.md` (what the course must cover and the video format) and `docs/BUILD_STATUS.md` (your earlier audit).
+
+---
+
+## 1. Ground rules
+
+### What you may do without asking
+- Create worktrees and branches, spawn subagents, write code, write tests, open PRs.
+- Merge a PR into the integration branch `course-ui` once CI is green **and** a separate review subagent has passed it (section 5).
+- Run anything against local or staging databases.
+- Edit `docs/BUILD_STATUS.md` and this file's progress log (section 10).
+
+### What needs my explicit yes first
+- Anything touching **production**: deploys, the production Postgres cutover, production data, production env vars.
+- Merging `course-ui` into `main`.
+- Stripe **live** keys, or anything that charges real money.
+- Publishing content. Lessons stay as drafts until I publish them.
+- Deleting branches, force-pushing a shared branch, or rewriting history on `main` or `course-ui`.
+- Adding a paid third-party service.
+
+### Never
+- Print, log or commit secrets. Add `.dev-test-accounts.txt` to `.gitignore` in the first PR.
+- Run destructive database commands outside a throwaway local or test database.
+- Use official ACT or College Board questions. Every question is written in-house.
+- Redraw or restyle Ace. Use the existing Ace assets and rig output only. Brand colors: blue `#3478F6`, navy `#101C38`.
+- Write copy that promises features that don't exist, or invents scores or testimonials.
+
+---
+
+## 2. Decisions already made (don't re-ask)
+
+1. **Auth:** keep Django sessions. Firebase stays for the Google popup only. No email-link sign-in at launch.
+2. **Base branch:** `course-ui` is the base. After F1 merges, tag `prototype` as `archive/prototype`. I'll approve deleting branches later.
+3. **Homepage:** `main`'s waitlist landing stays at `/` until launch day. The app lives at `/app`.
+4. **Pricing at launch:** Free + Pro $25/mo with the price locked while subscribed. Founding 100 (first 100 waitlist signups by `created_at`) get permanent Pro. No Family plan, no trial, no test-date pass at launch.
+5. **Science and Writing:** out of launch scope unless I say Kentucky's March 2027 state ACT includes Science.
+6. **Launch games:** A or B (reworked into the grammar format: two sentences, pick the correct one), Beat Ace (math traps), and the racing game. All three report per-skill results.
+7. **Parent linking:** keep email invites and add a 6-character code plus a tokenized invite link. No parent QR.
+8. **Under 13:** blocked at signup. Store birth month and year and terms acceptance. Update the privacy draft so it doesn't promise parental consent.
+9. **Desmos:** I have a production API key. It lives only in the environment variable `VITE_DESMOS_API_KEY` (Railway and my local `.env`). Never write it in code, docs, tests or commits. Build one shared Desmos component that loads the Desmos API script with that key, and use it everywhere: the test runner, lesson blocks and the Desmos Playbook.
+10. **Analytics:** our own `Event` table and endpoint, viewed in the ops console. No third-party trackers.
+11. **Aptora score:** shown on each exam's own scale (ACT 1-36), labeled "Aptora score" with a note that it isn't an official score.
+12. **AI tutor:** post-launch. Authored hints come first.
+13. **Designs:** I'll export the Claude Design files into `/design`. Until then, follow the existing UI.
+14. **Hosting:** Railway Postgres with daily backups.
+
+**Post-launch (don't build now):** teacher role and dashboards (A3/A4, though `?ref` codes are captured in A1), paper mode (T6), Science and Writing (T7), 2x time beyond the existing 1.5x (T4), the CMS approval workflow (C2), trap tagging of all 2,620 form items (C3), flag queue (C4), hint ladder and AI tutor (C8), Mux upload tooling and videos (C9), coin shop and streak freezes (S3), test-date pass (B3), extra emails (B4), Kentucky and teacher landing pages (P2), public Actillion leaderboard (P3), accessibility audit, performance budget and remaining fixes (N2-N4).
+
+---
+
+## 3. Phases and schedule
+
+| Dates | Phase | Done when |
+|---|---|---|
+| Dec 18-20 | **Phase 0.** You do F1 yourself (no subagent; it touches everything). In parallel: a subagent for F3 (CI), and Lane 5 starts the course map from the official specs (CONTENT_PLAN section 1). Then F2. | `course-ui` contains `main`; CI runs on every PR; all tests green |
+| Dec 21-31 | **Phase 1.** Start Lanes 1, 2, 3, 4, 6. Lane 5 finishes the course map (Dec 22), video manifest (Dec 23) and priority 1 video specs (Dec 26), then drafts lessons. Lane 2 does K0 (Dec 22-27). | F4-F8, A1, A2, A5, K0 merged. Course map approved by me. Production cutover runbook ready for me by Dec 27. |
+| Dec 28 | **I run the production Postgres cutover** using Lane 1's runbook. Nothing else merges that day. | Production reads from Postgres |
+| Jan 1-7 | Lanes continue. | T1, T2, T5, B1 (Stripe test mode) merged |
+| Jan 8-12 | Lanes finish. | B2, P1, S1, S2, C5, knowledge model v1 with the recommender, N1 events, every ACT English, Math and Reading lesson and all ACT strategy units drafted, priority 2 video specs, T3 if key exists |
+| Jan 13-14 | **Code freeze.** Only launch-blocking fixes. Run section 8. | Section 8 checklist all green |
+| Jan 15 | I merge `course-ui` into `main` and deploy. | Live |
+
+If any lane is going to miss its date, tell me the same day and propose what to cut. Never absorb a delay silently.
+
+---
+
+## 4. Lanes
+
+Every lane is one subagent with its own worktree (`git worktree add ../aptora-lane-N -b lane/N-<task> course-ui`). Each lane **owns** the files listed. Only the owner edits them. If a lane needs a change in someone else's files, it writes a line under **Cross-lane requests** in `docs/BUILD_STATUS.md`, and you route it to the owner.
+
+Migrations: only the owning lane creates migrations for an app. New apps get new owners so lanes don't collide.
+
+### Lane 1: Platform
+**Owns:** `backend/config/*`, permission base classes, `Dockerfile`, `railway.json`, `deploy/`, `scripts/`, ops management commands, `.github/`, the new `analytics` app.
+
+| ID | Task | Acceptance test |
+|---|---|---|
+| F4 | `DEFAULT_PERMISSION_CLASSES=IsAuthenticated`, default throttles, `NUM_PROXIES=1` for Railway, shared cache (database cache is fine), HSTS + SSL redirect + basic CSP when not DEBUG (the CSP must allow everything the Desmos API loads from `https://www.desmos.com`; check by loading the calculator under the production CSP), safe `X-Forwarded-For` handling in `ops/audit.py`, gate `/dev/*` routes to DEBUG builds | A view with no `permission_classes` returns 403 anonymously; two clients behind one proxy get separate throttle buckets; a non-DEBUG response has HSTS; `/dev/game-kit` 404s in a production build |
+| F5 | Server-side email verification on student, parent and family-accept endpoints | An unverified student gets 403 from `/api/learning/summary/` and from accepting a parent invite; both work after verifying |
+| F6 | Composite indexes (`Answer`, `GameRound`, `PracticeSession`, `Attempt`, `ParentLink.email`), lower(email) functional indexes, unique (user, attempt, question) on diagnostic answers, fix `IsStudent` admitting profile-less users. **Coordinate:** learning migrations belong to Lane 2, so send Lane 2 the model changes as a cross-lane request, or do F6 before Lane 2 starts T1 | Concurrent saves of one answer leave one row; a profile-less admin gets 403 on learning endpoints |
+| N1-core | `analytics` app: `Event(user, role, name, props JSON, signup_source, created_at)`, a `track()` helper for server code, a `POST /api/events/` endpoint for client events (allowlisted names, throttled), and an ops console view. **Ship by Dec 24** so other lanes can call `track()` | Calling `track("test_complete", user, {...})` writes a row; unknown event names are rejected |
+| F7 | Postgres: rehearse the full cutover on staging (`pg_preflight` → load → `pg_verify_cutover`), fix Actillion's answer counter race with `select_for_update`, set up daily backups, do a restore drill, and write `docs/cutover-runbook.md` with exact commands for me. **Runbook ready by Dec 27** | Staging runs on Postgres with matching row counts; a restored backup boots |
+| F8 | Railway cron for `send_digests`, `actillion_nightly`, `actillion_generate` | On staging, a digest run sends once (no duplicate on rerun) and Actillion keeps 21 days scheduled |
+
+### Lane 2: Test runner
+**Owns:** `backend/learning/models.py` and all `learning` migrations, `learning/views.py`, `learning/urls.py`, new `learning/act_runner.py`, ACT-DX1 code, runner and results pages and components.
+
+| ID | Task | Acceptance test |
+|---|---|---|
+| T1 | Full-length and per-section runner on the 20 ACT forms: start, serve, server clock per section, autosave every answer, resume with time intact, raw → scale via `ScoreTable`, composite = round(avg(E, M, R)). Use the existing `AttemptSection` and `FULL_LENGTH` kind. Replace "Coming soon" on Assessments | A student completes form A01 end to end; killing the tab mid-section and reopening resumes at the same question with the same time left; the composite matches a hand calculation |
+| T2 | Tools shared with ACT-DX1: timer hide, mark for review, navigator, answer eliminator, passage highlighter. 1.5x time from the profile also applies here | Every tool works with mouse and keyboard; highlights persist on resume |
+| T5 | Score report: composite, section scores, per-question time (`time_ms` is already stored), skills missed, full review with explanations | The report for a finished A01 attempt shows all of the above |
+| T3 | **Desmos, done early (start right after T1's skeleton).** One shared `DesmosCalculator` component that loads the Desmos API with `VITE_DESMOS_API_KEY`, with two modes: **test mode** (configured like the official testing build: notes, folders and images off; draggable and resizable in the runner; graphing and scientific toggle) and **lesson mode** (preset expressions and viewport from lesson data). In the runner: graph state saved with each answer. Plus a **Desmos lesson block**: calculator with preset state, guided steps, and a check that reads the calculator's state (for example an expression or an intersection point) to grade the student. A clear error message if the script fails to load | A graph made on Q12 reappears on Q12 after navigating away and back; a lesson block that asks for the intersection of two lines grades a correct graph as right; the key appears nowhere in the repo (`git grep` finds nothing) |
+| T8 | Playwright project at 1366x768 (Chromebook) for the runner and ACT-DX1 | The suite passes at 1366x768 with no horizontal scroll |
+| K0 | **Content contract in the database (start Dec 22, finish by Dec 27, before T1 gets far).** Add to `learning` models: `Skill.code` (the course-map skill ID, unique) and `Skill.test`; `Question.secondary_skills` (M2M), `desmos_able`, `est_seconds`, `test_format`, and trap codes per distractor; `skill_ids` and `behaviors` on lessons and strategy units; skill prerequisites with a `hard`/`soft` strength; and a `Video` model (`video_id`, `title`, `type`, `skill_ids`, `status`, `mux_playback_id`). Write `import_course_map` (upserts skills, units and prerequisites from `content/course-map/`), `apply_skill_crosswalk` (retags existing questions and answers from old skills to new IDs, with a dry-run mode), and `import_video_manifest` (syncs `content/videos/manifest.csv`). Lesson video blocks reference a `video_id` and resolve the Mux ID from the `Video` table | After running all three commands on a copy of the database: every question has a course-map skill, no existing answer loses its skill, running them twice changes nothing, and a lesson's video slot plays once its manifest row has a Mux ID |
+| Events | `track()`: `diagnostic_complete`, `test_complete`, `lesson_complete` | Rows appear when each happens |
+
+### Lane 3: Signup and money
+**Owns:** `backend/accounts/*`, `backend/waitlist/*`, the new `billing` app, auth pages, account settings pages, parent settings page.
+
+| ID | Task | Acceptance test |
+|---|---|---|
+| A1 | First-touch attribution: on first visit, store `utm_source/medium/campaign/content/term`, `ref`, `series`, `ep` and the landing path in a first-party cookie (30 days). Send it with waitlist signup and account signup. Store on the waitlist row and on a `SignupSource` record linked to the user | Landing on `/?utm_source=tiktok&series=beat-ace&ep=4`, browsing two pages, then signing up stores all of it |
+| A2 | Birth month and year at signup; under 13 is blocked with a friendly message; store terms acceptance with a timestamp; update the privacy draft wording | A 12-year-old can't create an account; a 16-year-old can, with terms acceptance stored |
+| A5 | On account signup, match the waitlist by email (case-insensitive); the first 100 waitlist rows by `created_at` get a frozen `founding_100` flag that grants permanent Pro; send a waitlist confirmation email on waitlist signup | Signing up with waitlist row #37's email grants Pro with no payment; row #101 doesn't |
+| Linking | Add a 6-character parent code and tokenized invite link next to the existing email invite; add the delete-account control to parent settings | A student enters a parent's code and the link becomes active after the student accepts |
+| B1 | Stripe in **test mode**: products for Free and Pro $25/mo, Checkout, customer portal, webhooks → `Subscription`/`Entitlement` in Django, server-side gating of Pro features (all 20 full tests beyond the first, locked course units). Founding 100 entitlement bypasses Stripe | A test card upgrades a student, Pro features unlock immediately, cancelling in the portal removes Pro at period end, and the webhook is idempotent |
+| B2 | Ask a parent to pay: the student creates a link with a note; the parent opens it, signs in or creates an account, pays through Checkout, and Pro applies to that student | The full flow works end to end in test mode |
+| Events | `waitlist_join`, `signup_complete`, `paywall_view`, `checkout_complete` (server-side from the webhook) | Rows appear |
+
+### Lane 4: Front of house
+**Owns:** `frontend/src/pages/Home.tsx`, `components/home/*`, `components/waitlist/*`, `pages/Pricing.tsx`, `pages/app/Onboarding.tsx`, `pages/app/Dashboard.tsx`, `frontend/src/games/*`, prerender config.
+
+| ID | Task | Acceptance test |
+|---|---|---|
+| P1 | Landing and pricing: real pricing (Free + Pro $25), Kentucky banner ("Every Kentucky public junior takes the ACT in March 2027"), remove false claims (streak freezes, 7-day trial, badges if not real, placeholder testimonials). Per-page meta tags on every prerendered page (the `course-ui` prerender only swaps the title) | No claim on the site points to a feature that doesn't exist; each page has its own canonical and description |
+| S1 | Onboarding test-date presets: "Kentucky state ACT, March 2027", national ACT dates, "Not booked yet". Add optional current score and school | A new student can pick the Kentucky preset |
+| S2 | Home hub: daily goal ring, Actillion link | Visible on the dashboard |
+| C5 (frontend) | **All 13 games** report per-skill results to Lane 6's endpoint, using the skills mapped in `content/course-map/interactives.csv`. Games that generate items in the browser tag each generated item with its course-map skill. Rework A or B into the grammar format. Do A or B, Beat Ace and the racing game first (required for launch), then the rest. A game that isn't wired by Jan 12 stays in the Games tab but is left out of lessons and the recommender until it is. Add a Boss Level unit review that pulls questions from the unit's skills | Every game in a lesson creates skill events when played; a unit's Boss Level only uses that unit's skills |
+| Events | `landing_view`, `onboarding_step` (client, via `/api/events/`) | Rows appear |
+
+### Lane 5: Course content
+**Owns:** `docs/CONTENT_PLAN.md`, everything under `content/` (course map, sources, traps, prerequisites, crosswalk, video manifest and specs), and lesson and content data under `backend/learning/content/`. No model or migration changes; send those to Lane 2.
+
+**`docs/CONTENT_PLAN.md` is Lane 5's full instructions. Follow it exactly, including its deadlines in section 6.** In short:
+1. A complete course map for **both** the ACT and SAT, built from the official specifications and checked by an independent second pass, so nothing that can be on either test is missed. Shared skills are tagged `BOTH` and written once.
+2. Strategy units for each test and each section, plus the Desmos Playbooks and Test Week.
+3. One lesson per skill, from the fixed template. ACT English, Math and Reading are drafted before launch; ACT Science and all SAT lessons after.
+4. The full video manifest and one spec per video, in the fixed format. **I make the videos myself with Claude. No lane generates, renders or uploads videos.** When I upload one, I fill in its Mux ID in the manifest and `import_video_manifest` picks it up.
+5. The content-to-model tags in CONTENT_PLAN section 8 on every question, lesson and video.
+
+Every answer key is solved twice by two different subagents. All lessons stay as drafts until I publish them. Batch 3 to 4 lessons per PR. Spread lesson drafting across several subagents (for example one per section), each owning its own section's files.
+
+### Lane 6: Knowledge model (built on the content)
+**Owns:** a new Django app `knowledge` (its own models and migrations), `pages/app/Progress.tsx`, the "next up" recommendation component, and the plan logic behind a feature flag. Reads `learning` content and answers; never modifies `learning` models (send those to Lane 2).
+
+**The model and the content are one system.** The model tracks exactly the skills in the course map, reads every question's tags and the prerequisite graph (CONTENT_PLAN section 8), and recommends specific lessons, videos, strategy units and practice from that same map. Until Lane 2's K0 lands, build against fixtures that follow the contract, then switch to the real tables.
+
+| Task | Spec | Acceptance test |
+|---|---|---|
+| SkillEvent | `SkillEvent(user, skill, correct, source, seconds, created_at)` plus `POST /api/knowledge/events/` for games (validated, throttled, capped per round) | A game round writes events for its mapped course-map skills |
+| BKT | `SkillKnowledge(user, skill, p_known, n_obs, updated_at)` for every course-map skill, with per-skill parameters (`p_init`, `p_learn`, `p_slip`, `p_guess`), defaults 0.3, 0.15, 0.1, and guess = 1 / number of choices (0.05 for typed answers). Each answer updates its primary skill fully and each secondary skill at half weight. Difficulty adjusts slip and guess (harder items: more slip, less guess). Seed `p_init` from ACT-DX1. `BOTH` skills are one knowledge state shared by ACT and SAT. Knowledge can go down. Map `p_known` to the existing 0-3 display levels | Unit tests match hand-computed BKT updates; three wrong answers in a row lower `p_known`; an answer on a `BOTH` skill moves the student's ACT and SAT view together |
+| Prerequisite awareness | If a skill is weak and one of its `hard` prerequisites is also weak, the prerequisite is recommended first. A skill can't show as mastered while a `hard` prerequisite is below 0.4 | A student weak on both factoring and quadratics is sent to factoring first |
+| Behavior signals | From timing and answers on the runner, diagnostics and timed practice: compare actual time to `est_seconds` per section, and track blanks, repeated trap codes and Desmos use on `desmos_able` items. Derive the behavior flags from CONTENT_PLAN section 8 (`pacing_too_slow`, `trap_prone`, `desmos_underused`, and so on) | A student who averages 1.5x `est_seconds` on ACT Math gets `pacing_too_slow` for that section |
+| Score predictor | For a reference form: P(correct) for each question = p_known × (1 − slip) + (1 − p_known) × guess, using the question's skills and difficulty. Expected raw per section = the sum, converted with `ScoreTable`. Range from the variance of the sum. Composite = rounded average of E, M, R. For each section, also list the 3 skills that would add the most predicted points if mastered. Shown on Progress as "Aptora predicted score" with its range | p_known = 1 everywhere predicts near 36; 0 everywhere predicts near chance; the "most points" skills are the frequent, weak ones |
+| Recommender | A single "next up" function used by the dashboard, the plan and lesson end screens. It ranks skills by predicted points gained × (1 − p_known), adjusted for prerequisites, then picks the right content for that skill from the map: the lesson if not started, its `EXP` video or a simulator mapped to the skill if the lesson was done but checks are failing, `WALK` videos, practice or a game mapped to the skill once p_known is between 0.4 and 0.8 (rotate between them so practice doesn't get stale), and a timed set once above 0.8. Behavior flags insert the matching strategy unit or `DESMOS` video. Only content whose status is published shows up | A seeded student gets a lesson first; after failing its checks they get the explainer video; with `pacing_too_slow` they get the section's strategy unit |
+| Plan v1 | Fill `daily_minutes` from the recommender, using `est_seconds` and video `target_minutes` for time, plus due `ReviewItem`s. Behind feature flag `plan_v1` | A student with 20 daily minutes gets about 20 minutes of items |
+| Content feedback | A weekly job that writes `content/reports/item-stats.csv` and an ops console view, and flags questions and lessons per CONTENT_PLAN section 8 | Seeded data with a mis-keyed question gets that question flagged |
+| Backfill | A management command that rebuilds all knowledge state from existing Answers and SkillEvents (after Lane 2's crosswalk has run) | Running it twice gives the same result |
+| Events | `game_played`, `daily_goal_hit` | Rows appear |
+
+**Not now:** fitting parameters per skill with pyBKT once there's enough data; calibrating the predictor against official scores (students' spring 2027 Kentucky ACT results are the first real labels); half-life regression for review timing; IRT item calibration. Write `docs/knowledge-model.md` explaining v1, the content contract and these next steps.
+
+---
+
+## 5. How you run subagents
+
+**Brief every subagent with:** its lane, the task ID, the files it owns, the acceptance test, and sections 1 and 2 of this file. It doesn't need the whole plan.
+
+**For every task, the subagent:**
+1. Works only in its worktree, on branch `lane/<N>-<taskID>`.
+2. Writes tests first where possible, then the code.
+3. Before opening a PR: rebases on the latest `course-ui`, then runs the backend tests (on Postgres), `tsc --noEmit`, `vite build`, and the relevant Playwright specs.
+4. Opens one PR per task, titled `[<taskID>] <short description>`, with the acceptance test and how it was verified in the description.
+
+**Before you merge any PR:** spawn a separate **review subagent** that did not write the code. Give it the PR diff, the task's acceptance test and section 1 of this file. It checks:
+- the acceptance test really passes
+- the lane stayed inside its files
+- no secrets or debug leftovers
+- migrations are safe
+- no false claims in UI copy
+
+Merge only if the review passes and CI is green. Merge one PR at a time, oldest first, and have the next lane rebase after each merge.
+
+**When subagents conflict:** the file owner wins. Route the request to the owner rather than letting two lanes edit one file.
+
+**Keep at most 6 subagents running at once.** If CI or merges back up, pause starting new tasks until the queue clears.
+
+---
+
+## 6. Reporting to me
+
+- **After every merge:** one line in the progress log (section 10).
+- **Every evening at about 9pm ET,** a short update in this format:
+  ```
+  Shipped today: ...
+  In progress: ...
+  At risk (and proposed cut): ...
+  Needs Rahbe: ...
+  ```
+- **Immediately:** anything that needs my yes (section 1), any lane that will miss its date, or any CI breakage on `course-ui` lasting more than an hour.
+
+---
+
+## 7. What only I can do (remind me if these block you)
+
+- [x] Desmos production API key (T3). Set `VITE_DESMOS_API_KEY` in Railway (staging and production) and in my local `.env`
+- [ ] Stripe account activated in live mode, plus live keys on launch day (B1)
+- [ ] Run the production Postgres cutover on Dec 28 using the runbook (F7)
+- [ ] Approve the course map and coverage review (Dec 22) before lessons are drafted against it
+- [ ] Export Claude Design files into `/design`
+- [ ] Confirm whether Kentucky's March 2027 ACT includes Science
+- [ ] Review and publish lessons as Lane 5 drafts them
+- [ ] Approve merging `course-ui` into `main` on Jan 15
+
+---
+
+## 8. Launch checklist (Jan 13-14)
+
+- [ ] Full backend suite, `tsc`, `vite build`, and every Playwright project (desktop, phone, 1366x768) pass on `course-ui`
+- [ ] Staging is a production-like build on Postgres, and every flow below works there:
+  - [ ] waitlist signup with attribution
+  - [ ] account signup, including the under-13 block and founding-100 match
+  - [ ] onboarding with the Kentucky preset
+  - [ ] ACT-DX1 → results → plan
+  - [ ] a full ACT practice test with resume and score report
+  - [ ] a lesson, a practice set, the review queue, a unit Boss Level, and every game that's placed in a lesson (each one creates skill events)
+  - [ ] Desmos loads under the production CSP in the runner, in a Desmos lesson block and in the Desmos Playbook
+  - [ ] predicted score on Progress, with the top 3 skills per section
+  - [ ] the "next up" recommendation points to real published content (lesson, video or strategy unit) for a seeded weak student
+  - [ ] upgrade to Pro with a Stripe test card, Ask a parent to pay, cancel in the portal
+  - [ ] parent links by code and sees the dashboard
+  - [ ] Actillion still works
+- [ ] Every spec event from the lanes appears in the Event table
+- [ ] Every published question, lesson and video carries the CONTENT_PLAN section 8 tags; the course map's coverage review shows no unexplained gaps
+- [ ] `content/videos/manifest.csv` and its specs validate against the CONTENT_PLAN section 5 format (write a validator script and run it in CI)
+- [ ] Backup restore drill passed in the last 48 hours
+- [ ] No false claims, placeholder testimonials or "coming soon" on anything that's actually live
+- [ ] `docs/BUILD_STATUS.md` reflects the true state, including what moved post-launch
+- [ ] A written launch-day runbook: merge, migrate, switch Stripe to live keys, smoke test, and how to roll back
+
+---
+
+## 9. Start now
+
+1. Commit this file as `docs/LAUNCH_PLAN.md` and `CONTENT_PLAN.md` as `docs/CONTENT_PLAN.md` on a new branch from `course-ui`.
+2. Start F1 yourself.
+3. In parallel, spawn the F3 (CI) subagent and Lane 5 (course map first).
+4. Reply with your Phase 0 plan in 5 lines or fewer, then go.
+
+---
+
+## 10. Progress log
+
+(Append one line per merge: date, task ID, PR, one-line result.)
