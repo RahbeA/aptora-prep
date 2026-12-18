@@ -5,7 +5,7 @@ from unittest import mock
 
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
-from django.test import TestCase, override_settings
+from django.test import TestCase, TransactionTestCase, override_settings
 from django.utils import timezone
 from rest_framework.test import APIClient
 
@@ -58,11 +58,16 @@ def make_user(email="sam@example.com", role="student", verified=True, founding=F
     return u
 
 
+def meta(**kw):
+    """Object metadata as this deployment writes it: with the environment marker webhooks require."""
+    return {stripe_api.ENV_KEY: stripe_api.env_marker(), **kw}
+
+
 def sub_event(user, status="active", kind="customer.subscription.updated", eid="evt_1", created=None, period_days=30,
               cancel=False, customer="cus_1", livemode=False, new_shape=False):
     end = int(time.time()) + period_days * 86400
     obj = {"id": "sub_1", "object": "subscription", "customer": customer, "status": status,
-           "cancel_at_period_end": cancel, "metadata": {"user_id": str(user.pk)}}
+           "cancel_at_period_end": cancel, "metadata": meta(user_id=str(user.pk))}
     if new_shape:
         obj["items"] = {"data": [{"current_period_end": end}]}
     else:
@@ -71,6 +76,8 @@ def sub_event(user, status="active", kind="customer.subscription.updated", eid="
 
 
 class Base(TestCase):
+    customer_on_row = True
+
     def setUp(self):
         env = mock.patch.dict("os.environ", TEST_ENV)
         env.start()
@@ -84,6 +91,8 @@ class Base(TestCase):
         self.addCleanup(patcher.stop)
         self.c = APIClient()
         self.user = make_user()
+        if self.customer_on_row:  # as CheckoutView leaves it: the Stripe customer is made first and stored
+            Subscription.objects.create(user=self.user, stripe_customer_id="cus_1")
 
     def hook(self, event, secret=SECRET, header=None):
         body = json.dumps(event).encode()
@@ -173,11 +182,11 @@ class WebhookTests(Base):
 
     def test_checkout_completed_records_customer_but_grants_nothing(self):
         ev = {"id": "evt_cs", "type": "checkout.session.completed", "created": int(time.time()), "livemode": False,
-              "data": {"object": {"client_reference_id": str(self.user.pk), "customer": "cus_9", "subscription": "sub_9",
-                                  "metadata": {"user_id": str(self.user.pk)}}}}
+              "data": {"object": {"client_reference_id": str(self.user.pk), "customer": "cus_1", "subscription": "sub_9",
+                                  "metadata": meta(user_id=str(self.user.pk))}}}
         self.assertEqual(self.hook(ev).json()["result"], "applied")
         sub = Subscription.objects.get(user=self.user)
-        self.assertEqual((sub.stripe_customer_id, sub.stripe_subscription_id), ("cus_9", "sub_9"))
+        self.assertEqual((sub.stripe_customer_id, sub.stripe_subscription_id), ("cus_1", "sub_9"))
         self.assertFalse(has_pro(self.user))
 
     def test_live_event_refused_without_live_ok(self):
@@ -187,9 +196,9 @@ class WebhookTests(Base):
     def test_other_events_and_ownerless_objects_are_ignored(self):
         self.assertEqual(self.hook({"id": "evt_x", "type": "invoice.paid", "data": {"object": {}}}).json()["result"], "ignored")
         ev = sub_event(self.user)
-        ev["data"]["object"]["metadata"], ev["data"]["object"]["customer"] = {}, ""
+        ev["data"]["object"]["metadata"], ev["data"]["object"]["customer"] = meta(), ""
         self.assertEqual(self.hook(ev).json()["result"], "ignored")
-        self.assertFalse(Subscription.objects.exists())
+        self.assertFalse(Subscription.objects.exclude(stripe_subscription_id="").exists())
         self.assertEqual(self.stripe.calls, [])
 
     def test_customer_mismatch_is_ignored(self):
@@ -206,6 +215,7 @@ class WebhookTests(Base):
 
 @override_settings(SITE_URL="https://example.test")
 class CheckoutTests(Base):
+    customer_on_row = False
     def post(self, url, user=None):
         self.c.force_login(user or self.user)
         return self.c.post(url, {}, format="json")
@@ -303,7 +313,8 @@ class CheckoutTests(Base):
         self.assertEqual(self.post("/api/billing/checkout/").status_code, 200)
         # Stripe's "expired" event also frees it straight away.
         self.hook({"id": "evt_exp", "type": "checkout.session.expired", "created": int(time.time()),
-                   "data": {"object": {"id": "cs_2", "client_reference_id": str(self.user.pk), "customer": "cus_new"}}})
+                   "data": {"object": {"id": "cs_2", "client_reference_id": str(self.user.pk), "customer": "cus_new",
+                                       "metadata": meta(user_id=str(self.user.pk))}}})
         self.assertFalse(Subscription.objects.get(user=self.user).open_checkout())
         self.assertEqual(self.post("/api/billing/checkout/").status_code, 200)
 
@@ -321,6 +332,7 @@ class CheckoutTests(Base):
         self.assertEqual(call.call_args.args[2]["customer"], "cus_1")
 
     def test_status_payload(self):
+        Subscription.objects.create(user=self.user, stripe_customer_id="cus_1")
         self.hook(sub_event(self.user, cancel=True))
         self.c.force_login(self.user)
         d = self.c.get("/api/billing/").json()
@@ -420,7 +432,7 @@ class DuplicateSubscriptionTests(Base):
         row = Subscription.objects.get(user=self.user)
         self.assertEqual((row.stripe_subscription_id, row.status), ("sub_1", "active"))
         ev = AuditEvent.objects.get(action="billing.duplicate_canceled")
-        self.assertEqual(ev.after, {"kept": "sub_1", "canceled": "sub_2"})
+        self.assertEqual(ev.after, {"kept": "sub_1", "canceled": "sub_2", "needs_refund": True})
         # Its own "deleted" event later is recorded and changes nothing for the kept one.
         gone = self.second(eid="evt_3", status="canceled")
         gone["type"] = "customer.subscription.deleted"
@@ -442,25 +454,25 @@ class OrphanTests(Base):
         from ops.models import AuditEvent
 
         ev = sub_event(self.user)
-        ev["data"]["object"]["metadata"] = {"user_id": "999999"}
+        ev["data"]["object"]["metadata"] = meta(user_id="999999")
         self.assertEqual(self.hook(ev).json()["result"], "canceled")
         self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
         self.assertTrue(AuditEvent.objects.filter(action="billing.orphan_canceled").exists())
 
     def test_subscription_for_an_unknown_customer_is_canceled(self):
         ev = sub_event(self.user, customer="cus_gone")
-        ev["data"]["object"]["metadata"] = {}
+        ev["data"]["object"]["metadata"] = meta()
         self.assertEqual(self.hook(ev).json()["result"], "canceled")
 
     def test_checkout_completed_for_a_deleted_user_cancels_its_subscription(self):
-        obj = {"id": "cs_1", "client_reference_id": "999999", "customer": "cus_x", "subscription": "sub_9", "metadata": {"user_id": "999999"}}
+        obj = {"id": "cs_1", "client_reference_id": "999999", "customer": "cus_x", "subscription": "sub_9", "metadata": meta(user_id="999999")}
         res = self.hook({"id": "evt_c", "type": "checkout.session.completed", "created": int(time.time()), "data": {"object": obj}})
         self.assertEqual(res.json()["result"], "canceled")
         self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_9")), 1)
 
     def test_an_orphans_deleted_event_needs_no_call(self):
         ev = sub_event(self.user, kind="customer.subscription.deleted", status="canceled")
-        ev["data"]["object"]["metadata"] = {"user_id": "999999"}
+        ev["data"]["object"]["metadata"] = meta(user_id="999999")
         self.assertEqual(self.hook(ev).json()["result"], "ignored")
         self.assertEqual(self.stripe.calls, [])
 
@@ -646,3 +658,260 @@ class FounderInEveryBillingStateTests(TestCase):
 
         self.assertFalse(has_pro(AnonymousUser()))
         self.assertFalse(has_pro(None))
+
+
+class Round3Tests(Base):
+    """#50 review round 3."""
+
+    def checkout_completed(self, sub_id="sub_1", customer="cus_1", eid="evt_cs"):
+        return {"id": eid, "type": "checkout.session.completed", "created": int(time.time()), "livemode": False,
+                "data": {"object": {"id": "cs_1", "client_reference_id": str(self.user.pk), "customer": customer,
+                                    "subscription": sub_id, "metadata": meta(user_id=str(self.user.pk))}}}
+
+    # 2. A late `deleted` for the subscription the row tracks always applies.
+    def test_an_older_deleted_event_still_ends_the_current_subscription(self):
+        now = int(time.time())
+        self.hook(sub_event(self.user, eid="upd", created=now))
+        self.assertTrue(has_pro(self.user))
+        res = self.hook(sub_event(self.user, eid="del", created=now - 60, kind="customer.subscription.deleted", status="canceled"))
+        self.assertEqual(res.json()["result"], "applied")
+        self.assertEqual(Subscription.objects.get(user=self.user).status, "canceled")
+        self.assertFalse(has_pro(self.user))
+        # ...and it doesn't move the clock back for later events.
+        self.assertEqual(Subscription.objects.get(user=self.user).last_event_at, now)
+
+    # 3. No second Checkout between checkout.session.completed and the first subscription event.
+    def test_checkout_is_refused_while_a_subscription_is_recorded_but_not_ended(self):
+        self.c.force_login(self.user)
+        self.hook(self.checkout_completed())
+        for status in ("", "incomplete", "unpaid", "paused"):  # (active and past_due get "already_pro")
+            Subscription.objects.filter(user=self.user).update(status=status)
+            res = self.c.post("/api/billing/checkout/", {}, format="json")
+            self.assertEqual((res.status_code, res.json().get("code")), (409, "subscription_exists"), status)
+        self.assertEqual(self.stripe.made("POST", "checkout/sessions"), [])
+        Subscription.objects.filter(user=self.user).update(status="canceled")
+        self.assertEqual(self.c.post("/api/billing/checkout/", {}, format="json").status_code, 200)
+
+    # 4. Refunds stay manual: audited as needing one, and the payer is told.
+    def test_a_canceled_duplicate_is_audited_for_a_refund_and_the_payer_is_emailed(self):
+        from django.core import mail
+
+        from ops.models import AuditEvent
+
+        self.hook(sub_event(self.user))
+        ev = sub_event(self.user, eid="evt_2")
+        ev["data"]["object"]["id"] = "sub_2"
+        with self.captureOnCommitCallbacks(execute=True):
+            self.assertEqual(self.hook(ev).json()["result"], "canceled")
+        self.assertTrue(AuditEvent.objects.get(action="billing.duplicate_canceled").after["needs_refund"])
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, [self.user.email])
+        self.assertIn("refund", mail.outbox[0].body)
+        self.assertEqual(self.stripe.made("POST", "refunds"), [])  # no automatic refunds
+
+    def test_a_retried_duplicate_event_emails_once(self):
+        from django.core import mail
+
+        self.hook(sub_event(self.user))
+        ev = sub_event(self.user, eid="evt_2")
+        ev["data"]["object"]["id"] = "sub_2"
+        self.stripe.fail[("DELETE", "subscriptions/sub_2")] = stripe_api.StripeError("down")
+        self.stripe.fail[("GET", "subscriptions/sub_2")] = stripe_api.StripeError("down")
+        with self.captureOnCommitCallbacks(execute=True):
+            self.assertNotEqual(self.hook(ev).status_code, 200)  # Stripe will retry
+        self.assertEqual(len(mail.outbox), 0)
+        self.stripe.fail.clear()
+        with self.captureOnCommitCallbacks(execute=True):
+            self.assertEqual(self.hook(ev).json()["result"], "canceled")
+        self.assertEqual(len(mail.outbox), 1)
+
+    def test_a_canceled_orphan_is_audited_for_a_refund(self):
+        from ops.models import AuditEvent
+
+        ev = sub_event(self.user)
+        ev["data"]["object"]["metadata"] = meta(user_id="999999")
+        self.hook(ev)
+        self.assertTrue(AuditEvent.objects.get(action="billing.orphan_canceled").after["needs_refund"])
+
+    # 5. Environments never cross.
+    def test_checkout_marks_the_customer_session_and_subscription_with_this_environment(self):
+        Subscription.objects.filter(user=self.user).update(stripe_customer_id="")
+        self.c.force_login(self.user)
+        self.assertEqual(self.c.post("/api/billing/checkout/", {}, format="json").status_code, 200)
+        customer = self.stripe.made("POST", "customers")[0][2]
+        session = self.stripe.made("POST", "checkout/sessions")[0][2]
+        for m in (customer["metadata"], session["metadata"], session["subscription_data"]["metadata"]):
+            self.assertEqual(m[stripe_api.ENV_KEY], stripe_api.env_marker())
+
+    def test_events_without_our_marker_are_never_applied_or_canceled(self):
+        for i, marker in enumerate((None, "production|https://aptoraprep.com", "")):
+            for kind in ("customer.subscription.updated", "customer.subscription.created"):
+                ev = sub_event(self.user, eid=f"e{i}{kind}", kind=kind)
+                ev["data"]["object"]["metadata"] = {"user_id": str(self.user.pk)}
+                if marker is not None:
+                    ev["data"]["object"]["metadata"][stripe_api.ENV_KEY] = marker
+                self.assertEqual(self.hook(ev).json()["result"], "ignored")
+            orphan = sub_event(self.user, eid=f"o{i}")
+            orphan["data"]["object"]["metadata"] = {"user_id": "999999"}
+            self.assertEqual(self.hook(orphan).json()["result"], "ignored")
+            done = self.checkout_completed(sub_id="sub_x", eid=f"cs{i}")
+            done["data"]["object"]["metadata"] = {"user_id": "999999"}
+            self.assertEqual(self.hook(done).json()["result"], "ignored")
+        self.assertFalse(has_pro(self.user))
+        self.assertEqual(self.stripe.calls, [])
+
+    def test_pro_is_never_granted_from_another_customer(self):
+        for customer in ("cus_other", ""):
+            res = self.hook(sub_event(self.user, eid=f"e{customer}", customer=customer))
+            self.assertEqual(res.json()["result"], "ignored")
+        self.assertFalse(has_pro(self.user))
+        self.assertEqual(self.stripe.calls, [])  # a mismatch is never canceled either
+        Subscription.objects.filter(user=self.user).update(stripe_customer_id="")
+        self.assertEqual(self.hook(sub_event(self.user, eid="nocus")).json()["result"], "ignored")
+        self.assertFalse(has_pro(self.user))
+
+    # 6. on_close runs both steps.
+    def test_on_close_still_cancels_when_the_checkout_expire_fails(self):
+        self.hook(sub_event(self.user))
+        self.stripe.subs = {"sub_1": "active"}
+        Subscription.objects.filter(user=self.user).update(
+            checkout_session_id="cs_open", checkout_url="u", checkout_expires_at=timezone.now() + timedelta(minutes=20))
+        self.stripe.fail[("POST", "checkout/sessions/cs_open/expire")] = stripe_api.StripeError("down")
+        self.assertFalse(cancel.on_close(self.user))
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
+
+    # 7. A closed account's live subscription is an orphan.
+    def test_a_live_subscription_for_a_closed_account_is_canceled(self):
+        self.hook(sub_event(self.user, eid="first"))
+        User.objects.filter(pk=self.user.pk).update(is_active=False)
+        res = self.hook(sub_event(self.user, eid="renewal"))
+        self.assertEqual(res.json()["result"], "canceled")
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
+        # Its `deleted` event then lands quietly; nothing is canceled twice.
+        self.hook(sub_event(self.user, eid="gone", kind="customer.subscription.deleted", status="canceled"))
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
+
+    # 8. The pre_delete net also expires an open Checkout.
+    def test_a_direct_delete_also_expires_the_open_checkout(self):
+        Subscription.objects.filter(user=self.user).update(
+            checkout_session_id="cs_open", checkout_url="u", checkout_expires_at=timezone.now() + timedelta(minutes=20))
+        User.objects.get(pk=self.user.pk).delete()
+        self.assertEqual(len(self.stripe.made("POST", "checkout/sessions/cs_open/expire")), 1)
+
+
+class OpsConsoleDeleteTests(Base):
+    def setUp(self):
+        super().setUp()
+        from ops import totp
+        from ops.models import AdminAccount
+
+        admin_user = User.objects.create_user("owner@aptora.test", "owner@aptora.test", "Secret-pass-77")
+        admin = AdminAccount.objects.create(user=admin_user, role="owner", require_2fa=True,
+                                            totp_secret=totp.new_secret(), totp_enabled=True)
+        ops = APIClient()
+        r = ops.post("/api/ops/auth/login/", {"email": admin_user.email, "password": "Secret-pass-77",
+                                              "code": totp.now_code(admin.totp_secret)}, format="json")
+        self.assertEqual(r.status_code, 200, r.content)
+        self.ops = ops
+        self.hook(sub_event(self.user))
+        self.stripe.subs = {"sub_1": "active"}
+        self.stripe.calls.clear()
+
+    def delete(self):
+        return self.ops.post(f"/api/ops/control/users/{self.user.pk}/delete/",
+                             {"reason": "Requested by the user", "confirm": self.user.email}, format="json")
+
+    def test_ops_delete_cancels_the_subscription_then_deletes(self):
+        self.assertEqual(self.delete().status_code, 200)
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
+        self.assertFalse(User.objects.filter(pk=self.user.pk).exists())
+
+    def test_ops_delete_is_refused_when_stripe_cannot_cancel(self):
+        from ops.models import AuditEvent
+
+        self.stripe.fail[("DELETE", "subscriptions/sub_1")] = stripe_api.StripeError("down")
+        self.stripe.fail[("GET", "subscriptions/sub_1")] = stripe_api.StripeError("down")
+        res = self.delete()
+        self.assertEqual((res.status_code, res.json()["code"]), (502, "billing_cancel_failed"))
+        self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
+        self.assertFalse(AuditEvent.objects.filter(action="user.delete").exists())
+
+
+class AdminDeleteMessageTests(Base):
+    def test_a_blocked_admin_delete_shows_no_success_message(self):
+        from django.contrib.messages import get_messages
+
+        boss = User.objects.create_superuser("boss@aptora.test", "boss@aptora.test", "Secret-pass-77")
+        self.hook(sub_event(self.user))
+        self.stripe.subs = {"sub_1": "active"}
+        self.stripe.fail[("DELETE", "subscriptions/sub_1")] = stripe_api.StripeError("down")
+        self.stripe.fail[("GET", "subscriptions/sub_1")] = stripe_api.StripeError("down")
+        self.client.force_login(boss)
+        res = self.client.post(f"/admin/auth/user/{self.user.pk}/delete/", {"post": "yes"})
+        self.assertEqual(res.status_code, 302)
+        texts = [(m.level_tag, str(m)) for m in get_messages(res.wsgi_request)]
+        self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
+        self.assertTrue(any(t == "error" and "was not deleted" in m for t, m in texts), texts)
+        self.assertFalse(any(t == "success" for t, _ in texts), texts)
+
+    def test_a_blocked_bulk_admin_delete_shows_no_success_message(self):
+        from django.contrib.messages import get_messages
+
+        boss = User.objects.create_superuser("boss@aptora.test", "boss@aptora.test", "Secret-pass-77")
+        self.hook(sub_event(self.user))
+        self.stripe.subs = {"sub_1": "active"}
+        self.stripe.fail[("DELETE", "subscriptions/sub_1")] = stripe_api.StripeError("down")
+        self.stripe.fail[("GET", "subscriptions/sub_1")] = stripe_api.StripeError("down")
+        self.client.force_login(boss)
+        res = self.client.post("/admin/auth/user/", {"action": "delete_selected", "_selected_action": [self.user.pk],
+                                                      "post": "yes"})
+        texts = [(m.level_tag, str(m)) for m in get_messages(res.wsgi_request)]
+        self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
+        self.assertFalse(any(t == "success" for t, _ in texts), texts)
+
+
+class ConcurrentDeleteAndUpdateTests(TransactionTestCase):
+    """1. A `deleted` and an `updated` for the same subscription handled at the same moment: the update must
+    not make it active again. Postgres row locks; the `deleted` is paused while it holds the lock."""
+
+    def test_a_concurrent_update_cannot_revive_a_deleted_subscription(self):
+        import threading
+
+        from django.db import connection
+
+        from . import webhooks
+
+        env = mock.patch.dict("os.environ", TEST_ENV)
+        env.start()
+        self.addCleanup(env.stop)
+        user = make_user("race@example.com")
+        Subscription.objects.create(user=user, stripe_customer_id="cus_1", stripe_subscription_id="sub_1", status="active",
+                                    current_period_end=timezone.now() + timedelta(days=30))
+        now = int(time.time())
+        deleted = sub_event(user, eid="del", created=now, kind="customer.subscription.deleted", status="canceled")
+        updated = sub_event(user, eid="upd", created=now + 1)
+        holding, real_period_end, results = threading.Event(), webhooks._period_end, {}
+
+        def slow_period_end(obj):
+            if threading.current_thread().name == "deleter":
+                holding.set()  # the deleter holds the row lock and its EndedSubscription row isn't committed yet
+                time.sleep(1.0)
+            return real_period_end(obj)
+
+        def run(name, event, wait=None):
+            try:
+                if wait:
+                    wait.wait(10)
+                results[name] = webhooks.handle(event)
+            finally:
+                connection.close()
+
+        with mock.patch.object(webhooks, "_period_end", slow_period_end), mock.patch.object(stripe_api, "call", FakeStripe()):
+            a = threading.Thread(target=run, args=("deleter", deleted), name="deleter")
+            b = threading.Thread(target=run, args=("updater", updated, holding), name="updater")
+            a.start(), b.start()
+            a.join(), b.join()
+        self.assertEqual(results, {"deleter": "applied", "updater": "ignored"})
+        row = Subscription.objects.get(user=user)
+        self.assertEqual(row.status, "canceled")
+        self.assertFalse(has_pro(user))

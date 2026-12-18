@@ -109,7 +109,9 @@ def before_delete(user):
 def on_close(user, request=None):
     """For a closure that must happen anyway (the under-13 answer): stop any open Checkout and every
     subscription. Never blocks; a failure goes to the ops audit log to finish by hand."""
-    ok = expire_checkout(user) and stop_billing(user)
+    expired = expire_checkout(user)  # both always run: a failed expire must not skip the cancels
+    stopped = stop_billing(user)
+    ok = expired and stopped
     if not ok:
         from ops.audit import record
 
