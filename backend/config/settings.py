@@ -36,6 +36,7 @@ def env_list(name, default=""):
 
 
 DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"
+TESTING = sys.argv[1:2] == ["test"]
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
 if not SECRET_KEY:
     if not DEBUG:
@@ -81,6 +82,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "config.security.ContentSecurityPolicyMiddleware",
     "config.maintenance.MaintenanceMiddleware",
     "ops.middleware.ErrorCaptureMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
@@ -156,6 +158,14 @@ def _databases():
 
 DATABASES = _databases()
 
+# Shared cache, so throttles and cached config are the same in every gunicorn worker. The table is
+# created by `createcachetable` in deploy/start.sh (and automatically for test databases).
+# Local DEBUG runs keep the in-memory cache unless DJANGO_CACHE=db.
+if os.environ.get("DJANGO_CACHE", "locmem" if DEBUG else "db") == "db":
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.db.DatabaseCache", "LOCATION": "django_cache"}}
+else:
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": f"django.contrib.auth.password_validation.{name}"}
     for name in (
@@ -194,8 +204,18 @@ CORS_URLS_REGEX = r"^/api/.*$"
 REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
+    # Closed by default: a view is public only if it says `permission_classes = [AllowAny]`.
+    # config/tests.py lists every public endpoint; update it when you add one on purpose.
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
+    # Applies to views that don't set their own throttle_classes. Per IP when signed out, per user when signed in.
+    "DEFAULT_THROTTLE_CLASSES": [
+        "rest_framework.throttling.AnonRateThrottle",
+        "rest_framework.throttling.UserRateThrottle",
+    ],
     # Generous on purpose: a whole school can share one IP address.
     "DEFAULT_THROTTLE_RATES": {
+        "anon": os.environ.get("ANON_THROTTLE", "10000/min" if DEBUG or TESTING else "3000/min"),
+        "user": os.environ.get("USER_THROTTLE", "10000/min" if DEBUG or TESTING else "600/min"),
         "waitlist": os.environ.get("WAITLIST_THROTTLE", "60/hour"),
         "auth_login": "20/min",
         "auth_google": "20/min",
@@ -212,8 +232,10 @@ REST_FRAMEWORK = {
         "actillion_sustained": "200/minute",
         "actillion_ip": os.environ.get("ACTILLION_IP_THROTTLE", "6000/minute"),
     },
-    # Number of reverse proxies in front of Django, so throttling sees the real client IP.
-    "NUM_PROXIES": int(os.environ.get("NUM_PROXIES", "0")),
+    # Reverse proxies in front of Django, so throttling and the audit log see the real client IP
+    # (the right-most X-Forwarded-For hop that a trusted proxy added). Railway's edge is one proxy;
+    # set NUM_PROXIES=2 if another proxy (e.g. Cloudflare) is put in front of it.
+    "NUM_PROXIES": int(os.environ.get("NUM_PROXIES", "1" if os.environ.get("RAILWAY_ENVIRONMENT") else "0")),
 }
 
 # Actillion: puzzle #1 is played on this ET date. Number = (date - epoch).days + 1.
@@ -285,7 +307,9 @@ FIREBASE_APP_ID = os.environ.get("FIREBASE_APP_ID", "")
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin-allow-popups"
 
 if not DEBUG:
-    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
-    SECURE_CONTENT_TYPE_NOSNIFF = True
+    # HSTS, HTTPS redirect, secure cookies and the Content-Security-Policy (config/security.py).
+    from config.security import production_settings
+
+    globals().update(production_settings(os.environ, FIREBASE_AUTH_DOMAIN))
+    if TESTING and "SECURE_SSL_REDIRECT" not in os.environ:
+        SECURE_SSL_REDIRECT = False  # the test client speaks plain HTTP; config/tests.py checks the redirect

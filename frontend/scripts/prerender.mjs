@@ -2,8 +2,15 @@
 // Also writes dist/app.html, an empty shell the server returns for every other route.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { pageMeta, prerenderRoutes, render, titleFor } from "../dist-ssr/entry-server.js";
+import { checkPageMeta } from "./page-meta-check.mjs";
 
 const SITE = "https://aptoraprep.com";
+
+const problems = checkPageMeta(prerenderRoutes, pageMeta);
+if (problems.length) {
+  console.error(`Page meta check failed:\n  ${problems.join("\n  ")}`);
+  process.exit(1);
+}
 const dist = new URL("../dist/", import.meta.url);
 const template = readFileSync(new URL("index.html", dist), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
