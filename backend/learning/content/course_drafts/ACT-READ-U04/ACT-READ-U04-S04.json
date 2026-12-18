@@ -1,0 +1,547 @@
+{
+  "slug": "act-read-natural-science-passages",
+  "title": "Natural science passages",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "ACT-READ-U04",
+  "skill_ids": [
+    "ACT-READ-U04-S04"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-reading-lens"
+  ],
+  "videos": [
+    "ACT-READ-U04-S04-EXP-01",
+    "ACT-READ-U04-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A result isn't the same as an explanation.",
+      "code": "reversed_logic",
+      "body": "Natural science passages often describe a study: a question, a method, a result, and then what the scientists think it means. Wrong choices treat a possible explanation as proven, or swap cause and effect.",
+      "wrong": [
+        {
+          "m": "Result: roadside birds' lowest notes are higher.",
+          "note": "what was measured"
+        },
+        {
+          "m": "\"The study proves birds learn to sing higher near roads.\"",
+          "note": "one explanation stated as fact"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "\"Roadside birds sang higher low notes, but the study can't yet say why.\"",
+          "note": "result plus its limit"
+        }
+      ],
+      "fix": [
+        "Label each part: question, method, result, explanation.",
+        {
+          "t": "Ask",
+          "d": "was this measured, or is it a possible reason?"
+        },
+        "Watch for hedges: might, may, could, can't tell apart.",
+        "Reject choices that turn \"might\" into \"proves.\""
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Follow the science: question, method, result, meaning.",
+      "body": [
+        "Natural science passages cover biology, chemistry, physics, earth science and medicine. They explain how something works or report what researchers found.",
+        "**Map the passage:** most follow a path from a question or common belief, to how it was tested or explained, to the result, to what it means and what's still unknown.",
+        "**Technical terms** are usually defined right where they appear (\"a shape scientists call a tun\"). Use the passage's definition, not outside knowledge.",
+        "**Hedges matter:** words like might, may, suggests and can't tell apart mark how sure the scientists are. Right answers keep the same level of certainty."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Part",
+            "Bird passage"
+          ],
+          "rows": [
+            [
+              "question",
+              "do roadside birds sing differently?"
+            ],
+            [
+              "method",
+              "record song sparrows at 12 sites; measure lowest note"
+            ],
+            [
+              "result",
+              "roadside birds' lowest notes higher"
+            ],
+            [
+              "meaning",
+              "learned or self-selected; not yet known"
+            ]
+          ]
+        }
+      },
+      "aside": "You don't need science background for these passages. Everything you need is in the text, and outside knowledge can lead you to answers the passage doesn't support."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Natural science passages",
+      "provider": "mux",
+      "video_id": "ACT-READ-U04-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Map it: question, method, result, meaning.",
+        "Technical terms are defined in the passage.",
+        "Hedges show how sure scientists are.",
+        "Right answers keep the same certainty.",
+        "Don't use outside knowledge the passage doesn't support."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Keep the result and the explanation apart.",
+      "setup": {
+        "lines": [
+          "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nBiologist Marisol Reyes had a hunch: birds living next to busy roads might sing differently from birds in quiet woods. Traffic noise is mostly low-pitched, so a bird whose song sits in that same low range could have trouble being heard.\n\nTo test the idea, Reyes and her students recorded song sparrows at twelve sites, six beside highways and six at least two kilometers from any major road. They measured the lowest note in each song. On average, the roadside birds' lowest notes were noticeably higher than those of the woodland birds, while the highest notes were about the same at both kinds of site.\n\nReyes is careful about what the results show. The roadside birds might have learned to sing higher, she says, or birds that already sang higher might simply have been more likely to settle near roads. Her recordings can't tell those two explanations apart. To do that, the team plans to follow young birds from the time they hatch and record how their songs develop.",
+          "Based on the passage, which statement about the study's results is most accurate?",
+          "A. They prove that song sparrows learn to sing higher near roads.",
+          "B. They show that roadside birds sing higher low notes but not why.",
+          "C. They show that roadside birds sing louder than woodland birds.",
+          "D. They show that traffic noise harms birds' hearing."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Result.",
+          "m": "roadside birds' lowest notes higher; highest notes the same"
+        },
+        {
+          "t": "Explanation?",
+          "m": "learned, or higher singers settled there; \"can't tell those two explanations apart\""
+        },
+        {
+          "t": "Check A.",
+          "m": "One explanation stated as proven."
+        },
+        {
+          "t": "Check C and D.",
+          "m": "Loudness and hearing were never measured."
+        },
+        {
+          "t": "Answer",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Read the turn in the passage.",
+      "setup": {
+        "lines": [
+          "Tardigrades, tiny animals less than a millimeter long, are often called the toughest creatures on Earth. The reputation is partly deserved. When their surroundings dry out, many tardigrades pull in their legs, lose nearly all the water in their bodies, and curl into a shape scientists call a tun. In this state their activity nearly stops, and they can survive conditions that would kill most animals: extreme cold, long periods without water, and high doses of radiation.\n\nBut the reputation can be misleading. An active tardigrade, moving through a damp patch of moss, is a fragile animal. It needs a film of water around it to move and feed, and it can be harmed by heat and other stresses that a tun would survive. In other words, tardigrades are not tough all the time. They are very good at shutting down and waiting until conditions improve.\n\nResearchers are now studying the proteins that protect tardigrade cells during drying, hoping the same tricks might one day help preserve medicines without refrigeration.",
+          "The second paragraph mainly serves to:",
+          "A. qualify the claim that tardigrades are the toughest creatures on Earth.",
+          "B. explain how a tun forms.",
+          "C. describe the proteins that protect tardigrade cells.",
+          "D. argue that tardigrades should not be studied."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the turn.",
+          "m": "\"But the reputation can be misleading.\""
+        },
+        {
+          "t": "What follows?",
+          "m": "active tardigrades are fragile; they are good at shutting down, not tough all the time"
+        },
+        {
+          "t": "Check B and C.",
+          "m": "Those are paragraphs 1 and 3."
+        },
+        {
+          "t": "Answer",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Natural science passages: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-READ-U04-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a passage reports that coral grown in warmer tanks bleached sooner, and the researchers suggest warmth may weaken a partnership with algae.",
+        "Result: warmer tanks, sooner bleaching.",
+        "Explanation: a suggestion, marked by \"may.\"",
+        "Best answer keeps \"may\"; reject \"proves.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u04-s04-check-birds-method"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u04-s04-check-birds-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u04-s04-check-tardi-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u04-s04-check-birds-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Natural science check",
+      "skills": [
+        "ACT-READ-U04-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Natural science passages",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Map",
+              "d": "question, method, result, meaning"
+            },
+            {
+              "t": "Results",
+              "d": "what was measured"
+            },
+            {
+              "t": "Explanations",
+              "d": "possible reasons; check the hedges"
+            },
+            {
+              "t": "Terms",
+              "d": "defined in the passage"
+            },
+            {
+              "t": "Certainty",
+              "d": "never turn might into proves"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-READ-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s04-check-birds-method",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "According to the passage, how did Reyes's team test the idea?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nBiologist Marisol Reyes had a hunch: birds living next to busy roads might sing differently from birds in quiet woods. Traffic noise is mostly low-pitched, so a bird whose song sits in that same low range could have trouble being heard.\n\nTo test the idea, Reyes and her students recorded song sparrows at twelve sites, six beside highways and six at least two kilometers from any major road. They measured the lowest note in each song. On average, the roadside birds' lowest notes were noticeably higher than those of the woodland birds, while the highest notes were about the same at both kinds of site.\n\nReyes is careful about what the results show. The roadside birds might have learned to sing higher, she says, or birds that already sang higher might simply have been more likely to settle near roads. Her recordings can't tell those two explanations apart. To do that, the team plans to follow young birds from the time they hatch and record how their songs develop.",
+      "choices": [
+        "They recorded birds at sites near highways and at sites far from roads, then compared the lowest notes.",
+        "They played traffic noise to birds in a laboratory.",
+        "They raised young birds and recorded how their songs developed.",
+        "They counted how many birds lived near each highway."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "out_of_scope",
+        "2": "wrong_part",
+        "3": "out_of_scope"
+      },
+      "explanation": "The second paragraph describes recording song sparrows at twelve sites and measuring the lowest note.",
+      "feedback": {
+        "1": "No laboratory experiment is described.",
+        "2": "That's the team's planned next study, not what they did.",
+        "3": "Bird numbers were never counted."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s04-check-birds-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Put the parts of Reyes's study in the order the passage presents them.",
+      "data": {
+        "items": [
+          "Roadside birds' lowest notes were higher.",
+          "Traffic noise is low-pitched, so low songs might be hard to hear.",
+          "The team plans to follow young birds as they develop.",
+          "Birds were recorded at twelve sites."
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "trap": "wrong_part"
+      },
+      "explanation": "The passage moves from the idea, to the method, to the result, to the next step."
+    },
+    {
+      "skill_id": "ACT-READ-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s04-check-tardi-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Tap the sentence that best states the author's main point about tardigrades.",
+      "data": {
+        "prompt": "Tap the sentence that best states the author's main point about tardigrades.",
+        "sentences": [
+          "Tardigrades, tiny animals less than a millimeter long, are often called the toughest creatures on Earth.",
+          "An active tardigrade, moving through a damp patch of moss, is a fragile animal.",
+          "In other words, tardigrades are not tough all the time. They are very good at shutting down and waiting until conditions improve.",
+          "Researchers are now studying the proteins that protect tardigrade cells during drying, hoping the same tricks might one day help preserve medicines without refrigeration."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "too_narrow"
+      },
+      "explanation": "\"In other words\" signals the author's summary: not tough all the time, but good at shutting down. The others give the common belief, one side, or a later application."
+    },
+    {
+      "skill_id": "ACT-READ-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s04-check-birds-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "A student answered a question about the bird study. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nBiologist Marisol Reyes had a hunch: birds living next to busy roads might sing differently from birds in quiet woods. Traffic noise is mostly low-pitched, so a bird whose song sits in that same low range could have trouble being heard.\n\nTo test the idea, Reyes and her students recorded song sparrows at twelve sites, six beside highways and six at least two kilometers from any major road. They measured the lowest note in each song. On average, the roadside birds' lowest notes were noticeably higher than those of the woodland birds, while the highest notes were about the same at both kinds of site.\n\nReyes is careful about what the results show. The roadside birds might have learned to sing higher, she says, or birds that already sang higher might simply have been more likely to settle near roads. Her recordings can't tell those two explanations apart. To do that, the team plans to follow young birds from the time they hatch and record how their songs develop.",
+            "Why does the team plan to follow young birds from hatching?",
+            "A. To prove that traffic noise is low-pitched.",
+            "B. To find out whether birds learn to sing higher or whether higher singers choose roadside sites.",
+            "C. To count how many birds survive near roads.",
+            "D. To show that woodland birds sing more often."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Reyes says the recordings can't tell two explanations apart.",
+            "m": "the limit"
+          },
+          {
+            "t": "Following young birds would show how songs develop.",
+            "m": "the plan"
+          },
+          {
+            "t": "The plan is about traffic noise, which the passage says is low-pitched: A.",
+            "m": "A"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "B: the plan is meant to separate the two explanations the recordings can't tell apart.",
+        "trap": "wrong_part"
+      },
+      "explanation": "Steps 0 and 1 are right. Step 2 grabs a fact from the first paragraph instead of linking the plan to the limit it's meant to solve."
+    },
+    {
+      "skill_id": "ACT-READ-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s04-mastery-birds-high",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "The detail that the highest notes \"were about the same at both kinds of site\" mainly suggests that:",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nBiologist Marisol Reyes had a hunch: birds living next to busy roads might sing differently from birds in quiet woods. Traffic noise is mostly low-pitched, so a bird whose song sits in that same low range could have trouble being heard.\n\nTo test the idea, Reyes and her students recorded song sparrows at twelve sites, six beside highways and six at least two kilometers from any major road. They measured the lowest note in each song. On average, the roadside birds' lowest notes were noticeably higher than those of the woodland birds, while the highest notes were about the same at both kinds of site.\n\nReyes is careful about what the results show. The roadside birds might have learned to sing higher, she says, or birds that already sang higher might simply have been more likely to settle near roads. Her recordings can't tell those two explanations apart. To do that, the team plans to follow young birds from the time they hatch and record how their songs develop.",
+      "choices": [
+        "all of the roadside birds' notes were higher.",
+        "the difference was mainly in the low part of the song, where traffic noise is.",
+        "woodland birds sang higher than roadside birds.",
+        "the recordings were flawed."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "contradicts_text",
+        "2": "contradicts_text",
+        "3": "out_of_scope"
+      },
+      "explanation": "Only the lowest notes differed, and traffic noise is \"mostly low-pitched.\" That fits Reyes's hunch.",
+      "feedback": {
+        "0": "The highest notes were about the same.",
+        "2": "The roadside birds' low notes were higher.",
+        "3": "Nothing suggests flawed recordings."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s04-mastery-birds-careful",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "Reyes is described as \"careful about what the results show\" mainly because:",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nBiologist Marisol Reyes had a hunch: birds living next to busy roads might sing differently from birds in quiet woods. Traffic noise is mostly low-pitched, so a bird whose song sits in that same low range could have trouble being heard.\n\nTo test the idea, Reyes and her students recorded song sparrows at twelve sites, six beside highways and six at least two kilometers from any major road. They measured the lowest note in each song. On average, the roadside birds' lowest notes were noticeably higher than those of the woodland birds, while the highest notes were about the same at both kinds of site.\n\nReyes is careful about what the results show. The roadside birds might have learned to sing higher, she says, or birds that already sang higher might simply have been more likely to settle near roads. Her recordings can't tell those two explanations apart. To do that, the team plans to follow young birds from the time they hatch and record how their songs develop.",
+      "choices": [
+        "she thinks the study was a failure.",
+        "she believes traffic has no effect on birds.",
+        "she plans to stop studying song sparrows.",
+        "the study shows a difference but not its cause."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "contradicts_text",
+        "1": "contradicts_text",
+        "2": "contradicts_text"
+      },
+      "explanation": "Reyes says the roadside birds might have learned or might have settled there, and the recordings \"can't tell those two explanations apart.\"",
+      "feedback": {
+        "0": "She reports a clear result and plans a follow-up.",
+        "1": "Both explanations involve the road.",
+        "2": "She plans a new study of young birds."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s04-mastery-tardi-tun",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "As used in the passage, a \"tun\" is:",
+      "passage": "Tardigrades, tiny animals less than a millimeter long, are often called the toughest creatures on Earth. The reputation is partly deserved. When their surroundings dry out, many tardigrades pull in their legs, lose nearly all the water in their bodies, and curl into a shape scientists call a tun. In this state their activity nearly stops, and they can survive conditions that would kill most animals: extreme cold, long periods without water, and high doses of radiation.\n\nBut the reputation can be misleading. An active tardigrade, moving through a damp patch of moss, is a fragile animal. It needs a film of water around it to move and feed, and it can be harmed by heat and other stresses that a tun would survive. In other words, tardigrades are not tough all the time. They are very good at shutting down and waiting until conditions improve.\n\nResearchers are now studying the proteins that protect tardigrade cells during drying, hoping the same tricks might one day help preserve medicines without refrigeration.",
+      "choices": [
+        "a type of moss tardigrades live in.",
+        "a dried-out, curled-up state in which a tardigrade's activity nearly stops.",
+        "a protein that protects tardigrade cells.",
+        "an active tardigrade moving through water."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_meaning",
+        "2": "wrong_part",
+        "3": "contradicts_text"
+      },
+      "explanation": "The passage defines a tun as the curled shape a tardigrade takes after losing nearly all its water, when its activity nearly stops.",
+      "feedback": {
+        "0": "Moss is where active tardigrades move.",
+        "2": "Proteins are discussed in the last paragraph.",
+        "3": "That's the opposite of a tun."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s04-mastery-tardi-active",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "According to the passage, an active tardigrade:",
+      "passage": "Tardigrades, tiny animals less than a millimeter long, are often called the toughest creatures on Earth. The reputation is partly deserved. When their surroundings dry out, many tardigrades pull in their legs, lose nearly all the water in their bodies, and curl into a shape scientists call a tun. In this state their activity nearly stops, and they can survive conditions that would kill most animals: extreme cold, long periods without water, and high doses of radiation.\n\nBut the reputation can be misleading. An active tardigrade, moving through a damp patch of moss, is a fragile animal. It needs a film of water around it to move and feed, and it can be harmed by heat and other stresses that a tun would survive. In other words, tardigrades are not tough all the time. They are very good at shutting down and waiting until conditions improve.\n\nResearchers are now studying the proteins that protect tardigrade cells during drying, hoping the same tricks might one day help preserve medicines without refrigeration.",
+      "choices": [
+        "can survive any condition.",
+        "does not need water.",
+        "can be harmed by stresses that a tun would survive.",
+        "is larger than a millimeter."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "extreme",
+        "1": "contradicts_text",
+        "3": "contradicts_text"
+      },
+      "explanation": "The passage says an active tardigrade is fragile and can be harmed by heat and other stresses a tun would survive.",
+      "feedback": {
+        "0": "Even the tun survives \"conditions that would kill most animals,\" not any condition.",
+        "1": "It needs a film of water to move and feed.",
+        "3": "Tardigrades are less than a millimeter long."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u04-s04-mastery-tardi-last",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "Which statement is best supported by the last paragraph?",
+      "passage": "Tardigrades, tiny animals less than a millimeter long, are often called the toughest creatures on Earth. The reputation is partly deserved. When their surroundings dry out, many tardigrades pull in their legs, lose nearly all the water in their bodies, and curl into a shape scientists call a tun. In this state their activity nearly stops, and they can survive conditions that would kill most animals: extreme cold, long periods without water, and high doses of radiation.\n\nBut the reputation can be misleading. An active tardigrade, moving through a damp patch of moss, is a fragile animal. It needs a film of water around it to move and feed, and it can be harmed by heat and other stresses that a tun would survive. In other words, tardigrades are not tough all the time. They are very good at shutting down and waiting until conditions improve.\n\nResearchers are now studying the proteins that protect tardigrade cells during drying, hoping the same tricks might one day help preserve medicines without refrigeration.",
+      "choices": [
+        "Tardigrade proteins already preserve medicines worldwide.",
+        "Medicines should no longer be refrigerated.",
+        "Tardigrades are being raised to make medicines.",
+        "Studying how tardigrades survive drying might lead to practical uses."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "extreme",
+        "1": "extreme",
+        "2": "out_of_scope"
+      },
+      "explanation": "Researchers are \"hoping\" the proteins \"might one day\" help. D keeps that level of certainty.",
+      "feedback": {
+        "0": "The passage says \"might one day,\" not \"already.\"",
+        "1": "The passage only hopes for this in the future.",
+        "2": "Raising tardigrades is never mentioned."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Map of a science passage",
+      "back": "Question, method, result, meaning (and what's still unknown)."
+    },
+    {
+      "front": "Result vs explanation",
+      "back": "A result was measured. An explanation is a possible reason."
+    },
+    {
+      "front": "Hedges",
+      "back": "might, may, suggests, can't tell apart. Keep the same certainty."
+    },
+    {
+      "front": "Technical terms",
+      "back": "Use the passage's definition, not outside knowledge."
+    },
+    {
+      "front": "\"In other words\"",
+      "back": "Often introduces the author's restatement of the main point."
+    }
+  ]
+}
