@@ -1,4 +1,5 @@
 """Knowledge updates and reads. Content (skills, prerequisites, tags) comes only from knowledge.content."""
+import math
 import uuid
 from datetime import datetime, time
 
@@ -16,6 +17,9 @@ LEVEL_NAMES = ["Not started", "Familiar", "Proficient", "Mastered"]
 
 MAX_RESULTS_PER_ROUND = 60
 GAME_WEIGHT = 0.5  # game results are quick, low-stakes items: the same blend as a secondary skill
+# Games alone never make a skill Mastered: game evidence can't raise p_known above this (Mastered is 0.95).
+# Only practice, test and diagnostic answers can cross it.
+GAME_CEILING = 0.9
 MAX_GAME_UPDATES_PER_SKILL_PER_ROUND = 3  # more results on one skill are logged (applied=False), not applied
 MAX_GAME_UPDATES_PER_SKILL_PER_DAY = 10  # across rounds, per local day
 MAX_EVENT_SECONDS = 600
@@ -49,18 +53,23 @@ def _lock_rows(user, codes, params):
 
 
 def apply_observations(user, observations):
-    """Fold observations into knowledge, in order. `observations`: [(code, correct, difficulty, choices, weight)].
-    Each skill's row is locked once, its updates are folded in memory, and all rows are written in one
-    statement. Returns {code: p_known}."""
+    """Fold observations into knowledge, in order. `observations`: [(code, correct, difficulty, choices, weight)]
+    or the same with a sixth item, `ceiling`: an observation with a ceiling can't raise p_known above it (it
+    never lowers a value already above it either; wrong answers still count). Each skill's row is locked once,
+    its updates are folded in memory, and all rows are written in one statement. Returns {code: p_known}."""
     codes = sorted({o[0] for o in observations})
     if not codes:
         return {}
     params = params_for(codes)
     with transaction.atomic():
         rows = _lock_rows(user, codes, params)
-        for code, correct, difficulty, choices, weight in observations:
+        for code, correct, difficulty, choices, weight, *rest in observations:
             row = rows[code]
-            row.p_known = bkt.update(row.p_known, correct, params[code], difficulty=difficulty, choices=choices, weight=weight)
+            new = bkt.update(row.p_known, correct, params[code], difficulty=difficulty, choices=choices, weight=weight)
+            ceiling = rest[0] if rest else None
+            if ceiling is not None and new > row.p_known:
+                new = min(new, max(row.p_known, ceiling))
+            row.p_known = new
             row.n_obs += 1
         now = timezone.now()
         for row in rows.values():
@@ -124,12 +133,19 @@ def apply_answer(answer):
 
 
 def apply_attempt(attempt):
-    """Apply every graded answer of a learning.Attempt, once. Lane 2 calls this right after grading (see the
-    cross-lane request in docs/BUILD_STATUS.md). Calling it again is a no-op. Returns answers newly applied."""
+    """Apply every graded answer of a learning.Attempt, once. Returns answers newly applied.
+
+    Contract: an attempt's grading is final only when the attempt is SUBMITTED. Before that, rows can still be
+    autosaves (ACT-DX1 writes correct=False on every pick) or per-section grades that the final submit can
+    change, so this does nothing (returns 0) until the attempt, re-read under a row lock, is submitted. Lane 2
+    calls it after the final grade commits (learning/hooks.py attempt_graded: services.grade, act_dx.finish and
+    the T1 runner's finish). Calling it again is a no-op."""
     from learning.models import Answer, Attempt
 
     with transaction.atomic():
-        Attempt.objects.select_for_update().filter(pk=attempt.pk).first()
+        status = Attempt.objects.select_for_update().filter(pk=attempt.pk).values_list("status", flat=True).first()
+        if status != Attempt.Status.SUBMITTED:
+            return 0
         return apply_answers(list(Answer.objects.filter(attempt_id=attempt.pk).select_related("question", "user")))
 
 
@@ -154,8 +170,8 @@ def _clean_result(r, allowed):
         raise RoundError("`correct` must be true or false.")
     seconds = r.get("seconds")
     if seconds is not None:
-        if isinstance(seconds, bool) or not isinstance(seconds, (int, float)) or seconds < 0:
-            raise RoundError("`seconds` must be a non-negative number.")
+        if isinstance(seconds, bool) or not isinstance(seconds, (int, float)) or not math.isfinite(seconds) or seconds < 0:
+            raise RoundError("`seconds` must be a finite, non-negative number.")
         seconds = min(int(seconds), MAX_EVENT_SECONDS)
     choices = r.get("choices", 2)
     if isinstance(choices, bool) or not isinstance(choices, int) or not (choices == 0 or 2 <= choices <= 6):
@@ -207,7 +223,7 @@ def record_round(user, game, round_id, results):
             if applied:
                 in_round[code] += 1
                 today[code] += 1
-                observations.append((code, correct, 3, choices, GAME_WEIGHT))
+                observations.append((code, correct, 3, choices, GAME_WEIGHT, GAME_CEILING))
             events.append(SkillEvent(user=user, skill=code, correct=correct, source=SkillEvent.Source.GAME,
                                      seconds=seconds, round=rnd, applied=applied))
         SkillEvent.objects.bulk_create(events)

@@ -334,8 +334,13 @@ class LedgerTests(TestCase):
             Answer.objects.update_or_create(user=self.u, attempt=att, question=self.q,
                                             defaults={"choice": self.q.answer, "correct": False, "source": "diagnostic"})
         self.assertIsNone(self.row())
+        # Called too early (in progress): nothing applied, nothing ledgered.
+        self.assertEqual(services.apply_attempt(att), 0)
+        self.assertIsNone(self.row())
+        self.assertFalse(AppliedAnswer.objects.exists())
         Answer.objects.filter(attempt=att, question=self.q).update(correct=True)  # what act_dx.finish does
-        self.assertEqual(services.apply_attempt(att), 1)
+        Attempt.objects.filter(pk=att.pk).update(status=Attempt.Status.SUBMITTED)
+        self.assertEqual(services.apply_attempt(att), 1)  # `att` in memory is stale: status is re-read
         n_obs, p = self.row()
         self.assertEqual(n_obs, 1)
         self.assertAlmostEqual(p, 0.665730, places=5)  # counted as the right answer it was
@@ -354,6 +359,7 @@ class LedgerTests(TestCase):
                    created_at=t + timedelta(seconds=1)),
         ])
         self.assertIsNone(self.row())
+        Attempt.objects.filter(pk=att.pk).update(status=Attempt.Status.SUBMITTED)
         self.assertEqual(services.apply_attempt(att), 3)
         self.assertAlmostEqual(self.row()[1], bkt.update(bkt.update(0.3, False, choices=4), True, choices=4), places=9)
         self.assertEqual(SkillKnowledge.objects.get(user=self.u, skill=FACTORING).n_obs, 1)
@@ -526,6 +532,7 @@ class EventsApiTests(TestCase):
             self.round([{"skill": ACT_STRATEGY, "correct": True}]),
             self.round([{"skill": COMMAS, "correct": "yes"}]),
             self.round([{"skill": COMMAS, "correct": True, "seconds": -1}]),
+            self.round([{"skill": COMMAS, "correct": True, "seconds": 1e400}]),  # parses to inf
             self.round([{"skill": COMMAS, "correct": True, "choices": 9}]),
             self.round([]),
             self.round([{"skill": COMMAS, "correct": True}], game="no-such-game"),
@@ -536,6 +543,36 @@ class EventsApiTests(TestCase):
             self.assertEqual(self.post(body).status_code, 400, body)
         self.assertFalse(SkillEvent.objects.exists())
         self.assertFalse(EventRound.objects.exists())
+
+    def test_non_finite_numbers_are_400_not_500(self):
+        for raw in ('1e400', 'Infinity', '-Infinity', 'NaN'):
+            body = ('{"game": "a-or-b", "round_id": "%s", "results": [{"skill": "%s", "correct": true, "seconds": %s}]}'
+                    % (uuid.uuid4(), COMMAS, raw))
+            res = self.client.post(self.URL, body, content_type="application/json")
+            self.assertEqual(res.status_code, 400, raw)
+        self.assertFalse(SkillEvent.objects.exists())
+
+    def test_games_alone_never_reach_mastered(self):
+        # 10 correct game results a day used to take a fresh skill to 0.943, and two days to Mastered.
+        for day in range(5):
+            for _ in range(4):
+                self.post(self.round([{"skill": COMMAS, "correct": True, "choices": 0}] * 3))
+            SkillEvent.objects.update(created_at=timezone.now() - timedelta(days=day + 1))  # next day's cap
+        p = SkillKnowledge.objects.get(user=self.u, skill=COMMAS).p_known
+        self.assertLessEqual(p, services.GAME_CEILING)
+        self.assertAlmostEqual(p, services.GAME_CEILING)
+        self.assertLess(services.level_for(p), 3)
+        # A wrong game result still lowers it.
+        self.post(self.round([{"skill": COMMAS, "correct": False}]))
+        lowered = SkillKnowledge.objects.get(user=self.u, skill=COMMAS).p_known
+        self.assertLess(lowered, p)
+        # Practice evidence can cross into Mastered; a later correct game result doesn't pull it back down.
+        for _ in range(4):
+            services.observe(self.u, COMMAS, True, difficulty=4, choices=4)
+        high = SkillKnowledge.objects.get(user=self.u, skill=COMMAS).p_known
+        self.assertGreaterEqual(services.level_for(high), 3)
+        self.post(self.round([{"skill": COMMAS, "correct": True}]))
+        self.assertEqual(SkillKnowledge.objects.get(user=self.u, skill=COMMAS).p_known, high)
 
     def test_capped_per_round(self):
         too_many = [{"skill": COMMAS, "correct": True}] * (services.MAX_RESULTS_PER_ROUND + 1)
