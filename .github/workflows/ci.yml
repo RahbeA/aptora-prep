@@ -60,18 +60,13 @@ jobs:
           python -I content/course-map/validate.py
           python -I content/videos/validate_manifest.py
           (cd content/videos && python -m unittest -v)
-      # Course-map lesson drafts and their two-solver work (stdlib only). The solutions folders and
-      # solutions_check.py arrive together (#109): once any <unit>/solutions/ folder exists the checker must
-      # be there and pass; until then it is skipped.
+      # Course-map lesson drafts and their two-solver work (stdlib only). No file guards, as above: a renamed
+      # checker or solutions folder must fail the build.
       - name: Validate lesson drafts
         working-directory: backend/learning/content/course_drafts
         run: |
           python -I validate_drafts.py
-          if ls -d */solutions >/dev/null 2>&1; then
-            python -I solutions_check.py
-          else
-            echo "No solutions folders yet: solutions_check.py skipped."
-          fi
+          python -I solutions_check.py
 
   frontend:
     name: Frontend (tsc, unit tests, build)
