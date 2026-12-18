@@ -47,8 +47,8 @@ MARKER = re.compile(r"\{\{(\d+)(?:\|([^}]*))?\}\}")
 
 def in_practice_pool():
     """Questions practice may serve: the catalog bank plus whole ACT forms an admin put in the practice
-    bank. Never diagnostic items, and never forms kept for full-length tests."""
-    return Q(diagnostic=False, diagnostic_module__isnull=True) & (
+    bank. Never diagnostic items, never forms kept for full-length tests, and never a draft lesson's questions."""
+    return Q(diagnostic=False, diagnostic_module__isnull=True, status=Question.Status.PUBLISHED) & (
         Q(form_section__isnull=True) | Q(form_section__form__usage=PracticeForm.Usage.PRACTICE)
     )
 
