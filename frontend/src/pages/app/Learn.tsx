@@ -447,7 +447,11 @@ function UnitDetails() {
   if (!u) return <Loading />;
   return (
     <div className="flex flex-col gap-[22px]">
-      <Crumbs items={[{ label: "Courses", to: `${paths.courses}?course=${u.course.slug}` }, { label: u.course.title, to: paths.course(u.course.slug) }, { label: `Unit ${u.n} · ${u.name}` }]} />
+      <Crumbs items={[
+        { label: "Courses", to: paths.forCourse(paths.courses, u.course.slug) },
+        ...(u.course.slug ? [{ label: u.course.title, to: paths.course(u.course.slug) }] : []),
+        { label: `Unit ${u.n} · ${u.name}` },
+      ]} />
       <section className="flex flex-wrap items-end justify-between gap-6">
         <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-2.5">
           <p className="text-xs font-bold tracking-[0.06em] text-blue-deep">UNIT {u.n}{u.weight ? ` · ABOUT ${u.weight}% OF ${u.course.title.toUpperCase()}` : ` · ${u.course.title.toUpperCase()}`}</p>
@@ -486,7 +490,7 @@ function UnitDetails() {
             ) : (
               <p className="text-sm leading-normal text-slate-600">Nothing from other units. Chapters in this unit build on each other, and the skill map shows how.</p>
             )}
-            <Link to={`${paths.skills}?course=${u.course.slug}`} className="text-[13px] font-semibold">View on skill map</Link>
+            <Link to={paths.forCourse(paths.skills, u.course.slug)} className="text-[13px] font-semibold">View on skill map</Link>
           </div>
           <div className="flex flex-col gap-1 rounded-2xl border border-line bg-white p-[18px]">
             <h3 className="mb-1.5 text-base font-bold">Assessments</h3>
@@ -537,8 +541,8 @@ function ChapterDetails() {
   return (
     <div className="flex flex-col gap-[22px]">
       <Crumbs items={[
-        { label: "Courses", to: `${paths.courses}?course=${c.course.slug}` },
-        { label: c.course.title, to: paths.course(c.course.slug) },
+        { label: "Courses", to: paths.forCourse(paths.courses, c.course.slug) },
+        ...(c.course.slug ? [{ label: c.course.title, to: paths.course(c.course.slug) }] : []),
         { label: `Unit ${c.unit.n} · ${c.unit.name}`, to: paths.unit(c.course.slug, c.unit.slug) },
         { label: `${c.n} ${c.name}` },
       ]} />
@@ -565,7 +569,7 @@ function ChapterDetails() {
             <LockedCard
               title={`${c.n} ${c.name}`}
               prereqs={c.prerequisites.filter((p) => p.blocking).map((p) => ({ name: p.name, status: levelName(p.level), done: p.level > 0 }))}
-              action={{ label: "See it on the skill map", to: `${paths.skills}?course=${c.course.slug}` }}
+              action={{ label: "See it on the skill map", to: paths.forCourse(paths.skills, c.course.slug) }}
             />
           )}
           <h2 id="lessons-title" className="mb-1 mt-1 text-xl font-extrabold">Lessons</h2>

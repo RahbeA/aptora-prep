@@ -258,6 +258,16 @@ class CourseDraftTests(TestCase):
         self.assertIn("point check", " ".join(problems[f"ACT-ENG-U90/{SKILL}.json"]))
         self.assertFalse(Lesson.all_objects.filter(slug=self.slug).exists())
 
+    def test_a_question_its_grader_refuses_is_reported(self):
+        data = lesson(self.slug)
+        data["questions"].append({**q("short-order", 3), "kind": "order", "choices": [],
+                                  "data": {"items": ["a", "b"]}, "key": {"order": [0, 1]}})
+        self.write(data)
+        n, _, problems = load_drafts(self.root)
+        self.assertEqual(n, 0)
+        self.assertIn("'short-order': data.items needs at least three items.", " ".join(problems[f"ACT-ENG-U90/{SKILL}.json"]))
+        self.assertFalse(Question.all_objects.filter(slug="short-order").exists())
+
     def test_unknown_skills_are_reported(self):
         self.write(lesson("x-lesson", skill="ACT-ENG-U90-S77"), name="ACT-ENG-U90-S77")
         n, _, problems = load_drafts(self.root)
