@@ -1,11 +1,11 @@
+import datetime as dt
 from unittest import mock
 
+from django.contrib.auth.models import Permission, User
 from django.core.cache import cache
-from django.test import TestCase, override_settings
-from rest_framework.test import APIClient
-
-from django.contrib.auth.models import User
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import Client, TestCase, override_settings
+from rest_framework.test import APIClient
 
 from .admin import spreadsheet_safe
 from .importer import import_signups
@@ -150,12 +150,32 @@ class NotifyTests(TestCase):
             self.assertNotIn("\n", deliver.call_args.args[0])
 
 
+HEADER = (
+    "first_name,email,role,signup_location,utm_source,utm_medium,utm_campaign,referrer,referred_by_code,"
+    "source_content,source_score,created_at\n"
+)
 CSV = (
-    "first_name,email,role,signup_location,utm_source,utm_medium,utm_campaign,referrer,referred_by_code,created_at\n"
-    "Ana,Ana@Example.com,student,hero,instagram,social,,https://l.instagram.com/,,2026-12-03 04:15:41.972546+00:00\n"
-    "'=Bad,bob@example.com,parent,waitlist_section,,,,,,2026-12-02 21:22:11+00:00\n"
-    "Cy,not-an-email,,hero,,,,,,\n"
+    HEADER
+    + "Ana,Ana@Example.com,student,hero,instagram,social,,https://l.instagram.com/,,diagnostic_math,9/10,"
+    "2026-12-03 04:15:41.972546+00:00\n"
+    + "'=Bad,bob@example.com,parent,waitlist_section,,,,,,,,2026-12-02 21:22:11+00:00\n"
+    + "Cy,not-an-email,,hero,,,,,,,,2026-12-01 10:00:00+00:00\n"
 ).encode()
+FIELDS = [
+    "first_name", "email", "role", "signup_location", "utm_source", "utm_medium", "utm_campaign",
+    "referrer", "referred_by_code", "source_content", "source_score", "created_at",
+]
+TZ = [dt.timezone.utc, dt.timezone(dt.timedelta(hours=-5)), dt.timezone(dt.timedelta(hours=5, minutes=30))]
+
+
+def row(**over):
+    base = {
+        "first_name": "Dee", "email": "dee@example.com", "role": "student", "signup_location": "hero",
+        "utm_source": "", "utm_medium": "", "utm_campaign": "", "referrer": "", "referred_by_code": "",
+        "source_content": "", "source_score": "", "created_at": "2026-12-01 10:00:00+00:00",
+    }
+    base.update(over)
+    return ",".join(base[f] for f in FIELDS) + "\n"
 
 
 @override_settings(STORAGES={
@@ -163,30 +183,98 @@ CSV = (
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
 })
 class ImportTests(TestCase):
+    URL = "/admin/waitlist/waitlistsignup/import/"
+
+    def setUp(self):
+        self.admin = User.objects.create_superuser("admin", "a@example.com", "pw")
+        self.client.force_login(self.admin)
+
+    def upload(self, data: bytes, client=None):
+        return (client or self.client).post(
+            self.URL, {"csv_file": SimpleUploadedFile("w.csv", data, content_type="text/csv")}, follow=True
+        )
+
     def test_imports_rows_keeps_dates_and_undoes_formula_guard(self):
-        added, skipped, errors = import_signups(CSV)
-        self.assertEqual((added, skipped, len(errors)), (2, 0, 1))
+        r = import_signups(CSV)
+        self.assertEqual((r.added, r.existing, len(r.errors)), (2, 0, 1))
         ana = WaitlistSignup.objects.get(email="ana@example.com")
-        self.assertEqual((ana.role, ana.utm_source, ana.created_at.day), ("student", "instagram", 3))
+        self.assertEqual((ana.role, ana.utm_source, ana.source_content, ana.source_score),
+                         ("student", "instagram", "diagnostic_math", "9/10"))
+        self.assertEqual(ana.created_at, dt.datetime(2026, 12, 3, 4, 15, 41, 972546, tzinfo=dt.timezone.utc))
         self.assertEqual(WaitlistSignup.objects.get(email="bob@example.com").first_name, "=Bad")
+        self.assertIn("Row 4", r.errors[0])
 
     def test_existing_emails_are_left_alone(self):
         WaitlistSignup.objects.create(first_name="Kept", email="ana@example.com")
-        added, skipped, _ = import_signups(CSV)
-        self.assertEqual((added, skipped), (1, 1))
+        r = import_signups(CSV)
+        self.assertEqual((r.added, r.existing), (1, 1))
         self.assertEqual(WaitlistSignup.objects.get(email="ana@example.com").first_name, "Kept")
 
-    def test_exported_csv_round_trips(self):
-        import_signups(CSV)
-        admin_user = User.objects.create_superuser("admin", "a@example.com", "pw")
-        self.client.force_login(admin_user)
+    def test_exported_csv_round_trips_every_field(self):
+        names = ["Zoë", "  spaced  ", "=SUM(A1)", "'=quoted", "'plain", "-5", "O'Brien, \"Jr\"", "two\nlines", "李"]
+        for i, name in enumerate(names):
+            WaitlistSignup.objects.create(
+                first_name=name, email=f"p{i}@example.com", role=["student", "parent", ""][i % 3],
+                signup_location=f"loc{i}", utm_source=f"src{i}", utm_medium="+m", utm_campaign="@c",
+                referrer=f"https://example.com/{i}", referred_by_code=f"REF{i}",
+                source_content="diagnostic_math", source_score=f"{i}/10",
+            )
+        for i, s in enumerate(WaitlistSignup.objects.order_by("email")):
+            when = dt.datetime(2026, 11, 1 + i, 3, 4, 5, 6789 * i, tzinfo=TZ[i % 3])
+            WaitlistSignup.objects.filter(pk=s.pk).update(created_at=when)
+        before = {s.email: [getattr(s, f) for f in FIELDS] for s in WaitlistSignup.objects.all()}
+
         res = self.client.post(
             "/admin/waitlist/waitlistsignup/",
             {"action": "export_csv", "_selected_action": list(WaitlistSignup.objects.values_list("pk", flat=True))},
         )
         WaitlistSignup.objects.all().delete()
-        upload = SimpleUploadedFile("w.csv", res.content, content_type="text/csv")
-        res = self.client.post("/admin/waitlist/waitlistsignup/import/", {"csv_file": upload}, follow=True)
-        self.assertContains(res, "Imported 2 signups")
-        self.assertEqual(WaitlistSignup.objects.get(email="bob@example.com").first_name, "=Bad")
+        page = self.upload(res.content)
+        self.assertContains(page, f"Imported {len(names)} signups")
+        after = {s.email: [getattr(s, f) for f in FIELDS] for s in WaitlistSignup.objects.all()}
+        self.assertEqual(after, before)
         self.assertContains(self.client.get("/admin/waitlist/waitlistsignup/"), "Import signups from CSV")
+
+    def test_bad_or_missing_dates_are_reported_not_replaced(self):
+        data = (HEADER + row(email="a@example.com", created_at="") + row(email="b@example.com", created_at="12/03/2026 04:15")
+                + row(email="c@example.com", created_at="2026-13-01 00:00:00+00:00")
+                + row(email="d@example.com", created_at="2026-12-01 10:00:00")).encode()
+        r = import_signups(data)
+        self.assertEqual(r.added, 0)
+        self.assertEqual([e.split(":")[0] for e in r.errors], ["Row 2", "Row 3", "Row 4", "Row 5"])
+        self.assertIn("no created_at", r.errors[0])
+        self.assertIn("time zone", r.errors[3])
+
+    def test_problem_rows_are_reported_not_changed(self):
+        data = (HEADER + row(email="") + row(email="x@example.com", first_name="") + row(email="y@example.com", role="teacher")
+                + row(email="z@example.com", first_name="n" * 81) + row(email="ok@example.com")
+                + row(email="OK@example.com")).encode()
+        r = import_signups(data)
+        self.assertEqual((r.added, r.duplicates, len(r.errors)), (1, 1, 4))
+        self.assertFalse(WaitlistSignup.objects.exclude(email="ok@example.com").exists())
+
+    def test_nul_and_broken_csv_do_not_crash(self):
+        page = self.upload((HEADER + row(first_name="a\x00b")).encode())
+        self.assertEqual(page.status_code, 200)
+        self.assertContains(page, "NUL")
+        page = self.upload((HEADER + row(first_name="x" * 140000)).encode())
+        self.assertEqual(page.status_code, 200)
+        self.assertContains(page, "nothing was imported")
+        self.assertFalse(WaitlistSignup.objects.exists())
+
+    def test_more_than_twenty_problems_says_how_many(self):
+        data = (HEADER + "".join(row(email=f"bad{i}") for i in range(30))).encode()
+        page = self.upload(data)
+        self.assertContains(page, "30 rows had problems and were not imported (first 20 shown)")
+
+    def test_needs_add_permission_and_csrf(self):
+        staff = User.objects.create_user("staff", "s@example.com", "pw", is_staff=True)
+        staff.user_permissions.add(Permission.objects.get(codename="view_waitlistsignup"))
+        c = Client()
+        c.force_login(staff)
+        self.assertEqual(c.get(self.URL).status_code, 403)
+        strict = Client(enforce_csrf_checks=True)
+        strict.force_login(self.admin)
+        res = strict.post(self.URL, {"csv_file": SimpleUploadedFile("w.csv", CSV, content_type="text/csv")})
+        self.assertEqual(res.status_code, 403)
+        self.assertFalse(WaitlistSignup.objects.exists())
