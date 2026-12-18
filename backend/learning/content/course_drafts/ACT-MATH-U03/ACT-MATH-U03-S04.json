@@ -1,0 +1,572 @@
+{
+  "slug": "act-math-solving-trig-equations-and-reciprocal-trig-functions",
+  "title": "Solving trig equations and reciprocal trig functions",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U03",
+  "skill_ids": [
+    "ACT-MATH-U03-S04"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "unit_circle",
+    "desmos-block"
+  ],
+  "videos": [
+    "ACT-MATH-U03-S04-EXP-01",
+    "ACT-MATH-U03-S04-DESMOS-01",
+    "ACT-MATH-U03-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A trig equation usually has two answers per turn.",
+      "code": "missed_root",
+      "body": "Your calculator gives one angle for sin x = 1/2, but between 0° and 360° there are two: one where sine is positive in quadrant I and one in quadrant II. Stopping at the calculator's answer loses half the solutions.",
+      "wrong": [
+        {
+          "m": "2 sin x = 1, so sin x = 1/2"
+        },
+        {
+          "m": "x = 30°",
+          "note": "only the calculator's angle"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "x = 30° or x = 180° - 30° = 150°",
+          "note": "sine is positive in quadrants I and II"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Isolate",
+          "d": "get sin x, cos x or tan x alone"
+        },
+        {
+          "t": "Reference angle",
+          "d": "the acute angle that gives that value, ignoring sign"
+        },
+        {
+          "t": "Quadrants",
+          "d": "place it in every quadrant where the sign matches"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Isolate, find the reference angle, then use the signs.",
+      "body": [
+        "**Isolate the trig function** first, the way you would isolate x: 4 sin x + 3 = 1 becomes sin x = -1/2.",
+        "**Reference angle:** the acute angle with that value, ignoring the sign. For sin x = -1/2 it's 30°.",
+        "**Signs by quadrant:** sine is positive in I and II, cosine in I and IV, tangent in I and III. Place the reference angle in each quadrant where the sign is right: 180° + 30° = 210° and 360° - 30° = 330°.",
+        "**Reciprocal functions:** csc x = 1 / sin x, sec x = 1 / cos x and cot x = 1 / tan x = cos x / sin x. To solve sec x = 2, flip it: cos x = 1/2."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Function",
+            "Positive in",
+            "Angle from reference r"
+          ],
+          "rows": [
+            [
+              "sin",
+              "I, II",
+              "r, 180° - r"
+            ],
+            [
+              "cos",
+              "I, IV",
+              "r, 360° - r"
+            ],
+            [
+              "tan",
+              "I, III",
+              "r, 180° + r"
+            ],
+            [
+              "negative sin",
+              "III, IV",
+              "180° + r, 360° - r"
+            ]
+          ]
+        }
+      },
+      "aside": "If the equation has 2x inside, like sin 2x = 1/2, solve for 2x over twice the range (0° to 720°), then halve every answer. That doubles the number of solutions."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Solving trig equations and reciprocal trig functions",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U03-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Isolate the trig function.",
+        "Find the reference angle.",
+        "Use the signs to place it in the right quadrants.",
+        "Flip reciprocal functions: sec to cos, csc to sin, cot to tan.",
+        "With 2x inside, double the range, then halve."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two angles, not one.",
+      "setup": {
+        "quote": "What are all the solutions of 4 sin x + 3 = 1 for 0° ≤ x < 360°?\nA. 30° and 150°\nB. 210° only\nC. 210° and 330°\nD. 150° and 210°"
+      },
+      "steps": [
+        {
+          "t": "Isolate.",
+          "m": "4 sin x = -2, so sin x = -1/2"
+        },
+        {
+          "t": "Reference angle.",
+          "m": "sin 30° = 1/2, so r = 30°"
+        },
+        {
+          "t": "Sine is negative in III and IV.",
+          "m": "180 + 30 = 210°; 360 - 30 = 330°"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A drops the negative sign. B stops at one angle. D uses quadrants II and III."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Flip the reciprocal first.",
+      "setup": {
+        "quote": "What are all the solutions of cot x = -1 for 0° ≤ x < 360°?\nA. 45° and 225°\nB. 135° and 315°\nC. 135° and 225°\nD. 45° and 315°"
+      },
+      "steps": [
+        {
+          "t": "Flip.",
+          "m": "cot x = -1, so tan x = 1 / (-1) = -1"
+        },
+        {
+          "t": "Reference angle.",
+          "m": "tan 45° = 1, so r = 45°"
+        },
+        {
+          "t": "Tangent is negative in II and IV.",
+          "m": "180 - 45 = 135°; 360 - 45 = 315°"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A solves tan x = 1. C uses II and III. D uses I and IV, where cosine is positive."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Find where the wave crosses zero",
+      "prompt": "Solve 4 cos x + 2 = 0 for 0° ≤ x < 360° by graphing y = 4 cos x + 2 and clicking its second x-intercept in that range.",
+      "expressions": [],
+      "viewport": {
+        "xmin": -30,
+        "xmax": 390,
+        "ymin": -7,
+        "ymax": 7
+      },
+      "steps": [
+        "Open the wrench menu and switch the angle mode to Degrees.",
+        "Line 1: type y=4cos(x)+2.",
+        "Click the curve. Gray dots appear where it crosses the x-axis.",
+        "Between x = 0 and x = 360 there are two crossings. Click the second one and read its coordinates."
+      ],
+      "check": {
+        "type": "point",
+        "answer": [
+          240,
+          0
+        ]
+      },
+      "when_faster": "Graphing is faster when the equation won't isolate neatly or when you need to count solutions in a range; for a single function with a familiar value, like cos x = -1/2, the reference angle and quadrant signs are quicker."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Solving trig equations, the Desmos way",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U03-S04-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Set Desmos to Degrees when the question uses degrees.",
+        "Graph the left side minus the right side, or graph both sides.",
+        "Click the curve to show its x-intercepts or intersections.",
+        "Count only the points inside the given range."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Solving trig equations and reciprocal trig functions: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U03-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Solve 2 sin squared x = 1 for 0° ≤ x < 360°.",
+        "sin squared x = 1/2, so sin x = √2/2 or sin x = -√2/2.",
+        "Positive: 45° and 135°. Negative: 225° and 315°.",
+        "Four solutions, because both signs of the root count."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u03-s04-check-solve"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u03-s04-check-recip"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u03-s04-check-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u03-s04-check-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Trig equations check",
+      "skills": [
+        "ACT-MATH-U03-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Solving trig equations and reciprocal trig functions",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Isolate",
+              "d": "get sin, cos or tan alone",
+              "ex": "4 sin x + 3 = 1 gives sin x = -1/2"
+            },
+            {
+              "t": "Signs",
+              "d": "sin I, II; cos I, IV; tan I, III"
+            },
+            {
+              "t": "From reference r",
+              "d": "II: 180 - r; III: 180 + r; IV: 360 - r"
+            },
+            {
+              "t": "Reciprocals",
+              "d": "csc = 1/sin, sec = 1/cos, cot = cos/sin",
+              "ex": "sec x = 2: cos x = 1/2"
+            },
+            {
+              "t": "Multiple angles",
+              "d": "sin 2x: solve on 0° to 720°, then halve"
+            },
+            {
+              "t": "Squared",
+              "d": "take both signs of the root",
+              "ex": "sin² x = 1/2: four angles"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U03-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s04-check-solve",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "What are all the solutions of 2 sin x - 1 = 0 for 0° ≤ x < 360°?",
+      "choices": [
+        "30° only",
+        "30° and 150°",
+        "30° and 210°",
+        "60° and 120°"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "missed_root",
+        "2": "sign_error",
+        "3": "trig_identity_error"
+      },
+      "explanation": "2 sin x = 1 gives sin x = 1/2. The reference angle is 30°, and sine is positive in quadrants I and II, so x = 30° or 150°.",
+      "feedback": {
+        "0": "Sine is also positive in quadrant II, so 150° works too.",
+        "2": "Sine is negative in quadrant III, so sin 210° = -1/2.",
+        "3": "sin 60° is about 0.87, not 1/2."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s04-check-recip",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "If cos θ = 0.4, what is the value of sec θ?",
+      "explanation": "sec θ = 1 / cos θ = 1 / 0.4 = 2.5.",
+      "spr_answers": [
+        "2.5",
+        "5/2"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s04-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A student solved tan x = -√3 for 0° ≤ x < 360°. Which step has the first mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "tan x = -√3, 0° ≤ x < 360°"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Reference angle.",
+            "m": "tan 60° = √3, so r = 60°"
+          },
+          {
+            "t": "Quadrants.",
+            "m": "tangent is negative in II and III"
+          },
+          {
+            "t": "Angles.",
+            "m": "180 - 60 = 120°; 180 + 60 = 240°"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Tangent is negative in II and IV, so x = 120° or 360 - 60 = 300°.",
+        "trap": "sign_error"
+      },
+      "explanation": "Step 0 is right. Step 1 picks quadrant III, where sine and cosine are both negative, so tangent is positive there."
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s04-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each reciprocal function to what it equals.",
+      "data": {
+        "left": [
+          "csc θ",
+          "sec θ",
+          "cot θ"
+        ],
+        "right": [
+          "1 / cos θ",
+          "cos θ / sin θ",
+          "1 / sin θ",
+          "sin θ / cos θ"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "trap": "trig_identity_error"
+      },
+      "explanation": "csc pairs with sin and sec with cos (each starts with the other letter). cot is 1 / tan, which is cos θ / sin θ. sin θ / cos θ is tan θ itself."
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S04",
+      "test_format": "ACT",
+      "desmos_able": true,
+      "slug": "act-math-u03-s04-mastery-count",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "How many solutions does sin 2x = 1/2 have for 0° ≤ x < 360°?",
+      "choices": [
+        "4",
+        "2",
+        "1",
+        "8"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "missed_root",
+        "2": "missed_root",
+        "3": "wrong_operation"
+      },
+      "explanation": "Let u = 2x, so u runs from 0° to 720°. sin u = 1/2 at u = 30°, 150°, 390° and 510°. Halving gives x = 15°, 75°, 195° and 255°: four solutions.",
+      "feedback": {
+        "1": "This solves over only one turn of 2x. Since x goes to 360°, 2x goes to 720°.",
+        "2": "sin is 1/2 at two angles in every turn, never just one.",
+        "3": "Doubling the range doubles the count from 2 to 4, not to 8."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s04-mastery-sec",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "What are all the solutions of sec x = 2 for 0° ≤ x < 360°?",
+      "choices": [
+        "30° and 330°",
+        "60° and 120°",
+        "60° and 300°",
+        "30° and 150°"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "trig_identity_error",
+        "1": "sign_error",
+        "3": "trig_identity_error"
+      },
+      "explanation": "sec x = 2 means cos x = 1/2. The reference angle is 60°, and cosine is positive in quadrants I and IV: 60° and 360 - 60 = 300°.",
+      "feedback": {
+        "0": "cos 30° is √3/2, not 1/2.",
+        "1": "Cosine is negative in quadrant II, so cos 120° = -1/2.",
+        "3": "This solves sin x = 1/2, treating sec as 1 / sin."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S04",
+      "test_format": "ACT",
+      "desmos_able": true,
+      "slug": "act-math-u03-s04-mastery-quad",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 90,
+      "prompt": "What are all the solutions of 2 cos² x - cos x - 1 = 0 for 0° ≤ x < 360°?",
+      "choices": [
+        "120° and 240°",
+        "0° and 60°",
+        "0°, 60° and 300°",
+        "0°, 120° and 240°"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "missed_root",
+        "1": "sign_error",
+        "2": "sign_error"
+      },
+      "explanation": "Factor: (2 cos x + 1)(cos x - 1) = 0. cos x = -1/2 gives 120° and 240°; cos x = 1 gives 0°. All three are solutions.",
+      "feedback": {
+        "0": "The factor cos x - 1 = 0 also gives x = 0°.",
+        "1": "cos x = -1/2, not 1/2, so 60° doesn't work; this also misses 240°.",
+        "2": "cos x = -1/2 puts the angles in quadrants II and III, not I and IV."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s04-mastery-cot",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "If csc θ = 41/40 and θ is an acute angle, what is the value of cot θ?",
+      "explanation": "sin θ = 40/41. In a right triangle with opposite side 40 and hypotenuse 41, the adjacent side is √(1,681 - 1,600) = √81 = 9. cot θ = adjacent / opposite = 9/40.",
+      "spr_answers": [
+        "9/40",
+        "0.225"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s04-mastery-radian",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "What are all the solutions of 2 cos x = √3 for 0 ≤ x < 2π?",
+      "choices": [
+        "π/6 and 11π/6",
+        "π/6 and 5π/6",
+        "π/3 and 5π/3",
+        "π/6 only"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "trig_identity_error",
+        "3": "missed_root"
+      },
+      "explanation": "2 cos x = √3 gives cos x = √3/2. The reference angle is π/6, and cosine is positive in quadrants I and IV: π/6 and 2π - π/6 = 11π/6.",
+      "feedback": {
+        "1": "Those are sine's quadrants; cos 5π/6 is negative.",
+        "2": "cos π/3 is 1/2, not √3/2.",
+        "3": "Cosine is also positive in quadrant IV, so 11π/6 works too."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Steps to solve sin x = k",
+      "back": "Isolate, find the reference angle, place it in every quadrant with the right sign."
+    },
+    {
+      "front": "Where each function is positive",
+      "back": "sin: I, II. cos: I, IV. tan: I, III."
+    },
+    {
+      "front": "csc, sec, cot",
+      "back": "1 / sin, 1 / cos, 1 / tan (= cos / sin)."
+    },
+    {
+      "front": "Solving sec x = 2",
+      "back": "Flip it: cos x = 1/2, so 60° and 300°."
+    },
+    {
+      "front": "sin 2x = k on 0° to 360°",
+      "back": "Solve for 2x on 0° to 720°, then halve: twice as many answers."
+    }
+  ]
+}
