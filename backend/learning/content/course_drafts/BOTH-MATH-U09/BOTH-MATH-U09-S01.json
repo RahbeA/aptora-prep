@@ -1,0 +1,637 @@
+{
+  "slug": "both-math-probability-of-a-single-event",
+  "title": "Probability of a single event",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U09",
+  "skill_ids": [
+    "BOTH-MATH-U09-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-probability-lab"
+  ],
+  "videos": [
+    "BOTH-MATH-U09-S01-EXP-01",
+    "BOTH-MATH-U09-S01-WALK-01",
+    "BOTH-MATH-U09-S01-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The denominator is everything that could happen.",
+      "code": "wrong_total",
+      "body": "Probability is favorable outcomes over ALL possible outcomes. Students often divide by the number of unfavorable outcomes instead, which gives odds, not probability.",
+      "wrong": [
+        {
+          "m": "A bag has 5 green and 7 purple marbles. P(green)?",
+          "note": "the question"
+        },
+        {
+          "m": "5/7",
+          "note": "green over purple"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "5/12",
+          "note": "green over all 12 marbles"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Probability",
+          "d": "favorable / total"
+        },
+        "Count the total first, including the outcomes you want.",
+        "Every probability is between 0 and 1.",
+        {
+          "t": "Not happening",
+          "d": "P(not A) = 1 - P(A)"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Favorable over total.",
+      "body": [
+        "When every outcome is equally likely, P(event) = (number of favorable outcomes) / (total number of outcomes). A fair die has 6 outcomes; P(rolling a number above 4) = 2/6 = 1/3.",
+        "**Complement:** the event either happens or it doesn't, so P(not A) = 1 - P(A). Use it when \"not\" is easier to count.",
+        "**From a table:** read the right row or column. \"Given that\" or \"of those who\" shrinks the total to that group only.",
+        "**Expected count:** if P(A) = 0.15 and there are 400 trials, expect about 0.15 x 400 = 60 occurrences."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "",
+            "Walk",
+            "Bus",
+            "Total"
+          ],
+          "rows": [
+            [
+              "Grade 9",
+              "18",
+              "42",
+              "60"
+            ],
+            [
+              "Grade 10",
+              "27",
+              "33",
+              "60"
+            ],
+            [
+              "Total",
+              "45",
+              "75",
+              "120"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** the SAT mostly asks probability from two-way tables (P(walk | grade 10) = 27/60 above). The ACT also uses dice, spinners and marbles. Read which total the question means."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Probability of a single event",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U09-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "P = favorable outcomes over all outcomes.",
+        "P(not A) = 1 - P(A).",
+        "In a table, \"given\" means divide by that row or column only.",
+        "Expected count = probability x number of trials."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Count everything first.",
+      "setup": {
+        "lines": [
+          "A box holds 6 lemon, 9 cherry and 5 grape candies. One is picked at random. What is the probability it is NOT cherry?",
+          "A. 9/20",
+          "B. 11/20",
+          "C. 11/9",
+          "D. 9/11"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Total.",
+          "m": "6 + 9 + 5 = 20"
+        },
+        {
+          "t": "Not cherry.",
+          "m": "6 + 5 = 11"
+        },
+        {
+          "t": "Probability.",
+          "m": "11/20"
+        },
+        {
+          "t": "Check with the complement.",
+          "m": "1 - 9/20 = 11/20"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A is P(cherry). C is over 1, so it can't be a probability. D divides cherry by the others."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 11/20"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Shrink the total for \"given\".",
+      "setup": {
+        "lines": [
+          "In the table in the idea above, a student is chosen at random from those in grade 10. What is the probability the student takes the bus?",
+          "A. 33/120",
+          "B. 33/75",
+          "C. 11/20",
+          "D. 9/20"
+        ]
+      },
+      "steps": [
+        {
+          "t": "\"From those in grade 10\" means the total is the grade 10 row.",
+          "m": "60"
+        },
+        {
+          "t": "Bus riders in grade 10.",
+          "m": "33"
+        },
+        {
+          "t": "Probability.",
+          "m": "33/60 = 11/20"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A divides by all 120 students. B divides by all bus riders. D is walk, 27/60."
+        },
+        {
+          "t": "Answer",
+          "m": "C. 11/20"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Probability of a single event: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U09-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a spinner has 8 equal sections numbered 1 to 8. What is P(a multiple of 3)?",
+        "Multiples of 3: 3 and 6. That's 2 outcomes.",
+        "P = 2/8 = 1/4.",
+        "Counting 3, 6 and 9 is the trap: 9 isn't on the spinner."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Probability of a single event: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U09-S01-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: a jar has red and blue chips, and P(red) = 3/8. There are 15 red chips. How many chips in all?",
+        "3/8 of the total is 15, so the total is 15 / (3/8) = 40.",
+        "Blue chips: 40 - 15 = 25.",
+        "Answering 25 to \"how many in all\" is the trap."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u09-s01-check-die"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u09-s01-check-odds-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u09-s01-check-table"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u09-s01-check-complement-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Probability check",
+      "skills": [
+        "BOTH-MATH-U09-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Probability of a single event",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Probability",
+              "d": "favorable / total, between 0 and 1"
+            },
+            {
+              "t": "Complement",
+              "d": "P(not A) = 1 - P(A)"
+            },
+            {
+              "t": "Two-way table",
+              "d": "\"given\" or \"of those\": divide by that row or column only",
+              "ex": "P(bus | grade 10) = 33/60"
+            },
+            {
+              "t": "Expected count",
+              "d": "probability x number of trials"
+            },
+            {
+              "t": "Total from a probability",
+              "d": "count / probability",
+              "ex": "15 red at P = 3/8: 40 in all"
+            },
+            {
+              "t": "Trap",
+              "d": "favorable / unfavorable is odds, not probability"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U09-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s01-check-die",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 25,
+      "prompt": "A fair six-sided die is rolled once. What is the probability of rolling a number less than 3?",
+      "choices": [
+        "1/3",
+        "1/2",
+        "3/6",
+        "2/3"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "off_by_one",
+        "2": "off_by_one",
+        "3": "wrong_part"
+      },
+      "feedback": {
+        "1": "That counts 1, 2 and 3. \"Less than 3\" leaves out 3.",
+        "2": "3/6 counts 3 as well. Less than 3 is just 1 and 2.",
+        "3": "2/3 is the chance of 3 or more."
+      },
+      "explanation": "Less than 3 means 1 or 2: two outcomes of six. 2/6 = 1/3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s01-check-odds-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "A class has 13 girls and 11 boys. If one student is chosen at random, the probability of a boy is ",
+          "11/13",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "13/24",
+            "11/13",
+            "11/24"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "wrong_total"
+      },
+      "explanation": "The total is 13 + 11 = 24 students, so P(boy) = 11/24. 11/13 divides boys by girls."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s01-check-table",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Use the walk/bus table from the idea. Match each question to its probability.",
+      "data": {
+        "left": [
+          "P(bus), any student",
+          "P(grade 9), any student",
+          "P(walk), from grade 9 only",
+          "P(grade 10), from walkers only"
+        ],
+        "right": [
+          "18/60",
+          "18/45",
+          "27/45",
+          "75/120",
+          "60/120"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "explanation": "\"Any student\" divides by 120. \"From grade 9 only\" divides by the grade 9 row, 60. \"From walkers only\" divides by the walk column, 45."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s01-check-complement-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "The probability of rain tomorrow is 0.35.",
+            "What is the probability it does not rain?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Not rain is the complement of rain.",
+            "m": "P(not rain) = 1 - P(rain)"
+          },
+          {
+            "t": "Subtract.",
+            "m": "1 - 0.35 = 0.75"
+          },
+          {
+            "t": "Answer",
+            "m": "0.75"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "1 - 0.35 = 0.65",
+        "trap": "arithmetic_error"
+      },
+      "explanation": "The complement rule is right, but 1 - 0.35 = 0.65. Check: 0.35 + 0.65 = 1."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s01-mastery-letters",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Each letter of the word PARALLEL is written on a card, and one card is drawn at random. What is the probability the card shows L?",
+      "choices": [
+        "1/8",
+        "3/5",
+        "1/4",
+        "3/8"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "wrong_total",
+        "2": "wrong_total"
+      },
+      "feedback": {
+        "0": "There are three L cards, not one.",
+        "1": "3/5 divides by the 5 cards that aren't L.",
+        "2": "1/4 treats the four different letters as equally likely. Count cards: 3 of the 8 show L."
+      },
+      "explanation": "PARALLEL has 8 letters, and 3 are L. P(L) = 3/8."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s01-mastery-expected",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A factory finds that 2.5% of its bulbs are faulty. In a shipment of 1,600 bulbs, how many would you expect to be faulty?",
+      "choices": [
+        "4",
+        "40",
+        "400",
+        "64"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_operation",
+        "2": "wrong_operation",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "4 uses 0.25%. 2.5% = 0.025.",
+        "2": "400 uses 25%. 2.5% = 0.025.",
+        "3": "64 divides 1,600 by 25. Multiply by 0.025."
+      },
+      "explanation": "0.025 x 1,600 = 40."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s01-mastery-total",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "A bowl of fruit contains only apples and pears. The probability of picking a pear at random is 2/7, and there are 10 apples. How many pears are in the bowl?",
+      "choices": [
+        "2",
+        "35",
+        "4",
+        "14"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "wrong_total",
+        "3": "wrong_part"
+      },
+      "feedback": {
+        "0": "2 is the numerator, not the count.",
+        "1": "35 is 10 / (2/7): it treats the apples as the pears.",
+        "3": "14 is the total fruit. Subtract the apples."
+      },
+      "explanation": "Apples are 1 - 2/7 = 5/7 of the fruit, so the total is 10 / (5/7) = 14. Pears: 14 - 10 = 4."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s01-mastery-table",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "A survey of 250 people recorded whether each prefers tea or coffee: 80 of the 130 adults chose coffee, and 45 of the 120 teenagers chose coffee. If a person who chose coffee is picked at random, what is the probability the person is a teenager?",
+      "choices": [
+        "45/120",
+        "45/250",
+        "9/25",
+        "36/125"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_total",
+        "1": "wrong_total",
+        "3": "wrong_total"
+      },
+      "feedback": {
+        "0": "45/120 is P(coffee) among teenagers. The question starts from coffee drinkers.",
+        "1": "45/250 divides by everyone surveyed.",
+        "3": "The total is the 125 coffee drinkers."
+      },
+      "explanation": "Coffee drinkers: 80 + 45 = 125. Teenagers among them: 45. 45/125 = 9/25."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s01-mastery-spinner",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A spinner has 10 equal sections numbered 1 through 10. What is the probability of landing on a prime number?",
+      "choices": [
+        "1/2",
+        "2/5",
+        "3/10",
+        "1/5"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "off_by_one",
+        "2": "partial_step",
+        "3": "partial_step"
+      },
+      "feedback": {
+        "0": "1 is not prime. The primes are 2, 3, 5 and 7.",
+        "2": "Don't leave out 2: it's the only even prime.",
+        "3": "There are 4 primes up to 10, not 2."
+      },
+      "explanation": "Primes from 1 to 10: 2, 3, 5 and 7. That's 4 of 10, or 2/5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s01-mastery-not",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "The probability that a randomly chosen phone in a store is silver is 0.42, and the probability it is black is 0.31. What is the probability that a randomly chosen phone is neither silver nor black?",
+      "choices": [
+        "0.69",
+        "0.58",
+        "0.27",
+        "0.73"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "partial_step",
+        "3": "wrong_part"
+      },
+      "feedback": {
+        "0": "0.69 is 1 - 0.31, which still includes the silver phones. Subtract both.",
+        "1": "0.58 is 1 - 0.42. Subtract black too.",
+        "3": "0.73 is silver or black. The question asks for neither."
+      },
+      "explanation": "P(silver or black) = 0.42 + 0.31 = 0.73. P(neither) = 1 - 0.73 = 0.27."
+    },
+    {
+      "skill_id": "BOTH-MATH-U09-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u09-s01-mastery-count-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A drawer has 4 white, 6 gray and some black socks. The probability of drawing a gray sock at random is 1/3. How many black socks are in the drawer?",
+      "spr_answers": [
+        "8"
+      ],
+      "explanation": "Gray is 1/3 of the socks, so the total is 6 x 3 = 18. Black: 18 - 4 - 6 = 8."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "P(even) on a fair six-sided die?",
+      "back": "1/2"
+    },
+    {
+      "front": "P(A) = 0.2. P(not A)?",
+      "back": "0.8"
+    },
+    {
+      "front": "7 red, 3 blue. P(red)?",
+      "back": "7/10"
+    },
+    {
+      "front": "P = 0.04 over 500 trials. Expected count?",
+      "back": "20"
+    },
+    {
+      "front": "\"Of the grade 9 students\" changes what?",
+      "back": "The denominator: only grade 9"
+    }
+  ]
+}
