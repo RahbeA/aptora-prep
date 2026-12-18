@@ -33,7 +33,12 @@ step() { echo; echo "[$(( $(date +%s) - T0 ))s] $*"; }
 code() { curl -s -o /dev/null -w '%{http_code}' "$BASE$1"; }
 expect() { got=$(code "$1"); [ "$got" = "$2" ] && echo "  ok   $1 -> $got" || { echo "  FAIL $1 -> $got (want $2)"; exit 1; }; }
 # Boot time = start.sh until /healthz answers. Railway's healthcheck timeout must be well above it.
-serve() { b0=$(date +%s); sh "$ROOT/deploy/start.sh" >>"$LOG" 2>&1 & echo $! > "$WORK/server.pid"
+serve() {
+  # Something already answering on the port would pass every check below without our server ever starting.
+  if curl -s -o /dev/null --max-time 2 "$BASE/healthz"; then
+    echo "  FAIL something is already serving $BASE. Stop it or set PORT to a free port." >&2; exit 1
+  fi
+  b0=$(date +%s); sh "$ROOT/deploy/start.sh" >>"$LOG" 2>&1 & echo $! > "$WORK/server.pid"
   for _ in $(seq 1 900); do
     if curl -sf "$BASE/healthz" >/dev/null; then echo "  ok   booted in $(( $(date +%s) - b0 ))s (healthcheck timeout must be above this)"; return 0; fi
     sleep 1
@@ -41,7 +46,8 @@ serve() { b0=$(date +%s); sh "$ROOT/deploy/start.sh" >>"$LOG" 2>&1 & echo $! > "
 fail() { echo "  FAIL $*"; exit 1; }
 # Run a command, indent its output, keep its exit code (a pipe into sed would hide it).
 indented() { if out=$("$@" 2>&1); then rc=0; else rc=$?; fi; printf '%s\n' "$out" | sed 's/^/  /'; return "$rc"; }
-stop() { pkill -f "gunicorn config.wsgi --bind 0.0.0.0:$PORT" 2>/dev/null || true; sleep 2; }
+stop() { pkill -f "gunicorn config.wsgi --bind 0.0.0.0:$PORT" 2>/dev/null || true
+  for _ in $(seq 1 30); do curl -s -o /dev/null --max-time 1 "$BASE/healthz" || return 0; sleep 1; done; }
 trap stop EXIT
 manage() { (cd "$ROOT/backend" && $PY manage.py "$@"); }
 
