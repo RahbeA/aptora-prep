@@ -1,0 +1,55 @@
+"""Knowledge API. Every view sets its permissions explicitly (the project default is changing)."""
+from rest_framework import status
+from rest_framework.authentication import SessionAuthentication
+from rest_framework.permissions import BasePermission, IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.throttling import UserRateThrottle
+from rest_framework.views import APIView
+
+from . import content, services
+
+
+class IsStudent(BasePermission):
+    message = "This area is for student accounts."
+
+    def has_permission(self, request, view):
+        profile = getattr(request.user, "profile", None)
+        return not profile or profile.role != "parent"
+
+
+class EventsThrottle(UserRateThrottle):
+    """Games post one request per round; a round takes at least several seconds."""
+
+    scope = "knowledge_events"
+    rate = "30/min"
+
+
+class EventsView(APIView):
+    """POST a game round's per-skill results:
+    {"game": slug, "round_id": uuid, "results": [{"skill": "BOTH-ENG-U02-S05", "correct": true, "seconds": 4}]}"""
+
+    authentication_classes = [SessionAuthentication]  # enforces CSRF on writes
+    permission_classes = [IsAuthenticated, IsStudent]
+    throttle_classes = [EventsThrottle]
+
+    def post(self, request):
+        data = request.data if isinstance(request.data, dict) else {}
+        try:
+            rnd, created = services.record_round(request.user, data.get("game"), data.get("round_id"), data.get("results"))
+        except services.RoundError as e:
+            return Response({"detail": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        return Response({"round": str(rnd.round_id), "events": rnd.events.count(), "created": created},
+                        status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)
+
+
+class StateView(APIView):
+    """GET ?test=ACT|SAT: every skill on that test's course with p_known, n_obs and the 0-3 level."""
+
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [IsAuthenticated, IsStudent]
+
+    def get(self, request):
+        test = (request.query_params.get("test") or "").upper()
+        if test not in content.TESTS:
+            return Response({"detail": "test must be ACT or SAT."}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(services.test_view(request.user, test))
