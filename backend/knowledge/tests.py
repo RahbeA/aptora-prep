@@ -191,7 +191,7 @@ class QuestionTagTests(TestCase):
         tags = content.question_tags(question("a01-m-02", difficulty="hard"))
         self.assertEqual(tags.primary, "BOTH-MATH-U07-S05")
         self.assertEqual(tags.secondary, ("ACT-MATH-U06-S03",))
-        self.assertEqual((tags.difficulty, tags.choices, tags.test_format), (4, 4, "BOTH"))
+        self.assertEqual((tags.difficulty, tags.choices, tags.test_format), (4, 4, "ACT"))
 
     def test_unmapped_question(self):
         self.assertIsNone(content.question_tags(question("not-in-the-map")))

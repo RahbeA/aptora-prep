@@ -33,6 +33,29 @@ _SECTION_ON_TEST = {
 }
 _DIFFICULTY = {"easy": 2, "medium": 3, "hard": 4}  # learning.Question.difficulty -> 1-5 (3 = typical test item)
 
+# Seconds per question at test pace, from the official section formats (ACT1 Tables 2.1-2.4: English 50 in
+# 35 min, Math 45 in 50, Reading 36 in 40, Science 40 in 40; SAT1: RW 54 in 64 min, Math 44 in 70). Used when
+# a question has no `est_seconds` tag yet (every question until Lane 5 tags them).
+DEFAULT_SECONDS = {
+    ("ACT", "ENG"): 42, ("ACT", "MATH"): 67, ("ACT", "READ"): 67, ("ACT", "SCI"): 60,
+    ("SAT", "RW"): 71, ("SAT", "MATH"): 95,
+}
+
+
+def question_exam(question):
+    """ACT or SAT: the exam a learning.Question was written for. Same rule as K0's apply_skill_crosswalk."""
+    try:
+        if question.form_section_id:
+            exam = question.form_section.form.exam
+        elif question.diagnostic_module_id:
+            exam = question.diagnostic_module.diagnostic.exam
+        else:
+            section = question.skill.domain.section
+            exam = section.exam if section else None
+    except AttributeError:
+        return None
+    return exam.upper() if exam else None
+
 
 @dataclass(frozen=True)
 class SkillInfo:
@@ -75,7 +98,7 @@ class QuestionTags:
     trap_codes: dict = field(default_factory=dict)  # {"<choice index>": trap code}
     desmos_able: bool | None = None
     est_seconds: int | None = None
-    test_format: str | None = None  # ACT, SAT or BOTH
+    test_format: str | None = None  # ACT or SAT: the exam the question was written for (as K0 fills it)
 
 
 class FixtureProvider:
@@ -142,7 +165,7 @@ class FixtureProvider:
             trap_codes=dict(question.distractors or {}),
             desmos_able=None,  # K0 adds Question.desmos_able
             est_seconds=None,  # K0 adds Question.est_seconds
-            test_format=info.test if info else None,
+            test_format=question_exam(question),
         )
 
 
@@ -197,6 +220,13 @@ def hard_prerequisites(code):
 def question_tags(question):
     """QuestionTags for a learning.Question, or None if it has no course-map skill yet."""
     return provider().question_tags(question)
+
+
+def est_seconds(tags, test, section):
+    """Expected seconds for a question: its `est_seconds` tag, else the section's official pace, else None."""
+    if tags is not None and tags.est_seconds:
+        return tags.est_seconds
+    return DEFAULT_SECONDS.get((test, section))
 
 
 def game_skills(game):
