@@ -202,3 +202,28 @@ test("expression samples where the answer is undefined are skipped", async () =>
   // At negative samples the square root is undefined for both; the defined samples still have to agree.
   assert.equal(await f.check({ kind: "expression", latex: "y=\\left(x-1\\right)^{.5}+x" }), true);
 });
+
+test("point by two lines: two different lines, not copies, multiples, identities or presets", async () => {
+  // S11's answer is (7, 16); its presets are y=4(x-3) and y=x+9.
+  assert.equal(await play("S11", ["y=2x+2", "y=-x+23"]), true); // two new lines through (7, 16)
+  assert.equal(await play("S11", ["y=2x+2", "y=2x+2"]), false); // the same line twice
+  assert.equal(await play("S11", ["y=2x+2", "2y=4x+4"]), false); // a multiple of it
+  assert.equal(await play("S11", ["y=2x+2", "x=x"]), false); // an identity is true everywhere
+  assert.equal(await play("S11", ["2y=8\\left(x-3\\right)", "3y=3x+27"]), false); // both presets, scaled
+  assert.equal(await play("S11", ["y=2x+2", "2y=2x+18"]), false); // one new line and a preset multiple
+});
+
+test("expression checks: every line of the answer's shape must be the answer", async () => {
+  const s9 = step("S09");
+  const choices = ["y=-x^{2}-3x-4", "y=-x^{2}+9x-4", "y=3x^{2}-3x-4", "y=-x^{2}+9x+4"];
+  assert.equal(await play("S09", choices), false); // all four choices typed, as the steps start
+  assert.equal(await play("S09", [(s9.check as { answer: string }).answer]), true); // the other three deleted
+  assert.equal(await play("S09", ["y=-x^2+9x-4", "y = - x^{2} + 9 x - 4"]), true); // the answer twice is fine
+});
+
+test("a preset retyped in another spelling isn't the student's work", async () => {
+  assert.equal(await play("S08", ["x^2+y^2+6x-8y=0"]), false);
+  assert.equal(await play("S08", ["x^{2} + y^{2} + 6x - 8y = 0"]), false);
+  assert.equal(await play("S09", ["y=(x+4)(x-1)-2x(x-3)"]), false);
+  assert.equal(await play("S08", ["\\left(x+3\\right)^2+\\left(y-4\\right)^2=25"]), true);
+});
