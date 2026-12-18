@@ -246,7 +246,7 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 
 ## 10. Progress log
 
-(Append one line per merge: date, task ID, PR, one-line result.)
+(Append one line per merge or decision: date, task ID, PR, one-line result. Decisions are marked Rahbe or orchestrator.)
 
 - 2026-12-17 · F3 · #14 · CI on every PR to `course-ui`/`main`: backend tests on Postgres 16, tsc + unit tests + production build, Playwright smoke (about 3 min).
 - 2026-12-17 · P0-docs · #11 · LAUNCH_PLAN, CONTENT_PLAN and the BUILD_STATUS audit added to `docs/`, with the cross-lane requests table.
@@ -254,3 +254,15 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-17 · — · tag · `archive/prototype` → edf1dd5 (the `prototype` branch is kept until Rahbe approves deleting it).
 - 2026-12-17 · F2 · #13 · Admin CSV import for waitlist signups: exact round trip, every skipped row reported, bulk insert. Deploy it before taking the cutover export.
 - 2026-12-17 · L5-map · #15 · Course map approved by Rahbe and merged: 271 skills in 51 units, all 2,761 questions mapped. Idioms and paragraph ordering kept at low priority; U90/U99 whole-test unit IDs approved.
+- 2026-12-17 · P1 · #21 · Pricing is Free and Pro $25/mo with no trial or Family plan; Founding 100 copy says "while spots remain" with no counter (Rahbe); Kentucky banner sits under the nav; every page has its own meta; no pay links before launch (orchestrator).
+- 2026-12-17 · decision · — · Manifest status gets `planned` before `spec_ready`, and an empty status is invalid (Rahbe).
+- 2026-12-17 · decision · — · Lesson videos play only when `status=published` and a Mux ID is set (orchestrator).
+- 2026-12-17 · decision · — · Test and diagnostic answers reach the knowledge model once, when the attempt is graded (`apply_attempt`, called by Lane 2), not on every autosave (orchestrator).
+- 2026-12-17 · decision · — · Game evidence counts at half weight, capped at 3 per skill per round and 10 per skill per day (orchestrator).
+- 2026-12-17 · decision · — · Lane 1 does F7 before F6, because F6's migrations wait for K0 #20 and A1 #17; Lane 1 may add only indexes and constraints to other lanes' models in F6 (orchestrator).
+- 2026-12-17 · decision · — · Unowned public pages and their copy go to Lane 4: FAQ, Parents, About, `exams.ts`, `Exam.tsx`, Blog, SiteNav, NotFound, the diagnostics and simulator links, `Showcase.tsx`, and the Ask Ace privacy lines in `Account.tsx` and `parent/*`; `legal.ts`, `Legal.tsx` and `Auth.tsx` go to Lane 3 (orchestrator).
+- 2026-12-17 · decision · — · Course-map importers must not stop production from booting; they log the failure and continue, or run as a separate step. Running them on production needs Rahbe's yes (orchestrator).
+- 2026-12-18 · F4 · #23 · Production security defaults: endpoints closed unless marked public, HSTS and HTTPS redirect, CSP (Desmos checked), per-client throttles behind Railway's proxy, shared DB cache, `/dev` pages dev-only. Follow-ups (cache size, `unsafe-eval` scope) go into #19.
+- 2026-12-18 · decision · — · Video P4 holds strategy-unit UNIT videos, Playbook EXPs, and the idiom and paragraph-ordering videos; ACT Science stays P2 until Kentucky's test is confirmed (orchestrator).
+- 2026-12-18 · decision · — · The Kentucky preset shows "March 2027 (exact date TBC)" with no day countdown until Rahbe gives the date; Lane 4 may add `test_preset`, `current_score` and `school` to `StudyProfile` after K0 (orchestrator).
+- 2026-12-18 · decision · — · The predictor uses a predictive slip of 0.2× the BKT tracking slip, to be calibrated on spring 2027 Kentucky results (orchestrator).
