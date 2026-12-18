@@ -76,6 +76,7 @@ INSTALLED_APPS = [
     "family",
     "ops",
     "actillion",
+    "analytics",
 ]
 
 MIDDLEWARE = [
@@ -205,6 +206,7 @@ REST_FRAMEWORK = {
         "family_invite": "20/hour",
         "ops_login": "20/hour",
         "contact": "10/hour",
+        "events": os.environ.get("EVENTS_THROTTLE", "120/min"),
         "tutor": "60/hour",
         "learning": "10000/min" if DEBUG or "test" in sys.argv else "120/min",
         "actillion_burst": "10/second",
