@@ -122,6 +122,16 @@ The site starts without them.
 
 The new build sends HSTS (one year) and redirects HTTP to HTTPS. The site is already HTTPS-only on Railway, so nothing changes for visitors.
 
+### A4b. Copy `railway.json` into the dashboard (before Jan 1)
+
+Railway stops reading `railway.json` (Config as Code) on **2027-01-01**. That's a hard cutoff in Railway's docs. After it, the web service falls back to its dashboard settings. Set them now so nothing changes on New Year's Day. In the web service, open **Settings → Deploy**:
+- **Healthcheck Path:** `/healthz`
+- **Healthcheck Timeout:** `60`
+- **Restart Policy:** On Failure, max retries `5`
+- The builder stays the Dockerfile, which Railway detects without configuration.
+
+New services, such as the F8 cron jobs, can't use `railway.json` at all.
+
 ### A5. Dress rehearsal on a copy of today's data (laptop, recommended Dec 26-27)
 
 This proves that the real data passes every check and tells you the real timings. The production copy lands on your laptop; delete it afterwards (the last command).
@@ -496,7 +506,7 @@ It must end with `Restore drill passed`. The script:
 - [ ] Postgres exists (A1), and daily backups are on (A2).
 - [ ] The manual volume backup of the web service exists (A2).
 - [ ] The `production` branch points at the approved `course-ui` commit, with CI green on that commit (A3).
-- [ ] Variables are checked: `SITE_URL` is right and `NUM_PROXIES` is set (A4).
+- [ ] Variables are checked: `SITE_URL` is right and `NUM_PROXIES` is set (A4). The healthcheck and restart policy are copied into the dashboard (A4b).
 - [ ] You have 60 minutes without interruptions, and the Railway CLI is logged in (`railway whoami`).
 
 **Stop and roll back (C) if any of these happen:**
