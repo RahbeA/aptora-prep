@@ -219,12 +219,12 @@ class CourseView(StudentView):
 
 class UnitView(StudentView):
     def get(self, request, slug):
-        return Response(courses.unit_payload(request.user, get_object_or_404(Domain.objects.filter(section__isnull=False).select_related("section"), slug=slug)))
+        return Response(courses.unit_payload(request.user, get_object_or_404(courses.units_with_pages().select_related("section"), slug=slug)))
 
 
 class UnitCheatsheetView(StudentView):
     def get(self, request, slug):
-        return Response(courses.unit_cheatsheet(request.user, get_object_or_404(Domain.objects.filter(section__isnull=False).select_related("section"), slug=slug)))
+        return Response(courses.unit_cheatsheet(request.user, get_object_or_404(courses.units_with_pages().select_related("section"), slug=slug)))
 
 
 class ChapterView(StudentView):
@@ -304,7 +304,7 @@ class SkillMapView(StudentView):
 
 class SkillView(StudentView):
     def get(self, request, slug):
-        skill = get_object_or_404(Skill.objects.filter(domain__section__isnull=False).select_related("domain__section", "chapter"), slug=slug)
+        skill = get_object_or_404(courses.skills_with_pages().select_related("domain__section", "chapter"), slug=slug)
         return Response(courses.skill_payload(request.user, skill))
 
 
@@ -329,7 +329,7 @@ class QuestionSearchView(StudentView):
 
 class SaveQuestionView(StudentView):
     def post(self, request, pk):
-        q = get_object_or_404(QuestionModel, pk=pk)
+        q = get_object_or_404(QuestionModel.objects.filter(practice.visible_to(request.user)), pk=pk)
         practice.toggle_saved(request.user, q, bool(request.data.get("saved", True)))
         return Response({"ok": True})
 

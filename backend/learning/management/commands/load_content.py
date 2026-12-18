@@ -138,9 +138,13 @@ class Command(BaseCommand):
         self.stdout.write(f"Content loaded: {n_skills} skills, {n_questions} questions, {n_lessons} lessons.")
         from learning.course_drafts import load_drafts
 
-        d_lessons, d_questions, problems = load_drafts()
+        stats = {}
+        d_lessons, d_questions, problems = load_drafts(stats=stats)
         if d_lessons or problems:
-            self.stdout.write(f"Course-map drafts: {d_lessons} lessons and {d_questions} questions loaded as drafts (not published).")
+            self.stdout.write(
+                f"Course-map drafts: {d_lessons} lessons and {d_questions} questions checked; "
+                f"{stats['new_lessons']} lessons and {stats['new_questions']} questions were new and start as drafts. "
+                "Existing lessons and questions keep their status (publish from the ops console).")
         for name, ps in problems.items():
             for p in ps:
                 self.stderr.write(f"  skipped {name}: {p}")

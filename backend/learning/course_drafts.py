@@ -59,8 +59,11 @@ def _steps(lesson, skill_slugs):
     return out
 
 
-def load_drafts(root=DRAFTS_DIR):
-    """Create or update every draft. Returns (lessons loaded, questions loaded, {file name: [problems]})."""
+def load_drafts(root=DRAFTS_DIR, stats=None):
+    """Create or update every draft. Returns (lessons loaded, questions loaded, {file name: [problems]}).
+    Pass a dict as `stats` to also get {"new_lessons", "new_questions"}: how many were created now (as drafts)."""
+    stats = {} if stats is None else stats
+    stats.update(new_lessons=0, new_questions=0)
     from django.db import transaction
 
     from learning.content import course_files
@@ -130,6 +133,7 @@ def load_drafts(root=DRAFTS_DIR):
                               desmos_able=q.get("desmos_able"), est_seconds=q.get("est_seconds"))
                 if not Question.all_objects.filter(slug=q["slug"]).exists():
                     fields["status"] = new_status
+                    stats["new_questions"] += 1
                 obj, changed = upsert(Question, fields, slug=q["slug"])
                 if changed:
                     obj.secondary_skills.set([skills[s] for s in q.get("secondary_skill_ids") or [] if s in skills])
@@ -152,6 +156,7 @@ def load_drafts(root=DRAFTS_DIR):
             obj = Lesson.all_objects.filter(slug=lesson["slug"]).first()
             if obj is None:  # new lessons are drafts; publishing is Rahbe's call, never the loader's
                 obj = Lesson.all_objects.create(slug=lesson["slug"], status=Lesson.Status.DRAFT, **values)
+                stats["new_lessons"] += 1
                 obj.skills.set([skills[s] for s in ids])
             elif not obj.console_edited:
                 for k, v in values.items():

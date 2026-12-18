@@ -9,7 +9,7 @@ from django.db.models import Q
 from django.utils import timezone
 
 from . import graders, mastery
-from .courses import course_title, exam_label, up_next, weak_slugs
+from .courses import course_info, course_title, exam_label, up_next, weak_slugs
 from .models import Answer, PracticeForm, PracticeSession, Question, ReviewItem, Section, Skill, SkillMastery
 
 XP_PER_CORRECT = 2
@@ -53,6 +53,13 @@ def in_practice_pool():
     )
 
 
+def visible_to(user):
+    """Questions this student may open outside a lesson or a sitting (save, review, the tutor): anything practice may
+    serve, plus anything they have already answered. Never a draft, diagnostic or held-back form question they
+    haven't seen, however its id is guessed."""
+    return in_practice_pool() | Q(id__in=Answer.objects.filter(user=user).values("question_id"))
+
+
 def _form_passage_text(q):
     """A form passage as practice text. This question's underlined part becomes [[highlighted]];
     other questions' markers are dropped, so the passage reads cleanly on its own."""
@@ -91,15 +98,9 @@ def texts(q):
 
 def public(q, seed=""):
     """What the student sees before answering. Never the answer key. `seed` keeps shuffles stable per attempt."""
-    section = q.skill.domain.section
+    info = course_info(q.skill.domain)
     passage, prompt, table = texts(q)
-    if section is not None:
-        math, course, exam = section.slug.endswith("math"), course_title(section), exam_label(section.exam)
-    else:  # a course-map skill (its unit has no legacy section): use the map's test and section codes
-        sk = q.skill
-        math = sk.section_code == "MATH"
-        exam = {"BOTH": "SAT and ACT"}.get(sk.test, sk.test)
-        course = f"{exam} {sk.get_section_code_display() if sk.section_code else ''}".strip()
+    math, course, exam = info["math"], info["title"], info["exam_label"]
     return {
         "id": q.id, "kind": q.kind, "data": graders.public_data(q, seed), "passage": passage, "table": table,
         "prompt": prompt, "choices": q.choices, "spr": q.is_spr,
@@ -212,6 +213,7 @@ def review_payload(user):
     items = list(
         ReviewItem.objects.filter(user=user)
         .filter(Q(times_missed__gt=0, cleared_at__isnull=True) | Q(saved=True))
+        .filter(question__in=Question.all_objects.filter(visible_to(user)))
         .select_related("question__skill__domain__section")
     )
     rows = []
@@ -221,7 +223,7 @@ def review_payload(user):
         passage, prompt, _ = texts(q)
         text = tidy(passage or prompt, 220)
         rows.append({
-            "id": it.id, "question": q.id, "exam": exam_label(q.skill.domain.section.exam),
+            "id": it.id, "question": q.id, "exam": course_info(q.skill.domain)["exam_label"],
             "skill": {"slug": q.skill.slug, "name": q.skill.name}, "times": it.times_missed, "missed": missed,
             "when": timezone.localtime(it.last_missed_at).date().isoformat() if it.last_missed_at else None,
             "recent": bool(it.last_missed_at and it.last_missed_at >= now - timedelta(days=3)),
@@ -254,7 +256,11 @@ def review_payload(user):
 
 
 def bank(sections):
-    return Question.objects.filter(in_practice_pool(), skill__domain__section__in=sections).select_related(
+    """Practice questions in these sections. None means any section, course-map units (no section) included."""
+    qs = Question.objects.filter(in_practice_pool())
+    if sections is not None:
+        qs = qs.filter(skill__domain__section__in=sections)
+    return qs.select_related(
         "skill__domain__section", "form_passage"
     )
 
@@ -361,10 +367,11 @@ def start_session(user, profile, data):
             return None, "That question isn't available in practice."
         questions, title = [q], q.skill.name
     elif mode == "skill":
-        skill = Skill.objects.filter(slug=data.get("skill"), domain__section__isnull=False).select_related("domain__section").first()
+        skill = Skill.objects.filter(slug=data.get("skill")).select_related("domain__section").first()
         if not skill:
             return None, "That skill doesn't exist."
-        questions = choose(user, sections=[skill.domain.section], skills=[skill], n=n)
+        section = skill.domain.section
+        questions = choose(user, sections=[section] if section else None, skills=[skill], n=n)
         title = skill.name
     elif mode == "review":
         ids = list(due_items(user).values_list("question_id", flat=True)[:n]) or list(open_items(user).values_list("question_id", flat=True)[:n])

@@ -53,3 +53,28 @@ class MatchShuffleTests(SimpleTestCase):
         order = SimpleNamespace(pk=3, kind="order", data={"items": ["a", "b"]}, key={"order": [1, 0]}, choices=[], answer=0, spr_answers=None)
         starts = {tuple(x["text"] for x in graders.public_data(order, f"seed{u}")["items"]) for u in range(20)}
         self.assertEqual(starts, {("a", "b"), ("b", "a")})
+
+    def test_the_shuffle_is_keyed_by_the_secret(self):
+        """Question id and seed are public; without SECRET_KEY the layout can't be recomputed."""
+        import hashlib
+        import random
+
+        from django.test import override_settings
+
+        q, seeds = match_q(n=6), [f"user{u}:lesson:3:0" for u in range(10)]
+        layout = lambda s: [x["text"] for x in graders.public_data(q, s)["right"]]
+        mine = [layout(s) for s in seeds]
+        with override_settings(SECRET_KEY="another-secret-for-this-test-only-0123456789abcdef"):
+            self.assertNotEqual([layout(s) for s in seeds], mine)
+
+        def old(seed):  # the public-value seeding this replaced
+            right = [f"R{i}" for i in range(6)]
+            random.Random(hashlib.sha256(f"{q.pk}:{seed}:match".encode()).hexdigest()).shuffle(right)
+            return right
+        self.assertNotEqual([old(s) for s in seeds], mine)
+
+    def test_a_layout_rarely_comes_out_solved(self):
+        """One re-roll when the shuffle lands on the original or solved order: rarer, but never impossible."""
+        q = match_q(n=3)
+        solved = sum(1 for u in range(600) if [x["text"] for x in graders.public_data(q, f"u{u}")["right"]] == ["R0", "R1", "R2"])
+        self.assertLess(solved, 600 / 6 / 2)  # 1/36 expected after one re-roll, against 1/6 without

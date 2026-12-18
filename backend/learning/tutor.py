@@ -12,7 +12,7 @@ question, quizzes through practice).
 from django.conf import settings
 from django.utils import timezone
 
-from .courses import course_title, exam_label
+from .courses import course_info, course_title, exam_label
 from .models import Answer, Question, ReviewItem, SkillMastery, TutorConversation, TutorMessage
 from .practice import answer_label, response_label, texts, tidy
 
@@ -66,7 +66,7 @@ def system_prompt(convo):
             lines.append(f"Their test date is {d:%B} {d.day}, {d.year}.")
     q = convo.question
     if q:
-        lines += ["", f"They are asking about this {course_title(q.skill.domain.section)} question ({q.skill.name}):"]
+        lines += ["", f"They are asking about this {course_info(q.skill.domain)["title"]} question ({q.skill.name}):"]
         passage, prompt, _ = texts(q)
         if passage:
             lines.append(f"Passage: {passage}")
@@ -99,11 +99,16 @@ def latest_miss(user):
 def start(user, kind, question_id=None, text=""):
     """Create a conversation with an opening line from Ace. Openers are fixed text, so they work without AI."""
     if kind == "mistake":
-        item = None
+        from .practice import visible_to
+
+        item, q = None, None
         if question_id:
             item = ReviewItem.objects.filter(user=user, question_id=question_id).select_related("question__skill").first()
-        item = item or latest_miss(user)
-        q = item.question if item else Question.objects.filter(id=question_id).select_related("skill").first()
+            q = item.question if item else (
+                Question.objects.filter(visible_to(user), id=question_id).select_related("skill").first())
+        if q is None:  # no question asked for, or one this student may not open: their latest miss
+            item = latest_miss(user)
+            q = item.question if item else None
         if not q:
             return None
         yours = response_label(q, item.last_choice, item.last_text) if item and item.times_missed else None
@@ -213,7 +218,7 @@ def convo_payload(convo):
     return {
         "id": convo.id, "title": convo.title, "hints": convo.hints, "xp": convo.xp, "enabled": configured(),
         "context": {
-            "tag": f"{course_title(q.skill.domain.section)} · {q.skill.name}", "text": tidy(texts(q)[0] or texts(q)[1], 220),
+            "tag": f"{course_info(q.skill.domain)['title']} · {q.skill.name}", "text": tidy(texts(q)[0] or texts(q)[1], 220),
             "yours": convo.context.get("yours"), "correct": answer_label(q), "question": q.id,
         } if q else None,
         "messages": msgs,
