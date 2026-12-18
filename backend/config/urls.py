@@ -7,6 +7,7 @@ from django.views.generic import RedirectView
 from .maintenance import status_view
 
 from actillion.views import invite_landing
+from analytics.views import OpsEventsView
 
 admin.site.site_header = "Aptora admin"
 
@@ -45,6 +46,8 @@ urlpatterns = [
     path("api/learning/", include("learning.urls")),
     path("api/knowledge/", include("knowledge.urls")),
     path("api/family/", include("family.urls")),
+    path("api/events/", include("analytics.urls")),
+    path("api/ops/events/", OpsEventsView.as_view()),
     path("api/ops/", include("ops.urls")),
     path("api/status/", status_view),
     # Old static legal pages moved into the app.
