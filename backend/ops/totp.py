@@ -24,7 +24,7 @@ def now_code(secret):
 
 
 def verify(secret, code, window=1):
-    code = "".join(c for c in str(code) if c.isdigit())
+    code = "".join(c for c in str(code) if c in "0123456789")  # ASCII only: compare_digest refuses other digits
     if not secret or len(code) != 6:
         return False
     t = int(time.time()) // 30

@@ -21,3 +21,21 @@ def ascii_int(value, max_digits=18):
     if not _DIGITS.fullmatch(value) or len(value) > max_digits:
         return None
     return int(value)
+
+
+def _integer_field():
+    from rest_framework import serializers
+
+    class AsciiIntegerField(serializers.IntegerField):
+        """DRF's IntegerField, but a string must be ASCII (an optional "-" and digits 0-9). DRF on its own takes
+        "٣" as 3 and only refuses "²" by accident; this makes every typed number follow one rule."""
+
+        def to_internal_value(self, data):
+            if isinstance(data, str) and not re.fullmatch(r"\s*-?[0-9]+\s*", data):
+                self.fail("invalid")
+            return super().to_internal_value(data)
+
+    return AsciiIntegerField
+
+
+AsciiIntegerField = _integer_field()

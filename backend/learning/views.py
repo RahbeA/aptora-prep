@@ -7,7 +7,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from config.parsing import ascii_int
+from config.parsing import AsciiIntegerField, ascii_int
 from config.permissions import IsStudent
 
 from . import courses, services
@@ -27,6 +27,7 @@ class SummaryView(StudentView):
 
 class ProfileSerializer(serializers.ModelSerializer):
     finish = serializers.BooleanField(write_only=True, required=False, default=False)
+    target_score = AsciiIntegerField(min_value=0, max_value=32767, required=False, allow_null=True)
 
     class Meta:
         model = StudyProfile
@@ -124,7 +125,7 @@ class SaveSerializer(serializers.Serializer):
     marked = serializers.ListField(child=serializers.IntegerField(), required=False)
     current = serializers.IntegerField(min_value=0, required=False)
     time_left = serializers.IntegerField(min_value=0, required=False)
-    elapsed = serializers.IntegerField(min_value=0, required=False, default=0)
+    elapsed = AsciiIntegerField(min_value=0, required=False, default=0)
 
 
 class SaveAttemptView(StudentView):
@@ -159,14 +160,15 @@ class SaveAttemptView(StudentView):
         if "answers" in data:
             spr = set(QuestionModel.objects.filter(id__in=ids, spr_answers__isnull=False).exclude(spr_answers=[])
                       .values_list("id", flat=True))
-            kept = {k: v for k, v in (attempt.answers or {}).items() if not (k.isdigit() and int(k) in ids)}
+            kept = {k: v for k, v in (attempt.answers or {}).items() if ascii_int(k) not in ids}
             for k, v in data["answers"].items():
-                if not (k.isdigit() and int(k) in ids):
+                qid = ascii_int(k)  # ASCII digits only: "²" or "٣" is not a question id
+                if qid not in ids:
                     continue
-                if int(k) in spr and isinstance(v, str) and v:
-                    kept[k] = v
-                elif int(k) not in spr and isinstance(v, int) and v < 6:
-                    kept[k] = v
+                if qid in spr and isinstance(v, str) and v:
+                    kept[str(qid)] = v
+                elif qid not in spr and isinstance(v, int) and v < 6:
+                    kept[str(qid)] = v
             attempt.answers = kept
         if "marked" in data:
             others = [q for q in attempt.marked if q not in ids]

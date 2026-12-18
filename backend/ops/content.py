@@ -228,7 +228,7 @@ def apply(kind, key, data, new=False):
             obj = Lesson(slug=key, order=(Lesson.all_objects.filter(chapter=chapter).count()))
         else:
             obj = Lesson.all_objects.get(slug=key)
-        obj.chapter, obj.title, obj.minutes, obj.steps, obj.console_edited = chapter, data["title"], int(data.get("minutes") or 8), data["steps"], True
+        obj.chapter, obj.title, obj.minutes, obj.steps, obj.console_edited = chapter, data["title"], ascii_int(data.get("minutes")) or 8, data["steps"], True
         obj.save()
         obj.skills.set(Skill.objects.filter(slug__in=data["skills"], code__isnull=True))
     elif kind == "question":
@@ -245,7 +245,8 @@ def apply(kind, key, data, new=False):
         obj.choices = [] if spr else [str(c) for c in data["choices"]]
         obj.answer = 0 if spr else data["answer"]
         obj.spr_answers = [str(a).strip() for a in data.get("spr_answers") or [] if str(a).strip()] if spr else None
-        fb = {k: v for k, v in (data.get("choice_feedback") or {}).items() if str(v).strip() and not spr and str(k).isdigit() and int(k) != data["answer"]}
+        fb = {str(ascii_int(k)): v for k, v in (data.get("choice_feedback") or {}).items()
+              if str(v).strip() and not spr and ascii_int(k) is not None and ascii_int(k) != data["answer"]}
         obj.choice_feedback = fb or None
         obj.diagnostic = bool(data.get("diagnostic"))
         obj.table = data.get("table") or None

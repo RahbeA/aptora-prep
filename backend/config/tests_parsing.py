@@ -7,6 +7,8 @@
 from django.contrib.auth import get_user_model
 from django.test import SimpleTestCase, TestCase
 
+from rest_framework.exceptions import ValidationError
+
 from config.parsing import ascii_int
 from learning.models import Domain
 from learning.tests import make_user
@@ -139,3 +141,96 @@ class SslRedirectFlagTests(SimpleTestCase):
             with self.assertLogs("config.security", "WARNING") as logs:
                 self.assertFalse(production_settings({"SECURE_SSL_REDIRECT": v})["SECURE_SSL_REDIRECT"], v)
             self.assertIn("SECURE_SSL_REDIRECT", logs.output[0])
+
+
+class Round2SiteTests(TestCase):
+    """#80 review: the rest of the isdigit sites, and one ASCII rule for typed integers."""
+
+    def test_ascii_integer_field(self):
+        from config.parsing import AsciiIntegerField
+
+        f = AsciiIntegerField(min_value=0)
+        self.assertEqual([f.run_validation(v) for v in (5, "5", " 7 ")], [5, 5, 7])
+        for bad in ("٣", "²", "1²", "５", "3.5", "x"):
+            with self.assertRaises(ValidationError, msg=bad):
+                f.run_validation(bad)
+
+    def test_totp_with_non_ascii_digits_is_just_wrong(self):
+        from ops import totp
+
+        secret = totp.new_secret()
+        code = totp.now_code(secret)
+        self.assertTrue(totp.verify(secret, code))
+        arabic = code.translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
+        self.assertFalse(totp.verify(secret, arabic))  # was a TypeError from compare_digest
+        self.assertFalse(totp.verify(secret, "²" * 6))
+
+    def test_signup_birth_fields_and_email_code_are_ascii_only(self):
+        from accounts.consent import BirthSerializer
+        from accounts.serializers import CodeSerializer
+
+        self.assertFalse(BirthSerializer(data={"birth_month": "٣", "birth_year": "2001"}).is_valid())
+        self.assertFalse(BirthSerializer(data={"birth_month": "3", "birth_year": "٢٠٠١"}).is_valid())
+        self.assertTrue(BirthSerializer(data={"birth_month": "3", "birth_year": "2001"}).is_valid())
+        self.assertFalse(CodeSerializer(data={"code": "١٢٣٤٥٦"}).is_valid())
+        self.assertTrue(CodeSerializer(data={"code": "123456"}).is_valid())
+
+    def test_a_non_ascii_email_code_does_not_use_an_attempt(self):
+        from accounts.models import Profile
+
+        u = User.objects.create_user("c@example.com", "c@example.com", "Secret-pass-77")
+        Profile.objects.create(user=u, role="student")
+        self.client.force_login(u)
+        self.client.post("/api/auth/verify/resend/", {}, content_type="application/json")
+        latest = u.email_codes.first()
+        self.assertIsNotNone(latest)
+        r = self.client.post("/api/auth/verify/", {"code": "١٢٣٤٥٦"}, content_type="application/json")
+        self.assertEqual(r.status_code, 400)
+        latest.refresh_from_db()
+        self.assertEqual(latest.attempts, 0)
+
+    def test_target_score_and_autosave_elapsed(self):
+        from learning.views import ProfileSerializer, SaveSerializer
+
+        self.assertFalse(ProfileSerializer(data={"target_score": "١٤٠٠"}, partial=True).is_valid())
+        self.assertTrue(ProfileSerializer(data={"target_score": "1400"}, partial=True).is_valid())
+        self.assertFalse(SaveSerializer(data={"elapsed": "٣"}).is_valid())
+        self.assertEqual(SaveSerializer(data={"elapsed": "3"}).is_valid() and 3, 3)
+
+
+class AnswerKeyTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        load_content()
+
+    def test_answer_keys_are_ascii_question_ids(self):
+        from learning.models import Attempt
+
+        u = make_user("keys@example.com")
+        self.client.force_login(u)
+        a = self.client.post("/api/learning/diagnostic/start/", {}, content_type="application/json").json()["id"]
+        self.client.post(f"/api/learning/attempts/{a}/save/", {"begin": True}, content_type="application/json")
+        qid = self.client.get(f"/api/learning/attempts/{a}/").json()["questions"][0]["id"]
+        arabic = str(qid).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
+        r = self.client.post(f"/api/learning/attempts/{a}/save/", {"answers": {"²": 1, arabic: 2, f" {qid} ": 1}},
+                             content_type="application/json")
+        self.assertEqual(r.status_code, 200)  # was a 500 on "²"
+        self.assertEqual(Attempt.objects.get(pk=a).answers, {str(qid): 1})  # stored under the plain ASCII id
+
+
+class QuestionFeedbackKeyTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        load_content()
+
+    def test_feedback_keys_are_ascii_choice_numbers(self):
+        from learning.models import Question
+        from ops import content
+
+        q = Question.all_objects.filter(kind="mcq", skill__code__isnull=True).exclude(choices=[]).first()
+        data = {"skill": q.skill.slug, "difficulty": q.difficulty, "prompt": q.prompt, "explanation": q.explanation,
+                "choices": q.choices, "answer": 0, "type": "mcq",
+                "choice_feedback": {"²": "odd", "٢": "arabic", "1": "plain", "0": "the answer itself"}}
+        content.apply("question", q.slug, data)  # was a 500 on "²"
+        q.refresh_from_db()
+        self.assertEqual(q.choice_feedback, {"1": "plain"})
