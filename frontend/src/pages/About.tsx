@@ -7,10 +7,10 @@ import { paths } from "../routes";
 import { SkipLink } from "./Home";
 
 const principles = [
-  ["Concepts before questions", "Every practice question links to the lesson that teaches it. When a student misses one, the explanation names the skill and the misconception behind the wrong choice."],
+  ["Concepts before questions", "Each lesson teaches one skill with worked examples and checks before the practice. Every question comes with an explanation, and many explain why each wrong choice is wrong."],
   ["Mastery you can trust", "Completing a lesson makes a skill familiar. Mastery takes correct answers on harder questions, spaced over time. Progress bars only move when understanding does."],
   ["Small steps, every day", "Thirty focused minutes beat a three-hour cram. Streaks, games and a daily plan exist to make that habit easy to keep."],
-  ["Honest numbers", "We show practice score ranges, never promised scores. Students and parents see accuracy, time and mastery, not vanity metrics."],
+  ["Honest numbers", "We show estimated Aptora scores, never promised ones. Students and parents see accuracy, time and mastery, not vanity metrics."],
   ["Students own their data", "Parents connect only with a student's consent, and students choose what is shared. Our audience includes minors, and we design for that."],
 ];
 
@@ -45,7 +45,7 @@ export default function About() {
             <div className="flex flex-[1_1_400px] flex-col gap-3">
               <h2 className="text-[30px] font-extrabold">Meet Ace.</h2>
               <p className="leading-[1.7] text-slate-600">
-                Ace is the Aptora mascot and the voice of the AI tutor. Ace celebrates mastered skills, nudges you when your streak is at risk, and walks you through mistakes one hint at a time.
+                Ace is the Aptora mascot. Ace reacts to your answers, keeps you company through lessons and games, and lets you know when your streak is at risk.
               </p>
               <Link to={paths.contact} className="self-start font-semibold text-blue-deep hover:text-[#1d54d0]">Get in touch with the team</Link>
             </div>
