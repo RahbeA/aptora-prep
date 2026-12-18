@@ -213,7 +213,7 @@ def state_payload(attempt):
             "directions": module.directions,
         },
         "extended_time": attempt.extended_time,
-        "tools": test_tools.payload(attempt, module.code) if _started(attempt) else {"highlights": {}, "eliminated": {}},
+        "tools": test_tools.payload(attempt, module.code, [q.id for q in qs]) if _started(attempt) else {"highlights": {}, "eliminated": {}},
         "passages": passages,
         "questions": [_question_public(q, answers.get(q.id), flagged) for q in qs],
         "remaining_seconds": 0 if expired else remaining_seconds(attempt, module),
@@ -380,7 +380,7 @@ def finish(attempt):
     dx = Diagnostic.from_db()
     responses = _responses(attempt)
     include = "S" in attempt.served_modules
-    scored = dx.score(responses, include_science=include)
+    scored = dx.score(responses, include_science=include, time_multiplier=test_tools.EXTENDED if attempt.extended_time else 1)
     composite = scored.get("composite") or {}
     rng = composite.get("range") or [1, 1]
     results = {
