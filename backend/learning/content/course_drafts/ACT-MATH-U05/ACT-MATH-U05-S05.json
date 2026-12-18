@@ -1,0 +1,510 @@
+{
+  "slug": "act-math-normal-distributions",
+  "title": "Normal distributions",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U05",
+  "skill_ids": [
+    "ACT-MATH-U05-S05"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-probability-lab"
+  ],
+  "videos": [
+    "ACT-MATH-U05-S05-EXP-01",
+    "ACT-MATH-U05-S05-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "68% covers both sides of the mean.",
+      "code": "one_sided_band",
+      "body": "Quiz scores are normal with mean 70 and standard deviation 8. About 68% of scores fall within one standard deviation of the mean, from 62 to 78. That band runs on both sides of the mean. Only half of it, about 34%, falls between 70 and 78.",
+      "wrong": [
+        {
+          "m": "70 to 78"
+        },
+        {
+          "m": "about 68%",
+          "note": "the whole band used for one side"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "70 to 78: about 68% / 2 = 34%",
+          "note": "one side is half the band"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Sketch",
+          "d": "draw the curve, mark the mean and each standard deviation"
+        },
+        {
+          "t": "Shade",
+          "d": "shade exactly the region the question asks about"
+        },
+        {
+          "t": "Halve",
+          "d": "a region on one side of the mean gets half the band"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "A symmetric bell, measured in standard deviations.",
+      "body": [
+        "A **normal distribution** is a symmetric, bell-shaped curve. Its mean, median and mode are all at the center, and half the data lie on each side.",
+        "**68-95-99.7 rule:** about 68% of the data fall within 1 standard deviation (SD) of the mean, about 95% within 2, and about 99.7% within 3.",
+        "**z-score:** z = (x - mean) / SD tells how many SDs a value is from the mean. Positive is above, negative is below. z-scores let you compare values from different distributions.",
+        "**Spread:** a larger SD makes the curve wider and flatter. A smaller SD makes it taller and narrower. The total area is always 100%."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Region",
+            "About"
+          ],
+          "rows": [
+            [
+              "within 1 SD of the mean",
+              "68%"
+            ],
+            [
+              "mean to 1 SD above",
+              "34%"
+            ],
+            [
+              "within 2 SD of the mean",
+              "95%"
+            ],
+            [
+              "more than 2 SD above the mean",
+              "2.5%"
+            ]
+          ]
+        }
+      },
+      "aside": "Almost every normal-distribution question on the ACT is easier with a quick sketch: a bell, a center line, and tick marks at each standard deviation."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Normal distributions",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U05-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Normal: symmetric bell, center at the mean.",
+        "68-95-99.7 within 1, 2 and 3 standard deviations.",
+        "One side of the mean gets half of each band.",
+        "z = (x - mean) / SD compares values across groups.",
+        "Bigger SD: wider, flatter curve."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Use the whole band.",
+      "setup": {
+        "quote": "Scores on a quiz are normally distributed with a mean of 70 and a standard deviation of 8. About what percent of scores are between 62 and 78?\nA. 34%\nB. 68%\nC. 95%\nD. 16%"
+      },
+      "steps": [
+        {
+          "t": "Measure in SDs.",
+          "m": "62 = 70 - 8 and 78 = 70 + 8: one SD on each side"
+        },
+        {
+          "t": "Apply the rule.",
+          "m": "within 1 SD: about 68%"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A is only one side. C is the 2-SD band. D is the part above 78."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A single tail.",
+      "setup": {
+        "quote": "Using the same quiz (mean 70, standard deviation 8), about what percent of scores are above 86?\nA. 5%\nB. 47.5%\nC. 95%\nD. 2.5%"
+      },
+      "steps": [
+        {
+          "t": "Measure in SDs.",
+          "m": "86 = 70 + 2(8): two SDs above the mean"
+        },
+        {
+          "t": "Outside 2 SDs.",
+          "m": "100% - 95% = 5%, split between two tails"
+        },
+        {
+          "t": "One tail.",
+          "m": "5% / 2 = 2.5%"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A uses both tails. B is the region from 70 to 86. C is the whole 2-SD band."
+        },
+        {
+          "t": "Answer.",
+          "m": "D"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Normal distributions: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U05-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Battery life: mean 20 hours, SD 2 hours.",
+        "What percent last between 18 and 24 hours?",
+        "18 to 20 is one SD below: 34%. 20 to 24 is two SDs above: 47.5%.",
+        "Total: 34% + 47.5% = 81.5%."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u05-s05-check-z"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u05-s05-check-half"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u05-s05-check-below"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u05-s05-check-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Normal distribution check",
+      "skills": [
+        "ACT-MATH-U05-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Normal distributions",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Rule",
+              "d": "68% / 95% / 99.7% within 1 / 2 / 3 SDs"
+            },
+            {
+              "t": "One side",
+              "d": "halve the band",
+              "ex": "mean to +1 SD: 34%"
+            },
+            {
+              "t": "One tail",
+              "d": "halve what's outside",
+              "ex": "above +2 SD: 2.5%"
+            },
+            {
+              "t": "z-score",
+              "d": "(x - mean) / SD",
+              "ex": "(52.5 - 40) / 5 = 2.5"
+            },
+            {
+              "t": "From z",
+              "d": "x = mean + z(SD)",
+              "ex": "30 + (-1.5)(6) = 21"
+            },
+            {
+              "t": "Spread",
+              "d": "bigger SD: wider and flatter"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U05-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s05-check-z",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "The heights of a type of plant are normally distributed with a mean of 40 centimeters and a standard deviation of 5 centimeters. What is the z-score of a plant that is 52.5 centimeters tall?",
+      "explanation": "z = (52.5 - 40) / 5 = 12.5 / 5 = 2.5. The plant is 2.5 standard deviations above the mean.",
+      "spr_answers": [
+        "2.5"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s05-check-half",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "The weights of apples from an orchard are normally distributed with a mean of 150 grams and a standard deviation of 12 grams. About what percent of the apples weigh between 150 and 162 grams?",
+      "choices": [
+        "68%",
+        "16%",
+        "34%",
+        "50%"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "one_sided_band",
+        "1": "wrong_quantity",
+        "3": "wrong_quantity"
+      },
+      "explanation": "162 = 150 + 12 is one SD above the mean. Half of the 68% band lies on each side, so about 34%.",
+      "feedback": {
+        "0": "68% covers 138 to 162, both sides of the mean.",
+        "1": "16% is the part above 162.",
+        "3": "50% is everything above the mean."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s05-check-below",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "IQ-style test scores are normal with mean 100 and standard deviation 15. A student estimated the percent of scores below 85. Which step has the first mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "mean 100, SD 15; percent below 85"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Measure in SDs.",
+            "m": "z = (85 - 100) / 15 = -1"
+          },
+          {
+            "t": "Between 85 and 100.",
+            "m": "half of 68%: about 34%"
+          },
+          {
+            "t": "Below 85.",
+            "m": "50% + 34% = 84%"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "Below the mean is 50%, and 34% of that lies between 85 and 100, so below 85 is 50% - 34% = 16%.",
+        "trap": "wrong_operation"
+      },
+      "explanation": "Steps 0 and 1 are right. Step 2 adds the 34% instead of taking it away; 84% is the percent above 85."
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s05-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "For a normal distribution, match each region to the approximate percent of the data in it.",
+      "data": {
+        "left": [
+          "within 1 SD of the mean",
+          "within 2 SD of the mean",
+          "between the mean and 1 SD above it",
+          "more than 2 SD above the mean"
+        ],
+        "right": [
+          "68%",
+          "95%",
+          "34%",
+          "2.5%"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "one_sided_band"
+      },
+      "explanation": "The 68% and 95% bands are split evenly around the mean. One side of the 68% band is 34%; one tail beyond 2 SD is (100% - 95%) / 2 = 2.5%."
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s05-mastery-compare",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "Ana scored 82 on a test with a mean of 74 and a standard deviation of 4. Ben scored 90 on a different test with a mean of 80 and a standard deviation of 8. Both tests' scores are normally distributed. Which statement is true?",
+      "choices": [
+        "Ben did better relative to his class, because 90 is greater than 82.",
+        "Ana did better relative to her class, because her z-score is 2 and Ben's is 1.25.",
+        "They did equally well, because both scored above their class means.",
+        "Ben did better relative to his class, because he scored 10 points above his mean and Ana scored 8."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_comparison",
+        "2": "partial_check",
+        "3": "wrong_comparison"
+      },
+      "explanation": "Ana: (82 - 74) / 4 = 2. Ben: (90 - 80) / 8 = 1.25. Ana is more standard deviations above her mean.",
+      "feedback": {
+        "0": "Raw scores from different tests can't be compared directly.",
+        "2": "Being above the mean doesn't measure how far above.",
+        "3": "Points above the mean have to be divided by each test's SD."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s05-mastery-bulbs",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "The lifetimes of 2,000 light bulbs are normally distributed with a mean of 1,200 hours and a standard deviation of 100 hours. Use the 68-95-99.7 rule to estimate how many of the bulbs last more than 1,400 hours.",
+      "explanation": "1,400 = 1,200 + 2(100), two SDs above the mean. About (100% - 95%) / 2 = 2.5% are beyond it. 0.025 x 2,000 = 50 bulbs.",
+      "spr_answers": [
+        "50"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s05-mastery-spread",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Two normal distributions both have a mean of 50. Distribution P has a standard deviation of 4, and distribution Q has a standard deviation of 10. Which statement is true?",
+      "choices": [
+        "Q's curve is taller and narrower than P's.",
+        "P and Q have the same spread.",
+        "P has a larger mean than Q.",
+        "Q's curve is wider and flatter than P's."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_feature",
+        "1": "wrong_statistic",
+        "2": "wrong_statistic"
+      },
+      "explanation": "Both are centered at 50. Q's larger standard deviation spreads the same total area over a wider range, so its curve is wider and lower.",
+      "feedback": {
+        "0": "A larger SD gives a wider, flatter curve, not a narrower one.",
+        "1": "The SDs differ, so the spreads differ.",
+        "2": "Both means are 50."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s05-mastery-range",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "The heights of a group of adults are normally distributed with a mean of 64 inches and a standard deviation of 2.5 inches. About 95% of the heights fall between which two values?",
+      "choices": [
+        "59 and 69",
+        "61.5 and 66.5",
+        "64 and 69",
+        "56.5 and 71.5"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_quantity",
+        "2": "one_sided_band",
+        "3": "wrong_quantity"
+      },
+      "explanation": "95% lies within 2 SDs: 64 - 2(2.5) = 59 and 64 + 2(2.5) = 69.",
+      "feedback": {
+        "1": "This is within 1 SD, about 68%.",
+        "2": "This runs from the mean to 2 SDs above, only about 47.5%.",
+        "3": "This is within 3 SDs, about 99.7%."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s05-mastery-value",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "In a normal distribution with a mean of 30 and a standard deviation of 6, what value has a z-score of -1.5?",
+      "explanation": "x = mean + z(SD) = 30 + (-1.5)(6) = 30 - 9 = 21.",
+      "spr_answers": [
+        "21"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "68-95-99.7 rule",
+      "back": "About 68%, 95% and 99.7% of data lie within 1, 2 and 3 SDs of the mean."
+    },
+    {
+      "front": "Mean to 1 SD above",
+      "back": "About 34%, half of 68%."
+    },
+    {
+      "front": "Beyond 2 SDs on one side",
+      "back": "About 2.5%, half of the 5% outside."
+    },
+    {
+      "front": "z-score",
+      "back": "z = (x - mean) / SD. It compares values across distributions."
+    },
+    {
+      "front": "Larger standard deviation",
+      "back": "Wider, flatter curve. Same total area."
+    }
+  ]
+}
