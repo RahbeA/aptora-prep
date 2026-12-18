@@ -1,0 +1,566 @@
+{
+  "slug": "act-eng-shifts-in-verb-voice-and-pronoun-person",
+  "title": "Shifts in verb voice and pronoun person",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U04",
+  "skill_ids": [
+    "ACT-ENG-U04-S04"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b"
+  ],
+  "videos": [
+    "ACT-ENG-U04-S04-EXP-01",
+    "ACT-ENG-U04-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "\"You\" sneaks into sentences about \"one\" or \"we.\"",
+      "code": "person_shift",
+      "body": "In speech we slide between \"one,\" \"we\" and \"you\" without noticing, so a mixed sentence can sound fine. On the ACT, a sentence keeps the same point of view it starts with.",
+      "wrong": [
+        {
+          "m": "When one visits the museum, you should start on the top floor.",
+          "note": "one, then you"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "When one visits the museum, one should start on the top floor.",
+          "note": "one all the way"
+        }
+      ],
+      "fix": [
+        "Find the first pronoun for the person or people in the sentence.",
+        {
+          "t": "Keep it",
+          "d": "one stays one, we stays we, you stays you"
+        },
+        "Look back at earlier sentences too: the essay's point of view should hold.",
+        "Do the same for voice: if the sentence starts active, keep it active."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Keep the same point of view and the same voice.",
+      "body": [
+        "**Person** is the point of view: first person (I, we), second person (you), third person (he, she, they, one). Once a sentence or passage picks one, it keeps it.",
+        "**Voice** is whether the subject acts (active: \"The team built the robot\") or is acted on (passive: \"The robot was built by the team\"). Switching voice in the middle of a sentence makes it clumsy: \"The team designed the robot, and then it was tested by them.\"",
+        "The ACT usually prefers the active voice and the point of view the passage already uses."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Shift",
+            "Fixed"
+          ],
+          "rows": [
+            [
+              "If we leave early, you can avoid traffic.",
+              "If we leave early, we can avoid traffic."
+            ],
+            [
+              "Students should bring their badges, or you won't get in.",
+              "Students should bring their badges, or they won't get in."
+            ],
+            [
+              "Mia wrote the song, and it was sung by her at the fair.",
+              "Mia wrote the song and sang it at the fair."
+            ]
+          ]
+        }
+      },
+      "aside": "A quick check: circle every pronoun for the people in the sentence. They should all be the same person (all we, all they, all you)."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Shifts in verb voice and pronoun person",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Person: I and we, you, he she they one.",
+        "Keep the point of view the sentence starts with.",
+        "Voice: the subject acts (active) or is acted on (passive).",
+        "Don't switch voice in the middle of a sentence.",
+        "Circle the pronouns: they should all match."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Keep the same person.",
+      "setup": {
+        "lines": [
+          "Hikers should carry plenty of water, because [[you]] can lose a lot of sweat on the steep trail.",
+          "A. NO CHANGE",
+          "B. they",
+          "C. one",
+          "D. we"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Who is the sentence about?",
+          "m": "\"Hikers\": third person plural"
+        },
+        {
+          "t": "Keep the same person.",
+          "m": "they"
+        },
+        {
+          "t": "Check A and D.",
+          "m": "Both switch person."
+        },
+        {
+          "t": "Check C.",
+          "m": "\"One\" is third person but singular, and it doesn't match \"Hikers.\""
+        },
+        {
+          "t": "Answer",
+          "m": "B. they"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Keep the same voice.",
+      "setup": {
+        "lines": [
+          "The volunteers cleared the trail in the morning, and [[the benches were painted by them]] in the afternoon.",
+          "A. NO CHANGE",
+          "B. they painted the benches",
+          "C. the benches had been painted",
+          "D. painting the benches"
+        ]
+      },
+      "steps": [
+        {
+          "t": "First half's voice?",
+          "m": "active: the volunteers cleared"
+        },
+        {
+          "t": "Second half's voice?",
+          "m": "passive: were painted by them"
+        },
+        {
+          "t": "Keep it active.",
+          "m": "they painted the benches"
+        },
+        {
+          "t": "Check C and D.",
+          "m": "C stays passive; D makes a fragment after \"and.\""
+        },
+        {
+          "t": "Answer",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Shifts in verb voice and pronoun person: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U04-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"When we arrived at the campsite, [[you]] could hear the river.\"",
+        "The sentence starts with we.",
+        "Switching to you shifts person.",
+        "Fix: \"we could hear the river.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s04-check-gym"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s04-check-tap-bakers"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s04-check-shift-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u04-s04-check-scouts-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Shifts check",
+      "skills": [
+        "ACT-ENG-U04-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Shifts in verb voice and pronoun person",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Person",
+              "d": "keep one, we, you or they the whole way"
+            },
+            {
+              "t": "Match the noun",
+              "d": "students, visitors, campers take they"
+            },
+            {
+              "t": "Voice",
+              "d": "active first half, active second half"
+            },
+            {
+              "t": "Passive clue",
+              "d": "was ___ by them"
+            },
+            {
+              "t": "Circle test",
+              "d": "every pronoun for the people should match"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s04-check-gym",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Before using the new climbing wall, students must sign a form, and [[you]] must wear a helmet.",
+      "choices": [
+        "NO CHANGE",
+        "we",
+        "one",
+        "they"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "person_shift",
+        "1": "person_shift",
+        "2": "person_shift"
+      },
+      "explanation": "The sentence is about \"students,\" so the pronoun stays third person plural: \"they.\"",
+      "feedback": {
+        "0": "\"You\" switches to second person.",
+        "1": "\"We\" switches to first person.",
+        "2": "\"One\" is singular and doesn't match \"students.\""
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s04-check-tap-bakers",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One part of this sentence shifts. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "The bakers mixed the dough at dawn, and ",
+          "the loaves were shaped by them",
+          " before the shop ",
+          "opened",
+          "."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "the loaves were shaped by them",
+            "they shaped the loaves",
+            "shaping the loaves"
+          ],
+          "3": [
+            "opened",
+            "was opened",
+            "opening"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "voice_shift"
+      },
+      "explanation": "The first half is active (the bakers mixed), so the second half stays active: \"they shaped the loaves.\" \"Opened\" is fine."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s04-check-shift-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each sentence to its problem.",
+      "data": {
+        "left": [
+          "If we study together, you remember more.",
+          "Leo planted the tree, and it was watered by him every day.",
+          "We packed lunches and left before sunrise."
+        ],
+        "right": [
+          "No shift",
+          "Shift in person",
+          "Shift in voice"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "person_shift"
+      },
+      "explanation": "The first moves from we to you. The second moves from active to passive. The third keeps we and the active voice."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s04-check-scouts-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "The scouts built a fire, and [[it was used by them]] to boil water.",
+            "A. NO CHANGE",
+            "B. they used it",
+            "C. it had been used",
+            "D. using it"
+          ]
+        },
+        "steps": [
+          {
+            "t": "The first half is active: the scouts built.",
+            "m": "active"
+          },
+          {
+            "t": "The second half is passive: it was used by them.",
+            "m": "passive"
+          },
+          {
+            "t": "Passive is fine whenever the doer is named with \"by,\" so keep it.",
+            "m": "A"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "B: naming the doer doesn't fix the switch. Keep the voice active, as in the first half: \"they used it.\"",
+        "trap": "voice_shift"
+      },
+      "explanation": "Steps 1 and 2 are right. Step 3 invents a rule. The sentence shifts from active to passive, and B keeps it active."
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s04-mastery-visitors",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Visitors to the cave are given a flashlight at the entrance, and [[you are]] asked not to touch the rock formations.",
+      "choices": [
+        "NO CHANGE",
+        "we are",
+        "they are",
+        "one is"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "person_shift",
+        "1": "person_shift",
+        "3": "person_shift"
+      },
+      "explanation": "The sentence is about \"visitors,\" so it stays third person plural: \"they are.\"",
+      "feedback": {
+        "0": "\"You\" switches to second person.",
+        "1": "\"We\" switches to first person.",
+        "3": "\"One\" is singular and doesn't match \"visitors.\""
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s04-mastery-chef",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The chef chopped the vegetables, [[and the soup was stirred by her]] for an hour.",
+      "choices": [
+        "NO CHANGE",
+        "and the soup had been stirred",
+        "and she stirred the soup",
+        "stirring by her"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "voice_shift",
+        "1": "voice_shift",
+        "3": "voice_shift"
+      },
+      "explanation": "The first half is active (the chef chopped), so the second half stays active: \"and she stirred the soup.\"",
+      "feedback": {
+        "0": "This switches to the passive voice.",
+        "1": "This is still passive, and the past perfect doesn't fit.",
+        "3": "\"Stirring by her\" is awkward and keeps the doer in a passive phrase."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s04-mastery-we",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "On our first night in the city, we got lost twice, and [[we]] had to ask a bus driver for directions.",
+      "choices": [
+        "NO CHANGE",
+        "you",
+        "one",
+        "they"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "person_shift",
+        "2": "person_shift",
+        "3": "person_shift"
+      },
+      "explanation": "The sentence starts with \"we\" and keeps it. NO CHANGE.",
+      "feedback": {
+        "1": "\"You\" switches to second person.",
+        "2": "\"One\" switches to a general third person.",
+        "3": "\"They\" would mean someone else."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s04-mastery-campers",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Campers who arrive after dark should use the side gate, since [[you will find]] the main gate locked at sunset.",
+      "choices": [
+        "NO CHANGE",
+        "they will find",
+        "we will find",
+        "one finds"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "person_shift",
+        "2": "person_shift",
+        "3": "person_shift"
+      },
+      "explanation": "The sentence is about \"campers,\" so the pronoun is \"they.\"",
+      "feedback": {
+        "0": "\"You\" switches to second person.",
+        "2": "\"We\" switches to first person.",
+        "3": "\"One\" is singular and doesn't match \"campers.\""
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U04-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u04-s04-mastery-mural",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Local artists designed the mural, and [[it was painted by them]] over three weekends.",
+      "choices": [
+        "NO CHANGE",
+        "having been painted by them",
+        "it had been painted by them",
+        "they painted it"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "voice_shift",
+        "1": "voice_shift",
+        "2": "voice_shift"
+      },
+      "explanation": "The artists did both jobs. The first half is active (artists designed), so the second stays active: \"they painted it.\"",
+      "feedback": {
+        "0": "This switches to the passive voice.",
+        "1": "This makes the second half a passive phrase, not a clause.",
+        "2": "Still passive, and the past perfect puts the painting before the design."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is a person shift?",
+      "back": "Switching point of view mid-sentence, like one to you or we to you."
+    },
+    {
+      "front": "What is a voice shift?",
+      "back": "Switching from active (the team built) to passive (was built by) in one sentence."
+    },
+    {
+      "front": "Fix: \"Students must sign in, or you can't enter.\"",
+      "back": "\"...or they can't enter.\""
+    },
+    {
+      "front": "Which voice does the ACT usually prefer?",
+      "back": "Active, especially to match an active first half."
+    },
+    {
+      "front": "Quick check for person?",
+      "back": "Circle the pronouns for the people; they should all match."
+    }
+  ]
+}

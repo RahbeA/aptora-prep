@@ -1,0 +1,653 @@
+{
+  "slug": "both-math-solving-quadratics-by-factoring",
+  "title": "Solving quadratics by factoring",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U05",
+  "skill_ids": [
+    "BOTH-MATH-U05-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U05-S01-EXP-01",
+    "BOTH-MATH-U05-S01-DESMOS-01",
+    "BOTH-MATH-U05-S01-WALK-01",
+    "BOTH-MATH-U05-S01-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Set it equal to zero before you factor.",
+      "code": "missed_root",
+      "body": "The zero product property only works when one side is 0. Factoring x^2 - 2x = 35 as x(x - 2) = 35 and setting each factor equal to 35 gives nonsense. Move everything to one side first.",
+      "wrong": [
+        {
+          "m": "x^2 - 2x = 35",
+          "note": "solve for x"
+        },
+        {
+          "m": "x(x - 2) = 35, so x = 35 or x - 2 = 35",
+          "note": "neither 35 nor 37 works"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "x^2 - 2x - 35 = 0, so (x - 7)(x + 5) = 0",
+          "note": "x = 7 or x = -5"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Step 1",
+          "d": "get 0 on one side"
+        },
+        "Factor the other side.",
+        "Set each factor equal to 0.",
+        {
+          "t": "Don't divide by x",
+          "d": "it throws away the solution x = 0"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "If a product is zero, a factor is zero.",
+      "body": [
+        "**Zero product property:** if A x B = 0, then A = 0 or B = 0. So once a quadratic is factored and set equal to 0, each factor gives a solution.",
+        "**Order:** move every term to one side so the other side is 0, pull out any common factor, factor, then set each factor to 0. A factor like (2x - 5) gives x = 5/2.",
+        "**Never divide both sides by x.** In 4x^2 = 12x, dividing by x loses x = 0. Instead write 4x^2 - 12x = 0 and factor: 4x(x - 3) = 0, so x = 0 or x = 3.",
+        "**Graph link:** the solutions of ax^2 + bx + c = 0 are the x-intercepts of y = ax^2 + bx + c. The sum of the solutions is -b/a and the product is c/a."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Step",
+            "x^2 - 2x = 35"
+          ],
+          "rows": [
+            [
+              "Zero on one side",
+              "x^2 - 2x - 35 = 0"
+            ],
+            [
+              "Factor",
+              "(x - 7)(x + 5) = 0"
+            ],
+            [
+              "Each factor = 0",
+              "x = 7 or x = -5"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** both tests ask for a solution, the sum or product of the solutions, or the positive solution. Read which one they want. On either test, Desmos finds the x-intercepts directly."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Solving quadratics by factoring",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U05-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "If a product is 0, one of the factors is 0.",
+        "Get 0 on one side, factor, then set each factor to 0.",
+        "Don't divide by x: you lose x = 0.",
+        "Solutions are the x-intercepts of the graph."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Zero first, then factor.",
+      "setup": {
+        "lines": [
+          "What are the solutions of x^2 - 2x = 35?",
+          "A. x = 35 and x = 37",
+          "B. x = -7 and x = 5",
+          "C. x = 7 and x = -5",
+          "D. x = 7 only"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Move the 35.",
+          "m": "x^2 - 2x - 35 = 0"
+        },
+        {
+          "t": "Product -35, sum -2.",
+          "m": "-7 and 5"
+        },
+        {
+          "t": "Factor.",
+          "m": "(x - 7)(x + 5) = 0"
+        },
+        {
+          "t": "Each factor equals 0.",
+          "m": "x = 7 or x = -5"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A sets each factor equal to 35. B flips the signs. D drops a root."
+        },
+        {
+          "t": "Answer",
+          "m": "C. x = 7 and x = -5"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Read the root from the factor.",
+      "setup": {
+        "lines": [
+          "What is the positive solution of 2x^2 + x - 15 = 0?",
+          "A. 5/2",
+          "B. 3",
+          "C. 5",
+          "D. 2/5"
+        ]
+      },
+      "steps": [
+        {
+          "t": "ac = -30. Product -30, sum 1.",
+          "m": "6 and -5"
+        },
+        {
+          "t": "Split and group.",
+          "m": "2x^2 + 6x - 5x - 15 = 2x(x + 3) - 5(x + 3)"
+        },
+        {
+          "t": "Factor.",
+          "m": "(2x - 5)(x + 3) = 0"
+        },
+        {
+          "t": "Each factor equals 0.",
+          "m": "x = 5/2 or x = -3"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B drops the minus from x = -3. C forgets to divide by 2. D flips the fraction."
+        },
+        {
+          "t": "Answer",
+          "m": "A. 5/2"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Solving quadratics: the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U05-S01-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type y=2x^2+x-15.",
+        "Click the x-intercepts: (-3, 0) and (2.5, 0).",
+        "Those x-values are the solutions.",
+        "If the equation isn't 0 on one side, type both sides as written and read the x-values where the graphs cross."
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "Find the solutions of 3x^2 = 7x + 6 in the calculator. What is the positive solution?",
+      "expressions": [],
+      "viewport": {
+        "xmin": -4,
+        "xmax": 6,
+        "ymin": -15,
+        "ymax": 30
+      },
+      "steps": [
+        "Type y=3x^2 on line 1 and y=7x+6 on line 2.",
+        "Click the two points where the graphs cross and read their x-values.",
+        "Or move everything to one side, type y=3x^2-7x-6, and read the x-intercepts."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 3
+      },
+      "when_faster": "Desmos is fastest when the leading coefficient isn't 1 or the terms aren't on one side; for x^2 + bx + c = 0 with small numbers, factoring in your head is quicker."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Solving quadratics by factoring: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U05-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: solve 5x^2 = 20x.",
+        "Don't divide by x. Write 5x^2 - 20x = 0.",
+        "Factor: 5x(x - 4) = 0.",
+        "x = 0 or x = 4. Dividing by x would lose x = 0."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Solving quadratics by factoring: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U05-S01-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: the solutions of x^2 - 11x + 28 = 0 are r and s. Find r + s.",
+        "Factor: (x - 4)(x - 7) = 0, so r = 4 and s = 7.",
+        "r + s = 11.",
+        "Shortcut: the sum is -b/a = 11."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u05-s01-check-solutions"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u05-s01-check-steps"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u05-s01-check-divide-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u05-s01-check-root-tap"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Quadratics by factoring check",
+      "skills": [
+        "BOTH-MATH-U05-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Solving quadratics by factoring",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Step 1",
+              "d": "move every term to one side; the other side is 0"
+            },
+            {
+              "t": "Step 2",
+              "d": "factor, common factor first"
+            },
+            {
+              "t": "Step 3",
+              "d": "set each factor to 0",
+              "ex": "(2x - 5)(x + 3) = 0: x = 5/2 or x = -3"
+            },
+            {
+              "t": "Never",
+              "d": "divide both sides by x; it loses x = 0"
+            },
+            {
+              "t": "Sum and product",
+              "d": "sum = -b/a, product = c/a"
+            },
+            {
+              "t": "Graph",
+              "d": "solutions are the x-intercepts"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U05-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s01-check-solutions",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "What are the solutions of x^2 + 2x - 35 = 0?",
+      "choices": [
+        "x = 5 and x = -7",
+        "x = -5 and x = 7",
+        "x = 35 and x = -2",
+        "x = 7 and x = 5"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "wrong_operation",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "1": "Those are the numbers in the factors. Set each factor to 0: x + 7 = 0 gives x = -7.",
+        "2": "Find two numbers with product -35 and sum 2.",
+        "3": "One root is negative: x + 7 = 0 gives x = -7."
+      },
+      "explanation": "Product -35, sum 2: 7 and -5. (x + 7)(x - 5) = 0, so x = -7 or x = 5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s01-check-steps",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put the steps for solving x^2 = 6x + 16 in order.",
+      "data": {
+        "items": [
+          "Move every term to one side: x^2 - 6x - 16 = 0",
+          "Set each factor to 0",
+          "Factor: (x - 8)(x + 2) = 0",
+          "Solve: x = 8 or x = -2"
+        ]
+      },
+      "key": {
+        "order": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "explanation": "Zero on one side, factor, set each factor to 0, solve."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s01-check-divide-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Solve 6x^2 = 18x."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Divide both sides by 6x.",
+            "m": "x = 3"
+          },
+          {
+            "t": "Check: 6(9) = 54 and 18(3) = 54.",
+            "m": "it works"
+          },
+          {
+            "t": "Answer",
+            "m": "x = 3"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 0,
+        "fix": "Write 6x^2 - 18x = 0 and factor: 6x(x - 3) = 0, so x = 0 or x = 3",
+        "trap": "missed_root"
+      },
+      "explanation": "Dividing by 6x assumes x isn't 0, so it throws away x = 0. Factoring keeps both solutions: x = 0 and x = 3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s01-check-root-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "(3x - 4)(x + 1) = 0 has the solutions x = -1 and ",
+          "x = 4",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "x = 4/3",
+            "x = -4/3",
+            "x = 4"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "partial_step"
+      },
+      "explanation": "3x - 4 = 0 gives 3x = 4, so x = 4/3. The other factor gives x = -1."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s01-mastery-sum",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The solutions of x^2 - 9x + 14 = 0 are a and b. What is the value of a + b?",
+      "choices": [
+        "-9",
+        "14",
+        "9",
+        "5"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "wrong_quantity",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "The roots are 2 and 7, both positive.",
+        "1": "14 is the product of the roots.",
+        "3": "5 is 7 - 2. Add the roots."
+      },
+      "explanation": "(x - 2)(x - 7) = 0, so the solutions are 2 and 7, and a + b = 9."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S01",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u05-s01-mastery-positive",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "What is the positive solution of 4x^2 - 4x - 3 = 0?",
+      "choices": [
+        "3",
+        "3/2",
+        "1/2",
+        "3/4"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_step",
+        "2": "sign_error",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "2x - 3 = 0 gives x = 3/2. Divide by 2.",
+        "2": "-1/2 is the other root with its sign dropped; it isn't a solution.",
+        "3": "3/4 is c/a without the sign. Factor and solve."
+      },
+      "explanation": "ac = -12. Product -12, sum -4: -6 and 2. 4x^2 - 6x + 2x - 3 = 2x(2x - 3) + (2x - 3) = (2x + 1)(2x - 3). So x = 3/2 or x = -1/2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s01-mastery-zero-root",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "What are all the solutions of 7x^2 = 21x?",
+      "choices": [
+        "x = 3 only",
+        "x = 0 and x = 3",
+        "x = 0 and x = -3",
+        "x = 3 and x = 7"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "missed_root",
+        "2": "sign_error",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "Dividing by x loses x = 0. Factor instead.",
+        "2": "x - 3 = 0 gives x = 3, positive.",
+        "3": "7 is a coefficient, not a solution."
+      },
+      "explanation": "7x^2 - 21x = 0, so 7x(x - 3) = 0. x = 0 or x = 3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s01-mastery-product",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "If x = -2 is one solution of x^2 + kx - 18 = 0, what is the other solution?",
+      "choices": [
+        "9",
+        "-9",
+        "7",
+        "16"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "wrong_quantity",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "1": "-2 times -9 is +18. The product must be -18.",
+        "2": "-7 is k, and 7 drops even that sign.",
+        "3": "Multiply, don't subtract: -2 times the root is -18."
+      },
+      "explanation": "The product of the solutions is -18. -2 times 9 = -18, so the other solution is 9. (Then k = -7.)"
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s01-mastery-word",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "A rectangle's length is 3 more than its width, and its area is 40 square units. What is its width?",
+      "secondary_skill_ids": [
+        "BOTH-MATH-U10-S06"
+      ],
+      "choices": [
+        "8",
+        "4",
+        "5",
+        "-8"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "partial_step",
+        "3": "extraneous_root"
+      },
+      "feedback": {
+        "0": "8 is the length.",
+        "1": "4 x 7 = 28, not 40.",
+        "3": "A width can't be negative. Keep w = 5."
+      },
+      "explanation": "w(w + 3) = 40, so w^2 + 3w - 40 = 0 and (w + 8)(w - 5) = 0. A width can't be negative, so w = 5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S01",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u05-s01-mastery-common",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "What is the sum of all solutions of 3x^3 - 15x^2 - 18x = 0?",
+      "choices": [
+        "-5",
+        "6",
+        "-6",
+        "5"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "partial_step",
+        "2": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "The roots are 0, 6 and -1. Their sum is +5.",
+        "1": "6 is one root. Add all three.",
+        "2": "-6 is the product of 6 and -1."
+      },
+      "explanation": "Factor out 3x: 3x(x^2 - 5x - 6) = 0, so 3x(x - 6)(x + 1) = 0. Solutions 0, 6 and -1; the sum is 5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S01",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u05-s01-mastery-larger-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "What is the larger solution of x^2 + 6x = 55?",
+      "spr_answers": [
+        "5"
+      ],
+      "explanation": "x^2 + 6x - 55 = 0, so (x + 11)(x - 5) = 0. The solutions are -11 and 5; the larger is 5."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Solve (x - 6)(x + 1) = 0",
+      "back": "x = 6 or x = -1"
+    },
+    {
+      "front": "Solve 9x^2 = 27x",
+      "back": "x = 0 or x = 3"
+    },
+    {
+      "front": "Sum of the solutions of x^2 - 12x + 20 = 0?",
+      "back": "12"
+    },
+    {
+      "front": "Root from the factor (5x + 2)?",
+      "back": "x = -2/5"
+    },
+    {
+      "front": "What must one side be before you factor?",
+      "back": "0"
+    }
+  ]
+}

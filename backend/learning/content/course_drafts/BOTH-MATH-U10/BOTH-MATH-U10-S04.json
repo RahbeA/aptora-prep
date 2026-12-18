@@ -1,0 +1,475 @@
+{
+  "slug": "both-math-special-right-triangles",
+  "title": "Special right triangles",
+  "minutes": 10,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U10",
+  "skill_ids": [
+    "BOTH-MATH-U10-S04"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "unit_circle"
+  ],
+  "videos": [
+    "BOTH-MATH-U10-S04-EXP-01",
+    "BOTH-MATH-U10-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The short leg is across from 30°.",
+      "code": "swapped_special_sides",
+      "body": "A 30-60-90 triangle has hypotenuse 14. The sides are x, x sqrt(3) and 2x, so 2x = 14 and x = 7. The shortest side, 7, sits across from the smallest angle, 30°. The 7 sqrt(3) side is across from 60°.",
+      "wrong": [
+        {
+          "m": "side opposite 30°"
+        },
+        {
+          "m": "= 7 sqrt(3)",
+          "note": "that's the longer leg"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "side opposite 30° = 7"
+        },
+        {
+          "m": "side opposite 60° = 7 sqrt(3)"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Smallest angle, shortest side",
+          "d": "30° goes with x"
+        },
+        {
+          "t": "60° goes with x sqrt(3)",
+          "d": "sqrt(3) is about 1.73"
+        },
+        {
+          "t": "90° goes with 2x",
+          "d": "the hypotenuse"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Two triangles you can solve with no trig table.",
+      "body": [
+        "**45-45-90:** the sides are x, x and x sqrt(2). The legs are equal, and the hypotenuse is a leg times sqrt(2).",
+        "**30-60-90:** the sides are x, x sqrt(3) and 2x. The side across from 30° is x, from 60° is x sqrt(3), and from 90° is 2x.",
+        "**Going backward:** a 45-45-90 hypotenuse h gives legs h / sqrt(2) = h sqrt(2) / 2. A 30-60-90 long leg L gives a short leg of L / sqrt(3).",
+        "**Where they hide:** a square's diagonal makes two 45-45-90 triangles, so the diagonal is s sqrt(2). An equilateral triangle's height makes two 30-60-90 triangles, so the height is s sqrt(3) / 2.",
+        "**Check:** the larger angle is across from the longer side.",
+        "Both test reference sheets list these triangles, but knowing them saves time."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Special right triangles",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "45-45-90: x, x, x sqrt(2).",
+        "30-60-90: x, x sqrt(3), 2x.",
+        "The short leg is across from 30°.",
+        "Squares and equilateral triangles hide these."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "45-45-90 backward.",
+      "setup": {
+        "quote": "An isosceles right triangle has a hypotenuse of 10. What is the length of each leg?\nA. 10 sqrt(2)\nB. 5\nC. 5 sqrt(2)\nD. 5 sqrt(3)"
+      },
+      "steps": [
+        {
+          "t": "Hypotenuse = leg x sqrt(2).",
+          "m": "leg sqrt(2) = 10"
+        },
+        {
+          "t": "Divide.",
+          "m": "leg = 10 / sqrt(2)"
+        },
+        {
+          "t": "Rationalize.",
+          "m": "10 sqrt(2) / 2 = 5 sqrt(2)"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "10 sqrt(2) multiplies instead of dividing. 5 halves the hypotenuse. 5 sqrt(3) uses the 30-60-90 pattern."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Height of an equilateral triangle.",
+      "setup": {
+        "quote": "An equilateral triangle has sides of length 12. What is its height?\nA. 6\nB. 6 sqrt(3)\nC. 12 sqrt(3)\nD. 6 sqrt(2)"
+      },
+      "steps": [
+        {
+          "t": "The height splits it into two 30-60-90 triangles.",
+          "m": "hypotenuse 12, short leg 6"
+        },
+        {
+          "t": "The height is the long leg.",
+          "m": "6 sqrt(3)"
+        },
+        {
+          "t": "Check with the Pythagorean theorem.",
+          "m": "sqrt(144 - 36) = sqrt(108) = 6 sqrt(3)"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "6 is the short leg. 12 sqrt(3) uses the side as the short leg. 6 sqrt(2) uses the 45-45-90 pattern."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Special right triangles: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Spot the special triangle.",
+        "Find x from the side you know.",
+        "Build the other sides from x.",
+        "Check the longest side is across from the largest angle."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s04-check-hyp"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s04-check-square"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s04-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s04-check-fix"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Special right triangles check",
+      "skills": [
+        "BOTH-MATH-U10-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Special right triangles",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "45-45-90",
+              "d": "x, x, x sqrt(2)"
+            },
+            {
+              "t": "30-60-90",
+              "d": "x (across from 30°), x sqrt(3) (from 60°), 2x (from 90°)"
+            },
+            {
+              "t": "Leg from a 45-45-90 hypotenuse",
+              "d": "h sqrt(2) / 2"
+            },
+            {
+              "t": "Square diagonal",
+              "d": "s sqrt(2)"
+            },
+            {
+              "t": "Equilateral height",
+              "d": "s sqrt(3) / 2"
+            },
+            {
+              "t": "Check",
+              "d": "bigger angle, longer side"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U10-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s04-check-hyp",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "In a 30-60-90 triangle, the shorter leg is 5. What is the length of the hypotenuse?",
+      "choices": [
+        "5 sqrt(3)",
+        "5 sqrt(2)",
+        "15",
+        "10"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "swapped_special_sides",
+        "1": "special_ratio_mixup",
+        "2": "formula_error"
+      },
+      "explanation": "The sides are x, x sqrt(3) and 2x with x = 5, so the hypotenuse is 10.",
+      "feedback": {
+        "0": "5 sqrt(3) is the longer leg.",
+        "1": "sqrt(2) belongs to the 45-45-90 triangle.",
+        "2": "The hypotenuse is 2x, not 3x."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s04-check-square",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A square has a diagonal of length 8 sqrt(2). What is the area of the square? Enter a number.",
+      "explanation": "The diagonal is s sqrt(2), so s = 8 and the area is 8^2 = 64.",
+      "spr_answers": [
+        "64"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s04-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A 30-60-90 triangle has a hypotenuse of 18. Match each side with its length.",
+      "explanation": "2x = 18, so x = 9. Across from 30°: 9. Across from 60°: 9 sqrt(3). Across from 90°: 18.",
+      "data": {
+        "left": [
+          "Side across from 30°",
+          "Side across from 60°",
+          "Side across from 90°"
+        ],
+        "right": [
+          "9 sqrt(3)",
+          "18",
+          "9",
+          "9 sqrt(2)"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s04-check-fix",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "An isosceles right triangle has legs of length 7. A student found the hypotenuse. Tap the mistake and pick the fix.",
+      "explanation": "An isosceles right triangle is 45-45-90, so the hypotenuse is 7 sqrt(2).",
+      "data": {
+        "segments": [
+          "hypotenuse = ",
+          "7 sqrt(3)"
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "7 sqrt(3)",
+            "7 sqrt(2)",
+            "14"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "special_ratio_mixup"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-math-u10-s04-m-long-leg",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "In a 30-60-90 triangle, the longer leg has length 6 sqrt(3). What is the length of the hypotenuse? Enter a number.",
+      "explanation": "The longer leg is x sqrt(3), so x = 6 and the hypotenuse is 2x = 12.",
+      "spr_answers": [
+        "12"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s04-m-area",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "An isosceles right triangle has a hypotenuse of 6 sqrt(2). What is its area?",
+      "choices": [
+        "36",
+        "18",
+        "18 sqrt(2)",
+        "9"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "formula_error",
+        "2": "partial_step",
+        "3": "special_ratio_mixup"
+      },
+      "explanation": "The legs are 6 sqrt(2) / sqrt(2) = 6, so the area is (1/2)(6)(6) = 18.",
+      "feedback": {
+        "0": "36 leaves out the 1/2 in the triangle area formula.",
+        "2": "That uses the hypotenuse as a leg. Find the legs first.",
+        "3": "Dividing the hypotenuse by sqrt(2) gives legs of 6, not 3 sqrt(2)."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s04-m-equilateral",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "An equilateral triangle has sides of length 10. What is its area?",
+      "choices": [
+        "25 sqrt(3)",
+        "50 sqrt(3)",
+        "50",
+        "5 sqrt(3)"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "formula_error",
+        "2": "formula_error",
+        "3": "partial_step"
+      },
+      "explanation": "The height is 5 sqrt(3), so the area is (1/2)(10)(5 sqrt(3)) = 25 sqrt(3).",
+      "feedback": {
+        "1": "That leaves out the 1/2.",
+        "2": "That uses the side, 10, as the height.",
+        "3": "5 sqrt(3) is the height. Use it to find the area."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-math-u10-s04-m-sixty",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "In right triangle JKL, angle K is the right angle, angle J measures 60°, and JK = 7. What is KL?",
+      "choices": [
+        "7 sqrt(3) / 3",
+        "14",
+        "7 sqrt(3)",
+        "7 sqrt(2)"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "swapped_special_sides",
+        "1": "wrong_ratio",
+        "3": "special_ratio_mixup"
+      },
+      "explanation": "JK is next to the 60° angle, so it's across from the 30° angle at L: the short leg, x = 7. KL is across from 60°: 7 sqrt(3).",
+      "feedback": {
+        "0": "That treats JK as the long leg. JK touches the 60° angle, so it's across from 30°.",
+        "1": "14 is the hypotenuse, JL.",
+        "3": "sqrt(2) belongs to the 45-45-90 triangle."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-math-u10-s04-m-perimeter",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "An equilateral triangle has a height of 9 sqrt(3) centimeters. What is the perimeter of the triangle, in centimeters? Enter a number.",
+      "explanation": "The height is the long leg of a 30-60-90 triangle, so the short leg is 9 and the side is 2(9) = 18. The perimeter is 3(18) = 54.",
+      "spr_answers": [
+        "54"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "45-45-90 sides",
+      "back": "x, x, x sqrt(2)"
+    },
+    {
+      "front": "30-60-90 sides",
+      "back": "x, x sqrt(3), 2x"
+    },
+    {
+      "front": "Side across from 30°",
+      "back": "The short leg, x"
+    },
+    {
+      "front": "Square with side s: diagonal",
+      "back": "s sqrt(2)"
+    },
+    {
+      "front": "Equilateral triangle with side s: height",
+      "back": "s sqrt(3) / 2"
+    }
+  ]
+}

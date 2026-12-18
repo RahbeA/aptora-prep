@@ -1,0 +1,479 @@
+{
+  "slug": "act-math-number-properties-factors-multiples-and-primes",
+  "title": "Number properties: factors, multiples and primes",
+  "minutes": 10,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U01",
+  "skill_ids": [
+    "ACT-MATH-U01-S01"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-number-lab"
+  ],
+  "videos": [
+    "ACT-MATH-U01-S01-EXP-01",
+    "ACT-MATH-U01-S01-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Together again? That's a multiple, not a factor.",
+      "code": "gcf_lcm_swap",
+      "body": "One harbor light flashes every 14 seconds and another every 21 seconds. They flash together now. When do they next flash together? The answer has to be a time both numbers divide into: a common multiple.",
+      "wrong": [
+        {
+          "m": "GCF(14, 21) = 7"
+        },
+        {
+          "m": "7 seconds",
+          "note": "a factor of both, not a multiple"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "LCM(14, 21) = 42 seconds",
+          "note": "14 x 3 = 42 and 21 x 2 = 42"
+        }
+      ],
+      "fix": [
+        {
+          "t": "LCM",
+          "d": "repeating events that line up again, smallest shared total"
+        },
+        {
+          "t": "GCF",
+          "d": "splitting into equal groups, largest group size"
+        },
+        {
+          "t": "Sense check",
+          "d": "the LCM is at least the larger number; the GCF is at most the smaller"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Break numbers into primes and the rest follows.",
+      "body": [
+        "**Prime:** a whole number above 1 whose only factors are 1 and itself. 2 is the only even prime; 1 is not prime.",
+        "**Prime factorization:** 360 = 2^3 x 3^2 x 5.",
+        "**GCF:** take each shared prime at its smallest power. **LCM:** take every prime at its largest power.",
+        "**Number of factors:** add 1 to each exponent and multiply. 2^3 x 3^2 x 5 has 4 x 3 x 2 = 24.",
+        "**Divisibility:** by 3 or 9 if the digit sum is; by 4 if the last two digits are; by 5 if it ends in 0 or 5.",
+        "**Remainders:** if n leaves r, then kn leaves the remainder of kr. **Even and odd:** odd + even is odd; anything times even is even."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Number properties: factors, multiples and primes",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U01-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Primes, and why 1 isn't one.",
+        "Prime factorization with a factor tree.",
+        "GCF uses the smallest powers; LCM the largest.",
+        "Count factors by adding 1 to each exponent."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Counting factors.",
+      "setup": {
+        "quote": "How many positive factors does 360 have?\nA. 6\nB. 9\nC. 24\nD. 3"
+      },
+      "steps": [
+        {
+          "t": "Prime factorization.",
+          "m": "360 = 2^3 x 3^2 x 5"
+        },
+        {
+          "t": "Each prime can appear 0 up to its exponent times.",
+          "m": "4 choices for 2, 3 for 3, 2 for 5"
+        },
+        {
+          "t": "Multiply.",
+          "m": "4 x 3 x 2 = 24"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "6 multiplies the exponents. 9 adds the choices. 3 counts the different primes."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Equal groups: the GCF.",
+      "setup": {
+        "quote": "A club has 84 pencils and 126 erasers. It wants to make identical kits that use every pencil and every eraser. What is the greatest number of kits it can make?\nA. 14\nB. 42\nC. 252\nD. 6"
+      },
+      "steps": [
+        {
+          "t": "Kits must split both counts evenly.",
+          "m": "a common factor of 84 and 126"
+        },
+        {
+          "t": "Factor.",
+          "m": "84 = 2^2 x 3 x 7 and 126 = 2 x 3^2 x 7"
+        },
+        {
+          "t": "Shared primes at their smallest powers.",
+          "m": "2 x 3 x 7 = 42 kits (2 pencils and 3 erasers each)"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "14 is a common factor but not the greatest. 252 is the LCM. 6 leaves out the 7."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Factors, multiples and primes: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U01-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Decide: splitting up (GCF) or lining up (LCM)?",
+        "Write each number as primes.",
+        "Pick the smallest or largest powers.",
+        "Multiply and check the size of the answer."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s01-check-remainder"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s01-check-lcm"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s01-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s01-check-gcf"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Number properties check",
+      "skills": [
+        "ACT-MATH-U01-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Number properties",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Prime",
+              "d": "only factors 1 and itself; 2 is the only even prime; 1 isn't prime"
+            },
+            {
+              "t": "GCF",
+              "d": "shared primes, smallest powers",
+              "ex": "GCF(84, 126) = 42"
+            },
+            {
+              "t": "LCM",
+              "d": "all primes, largest powers",
+              "ex": "LCM(14, 21) = 42"
+            },
+            {
+              "t": "Number of factors",
+              "d": "(each exponent + 1), multiplied"
+            },
+            {
+              "t": "Divisible by 3 or 9",
+              "d": "digit sum is"
+            },
+            {
+              "t": "Remainders",
+              "d": "n leaves r, so kn leaves the remainder of kr"
+            },
+            {
+              "t": "Parity",
+              "d": "odd + even = odd; even x anything = even"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s01-check-remainder",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "When the positive integer n is divided by 7, the remainder is 5. What is the remainder when 3n is divided by 7?",
+      "choices": [
+        "1",
+        "15",
+        "5",
+        "3"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "remainder_error",
+        "2": "partial_step",
+        "3": "wrong_operation"
+      },
+      "explanation": "3n leaves the remainder of 3 x 5 = 15 when divided by 7, and 15 = 2 x 7 + 1. Check with n = 12: 36 = 5 x 7 + 1.",
+      "feedback": {
+        "1": "A remainder must be less than 7. Reduce 15: it leaves 1.",
+        "2": "Multiplying n by 3 changes the remainder too.",
+        "3": "3 is the multiplier, not the remainder. Try n = 12: 36 / 7 leaves 1."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s01-check-lcm",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "What is the least common multiple of 20 and 32? Enter a number.",
+      "explanation": "20 = 2^2 x 5 and 32 = 2^5. Take each prime at its largest power: 2^5 x 5 = 160.",
+      "spr_answers": [
+        "160"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s01-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each number with its prime factorization.",
+      "explanation": "84 = 4 x 21 = 2^2 x 3 x 7. 90 = 9 x 10 = 2 x 3^2 x 5. 98 = 2 x 49 = 2 x 7^2. The last one is 252.",
+      "data": {
+        "left": [
+          "84",
+          "90",
+          "98"
+        ],
+        "right": [
+          "2 x 3^2 x 5",
+          "2^2 x 3 x 7",
+          "2 x 7^2",
+          "2^2 x 3^2 x 7"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s01-check-gcf",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A student found the greatest common factor of 48 and 72. Tap the mistake and pick the fix.",
+      "explanation": "Shared primes at their smallest powers: 2^3 x 3 = 24. 12 is a common factor, but not the greatest; 144 is the LCM.",
+      "data": {
+        "segments": [
+          "48 = 2^4 x 3 and 72 = 2^3 x 3^2, so the GCF is ",
+          "12"
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "12",
+            "24",
+            "144"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "partial_step"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s01-m-parity",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "If a is an odd integer and b is an even integer, which of the following must be odd?",
+      "choices": [
+        "ab",
+        "a + b",
+        "2a + b",
+        "b^2 + 2"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_check",
+        "2": "partial_check",
+        "3": "partial_check"
+      },
+      "explanation": "Odd + even is odd, so a + b is odd. The others are even: ab has the even factor b; 2a and b are both even; b^2 and 2 are both even.",
+      "feedback": {
+        "0": "Anything times an even number is even.",
+        "2": "2a is even, and b is even: even + even is even.",
+        "3": "b^2 is even and 2 is even, so the sum is even."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s01-m-lcm4",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "What is the smallest positive integer that is divisible by each of 4, 6, 10 and 15? Enter a number.",
+      "explanation": "4 = 2^2, 6 = 2 x 3, 10 = 2 x 5, 15 = 3 x 5. LCM = 2^2 x 3 x 5 = 60.",
+      "spr_answers": [
+        "60"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s01-m-primes",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "How many prime numbers are between 40 and 60?",
+      "choices": [
+        "6",
+        "4",
+        "7",
+        "5"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_check",
+        "1": "off_by_one",
+        "2": "partial_check"
+      },
+      "explanation": "The primes are 41, 43, 47, 53 and 59. 49 = 7 x 7, 51 = 3 x 17 and 57 = 3 x 19 are not prime.",
+      "feedback": {
+        "0": "One of the odd numbers counted isn't prime. Check 51 = 3 x 17 and 57 = 3 x 19.",
+        "1": "One prime is missing. Check 59.",
+        "2": "Check 49, 51 and 57: each has a factor besides 1 and itself."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s01-m-factors",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "How many positive factors does 2^4 x 3^2 have?",
+      "choices": [
+        "36",
+        "8",
+        "15",
+        "6"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "factor_count_error",
+        "3": "factor_count_error"
+      },
+      "explanation": "Add 1 to each exponent and multiply: (4 + 1)(2 + 1) = 15.",
+      "feedback": {
+        "0": "36 is 6^2, not a count of factors. Use (4 + 1)(2 + 1).",
+        "1": "8 multiplies the exponents. Add 1 to each first.",
+        "3": "6 adds the exponents. Add 1 to each, then multiply."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s01-m-digit",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "The four-digit number 7d42, where d is a single digit, is divisible by 9. What is d? Enter a number.",
+      "explanation": "A number is divisible by 9 when its digit sum is. 7 + d + 4 + 2 = 13 + d, and the only digit that makes it a multiple of 9 is d = 5 (sum 18).",
+      "spr_answers": [
+        "5"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Lining up again",
+      "back": "LCM"
+    },
+    {
+      "front": "Splitting into equal groups",
+      "back": "GCF"
+    },
+    {
+      "front": "Factors of 2^a x 3^b",
+      "back": "(a + 1)(b + 1)"
+    },
+    {
+      "front": "Is 1 prime?",
+      "back": "No. 2 is the only even prime."
+    },
+    {
+      "front": "Divisible by 9",
+      "back": "Digit sum divisible by 9"
+    }
+  ]
+}

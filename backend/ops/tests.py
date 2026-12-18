@@ -124,6 +124,15 @@ class ControlTests(Base):
         self.assertEqual(r.status_code, 403)
         self.assertTrue(AuditEvent.objects.filter(action="control.switch").exists())
 
+    def test_tutor_provider_check_is_gated_on_feature_tutor(self):
+        from django.test import override_settings
+
+        self.assertEqual(self.post("/api/ops/control/tutor-test/").status_code, 404)
+        with override_settings(FEATURE_TUTOR=True):
+            r = self.post("/api/ops/control/tutor-test/")
+            self.assertEqual(r.status_code, 200)
+            self.assertIn("ok", r.json())
+
     def test_banner_and_flags_in_public_status(self):
         self.post("/api/ops/control/", banner_text="Practice tests are back", banner_audience="student", reason="Announce")
         self.post("/api/ops/control/flags/", key="new-practice", enabled=True, rollout=100, reason="Try it")

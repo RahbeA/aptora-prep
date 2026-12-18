@@ -281,3 +281,115 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · decision · — · Founding 100 spots never reopen once 100 are granted; a late-imported earlier row gets none (the cutover copies the whole waitlist first) (orchestrator).
 - 2026-12-18 · decision · — · Waitlist confirmation emails launch without double opt-in, with no marketing content and the per-IP throttle kept (orchestrator).
 - 2026-12-18 · L5-p1-specs · #25 · 76 priority-1 video specs plus an originality scanner against the practice forms; facts sourced to act.org in `content/videos/facts.md`; specs stay drafts.
+- 2026-12-18 · P0-log · #36 · Overnight report and Dec 18 progress log.
+- 2026-12-18 · P1b · #26 · Remaining false claims removed site-wide (SAT lessons, Science/Writing, SAT full-length); goal 0 no longer reads as met or NaN%.
+- 2026-12-18 · decision · — · Lane 4's queue is empty, so it drafts ACT Math lessons from rank 64; Lane 5 keeps English and Reading (orchestrator).
+- 2026-12-18 · KM-predict · #30 · Behavior signals (pacing capped per item, blanks as a rate, careless errors only on known skills) and the score predictor with a composite range from summed variances.
+- 2026-12-18 · decision · — · The recommender ships as #44 plus a KM-rec2 follow-up that completes the LAUNCH_PLAN §4 ranking, action ladder and behavior inserts; KM-rec2 goes before content feedback (orchestrator).
+- 2026-12-18 · F7 · #34 · Production Postgres cutover runbook and rehearsal script (Rahbe runs it Dec 28): pinned `production` SHA, sign-ups closed, healthcheck 300 s, 30-minute rollback window, verified field by field in rehearsal.
+- 2026-12-18 · Lane 1 · #42 · Trailing-slash URLs 301 to the canonical path (GET/HEAD only, open-redirect safe against 109 probes); Actillion invite links redirect in one hop.
+- 2026-12-18 · decision · — · Lanes 1, 3 and 4 emptied their queues and now draft lessons: Lane 1 ACT-ENG, Lane 3 Reading, Lane 4 Math, Lane 5 BOTH-ENG then priority-2 specs; match questions get a server-side shuffle instead of hand reordering (orchestrator).
+- 2026-12-18 · decision · — · The Kentucky preset may show "at least N weeks away" (true, not a day countdown); setting the exact date in PRESETS must reach students who already chose it (orchestrator).
+- 2026-12-18 · T1 · #29 · Full-length and section ACT runner (timed sections, resume, review list, pinned score tables); every submit, save and start path locked against races; graded sittings update the knowledge model once, after commit.
+- 2026-12-18 · A2 · #28 · Age gate (under 13 blocked at signup and closes an existing account), terms acceptance with version re-ask, privacy and terms drafts marked for legal review.
+- 2026-12-18 · A5 · #31 · Founding 100: first 100 waitlist rows by created_at get permanent Pro, frozen in an append-only FoundingSpot table (exactly 100 under concurrency), matched only on a verified email; confirmation email via the kill-switched mail backend.
+- 2026-12-18 · F6 · #38 · Composite and case-insensitive email indexes (built CONCURRENTLY, retry-safe), one diagnostic answer per question with a ledger-preserving dedupe, and IsStudent admitting only students everywhere.
+- 2026-12-18 · decision · — · The originality scanner gains a canonicalizing --deep mode (term order, renamed variables, ×, superscripts, x/y swaps), ported from Lane 6's check; every lesson PR runs it before review (orchestrator).
+- 2026-12-18 · KM-db · #35 · Knowledge model reads the course map from the database once K0's importers and crosswalk have run, falling back to the bundled fixtures (with a warning) on any partial load; identical results on 2,761 questions.
+- 2026-12-18 · KM-fix · #61 · Game evidence strength (number of choices) set per game on the server, so a client can't inflate mastery.
+- 2026-12-18 · Lane 1 · #48 · CI runs the marketing, attribution and home-hub Playwright specs (40 tests) against seeded Postgres; flakes show as flaky, real failures fail the job.
+- 2026-12-18 · decision · — · Parent link codes stay 6 characters as Rahbe decided; brute force is handled by per-student and per-IP daily guess caps and a separate join throttle (orchestrator).
+- 2026-12-18 · decision · — · The dashes-and-parentheses lesson (BOTH-ENG-U03-S06) uses real dashes in its passage, stem and choice text through a one-lesson validator allowlist; explanations stay dash-free (orchestrator).
+- 2026-12-18 · decision · — · Billing: a free user gets one full-test sitting and can always resume it; `trialing` no longer counts as Pro; `past_due` keeps Pro during Stripe's retry window; a canceled subscription can never be revived by a later event (orchestrator).
+- 2026-12-18 · decision · — · The made-up-study note is required only for invented data framed as a real study, survey or person; unnamed hypotheticals (a club, a town) don't need it (orchestrator).
+- 2026-12-18 · T3 · #32 · One shared Desmos calculator in a same-origin frame (the only page allowed unsafe-eval), graphing/scientific toggle, per-question graphs saved on the server and locked after grading; no key, no button.
+- 2026-12-18 · T-e2e · #43 · ACT-DX1 Playwright spec fixed (time-based polling, single skip click, strict heading match); 13/13 three runs in a row on fresh seeds.
+- 2026-12-18 · decision · — · The College Board SAT stem wording is replaced with in-house stems in every lesson ("Which choice correctly completes the text?"); the 72 stock-stem whitelist rows go (orchestrator).
+- 2026-12-18 · decision · — · One exact made-up-study note string everywhere; variants are switched to it (orchestrator).
+- 2026-12-18 · L5-strategy · #33 · ACT strategy units (U00), Desmos Playbook and Test Week as draft lessons; originality scanner with a canonicalizing --deep mode and a hard ban on College Board's SAT stem.
+- 2026-12-18 · L5-lessons · #40 · First 8 ranked draft lessons (ACT English and BOTH Reading), keys solved twice.
+- 2026-12-18 · L5-lessons · #53 · Next ranked draft lessons (ACT English U03 and BOTH/ACT Reading), 83 keys solved twice; every invented study carries the made-up note.
+- 2026-12-18 · decision · — · Daily plan budget is max(remaining minutes, 10) until the goal is met, then the plan is empty (next-up still offers one optional pick); strategy lessons stay available in test week; content feedback = the weekly item/lesson stats job and ops page (orchestrator).
+- 2026-12-18 · decision · — · The predicted ACT score card stays hidden until the student has taken the ACT diagnostic (orchestrator).
+- 2026-12-18 · F8 · #39 · Scheduled jobs (digests and Actillion) run via run_cron with per-job advisory locks, catch-up windows for missed sends, failed sends mark the run failed; migrate --check --plan in cron.sh.
+- 2026-12-18 · F7b · #54 · Cutover runbook polish: rehearsal refuses a busy port and only stops its own server; crosswalk runs last in start.sh.
+- 2026-12-18 · decision · — · Ask Ace (the in-app AI tutor nav and page) is hidden for launch, since the AI tutor comes after launch; copy no longer mentions tutor chats (orchestrator).
+- 2026-12-18 · decision · — · College Board's SAT transitions stem is banned too, and both banned stems are replaced in the existing SAT lesson, practice and diagnostic content (stem text only, no key or id changes) (orchestrator).
+- 2026-12-18 · L5-lessons · #63 · Nine more BOTH-ENG draft lessons, including dashes and parentheses (one-lesson dash allowlist in the validator); keys solved twice.
+- 2026-12-18 · L5-lessons · #72 · The remaining nine BOTH-ENG draft lessons; every BOTH-ENG skill now has a draft.
+- 2026-12-18 · P1c · #46 · Removed tutor-chat claims from parent, account and email copy (the AI tutor is post-launch).
+- 2026-12-18 · decision · — · Boss Level opens a U04 review now that distribution questions are tagged correctly (at least 6 U04-S01 items), as the boss-unit design intends (orchestrator).
+- 2026-12-18 · A2b · #66 · Account hardening: under-13 closure signs out every device, waitlist privacy text covers role and quiz score, founding and linked emails locked in admin, linked accounts get Pro at once.
+- 2026-12-18 · decision · — · Parent-link guess caps: 10 failed tries per student per day stays; the per-IP cap rises to 200 per day so one student can't lock out a school network; counters are atomic (orchestrator).
+- 2026-12-18 · decision · — · Refunds for canceled duplicate or orphan subscriptions stay manual (audited, payer emailed) until Rahbe decides on automatic refunds; Stripe events without our environment marker are ignored (orchestrator).
+- 2026-12-18 · decision · — · Desmos lesson steps are practice-only and not scored on the server for launch (a forged result changes nothing); a server-graded check is post-launch (orchestrator).
+- 2026-12-18 · decision · — · Stripe events for an inactive (suspended or closed) user are recorded and audited for manual review, never auto-canceled; closures cancel through on_close (orchestrator).
+- 2026-12-18 · T5 · #69 · ACT score report: 1–36 section and composite scores labelled practice estimates, per-skill breakdown and answer review; other students get 404.
+- 2026-12-18 · T3b · #74 · Desmos follow-ups: graph-only rows don't count as answers, panel stays on screen, graph saves when leaving mid-section.
+- 2026-12-18 · T3c · #83 · Graph saves up to 256 KB (413 above), the 200k state limit is now reachable, and an oversized graph shows an amber bar instead of wiping the last save.
+- 2026-12-18 · decision · — · The ACT score report shows the full answer key and explanations even though A01 can be retaken; accepted for launch (practice forms), revisit post-launch (orchestrator).
+- 2026-12-18 · C5 · #37 · Game catalog: all 13 games wired to skills (launch 3 first), distributing items tagged U04-S01 incl. Unicode minus, U04 Boss Level review opens.
+- 2026-12-18 · F8b · #77 · Scheduled-job edge fixes: digests stop cleanly when email is switched off mid-run, a failed report releases its claim, rehearsal runs use per-run PID files.
+- 2026-12-18 · decision · — · The tutor API is gated server-side behind a FEATURE_TUTOR setting (404 when off) for launch, not only hidden in the UI (orchestrator).
+- 2026-12-18 · decision · — · Lessons describe the SAT transitions question in our own words and never claim our reworded stem is what the real test says (orchestrator).
+- 2026-12-18 · L3-read · #68 · 11 Reading draft lessons with the fact_as_opinion trap code; content review solved a 25% sample blind (33/33 keys matched).
+- 2026-12-18 · decision · — · Invented people quoted in news-style practice passages also carry the made-up-study note (orchestrator).
+- 2026-12-18 · decision · — · Stock official-test stem wording (e.g. 'the paragraph would primarily lose') is replaced with our own phrasing, same as the College Board stems (orchestrator).
+- 2026-12-18 · decision · — · Graph save cap is 3 × 200k chars + 4 KB (about 600 KB) so a valid 200k-character UTF-8 state is never refused (orchestrator).
+- 2026-12-18 · L2-drafts · #49 · Lesson and deck draft/published status: drafts hidden from students, tutor, saves and review; ops publishes a lesson with its own draft questions.
+- 2026-12-18 · KM-rec · #44 · Recommender: ranked next picks from knowledge, diagnostics and pacing.
+- 2026-12-18 · KM-plan · #47 · Daily plan v1 capped to the student's goal minutes, no cross-exam picks.
+- 2026-12-18 · KM-rec2 · #51 · One timed set per section, 90-day history window for picks.
+- 2026-12-18 · KM-feedback · #56 · Content feedback stats (knowledge_item_stats) with streaming, 12-report retention, CSV formula guard.
+- 2026-12-18 · KM-backfill · #57 · knowledge_backfill rebuilds student knowledge from history (students only, locked per user).
+- 2026-12-18 · KM-progress · #60 · Progress page: predicted ACT score card, habit buttons start timed sets.
+- 2026-12-18 · L6-tests · #85 · 32 property tests for BKT bounds, play caps, game ceiling and provider fallback.
+- 2026-12-18 · decision · — · Brand blue #3478F6 text on white (4.07:1) is left as is pending Rahbe; the accessibility spec reports it without failing (orchestrator).
+- 2026-12-18 · L5-stems · #79 · Replaced both College Board stems with our own wording in lessons, practice and the SAT diagnostic; lessons describe the real question without quoting it; the ban scan now joins split string literals and covers .csv and .txt.
+- 2026-12-18 · decision · — · 'The racing game' at launch is Kart Race; the games catalog lists A or B, Beat Ace and Kart Race first, with the daily game pick kept stable (orchestrator).
+- 2026-12-18 · CI-fix · #98 · Fixed red course-ui: ProviderFallbackTests stub DatabaseProvider.load so they stay database-free (reviewed by orchestrator: one test file, CI green).
+- 2026-12-18 · decision · — · billing.inactive_payer is audited once per (subscription, status) state, so a mid-subscription suspension is still flagged (orchestrator).
+- 2026-12-18 · L1-act-eng · #64 · 21 ACT English draft lessons; content review 55/55 sampled keys matched; lesson validators now run in the normal test suite.
+- 2026-12-18 · decision · — · Trap codes must fit the lesson's test and section; a validator warning lands first and becomes an error once open lesson PRs are clean (orchestrator).
+- 2026-12-18 · F7c · #90 · Rehearsal script hardening: signal traps clean up under dash, a WORK dir with a live server is refused.
+- 2026-12-18 · decision · — · SECURE_SSL_REDIRECT fails closed: only 0/false/no/off turn it off; unknown values turn it on with a warning (orchestrator).
+- 2026-12-18 · decision · — · General math trap codes (arithmetic_error, off_by_one, order_matters, with_replacement) are BOTH, not ACT-only; shared error types get the other section's skills added to their row rather than a duplicate code (orchestrator).
+- 2026-12-18 · L1-act-math · #81 · 9 ACT Math draft lessons (ranks 179–187), bottom-up; content review 27/27 sampled keys matched.
+- 2026-12-18 · L6-act-math · #65 · 24 ACT Math draft lessons; content review 57/57 sampled keys matched; a near-copy of a form quadratic was rewritten and 28 mislabelled trap choices retagged.
+- 2026-12-18 · P1d · #78 · Ask Ace hidden behind FEATURE_TUTOR: all tutor routes 404 when off, no Tutor chunk or button in the default build, ops tutor test gated.
+- 2026-12-18 · decision · — · #41 round-2 fixes (preset kept on profile save, profile form sends test_preset, backfill limited to TEST_DATES) get a fresh reviewer pass before merge, not an orchestrator delta check; first in line for the next reviewer slot (orchestrator).
+- 2026-12-18 · A2c · #89 · Privacy policy explains the ref= referral code is saved with the waitlist signup or account.
+- 2026-12-18 · C5b · #91 · Boss Level follow-ups: DISTRIBUTES handles en dash and ×/·, U04 pool test, per-unit end lines.
+- 2026-12-18 · L2 · #94 · Boss Level link on course-map unit pages (unit payload returns its code).
+- 2026-12-18 · L6-both-math · #84 · BOTH Math U10 right-triangle lesson drafts (S02–S05); review passed with one low (u10-s02-m-solve-x choice 2 trap code) left for Lane 6.
+- 2026-12-18 · L1-traps · #104 · ACT-MATH-U05-S05 mastery-compare: two Reading trap codes retagged to wrong_quantity (orchestrator verified the 2-line trap-only diff).
+- 2026-12-18 · decision · — · traps.csv merge order: no other trap-touching PR merges while a big lesson PR (#52) is mid merge-up; it goes in first (orchestrator).
+- 2026-12-18 · T3d · #88 · Desmos polish: graph size counted the way the frame counts it, refused saves show the amber bar.
+- 2026-12-18 · L2 · #100 · record_study fires daily_goal_hit live, once per day, with no double fire.
+- 2026-12-18 · L1-read · #75 · Last four ACT Reading draft lessons (ranks 205–208); the Fairview passage carries the exact made-up-study note.
+- 2026-12-18 · L5-lessons-math · #52 · 44 BOTH Math draft lessons (Lane 4); content pre-check 76/76 keys matched; every trap code is a MATH code.
+- 2026-12-18 · L4-e2e · #97 · Launch games listed first (A or B, Beat Ace, Kart Race) with the daily pick unchanged; e2e for the catalog, U04 Boss Level and tonight's merges.
+- 2026-12-18 · N2 · #92 · Accessibility audit: axe spec passes 10/10 at desktop and 375px, keyboard-only flows pass, slate text darkened for contrast (brand colours untouched); brand-blue small text left for Rahbe.
+- 2026-12-18 · L2 · #58 · Course-map draft loader: drafts pass the graders' checks before loading, a desmos step kind, shuffled match columns, no empty course slugs in links.
+- 2026-12-18 · decision · — · A profile save that sends back the student's saved test_date without test_preset keeps the saved preset and skips the calendar check (so off-calendar and retired dates still save) (orchestrator, from #41 review).
+- 2026-12-18 · L2-both-math · #82 · 8 BOTH Math draft lessons (U08 statistics, U10-S08, U11-S05); keys 29/29; new math trap codes incl. misread_association.
+- 2026-12-18 · C-traps2 · #102 · Trap codes outside their section fixed (33 on course-ui plus review retags); general math codes made BOTH; 0 warnings on course-ui.
+- 2026-12-18 · C-traps · #101 · Lesson validator warns when a trap code doesn't fit the lesson's test and section; becomes an error once #87 is clean.
+- 2026-12-18 · T3-block · #73 · Desmos lesson block: inline calculator, graph checks and a typed fallback in lessons (practice-only).
+- 2026-12-18 · L3-tests · #76 · 182 edge tests for K0, KM-core and A1 plus the K0 isdigit fix; one expectedFailure (N1 event name) stays until #80 merges, and #80 must drop it in the same push.
+- 2026-12-18 · L1-both-math · #87 · 6 BOTH Math middle lessons (U06-S07, U06-S04, U06-S03, U05-S03, U04-S06, U03-S04); keys solved twice; every trap code is a MATH code.
+- 2026-12-18 · L1-traps2 · #105 · ACT-MATH-U04-S02: Science code wrong_axis replaced by new MATH code wrong_transform_axis.
+- 2026-12-18 · S1 · #41 · Onboarding test-date presets with the Kentucky state ACT (March 2027, date TBC); profile saves keep the preset; migrations 0020/0021; three review rounds.
+- 2026-12-18 · Rahbe decisions (morning):
+  - Billing stays in. Rahbe adds Stripe test keys today. Finish linking and billing (#45, #50, #55). Decision point is Jan 8: if checkout isn't solid by then, launch Free plus Founding 100 on Pro, and turn checkout on later.
+  - Parked until after Jan 15: N3 (#99), the Kentucky page (#93), and the T3 polish PRs (#103, #106). T8 (#70) stays, because Kentucky students use school Chromebooks.
+  - Kentucky: keep "March 2027, exact date TBC". Science stays "coming soon", and the 5 Science drafts stay unloaded. Never promise Science in copy.
+  - Publishing is approved by unit, in the recommender's order: strategy and Test Week first, then the top-ranked skills. Build a publish queue in the ops console, one unit at a time, showing each lesson, its questions, answer keys and both solvers' work, with a "publish unit" button. Each unit shows a random 10% sample to spot-check first.
+  - Delete deactivated under-13 accounts outright, with their data.
+  - Delete the `prototype` branch; the `archive/prototype` tag stays. Done 2026-12-18 by the orchestrator.
+  - A parent can pay through a student's pay link without linking first. Unlinking doesn't cancel the subscription.
+  - Terms: draft plain-language Free and Pro terms (price lock, cancel anytime, refunds) in `legal.ts`, marked draft. Rahbe gets them reviewed before live keys.
+  - Brand blue: keep `#3478F6` for buttons, big text and graphics. Add a darker blue for small text only, passing 4.5:1 on white.
+  - Cutover runbook: add explicit steps for the profile check (no user without a profile) and for running `knowledge_backfill` after deploy.
+- 2026-12-18 · Orchestrator: no second-solver work was saved with the 211 loadable drafts. Lane 5 re-solves every question twice, in queue order, and stores both solvers' work for the publish queue.
+- 2026-12-18 · Orchestrator: a local walkthrough of `course-ui` (`docs/walkthrough-2026-12-18.md`) found 11 issues. They are queued across lanes 1, 2, 4 and 6 (see `docs/BUILD_STATUS.md` §8).
