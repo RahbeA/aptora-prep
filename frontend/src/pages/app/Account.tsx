@@ -1,6 +1,6 @@
 import { CircleCheck, Download, Lock, LogOut } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { AppShell } from "../../components/app/AppShell";
 import { Switch } from "../../components/ds/controls";
 import { CardSkeleton, Dialog, ErrorState, useToast } from "../../components/ds/feedback";
@@ -10,7 +10,7 @@ import { ApiError } from "../../lib/api";
 import { auth, loadSession, updateUser, useAuth, type Prefs } from "../../lib/auth";
 import { GoogleCancelled, googleIdToken, useGoogleAvailable } from "../../lib/google";
 import { useLoad } from "../../lib/courses";
-import { DEFAULT_SHARE, familyApi, SHARE_LABELS, shortDate, type JoinPreview, type JoinWith, type MyParents, type Share, type ShareKey } from "../../lib/family";
+import { DEFAULT_SHARE, familyApi, SHARE_LABELS, shortDate, takeInviteToken, type JoinPreview, type JoinWith, type MyParents, type Share, type ShareKey } from "../../lib/family";
 import { fmtDate, learning, loadSummary, type ExamGoal } from "../../lib/learning";
 import { paths } from "../../routes";
 
@@ -526,8 +526,7 @@ function ParentCard() {
     }
   };
 
-  // Parent code or invite link (?parent=<token>): show whose it is, then connect once the student accepts.
-  const [params, setParams] = useSearchParams();
+  // Parent code or invite link (#parent=<token>): show whose it is, then connect once the student accepts.
   const [joining, setJoining] = useState<(JoinPreview & { with: JoinWith; share: Share }) | null>(null);
   const [code, setCode] = useState("");
   const [codeErr, setCodeErr] = useState("");
@@ -542,13 +541,10 @@ function ParentCard() {
       setBusy(false);
     }
   };
-  const token = params.get("parent");
   useEffect(() => {
-    if (!token) return;
-    void look({ token });
-    params.delete("parent");
-    setParams(params, { replace: true, preventScrollReset: true });
-  }, [token]); // eslint-disable-line react-hooks/exhaustive-deps
+    const token = takeInviteToken();
+    if (token) void look({ token });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const join = async () => {
     if (!joining) return;
     setBusy(true);
@@ -625,7 +621,7 @@ function ParentCard() {
         <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); if (code.trim()) void look({ code }); }}>
           <label className="flex flex-[0_1_220px] flex-col gap-1.5 text-[13px] font-semibold">Parent code
             <input className="input h-11 font-mono uppercase tracking-[0.12em]" value={code} maxLength={9} autoComplete="off" autoCapitalize="characters" spellCheck={false}
-              placeholder="ABC-123" aria-invalid={!!codeErr} aria-describedby={codeErr ? "parent-code-err" : undefined} onChange={(e) => { setCode(e.target.value); setCodeErr(""); }} />
+              placeholder="ABCD-2345" aria-invalid={!!codeErr} aria-describedby={codeErr ? "parent-code-err" : undefined} onChange={(e) => { setCode(e.target.value); setCodeErr(""); }} />
           </label>
           <button type="submit" disabled={busy || !code.trim()} className="btn btn-secondary btn-sm h-11">Connect</button>
         </form>

@@ -49,7 +49,7 @@ async function signIn(browser: Browser, email: string): Promise<Page> {
 async function parentCode(parent: Page) {
   await parent.goto("/parent/settings#code");
   const shown = (await parent.getByTestId("parent-code").textContent())!;
-  expect(shown).toMatch(/^[A-Z0-9]{3}-[A-Z0-9]{3}$/);
+  expect(shown).toMatch(/^[A-Z0-9]{4}-[A-Z0-9]{4}$/);
   return shown;
 }
 
@@ -59,9 +59,9 @@ test("a student connects with the parent's code after accepting", async ({ brows
 
   const student = await signIn(browser, `jordan@${DOMAIN}`);
   await student.goto("/app/settings#parent");
-  await student.getByLabel("Parent code").fill("ZZZ-ZZZ");
+  await student.getByLabel("Parent code").fill("ZZZZ-ZZZZ");
   await student.getByRole("button", { name: "Connect", exact: true }).click();
-  await expect(student.getByRole("alert")).toContainText("doesn't match");
+  await expect(student.getByRole("alert")).toContainText("doesn't work");
 
   await student.getByLabel("Parent code").fill(code.toLowerCase());
   await student.getByRole("button", { name: "Connect", exact: true }).click();
@@ -87,7 +87,7 @@ test("a student connects with the parent's invite link, after signing in", async
   const { token } = await (await parent.request.get("/api/family/code/")).json();
 
   const page = await (await browser.newContext()).newPage();
-  await page.goto(`/app/settings?parent=${encodeURIComponent(token)}#parent`);
+  await page.goto(`/app/settings#parent=${encodeURIComponent(token)}`);
   await page.waitForURL(/\/login/);
   await page.getByLabel("Email").fill(`riley@${DOMAIN}`);
   await page.getByLabel("Password").fill(PASSWORD);
@@ -111,7 +111,7 @@ test("making a new code turns off the old one", async ({ browser }) => {
   await student.goto("/app/settings#parent");
   await student.getByLabel("Parent code").fill(old);
   await student.getByRole("button", { name: "Connect", exact: true }).click();
-  await expect(student.getByRole("alert")).toContainText("doesn't match");
+  await expect(student.getByRole("alert")).toContainText("doesn't work");
 });
 
 test("a parent deletes their account from settings", async ({ browser }) => {

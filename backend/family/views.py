@@ -159,7 +159,7 @@ class InviteActionView(ParentView):
 
 
 class CodeView(ParentView):
-    """The parent's 6-character code and invite link token. POST makes a new code, which turns off the old
+    """The parent's 8-character code and invite link token. POST makes a new code, which turns off the old
     code and every link made with it."""
 
     throttle_classes = [ScopedRateThrottle]
@@ -177,8 +177,8 @@ class CodeView(ParentView):
 
 
 def code_payload(profile):
-    code = linking.set_code(profile)
-    return {"code": code, "token": linking.token_for(code), "days": linking.INVITE_DAYS}
+    token = linking.token_for(profile)
+    return {"code": profile.parent_code, "token": token, "days": linking.INVITE_DAYS}
 
 
 def active_link(request, pk):
@@ -251,24 +251,37 @@ def _preview_name(user):
     return " ".join(p for p in (user.first_name, user.last_name) if p) or "A parent"
 
 
+BAD_JOIN = "That code or link doesn't work. Check the code, or ask your parent for a new one."
+
+
 class JoinView(StudentSideView):
     """A student connects with a parent's code or invite link. Without `accept` it only says whose code it is;
-    with `accept` it connects with the chosen sharing. Nothing is stored before the student accepts."""
+    with `accept` it connects with the chosen sharing. Nothing is stored before the student accepts.
+
+    Guessing is limited: every failed lookup gets the same answer, counts toward a per-student and per-IP
+    daily limit (`linking.blocked`), and goes to the ops audit log so spikes show up. The email check runs
+    before the lookup so an unverified account can't use this to test codes."""
 
     throttle_classes = [ScopedRateThrottle]
-    throttle_scope = "family_invite"
+    throttle_scope = "family_join"
 
     def post(self, request):
+        from ops.audit import client_ip, record
+
         user = request.user
-        token = request.data.get("token")
-        code = linking.code_from_token(token) if token else linking.normalize(request.data.get("code"))
-        parent = linking.parent_for(code)
-        if not parent:
-            msg = ("This invite link has expired or was replaced. Ask your parent for a new link or their code."
-                   if token else "That code doesn't match a parent account. Check it and try again.")
-            return Response({"detail": msg, "code": "bad_code"}, status=400)
         if not getattr(getattr(user, "profile", None), "email_verified", False):
             return Response({"detail": "Verify your email before connecting to a parent."}, status=403)
+        ip = client_ip(request)
+        if linking.blocked(user.id, ip):
+            return Response({"detail": "Too many tries. Ask your parent for their invite link, or try again tomorrow.",
+                             "code": "too_many"}, status=429)
+        token = request.data.get("token")
+        parent = linking.parent_from_token(token) if token else linking.parent_for(linking.normalize(request.data.get("code")))
+        if not parent:
+            linking.note_failure(user.id, ip)
+            record(request, "family.join_failed", target_type="user", target_id=user.id, risk=False,
+                   after={"via": "link" if token else "code"})
+            return Response({"detail": BAD_JOIN, "code": "bad_code"}, status=400)
         if parent.id == user.id:
             return Response({"detail": "You can't connect to yourself."}, status=400)
         if ParentLink.objects.filter(parent=parent, student=user, status=ParentLink.Status.ACTIVE).exists():

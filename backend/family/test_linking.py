@@ -8,7 +8,10 @@ from django.test import TestCase
 
 from accounts.models import Notification, Profile
 
+from ops.models import AuditEvent
+
 from . import linking
+from . import views as linking_views
 from .models import ParentLink
 
 User = get_user_model()
@@ -37,13 +40,19 @@ class Base(TestCase):
 
 
 class CodeTests(Base):
-    def test_parent_gets_a_stable_six_character_code_and_link_token(self):
+    def test_parent_gets_a_stable_eight_character_code_and_link_token(self):
         a, b = self.code(), self.code()
         self.assertEqual(a["code"], b["code"])
-        self.assertEqual(len(a["code"]), 6)
+        self.assertEqual(len(a["code"]), 8)
         self.assertTrue(all(c in linking.ALPHABET for c in a["code"]))
-        self.assertEqual(linking.code_from_token(a["token"]), a["code"])
+        self.assertEqual(linking.parent_from_token(a["token"]), self.parent)
         self.assertEqual(Profile.objects.get(user=self.parent).parent_code, a["code"])
+
+    def test_token_does_not_contain_the_code(self):
+        a = self.code()
+        data = signing.loads(a["token"], salt=linking.SALT)
+        self.assertEqual(set(data), {"p", "h"})
+        self.assertNotIn(a["code"], repr(data))
 
     def test_new_code_turns_off_old_code_and_old_links(self):
         old = self.code()
@@ -54,7 +63,7 @@ class CodeTests(Base):
         self.assertEqual(r.json()["code"], "bad_code")
         r = self.post(self.student, "/api/family/join/", token=old["token"])
         self.assertEqual(r.status_code, 400)
-        self.assertIn("expired or was replaced", r.json()["detail"])
+        self.assertEqual(r.json()["code"], "bad_code")
         self.assertEqual(self.post(self.student, "/api/family/join/", token=new["token"]).status_code, 200)
 
     def test_students_have_no_code(self):
@@ -63,18 +72,18 @@ class CodeTests(Base):
 
     def test_signed_out_is_refused(self):
         self.assertEqual(self.client.get("/api/family/code/").status_code, 403)
-        self.assertEqual(self.client.post("/api/family/join/", {"code": "ABCDEF"}, content_type="application/json").status_code, 403)
+        self.assertEqual(self.client.post("/api/family/join/", {"code": "ABCDEFGH"}, content_type="application/json").status_code, 403)
 
     def test_code_collision_retries(self):
         other = make_user("other@example.com", "parent", "Pat")
-        Profile.objects.filter(user=other).update(parent_code="AAAAAA")
-        with mock.patch.object(linking, "_new_code", side_effect=["AAAAAA", "BBBBBB"]):
-            self.assertEqual(linking.set_code(self.parent.profile), "BBBBBB")
+        Profile.objects.filter(user=other).update(parent_code="AAAAAAAA")
+        with mock.patch.object(linking, "_new_code", side_effect=["AAAAAAAA", "BBBBBBBB"]):
+            self.assertEqual(linking.set_code(self.parent.profile), "BBBBBBBB")
 
     def test_normalize(self):
-        self.assertEqual(linking.normalize(" abc-def "), "ABCDEF")
-        self.assertEqual(linking.normalize("ab cd 23"), "ABCD23")
-        for bad in ("ABCDE", "ABCDEFG", "ABCDE0", "ABCDEI", "ÀBCDEF", None, 123456, ["ABCDEF"]):
+        self.assertEqual(linking.normalize(" abcd-efgh "), "ABCDEFGH")
+        self.assertEqual(linking.normalize("ab cd 23 45"), "ABCD2345")
+        for bad in ("ABCDEF", "ABCDEFGHJ", "ABCDEFG0", "ABCDEFGI", "ÀBCDEFGH", None, 12345678, ["ABCDEFGH"]):
             self.assertEqual(linking.normalize(bad), "", bad)
 
 
@@ -121,16 +130,18 @@ class JoinTests(Base):
         with mock.patch.object(linking, "MAX_AGE", -1):
             self.assertEqual(self.post(self.student, "/api/family/join/", token=token).status_code, 400)
         self.assertEqual(self.post(self.student, "/api/family/join/", token=token[:-2] + "xx").status_code, 400)
-        forged = signing.dumps({"c": self.code()["code"]}, salt="wrong-salt")
+        forged = signing.dumps({"p": self.parent.profile.pk, "h": "0" * 24}, salt=linking.SALT)
         self.assertEqual(self.post(self.student, "/api/family/join/", token=forged).status_code, 400)
+        old_style = signing.dumps({"c": self.code()["code"]}, salt=linking.SALT, compress=True)
+        self.assertEqual(self.post(self.student, "/api/family/join/", token=old_style).status_code, 400)
         self.assertEqual(self.post(self.student, "/api/family/join/", token=["x"]).status_code, 400)
         self.assertFalse(ParentLink.objects.exists())
 
     def test_wrong_code(self):
         self.code()
-        r = self.post(self.student, "/api/family/join/", code="ZZZZZZ", accept=True)
+        r = self.post(self.student, "/api/family/join/", code="ZZZZZZZZ", accept=True)
         self.assertEqual(r.status_code, 400)
-        self.assertIn("doesn't match", r.json()["detail"])
+        self.assertEqual(r.json(), {"detail": linking_views.BAD_JOIN, "code": "bad_code"})
         self.assertFalse(ParentLink.objects.exists())
 
     def test_parent_cannot_join(self):
@@ -138,12 +149,15 @@ class JoinTests(Base):
         r = self.post(other, "/api/family/join/", code=self.code()["code"], accept=True)
         self.assertEqual(r.status_code, 403)
 
-    def test_unverified_student_is_refused(self):
+    def test_unverified_student_is_refused_before_any_lookup(self):
         code = self.code()["code"]
         s = make_user("new@example.com", verified=False)
-        r = self.post(s, "/api/family/join/", code=code, accept=True)
-        self.assertEqual(r.status_code, 403)
+        good = self.post(s, "/api/family/join/", code=code, accept=True)
+        bad = self.post(s, "/api/family/join/", code="ZZZZZZZZ", accept=True)
+        self.assertEqual((good.status_code, bad.status_code), (403, 403))
+        self.assertEqual(good.json(), bad.json())
         self.assertFalse(ParentLink.objects.exists())
+        self.assertFalse(AuditEvent.objects.filter(action="family.join_failed").exists())
 
     def test_inactive_parent_code_does_not_match(self):
         code = self.code()["code"]
@@ -188,10 +202,57 @@ class JoinTests(Base):
         self.post(self.student, "/api/family/join/", code=self.code()["code"], accept=True, share={"time": "yes", "evil": True})
         self.assertNotIn("evil", ParentLink.objects.get().share)
 
-    def test_join_is_rate_limited(self):
+    def test_every_failure_looks_the_same(self):
+        good = self.code()
+        self.post(self.parent, "/api/family/code/")  # rotate: the old code and link stop working
+        with mock.patch.object(linking, "MAX_AGE", -1):
+            expired = self.post(self.student, "/api/family/join/", token=self.code()["token"]).json()
+        answers = [
+            self.post(self.student, "/api/family/join/", code="ZZZZZZZZ").json(),
+            self.post(self.student, "/api/family/join/", code="nonsense").json(),
+            self.post(self.student, "/api/family/join/", code=good["code"]).json(),
+            self.post(self.student, "/api/family/join/", token=good["token"]).json(),
+            self.post(self.student, "/api/family/join/", token="garbage").json(),
+            expired,
+        ]
+        self.assertTrue(all(a == answers[0] for a in answers), answers)
+
+    def test_failed_codes_are_capped_per_student_per_day(self):
+        code = self.code()["code"]
+        for _ in range(linking.FAILS_PER_USER):
+            self.assertEqual(self.post(self.student, "/api/family/join/", code="ZZZZZZZZ").status_code, 400)
+        r = self.post(self.student, "/api/family/join/", code=code)  # even the right code, once blocked
+        self.assertEqual(r.status_code, 429)
+        self.assertEqual(r.json()["code"], "too_many")
+        # Another student is not affected by this student's count (the IP cap is higher).
+        other = make_user("sam@example.com", "student", "Sam")
+        self.assertEqual(self.post(other, "/api/family/join/", code=code).status_code, 200)
+
+    def test_failed_codes_are_capped_per_ip(self):
         self.code()
-        codes = [self.post(self.student, "/api/family/join/", code="ZZZZZZ").status_code for _ in range(21)]
-        self.assertEqual(codes[-1], 429)
+        with mock.patch.object(linking, "FAILS_PER_USER", 1000):
+            for i in range(linking.FAILS_PER_IP):
+                s = self.student if i % 2 else make_user(f"s{i}@example.com")
+                self.post(s, "/api/family/join/", code="ZZZZZZZZ")
+            self.assertEqual(self.post(self.student, "/api/family/join/", code=self.code()["code"]).status_code, 429)
+
+    def test_successful_joins_do_not_count(self):
+        code = self.code()["code"]
+        for _ in range(linking.FAILS_PER_USER + 2):
+            self.assertEqual(self.post(self.student, "/api/family/join/", code=code).status_code, 200)
+
+    def test_failed_joins_go_to_the_audit_log_without_the_guess(self):
+        self.post(self.student, "/api/family/join/", code="ZZZZZZZZ")
+        self.post(self.student, "/api/family/join/", token="garbage")
+        evs = list(AuditEvent.objects.filter(action="family.join_failed").order_by("id"))
+        self.assertEqual([e.after for e in evs], [{"via": "code"}, {"via": "link"}])
+        self.assertEqual(evs[0].target_id, str(self.student.id))
+        self.assertFalse(evs[0].risk)
+        self.assertNotIn("ZZZZZZZZ", repr([(e.after, e.reason, e.target_label) for e in evs]))
+
+    def test_join_requests_have_their_own_throttle(self):
+        from .views import JoinView, CodeView
+        self.assertEqual((JoinView.throttle_scope, CodeView.throttle_scope), ("family_join", "family_invite"))
 
 
 class DeleteParentAccountTests(Base):

@@ -237,6 +237,7 @@ REST_FRAMEWORK = {
         "auth_email": "6/hour",
         "auth_account": "30/hour",
         "family_invite": "20/hour",
+        "family_join": "60/hour",  # all join requests; failed codes also have a daily cap (family/linking.py)
         "ops_login": "20/hour",
         "contact": "10/hour",
         "events": os.environ.get("EVENTS_THROTTLE", "120/min"),

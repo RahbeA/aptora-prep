@@ -20,11 +20,41 @@ export type JoinWith = { code: string } | { token: string };
 
 // ---- Parent code and invite link ----
 export type ParentCode = { code: string; token: string; days: number };
-/** The invite link a parent shares. It opens the student's settings, which ask them to accept. */
+/** The invite link a parent shares. It opens the student's settings, which ask them to accept. The token
+ * rides in the URL fragment, which browsers never send to a server or in a Referer header. */
 export const inviteUrl = (token: string, origin = typeof window === "undefined" ? "" : window.location.origin) =>
-  `${origin}/app/settings?parent=${encodeURIComponent(token)}#parent`;
-/** 6 characters with a dash in the middle for reading aloud: "K7P-4QX". */
-export const showCode = (code: string) => (code.length === 6 ? `${code.slice(0, 3)}-${code.slice(3)}` : code);
+  `${origin}/app/settings#parent=${encodeURIComponent(token)}`;
+/** 8 characters with a dash in the middle for reading aloud: "K7PR-4QXM". */
+export const showCode = (code: string) => (code.length === 8 ? `${code.slice(0, 4)}-${code.slice(4)}` : code);
+
+const LINK_KEY = "aptora_parent_link";
+/** Moves an invite token out of the fragment (#parent=<token>) into this tab's sessionStorage, so it
+ * survives the sign-in or onboarding redirect and doesn't stay in the address bar. Safe to call often. */
+export function stashInviteToken() {
+  if (typeof window === "undefined") return;
+  const m = /^#parent=([^&#]+)$/.exec(window.location.hash);
+  if (!m) return;
+  try {
+    sessionStorage.setItem(LINK_KEY, decodeURIComponent(m[1]));
+  } catch {
+    return; // storage blocked: leave the fragment for the settings page to read
+  }
+  window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}#parent`);
+}
+/** The stashed invite token (or one still in the fragment), removed so it's used once. */
+export function takeInviteToken(): string | null {
+  if (typeof window === "undefined") return null;
+  stashInviteToken();
+  try {
+    const t = sessionStorage.getItem(LINK_KEY);
+    sessionStorage.removeItem(LINK_KEY);
+    if (t) return t;
+  } catch {
+    /* fall through */
+  }
+  const m = /^#parent=([^&#]+)$/.exec(window.location.hash);
+  return m ? decodeURIComponent(m[1]) : null;
+}
 
 // ---- Parent side ----
 export type StudentCard = { id: number; name: string; full_name: string; initials: string; grade: string };
