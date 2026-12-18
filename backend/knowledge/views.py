@@ -9,7 +9,7 @@ from rest_framework.views import APIView
 from config.permissions import IsStudent
 from ops.core import IsAdmin as IsOpsAdmin
 
-from . import content, goals, plan, recommender, services
+from . import content, feedback, goals, plan, recommender, services
 from .models import SkillKnowledge
 
 
@@ -146,7 +146,7 @@ class ItemStatsView(APIView):
             w = csv.DictWriter(buf, fieldnames=columns)
             w.writeheader()
             for r in rows:
-                w.writerow({k: "" if r.get(k) is None else r[k] for k in columns})
+                w.writerow({k: feedback.csv_cell(r.get(k)) for k in columns})  # formula-safe, as in the files
             resp = HttpResponse(buf.getvalue(), content_type="text/csv")
             resp["Content-Disposition"] = f'attachment; filename="{"lesson" if table == "lessons" else "item"}-stats.csv"'
             return resp

@@ -1,5 +1,6 @@
 """Recommender, LAUNCH_PLAN section 4: points x (1 - p_known), the state ladder, rotation, and behavior fixes."""
 import dataclasses
+from datetime import timedelta
 from unittest.mock import patch
 
 from django.core.management import call_command
@@ -7,7 +8,7 @@ from django.test import TestCase
 from django.utils import timezone
 
 from learning.management.commands.load_content import load_content
-from learning.models import Answer, GameRound, LessonProgress, Skill, Video
+from learning.models import Answer, GameRound, LessonProgress, Section, Skill, Video
 
 from . import content, recommender
 from .models import SkillKnowledge
@@ -141,6 +142,22 @@ class LadderTests(TestCase):
         self.assertEqual([p.kind for p in picks], ["timed_set"])  # one per section, from the more valuable skill
         self.assertEqual(picks[0].start, {"mode": "timed", "subject": "act-math"})
         self.assertEqual(picks[0].reason, f"You're Proficient in {content.skill(OTHER).title}, so timed questions are next.")
+
+    def test_one_timed_set_per_section_when_pacing_also_asks_for_one(self):
+        know(self.u, **{DEP.replace("-", "_"): 0.85, OTHER.replace("-", "_"): 0.82})
+        slow_math(self.u)
+        Section.objects.get_or_create(slug="act-math", defaults={"exam": "act", "name": "Math", "seconds_per_question": 67})
+        _, _, picks = recommender.ranked(self.u)
+        timed = [p for p in picks if p.kind == "timed_set"]
+        self.assertEqual(len(timed), 1)
+        self.assertEqual(timed[0].start, {"mode": "timed", "subject": "act-math"})
+        self.assertIn("times the expected time", timed[0].reason)  # the pacing pick, with its why
+
+    def test_history_reads_the_last_90_days_only(self):
+        fail_checks(self.u, DEP_QUESTIONS[:1])
+        self.assertEqual(recommender.Catalog(self.u, "ACT").checks.get(DEP), (1, 0))
+        Answer.objects.filter(user=self.u).update(created_at=timezone.now() - timedelta(days=recommender.HISTORY_DAYS + 1))
+        self.assertIsNone(recommender.Catalog(self.u, "ACT").checks.get(DEP))
 
     def test_mastered_skills_are_not_candidates(self):
         know(self.u)

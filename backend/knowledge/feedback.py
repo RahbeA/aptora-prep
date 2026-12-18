@@ -14,12 +14,15 @@ LESSON_WEAK_BELOW, the lesson is flagged `lesson_needs_work`.
 
 Only each student's first answer to a question in the window counts (retries would inflate share correct).
 Items need MIN_ANSWERS non-blank answers before any flag. Every run is stored as a `ContentReport` (the ops
-console reads the latest) and, when a path is given, written to content/reports/item-stats.csv and
-lesson-stats.csv.
+console reads the latest); the newest KEEP_REPORTS runs are kept and older ones pruned. CSVs are written only
+when the command is given `--out`: nothing is written to disk at runtime on Railway, and the DB has it all.
+
+Memory: answers are read as plain values (`values()`, streamed in chunks) and Questions are loaded once per id,
+so 100k answers hold small tuples, not 100k model instances with their joined rows.
 """
 import csv
 import statistics
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, namedtuple
 from datetime import timedelta
 from pathlib import Path
 
@@ -35,6 +38,8 @@ EVERYONE_MISSES_BELOW = 0.2
 LESSON_MIN_STUDENTS = 5
 LESSON_MIN_ANSWERS = 20
 LESSON_WEAK_BELOW = 0.5
+KEEP_REPORTS = 12  # ContentReport runs kept; older ones are pruned after each run
+FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")  # cells a spreadsheet would run as formulas
 
 ITEM_COLUMNS = ["question_slug", "question_id", "skill_id", "test", "difficulty", "answers", "correct",
                 "share_correct", "blanks", "median_seconds", "est_seconds", "key", "choice_counts",
@@ -44,27 +49,41 @@ LESSON_COLUMNS = ["lesson_slug", "title", "skill_ids", "completers", "answers_af
 
 
 def _blank(a):
-    return a.choice is None and not a.text and not a.response
+    return a.blank
 
 
 def _share(right, n):
     return round(right / n, 3) if n else None
 
 
-def _first_answers(start, end):
-    from learning.models import Answer
+# One answer, as the stats need it. `blank` is computed in SQL so the text and response never leave the DB.
+Row = namedtuple("Row", "user_id question_id question choice correct time_ms created_at blank")
 
+
+def _first_answers(start, end):
+    """Each student's first answer to each question in [start, end), as Rows sharing one Question per id."""
+    from django.db.models import BooleanField, Case, Q, Value, When
+
+    from learning.models import Answer, Question
+
+    blank = Q(choice__isnull=True) & Q(text="") & (Q(response__isnull=True) | Q(response={}) | Q(response=[]))
     rows = (Answer.objects.filter(created_at__gte=start, created_at__lt=end)
-            .select_related("question__skill__domain__section", "question__form_section__form",
-                            "question__diagnostic_module__diagnostic")
-            .order_by("created_at", "id"))
-    seen, out = set(), []
-    for a in rows.iterator(chunk_size=2000):
-        if (a.user_id, a.question_id) in seen:
+            .annotate(is_blank=Case(When(blank, then=Value(True)), default=Value(False), output_field=BooleanField()))
+            .order_by("created_at", "id")
+            .values_list("user_id", "question_id", "choice", "correct", "time_ms", "created_at", "is_blank"))
+    seen, firsts = set(), []
+    for user_id, qid, choice, correct, time_ms, created_at, is_blank in rows.iterator(chunk_size=2000):
+        if (user_id, qid) in seen:
             continue
-        seen.add((a.user_id, a.question_id))
-        out.append(a)
-    return out
+        seen.add((user_id, qid))
+        firsts.append((user_id, qid, choice, correct, time_ms, created_at, is_blank))
+    questions = {}
+    ids = sorted({r[1] for r in firsts})
+    for i in range(0, len(ids), 1000):
+        for q in (Question.objects.filter(id__in=ids[i:i + 1000])
+                  .select_related("skill__domain__section", "form_section__form", "diagnostic_module__diagnostic")):
+            questions[q.id] = q
+    return [Row(u, qid, questions[qid], c, ok, t, at, b) for u, qid, c, ok, t, at, b in firsts]
 
 
 def item_stats(answers):
@@ -188,11 +207,21 @@ def write_csv(rows, columns, path):
         w = csv.DictWriter(f, fieldnames=columns)
         w.writeheader()
         for r in rows:
-            w.writerow({k: "" if r.get(k) is None else r[k] for k in columns})
+            w.writerow({k: csv_cell(r.get(k)) for k in columns})
+
+
+def csv_cell(value):
+    """A CSV cell that a spreadsheet won't run as a formula: text starting with = + - @ gets a leading '."""
+    if value is None:
+        return ""
+    if isinstance(value, str) and value.startswith(FORMULA_PREFIXES):
+        return "'" + value
+    return value
 
 
 def run(days=WINDOW_DAYS, now=None, out_dir=None):
-    """Compute the week's stats, store a ContentReport, and write the CSVs into `out_dir` if given."""
+    """Compute the week's stats, store a ContentReport (pruning to the newest KEEP_REPORTS), and write the CSVs
+    into `out_dir` only if given."""
     from .models import ContentReport
 
     end = now or timezone.now()
@@ -202,6 +231,8 @@ def run(days=WINDOW_DAYS, now=None, out_dir=None):
     report = ContentReport.objects.create(
         window_start=start, window_end=end, items=items, lessons=lessons,
         flagged_items=sum(1 for r in items if r["flags"]), flagged_lessons=sum(1 for r in lessons if r["flags"]))
+    old = list(ContentReport.objects.order_by("-created_at", "-id").values_list("id", flat=True)[KEEP_REPORTS:])
+    ContentReport.objects.filter(id__in=old).delete()
     if out_dir:
         write_csv(items, ITEM_COLUMNS, Path(out_dir) / "item-stats.csv")
         write_csv(lessons, LESSON_COLUMNS, Path(out_dir) / "lesson-stats.csv")
