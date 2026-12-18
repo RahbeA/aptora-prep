@@ -1,0 +1,650 @@
+{
+  "slug": "both-math-slope-from-points-graphs-and-tables",
+  "title": "Slope from points, graphs and tables",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U02",
+  "skill_ids": [
+    "BOTH-MATH-U02-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "graph"
+  ],
+  "videos": [
+    "BOTH-MATH-U02-S01-EXP-01",
+    "BOTH-MATH-U02-S01-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Rise over run: y on top.",
+      "code": "reversed_ratio",
+      "body": "Slope is the change in y divided by the change in x. Putting the x-change on top gives the reciprocal, and that number is almost always one of the choices.",
+      "wrong": [
+        {
+          "m": "Slope through (2, 1) and (6, 13)?",
+          "note": "the question"
+        },
+        {
+          "m": "(6 - 2) / (13 - 1) = 4/12 = 1/3",
+          "note": "x-change on top"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "(13 - 1) / (6 - 2) = 12/4 = 3",
+          "note": "y-change on top"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Slope",
+          "d": "m = (y_2 - y_1) / (x_2 - x_1)"
+        },
+        "Subtract in the same order on top and bottom.",
+        "Rising left to right: positive. Falling: negative.",
+        "Horizontal line: slope 0. Vertical line: undefined."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Slope is a rate: how much y changes per 1 step in x.",
+      "body": [
+        "**From two points:** m = (y_2 - y_1) / (x_2 - x_1). Either point can go first, as long as both subtractions use the same order.",
+        "**From a graph:** pick two points where the line crosses grid corners, count the rise and the run. Down is a negative rise.",
+        "**From a table:** divide a change in y by the matching change in x. If x jumps by 2 between rows, don't treat it as 1.",
+        "**Meaning:** in a story, slope is the rate, with units: dollars per hour, meters per second. The y-intercept is the starting amount."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "x",
+            "y"
+          ],
+          "rows": [
+            [
+              "1",
+              "7"
+            ],
+            [
+              "3",
+              "13"
+            ],
+            [
+              "5",
+              "19"
+            ],
+            [
+              "7",
+              "25"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** both tests ask for slope from two points or a table, and the SAT asks what the slope means in context (\"the number of dollars added per month\"). In the table above, y rises 6 for every 2 in x, so the slope is 3, not 6."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Slope from points, graphs and tables",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U02-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "m = change in y / change in x.",
+        "Same order on top and bottom.",
+        "In a table, divide by the actual x-step.",
+        "In context, slope is the rate per one unit of x."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Line explorer",
+      "engine": "graph",
+      "prompt": "Change the slope and the intercept and watch the line move.",
+      "config": {
+        "modes": [
+          "line"
+        ],
+        "start": {
+          "mode": "line",
+          "m": 1,
+          "b": 0
+        },
+        "goals": [
+          {
+            "text": "Make a line through (2, 7) with a slope of 3",
+            "when": {
+              "through": [
+                2,
+                7
+              ]
+            }
+          },
+          {
+            "text": "Make a line through (4, -1) that falls from left to right",
+            "when": {
+              "through": [
+                4,
+                -1
+              ]
+            }
+          }
+        ],
+        "win": "The slope sets how steep the line is; the intercept slides it up or down."
+      }
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Same order, top and bottom.",
+      "setup": {
+        "lines": [
+          "Find the slope of the line that passes through (-5, 9) and (3, -3).",
+          "A. -2/3",
+          "B. -3/2",
+          "C. 3/2",
+          "D. -3/8"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Change in y.",
+          "m": "-3 - 9 = -12"
+        },
+        {
+          "t": "Change in x.",
+          "m": "3 - (-5) = 8"
+        },
+        {
+          "t": "Divide.",
+          "m": "-12 / 8 = -3/2"
+        },
+        {
+          "t": "Check the direction.",
+          "m": "y goes down as x goes up, so the slope is negative"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A flips the fraction. C loses the sign. D divides -3 by 8, using a y-value instead of the change."
+        },
+        {
+          "t": "Answer",
+          "m": "B. -3/2"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Read the x-step from the table.",
+      "setup": {
+        "lines": [
+          "The table shows values of a linear function: x = 1, 3, 5, 7 and y = 7, 13, 19, 25. What is the slope?",
+          "A. 6",
+          "B. 1/3",
+          "C. 3",
+          "D. 7"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Change in y between rows.",
+          "m": "13 - 7 = 6"
+        },
+        {
+          "t": "Change in x between rows.",
+          "m": "3 - 1 = 2"
+        },
+        {
+          "t": "Divide.",
+          "m": "6 / 2 = 3"
+        },
+        {
+          "t": "Check with other rows.",
+          "m": "(25 - 7) / (7 - 1) = 18 / 6 = 3"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A forgets that x moves by 2. B flips the ratio. D is the first y-value."
+        },
+        {
+          "t": "Answer",
+          "m": "C. 3"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Slope from points, graphs and tables: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U02-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a tank holds 340 liters after 4 minutes of draining and 220 liters after 10 minutes. What is the slope, and what does it mean?",
+        "(220 - 340) / (10 - 4) = -120 / 6 = -20.",
+        "The tank loses 20 liters per minute.",
+        "+20 would mean filling, so the sign matters."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s01-check-points"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s01-check-lines"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s01-check-rate-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s01-check-order-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Slope check",
+      "skills": [
+        "BOTH-MATH-U02-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Slope",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Two points",
+              "d": "m = (y_2 - y_1) / (x_2 - x_1)"
+            },
+            {
+              "t": "Order",
+              "d": "same order on top and bottom"
+            },
+            {
+              "t": "Table",
+              "d": "divide by the real x-step",
+              "ex": "x up 2, y up 6: m = 3"
+            },
+            {
+              "t": "Sign",
+              "d": "rising: positive; falling: negative"
+            },
+            {
+              "t": "Special lines",
+              "d": "horizontal 0; vertical undefined"
+            },
+            {
+              "t": "In context",
+              "d": "the rate per one unit of x"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U02-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s01-check-points",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Find the slope of the line that passes through (3, -4) and (8, 6).",
+      "choices": [
+        "2",
+        "1/2",
+        "8/5",
+        "-2"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "reversed_ratio",
+        "2": "sign_error",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "1": "The x-change is on top. Rise over run: 10/5.",
+        "2": "6 - (-4) is 10, not 2.",
+        "3": "The line rises from left to right, so the slope is positive."
+      },
+      "explanation": "(6 - (-4)) / (8 - 3) = 10 / 5 = 2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s01-check-lines",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each description to its slope.",
+      "data": {
+        "left": [
+          "a horizontal line",
+          "a line through (0, 0) and (4, 2)",
+          "a line through (0, 5) and (2, 1)"
+        ],
+        "right": [
+          "undefined",
+          "0",
+          "-2",
+          "1/2",
+          "2"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "explanation": "A horizontal line has no rise: 0. (2 - 0)/(4 - 0) = 1/2. (1 - 5)/(2 - 0) = -2. Undefined is a vertical line."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s01-check-rate-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "A plumber charges $85 for a 1-hour job and $205 for a 4-hour job, so the slope means ",
+          "$51.25 per hour",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "$40 per hour",
+            "$51.25 per hour",
+            "$120 per hour"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "wrong_quantity"
+      },
+      "explanation": "The slope is (205 - 85) / (4 - 1) = 120 / 3 = $40 per hour. $51.25 is 205 / 4, which mixes in the fixed charge."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s01-check-order-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Find the slope through (4, 6) and (-2, 9)."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Change in y.",
+            "m": "9 - 6 = 3"
+          },
+          {
+            "t": "Change in x.",
+            "m": "4 - (-2) = 6"
+          },
+          {
+            "t": "Slope.",
+            "m": "3/6 = 1/2"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Use the same order as the y's: -2 - 4 = -6, so the slope is 3/(-6) = -1/2",
+        "trap": "sign_error"
+      },
+      "explanation": "The top used the second point minus the first, so the bottom must too: -2 - 4 = -6. The slope is -1/2; the line falls."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s01-mastery-missing",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "A line passes through (1, k) and (5, 11) and has a slope of 3/2. What is the value of k?",
+      "choices": [
+        "5",
+        "17",
+        "6",
+        "9.5"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "partial_step",
+        "3": "partial_step"
+      },
+      "feedback": {
+        "1": "11 - k = 6 gives k = 5, not 11 + 6.",
+        "2": "6 is the rise. k = 11 - 6.",
+        "3": "That sets 11 - k = 3/2 and forgets the run of 4."
+      },
+      "explanation": "(11 - k) / (5 - 1) = 3/2, so 11 - k = 6 and k = 5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s01-mastery-context",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The cost C, in dollars, of renting a kayak for h hours is shown: 2 hours costs $34 and 5 hours costs $67. Which is the best interpretation of the slope of the line through these points?",
+      "choices": [
+        "The kayak costs $17 per hour.",
+        "The kayak costs $11 per hour.",
+        "The kayak costs $12 to start.",
+        "The kayak costs $13.40 per hour."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "2": "wrong_part",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "$17 is 34 / 2. That includes the starting fee.",
+        "2": "$12 is the intercept, not the slope.",
+        "3": "$13.40 is 67 / 5, which includes the starting fee."
+      },
+      "explanation": "(67 - 34) / (5 - 2) = 33 / 3 = 11, so each extra hour adds $11. The $12 is the starting fee (34 - 22), the intercept."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s01-mastery-table",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "For a linear function, x = -2, 2, 6 gives y = 9, 3, -3. What is the slope?",
+      "choices": [
+        "-6",
+        "-2/3",
+        "-3/2",
+        "3/2"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "reversed_ratio",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "x moves by 4, not 1. Divide -6 by 4.",
+        "1": "That's run over rise.",
+        "3": "y goes down as x goes up: negative."
+      },
+      "explanation": "y drops 6 each time x rises 4: -6/4 = -3/2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s01-mastery-collinear",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "The points (0, 4), (3, 10) and (6, t) lie on the same line. What is t?",
+      "choices": [
+        "13",
+        "20",
+        "16",
+        "14"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "additive_reasoning",
+        "1": "wrong_operation",
+        "3": "arithmetic_error"
+      },
+      "feedback": {
+        "0": "13 adds 3, the x-step. y rises 6 for every 3 in x.",
+        "1": "20 doubles 10. The line adds, it doesn't multiply.",
+        "3": "From (3, 10), x rises 3 more, so y rises 6: 16."
+      },
+      "explanation": "The slope from (0, 4) to (3, 10) is 6/3 = 2. Three more steps of x add 6 more: t = 16."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s01-mastery-graph",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A line falls 5 units for every 2 units it moves to the right. What is its slope?",
+      "choices": [
+        "5/2",
+        "-2/5",
+        "-3",
+        "-5/2"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "reversed_ratio",
+        "2": "wrong_operation"
+      },
+      "feedback": {
+        "0": "Falling means a negative rise.",
+        "1": "That's run over rise.",
+        "2": "-3 subtracts instead of dividing."
+      },
+      "explanation": "Rise -5, run 2: slope -5/2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s01-mastery-units",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A hiker is 1,450 meters above sea level at 9:00 and 1,150 meters above sea level at 11:30. On average, how did the hiker's height change per hour?",
+      "choices": [
+        "Down 300 meters per hour",
+        "Down 120 meters per hour",
+        "Down 150 meters per hour",
+        "Up 120 meters per hour"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_step",
+        "2": "wrong_quantity",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "-300 is the total change. Divide by 2.5 hours.",
+        "2": "That divides by 2 hours. 9:00 to 11:30 is 2.5 hours.",
+        "3": "The height went down."
+      },
+      "explanation": "Change in height: -300 m. Time: 2.5 hours. -300 / 2.5 = -120 m per hour."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s01-mastery-slope-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "A line passes through (-6, -5) and (0, 7). What is its slope?",
+      "spr_answers": [
+        "2"
+      ],
+      "explanation": "(7 - (-5)) / (0 - (-6)) = 12 / 6 = 2."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Slope through (1, 2) and (3, 8)?",
+      "back": "3"
+    },
+    {
+      "front": "Slope of a horizontal line?",
+      "back": "0"
+    },
+    {
+      "front": "y drops 4 when x rises 8. Slope?",
+      "back": "-1/2"
+    },
+    {
+      "front": "Slope in a cost story means...",
+      "back": "Cost per one extra unit"
+    },
+    {
+      "front": "Which change goes on top?",
+      "back": "The change in y"
+    }
+  ]
+}

@@ -1,0 +1,662 @@
+{
+  "slug": "both-math-angles-parallel-lines-and-triangle-angle-sums",
+  "title": "Angles, parallel lines and triangle angle sums",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U10",
+  "skill_ids": [
+    "BOTH-MATH-U10-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "geometry"
+  ],
+  "videos": [
+    "BOTH-MATH-U10-S01-EXP-01",
+    "BOTH-MATH-U10-S01-WALK-01",
+    "BOTH-MATH-U10-S01-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Same-side interior angles add to 180°, they aren't equal.",
+      "code": "wrong_angle",
+      "body": "When a line crosses two parallel lines, the eight angles come in just two sizes. Every angle is either equal to a given angle or adds with it to 180°. Students who assume every pair is equal get the obtuse ones wrong.",
+      "wrong": [
+        {
+          "m": "Parallel lines cut by a transversal. One interior angle is 68°. The interior angle on the same side?",
+          "note": "the question"
+        },
+        {
+          "m": "68°",
+          "note": "assumed it's equal"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "180° - 68° = 112°",
+          "note": "same-side interior angles are supplementary"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Two sizes only",
+          "d": "all the acute angles match, all the obtuse angles match"
+        },
+        "Acute + obtuse = 180°.",
+        "Equal pairs: corresponding, alternate interior, alternate exterior, vertical.",
+        {
+          "t": "Supplementary pairs",
+          "d": "same-side interior, and any linear pair"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Two facts do most of the work.",
+      "body": [
+        "**Lines:** angles that make a straight line add to 180°. Vertical angles (opposite each other where two lines cross) are equal.",
+        "**Parallel lines and a transversal:** corresponding angles and alternate interior angles are equal; same-side interior angles add to 180°. In practice: acute angles match acute angles, obtuse match obtuse, and an acute plus an obtuse is 180°.",
+        "**Triangles:** the three angles add to 180°. An exterior angle equals the sum of the two interior angles that aren't next to it.",
+        "**Isosceles triangles:** the angles opposite the equal sides are equal. If the top angle is 32°, each base angle is (180° - 32°)/2 = 74°."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Fact",
+            "Rule",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Linear pair",
+              "adds to 180°",
+              "127° and 53°"
+            ],
+            [
+              "Triangle",
+              "adds to 180°",
+              "48° + 75° + 57°"
+            ],
+            [
+              "Exterior angle",
+              "= sum of the far two",
+              "48° + 75° = 123°"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** both tests give a diagram with one or two angles marked and ask for another, often through an algebra expression like (3x + 14)°. Diagrams aren't always to scale, so trust the facts, not your eye."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Angles, parallel lines and triangle angle sums",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "A straight line is 180°; vertical angles are equal.",
+        "Parallel lines: acute angles match, obtuse angles match, acute + obtuse = 180°.",
+        "A triangle's angles add to 180°.",
+        "An exterior angle equals the two far interior angles added."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Triangle builder",
+      "engine": "geometry",
+      "prompt": "Drag the corners. The angles update, and they always add to 180°.",
+      "config": {
+        "start": {
+          "points": [
+            [
+              120,
+              360
+            ],
+            [
+              480,
+              360
+            ],
+            [
+              220,
+              120
+            ]
+          ]
+        },
+        "goals": [
+          {
+            "text": "Make a right triangle",
+            "when": {
+              "right_angle": true
+            }
+          },
+          {
+            "text": "Make two angles equal",
+            "when": {
+              "two_equal": true
+            }
+          }
+        ],
+        "win": "However you drag the corners, the three angles still add to 180°."
+      }
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Set up the equation from the fact.",
+      "setup": {
+        "lines": [
+          "Two parallel lines are cut by a transversal. One of a pair of alternate interior angles measures (4x - 14)° and the other measures (2x + 36)°. What is the value of x?",
+          "A. 50",
+          "B. 25",
+          "C. 86",
+          "D. 11"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Alternate interior angles are equal.",
+          "m": "4x - 14 = 2x + 36"
+        },
+        {
+          "t": "Solve.",
+          "m": "2x = 50, so x = 25"
+        },
+        {
+          "t": "Check.",
+          "m": "4(25) - 14 = 86 and 2(25) + 36 = 86"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A stops at 2x = 50. C is the angle, not x. D subtracts 36 - 14 and halves it."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 25"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Exterior angle shortcut.",
+      "setup": {
+        "lines": [
+          "In triangle PQR, angle P is 52° and angle Q is 61°. Side QR is extended past R. What is the exterior angle at R?",
+          "A. 67°",
+          "B. 113°",
+          "C. 119°",
+          "D. 128°"
+        ]
+      },
+      "steps": [
+        {
+          "t": "The exterior angle equals the two far interior angles.",
+          "m": "52° + 61°"
+        },
+        {
+          "t": "Add.",
+          "m": "113°"
+        },
+        {
+          "t": "Check another way.",
+          "m": "angle R = 180 - 113 = 67°, and 180 - 67 = 113°"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A is the interior angle at R. C is 180 - 61. D is 180 - 52."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 113°"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Angles, parallel lines and triangle angle sums: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: an isosceles triangle has a vertex angle of 38°. Find each base angle.",
+        "The base angles are equal and the three add to 180°.",
+        "(180 - 38) / 2 = 142 / 2 = 71°.",
+        "Answering 142° forgets to split it between two angles."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Angles, parallel lines and triangle angle sums: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S01-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: two lines cross. One angle is (5x + 8)° and the angle next to it is (3x + 12)°. Find x.",
+        "Angles next to each other on a line add to 180°: 8x + 20 = 180.",
+        "8x = 160, so x = 20.",
+        "Setting them equal is the trap: those are a linear pair, not vertical angles."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s01-check-triangle"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s01-check-pairs"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s01-check-exterior-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s01-check-isosceles-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Angles check",
+      "skills": [
+        "BOTH-MATH-U10-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Angles, parallel lines and triangles",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Straight line",
+              "d": "180°; around a point 360°"
+            },
+            {
+              "t": "Vertical angles",
+              "d": "equal"
+            },
+            {
+              "t": "Parallel lines",
+              "d": "acute = acute, obtuse = obtuse, acute + obtuse = 180°"
+            },
+            {
+              "t": "Triangle",
+              "d": "angles add to 180°"
+            },
+            {
+              "t": "Exterior angle",
+              "d": "= the two far interior angles",
+              "ex": "52° + 61° = 113°"
+            },
+            {
+              "t": "Isosceles",
+              "d": "base angles equal"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U10-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s01-check-triangle",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 25,
+      "prompt": "Two angles of a triangle measure 47° and 88°. What is the third angle?",
+      "choices": [
+        "45°",
+        "135°",
+        "55°",
+        "225°"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "partial_step",
+        "2": "arithmetic_error",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "1": "135° is the two given angles added. Subtract from 180.",
+        "2": "Check the subtraction: 47 + 88 = 135, and 180 - 135 = 45.",
+        "3": "A triangle's angles add to 180°, not 360°."
+      },
+      "explanation": "180 - 47 - 88 = 45°."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s01-check-pairs",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Two parallel lines are cut by a transversal, and one angle is 72°. Match each angle to its measure.",
+      "data": {
+        "left": [
+          "its corresponding angle",
+          "the same-side interior angle (72° is an interior angle)",
+          "all four angles at one crossing, added"
+        ],
+        "right": [
+          "180°",
+          "360°",
+          "18°",
+          "108°",
+          "72°"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "explanation": "Corresponding angles are equal: 72°. Same-side interior angles are supplementary: 108°. The four angles around a point add to 360°."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s01-check-exterior-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "If two interior angles of a triangle are 35° and 80°, the exterior angle at the third vertex is ",
+          "65°",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "115°",
+            "145°",
+            "65°"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "wrong_angle"
+      },
+      "explanation": "The exterior angle equals the two far interior angles: 35° + 80° = 115°. 65° is the interior angle there."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s01-check-isosceles-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "An isosceles triangle has a base angle of 64°. Find the vertex angle."
+          ]
+        },
+        "steps": [
+          {
+            "t": "The other base angle is also 64°.",
+            "m": "64° and 64°"
+          },
+          {
+            "t": "Subtract one from 180.",
+            "m": "180 - 64 = 116"
+          },
+          {
+            "t": "Answer",
+            "m": "116°"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Subtract both base angles: 180 - 64 - 64 = 52°",
+        "trap": "partial_step"
+      },
+      "explanation": "There are two base angles of 64°. The vertex angle is 180 - 128 = 52°."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s01-mastery-algebra",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "The angles of a triangle measure x°, (2x + 5)° and (3x - 11)°. What is the largest angle?",
+      "choices": [
+        "31°",
+        "86°",
+        "67°",
+        "82°"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "arithmetic_error",
+        "2": "wrong_part"
+      },
+      "feedback": {
+        "0": "31 is x, the smallest angle.",
+        "1": "Recheck: 3(31) - 11 = 82.",
+        "2": "67° is 2x + 5, the middle angle."
+      },
+      "explanation": "x + 2x + 5 + 3x - 11 = 180, so 6x - 6 = 180 and x = 31. The angles are 31°, 67° and 82°. The largest is 82°."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s01-mastery-same-side",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Two parallel lines are cut by a transversal. Two same-side interior angles measure (5y + 6)° and (3y - 2)°. What is the value of y?",
+      "choices": [
+        "4",
+        "22",
+        "116",
+        "24.5"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_angle",
+        "2": "wrong_quantity",
+        "3": "arithmetic_error"
+      },
+      "feedback": {
+        "0": "4 sets the angles equal. Same-side interior angles add to 180°.",
+        "2": "116 is the angle 5y + 6, not y.",
+        "3": "8y + 4 = 180: subtract 4 before dividing."
+      },
+      "explanation": "Same-side interior angles add to 180°: 8y + 4 = 180, so y = 22."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s01-mastery-exterior-x",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "In a triangle, two interior angles measure (x + 15)° and (2x)°. The exterior angle at the third vertex measures (4x - 20)°. What is x?",
+      "choices": [
+        "35",
+        "45",
+        "25",
+        "55"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_angle",
+        "2": "arithmetic_error",
+        "3": "arithmetic_error"
+      },
+      "feedback": {
+        "1": "That adds the exterior angle to the others. It equals their sum.",
+        "2": "Move 3x and the -20 carefully: 4x - 3x = 15 + 20.",
+        "3": "Check: 4(35) - 20 = 120 and 50 + 70 = 120."
+      },
+      "explanation": "Exterior angle = sum of the far interior angles: 4x - 20 = 3x + 15, so x = 35."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s01-mastery-two-triangles",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "In triangle ABC, a line through C is drawn parallel to side AB. Outside the triangle, this line makes a 49° angle with side CA and a 58° angle with side CB. What is the measure of angle ACB?",
+      "choices": [
+        "107°",
+        "73°",
+        "49°",
+        "131°"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_part",
+        "2": "partial_step",
+        "3": "wrong_angle"
+      },
+      "feedback": {
+        "0": "107° is the two outside angles together. Angle ACB is what's left of 180°.",
+        "2": "49° is one of the outside angles.",
+        "3": "131° is 180 - 49."
+      },
+      "explanation": "The three angles at C along the parallel line make a straight line: 49 + 58 + angle ACB = 180, so angle ACB is 73°."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s01-mastery-vertical",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Two lines intersect. One of the four angles formed measures 134°. What is the sum of the other three angles?",
+      "choices": [
+        "46°",
+        "134°",
+        "180°",
+        "226°"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "partial_step",
+        "2": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "46° is one of them. Add all three.",
+        "1": "134° is its vertical angle alone.",
+        "2": "180° is a linear pair. Around a point is 360°."
+      },
+      "explanation": "The four angles around a point add to 360°: 360 - 134 = 226°. (They are 46°, 134° and 46°.)"
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s01-mastery-isosceles",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "In an isosceles triangle, the vertex angle is 3 times as large as each base angle. What is the vertex angle?",
+      "choices": [
+        "36°",
+        "108°",
+        "60°",
+        "135°"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_step",
+        "2": "wrong_quantity",
+        "3": "arithmetic_error"
+      },
+      "feedback": {
+        "0": "36° is a base angle.",
+        "2": "60° would make it equilateral.",
+        "3": "b + b + 3b = 5b, not 4b."
+      },
+      "explanation": "Base angles b, b and vertex 3b: 5b = 180, b = 36, so the vertex is 108°."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s01-mastery-linear-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Two angles form a linear pair. One measures (6x - 4)° and the other measures (2x + 8)°. What is the value of x?",
+      "spr_answers": [
+        "22"
+      ],
+      "explanation": "A linear pair adds to 180°: 8x + 4 = 180, so x = 22."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Same-side interior angles: equal or supplementary?",
+      "back": "Supplementary: they add to 180°"
+    },
+    {
+      "front": "Triangle with 90° and 35°. Third angle?",
+      "back": "55°"
+    },
+    {
+      "front": "Exterior angle with far angles 40° and 70°?",
+      "back": "110°"
+    },
+    {
+      "front": "Vertical angles are...",
+      "back": "Equal"
+    },
+    {
+      "front": "Isosceles, vertex 100°. Each base angle?",
+      "back": "40°"
+    }
+  ]
+}
