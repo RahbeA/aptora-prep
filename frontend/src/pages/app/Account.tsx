@@ -336,7 +336,7 @@ function SettingsBody() {
           </div>
         </Card>
 
-        <PrivacyCard deletes="your progress, notes, Ask Ace chats and parent connections" />
+        <PrivacyCard deletes="your progress, notes and parent connections" />
 
         <Card title="Accessibility" id="accessibility">
           <div>
