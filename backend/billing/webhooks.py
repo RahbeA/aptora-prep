@@ -94,8 +94,8 @@ def _owner(obj):
             return None, "orphan"
         row, _ = Subscription.objects.select_for_update().get_or_create(user_id=uid)
         # The customer must be the one Checkout was made with (always created first and stored on the row),
-        # or, for B2, the paying parent's own customer.
-        if row.stripe_customer_id != customer and not _paid_by_parent(obj, customer):
+        # or, for B2, the paying parent's own customer. An empty customer never matches.
+        if not customer or (row.stripe_customer_id != customer and not _paid_by_parent(obj, customer)):
             return None, "mismatch"
         return row, ""
     if customer:
@@ -182,9 +182,13 @@ def _checkout(kind, obj):
         row.stripe_customer_id = str(obj["customer"])[:64]  # the student's own customer, never a parent's
     if obj.get("id") and obj["id"] == row.checkout_session_id:
         row.checkout_session_id, row.checkout_url, row.checkout_expires_at = "", "", None
-    if kind == "checkout.session.completed" and sub_id and not row.stripe_subscription_id:
-        # Records who the customer is. Pro itself comes from the subscription events.
-        row.stripe_subscription_id = sub_id
+    current = row.stripe_subscription_id
+    ended = not current or row.status in GONE or EndedSubscription.objects.filter(stripe_subscription_id=current).exists()
+    if kind == "checkout.session.completed" and sub_id and sub_id != current and ended:
+        # Records the new subscription (a first one, or a returning subscriber's after the old one ended), so the
+        # Checkout guard sees it straight away. Pro itself comes from the subscription events.
+        row.stripe_subscription_id, row.status, row.last_event_at = sub_id, "", 0
+        row.payer = None  # whoever paid for the ended one; the new Checkout says who pays now
         _set_payer(row, obj)
     row.save()
     return "applied"
@@ -198,9 +202,9 @@ def _subscription(kind, obj, created_at):
         EndedSubscription.objects.get_or_create(stripe_subscription_id=sub_id)
     elif sub_id and EndedSubscription.objects.filter(stripe_subscription_id=sub_id).exists():
         return "ignored"  # canceled is final, whatever order or second the events arrive in
-    if row is None and why == "mismatch" and sub_id and status not in GONE:
+    if row is None and why == "mismatch" and obj.get("customer") and sub_id and status not in GONE:
         # Ours (it carries our marker) and names our user, but someone else's customer: a second payment for
-        # the same student. Cancel it; the refund is made by hand.
+        # the same student. Cancel it; the refund is made by hand. (No customer at all: nobody paid; ignored.)
         _cancel_or_retry(sub_id)
         _audit("billing.duplicate_canceled", _user_id(obj), {"canceled": sub_id, "why": "other customer", "needs_refund": True})
         _tell_payer(_meta_id(obj, "payer_id") or _user_id(obj))
@@ -241,5 +245,13 @@ def _subscription(kind, obj, created_at):
     _set_payer(row, obj)
     row.save()
     if status not in GONE and not get_user_model().objects.filter(pk=row.user_id, is_active=True).exists():
-        _audit("billing.inactive_payer", row.user_id, {"subscription": row.stripe_subscription_id, "status": status})
+        # Once per state: the first event seen while the account is inactive, then only when the subscription or
+        # its status changes (not on every renewal or retry).
+        after = {"subscription": row.stripe_subscription_id, "status": status}
+        from ops.models import AuditEvent
+
+        last = (AuditEvent.objects.filter(action="billing.inactive_payer", target_type="user", target_id=str(row.user_id))
+                .order_by("-id").values_list("after", flat=True).first())
+        if last != after:
+            _audit("billing.inactive_payer", row.user_id, after)
     return "applied"
