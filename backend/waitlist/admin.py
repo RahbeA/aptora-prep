@@ -32,6 +32,7 @@ EXPORT_FIELDS = [
     "source_content",
     "source_score",
     "created_at",
+    "founding_100",  # computed (waitlist/founding.py): exported for reference, never imported
 ]
 
 
@@ -58,9 +59,11 @@ class WaitlistSignupAdmin(admin.ModelAdmin):
         "series",
         "ep",
         "signup_location",
+        "founding_100",
         "created_at",
     ]
-    list_filter = ["source_content", "role", "utm_source", "series", "signup_location", "created_at"]
+    readonly_fields = ["founding_100", "account"]
+    list_filter = ["founding_100", "source_content", "role", "utm_source", "series", "signup_location", "created_at"]
     search_fields = ["email", "first_name"]
     actions = [export_csv]
     change_list_template = "admin/waitlist/waitlistsignup/change_list.html"

@@ -11,7 +11,9 @@ export type Prefs = {
 };
 export type User = { first_name: string; name: string; email: string; role: Role | null; grade: string; email_verified: boolean; joined: string; prefs: Prefs;
   /** False for accounts made with Google that haven't set a password. */ has_password: boolean; google: boolean;
-  /** Made before the age gate: asked once after login for birth month/year and terms. */ needs_details?: boolean };
+  /** Made before the age gate: asked once after login for birth month/year and terms. */ needs_details?: boolean;
+  /** Has Pro. Today only through Founding 100 (first 100 waitlist signups, matched by verified email). */ pro?: boolean;
+  founding_100?: boolean };
 /** Birth month (1-12) and year, asked at signup. Anyone who may be under 13 is turned away. */
 export type Birth = { birth_month: number | null; birth_year: number | null };
 

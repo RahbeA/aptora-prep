@@ -7,6 +7,7 @@ from django.utils import timezone
 
 from . import prefs as prefs_mod
 from .consent import BirthSerializer, TERMS_VERSION
+from .entitlements import has_pro
 from .models import Profile
 
 User = get_user_model()
@@ -31,6 +32,8 @@ def user_payload(user):
         "google": hasattr(user, "google_identity"),
         # Accounts made before the age gate are asked once, after login, for birth month/year and terms.
         "needs_details": bool(profile and profile.needs_details),
+        "pro": has_pro(user),
+        "founding_100": bool(profile and profile.founding_100),
     }
 
 

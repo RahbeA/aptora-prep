@@ -569,7 +569,7 @@ Lanes add one line here when they need a change in files another lane owns: `dat
 
 | Date | From | To | Request | Status |
 |---|---|---|---|---|
-| 2026-12-17 | Lane 0 (F1) | Lane 3 | `backend/waitlist/notify.py` posts to Resend directly and skips the ops email kill switch (`ops.mail.SwitchableBackend`): send through Django's mail backend. | Open |
+| 2026-12-17 | Lane 0 (F1) | Lane 3 | `backend/waitlist/notify.py` posts to Resend directly and skips the ops email kill switch (`ops.mail.SwitchableBackend`): send through Django's mail backend. | Done in A5 PR (`deliver` now uses `send_mail`) |
 | 2026-12-17 | Lane 0 (F1 review) | Lane 4 | Canonical URLs lost main's trailing slash (`/actillion/`, `/diagnostics/math/` now canonicalize without it; both still 200). Pick one form and 301 the other in `spa_page`. | Open |
 | 2026-12-17 | Lane 0 (F1 review) | Rahbe / deploy | Confirm `SITE_URL` is set in Railway: the merged default is the apex `https://aptoraprep.com` (main's was `www`). | Open |
 | 2026-12-17 | Lane 5 | Lane 2 | K0 `import_course_map`: read `content/course-map/course-map.csv` (271 skills, 51 units) and `prerequisites.csv` (214 edges, `hard`/`soft`). `Skill.code` = `skill_id`, `Skill.test` = `test` (`ACT`, `SAT` or `BOTH`). A `BOTH` skill belongs to both courses: `BOTH-ENG`/`BOTH-READ` go in the SAT Reading and Writing course, `BOTH-MATH` in the SAT Math course. Units need `unit_id`, `unit_title` and an order. `U00` is each section's strategy unit and opens the section; `BOTH-MATH-U00` (Desmos Playbook) opens Math in both courses. Upsert on `skill_id`; never key on title or slug. | Open |

@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 
@@ -30,6 +31,13 @@ class WaitlistSignup(models.Model):
     source_content = models.CharField(max_length=40, blank=True, db_index=True)
     # Their result on that content, e.g. "7/10".
     source_score = models.CharField(max_length=20, blank=True)
+
+    # Founding 100 (A5): set by waitlist/founding.py, never removed. Grants permanent Pro to the
+    # account that verifies this email. `account` is that account, once matched.
+    founding_100 = models.BooleanField(default=False, db_index=True)
+    account = models.OneToOneField(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="waitlist_signup"
+    )
 
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
 

@@ -3,20 +3,19 @@
 Configured entirely by environment variables, so nothing personal lives in the repo:
 
 - WAITLIST_NOTIFY_EMAILS: comma-separated addresses to alert. Empty means no alerts.
-- RESEND_API_KEY: sends through Resend's HTTP API (works on Railway, which blocks SMTP
-  on its free and hobby plans).
 - WAITLIST_NOTIFY_FROM: the sender, e.g. "Aptora <waitlist@aptoraprep.com>". Its domain
   must be verified in Resend.
-- Without RESEND_API_KEY, Django's own email settings (EMAIL_HOST etc.) are used if set.
+- Mail goes through Django's backend (Resend when RESEND_API_KEY is set), which honours the
+  ops email kill switch.
+
+Also sends the person who joined a confirmation email (from DEFAULT_FROM_EMAIL).
 
 Sending runs on a background thread after the signup is saved, so a slow or failing
 email provider never slows down or breaks a signup.
 """
 
-import json
 import logging
 import threading
-import urllib.request
 
 from django.conf import settings
 from django.core.mail import send_mail
@@ -25,9 +24,6 @@ from django.db import connection, transaction
 from django.utils import timezone
 
 logger = logging.getLogger(__name__)
-
-RESEND_URL = "https://api.resend.com/emails"
-
 
 def _one_line(value, limit=120):
     return " ".join(str(value or "").split())[:limit]
@@ -106,28 +102,40 @@ def build_message(signup):
 
 
 def deliver(subject, body, recipients, html=None):
-    api_key = getattr(settings, "RESEND_API_KEY", "")
-    sender = settings.WAITLIST_NOTIFY_FROM
-    if api_key:
-        payload = json.dumps(
-            {"from": sender, "to": recipients, "subject": subject, "text": body, "html": html}
-        ).encode()
-        request = urllib.request.Request(
-            RESEND_URL,
-            data=payload,
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json",
-                "User-Agent": "aptora-waitlist",
-            },
-            method="POST",
+    """Send through Django's mail backend (ops.mail.SwitchableBackend), so the Control page's email
+    switch and failure logging apply. With RESEND_API_KEY set, that backend sends through Resend."""
+    send_mail(subject, body, settings.WAITLIST_NOTIFY_FROM, recipients, html_message=html)
+
+
+def confirmation_message(signup):
+    """Returns (subject, plain text body, HTML body) for the person who joined."""
+    name = _one_line(signup.first_name, 80) or "there"
+    subject = "You're on the Aptora waitlist"
+    paragraphs = ["Thanks for joining the Aptora waitlist. We'll email you when Aptora opens."]
+    if signup.founding_100:
+        paragraphs.append(
+            "You're one of our first 100 signups, so you'll get Aptora Pro free for good. "
+            "Create your account with this email address to claim it."
         )
-        with urllib.request.urlopen(request, timeout=10) as response:
-            response.read()
-    elif getattr(settings, "EMAIL_HOST", ""):
-        send_mail(subject, body, sender, recipients, html_message=html)
-    else:
-        logger.warning("Waitlist alert not sent: set RESEND_API_KEY or EMAIL_HOST")
+    paragraphs.append("If you didn't sign up, you can ignore this email.")
+    text = f"Hi {name},\n\n" + "\n\n".join(paragraphs) + "\n"
+    html = render_to_string(
+        "waitlist/email/confirmation.html",
+        {"subject": subject, "name": name, "paragraphs": paragraphs, "site_url": settings.SITE_URL.rstrip("/")},
+    )
+    return subject, text, html
+
+
+def _confirm(signup_id):
+    from .models import WaitlistSignup
+
+    try:
+        signup = WaitlistSignup.objects.get(pk=signup_id)
+        subject, text, html = confirmation_message(signup)
+        send_mail(subject, text, settings.DEFAULT_FROM_EMAIL, [signup.email], html_message=html)
+    except Exception as exc:
+        # The type only: the message could quote the address.
+        logger.warning("Waitlist confirmation email failed for signup %s: %s", signup_id, type(exc).__name__)
 
 
 def _send(signup_id):
@@ -141,22 +149,26 @@ def _send(signup_id):
         logger.exception("Waitlist alert email failed for signup %s", signup_id)
 
 
+def _send_all(signup_id):
+    _confirm(signup_id)
+    if settings.WAITLIST_NOTIFY_EMAILS:
+        _send(signup_id)
+
+
 def _send_in_thread(signup_id):
     try:
-        _send(signup_id)
+        _send_all(signup_id)
     finally:
         # Each thread gets its own database connection; release it instead of leaving it open.
         connection.close()
 
 
 def notify_new_signup(signup):
-    """Queue an alert for a brand-new signup. Never raises."""
-    if not settings.WAITLIST_NOTIFY_EMAILS:
-        return
+    """After a brand-new signup commits: confirm to the person, and alert the team if configured. Never raises."""
 
     def start():
         if getattr(settings, "WAITLIST_NOTIFY_SYNC", False):
-            _send(signup.pk)
+            _send_all(signup.pk)
         else:
             threading.Thread(target=_send_in_thread, args=(signup.pk,), daemon=True).start()
 

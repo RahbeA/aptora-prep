@@ -8,6 +8,7 @@ from rest_framework.views import APIView
 
 from accounts import attribution
 
+from .founding import assign as assign_founding
 from .models import WaitlistSignup
 from .notify import notify_new_signup
 from .serializers import WaitlistSignupSerializer
@@ -61,6 +62,7 @@ class WaitlistSignupView(APIView):
         # get_or_create is safe against double clicks thanks to the unique constraint.
         signup, created = WaitlistSignup.objects.get_or_create(email=email, defaults=fields)
         if created:
+            assign_founding()
             notify_new_signup(signup)
         else:
             # Fill in blanks only, so the first role and first content source are kept.

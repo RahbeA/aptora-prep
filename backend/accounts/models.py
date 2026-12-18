@@ -34,6 +34,8 @@ class Profile(models.Model):
     birth_year = models.PositiveSmallIntegerField(null=True, blank=True)
     terms_accepted_at = models.DateTimeField(null=True, blank=True)
     terms_version = models.CharField(max_length=32, blank=True)
+    # Founding 100 (A5): set once this account's verified email matches a flagged waitlist row. Never removed.
+    founding_100 = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     @property
