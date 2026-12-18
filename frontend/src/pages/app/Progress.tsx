@@ -176,6 +176,7 @@ function ScoreTrack({ d }: { d: ProgressData }) {
         <div className="flex flex-col gap-1.5">
           <span className="text-xs font-bold tracking-[0.08em] text-[#93c5fd]">{d.exam === "act" ? "YOUR APTORA SCORE" : "PRACTICE SCORE RANGE"}</span>
           <span className="font-display text-[clamp(44px,6vw,64px)] font-extrabold leading-none tracking-[-0.03em] tabular-nums">{d.exam === "act" ? (s.score ?? s.now) : `${s.low}–${s.high}`}</span>
+          <span className="text-[13px] text-slate-300">From your {d.exam_label} diagnostic{s.count > 1 ? "s" : ""}, latest {fmtDate(d.tests[0]?.date ?? s.start_date, { month: "short", day: "numeric" })}</span>
         </div>
         {s.count > 1 && (
           <div className="flex flex-col gap-1 text-right">
