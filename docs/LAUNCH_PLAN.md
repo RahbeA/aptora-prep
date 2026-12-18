@@ -311,3 +311,6 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · L5-lessons · #53 · Next ranked draft lessons (ACT English U03 and BOTH/ACT Reading), 83 keys solved twice; every invented study carries the made-up note.
 - 2026-12-18 · decision · — · Daily plan budget is max(remaining minutes, 10) until the goal is met, then the plan is empty (next-up still offers one optional pick); strategy lessons stay available in test week; content feedback = the weekly item/lesson stats job and ops page (orchestrator).
 - 2026-12-18 · decision · — · The predicted ACT score card stays hidden until the student has taken the ACT diagnostic (orchestrator).
+- 2026-12-18 · F8 · #39 · Scheduled jobs (digests and Actillion) run via run_cron with per-job advisory locks, catch-up windows for missed sends, failed sends mark the run failed; migrate --check --plan in cron.sh.
+- 2026-12-18 · F7b · #54 · Cutover runbook polish: rehearsal refuses a busy port and only stops its own server; crosswalk runs last in start.sh.
+- 2026-12-18 · decision · — · Ask Ace (the in-app AI tutor nav and page) is hidden for launch, since the AI tutor comes after launch; copy no longer mentions tutor chats (orchestrator).
