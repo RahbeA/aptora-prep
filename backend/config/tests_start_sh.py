@@ -1,0 +1,94 @@
+"""deploy/start.sh: what runs, in what order, and which failures stop the boot. Uses fake python/gunicorn."""
+import shutil
+import stat
+import subprocess
+import tempfile
+from pathlib import Path
+
+from django.conf import settings
+from django.test import SimpleTestCase
+
+START = Path(settings.BASE_DIR).parent / "deploy" / "start.sh"
+
+FAKE_PYTHON = """#!/bin/sh
+# Records "manage.py <args>"; fails for any command named in $FAIL; lists $COMMANDS for `help --commands`.
+echo "$*" >> "$CALLS"
+if [ "$2" = "help" ]; then printf '%s\\n' $COMMANDS; exit 0; fi
+for f in $FAIL; do [ "$2" = "$f" ] && exit 1; done
+exit 0
+"""
+FAKE_GUNICORN = """#!/bin/sh
+echo "gunicorn $*" >> "$CALLS"
+"""
+
+
+class StartScriptTests(SimpleTestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        bin_dir = self.tmp / "bin"
+        bin_dir.mkdir()
+        for name, body in (("python", FAKE_PYTHON), ("gunicorn", FAKE_GUNICORN)):
+            p = bin_dir / name
+            p.write_text(body)
+            p.chmod(p.stat().st_mode | stat.S_IEXEC)
+        (self.tmp / "backend").mkdir()
+        self.calls = self.tmp / "calls.txt"
+        self.env = {
+            "PATH": f"{bin_dir}:/usr/bin:/bin", "CALLS": str(self.calls), "APP_BACKEND": str(self.tmp / "backend"),
+            "COMMANDS": "migrate load_content", "FAIL": "",
+        }
+
+    def start(self, **env):
+        r = subprocess.run(["sh", str(START)], env={**self.env, **env}, capture_output=True, text=True)
+        calls = [line.split(" ", 1)[1] if line.startswith("manage.py") else line
+                 for line in self.calls.read_text().splitlines()] if self.calls.exists() else []
+        return r, calls
+
+    def test_normal_boot_order(self):
+        r, calls = self.start()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(calls[:6], ["migrate --noinput", "createcachetable", "load_content", "load_act_forms",
+                                     "load_act_diagnostic", "load_sat_diagnostic"])
+        self.assertTrue(calls[-1].startswith("gunicorn config.wsgi"))
+        self.assertFalse(any(c.startswith(("import_course_map", "apply_skill_crosswalk")) for c in calls))
+
+    def test_a_failing_content_step_does_not_stop_the_boot(self):
+        r, calls = self.start(FAIL="load_act_forms")
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("STARTUP WARNING: 'manage.py load_act_forms' failed", r.stderr)
+        self.assertIn("load_sat_diagnostic", calls)
+        self.assertTrue(calls[-1].startswith("gunicorn"))
+
+    def test_a_failing_migrate_stops_the_boot(self):
+        r, calls = self.start(FAIL="migrate")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertFalse(any(c.startswith("gunicorn") for c in calls))
+
+    def test_course_map_importers_run_when_present_and_never_block(self):
+        content = self.tmp / "content" / "videos"
+        content.mkdir(parents=True)
+        (content / "manifest.csv").write_text("video_id\n")
+        r, calls = self.start(COMMANDS="migrate import_course_map apply_skill_crosswalk import_video_manifest",
+                              FAIL="apply_skill_crosswalk")
+        self.assertEqual(r.returncode, 0)
+        i = calls.index("import_course_map")
+        self.assertEqual(calls[i:i + 3], ["import_course_map", "apply_skill_crosswalk", "import_video_manifest"])
+        self.assertGreater(i, calls.index("load_sat_diagnostic"))
+        self.assertIn("STARTUP WARNING: 'manage.py apply_skill_crosswalk' failed", r.stderr)
+
+    def test_video_manifest_needs_its_file(self):
+        _, calls = self.start(COMMANDS="import_course_map apply_skill_crosswalk import_video_manifest")
+        self.assertIn("import_course_map", calls)
+        self.assertNotIn("import_video_manifest", calls)
+
+    def test_skip_content_import(self):
+        _, calls = self.start(COMMANDS="import_course_map", SKIP_CONTENT_IMPORT="1")
+        self.assertNotIn("import_course_map", calls)
+
+    def test_cutover_hold_touches_nothing(self):
+        r, calls = self.start(CUTOVER_HOLD="1")
+        self.assertEqual(r.returncode, 0)
+        self.assertEqual(len(calls), 1)
+        self.assertTrue(calls[0].startswith("gunicorn config.wsgi"))
+

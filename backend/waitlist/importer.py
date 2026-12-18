@@ -14,6 +14,7 @@ from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 
 from .admin_csv import unguard
+from .founding import assign as assign_founding
 from .models import WaitlistSignup
 
 TEXT_FIELDS = [
@@ -133,5 +134,6 @@ def import_signups(raw: bytes) -> ImportResult:
         obj.created_at = when
     WaitlistSignup.objects.bulk_update(objs, ["created_at"], batch_size=500)
     result.added = len(objs)
+    assign_founding()  # an import can bring in earlier signups while Founding 100 spots are open
     return result
 

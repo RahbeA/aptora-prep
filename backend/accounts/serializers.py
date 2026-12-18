@@ -6,6 +6,8 @@ from rest_framework import serializers
 from django.utils import timezone
 
 from . import prefs as prefs_mod
+from .consent import BirthSerializer, TERMS_VERSION
+from .entitlements import has_pro
 from .models import Profile
 
 User = get_user_model()
@@ -28,6 +30,11 @@ def user_payload(user):
         "prefs": prefs_mod.effective(profile),
         "has_password": user.has_usable_password(),
         "google": hasattr(user, "google_identity"),
+        # Accounts made before the age gate are asked once, after login, for birth month/year and terms.
+        "needs_details": bool(profile and profile.needs_details),
+        "needs_birth": bool(profile and profile.birth_year is None),
+        "pro": has_pro(user),
+        "founding_100": bool(profile and profile.founding_100),
     }
 
 
@@ -39,7 +46,7 @@ def check_password_strength(password, user=None):
     return password
 
 
-class SignupSerializer(serializers.Serializer):
+class SignupSerializer(BirthSerializer):
     role = serializers.ChoiceField(choices=Profile.Role.choices)
     first_name = serializers.CharField(max_length=80, trim_whitespace=True)
     email = serializers.EmailField(max_length=254)
@@ -59,6 +66,7 @@ class SignupSerializer(serializers.Serializer):
         return value
 
     def validate(self, data):
+        data = super().validate(data)
         if data["role"] == Profile.Role.STUDENT and not data.get("grade"):
             raise serializers.ValidationError({"grade": "Choose your grade."})
         if data["role"] == Profile.Role.PARENT:
@@ -74,8 +82,36 @@ class SignupSerializer(serializers.Serializer):
         user = User.objects.create_user(
             username=data["email"], email=data["email"], password=data["password"], first_name=data["first_name"]
         )
-        Profile.objects.create(user=user, role=data["role"], grade=data.get("grade", ""))
+        Profile.objects.create(user=user, role=data["role"], grade=data.get("grade", ""), **consent_fields(data))
         return user
+
+
+def consent_fields(data):
+    """Birth month and year plus terms acceptance for a new profile (age already checked)."""
+    return {"birth_month": data["birth_month"], "birth_year": data["birth_year"],
+            "terms_accepted_at": timezone.now(), "terms_version": TERMS_VERSION}
+
+
+class DetailsSerializer(BirthSerializer):
+    """Birth month and year plus terms acceptance for an account made before A2."""
+
+    agree = serializers.BooleanField()
+
+    def validate_agree(self, value):
+        if not value:
+            raise serializers.ValidationError("Please accept the terms to continue.")
+        return value
+
+
+class TermsSerializer(serializers.Serializer):
+    """Terms acceptance only, when birth details are already stored."""
+
+    agree = serializers.BooleanField()
+
+    def validate_agree(self, value):
+        if not value:
+            raise serializers.ValidationError("Please accept the terms to continue.")
+        return value
 
 
 class LoginSerializer(serializers.Serializer):
@@ -148,7 +184,7 @@ class PasswordChangeSerializer(serializers.Serializer):
         return data
 
 
-class GoogleSignupSerializer(serializers.Serializer):
+class GoogleSignupSerializer(BirthSerializer):
     """The extra details a brand-new Google user picks before their account is created."""
 
     role = serializers.ChoiceField(choices=Profile.Role.choices)
@@ -162,6 +198,7 @@ class GoogleSignupSerializer(serializers.Serializer):
         return value
 
     def validate(self, data):
+        data = super().validate(data)
         if data["role"] == Profile.Role.STUDENT and not data.get("grade"):
             raise serializers.ValidationError({"grade": "Choose your grade."})
         if data["role"] == Profile.Role.PARENT:
