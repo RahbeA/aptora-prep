@@ -281,3 +281,6 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · decision · — · Founding 100 spots never reopen once 100 are granted; a late-imported earlier row gets none (the cutover copies the whole waitlist first) (orchestrator).
 - 2026-12-18 · decision · — · Waitlist confirmation emails launch without double opt-in, with no marketing content and the per-IP throttle kept (orchestrator).
 - 2026-12-18 · L5-p1-specs · #25 · 76 priority-1 video specs plus an originality scanner against the practice forms; facts sourced to act.org in `content/videos/facts.md`; specs stay drafts.
+- 2026-12-18 · P0-log · #36 · Overnight report and Dec 18 progress log.
+- 2026-12-18 · P1b · #26 · Remaining false claims removed site-wide (SAT lessons, Science/Writing, SAT full-length); goal 0 no longer reads as met or NaN%.
+- 2026-12-18 · decision · — · Lane 4's queue is empty, so it drafts ACT Math lessons from rank 64; Lane 5 keeps English and Reading (orchestrator).
