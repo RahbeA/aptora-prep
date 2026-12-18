@@ -169,6 +169,13 @@ jobs:
         run: >-
           npx playwright test course-ui --project=chromium
           --grep "every question kind|one goal per simulator|1280.*one round of (A or B|Beat Ace)$"
+      # Marketing copy (no trial, Pro $25, Founding 100, Kentucky banner) at 1280 and 375; first-touch attribution
+      # on the waitlist and account signup paths (reads rows back with manage.py shell, same DATABASE_URL); the
+      # dashboard home hub on the seeded demo student. One retry: a test that only passes on retry is reported
+      # as "flaky" in the log, so flakes are visible without blocking merges.
+      - name: Marketing, attribution and home hub
+        working-directory: frontend
+        run: npx playwright test marketing attribution home-hub --project=chromium --retries=1
       - name: Server logs on failure
         if: failure()
         run: cat "$RUNNER_TEMP/django.log" "$RUNNER_TEMP/vite.log"
