@@ -744,11 +744,12 @@ class Round3Tests(Base):
             self.assertEqual(m[stripe_api.ENV_KEY], stripe_api.env_marker())
 
     def test_events_without_our_marker_are_never_applied_or_canceled(self):
-        for i, marker in enumerate((None, "production|https://aptoraprep.com", "")):
+        for i, marker in enumerate((None, "elsewhere|https://staging.example.test", "")):
             for kind in ("customer.subscription.updated", "customer.subscription.created"):
                 ev = sub_event(self.user, eid=f"e{i}{kind}", kind=kind)
                 ev["data"]["object"]["metadata"] = {"user_id": str(self.user.pk)}
                 if marker is not None:
+                    self.assertNotEqual(marker, stripe_api.env_marker())
                     ev["data"]["object"]["metadata"][stripe_api.ENV_KEY] = marker
                 self.assertEqual(self.hook(ev).json()["result"], "ignored")
             orphan = sub_event(self.user, eid=f"o{i}")
