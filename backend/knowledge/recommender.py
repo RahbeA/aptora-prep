@@ -7,24 +7,15 @@ Order of decisions:
 2. **Full-length test (ACT, once the T1 runner is live).** One in progress: finish it. Otherwise one is due when
    the test date is within FULL_LENGTH_WINDOW_DAYS and the last full-length was FULL_LENGTH_EVERY_DAYS or more
    ago (or never), and the test is at least FULL_LENGTH_MIN_DAYS_LEFT days away.
-3. **Ranked candidates**, by predicted-point gain (`predictor.gains`, composite points on the ACT reference
-   form). Without a reference form (the SAT today) they rank by weakness instead and the sentence names no
-   number. Candidates:
-   - **Skill work** for each skill under Proficient (p_known < 0.7). A skill whose hard prerequisite is weak
-     (< 0.4) is replaced by that prerequisite, walking down until the prerequisites are met; the prerequisite
-     inherits the dependent's gain when that is larger. The action is the first that exists: an unfinished
-     lesson for the skill (none in the last TEST_WEEK_DAYS before the test), a published video in an existing
-     lesson, a `ready` game (never `needs_wiring` or planned ones), then skill practice. A skill with none of
-     these is skipped.
-   - **Mistake review**, when review items are due today. Gain: the largest gain among their skills.
-   - **Timed set**, for a section flagged `pacing_too_slow`, `blanks_left` or `passage_time_overrun`. Gain:
-     the points the section loses to the share of items that pacing costs (`predictor.gains()["pace"]`).
-   Candidates that don't fit today's remaining daily-goal minutes (at least MIN_SLOT_MINUTES) rank after
-   those that do.
+3. **Ranked candidates**, valued at predicted points x (1 - p_known) (points: `predictor.gains`, composite points
+   on the ACT reference form; without a reference form points count as 1). Habit fixes for behavior flags
+   (strategy units, DESMOS videos) go first; then skill work by the state ladder in `_skill_action`, mistake
+   review and pacing timed sets. Full rules: docs/knowledge-model.md section 8.
 """
 import math
 from dataclasses import dataclass, field
 
+from django.db.models import Max
 from django.urls import Resolver404, resolve
 from django.utils import timezone
 
@@ -32,7 +23,11 @@ from . import bkt, content, predictor
 from .behavior import PASSAGE_RATIO, behavior_flags
 from .services import WEAK_BELOW, blocking_prerequisites, p_known_map
 
-WORKING_BELOW = 0.7  # skills under Proficient are candidates
+WORKING_BELOW = 0.7  # Proficient; plan top-ups use skills under this
+CANDIDATE_BELOW = 0.95  # every skill short of Mastered is a candidate (valued at points x (1 - p_known))
+TIMED_FROM = 0.8  # from here a skill's next step is timed questions
+FAILING_CHECKS_MIN, FAILING_CHECKS_BELOW = 2, 0.5  # first-try lesson checks on a skill: at least 2, under half right
+SIMULATOR_MINUTES = 5
 PREREQ_DEPTH = 6  # how far down the hard-prerequisite graph to walk
 TEST_WEEK_DAYS = 7  # no new lessons this close to the test: review and timed work only
 FULL_LENGTH_WINDOW_DAYS = 56
@@ -50,7 +45,8 @@ ACT_RUNNER_URL = "/api/learning/act-tests/"  # T1's runner; full-length picks sw
 APP_SECTION = {("ACT", "ENG"): "act-english", ("ACT", "MATH"): "act-math", ("ACT", "READ"): "act-reading",
                ("ACT", "SCI"): "act-science", ("SAT", "RW"): "sat-rw", ("SAT", "MATH"): "sat-math"}
 SECTION_NAME = {"ENG": "English", "MATH": "Math", "READ": "Reading", "SCI": "Science", "RW": "Reading and Writing"}
-KIND_ORDER = ("diagnostic", "full_length", "review", "timed_set", "lesson", "video", "game", "practice")
+KIND_ORDER = ("diagnostic", "full_length", "strategy", "review", "timed_set", "lesson", "video", "simulator", "game",
+              "practice")
 
 
 @dataclass
@@ -194,34 +190,65 @@ def _full_length(ctx):
 
 
 class Catalog:
-    """What exists to assign, loaded once per call: live lessons, published videos, ready games and the
-    legacy skills that have practice questions."""
+    """What exists to assign, and what the student has done with it, loaded once per call."""
 
-    def __init__(self, user):
-        from learning.models import LessonProgress, Lesson, Question, Video
+    def __init__(self, user, test=None):
+        from learning.models import Answer, GameRound, Lesson, LessonProgress, Question, Video
         from learning.practice import in_practice_pool
 
         self.lessons = {}  # slug -> Lesson (live only; archived lessons don't exist for students)
         self.by_skill = {}  # course-map code or legacy slug -> [lesson slug, ...]
-        for lesson in Lesson.objects.select_related("chapter").prefetch_related("skills").order_by("order", "id"):
+        self.strategy = []  # lessons that fix a behavior (Lesson.behaviors or their unit's behaviors)
+        for lesson in (Lesson.objects.select_related("chapter__domain").prefetch_related("skills")
+                       .order_by("order", "id")):
             self.lessons[lesson.slug] = lesson
             for s in lesson.skills.all():
                 for key in filter(None, (getattr(s, "code", None), s.slug)):
                     self.by_skill.setdefault(key, []).append(lesson.slug)
+            if self.behaviors_of(lesson):
+                self.strategy.append(lesson)
         progress = LessonProgress.objects.filter(user=user, lesson__slug__in=self.lessons)
         self.completed = set(progress.filter(completed_at__isnull=False).values_list("lesson__slug", flat=True))
         self.started = set(progress.values_list("lesson__slug", flat=True))
         self.videos = {}  # course-map code -> [(Video, lesson slug)] for published videos in an existing lesson
+        self.desmos = []  # [(Video, lesson slug)] published DESMOS-type videos
         for v in (Video.objects.filter(status=Video.Status.PUBLISHED).exclude(mux_playback_id="")
-                  .prefetch_related("skills")):
+                  .prefetch_related("skills").order_by("priority", "video_id")):
             lesson = next((s for s in v.lesson_slugs or [] if s in self.lessons), None)
-            if lesson:
-                for s in v.skills.all():
-                    if s.code:
-                        self.videos.setdefault(s.code, []).append((v, lesson))
+            if not lesson:
+                continue
+            if v.type == Video.Type.DESMOS:
+                self.desmos.append((v, lesson))
+            for s in v.skills.all():
+                if s.code:
+                    self.videos.setdefault(s.code, []).append((v, lesson))
         legacy = {slug for code in content.skills() for slug in content.legacy_skills(code)}
         self.practice = set(Question.objects.filter(in_practice_pool(), skill__slug__in=legacy)
                             .values_list("skill__slug", flat=True).distinct())
+
+        # Lesson checks (first attempt per question) and the last practice answer, per course-map skill.
+        self.checks, self.last_practice, seen = {}, {}, set()
+        answers = (Answer.objects.filter(user=user, source__in=(Answer.Source.LESSON, Answer.Source.PRACTICE))
+                   .select_related("question__skill__domain__section", "question__form_section__form",
+                                   "question__diagnostic_module__diagnostic")
+                   .order_by("created_at", "id"))
+        for a in answers:
+            tags = content.question_tags(a.question)
+            if tags is None:
+                continue
+            if a.source == Answer.Source.LESSON:
+                if a.question_id in seen:
+                    continue
+                seen.add(a.question_id)
+                n, right = self.checks.get(tags.primary, (0, 0))
+                self.checks[tags.primary] = (n + 1, right + bool(a.correct))
+            else:
+                self.last_practice[tags.primary] = a.created_at
+        self.last_game = dict(GameRound.objects.filter(user=user).values_list("game").annotate(last=Max("created_at")))
+
+    @staticmethod
+    def behaviors_of(lesson):
+        return set(lesson.behaviors or []) | set(getattr(lesson.chapter.domain, "behaviors", None) or [])
 
     def lessons_for(self, code):
         info = content.skill(code)
@@ -232,28 +259,97 @@ class Catalog:
             slugs.extend(s for s in self.by_skill.get(key, []) if s not in slugs)
         return [self.lessons[s] for s in slugs]
 
+    def checks_failing(self, code):
+        """(missed, answered) when the student's first-try lesson checks on this skill are failing, else None."""
+        n, right = self.checks.get(code, (0, 0))
+        if n >= FAILING_CHECKS_MIN and right / n < FAILING_CHECKS_BELOW:
+            return n - right, n
+        return None
 
-def _skill_action(ctx, catalog, code):
-    """The first assignable thing for a skill, as (kind, title, minutes, to, start) or None."""
+    def video(self, code, kind):
+        return next(((v, lesson) for v, lesson in self.videos.get(code, []) if v.type == kind), None)
+
+
+@dataclass
+class Action:
+    kind: str
+    title: str
+    minutes: int | None
+    to: str
+    start: dict | None = None
+    reason: str = ""  # set when the ladder step has its own reason; else the skill's reason is used
+
+
+def _video_action(video, lesson):
+    minutes = math.ceil(video.target_minutes) if video.target_minutes else None
+    return Action("video", f"Watch: {video.title}", minutes, f"/app/lessons/{lesson}")
+
+
+def _rotation(ctx, catalog, code, info):
+    """Practice and ready games for the skill, least recently used first (never used counts as oldest)."""
+    options = []
+    slug = next((s for s in content.legacy_skills(code) if s in catalog.practice), None)
+    if slug:
+        n = PRACTICE_ITEMS
+        options.append((catalog.last_practice.get(code), 0, Action(
+            "practice", f"Practice: {info.title}", practice_minutes(ctx.test, info, n), f"/app/practice?skill={slug}",
+            {"mode": "skill", "skill": slug, "length": n})))
+    for i, game in enumerate(content.ready_interactives(code, kind="game"), start=1):
+        options.append((catalog.last_game.get(game["id"]), i, Action(
+            "game", f"Play {game['name']}", GAME_MINUTES, f"/app/games/{game['id']}")))
+    options.sort(key=lambda o: (o[0] is not None, o[0] or 0, o[1]))
+    return [o[2] for o in options]
+
+
+def _skill_action(ctx, catalog, code, p):
+    """The ladder (LAUNCH_PLAN section 4) for one skill at p_known `p`, as an Action or None:
+    1. lesson checks failing on a lesson already started: the skill's EXP video, else a ready simulator;
+    2. a lesson in progress: finish it;
+    3. a lesson not started (under TIMED_FROM, not in the test week): the lesson;
+    4. under WEAK_BELOW: a WALK video, else the EXP video;
+    5. under TIMED_FROM: practice or a game, rotating;
+    6. from TIMED_FROM: a timed set on the skill's section.
+    Steps whose content doesn't exist are skipped."""
     info = content.skill(code)
     test_week = ctx.days_left is not None and ctx.days_left <= TEST_WEEK_DAYS
-    for lesson in catalog.lessons_for(code):
-        if lesson.slug in catalog.completed or (test_week and lesson.slug not in catalog.started):
-            continue
-        verb = "Finish" if lesson.slug in catalog.started else "Lesson"
-        return "lesson", f"{verb}: {lesson.title}", lesson.minutes, f"/app/lessons/{lesson.slug}", None
-    if not test_week:
-        for video, lesson in catalog.videos.get(code, []):
-            if lesson not in catalog.completed:
-                minutes = math.ceil(video.target_minutes) if video.target_minutes else None
-                return "video", f"Watch: {video.title}", minutes, f"/app/lessons/{lesson}", None
-    for game in content.ready_interactives(code, kind="game"):
-        return "game", f"Play {game['name']}", GAME_MINUTES, f"/app/games/{game['id']}", None
-    for slug in content.legacy_skills(code):
-        if slug in catalog.practice:
-            minutes = practice_minutes(ctx.test, info, PRACTICE_ITEMS)
-            return ("practice", f"Practice: {info.title}", minutes, f"/app/practice?skill={slug}",
-                    {"mode": "skill", "skill": slug, "length": PRACTICE_ITEMS})
+    lessons = catalog.lessons_for(code)
+    touched = [les for les in lessons if les.slug in catalog.started]
+    failing = catalog.checks_failing(code)
+    if failing and (touched or not lessons):
+        missed, n = failing
+        why = f"You missed {missed} of {n} lesson checks on {info.title}, so "
+        exp = catalog.video(code, "EXP")
+        if exp:
+            act = _video_action(*exp)
+            act.reason = why + "an explainer video is next."
+            return act
+        for sim in content.ready_interactives(code, kind="simulator", placement="lesson"):
+            les = next((les for les in lessons), None)
+            if les:
+                return Action("simulator", f"Try the {sim['name']} simulator", SIMULATOR_MINUTES,
+                              f"/app/lessons/{les.slug}", reason=why + "a simulator is next.")
+    for les in touched:
+        if les.slug not in catalog.completed:
+            return Action("lesson", f"Finish: {les.title}", les.minutes, f"/app/lessons/{les.slug}")
+    if p < TIMED_FROM and not test_week:
+        for les in lessons:
+            if les.slug not in catalog.started:
+                return Action("lesson", f"Lesson: {les.title}", les.minutes, f"/app/lessons/{les.slug}")
+    if p < WEAK_BELOW and not test_week:
+        for kind in ("WALK", "EXP"):
+            found = catalog.video(code, kind)
+            if found:
+                return _video_action(*found)
+    if p < TIMED_FROM:
+        options = _rotation(ctx, catalog, code, info)
+        return options[0] if options else None
+    section = info.section_on(ctx.test)
+    if (ctx.test, section) in APP_SECTION:
+        slug = APP_SECTION[(ctx.test, section)]
+        return Action("timed_set", f"Timed set: {ctx.test} {SECTION_NAME[section]}",
+                      practice_minutes(ctx.test, info, TIMED_SET_ITEMS), "/app/practice",
+                      {"mode": "timed", "subject": slug},
+                      reason=f"You're Proficient in {info.title}, so timed questions are next.")
     return None
 
 
@@ -276,42 +372,135 @@ def _ready_skill(code, known):
 
 
 def _skill_picks(ctx, catalog, known, gain):
-    """One pick per skill that can be worked on now. A prerequisite reached from a weak dependent keeps the
-    dependent (the most valuable one) for its sentence, and ranks by the larger of the two gains."""
-    targets = {}  # ready skill -> {"value", "dependent", "dep_value"}
+    """One pick per skill that can be worked on now, valued at points x (1 - p_known). A prerequisite reached
+    from a weak dependent keeps the dependent (the most valuable one) for its sentence, and ranks by the larger
+    of the two values. Timed sets are merged to one per section."""
+    targets = {}  # ready skill -> {"value", "dependent", "dep_points"}
     for code, info in content.skills().items():
-        if info.whole_test or not info.section_on(ctx.test) or known.get(code, bkt.P_INIT) >= WORKING_BELOW:
+        p = known.get(code, bkt.P_INIT)
+        if info.whole_test or not info.section_on(ctx.test) or p >= CANDIDATE_BELOW:
             continue
         target = _ready_skill(code, known)
-        t = targets.setdefault(target, {"value": gain(target), "dependent": None, "dep_value": None})
+        t = targets.setdefault(target, {"value": gain(target) * (1 - known.get(target, bkt.P_INIT)),
+                                        "dependent": None, "dep_points": None})
         if target != code:
-            value = gain(code)
+            value = gain(code) * (1 - p)
             t["value"] = max(t["value"], value)
-            if t["dependent"] is None or value > t["dep_value"]:
-                t["dependent"], t["dep_value"] = code, value
-    picks = []
+            if t["dependent"] is None or gain(code) > t["dep_points"]:
+                t["dependent"], t["dep_points"] = code, gain(code)
+    picks, timed = [], {}
     for code, t in targets.items():
-        action = _skill_action(ctx, catalog, code)
-        if action is None:
+        p = known.get(code, bkt.P_INIT)
+        act = _skill_action(ctx, catalog, code, p)
+        if act is None:
             continue
-        kind, title, minutes, to, start = action
-        picks.append(Pick(kind, title, "", minutes, to, start=start, skill=code, for_skill=t["dependent"],
-                          value=t["value"], extra={"p": known.get(code, bkt.P_INIT), "dep_value": t["dep_value"]}))
-    return picks
+        pick = Pick(act.kind, act.title, act.reason, act.minutes, act.to, start=act.start, skill=code,
+                    for_skill=t["dependent"], value=t["value"],
+                    extra={"p": p, "dep_points": t["dep_points"], "own_points": gain(code)})
+        if act.kind == "timed_set":
+            key = act.start["subject"]
+            if key not in timed or pick.value > timed[key].value:
+                timed[key] = pick
+            continue
+        picks.append(pick)
+    return picks + list(timed.values())
 
 
 def _skill_reason(pick, basis):
+    if pick.reason:
+        return pick.reason
     title = content.skill(pick.skill).title
     numbers = basis == "predicted_points"
     if pick.for_skill:
-        dep, dep_points = content.skill(pick.for_skill).title, pick.extra.get("dep_value") or 0
+        dep, dep_points = content.skill(pick.for_skill).title, pick.extra.get("dep_points") or 0
         if numbers and dep_points >= 0.05:
             return (f"{title} comes first: it's a prerequisite for {dep}, which could add {_points_text(dep_points)} "
                     f"to your predicted ACT composite.")
         return f"{title} comes first: it's a prerequisite for {dep}, and it isn't solid yet."
-    if numbers and pick.value >= 0.05:
-        return f"Mastering {title} could add {_points_text(pick.value)} to your predicted ACT composite."
+    own = pick.extra.get("own_points") or 0
+    if numbers and own >= 0.05:
+        return f"Mastering {title} could add {_points_text(own)} to your predicted ACT composite."
     return f"You haven't reached Proficient in {title} yet."
+
+
+# ---------- Behavior flags: strategy units and Desmos videos ----------
+
+DESMOS_FLAGS = ("desmos_underused", "desmos_overused")
+
+
+def _flag_share_and_reason(ctx, section, flag, detail, items):
+    """(share of the section's items the habit costs, one-sentence reason). The share only orders habit
+    fixes against each other and timed sets; see docs/knowledge-model.md section 8."""
+    where = f"{ctx.test} {SECTION_NAME.get(section, section)}"
+    if flag == "pacing_too_slow":
+        return 1 - 1 / detail["time_ratio"], f"Your recent {where} answers took {detail['time_ratio']:g} times the expected time."
+    if flag == "pacing_too_fast":
+        return ((1 - detail["accuracy"]) / 2,
+                f"Your recent {where} answers took {detail['time_ratio']:g} times the expected time, "
+                f"with {round(detail['accuracy'] * 100)}% correct.")
+    if flag == "blanks_left":
+        return detail["blanks"] / max(detail.get("items") or items, 1), \
+            f"You left {_plural(detail['blanks'], where + ' question')} blank in recent work."
+    if flag == "passage_time_overrun":
+        return ((1 - 1 / PASSAGE_RATIO) * detail["passages"] / max(detail["of"], 1),
+                f"You ran over time on {detail['passages']} of {detail['of']} recent {where} passages.")
+    if flag == "careless_errors":
+        return detail["misses"] / max(items, 1), \
+            f"You missed {detail['misses']} of {detail['items']} recent {where} questions on skills you know well."
+    if flag == "trap_prone":
+        code, n = max(detail["traps"].items(), key=lambda kv: (kv[1], kv[0]))
+        return n / max(items, 1), f"You picked the same trap answer {n} times in recent {where} work."
+    if flag == "desmos_underused":
+        return ((1 - detail["used_rate"]) * detail["items"] / max(items, 1) / 2,
+                f"You used Desmos on {round(detail['used_rate'] * 100)}% of recent {where} questions where it's a shortcut.")
+    if flag == "desmos_overused":
+        return (detail["used_rate"] * detail["items"] / max(items, 1) / 2,
+                f"You used Desmos on {round(detail['used_rate'] * 100)}% of recent {where} questions where it slows you down.")
+    return None
+
+
+def _strategy_for(ctx, catalog, flag, section):
+    """An unfinished strategy lesson that fixes `flag` on this test: the section's own unit first, then a
+    whole-test one."""
+    options = []
+    for les in catalog.strategy:
+        if flag not in catalog.behaviors_of(les) or les.slug in catalog.completed:
+            continue
+        domain = les.chapter.domain
+        test = getattr(domain, "test", "") or ""
+        if test and test not in (ctx.test, "BOTH"):
+            continue
+        same = (getattr(domain, "section_code", "") or "") == section
+        options.append((not same, les.slug not in catalog.started, les.order, les.slug, les))
+    return min(options)[-1] if options else None
+
+
+def _behavior_picks(ctx, catalog, flags, pace_gain):
+    """One pick per raised flag that has content: its strategy unit, or a DESMOS video for Desmos flags.
+    These go ahead of skill work (a habit costs points on every question) until they're done."""
+    picks, used = [], set()
+    for section, data in flags.items():
+        for flag, detail in data["flags"].items():
+            found = _flag_share_and_reason(ctx, section, flag, detail, data["items"])
+            if not found:
+                continue
+            share, reason = found
+            if flag in DESMOS_FLAGS:
+                vid = next(((v, les) for v, les in catalog.desmos
+                            if v.test in (ctx.test, "BOTH") and les not in catalog.completed), None)
+                if vid and vid[0].video_id not in used:
+                    used.add(vid[0].video_id)
+                    act = _video_action(*vid)
+                    picks.append(Pick(act.kind, act.title, reason, act.minutes, act.to, value=pace_gain(section, share),
+                                      extra={"priority": 1, "behavior": flag}))
+                continue
+            les = _strategy_for(ctx, catalog, flag, section)
+            if les and les.slug not in used:
+                used.add(les.slug)
+                verb = "Finish" if les.slug in catalog.started else "Strategy"
+                picks.append(Pick("strategy", f"{verb}: {les.title}", reason, les.minutes, f"/app/lessons/{les.slug}",
+                                  value=pace_gain(section, share), extra={"priority": 1, "behavior": flag}))
+    return picks
 
 
 def _review_pick(ctx, known, gain):
@@ -331,16 +520,15 @@ def _review_pick(ctx, known, gain):
         section = info.section_on(test) if info else None
         seconds += content.est_seconds(tags, test, section) or 75
         if tags and test == ctx.test:
-            values.append(gain(tags.primary))
+            values.append(gain(tags.primary) * (1 - known.get(tags.primary, bkt.P_INIT)))
     reason = f"{_plural(len(due), 'question')} you missed {'is' if len(due) == 1 else 'are'} due for review today."
     return Pick("review", "Mistake review", reason, max(1, math.ceil(seconds / 60)), "/app/review",
                 start={"mode": "review"}, value=max(values))
 
 
-def _timed_pick(ctx, pace_gain):
+def _timed_pick(ctx, pace_gain, flags):
     from learning.models import Section
 
-    flags = behavior_flags(ctx.user, ctx.test)["sections"]
     best = None
     for section, data in flags.items():
         for flag, detail in data["flags"].items():
@@ -377,7 +565,7 @@ def _gain_functions(ctx, known):
                     lambda section, share: g["pace"].get(section, 0.0) * share, "predicted_points")
         except predictor.NoReferenceForm:
             pass
-    return (lambda code: 1 - known.get(code, bkt.P_INIT), lambda section, share: share, "weakness")
+    return (lambda code: 1.0, lambda section, share: share, "weakness")  # value = 1 x (1 - p_known)
 
 
 def ranked(user, today=None):
@@ -390,17 +578,22 @@ def ranked(user, today=None):
     known = p_known_map(user)
     gain, pace_gain, basis = _gain_functions(ctx, known)
     catalog = Catalog(user)
+    numbers = basis == "predicted_points"
     picks = _skill_picks(ctx, catalog, known, gain)
     for pick in picks:
-        pick.points = pick.value if basis == "predicted_points" else None
+        own = pick.extra["own_points"]
+        pick.points = own if numbers and own >= 0.05 else None
         pick.reason = _skill_reason(pick, basis)
-    for extra in (_review_pick(ctx, known, gain), _timed_pick(ctx, pace_gain)):
+    flags = behavior_flags(ctx.user, ctx.test)["sections"]
+    for extra in [_review_pick(ctx, known, gain), _timed_pick(ctx, pace_gain, flags),
+                  *_behavior_picks(ctx, catalog, flags, pace_gain)]:
         if extra:
-            extra.points = extra.value if basis == "predicted_points" else None
+            extra.points = None  # their value isn't a skill's points; the sentence carries the why
             picks.append(extra)
     for pick in picks:
         pick.fits = pick.minutes is None or pick.minutes <= ctx.slot
-    picks.sort(key=lambda p: (not p.fits, -p.value, KIND_ORDER.index(p.kind), p.extra.get("p", 1), p.skill or ""))
+    picks.sort(key=lambda p: (not p.fits, -p.extra.get("priority", 0), -p.value, KIND_ORDER.index(p.kind),
+                              p.extra.get("p", 1), p.skill or "", p.title))
     return ctx, basis, picks
 
 
