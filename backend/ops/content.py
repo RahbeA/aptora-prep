@@ -522,8 +522,8 @@ class SkillsListView(OpsView):
         return Response({
             "skills": [{"key": s.slug, "label": s.name, "unit": s.domain.name, "exam": s.domain.section.exam,
                         "prereqs": list(s.prerequisites.values_list("slug", flat=True))}
-                       for s in Skill.objects.select_related("domain__section").prefetch_related("prerequisites")],
-            "domains": [{"key": d.slug, "label": f"{d.section.exam.upper()} · {d.name}"} for d in Domain.objects.select_related("section")],
+                       for s in Skill.objects.filter(domain__section__isnull=False).select_related("domain__section").prefetch_related("prerequisites")],
+            "domains": [{"key": d.slug, "label": f"{d.section.exam.upper()} · {d.name}"} for d in Domain.objects.filter(section__isnull=False).select_related("section")],
             "chapters": [{"key": c.slug, "label": c.name} for c in Chapter.objects.all()],
             "checks": [{"key": q.slug, "label": " ".join(q.prompt.split())[:70]} for q in Question.objects.filter(
                 diagnostic=False, diagnostic_module__isnull=True, form_section__isnull=True)],

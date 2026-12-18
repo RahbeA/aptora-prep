@@ -18,6 +18,9 @@ from .models import (
     Section,
     Skill,
     SkillMastery,
+    SkillPrerequisite,
+    UnitPlacement,
+    Video,
     StudyProfile,
     TrapCode,
 )
@@ -100,11 +103,29 @@ class AttemptAdmin(admin.ModelAdmin):
 admin.site.register([Section, Domain, Chapter])
 
 
+class SkillPrerequisiteInline(admin.TabularInline):
+    model = SkillPrerequisite
+    fk_name = "from_skill"
+    raw_id_fields = ["to_skill"]
+    extra = 0
+
+
 @admin.register(Skill)
 class SkillAdmin(admin.ModelAdmin):
-    list_display = ["name", "slug", "domain", "chapter"]
-    list_filter = ["domain__section"]
-    filter_horizontal = ["prerequisites"]
+    list_display = ["name", "slug", "code", "domain", "chapter"]
+    list_filter = ["domain__section", "test", "is_whole_test"]
+    search_fields = ["name", "slug", "code"]
+    inlines = [SkillPrerequisiteInline]
+
+
+admin.site.register(UnitPlacement, list_display=["test", "order", "unit", "section"], list_filter=["test"])
+
+
+@admin.register(Video)
+class VideoAdmin(admin.ModelAdmin):
+    list_display = ["video_id", "title", "type", "status", "mux_playback_id", "priority"]
+    list_filter = ["status", "type", "test", "priority"]
+    search_fields = ["video_id", "title"]
 
 
 @admin.register(Lesson)

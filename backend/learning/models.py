@@ -9,6 +9,42 @@ class Exam(models.TextChoices):
     ACT = "act", "ACT"
 
 
+class CourseTest(models.TextChoices):
+    """Which test a course-map skill, unit, question or video belongs to. BOTH = shared by the ACT and SAT courses."""
+
+    ACT = "ACT", "ACT"
+    SAT = "SAT", "SAT"
+    BOTH = "BOTH", "Both"
+
+
+class MapSection(models.TextChoices):
+    """The section code in course-map IDs (`<TEST>-<SEC>-U<nn>-S<nn>`)."""
+
+    ENG = "ENG", "English"
+    MATH = "MATH", "Math"
+    READ = "READ", "Reading"
+    SCI = "SCI", "Science"
+    RW = "RW", "Reading and Writing"
+
+
+# The fixed list of test-taking behaviors strategy units fix (CONTENT_PLAN section 8).
+BEHAVIORS = (
+    "pacing_too_slow", "pacing_too_fast", "blanks_left", "careless_errors",
+    "trap_prone", "desmos_underused", "desmos_overused", "passage_time_overrun",
+)
+
+
+def validate_behaviors(value):
+    from django.core.exceptions import ValidationError
+
+    if not isinstance(value, list) or any(b not in BEHAVIORS for b in value):
+        raise ValidationError(f"Behaviors must be a list drawn from: {', '.join(BEHAVIORS)}.")
+
+
+def _codes(skills):
+    return sorted(s.code for s in skills if s.code)
+
+
 class Difficulty(models.TextChoices):
     EASY = "easy", "Easy"
     MEDIUM = "medium", "Medium"
@@ -47,21 +83,59 @@ class Section(models.Model):
 
 
 class Domain(models.Model):
-    """A unit of a course."""
+    """A unit of a course.
 
-    section = models.ForeignKey(Section, on_delete=models.CASCADE, related_name="domains")
+    Course-map units (`code` set, e.g. ACT-MATH-U02) come from `import_course_map`. They have no `section`:
+    a BOTH unit sits in both the ACT and the SAT course, so where a unit appears, and in what order, is in
+    UnitPlacement. Legacy units (`code` empty) keep their single `section` and are what the app shows today.
+    """
+
+    section = models.ForeignKey(Section, on_delete=models.CASCADE, related_name="domains", null=True, blank=True)
     slug = models.SlugField(unique=True)
     name = models.CharField(max_length=80)
     order = models.PositiveSmallIntegerField(default=0)
     weight = models.PositiveSmallIntegerField(null=True, blank=True)  # approx. % of the section on test day
     description = models.TextField(blank=True)
     console_edited = models.BooleanField(default=False)
+    # Course map (content/course-map/course-map.csv). Empty on legacy units.
+    code = models.CharField(max_length=16, unique=True, null=True, blank=True)  # unit_id
+    test = models.CharField(max_length=4, choices=CourseTest.choices, blank=True)
+    section_code = models.CharField(max_length=4, choices=MapSection.choices, blank=True)
+    is_strategy = models.BooleanField(default=False)  # U00, U90, U99 and the Desmos Playbook
+    # U90 (strategy) and U99 (Test Week): whole-test units filed under ENG/RW only because of the ID pattern.
+    # They never count toward English or RW mastery or section scores.
+    is_whole_test = models.BooleanField(default=False)
+    behaviors = models.JSONField(default=list, blank=True, validators=[validate_behaviors])  # strategy units only
 
     class Meta:
         ordering = ["section", "order"]
 
     def __str__(self):
         return self.name
+
+    @property
+    def skill_ids(self):
+        return _codes(self.skills.all())
+
+
+class UnitPlacement(models.Model):
+    """Where a course-map unit sits in a test's course. A BOTH unit has one row per test.
+
+    `order` runs over the whole course: U90 (whole-test strategy) first, then each section's units, U99
+    (Test Week) last. `section` is the app course (Section) the unit belongs to on that test.
+    """
+
+    test = models.CharField(max_length=4, choices=[(CourseTest.ACT, "ACT"), (CourseTest.SAT, "SAT")])
+    unit = models.ForeignKey(Domain, on_delete=models.CASCADE, related_name="placements")
+    section = models.ForeignKey(Section, on_delete=models.SET_NULL, null=True, blank=True, related_name="unit_placements")
+    order = models.PositiveSmallIntegerField()
+
+    class Meta:
+        ordering = ["test", "order"]
+        constraints = [models.UniqueConstraint(fields=["test", "unit"], name="one_placement_per_test_unit")]
+
+    def __str__(self):
+        return f"{self.test} {self.order}: {self.unit.code}"
 
 
 class Chapter(models.Model):
@@ -85,15 +159,49 @@ class Skill(models.Model):
     name = models.CharField(max_length=120)
     description = models.TextField(blank=True)
     objectives = models.JSONField(default=list, blank=True)
-    prerequisites = models.ManyToManyField("self", symmetrical=False, blank=True, related_name="unlocks")
+    prerequisites = models.ManyToManyField(
+        "self", symmetrical=False, blank=True, related_name="unlocks",
+        through="SkillPrerequisite", through_fields=("from_skill", "to_skill"),
+    )
     order = models.PositiveSmallIntegerField(default=0)
     console_edited = models.BooleanField(default=False)
+    # Course map. `code` is the course-map skill_id (e.g. BOTH-MATH-U02-S01); empty on legacy skills.
+    code = models.CharField(max_length=20, unique=True, null=True, blank=True)
+    test = models.CharField(max_length=4, choices=CourseTest.choices, blank=True)
+    section_code = models.CharField(max_length=4, choices=MapSection.choices, blank=True)
+    is_whole_test = models.BooleanField(default=False)  # in a U90/U99 unit: never counts toward a section
+    priority = models.PositiveSmallIntegerField(null=True, blank=True)  # course-map work order, 1 = first
+    lesson_slug = models.SlugField(max_length=120, blank=True)
+    # Legacy skills only: the course-map skill skill-crosswalk.csv sends this skill to.
+    map_skill = models.ForeignKey("self", on_delete=models.SET_NULL, null=True, blank=True, related_name="legacy_skills")
 
     class Meta:
         ordering = ["domain", "order"]
 
     def __str__(self):
-        return self.name
+        return self.code or self.name
+
+
+class SkillPrerequisite(models.Model):
+    """`from_skill` needs `to_skill`. hard = can't learn it without; soft = helps (content/course-map/prerequisites.csv).
+
+    The table is the one Django made for `Skill.prerequisites` before strengths existed, so older edges are `hard`.
+    """
+
+    class Strength(models.TextChoices):
+        HARD = "hard", "Hard"
+        SOFT = "soft", "Soft"
+
+    from_skill = models.ForeignKey(Skill, on_delete=models.CASCADE, related_name="prerequisite_links")
+    to_skill = models.ForeignKey(Skill, on_delete=models.CASCADE, related_name="dependent_links")
+    strength = models.CharField(max_length=4, choices=Strength.choices, default=Strength.HARD)
+
+    class Meta:
+        db_table = "learning_skill_prerequisites"
+        unique_together = [("from_skill", "to_skill")]
+
+    def __str__(self):
+        return f"{self.from_skill} needs {self.to_skill} ({self.strength})"
 
 
 class PracticeForm(models.Model):
@@ -287,7 +395,15 @@ class Question(models.Model):
     tags = models.JSONField(default=list, blank=True)
     origin = models.CharField(max_length=80, blank=True)
     num = models.PositiveSmallIntegerField(default=0)
+    # Trap code per distractor: {"<choice index>": "<trap code>"}.
     distractors = models.JSONField(default=dict, blank=True)
+    # Content-to-model tags (CONTENT_PLAN section 8). `skill` stays the legacy app skill the current
+    # course, practice and mastery screens use; `map_skill` is the course-map primary skill.
+    map_skill = models.ForeignKey(Skill, on_delete=models.PROTECT, null=True, blank=True, related_name="map_questions")
+    secondary_skills = models.ManyToManyField(Skill, blank=True, related_name="secondary_questions")
+    desmos_able = models.BooleanField(null=True, blank=True)  # null = not tagged yet
+    est_seconds = models.PositiveSmallIntegerField(null=True, blank=True)
+    test_format = models.CharField(max_length=4, choices=CourseTest.choices, blank=True)
 
     objects = LiveManager()
     all_objects = models.Manager()
@@ -326,6 +442,10 @@ class Question(models.Model):
     def __str__(self):
         return self.slug
 
+    @property
+    def trap_codes(self):
+        return self.distractors or {}
+
 
 class ScoreTable(models.Model):
     form_section = models.ForeignKey(PracticeFormSection, on_delete=models.CASCADE, related_name="score_tables")
@@ -363,6 +483,7 @@ class Lesson(models.Model):
     order = models.PositiveSmallIntegerField(default=0)
     steps = models.JSONField(default=list)
     skills = models.ManyToManyField(Skill, related_name="lessons", blank=True)
+    behaviors = models.JSONField(default=list, blank=True, validators=[validate_behaviors])
     archived = models.BooleanField(default=False)
     console_edited = models.BooleanField(default=False)
 
@@ -375,6 +496,73 @@ class Lesson(models.Model):
 
     def __str__(self):
         return self.title
+
+    @property
+    def skill_ids(self):
+        return _codes(self.skills.all())
+
+
+class Video(models.Model):
+    """One row of content/videos/manifest.csv, synced by `import_video_manifest` (CONTENT_PLAN section 5).
+
+    Lesson video steps point at `video_id`; the step plays once `mux_playback_id` is filled in.
+    """
+
+    class Type(models.TextChoices):
+        STRAT = "STRAT", "Strategy"
+        UNIT = "UNIT", "Unit deep dive"
+        EXP = "EXP", "Explainer"
+        WALK = "WALK", "Walkthrough"
+        DESMOS = "DESMOS", "Desmos technique"
+        TRAP = "TRAP", "Trap"
+
+    class Status(models.TextChoices):
+        SPEC_READY = "spec_ready", "Spec ready"
+        SCRIPTED = "scripted", "Scripted"
+        RENDERED = "rendered", "Rendered"
+        UPLOADED = "uploaded", "Uploaded"
+        PUBLISHED = "published", "Published"
+        RETIRED = "retired", "Retired"
+
+    ID_PATTERN = r"(ACT|SAT|BOTH)-(ENG|MATH|READ|SCI|RW)-U\d{2}(-S\d{2})?-(STRAT|UNIT|EXP|WALK|DESMOS|TRAP)-\d{2}"
+
+    video_id = models.CharField(max_length=40, unique=True)
+    title = models.CharField(max_length=120)
+    type = models.CharField(max_length=6, choices=Type.choices)
+    test = models.CharField(max_length=4, choices=CourseTest.choices)
+    section_code = models.CharField(max_length=4, choices=MapSection.choices)
+    unit = models.ForeignKey(Domain, on_delete=models.SET_NULL, null=True, blank=True, related_name="videos")
+    skills = models.ManyToManyField(Skill, blank=True, related_name="videos")
+    lesson_slugs = models.JSONField(default=list, blank=True)
+    target_minutes = models.FloatField(null=True, blank=True)
+    priority = models.PositiveSmallIntegerField(null=True, blank=True)  # 1 launch ... 4 nice to have
+    depends_on = models.JSONField(default=list, blank=True)  # video_ids
+    # Generation fields: only the manifest sets these.
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.SPEC_READY)
+    spec_path = models.CharField(max_length=200, blank=True)
+    mux_playback_id = models.CharField(max_length=100, blank=True)
+    updated_at = models.DateField(null=True, blank=True)  # the manifest's date of the last status change
+    synced_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["priority", "video_id"]
+
+    def __str__(self):
+        return self.video_id
+
+    @property
+    def skill_ids(self):
+        return _codes(self.skills.all())
+
+    @property
+    def playable(self):
+        return bool(self.mux_playback_id) and self.status != self.Status.RETIRED
+
+    @classmethod
+    def is_manifest_id(cls, value):
+        import re
+
+        return isinstance(value, str) and re.fullmatch(cls.ID_PATTERN, value) is not None
 
 
 class FlashDeck(models.Model):
