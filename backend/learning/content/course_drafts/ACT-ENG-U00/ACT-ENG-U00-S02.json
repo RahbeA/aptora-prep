@@ -1,0 +1,485 @@
+{
+  "slug": "act-eng-read-the-whole-sentence-not-just-the-underlined-part",
+  "title": "Read the whole sentence, not just the underlined part",
+  "minutes": 12,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U00",
+  "skill_ids": [
+    "ACT-ENG-U00-S02"
+  ],
+  "behaviors": [
+    "careless_errors",
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-strategy-picker"
+  ],
+  "videos": [
+    "ACT-ENG-U00-S02-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The clue was outside the underline.",
+      "code": "tense_shift",
+      "body": "Read only the underlined word and it sounds fine. But the word that decides the answer is at the start of the sentence, outside the underline.",
+      "wrong": [
+        {
+          "m": "Underline only: \"opens\"",
+          "note": "sounds fine alone"
+        },
+        {
+          "m": "In 1962, the town opens its first library and hired two librarians.",
+          "note": "1962 and hired are past"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "In 1962, the town opened its first library and hired two librarians."
+        }
+      ],
+      "fix": [
+        "Read from the capital letter to the period.",
+        {
+          "t": "Find the clue",
+          "d": "the subject, a time word, or punctuation that needs a partner"
+        },
+        "Test each choice in the full sentence."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "The underline is only part of the sentence.",
+      "body": [
+        "The error in an underlined portion often depends on words outside it. Read the whole sentence every time, even when the underline is one word.",
+        "Three clues to look for: **punctuation that needs a partner** (an opening comma needs a closing one), **time words** that set the tense (last year, by then, now), and **the true subject** of the verb, which may be far away.",
+        "Then test each choice by reading it inside the full sentence."
+      ],
+      "example": {
+        "lines": [
+          "The list of chores on the fridge [[were]] long.",
+          "Clue outside the underline: the subject is \"list\"",
+          "Fix: The list of chores on the fridge was long."
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Read the whole sentence, not just the underlined part",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U00-S02-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "The error often depends on words outside the underline.",
+        "Look for partner punctuation, time words and the true subject.",
+        "Test each choice in the full sentence."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A comma that needs a partner.",
+      "setup": {
+        "quote": "The museum's oldest painting, a portrait from [[1820 hangs]] near the entrance.\nA. NO CHANGE  B. 1820, hangs  C. 1820; hangs  D. 1820 and hangs"
+      },
+      "steps": [
+        {
+          "t": "Read from the start.",
+          "m": "A comma after \"painting\" opens the phrase \"a portrait from 1820.\""
+        },
+        {
+          "t": "An opening comma needs a closing comma.",
+          "m": "It goes after \"1820,\" before the verb \"hangs.\""
+        },
+        {
+          "t": "Lift the phrase out to check.",
+          "m": "The museum's oldest painting hangs near the entrance."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "The subject is far from its verb.",
+      "setup": {
+        "quote": "The results of the survey that the student council sent to every family last month [[shows]] strong support for a later lunch.\nA. NO CHANGE  B. show  C. is showing  D. has shown"
+      },
+      "steps": [
+        {
+          "t": "Find the subject, outside the underline.",
+          "m": "The results (plural)"
+        },
+        {
+          "t": "Skip the words in between.",
+          "m": "of the survey that the student council sent to every family last month"
+        },
+        {
+          "t": "Match the verb to the subject.",
+          "m": "The results show strong support."
+        },
+        {
+          "t": "Rule out the rest.",
+          "m": "A, C and D are singular, matching \"survey\" or \"council\" instead."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s02-check-cousin"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s02-check-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s02-check-routine"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s02-check-which"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Whole-sentence check",
+      "skills": [
+        "ACT-ENG-U00-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Read the whole sentence",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Read it all",
+              "d": "from the capital letter to the period, every time"
+            },
+            {
+              "t": "Partner punctuation",
+              "d": "an opening comma needs a closing comma",
+              "ex": "The bridge, closed since April, reopened."
+            },
+            {
+              "t": "Time words",
+              "d": "set the tense outside the underline",
+              "ex": "By the time they arrived, the cooks had finished."
+            },
+            {
+              "t": "True subject",
+              "d": "skip the words between subject and verb",
+              "ex": "The flavor of the soups keeps them coming."
+            },
+            {
+              "t": "Test in place",
+              "d": "read each choice inside the full sentence"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U00-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s02-check-cousin",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "explanation": "The subject is \"cousin,\" at the start of the sentence, which is singular. The clause between the commas doesn't change that. \"My cousin says\" is correct.",
+      "passage": "My cousin, who trains guide dogs for a living, [[say]] that patience matters more than treats.",
+      "choices": [
+        "NO CHANGE",
+        "have said",
+        "are saying",
+        "says"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "agreement_intervening",
+        "1": "agreement_intervening",
+        "2": "agreement_intervening"
+      },
+      "feedback": {
+        "0": "\"Say\" goes with a plural subject. The subject is \"cousin,\" outside the underline.",
+        "1": "\"Have said\" is plural. It would need to be \"has said.\"",
+        "2": "\"Are saying\" is plural. One cousin is doing the saying."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s02-check-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Tap the part that has an error and pick the fix.",
+      "explanation": "\"Last winter\" sets the time in the past, and \"could\" is past too. So the verb must be \"went.\" \"Nobody could find them\" is already correct.",
+      "data": {
+        "segments": [
+          "Last winter, the keys to the supply closet ",
+          "go",
+          " missing for a week, and ",
+          "nobody",
+          " could find them."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "go",
+            "went",
+            "goes"
+          ],
+          "3": [
+            "nobody",
+            "nobody's",
+            "none"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "tense_shift"
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s02-check-routine",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 35,
+      "prompt": "Put the whole-sentence routine in order.",
+      "explanation": "Read the whole sentence, find the clue, test each choice in place, then pick.",
+      "data": {
+        "items": [
+          "Test each choice in the full sentence",
+          "Read from the start of the sentence to the period",
+          "Pick the choice with no error",
+          "Find the clue outside the underline: the subject, a time word, or punctuation that needs a partner"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s02-check-which",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "The underlined portion is just the word \"their.\" Reading only that word, it looks fine. What should you check first?",
+      "explanation": "A pronoun has to match the noun it stands for, and that noun is usually outside the underline. Find it first.",
+      "choices": [
+        "Whether \"their\" is the most formal word available",
+        "Which choice is the shortest",
+        "Whether the paragraph has a clear main idea",
+        "The noun \"their\" refers to, even if it's outside the underline"
+      ],
+      "answer": 3,
+      "trap_codes": {},
+      "feedback": {
+        "0": "Formal or not, the pronoun must match its noun in number.",
+        "1": "Length matters when choices mean the same thing. Here the question is whether \"their\" matches its noun.",
+        "2": "Main idea matters for goal questions. This is a grammar question about one pronoun."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s02-mastery-bridge",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "explanation": "The comma after \"river\" opens the phrase \"closed since the flood in April.\" The comma after \"April\" closes it. Lift the phrase out and you get \"The bridge over the river finally reopened last week,\" which is complete. No error, so NO CHANGE.",
+      "passage": "The bridge over the river, closed since the flood in [[April, finally]] reopened last week.",
+      "choices": [
+        "NO CHANGE",
+        "April finally",
+        "April; finally",
+        "April. Finally"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "unbalanced_commas",
+        "2": "semicolon_misuse",
+        "3": "fragment"
+      },
+      "feedback": {
+        "1": "Without the closing comma, the phrase that opened after \"river\" is never closed.",
+        "2": "A semicolon needs a complete sentence on each side. \"The bridge over the river, closed since the flood in April\" isn't one.",
+        "3": "The period leaves \"The bridge over the river, closed since the flood in April\" as a fragment."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s02-mastery-guests",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "explanation": "\"By the time the guests arrived\" is in the past, at the start of the sentence. The setting of the tables happened before that, so \"had finished\" is right.",
+      "passage": "By the time the guests arrived, the cooks [[finish]] setting every table.",
+      "choices": [
+        "NO CHANGE",
+        "finishes",
+        "will finish",
+        "had finished"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "tense_shift",
+        "1": "tense_shift",
+        "2": "tense_shift"
+      },
+      "feedback": {
+        "0": "\"Finish\" is present. The clue \"arrived\" puts the sentence in the past.",
+        "1": "\"Finishes\" is present, and it doesn't match the plural \"cooks.\"",
+        "2": "\"Will finish\" is future, but the guests already arrived."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s02-mastery-soups",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "explanation": "The subject is \"flavor,\" the second word of the sentence. Everything from \"of the soups\" to \"nights\" sits between the subject and the verb. \"The flavor keeps customers coming back.\"",
+      "passage": "The flavor of the soups that this small restaurant serves on cold [[nights keep]] customers coming back.",
+      "choices": [
+        "NO CHANGE",
+        "nights; keeps",
+        "nights, keep",
+        "nights keeps"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "agreement_intervening",
+        "1": "semicolon_misuse",
+        "2": "agreement_intervening"
+      },
+      "feedback": {
+        "0": "\"Keep\" matches \"nights\" or \"soups,\" not the real subject, \"flavor.\"",
+        "1": "A semicolon needs complete sentences on both sides. Neither side is one.",
+        "2": "The comma splits the subject from its verb, and \"keep\" still doesn't match \"flavor.\""
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s02-mastery-which",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "The underlined portion reads \"which were.\" Before you pick a choice, what do you need from outside the underline?",
+      "explanation": "\"Were\" is plural, so it's only right if the noun that \"which\" points back to is plural. That noun is outside the underline.",
+      "choices": [
+        "Whether the essay is written in the first person",
+        "How many words each choice has",
+        "Whether the paragraph states its main idea",
+        "The noun \"which\" refers to, and whether it's singular or plural"
+      ],
+      "answer": 3,
+      "trap_codes": {},
+      "feedback": {
+        "0": "First or third person doesn't change whether \"were\" matches the noun.",
+        "1": "Word count helps when choices mean the same thing. First decide whether \"were\" matches its noun.",
+        "2": "The main idea doesn't decide whether a verb is singular or plural."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s02-mastery-swim",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "explanation": "The opening phrase, outside the underline, describes whoever was swimming: the team. The words right after the comma must name the team.",
+      "passage": "Tired from swimming against the current for an hour, [[the coach let the team rest]].",
+      "choices": [
+        "NO CHANGE",
+        "the team finally got a break from the coach",
+        "the break the coach gave the team was welcome",
+        "the coach's whistle ended the practice"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "dangling_modifier",
+        "2": "dangling_modifier",
+        "3": "dangling_modifier"
+      },
+      "feedback": {
+        "0": "This says the coach was tired from swimming. The swimmers were the team.",
+        "2": "This says the break was tired from swimming.",
+        "3": "This says the whistle was tired from swimming."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Where is the clue for an underlined error?",
+      "back": "Often outside the underline, somewhere else in the sentence"
+    },
+    {
+      "front": "Three clues outside the underline?",
+      "back": "Partner punctuation, time words, the true subject"
+    },
+    {
+      "front": "How do you test a choice?",
+      "back": "Read it inside the full sentence"
+    },
+    {
+      "front": "An opening comma before an interrupter needs...",
+      "back": "A closing comma after it",
+      "example": "My aunt, a pilot, flies often."
+    }
+  ]
+}

@@ -1,0 +1,693 @@
+{
+  "slug": "both-eng-choosing-a-transition-by-its-logical-relationship",
+  "title": "Choosing a transition by its logical relationship",
+  "minutes": 16,
+  "status": "draft",
+  "unit_id": "BOTH-ENG-U01",
+  "skill_ids": [
+    "BOTH-ENG-U01-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "transition-match",
+    "passage_annotator"
+  ],
+  "videos": [
+    "BOTH-ENG-U01-S01-EXP-01",
+    "BOTH-ENG-U01-S01-WALK-01",
+    "BOTH-ENG-U01-S01-WALK-02",
+    "BOTH-ENG-U01-S01-WALK-03"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Smooth isn't the same as logical.",
+      "code": "wrong_transition",
+      "body": "Every transition reads smoothly, so your ear can't catch a wrong one. The common slip is picking the word that sounds formal or familiar instead of the one that matches how the two ideas connect.",
+      "wrong": [
+        {
+          "m": "The forecast promised sun all weekend.",
+          "note": "what everyone expected"
+        },
+        {
+          "m": "Therefore, the picnic was rained out.",
+          "note": "says the sunny forecast caused the rain-out"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "The forecast promised sun all weekend. However, the picnic was rained out.",
+          "note": "the result goes against the expectation: contrast"
+        }
+      ],
+      "fix": [
+        "Cover the transition.",
+        {
+          "t": "Name the relationship in one word",
+          "d": "addition, contrast, result, example, sequence or emphasis"
+        },
+        "Keep only the choice from that family."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "A transition is a signpost for logic.",
+      "body": [
+        "A transition tells the reader how the next idea connects to the one before it. Pick it by **meaning**, never by sound.",
+        "**The method:** cover the transition. Read the idea before it and the idea it starts. Name the relationship in one word. Only then look at the choices and keep the one from that family.",
+        "Words in the same family mean nearly the same thing. If two choices come from one family and only one answer can be right, both are probably wrong."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Family",
+            "Signals",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "Addition",
+              "more of the same",
+              "also, in addition, furthermore, moreover"
+            ],
+            [
+              "Contrast",
+              "goes against",
+              "however, nevertheless, even so, still, on the other hand"
+            ],
+            [
+              "Cause and effect",
+              "a result",
+              "therefore, as a result, consequently, thus, for this reason"
+            ],
+            [
+              "Example",
+              "a case of",
+              "for example, for instance"
+            ],
+            [
+              "Sequence",
+              "order in time",
+              "first, next, then, later, finally"
+            ],
+            [
+              "Emphasis or restatement",
+              "stronger, or the same idea again",
+              "in fact, indeed, in other words"
+            ]
+          ]
+        }
+      },
+      "aside": "**Same family twice?** If two choices mean the same thing, look elsewhere.",
+      "after": [
+        "**On the ACT:** the transition is underlined in an essay, and choice A is NO CHANGE. Read the sentence before it, and sometimes the whole paragraph.",
+        "**On the SAT:** a short text has a blank, and the question asks which choice completes the text with the most logical transition. There's no NO CHANGE, and everything you need is in the short text."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Choosing a transition by its logical relationship",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U01-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Cover the transition with your thumb.",
+        "Read the sentence before it and the sentence it starts.",
+        "Name the relationship in one word: addition, contrast, result, example, sequence or emphasis.",
+        "Keep the one choice from that family. Two choices from the same family usually cancel out."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Practice paid off.",
+      "setup": {
+        "lines": [
+          "Maya practiced the trumpet for an hour every night in October. [[In contrast,]] she earned first chair in the school band by November.",
+          "A. NO CHANGE",
+          "B. As a result,",
+          "C. On the other hand,",
+          "D. For example,"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Cover the transition and sum up each side.",
+          "m": "Before: she practiced every night. After: she earned first chair."
+        },
+        {
+          "t": "Name the relationship.",
+          "m": "The second happened because of the first: result."
+        },
+        {
+          "t": "Sort the choices by family.",
+          "m": "A and C: contrast. D: example. B: cause and effect."
+        },
+        {
+          "t": "Keep the result word.",
+          "m": "Answer: B. As a result,"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A general claim, then a case.",
+      "setup": {
+        "lines": [
+          "Several kinds of animals seem to sense storms before they arrive. ______ in one study, a group of sharks swam into deeper water hours before a hurricane reached their bay.",
+          "Which choice completes the text with the most logical transition?",
+          "A. However,",
+          "B. For example,",
+          "C. Similarly,",
+          "D. As a result,"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Sum up each side.",
+          "m": "Before: many animals sense storms early. After: one group of sharks did."
+        },
+        {
+          "t": "Name the relationship.",
+          "m": "The sharks are one case of the general claim: example."
+        },
+        {
+          "t": "Rule out A.",
+          "m": "\"However\" is contrast, but the sharks support the claim."
+        },
+        {
+          "t": "Rule out C.",
+          "m": "\"Similarly\" adds a separate, matching point. The sharks aren't separate from \"several kinds of animals\"; they're one of them."
+        },
+        {
+          "t": "Rule out D.",
+          "m": "\"As a result\" says the claim caused the sharks to move. The claim describes the sharks; it didn't cause anything."
+        },
+        {
+          "t": "Keep the example word.",
+          "m": "Answer: B. For example,"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Choosing a transition: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U01-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Sum up the idea before the transition in a few words.",
+        "Sum up the idea after it.",
+        "Name the relationship in one word.",
+        "Cross out every choice from the wrong family. A time word like \"meanwhile\" isn't a cause word.",
+        "Read your choice in place to confirm it."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Choosing a transition: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U01-S01-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The first sketch for the mural was mostly cool blues and grays. ______ the finished wall glows with bright oranges and reds.\"",
+        "Sum up each side: a cool first sketch, then a warm finished wall.",
+        "Name the relationship: the finished wall goes against the sketch. Contrast.",
+        "Keep a contrast word such as \"In contrast,\" and cross out result, example and addition words."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Choosing a transition: worked problem 3",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U01-S01-WALK-03",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The team tested its robot on a flat floor. ______ they moved it to a ramp to see whether it could climb.\"",
+        "Sum up each side: a flat-floor test, then a ramp test.",
+        "Name the relationship: one test comes after the other. Sequence.",
+        "Keep \"Next,\" or \"Then,\". \"Therefore\" would claim the first test caused the second, and the text never says that."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u01-s01-check-exhibit"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u01-s01-check-old-city"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u01-s01-check-families"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u01-s01-check-bus-tap"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Transitions check",
+      "skills": [
+        "BOTH-ENG-U01-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Transitions",
+      "sections": [
+        {
+          "heading": "The method",
+          "items": [
+            {
+              "t": "Cover it",
+              "d": "hide the transition before you read the choices"
+            },
+            {
+              "t": "Name it",
+              "d": "say the relationship in one word"
+            },
+            {
+              "t": "Match it",
+              "d": "keep the one choice from that family"
+            }
+          ]
+        },
+        {
+          "heading": "The families",
+          "items": [
+            {
+              "t": "Addition",
+              "d": "also, in addition, furthermore"
+            },
+            {
+              "t": "Contrast",
+              "d": "however, nevertheless, even so, still",
+              "ex": "Sun was forecast. However, it rained."
+            },
+            {
+              "t": "Cause and effect",
+              "d": "therefore, as a result, consequently, thus",
+              "ex": "She practiced nightly. As a result, she made first chair."
+            },
+            {
+              "t": "Example",
+              "d": "for example, for instance"
+            },
+            {
+              "t": "Sequence",
+              "d": "first, next, then, finally"
+            },
+            {
+              "t": "Emphasis or restatement",
+              "d": "in fact, indeed, in other words"
+            }
+          ]
+        },
+        {
+          "heading": "Formats",
+          "items": [
+            {
+              "t": "ACT",
+              "d": "underlined in an essay; A is NO CHANGE"
+            },
+            {
+              "t": "SAT",
+              "d": "a blank in a short text; \"most logical transition\""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-ENG-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u01-s01-check-exhibit",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The museum's new dinosaur exhibit drew record crowds on its opening weekend. [[For instance,]] the museum added extra tour guides for the following weekend.",
+      "choices": [
+        "NO CHANGE",
+        "Consequently,",
+        "Nevertheless,",
+        "Similarly,"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_transition",
+        "2": "wrong_transition",
+        "3": "wrong_transition"
+      },
+      "explanation": "Before: record crowds. After: extra guides were added. The guides were added because of the crowds, so the relationship is cause and effect. \"Consequently\" is the only cause-and-effect choice.",
+      "feedback": {
+        "0": "Adding guides isn't an example of record crowds. It's what the museum did because of them.",
+        "2": "\"Nevertheless\" signals contrast, but adding guides doesn't go against big crowds. It responds to them.",
+        "3": "\"Similarly\" adds a matching fact. Extra guides are a response to the crowds, not a fact like them."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U01-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u01-s01-check-old-city",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "passage": "The narrow streets of the old city were laid out for walkers and horse carts, not cars. ______ driving through the center today is slow, and most visitors choose to explore on foot.",
+      "choices": [
+        "Thus,",
+        "Likewise,",
+        "Still,",
+        "Afterward,"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_transition",
+        "2": "wrong_transition",
+        "3": "wrong_transition"
+      },
+      "explanation": "The streets were built for walkers, not cars, and that's why driving there is slow. The relationship is cause and effect, so \"Thus\" fits.",
+      "feedback": {
+        "1": "\"Likewise\" adds a similar point. Slow driving isn't similar to the street design; it's the result of it.",
+        "2": "\"Still\" signals contrast. Slow driving is exactly what narrow streets would lead you to expect.",
+        "3": "\"Afterward\" is a time word. The text is about cause, not about what happened next."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U01-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u01-s01-check-families",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 45,
+      "prompt": "Match each transition to its family. One family is left over.",
+      "data": {
+        "left": [
+          "In addition,",
+          "Nevertheless,",
+          "Consequently,",
+          "For instance,",
+          "In other words,"
+        ],
+        "right": [
+          "Addition",
+          "Contrast",
+          "Cause and effect",
+          "Example",
+          "Restatement",
+          "Sequence"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "trap": "wrong_transition"
+      },
+      "explanation": "\"In addition\" adds more of the same. \"Nevertheless\" goes against what came before. \"Consequently\" gives a result. \"For instance\" gives a case. \"In other words\" says the same idea a new way. Sequence words like \"next\" and \"finally\" aren't in the list."
+    },
+    {
+      "skill_id": "BOTH-ENG-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u01-s01-check-bus-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "One transition doesn't fit the logic. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "Leo studied the bus map for twenty minutes before he left. ",
+          "Therefore,",
+          " he caught the wrong bus and ended up across town. ",
+          "As a result,",
+          " he didn't get home until after dark."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "Therefore,",
+            "Even so,",
+            "For example,"
+          ],
+          "3": [
+            "As a result,",
+            "However,",
+            "For instance,"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "wrong_transition"
+      },
+      "explanation": "Studying the map should have helped, but he still took the wrong bus. That's contrast, so \"Even so\" fits. Getting home late really is a result of the wrong bus, so \"As a result\" is already right."
+    },
+    {
+      "skill_id": "BOTH-ENG-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u01-s01-mastery-bike-lanes",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "When the town of Wrenhaven added bike lanes to its main avenue, store owners worried that losing parking spaces would hurt business. [[Therefore,]] sales at shops along the avenue rose during the first year the lanes were open.",
+      "choices": [
+        "NO CHANGE",
+        "For example,",
+        "However,",
+        "In addition,"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_transition",
+        "1": "wrong_transition",
+        "3": "wrong_transition"
+      },
+      "explanation": "The owners expected the lanes to hurt business, but sales rose. The result goes against the expectation, so the relationship is contrast and \"However\" fits.",
+      "feedback": {
+        "0": "\"Therefore\" says the worry caused sales to rise. Rising sales actually go against the worry.",
+        "1": "Rising sales aren't an example of the owners' worry. They're the opposite of it.",
+        "3": "\"In addition\" adds a matching point. Rising sales go against the worry instead of adding to it."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U01-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u01-s01-mastery-hummingbird",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "passage": "Hummingbirds beat their wings remarkably fast. ______ some species flap their wings dozens of times per second while hovering in front of a flower.",
+      "choices": [
+        "However,",
+        "Nevertheless,",
+        "As a result,",
+        "In fact,"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_transition",
+        "1": "wrong_transition",
+        "2": "wrong_transition"
+      },
+      "explanation": "The first sentence says the wings beat very fast. The second sentence gives a striking detail that strengthens that claim. That's emphasis, so \"In fact\" fits.",
+      "feedback": {
+        "0": "\"However\" signals contrast, but the second sentence backs up the first.",
+        "1": "\"Nevertheless\" signals contrast too. The two sentences agree. (Two choices from the same family are a hint that both are wrong.)",
+        "2": "Fast wingbeats don't cause the wingbeat count. The second sentence is the same fact made specific."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u01-s01-mastery-glaze",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Potter Ines Varo spent three years trying to create a deep blue glaze for her vases. She tested more than a hundred mixtures of minerals and firing temperatures. [[Finally,]] in the spring of her third year, a batch came out of the kiln exactly the shade she had pictured.",
+      "choices": [
+        "NO CHANGE",
+        "Nevertheless,",
+        "For instance,",
+        "On the other hand,"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_transition",
+        "2": "wrong_transition",
+        "3": "wrong_transition"
+      },
+      "explanation": "The passage moves through time: three years of work, many tests, then success. The last step of a long process calls for a sequence word, and \"Finally\" is one. NO CHANGE.",
+      "feedback": {
+        "1": "\"Nevertheless\" means \"in spite of that.\" Success after many tests isn't in spite of the testing; it's where the testing led.",
+        "2": "The perfect batch isn't one example of the hundred tests. It's the end of a long process.",
+        "3": "\"On the other hand\" sets up an opposing point. The success completes the story instead of opposing it."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U01-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u01-s01-mastery-bicycles",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "passage": "Early bicycles had a huge front wheel and a tiny back wheel, which made them fast but easy to tip over. Later designs used two wheels of equal size and a chain to turn the back wheel. ______ riders could keep up a good speed while sitting much lower and more safely.",
+      "choices": [
+        "For example,",
+        "Even so,",
+        "As a result,",
+        "Similarly,"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_transition",
+        "1": "wrong_transition",
+        "3": "wrong_transition"
+      },
+      "explanation": "The later design (equal wheels and a chain) is what let riders go fast while sitting lower and safer. The last sentence is a result of the one before, so \"As a result\" fits.",
+      "feedback": {
+        "0": "Riding lower and safer isn't an example of the new design. It's what the design made possible.",
+        "1": "\"Even so\" would mean riders were safer in spite of the redesign. The redesign is the reason they were safer.",
+        "3": "\"Similarly\" adds a matching fact. The last sentence is the outcome of the redesign, not a fact like it."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u01-s01-mastery-choir",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The Ridgeway Community Choir does not hold auditions. [[However,]] anyone who wants to sing is welcome to join, whatever their experience.",
+      "choices": [
+        "NO CHANGE",
+        "For example,",
+        "Nevertheless,",
+        "In other words,"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_transition",
+        "1": "wrong_transition",
+        "2": "wrong_transition"
+      },
+      "explanation": "No auditions means anyone can join. The second sentence restates the first in plainer terms, so \"In other words\" fits.",
+      "feedback": {
+        "0": "\"However\" signals contrast, but \"anyone is welcome\" agrees with \"no auditions.\"",
+        "1": "Welcoming everyone isn't one example of having no auditions. It's the same idea in new words.",
+        "2": "\"Nevertheless\" is contrast, like \"However.\" Two choices from the same family are a hint that both are wrong."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U01-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u01-s01-mastery-dye",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "passage": "To make a natural yellow dye, the students first soaked onion skins in water overnight. ______ they simmered the mixture for an hour and strained out the skins.",
+      "choices": [
+        "In contrast,",
+        "Next,",
+        "For instance,",
+        "Thus,"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_transition",
+        "2": "wrong_transition",
+        "3": "wrong_transition"
+      },
+      "explanation": "The text walks through a process: \"first\" soak, then simmer. The relationship is sequence, so \"Next\" fits.",
+      "feedback": {
+        "0": "Nothing in the second step goes against the first. They're steps in a process.",
+        "2": "Simmering isn't an example of soaking. It's the step that comes after.",
+        "3": "\"Thus\" means \"as a result.\" Soaking doesn't cause the simmering; it just comes first."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What does a transition tell the reader?",
+      "back": "How the next idea connects to the one before it",
+      "example": "\"As a result\" says the next idea is caused by the last one."
+    },
+    {
+      "front": "Name three contrast transitions.",
+      "back": "However, nevertheless, even so (also still, on the other hand)"
+    },
+    {
+      "front": "Name three cause-and-effect transitions.",
+      "back": "Therefore, as a result, consequently (also thus, for this reason)"
+    },
+    {
+      "front": "Two answer choices come from the same transition family. What does that suggest?",
+      "back": "Both are probably wrong, since they mean nearly the same thing",
+      "example": "If \"However\" and \"Nevertheless\" are both choices, look at the others."
+    },
+    {
+      "front": "How do ACT and SAT transition questions differ?",
+      "back": "ACT: underlined in an essay, with NO CHANGE as A. SAT: a blank in a short text, no NO CHANGE."
+    }
+  ]
+}

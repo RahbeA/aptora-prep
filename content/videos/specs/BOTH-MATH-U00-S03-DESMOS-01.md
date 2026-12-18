@@ -86,15 +86,15 @@ Why the wrong choices are wrong:
 4. Optional speed tip: type `2+3` on a new line to show 5, or just add mentally.
 
 ## Practice prompt
-y = x^2 - 2x - 1
-y = x + 3
+y = x^2 - 4x - 5
+y = x + 9
 The system above has two solutions. If (a, b) is the solution with a > 0, what is the value of a + b?
-A) 1
-B) 4
-C) 7
-D) 11
+A) 5
+B) 7
+C) 16
+D) 23
 
-Answer: D) 11. Graph both; the crossings are (-1, 2) and (4, 7). The one with a > 0 is (4, 7), so a + b = 11. By hand: x^2 - 2x - 1 = x + 3 gives x^2 - 3x - 4 = 0, so (x - 4)(x + 1) = 0, x = 4 or x = -1, and y = x + 3 gives 7 when x = 4. A) 1 is the sum for the other point (-1, 2). B) 4 is a alone. C) 7 is b alone.
+Answer: D) 23. Graph both; the crossings are (-2, 7) and (7, 16). The one with a > 0 is (7, 16), so a + b = 23. By hand: x^2 - 4x - 5 = x + 9 gives x^2 - 5x - 14 = 0, so (x - 7)(x + 2) = 0, x = 7 or x = -2, and y = x + 9 gives 16 when x = 7. A) 5 is the sum for the other point (-2, 7). B) 7 is a alone. C) 16 is b alone.
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves
