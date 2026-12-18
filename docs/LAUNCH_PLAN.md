@@ -359,3 +359,5 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · P1d · #78 · Ask Ace hidden behind FEATURE_TUTOR: all tutor routes 404 when off, no Tutor chunk or button in the default build, ops tutor test gated.
 - 2026-12-18 · decision · — · #41 round-2 fixes (preset kept on profile save, profile form sends test_preset, backfill limited to TEST_DATES) get a fresh reviewer pass before merge, not an orchestrator delta check; first in line for the next reviewer slot (orchestrator).
 - 2026-12-18 · A2c · #89 · Privacy policy explains the ref= referral code is saved with the waitlist signup or account.
+- 2026-12-18 · C5b · #91 · Boss Level follow-ups: DISTRIBUTES handles en dash and ×/·, U04 pool test, per-unit end lines.
+- 2026-12-18 · L2 · #94 · Boss Level link on course-map unit pages (unit payload returns its code).
