@@ -43,3 +43,15 @@ test("A or B sends one grammar result per answer when the round ends", async ({ 
   expect((await req.response())?.status()).toBe(201);
   await expect(page.getByRole("heading", { name: "Time’s up" })).toBeVisible();
 });
+
+test("Boss Level shows a not-ready notice for a unit without a review, never another unit's boss", async ({ page }) => {
+  await login(page, "dx1.known@aptora.test");
+  for (const unit of ["BOTH-ENG-U02", "BOTH-MATH-U99"]) {
+    await page.goto(`/app/games/boss-level?unit=${unit}`);
+    await expect(page.getByRole("heading", { name: "This unit's review isn't ready yet" })).toBeVisible();
+    await expect(page.getByText(/Solve|x =/)).toHaveCount(0);
+  }
+  await page.goto("/app/games/boss-level?unit=BOTH-MATH-U01");
+  await expect(page.getByText("Linear equations", { exact: false }).first()).toBeVisible();
+  await expect(page.getByText("Linear Equations and Inequalities")).toHaveCount(0);
+});

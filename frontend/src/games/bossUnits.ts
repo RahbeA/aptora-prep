@@ -10,7 +10,7 @@ import type { Question } from "./types";
 
 /** Course-map units Boss Level can review (unit_title from content/course-map/course-map.csv). */
 const UNIT_TITLES: Record<string, string> = {
-  "BOTH-MATH-U01": "Linear Equations and Inequalities",
+  "BOTH-MATH-U01": "Linear equations",
   "BOTH-MATH-U04": "Expressions, Exponents and Polynomials",
 };
 /** Fewer distinct questions than this and the six hits would mostly be repeats. */

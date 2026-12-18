@@ -108,6 +108,19 @@ test("Boss Level unit review only uses that unit's skills", () => {
   assert.equal(bossUnit("BOTH-MATH-U04"), null);
 });
 
+test("the same equation gets the same skill in every game", () => {
+  const all = [...BOSS_QUESTIONS, BOSS_FINAL, ...BOAT_QUESTIONS, ...TOWER_QUESTIONS, ...SPRINT.flat(), ...BEAT_ACE, ...KART_QUESTIONS, ...KART_SHORTCUTS, ...TRAP_HUNT];
+  const seen = new Map<string, string>();
+  for (const q of all) {
+    if (!q.skill) continue;
+    const k = q.text.replace(/^Solve\s+/i, "").replace(/\s+/g, " ").trim();
+    const had = seen.get(k);
+    if (had) assert.equal(q.skill, had, k);
+    else seen.set(k, q.skill);
+  }
+  assert.equal(seen.get("2(x + 4) = 18"), SKILL.distribute);
+});
+
 test("SkillLog skips untagged items, keeps choices in range and stops at the batch limit", () => {
   const log = new SkillLog();
   log.add(undefined, true, 4);

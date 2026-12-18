@@ -61,9 +61,10 @@ export class Tally {
   score = 0; correct = 0; answered = 0; streak = 0; bestStreak = 0; missed: Missed[] = [];
   private t0 = Date.now();
   private log = new SkillLog();
-  add(q: Question, ok: boolean) {
+  /** `skillOk` is what the knowledge model hears; it defaults to `ok` (Beat Ace scores the round but reports the answer). */
+  add(q: Question, ok: boolean, skillOk = ok) {
     this.answered++;
-    this.log.add(q.skill, ok, q.choices ?? q.options.length);
+    this.log.add(q.skill, skillOk, q.choices ?? q.options.length);
     if (ok) {
       this.correct++;
       this.streak++;

@@ -46,7 +46,8 @@ export function ArcadeRound({ slug, daily }: { slug: string; daily: boolean }) {
   const [xp, setXp] = useState<number | null>(null);
   const [params] = useSearchParams();
   // Boss Level unit review: ?unit=BOTH-MATH-U01. Picked once, so the questions don't reshuffle mid-fight.
-  const [unit] = useState(() => (slug === "boss-level" ? bossUnit(params.get("unit")) : null));
+  const asked = slug === "boss-level" ? params.get("unit") : null;
+  const [unit] = useState(() => (asked ? bossUnit(asked) : null));
   const save = async (r: GameResult) => {
     setXp(null);
     if (!r.answered) return;
@@ -60,6 +61,19 @@ export function ArcadeRound({ slug, daily }: { slug: string; daily: boolean }) {
     }
   };
   const props = { onFinish: (r: GameResult) => void save(r), onExit: () => void go(paths.games), xp };
+  // A unit that has no review yet (unknown, another subject, or too few questions) gets a plain notice, never another unit's boss.
+  if (asked && !unit) return <UnitNotReady onBack={() => void go(paths.games)} />;
   if (unit) return <BossLevel {...props} questions={unit.questions} final={unit.final} unit={unit.title} />;
   return <Game {...props} />;
+}
+
+function UnitNotReady({ onBack }: { onBack: () => void }) {
+  return (
+    <div className="mx-auto flex max-w-[480px] flex-col items-center gap-4 px-5 py-16 text-center">
+      <Sprite name="sign-snatcher" pose="gloat" className="h-20" />
+      <h1 className="text-[22px] font-extrabold text-[#101C38]">This unit's review isn't ready yet</h1>
+      <p className="text-[17px] text-slate-600">Boss Level reviews open once a unit has enough practice questions. Try another game for now.</p>
+      <button type="button" onClick={onBack} className="rounded-xl bg-[#3478F6] px-5 py-3 text-[16px] font-bold text-white">Back to games</button>
+    </div>
+  );
 }

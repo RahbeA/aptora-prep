@@ -25,13 +25,17 @@ export const SKILL_UNIT = (skill: string) => skill.replace(/-S\d+$/, "");
 /** The linear-equation trap codes used by Beat Ace and Trap Hunter (TrapCode in quick.ts). */
 type LinearTrap = "sign_error" | "distribution_error" | "partial_division" | "wrong_quantity";
 
+/** A number or a minus sign multiplying a bracketed sum or difference, as in 2(x + 4) or -(x - 3). */
+const DISTRIBUTES = /(\d|-)\s*\([^()]*[a-z][^()]*[+-][^()]*\)|(\d|-)\s*\([^()]*[+-][^()]*[a-z][^()]*\)/i;
+
 /**
- * Tagging rule for the linear-equation games: an item is "solving a linear equation" unless its point is
- * something narrower. A distribution trap is about distributing; a no-solution question is its own skill.
+ * Tagging rule for the linear-equation games, decided by the item alone so the same equation gets the same skill
+ * in every game: a no-solution question is its own skill; an equation that needs distributing is about
+ * distributing; anything else is "solving a linear equation". `trap` only adds a distribution tag the text can't show.
  */
 export function linearSkill(text: string, trap?: LinearTrap): string {
-  if (trap === "distribution_error") return SKILL.distribute;
   if (/no solution|infinitely many/i.test(text)) return SKILL.linearSpecial;
+  if (trap === "distribution_error" || DISTRIBUTES.test(text)) return SKILL.distribute;
   return SKILL.linearSolve;
 }
 
