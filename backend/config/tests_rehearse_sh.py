@@ -52,3 +52,24 @@ class RefusedRunTests(SimpleTestCase):
         self.assertIn("already serving", run.stderr)
         self.assertIsNone(other.poll(), "the refused run killed the other run's server")
         self.assertLess(elapsed, 10, "the refused run waited for a server it never started")
+
+    def test_refused_run_sharing_work_leaves_the_other_runs_pid_file(self):
+        port = free_port()
+        other = subprocess.Popen([sys.executable, "-c", FAKE_SERVER, str(port)])
+        self.addCleanup(other.wait)
+        self.addCleanup(other.kill)
+        for _ in range(50):
+            try:
+                socket.create_connection(("127.0.0.1", port), timeout=0.2).close()
+                break
+            except OSError:
+                time.sleep(0.1)
+        work = Path(tempfile.mkdtemp())
+        theirs = work / "server.pid"  # what another run using the same WORK left behind
+        theirs.write_text(str(other.pid))
+        run = subprocess.run(["sh", str(SCRIPT), "/nonexistent.sqlite3", "postgres://x@127.0.0.1:1/none"],
+                             env={"PATH": "/usr/bin:/bin", "PORT": str(port), "WORK": str(work), "PYTHON": sys.executable},
+                             capture_output=True, text=True, timeout=60)
+        self.assertIn("already serving", run.stderr)
+        self.assertTrue(theirs.exists(), "the refused run deleted another run's pid file")
+        self.assertIsNone(other.poll())
