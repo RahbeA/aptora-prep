@@ -4,7 +4,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from "react-router";
 import { Ace, AceEngine, type AceMood } from "../components/Ace";
 import { LogoMark } from "../components/Logo";
 import { ApiError, type FieldErrors } from "../lib/api";
-import { auth, useAuth, type Birth, type Grade, type Role, type User } from "../lib/auth";
+import { auth, setDetailsLater, updateUser, useAuth, type Birth, type Grade, type Role, type User } from "../lib/auth";
 import { GoogleCancelled, googleIdToken, useGoogleAvailable } from "../lib/google";
 import { homeFor, onboardingFor, paths, safeNext } from "../routes";
 
