@@ -1,0 +1,518 @@
+{
+  "slug": "act-math-graphs-of-sine-and-cosine-amplitude-and-period",
+  "title": "Graphs of sine and cosine: amplitude and period",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U03",
+  "skill_ids": [
+    "ACT-MATH-U03-S01"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "unit_circle",
+    "desmos-block"
+  ],
+  "videos": [
+    "ACT-MATH-U03-S01-EXP-01",
+    "ACT-MATH-U03-S01-DESMOS-01",
+    "ACT-MATH-U03-S01-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The period is 2 pi divided by b, not b.",
+      "code": "period_as_b",
+      "body": "In y = 6 cos(5x), the 6 is the amplitude, read straight off. The 5 is not the period. It squeezes the wave so that 5 full cycles fit in every 2 pi.",
+      "wrong": [
+        {
+          "m": "y = 6 cos(5x)"
+        },
+        {
+          "m": "period = 5",
+          "note": "read b as the period"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "period = 2 pi / 5",
+          "note": "one cycle when 5x goes from 0 to 2 pi"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Amplitude",
+          "d": "|a|, half the distance from the top to the bottom"
+        },
+        {
+          "t": "Period",
+          "d": "2 pi / |b|"
+        },
+        {
+          "t": "Midline",
+          "d": "y = d; the top is d + |a| and the bottom is d - |a|"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Four numbers set the whole wave.",
+      "body": [
+        "For y = a sin(b(x - c)) + d or y = a cos(b(x - c)) + d:",
+        "**Amplitude** is |a|: how far the wave reaches above and below its middle. A negative a flips the wave but doesn't change the amplitude.",
+        "**Period** is 2 pi / |b|: the length of one full cycle. A bigger b makes the cycles shorter.",
+        "**Midline** is y = d. The maximum is d + |a| and the minimum is d - |a|.",
+        "**Phase shift** is c: x - c moves the wave right by c; x + c moves it left.",
+        "**Starting points:** y = sin(x) starts at the midline going up; y = cos(x) starts at its maximum."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Graphs of sine and cosine: amplitude and period",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U03-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Amplitude is |a|.",
+        "Period is 2 pi divided by |b|.",
+        "The midline is y = d.",
+        "Max is d + |a| and min is d - |a|."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Highest and lowest values.",
+      "setup": {
+        "quote": "What are the maximum and minimum values of y = 6 sin(pi x / 4) + 1?\nA. 6 and -6\nB. 7 and 1\nC. 7 and -5\nD. 8 and -6"
+      },
+      "steps": [
+        {
+          "t": "Amplitude.",
+          "m": "|a| = 6"
+        },
+        {
+          "t": "Midline.",
+          "m": "d = 1"
+        },
+        {
+          "t": "Top and bottom.",
+          "m": "1 + 6 = 7 and 1 - 6 = -5"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "6 and -6 ignore the midline. 7 and 1 stop at the midline. 8 and -6 use the period, 8, as the top."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Period from two points.",
+      "setup": {
+        "quote": "The graph of y = a sin(bx), where a and b are positive, has a maximum at x = pi/8. Its next minimum is at x = 3pi/8. What is b?\nA. 1/4\nB. 4\nC. pi / 2\nD. 8"
+      },
+      "steps": [
+        {
+          "t": "Max to the next min is half a cycle.",
+          "m": "3pi/8 - pi/8 = pi/4"
+        },
+        {
+          "t": "Full period.",
+          "m": "2 x pi/4 = pi/2"
+        },
+        {
+          "t": "Solve 2 pi / b = pi / 2.",
+          "m": "b = 4"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "1/4 flips the division. pi / 2 is the period itself, not b. 8 treats pi/4 as the full period."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Find the top of the wave",
+      "prompt": "Graph y = 6 sin(pi x / 4) + 1 and click its highest point between x = 0 and x = 8.",
+      "expressions": [],
+      "viewport": {
+        "xmin": -1,
+        "xmax": 17,
+        "ymin": -7,
+        "ymax": 9
+      },
+      "steps": [
+        "Desmos uses radians unless the wrench menu is set to Degrees; leave it on Radians.",
+        "Line 1: type y=6sin(pi x/4)+1. Typing pi gives the pi symbol.",
+        "Click the curve. Gray dots appear at the highest and lowest points.",
+        "Click the highest dot between x = 0 and x = 8 and read its coordinates."
+      ],
+      "check": {
+        "type": "point",
+        "answer": [
+          2,
+          7
+        ]
+      },
+      "when_faster": "Graphing is faster when you need a point on the wave, like the first maximum, or when the equation has a phase shift; when the question only asks for the amplitude, period or midline, reading a, b and d off the equation is quicker."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Graphs of sine and cosine, the Desmos way",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U03-S01-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Keep Desmos in radians.",
+        "Type the equation as given.",
+        "Click the curve to see its highest and lowest points.",
+        "Read the period as the distance between two highest points."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Graphs of sine and cosine: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U03-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Match the equation to y = a sin(b(x - c)) + d.",
+        "Read a, b, c and d.",
+        "Turn them into amplitude, period, shift and midline.",
+        "Check one point against the choices."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u03-s01-check-period"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u03-s01-check-amp"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u03-s01-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u03-s01-check-range"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Sine and cosine graphs check",
+      "skills": [
+        "ACT-MATH-U03-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Graphs of sine and cosine",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Amplitude",
+              "d": "|a|",
+              "ex": "y = -6 cos(5x) + 1 has amplitude 6"
+            },
+            {
+              "t": "Period",
+              "d": "2 pi / |b|",
+              "ex": "y = 7 sin(x / 4) has period 8 pi"
+            },
+            {
+              "t": "Midline",
+              "d": "y = d"
+            },
+            {
+              "t": "Max and min",
+              "d": "d + |a| and d - |a|"
+            },
+            {
+              "t": "Shift",
+              "d": "x - c moves right c; x + c moves left c"
+            },
+            {
+              "t": "Max to next min",
+              "d": "half a period"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s01-check-period",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "The graph of y = 7 sin(x / 4) repeats every how many units?",
+      "choices": [
+        "8 pi",
+        "pi / 2",
+        "4",
+        "7"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "period_as_b",
+        "2": "period_as_b",
+        "3": "wrong_quantity"
+      },
+      "explanation": "Here b = 1/4. Period = 2 pi / (1/4) = 8 pi.",
+      "feedback": {
+        "1": "pi / 2 multiplies 2 pi by 1/4. Divide by b instead.",
+        "2": "4 is read straight off the equation. The period is 2 pi / b.",
+        "3": "7 is the amplitude, how high the wave reaches."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s01-check-amp",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "How far above its midline does the graph of y = -6 cos(5x) + 1 reach? Enter a number.",
+      "explanation": "The amplitude is |a| = |-6| = 6. The negative sign flips the wave, but a distance is never negative.",
+      "spr_answers": [
+        "6"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s01-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each equation with its period.",
+      "explanation": "Period = 2 pi / b. 2 pi / pi = 2. 2 pi / 6 = pi / 3. 2 pi / (1/5) = 10 pi. The amplitude and the + 1 don't change the period.",
+      "data": {
+        "left": [
+          "y = 8 sin(pi x)",
+          "y = 0.5 cos(6x)",
+          "y = -3 sin(x / 5) + 1"
+        ],
+        "right": [
+          "10 pi",
+          "2",
+          "6",
+          "pi / 3"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s01-check-range",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A student found the range of y = 5 cos(x) - 3. Tap the mistake and pick the fix.",
+      "explanation": "The midline is y = -3. The wave reaches 5 above and below it: from -3 - 5 = -8 to -3 + 5 = 2.",
+      "data": {
+        "segments": [
+          "The range of y = 5 cos(x) - 3 is ",
+          "-5 <= y <= 5"
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "-5 <= y <= 5",
+            "-8 <= y <= 2",
+            "-3 <= y <= 5"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "amplitude_sign"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s01-m-wheel",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "The height, in feet, of a seat on a turning wheel is h(t) = 30 - 25 cos(pi t / 10), where t is the time in seconds. How many seconds does the wheel take to turn once?",
+      "choices": [
+        "10",
+        "20",
+        "pi / 10",
+        "25"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_step",
+        "2": "period_as_b",
+        "3": "wrong_quantity"
+      },
+      "explanation": "One turn is one period: 2 pi / (pi / 10) = 20 seconds.",
+      "feedback": {
+        "0": "10 is half a turn, from the lowest point to the highest.",
+        "2": "pi / 10 is b, not the period.",
+        "3": "25 is the amplitude, in feet."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s01-m-midline",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The graph of y = a sin(bx) + d, where a and b are positive, has a maximum value of 11 and a minimum value of -3. What is d? Enter a number.",
+      "explanation": "The midline is halfway between the top and the bottom: d = (11 + (-3)) / 2 = 4. (The amplitude is 7.)",
+      "spr_answers": [
+        "4"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s01-m-equation",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "Which equation has amplitude 6, period 4 pi and midline y = -1?",
+      "choices": [
+        "y = 6 sin(2x) - 1",
+        "y = -1 sin(x / 2) + 6",
+        "y = 6 sin(x / 2) - 1",
+        "y = 6 sin(4 pi x) - 1"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "period_as_b",
+        "1": "wrong_order",
+        "3": "period_as_b"
+      },
+      "explanation": "Amplitude 6 means a = 6. Period 4 pi means 2 pi / b = 4 pi, so b = 1/2. Midline -1 means d = -1.",
+      "feedback": {
+        "0": "With b = 2 the period is pi. A longer period needs a smaller b.",
+        "1": "That swaps the amplitude and the midline.",
+        "3": "4 pi is the period, not b. Its period would be 1/2."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s01-m-shift",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "How is the graph of y = sin(x - pi / 3) + 2 related to the graph of y = sin(x)?",
+      "choices": [
+        "Moved left pi / 3 and up 2",
+        "Moved right pi / 3 and down 2",
+        "Moved left 2 and up pi / 3",
+        "Moved right pi / 3 and up 2"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "sign_error",
+        "2": "wrong_order"
+      },
+      "explanation": "x - pi / 3 inside moves the graph right pi / 3. The + 2 outside moves it up 2.",
+      "feedback": {
+        "0": "x - c moves right, not left.",
+        "1": "+ 2 outside the sine moves the graph up.",
+        "2": "The number inside with x is the left or right shift; the number outside is the up or down shift."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s01-m-cycles",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "How many complete cycles does the graph of y = 5 cos(pi x / 3) make from x = 0 to x = 24? Enter a number.",
+      "explanation": "Period = 2 pi / (pi / 3) = 6. From 0 to 24 there are 24 / 6 = 4 cycles.",
+      "spr_answers": [
+        "4"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Amplitude of y = a sin(bx) + d",
+      "back": "|a|"
+    },
+    {
+      "front": "Period of y = a cos(bx) + d",
+      "back": "2 pi / |b|"
+    },
+    {
+      "front": "Max and min",
+      "back": "d + |a| and d - |a|"
+    },
+    {
+      "front": "x - c inside",
+      "back": "Moves the graph right c"
+    },
+    {
+      "front": "Max to the next min",
+      "back": "Half a period"
+    }
+  ]
+}
