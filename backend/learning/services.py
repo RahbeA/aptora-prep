@@ -37,8 +37,9 @@ def record_timed_study(user, started_at, limit_seconds, answers, timed_out):
 
     The server owns these clocks, so the time is the clock's own: from Start to the close, never past the time
     limit. A section that ran out of time may have been left open (closed only when the student came back), so
-    it counts up to the last answer saved or changed in it instead. Called inside the close's lock, after the guard that
-    makes a repeated or racing close a no-op, so it can't count twice; resubmitting an answer changes nothing.
+    it counts up to the latest `Answer.updated_at` in it instead (an answer saved, changed or resent, or a graph
+    saved), or `created_at` on rows from before that column. Called inside the close's lock, after the guard that
+    makes a repeated or racing close a no-op, so it is credited once per close whatever was resubmitted before.
     """
     if started_at is None:
         return 0

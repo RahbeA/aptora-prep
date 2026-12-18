@@ -128,6 +128,16 @@ class ActPracticeTestStudyTimeTests(ActStudyBase):
         self.expire_with_answer(created=5, updated=None)
         self.assertAbout(300)
 
+    def test_a_graph_save_moves_the_last_save(self):
+        s, qs = self.sitting(3)
+        s.answer(qs[0]["id"], 0)
+        old = Answer.objects.get(attempt_id=s.pk).created_at - timedelta(minutes=1)
+        Answer.objects.filter(attempt_id=s.pk).update(updated_at=old)
+        r = self.client.put(f"{BASE}{s.pk}/graph/", {"question": qs[0]["id"], "graph": {"version": 11}},
+                            content_type="application/json")
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertGreater(Answer.objects.get(attempt_id=s.pk).updated_at, old)
+
     def test_a_resent_answer_moves_its_last_save(self):
         s, qs = self.sitting(3)
         s.answer(qs[0]["id"], 0)

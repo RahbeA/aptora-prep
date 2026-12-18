@@ -44,15 +44,17 @@ export const SAVE_TIMEOUT_MS = 15_000;
  * would win. Here a change made while that key is saving waits, and only the newest waiting change is sent.
  * `saved` runs for each update the server took; `failed` runs when a save is refused or takes longer than
  * `timeoutMs` (the request is then aborted, so a save that never returns can't block its key), after dropping
- * any change waiting behind it, so the caller can put the screen back to the last saved value.
+ * any change waiting behind it, so the caller can put the screen back to the last saved value. Aborting stops
+ * only the browser: a timed-out save may still land on the server, so `failed` gets `timedOut` and the caller
+ * should re-read that key from the server (when `busy(key)` is false, so it can't clobber a newer change).
  */
 export function createKeyedSaver<U>(opts: {
   key: (u: U) => string;
   send: (u: U, signal: AbortSignal) => Promise<unknown>;
   saved: (u: U) => void;
-  failed: (u: U) => void;
+  failed: (u: U, timedOut: boolean) => void;
   timeoutMs?: number;
-}): (u: U) => void {
+}): ((u: U) => void) & { busy: (key: string) => boolean } {
   const inflight = new Set<string>();
   const waiting = new Map<string, U>();
   const flush = (u: U) => {
@@ -60,14 +62,14 @@ export function createKeyedSaver<U>(opts: {
     inflight.add(k);
     const ctl = new AbortController();
     let settled = false;
-    const done = (ok: boolean) => {
+    const done = (ok: boolean, timedOut = false) => {
       if (settled) return; // a late answer after the timeout changes nothing
       settled = true;
       clearTimeout(timer);
       inflight.delete(k);
       if (!ok) {
         waiting.delete(k);
-        opts.failed(u);
+        opts.failed(u, timedOut);
         return;
       }
       opts.saved(u);
@@ -78,13 +80,14 @@ export function createKeyedSaver<U>(opts: {
       }
     };
     const timer = setTimeout(() => {
+      done(false, true);
       ctl.abort();
-      done(false);
     }, opts.timeoutMs ?? SAVE_TIMEOUT_MS);
     opts.send(u, ctl.signal).then(() => done(true), () => done(false));
   };
-  return (u: U) => {
+  const save = (u: U) => {
     if (inflight.has(opts.key(u))) waiting.set(opts.key(u), u);
     else flush(u);
   };
+  return Object.assign(save, { busy: (key: string) => inflight.has(key) || waiting.has(key) });
 }

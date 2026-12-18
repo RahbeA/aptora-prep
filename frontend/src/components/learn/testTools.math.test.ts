@@ -58,6 +58,7 @@ test("different questions save side by side", () => {
 test("a save that never returns times out, aborts its request, rolls back and frees the question", async () => {
   const signals: AbortSignal[] = [];
   const failed: Up[] = [];
+  const timeouts: boolean[] = [];
   const saved: Up[] = [];
   let sends = 0;
   const save = createKeyedSaver<Up>({
@@ -68,13 +69,19 @@ test("a save that never returns times out, aborts its request, rolls back and fr
       return sends === 1 ? new Promise<void>(() => {}) : Promise.resolve(); // the first one hangs
     },
     saved: (u) => saved.push(u),
-    failed: (u) => failed.push(u),
+    failed: (u, timedOut) => {
+      failed.push(u);
+      timeouts.push(timedOut);
+    },
     timeoutMs: 20,
   });
   save({ q: 1, choices: [0] });
   save({ q: 1, choices: [0, 1] }); // waits behind the hung save
+  assert.equal(save.busy("1"), true);
   await new Promise((r) => setTimeout(r, 40));
   assert.deepEqual(failed.map((u) => u.choices), [[0]]);
+  assert.deepEqual(timeouts, [true]); // so the caller re-reads the server's value
+  assert.equal(save.busy("1"), false);
   assert.equal(signals[0].aborted, true);
   assert.equal(sends, 1); // the waiting change was dropped with it
   save({ q: 1, choices: [2] });

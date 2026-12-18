@@ -224,7 +224,8 @@ function ActDxRunner({
   const [toolError, setToolError] = useState("");
   const moduleCode = state.module!.code;
   const send = useCallback((u: Parameters<typeof learning.actDxTools>[1], signal: AbortSignal) => learning.actDxTools(state.id, u, signal), [state.id]);
-  const { tools, update } = useTestTools(state.tools, send, setToolError);
+  const reload = useCallback(() => learning.actDxState(state.id).then((s) => s.tools), [state.id]);
+  const { tools, update } = useTestTools(state.tools, send, setToolError, reload);
   const started = Boolean(state.started);
   const questionRef = useRef<HTMLElement>(null);
   const passageRef = useRef<HTMLDivElement>(null);

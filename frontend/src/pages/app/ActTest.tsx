@@ -114,7 +114,8 @@ function Runner({ state, note, onState }: {
   const [confirming, setConfirming] = useState(false);
   const [saveError, setSaveError] = useState("");
   const send = useCallback((u: Parameters<typeof learning.actTestTools>[1], signal: AbortSignal) => learning.actTestTools(state.id, u, signal), [state.id]);
-  const { tools, update } = useTestTools(state.tools, send, setSaveError);
+  const reload = useCallback(() => learning.actTestState(state.id).then((s) => s.tools), [state.id]);
+  const { tools, update } = useTestTools(state.tools, send, setSaveError, reload);
   const questionRef = useRef<HTMLElement>(null);
   const passageRef = useRef<HTMLDivElement>(null);
   const deadline = useRef(Date.now() + (state.remaining_seconds ?? 0) * 1000);
