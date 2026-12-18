@@ -180,7 +180,7 @@ export const pageMeta: Record<string, PageMeta> = {
             "ACT and SAT prep with lessons, practice and mastery tracking, built around a daily plan. Start with a free diagnostic. Free plan, or Pro at $25 a month.",
         },
         [paths.waitlist]: {
-          description: "Join the Aptora waitlist for news about ACT and SAT prep. The first 100 people on the list get Aptora Pro free, for good.",
+          description: "Join the Aptora waitlist for news about ACT and SAT prep. The first 100 people on the list get Aptora Pro free, for good, while spots remain.",
         },
       }
     : {
@@ -189,17 +189,17 @@ export const pageMeta: Record<string, PageMeta> = {
         [paths.waitlist]: { canonical: paths.home, description: waitlistDescription },
         [paths.homePreview]: {
           noindex: true,
-          description: "A preview of Aptora's next homepage: ACT and SAT prep with lessons, practice, mastery tracking and a daily plan.",
+          description: "A preview of Aptora's next homepage: ACT lessons, SAT practice, mastery tracking and a daily plan.",
         },
       }),
   [paths.sat]: {
-    description: "Aptora's SAT course covers Reading and Writing and Math, organized by the skills the digital SAT tests, with lessons, practice and mastery tracking.",
+    description: "Aptora's SAT course covers Reading and Writing and Math, organized by the skills the digital SAT tests, with a diagnostic, practice and mastery tracking. SAT lessons come after launch.",
   },
   [paths.act]: {
     description: "Aptora's ACT course covers English, Math and Reading, organized by the skills the ACT tests, with lessons, practice and mastery tracking.",
   },
   [paths.pricing]: {
-    description: "Aptora pricing: a Free plan, and Pro at $25 a month with your price locked in. The first 100 people on the waitlist get Pro free, for good.",
+    description: "Aptora pricing: a Free plan, and Pro at $25 a month with your price locked in. The first 100 people on the waitlist get Pro free, while spots remain.",
   },
   [paths.parents]: {
     description: "How parents follow a student's ACT or SAT prep on Aptora: a free parent account, sharing the student controls, and weekly email summaries.",

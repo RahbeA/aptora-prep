@@ -1,3 +1,4 @@
+from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import serializers, status
@@ -132,15 +133,26 @@ class SaveSerializer(serializers.Serializer):
 
 
 class SaveAttemptView(StudentView):
-    """Autosave. Answers are only accepted for this attempt's questions; the clock only runs down."""
+    """Autosave. Answers are only accepted for this attempt's questions; the clock only runs down.
+
+    Runs under the sitting's row lock (the same one submit and grade() take) and writes only its own fields,
+    so a save racing the final submit can never reopen a graded sitting or land answers in a closed module."""
 
     def post(self, request, pk):
-        attempt = own_attempt(request, pk)
-        if attempt.status != Attempt.Status.IN_PROGRESS:
-            return Response({"detail": "This test has already been submitted."}, status=status.HTTP_409_CONFLICT)
+        own_attempt(request, pk)  # 404 for someone else's sitting or a practice test
         ser = SaveSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
         data = ser.validated_data
+        with transaction.atomic():
+            attempt = Attempt.objects.select_for_update().get(pk=pk)
+            if attempt.status != Attempt.Status.IN_PROGRESS:
+                return Response({"detail": "This test has already been submitted."}, status=status.HTTP_409_CONFLICT)
+            time_left = self._save(attempt, data)
+        services.record_study(request.user, data["elapsed"])
+        return Response({"ok": True, "time_left": time_left})
+
+    @staticmethod
+    def _save(attempt, data):
         from learning import sat_dx
 
         adaptive = sat_dx.is_sat_dx(attempt)
@@ -169,9 +181,9 @@ class SaveAttemptView(StudentView):
             attempt.current = min(data["current"], len(open_ids))
         if "time_left" in data:
             attempt.time_left = min(attempt.time_left, data["time_left"])
-        attempt.save()
-        services.record_study(request.user, data["elapsed"])
-        return Response({"ok": True, "time_left": attempt.time_left})
+        # Only this view's fields: never status, results or the module bookkeeping that submit owns.
+        attempt.save(update_fields=["answers", "marked", "current", "time_left"])
+        return attempt.time_left
 
 
 class SubmitAttemptView(StudentView):
