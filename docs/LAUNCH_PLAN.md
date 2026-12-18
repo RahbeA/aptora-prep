@@ -356,3 +356,4 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · decision · — · General math trap codes (arithmetic_error, off_by_one, order_matters, with_replacement) are BOTH, not ACT-only; shared error types get the other section's skills added to their row rather than a duplicate code (orchestrator).
 - 2026-12-18 · L1-act-math · #81 · 9 ACT Math draft lessons (ranks 179–187), bottom-up; content review 27/27 sampled keys matched.
 - 2026-12-18 · L6-act-math · #65 · 24 ACT Math draft lessons; content review 57/57 sampled keys matched; a near-copy of a form quadratic was rewritten and 28 mislabelled trap choices retagged.
+- 2026-12-18 · P1d · #78 · Ask Ace hidden behind FEATURE_TUTOR: all tutor routes 404 when off, no Tutor chunk or button in the default build, ops tutor test gated.
