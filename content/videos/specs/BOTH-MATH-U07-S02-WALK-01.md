@@ -38,7 +38,7 @@ BOTH-MATH-U07-S02-EXP-01.
 - Time = 900 square feet / 200 square feet per hour = 4.5 hours.
 - Sense check: together they must finish faster than Maya alone, who would need 900 / 120 = 7.5 hours.
 - Averaging the rates (100) gives the rate of one average painter, not two painters together.
-- On the ACT: 4 choices. On the SAT: could be a student-produced response where you enter 4.5 or 9/2.
+- On the ACT: 4 choices. On the SAT: could be a student-produced response where you enter your own answer.
 
 ## Worked examples
 ### The problem
