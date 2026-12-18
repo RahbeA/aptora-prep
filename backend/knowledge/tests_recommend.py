@@ -96,13 +96,13 @@ def one_sentence(text):
 
 class DiagnosticTests(TestCase):
     def test_brand_new_student_gets_the_diagnostic(self):
-        """Acceptance: a brand-new student (no profile, nothing taken) gets the diagnostic."""
+        """Acceptance: a brand-new student (no profile, nothing taken) gets the diagnostic, for the ACT (launch is ACT-first)."""
         u = user("new@example.com")
         r = recommender.next_up(u)
         self.assertEqual(r["pick"]["kind"], "diagnostic")
-        self.assertEqual(r["pick"]["title"], "Take the SAT diagnostic")
-        self.assertEqual(r["pick"]["to"], "/app/assessments")
-        self.assertEqual(r["pick"]["reason"], "You haven't taken the SAT diagnostic yet, and it shows where to start.")
+        self.assertEqual(r["pick"]["title"], "Take the ACT diagnostic")
+        self.assertEqual(r["pick"]["to"], "/app/act-diagnostic")
+        self.assertEqual(r["pick"]["reason"], "You haven't taken the ACT diagnostic yet, and it shows where to start.")
 
     def test_act_student_without_one_gets_the_act_diagnostic_and_resumes_it(self):
         u = student(diagnostic=False)

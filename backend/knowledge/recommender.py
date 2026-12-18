@@ -40,6 +40,7 @@ TIMED_SET_ITEMS = 10  # a timed practice set is 10 questions
 HISTORY_DAYS = 90  # lesson checks and last-practice dates read this far back
 PRACTICE_ITEMS = 10  # a skill-practice session's default length
 GAME_MINUTES = 2  # one 60-second round plus the results screen
+COMING_SOON = frozenset({"SCI"})  # ACT Science is "coming soon": never recommended (see learning.courses.COMING_SOON_SECTIONS)
 TIMED_FLAGS = ("pacing_too_slow", "blanks_left", "passage_time_overrun")
 ACT_RUNNER_URL = "/api/learning/act-tests/"  # T1's runner; full-length picks switch on when it resolves
 
@@ -100,7 +101,7 @@ def context(user, today=None):
 
     today = today or timezone.localdate()
     profile = StudyProfile.objects.filter(user=user).first()
-    exam = profile.primary_exam if profile else "sat"
+    exam = profile.primary_exam if profile else "act"  # same as a new profile (ACT-first)
     test_date = profile.test_date if profile else None
     seconds = DailyActivity.objects.filter(user=user, date=today).values_list("seconds", flat=True).first() or 0
     return Context(
@@ -407,7 +408,7 @@ def _skill_picks(ctx, catalog, known, gain):
     targets = {}  # ready skill -> {"value", "dependent", "dep_points"}
     for code, info in content.skills().items():
         p = known.get(code, bkt.P_INIT)
-        if info.whole_test or not info.section_on(ctx.test) or p >= CANDIDATE_BELOW:
+        if info.whole_test or info.section_on(ctx.test) in (None, *COMING_SOON) or p >= CANDIDATE_BELOW:
             continue
         target = _ready_skill(code, known)
         t = targets.setdefault(target, {"value": gain(target) * (1 - known.get(target, bkt.P_INIT)),
@@ -651,7 +652,7 @@ def cold_start_values(test="ACT"):
             pass
     values = {}
     for code, info in content.skills().items():
-        if info.whole_test or not info.section_on(test):
+        if info.whole_test or info.section_on(test) in (None, *COMING_SOON):
             continue
         value = gain(code) * (1 - bkt.P_INIT)
         values[code] = max(values.get(code, 0.0), value)
@@ -659,6 +660,16 @@ def cold_start_values(test="ACT"):
         if target != code:
             values[target] = max(values.get(target, 0.0), value)
     return basis, values
+
+
+def _coming_soon(ctx, pick):
+    """A pick in a coming-soon section (ACT Science): its skill, or a practice session on that course."""
+    for code in (pick.skill, pick.for_skill):
+        info = content.skill(code) if code else None
+        if info and info.section_on(ctx.test) in COMING_SOON:
+            return True
+    subject = (pick.start or {}).get("subject")
+    return subject in {APP_SECTION[(ctx.test, s)] for s in COMING_SOON if (ctx.test, s) in APP_SECTION}
 
 
 def ranked(user, today=None):
@@ -686,6 +697,7 @@ def ranked(user, today=None):
         if extra:
             extra.points = None  # their value isn't a skill's points; the sentence carries the why
             picks.append(extra)
+    picks = [p for p in picks if not _coming_soon(ctx, p)]
     for pick in picks:
         pick.fits = pick.minutes is None or pick.minutes <= ctx.slot
     picks.sort(key=lambda p: (not p.fits, -p.extra.get("priority", 0), -p.value, KIND_ORDER.index(p.kind),

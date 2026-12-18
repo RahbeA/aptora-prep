@@ -15,7 +15,7 @@ from accounts.models import Notification
 from config.permissions import IsStudent
 from accounts.notify import notify
 
-from . import data
+from . import data, linking
 from .emails import parent_name, send_invite
 from .models import SHARE_LABELS, ParentLink, clean_share
 
@@ -152,6 +152,29 @@ class InviteActionView(ParentView):
         return Response({"link": link_payload(link)})
 
 
+class CodeView(ParentView):
+    """The parent's 6-character code and invite link token. POST makes a new code, which turns off the old
+    code and every link made with it."""
+
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "family_invite"
+
+    def get(self, request):
+        return Response(code_payload(request.user.profile))
+
+    def post(self, request):
+        linking.set_code(request.user.profile, rotate=True)
+        return Response(code_payload(request.user.profile))
+
+    def get_throttles(self):  # only making a new code is rate limited
+        return super().get_throttles() if self.request.method == "POST" else []
+
+
+def code_payload(profile):
+    token = linking.token_for(profile)
+    return {"code": profile.parent_code, "token": token, "days": linking.INVITE_DAYS}
+
+
 def active_link(request, pk):
     return get_object_or_404(ParentLink.objects.select_related("student__profile"), pk=pk, parent=request.user, status=ParentLink.Status.ACTIVE)
 
@@ -218,10 +241,97 @@ class ParentsView(StudentSideView):
         return Response(student_payload(request.user))
 
 
+def _preview_name(user):
+    return " ".join(p for p in (user.first_name, user.last_name) if p) or "A parent"
+
+
+BAD_JOIN = "That code or link doesn't work. Check the code, or ask your parent for a new one."
+TOO_MANY = ("Too many tries from this account or network. Codes are paused for the next 24 hours. Your parent's "
+            "invite link still works.")
+
+
+class JoinView(StudentSideView):
+    """A student connects with a parent's code or invite link. Without `accept` it only says whose code it is;
+    with `accept` it connects with the chosen sharing. Nothing is stored before the student accepts.
+
+    Guessing is limited: every failed lookup gets the same answer, counts toward a per-student and per-IP
+    daily limit (`linking.reserve`), and goes to the ops audit log so spikes show up. The email check runs
+    before the lookup so an unverified account can't use this to test codes."""
+
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "family_join"
+
+    def get_throttles(self):
+        # A valid signed invite link can't be guessed: it skips the hourly throttle as well as the daily cap.
+        data = self.request.data if isinstance(self.request.data, dict) else {}
+        token = data.get("token")
+        self._token_parent = linking.parent_from_token(token) if token else None
+        return [] if self._token_parent else super().get_throttles()
+
+    def post(self, request):
+        from ops.audit import client_ip, record
+
+        user = request.user
+        if not isinstance(request.data, dict):
+            return Response({"detail": "Send the code or link as a JSON object."}, status=400)
+        accept = request.data.get("accept", False)
+        if not isinstance(accept, bool):  # a strict JSON boolean: the string "false" must never connect anyone
+            return Response({"accept": ["Must be true or false."]}, status=400)
+        if not getattr(getattr(user, "profile", None), "email_verified", False):
+            return Response({"detail": "Verify your email before connecting to a parent."}, status=403)
+        ip = client_ip(request)
+        token = request.data.get("token")
+        # A valid signed invite link can't be guessed, so it never counts and is never capped.
+        parent = getattr(self, "_token_parent", None) if token else None
+        if parent is None:
+            if not linking.reserve(user.id, ip):  # counts this attempt; given back below if the code is right
+                return Response({"detail": TOO_MANY, "code": "too_many"}, status=429)
+            if not token:
+                parent = linking.parent_for(linking.normalize(request.data.get("code")))
+            if parent:
+                linking.release(user.id, ip)
+        if parent is None:
+            record(request, "family.join_failed", target_type="user", target_id=user.id, risk=False,
+                   after={"via": "link" if token else "code"})
+            return Response({"detail": BAD_JOIN, "code": "bad_code"}, status=400)
+        if parent.id == user.id:
+            return Response({"detail": "You can't connect to yourself."}, status=400)
+        if ParentLink.objects.filter(parent=parent, student=user, status=ParentLink.Status.ACTIVE).exists():
+            return Response({"detail": "You're already connected to this parent.", "code": "connected"}, status=400)
+        if not accept:
+            return Response({"parent": {"name": _preview_name(parent), "initials": data.initials(parent)}})
+
+        now = timezone.now()
+        with transaction.atomic():
+            # One accept at a time per student. NO KEY UPDATE, so it doesn't block (or deadlock with) a ParentLink
+            # save elsewhere that only needs a key-share lock on this user row for its foreign key.
+            User.objects.select_for_update(no_key=True).filter(pk=user.pk).first()
+            if ParentLink.objects.filter(parent=parent, student=user, status=ParentLink.Status.ACTIVE).exists():
+                return Response({"detail": "You're already connected to this parent.", "code": "connected"}, status=400)
+            # An open email invite from the same parent becomes this connection instead of a second row.
+            link = next((l for l in ParentLink.objects.select_for_update().filter(
+                parent=parent, email__iexact=user.email, status=ParentLink.Status.PENDING) if l.live_pending), None)
+            if link is None:
+                link = ParentLink(parent=parent, email=user.email.lower(), student_name=(user.first_name or "Student")[:80])
+            link.student = user
+            link.status = ParentLink.Status.ACTIVE
+            link.share = clean_share(request.data.get("share"))
+            link.responded_at = now
+            link.save()
+        Notification.objects.filter(user=user, key=f"invite:{link.id}").update(read_at=now)
+        name = user.first_name or "Your student"
+        count = sum(link.share.values())
+        notify(parent, f"accepted:{link.id}", Notification.Category.ACCOUNT, f"{name} connected with you",
+               f"{name} is sharing {count} of {len(SHARE_LABELS)} categories.", f"/parent/dashboard?s={link.id}", "user-check")
+        return Response(student_payload(user))
+
+
 class ParentActionView(StudentSideView):
     @transaction.atomic
     def post(self, request, pk, action):
         user = request.user
+        # The student row first, as JoinView does: one accept at a time per student, in one lock order.
+        User.objects.select_for_update(no_key=True).filter(pk=user.pk).first()
         link = get_object_or_404(ParentLink.objects.select_for_update().select_related("parent"), pk=pk)
         name = user.first_name or "Your student"
         if action in ("accept", "decline"):
