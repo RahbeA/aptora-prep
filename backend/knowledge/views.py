@@ -72,7 +72,8 @@ class BehaviorView(APIView):
 
 class PredictedScoreView(APIView):
     """GET ?form=A01 (optional): the Aptora predicted ACT score, its range, and the top skills per section.
-    `evidence` counts the knowledge updates behind it; `ready` is False until there are SHOW_FROM_OBSERVATIONS."""
+    `evidence` counts the knowledge updates behind it and `skills_seen` the skills they touched; `ready` is False
+    until there are SHOW_FROM_OBSERVATIONS."""
 
     authentication_classes = [SessionAuthentication]
     permission_classes = [IsAuthenticated, IsStudent]
@@ -86,11 +87,13 @@ class PredictedScoreView(APIView):
                             status=status.HTTP_404_NOT_FOUND)
         from django.db.models import Sum
 
-        evidence = SkillKnowledge.objects.filter(user=request.user).aggregate(n=Sum("n_obs"))["n"] or 0
+        seen = SkillKnowledge.objects.filter(user=request.user, n_obs__gt=0)
+        evidence = seen.aggregate(n=Sum("n_obs"))["n"] or 0
         try:
             body = predictor.predict(request.user, request.query_params.get("form") or None)
             # The Progress page shows the score only once there is evidence behind it, never for a blank state.
-            return Response({**body, "evidence": evidence, "ready": evidence >= predictor.SHOW_FROM_OBSERVATIONS})
+            return Response({**body, "evidence": evidence, "skills_seen": seen.count(),
+                             "ready": evidence >= predictor.SHOW_FROM_OBSERVATIONS})
         except predictor.NoReferenceForm as e:
             return Response({"detail": str(e)}, status=status.HTTP_404_NOT_FOUND)
 

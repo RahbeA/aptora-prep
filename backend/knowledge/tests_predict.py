@@ -9,7 +9,7 @@ from django.test import TestCase
 from learning.management.commands.load_content import load_content
 from learning.models import Answer, Attempt, DiagnosticForm, DiagnosticModule, Passage, PracticeForm, Question
 
-from . import content, predictor
+from . import bkt, content, predictor, services
 from .behavior import Item, _flags_for_section, behavior_flags
 from .models import SkillKnowledge
 from .tests import question, user
@@ -278,7 +278,7 @@ class PredictorTests(TestCase):
         for s in r["sections"] + [r["composite"]]:
             self.assertLessEqual(s["low"], s["score"])
             self.assertGreaterEqual(s["high"], s["score"])
-        self.assertEqual((r["label"], r["form"]), ("Aptora predicted score", "A01"))
+        self.assertEqual((r["label"], r["form"]), ("Skill-based estimate", "A01"))
         self.assertIn("isn't an official ACT score", r["note"])
 
     def test_composite_range_comes_from_summed_variances(self):
@@ -346,6 +346,83 @@ class PredictorTests(TestCase):
         self.assertEqual(self.client.get("/api/knowledge/predicted-score/").status_code, 403)
         self.client.logout()
         self.assertEqual(self.client.get("/api/knowledge/predicted-score/").status_code, 403)
+
+
+class NearZeroSectionTests(TestCase):
+    """Walkthrough finding 6: a practice English section scored 1 (0 of 50 right, 49 blank) and the prediction rose."""
+
+    @classmethod
+    def setUpTestData(cls):
+        load_content()
+        call_command("load_act_forms", form="A01", verbosity=0)
+        cls.form, cls.form_sections = predictor.reference_form()
+        cls.english = cls.form_sections[0]
+
+    def english_now(self, u):
+        r = predictor.predict(u)
+        return r["sections"][0]["expected_raw"], r["composite"]["score"]
+
+    def test_a_wrong_answer_never_raises_p_known(self):
+        for d in range(1, 6):
+            for c in (0, 2, 4, 5):
+                for w in (1.0, 0.5):
+                    fp = bkt.wrong_fixed_point(difficulty=d, choices=c, weight=w)
+                    for p in (0.05, fp / 2, fp - 1e-3, fp, 0.3, 0.9):
+                        new = bkt.update(p, False, difficulty=d, choices=c, weight=w)
+                        self.assertLessEqual(services.settle(p, new, False), p, (p, d, c, w))
+        # Plain BKT does raise p after a miss below the fixed point: that's what settle stops.
+        low = bkt.wrong_fixed_point(difficulty=1, choices=4)
+        self.assertGreater(bkt.update(low, False, difficulty=5, choices=4), low)
+        # Correct answers and game ceilings are unchanged.
+        self.assertEqual(services.settle(0.3, 0.6, True), 0.6)
+        self.assertEqual(services.settle(0.3, 0.6, True, ceiling=0.5), 0.5)
+
+    def test_a_near_zero_section_cannot_raise_the_prediction(self):
+        u = user()
+        qs = list(Question.objects.filter(form_section=self.english).order_by("pk"))
+        tagged = [q for q in qs if content.question_tags(q) is not None]
+        # English skills sit below the wrong-answer fixed point of the hard items (as after a run of easy misses).
+        low = bkt.wrong_fixed_point(difficulty=1, choices=4) - 0.01
+        for code in {c for q in tagged for c in (content.question_tags(q).primary, *content.question_tags(q).secondary)}:
+            if content.is_skill(code):
+                SkillKnowledge.objects.create(user=u, skill=code, p_known=low, n_obs=3)
+        before = self.english_now(u)
+        att = Attempt.objects.create(user=u, exam="act", kind=Attempt.Kind.SECTION, time_limit=2700, time_left=0,
+                                     status=Attempt.Status.IN_PROGRESS)
+        hardest = max(tagged, key=lambda q: content.question_tags(q).difficulty)
+        answer(u, hardest, att, correct=False)  # one wrong pick; the other 49 are blank (no Answer row)
+        Attempt.objects.filter(pk=att.pk).update(status=Attempt.Status.SUBMITTED)
+        self.assertEqual(services.apply_attempt(att), 1)
+        after = self.english_now(u)
+        self.assertLessEqual(after[0], before[0])
+        self.assertLessEqual(after[1], before[1])
+        # A whole section of wrong answers can't raise it either, and a rebuild agrees with live.
+        att2 = Attempt.objects.create(user=u, exam="act", kind=Attempt.Kind.SECTION, time_limit=2700, time_left=0,
+                                      status=Attempt.Status.IN_PROGRESS)
+        for q in tagged:
+            answer(u, q, att2, correct=False)
+        Attempt.objects.filter(pk=att2.pk).update(status=Attempt.Status.SUBMITTED)
+        services.apply_attempt(att2)
+        self.assertLessEqual(self.english_now(u)[0], after[0])
+
+    def test_rebuild_skips_rows_with_no_answer_like_live(self):
+        u = user()
+        q = Question.objects.filter(form_section=self.english).exclude(slug="").first()
+        att = sitting(u)
+        Answer.objects.create(user=u, question=q, attempt=att, choice=None, correct=False, source="full_length",
+                              response={"desmos": {"version": 11}})
+        services.apply_attempt(att)
+        self.assertFalse(SkillKnowledge.objects.filter(user=u, n_obs__gt=0).exists())
+        services.rebuild_user(u)
+        self.assertFalse(SkillKnowledge.objects.filter(user=u, n_obs__gt=0).exists())
+
+    def test_api_says_what_the_estimate_is_based_on(self):
+        u = user()
+        self.client.force_login(u)
+        SkillKnowledge.objects.create(user=u, skill=next(iter(content.skills())), p_known=0.5, n_obs=4)
+        r = self.client.get("/api/knowledge/predicted-score/").json()
+        self.assertEqual((r["label"], r["evidence"], r["skills_seen"]), ("Skill-based estimate", 4, 1))
+        self.assertIn("starting level", r["note"])
 
 
 class NoFormTests(TestCase):

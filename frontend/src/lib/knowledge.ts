@@ -12,6 +12,8 @@ export type PredictedScore = {
   composite: { score: number; low: number; high: number };
   sections: PredictedSection[];
   evidence: number;
+  /** How many skills the evidence touched. */
+  skills_seen: number;
   ready: boolean;
 };
 export type Habit = {

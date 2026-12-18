@@ -96,16 +96,27 @@ def apply_observations(user, observations):
         for code, correct, difficulty, choices, weight, *rest in observations:
             row = rows[code]
             new = bkt.update(row.p_known, correct, params[code], difficulty=difficulty, choices=choices, weight=weight)
-            ceiling = rest[0] if rest else None
-            if ceiling is not None and new > row.p_known:
-                new = min(new, max(row.p_known, ceiling))
-            row.p_known = new
+            row.p_known = settle(row.p_known, new, correct, rest[0] if rest else None)
             row.n_obs += 1
         now = timezone.now()
         for row in rows.values():
             row.updated_at = now
         SkillKnowledge.objects.bulk_update(list(rows.values()), ["p_known", "n_obs", "updated_at"])
     return {c: rows[c].p_known for c in codes}
+
+
+def settle(old, new, correct, ceiling=None):
+    """The p_known to store after one BKT update from `old` to `new`.
+
+    A wrong answer never raises it. Plain BKT's learning step adds (1 - p) * p_learn after every item, so below the
+    wrong-answer fixed point (bkt.wrong_fixed_point, about 0.16-0.18 depending on the item) a miss would nudge p up,
+    and a near-zero practice section could raise the predicted score. Wrong answers above the fixed point still lower
+    p exactly as before. A `ceiling` (game evidence) caps how far a correct answer can raise p."""
+    if not correct:
+        return min(new, old)
+    if ceiling is not None and new > old:
+        return min(new, max(old, ceiling))
+    return new
 
 
 def observe(user, code, correct, difficulty=3, choices=0, weight=1.0):
@@ -314,7 +325,7 @@ def rebuild_user(user, dry_run=False):
                     choices = item.choices if item.choices is not None else game_choices(
                         item.round.game if item.round_id else None, None)
                     observations.append((item.skill, item.correct, 3, choices, GAME_WEIGHT, GAME_CEILING))
-            else:
+            elif _answered(item):  # as live: a row with no answer (a graph-only save) is not a wrong answer
                 tags = content.question_tags(item.question)
                 if tags is not None:
                     observations.extend(tag_observations(tags, item.correct))

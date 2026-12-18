@@ -22,9 +22,9 @@ import math
 from . import bkt, content
 from .services import p_known_map, params_for
 
-LABEL = "Aptora predicted score"
-NOTE = ("An estimate on the ACT 1-36 scale, from your work on Aptora and one of our practice forms. "
-        "It isn't an official ACT score.")
+LABEL = "Skill-based estimate"
+NOTE = ("An estimate on the ACT 1-36 scale of what you'd score on one of our practice forms, from your answers "
+        "on Aptora. Skills you haven't worked on yet count at a starting level. It isn't an official ACT score.")
 REFERENCE_FORM = "A01"
 SHOW_FROM_OBSERVATIONS = 10  # the Progress page hides the prediction until this many knowledge updates
 PREDICT_SLIP_SCALE = 0.2  # predictive slip = 0.2 x tracking slip (0.02 for a typical item with defaults)
