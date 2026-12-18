@@ -2,7 +2,7 @@
 
 Six lanes ran from 00:50 to 06:00 ET against `course-ui`. Every merge had green CI and a review by a separate subagent. For small follow-up fixes after a review, I read the diff myself. Nothing touched `main`, production, Stripe live keys or real user data. No branch was force-pushed or deleted. Every lesson and video spec is still a draft.
 
-`course-ui` now has **210 draft lessons**:
+`course-ui` now has **216 draft lessons**. 211 of them load into the app; the 5 ACT Science drafts stay unloaded. (Recounted after the run; the first count said 210 because BOTH Math is 73, not 67.)
 
 | Section | Draft lessons |
 |---|---|
@@ -11,7 +11,7 @@ Six lanes ran from 00:50 to 06:00 ET against `course-ui`. Every merge had green 
 | ACT Reading | 19 |
 | ACT Science | 5 (not loaded) |
 | BOTH English | 21 |
-| BOTH Math | 67 |
+| BOTH Math | 73 |
 | BOTH Reading | 9 |
 
 That includes the ACT strategy unit (U90) and Test Week (U99).
@@ -105,7 +105,7 @@ These are the PRs merged into `course-ui` from 00:50 to 06:00 ET, in merge order
 
 | Lane | Done in queue | Open now | Exact next step |
 |---|---|---|---|
-| 1 | 100% of the queue (N1, F4, F6, F7, F8, CI) | #99 [N3] perf budget; #87, #105 lessons (see below); #59 and #71 (workflow, Rahbe) | #99 conflicts with the Ask Ace change in 4 import lines, and its PERFORMANCE.md numbers are stale (the lesson route saves 6.8 KB, not 8). Merge course-ui, keep `FEATURE_TUTOR` and the `practiceHooks` import, re-run `bundle_budget.mjs`, paste the numbers, then review. |
+| 1 | 100% of the queue (N1, F4, F6, F7, F8, CI) | #99 [N3] perf budget (#87 and #105 merged after 05:30); #59 and #71 (workflow, Rahbe) | #99 conflicts with the Ask Ace change in 4 import lines, and its PERFORMANCE.md numbers are stale (the lesson route saves 6.8 KB, not 8). Merge course-ui, keep `FEATURE_TUTOR` and the `practiceHooks` import, re-run `bundle_budget.mjs`, paste the numbers, then review. |
 | 2 | about 85% (K0, T1, T3, T5 and the Desmos block done; T2 and T8 open) | #62 [T2] test tools; #70 [T8] 1366x768; #103 Desmos check fixes; #106 too-large bar | #41 is merged, so re-run #62's CI. It's red only because its migration 0022 needs #41's 0021. Then review #62. For #70: after #62, rebase so the diff is just the 4 e2e files, and make the two `if (count)` checks into real assertions. Review #103 and #106. |
 | 3 | about 75% (A1, A2, A5 done; linking, B1, B2 in review) | #45 linking, #50 B1, #55 B2; #80 A3 round 4 | **First: check #80's CI.** Lane 3's local run hit errors it couldn't pin down. If `ops.tests.DataTests.test_analytics_and_search` fails, suspect the analytics `days` change. #80 must also drop #76's N1 `expectedFailure` in the same push. Then run review round 5 on #45, #50 and #55; all three are green. |
 | 4 | 100% (P1, S1, S2, C5, Boss) | #93 [P2] Kentucky page (draft, post-launch item) | #41 is merged. Next: #93 (P2 Kentucky page) stays a draft until Rahbe gives the exact date. Then whichever of #41 and #80 is second switches `current_score` to the ASCII-only number field. #80 is second, so #80 does it. |
@@ -159,7 +159,7 @@ All of these are logged in `docs/LAUNCH_PLAN.md` §10.
 - Exact date of Kentucky's March 2027 state ACT (onboarding shows "exact date TBC" until then).
 - Whether Kentucky's March 2027 state ACT includes Science (decides ACT Science lesson priority).
 - Delete the `prototype` branch (tag `archive/prototype` already points at it).
-- Cutover on Dec 28 per the cutover runbook (in open PR #34): production branch, Railway dashboard settings before Jan 1, `SITE_URL`, `NUM_PROXIES`, daily backups. Approved 2026-12-18; Rahbe runs it.
+- Cutover on Dec 28 per the cutover runbook (`docs/cutover-runbook.md`, merged in #34): production branch, Railway dashboard settings before Jan 1, `SITE_URL`, `NUM_PROXIES`, daily backups. Approved 2026-12-18; Rahbe runs it.
 - Publishing: every lesson and video spec stays a draft until Rahbe publishes.
 - Merging `course-ui` into `main`.
 - Merge #59 (Actillion Playwright CI job; reviewed and green). GitHub refused the merge from here because the CLI token lacks the `workflow` scope. Either merge it in the GitHub UI, or run `gh auth refresh -s workflow` yourself.
@@ -192,7 +192,7 @@ All of these are logged in `docs/LAUNCH_PLAN.md` §10.
    - **Proposed cut:** launch Science as a "coming soon" section. Don't promise it in copy.
 4. **Priority 2 video specs (167 left) and SAT-only lessons.** Specs aren't videos; Lane 5 never makes videos.
    - **Proposed cut:** priority 2 specs and SAT-only lessons are not launch blockers. The launch content is ACT E/M/R plus BOTH, and that is drafted.
-5. **Publishing.** All 210 lessons are drafts. Every one needs your publish step, and that takes time.
+5. **Publishing.** All 216 lessons are drafts. Every one needs your publish step, and that takes time.
    - **Proposed cut:** publish by unit, in the recommender's order: strategy and Test Week first, then the top-ranked skills. Units without a full set stay hidden.
 6. **Workflow-scope CI PRs (#59, #67, #71, #95).** Until you merge them, CI doesn't run the a11y spec, the draft validators as their own job, the Actillion spec, or the onboarding-preset e2e.
    - The draft validators already run inside the Django suite (#64), so the main gap is the e2e coverage.

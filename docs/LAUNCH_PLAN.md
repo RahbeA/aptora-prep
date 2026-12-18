@@ -391,5 +391,5 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
   - Terms: draft plain-language Free and Pro terms (price lock, cancel anytime, refunds) in `legal.ts`, marked draft. Rahbe gets them reviewed before live keys.
   - Brand blue: keep `#3478F6` for buttons, big text and graphics. Add a darker blue for small text only, passing 4.5:1 on white.
   - Cutover runbook: add explicit steps for the profile check (no user without a profile) and for running `knowledge_backfill` after deploy.
-- 2026-12-18 · Orchestrator: no second-solver work was saved with the 211 drafts. Lane 5 re-solves every question twice, in queue order, and stores both solvers' work for the publish queue.
-- 2026-12-18 · Orchestrator: a local walkthrough of `course-ui` (`docs/walkthrough-2026-12-18.md` in the main checkout) found 11 issues. They are queued across lanes 1, 2, 4 and 6 below.
+- 2026-12-18 · Orchestrator: no second-solver work was saved with the 211 loadable drafts. Lane 5 re-solves every question twice, in queue order, and stores both solvers' work for the publish queue.
+- 2026-12-18 · Orchestrator: a local walkthrough of `course-ui` (`docs/walkthrough-2026-12-18.md`) found 11 issues. They are queued across lanes 1, 2, 4 and 6 (see `docs/BUILD_STATUS.md` §8).
