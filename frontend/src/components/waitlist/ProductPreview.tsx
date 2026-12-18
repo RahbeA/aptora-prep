@@ -102,7 +102,7 @@ function Panel({ tab, test }: { tab: Tab; test: Test }) {
     <div className="grid gap-3 md:grid-cols-[1.3fr_1fr]">
       <div className="space-y-3">
         <div className="rounded-xl bg-blue-deep p-5 text-white">
-          <p className="text-sm text-blue-100">{d.current}</p>
+          <p className="text-sm text-blue-50">{d.current}</p>
           <p className="mt-1 font-display text-xl font-bold">{d.lesson}</p>
           <div className="mt-4 h-2 rounded-full bg-white/25">
             <div className="h-full rounded-full bg-white" style={{ width: `${d.done}%` }} />
