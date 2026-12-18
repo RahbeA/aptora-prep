@@ -1,0 +1,486 @@
+{
+  "slug": "act-math-trig-identities",
+  "title": "Trig identities",
+  "minutes": 10,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U03",
+  "skill_ids": [
+    "ACT-MATH-U03-S02"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "unit_circle"
+  ],
+  "videos": [
+    "ACT-MATH-U03-S02-EXP-01",
+    "ACT-MATH-U03-S02-TRAP-01",
+    "ACT-MATH-U03-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The square root is positive. The answer might not be.",
+      "code": "quadrant_sign",
+      "body": "sin θ = 8/17, and θ is in quadrant II. The identity gives cos^2 θ = 1 - 64/289 = 225/289, so cos θ is 15/17 or -15/17. In quadrant II, x-values are negative, so cosine is negative.",
+      "wrong": [
+        {
+          "m": "cos θ = sqrt(225/289)"
+        },
+        {
+          "m": "= 15/17",
+          "note": "ignored the quadrant"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "quadrant II: cos θ < 0, so cos θ = -15/17"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Use the identity",
+          "d": "to get the size"
+        },
+        {
+          "t": "Use the quadrant",
+          "d": "to get the sign"
+        },
+        {
+          "t": "Signs by quadrant",
+          "d": "I all positive; II sin; III tan; IV cos"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "A few identities do most of the work.",
+      "body": [
+        "**Pythagorean:** sin^2 x + cos^2 x = 1, so 1 - sin^2 x = cos^2 x and 1 - cos^2 x = sin^2 x. Also 1 + tan^2 x = sec^2 x.",
+        "**Ratio:** tan x = sin x / cos x.",
+        "**Reciprocals:** csc x = 1 / sin x, sec x = 1 / cos x, cot x = 1 / tan x.",
+        "**Cofunctions:** sin x° = cos(90 - x)°. Complementary angles swap sine and cosine.",
+        "**Double angle:** sin 2x = 2 sin x cos x, and cos 2x = cos^2 x - sin^2 x.",
+        "**Signs:** the identity gives the size; the quadrant decides the sign."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Trig identities",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U03-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "sin^2 x + cos^2 x = 1.",
+        "tan x = sin x / cos x.",
+        "Reciprocals: csc, sec, cot.",
+        "Check the quadrant for the sign."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Trap: Trig functions don't distribute",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U03-S02-TRAP-01",
+      "minutes": 2,
+      "steps": [
+        "Find the size with the identity.",
+        "Pick the sign from the quadrant.",
+        "Watch for sin 2x versus 2 sin x."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A ratio from one value.",
+      "setup": {
+        "quote": "cos θ = 7/25, and θ is in quadrant IV. What is tan θ?\nA. 24/7\nB. -24/7\nC. -7/24\nD. -24/25"
+      },
+      "steps": [
+        {
+          "t": "Find sin θ.",
+          "m": "sin^2 θ = 1 - 49/625 = 576/625, so sin θ = ±24/25"
+        },
+        {
+          "t": "Quadrant IV: sine is negative.",
+          "m": "sin θ = -24/25"
+        },
+        {
+          "t": "Divide.",
+          "m": "tan θ = (-24/25) / (7/25) = -24/7"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "24/7 ignores the quadrant. -7/24 flips the ratio. -24/25 is sin θ."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Simplify.",
+      "setup": {
+        "quote": "For all x where it is defined, (1 - cos^2 x) / (sin x cos x) is equal to which of the following?\nA. sin x\nB. cos x\nC. tan x\nD. 1"
+      },
+      "steps": [
+        {
+          "t": "Replace the top.",
+          "m": "1 - cos^2 x = sin^2 x"
+        },
+        {
+          "t": "Cancel one sin x.",
+          "m": "sin^2 x / (sin x cos x) = sin x / cos x"
+        },
+        {
+          "t": "Name it.",
+          "m": "tan x"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "sin x and cos x come from canceling the wrong factor. 1 assumes the top and bottom match."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Trig identities: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U03-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Rewrite in sin and cos.",
+        "Use sin^2 + cos^2 = 1.",
+        "Cancel and simplify.",
+        "Compare with the choices."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u03-s02-check-pyth"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u03-s02-check-value"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u03-s02-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u03-s02-check-fix"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Trig identities check",
+      "skills": [
+        "ACT-MATH-U03-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Trig identities",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Pythagorean",
+              "d": "sin^2 x + cos^2 x = 1; 1 + tan^2 x = sec^2 x"
+            },
+            {
+              "t": "Ratio",
+              "d": "tan x = sin x / cos x"
+            },
+            {
+              "t": "Reciprocal",
+              "d": "csc = 1/sin, sec = 1/cos, cot = 1/tan"
+            },
+            {
+              "t": "Cofunction",
+              "d": "sin x° = cos(90 - x)°"
+            },
+            {
+              "t": "Double angle",
+              "d": "sin 2x = 2 sin x cos x; cos 2x = cos^2 x - sin^2 x"
+            },
+            {
+              "t": "Positive in",
+              "d": "I all; II sin; III tan; IV cos"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s02-check-pyth",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Which of the following is equal to 1 - sin^2 x for every x?",
+      "choices": [
+        "cos x",
+        "sin^2 x - 1",
+        "cos^2 x",
+        "tan^2 x"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "sign_error",
+        "3": "identity_mixup"
+      },
+      "explanation": "From sin^2 x + cos^2 x = 1, subtract sin^2 x: cos^2 x = 1 - sin^2 x.",
+      "feedback": {
+        "0": "The identity gives cos^2 x, not cos x.",
+        "1": "That's the negative of 1 - sin^2 x.",
+        "3": "tan^2 x is sec^2 x - 1, a different identity."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s02-check-value",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "sin θ = 9/41, and θ is an acute angle. What is cos θ? Enter a fraction.",
+      "explanation": "cos^2 θ = 1 - 81/1681 = 1600/1681, so cos θ = 40/41, positive because θ is acute.",
+      "spr_answers": [
+        "40/41"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s02-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Match each expression with the function it equals.",
+      "explanation": "sin / cos is tan. 1 / cos is sec. 2 sin x cos x is sin 2x.",
+      "data": {
+        "left": [
+          "sin x / cos x",
+          "1 / cos x",
+          "2 sin x cos x"
+        ],
+        "right": [
+          "sec x",
+          "sin 2x",
+          "tan x",
+          "csc x"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s02-check-fix",
+      "kind": "tap_fix",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "sin θ = 11/61, and θ is in quadrant II. A student found cos θ. Tap the mistake and pick the fix.",
+      "explanation": "The size is 60/61, but cosine is negative in quadrant II, so cos θ = -60/61.",
+      "data": {
+        "segments": [
+          "cos θ = sqrt(1 - 121/3721) = ",
+          "60/61"
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "60/61",
+            "-60/61",
+            "-11/60"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "quadrant_sign"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s02-m-double",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "For an angle x, sin x = 0.6 and cos x = 0.8. What is sin 2x?",
+      "choices": [
+        "1.2",
+        "0.48",
+        "0.28",
+        "0.96"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "double_angle_error",
+        "1": "partial_step",
+        "2": "identity_mixup"
+      },
+      "explanation": "sin 2x = 2 sin x cos x = 2(0.6)(0.8) = 0.96.",
+      "feedback": {
+        "0": "sin 2x isn't 2 sin x. Use 2 sin x cos x.",
+        "1": "0.48 is sin x cos x. Multiply by 2.",
+        "2": "0.28 is cos^2 x - sin^2 x, which is cos 2x."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s02-m-simplify",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "For all x where it is defined, (tan x)(cos x) is equal to which of the following?",
+      "choices": [
+        "sin x",
+        "cos^2 x",
+        "1",
+        "sec x"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "identity_mixup",
+        "2": "partial_step",
+        "3": "identity_mixup"
+      },
+      "explanation": "tan x = sin x / cos x, so (sin x / cos x)(cos x) = sin x.",
+      "feedback": {
+        "1": "Multiplying by cos x cancels the cos x in tan x; nothing gets squared.",
+        "2": "Only the cos x cancels; sin x is left.",
+        "3": "sec x is 1 / cos x, which isn't involved here."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s02-m-cofunction",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "For an angle k° with 0 < k < 90, sin 28° = cos k°. What is k? Enter a number.",
+      "explanation": "sin x° = cos(90 - x)°, so k = 90 - 28 = 62.",
+      "spr_answers": [
+        "62"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s02-m-sec",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "tan θ = 2. What is sec^2 θ? Enter a number.",
+      "explanation": "1 + tan^2 θ = sec^2 θ, so sec^2 θ = 1 + 4 = 5.",
+      "spr_answers": [
+        "5"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u03-s02-m-quadrant",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "For an angle θ, tan θ < 0 and sin θ > 0. In which quadrant does θ lie?",
+      "choices": [
+        "I",
+        "II",
+        "III",
+        "IV"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "quadrant_sign",
+        "3": "quadrant_sign"
+      },
+      "explanation": "sin > 0 in I and II. tan < 0 in II and IV. Both hold only in II.",
+      "feedback": {
+        "0": "In I, tan is positive.",
+        "2": "In III, sin is negative and tan is positive.",
+        "3": "In IV, sin is negative."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "sin^2 x + cos^2 x",
+      "back": "1"
+    },
+    {
+      "front": "1 + tan^2 x",
+      "back": "sec^2 x"
+    },
+    {
+      "front": "sin 2x",
+      "back": "2 sin x cos x"
+    },
+    {
+      "front": "sin x° in terms of cosine",
+      "back": "cos(90 - x)°"
+    },
+    {
+      "front": "Sign of cos in quadrant II",
+      "back": "Negative"
+    }
+  ]
+}
