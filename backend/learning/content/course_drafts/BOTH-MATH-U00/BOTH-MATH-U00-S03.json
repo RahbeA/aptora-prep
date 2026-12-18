@@ -27,24 +27,24 @@
       "body": "Desmos hands you the point, but the question often asks for something built from it: x + y, y - x, xy, or one coordinate. Test writers put x, y and the wrong combination in the choices.",
       "wrong": [
         {
-          "m": "y = 2x - 1 and x + y = 11. What is y - x?"
+          "m": "y = 2x - 7 and x + y = 8. What is y - x?"
         },
         {
-          "m": "Gray dot: (4, 7)"
+          "m": "Gray dot: (5, 3)"
         },
         {
-          "m": "Answer: 4",
+          "m": "Answer: 5",
           "note": "that's x, not y - x"
         }
       ],
       "bad": 2,
       "right": [
         {
-          "m": "Gray dot: (4, 7)"
+          "m": "Gray dot: (5, 3)"
         },
         {
-          "m": "y - x = 7 - 4 = 3",
-          "note": "check: 2(4) - 1 = 7 and 4 + 7 = 11"
+          "m": "y - x = 3 - 5 = -2",
+          "note": "check: 2(5) - 7 = 3 and 5 + 3 = 8"
         }
       ],
       "fix": [
@@ -262,8 +262,8 @@
       "kind": "mcq",
       "difficulty": 2,
       "est_seconds": 40,
-      "prompt": "3x + 2y = 12\nx - y = -1\nDesmos shows these two lines crossing at (2, 3). If (x, y) is the solution to the system, what is the value of 2x + y?",
-      "explanation": "The crossing gives x = 2 and y = 3. Check: 3(2) + 2(3) = 12 and 2 - 3 = -1. Then 2x + y = 4 + 3 = 7.",
+      "prompt": "5x + 2y = 16\nx - y = -1\nDesmos shows these two lines crossing at (2, 3). If (x, y) is the solution to the system, what is the value of 2x + y?",
+      "explanation": "The crossing gives x = 2 and y = 3. Check: 5(2) + 2(3) = 16 and 2 - 3 = -1. Then 2x + y = 4 + 3 = 7.",
       "choices": [
         "5",
         "6",
@@ -457,13 +457,13 @@
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 75,
-      "prompt": "A theater sells adult tickets for $12 each and child tickets for $7 each. One night it sold 150 tickets for a total of $1,450. How many adult tickets did it sell?",
-      "explanation": "Let x be adult tickets and y be child tickets. Graph x + y = 150 and 12x + 7y = 1450. They cross at (80, 70), so 80 adult tickets. Check: 12(80) + 7(70) = 960 + 490 = 1,450.",
+      "prompt": "A theater sells adult tickets for $12 each and child tickets for $7 each. One night it sold 140 tickets for a total of $1,380. How many adult tickets did it sell?",
+      "explanation": "Let x be adult tickets and y be child tickets. Graph x + y = 140 and 12x + 7y = 1380. They cross at (80, 60), so 80 adult tickets. Check: 12(80) + 7(60) = 960 + 420 = 1,380.",
       "choices": [
+        "60",
         "70",
-        "75",
         "80",
-        "150"
+        "140"
       ],
       "answer": 2,
       "trap_codes": {
@@ -471,7 +471,7 @@
       },
       "feedback": {
         "0": "That is y, the number of child tickets.",
-        "1": "That is half of 150. The prices are different, so the split isn't even.",
+        "1": "That is half of 140. The prices are different, so the split isn't even.",
         "3": "That is the total number of tickets."
       }
     },

@@ -66,6 +66,26 @@ class Plants(unittest.TestCase):
         self.assertTrue(co.in_corpus("2x+6y=10", c_math))
         self.assertFalse(co.in_corpus("n2x+6y=10", c_math))
 
+    def test_deep_catches_rearranged_and_renamed_copies(self):
+        c = co.corpus_canon(CORPUS)
+        for text in ("Find the radius of x^2 - 6x + y^2 + 4y = 12.",   # the ACT-DX1 circle, terms reordered
+                     "Find the radius of 12 = y^2 + 4y + x^2 - 6x.",    # sides swapped
+                     "Its area is n^2 + 9n + 20.",                       # renamed variable
+                     "Solve 2t + 5 = 3(t - 4)."):                        # renamed and sides swapped
+            with self.subTest(text=text):
+                self.assertTrue(any(co.canon(e) in c for e in co.deep_terms(text)), text)
+
+    def test_deep_leaves_new_math_alone(self):
+        c = co.corpus_canon(CORPUS)
+        for text in ("Find the radius of x^2 - 8x + y^2 + 4y = 12.", "Its area is n^2 + 9n + 18.", "f(3) = 11"):
+            with self.subTest(text=text):
+                self.assertFalse(any(co.canon(e) in c for e in co.deep_terms(text)), text)
+
+    def test_deep_mode_runs(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "a.md").write_text("Nothing to see here.\n", encoding="utf-8")
+            self.assertEqual(co.main(["--deep", d]), 0)
+
     def test_directories_expand(self):
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "a.md").write_text("Nothing to see here.\\n", encoding="utf-8")
