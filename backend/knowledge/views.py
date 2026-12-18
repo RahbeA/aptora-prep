@@ -6,6 +6,8 @@ from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
 from rest_framework.views import APIView
 
+from ops.core import IsAdmin as IsOpsAdmin
+
 from . import content, goals, plan, recommender, services
 
 
@@ -110,3 +112,44 @@ class PlanView(APIView):
 
     def get(self, request):
         return Response(plan.today(request.user))
+
+
+class ItemStatsView(APIView):
+    """Ops console: GET the latest content-feedback report. ?flagged=1 keeps only flagged rows;
+    ?download=items|lessons downloads it as CSV. Ops admins only (ops session)."""
+
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [IsOpsAdmin]
+
+    def get(self, request):
+        import csv
+        import io
+
+        from django.http import HttpResponse
+
+        from .feedback import ITEM_COLUMNS, LESSON_COLUMNS
+        from .models import ContentReport
+
+        report = ContentReport.objects.first()
+        if report is None:
+            return Response({"report": None})
+        items, lessons = report.items, report.lessons
+        if request.query_params.get("flagged") in ("1", "true"):
+            items = [r for r in items if r["flags"]]
+            lessons = [r for r in lessons if r["flags"]]
+        table = request.query_params.get("download")  # not ?format=: DRF reserves it for content negotiation
+        if table in ("items", "lessons"):
+            rows, columns = (lessons, LESSON_COLUMNS) if table == "lessons" else (items, ITEM_COLUMNS)
+            buf = io.StringIO()
+            w = csv.DictWriter(buf, fieldnames=columns)
+            w.writeheader()
+            for r in rows:
+                w.writerow({k: "" if r.get(k) is None else r[k] for k in columns})
+            resp = HttpResponse(buf.getvalue(), content_type="text/csv")
+            resp["Content-Disposition"] = f'attachment; filename="{"lesson" if table == "lessons" else "item"}-stats.csv"'
+            return resp
+        return Response({"report": {
+            "created_at": report.created_at, "window_start": report.window_start, "window_end": report.window_end,
+            "questions": len(report.items), "flagged_items": report.flagged_items,
+            "lessons": len(report.lessons), "flagged_lessons": report.flagged_lessons,
+        }, "items": items, "lessons": lessons})

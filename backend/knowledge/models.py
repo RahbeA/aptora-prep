@@ -112,3 +112,19 @@ class DailyGoalHit(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["user", "date"], name="one_goal_hit_per_day")]
+
+
+class ContentReport(models.Model):
+    """One run of the weekly content-feedback job (knowledge/feedback.py): per-question and per-lesson stats
+    with review flags. The ops console reads the latest; the CSVs in content/reports/ are copies."""
+
+    created_at = models.DateTimeField(default=timezone.now, db_index=True)
+    window_start = models.DateTimeField()
+    window_end = models.DateTimeField()
+    items = models.JSONField(default=list)
+    lessons = models.JSONField(default=list)
+    flagged_items = models.PositiveIntegerField(default=0)
+    flagged_lessons = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["-created_at"]

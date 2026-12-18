@@ -411,7 +411,27 @@ Items take the same shape as the next-up pick.
 
 **Acceptance:** a student with 20 daily minutes gets about 20 minutes of items (`FillTests.test_twenty_daily_minutes_gets_about_twenty_minutes`, within 15%).
 
-## 10. Analytics events
+## 10. Content feedback (`knowledge/feedback.py`, weekly)
+
+CONTENT_PLAN section 8. `python manage.py knowledge_item_stats [--days 7] [--out DIR] [--no-csv]` runs once a week. Each run:
+- stores a `ContentReport`, which the ops console shows at `/ops/item-stats` (API: `GET /api/knowledge/ops/item-stats/`, ops admins only; `?flagged=1` for flagged rows only, `?download=items|lessons` for CSV);
+- writes `content/reports/item-stats.csv` and `lesson-stats.csv`;
+- records a `JobRun` (`knowledge_item_stats`).
+
+**What counts.** Answers in the window, each student's **first** answer to each question only. Blanks are counted apart.
+
+**Per question:** answers, share correct, blanks, median time against `est_seconds`, how often each choice is picked, how often each trap code is picked, and share correct for strong and weak students. "Strong" and "weak" are the top and bottom thirds of students by their share correct on their *other* answers in the window (at least 5 other answers).
+
+**Question flags** (a question needs 20 non-blank answers first):
+- `everyone_misses`: share correct under 20%.
+- `strong_miss_more`: strong students get it right less often than weak ones, with at least 5 in each group. This is the usual sign of a mis-keyed or ambiguous question.
+- `wrong_choice_beats_key`: a wrong choice is picked more often than the key.
+
+**Per lesson:** students who completed it and then answered questions on its skills (course-map `lesson_slug`, skill tags, legacy tags). `lesson_needs_work` when at least 5 such students with 20 answers between them still score under 50%.
+
+**Acceptance:** seeded data with a mis-keyed question gets that question flagged (`tests_feedback.ItemFlagTests.test_miskeyed_question_is_flagged`). The flags are prompts for a human review; nothing is changed automatically.
+
+## 11. Analytics events
 
 Both go through `analytics.track()` into our own Event table (decision 10):
 - **`game_played`:** tracked on every new `learning.GameRound` (`post_save`). Props: `game`, `score`, `correct`, `answered`, `daily`.
@@ -419,7 +439,7 @@ Both go through `analytics.track()` into our own Event table (decision 10):
   - Study time lands through `learning.services.record_study`, which uses `.update()` and fires no signal. So `knowledge.goals.check_daily_goal(user)` runs from `next-up/` and `state/`, checking today and yesterday.
   - Lane 2 is asked to call it right after `record_study`. Then `detected` is `"live"` on the same day; `"later"` means it was noticed on a later request.
 
-## 11. Not now
+## 12. Not now
 
 - **Seeding `p_init` from ACT-DX1.** A later PR writes each student's starting `p_known` from their diagnostic, by skill.
 - **Fitting parameters per skill with pyBKT.** This waits until there is enough answer data. The fitted values go into `SkillParams`.
