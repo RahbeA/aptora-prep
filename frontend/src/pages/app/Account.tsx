@@ -627,7 +627,7 @@ function ParentCard() {
         </form>
       )}
       {codeErr && <p id="parent-code-err" role="alert" className="text-xs font-medium text-red-600">{codeErr}</p>}
-      <p className="flex items-center gap-1.5 text-xs text-slate"><Lock className="size-[13px] shrink-0" aria-hidden="true" />Ask Ace chats, notes and individual answers are never shared.</p>
+      <p className="flex items-center gap-1.5 text-xs text-slate"><Lock className="size-[13px] shrink-0" aria-hidden="true" />Notes and individual answers are never shared.</p>
       <Dialog open={!!leaving} title={`Disconnect ${leaving?.parent ?? ""}?`} onClose={() => setConfirm(null)}
         actions={<>
           <button type="button" onClick={() => setConfirm(null)} className="btn btn-secondary btn-sm">Keep it</button>

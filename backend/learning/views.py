@@ -3,21 +3,15 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import serializers, status
 from rest_framework.authentication import SessionAuthentication
-from rest_framework.permissions import BasePermission, IsAuthenticated
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
+from config.permissions import IsStudent
 
 from . import courses, services
 from .content.test_dates import upcoming
 from .models import Answer, Attempt, Chapter, Domain, Exam, Lesson, Section, Skill, StudyProfile
-
-
-class IsStudent(BasePermission):
-    message = "This area is for student accounts."
-
-    def has_permission(self, request, view):
-        profile = getattr(request.user, "profile", None)
-        return not profile or profile.role != "parent"
 
 
 class StudentView(APIView):
@@ -838,6 +832,17 @@ class ActTestPositionView(ActTestView):
         return Response({"ok": True})
 
 
+class ActTestGraphView(ActTestView):
+    """PUT {"question": id, "graph": <Desmos state> | null}: the Math calculator's graph for that question."""
+
+    def put(self, request, pk):
+        q = request.data.get("question")
+        if not isinstance(q, int) or isinstance(q, bool):
+            return Response({"detail": "question must be a question id."}, status=status.HTTP_400_BAD_REQUEST)
+        act_runner.save_graph(_own_test(request, pk), q, request.data.get("graph"))
+        return Response({"ok": True})
+
+
 class ActTestSubmitSectionView(ActTestView):
     """Submit the section named in the body ("section": slug or key). If that section is no longer the open one
     (a double click, a second tab, or a timer that fired after the server already submitted it), nothing
@@ -857,3 +862,48 @@ class ActTestResultsView(ActTestView):
         if attempt.status != Attempt.Status.SUBMITTED:
             return Response({"detail": "This test hasn't been submitted yet."}, status=status.HTTP_409_CONFLICT)
         return Response(act_runner.results_payload(attempt))
+
+
+# ---------- Desmos calculator frame (T3) ----------
+# The app's site-wide CSP has no 'unsafe-eval', which Desmos's calculator.js needs. The calculator runs in
+# this same-origin frame page instead; only its response adds 'unsafe-eval', and only same-origin pages may
+# frame it. The page and its script are static and hold no data: the API key arrives from the parent page
+# by postMessage (frontend `DesmosCalculator`). Signed-in users only, like every app page that embeds it.
+
+from pathlib import Path  # noqa: E402
+
+from django.http import HttpResponse  # noqa: E402
+from django.utils.decorators import method_decorator  # noqa: E402
+from django.views.decorators.clickjacking import xframe_options_sameorigin  # noqa: E402
+
+from config.security import csp_allow  # noqa: E402
+
+_EMBED = Path(__file__).resolve().parent / "embed"
+
+
+def _embed_file(name, content_type):
+    response = HttpResponse((_EMBED / name).read_bytes(), content_type=content_type)
+    response["Cache-Control"] = "no-cache"  # small, and must change with each deploy
+    return response
+
+
+class _EmbedView(APIView):
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [IsAuthenticated]
+
+
+@method_decorator(xframe_options_sameorigin, name="dispatch")
+class DesmosFrameView(_EmbedView):
+    def get(self, request):
+        response = _embed_file("desmos.html", "text/html; charset=utf-8")
+        response["Referrer-Policy"] = "same-origin"
+        return response
+
+
+class DesmosScriptView(_EmbedView):
+    def get(self, request):
+        return _embed_file("desmos.js", "text/javascript; charset=utf-8")
+
+
+desmos_frame = csp_allow(script_src=["'unsafe-eval'"], frame_ancestors=["'self'"])(DesmosFrameView.as_view())
+desmos_script = DesmosScriptView.as_view()

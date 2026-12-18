@@ -1,0 +1,607 @@
+{
+  "slug": "act-sci-figures-first-text-only-when-needed",
+  "title": "Figures first, text only when needed",
+  "minutes": 14,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U00",
+  "skill_ids": [
+    "ACT-SCI-U00-S02"
+  ],
+  "behaviors": [
+    "passage_time_overrun",
+    "pacing_too_slow"
+  ],
+  "interactives": [
+    "new-strategy-picker"
+  ],
+  "videos": [
+    "ACT-SCI-U00-S02-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "Reading every word before the first question.",
+      "body": [
+        "Many students read a Science passage like a Reading passage: every sentence, top to bottom, before looking at a question. Most of those sentences never get used.",
+        "Most Science questions are answered straight from a table or graph."
+      ],
+      "example": {
+        "lines": [
+          "Slow: read all the setup text, then find the figure",
+          "Fast: scan the figure, read the question, go to the figure it names"
+        ]
+      },
+      "aside": "**Figures first.** Text only when a question needs it."
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "A 20-second scan, then go where the question points.",
+      "body": [
+        "**Scan each figure first:** the title, what was changed (often the first column or the x-axis), what was measured, and the units.",
+        "**Read the question,** then go to the figure it names. Find the row or point, read across, and answer.",
+        "**Go to the text only when the question needs it:** how the experiment was done, why something was done, what was kept the same, or a term the figure doesn't define."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "The question asks...",
+            "Look in..."
+          ],
+          "rows": [
+            [
+              "A value at a given condition",
+              "The figure"
+            ],
+            [
+              "Which condition gave the most or least",
+              "The figure"
+            ],
+            [
+              "How or why the study was done",
+              "The text"
+            ],
+            [
+              "What was kept the same",
+              "The text"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Figures first, text only when needed",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U00-S02-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Scan each figure: title, what changed, what was measured, units.",
+        "Read the question and go to the figure it names.",
+        "Read the text only for method, reasons, controls or new terms."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Straight to the table.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Water temperature (°C)",
+            "Time to dissolve (s)"
+          ],
+          "rows": [
+            [
+              "20",
+              "96"
+            ],
+            [
+              "40",
+              "58"
+            ],
+            [
+              "60",
+              "31"
+            ],
+            [
+              "80",
+              "17"
+            ]
+          ],
+          "caption": "Table 1"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: According to Table 1, how long did the cube take to dissolve in 60°C water?",
+          "m": "A value at a condition: go to the table"
+        },
+        {
+          "t": "Scan the headers.",
+          "m": "Changed: water temperature (°C). Measured: time to dissolve (s)"
+        },
+        {
+          "t": "Find the 60°C row and read across.",
+          "m": "31 s"
+        },
+        {
+          "t": "No text needed.",
+          "m": "Answer: 31 seconds"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "When the text is the answer.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Water temperature (°C)",
+            "Time to dissolve (s)"
+          ],
+          "rows": [
+            [
+              "20",
+              "96"
+            ],
+            [
+              "40",
+              "58"
+            ],
+            [
+              "60",
+              "31"
+            ],
+            [
+              "80",
+              "17"
+            ]
+          ],
+          "caption": "Study 1: Students dropped a 4 g sugar cube into 200 mL of unstirred water at each temperature and timed how long it took to dissolve."
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: Which of these was held constant in Study 1: water temperature, time to dissolve, or volume of water?",
+          "m": "A question about what was kept the same"
+        },
+        {
+          "t": "Scan the table.",
+          "m": "It shows temperature (changed) and time (measured)"
+        },
+        {
+          "t": "Temperature changes and time is measured, so neither is constant.",
+          "m": "The answer isn't in the table"
+        },
+        {
+          "t": "Go to the text.",
+          "m": "4 g cube, 200 mL of water, no stirring in every trial"
+        },
+        {
+          "t": "Pick the match.",
+          "m": "Answer: volume of water"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u00-s02-check-where"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u00-s02-check-needs-text"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u00-s02-check-read"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Figures first check",
+      "skills": [
+        "ACT-SCI-U00-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Figures first",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "20-second scan",
+              "d": "title, what changed, what was measured, units"
+            },
+            {
+              "t": "Figure questions",
+              "d": "find the row or point named in the question, read across"
+            },
+            {
+              "t": "Text questions",
+              "d": "method, why, what was kept the same, new terms"
+            },
+            {
+              "t": "Check the column",
+              "d": "read the column the question asks about, not its neighbor"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U00-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s02-check-where",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "A question asks: \"According to Figure 2, at what depth was the water temperature 12°C?\" What should you do first?",
+      "explanation": "The question names Figure 2 and gives a value, so go straight there and read across.",
+      "choices": [
+        "Read the whole passage introduction",
+        "Answer from what you know about oceans",
+        "Look at Figure 1, since it comes first",
+        "Go to Figure 2, find 12°C on the temperature axis, and read the depth"
+      ],
+      "answer": 3,
+      "feedback": {
+        "0": "The question names a figure, so the intro isn't needed.",
+        "1": "The data is right there in Figure 2.",
+        "2": "The question names Figure 2, not Figure 1."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s02-check-needs-text",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Tap the question that sends you to the passage text, not just Table 1.",
+      "table": {
+        "headers": [
+          "Water temperature (°C)",
+          "Time to dissolve (s)"
+        ],
+        "rows": [
+          [
+            "20",
+            "96"
+          ],
+          [
+            "40",
+            "58"
+          ],
+          [
+            "60",
+            "31"
+          ],
+          [
+            "80",
+            "17"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "The table shows temperatures and times. Why the students made a choice about their method is only in the text.",
+      "data": {
+        "prompt": "Tap the question that sends you to the passage text, not just Table 1.",
+        "sentences": [
+          "At 40°C, how many seconds did the cube take to dissolve?",
+          "Which temperature gave the shortest dissolving time?",
+          "Why did the students use a 4 g cube in every trial?",
+          "As temperature increased, how did the dissolving time change?"
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s02-check-read",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "According to Table 1, what was the plant height with 10 g of fertilizer?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U01-S01"
+      ],
+      "table": {
+        "headers": [
+          "Fertilizer (g)",
+          "Plant height after 3 weeks (cm)"
+        ],
+        "rows": [
+          [
+            "0",
+            "12.4"
+          ],
+          [
+            "5",
+            "15.1"
+          ],
+          [
+            "10",
+            "17.9"
+          ],
+          [
+            "15",
+            "18.2"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Find the 10 g row and read across: 17.9 cm.",
+      "choices": [
+        "10 cm",
+        "15.1 cm",
+        "17.9 cm",
+        "18.2 cm"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_column",
+        "1": "wrong_row",
+        "3": "wrong_row"
+      },
+      "feedback": {
+        "0": "10 is the fertilizer amount, not the height. Read across to the height column.",
+        "1": "That's the 5 g row.",
+        "3": "That's the 15 g row."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s02-mastery-1",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "According to the table, at what air pressure did water boil at 93.4°C?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U01-S01"
+      ],
+      "table": {
+        "headers": [
+          "Altitude (km)",
+          "Air pressure (kPa)",
+          "Boiling point of water (°C)"
+        ],
+        "rows": [
+          [
+            "0",
+            "101.3",
+            "100.0"
+          ],
+          [
+            "1",
+            "89.9",
+            "96.7"
+          ],
+          [
+            "2",
+            "79.5",
+            "93.4"
+          ],
+          [
+            "3",
+            "70.1",
+            "90.0"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Find 93.4°C in the boiling point column and read across to the pressure column: 79.5 kPa.",
+      "choices": [
+        "2 kPa",
+        "70.1 kPa",
+        "79.5 kPa",
+        "89.9 kPa"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_column",
+        "1": "wrong_row",
+        "3": "wrong_row"
+      },
+      "feedback": {
+        "0": "2 is the altitude in km for that row, not the pressure.",
+        "1": "That's the 3 km row.",
+        "3": "That's the 1 km row."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s02-mastery-2",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Before the first question on a data passage, what should a quick scan of a figure find?",
+      "explanation": "A quick scan tells you what the figure shows and where to look, so each question becomes a fast lookup.",
+      "choices": [
+        "Every number in the table, memorized",
+        "The conclusion paragraph at the end of the passage",
+        "The answer to the first question",
+        "The title, what was changed, what was measured, and the units"
+      ],
+      "answer": 3,
+      "feedback": {
+        "0": "You'll look numbers up when a question asks. Memorizing wastes time.",
+        "1": "That's text, and you read it only when a question needs it.",
+        "2": "You haven't read the question yet. The scan tells you where things are."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s02-mastery-3",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which question can be answered from Figure 1 alone?",
+      "passage": "Figure 1 is a line graph. The x-axis is enzyme concentration (mg/mL), from 0 to 1.0. The y-axis is reaction time (s). The plotted points are: 0.2 mg/mL, 48 s; 0.4 mg/mL, 30 s; 0.6 mg/mL, 21 s; 0.8 mg/mL, 17 s; 1.0 mg/mL, 15 s.",
+      "explanation": "Figure 1 gives reaction time at each concentration: at 0.4 mg/mL, it's 30 s. The other questions are about the method, which the figure doesn't show.",
+      "choices": [
+        "At 0.4 mg/mL, what was the reaction time?",
+        "Why did the scientists keep the pH at 7?",
+        "Which enzyme did the scientists use?",
+        "How did the scientists measure reaction time?"
+      ],
+      "answer": 0,
+      "feedback": {
+        "1": "A reason for a method choice is in the text, not the figure.",
+        "2": "The figure doesn't name the enzyme.",
+        "3": "How something was measured is a method question: go to the text."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s02-mastery-4",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "According to Table 1, what is the lowest salt concentration at which fewer than 30 seeds sprouted?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U01-S01"
+      ],
+      "table": {
+        "headers": [
+          "Salt concentration (%)",
+          "Seeds sprouted (out of 50)"
+        ],
+        "rows": [
+          [
+            "0",
+            "46"
+          ],
+          [
+            "0.5",
+            "41"
+          ],
+          [
+            "1.0",
+            "29"
+          ],
+          [
+            "1.5",
+            "12"
+          ],
+          [
+            "2.0",
+            "3"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Go down the seeds column: 46, 41, then 29 at 1.0%. That's the first value under 30.",
+      "choices": [
+        "0.5%",
+        "1.0%",
+        "1.5%",
+        "2.0%"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_row",
+        "2": "wrong_row",
+        "3": "extreme_value"
+      },
+      "feedback": {
+        "0": "41 seeds sprouted at 0.5%. That's not fewer than 30.",
+        "2": "1.5% is under 30, but 1.0% (29 seeds) is lower and also under 30.",
+        "3": "2.0% gave the fewest seeds, but the question asks for the lowest concentration under 30."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s02-mastery-5",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "According to Table 1, how many more seeds sprouted at 0.5% salt than at 1.5% salt?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U01-S01"
+      ],
+      "table": {
+        "headers": [
+          "Salt concentration (%)",
+          "Seeds sprouted (out of 50)"
+        ],
+        "rows": [
+          [
+            "0",
+            "46"
+          ],
+          [
+            "0.5",
+            "41"
+          ],
+          [
+            "1.0",
+            "29"
+          ],
+          [
+            "1.5",
+            "12"
+          ],
+          [
+            "2.0",
+            "3"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "41 seeds at 0.5% and 12 at 1.5%: 41 - 12 = 29.",
+      "spr_answers": [
+        "29"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What do you scan first on a Science passage?",
+      "back": "The figures: title, what changed, what was measured, units"
+    },
+    {
+      "front": "When do you read the passage text?",
+      "back": "When a question asks about method, reasons, what was kept the same, or a new term"
+    },
+    {
+      "front": "A question names Figure 2. Where do you go?",
+      "back": "Straight to Figure 2"
+    },
+    {
+      "front": "Common figure slip?",
+      "back": "Reading the neighboring column or row",
+      "example": "Answering with the 10 g fertilizer amount instead of the height."
+    }
+  ]
+}

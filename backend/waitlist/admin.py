@@ -63,6 +63,14 @@ class WaitlistSignupAdmin(admin.ModelAdmin):
         "created_at",
     ]
     readonly_fields = ["founding_100", "account"]
+
+    def get_readonly_fields(self, request, obj=None):
+        """The email is what matches a row to an account (accounts/entitlements.py), so it can't change once
+        the row holds a Founding 100 spot or is linked to an account."""
+        fields = list(super().get_readonly_fields(request, obj))
+        if obj is not None and (obj.founding_100 or obj.account_id):
+            fields.append("email")
+        return fields
     list_filter = ["founding_100", "source_content", "role", "utm_source", "series", "signup_location", "created_at"]
     search_fields = ["email", "first_name"]
     actions = [export_csv]
