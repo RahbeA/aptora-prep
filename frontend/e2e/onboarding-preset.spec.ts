@@ -77,3 +77,34 @@ test("a Both student who sets up the SAT and then picks ACT first can finish", a
   const profile = (await (await page.request.get("/api/learning/profile/")).json()).profile;
   expect(profile).toMatchObject({ exam: "both", lead_exam: "act", onboarded: true, target_score: 28, test_preset: "ky_state_2027", current_score: null });
 });
+
+test("a parent sees the Kentucky preset as TBC, with no day count, before the day is set", async ({ page }) => {
+  test.setTimeout(120_000);
+  const csrf = async () => (await page.context().cookies()).find((c) => c.name === "csrftoken")?.value ?? "";
+  const post = async (url: string, data: object) =>
+    page.request.post(url, { headers: { "X-CSRFToken": await csrf(), "Content-Type": "application/json" }, data });
+
+  // The student is on the Kentucky preset, which has no announced day yet.
+  await login(page, "dx1.lead@aptora.test");
+  expect((await post("/api/learning/profile/", { exam: "both", lead_exam: "act", target_score: 28, test_preset: "ky_state_2027" })).ok()).toBe(true);
+
+  // Parent invites, student accepts and shares goals.
+  await page.context().clearCookies();
+  await login(page, "dx1.parent@aptora.test");
+  const links = (await (await page.request.get("/api/family/students/")).json()).links as { id: number; email: string; status: string }[];
+  let link = links.find((l) => l.email === "dx1.lead@aptora.test");
+  if (!link) link = (await (await post("/api/family/invites/", { name: "Lead", email: "dx1.lead@aptora.test" })).json()).link;
+  if (link!.status !== "active") {
+    await page.context().clearCookies();
+    await login(page, "dx1.lead@aptora.test");
+    const share = { time: true, progress: true, tests: true, goals: true, attention: true };
+    expect((await post(`/api/family/parents/${link!.id}/accept/`, { share })).ok()).toBe(true);
+    await page.context().clearCookies();
+    await login(page, "dx1.parent@aptora.test");
+  }
+
+  await page.goto("/parent/dashboard");
+  const line = page.getByTestId("parent-preset");
+  await expect(line).toContainText("Kentucky state ACT, March 2027 (TBC)", { timeout: 60_000 });
+  await expect(page.locator("main")).not.toContainText(/\d+\s*days? away/);
+});
