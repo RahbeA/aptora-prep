@@ -1,0 +1,176 @@
+"""Corruption tests for validate_drafts.py: each test breaks one rule in a temp copy of a real draft.
+
+Stdlib only:  python3 -I backend/learning/content/course_drafts/test_validate_drafts.py
+"""
+import copy
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import validate_drafts as vd  # noqa: E402
+
+REF = "ACT-ENG-U90/ACT-ENG-U90-S01.json"
+PLAYBOOK = "BOTH-MATH-U00/BOTH-MATH-U00-S02.json"
+
+
+class DraftCorruption(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        for rel in (REF, PLAYBOOK):
+            (self.tmp / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(HERE / rel, self.tmp / rel)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def load(self, rel=REF):
+        return json.loads((self.tmp / rel).read_text(encoding="utf-8"))
+
+    def save(self, lesson, rel=REF):
+        (self.tmp / rel).write_text(json.dumps(lesson, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    def errors(self):
+        d = vd.Drafts(self.tmp)
+        d.run()
+        return d.errors
+
+    def assertCaught(self, *needles):
+        errs = "\n".join(self.errors())
+        for n in needles:
+            self.assertIn(n, errs)
+
+    def first(self, lesson, kind):
+        return next(q for q in lesson["questions"] if q["kind"] == kind)
+
+    def test_baseline_passes(self):
+        self.assertEqual(self.errors(), [])
+
+    def test_status_must_be_draft(self):
+        l = self.load()
+        l["status"] = "published"
+        self.save(l)
+        self.assertCaught("status must be draft")
+
+    def test_unknown_lesson_field(self):
+        l = self.load()
+        l["sumary"] = "x"
+        self.save(l)
+        self.assertCaught("unknown field 'sumary'")
+
+    def test_unknown_skill(self):
+        l = self.load()
+        l["skill_ids"] = ["ACT-ENG-U90-S77"]
+        self.save(l)
+        self.assertCaught("skill_ids must list course-map skill IDs")
+
+    def test_wrong_slug(self):
+        l = self.load()
+        l["slug"] = "something-else"
+        self.save(l)
+        self.assertCaught("slug must be the course map's lesson_slug")
+
+    def test_question_difficulty_range(self):
+        l = self.load()
+        self.first(l, "mcq")["difficulty"] = 7
+        self.save(l)
+        self.assertCaught("difficulty must be a whole number 1 to 5")
+
+    def test_trap_code_on_right_answer(self):
+        l = self.load()
+        q = next(q for q in l["questions"] if q["kind"] == "mcq" and q.get("trap_codes"))
+        q["trap_codes"][str(q["answer"])] = next(iter(q["trap_codes"].values()))
+        self.save(l)
+        self.assertCaught("trap_codes names choices that aren't wrong answers")
+
+    def test_unknown_trap_code(self):
+        l = self.load()
+        q = next(q for q in l["questions"] if q["kind"] == "mcq" and q.get("trap_codes"))
+        k = next(iter(q["trap_codes"]))
+        q["trap_codes"][k] = "made_up_trap"
+        self.save(l)
+        self.assertCaught("unknown trap code 'made_up_trap'")
+
+    def test_duplicate_question_slug(self):
+        l = self.load()
+        dup = copy.deepcopy(l["questions"][0])
+        l["questions"].append(dup)
+        self.save(l)
+        self.assertCaught("is used twice")
+
+    def test_em_dash(self):
+        l = self.load()
+        l["title"] = l["title"] + " — basics"
+        self.save(l)
+        self.assertCaught("contains an em dash")
+
+    def test_en_dash_and_double_hyphen(self):
+        l = self.load()
+        l["title"] = l["title"] + " \u2013 basics"
+        l["questions"][0]["explanation"] += " A--B"
+        self.save(l)
+        self.assertCaught("contains an en dash", "contains a double hyphen (--)")
+
+    def test_key_balance_per_unit(self):
+        d = vd.Drafts(self.tmp)
+        d.errors, d.keys = [], {"ACT-ENG-U90": list("AAAAAABC"), "ACT-ENG-U99": list("AAAAA")}
+        d.check_key_balance()
+        errs = "\n".join(d.errors)
+        self.assertIn("ACT-ENG-U90: A is the key for 75% of 8", errs)
+        self.assertIn("ACT-ENG-U90: D is the key for 0%", errs)
+        self.assertNotIn("ACT-ENG-U99", errs)  # under 8 keys: not checked yet
+
+    def test_key_balance_ok(self):
+        d = vd.Drafts(self.tmp)
+        d.errors, d.keys = [], {"ACT-ENG-U90": list("ABCDABCD")}
+        d.check_key_balance()
+        self.assertEqual(d.errors, [])
+
+    def test_template_order(self):
+        l = self.load()
+        steps = l["steps"]
+        i = next(i for i, s in enumerate(steps) if s.get("kind") == "cheatsheet")
+        steps.insert(1, steps.pop(i))
+        self.save(l)
+        self.assertCaught("steps out of template order")
+
+    def test_video_minutes_match_manifest(self):
+        l = self.load()
+        v = next(s for s in l["steps"] if s.get("kind") == "video")
+        v["minutes"] = 99
+        self.save(l)
+        self.assertCaught("minutes must be the manifest's target_minutes")
+
+    def test_missing_video_step(self):
+        l = self.load()
+        l["steps"] = [s for s in l["steps"] if s.get("kind") != "video"]
+        self.save(l)
+        self.assertCaught("missing video steps")
+
+    def test_playbook_needs_desmos_step(self):
+        l = self.load(PLAYBOOK)
+        l["steps"] = [s for s in l["steps"] if s.get("kind") != "desmos"]
+        self.save(l, PLAYBOOK)
+        self.assertCaught("Desmos Playbook lessons need a desmos step")
+
+    def test_desmos_viewport(self):
+        l = self.load(PLAYBOOK)
+        st = next(s for s in l["steps"] if s.get("kind") == "desmos")
+        st["viewport"] = {"xmin": 5, "xmax": -5, "ymin": 0, "ymax": 1}
+        self.save(l, PLAYBOOK)
+        self.assertCaught("desmos viewport needs numbers")
+
+    def test_wrong_folder(self):
+        src = self.tmp / REF
+        dst = self.tmp / "ACT-ENG-U99" / Path(REF).name
+        dst.parent.mkdir(exist_ok=True)
+        src.rename(dst)
+        self.assertCaught("belongs in course_drafts/ACT-ENG-U90/")
+
+
+if __name__ == "__main__":
+    unittest.main()
