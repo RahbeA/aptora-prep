@@ -1,0 +1,532 @@
+{
+  "slug": "both-math-rational-expressions",
+  "title": "Rational expressions",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U04",
+  "skill_ids": [
+    "BOTH-MATH-U04-S06"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-algebra-tiles"
+  ],
+  "videos": [
+    "BOTH-MATH-U04-S06-EXP-01",
+    "BOTH-MATH-U04-S06-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Only factors cancel, never terms.",
+      "code": "cancelled_terms",
+      "body": "In (x + 6) / (x + 2), the x on top is added to 6, not multiplied by it, so it can't be crossed out. Cancelling works only when the same factor multiplies the whole top and the whole bottom.",
+      "wrong": [
+        {
+          "m": "(x + 6) / (x + 2)"
+        },
+        {
+          "m": "= 6 / 2 = 3",
+          "note": "the x's were terms, not factors"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "(x + 6) / (x + 2) is already simplified",
+          "note": "test x = 2: 8/4 = 2, not 3"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Factor first",
+          "d": "write the top and bottom as products"
+        },
+        {
+          "t": "Cancel factors",
+          "d": "only whole factors that match"
+        },
+        {
+          "t": "Test a number",
+          "d": "plug in a value to check the two forms agree"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Treat rational expressions like fractions, after factoring.",
+      "body": [
+        "**Simplify:** factor the numerator and denominator completely, then cancel common factors. (x² - 9) / (x² + 3x) = (x - 3)(x + 3) / (x(x + 3)) = (x - 3) / x.",
+        "**Excluded values:** any x that makes the original denominator 0 stays excluded, even if its factor cancels. Above, x ≠ 0 and x ≠ -3.",
+        "**Multiply and divide:** factor everything, multiply straight across, and cancel. To divide, flip the second expression and multiply.",
+        "**Add and subtract:** rewrite over a common denominator, then combine the numerators. Distribute a minus sign over the whole second numerator."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Operation",
+            "Example",
+            "Result"
+          ],
+          "rows": [
+            [
+              "simplify",
+              "(2x + 10) / (x² - 25)",
+              "2 / (x - 5)"
+            ],
+            [
+              "multiply",
+              "(x / 4) · (12 / x²)",
+              "3 / x"
+            ],
+            [
+              "divide",
+              "(x / 4) ÷ (x / 12)",
+              "3"
+            ],
+            [
+              "add",
+              "x / 4 + x / 12",
+              "x / 3"
+            ]
+          ]
+        }
+      },
+      "aside": "Plugging in a number is a fast check on a multiple-choice answer. Pick something like x = 2 that doesn't make any denominator 0, and compare the original with each choice."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Rational expressions",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U04-S06-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Factor top and bottom completely.",
+        "Cancel whole factors, never terms.",
+        "Keep the excluded values from the original.",
+        "Divide by flipping and multiplying.",
+        "Add over a common denominator."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Factor, then cancel.",
+      "setup": {
+        "quote": "Which expression is equivalent to (x² - 16) / (x² + 2x - 8), for x ≠ -4 and x ≠ 2?\nA. 2\nB. (x + 4) / (x - 2)\nC. (x - 4) / (x - 2)\nD. (x - 4) / (x + 2)"
+      },
+      "steps": [
+        {
+          "t": "Factor the top.",
+          "m": "x² - 16 = (x - 4)(x + 4)"
+        },
+        {
+          "t": "Factor the bottom.",
+          "m": "x² + 2x - 8 = (x + 4)(x - 2)"
+        },
+        {
+          "t": "Cancel x + 4.",
+          "m": "(x - 4) / (x - 2)"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A crosses out x² and reduces -16 / -8. B cancels the wrong factor. D flips a sign in the bottom."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Add with a common denominator.",
+      "setup": {
+        "quote": "Which expression is equivalent to 3/x + 2/(x + 1)?\nA. 5 / (2x + 1)\nB. (5x + 3) / (x² + x)\nC. 5 / (x² + x)\nD. 5x / (x² + x)"
+      },
+      "steps": [
+        {
+          "t": "Common denominator.",
+          "m": "x(x + 1) = x² + x"
+        },
+        {
+          "t": "Rewrite.",
+          "m": "3(x + 1) / (x(x + 1)) + 2x / (x(x + 1))"
+        },
+        {
+          "t": "Combine.",
+          "m": "(3x + 3 + 2x) / (x² + x) = (5x + 3) / (x² + x)"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A adds tops and bottoms. C adds only the numerators as given. D drops the 3 from 3(x + 1)."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Rational expressions: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U04-S06-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "(x² - 9) / (2x) ÷ (x + 3) / (4x²).",
+        "Flip and multiply: (x - 3)(x + 3) / (2x) · 4x² / (x + 3).",
+        "Cancel x + 3, and 4x² / 2x = 2x.",
+        "Result: 2x(x - 3), with x ≠ 0 and x ≠ -3."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s06-check-simplify"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s06-check-undefined"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s06-check-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s06-check-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Rational expressions check",
+      "skills": [
+        "BOTH-MATH-U04-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Rational expressions",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Simplify",
+              "d": "factor, then cancel factors",
+              "ex": "(3x + 12) / (x² - 16) = 3 / (x - 4)"
+            },
+            {
+              "t": "Never cancel terms",
+              "d": "(x + 8) / (x + 4) is already simplified"
+            },
+            {
+              "t": "Excluded",
+              "d": "original denominator = 0"
+            },
+            {
+              "t": "Divide",
+              "d": "flip, multiply, cancel"
+            },
+            {
+              "t": "Add or subtract",
+              "d": "common denominator; distribute the minus"
+            },
+            {
+              "t": "Check",
+              "d": "plug in a number like x = 2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U04-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s06-check-simplify",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Which expression is equivalent to (3x + 12) / (x² - 16), for x ≠ 4 and x ≠ -4?",
+      "choices": [
+        "3 / (x + 4)",
+        "3 / (x - 4)",
+        "1 / (x - 4)",
+        "-3/4"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "dropped_term",
+        "3": "cancelled_terms"
+      },
+      "explanation": "3x + 12 = 3(x + 4) and x² - 16 = (x - 4)(x + 4). Cancel x + 4: 3 / (x - 4).",
+      "feedback": {
+        "0": "The factor left in the bottom is x - 4.",
+        "2": "The 3 factored from the top stays.",
+        "3": "This crosses out the x-terms and reduces 12 / -16; terms can't cancel."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s06-check-undefined",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "For what positive value of x is the expression (x² + 3x) / (x² - 49) undefined?",
+      "explanation": "The expression is undefined where the denominator is 0: x² = 49, so x = 7 or x = -7. The positive value is 7.",
+      "spr_answers": [
+        "7"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s06-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A student simplified (2x + 16) / (2x + 8). Which step has the first mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "(2x + 16) / (2x + 8)"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Factor.",
+            "m": "2(x + 8) / (2(x + 4))"
+          },
+          {
+            "t": "Cancel the 2.",
+            "m": "(x + 8) / (x + 4)"
+          },
+          {
+            "t": "Cancel the x's.",
+            "m": "8 / 4 = 2"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "x is a term in x + 8 and x + 4, not a factor, so it can't cancel. The answer is (x + 8) / (x + 4).",
+        "trap": "cancelled_terms"
+      },
+      "explanation": "Steps 0 and 1 are right: 2 is a common factor. Step 2 crosses out terms. Check: x = 4 gives 12/8 = 1.5, not 2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s06-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each expression to its simplified form, for x ≠ 0.",
+      "data": {
+        "left": [
+          "(x / 5) · (10 / x²)",
+          "(x / 5) ÷ (x / 10)",
+          "x / 5 + x / 10",
+          "x / 5 - x / 10"
+        ],
+        "right": [
+          "x / 10",
+          "2 / x",
+          "3x / 10",
+          "2"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "trap": "formula_error"
+      },
+      "explanation": "Multiply across: 10x / 5x² = 2 / x. Divide by flipping: (x / 5)(10 / x) = 2. Add or subtract over 10: 2x/10 ± x/10 gives 3x/10 or x/10."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s06-mastery-subtract",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "Which expression is equivalent to 2/(x - 3) - 1/(x + 3)?",
+      "choices": [
+        "-1/6",
+        "(x + 3) / (x² - 9)",
+        "1 / (x² - 9)",
+        "(x + 9) / (x² - 9)"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "formula_error",
+        "1": "sign_error",
+        "2": "formula_error"
+      },
+      "explanation": "Common denominator (x - 3)(x + 3): [2(x + 3) - (x - 3)] / (x² - 9) = (2x + 6 - x + 3) / (x² - 9) = (x + 9) / (x² - 9).",
+      "feedback": {
+        "0": "This subtracts tops and bottoms separately.",
+        "1": "The minus sign has to reach both terms of x - 3: -(x - 3) = -x + 3.",
+        "2": "This subtracts the original numerators without rewriting them."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s06-mastery-equiv",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "For x ≠ 3/2, the expression (2x² + 5x - 12) / (2x - 3) is equivalent to which of the following?",
+      "choices": [
+        "x + 4",
+        "x - 4",
+        "x² + 4",
+        "2x + 4"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "cancelled_terms",
+        "3": "partial_step"
+      },
+      "explanation": "Factor the top: 2x² + 5x - 12 = (2x - 3)(x + 4). Cancel the whole factor 2x - 3: x + 4.",
+      "feedback": {
+        "1": "(2x - 3)(x - 4) = 2x² - 11x + 12, not the numerator.",
+        "2": "This cancels 2x² with 2x and -12 with -3 term by term, and loses the 5x.",
+        "3": "The 2 belongs to the factor 2x - 3, which cancels as a whole."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s06-mastery-divide",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "For x > 2, the expression (x² - 4) / (3x) ÷ (x - 2) / (6x) is equivalent to ax + b, where a and b are constants. What is the value of a + b?",
+      "explanation": "Flip and multiply: (x - 2)(x + 2) / (3x) · 6x / (x - 2) = 2(x + 2) = 2x + 4. So a = 2, b = 4 and a + b = 6.",
+      "spr_answers": [
+        "6"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s06-mastery-excluded",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "The expression (x - 4) / (x² - 12x + 32) simplifies to 1 / (x - 8). For which values of x is the original expression undefined?",
+      "choices": [
+        "x = 8 only",
+        "x = 4 and x = 8",
+        "x = 4 only",
+        "x = -4 and x = -8"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_check",
+        "2": "partial_check",
+        "3": "sign_error"
+      },
+      "explanation": "The original denominator x² - 12x + 32 = (x - 4)(x - 8) is 0 at x = 4 and x = 8. Cancelling x - 4 doesn't make x = 4 allowed.",
+      "feedback": {
+        "0": "x = 4 also makes the original denominator 0.",
+        "2": "x = 8 still makes the simplified denominator 0.",
+        "3": "The factors are x - 4 and x - 8, so the values are positive."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S06",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u04-s06-mastery-solve",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "If 1/x + 1/(2x) = 1/4, what is the value of x?",
+      "choices": [
+        "4",
+        "8/3",
+        "6",
+        "12"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "dropped_term",
+        "1": "formula_error",
+        "3": "partial_step"
+      },
+      "explanation": "1/x + 1/(2x) = 2/(2x) + 1/(2x) = 3/(2x). Set 3/(2x) = 1/4: 2x = 12, so x = 6.",
+      "feedback": {
+        "0": "This drops the 1/(2x) term.",
+        "1": "This adds the denominators: 1/x + 1/(2x) is not 2/(3x).",
+        "3": "12 is 2x; divide by 2."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What can cancel in a fraction?",
+      "back": "Only common factors of the whole top and whole bottom."
+    },
+    {
+      "front": "Excluded values",
+      "back": "Zeros of the original denominator, even after cancelling."
+    },
+    {
+      "front": "Dividing rational expressions",
+      "back": "Flip the second, then multiply."
+    },
+    {
+      "front": "Adding rational expressions",
+      "back": "Common denominator first, then add numerators."
+    },
+    {
+      "front": "Subtracting a numerator like x - 3",
+      "back": "Distribute the minus: -(x - 3) = -x + 3."
+    }
+  ]
+}
