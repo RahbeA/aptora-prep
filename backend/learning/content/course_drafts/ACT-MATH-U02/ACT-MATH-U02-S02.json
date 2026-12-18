@@ -1,0 +1,465 @@
+{
+  "slug": "act-math-composite-functions",
+  "title": "Composite functions",
+  "minutes": 10,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U02",
+  "skill_ids": [
+    "ACT-MATH-U02-S02"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-function-lab"
+  ],
+  "videos": [
+    "ACT-MATH-U02-S02-EXP-01",
+    "ACT-MATH-U02-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Inside first, then outside.",
+      "code": "wrong_order",
+      "body": "Let f(x) = 2x + 7 and g(x) = x^2 - 2. In f(g(3)), g is inside, so it acts on 3 first. Starting with f answers a different question: g(f(3)).",
+      "wrong": [
+        {
+          "m": "f(3) = 13, then g(13) = 167",
+          "note": "applied f first"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "g(3) = 9 - 2 = 7"
+        },
+        {
+          "m": "f(7) = 14 + 7 = 21",
+          "note": "inside out"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Read from the inside",
+          "d": "the innermost function acts first"
+        },
+        {
+          "t": "Write the middle value",
+          "d": "g(3) = 7 before going on"
+        },
+        {
+          "t": "Not a product",
+          "d": "f(g(3)) is not f(3) x g(3)"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "One function's output is the next one's input.",
+      "body": [
+        "**f(g(x))**, also written (f o g)(x), means: find g(x), then feed that result into f.",
+        "**Order matters.** f(g(x)) and g(f(x)) are usually different.",
+        "**At a number:** work inside out, one value at a time.",
+        "**As an expression:** replace every x in the outer function with the whole inner expression, in parentheses.",
+        "**Working backward:** to break h(x) into f(g(x)), the inner g is what happens to x first; the outer f is what's done to that result.",
+        "**Domain:** x must work in g, and g(x) must work in f."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Composite functions",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "The inner function acts first.",
+        "Plug in numbers inside out.",
+        "Substitute the whole inner expression in parentheses.",
+        "f(g(x)) and g(f(x)) are usually different."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Inside out, at a number.",
+      "setup": {
+        "quote": "Let f(x) = 4x - 3 and g(x) = x^2 + 2x. If h(x) = f(g(x)), what is h(-2)?\nA. -3\nB. 99\nC. 0\nD. -11"
+      },
+      "steps": [
+        {
+          "t": "Inner function first.",
+          "m": "g(-2) = 4 - 4 = 0"
+        },
+        {
+          "t": "Outer function.",
+          "m": "f(0) = 4(0) - 3 = -3"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "99 is g(f(-2)). 0 stops after g. -11 is f(-2) alone."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Composition as an expression.",
+      "setup": {
+        "quote": "Let p(x) = x + 5 and q(x) = 3x^2. Which expression equals q(p(x))?\nA. 3x^2 + 5\nB. 3x^2 + 30x + 75\nC. 3x^2 + 15\nD. 9x^2 + 5"
+      },
+      "steps": [
+        {
+          "t": "Put p(x) in for x in q, in parentheses.",
+          "m": "q(p(x)) = 3(x + 5)^2"
+        },
+        {
+          "t": "Square first, then multiply by 3.",
+          "m": "3(x^2 + 10x + 25) = 3x^2 + 30x + 75"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "3x^2 + 5 is p(q(x)). 3x^2 + 15 is 3(x^2 + 5): it squares x but not the whole x + 5. 9x^2 + 5 composes the other way and squares the 3 as well."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Composite functions: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Find the inner function.",
+        "Evaluate or substitute it first.",
+        "Feed the result to the outer function.",
+        "Simplify and check against the choices."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s02-check-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s02-check-value"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s02-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s02-check-fix"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Composite functions check",
+      "skills": [
+        "ACT-MATH-U02-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Composite functions",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "f(g(x))",
+              "d": "g first, then f"
+            },
+            {
+              "t": "At a number",
+              "d": "inside out, one value at a time"
+            },
+            {
+              "t": "As an expression",
+              "d": "inner expression in parentheses for every x"
+            },
+            {
+              "t": "Order",
+              "d": "f(g(x)) is usually not g(f(x))"
+            },
+            {
+              "t": "Not a product",
+              "d": "f(g(x)) is not f(x) x g(x)"
+            },
+            {
+              "t": "Breaking apart",
+              "d": "inner = first step on x; outer = what's done next"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s02-check-order",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Let f(x) = 2x + 7 and g(x) = x^2 - 2. What is f(g(3))?",
+      "choices": [
+        "167",
+        "21",
+        "91",
+        "20"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_order",
+        "2": "composition_as_product",
+        "3": "wrong_operation"
+      },
+      "explanation": "g(3) = 9 - 2 = 7. Then f(7) = 14 + 7 = 21.",
+      "feedback": {
+        "0": "167 is g(f(3)): f was applied first.",
+        "2": "91 multiplies f(3) by g(3). Composition feeds one into the other.",
+        "3": "20 adds f(3) and g(3)."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s02-check-value",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Let r(x) = 6 - x and s(x) = x / 2. What is s(r(-10))? Enter a number.",
+      "explanation": "r(-10) = 6 - (-10) = 16. Then s(16) = 16 / 2 = 8.",
+      "spr_answers": [
+        "8"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s02-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Let k(x) = x - 3 and m(x) = x^2. Match each composition with its expression.",
+      "explanation": "m(k(x)) = (x - 3)^2 = x^2 - 6x + 9. k(m(x)) = x^2 - 3. k(k(x)) = (x - 3) - 3 = x - 6.",
+      "data": {
+        "left": [
+          "m(k(x))",
+          "k(m(x))",
+          "k(k(x))"
+        ],
+        "right": [
+          "x^2 - 3",
+          "x - 6",
+          "x^2 - 6x + 9",
+          "x^2 - 9"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s02-check-fix",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Let f(x) = 5x and g(x) = x + 2. A student wrote f(g(x)). Tap the mistake and pick the fix.",
+      "explanation": "The 5 multiplies both terms in the parentheses: 5(x + 2) = 5x + 10.",
+      "data": {
+        "segments": [
+          "f(g(x)) = 5(x + 2) = ",
+          "5x + 2"
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "5x + 2",
+            "5x + 10",
+            "5x + 7"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "distribution_error"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s02-m-solve",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Let u(x) = 3x - 8 and v(x) = x + 6. If u(v(a)) = 25, what is a? Enter a number.",
+      "explanation": "u(v(a)) = 3(a + 6) - 8 = 3a + 10. Set 3a + 10 = 25: a = 5.",
+      "spr_answers": [
+        "5"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s02-m-decompose",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "The function h(x) = sqrt(5x + 9) can be written as h(x) = f(g(x)). Which pair could be f and g?",
+      "choices": [
+        "f(x) = 5x + 9 and g(x) = sqrt(x)",
+        "f(x) = sqrt(x) and g(x) = 5x + 9",
+        "f(x) = sqrt(5x) and g(x) = x + 9",
+        "f(x) = sqrt(x) + 9 and g(x) = 5x"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_order",
+        "2": "wrong_operation",
+        "3": "partial_step"
+      },
+      "explanation": "x is first turned into 5x + 9 (inner g), and then the square root is taken (outer f). f(g(x)) = sqrt(5x + 9).",
+      "feedback": {
+        "0": "That gives f(g(x)) = 5 sqrt(x) + 9: the inner and outer are swapped.",
+        "2": "f(g(x)) would be sqrt(5x + 45).",
+        "3": "f(g(x)) would be sqrt(5x) + 9, with the 9 outside the root."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s02-m-abs",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Let w(x) = |x - 4| and z(x) = 3x + 2. What is z(w(1))?",
+      "choices": [
+        "1",
+        "-7",
+        "11",
+        "5"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_order",
+        "1": "sign_error",
+        "3": "partial_step"
+      },
+      "explanation": "w(1) = |1 - 4| = 3. Then z(3) = 9 + 2 = 11.",
+      "feedback": {
+        "0": "1 is w(z(1)): the order is reversed.",
+        "1": "-7 uses |1 - 4| = -3. An absolute value is never negative.",
+        "3": "5 is z(1) alone."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s02-m-self",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Let t(x) = x^2 + 3. What is t(t(2))? Enter a number.",
+      "explanation": "t(2) = 4 + 3 = 7. Then t(7) = 49 + 3 = 52.",
+      "spr_answers": [
+        "52"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s02-m-domain",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "Let n(x) = 1 / (x - 2) and c(x) = x + 3. For which value of x is n(c(x)) undefined?",
+      "choices": [
+        "2",
+        "-3",
+        "-1",
+        "5"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "wrong_operation",
+        "3": "sign_error"
+      },
+      "explanation": "n(c(x)) = 1 / ((x + 3) - 2) = 1 / (x + 1). It's undefined when x + 1 = 0, at x = -1.",
+      "feedback": {
+        "0": "x = 2 breaks n(x) alone. Here n gets c(x), so c(x) must not equal 2.",
+        "1": "c(-3) = 0, which n accepts.",
+        "3": "c(5) = 8, which n accepts. Solve x + 3 = 2."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "f(g(x))",
+      "back": "g acts first, then f"
+    },
+    {
+      "front": "f(g(3)), step one",
+      "back": "Find g(3)"
+    },
+    {
+      "front": "Composition vs product",
+      "back": "f(g(x)) feeds g(x) into f; f(x) x g(x) multiplies"
+    },
+    {
+      "front": "Is f(g(x)) = g(f(x))?",
+      "back": "Usually not"
+    },
+    {
+      "front": "Domain of f(g(x))",
+      "back": "x works in g, and g(x) works in f"
+    }
+  ]
+}

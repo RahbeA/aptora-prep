@@ -1,5 +1,6 @@
 import { Calculator, GripHorizontal, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ApiError } from "../../lib/api";
 import { clampPos } from "./desmosPanel.math";
 
 /**
@@ -53,7 +54,8 @@ export function DesmosCalculator({
   className?: string;
   tag?: string;
   graph?: unknown;
-  onGraph?: (tag: string, graph: unknown) => void;
+  /** Save a graph. A promise that rejects with an ApiError of status 400 or 413 shows the "too large" bar. */
+  onGraph?: (tag: string, graph: unknown) => void | Promise<unknown>;
   preset?: DesmosPreset;
 }) {
   const [open, setOpen] = useState(false);
@@ -100,7 +102,11 @@ export function DesmosCalculator({
         setStatus("error");
         setError(ERRORS[d.reason || ""] || ERRORS.load);
       } else if (d.type === "state" && typeof d.tag === "string") {
-        cur.onGraph?.(d.tag, d.state ?? null);
+        const t = d.tag;
+        const saving = cur.onGraph?.(t, d.state ?? null);
+        if (saving) saving.catch((e: unknown) => {
+          if (e instanceof ApiError && (e.status === 400 || e.status === 413)) post({ type: "refused", tag: t });
+        });
       }
     };
     window.addEventListener("message", onMessage);
@@ -241,5 +247,86 @@ export function DesmosCalculator({
         </div>
       )}
     </>
+  );
+}
+
+/** What a lesson check asks the frame (see embed/desmos.js runCheck). */
+export type DesmosCheck =
+  | { kind: "point"; x: number; y: number; tol?: number }
+  | { kind: "value"; equals: number; latex?: string; tol?: number }
+  | { kind: "expression"; latex: string; tol?: number };
+export type DesmosInlineHandle = { check: (c: DesmosCheck) => Promise<boolean>; ready: boolean };
+
+/**
+ * The calculator inline in a lesson (lesson mode): preset expressions and viewport, the student's work kept
+ * for the tab's session under `storageKey`, and `check()` to grade what's on the graph. Renders nothing
+ * without a key; the caller shows its own fallback.
+ */
+export function DesmosInline({ storageKey, preset, handle, className = "" }: {
+  storageKey: string;
+  preset: DesmosPreset;
+  handle: React.MutableRefObject<DesmosInlineHandle | null>;
+  className?: string;
+}) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [error, setError] = useState("");
+  const waiting = useRef(new Map<string, (ok: boolean) => void>());
+  const live = useRef({ preset });
+  live.current = { preset };
+
+  const post = useCallback((msg: Record<string, unknown>) => {
+    frame.current?.contentWindow?.postMessage({ source: NS, ...msg }, window.location.origin);
+  }, []);
+
+  useEffect(() => {
+    const origin = window.location.origin;
+    const pending = waiting.current;
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== origin || event.source !== frame.current?.contentWindow) return;
+      const d = event.data as (Msg & { id?: string; ok?: boolean }) | null;
+      if (!d || d.source !== NS) return;
+      if (d.type === "ready") post({ type: "init", apiKey, mode: "lesson", calc: "graphing", tag: "lesson", state: null, preset: live.current.preset, storageKey });
+      else if (d.type === "loaded") setStatus("ready");
+      else if (d.type === "error") {
+        setStatus("error");
+        setError(ERRORS[d.reason || ""] || ERRORS.load);
+      } else if (d.type === "checked" && d.id) {
+        pending.get(d.id)?.(Boolean(d.ok));
+        pending.delete(d.id);
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => {
+      window.removeEventListener("message", onMessage);
+      post({ type: "flush" });
+      pending.forEach((resolve) => resolve(false));
+      pending.clear();
+    };
+  }, [post, storageKey]);
+
+  useEffect(() => {
+    handle.current = {
+      ready: status === "ready",
+      check: (c) =>
+        new Promise<boolean>((resolve) => {
+          if (status !== "ready") return resolve(false);
+          const id = Math.random().toString(36).slice(2);
+          waiting.current.set(id, resolve);
+          post({ type: "check", id, check: c });
+          setTimeout(() => {
+            if (waiting.current.delete(id)) resolve(false);
+          }, 5000);
+        }),
+    };
+  }, [status, post, handle]);
+
+  if (!apiKey) return null;
+  return (
+    <div className={`flex flex-col overflow-hidden rounded-2xl border border-line bg-white ${className}`} data-testid="desmos-inline">
+      {status === "error" && <p className="px-3 py-2 text-sm text-red-600" role="alert">{error}</p>}
+      {status === "loading" && <p className="px-3 py-2 text-sm text-slate" role="status">Loading the calculator…</p>}
+      <iframe ref={frame} src={FRAME_SRC} title="Desmos graphing calculator" className="h-[min(60svh,460px)] w-full border-0" />
+    </div>
   );
 }

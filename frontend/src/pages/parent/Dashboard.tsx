@@ -89,7 +89,8 @@ function Student({ link, parentName, switcher }: { link: FamilyLink; parentName:
         <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-2">
           {data.status && <StatusPill status={data.status} />}
           <p className="font-display text-[clamp(20px,2.4vw,25px)] font-bold leading-[1.3]">{data.headline}</p>
-          {data.test && <p className="text-sm text-slate">{data.test.exam_label} test day: {longDate(data.test.date)} · {data.test.days} day{data.test.days === 1 ? "" : "s"} away</p>}
+          {data.test && (data.test.date ? <p className="text-sm text-slate">{data.test.exam_label} test day: {longDate(data.test.date)} · {data.test.days} day{data.test.days === 1 ? "" : "s"} away</p>
+            : data.test.label ? <p className="text-sm text-slate" data-testid="parent-preset">Test: {data.test.label}</p> : null)}
         </div>
       </section>
 

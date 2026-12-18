@@ -1,0 +1,581 @@
+{
+  "slug": "act-math-conic-sections-parabolas-ellipses-and-hyperbolas",
+  "title": "Conic sections: parabolas, ellipses and hyperbolas",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U04",
+  "skill_ids": [
+    "ACT-MATH-U04-S01"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "graph",
+    "desmos-block"
+  ],
+  "videos": [
+    "ACT-MATH-U04-S01-EXP-01",
+    "ACT-MATH-U04-S01-DESMOS-01",
+    "ACT-MATH-U04-S01-WALK-01",
+    "ACT-MATH-U04-S01-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The denominator is a squared distance.",
+      "code": "forgot_root",
+      "body": "In an ellipse or hyperbola equation, the numbers under the squared terms are the squares of the distances from the center. Students read 36 as a distance, or forget that an axis runs across the whole shape, from one side of the center to the other.",
+      "wrong": [
+        {
+          "m": "x^2/36 + y^2/4 = 1: how long is the horizontal axis?"
+        },
+        {
+          "m": "36",
+          "note": "read the square as the length"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "sqrt(36) = 6 from the center each way, so the axis is 2(6) = 12",
+          "note": "root, then double"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Take the root",
+          "d": "a^2 = 36 means the center-to-edge distance is 6"
+        },
+        {
+          "t": "Double for an axis",
+          "d": "an axis is 2a long"
+        },
+        {
+          "t": "Check direction",
+          "d": "the number under x^2 goes left and right"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Read the shape from where the squares are and their signs.",
+      "body": [
+        "**Parabola:** only one variable is squared. y = a(x - h)^2 + k has vertex (h, k) and opens up (a > 0) or down. x = a(y - k)^2 + h has vertex (h, k) and opens right or left.",
+        "**Ellipse:** (x - h)^2/a^2 + (y - k)^2/b^2 = 1. Center (h, k). It reaches a left and right of the center and b up and down. The axes are 2a and 2b long.",
+        "**Circle:** an ellipse with a = b: the x^2 and y^2 terms have the same coefficient.",
+        "**Hyperbola:** a minus sign between the squared terms. (x - h)^2/a^2 - (y - k)^2/b^2 = 1 opens left and right, with vertices a from the center; with the y term first, it opens up and down.",
+        "**Signs inside flip:** (x - 2) means h = 2 and (y + 1) means k = -1.",
+        "**Not in standard form?** Look at the x^2 and y^2 terms: same sign and same coefficient is a circle, same sign and different coefficients an ellipse, opposite signs a hyperbola, and only one squared variable a parabola."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Conic sections: parabolas, ellipses and hyperbolas",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U04-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Parabola: one squared variable; read the vertex from vertex form.",
+        "Ellipse: plus sign; a and b are the square roots of the denominators.",
+        "Hyperbola: minus sign; it opens along the positive term.",
+        "Signs inside the parentheses flip for the center."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "The center of an ellipse.",
+      "setup": {
+        "quote": "What is the center of the ellipse (x - 2)^2/16 + (y + 1)^2/49 = 1?\nA. (2, -1)\nB. (-2, 1)\nC. (4, 7)\nD. (2, 1)"
+      },
+      "steps": [
+        {
+          "t": "Match the form.",
+          "m": "(x - h)^2 and (y - k)^2"
+        },
+        {
+          "t": "Read h.",
+          "m": "x - 2 means h = 2"
+        },
+        {
+          "t": "Read k.",
+          "m": "y + 1 is y - (-1), so k = -1"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "(-2, 1) and (2, 1) take signs straight from the equation. (4, 7) are the square roots of the denominators, which give the reach, not the center."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A parabola's lowest point from standard form.",
+      "setup": {
+        "quote": "In the standard (x, y) plane, the graph of y = 2x^2 - 20x + 41 is a parabola. Which point is its lowest point?\nA. (-5, -9)\nB. (5, 16)\nC. (0, 41)\nD. (5, -9)"
+      },
+      "steps": [
+        {
+          "t": "Find x from -b / (2a).",
+          "m": "x = 20 / (2 x 2) = 5"
+        },
+        {
+          "t": "Substitute.",
+          "m": "y = 2(25) - 20(5) + 41 = 50 - 100 + 41 = -9"
+        },
+        {
+          "t": "Or complete the square.",
+          "m": "2(x^2 - 10x) + 41 = 2(x - 5)^2 - 50 + 41 = 2(x - 5)^2 - 9"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "(-5, -9) flips the sign of h. (5, 16) subtracts 25 instead of 2 x 25 = 50. (0, 41) is the y-intercept."
+        },
+        {
+          "t": "Answer.",
+          "m": "D"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Click the vertex",
+      "prompt": "Graph y = 2x^2 - 20x + 41 and find its lowest point.",
+      "expressions": [],
+      "viewport": {
+        "xmin": -2,
+        "xmax": 12,
+        "ymin": -12,
+        "ymax": 45
+      },
+      "steps": [
+        "Line 1: type y=2x^2, press the right arrow, then type -20x+41.",
+        "Click the curve. Gray dots appear at the vertex and the intercepts.",
+        "Click the lowest dot and read its coordinates."
+      ],
+      "check": {
+        "type": "point",
+        "answer": [
+          5,
+          -9
+        ]
+      },
+      "when_faster": "Graphing is faster when the numbers make completing the square messy or when the question asks for several features at once; when the parabola is already in vertex form, like y = 2(x + 4)^2 - 1, reading (-4, -1) off the equation is quicker."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Conic sections, the Desmos way",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U04-S01-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type the equation exactly as given; Desmos graphs every conic.",
+        "Click a parabola to see its vertex and intercepts.",
+        "For ellipses and hyperbolas, trace the curve or add a line to read points.",
+        "Use the graph to check the shape and the direction it opens."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Conic sections: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U04-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Put the equation in standard form.",
+        "Read the center or vertex, flipping the signs inside.",
+        "Take square roots of the denominators.",
+        "Use the root, or twice it, as the question asks."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Conic sections: worked problem 2",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U04-S01-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Decide which conic it is from the squared terms.",
+        "Find the direction it opens.",
+        "Locate the vertices from the center.",
+        "Check one vertex in the original equation."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u04-s01-check-type"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u04-s01-check-axis"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u04-s01-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u04-s01-check-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Conic sections check",
+      "skills": [
+        "ACT-MATH-U04-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Conic sections",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Parabola",
+              "d": "y = a(x - h)^2 + k: vertex (h, k); x = a(y - k)^2 + h opens sideways"
+            },
+            {
+              "t": "Ellipse",
+              "d": "(x - h)^2/a^2 + (y - k)^2/b^2 = 1: center (h, k), axes 2a and 2b"
+            },
+            {
+              "t": "Circle",
+              "d": "ellipse with a = b"
+            },
+            {
+              "t": "Hyperbola",
+              "d": "minus sign; opens along the positive squared term; vertices a from the center"
+            },
+            {
+              "t": "Signs",
+              "d": "x - 2 means h = 2; y + 1 means k = -1"
+            },
+            {
+              "t": "Denominators",
+              "d": "squares of distances: take the root"
+            },
+            {
+              "t": "Which conic?",
+              "d": "same sign and coefficient: circle; same sign: ellipse; opposite signs: hyperbola; one square: parabola"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": true,
+      "slug": "act-math-u04-s01-check-type",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "What kind of conic section is the graph of 4x^2 + 9y^2 = 36?",
+      "choices": [
+        "Circle",
+        "Ellipse",
+        "Hyperbola",
+        "Parabola"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "conic_type",
+        "2": "conic_type",
+        "3": "conic_type"
+      },
+      "explanation": "Both variables are squared with the same sign, but the coefficients (4 and 9) differ: an ellipse. Dividing by 36 gives x^2/9 + y^2/4 = 1.",
+      "feedback": {
+        "0": "A circle needs the same coefficient on x^2 and y^2.",
+        "2": "A hyperbola has opposite signs on the squared terms.",
+        "3": "A parabola has only one squared variable."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s01-check-axis",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "An ellipse has the equation x^2/81 + y^2/16 = 1. How long is its longer axis? Enter a number.",
+      "explanation": "The larger denominator is 81, so the ellipse reaches sqrt(81) = 9 to each side of the center. The whole axis is 2(9) = 18.",
+      "spr_answers": [
+        "18"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s01-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each equation with the shape of its graph.",
+      "explanation": "Same coefficient on both squares: circle. Only x is squared: parabola. A minus sign between the squares: hyperbola.",
+      "data": {
+        "left": [
+          "x^2 + y^2 = 20",
+          "y = x^2 - 5x",
+          "x^2/4 - y^2/9 = 1"
+        ],
+        "right": [
+          "Circle",
+          "Ellipse",
+          "Parabola",
+          "Hyperbola"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s01-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A student found the vertices on the longer axis of an ellipse. Which step has the mistake?",
+      "explanation": "The denominator is the square of the distance. Taking the root gives 7, and the vertices are 7 left and right of (0, 2).",
+      "data": {
+        "setup": {
+          "lines": [
+            "x^2/49 + (y - 2)^2/16 = 1"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Center.",
+            "m": "(0, 2)"
+          },
+          {
+            "t": "Distance along x.",
+            "m": "a = 49"
+          },
+          {
+            "t": "Vertices.",
+            "m": "(49, 2) and (-49, 2)"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "49 is a^2, so a = 7. The vertices are (7, 2) and (-7, 2).",
+        "trap": "forgot_root"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": true,
+      "slug": "act-math-u04-s01-m-hyperbola",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 70,
+      "prompt": "What are the vertices of the hyperbola (y - 3)^2/36 - (x + 4)^2/9 = 1?",
+      "choices": [
+        "(2, 3) and (-10, 3)",
+        "(-4, 39) and (-4, -33)",
+        "(-4, 9) and (-4, -3)",
+        "(-1, 3) and (-7, 3)"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_feature",
+        "1": "forgot_root",
+        "3": "wrong_feature"
+      },
+      "explanation": "The y term is positive, so it opens up and down. Center (-4, 3). a^2 = 36, so a = 6: the vertices are (-4, 3 + 6) = (-4, 9) and (-4, 3 - 6) = (-4, -3).",
+      "feedback": {
+        "0": "That moves 6 left and right. With the y term first, the hyperbola opens up and down.",
+        "1": "36 is a^2. The vertices are sqrt(36) = 6 from the center.",
+        "3": "Those use the x term's 3. The vertices come from the positive term, 36."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s01-m-ellipse-eq",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "An ellipse has center (1, -2). Its horizontal axis is 10 units long and its vertical axis is 6 units long. Which equation is the ellipse?",
+      "choices": [
+        "(x - 1)^2/25 + (y + 2)^2/9 = 1",
+        "(x - 1)^2/100 + (y + 2)^2/36 = 1",
+        "(x + 1)^2/25 + (y - 2)^2/9 = 1",
+        "(x - 1)^2/5 + (y + 2)^2/3 = 1"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "formula_error",
+        "2": "sign_error",
+        "3": "forgot_square"
+      },
+      "explanation": "Half of each axis: a = 5 across and b = 3 up and down. The denominators are a^2 = 25 and b^2 = 9, and the center (1, -2) gives (x - 1) and (y + 2).",
+      "feedback": {
+        "1": "100 and 36 square the whole axis lengths. Use half of each, then square.",
+        "2": "For center (1, -2) the factors are (x - 1) and (y + 2).",
+        "3": "The denominators are squares: 5^2 = 25 and 3^2 = 9."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": true,
+      "slug": "act-math-u04-s01-m-sideways",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which describes the graph of x = 2(y - 5)^2 - 7?",
+      "choices": [
+        "Vertex (5, -7), opens up",
+        "Vertex (-7, 5), opens up",
+        "Vertex (-7, -5), opens right",
+        "Vertex (-7, 5), opens right"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_order",
+        "1": "wrong_feature",
+        "2": "sign_error"
+      },
+      "explanation": "With y squared, the parabola opens sideways; the positive coefficient means right. In x = a(y - k)^2 + h, the vertex is (h, k) = (-7, 5).",
+      "feedback": {
+        "0": "That swaps the coordinates and the direction. The -7 is x and the 5 is y.",
+        "1": "Only y is squared, so it opens left or right, not up.",
+        "2": "y - 5 means k = 5, not -5."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": true,
+      "slug": "act-math-u04-s01-m-through",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "The ellipse x^2/100 + y^2/k = 1 passes through the point (6, 4). What is the value of k? Enter a number.",
+      "explanation": "Substitute: 36/100 + 16/k = 1, so 16/k = 64/100. Then k = 16 x 100 / 64 = 25.",
+      "spr_answers": [
+        "25"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s01-m-general",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "What kind of conic section is the graph of x^2 - 4y^2 + 6x + 8y = 11?",
+      "choices": [
+        "Circle",
+        "Ellipse",
+        "Hyperbola",
+        "Parabola"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "conic_type",
+        "1": "conic_type",
+        "3": "conic_type"
+      },
+      "explanation": "Both x and y are squared, and their terms have opposite signs (x^2 and -4y^2). That makes a hyperbola. The linear terms only move the center.",
+      "feedback": {
+        "0": "A circle needs x^2 and y^2 with the same sign and coefficient.",
+        "1": "An ellipse needs the squared terms to have the same sign.",
+        "3": "A parabola has only one squared variable; here both are squared."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": true,
+      "slug": "act-math-u04-s01-m-intercepts",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "At what x-values does the parabola y = -(x + 1)^2 + 9 cross the x-axis?",
+      "choices": [
+        "-4 and 2",
+        "-1 and 9",
+        "4 and -2",
+        "-10 and 8"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_feature",
+        "2": "sign_error",
+        "3": "forgot_root"
+      },
+      "explanation": "Set y = 0: (x + 1)^2 = 9, so x + 1 = 3 or x + 1 = -3. That gives x = 2 or x = -4. The vertex is (-1, 9), so the curve opens down from there and crosses 3 units each side of x = -1.",
+      "feedback": {
+        "1": "-1 and 9 are the vertex's coordinates.",
+        "2": "x + 1 = plus or minus 3 gives 2 and -4; the signs are flipped.",
+        "3": "That uses x + 1 = plus or minus 9. Take the square root of 9 first."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Ellipse standard form",
+      "back": "(x - h)^2/a^2 + (y - k)^2/b^2 = 1; center (h, k); axes 2a and 2b"
+    },
+    {
+      "front": "How do you tell a hyperbola?",
+      "back": "A minus sign between the x^2 and y^2 terms."
+    },
+    {
+      "front": "Which way does a hyperbola open?",
+      "back": "Along the axis of the positive squared term."
+    },
+    {
+      "front": "x = a(y - k)^2 + h",
+      "back": "A parabola with vertex (h, k), opening right if a > 0, left if a < 0."
+    },
+    {
+      "front": "Center of (x + 3)^2/4 + (y - 5)^2/1 = 1",
+      "back": "(-3, 5)"
+    }
+  ]
+}

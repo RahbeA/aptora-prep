@@ -1,0 +1,685 @@
+{
+  "slug": "both-math-quadratic-functions-vertex-zeros-and-forms",
+  "title": "Quadratic functions: vertex, zeros and forms",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U05",
+  "skill_ids": [
+    "BOTH-MATH-U05-S04"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "graph",
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U05-S04-EXP-01",
+    "BOTH-MATH-U05-S04-DESMOS-01",
+    "BOTH-MATH-U05-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The vertex x is -b/(2a): watch the minus sign.",
+      "code": "sign_error",
+      "body": "For y = ax^2 + bx + c, the axis of symmetry is x = -b/(2a). Dropping the minus sign puts the vertex on the wrong side of the y-axis, and that mirror-image point is usually a choice.",
+      "wrong": [
+        {
+          "m": "Vertex of y = 2x^2 - 12x + 7?",
+          "note": "the question"
+        },
+        {
+          "m": "x = -12 / 4 = -3",
+          "note": "dropped the minus in -b"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "x = -(-12) / (2 · 2) = 3, and y = 18 - 36 + 7 = -11, so (3, -11)",
+          "note": "kept the sign"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Axis of symmetry",
+          "d": "x = -b/(2a)"
+        },
+        "Then plug that x in to get the y of the vertex.",
+        "a > 0: opens up, vertex is a minimum. a < 0: opens down, vertex is a maximum.",
+        "The vertex x sits halfway between the zeros."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "One parabola, three forms: each shows something different.",
+      "body": [
+        "**Standard form** y = ax^2 + bx + c shows the y-intercept, (0, c). The vertex is at x = -b/(2a).",
+        "**Vertex form** y = a(x - h)^2 + k shows the vertex, (h, k). The minimum or maximum value is k.",
+        "**Factored form** y = a(x - r)(x - s) shows the zeros, x = r and x = s. The vertex is halfway between them, at x = (r + s)/2.",
+        "**In every form,** a decides the shape: positive opens up, negative opens down, and a bigger |a| makes it narrower."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Form",
+            "Equation",
+            "Shows"
+          ],
+          "rows": [
+            [
+              "Standard",
+              "y = 2x^2 - 8x - 10",
+              "y-intercept (0, -10)"
+            ],
+            [
+              "Factored",
+              "y = 2(x + 1)(x - 5)",
+              "zeros -1 and 5"
+            ],
+            [
+              "Vertex",
+              "y = 2(x - 2)^2 - 18",
+              "vertex (2, -18)"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** questions ask for the vertex, the zeros, a maximum height, or which form \"displays\" a feature as a constant. Desmos finds the vertex and zeros when you tap the graph."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Quadratic functions: vertex, zeros and forms",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U05-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Standard form shows the y-intercept; the vertex is at x = -b/(2a).",
+        "Vertex form shows the vertex (h, k).",
+        "Factored form shows the zeros; the vertex is halfway between them.",
+        "a > 0 opens up; a < 0 opens down."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Shape the parabola",
+      "engine": "graph",
+      "prompt": "Change a, h and k in y = a(x - h)^2 + k.",
+      "config": {
+        "modes": [
+          "parabola"
+        ],
+        "start": {
+          "mode": "parabola",
+          "a": 1,
+          "h": 0,
+          "k": 0
+        },
+        "goals": [
+          {
+            "text": "Put the vertex at (2, -3)",
+            "when": {
+              "through": [
+                2,
+                -3
+              ]
+            }
+          },
+          {
+            "text": "Make it open downward with its vertex at (-1, 4)",
+            "when": {
+              "through": [
+                -1,
+                4
+              ]
+            }
+          }
+        ],
+        "win": "The vertex is (h, k), and the sign of a says which way it opens."
+      }
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Factored form shows the zeros.",
+      "setup": {
+        "lines": [
+          "What are the zeros of y = 3(x - 4)(x + 6)?",
+          "A. -4 and 6",
+          "B. 4 and -6",
+          "C. 3, 4 and -6",
+          "D. 12 and -18"
+        ]
+      },
+      "steps": [
+        {
+          "t": "A product is 0 when a factor is 0.",
+          "m": "x - 4 = 0 or x + 6 = 0"
+        },
+        {
+          "t": "Solve each.",
+          "m": "x = 4 or x = -6"
+        },
+        {
+          "t": "The 3 never makes the product 0.",
+          "m": "it only stretches the graph"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A flips both signs. C counts the 3 as a zero. D multiplies by 3."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 4 and -6"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Find the maximum from standard form.",
+      "setup": {
+        "lines": [
+          "Let f(x) = -x^2 + 10x - 16. What is the maximum value of f?",
+          "A. 5",
+          "B. 9",
+          "C. -16",
+          "D. -91"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Axis of symmetry.",
+          "m": "x = -10 / (2 · (-1)) = 5"
+        },
+        {
+          "t": "Plug in.",
+          "m": "f(5) = -25 + 50 - 16 = 9"
+        },
+        {
+          "t": "a is negative.",
+          "m": "the parabola opens down, so 9 is a maximum"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A is the x of the vertex. C is the y-intercept. D uses x = -5."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 9"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Quadratic functions: the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U05-S04-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type y=0.5x^2-x-12.",
+        "Tap the graph: Desmos marks the vertex and both zeros.",
+        "The zeros are -4 and 6; the vertex is (1, -12.5).",
+        "Use this when the numbers are messy or the question gives no form."
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "What is the larger zero of y = 0.5x^2 - x - 12?",
+      "expressions": [
+        {
+          "latex": "y=0.5x^2-x-12"
+        }
+      ],
+      "viewport": {
+        "xmin": -6,
+        "xmax": 12,
+        "ymin": -16,
+        "ymax": 8
+      },
+      "steps": [
+        "Line 1 graphs the parabola.",
+        "Tap the graph to show the points where it crosses the x-axis.",
+        "The crossings are (-4, 0) and (6, 0). The larger zero is 6."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 6
+      },
+      "when_faster": "Desmos is fastest when the coefficients are decimals or don't factor nicely; for a clean factored form, read the zeros directly."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Quadratic functions: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U05-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: write y = x^2 + 10x + 7 in vertex form.",
+        "Half of 10 is 5, and 5^2 = 25: y = (x^2 + 10x + 25) - 25 + 7.",
+        "y = (x + 5)^2 - 18, so the vertex is (-5, -18).",
+        "Check: at x = -5, y = 25 - 50 + 7 = -18."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u05-s04-check-vertex"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u05-s04-check-forms"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u05-s04-check-axis-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u05-s04-check-vertex-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Quadratic functions check",
+      "skills": [
+        "BOTH-MATH-U05-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Quadratic functions",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Standard ax^2 + bx + c",
+              "d": "y-intercept c; vertex x = -b/(2a)"
+            },
+            {
+              "t": "Vertex a(x - h)^2 + k",
+              "d": "vertex (h, k); max or min value k"
+            },
+            {
+              "t": "Factored a(x - r)(x - s)",
+              "d": "zeros r and s; vertex x = (r + s)/2"
+            },
+            {
+              "t": "a > 0",
+              "d": "opens up, minimum"
+            },
+            {
+              "t": "a < 0",
+              "d": "opens down, maximum"
+            },
+            {
+              "t": "Complete the square",
+              "d": "x^2 + 10x + 7 = (x + 5)^2 - 18"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U05-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s04-check-vertex",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "What is the vertex of the graph of y = -2(x + 5)^2 + 3?",
+      "choices": [
+        "(5, 3)",
+        "(-5, 3)",
+        "(-5, -3)",
+        "(-2, 3)"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "sign_error",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "x + 5 is x - (-5), so h = -5.",
+        "2": "k is +3. The -2 out front flips the parabola but not k.",
+        "3": "-2 is a, which sets the shape, not the vertex."
+      },
+      "explanation": "y = a(x - h)^2 + k with h = -5 and k = 3, so the vertex is (-5, 3)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s04-check-forms",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each equation to the feature it shows as a constant.",
+      "data": {
+        "left": [
+          "y = (x - 3)(x + 7)",
+          "y = (x - 3)^2 + 7",
+          "y = x^2 - 3x + 7"
+        ],
+        "right": [
+          "zeros at -3 and 7",
+          "vertex at (3, 7)",
+          "zeros at 3 and -7",
+          "vertex at (-3, 7)",
+          "y-intercept at (0, 7)"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "explanation": "Factored form shows zeros (3 and -7). Vertex form shows (h, k) = (3, 7). Standard form shows the y-intercept c = 7."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s04-check-axis-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "The axis of symmetry of y = 4x^2 + 24x - 5 is ",
+          "x = 3",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "x = 3",
+            "x = -3",
+            "x = -6"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "sign_error"
+      },
+      "explanation": "x = -b/(2a) = -24/8 = -3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s04-check-vertex-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Find the vertex of y = x^2 - 10x + 21."
+          ]
+        },
+        "steps": [
+          {
+            "t": "x of the vertex.",
+            "m": "-(-10) / (2 · 1) = 5"
+          },
+          {
+            "t": "y of the vertex.",
+            "m": "5^2 - 10(5) + 21 = 4"
+          },
+          {
+            "t": "Answer",
+            "m": "(5, 4)"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "25 - 50 + 21 = -4, so the vertex is (5, -4)",
+        "trap": "arithmetic_error"
+      },
+      "explanation": "Step 1 is right. In step 2, 25 - 50 = -25, and -25 + 21 = -4, so the vertex is (5, -4)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s04-mastery-find-a",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "The graph of y = a(x - 3)^2 + k has its vertex at (3, -7) and passes through (5, 1). What is the value of a?",
+      "choices": [
+        "-2",
+        "8",
+        "2",
+        "1/2"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "partial_step",
+        "3": "reversed_ratio"
+      },
+      "feedback": {
+        "0": "1 = 4a - 7 gives 4a = 8, so a is positive.",
+        "1": "8 is 4a. Divide by 4.",
+        "3": "4a = 8 means a = 8/4, not 4/8."
+      },
+      "explanation": "k = -7. At (5, 1): 1 = a(2)^2 - 7, so 4a = 8 and a = 2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s04-mastery-min",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "What is the minimum value of y = (x + 5)(x - 7)?",
+      "choices": [
+        "1",
+        "-35",
+        "36",
+        "-36"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "arithmetic_error",
+        "2": "sign_error"
+      },
+      "feedback": {
+        "0": "1 is the x of the vertex, halfway between -5 and 7. Plug it in.",
+        "1": "At x = 1: (6)(-6) = -36.",
+        "2": "(1 + 5)(1 - 7) = 6 × (-6), which is negative."
+      },
+      "explanation": "The zeros are -5 and 7, so the vertex is at x = 1. y = (6)(-6) = -36."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s04-mastery-height",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A ball's height, in meters, t seconds after it is thrown is h(t) = -5t^2 + 30t + 2. What is the ball's maximum height, in meters?",
+      "choices": [
+        "3",
+        "47",
+        "92",
+        "2"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "2": "partial_step",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "3 is the time of the maximum, not the height.",
+        "2": "That skips the -5t^2 term. h(3) = -45 + 90 + 2 = 47.",
+        "3": "2 is the starting height, at t = 0."
+      },
+      "explanation": "t = -30 / (2 · (-5)) = 3. h(3) = -45 + 90 + 2 = 47."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s04-mastery-form",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which equivalent form of f(x) = x^2 - 3x - 28 shows the zeros of f as constants or coefficients?",
+      "choices": [
+        "f(x) = (x - 7)(x + 4)",
+        "f(x) = (x + 7)(x - 4)",
+        "f(x) = (x - 1.5)^2 - 30.25",
+        "f(x) = x(x - 3) - 28"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "wrong_feature",
+        "3": "wrong_feature"
+      },
+      "feedback": {
+        "1": "Multiply out: (x + 7)(x - 4) = x^2 + 3x - 28. The middle sign is wrong.",
+        "2": "Vertex form shows the vertex, not the zeros.",
+        "3": "This is equivalent but shows no zeros."
+      },
+      "explanation": "Factored form shows the zeros: (x - 7)(x + 4) gives x = 7 and x = -4."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s04-mastery-coef",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "A parabola has zeros at x = -9 and x = 1, and the y-coordinate of its vertex is -50. What is the coefficient of x^2 in its equation?",
+      "choices": [
+        "-2",
+        "2",
+        "50",
+        "1/2"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "wrong_quantity",
+        "3": "reversed_ratio"
+      },
+      "feedback": {
+        "0": "The vertex is below the zeros, so the parabola opens up: a > 0.",
+        "2": "50 is the depth of the vertex, not a.",
+        "3": "-25a = -50 gives a = 2."
+      },
+      "explanation": "y = a(x + 9)(x - 1). The vertex is at x = -4: a(5)(-5) = -25a = -50, so a = 2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s04-mastery-b",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "For f(x) = 3x^2 + bx + 11, the graph's axis of symmetry is x = 2. What is the value of b?",
+      "choices": [
+        "12",
+        "-6",
+        "-12",
+        "4"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "formula_error",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "-b/6 = 2 means b = -12.",
+        "1": "That uses -b/a = 2. The formula is -b/(2a), so -b/6 = 2.",
+        "3": "Set -b/(2 · 3) = 2 and solve: b = -12."
+      },
+      "explanation": "-b/(2 · 3) = 2, so -b = 12 and b = -12."
+    },
+    {
+      "skill_id": "BOTH-MATH-U05-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u05-s04-mastery-vertex-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "What is the y-coordinate of the vertex of the graph of y = x^2 - 14x + 40?",
+      "spr_answers": [
+        "-9"
+      ],
+      "explanation": "x = 14/2 = 7. y = 49 - 98 + 40 = -9."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Vertex of y = (x + 6)^2 - 2?",
+      "back": "(-6, -2)"
+    },
+    {
+      "front": "Zeros of y = (x - 1)(x + 9)?",
+      "back": "1 and -9"
+    },
+    {
+      "front": "Axis of y = x^2 + 8x?",
+      "back": "x = -4"
+    },
+    {
+      "front": "a < 0 means the vertex is a...",
+      "back": "Maximum"
+    },
+    {
+      "front": "Zeros 2 and 10. Vertex x?",
+      "back": "6"
+    }
+  ]
+}

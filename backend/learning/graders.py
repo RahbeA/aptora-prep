@@ -17,7 +17,6 @@ See docs/course-system.md for the data and key shapes.
 """
 from __future__ import annotations
 
-import hashlib
 import math
 import random
 import re
@@ -28,6 +27,53 @@ NO_ANSWER = "No answer"
 
 
 # ---------- small helpers ----------
+
+
+def shuffled(q, seed, tag, n, avoid=()):
+    """A layout of n items for one student: a permutation of range(n). Seeded through SECRET_KEY, so the order
+    can't be recomputed from the public question id and seed and walked back to the key. A layout that comes out
+    as one of `avoid` (the original order, or the solved one) is rolled once more; a single re-roll isn't a
+    derangement, so it never forces the answer (with two items either layout can still come up)."""
+    from django.utils.crypto import salted_hmac
+
+    order = list(range(n))
+    rng = random.Random(salted_hmac("aptora.graders.shuffle", f"{tag}:{getattr(q, 'pk', '')}:{seed}").hexdigest())
+    rng.shuffle(order)
+    if n >= 2 and any(order == list(a) for a in avoid):
+        rng.shuffle(order)
+    return order
+
+
+def opaque_ids(q, n, tag):
+    """Ids for a question's movable items that say nothing about their position in the key: a keyed hash
+    (SECRET_KEY) of the question and index. The same for every student and seed, so the server can map them
+    back without knowing which shuffle the student saw. Always 10000 or more, so a raw index never matches.
+
+    Keyed by question, not by student (orchestrator decision): the shuffle is secret, so ids say nothing about
+    the key on their own, and a solution one student copies out of a reveal is no worse than that student
+    sharing their answers."""
+    from django.utils.crypto import salted_hmac
+
+    ids, seen = [], set()
+    for i in range(n):
+        salt = 0
+        while True:
+            h = salted_hmac("aptora.graders.ids", f"{tag}:{getattr(q, 'pk', '')}:{i}:{salt}").hexdigest()
+            v = 10_000 + int(h[:8], 16) % 2_000_000_000
+            if v not in seen:
+                break
+            salt += 1
+        seen.add(v)
+        ids.append(v)
+    return ids
+
+
+def _decode(ids, v):
+    """An opaque id back to its index (None if it isn't one of `ids`)."""
+    try:
+        return ids.index(v) if isinstance(v, int) and not isinstance(v, bool) else None
+    except ValueError:
+        return None
 
 
 def _int(v):
@@ -278,8 +324,9 @@ class TapFix(Grader):
 
 
 class Order(Grader):
-    """data {items: [str]}; key {order: [item index]}; response {order: [item index]}.
-    Students see the items shuffled (stable per seed) with their original index as id."""
+    """data {items: [str]}; key {order: [item index]}; response {order: [item id]}.
+    Students see the items shuffled (stable per seed) with opaque ids (opaque_ids), never their index; the
+    response uses those ids and is mapped back to indexes here. Stored answers from before the ids still label."""
 
     kind = "order"
 
@@ -291,16 +338,28 @@ class Order(Grader):
 
     def validate(self, q):
         items = _data(q).get("items")
-        if not isinstance(items, list) or len(items) < 2 or any(not str(x).strip() for x in items):
-            return ["data.items needs at least two items."]
+        # Three or more: with two, the one re-roll of a solved layout (see shuffled) would skew the odds.
+        if not isinstance(items, list) or len(items) < 3 or any(not str(x).strip() for x in items):
+            return ["data.items needs at least three items."]
         if self._perm(_key(q).get("order"), len(items)) is None:
             return ["key.order must be an ordering of every data.items index."]
         return []
 
+    def _ids(self, q):
+        return opaque_ids(q, len(_data(q).get("items") or []), "order")
+
+    def _decoded(self, q, v):
+        ids = self._ids(q)
+        return [_decode(ids, x) for x in v] if isinstance(v, list) else None
+
     def is_correct(self, q, response):
         items = _data(q).get("items") or []
-        got = self._perm(_get(response, "order"), len(items))
+        got = self._perm(self._decoded(q, _get(response, "order")), len(items))
         return got is not None and got == _key(q).get("order")
+
+    def public_solution(self, q):
+        ids, order = self._ids(q), self._perm(_key(q).get("order"), len(_data(q).get("items") or []))
+        return {"order": [ids[i] for i in order]} if order else None
 
     def _label(self, q, order):
         items = _data(q).get("items") or []
@@ -308,19 +367,19 @@ class Order(Grader):
         return " → ".join(str(items[i]) for i in got) if got else NO_ANSWER
 
     def response_label(self, q, response):
-        return self._label(q, _get(response, "order"))
+        v = _get(response, "order")
+        n = len(_data(q).get("items") or [])
+        got = self._decoded(q, v)
+        return self._label(q, got if self._perm(got, n) else v)  # else: an answer stored before the ids
 
     def answer_label(self, q):
         return self._label(q, _key(q).get("order"))
 
     def public_data(self, q, seed=""):
-        items = list(enumerate(_data(q).get("items") or []))
-        rng = random.Random(hashlib.sha256(f"{getattr(q, 'pk', '')}:{seed}".encode()).hexdigest())
-        for _ in range(5):  # never show the answer as the starting order
-            rng.shuffle(items)
-            if [i for i, _ in items] != _key(q).get("order") or len(items) < 2:
-                break
-        return {**_data(q), "items": [{"id": i, "text": t} for i, t in items]}
+        ids, items = self._ids(q), _data(q).get("items") or []
+        solved = _key(q).get("order") or []
+        layout = shuffled(q, seed, "order", len(items), avoid=(range(len(items)), solved))
+        return {**_data(q), "items": [{"id": ids[i], "text": items[i]} for i in layout]}
 
 
 class Graph(Grader):
@@ -406,7 +465,10 @@ class Graph(Grader):
 
 
 class Match(Grader):
-    """data {left: [str], right: [str]}; key {pairs: [[l, r]]}; response {pairs: [[l, r]]}"""
+    """data {left: [str], right: [str]}; key {pairs: [[l, r]]}; response {pairs: [[l, r]]}.
+    Students see the right column shuffled (stable per seed, so a reload doesn't reshuffle) as {id, text} with an
+    opaque id (opaque_ids), never its index. Responses pair left indexes with those ids and are mapped back here;
+    the key uses indexes. Stored answers from before the ids still label."""
 
     kind = "match"
 
@@ -427,8 +489,9 @@ class Match(Grader):
     def validate(self, q):
         d = _data(q)
         for side in ("left", "right"):
-            if not isinstance(d.get(side), list) or len(d[side]) < 2 or any(not str(x).strip() for x in d[side]):
-                return [f"data.{side} needs at least two items."]
+            # Three or more, as for order questions.
+            if not isinstance(d.get(side), list) or len(d[side]) < 3 or any(not str(x).strip() for x in d[side]):
+                return [f"data.{side} needs at least three items."]
         pairs = self._pairs(q, _key(q).get("pairs"))
         if not pairs:
             return ["key.pairs must pair indexes of data.left with indexes of data.right."]
@@ -436,22 +499,44 @@ class Match(Grader):
             return ["key.pairs must pair every left item exactly once."]
         return []
 
+    def _ids(self, q):
+        return opaque_ids(q, len(_data(q).get("right") or []), "match")
+
+    def _decoded(self, q, v):
+        if not isinstance(v, list):
+            return None
+        ids = self._ids(q)
+        return [[p[0], _decode(ids, p[1])] if isinstance(p, (list, tuple)) and len(p) == 2 else p for p in v]
+
     def is_correct(self, q, response):
-        got = self._pairs(q, _get(response, "pairs"))
+        got = self._pairs(q, self._decoded(q, _get(response, "pairs")))
         want = self._pairs(q, _key(q).get("pairs"))
         return got is not None and want is not None and got == want
+
+    def public_solution(self, q):
+        ids, want = self._ids(q), self._pairs(q, _key(q).get("pairs"))
+        return {"pairs": [[l, ids[r]] for l, r in sorted(want)]} if want else None
 
     def _label(self, q, v):
         d, pairs = _data(q), self._pairs(q, v)
         if not pairs:
             return NO_ANSWER
-        # The player draws a right side of "y = …" lines as graphs lettered A, B, C, so name them the same way.
+        # The right column is shuffled per student, so name items by their text, never a position letter.
+        # A right side of "y = …" lines is drawn as graphs, so call those "the graph of …".
         graphs = all(re.match(r"\s*y\s*=", str(x), re.I) for x in d["right"])
-        name = (lambda r: f"Graph {'ABCDEFGH'[r]}") if graphs else (lambda r: d["right"][r])
+        name = (lambda r: f"the graph of {d['right'][r]}") if graphs else (lambda r: d["right"][r])
         return "; ".join(f"{d['left'][l]} → {name(r)}" for l, r in sorted(pairs))
 
+    def public_data(self, q, seed=""):
+        d = _data(q)
+        ids, right = self._ids(q), d.get("right") or []
+        layout = shuffled(q, seed, "match", len(right), avoid=(range(len(right)),))
+        return {**d, "right": [{"id": ids[i], "text": right[i]} for i in layout]}
+
     def response_label(self, q, response):
-        return self._label(q, _get(response, "pairs"))
+        v = _get(response, "pairs")
+        got = self._decoded(q, v)
+        return self._label(q, got if self._pairs(q, got) else v)  # else: an answer stored before the ids
 
     def answer_label(self, q):
         return self._label(q, _key(q).get("pairs"))
@@ -468,6 +553,12 @@ def grader(q):
 def legacy_response(q, choice=None, text=""):
     """The structured response for callers that still pass (choice, text)."""
     return {"text": text or ""} if q.kind == "spr" else {"choice": choice}
+
+
+def public_solution(q):
+    """The key as the student's player reads it (after answering): opaque ids where the kind uses them."""
+    g = grader(q)
+    return g.public_solution(q) if hasattr(g, "public_solution") else q.key
 
 
 def is_correct(q, response):

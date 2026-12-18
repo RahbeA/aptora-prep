@@ -78,7 +78,7 @@ export function ProfilePage() {
 }
 
 type Form = {
-  exam: ExamGoal; lead: "sat" | "act"; also: boolean; test_date: string; target: string; days: string; minutes: number;
+  exam: ExamGoal; lead: "sat" | "act"; also: boolean; test_date: string; preset: string; target: string; days: string; minutes: number;
   study_time: NonNullable<Prefs["study_time"]>; hints: boolean; timer: boolean; explain: boolean; sound: boolean;
   name: string; email: string; password: string; grade: string;
 };
@@ -98,7 +98,9 @@ function ProfileBody() {
     const p = data.profile;
     const lead = p.exam === "act" || (p.exam === "both" && p.lead_exam === "act") ? "act" : "sat";
     setForm({
-      exam: p.exam === "both" ? lead : p.exam, lead, also: p.exam === "both", test_date: p.test_date ?? "", target: p.target_score ? String(p.target_score) : "",
+      exam: p.exam === "both" ? lead : p.exam, lead, also: p.exam === "both",
+      // A preset (such as the Kentucky state ACT) is kept as its key, so saving Settings never turns it into a plain date.
+      preset: data.presets.some((x) => x.key === p.test_preset) ? p.test_preset : "", test_date: data.presets.some((x) => x.key === p.test_preset) ? "" : p.test_date ?? "", target: p.target_score ? String(p.target_score) : "",
       days: p.study_days, minutes: p.daily_minutes, study_time: prefs.study_time ?? "after_school",
       hints: prefs.hints ?? true, timer: prefs.timer ?? true, explain: prefs.explain ?? true, sound: prefs.sound ?? false,
       name: user.name || user.first_name, email: user.email, password: "", grade: user.grade || "11th",
@@ -115,6 +117,7 @@ function ProfileBody() {
   const examKey: "sat" | "act" = form.exam === "act" ? "act" : "sat";
   const other = examKey === "sat" ? "ACT" : "SAT";
   const dates = data.test_dates[examKey];
+  const presets = data.presets.filter((x) => x.exam === examKey);
   const dateOptions = form.test_date && !dates.includes(form.test_date) ? [form.test_date, ...dates] : dates;
   const emailChanged = form.email.trim().toLowerCase() !== user.email.toLowerCase();
   const scale = examKey === "act" ? "1–36" : "400–1600";
@@ -126,7 +129,8 @@ function ProfileBody() {
     const exam: ExamGoal = form.exam === "unsure" ? "unsure" : form.also ? "both" : form.exam;
     try {
       await learning.saveProfile({
-        exam, lead_exam: form.exam === "unsure" ? "" : (form.exam as "sat" | "act"), test_date: form.test_date || null,
+        exam, lead_exam: form.exam === "unsure" ? "" : (form.exam as "sat" | "act"), test_date: form.preset ? null : form.test_date || null,
+        ...(form.preset ? { test_preset: form.preset } : form.test_date ? {} : { test_preset: "not_booked" }),
         target_score: form.target.trim() ? Number(form.target) : null, study_days: form.days, daily_minutes: form.minutes,
       });
       await savePrefs({ study_time: form.study_time, hints: form.hints, timer: form.timer, explain: form.explain, sound: form.sound });
@@ -168,7 +172,7 @@ function ProfileBody() {
           <label className={field}>Primary exam
             <select className={input} value={form.exam} onChange={(e) => {
               const exam = e.target.value as ExamGoal;
-              set({ exam, test_date: "", target: "", also: exam === "unsure" ? false : form.also });
+              set({ exam, test_date: "", preset: "", target: "", also: exam === "unsure" ? false : form.also });
             }}>
               <option value="sat">SAT</option><option value="act">ACT</option><option value="unsure">Not sure yet</option>
             </select>
@@ -176,8 +180,12 @@ function ProfileBody() {
           {form.exam !== "unsure" && (
             <>
               <label className={field}>Target test date
-                <select className={input} value={form.test_date} onChange={(e) => set({ test_date: e.target.value })}>
+                <select className={input} data-testid="settings-test-date" value={form.preset || form.test_date} onChange={(e) => {
+                  const v = e.target.value;
+                  set(presets.some((x) => x.key === v) ? { preset: v, test_date: "" } : { preset: "", test_date: v });
+                }}>
                   <option value="">Not decided yet</option>
+                  {presets.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}
                   {dateOptions.map((d) => <option key={d} value={d}>{fmtDate(d)}</option>)}
                 </select>
                 {err("test_date")}

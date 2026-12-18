@@ -1,0 +1,689 @@
+{
+  "slug": "both-math-systems-with-no-solution-or-infinitely-many-solutions",
+  "title": "Systems with no solution or infinitely many solutions",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U03",
+  "skill_ids": [
+    "BOTH-MATH-U03-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "graph",
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U03-S02-EXP-01",
+    "BOTH-MATH-U03-S02-DESMOS-01",
+    "BOTH-MATH-U03-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Same slope isn't the whole story: compare the constants too.",
+      "code": "solution_count",
+      "body": "Two lines with the same slope never cross unless they're the same line. When the slopes match, compare the intercepts (or the constants) before you decide between no solution and infinitely many.",
+      "wrong": [
+        {
+          "m": "8x - 6y = 14 and 12x - 9y = 21. How many solutions?",
+          "note": "the question"
+        },
+        {
+          "m": "Both slopes are 4/3, so the lines are parallel: no solution",
+          "note": "stopped at the slopes"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Divide the first by 2 and the second by 3: both are 4x - 3y = 7. Same line, infinitely many solutions",
+          "note": "compared the constants too"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Same slope, different intercept",
+          "d": "parallel lines, no solution"
+        },
+        {
+          "t": "Same slope, same intercept",
+          "d": "one line, infinitely many solutions"
+        },
+        "Scale one equation to match the other, then compare every number.",
+        "Different slopes always means exactly one solution."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Two lines can cross once, never, or everywhere.",
+      "body": [
+        "**Exactly one solution:** the slopes are different, so the lines cross at one point.",
+        "**No solution:** the slopes match but the intercepts don't. The lines are parallel.",
+        "**Infinitely many solutions:** one equation is a multiple of the other. Both describe the same line.",
+        "**Quick test:** for ax + by = c and dx + ey = f, compare a/d, b/e and c/f. If a/d = b/e but c/f is different, there's no solution. If all three ratios match, there are infinitely many."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "System",
+            "Ratios",
+            "Solutions"
+          ],
+          "rows": [
+            [
+              "2x + 5y = 7 and 4x + 10y = 14",
+              "1/2, 1/2, 1/2",
+              "infinitely many"
+            ],
+            [
+              "2x + 5y = 7 and 4x + 10y = 9",
+              "1/2, 1/2, 7/9",
+              "none"
+            ],
+            [
+              "2x + 5y = 7 and 4x - 5y = 3",
+              "1/2, -1",
+              "exactly one"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** the usual question gives a system with a constant k and asks which k makes it have no solution or infinitely many. Set the coefficient ratios equal and solve for k."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Systems with no solution or infinitely many solutions",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U03-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Different slopes: one solution.",
+        "Same slope, different intercepts: parallel, no solution.",
+        "Same line: infinitely many solutions.",
+        "To find k, set the coefficient ratios equal."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Line builder",
+      "engine": "graph",
+      "prompt": "The line y = -2x + 5 is one equation of a system. Change m and b to make the second line.",
+      "config": {
+        "modes": [
+          "line"
+        ],
+        "start": {
+          "mode": "line",
+          "m": 1,
+          "b": 0
+        },
+        "goals": [
+          {
+            "text": "Make a line parallel to y = -2x + 5 through (0, 1): a system with no solution",
+            "when": {
+              "m": -2,
+              "through": [
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "text": "Make the same line as y = -2x + 5: a system with infinitely many solutions",
+            "when": {
+              "m": -2,
+              "b": 5
+            }
+          }
+        ],
+        "win": "Matching slopes give parallel lines. Only when the intercept matches too do the lines sit on top of each other."
+      }
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Find k for no solution.",
+      "setup": {
+        "lines": [
+          "3x - ky = 8\n12x - 20y = 5\nIn the system above, k is a constant. For what value of k does the system have no solution?",
+          "A. 4",
+          "B. 5",
+          "C. -5",
+          "D. 20"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Compare the x-coefficients.",
+          "m": "3/12 = 1/4"
+        },
+        {
+          "t": "Make the y-coefficients match that ratio.",
+          "m": "-k/-20 = 1/4, so k = 5"
+        },
+        {
+          "t": "Check the constants.",
+          "m": "8/5 isn't 1/4, so the lines are parallel, not the same"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A is 12/3. C loses a sign. D is the other coefficient."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 5"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Substitute and see what's left.",
+      "setup": {
+        "lines": [
+          "y = 4x - 3\n8x - 2y = 6\nHow many solutions does the system have?",
+          "A. Zero",
+          "B. Exactly one",
+          "C. Exactly two",
+          "D. Infinitely many"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Substitute for y.",
+          "m": "8x - 2(4x - 3) = 6"
+        },
+        {
+          "t": "Simplify.",
+          "m": "8x - 8x + 6 = 6, so 6 = 6"
+        },
+        {
+          "t": "Read the result.",
+          "m": "x dropped out and the statement is always true"
+        },
+        {
+          "t": "Conclude.",
+          "m": "Every point on y = 4x - 3 works: infinitely many solutions"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A would need a false statement like 6 = 9. Two lines can't meet exactly twice."
+        },
+        {
+          "t": "Answer",
+          "m": "D. Infinitely many"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Systems with no or infinite solutions, the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U03-S02-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type ax+3y=4 and 2x+6y=11. Desmos offers a slider for a.",
+        "Drag a until the two lines are parallel.",
+        "At a = 1 they never meet.",
+        "If they ever lie on top of each other, that value gives infinitely many solutions."
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "ax + 3y = 4 and 2x + 6y = 11 form a system, where a is a constant. For what value of a does it have no solution?",
+      "expressions": [
+        {
+          "latex": "ax+3y=4"
+        },
+        {
+          "latex": "2x+6y=11"
+        }
+      ],
+      "viewport": {
+        "xmin": -6,
+        "xmax": 6,
+        "ymin": -4,
+        "ymax": 4
+      },
+      "steps": [
+        "Add the slider for a.",
+        "Drag a until the lines run side by side without touching.",
+        "That happens at a = 1."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 1
+      },
+      "when_faster": "Desmos is quickest when you're unsure whether the lines are parallel or the same; with whole-number coefficients, comparing ratios by hand is just as fast."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Systems with no or infinite solutions: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U03-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: 4x + 6y = c and 10x + 15y = 35 have infinitely many solutions. Find c.",
+        "Ratio of the x-coefficients: 4/10 = 2/5. The y-coefficients agree: 6/15 = 2/5.",
+        "For the same line the constants need that ratio too: c/35 = 2/5.",
+        "So c = 14."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u03-s02-check-count"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u03-s02-check-outcomes"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u03-s02-check-same-line-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u03-s02-check-conclude-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "No solution or infinitely many check",
+      "skills": [
+        "BOTH-MATH-U03-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Systems with no solution or infinitely many",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Different slopes",
+              "d": "exactly one solution"
+            },
+            {
+              "t": "Same slope, different intercept",
+              "d": "no solution (parallel)"
+            },
+            {
+              "t": "Same line",
+              "d": "infinitely many solutions"
+            },
+            {
+              "t": "Ratio test",
+              "d": "a/d = b/e: no solution if c/f differs, infinitely many if it matches",
+              "ex": "2x + 5y = 7 and 4x + 10y = 9: none"
+            },
+            {
+              "t": "Substitution sign",
+              "d": "a false statement like 6 = 9 means none; a true one like 6 = 6 means infinitely many"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s02-check-count",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "How many solutions does the system 5x - 2y = 3 and 10x - 4y = 7 have?",
+      "choices": [
+        "Zero",
+        "Exactly one",
+        "Exactly two",
+        "Infinitely many"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "solution_count",
+        "2": "solution_count",
+        "3": "partial_check"
+      },
+      "feedback": {
+        "1": "The left sides are proportional: double the first and you get 10x - 4y.",
+        "2": "Two different lines meet at most once.",
+        "3": "Doubling the first gives 10x - 4y = 6, not 7. Parallel lines."
+      },
+      "explanation": "Double the first: 10x - 4y = 6. The second says 10x - 4y = 7. Both can't be true, so there's no solution."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s02-check-outcomes",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each system to the number of solutions it has.",
+      "data": {
+        "left": [
+          "y = 3x + 2 and y = 3x - 4",
+          "y = 3x + 2 and 6x - 2y = -4",
+          "y = 3x + 2 and y = -3x + 2"
+        ],
+        "right": [
+          "Exactly two solutions",
+          "No solution",
+          "Exactly one solution",
+          "Infinitely many solutions"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "explanation": "Same slope, different intercepts: none. 6x - 2y = -4 rearranges to y = 3x + 2, the same line. Slopes 3 and -3 cross once."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s02-check-same-line-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "Because 2x + 7y = 3 and 6x + 21y = 9 have ",
+          "the same slope but different intercepts",
+          ", the system has infinitely many solutions."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "the same slope and the same intercept",
+            "the same slope but different intercepts",
+            "different slopes"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "solution_count"
+      },
+      "explanation": "Tripling 2x + 7y = 3 gives 6x + 21y = 9 exactly, so it's one line and every point on it is a solution."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s02-check-conclude-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "How many solutions does the system x + 2y = 5 and 3x + 6y = 15 have?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Triple the first equation.",
+            "m": "3x + 6y = 15"
+          },
+          {
+            "t": "Compare it with the second.",
+            "m": "It's the same equation"
+          },
+          {
+            "t": "Conclude.",
+            "m": "The lines are parallel, so there is no solution"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "Both equations describe one line, and every point on it works: infinitely many solutions",
+        "trap": "solution_count"
+      },
+      "explanation": "Parallel lines need matching slopes and different constants. Here the constants match too."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s02-mastery-k-none",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "5x + ky = 2\n15x + 12y = 7\nIn the system above, k is a constant. For what value of k does the system have no solution?",
+      "choices": [
+        "36",
+        "-4",
+        "4",
+        "12"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_operation",
+        "1": "sign_error",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "The second equation is 3 times bigger, so divide 12 by 3.",
+        "1": "5/15 = k/12 gives k = 4.",
+        "3": "12 is the y-coefficient of the second equation."
+      },
+      "explanation": "5/15 = 1/3, so k/12 = 1/3 and k = 4. The constants give 2/7, not 1/3, so the lines are parallel."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s02-mastery-c-infinite",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "2x - 5y = 3\n8x - 20y = c\nIf the system has infinitely many solutions, what is the value of c?",
+      "choices": [
+        "3",
+        "12",
+        "4",
+        "-12"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_check",
+        "2": "partial_step",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "The left side was multiplied by 4, so the constant must be too.",
+        "2": "4 is the multiplier. Multiply 3 by it.",
+        "3": "4 × 3 = 12."
+      },
+      "explanation": "The second left side is 4 times the first, so c = 4 × 3 = 12."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s02-mastery-pick-line",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which equation, paired with y = -(3/4)x + 5, makes a system with no solution?",
+      "choices": [
+        "3x + 4y = 20",
+        "4x + 3y = 8",
+        "3x - 4y = 8",
+        "3x + 4y = 8"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_check",
+        "1": "slope_rule",
+        "2": "sign_error"
+      },
+      "feedback": {
+        "0": "That's y = -(3/4)x + 5 itself: infinitely many solutions.",
+        "1": "Its slope is -4/3, so it crosses the line once.",
+        "2": "Its slope is +3/4."
+      },
+      "explanation": "3x + 4y = 8 is y = -(3/4)x + 2: same slope, different intercept, so the lines are parallel."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s02-mastery-a-plus-b",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "ax + 6y = 12\n3x + 2y = b\nIn the system above, a and b are constants. If the system has infinitely many solutions, what is a + b?",
+      "choices": [
+        "13",
+        "9",
+        "4",
+        "21"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_quantity",
+        "2": "wrong_quantity",
+        "3": "arithmetic_error"
+      },
+      "feedback": {
+        "1": "9 is a. Add b = 4.",
+        "2": "4 is b. Add a = 9.",
+        "3": "b = 12 / 3 = 4, so a + b = 9 + 4."
+      },
+      "explanation": "The y-coefficients give a factor of 3: a = 3 × 3 = 9 and 12 = 3b, so b = 4. a + b = 13."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s02-mastery-graphs",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "A system of two linear equations has no solution. Which statement about the graphs of the equations must be true?",
+      "choices": [
+        "They cross at the origin.",
+        "They are the same line.",
+        "They are parallel and don't touch.",
+        "They are perpendicular."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "solution_count",
+        "1": "solution_count",
+        "3": "slope_rule"
+      },
+      "feedback": {
+        "0": "Crossing anywhere would give a solution.",
+        "1": "The same line gives infinitely many solutions.",
+        "3": "Perpendicular lines cross once."
+      },
+      "explanation": "No solution means no shared point, so the lines have the same slope and different intercepts."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s02-mastery-rentals",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Shop P rents kayaks for $12 plus $3 per hour. Shop Q charges $20 plus $3 per hour. For how many different numbers of hours do the two shops charge the same total?",
+      "choices": [
+        "Exactly one",
+        "Infinitely many",
+        "Eight",
+        "None"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "solution_count",
+        "1": "solution_count",
+        "2": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "12 + 3h = 20 + 3h gives 12 = 20, which is never true.",
+        "1": "The fees differ, so the totals are never equal.",
+        "2": "8 is the difference in the fees, not a count of hours."
+      },
+      "explanation": "Both totals rise by $3 an hour, so Q always costs $8 more. The lines are parallel."
+    },
+    {
+      "skill_id": "BOTH-MATH-U03-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u03-s02-mastery-k-spr",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "6x + 9y = 4\nkx + 15y = 1\nIn the system above, k is a constant. For what value of k does the system have no solution?",
+      "spr_answers": [
+        "10"
+      ],
+      "explanation": "The y-coefficients give 9/15 = 3/5, so 6/k = 3/5 and k = 10. The constants give 4/1, so the lines are parallel."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "y = 5x - 1 and y = 5x + 3. Solutions?",
+      "back": "None"
+    },
+    {
+      "front": "x - y = 2 and 4x - 4y = 8. Solutions?",
+      "back": "Infinitely many"
+    },
+    {
+      "front": "Substitution leaves 0 = 7. What does that mean?",
+      "back": "No solution"
+    },
+    {
+      "front": "Two lines with slopes 2 and -1/2?",
+      "back": "Exactly one solution"
+    },
+    {
+      "front": "kx + 5y = 2 and 8x + 10y = 1: k for no solution?",
+      "back": "4"
+    }
+  ]
+}

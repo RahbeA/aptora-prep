@@ -10,7 +10,7 @@ from django.db.models import Q
 from django.utils import timezone
 
 from . import graders, mastery
-from .courses import course_title, exam_label, up_next, weak_slugs
+from .courses import course_info, course_title, exam_label, up_next, weak_slugs
 from .models import Answer, PracticeForm, PracticeSession, Question, ReviewItem, Section, Skill, SkillMastery
 
 XP_PER_CORRECT = 2
@@ -99,15 +99,16 @@ def texts(q):
 
 def public(q, seed=""):
     """What the student sees before answering. Never the answer key. `seed` keeps shuffles stable per attempt."""
-    section = q.skill.domain.section
+    info = course_info(q.skill.domain)
     passage, prompt, table = texts(q)
+    math, course, exam = info["math"], info["title"], info["exam_label"]
     return {
         "id": q.id, "kind": q.kind, "data": graders.public_data(q, seed), "passage": passage, "table": table,
         "prompt": prompt, "choices": q.choices, "spr": q.is_spr,
-        "math": section.slug.endswith("math"), "difficulty": q.difficulty,
-        "tag": f"{course_title(section)} · {q.skill.domain.name} · {q.get_difficulty_display()}"
+        "math": math, "difficulty": q.difficulty,
+        "tag": f"{course} · {q.skill.domain.name} · {q.get_difficulty_display()}"
                + (" · Student-produced response" if q.is_spr else ""),
-        "exam": exam_label(section.exam), "skill": {"slug": q.skill.slug, "name": q.skill.name},
+        "exam": exam, "skill": {"slug": q.skill.slug, "name": q.skill.name},
     }
 
 
@@ -143,7 +144,7 @@ def reveal(q, choice=None, text="", response=None):
         "kind": q.kind,
         "answer": q.answer if q.kind == Question.Kind.MCQ else None, "answer_label": answer_label(q),
         # The key for structured kinds, so the player can mark the right parts. Only ever sent here.
-        "solution": q.key if q.kind not in (Question.Kind.MCQ, Question.Kind.SPR) else None,
+        "solution": graders.public_solution(q) if q.kind not in (Question.Kind.MCQ, Question.Kind.SPR) else None,
         "explanation": q.explanation,
         "wrongs": [{"label": f"{'ABCD'[int(k)]}) {q.choices[int(k)]}", "text": t} for k, t in sorted(fb.items(), key=lambda kv: int(kv[0]))
                    if int(k) < len(q.choices)],
@@ -223,7 +224,7 @@ def review_payload(user):
         passage, prompt, _ = texts(q)
         text = tidy(passage or prompt, 220)
         rows.append({
-            "id": it.id, "question": q.id, "exam": exam_label(q.skill.domain.section.exam),
+            "id": it.id, "question": q.id, "exam": course_info(q.skill.domain)["exam_label"],
             "skill": {"slug": q.skill.slug, "name": q.skill.name}, "times": it.times_missed, "missed": missed,
             "when": timezone.localtime(it.last_missed_at).date().isoformat() if it.last_missed_at else None,
             "recent": bool(it.last_missed_at and it.last_missed_at >= now - timedelta(days=3)),
@@ -256,7 +257,11 @@ def review_payload(user):
 
 
 def bank(sections):
-    return Question.objects.filter(in_practice_pool(), skill__domain__section__in=sections).select_related(
+    """Practice questions in these sections. None means any section, course-map units (no section) included."""
+    qs = Question.objects.filter(in_practice_pool())
+    if sections is not None:
+        qs = qs.filter(skill__domain__section__in=sections)
+    return qs.select_related(
         "skill__domain__section", "form_passage"
     )
 
@@ -363,10 +368,11 @@ def start_session(user, profile, data):
             return None, "That question isn't available in practice."
         questions, title = [q], q.skill.name
     elif mode == "skill":
-        skill = Skill.objects.filter(slug=data.get("skill"), domain__section__isnull=False).select_related("domain__section").first()
+        skill = Skill.objects.filter(slug=data.get("skill")).select_related("domain__section").first()
         if not skill:
             return None, "That skill doesn't exist."
-        questions = choose(user, sections=[skill.domain.section], skills=[skill], n=n)
+        section = skill.domain.section
+        questions = choose(user, sections=[section] if section else None, skills=[skill], n=n)
         title = skill.name
     elif mode == "review":
         ids = list(due_items(user).values_list("question_id", flat=True)[:n]) or list(open_items(user).values_list("question_id", flat=True)[:n])
@@ -411,7 +417,9 @@ def start_session(user, profile, data):
             return None, "That isn't a mastery check."
         skills = list(Skill.objects.filter(slug__in=step["skills"]).select_related("domain__section"))
         n = step["count"]
-        questions = choose(user, sections=list({sk.domain.section for sk in skills}), skills=skills, n=n, focus="any")
+        sections = {sk.domain.section for sk in skills}
+        # A course-map skill has no section: then don't filter by section at all (the skills already narrow it).
+        questions = choose(user, sections=None if None in sections else list(sections), skills=skills, n=n, focus="any")
         title = step.get("title") or "Mastery check"
         config = {"lesson": lesson.slug, "step": i, "skills": step["skills"], "pass_pct": step["pass_pct"]}
     else:  # pick
@@ -642,7 +650,7 @@ def search(user, profile, text, limit=40):
     saved = set(ReviewItem.objects.filter(user=user, saved=True, question__in=qs).values_list("question_id", flat=True))
     out = []
     for q in qs:
-        row = public(q)
+        row = public(q, f"{user.id}:search")
         row["status"] = None if q.id not in last else ("correct" if last[q.id] else "missed")
         row["saved"] = q.id in saved
         row["preview"] = " ".join((texts(q)[0] or texts(q)[1]).replace("[[", "").replace("]]", "").split())[:200]

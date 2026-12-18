@@ -1,0 +1,649 @@
+{
+  "slug": "both-math-writing-the-equation-of-a-line",
+  "title": "Writing the equation of a line",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U02",
+  "skill_ids": [
+    "BOTH-MATH-U02-S03"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "graph",
+    "function_machine"
+  ],
+  "videos": [
+    "BOTH-MATH-U02-S03-EXP-01",
+    "BOTH-MATH-U02-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Find b with a point, not by guessing.",
+      "code": "substitution_error",
+      "body": "Once you know the slope, b is not the y-value of whatever point you were given. Put the point into y = mx + b and solve for b.",
+      "wrong": [
+        {
+          "m": "A line has slope 3 and passes through (2, 11). Write its equation.",
+          "note": "the question"
+        },
+        {
+          "m": "y = 3x + 11",
+          "note": "used the point's y-value as b"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "11 = 3(2) + b, so b = 5 and y = 3x + 5",
+          "note": "substituted the point"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Slope and a point",
+          "d": "put the point into y = mx + b, solve for b"
+        },
+        {
+          "t": "Two points",
+          "d": "slope first: (y2 - y1)/(x2 - x1)"
+        },
+        "The y-intercept is the y-value only when x = 0.",
+        "Check: the finished equation must work for every point you were given."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Slope first, then the intercept.",
+      "body": [
+        "**Step 1, the slope:** from two points, m = (y2 - y1)/(x2 - x1). From a parallel line, copy its slope. From a perpendicular line, flip it and change the sign.",
+        "**Step 2, the intercept:** put any known point into y = mx + b and solve for b.",
+        "**Step 3, check:** every given point must satisfy the equation.",
+        "**Point-slope form** y - y1 = m(x - x1) skips step 2. Expand it if the choices are in y = mx + b form."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Given",
+            "Slope",
+            "Equation"
+          ],
+          "rows": [
+            [
+              "slope -2, through (3, 5)",
+              "-2",
+              "y = -2x + 11"
+            ],
+            [
+              "(1, 6) and (4, 15)",
+              "9/3 = 3",
+              "y = 3x + 3"
+            ],
+            [
+              "x-intercept 6, y-intercept 3",
+              "-3/6 = -1/2",
+              "y = -(1/2)x + 3"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** the answer choices are often all close. Plug one given point into each choice; the wrong ones usually fail at once."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Writing the equation of a line",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U02-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Find the slope first.",
+        "Put a known point into y = mx + b to find b.",
+        "Or write point-slope form: y - y1 = m(x - x1).",
+        "Check the equation with every given point."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Crack the rule",
+      "engine": "function_machine",
+      "prompt": "This machine follows a secret rule y = mx + b. Feed it inputs and use the outputs to work out the rule.",
+      "config": {
+        "modes": [
+          "crack"
+        ],
+        "start": {
+          "mode": "crack",
+          "x": 0
+        },
+        "secret": [
+          4,
+          -3
+        ],
+        "goals": [
+          {
+            "text": "Feed in two different inputs, one of them 0",
+            "when": {
+              "fed": {
+                "min": 2
+              }
+            }
+          },
+          {
+            "text": "Crack the rule",
+            "when": {
+              "cracked": true
+            }
+          }
+        ],
+        "win": "Input 0 gives b directly. One more input gives the slope: the rule was y = 4x - 3."
+      }
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two points: slope, then b.",
+      "setup": {
+        "lines": [
+          "A line passes through (2, -1) and (6, 9). Which equation describes the line?",
+          "A. y = (5/2)x - 6",
+          "B. y = (2/5)x - 9/5",
+          "C. y = (5/2)x - 1",
+          "D. y = (5/2)x + 6"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Slope.",
+          "m": "(9 - (-1))/(6 - 2) = 10/4 = 5/2"
+        },
+        {
+          "t": "Put (2, -1) in.",
+          "m": "-1 = (5/2)(2) + b = 5 + b"
+        },
+        {
+          "t": "Solve.",
+          "m": "b = -6"
+        },
+        {
+          "t": "Check (6, 9).",
+          "m": "(5/2)(6) - 6 = 15 - 6 = 9"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B flips the slope. C uses -1 as b. D gets the sign of b wrong."
+        },
+        {
+          "t": "Answer",
+          "m": "A. y = (5/2)x - 6"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Perpendicular: flip and change the sign.",
+      "setup": {
+        "lines": [
+          "Line k passes through (0, 4) and is perpendicular to the graph of 2x - 5y = 10. Which equation describes line k?",
+          "A. y = (2/5)x + 4",
+          "B. y = (5/2)x + 4",
+          "C. y = -(5/2)x + 4",
+          "D. y = -(2/5)x + 4"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Slope of the given line.",
+          "m": "-5y = -2x + 10, so y = (2/5)x - 2: slope 2/5"
+        },
+        {
+          "t": "Perpendicular slope.",
+          "m": "flip and change the sign: -5/2"
+        },
+        {
+          "t": "Intercept.",
+          "m": "(0, 4) is on the y-axis, so b = 4"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A is parallel. B only flips. D only changes the sign."
+        },
+        {
+          "t": "Answer",
+          "m": "C. y = -(5/2)x + 4"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Writing the equation of a line: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U02-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a line has slope -4 and passes through (2, -3). Write its equation.",
+        "Point-slope: y + 3 = -4(x - 2).",
+        "Expand: y + 3 = -4x + 8, so y = -4x + 5.",
+        "Check: -4(2) + 5 = -3. It works."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s03-check-b"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s03-check-given"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s03-check-perp-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s03-check-slope-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Writing lines check",
+      "skills": [
+        "BOTH-MATH-U02-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Writing the equation of a line",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Slope from two points",
+              "d": "(y2 - y1)/(x2 - x1)"
+            },
+            {
+              "t": "Find b",
+              "d": "put a point into y = mx + b",
+              "ex": "slope 2 through (5, 3): b = -7"
+            },
+            {
+              "t": "Point-slope",
+              "d": "y - y1 = m(x - x1)"
+            },
+            {
+              "t": "Parallel",
+              "d": "same slope"
+            },
+            {
+              "t": "Perpendicular",
+              "d": "flip and change the sign"
+            },
+            {
+              "t": "Check",
+              "d": "every given point must work"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U02-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s03-check-b",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "A line has slope 2 and passes through (5, 3). What is its y-intercept?",
+      "choices": [
+        "(0, 3)",
+        "(0, -7)",
+        "(0, 13)",
+        "(0, 1)"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "substitution_error",
+        "2": "sign_error",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "3 is the y-value at x = 5, not at x = 0.",
+        "2": "3 = 10 + b gives b = -7.",
+        "3": "Multiply the slope by x: 2 × 5 = 10."
+      },
+      "explanation": "3 = 2(5) + b, so b = -7."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s03-check-given",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each description to its line.",
+      "data": {
+        "left": [
+          "slope 4, through (0, -2)",
+          "through (1, 1) and (3, 9)",
+          "slope -1, through (2, 5)"
+        ],
+        "right": [
+          "y = 4x - 3",
+          "y = -x + 7",
+          "y = 4x - 2",
+          "y = -x + 3",
+          "y = -2x + 4"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "explanation": "(9 - 1)/(3 - 1) = 4, and 1 = 4 + b gives b = -3. For slope -1 through (2, 5): 5 = -2 + b, so b = 7."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s03-check-perp-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "Two perpendicular lines can have slopes 5 and ",
+          "-5",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "1/5",
+            "-1/5",
+            "-5"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "slope_rule"
+      },
+      "explanation": "Perpendicular slopes are negative reciprocals: flip 5 to 1/5 and change the sign."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s03-check-slope-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Write the equation of the line through (-3, 2) and (1, 10)."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Slope.",
+            "m": "(10 - 2)/(1 - 3) = 8/(-2) = -4"
+          },
+          {
+            "t": "Find b.",
+            "m": "10 = -4(1) + b, so b = 14"
+          },
+          {
+            "t": "Answer.",
+            "m": "y = -4x + 14"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 0,
+        "fix": "(10 - 2)/(1 - (-3)) = 8/4 = 2",
+        "trap": "sign_error"
+      },
+      "explanation": "Subtracting -3 means adding 3: 1 - (-3) = 4. The line is y = 2x + 8."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s03-mastery-two-points",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A line passes through (-1, 6) and (3, -2). Which equation describes the line?",
+      "choices": [
+        "y = -2x + 4",
+        "y = -2x + 6",
+        "y = 2x + 8",
+        "y = -(1/2)x + 11/2"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "substitution_error",
+        "2": "sign_error",
+        "3": "reversed_ratio"
+      },
+      "feedback": {
+        "1": "6 is the y-value at x = -1, not at x = 0.",
+        "2": "y falls by 8 as x rises by 4: the slope is negative.",
+        "3": "Slope is change in y over change in x: -8/4."
+      },
+      "explanation": "Slope (-2 - 6)/(3 - (-1)) = -2. Then 6 = -2(-1) + b gives b = 4."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s03-mastery-table",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "x: 2, 5, 8\ny: 11, 20, 29\nThe table above shows three points on a line. Which equation describes the line?",
+      "choices": [
+        "y = 9x - 7",
+        "y = 3x + 11",
+        "y = (1/3)x + 29/3",
+        "y = 3x + 5"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_ratio",
+        "1": "substitution_error",
+        "2": "reversed_ratio"
+      },
+      "feedback": {
+        "0": "y rises 9 while x rises 3: divide to get the slope.",
+        "1": "11 is y at x = 2, not at x = 0.",
+        "2": "The slope is 9/3, not 3/9."
+      },
+      "explanation": "Slope 9/3 = 3. Then 11 = 3(2) + b, so b = 5. Check: 3(8) + 5 = 29."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s03-mastery-intercepts",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "A line crosses the x-axis at (-4, 0) and the y-axis at (0, 6). Which equation describes the line?",
+      "choices": [
+        "y = -(3/2)x + 6",
+        "y = (3/2)x + 6",
+        "y = (2/3)x + 6",
+        "y = (3/2)x - 4"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "reversed_ratio",
+        "3": "wrong_feature"
+      },
+      "feedback": {
+        "0": "From (-4, 0) to (0, 6) the line rises: positive slope.",
+        "2": "Rise 6 over run 4 is 3/2.",
+        "3": "-4 is the x-intercept; b is the y-intercept, 6."
+      },
+      "explanation": "Slope (6 - 0)/(0 - (-4)) = 3/2, and the y-intercept is 6."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s03-mastery-perp",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Line p passes through (6, 1) and is perpendicular to the graph of y = 3x - 8. Which equation describes line p?",
+      "choices": [
+        "y = 3x - 17",
+        "y = (1/3)x - 1",
+        "y = -(1/3)x + 3",
+        "y = -(1/3)x + 1"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "slope_rule",
+        "1": "sign_error",
+        "3": "substitution_error"
+      },
+      "feedback": {
+        "0": "That's parallel, not perpendicular.",
+        "1": "Negative reciprocal: change the sign too.",
+        "3": "1 is y at x = 6. Solve 1 = -2 + b."
+      },
+      "explanation": "The slope is -1/3. Then 1 = -(1/3)(6) + b = -2 + b, so b = 3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s03-mastery-model",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "A plant was 9 centimeters tall after 2 weeks and 21 centimeters tall after 6 weeks, growing at a constant rate. Which equation gives its height h, in centimeters, after w weeks?",
+      "choices": [
+        "h = 3w + 9",
+        "h = 12w + 9",
+        "h = (1/3)w + 25/3",
+        "h = 3w + 3"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "substitution_error",
+        "1": "partial_division",
+        "2": "reversed_ratio"
+      },
+      "feedback": {
+        "0": "9 cm is the height at week 2, not week 0.",
+        "1": "12 cm over 4 weeks is 3 cm per week.",
+        "2": "Rate is centimeters per week: 12/4."
+      },
+      "explanation": "Rate (21 - 9)/(6 - 2) = 3 cm per week. Then 9 = 3(2) + b, so b = 3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s03-mastery-point-slope",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which equation is the same line as y - 4 = -2(x + 3)?",
+      "choices": [
+        "y = -2x + 10",
+        "y = -2x + 1",
+        "y = -2x - 2",
+        "y = -2x - 10"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "distribution_error",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "x + 3 means the point has x = -3: -2(x + 3) = -2x - 6.",
+        "1": "Distribute -2 to both terms: -2x - 6.",
+        "3": "Add 4 to both sides: -6 + 4 = -2."
+      },
+      "explanation": "y - 4 = -2x - 6, so y = -2x - 2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s03-mastery-spr",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "A line with slope 3/4 passes through (8, 1) and (0, b). What is b?",
+      "spr_answers": [
+        "-5"
+      ],
+      "explanation": "1 = (3/4)(8) + b = 6 + b, so b = -5."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Rise 6 over run 2: slope?",
+      "back": "3"
+    },
+    {
+      "front": "Slope 5 through (1, 2): b?",
+      "back": "-3"
+    },
+    {
+      "front": "Negative reciprocal of 4?",
+      "back": "-1/4"
+    },
+    {
+      "front": "Parallel to slope -2/3?",
+      "back": "-2/3"
+    },
+    {
+      "front": "y - 5 = 4(x - 1) in slope-intercept form?",
+      "back": "y = 4x + 1"
+    }
+  ]
+}
