@@ -247,7 +247,7 @@ class LessonView(StudentView):
 
 class LessonProgressSerializer(serializers.Serializer):
     step = serializers.IntegerField(min_value=0, required=False)
-    elapsed = serializers.IntegerField(min_value=0, required=False, default=0)
+    elapsed = AsciiIntegerField(min_value=0, required=False, default=0)
     bookmarked = serializers.BooleanField(required=False)
     notes = serializers.CharField(required=False, allow_blank=True, max_length=courses.MAX_NOTES, trim_whitespace=False)
     watched = serializers.IntegerField(min_value=0, required=False)  # a video step's index
@@ -374,7 +374,7 @@ class SessionAnswerSerializer(serializers.Serializer):
     text = serializers.CharField(required=False, allow_blank=True, max_length=40)
     response = serializers.JSONField(required=False)  # structured response for any question kind
     confidence = serializers.IntegerField(min_value=1, max_value=3, required=False)
-    elapsed = serializers.IntegerField(min_value=0, required=False, default=0)
+    elapsed = AsciiIntegerField(min_value=0, required=False, default=0)
     current = serializers.IntegerField(min_value=0, required=False)
 
 
