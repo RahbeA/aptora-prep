@@ -1,6 +1,6 @@
 import { CircleCheck, Download, Lock, LogOut } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { AppShell } from "../../components/app/AppShell";
 import { Switch } from "../../components/ds/controls";
 import { CardSkeleton, Dialog, ErrorState, useToast } from "../../components/ds/feedback";
@@ -10,7 +10,7 @@ import { ApiError } from "../../lib/api";
 import { auth, loadSession, updateUser, useAuth, type Prefs } from "../../lib/auth";
 import { GoogleCancelled, googleIdToken, useGoogleAvailable } from "../../lib/google";
 import { useLoad } from "../../lib/courses";
-import { DEFAULT_SHARE, familyApi, SHARE_LABELS, shortDate, type MyParents, type Share, type ShareKey } from "../../lib/family";
+import { DEFAULT_SHARE, familyApi, SHARE_LABELS, shortDate, type JoinPreview, type JoinWith, type MyParents, type Share, type ShareKey } from "../../lib/family";
 import { fmtDate, learning, loadSummary, type ExamGoal } from "../../lib/learning";
 import { paths } from "../../routes";
 
@@ -279,15 +279,13 @@ function SettingsBody() {
   const prefs = usePrefs();
   const toast = useToast();
   const nav = useNavigate();
-  const [dialog, setDialog] = useState<null | "signout" | "delete">(null);
+  const [dialog, setDialog] = useState<null | "signout">(null);
   const { hash } = useLocation();
   useEffect(() => {
     if (!hash) return;
     const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" }), 150);
     return () => clearTimeout(t);
   }, [hash]);
-  const [pw, setPw] = useState("");
-  const [pwErr, setPwErr] = useState("");
   const [busy, setBusy] = useState(false);
 
   const toggle = (key: keyof Prefs) => async (v: boolean) => {
@@ -304,19 +302,6 @@ function SettingsBody() {
     await auth.logout().catch(() => {});
     nav(paths.login);
   };
-  const remove = async () => {
-    setBusy(true);
-    setPwErr("");
-    try {
-      await accountApi.remove(user?.has_password === false ? { confirm: pw } : { password: pw });
-      await auth.logout().catch(() => {});
-      nav(paths.home);
-    } catch (e) {
-      setPwErr(e instanceof ApiError ? e.fields.password || e.fields.confirm || e.message : "Couldn't delete the account. Try again.");
-      setBusy(false);
-    }
-  };
-
   return (
     <div className="flex flex-wrap items-start gap-4">
       <nav aria-label="Settings sections" className="flex w-full gap-1 overflow-x-auto pb-1 min-[900px]:sticky min-[900px]:top-5 min-[900px]:w-[200px] min-[900px]:flex-col min-[900px]:overflow-visible">
@@ -351,13 +336,7 @@ function SettingsBody() {
           </div>
         </Card>
 
-        <Card title="Privacy" id="privacy">
-          <p className="text-sm text-slate-600">Download a copy of everything Aptora stores about you, or delete your account and all of its data.</p>
-          <div className="flex flex-wrap gap-2">
-            <a href={accountApi.exportUrl} download className="btn btn-secondary btn-sm"><Download className="size-4" aria-hidden="true" />Download my data</a>
-            <button type="button" onClick={() => { setPw(""); setPwErr(""); setDialog("delete"); }} className="btn btn-sm border border-red-200 bg-white text-red-700 hover:bg-red-50">Delete account</button>
-          </div>
-        </Card>
+        <PrivacyCard deletes="your progress, notes, tutor chats and parent connections" />
 
         <Card title="Accessibility" id="accessibility">
           <div>
@@ -378,25 +357,52 @@ function SettingsBody() {
         </>}>
         Your progress is saved. {user?.has_password === false ? "Use Continue with Google to log back in." : "You'll need your password to log back in."}
       </Dialog>
-      <Dialog open={dialog === "delete"} title="Delete your account?" onClose={() => setDialog(null)}
+    </div>
+  );
+}
+
+/** Download my data and delete account. Shared by the student and parent settings pages. */
+export function PrivacyCard({ deletes, note }: { deletes: string; note?: ReactNode }) {
+  const { user } = useAuth();
+  const nav = useNavigate();
+  const [open, setOpen] = useState(false);
+  const [pw, setPw] = useState("");
+  const [pwErr, setPwErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const google = user?.has_password === false;
+  const remove = async () => {
+    setBusy(true);
+    setPwErr("");
+    try {
+      await accountApi.remove(google ? { confirm: pw } : { password: pw });
+      await auth.logout().catch(() => {});
+      nav(paths.home);
+    } catch (e) {
+      setPwErr(e instanceof ApiError ? e.fields.password || e.fields.confirm || e.message : "Couldn't delete the account. Try again.");
+      setBusy(false);
+    }
+  };
+  return (
+    <Card title="Privacy" id="privacy">
+      <p className="text-sm text-slate-600">Download a copy of everything Aptora stores about you, or delete your account and all of its data.</p>
+      <div className="flex flex-wrap gap-2">
+        <a href={accountApi.exportUrl} download className="btn btn-secondary btn-sm"><Download className="size-4" aria-hidden="true" />Download my data</a>
+        <button type="button" onClick={() => { setPw(""); setPwErr(""); setOpen(true); }} className="btn btn-sm border border-red-200 bg-white text-red-700 hover:bg-red-50">Delete account</button>
+      </div>
+      <Dialog open={open} title="Delete your account?" onClose={() => setOpen(false)}
         actions={<>
-          <button type="button" onClick={() => setDialog(null)} className="btn btn-secondary btn-sm">Keep it</button>
+          <button type="button" onClick={() => setOpen(false)} className="btn btn-secondary btn-sm">Keep it</button>
           <button type="button" onClick={remove} disabled={busy} aria-busy={busy} className="btn btn-danger btn-sm">Delete account</button>
         </>}>
-        <p>This permanently deletes your progress, notes, tutor chats and parent connections. It can't be undone. Download your data first if you want a copy.</p>
-        {user?.has_password === false ? (
-          <label className="mt-3 flex flex-col gap-1.5 text-[13px] font-semibold text-navy">Type your email ({user.email}) to confirm
-            <input type="email" autoComplete="off" value={pw} onChange={(e) => setPw(e.target.value)} aria-invalid={!!pwErr} className="input h-11" />
-            {pwErr && <span role="alert" className="text-xs font-medium text-red-600">{pwErr}</span>}
-          </label>
-        ) : (
-        <label className="mt-3 flex flex-col gap-1.5 text-[13px] font-semibold text-navy">Enter your password to confirm
-          <input type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} aria-invalid={!!pwErr} className="input h-11" />
+        <p>This permanently deletes {deletes}. It can't be undone. Download your data first if you want a copy.</p>
+        {note && <p className="mt-2">{note}</p>}
+        <label className="mt-3 flex flex-col gap-1.5 text-[13px] font-semibold text-navy">
+          {google ? `Type your email (${user?.email}) to confirm` : "Enter your password to confirm"}
+          <input type={google ? "email" : "password"} autoComplete={google ? "off" : "current-password"} value={pw} onChange={(e) => setPw(e.target.value)} aria-invalid={!!pwErr} className="input h-11" />
           {pwErr && <span role="alert" className="text-xs font-medium text-red-600">{pwErr}</span>}
         </label>
-        )}
       </Dialog>
-    </div>
+    </Card>
   );
 }
 
@@ -520,9 +526,65 @@ function ParentCard() {
     }
   };
 
+  // Parent code or invite link (?parent=<token>): show whose it is, then connect once the student accepts.
+  const [params, setParams] = useSearchParams();
+  const [joining, setJoining] = useState<(JoinPreview & { with: JoinWith; share: Share }) | null>(null);
+  const [code, setCode] = useState("");
+  const [codeErr, setCodeErr] = useState("");
+  const look = async (w: JoinWith) => {
+    setBusy(true);
+    setCodeErr("");
+    try {
+      setJoining({ ...(await familyApi.preview(w)), with: w, share: DEFAULT_SHARE });
+    } catch (e) {
+      setCodeErr(e instanceof ApiError ? e.message : "Couldn't check that code. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  const token = params.get("parent");
+  useEffect(() => {
+    if (!token) return;
+    void look({ token });
+    params.delete("parent");
+    setParams(params, { replace: true, preventScrollReset: true });
+  }, [token]); // eslint-disable-line react-hooks/exhaustive-deps
+  const join = async () => {
+    if (!joining) return;
+    setBusy(true);
+    try {
+      setState(await familyApi.join(joining.with, joining.share));
+      toast.show({ tone: "dark", text: `Connected to ${joining.parent.name}` });
+      setJoining(null);
+      setCode("");
+    } catch (e) {
+      setCodeErr(e instanceof ApiError ? e.message : "Couldn't connect. Try again.");
+      setJoining(null);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const leaving = d?.links.find((l) => l.id === confirm);
   return (
     <Card title="Connected parent" id="parent">
+      {joining && (
+        <div className="flex flex-col gap-3 rounded-xl border-[1.5px] border-dashed border-blue/50 bg-sky/50 p-3.5" data-testid="join-preview">
+          <div className="flex items-center gap-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-navy text-sm font-bold text-white">{joining.parent.initials}</span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold">Connect with {joining.parent.name}?</span>
+              <span className="text-xs text-slate">They'll see only what you choose. You can change it or disconnect any time.</span>
+            </span>
+          </div>
+          <p className="text-[13px] font-bold">Choose what {joining.parent.name.split(" ")[0]} can see</p>
+          <ShareToggles share={joining.share} onChange={(s) => setJoining({ ...joining, share: s })} />
+          <div className="flex flex-wrap gap-2">
+            <button type="button" disabled={busy} onClick={join} className="btn btn-primary btn-sm">Accept</button>
+            <button type="button" disabled={busy} onClick={() => setJoining(null)} className="btn btn-secondary btn-sm">Not now</button>
+          </div>
+        </div>
+      )}
       {error && <p className="text-sm text-slate">Couldn't load parent connections. <button type="button" onClick={reload} className="cursor-pointer font-semibold text-blue-deep">Try again</button></p>}
       {!d && !error && <div className="h-16 animate-pulse rounded-xl bg-slate-100" />}
       {d && d.invites.map((inv) => (
@@ -557,8 +619,18 @@ function ParentCard() {
         </div>
       ))}
       {d && !d.links.length && !d.invites.length && (
-        <p className="text-sm leading-relaxed text-slate-600">No parent is connected. A parent or guardian can create a free parent account and invite <strong className="text-navy">your account email</strong>. You'll see the invite here and choose what to share.</p>
+        <p className="text-sm leading-relaxed text-slate-600">No parent is connected. A parent or guardian can create a free parent account, then give you their <strong className="text-navy">parent code</strong> or invite link, or invite <strong className="text-navy">your account email</strong>. You choose what to share.</p>
       )}
+      {!joining && (
+        <form className="flex flex-wrap items-end gap-2" onSubmit={(e) => { e.preventDefault(); if (code.trim()) void look({ code }); }}>
+          <label className="flex flex-[0_1_220px] flex-col gap-1.5 text-[13px] font-semibold">Parent code
+            <input className="input h-11 font-mono uppercase tracking-[0.12em]" value={code} maxLength={9} autoComplete="off" autoCapitalize="characters" spellCheck={false}
+              placeholder="ABC-123" aria-invalid={!!codeErr} aria-describedby={codeErr ? "parent-code-err" : undefined} onChange={(e) => { setCode(e.target.value); setCodeErr(""); }} />
+          </label>
+          <button type="submit" disabled={busy || !code.trim()} className="btn btn-secondary btn-sm h-11">Connect</button>
+        </form>
+      )}
+      {codeErr && <p id="parent-code-err" role="alert" className="text-xs font-medium text-red-600">{codeErr}</p>}
       <p className="flex items-center gap-1.5 text-xs text-slate"><Lock className="size-[13px] shrink-0" aria-hidden="true" />Tutor chats, notes and individual answers are never shared.</p>
       <Dialog open={!!leaving} title={`Disconnect ${leaving?.parent ?? ""}?`} onClose={() => setConfirm(null)}
         actions={<>

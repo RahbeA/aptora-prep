@@ -14,6 +14,17 @@ export const DEFAULT_SHARE: Share = { time: true, progress: true, tests: true, g
 // ---- Student side ----
 export type ParentRow = { id: number; parent: string; parent_email: string; initials: string; share: Share; since: string | null; sent: string; expires: string };
 export type MyParents = { links: ParentRow[]; invites: ParentRow[] };
+/** Who a parent code or invite link belongs to, before the student accepts. */
+export type JoinPreview = { parent: { name: string; initials: string } };
+export type JoinWith = { code: string } | { token: string };
+
+// ---- Parent code and invite link ----
+export type ParentCode = { code: string; token: string; days: number };
+/** The invite link a parent shares. It opens the student's settings, which ask them to accept. */
+export const inviteUrl = (token: string, origin = typeof window === "undefined" ? "" : window.location.origin) =>
+  `${origin}/app/settings?parent=${encodeURIComponent(token)}#parent`;
+/** 6 characters with a dash in the middle for reading aloud: "K7P-4QX". */
+export const showCode = (code: string) => (code.length === 6 ? `${code.slice(0, 3)}-${code.slice(3)}` : code);
 
 // ---- Parent side ----
 export type StudentCard = { id: number; name: string; full_name: string; initials: string; grade: string };
@@ -70,8 +81,12 @@ export const familyApi = {
   report: (id: number, kind: string, key?: string) => api<Report>(`family/students/${id}/reports/?kind=${kind}${key ? `&key=${key}` : ""}`),
   ask: (id: number) => api<{ link: Link }>(`family/students/${id}/ask/`, {}),
   remove: (id: number) => api(`family/students/${id}/remove/`, {}),
+  code: () => api<ParentCode>("family/code/"),
+  newCode: () => api<ParentCode>("family/code/", {}),
   // student
   mine: () => api<MyParents>("family/parents/"),
+  preview: (w: JoinWith) => api<JoinPreview>("family/join/", w),
+  join: (w: JoinWith, share: Share) => api<MyParents>("family/join/", { ...w, share, accept: true }),
   act: (id: number, action: "accept" | "decline" | "share" | "disconnect", share?: Share) => api<MyParents>(`family/parents/${id}/${action}/`, share ? { share } : {}),
 };
 

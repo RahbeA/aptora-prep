@@ -1,0 +1,206 @@
+from datetime import timedelta
+from unittest import mock
+
+from django.contrib.auth import get_user_model
+from django.core import signing
+from django.core.cache import cache
+from django.test import TestCase
+
+from accounts.models import Notification, Profile
+
+from . import linking
+from .models import ParentLink
+
+User = get_user_model()
+SHARE = {"time": True, "progress": False, "tests": True, "goals": False, "attention": False}
+
+
+def make_user(email, role="student", first="Jo", verified=True):
+    u = User.objects.create_user(username=email, email=email, password="Secret-pass-77", first_name=first)
+    Profile.objects.create(user=u, role=role, email_verified=verified)
+    return u
+
+
+class Base(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.parent = make_user("dana@example.com", "parent", "Dana")
+        self.student = make_user("jordan@example.com", "student", "Jordan")
+
+    def post(self, user, url, **data):
+        self.client.force_login(user)
+        return self.client.post(url, data, content_type="application/json")
+
+    def code(self):
+        self.client.force_login(self.parent)
+        return self.client.get("/api/family/code/").json()
+
+
+class CodeTests(Base):
+    def test_parent_gets_a_stable_six_character_code_and_link_token(self):
+        a, b = self.code(), self.code()
+        self.assertEqual(a["code"], b["code"])
+        self.assertEqual(len(a["code"]), 6)
+        self.assertTrue(all(c in linking.ALPHABET for c in a["code"]))
+        self.assertEqual(linking.code_from_token(a["token"]), a["code"])
+        self.assertEqual(Profile.objects.get(user=self.parent).parent_code, a["code"])
+
+    def test_new_code_turns_off_old_code_and_old_links(self):
+        old = self.code()
+        new = self.post(self.parent, "/api/family/code/").json()
+        self.assertNotEqual(old["code"], new["code"])
+        r = self.post(self.student, "/api/family/join/", code=old["code"])
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(r.json()["code"], "bad_code")
+        r = self.post(self.student, "/api/family/join/", token=old["token"])
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("expired or was replaced", r.json()["detail"])
+        self.assertEqual(self.post(self.student, "/api/family/join/", token=new["token"]).status_code, 200)
+
+    def test_students_have_no_code(self):
+        self.client.force_login(self.student)
+        self.assertEqual(self.client.get("/api/family/code/").status_code, 403)
+
+    def test_signed_out_is_refused(self):
+        self.assertEqual(self.client.get("/api/family/code/").status_code, 403)
+        self.assertEqual(self.client.post("/api/family/join/", {"code": "ABCDEF"}, content_type="application/json").status_code, 403)
+
+    def test_code_collision_retries(self):
+        other = make_user("other@example.com", "parent", "Pat")
+        Profile.objects.filter(user=other).update(parent_code="AAAAAA")
+        with mock.patch.object(linking, "_new_code", side_effect=["AAAAAA", "BBBBBB"]):
+            self.assertEqual(linking.set_code(self.parent.profile), "BBBBBB")
+
+    def test_normalize(self):
+        self.assertEqual(linking.normalize(" abc-def "), "ABCDEF")
+        self.assertEqual(linking.normalize("ab cd 23"), "ABCD23")
+        for bad in ("ABCDE", "ABCDEFG", "ABCDE0", "ABCDEI", "ÀBCDEF", None, 123456, ["ABCDEF"]):
+            self.assertEqual(linking.normalize(bad), "", bad)
+
+
+class JoinTests(Base):
+    def test_preview_shows_parent_name_and_stores_nothing(self):
+        code = self.code()["code"]
+        r = self.post(self.student, "/api/family/join/", code=code.lower())
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json(), {"parent": {"name": "Dana", "initials": "D"}})
+        self.assertFalse(ParentLink.objects.exists())
+
+    def test_preview_never_shows_parent_email(self):
+        User.objects.filter(pk=self.parent.pk).update(first_name="")
+        code = self.code()["code"]
+        r = self.post(self.student, "/api/family/join/", code=code)
+        self.assertEqual(r.json()["parent"]["name"], "A parent")
+        self.assertNotIn("dana@example.com", r.content.decode())
+
+    def test_accept_with_code_makes_an_active_link_with_chosen_sharing(self):
+        code = self.code()["code"]
+        r = self.post(self.student, "/api/family/join/", code=code, accept=True, share=SHARE)
+        self.assertEqual(r.status_code, 200)
+        link = ParentLink.objects.get()
+        self.assertEqual((link.parent, link.student, link.status), (self.parent, self.student, ParentLink.Status.ACTIVE))
+        self.assertEqual(link.share, SHARE)
+        self.assertEqual(link.email, "jordan@example.com")
+        self.assertEqual(r.json()["links"][0]["parent"], "Dana")
+        n = Notification.objects.get(user=self.parent)
+        self.assertIn("Jordan connected", n.title)
+        # The parent sees the student straight away.
+        self.client.force_login(self.parent)
+        links = self.client.get("/api/family/students/").json()["links"]
+        self.assertEqual([l["status"] for l in links], ["active"])
+        self.assertEqual(self.client.get(f"/api/family/students/{link.id}/overview/").status_code, 200)
+
+    def test_accept_with_invite_link(self):
+        token = self.code()["token"]
+        r = self.post(self.student, "/api/family/join/", token=token, accept=True, share=SHARE)
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(ParentLink.objects.get().status, ParentLink.Status.ACTIVE)
+
+    def test_expired_or_tampered_link_is_refused(self):
+        token = self.code()["token"]
+        with mock.patch.object(linking, "MAX_AGE", -1):
+            self.assertEqual(self.post(self.student, "/api/family/join/", token=token).status_code, 400)
+        self.assertEqual(self.post(self.student, "/api/family/join/", token=token[:-2] + "xx").status_code, 400)
+        forged = signing.dumps({"c": self.code()["code"]}, salt="wrong-salt")
+        self.assertEqual(self.post(self.student, "/api/family/join/", token=forged).status_code, 400)
+        self.assertEqual(self.post(self.student, "/api/family/join/", token=["x"]).status_code, 400)
+        self.assertFalse(ParentLink.objects.exists())
+
+    def test_wrong_code(self):
+        self.code()
+        r = self.post(self.student, "/api/family/join/", code="ZZZZZZ", accept=True)
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("doesn't match", r.json()["detail"])
+        self.assertFalse(ParentLink.objects.exists())
+
+    def test_parent_cannot_join(self):
+        other = make_user("pat@example.com", "parent", "Pat")
+        r = self.post(other, "/api/family/join/", code=self.code()["code"], accept=True)
+        self.assertEqual(r.status_code, 403)
+
+    def test_unverified_student_is_refused(self):
+        code = self.code()["code"]
+        s = make_user("new@example.com", verified=False)
+        r = self.post(s, "/api/family/join/", code=code, accept=True)
+        self.assertEqual(r.status_code, 403)
+        self.assertFalse(ParentLink.objects.exists())
+
+    def test_inactive_parent_code_does_not_match(self):
+        code = self.code()["code"]
+        User.objects.filter(pk=self.parent.pk).update(is_active=False)
+        self.assertEqual(self.post(self.student, "/api/family/join/", code=code).status_code, 400)
+
+    def test_already_connected(self):
+        code = self.code()["code"]
+        self.post(self.student, "/api/family/join/", code=code, accept=True)
+        r = self.post(self.student, "/api/family/join/", code=code, accept=True)
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(r.json()["code"], "connected")
+        self.assertEqual(ParentLink.objects.count(), 1)
+
+    def test_open_email_invite_becomes_the_connection(self):
+        self.post(self.parent, "/api/family/invites/", name="Jordan", email="Jordan@example.com")
+        invite = ParentLink.objects.get()
+        code = self.code()["code"]
+        self.post(self.student, "/api/family/join/", code=code, accept=True, share=SHARE)
+        self.assertEqual(ParentLink.objects.count(), 1)
+        invite.refresh_from_db()
+        self.assertEqual((invite.status, invite.student), (ParentLink.Status.ACTIVE, self.student))
+        self.assertIsNotNone(Notification.objects.get(user=self.student, key=f"invite:{invite.id}").read_at)
+
+    def test_expired_email_invite_is_left_alone(self):
+        self.post(self.parent, "/api/family/invites/", name="Jordan", email="jordan@example.com")
+        ParentLink.objects.update(sent_at=ParentLink.objects.get().sent_at - timedelta(days=30))
+        self.post(self.student, "/api/family/join/", code=self.code()["code"], accept=True)
+        self.assertEqual(ParentLink.objects.filter(status=ParentLink.Status.ACTIVE).count(), 1)
+        self.assertEqual(ParentLink.objects.filter(status=ParentLink.Status.PENDING).count(), 1)
+
+    def test_reconnect_after_disconnect(self):
+        code = self.code()["code"]
+        self.post(self.student, "/api/family/join/", code=code, accept=True)
+        link = ParentLink.objects.get()
+        self.post(self.student, f"/api/family/parents/{link.id}/disconnect/")
+        r = self.post(self.student, "/api/family/join/", code=code, accept=True)
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(ParentLink.objects.filter(status=ParentLink.Status.ACTIVE).count(), 1)
+
+    def test_bad_share_is_cleaned(self):
+        self.post(self.student, "/api/family/join/", code=self.code()["code"], accept=True, share={"time": "yes", "evil": True})
+        self.assertNotIn("evil", ParentLink.objects.get().share)
+
+    def test_join_is_rate_limited(self):
+        self.code()
+        codes = [self.post(self.student, "/api/family/join/", code="ZZZZZZ").status_code for _ in range(21)]
+        self.assertEqual(codes[-1], 429)
+
+
+class DeleteParentAccountTests(Base):
+    def test_deleting_a_parent_ends_links_and_keeps_the_student(self):
+        self.post(self.student, "/api/family/join/", code=self.code()["code"], accept=True)
+        r = self.post(self.parent, "/api/auth/account/delete/", password="Secret-pass-77")
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(User.objects.filter(email="dana@example.com").exists())
+        self.assertFalse(ParentLink.objects.exists())
+        self.assertTrue(User.objects.filter(pk=self.student.pk).exists())
+        self.client.force_login(self.student)
+        self.assertEqual(self.client.get("/api/family/parents/").json()["links"], [])

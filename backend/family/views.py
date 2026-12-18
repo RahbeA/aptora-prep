@@ -14,7 +14,7 @@ from rest_framework.views import APIView
 from accounts.models import Notification
 from accounts.notify import notify
 
-from . import data
+from . import data, linking
 from .emails import parent_name, send_invite
 from .models import SHARE_LABELS, ParentLink, clean_share
 
@@ -158,6 +158,29 @@ class InviteActionView(ParentView):
         return Response({"link": link_payload(link)})
 
 
+class CodeView(ParentView):
+    """The parent's 6-character code and invite link token. POST makes a new code, which turns off the old
+    code and every link made with it."""
+
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "family_invite"
+
+    def get(self, request):
+        return Response(code_payload(request.user.profile))
+
+    def post(self, request):
+        linking.set_code(request.user.profile, rotate=True)
+        return Response(code_payload(request.user.profile))
+
+    def get_throttles(self):  # only making a new code is rate limited
+        return super().get_throttles() if self.request.method == "POST" else []
+
+
+def code_payload(profile):
+    code = linking.set_code(profile)
+    return {"code": code, "token": linking.token_for(code), "days": linking.INVITE_DAYS}
+
+
 def active_link(request, pk):
     return get_object_or_404(ParentLink.objects.select_related("student__profile"), pk=pk, parent=request.user, status=ParentLink.Status.ACTIVE)
 
@@ -222,6 +245,58 @@ def student_payload(user):
 class ParentsView(StudentSideView):
     def get(self, request):
         return Response(student_payload(request.user))
+
+
+def _preview_name(user):
+    return " ".join(p for p in (user.first_name, user.last_name) if p) or "A parent"
+
+
+class JoinView(StudentSideView):
+    """A student connects with a parent's code or invite link. Without `accept` it only says whose code it is;
+    with `accept` it connects with the chosen sharing. Nothing is stored before the student accepts."""
+
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "family_invite"
+
+    def post(self, request):
+        user = request.user
+        token = request.data.get("token")
+        code = linking.code_from_token(token) if token else linking.normalize(request.data.get("code"))
+        parent = linking.parent_for(code)
+        if not parent:
+            msg = ("This invite link has expired or was replaced. Ask your parent for a new link or their code."
+                   if token else "That code doesn't match a parent account. Check it and try again.")
+            return Response({"detail": msg, "code": "bad_code"}, status=400)
+        if not getattr(getattr(user, "profile", None), "email_verified", False):
+            return Response({"detail": "Verify your email before connecting to a parent."}, status=403)
+        if parent.id == user.id:
+            return Response({"detail": "You can't connect to yourself."}, status=400)
+        if ParentLink.objects.filter(parent=parent, student=user, status=ParentLink.Status.ACTIVE).exists():
+            return Response({"detail": "You're already connected to this parent.", "code": "connected"}, status=400)
+        if not request.data.get("accept"):
+            return Response({"parent": {"name": _preview_name(parent), "initials": data.initials(parent)}})
+
+        now = timezone.now()
+        with transaction.atomic():
+            User.objects.select_for_update().filter(pk=user.pk).first()  # one accept at a time per student
+            if ParentLink.objects.filter(parent=parent, student=user, status=ParentLink.Status.ACTIVE).exists():
+                return Response({"detail": "You're already connected to this parent.", "code": "connected"}, status=400)
+            # An open email invite from the same parent becomes this connection instead of a second row.
+            link = next((l for l in ParentLink.objects.select_for_update().filter(
+                parent=parent, email__iexact=user.email, status=ParentLink.Status.PENDING) if l.live_pending), None)
+            if link is None:
+                link = ParentLink(parent=parent, email=user.email.lower(), student_name=(user.first_name or "Student")[:80])
+            link.student = user
+            link.status = ParentLink.Status.ACTIVE
+            link.share = clean_share(request.data.get("share"))
+            link.responded_at = now
+            link.save()
+        Notification.objects.filter(user=user, key=f"invite:{link.id}").update(read_at=now)
+        name = user.first_name or "Your student"
+        count = sum(link.share.values())
+        notify(parent, f"accepted:{link.id}", Notification.Category.ACCOUNT, f"{name} connected with you",
+               f"{name} is sharing {count} of {len(SHARE_LABELS)} categories.", f"/parent/dashboard?s={link.id}", "user-check")
+        return Response(student_payload(user))
 
 
 class ParentActionView(StudentSideView):
