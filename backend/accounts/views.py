@@ -15,6 +15,8 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
+from analytics import track
+
 from . import serializers as s
 from .attribution import record_signup_source
 from .consent import accept_terms, under_13_response
@@ -79,6 +81,7 @@ class SignupView(AuthView):
         with transaction.atomic():
             user = ser.save()
             record_signup_source(user, request)
+        track("signup_complete", user, {"method": "password", "role": user.profile.role})
         login(request, user, backend="django.contrib.auth.backends.ModelBackend")
         issue_code(user)
         return Response({"user": s.user_payload(user)}, status=status.HTTP_201_CREATED)
@@ -190,6 +193,7 @@ class GoogleView(AuthView):
                 except IntegrityError:  # a double click raced us; the other request made the account
                     return Response({"detail": "Your account was just created. Please try again."}, status=status.HTTP_409_CONFLICT)
                 created = True
+                track("signup_complete", user, {"method": "google", "role": ser.validated_data["role"]})
 
         if not user.is_active:
             return Response({"detail": BAD_LOGIN}, status=status.HTTP_400_BAD_REQUEST)

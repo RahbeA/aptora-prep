@@ -103,6 +103,17 @@ class WaitlistTests(TestCase):
         self.assertEqual(res.status_code, 200)
         self.assertEqual(WaitlistSignup.objects.get().utm_source, "")
 
+    def test_waitlist_join_event_once_with_no_personal_data(self):
+        from analytics.models import Event
+
+        self.post(first_name="Sam", email="sam@example.com", role="student", **LANDING)
+        self.post(first_name="Sam", email="sam@example.com")
+        e = Event.objects.get(name="waitlist_join")
+        self.assertIsNone(e.user)
+        self.assertEqual((e.props["utm_source"], e.props["series"], e.props["ep"], e.props["role"]),
+                         ("tiktok", "beat-ace", "4", "student"))
+        self.assertNotIn("sam", str(e.props).lower())
+
     def test_repeat_signup_keeps_first_attribution(self):
         self.post(first_name="Sam", email="sam@example.com", **LANDING)
         self.post(first_name="Sam", email="sam@example.com", utm_source="youtube", series="a-or-b", ep="1")
