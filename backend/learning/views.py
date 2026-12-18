@@ -96,14 +96,14 @@ class ProfileSerializer(serializers.ModelSerializer):
         preset = data.get("test_preset")
         if preset is None:  # an older client sending only test_date, or a change that doesn't touch the date
             saved = getattr(self.instance, "test_preset", "")
+            if ("test_date" in data and data["test_date"] and saved not in PRESETS
+                    and data["test_date"] == getattr(self.instance, "test_date", None)):
+                # The form echoes back an unchanged date: treat it as untouched, so an older off-calendar date (or one
+                # that has left the national list) never blocks other changes. An exam change still rechecks it below.
+                del data["test_date"]
             if "test_date" in data and saved in PRESETS and data["test_date"] in (None, PRESETS[saved]["date"]):
                 # Sending back the date a preset already set (or none, before its day is announced) keeps the preset.
                 preset = data["test_preset"] = saved
-            elif "test_date" in data and data["test_date"] and data["test_date"] == getattr(self.instance, "test_date", None):
-                # The form echoes back an unchanged date. Keep the saved preset and don't recheck the calendar, so an
-                # older off-calendar date (or one that has since left the national list) never blocks other changes.
-                del data["test_date"]
-                return data
             elif "test_date" in data:
                 preset = data["test_preset"] = StudyProfile.TestPreset.NATIONAL if data["test_date"] else StudyProfile.TestPreset.NOT_BOOKED
             else:

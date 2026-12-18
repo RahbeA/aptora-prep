@@ -248,3 +248,19 @@ class ProfilePresetTests(TestCase):
         self.assertEqual(self.post(daily_minutes=45, test_date="2025-06-14").status_code, 200)
         self.assertEqual(self.study().daily_minutes, 45)
         self.assertEqual(self.post(test_date="2025-06-07").status_code, 400, "a new past date is still refused")
+
+    def test_an_exam_change_with_an_echoed_act_only_date_is_refused(self):
+        act_only = next(d for d in test_dates.upcoming("act", timezone.localdate(), 50) if d not in test_dates.TEST_DATES["sat"])
+        StudyProfile.objects.get_or_create(user=self.user)
+        StudyProfile.objects.filter(user=self.user).update(exam="act", lead_exam="act", target_score=28, daily_minutes=15,
+                                                            test_preset="national", test_date=act_only, onboarded=True)
+        r = self.post(exam="sat", lead_exam="sat", target_score=1400, test_date=act_only.isoformat())
+        self.assertEqual(r.status_code, 400, r.content)
+        self.assertEqual(self.study().exam, "act")
+
+    def test_a_kentucky_student_switching_to_the_sat_with_an_echoed_date_is_refused(self):
+        self.ky_student()
+        self.assertEqual(self.post(exam="sat", lead_exam="sat", target_score=1400, test_date=None).status_code, 400)
+        with patch.dict(test_dates.PRESETS["ky_state_2027"], {"date": date(2027, 3, 9)}):
+            self.assertEqual(self.post(exam="sat", lead_exam="sat", target_score=1400, test_date="2027-03-09").status_code, 400)
+        self.assertEqual(self.study().exam, "act")
