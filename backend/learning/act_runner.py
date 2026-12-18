@@ -311,8 +311,8 @@ def save_graph(attempt, question_id, graph):
         raise ValidationError("The calculator is only for Math.")
     if graph is not None and not isinstance(graph, dict):
         raise ValidationError("A graph must be a Desmos state object.")
-    # Characters, as the frame counts them (JSON.stringify): ensure_ascii would count "é" as six.
-    if graph is not None and len(json.dumps(graph, ensure_ascii=False)) > GRAPH_MAX_CHARS:
+    # Characters, as the frame counts them (JSON.stringify: no spaces, "é" as one character).
+    if graph is not None and len(json.dumps(graph, ensure_ascii=False, separators=(",", ":"))) > GRAPH_MAX_CHARS:
         raise GraphTooBig()
     q = Question.all_objects.filter(pk=question_id, form_section=asec.form_section).first()
     if q is None:

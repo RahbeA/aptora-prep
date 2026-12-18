@@ -253,6 +253,9 @@
       kind = next;
       create(keep);
     } else if (d.type === "check") runCheck(d.id, d.check);
+    else if (d.type === "refused") {
+      if (tooLargeEl && d.tag === tag) tooLargeEl.hidden = false; // the server said this graph is too big to keep
+    }
     else if (d.type === "flush") flush();
     else if (d.type === "resize" && calc.resize) calc.resize();
   });
