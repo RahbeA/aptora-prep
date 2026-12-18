@@ -309,3 +309,5 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · L5-strategy · #33 · ACT strategy units (U00), Desmos Playbook and Test Week as draft lessons; originality scanner with a canonicalizing --deep mode and a hard ban on College Board's SAT stem.
 - 2026-12-18 · L5-lessons · #40 · First 8 ranked draft lessons (ACT English and BOTH Reading), keys solved twice.
 - 2026-12-18 · L5-lessons · #53 · Next ranked draft lessons (ACT English U03 and BOTH/ACT Reading), 83 keys solved twice; every invented study carries the made-up note.
+- 2026-12-18 · decision · — · Daily plan budget is max(remaining minutes, 10) until the goal is met, then the plan is empty (next-up still offers one optional pick); strategy lessons stay available in test week; content feedback = the weekly item/lesson stats job and ops page (orchestrator).
+- 2026-12-18 · decision · — · The predicted ACT score card stays hidden until the student has taken the ACT diagnostic (orchestrator).
