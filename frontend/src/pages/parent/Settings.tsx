@@ -1,16 +1,16 @@
-import { Check, Lock, LogOut, Minus } from "lucide-react";
+import { Check, Copy, Lock, LogOut, Minus, RefreshCw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AppShell } from "../../components/app/AppShell";
 import { CardSkeleton, Dialog, ErrorState, useToast } from "../../components/ds/feedback";
 import { useTitle } from "../../components/learn/bits";
-import { Card, SignInCard, ToggleRow } from "../app/Account";
+import { Card, PrivacyCard, SignInCard, ToggleRow } from "../app/Account";
 import { accountApi, savePrefs, usePrefs } from "../../lib/account";
 import { ApiError } from "../../lib/api";
 import { auth, updateUser, useAuth, type Prefs } from "../../lib/auth";
 import { useLoad } from "../../lib/courses";
 import { billingApi, priceLabel } from "../../lib/billing";
-import { familyApi, SHARE_LABELS, shortDate, type Link as FamilyLink, type ShareKey } from "../../lib/family";
+import { familyApi, inviteUrl, SHARE_LABELS, shortDate, showCode, type Link as FamilyLink, type ParentCode, type ShareKey } from "../../lib/family";
 import { paths } from "../../routes";
 
 export default function ParentSettings() {
@@ -46,11 +46,14 @@ function Body() {
       {error ? <ErrorState title="Couldn't load connected students" onRetry={reload} /> : !list ? <CardSkeleton /> : (
         <>
           <StudentsCard links={list} replace={replace} drop={drop} />
+          <CodeCard />
           <PermissionsCard links={list.filter((l) => l.status === "active")} replace={replace} />
         </>
       )}
       <NotificationsCard />
       <ParentBillingCard />
+      <PrivacyCard deletes="your parent account, your notification settings and your connections to students"
+        note="Your students keep their own accounts and progress. They'll no longer be connected to you. Any Pro subscription you pay for is canceled straight away, so you won't be charged for it again, and that student goes back to the free plan (we email them)." />
       <SignOut />
     </>
   );
@@ -119,7 +122,7 @@ function StudentsCard({ links, replace, drop }: { links: FamilyLink[]; replace: 
 
   return (
     <Card title={<span className="flex items-center justify-between gap-3">Connected students<Link to={paths.parentOnboarding} className="font-sans text-[13px] font-semibold">Invite a student</Link></span>} id="students">
-      {!links.length && <p className="text-sm text-slate">No students yet. Invite your student by email to get started.</p>}
+      {!links.length && <p className="text-sm text-slate">No students yet. Invite your student by email, or give them your parent code or invite link below.</p>}
       {links.map((l) => {
         const active = l.status === "active";
         const badge = active ? ["Connected", "bg-green-50 text-green-700"] : l.status === "pending" ? ["Pending", "bg-[#fffaf0] text-amber-700"] : l.status === "expired" ? ["Expired", "bg-slate-100 text-slate-600"] : ["Declined", "bg-red-50 text-red-700"];
@@ -151,7 +154,62 @@ function StudentsCard({ links, replace, drop }: { links: FamilyLink[]; replace: 
           <button type="button" onClick={() => setRemoving(null)} className="btn btn-secondary btn-sm">Keep</button>
           <button type="button" onClick={async () => { const l = removing!; setRemoving(null); await run(l.id, async () => { await familyApi.remove(l.id); drop(l.id); }, "Student removed"); }} className="btn btn-danger btn-sm">Remove</button>
         </>}>
-        You'll stop seeing {removing?.student?.name}'s progress and reports. {removing?.student?.name} gets a notification. To reconnect, send a new invite.
+        You'll stop seeing {removing?.student?.name}'s progress and reports. {removing?.student?.name} gets a notification. To reconnect, send a new invite. Removing them doesn't cancel a Pro subscription you pay for: it keeps going until you cancel it under Subscription.
+      </Dialog>
+    </Card>
+  );
+}
+
+function CodeCard() {
+  const toast = useToast();
+  const { data, error, reload } = useLoad("family-code", familyApi.code);
+  const [fresh, setFresh] = useState<ParentCode | null>(null);
+  const [confirm, setConfirm] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const c = fresh ?? data;
+  const copy = async (text: string, what: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.show({ tone: "dark", text: `${what} copied` });
+    } catch {
+      toast.show({ tone: "dark", text: `Couldn't copy. Select the ${what.toLowerCase()} and copy it yourself.` });
+    }
+  };
+  const rotate = async () => {
+    setConfirm(false);
+    setBusy(true);
+    try {
+      setFresh(await familyApi.newCode());
+      toast.show({ tone: "dark", text: "New code made. The old code and links no longer work." });
+    } catch (e) {
+      toast.show({ tone: "dark", text: e instanceof ApiError ? e.message : "Couldn't make a new code. Try again." });
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Card title="Parent code and invite link" id="code">
+      <p className="text-sm leading-relaxed text-slate-600">Your student enters this code in their Aptora settings, or opens your invite link. They choose what to share, and you're connected once they accept.</p>
+      {error ? <p className="text-sm text-slate">Couldn't load your code. <button type="button" onClick={reload} className="cursor-pointer font-semibold text-blue-deep">Try again</button></p>
+        : !c ? <div className="h-16 animate-pulse rounded-xl bg-slate-100" /> : (
+          <>
+            <div className="flex flex-wrap items-center gap-3">
+              <span data-testid="parent-code" aria-label={`Parent code ${c.code.split("").join(" ")}`} className="rounded-xl border border-line bg-slate-50 px-4 py-2 font-mono text-[26px] font-bold tracking-[0.14em] text-navy">{showCode(c.code)}</span>
+              <button type="button" onClick={() => copy(c.code, "Code")} className="btn btn-secondary btn-sm"><Copy className="size-4" aria-hidden="true" />Copy code</button>
+              <button type="button" onClick={() => copy(inviteUrl(c.token), "Invite link")} className="btn btn-secondary btn-sm"><Copy className="size-4" aria-hidden="true" />Copy invite link</button>
+            </div>
+            <p className="text-xs text-slate">Invite links work for {c.days} days. Share them only with your student.</p>
+            <button type="button" disabled={busy} onClick={() => setConfirm(true)} className="flex cursor-pointer items-center gap-1.5 self-start text-[13px] font-semibold text-blue-deep">
+              <RefreshCw className="size-3.5" aria-hidden="true" />Make a new code
+            </button>
+          </>
+        )}
+      <Dialog open={confirm} title="Make a new code?" onClose={() => setConfirm(false)}
+        actions={<>
+          <button type="button" onClick={() => setConfirm(false)} className="btn btn-secondary btn-sm">Keep this code</button>
+          <button type="button" onClick={rotate} className="btn btn-primary btn-sm">Make a new code</button>
+        </>}>
+        Your current code and every invite link you've shared will stop working. Students already connected stay connected.
       </Dialog>
     </Card>
   );
