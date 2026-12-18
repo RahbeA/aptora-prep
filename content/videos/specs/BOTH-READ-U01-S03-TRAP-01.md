@@ -72,7 +72,7 @@ D) wishes she were playing on the team herself.
 None
 
 ## Practice prompt
-On screen: Passage: "The old printer in the school library jammed so often that students called it the Dragon. When the library finally bought a new one, the librarian, Mr. Hale, did not throw the Dragon away. He moved it to his office, cleaned every roller, and taped a sign to it that read 'Retired, not fired.' Students still stop by his office to visit it."
+On screen: Passage: "(This passage describes a made-up study written for practice. The people and results are invented.) The old printer in the school library jammed so often that students called it the Dragon. When the library finally bought a new one, the librarian, Mr. Hale, did not throw the Dragon away. He moved it to his office, cleaned every roller, and taped a sign to it that read 'Retired, not fired.' Students still stop by his office to visit it."
 Question: "Based on the text, what can most reasonably be inferred about Mr. Hale?"
 A) He was glad to finally be rid of the Dragon.
 B) He has some fondness for the old printer despite its problems.

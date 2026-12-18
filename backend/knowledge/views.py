@@ -72,7 +72,8 @@ class BehaviorView(APIView):
 
 class PredictedScoreView(APIView):
     """GET ?form=A01 (optional): the Aptora predicted ACT score, its range, and the top skills per section.
-    `evidence` counts the knowledge updates behind it and `skills_seen` the skills they touched; `ready` is False
+    `evidence` counts the knowledge updates behind it, `answers` the real answers (blanks excluded) and
+    `skills_seen` the skills they touched; `ready` is False
     until there are SHOW_FROM_OBSERVATIONS."""
 
     authentication_classes = [SessionAuthentication]
@@ -88,14 +89,28 @@ class PredictedScoreView(APIView):
         from django.db.models import Sum
 
         seen = SkillKnowledge.objects.filter(user=request.user, n_obs__gt=0)
-        evidence = seen.aggregate(n=Sum("n_obs"))["n"] or 0
+        evidence = seen.aggregate(n=Sum("n_obs"))["n"] or 0  # knowledge updates: an answer counts once per skill
+        answers = answers_behind(request.user)
         try:
             body = predictor.predict(request.user, request.query_params.get("form") or None)
             # The Progress page shows the score only once there is evidence behind it, never for a blank state.
-            return Response({**body, "evidence": evidence, "skills_seen": seen.count(),
+            return Response({**body, "evidence": evidence, "answers": answers, "skills_seen": seen.count(),
                              "ready": evidence >= predictor.SHOW_FROM_OBSERVATIONS})
         except predictor.NoReferenceForm as e:
             return Response({"detail": str(e)}, status=status.HTTP_404_NOT_FOUND)
+
+
+def answers_behind(user):
+    """How many of the student's answers fed the knowledge model: Answer rows in the AppliedAnswer ledger that hold an
+    answer (a pick, typed text or a structured response, the same test as services._answered). Blanks and graph-only
+    saves are left out, and so are game results, which aren't answers."""
+    from learning.models import Answer
+
+    from .models import AppliedAnswer
+    from .services import _answered
+
+    applied = AppliedAnswer.objects.filter(answer__user=user).values("answer_id")
+    return sum(1 for a in Answer.objects.filter(pk__in=applied).only("choice", "text", "response") if _answered(a))
 
 
 class NextUpView(APIView):

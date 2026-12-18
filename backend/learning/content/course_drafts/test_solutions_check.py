@@ -97,6 +97,48 @@ class SolutionsCheck(unittest.TestCase):
         self.save(s)
         self.assertFails("lesson_slug")
 
+    def test_identical_work_is_counted(self):
+        s = self.load()
+        s["questions"][0]["solver_b"]["work"] = s["questions"][0]["solver_a"]["work"]
+        s["questions"][1]["solver_b"]["work"] = s["questions"][1]["solver_a"]["work"] + " Extra reasoning."
+        self.save(s)
+        c = sc.Check(self.tmp)
+        c.run()
+        self.assertEqual(c.summary["ACT-ENG-U90"][3], 1 + sum(
+            q["solver_a"]["work"] == q["solver_b"]["work"] for q in s["questions"][2:]))
+
+    def _disagree(self):
+        s = self.load()
+        s["questions"][0]["agree"] = False
+        s["questions"][0]["notes"] = "Solver B slipped."
+        return s
+
+    def test_resolved_disagreement_passes_and_counts(self):
+        s = self._disagree()
+        s["questions"][0]["resolved"] = {"by": "reviewer", "note": "The key is right."}
+        self.save(s)
+        code, out = self.run_check()
+        self.assertEqual(code, 0, out)
+        self.assertIn("1 disagreed, 1 resolved", out)
+
+    def test_resolved_needs_a_note(self):
+        s = self._disagree()
+        s["questions"][0]["resolved"] = {"by": "reviewer", "note": "  "}
+        self.save(s)
+        self.assertFails("resolved must be")
+
+    def test_resolved_only_on_disagreements(self):
+        s = self.load()
+        s["questions"][0]["resolved"] = {"by": "reviewer", "note": "x"}
+        self.save(s)
+        self.assertFails("only for disagreements")
+
+    def test_unknown_field_fails(self):
+        s = self.load()
+        s["questions"][0]["extra"] = 1
+        self.save(s)
+        self.assertFails("fields must be")
+
     def test_spr_numeric_match(self):
         self.assertTrue(sc.matches("spr", "0.5", ["1/2"]))
         self.assertFalse(sc.matches("spr", "2", ["20"]))

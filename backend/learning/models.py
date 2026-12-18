@@ -695,7 +695,7 @@ class StudyProfile(models.Model):
         NOT_BOOKED = "not_booked", "Not booked yet"
 
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="study")
-    exam = models.CharField(max_length=6, choices=Goal.choices, default=Goal.SAT)
+    exam = models.CharField(max_length=6, choices=Goal.choices, default=Goal.ACT)  # launch is ACT-first (Kentucky)
     test_date = models.DateField(null=True, blank=True)
     target_score = models.PositiveSmallIntegerField(null=True, blank=True)
     study_days = models.CharField(max_length=7, default="1110110")  # Mon..Sun, "1" = studies that day
@@ -867,6 +867,9 @@ class Answer(models.Model):
     time_ms = models.PositiveIntegerField(null=True, blank=True)
     guessed = models.BooleanField(default=False)
     created_at = models.DateTimeField(default=timezone.now, db_index=True)
+    # Last save: a changed or resent answer moves it; queryset .update() calls (grading) don't. Blank on rows
+    # from before it existed. A timed-out ACT section counts study time up to its last answer saved (services).
+    updated_at = models.DateTimeField(auto_now=True, null=True, blank=True)
 
     class Meta:
         ordering = ["-created_at", "-id"]

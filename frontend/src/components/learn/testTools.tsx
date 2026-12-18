@@ -5,7 +5,7 @@ import { Eye, EyeOff, Highlighter, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import type { Range3, TestTools, ToolUpdate } from "../../lib/learning";
 import { AnswerChoice } from "../ds/controls";
-import { toggleRanges } from "./testTools.math.ts";
+import { createKeyedSaver, toggleRanges } from "./testTools.math.ts";
 
 export type { Range3 };
 export { toggleRanges };
@@ -144,24 +144,67 @@ export function ChoiceList({ qid, letters, choices, choice, eliminated, onChoose
   );
 }
 
-/** Tool state for one sitting, saved to the server as it changes. */
-export function useTestTools(initial: TestTools | undefined, send: (u: ToolUpdate) => Promise<unknown>, onError: (msg: string) => void) {
-  const [tools, setTools] = useState<TestTools>(() => ({ highlights: initial?.highlights || {}, eliminated: initial?.eliminated || {} }));
+const empty = (t?: TestTools): TestTools => ({ highlights: t?.highlights || {}, eliminated: t?.eliminated || {} });
+const applyTool = (t: TestTools, u: ToolUpdate): TestTools =>
+  u.tool === "eliminated"
+    ? { ...t, eliminated: { ...t.eliminated, [String(u.question)]: u.choices } }
+    : { ...t, highlights: { ...t.highlights, [u.passage]: u.ranges } };
+
+/** Put one key (the update's question or passage) back to its value in `from`. */
+function restoreTool(t: TestTools, from: TestTools, u: ToolUpdate): TestTools {
+  if (u.tool === "eliminated") {
+    const k = String(u.question);
+    const { [k]: _drop, ...rest } = t.eliminated;
+    return { ...t, eliminated: k in from.eliminated ? { ...rest, [k]: from.eliminated[k] } : rest };
+  }
+  const { [u.passage]: _drop, ...rest } = t.highlights;
+  return { ...t, highlights: u.passage in from.highlights ? { ...rest, [u.passage]: from.highlights[u.passage] } : rest };
+}
+
+/** Tool state for one sitting, saved to the server as it changes: one save at a time per question or passage,
+ * newest change wins, and a refused save puts that question or passage back to what was last saved. A save that
+ * timed out may still have landed, so `reload` (the sitting's tools as the server has them) is read again and that
+ * question or passage shows the server's value. */
+export function useTestTools(initial: TestTools | undefined, send: (u: ToolUpdate, signal: AbortSignal) => Promise<unknown>,
+  onError: (msg: string) => void, reload?: () => Promise<TestTools | undefined>) {
+  const [tools, setTools] = useState<TestTools>(() => empty(initial));
   const seeded = useRef(initial);
+  const confirmed = useRef<TestTools>(empty(initial)); // what the server has
+  const live = useRef({ send, onError, reload });
+  live.current = { send, onError, reload };
   useEffect(() => {
     if (initial && initial !== seeded.current) {
       seeded.current = initial;
-      setTools({ highlights: initial.highlights || {}, eliminated: initial.eliminated || {} });
+      confirmed.current = empty(initial);
+      setTools(empty(initial));
     }
   }, [initial]);
+  const keyOf = (u: ToolUpdate) => (u.tool === "eliminated" ? `e:${u.question}` : `h:${u.passage}`);
+  const [save] = useState(() =>
+    createKeyedSaver<ToolUpdate>({
+      key: keyOf,
+      send: (u, signal) => live.current.send(u, signal),
+      saved: (u) => {
+        confirmed.current = applyTool(confirmed.current, u);
+      },
+      failed: (u, timedOut) => {
+        setTools((t) => restoreTool(t, confirmed.current, u));
+        live.current.onError(u.tool === "eliminated" ? "That elimination didn't save." : "That highlight didn't save.");
+        if (timedOut) void resync(u);
+      },
+    }),
+  );
+  // After a timeout: show what the server really has for that question or passage (unless a newer change is saving).
+  const resync = async (u: ToolUpdate) => {
+    const server = await live.current.reload?.().catch(() => undefined);
+    if (!server || save.busy(keyOf(u))) return;
+    confirmed.current = restoreTool(confirmed.current, empty(server), u);
+    setTools((t) => restoreTool(t, confirmed.current, u));
+  };
   const update = useCallback((u: ToolUpdate) => {
-    setTools((t) =>
-      u.tool === "eliminated"
-        ? { ...t, eliminated: { ...t.eliminated, [String(u.question)]: u.choices } }
-        : { ...t, highlights: { ...t.highlights, [u.passage]: u.ranges } },
-    );
-    send(u).catch(() => onError(u.tool === "eliminated" ? "That elimination didn't save." : "That highlight didn't save."));
-  }, [send, onError]);
+    setTools((t) => applyTool(t, u));
+    save(u);
+  }, [save]);
   return { tools, update };
 }
 

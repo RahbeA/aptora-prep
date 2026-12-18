@@ -11,8 +11,8 @@ import { paths } from "../../routes";
 
 const STEPS = 4;
 const EXAMS: { value: ExamGoal; name: string; desc: string }[] = [
+  { value: "act", name: "ACT", desc: "English, Math and Reading · Science coming soon" },
   { value: "sat", name: "SAT", desc: "Digital SAT · Reading and Writing, Math" },
-  { value: "act", name: "ACT", desc: "English, Math, Reading, Science" },
   { value: "both", name: "Both", desc: "Prepare for both. You'll choose which diagnostic to take first." },
   { value: "unsure", name: "Not sure yet", desc: "You'll choose a diagnostic first. You can switch later." },
 ];

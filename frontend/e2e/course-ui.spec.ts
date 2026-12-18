@@ -3,7 +3,7 @@
  * one goal per simulator, the example lesson start to finish as a student, and one round of every game.
  * Fails on console errors and on horizontal scroll.
  *
- * Needs the dev servers (frontend 5173, backend 8000) and a local student account:
+ * Needs the dev servers (frontend 5173, backend 8001) and a local student account:
  *   E2E_EMAIL=… E2E_PASSWORD=… npx playwright test course-ui --project=chrome
  * The kinds and simulators run on /dev/course-kit (dev builds only). The lesson and the games run on their real
  * routes and save like a student's; the Obby runs on /dev/game-kit (its route opens once a day).

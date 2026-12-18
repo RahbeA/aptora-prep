@@ -35,15 +35,15 @@ export const exams: Record<ExamKey, ExamContent> = {
   act: {
     name: "ACT",
     title: "ACT prep for English, Math and Reading.",
-    lead: "English, Math and Reading, organized by the skills the ACT tests, with timed practice paced like the real test. Science and Writing come after launch.",
+    lead: "English, Math and Reading, organized by the skills the ACT tests, with timed practice paced like the real test. Science and Writing are coming soon.",
     cta: "Start the ACT diagnostic",
     facts: [{ k: "Core sections", v: "3" }, { k: "Questions on the test", v: "131" }, { k: "Test length", v: "2 hr 5 min" }, { k: "Aptora diagnostic", v: "30 min" }],
-    courseHead: "Three core courses, with Science and Writing to follow after launch.",
+    courseHead: "Three core courses. Science and Writing are coming soon.",
     sections: [
       { name: "English", meta: "50 questions · 35 min", desc: "Grammar, punctuation and revising passages for clarity and purpose.", domains: [{ n: "Production of Writing" }, { n: "Knowledge of Language" }, { n: "Conventions of Standard English" }] },
       { name: "Math", meta: "45 questions · 50 min", desc: "Pre-algebra through trigonometry, with a focus on modeling.", domains: [{ n: "Number and Quantity" }, { n: "Algebra" }, { n: "Functions" }, { n: "Geometry" }, { n: "Statistics and Probability" }, { n: "Integrating Essential Skills" }, { n: "Modeling" }] },
       { name: "Reading", meta: "36 questions · 40 min", desc: "Four passages, each with a strategy for finding evidence fast.", domains: [{ n: "Key Ideas and Details" }, { n: "Craft and Structure" }, { n: "Integration of Knowledge and Ideas" }] },
-      { name: "Science", meta: "Optional · 40 questions · 40 min", desc: "Reading data and experiments. No memorized science required. Course coming after launch.", domains: [{ n: "Interpretation of Data" }, { n: "Scientific Investigation" }, { n: "Evaluating Arguments and Models" }] },
+      { name: "Science", meta: "Optional · 40 questions · 40 min", desc: "Reading data and experiments. No memorized science required. Course coming soon.", domains: [{ n: "Interpretation of Data" }, { n: "Scientific Investigation" }, { n: "Evaluating Arguments and Models" }] },
       { name: "Writing", meta: "Optional · 40 min", desc: "Plan, structure and revise an argumentative essay. Course coming after launch.", domains: [{ n: "Ideas and Analysis" }, { n: "Development and Support" }, { n: "Organization and Language" }] },
     ],
     sample: {

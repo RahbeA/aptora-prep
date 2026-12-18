@@ -33,6 +33,7 @@ def export_data(user):
             "terms_accepted_at": _iso(profile.terms_accepted_at) if profile else None,
             "terms_version": profile.terms_version if profile else "",
             "founding_100": bool(profile and profile.founding_100),
+            "parent_code": profile.parent_code if profile else None,
         },
         "signup_source": _signup_source(user),
         "notifications": [

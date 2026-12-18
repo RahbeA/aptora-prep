@@ -36,6 +36,8 @@ class Profile(models.Model):
     terms_version = models.CharField(max_length=32, blank=True)
     # Founding 100 (A5): set once this account's verified email matches a flagged waitlist row. Never removed.
     founding_100 = models.BooleanField(default=False)
+    # Parent accounts: the 6-character code a student types to connect (see family/linking.py).
+    parent_code = models.CharField(max_length=6, unique=True, null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     @property

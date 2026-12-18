@@ -1,0 +1,228 @@
+{
+  "unit_id": "BOTH-MATH-U05",
+  "skill_id": "BOTH-MATH-U05-S04",
+  "lesson_slug": "both-math-quadratic-functions-vertex-zeros-and-forms",
+  "questions": [
+    {
+      "slug": "both-math-u05-s04-check-vertex",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Vertex form y = a(x - h)^2 + k with h = -5, k = 3, so the vertex is (-5, 3)."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "y = a(x - h)^2 + k has vertex (h, k). Here x + 5 = x - (-5), so the vertex is (-5, 3)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s04-check-forms",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "work": "(x - 3)(x + 7) has zeros 3 and -7; (x - 3)^2 + 7 has vertex (3, 7); x^2 - 3x + 7 shows the y-intercept (0, 7)."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "work": "(x - 3)(x + 7) has zeros 3 and -7. (x - 3)^2 + 7 has vertex (3, 7). x^2 - 3x + 7 shows the constant 7 as the y-intercept (0, 7)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s04-check-axis-tap",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "sign_error"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Axis x = -b/(2a) = -24/8 = -3."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Axis x = -b/(2a) = -24/8 = -3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s04-check-vertex-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "25 - 50 + 21 = -4, so the vertex is (5, -4)",
+        "trap": "arithmetic_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "y = 25 - 50 + 21 = -4, so the vertex is (5, -4)."
+        },
+        "work": "Step 0 gives x = 5 correctly. Step 1 is an arithmetic slip: 25 - 50 + 21 = -4, not 4."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "5^2 - 10(5) + 21 = 25 - 50 + 21 = -4, so the vertex is (5, -4)."
+        },
+        "work": "Step 0 is right (x = 5). Step 1 has an arithmetic error: 25 - 50 + 21 = -4, not 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s04-mastery-find-a",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "y = a(x - 3)^2 - 7. Plug (5, 1): 1 = 4a - 7, so a = 2."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Substitute (5, 1): 1 = a(5 - 3)^2 - 7 = 4a - 7, so 4a = 8 and a = 2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s04-mastery-min",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Zeros at -5 and 7, so the vertex is at x = 1: y = (6)(-6) = -36. Parabola opens up, so -36 is the minimum."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Zeros at -5 and 7, so the vertex is at x = 1. y = (6)(-6) = -36, and the parabola opens up, so the minimum is -36."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s04-mastery-height",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Vertex t = -30/(2(-5)) = 3. h(3) = -45 + 90 + 2 = 47 m."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Vertex at t = -30/(2(-5)) = 3. h(3) = -45 + 90 + 2 = 47 meters."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s04-mastery-form",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "x^2 - 3x - 28 = (x - 7)(x + 4); check -7 + 4 = -3 and -7 x 4 = -28. Zeros 7 and -4 appear as constants."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "x^2 - 3x - 28 = (x - 7)(x + 4), which shows zeros 7 and -4. Choice 1 expands to x^2 + 3x - 28; choice 2 is vertex form."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s04-mastery-coef",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "y = a(x + 9)(x - 1); vertex x = (-9 + 1)/2 = -4. y(-4) = a(5)(-5) = -25a = -50, so a = 2."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Vertex x = (-9 + 1)/2 = -4. y = a(x + 9)(x - 1); at x = -4, a(5)(-5) = -25a = -50, so a = 2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s04-mastery-b",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Axis x = -b/(2 x 3) = 2, so -b = 12 and b = -12."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Axis x = -b/(2 x 3) = 2, so -b = 12 and b = -12."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u05-s04-mastery-vertex-spr",
+      "key": [
+        "-9"
+      ],
+      "solver_a": {
+        "answer": "-9",
+        "work": "Vertex x = 14/2 = 7. y = 49 - 98 + 40 = -9."
+      },
+      "solver_b": {
+        "answer": "-9",
+        "work": "Vertex x = 14/2 = 7. y = 49 - 98 + 40 = -9."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

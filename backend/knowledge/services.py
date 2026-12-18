@@ -119,7 +119,7 @@ def settle(old, new, correct, ceiling=None):
     """The p_known to store after one BKT update from `old` to `new`.
 
     A wrong answer never raises it. Plain BKT's learning step adds (1 - p) * p_learn after every item, so below the
-    wrong-answer fixed point (bkt.wrong_fixed_point, about 0.16-0.18 depending on the item) a miss would nudge p up,
+    wrong-answer fixed point (bkt.wrong_fixed_point, 0.158-0.195 depending on the item and weight) a miss would nudge p up,
     and a near-zero practice section could raise the predicted score. Wrong answers above the fixed point still lower
     p exactly as before. A `ceiling` (game evidence) caps how far a correct answer can raise p."""
     if not correct:

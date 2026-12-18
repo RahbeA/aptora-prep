@@ -331,7 +331,8 @@ class Diagnostic:
         return out
 
     # ---------------------------------------------------------------- scoring
-    def score(self, responses, include_science=None):
+    def score(self, responses, include_science=None, time_multiplier=1):
+        """`time_multiplier` is the sitting's time allowance (1.5 with extended time), for pacing's seconds_allowed."""
         by_item = {r["item"]: r for r in responses if r["item"] in self.items}
         served = self.served_modules(responses, include_science)
 
@@ -456,7 +457,7 @@ class Diagnostic:
             "categories": categories,
             "priorities": priorities,
             "traps": self._traps(records),
-            "pacing": self._pacing(served, by_item),
+            "pacing": self._pacing(served, by_item, time_multiplier),
         }
 
     def _gain(self, section, theta, delta, cats):
@@ -492,7 +493,7 @@ class Diagnostic:
         habits = [t for t in out if t["count"] >= 2 and len(t["skills"]) >= 2]
         return {"wrong_answers": wrong, "habits": habits, "all": out}
 
-    def _pacing(self, served, by_item):
+    def _pacing(self, served, by_item, time_multiplier=1):
         modules, rushed_total = [], 0
         for mid in served:
             m = self.modules[mid]
@@ -514,7 +515,7 @@ class Diagnostic:
             if rushed >= 2:
                 flags.append("rushing")
             modules.append({"module": mid, "section": m["section"], "seconds_used": round(used),
-                            "seconds_allowed": m["time_minutes"] * 60, "blank": blanks,
+                            "seconds_allowed": int(m["time_minutes"] * 60 * time_multiplier), "blank": blanks,
                             "rushed_wrong": rushed, "flags": flags})
         if rushed_total >= 3 or any("rushing" in m["flags"] for m in modules):
             summary = "rushing"

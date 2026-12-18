@@ -1,0 +1,174 @@
+{
+  "unit_id": "ACT-MATH-U02",
+  "skill_id": "ACT-MATH-U02-S03",
+  "lesson_slug": "act-math-inverse-functions",
+  "questions": [
+    {
+      "slug": "act-math-u02-s03-check-table",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "f(2) = 3, so f^-1(3) = 2."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "f(2) = 3, so f^-1(3) = 2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s03-check-cube",
+      "key": [
+        "3"
+      ],
+      "solver_a": {
+        "answer": "3",
+        "work": "x^3 + 2 = 29 gives x^3 = 27, x = 3."
+      },
+      "solver_b": {
+        "answer": "3",
+        "work": "x^3 + 2 = 29 gives x^3 = 27, so x = 3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s03-check-order",
+      "key": {
+        "order": [
+          1,
+          0,
+          3,
+          2
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            0,
+            3,
+            2
+          ]
+        },
+        "work": "Write y = ..., swap x and y, solve for y, then write f^-1(x)."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            0,
+            3,
+            2
+          ]
+        },
+        "work": "Write y = ..., swap x and y, solve for y, then write f^-1(x)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s03-check-point",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Inverse swaps coordinates: (5, -2)."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "An inverse swaps coordinates: (-2, 5) becomes (5, -2)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s03-m-linear",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "x = 9 - 2y gives y = (9 - x)/2."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "x = 9 - 2y gives 2y = 9 - x, so g^-1(x) = (9 - x)/2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s03-m-exponential",
+      "key": [
+        "5"
+      ],
+      "solver_a": {
+        "answer": "5",
+        "work": "2^x + 1 = 33 gives 2^x = 32, x = 5."
+      },
+      "solver_b": {
+        "answer": "5",
+        "work": "2^x + 1 = 33 gives 2^x = 32, so x = 5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s03-m-rational",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "x = (2y - 5)/(y + 1) gives xy + x = 2y - 5, so y(x - 2) = -x - 5 and y = (x + 5)/(2 - x)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "x = (2y - 5)/(y + 1) gives xy + x = 2y - 5, so y(x - 2) = -x - 5 and y = (x + 5)/(2 - x)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s03-m-pick-g",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "g must be f^-1: (x + 9)/3 = x/3 + 3. Check: 3(x/3 + 3) - 9 = x."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "g must be the inverse: x = 3y - 9 gives y = x/3 + 3. Check: 3(x/3 + 3) - 9 = x."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s03-m-root",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "x = sqrt(y - 1) gives y = x^2 + 1 for x >= 0."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "x = sqrt(y - 1) gives y = x^2 + 1 for x >= 0."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s03-m-compose",
+      "key": [
+        "4"
+      ],
+      "solver_a": {
+        "answer": "4",
+        "work": "g(f(g(25))) = g(25) since f(g(t)) = t; g(25) = (25 - 1)/6 = 4."
+      },
+      "solver_b": {
+        "answer": "4",
+        "work": "g(x) = (x - 1)/6, so g(25) = 4; f(4) = 25; g(25) = 4."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

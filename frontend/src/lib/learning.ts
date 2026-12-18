@@ -161,7 +161,7 @@ export type ActDxState = {
   exam: string;
   status: string;
   phase: "module" | "science_optional" | "done";
-  module?: { code: string; section: string; stage: string; route: string; optional: boolean; time_minutes: number; directions: string };
+  module?: { code: string; section: string; key?: "english" | "math" | "reading" | "science"; stage: string; route: string; optional: boolean; time_minutes: number; directions: string };
   passages?: ActDxPassage[];
   questions?: ActDxQuestion[];
   remaining_seconds?: number;
@@ -248,7 +248,7 @@ export const learning = {
   actDxBegin: (id: number) => api<ActDxState>(`learning/act-diagnostic/${id}/begin/`, {}),
   actDxAnswer: (id: number, data: { question: number; choice: number | null; guessed: boolean; flagged: boolean; time_ms: number | null }) =>
     api<{ ok: true }>(`learning/act-diagnostic/${id}/answer/`, data, "PUT"),
-  actDxTools: (id: number, update: ToolUpdate) => api<{ tools: TestTools }>(`learning/act-diagnostic/${id}/tools/`, update, "PUT"),
+  actDxTools: (id: number, update: ToolUpdate, signal?: AbortSignal) => api<{ tools: TestTools }>(`learning/act-diagnostic/${id}/tools/`, update, "PUT", signal),
   actDxSubmitModule: (id: number, data: { include_science?: boolean; module?: string } = {}) =>
     api<ActDxState>(`learning/act-diagnostic/${id}/submit-module/`, data),
   actDxResults: (id: number | string) => api<ActDxResults>(`learning/act-diagnostic/${id}/results/`),
@@ -261,7 +261,7 @@ export const learning = {
     api<{ ok: true }>(`learning/act-tests/${id}/answer/`, data, "PUT"),
   actTestPosition: (id: number, current: number) => api<{ ok: true }>(`learning/act-tests/${id}/position/`, { current }, "PUT"),
   actTestGraph: (id: number, question: number, graph: unknown) => api<{ ok: true }>(`learning/act-tests/${id}/graph/`, { question, graph }, "PUT"),
-  actTestTools: (id: number, update: ToolUpdate) => api<{ tools: TestTools }>(`learning/act-tests/${id}/tools/`, update, "PUT"),
+  actTestTools: (id: number, update: ToolUpdate, signal?: AbortSignal) => api<{ tools: TestTools }>(`learning/act-tests/${id}/tools/`, update, "PUT", signal),
   actTestSubmitSection: (id: number, section: string) => api<ActTestState>(`learning/act-tests/${id}/submit-section/`, { section }),
   actTestResults: (id: number | string) => api<ActTestResults>(`learning/act-tests/${id}/results/`),
   attempt: (id: number | string) => api<Runner>(`learning/attempts/${id}/`),

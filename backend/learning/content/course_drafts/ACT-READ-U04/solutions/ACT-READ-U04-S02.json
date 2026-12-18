@@ -1,0 +1,223 @@
+{
+  "unit_id": "ACT-READ-U04",
+  "skill_id": "ACT-READ-U04-S02",
+  "lesson_slug": "act-read-social-science-passages",
+  "questions": [
+    {
+      "slug": "act-read-u04-s02-check-bus-finding",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Ridership rose about 30 percent, and the survey found most new riders 'had previously walked or biked, not driven.' The passage says traffic 'barely changed,' which contradicts the sharp-fall choice."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "The passage reports ridership rose about 30 percent and 'most of the new passengers had previously walked or biked, not driven.' Choice 0 reverses that, and car traffic 'barely changed', so choice 1 is wrong."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u04-s02-check-bus-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "wrong_text"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "'Waste of money' is the council members' reading. The 30 percent rise is a reported result from the study. 'Never the only thing a bus is for' is Whitcomb's quote. The question about getting people out of cars is what the city's officials hoped to answer."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "AMBIGUOUS: this item gives no passage, so the matches rest on the Harlow Falls bus passage that appears elsewhere (B421). In that passage, council members 'took this as proof that free fares are a waste of money', and the ridership rise of about 30 percent is a reported study result. Whitcomb says a bus was never only for fewer cars, and the officials 'hoped to answer' whether free fares would get people out of cars."
+      },
+      "agree": true,
+      "notes": "The question asked about \"the passage\" but didn't carry it. It now includes the bus passage. Both solvers matched the key without it."
+    },
+    {
+      "slug": "act-read-u04-s02-check-dst-order",
+      "key": {
+        "order": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "trap": "wrong_part"
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            2,
+            0
+          ]
+        },
+        "work": "AMBIGUOUS: the item sits among the bus passage questions but its events come from the daylight saving passage; ordered from that passage. Germany adopted it in 1916, the U.S. repealed its law after the war, towns and states then set their own rules for decades, and Congress passed the Uniform Time Act in 1966."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            2,
+            0
+          ]
+        },
+        "work": "The passage says Germany adopted it in 1916, the U.S. law was repealed after the war, towns and states then set their own rules for decades, and Congress passed the Uniform Time Act in 1966."
+      },
+      "agree": true,
+      "notes": "The question now carries the daylight saving passage. Before, the events couldn't be ordered without it. Both solvers matched the key."
+    },
+    {
+      "slug": "act-read-u04-s02-check-bus-spot",
+      "key": {
+        "wrong_step": 2,
+        "fix": "B: the study found car traffic barely changed, and it covered one route in one city.",
+        "trap": "overgeneralize"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "New riders had walked or biked, so traffic barely changed; on this route free fares drew non-drivers: B."
+        },
+        "work": "Steps 0 and 1 are correct findings. Step 2 assumes more riders means fewer cars, but those riders hadn't been driving and car traffic 'barely changed.' It also stretches one route to large cities, which the data can't support."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "New riders had mostly walked or biked, and car traffic \"barely changed,\" so the supported conclusion is B: on this route, free fares mostly drew riders who had not been driving."
+        },
+        "work": "Steps 0 and 1 restate the findings correctly. Step 2 assumes more riders means fewer cars, but the passage says car traffic \"barely changed.\" It also jumps from one route in Harlow Falls to \"big cities.\""
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u04-s02-mastery-bus-council",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "The passage says 'Some council members took this as proof that free fares are a waste of money.' The easier-errands point is Whitcomb's view, not theirs."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "The passage says 'Some council members took this as proof that free fares are a waste of money.' The point about easier errands is Whitcomb's view, not theirs, and ridership actually rose about 30 percent."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u04-s02-mastery-bus-quote",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Whitcomb grants free fares alone won't cut cars, then says that 'was never the only thing a bus is for,' pointing to benefits like safer errands. She earlier says the experiment was 'far from a failure,' so the complete-failure choice fails."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Whitcomb says free fares 'won't get you there' if fewer cars is the only goal, 'But that was never the only thing a bus is for', pointing to easier errands for older riders. The passage calls the trial 'far from a failure', and it never discusses roads or claims fares always cut traffic."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u04-s02-mastery-dst-farmers",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Farmers were 'among its loudest opponents' because 'Cows... are milked by the sun, not the clock.' Saving coal was Germany's motive, not the farmers'."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "The passage says \"farmers were among its loudest opponents\" because \"Cows... are milked by the sun, not the clock.\" The coal-saving reason belonged to Germany in wartime. The \"gift to farmers\" idea is the myth the passage sets out to correct."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u04-s02-mastery-dst-bus",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The bus trip illustration follows 'The result was confusion' and shows several local time changes in a short ride under local rules, before the 1966 Act brought order. It isn't about bus speed or the farmers' complaints in paragraph 1."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "The bus trip passing 'through several local time changes' illustrates 'The result was confusion' when towns set their own rules before the 1966 act. Nothing is said about bus speed or crossing state lines, and farmers' complaints come from a different part of the passage."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-read-u04-s02-mastery-dst-end",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "The sentence says the debate 'has never really ended,' so the arguments go on. That directly contradicts the claim that the Act settled every question; the Act only brought order to the system."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "The last sentence says the debate over whether the change does any good 'has never really ended', so the arguments continue. That rules out the claim that the Act 'settled every question', and nothing in it mentions energy savings or farmers changing their minds."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

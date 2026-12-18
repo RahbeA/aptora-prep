@@ -428,7 +428,7 @@ Since F6, student and parent pages admit only accounts with a profile (`config/p
 
 ### B6b. Rebuild knowledge with `knowledge_backfill` (Railway shell)
 
-Run it after this deploy, and again after any later deploy that changes the BKT parameters or the question-to-skill mapping, so each student's knowledge matches the questions' course-map skills (`apply_skill_crosswalk` re-tags them in B5). On the first cutover there are no students yet, so it reports 0; run it anyway, so the job is recorded.
+Run it after this deploy, and again after any later deploy that changes the BKT parameters, the update rule or the question-to-skill mapping, so each student's knowledge matches the questions' course-map skills (`apply_skill_crosswalk` re-tags them in B5). On the first cutover there are no students yet, so it reports 0; run it anyway, so the job is recorded.
 
 1. In the **Railway shell** (setup lines first), preview it. It writes nothing:
 

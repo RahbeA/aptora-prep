@@ -396,7 +396,7 @@ class NearZeroSectionTests(TestCase):
         after = self.english_now(u)
         self.assertLessEqual(after[0], before[0])
         self.assertLessEqual(after[1], before[1])
-        # A whole section of wrong answers can't raise it either, and a rebuild agrees with live.
+        # A whole section of wrong answers can't raise it either.
         att2 = Attempt.objects.create(user=u, exam="act", kind=Attempt.Kind.SECTION, time_limit=2700, time_left=0,
                                       status=Attempt.Status.IN_PROGRESS)
         for q in tagged:
@@ -419,9 +419,18 @@ class NearZeroSectionTests(TestCase):
     def test_api_says_what_the_estimate_is_based_on(self):
         u = user()
         self.client.force_login(u)
-        SkillKnowledge.objects.create(user=u, skill=next(iter(content.skills())), p_known=0.5, n_obs=4)
+        multi = next(q for q in Question.objects.filter(form_section__in=self.form_sections).order_by("pk")
+                     if (t := content.question_tags(q)) is not None and t.secondary)
+        att = sitting(u)
+        answer(u, multi, att, correct=True)  # one answer, several skills
+        Answer.objects.create(user=u, question=multi, attempt=att, choice=None, correct=False, source="full_length",
+                              response={"desmos": {"version": 11}})  # graph-only save: not an answer
+        services.apply_attempt(att)
         r = self.client.get("/api/knowledge/predicted-score/").json()
-        self.assertEqual((r["label"], r["evidence"], r["skills_seen"]), ("Skill-based estimate", 4, 1))
+        skills = SkillKnowledge.objects.filter(user=u, n_obs__gt=0).count()
+        self.assertGreater(skills, 1)
+        self.assertEqual((r["label"], r["answers"], r["skills_seen"]), ("Skill-based estimate", 1, skills))
+        self.assertEqual(r["evidence"], skills)  # knowledge updates count once per skill; `answers` doesn't
         self.assertIn("starting level", r["note"])
 
 

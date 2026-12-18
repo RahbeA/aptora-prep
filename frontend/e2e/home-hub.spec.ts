@@ -74,7 +74,10 @@ test("Ask Ace is hidden at launch", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Practice" }).first()).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole("link", { name: /Ask Ace/ })).toHaveCount(0);
   await page.goto("/app/tutor");
-  await expect(page.getByRole("heading", { name: "This page skipped the test." })).toBeVisible({ timeout: 60_000 });
+  // P1e: inside the app a signed-in student gets the in-app not-found, without the public header.
+  await expect(page.getByRole("heading", { name: "We couldn't find that page." })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole("link", { name: "Back to dashboard" })).toHaveAttribute("href", "/app/dashboard");
+  await expect(page.getByRole("link", { name: "Log in" })).toHaveCount(0);
   await expect(page).not.toHaveTitle(/Ask Ace/);
   await page.goto("/app/tutor/1");
   await expect(page).not.toHaveTitle(/Ask Ace/);
@@ -84,4 +87,17 @@ test("Ask Ace is hidden at launch", async ({ page }) => {
   await expect(page.getByRole("link", { name: /ask Ace/i })).toHaveCount(0);
   // The server agrees: the tutor API is off.
   expect((await page.request.get("/api/learning/tutor/")).status()).toBe(404);
+});
+
+// P1e: /app goes to the dashboard; an unknown app URL keeps the public 404 when signed out.
+test("/app redirects to the dashboard, and app 404s depend on sign-in", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto("/app/no-such-page");
+  await expect(page.getByRole("heading", { name: "This page skipped the test." })).toBeVisible({ timeout: 60_000 });
+  await login(page, "dx1.strong@aptora.test");
+  await page.goto("/app");
+  await expect(page).toHaveURL(/\/app\/dashboard$/, { timeout: 60_000 });
+  await page.goto("/app/skills/no-such-skill");
+  await expect(page.getByTestId("app-not-found")).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole("link", { name: "Join the waitlist" })).toHaveCount(0);
 });

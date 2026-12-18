@@ -62,9 +62,10 @@ def forms():
     )
 
 
-def _section_rows(form, counts):
+def _section_rows(form, counts, extended=False):
+    timing = Attempt(extended_time=extended)  # the student's own limit: time and a half with extended time
     return [{"key": SECTION_KEY[fs.section.slug], "slug": fs.section.slug, "name": fs.section.name,
-             "minutes": fs.time_minutes, "questions": counts.get(fs.id, 0)}
+             "minutes": test_tools.seconds(timing, fs.time_minutes) // 60, "questions": counts.get(fs.id, 0)}
             for fs in form.form_sections.all() if fs.section.slug in SECTION_KEY]
 
 
@@ -73,12 +74,13 @@ def catalog(user):
     attempts = list(Attempt.objects.filter(user=user, kind__in=KINDS, exam=Exam.ACT).order_by("-started_at"))
     counts = dict(Question.all_objects.filter(form_section__form__exam=Exam.ACT).values("form_section").annotate(n=Count("id"))
                   .values_list("form_section", "n"))
+    extended = test_tools.extended_pref(user)
     out = []
     for f in forms():
         mine = [a for a in attempts if a.practice_form_id == f.id]
         out.append({
             "code": f.code,
-            "sections": _section_rows(f, counts),
+            "sections": _section_rows(f, counts, extended),
             "open": [{"id": a.id, "kind": a.kind, "section": (a.results or {}).get("only")} for a in mine
                      if a.status == Attempt.Status.IN_PROGRESS],
             "done": [{"id": a.id, "kind": a.kind, "section": (a.results or {}).get("only"),
@@ -233,7 +235,7 @@ def state_payload(attempt):
                     "minutes": _limit(asec) // 60, "directions": fs.directions,
                     "index": sections.index(asec), "count": len(sections)},
         "extended_time": attempt.extended_time,
-        "tools": test_tools.payload(attempt, fs.section.slug) if started else {"highlights": {}, "eliminated": {}},
+        "tools": test_tools.payload(attempt, fs.section.slug, [q.id for q in qs]) if started else {"highlights": {}, "eliminated": {}},
         "sections": [{"key": SECTION_KEY.get(s.form_section.section.slug), "name": s.form_section.section.name,
                       "done": s.submitted_at is not None} for s in sections],
         "started": started,
@@ -330,7 +332,8 @@ def save_graph(attempt, question_id, graph):
         response.pop("desmos", None)
     else:
         response["desmos"] = graph
-    Answer.objects.filter(pk=ans.pk).update(response=response or None)
+    # .update() skips auto_now: set updated_at so a graph edit counts as activity (services.record_timed_study).
+    Answer.objects.filter(pk=ans.pk).update(response=response or None, updated_at=timezone.now())
 
 
 @transaction.atomic
@@ -379,6 +382,10 @@ def submit_section(attempt, section, only_if_expired=False):
     Answer.objects.filter(id__in=right).update(correct=True)
     Answer.objects.filter(attempt=attempt, question__in=qs).exclude(id__in=right).update(correct=False)
     raw = len(right)
+    from learning.services import record_timed_study
+
+    record_timed_study(attempt.user, asec.started_at, _limit(asec), Answer.objects.filter(attempt=attempt, question__in=qs),
+                       timed_out=expired)
     asec.raw_score = raw
     asec.scale_score = scale_for(asec.score_table, raw)
     asec.submitted_at = timezone.now()

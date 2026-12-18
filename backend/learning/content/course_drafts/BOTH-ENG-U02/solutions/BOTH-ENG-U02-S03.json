@@ -1,0 +1,215 @@
+{
+  "unit_id": "BOTH-ENG-U02",
+  "skill_id": "BOTH-ENG-U02-S03",
+  "lesson_slug": "both-eng-semicolons-between-independent-clauses",
+  "questions": [
+    {
+      "slug": "both-eng-u02-s03-check-bus-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "trap": "semicolon_misuse"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        "work": "\"The bus was late; we walked to school\" has a full clause on both sides, so it's correct. \"Although the bus was late\" can't stand alone, so the left side fails. A list introduced after a full sentence needs a colon. \"And very crowded\" is not a clause, so the right side fails. The \"never before we\" verdict is a false rule and is left over."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        "work": "'The bus was late' and 'we walked to school' are both full sentences, so sentence 0 is correct. 'Although the bus was late' is a dependent clause, so the left side can't stand alone. The list in sentence 2 needs a colon, and 'and very crowded' on the right of sentence 3 is not a sentence. The 'never before we' verdict is a false rule and is left over."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u02-s03-check-penguin-wings",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "\"Penguins can't fly\" and \"their short, stiff wings work like flippers underwater\" are both independent clauses, so a comma alone makes a splice. A semicolon correctly joins them; \"fly their\" is a run-on, and \"and,\" with an extra comma is wrong."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Both 'Penguins can't fly' and 'their short, stiff wings work like flippers underwater' are independent clauses, so a comma alone is a splice and a semicolon is needed. Dropping the comma makes a run-on, and 'and, their' puts a stray comma after the conjunction."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u02-s03-check-icy-trail-spot",
+      "key": {
+        "wrong_step": 2,
+        "fix": "Check the left side too: \"Because the trail was icy\" can't stand alone, so use a comma. Answer: B. icy, we",
+        "trap": "semicolon_misuse"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "The left side, \"Because the trail was icy,\" can't stand alone, so the semicolon fails; use a comma (B. icy, we)."
+        },
+        "work": "Steps 0 and 1 are fine: the right side is a full sentence. Step 2 goes wrong by checking only one side; a semicolon needs both sides to be complete. \"Because the trail was icy\" is a dependent clause, so the correct answer is B with a comma."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "A semicolon needs independent clauses on both sides; 'Because the trail was icy' is dependent, so use a comma (B)."
+        },
+        "work": "Steps 0 and 1 are true: the semicolon is located and the right side is a full sentence. Step 2 approves the semicolon after checking only one side; the left side is a dependent 'Because' clause, so the correct answer is B, 'icy, we'."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u02-s03-check-crocodile-dives",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "\"Saltwater crocodiles can stay underwater for more than half an hour\" and \"most of their dives are much shorter\" are both independent clauses, so a semicolon joins them. A comma alone makes a splice, no punctuation makes a run-on, and \"because\" after the semicolon creates a fragment on the right."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "'Saltwater crocodiles can stay underwater for more than half an hour' and 'most of their dives are much shorter' are both independent, so a semicolon fits. A comma alone is a splice, no punctuation is a run-on, and '; because' puts a dependent clause after a semicolon."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u02-s03-mastery-hardware-store",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Both \"The Okafor family has run the store for three generations\" and \"its wooden floors still creak\" are complete clauses, so the semicolon is correct. A comma creates a splice, and \"since its\" makes the right side dependent, which can't follow a semicolon."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "'The Okafor family has run the corner hardware store for three generations' and 'its wooden floors still creak' are both independent, so a semicolon is right. A comma alone is a splice, nothing is a run-on, and '; since' places a dependent clause after a semicolon."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u02-s03-mastery-kite-festival",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "\"During the two-week kite festival\" is an introductory prepositional phrase, so it is followed by a comma, not a semicolon or period. A semicolon or period would leave the phrase as a fragment, and a colon doesn't introduce the main clause here."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "\"During the two-week kite festival\" is an introductory prepositional phrase, and a comma should separate it from the main clause \"visitors... crowd.\" A semicolon or period would turn the phrase into a fragment, and a colon can't follow an incomplete clause."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u02-s03-mastery-glacier-model",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "\"Ravi's project ... took him two months to build\" and \"it won first prize\" are two independent clauses, so a semicolon joins them. The comma creates a splice; \"build; winning\" puts a fragment after the semicolon."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "\"Ravi's science fair project... took him two months to build\" and \"it won first prize\" are both independent clauses, so a semicolon can join them. The comma creates a splice. No punctuation reads as \"build it,\" which runs the two together. \"; winning\" leaves a fragment after the semicolon."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u02-s03-mastery-hot-spot",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Two independent clauses (\"Most volcanoes form near the boundaries\" and \"the Hawaiian Islands formed far from any boundary\") require a semicolon, and the interrupter \"however\" inside the second clause needs commas on both sides. Choice B omits the comma after \"however\", and A and D are comma splices."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Two independent clauses need a semicolon, and the interrupting 'however' needs commas on both sides: 'the Hawaiian Islands, however, formed'. Choice B lacks the closing comma, and A and D splice with commas."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u02-s03-mastery-rye-bread",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "\"Usually before nine o'clock\" is a modifying phrase, not a clause, so it attaches with a comma. A semicolon needs a full clause on the right, and \"Which is usually\" creates a fragment."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "'Usually before nine o'clock' is a modifier, not an independent clause, so a semicolon can't introduce it; a comma attaches it. 'Which is usually' as a new sentence is a fragment, and '; and' wrongly pairs a semicolon with a conjunction."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u02-s03-mastery-dog-walkers",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "\"The Ferro twins started a dog-walking business the summer they turned fourteen\" and \"by the time they finished high school, they had a waiting list\" are both independent, so a semicolon goes after \"fourteen\", with a comma after the introductory phrase. Choice B is a comma splice, and D's second semicolon leaves a fragment."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Two independent clauses ('The Ferro twins started...' and 'they had a waiting list') must be joined by a semicolon here, and the introductory phrase 'by the time they finished high school' then takes a comma before 'they'. Choice 1 is a comma splice and choice 3 puts a semicolon after a phrase."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

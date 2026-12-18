@@ -27,7 +27,7 @@ export function HowItWorks() {
       <ol className="mt-12 grid grid-cols-[repeat(auto-fit,minmax(230px,1fr))] border-t-2 border-navy">
         {steps.map(([title, body], i) => (
           <li key={title} className="flex flex-col gap-2.5 pr-6 pt-6">
-            <span className="font-display text-sm font-bold text-blue">{String(i + 1).padStart(2, "0")}</span>
+            <span className="font-display text-sm font-bold text-blue-ink">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="text-[22px] font-bold">{title}</h3>
             <p className="text-[15px] leading-relaxed text-slate">{body}</p>
           </li>
@@ -50,7 +50,7 @@ const exams = [
   {
     name: "ACT",
     to: paths.act,
-    meta: "English, Math and Reading · Science and Writing after launch",
+    meta: "English, Math and Reading · Science and Writing coming soon",
     groups: [
       ["English and Reading", ["Production of Writing", "Conventions of Standard English", "Key Ideas and Details", "Craft and Structure"]],
       ["Math", ["Number and Quantity", "Algebra and Functions", "Geometry", "Statistics and Probability"]],

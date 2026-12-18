@@ -7,7 +7,10 @@ questions (same slugs, same order) with the lesson's current key:
   mcq -> `answer` (choice index), spr -> `spr_answers` (list), other kinds -> `key` (object).
 `agree: true` is only allowed when both solvers' answers match the key (for highlight, every sentence
 a solver picks must be one the key accepts). A disagreement needs notes.
-Prints a per-unit summary: questions, agreed, disagreed.
+A disagreement may carry an optional `resolved: {"by": ..., "note": ...}` once a reviewer has
+adjudicated it (for example, the key is right and a solver slipped); `agree` stays false.
+Prints a per-unit summary: questions, agreed, disagreed, resolved, and how many questions have identical
+solver_a and solver_b work text (a sign the solves weren't independent; reported, not an error).
 """
 import argparse
 import json
@@ -18,6 +21,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 TOP = {"unit_id", "skill_id", "lesson_slug", "questions"}
 QFIELDS = {"slug", "key", "solver_a", "solver_b", "agree", "notes"}
+OPTIONAL = {"resolved"}
 
 
 def lesson_key(q):
@@ -105,15 +109,15 @@ class Check:
             extra = sorted(set(have) - set(want), key=str)
             self.err(where, f"questions don't match the lesson (missing {missing}, extra {extra}, or out of order)")
         by_slug = {q.get("slug"): q for q in lqs}
-        tally = self.summary.setdefault(unit, [0, 0, 0])
+        tally = self.summary.setdefault(unit, [0, 0, 0, 0, 0])
         for sq in sqs:
             if not isinstance(sq, dict):
                 self.err(where, "every question entry must be an object")
                 continue
             slug = sq.get("slug")
             qw = f"{where} {slug}"
-            if set(sq) != QFIELDS:
-                self.err(qw, f"fields must be exactly {sorted(QFIELDS)}")
+            if not QFIELDS <= set(sq) <= QFIELDS | OPTIONAL:
+                self.err(qw, f"fields must be {sorted(QFIELDS)}, plus optionally {sorted(OPTIONAL)}")
                 continue
             lq = by_slug.get(slug)
             if lq is None:
@@ -131,6 +135,9 @@ class Check:
                 self.err(qw, "agree must be true or false and notes a string")
                 continue
             tally[0] += 1
+            wa, wb = (sq[s].get("work") if isinstance(sq[s], dict) else None for s in ("solver_a", "solver_b"))
+            if isinstance(wa, str) and wa.strip() and " ".join(wa.split()) == " ".join(str(wb).split()):
+                tally[3] += 1
             if sq["agree"]:
                 tally[1] += 1
                 ok = all(isinstance(sq[s], dict) and matches(lq.get("kind"), sq[s].get("answer"), key)
@@ -141,6 +148,15 @@ class Check:
                 tally[2] += 1
                 if not sq["notes"].strip():
                     self.err(qw, "a disagreement needs notes")
+            if "resolved" in sq:
+                r = sq["resolved"]
+                if sq["agree"]:
+                    self.err(qw, "resolved is only for disagreements (agree: false)")
+                elif (not isinstance(r, dict) or set(r) != {"by", "note"}
+                      or not all(isinstance(r[k], str) and r[k].strip() for k in ("by", "note"))):
+                    self.err(qw, "resolved must be {by, note} with non-empty text")
+                else:
+                    tally[4] += 1
 
     def run(self):
         files = sorted(self.root.glob("*/solutions/*.json"))
@@ -155,15 +171,16 @@ def main(argv=None):
     a = ap.parse_args(argv)
     c = Check(a.root)
     files = c.run()
-    print(f"{'unit':<16}{'questions':>10}{'agreed':>8}{'disagreed':>11}")
-    for unit, (n, ok, bad) in sorted(c.summary.items()):
-        print(f"{unit:<16}{n:>10}{ok:>8}{bad:>11}")
+    print(f"{'unit':<16}{'questions':>10}{'agreed':>8}{'disagreed':>11}{'resolved':>10}{'same work':>11}")
+    for unit, (n, ok, bad, same, res) in sorted(c.summary.items()):
+        print(f"{unit:<16}{n:>10}{ok:>8}{bad:>11}{res:>10}{same:>11}")
     if c.errors:
         print("\n".join(c.errors))
         print(f"{len(c.errors)} problem(s) in {len(files)} solutions file(s)")
         return 1
-    total = [sum(v[i] for v in c.summary.values()) for i in range(3)]
-    print(f"OK: {len(files)} solutions files, {total[0]} questions, {total[1]} agreed, {total[2]} disagreed")
+    total = [sum(v[i] for v in c.summary.values()) for i in range(5)]
+    print(f"OK: {len(files)} solutions files, {total[0]} questions, {total[1]} agreed, {total[2]} disagreed, "
+          f"{total[4]} resolved, {total[3]} with identical solver work")
     return 0
 
 
