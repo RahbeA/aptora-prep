@@ -179,14 +179,38 @@ All access to skills, prerequisites, question tags and game mappings goes throug
 | `game_skills(game)` | The set of skills a game is mapped to, or `None` if it isn't mapped yet |
 | `clear_cache()` | Drops cached content |
 
-**Today (`SOURCE = "fixtures"`).** `FixtureProvider` reads exact copies of `course-map.csv`, `prerequisites.csv` and `question-skill-map.csv` in `backend/knowledge/fixtures/`.
+**Fixtures.** `FixtureProvider` reads exact copies of `course-map.csv`, `prerequisites.csv` and `question-skill-map.csv` in `backend/knowledge/fixtures/`.
 - `content/` is not in the Docker image, which is why the copies exist.
 - `manage.py sync_knowledge_fixtures` refreshes them, and a test fails if they drift from `content/course-map/`.
 - Question tags join `question-skill-map.csv` (by `Question.slug`) with fields `learning.Question` already has: `difficulty`, `kind`, `choices` and `distractors` (the trap codes).
 - `desmos_able` and `est_seconds` are `None` until K0.
 - Game mappings come from `interactives.csv` once Lane 5 adds it. Until then any non-whole-test course-map skill is accepted.
 
-**After K0 (`SOURCE = "db"`).** `DatabaseProvider` reads the K0 tables and exposes the same attributes. It is a stub today, because it will be written against K0's merged field names. Switching needs no data migration, because rows are keyed on the same codes.
+**Source selection (`SOURCE = "db"`, the default).** `provider()` returns `DatabaseProvider` when K0's schema exists and `import_course_map` has loaded course-map skills. Otherwise it falls back to `FixtureProvider`, which covers a fresh database, the test database and a branch without K0. `SOURCE = "fixtures"` forces the CSVs.
+- The choice and the data are cached per process. Call `content.clear_cache()` (or restart) after an import.
+- Knowledge tests that build questions from CSV slugs force fixtures in `setUpModule`.
+- `tests_db_provider.py` runs only when K0's fields exist. It imports the course map and the A01 crosswalk and checks that the DB provider matches the fixtures exactly:
+  - 271 skills and whole-test flags;
+  - 214 prerequisite edges, with legacy edges ignored;
+  - tags for all 131 A01 questions;
+  - the same prediction.
+
+**`DatabaseProvider` (K0, as merged in #20):**
+
+| Data | Where it comes from |
+|---|---|
+| Skills | `Skill` rows with `code` not null (62 legacy rows have none). Section from `Skill.section_code`, unit from `Skill.domain.code`, whole-test from `Skill.is_whole_test` or `Domain.is_whole_test`. |
+| Prerequisites | `SkillPrerequisite.skill` / `.prerequisite` / `.strength` (DB columns `from_skill_id` / `to_skill_id`), where both ends have a code. The table also holds 41 legacy edges. |
+| Question skill | `Question.map_skill.code`, not `Question.skill` (that stays the legacy app skill) |
+| Secondary skills | `Question.secondary_skills` with a code |
+| Other question tags | `desmos_able`, `est_seconds` (null until Lane 5 tags them; see `est_seconds()`), `test_format` (ACT or SAT, filled from the exam; the fixtures now follow the same rule) |
+| Trap codes | `Question.distractors` |
+| Difficulty | easy/medium/hard, mapped to 2/3/4 |
+| Game mappings | No table exists for `interactives.csv`, so they still come from the fixture copy |
+
+For the recommender, two things still to note:
+- The skill-to-lesson link is `Skill.lesson_slug`.
+- Only videos with `status == "published"` count as available.
 
 ### What K0 must provide (Lane 2)
 

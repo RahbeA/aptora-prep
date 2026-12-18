@@ -3,13 +3,11 @@
 Everything else in `knowledge` calls the functions at the bottom of this file and never reads `learning`
 content tables or the course-map CSVs directly. That keeps the switch to Lane 2's K0 tables to one place.
 
-Today (`SOURCE = "fixtures"`) skills and prerequisites come from copies of the real course-map CSVs in
-`knowledge/fixtures/` (the `content/` folder is not in the Docker image). `manage.py sync_knowledge_fixtures`
-refreshes them and a test fails if they drift. Question tags join `question-skill-map.csv` (by question slug)
-with the fields `learning.Question` already has.
-
-After K0 merges, `DatabaseProvider` reads the K0 tables and `SOURCE` flips to "db". Skill codes are the
-course-map `skill_id` strings in both cases, so no stored knowledge row changes. See docs/knowledge-model.md.
+With `SOURCE = "db"` (the default), `DatabaseProvider` reads Lane 2's K0 tables once `import_course_map`
+has loaded them. Until then (a fresh database, tests, a branch without K0), `FixtureProvider` reads copies of
+the real course-map CSVs in `knowledge/fixtures/` (the `content/` folder is not in the Docker image);
+`manage.py sync_knowledge_fixtures` refreshes them and a test fails if they drift. Skill codes are the
+course-map `skill_id` strings either way, so no stored knowledge row changes. See docs/knowledge-model.md.
 """
 import csv
 from dataclasses import dataclass, field
@@ -20,7 +18,7 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 FIXTURE_FILES = ("course-map.csv", "prerequisites.csv", "question-skill-map.csv")
 OPTIONAL_FIXTURE_FILES = ("interactives.csv",)  # Lane 5's games/simulators map; used once it exists
 
-SOURCE = "fixtures"  # "db" once K0's tables are loaded (import_course_map + apply_skill_crosswalk)
+SOURCE = "db"  # K0's tables when the course map is loaded there, else the fixtures; "fixtures" forces the CSVs
 
 TESTS = ("ACT", "SAT")
 WHOLE_TEST_UNITS = frozenset({"ACT-ENG-U90", "ACT-ENG-U99", "SAT-RW-U90", "SAT-RW-U99"})
@@ -64,7 +62,7 @@ class SkillInfo:
     section: str  # course-map section: ENG, MATH, READ, SCI, RW
     unit_id: str
     title: str
-    is_whole_test: bool | None = None  # None: derived from the unit ID
+    is_whole_test: bool | None = None  # from K0 (Skill.is_whole_test); None: derived from the unit ID
 
     @property
     def whole_test(self):
@@ -157,13 +155,11 @@ class FixtureProvider:
         if not mapped:
             return None
         primary, secondary = mapped
-        info = self.skills.get(primary)
-        typed = question.kind != "mcq" or not question.choices
         return QuestionTags(
             primary=primary,
             secondary=secondary,
             difficulty=_DIFFICULTY.get(question.difficulty, 3),
-            choices=0 if typed else len(question.choices),
+            choices=_choices(question),
             trap_codes=dict(question.distractors or {}),
             desmos_able=None,  # K0 adds Question.desmos_able
             est_seconds=None,  # K0 adds Question.est_seconds
@@ -171,17 +167,116 @@ class FixtureProvider:
         )
 
 
-class DatabaseProvider:
-    """Reads Lane 2's K0 tables. Written in the follow-up PR once K0's field names are merged; the fields it
-    needs are listed in docs/knowledge-model.md ("What K0 must provide"). Same attributes as FixtureProvider."""
+def _choices(question):
+    return 0 if question.kind != "mcq" or not question.choices else len(question.choices)
 
-    def __getattr__(self, name):
-        raise NotImplementedError("knowledge: the K0 database provider lands after K0 merges; keep SOURCE = 'fixtures'.")
+
+class DatabaseProvider:
+    """Reads Lane 2's K0 tables. Same attributes as FixtureProvider.
+
+    - Skills: `Skill` rows with a `code` (legacy rows have none). Section = `Skill.section_code`, unit =
+      `Skill.domain.code`, whole-test = `Skill.is_whole_test` or `Domain.is_whole_test`.
+    - Prerequisites: `SkillPrerequisite(skill, prerequisite, strength)` between course-map skills only (the
+      table also holds legacy edges).
+    - Question tags: the course-map skill is `Question.map_skill.code` (`Question.skill` stays the legacy app
+      skill); secondaries are `Question.secondary_skills` with a code; plus `desmos_able`, `est_seconds` and
+      `test_format` (ACT or SAT).
+    - Game mappings: there is no table for interactives.csv, so they still come from the fixture copy.
+    Data is read once per provider instance; call `clear_cache()` after an import.
+    """
+
+    @staticmethod
+    def available():
+        """True when K0's schema exists and import_course_map has loaded the course map."""
+        from django.db import DatabaseError
+        from learning.models import Skill
+
+        if not any(f.name == "code" for f in Skill._meta.get_fields()):
+            return False
+        try:
+            return Skill.objects.filter(code__isnull=False).exists()
+        except DatabaseError:
+            return False
+
+    @cached_property
+    def skills(self):
+        from learning.models import Skill
+
+        rows = Skill.objects.filter(code__isnull=False).select_related("domain").order_by("code")
+        return {
+            s.code: SkillInfo(s.code, s.test, s.section_code, (s.domain.code or "") if s.domain else "", s.name,
+                              is_whole_test=bool(s.is_whole_test or (s.domain and s.domain.is_whole_test)))
+            for s in rows
+        }
+
+    @cached_property
+    def _codes_by_id(self):
+        from learning.models import Skill
+
+        return dict(Skill.objects.filter(code__isnull=False).values_list("id", "code"))
+
+    @cached_property
+    def prerequisites(self):
+        from learning.models import SkillPrerequisite
+
+        out = {}
+        rows = SkillPrerequisite.objects.filter(skill__code__isnull=False, prerequisite__code__isnull=False)
+        for skill, pre, strength in rows.values_list("skill__code", "prerequisite__code", "strength").order_by("id"):
+            out.setdefault(skill, []).append(Prerequisite(skill, pre, strength))
+        return out
+
+    @cached_property
+    def _secondaries(self):
+        """{question id: (code, ...)} for every question with secondary course-map skills."""
+        from learning.models import Question
+
+        out = {}
+        through = Question.secondary_skills.through.objects.filter(skill__code__isnull=False)
+        for qid, code in through.values_list("question_id", "skill__code").order_by("question_id", "skill__code"):
+            out.setdefault(qid, []).append(code)
+        return {k: tuple(v) for k, v in out.items()}
+
+    @cached_property
+    def _known_questions(self):
+        from learning.models import Question
+
+        return set(Question.all_objects.values_list("id", flat=True))
+
+    def _secondary_for(self, question):
+        if question.pk in self._known_questions:
+            return self._secondaries.get(question.pk, ())
+        return tuple(sorted(question.secondary_skills.filter(code__isnull=False).values_list("code", flat=True)))
+
+    @cached_property
+    def game_skills(self):
+        return FixtureProvider().game_skills
+
+    def question_tags(self, question):
+        primary = self._codes_by_id.get(question.map_skill_id)
+        if primary is None and question.map_skill_id:  # a skill added after this provider loaded
+            primary = type(question).map_skill.field.related_model.objects.filter(
+                pk=question.map_skill_id).values_list("code", flat=True).first()
+        if not primary:
+            return None
+        return QuestionTags(
+            primary=primary,
+            secondary=tuple(s for s in self._secondary_for(question) if s != primary)[:2],
+            difficulty=_DIFFICULTY.get(question.difficulty, 3),
+            choices=_choices(question),
+            trap_codes=dict(question.distractors or {}),
+            desmos_able=question.desmos_able,
+            est_seconds=question.est_seconds or None,
+            test_format=question.test_format or question_exam(question),
+        )
 
 
 @lru_cache(maxsize=1)
 def provider():
-    return DatabaseProvider() if SOURCE == "db" else FixtureProvider()
+    """SOURCE "db": K0's tables once the course map is loaded there, else the fixtures (tests, fresh
+    databases, branches without K0). SOURCE "fixtures": always the fixtures."""
+    if SOURCE == "db" and DatabaseProvider.available():
+        return DatabaseProvider()
+    return FixtureProvider()
 
 
 def clear_cache():
