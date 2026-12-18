@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ChevronRight, Circle, Flame, Map, Play, Snowflake, Target, Zap, type LucideIcon } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, Circle, Flame, Map, Play, Rocket, Snowflake, Target, Zap, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { Ace, type AceAction, type AceMood } from "../../components/Ace";
@@ -124,7 +124,27 @@ function DashboardBody() {
         </ol>
       </section>
 
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-3.5">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-3.5">
+        <Link to={paths.goals} className="flex items-center gap-4 rounded-[20px] border border-line bg-white p-5 text-navy hover:border-slate-300" data-testid="goal-ring-card">
+          <GoalRing minutes={s.today_minutes} goal={s.goal_minutes} />
+          <span className="flex flex-col gap-[3px]">
+            <span className="text-sm font-medium text-slate">Daily goal</span>
+            <span className="font-display text-[17px] font-bold leading-tight">
+              {s.today_minutes >= s.goal_minutes ? "Goal met today" : `${s.goal_minutes - s.today_minutes} min to go`}
+            </span>
+            <span className="text-[13px] text-slate">{s.today_minutes} of {s.goal_minutes} min today{s.streak ? ` · ${s.streak}-day streak` : ""}</span>
+          </span>
+        </Link>
+        <Link to={paths.actillion} className="flex items-center gap-4 rounded-[20px] border border-line bg-white p-5 text-navy hover:border-slate-300" data-testid="actillion-card">
+          <span className="grid size-[72px] shrink-0 place-items-center rounded-full bg-navy text-[#ffc53d]">
+            <Rocket className="size-8" aria-hidden="true" />
+          </span>
+          <span className="flex flex-col gap-[3px]">
+            <span className="text-sm font-medium text-slate">Daily game</span>
+            <span className="font-display text-[17px] font-bold leading-tight">Play today's Actillion</span>
+            <span className="text-[13px] text-slate">7 prompts, 25 seconds each. New puzzle every day.</span>
+          </span>
+        </Link>
         <Link to={paths.courses} className="flex flex-col gap-3 rounded-[20px] border border-line bg-white p-5 text-navy hover:border-slate-300">
           <span className="flex items-center justify-between">
             <span className="text-sm font-medium text-slate">{s.path.label}</span>
@@ -157,6 +177,28 @@ function DashboardBody() {
         )}
       </div>
     </div>
+  );
+}
+
+/** Today's minutes against the daily goal, as a ring. */
+export function GoalRing({ minutes, goal, size = 72 }: { minutes: number; goal: number; size?: number }) {
+  const pct = Math.min(100, Math.round((minutes / Math.max(1, goal)) * 100));
+  const r = 30;
+  const c = 2 * Math.PI * r;
+  const met = pct >= 100;
+  return (
+    <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }} role="img" aria-label={`${minutes} of ${goal} minutes today`}>
+      <svg viewBox="0 0 72 72" className="absolute inset-0 size-full -rotate-90" aria-hidden="true">
+        <circle cx="36" cy="36" r={r} fill="none" strokeWidth="8" className="stroke-[#eef4ff]" />
+        <circle
+          cx="36" cy="36" r={r} fill="none" strokeWidth="8" strokeLinecap="round"
+          className={met ? "stroke-green-600" : "stroke-blue-deep"}
+          strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)}
+          style={{ transition: "stroke-dashoffset 600ms ease" }}
+        />
+      </svg>
+      {met ? <Check className="size-6 text-green-600" strokeWidth={3} aria-hidden="true" /> : <span className="font-display text-sm font-extrabold tabular-nums" aria-hidden="true">{pct}%</span>}
+    </span>
   );
 }
 
