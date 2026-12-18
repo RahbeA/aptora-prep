@@ -239,7 +239,7 @@
       "trap_codes": {
         "0": "off_by_one",
         "1": "partial_step",
-        "2": "wrong_part"
+        "2": "wrong_quantity"
       },
       "explanation": "Row 5 of Pascal's triangle: C(5, 0) to C(5, 5) = 1, 5, 10, 10, 5, 1. Six terms.",
       "feedback": {
@@ -351,7 +351,7 @@
       ],
       "answer": 0,
       "trap_codes": {
-        "1": "wrong_part",
+        "1": "wrong_quantity",
         "2": "partial_step",
         "3": "binomial_power_dropped"
       },
@@ -408,7 +408,7 @@
       "answer": 1,
       "trap_codes": {
         "0": "arithmetic_error",
-        "2": "wrong_part",
+        "2": "wrong_quantity",
         "3": "partial_step"
       },
       "explanation": "x^4 = (x^2)^2, so 2 factors give x^2 and 3 give 1: C(5, 2) = 10. The term is 10x^4.",
@@ -437,7 +437,7 @@
       "trap_codes": {
         "0": "arithmetic_error",
         "1": "partial_step",
-        "3": "wrong_part"
+        "3": "wrong_quantity"
       },
       "explanation": "The coefficient is C(n, 2) = n(n - 1)/2 = 28, so n(n - 1) = 56 and n = 8.",
       "feedback": {
