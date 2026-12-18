@@ -54,6 +54,16 @@ function OnboardingFlow() {
   const update = (patch: Partial<StudyProfile>) => setP((cur) => (cur ? { ...cur, ...patch } : cur));
   const [lead, setLead] = useState<"sat" | "act" | "">("");
   const isAct = p?.exam === "act" || ((p?.exam === "both" || p?.exam === "unsure") && (lead || p?.lead_exam) === "act");
+  // Set when "ACT first" or "SAT first" moved a Both / Not sure student to the other calendar: step 2 shows again.
+  const [releaded, setReleaded] = useState<"" | "sat" | "act">("");
+  /** Step 4's lead choice. If it changes which test's scores and dates apply, reset them (as the exam switch does) and go back to step 2. */
+  const chooseLead = (ex: "sat" | "act") => {
+    setLead(ex);
+    if ((ex === "act") === isAct) return update({ lead_exam: ex });
+    update({ lead_exam: ex, target_score: ex === "act" ? 28 : 1400, current_score: null, test_date: null, test_preset: "" });
+    setReleaded(ex);
+    setStep(2);
+  };
   const needsChoose = p?.exam === "both" || p?.exam === "unsure";
   const dates = data && p ? data.test_dates[isAct ? "act" : "sat"] : [];
   const presets = (data?.presets ?? []).filter((x) => x.exam === (isAct ? "act" : "sat"));
@@ -190,6 +200,11 @@ function OnboardingFlow() {
 
               {step === 2 && (
                 <div className="flex flex-col gap-[22px] rounded-2xl border border-line bg-white p-6">
+                  {releaded && (
+                    <p className="rounded-xl bg-sky px-3.5 py-2.5 text-[15px] text-navy" data-testid="relead-note">
+                      You're starting with the {releaded.toUpperCase()}, so pick your {releaded.toUpperCase()} test date and target score.
+                    </p>
+                  )}
                   <label className="flex flex-col gap-2 text-sm font-semibold">
                     Test date
                     <select className="input" value={dateChoice} onChange={(e) => pickDate(e.target.value)}>
@@ -299,7 +314,7 @@ function OnboardingFlow() {
                     <button
                       key={ex}
                       type="button"
-                      onClick={() => { setLead(ex); update({ lead_exam: ex }); }}
+                      onClick={() => chooseLead(ex)}
                       className="flex cursor-pointer flex-col gap-1.5 rounded-2xl border-2 border-line bg-white p-5 text-left hover:border-blue-deep"
                     >
                       <span className="font-display text-2xl font-extrabold">{ex.toUpperCase()} first</span>

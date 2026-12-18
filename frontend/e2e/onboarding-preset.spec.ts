@@ -44,3 +44,36 @@ test("the Kentucky preset is only offered for the ACT", async ({ page }) => {
   await expect(page.getByLabel("Test date")).toBeVisible({ timeout: 60_000 });
   await expect(page.getByLabel("Test date").locator("option", { hasText: "Kentucky" })).toHaveCount(0);
 });
+
+test("a Both student who sets up the SAT and then picks ACT first can finish", async ({ page }) => {
+  test.setTimeout(120_000);
+  await login(page, "dx1.lead@aptora.test");
+  await page.goto("/app/onboarding?step=2");
+  const date = page.getByLabel("Test date");
+  await expect(date).toBeVisible({ timeout: 60_000 });
+  // Step 2 saves a SAT target and a SAT national date.
+  const satDay = await date.locator("option").nth(1).getAttribute("value");
+  await date.selectOption(satDay!);
+  await expect(page.getByText("1400", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByText("Step 3 of 4")).toBeVisible();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByTestId("choose-first")).toBeVisible();
+
+  // ACT first moves to the ACT calendar: the target, current score and date reset and step 2 shows again.
+  await page.getByRole("button", { name: /ACT first/ }).click();
+  await expect(page.getByText("Step 2 of 4")).toBeVisible();
+  await expect(page.getByTestId("relead-note")).toContainText("ACT");
+  await expect(page.getByText("28", { exact: true })).toBeVisible();
+  await expect(date).toHaveValue("not_booked");
+  await date.selectOption({ label: KY });
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByText("Step 3 of 4")).toBeVisible();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByTestId("dx-intro")).toContainText("About 30 min");
+  await page.getByTestId("skip-dx").click();
+  await expect(page).toHaveURL(/\/app\/dashboard/, { timeout: 60_000 });
+
+  const profile = (await (await page.request.get("/api/learning/profile/")).json()).profile;
+  expect(profile).toMatchObject({ exam: "both", lead_exam: "act", onboarded: true, target_score: 28, test_preset: "ky_state_2027", current_score: null });
+});

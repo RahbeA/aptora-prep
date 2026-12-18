@@ -172,6 +172,18 @@ class SharingTests(Base):
         self.assertEqual(o["test"]["date"], "2027-03-09", "the stored test_date is empty; the preset's day wins")
         self.assertIn("March 9, 2027", str(d))
 
+    def test_parents_see_the_preset_label_before_its_day_is_set(self):
+        StudyProfile.objects.filter(user=self.student).update(exam="act", test_preset="ky_state_2027", test_date=None, target_score=28)
+        link_id = self.connect({k: True for k in ("time", "progress", "tests", "goals", "attention")})
+        self.as_(self.parent)
+        with patch.dict(test_dates.PRESETS["ky_state_2027"], {"date": None}):
+            o = self.client.get(f"/api/family/students/{link_id}/overview/").json()
+            d = self.client.get(f"/api/family/students/{link_id}/detail/").json()
+        self.assertEqual(o["test"]["label"], "Kentucky state ACT, March 2027 (TBC)")
+        self.assertIsNone(o["test"]["date"])
+        self.assertIsNone(o["test"]["days"], "no day count until the day is announced")
+        self.assertIn("Kentucky state ACT, March 2027 (TBC)", d["meta"])
+
     def test_student_changes_sharing_and_disconnects(self):
         link_id = self.connect()
         self.as_(self.student)

@@ -8,6 +8,7 @@ from datetime import date, timedelta
 from django.utils import timezone
 
 from learning.content.games import GAMES
+from learning.content.test_dates import preset_info
 from learning.courses import Learner, course_pct, course_title
 from learning.models import (
     Answer, Attempt, CardState, DailyActivity, Domain, GameRound, LessonProgress, PracticeSession, Section, Skill,
@@ -228,8 +229,13 @@ def overview(link):
             out["score"] = None
 
     day = profile.effective_test_date  # a preset's announced day wins over the stored one
+    preset = preset_info(profile.test_preset)
     if share["goals"] and day and day >= today:
         out["test"] = {"exam_label": exam_label(exam), "date": day.isoformat(), "days": (day - today).days,
+                       "target": profile.target_score}
+    elif share["goals"] and not day and preset:
+        # A preset with no announced day yet (Kentucky state ACT): show its label, never a day count.
+        out["test"] = {"exam_label": exam_label(exam), "date": None, "days": None, "label": preset["label"],
                        "target": profile.target_score}
 
     if share["attention"]:
@@ -249,7 +255,7 @@ def overview(link):
         a = out["attention"][0]
         tips.append({"icon": "compass", "title": f"Check in about {a['name']}.",
                      "text": f"It's {name}'s lowest-accuracy area right now ({a['pct']}% on medium and hard questions)."})
-    elif out.get("test"):
+    elif out.get("test") and out["test"]["date"]:
         t = out["test"]
         when = date.fromisoformat(t["date"])
         tips.append({"icon": "calendar", "title": "Mark test day.",
@@ -274,8 +280,11 @@ def detail(link):
         meta.append(f"Grade {card['grade'].rstrip('thndrs') or card['grade']}")
     if share["goals"]:
         day = profile.effective_test_date
+        preset = preset_info(profile.test_preset)
         if day and day >= today:
             meta.append(f"{exam_label(exam)} on {day:%B} {day.day}, {day.year}")
+        elif not day and preset:
+            meta.append(preset["label"])
         else:
             meta.append(f"Preparing for the {exam_label(exam)}")
         if profile.target_score:

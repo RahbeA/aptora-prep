@@ -143,3 +143,34 @@ class ProfilePresetTests(TestCase):
         self.assertIn("test_date", r.json(), "an ACT-only date isn't a SAT date")
         self.assertEqual(self.post(exam="both", lead_exam="sat").status_code, 200, "Both accepts either calendar")
         self.assertEqual(self.post(school="Central High").status_code, 200, "changes that don't touch the exam aren't rechecked")
+
+    def test_choosing_act_first_after_a_sat_setup_resets_and_finishes(self):
+        # Step 2 saved a SAT target and date for a Both student; "ACT first" at step 4 must still be able to finish.
+        today = timezone.localdate()
+        sat_day = test_dates.upcoming("sat", today)[0]
+        self.assertEqual(self.post(exam="both", target_score=1400, test_preset="national", test_date=sat_day.isoformat()).status_code, 200)
+        r = self.post(lead_exam="act", finish=True)
+        self.assertEqual(r.status_code, 400, "the SAT target can't stand under the ACT")
+        self.assertIn("target_score", r.json())
+        # The app resets the target, current score, date and preset (as an exam switch does) and shows step 2 again.
+        self.assertEqual(self.post(lead_exam="act", target_score=28, current_score=None, test_preset="", test_date=None).status_code, 200)
+        self.assertEqual(self.post(lead_exam="act", target_score=30, test_preset="ky_state_2027", finish=True).status_code, 200)
+        s = self.study()
+        self.assertTrue(s.onboarded)
+        self.assertEqual((s.lead_exam, s.target_score, s.test_preset), ("act", 30, "ky_state_2027"))
+
+    def test_backfill_marks_old_dated_profiles_national(self):
+        from importlib import import_module
+
+        from django.apps import apps
+
+        day = test_dates.upcoming("sat", timezone.localdate())[0]
+        StudyProfile.objects.filter(user=self.user).delete()
+        dated = StudyProfile.objects.create(user=self.user, test_date=day)
+        other = get_user_model().objects.create_user(username="nodate@aptora.test", email="nodate@aptora.test", password="Secret-pass-77")
+        undated = StudyProfile.objects.create(user=other)
+        import_module("learning.migrations.0020_studyprofile_preset_backfill").backfill(apps, None)
+        dated.refresh_from_db()
+        undated.refresh_from_db()
+        self.assertEqual(dated.test_preset, "national")
+        self.assertEqual(undated.test_preset, "", "profiles with no date are left alone")

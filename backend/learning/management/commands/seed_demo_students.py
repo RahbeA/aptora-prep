@@ -23,6 +23,7 @@ DEMO = [
     ("dx1.done@aptora.test", "Done", "student", "act", True),
     ("dx1.skip@aptora.test", "Skip", "student", "act", False),
     ("dx1.both@aptora.test", "Both", "student", "both", False),
+    ("dx1.lead@aptora.test", "Lead", "student", "both", False),  # e2e: "ACT first" after a SAT setup
     ("dx1.sat@aptora.test", "Sat", "student", "sat", False),
     ("dx1.parent@aptora.test", "Pat", "parent", None, False),
 ]
