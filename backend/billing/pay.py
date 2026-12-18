@@ -1,5 +1,8 @@
 """B2: ask a parent to pay. A student makes a link with a short note; a signed-in parent opens it and
-pays through Checkout; the verified webhook then gives that student Pro (billing/webhooks.py)."""
+pays through Checkout; the verified webhook then gives that student Pro (billing/webhooks.py).
+
+The parent doesn't need a family connection (ParentLink) to pay, and paying creates none. Unlinking later never
+cancels the subscription: only the payer canceling it, or either account being deleted, ends it (Rahbe, Dec 18)."""
 import hashlib
 import re
 import secrets

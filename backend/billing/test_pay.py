@@ -58,6 +58,52 @@ class PayTests(Base):
         self.hook(cs)
         return self.hook(paid_event(self.user, parent, req, eid=f"evt_{sub_id}", customer=customer, sub_id=sub_id)).json()["result"]
 
+    # Rahbe's Dec 18 decision: a parent can pay through a student's pay link without being connected first,
+    # and unlinking never cancels the subscription (it keeps going until the payer cancels it).
+    def links(self):
+        from family.models import ParentLink
+
+        return ParentLink.objects.filter(parent=self.parent, student=self.user)
+
+    def test_an_unconnected_parent_can_pay_and_paying_connects_nobody(self):
+        self.assertFalse(self.links().exists())
+        token = self.ask()
+        d = self.preview(token, self.parent).json()
+        self.assertTrue(d["can_pay"])
+        self.assertEqual(d["student"], "Sam")
+        res = self.checkout(token, self.parent)
+        self.assertEqual(res.status_code, 200, res.content)
+        self.assertEqual(self.parent_paid(PayRequest.objects.get()), "applied")
+        self.assertTrue(has_pro(self.user))
+        self.assertFalse(self.links().exists())  # paying shares nothing: no connection is made
+        self.c.force_login(self.parent)
+        d = self.c.get("/api/billing/").json()
+        self.assertEqual(([p["name"] for p in d["paying_for"]], d["can_manage"]), (["Sam"], True))
+        self.assertEqual(self.c.get("/api/family/students/").json()["links"], [])  # and no progress to see
+
+    def test_unlinking_from_either_side_never_cancels(self):
+        from family.models import ParentLink
+
+        token = self.ask()
+        self.checkout(token, self.parent)
+        self.parent_paid(PayRequest.objects.get())
+        for who in ("parent", "student"):
+            link = ParentLink.objects.create(parent=self.parent, student=self.user, email=self.user.email,
+                                             student_name="Sam", status=ParentLink.Status.ACTIVE)
+            if who == "parent":
+                self.c.force_login(self.parent)
+                res = self.c.post(f"/api/family/students/{link.pk}/remove/", {}, format="json")
+            else:
+                self.c.force_login(self.user)
+                res = self.c.post(f"/api/family/parents/{link.pk}/disconnect/", {}, format="json")
+            self.assertEqual(res.status_code, 200, (who, res.content))
+            link.refresh_from_db()
+            self.assertEqual(link.status, ParentLink.Status.ENDED, who)
+            sub = Subscription.objects.get(user=self.user)
+            self.assertEqual((sub.status, sub.payer), ("active", self.parent), who)
+            self.assertTrue(has_pro(self.user), who)
+        self.assertEqual(self.stripe.made("DELETE", "subscriptions/sub_1"), [])  # Stripe was never asked to cancel
+
     def test_student_makes_a_link_with_a_note_and_only_the_hash_is_stored(self):
         token = self.ask()
         req = PayRequest.objects.get()
@@ -333,3 +379,4 @@ class PayRound3Tests(Base):
         self.c.force_login(self.user)
         self.assertEqual(self.c.post("/api/billing/ask/", {"cancel": True}, format="json").status_code, 502)
         self.assertEqual(PayRequest.objects.get().status, PayRequest.Status.OPEN)
+
