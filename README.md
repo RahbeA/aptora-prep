@@ -179,7 +179,7 @@ is `same-origin-allow-popups` so the Google popup can report back.
 - **Search** (`/api/learning/search/?q=`) covers lessons, skills, practice questions and flashcards.
 - **Download my data** returns JSON of everything stored for the account. **Delete account** needs the password and removes everything.
 - **Parents** (`backend/family/`): a parent invites a student's email; the student accepts in Settings and picks what to share (time, progress, tests, goals, attention). Every parent view checks those choices. Tutor chats, notes and individual answers are never exposed.
-- **Scheduled emails**: run `python manage.py send_digests` once a day (for example a Railway cron service at 6 PM Eastern, same image and variables, start command `python manage.py send_digests`). It sends Sunday weekly reports, the monthly report on the 1st, student weekly emails and 2-day streak alerts, and never sends the same one twice. Set `SITE_URL` so links in these emails point at your domain.
+- **Scheduled jobs**: two Railway cron services run `deploy/cron.sh digests` (daily `send_digests`: Sunday weekly reports, the monthly report on the 1st, student weekly emails, 2-day streak alerts) and `deploy/cron.sh actillion` (`actillion_nightly`, then `actillion_generate --days 21`). Every job is safe to run twice. Setup, schedules (UTC) and checks: [`docs/scheduled-jobs.md`](docs/scheduled-jobs.md). Set `SITE_URL` so links in emails point at your domain.
 - Payments aren't wired up yet; Subscription sections say the account is on the free plan.
 
 ## Admin console (/ops)

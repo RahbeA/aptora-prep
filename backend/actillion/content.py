@@ -123,7 +123,7 @@ def fill_calendar(start: dt.date, days: int, log=print) -> list[Puzzle]:
     made = []
     for i in range(days):
         day = start + dt.timedelta(days=i)
-        puzzle = build_day(day, log=log)
+        puzzle = build_day(day, log=log)  # @transaction.atomic: a day is scheduled completely or not at all
         if puzzle:
             made.append(puzzle)
             texts = " | ".join(s.prompt.text for s in puzzle.slots.select_related("prompt"))
