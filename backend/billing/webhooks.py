@@ -34,7 +34,7 @@ class MustRetry(Exception):
 
 
 def _user_id(obj):
-    meta = obj.get("metadata") or {}
+    meta = stripe_api.metadata(obj)
     raw = meta.get("user_id") or obj.get("client_reference_id")
     return int(raw) if isinstance(raw, str) and raw.isdigit() else None
 
@@ -78,7 +78,7 @@ def _price(sub):
 
 
 def _meta_id(obj, key):
-    raw = (obj.get("metadata") or {}).get(key)
+    raw = stripe_api.metadata(obj).get(key)
     return int(raw) if isinstance(raw, str) and raw.isdigit() else None
 
 
@@ -222,8 +222,9 @@ def _checkout(kind, obj):
         # never be replaced, and Checkout would refuse this user for good.
         gone = EndedSubscription.objects.filter(stripe_subscription_id=sub_id).exists()
         row.stripe_subscription_id, row.status, row.last_event_at = sub_id, "canceled" if gone else "", 0
+        row.price = None  # the ended subscription's price; the new one's comes with its own events
         if gone:
-            row.current_period_end, row.cancel_at_period_end, row.price = None, False, None
+            row.current_period_end, row.cancel_at_period_end = None, False
         row.payer = None  # whoever paid for the ended one; the new Checkout says who pays now
         _set_payer(row, obj)
     row.save()

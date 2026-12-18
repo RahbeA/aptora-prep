@@ -1086,6 +1086,25 @@ class Round6Tests(Base):
         self.hook(sub_event(self.user, eid="evt_2", created=int(time.time()) + 1))
         self.assertEqual(self.c.get("/api/billing/").json()["subscribed_price"]["amount"], 1500)
 
+    def test_metadata_that_is_not_an_object_is_ignored_not_a_500(self):
+        for bad in ("aptora", ["x"], 5, True):
+            ev = sub_event(self.user, eid=f"m{bad!r}")
+            ev["data"]["object"]["metadata"] = bad
+            res = self.hook(ev)
+            self.assertEqual((res.status_code, res.json()["result"]), (200, "ignored"), repr(bad))
+        self.assertEqual(stripe_api.metadata({"metadata": "x"}), {})
+        self.assertEqual(stripe_api.metadata("x"), {})
+
+    def test_a_new_subscription_at_checkout_never_shows_the_old_price(self):
+        now = int(time.time())
+        ev = sub_event(self.user, eid="a", created=now, new_shape=True)
+        ev["data"]["object"]["items"]["data"][0]["price"] = {"unit_amount": 1500, "currency": "usd", "recurring": {"interval": "month"}}
+        self.hook(ev)
+        self.hook(sub_event(self.user, eid="b", created=now + 1, kind="customer.subscription.deleted", status="canceled"))
+        self.hook(self.completed("sub_2", "cs_new"))
+        row = Subscription.objects.get(user=self.user)
+        self.assertEqual((row.stripe_subscription_id, row.price), ("sub_2", None))
+
     def test_no_subscribed_price_on_the_free_plan(self):
         self.c.force_login(self.user)
         self.assertIsNone(self.c.get("/api/billing/").json()["subscribed_price"])

@@ -43,7 +43,7 @@ def cancel_subscription(sub_id: str) -> bool:
 
 def _concerns(stripe_sub, user) -> bool:
     """A listed subscription is this user's to cancel unless its metadata names someone else."""
-    meta = stripe_sub.get("metadata") or {}
+    meta = stripe_api.metadata(stripe_sub)
     named = {str(meta.get("user_id") or ""), str(meta.get("payer_id") or "")} - {""}
     return not named or str(user.pk) in named
 
