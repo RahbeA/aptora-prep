@@ -1,0 +1,516 @@
+{
+  "slug": "act-math-quadratic-and-polynomial-inequalities",
+  "title": "Quadratic and polynomial inequalities",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U02",
+  "skill_ids": [
+    "ACT-MATH-U02-S09"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "ACT-MATH-U02-S09-EXP-01",
+    "ACT-MATH-U02-S09-DESMOS-01",
+    "ACT-MATH-U02-S09-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Same roots, opposite answers.",
+      "code": "between_outside_swap",
+      "body": "x^2 - 3x - 40 > 0 factors as (x - 8)(x + 5) > 0. The roots are -5 and 8, but the answer isn't automatically between them. For an upward parabola, y > 0 happens outside the roots.",
+      "wrong": [
+        {
+          "m": "(x - 8)(x + 5) > 0"
+        },
+        {
+          "m": "-5 < x < 8",
+          "note": "that's where it's negative"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "test x = 0: (-8)(5) = -40, not > 0"
+        },
+        {
+          "m": "so x < -5 or x > 8"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Find the roots",
+          "d": "they split the number line"
+        },
+        {
+          "t": "Test one point",
+          "d": "in each region, or picture the parabola"
+        },
+        {
+          "t": "Endpoints",
+          "d": "include them only for <= or >="
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Find the roots, then pick the regions.",
+      "body": [
+        "**Step 1:** move everything to one side so the other side is 0, then factor.",
+        "**Step 2:** the roots split the number line into regions. The sign stays the same inside each region.",
+        "**Step 3:** test one number in each region (or use the parabola's shape) and keep the regions that fit.",
+        "**Upward parabola** (positive x^2 coefficient): < 0 between the roots, > 0 outside them.",
+        "**Negative leading coefficient:** multiply by -1 first and flip the inequality sign.",
+        "**Endpoints:** < and > leave out the roots; <= and >= include them. No real roots means the sign never changes."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Quadratic and polynomial inequalities",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S09-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Get 0 on one side and factor.",
+        "Roots split the number line.",
+        "Test a point in each region.",
+        "Upward parabola: below zero between the roots."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Between the roots.",
+      "setup": {
+        "quote": "Which describes all solutions of x^2 + 2x - 35 <= 0?\nA. -7 <= x <= 5\nB. x <= -7 or x >= 5\nC. -5 <= x <= 7\nD. -7 < x < 5"
+      },
+      "steps": [
+        {
+          "t": "Factor.",
+          "m": "(x + 7)(x - 5) <= 0, roots -7 and 5"
+        },
+        {
+          "t": "Upward parabola: at or below zero between the roots.",
+          "m": "test x = 0: -35 <= 0, true"
+        },
+        {
+          "t": "Include the roots for <=.",
+          "m": "-7 <= x <= 5"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "B is where it's at or above zero. C flips the root signs. D drops the endpoints."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Counting integers.",
+      "setup": {
+        "quote": "How many integers satisfy x^2 - 8x + 7 < 0?\nA. 7\nB. 5\nC. 6\nD. 4"
+      },
+      "steps": [
+        {
+          "t": "Factor.",
+          "m": "(x - 1)(x - 7) < 0, roots 1 and 7"
+        },
+        {
+          "t": "Negative between the roots.",
+          "m": "1 < x < 7"
+        },
+        {
+          "t": "List the integers.",
+          "m": "2, 3, 4, 5, 6: five of them"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "7 includes both roots. 6 includes one root. 4 misses one."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Read an inequality off a graph",
+      "prompt": "Graph y = x^2 - 3x - 40 and find where it is above the x-axis.",
+      "expressions": [],
+      "viewport": {
+        "xmin": -10,
+        "xmax": 12,
+        "ymin": -50,
+        "ymax": 30
+      },
+      "steps": [
+        "Line 1: type y=x^2-3x-40.",
+        "Click the two points where the graph crosses the x-axis.",
+        "The graph is above the x-axis to the left of the first point and to the right of the second. Click the right-hand crossing to check it."
+      ],
+      "check": {
+        "type": "point",
+        "answer": [
+          8,
+          0
+        ]
+      },
+      "when_faster": "Graphing is faster for a polynomial that's hard to factor or has three or more roots; for a quadratic that factors easily, factoring and testing a point is quicker."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Quadratic and polynomial inequalities, the Desmos way",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S09-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Graph the polynomial with 0 on the other side.",
+        "Find the x-intercepts.",
+        "Above the axis means > 0; below means < 0.",
+        "Check the endpoints against the symbol."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Quadratic and polynomial inequalities: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S09-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Get 0 on one side.",
+        "Factor and find the roots.",
+        "Test a point in each region.",
+        "Write the regions with the right endpoints."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s09-check-between"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s09-check-greatest"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s09-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s09-check-fix"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Polynomial inequalities check",
+      "skills": [
+        "ACT-MATH-U02-S09"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Polynomial inequalities",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Set up",
+              "d": "0 on one side, then factor"
+            },
+            {
+              "t": "Regions",
+              "d": "roots split the line; test one point in each"
+            },
+            {
+              "t": "Upward parabola",
+              "d": "< 0 between roots; > 0 outside"
+            },
+            {
+              "t": "Negative leading term",
+              "d": "multiply by -1 and flip the sign"
+            },
+            {
+              "t": "Endpoints",
+              "d": "included only for <= or >="
+            },
+            {
+              "t": "No real roots",
+              "d": "the sign is the same for every x"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U02-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s09-check-between",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "What is the solution set of x^2 - 9x + 14 < 0?",
+      "choices": [
+        "x < 2 or x > 7",
+        "2 < x < 7",
+        "-7 < x < -2",
+        "2 <= x <= 7"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "between_outside_swap",
+        "2": "sign_error",
+        "3": "wrong_condition"
+      },
+      "explanation": "(x - 2)(x - 7) < 0. The parabola opens up, so it is negative between the roots: 2 < x < 7.",
+      "feedback": {
+        "0": "That's where the expression is positive. Test x = 3: 9 - 27 + 14 = -4 < 0.",
+        "2": "The roots are 2 and 7, from x - 2 = 0 and x - 7 = 0.",
+        "3": "At x = 2 the expression equals 0, and 0 < 0 is false. Use strict inequalities."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s09-check-greatest",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "What is the greatest integer x that satisfies x^2 - 3x - 28 <= 0? Enter a number.",
+      "explanation": "(x - 7)(x + 4) <= 0 gives -4 <= x <= 7. The greatest integer is 7.",
+      "spr_answers": [
+        "7"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s09-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each inequality with its solution.",
+      "explanation": "x^2 > 49 when |x| > 7. x^2 <= 49 when -7 <= x <= 7. A square is never negative, so x^2 < -49 has no real solution.",
+      "data": {
+        "left": [
+          "x^2 > 49",
+          "x^2 <= 49",
+          "x^2 < -49"
+        ],
+        "right": [
+          "no real solution",
+          "x < -7 or x > 7",
+          "-7 <= x <= 7",
+          "x > 7"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s09-check-fix",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A student solved x^2 - 5x - 14 >= 0. Tap the mistake and pick the fix.",
+      "explanation": "Test x = 0: -14 >= 0 is false, so the middle region is out. The answer is x <= -2 or x >= 7.",
+      "data": {
+        "segments": [
+          "(x - 7)(x + 2) >= 0, so ",
+          "-2 <= x <= 7"
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "-2 <= x <= 7",
+            "x <= -2 or x >= 7",
+            "x <= -7 or x >= 2"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "between_outside_swap"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s09-m-negative",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "What is the solution set of -x^2 + 5x + 6 > 0?",
+      "choices": [
+        "x < -1 or x > 6",
+        "-6 < x < 1",
+        "-1 < x < 6",
+        "x > 6"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "inequality_flip",
+        "1": "sign_error",
+        "3": "partial_step"
+      },
+      "explanation": "Multiply by -1 and flip: x^2 - 5x - 6 < 0, so (x - 6)(x + 1) < 0 and -1 < x < 6.",
+      "feedback": {
+        "0": "Multiplying by -1 flips > to <. Test x = 0: 6 > 0 is true, so 0 must be in the answer.",
+        "1": "The roots are 6 and -1, not -6 and 1.",
+        "3": "Test x = 7: -49 + 35 + 6 = -8, not > 0."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s09-m-cubic",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "What is the solution set of x(x - 3)(x + 2) > 0?",
+      "choices": [
+        "x > 3",
+        "x < -2 or 0 < x < 3",
+        "-2 < x < 3",
+        "-2 < x < 0 or x > 3"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "sign_error",
+        "2": "wrong_condition"
+      },
+      "explanation": "Roots -2, 0 and 3. Test x = 4: positive. x = 1: (1)(-2)(3) < 0. x = -1: (-1)(-4)(1) > 0. x = -3: negative. So -2 < x < 0 or x > 3.",
+      "feedback": {
+        "0": "x = -1 also works: (-1)(-4)(1) = 4 > 0.",
+        "1": "Those are the regions where the product is negative.",
+        "2": "x = 1 gives (1)(-2)(3) = -6, which isn't > 0."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s09-m-height",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "A ball's height, in meters, t seconds after it is thrown is h = -5t^2 + 30t. For how many seconds is the ball higher than 40 meters? Enter a number.",
+      "explanation": "-5t^2 + 30t > 40 becomes t^2 - 6t + 8 < 0, so (t - 2)(t - 4) < 0 and 2 < t < 4. That's 2 seconds.",
+      "spr_answers": [
+        "2"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s09-m-always",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "For which value of c is x^2 + 6x + c > 0 true for every real number x?",
+      "choices": [
+        "c = 10",
+        "c = 9",
+        "c = 8",
+        "c = -10"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_condition",
+        "2": "arithmetic_error",
+        "3": "sign_error"
+      },
+      "explanation": "The parabola must stay above the x-axis, so it needs no real roots: 36 - 4c < 0, so c > 9. Only c = 10 works.",
+      "feedback": {
+        "1": "With c = 9, x^2 + 6x + 9 = (x + 3)^2, which equals 0 at x = -3, and 0 > 0 is false.",
+        "2": "With c = 8, (x + 2)(x + 4) is negative at x = -3.",
+        "3": "With c = -10 the parabola dips below the axis, for example at x = 0."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s09-m-count",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "How many integers x satisfy x^2 < 20? Enter a number.",
+      "explanation": "x^2 < 20 holds for -4, -3, ..., 3, 4, since 4^2 = 16 < 20 but 5^2 = 25. That's 9 integers.",
+      "spr_answers": [
+        "9"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "First step for a polynomial inequality",
+      "back": "Get 0 on one side and factor"
+    },
+    {
+      "front": "Upward parabola < 0",
+      "back": "Between the roots"
+    },
+    {
+      "front": "Upward parabola > 0",
+      "back": "Outside the roots"
+    },
+    {
+      "front": "Leading coefficient negative",
+      "back": "Multiply by -1 and flip the inequality"
+    },
+    {
+      "front": "Positive for every x",
+      "back": "Upward parabola with no real roots"
+    }
+  ]
+}
