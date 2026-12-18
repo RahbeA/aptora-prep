@@ -112,3 +112,9 @@ class NoGateWhileBillingIsOffTests(FullTestGatingTests):
     # The gated cases above don't apply here.
     test_free_gets_one_full_test_then_an_upgrade_prompt = None
     test_a_paid_subscription_counts_as_pro_and_a_lapsed_one_does_not = None
+
+
+class NoGateWithALiveKeyNotYetAllowedTests(NoGateWhileBillingIsOffTests):
+    """A live key without STRIPE_LIVE_OK=1 isn't usable (stripe_api.key_allowed), so billing is still off."""
+
+    env = {"STRIPE_SECRET_KEY": "sk_live_placeholder", "STRIPE_WEBHOOK_SECRET": "whsec_gate", "STRIPE_LIVE_OK": ""}

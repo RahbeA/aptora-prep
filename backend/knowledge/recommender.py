@@ -48,7 +48,7 @@ ACT_RUNNER_URL = "/api/learning/act-tests/"  # T1's runner; full-length picks sw
 APP_SECTION = {("ACT", "ENG"): "act-english", ("ACT", "MATH"): "act-math", ("ACT", "READ"): "act-reading",
                ("ACT", "SCI"): "act-science", ("SAT", "RW"): "sat-rw", ("SAT", "MATH"): "sat-math"}
 SECTION_NAME = {"ENG": "English", "MATH": "Math", "READ": "Reading", "SCI": "Science", "RW": "Reading and Writing"}
-KIND_ORDER = ("diagnostic", "full_length", "strategy", "review", "timed_set", "lesson", "video", "simulator", "game",
+KIND_ORDER = ("diagnostic", "full_length", "section_test", "strategy", "review", "timed_set", "lesson", "video", "simulator", "game",
               "practice")
 
 
@@ -184,15 +184,19 @@ def _full_length(ctx):
     from billing.gating import full_test_gated
 
     if full_test_gated(ctx.user):
-        # Free plan, free full test used: a timed section test is what they can start. Same slot, so the plan
-        # still treats it as the day's test practice.
+        # Free plan, free full test used: suggest a timed section test instead. Not a gate (ranked() adds it
+        # among the other picks, so lessons and practice still fill the plan), and not again for
+        # FULL_LENGTH_EVERY_DAYS after one is submitted.
+        recent = Attempt.objects.filter(
+            user=ctx.user, kind=Attempt.Kind.SECTION, exam="act", status=Attempt.Status.SUBMITTED,
+            submitted_at__gte=timezone.now() - timedelta(days=FULL_LENGTH_EVERY_DAYS)).exists()
         sections = [fs for fs in form.form_sections.select_related("section").order_by("order")
                     if fs.section.slug in predictor.SECTIONS]
-        if not sections:
+        if recent or not sections:
             return None
-        return Pick("full_length", "Take a timed ACT section test",
+        return Pick("section_test", "Take a timed ACT section test",
                     f"Your ACT is in {_plural(ctx.days_left, 'day')}. A timed section test keeps you practicing at test pace.",
-                    sections[0].time_minutes or None, "/app/act-tests")
+                    sections[0].time_minutes or None, "/app/act-tests", extra={"priority": 1})
     minutes = sum(fs.time_minutes for fs in form.form_sections.select_related("section")
                   if fs.section.slug in predictor.SECTIONS) or None
     days = _plural(ctx.days_left, "day")
@@ -674,9 +678,12 @@ def _coming_soon(ctx, pick):
 def ranked(user, today=None):
     """(context, basis, [Pick, ...] best first). Diagnostic and full-length gates come first when they apply."""
     ctx = context(user, today)
+    suggestion = None
     for gate in (_diagnostic, _full_length):
         pick = gate(ctx)
-        if pick:
+        if pick and pick.kind == "section_test":
+            suggestion = pick  # a free student's stand-in for the full test: ranked with the rest, never a gate
+        elif pick:
             return ctx, None, [pick]
     known = p_known_map(user)
     gain, pace_gain, basis = _gain_functions(ctx, known)
@@ -696,6 +703,8 @@ def ranked(user, today=None):
         if extra:
             extra.points = None  # their value isn't a skill's points; the sentence carries the why
             picks.append(extra)
+    if suggestion:
+        picks.append(suggestion)
     picks = [p for p in picks if not _coming_soon(ctx, p)]
     for pick in picks:
         pick.fits = pick.minutes is None or pick.minutes <= ctx.slot

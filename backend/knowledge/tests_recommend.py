@@ -423,7 +423,7 @@ class FullLengthTests(TestCase):
         on = {"STRIPE_SECRET_KEY": "sk_test_r", "STRIPE_WEBHOOK_SECRET": "whsec_r"}
         with mock.patch.dict("os.environ", on):
             pick = recommender.next_up(self.u)["pick"]
-            self.assertEqual((pick["kind"], pick["to"], pick["minutes"]), ("full_length", "/app/act-tests", 35))
+            self.assertEqual((pick["kind"], pick["to"], pick["minutes"]), ("section_test", "/app/act-tests", 35))
             self.assertEqual(pick["title"], "Take a timed ACT section test")
             Profile.objects.filter(user=self.u).update(founding_100=True)  # Pro: the full test again
             fresh = type(self.u).objects.get(pk=self.u.pk)
@@ -432,6 +432,30 @@ class FullLengthTests(TestCase):
         with mock.patch.dict("os.environ", {"STRIPE_SECRET_KEY": "", "STRIPE_WEBHOOK_SECRET": ""}):
             fresh = type(self.u).objects.get(pk=self.u.pk)
             self.assertEqual(recommender.next_up(fresh)["pick"]["title"], "Take a full ACT practice test")  # billing off
+
+    @patch.object(recommender, "runner_live", return_value=True)
+    def test_the_section_test_suggestion_never_takes_over_the_plan(self, _live):
+        """Unlike the full test it stands in for, it's not a gate: lessons and practice still fill the day, and
+        once a section test is submitted it isn't suggested again for FULL_LENGTH_EVERY_DAYS."""
+        from unittest import mock
+
+        from . import plan
+
+        done = Attempt.objects.create(user=self.u, exam="act", kind=Attempt.Kind.FULL_LENGTH, time_limit=1, time_left=0,
+                                      status=Attempt.Status.SUBMITTED)
+        Attempt.objects.filter(pk=done.pk).update(submitted_at=timezone.now() - timedelta(days=20))
+        StudyProfile.objects.filter(user=self.u).update(daily_minutes=60)
+        lesson = recommender.Pick("lesson", "A lesson", "why", 10, "/app/lessons/x", skill="ENG.X", value=1.0,
+                                  extra={"own_points": 0.5, "p": 0.3})
+        on = {"STRIPE_SECRET_KEY": "sk_test_r", "STRIPE_WEBHOOK_SECRET": "whsec_r"}
+        with mock.patch.dict("os.environ", on), patch.object(recommender, "_skill_picks", side_effect=lambda *a: [lesson]):
+            items = plan.build(self.u)["items"]
+            self.assertEqual([i["kind"] for i in items][:2], ["section_test", "lesson"])
+            sec = Attempt.objects.create(user=self.u, exam="act", kind=Attempt.Kind.SECTION, time_limit=1, time_left=0,
+                                         status=Attempt.Status.SUBMITTED)
+            Attempt.objects.filter(pk=sec.pk).update(submitted_at=timezone.now() - timedelta(days=3))
+            self.assertEqual([i["kind"] for i in plan.build(self.u)["items"]][:1], ["lesson"])
+            self.assertNotIn("section_test", [i["kind"] for i in plan.build(self.u)["items"]])
 
     def test_sat_students_never_get_the_act_runner(self):
         u = student("sat@example.com", exam="sat", test_in=30)

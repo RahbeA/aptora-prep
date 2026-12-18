@@ -46,15 +46,18 @@ function Catalog() {
   if (error) return <ErrorState title="Couldn't load the practice tests" onRetry={reload} />;
   if (!data) return <CardSkeleton />;
   // Never locked while Pro can't be bought: "Upgrade" would lead to "Paid plans aren't available yet".
-  const locked = data.access.available && (needsPro || !data.access.can_start_full);
+  // A pro_required reply is the server's word, so it locks even if the loaded access is stale.
+  const locked = needsPro || (data.access.available && !data.access.can_start_full);
   const start = async (form: string, section?: ActTestSectionKey) => {
     setBusy(`${form}:${section || "full"}`);
     try {
       const { id } = await learning.actTestStart(form, section);
       navigate(paths.actTest(id));
     } catch (e) {
-      if (e instanceof ApiError && e.status === 403 && e.fields.code === "pro_required") setNeedsPro(true);
-      else toast.show({ tone: "dark", text: "Couldn't start the test. Try again." });
+      if (e instanceof ApiError && e.status === 403 && e.fields.code === "pro_required") {
+        setNeedsPro(true);
+        reload(); // fresh access counts, so the lock and the note match the server
+      } else toast.show({ tone: "dark", text: "Couldn't start the test. Try again." });
       setBusy("");
     }
   };
