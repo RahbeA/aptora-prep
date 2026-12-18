@@ -14,6 +14,7 @@ from django.utils import timezone
 from rest_framework.response import Response
 
 from config.parsing import ascii_int
+from .analytics import FIRST_DAY, LAST_DAY, BadRange
 from .audit import record
 from .auth_views import end_sessions, session_payload
 from .core import OpsView, OwnerView
@@ -178,6 +179,8 @@ def filtered(params):
                 d = datetime.fromisoformat(params[key]).date()
             except ValueError:
                 continue
+            if not FIRST_DAY <= d <= LAST_DAY:
+                raise BadRange(f"Dates must be between {FIRST_DAY} and {LAST_DAY}.")
             if key == "to":
                 d += timedelta(days=1)
             qs = qs.filter(**{f"at__{op}": timezone.make_aware(datetime.combine(d, datetime.min.time()))})
@@ -187,7 +190,10 @@ def filtered(params):
 class AuditView(OpsView):
     def get(self, request):
         p = request.query_params
-        qs = filtered(p)
+        try:
+            qs = filtered(p)
+        except BadRange as e:
+            return Response({"detail": str(e)}, status=400)
         pinned = set(AuditPin.objects.filter(admin=self.admin).values_list("event_id", flat=True))
         if p.get("format") == "csv":
             buf = io.StringIO()

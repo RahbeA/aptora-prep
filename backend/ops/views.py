@@ -14,7 +14,10 @@ User = get_user_model()
 
 class AnalyticsView(OpsView):
     def get(self, request):
-        return Response(analytics.payload(request.query_params))
+        try:
+            return Response(analytics.payload(request.query_params))
+        except analytics.BadRange as e:
+            return Response({"detail": str(e)}, status=400)
 
 
 class GlobalSearchView(OpsView):
