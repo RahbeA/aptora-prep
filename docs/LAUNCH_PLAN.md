@@ -349,3 +349,5 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · decision · — · 'The racing game' at launch is Kart Race; the games catalog lists A or B, Beat Ace and Kart Race first, with the daily game pick kept stable (orchestrator).
 - 2026-12-18 · CI-fix · #98 · Fixed red course-ui: ProviderFallbackTests stub DatabaseProvider.load so they stay database-free (reviewed by orchestrator: one test file, CI green).
 - 2026-12-18 · decision · — · billing.inactive_payer is audited once per (subscription, status) state, so a mid-subscription suspension is still flagged (orchestrator).
+- 2026-12-18 · L1-act-eng · #64 · 21 ACT English draft lessons; content review 55/55 sampled keys matched; lesson validators now run in the normal test suite.
+- 2026-12-18 · decision · — · Trap codes must fit the lesson's test and section; a validator warning lands first and becomes an error once open lesson PRs are clean (orchestrator).
