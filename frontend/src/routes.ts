@@ -190,7 +190,7 @@ export const pageMeta: Record<string, PageMeta> = {
         },
       }),
   [paths.sat]: {
-    description: "Aptora's SAT course covers Reading and Writing and Math, organized by the skills the digital SAT tests, with lessons, practice and mastery tracking.",
+    description: "Aptora's SAT course covers Reading and Writing and Math, organized by the skills the digital SAT tests, with a diagnostic, practice and mastery tracking. SAT lessons come after launch.",
   },
   [paths.act]: {
     description: "Aptora's ACT course covers English, Math and Reading, organized by the skills the ACT tests, with lessons, practice and mastery tracking.",

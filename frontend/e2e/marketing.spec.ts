@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 // Launch pricing and copy on the public pages (P1). No backend needed.
 const KY = "Every Kentucky public junior takes the ACT in March 2027";
-const pages = ["/", "/pricing", "/preview/home", "/faq", "/parents", "/about", "/act", "/sat"];
+const pages = ["/", "/pricing", "/preview/home", "/faq", "/parents", "/about", "/act", "/sat", "/blog", "/diagnostics", "/no-such-page"];
 // Claims that were on these pages and don't match the code (P1, P1b). Matched on whole words against the page text,
 // after removing the true sentences below, so honest copy ("There's no free trial") never trips them.
 const allowed = [/there's no free trial/gi, /is there a free trial\?/gi, /no (free )?trial/gi];
@@ -13,11 +13,25 @@ const falseClaims: RegExp[] = [
   /\bnext week's plan\b/i, /\bAptora username\b/i, /\bMost students choose\b/i, /\brefund/i, /\$19\b|\$29\b/,
 ];
 
-async function expectNoFalseClaims(page: Page) {
+/** Every text node in the body, joined with spaces so words in neighbouring elements stay apart (textContent
+ * glues them, which hides "...<li>Ask about our 7-day trial</li>" from \b). Unlike innerText this also reads
+ * collapsed content such as closed FAQ answers. */
+async function falseClaimsOn(page: Page) {
   await expect(page.locator("h1").first()).toBeVisible();
-  let text = (await page.locator("body").textContent()) ?? "";
+  let text = await page.evaluate(() => {
+    const out: string[] = [];
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      if (!n.parentElement?.closest("script, style, noscript")) out.push(n.nodeValue ?? "");
+    }
+    return out.join(" ");
+  });
   for (const ok of allowed) text = text.replace(ok, "");
-  expect(falseClaims.filter((re) => re.test(text)).map(String)).toEqual([]);
+  return falseClaims.filter((re) => re.test(text)).map(String);
+}
+
+async function expectNoFalseClaims(page: Page) {
+  expect(await falseClaimsOn(page)).toEqual([]);
 }
 
 /** The banner must be the topmost element where its text sits, not hidden under the fixed header. */
@@ -48,6 +62,25 @@ for (const width of [1280, 375]) {
         await expect(page.locator("body").getByRole("link", { name: /trial|buy|subscribe|upgrade|pay/i })).toHaveCount(0);
       });
     }
+
+    test("the claim check sees a claim in its own list item", async ({ page }) => {
+      await page.goto("/parents");
+      // Right before a heading, so textContent would read "...7-day trialHeading" and \btrial\b would miss it.
+      await expect(page.locator("main h2").first()).toBeAttached();
+      await page.evaluate(() => {
+        const ul = document.createElement("ul");
+        ul.innerHTML = "<li>Ask about our 7-day trial</li>";
+        document.querySelector("main h2")!.before(ul);
+      });
+      expect(await falseClaimsOn(page)).toContain(String(/\btrial\b/i));
+    });
+
+    test("/sat makes no lesson claim", async ({ page }) => {
+      await page.goto("/sat");
+      await expect(page.locator("main")).toContainText("SAT lessons come after launch.");
+      await expect(page.locator("#sample")).toHaveCount(0);
+      await expect(page.getByText(/sample lesson|Every lesson is built around one skill/i)).toHaveCount(0);
+    });
 
     test("/pricing shows Free and Pro $25 and the Founding 100", async ({ page }) => {
       await page.goto("/pricing");

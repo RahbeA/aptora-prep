@@ -9,7 +9,8 @@ export type ExamContent = {
   facts: { k: string; v: string }[];
   courseHead: string;
   sections: { name: string; meta: string; desc: string; domains: { n: string }[] }[];
-  sample: { crumb: string; title: string; body: string; work: string[]; skill: string };
+  /** A sample lesson step. Left out where the course has no lessons yet. */
+  sample?: { crumb: string; title: string; body: string; work: string[]; skill: string };
   skillText: string;
   practiceText: string;
   ctaHead: string;
@@ -19,7 +20,7 @@ export const exams: Record<ExamKey, ExamContent> = {
   sat: {
     name: "SAT",
     title: "SAT prep that teaches the skill behind every question.",
-    lead: "Reading and Writing and Math, organized by the domains and skills the digital SAT tests, with lessons, practice and mastery tracking.",
+    lead: "Reading and Writing and Math, organized by the domains and skills the digital SAT tests, with a diagnostic, practice and mastery tracking. SAT lessons come after launch.",
     cta: "Start the SAT diagnostic",
     facts: [{ k: "Sections", v: "2" }, { k: "Questions on the test", v: "98" }, { k: "Test length", v: "2 hr 14 min" }, { k: "Aptora diagnostic", v: "36 min" }],
     courseHead: "Two courses, organized by the eight domains of the digital SAT.",
@@ -27,14 +28,7 @@ export const exams: Record<ExamKey, ExamContent> = {
       { name: "Reading and Writing", meta: "54 questions · 64 min", desc: "Short passages, each with one question. Vocabulary in context, evidence, structure and grammar.", domains: [{ n: "Information and Ideas" }, { n: "Craft and Structure" }, { n: "Expression of Ideas" }, { n: "Standard English Conventions" }] },
       { name: "Math", meta: "44 questions · 70 min", desc: "Algebra through trigonometry, with the built-in graphing calculator taught alongside.", domains: [{ n: "Algebra" }, { n: "Advanced Math" }, { n: "Problem-Solving and Data Analysis" }, { n: "Geometry and Trigonometry" }] },
     ],
-    sample: {
-      crumb: "SAT Math · Algebra · Systems of linear equations",
-      title: "Solving a system by elimination",
-      body: "When one variable has opposite coefficients in the two equations, add the equations. That variable cancels, leaving one equation with one unknown.",
-      work: ["  3x + 2y = 16", "+  x − 2y = 0", "  4x      = 16   →   x = 4"],
-      skill: "Eliminate a variable by adding equations",
-    },
-    skillText: "The SAT course is split into skills across its 8 domains, and every skill has its own mastery level. Lessons are being added skill by skill.",
+    skillText: "The SAT course is split into skills across its 8 domains, and every skill has its own mastery level. SAT lessons come after launch.",
     practiceText: "Practice questions with explanations, timed practice sets, and an adaptive SAT diagnostic in the digital format.",
     ctaHead: "Take the SAT diagnostic and get your plan.",
   },

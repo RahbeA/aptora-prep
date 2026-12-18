@@ -132,7 +132,7 @@ export default function Parents() {
             <span className="grid size-11 place-items-center rounded-full bg-[#dbe8fe] font-display font-extrabold text-blue-deep">JR</span>
             <div className="flex-1">
               <p className="font-display text-lg font-extrabold">Jordan</p>
-              <p className="text-[13px] text-slate">Grade 11 · SAT on Mar 13 · 104 days</p>
+              <p className="text-[13px] text-slate">SAT on Mar 13 · 104 days</p>
             </div>
             <span className="rounded-lg bg-green-50 px-[9px] py-[5px] text-xs font-bold text-green-700">6-day streak</span>
           </div>

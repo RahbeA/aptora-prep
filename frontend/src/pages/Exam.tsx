@@ -12,6 +12,7 @@ const h2 = "text-[clamp(30px,3.8vw,44px)] font-extrabold leading-[1.08] tracking
 /** /sat and /act. */
 export default function Exam({ exam }: { exam: ExamKey }) {
   const d = exams[exam];
+  const sample = d.sample;
   return (
     <PublicPage>
       <section className="sheet bg-sky">
@@ -33,7 +34,7 @@ export default function Exam({ exam }: { exam: ExamKey }) {
             <p className="max-w-[580px] text-[19px] leading-relaxed text-slate">{d.lead}</p>
             <div className="mt-1.5 flex flex-wrap gap-3">
               <LaunchLink to={paths.signup} className="btn btn-primary min-h-[52px] px-6 text-[17px]" waitlistLabel="Join the waitlist">{d.cta}</LaunchLink>
-              <a href="#sample" className="btn btn-secondary min-h-[52px] px-5 text-[17px]">See a sample lesson</a>
+              {d.sample && <a href="#sample" className="btn btn-secondary min-h-[52px] px-5 text-[17px]">See a sample lesson</a>}
             </div>
           </div>
           <dl className="grid flex-[0_1_380px] grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
@@ -72,50 +73,52 @@ export default function Exam({ exam }: { exam: ExamKey }) {
         </div>
       </section>
 
-      <section id="sample" className="scroll-mt-20 bg-navy text-white" aria-labelledby="sample-title">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-12 px-6 py-[88px]">
-          <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-4">
-            <Eyebrow light>Sample learning experience</Eyebrow>
-            <h2 id="sample-title" className={h2}>Every lesson is built around one skill.</h2>
-            <p className="text-[17px] leading-relaxed text-slate-300">A short explanation, a worked example, a try-it question, then a check.</p>
-            <ul className="mt-2 flex flex-col gap-2.5 text-[15px]">
-              {[
-                [BookOpen, "A short concept explanation"],
-                [ListOrdered, "Worked example, one step at a time"],
-                [CircleCheck, "A check that counts toward your mastery"],
-              ].map(([Icon, text]) => {
-                const I = Icon as typeof BookOpen;
-                return (
-                  <li key={text as string} className="flex items-center gap-2.5">
-                    <I className="size-[18px] text-blue-300" aria-hidden="true" />
-                    {text as string}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-          <div className="min-w-0 flex-[1_1_460px] overflow-hidden rounded-[18px] bg-white text-navy" aria-label="Sample lesson step">
-            <div className="flex items-center justify-between border-b border-line px-5 py-3.5 text-[13px]">
-              <span className="text-slate">{d.sample.crumb}</span>
-              <span className="font-semibold text-blue-deep">Step 2 of 5</span>
+      {sample && (
+        <section id="sample" className="scroll-mt-20 bg-navy text-white" aria-labelledby="sample-title">
+          <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-12 px-6 py-[88px]">
+            <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-4">
+              <Eyebrow light>Sample learning experience</Eyebrow>
+              <h2 id="sample-title" className={h2}>Every lesson is built around one skill.</h2>
+              <p className="text-[17px] leading-relaxed text-slate-300">A short explanation, a worked example, a try-it question, then a check.</p>
+              <ul className="mt-2 flex flex-col gap-2.5 text-[15px]">
+                {[
+                  [BookOpen, "A short concept explanation"],
+                  [ListOrdered, "Worked example, one step at a time"],
+                  [CircleCheck, "A check that counts toward your mastery"],
+                ].map(([Icon, text]) => {
+                  const I = Icon as typeof BookOpen;
+                  return (
+                    <li key={text as string} className="flex items-center gap-2.5">
+                      <I className="size-[18px] text-blue-300" aria-hidden="true" />
+                      {text as string}
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
-            <div className="flex flex-col gap-3.5 p-6">
-              <h3 className="text-[22px] font-bold">{d.sample.title}</h3>
-              <p className="leading-[1.7] text-slate-700">{d.sample.body}</p>
-              <div className="overflow-x-auto rounded-xl border border-line bg-slate-50 p-4 font-mono text-[15px] leading-[1.9]">
-                {d.sample.work.map((line, i) => <div key={i} className="whitespace-pre">{line}</div>)}
+            <div className="min-w-0 flex-[1_1_460px] overflow-hidden rounded-[18px] bg-white text-navy" aria-label="Sample lesson step">
+              <div className="flex items-center justify-between border-b border-line px-5 py-3.5 text-[13px]">
+                <span className="text-slate">{sample.crumb}</span>
+                <span className="font-semibold text-blue-deep">Step 2 of 5</span>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="flex items-center gap-1.5 text-xs text-slate">
-                  <Pips filled={1} />
-                  {d.sample.skill}
-                </span>
-                <span className="rounded-[10px] bg-blue-deep px-3.5 py-2 font-display text-sm font-semibold text-white shadow-[0_3px_0_#1b46a8]">Check yourself</span>
+              <div className="flex flex-col gap-3.5 p-6">
+                <h3 className="text-[22px] font-bold">{sample.title}</h3>
+                <p className="leading-[1.7] text-slate-700">{sample.body}</p>
+                <div className="overflow-x-auto rounded-xl border border-line bg-slate-50 p-4 font-mono text-[15px] leading-[1.9]">
+                  {sample.work.map((line, i) => <div key={i} className="whitespace-pre">{line}</div>)}
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="flex items-center gap-1.5 text-xs text-slate">
+                    <Pips filled={1} />
+                    {sample.skill}
+                  </span>
+                  <span className="rounded-[10px] bg-blue-deep px-3.5 py-2 font-display text-sm font-semibold text-white shadow-[0_3px_0_#1b46a8]">Check yourself</span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-8 px-6 py-[88px]">
         {[
