@@ -290,3 +290,4 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · Lane 1 · #42 · Trailing-slash URLs 301 to the canonical path (GET/HEAD only, open-redirect safe against 109 probes); Actillion invite links redirect in one hop.
 - 2026-12-18 · decision · — · Lanes 1, 3 and 4 emptied their queues and now draft lessons: Lane 1 ACT-ENG, Lane 3 Reading, Lane 4 Math, Lane 5 BOTH-ENG then priority-2 specs; match questions get a server-side shuffle instead of hand reordering (orchestrator).
 - 2026-12-18 · decision · — · The Kentucky preset may show "at least N weeks away" (true, not a day countdown); setting the exact date in PRESETS must reach students who already chose it (orchestrator).
+- 2026-12-18 · T1 · #29 · Full-length and section ACT runner (timed sections, resume, review list, pinned score tables); every submit, save and start path locked against races; graded sittings update the knowledge model once, after commit.
