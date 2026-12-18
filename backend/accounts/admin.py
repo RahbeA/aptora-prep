@@ -5,8 +5,9 @@ from .models import GoogleIdentity, Profile, SignupSource
 
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
-    list_display = ["user", "role", "grade", "email_verified", "created_at"]
-    list_filter = ["role", "grade", "email_verified"]
+    list_display = ["user", "role", "grade", "email_verified", "birth_year", "terms_version", "founding_100", "created_at"]
+    list_filter = ["role", "grade", "email_verified", "terms_version", "founding_100"]
+    readonly_fields = ["founding_100"]
     search_fields = ["user__email", "user__first_name"]
     raw_id_fields = ["user"]
 

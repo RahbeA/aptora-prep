@@ -63,13 +63,13 @@ function Contact() {
   return (
     <div className="flex flex-col gap-5">
       <h1 className="text-[44px] font-extrabold tracking-[-0.025em]">Contact us</h1>
-      <p className="text-[17px] leading-relaxed text-slate">We reply within one business day. For account issues, include the email you signed up with.</p>
+      <p className="text-[17px] leading-relaxed text-slate">We reply by email. For account issues, include the email you signed up with.</p>
       {sent ? (
         <div className="pop flex items-center gap-3.5 rounded-2xl border border-green-200 bg-green-50 p-5" role="status">
           <span className="grid size-9 shrink-0 place-items-center rounded-full bg-green-600 text-white"><Check className="size-5" strokeWidth={3} aria-hidden="true" /></span>
           <div>
             <p className="font-bold">Message sent</p>
-            <p className="mt-0.5 text-sm text-slate-600">We'll reply to {form.email.trim()} within one business day.</p>
+            <p className="mt-0.5 text-sm text-slate-600">We'll reply to {form.email.trim()}.</p>
           </div>
         </div>
       ) : (

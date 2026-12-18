@@ -99,7 +99,7 @@ function TestRunner({ runner, user, onNextModule }: { runner: Runner; user: User
     setBusy(true);
     await save();
     try {
-      const res = await learning.submit(runner.id);
+      const res = await learning.submit(runner.id, runner.module?.code);
       setConfirm(null);
       if (!res.done) {
         // The next module was opened (easier or harder, depending on this one). Load it.
