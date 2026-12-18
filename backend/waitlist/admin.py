@@ -1,9 +1,18 @@
 import csv
+import logging
 
-from django.contrib import admin
+from django.contrib import admin, messages
+from django.core.exceptions import PermissionDenied
+from django.db import DatabaseError
 from django.http import HttpResponse
+from django.shortcuts import redirect, render
+from django.urls import path
 
+from .admin_csv import spreadsheet_safe
+from .importer import import_signups
 from .models import WaitlistSignup
+
+logger = logging.getLogger(__name__)
 
 EXPORT_FIELDS = [
     "first_name",
@@ -19,12 +28,6 @@ EXPORT_FIELDS = [
     "source_score",
     "created_at",
 ]
-
-
-def spreadsheet_safe(value):
-    """Stop a hostile name like =HYPERLINK(...) from running as a formula."""
-    text = str(value)
-    return "'" + text if text.startswith(("=", "+", "-", "@", "\t", "\r")) else text
 
 
 @admin.action(description="Export selected signups as CSV")
@@ -53,3 +56,47 @@ class WaitlistSignupAdmin(admin.ModelAdmin):
     list_filter = ["source_content", "role", "utm_source", "signup_location", "created_at"]
     search_fields = ["email", "first_name"]
     actions = [export_csv]
+    change_list_template = "admin/waitlist/waitlistsignup/change_list.html"
+
+    def get_urls(self):
+        extra = [path("import/", self.admin_site.admin_view(self.import_view), name="waitlist_waitlistsignup_import")]
+        return extra + super().get_urls()
+
+    def import_view(self, request):
+        """Upload a CSV from "Export selected signups as CSV" to add those signups here."""
+        if not self.has_add_permission(request):
+            raise PermissionDenied
+        if request.method == "POST":
+            upload = request.FILES.get("csv_file")
+            if not upload:
+                messages.error(request, "Choose a CSV file to import.")
+            elif upload.size > 5 * 1024 * 1024:
+                messages.error(request, "That file is over 5 MB. Split it and try again.")
+            else:
+                try:
+                    result = import_signups(upload.read())
+                except (ValueError, UnicodeDecodeError) as exc:
+                    messages.error(request, f"Could not read that file, so nothing was imported: {exc}")
+                except DatabaseError as exc:
+                    # Log the error type only: the database's message can quote a signup's email.
+                    logger.error("Waitlist CSV import refused by the database: %s", type(exc).__name__)
+                    messages.error(request, "The database refused that file, so nothing was imported.")
+                else:
+                    summary = (
+                        f"Imported {result.added} signups. {result.existing} were already here and left as they were."
+                    )
+                    if result.duplicates:
+                        summary += f" {result.duplicates} repeated an email from earlier in the file and were skipped."
+                    messages.success(request, summary)
+                    if result.errors:
+                        shown = result.errors[:20]
+                        messages.warning(
+                            request,
+                            f"{len(result.errors)} rows had problems and were not imported"
+                            + (f" (first {len(shown)} shown)." if len(result.errors) > len(shown) else "."),
+                        )
+                        for error in shown:
+                            messages.warning(request, error)
+                    return redirect("admin:waitlist_waitlistsignup_changelist")
+        context = {**self.admin_site.each_context(request), "opts": self.model._meta, "title": "Import signups from CSV"}
+        return render(request, "admin/waitlist/waitlistsignup/import.html", context)
