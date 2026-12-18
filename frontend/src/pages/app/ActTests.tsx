@@ -145,7 +145,7 @@ function Results({ r }: { r: ActTestResults }) {
         </span>
         <span className="text-[13px] text-slate-300">{r.correct} of {r.total} questions right.</span>
       </section>
-      <section className="overflow-x-auto rounded-2xl border border-line bg-white" data-testid="act-test-sections">
+      <section className="overflow-x-auto rounded-2xl border border-line bg-white" data-testid="act-test-sections" tabIndex={0} role="region" aria-label="Section scores">
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="bg-canvas text-left text-xs text-slate">

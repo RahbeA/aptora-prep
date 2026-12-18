@@ -64,9 +64,9 @@ export function AppNav({ user, summary }: { user: AuthUser; summary: StudentSumm
       {/* Desktop sidebar */}
       <aside className="no-print sticky top-0 hidden h-svh w-[244px] shrink-0 flex-col overflow-y-auto border-r border-line bg-white px-3.5 pb-4 pt-5 min-[900px]:flex">
         <div className="flex items-center justify-between px-1.5">
-          <Link to={home} className="inline-flex items-center gap-2" aria-label="Aptora home">
+          <Link to={home} className="inline-flex items-center gap-2" aria-label={parent ? "Aptora Parent home" : "Aptora home"}>
             <LogoMark className="h-[26px] w-auto text-blue" />
-            <span className="font-display text-[22px] font-bold tracking-[-0.02em] text-navy">Aptora</span>
+            <span className="font-display text-[22px] font-bold tracking-[-0.02em] text-navy">Aptora</span>{" "}
             {parent && <span className="rounded-md border border-line px-1.5 py-0.5 text-[11px] font-semibold text-slate">Parent</span>}
           </Link>
           {!parent && (
