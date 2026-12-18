@@ -117,6 +117,21 @@ class ItemFlagTests(TestCase):
         row = feedback.run().items[0]
         self.assertEqual((row["trap_picks"], row["blanks"], row["answers"]), ("SIGN_FLIP:3", 1, 3))
 
+    def test_every_empty_response_counts_as_blank(self):
+        from django.db.models import JSONField, Value
+
+        q = question(MISKEYED)
+        with patch("knowledge.signals.apply_answer"):
+            give(user("g@example.com"), q, q.answer)
+            for i, resp in enumerate(["", 0, False, {}, [], None, "json-null", {"pairs": [[0, 1]]}]):
+                a = Answer.objects.create(user=user(f"e{i}@example.com"), question=q, choice=None, correct=False,
+                                          source="practice", response=None if resp == "json-null" else resp)
+                if resp == "json-null":
+                    Answer.objects.filter(pk=a.pk).update(response=Value(None, JSONField()))
+        row = feedback.run().items[0]
+        # Seven empty shapes are blanks; the real structured response and the choice are answers.
+        self.assertEqual((row["blanks"], row["answers"]), (7, 2))
+
 
 class LessonFlagTests(TestCase):
     def test_completers_who_still_score_low_flag_the_lesson(self):

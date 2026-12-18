@@ -116,7 +116,8 @@ class DailyGoalHit(models.Model):
 
 class ContentReport(models.Model):
     """One run of the weekly content-feedback job (knowledge/feedback.py): per-question and per-lesson stats
-    with review flags. The ops console reads the latest; the CSVs in content/reports/ are copies."""
+    with review flags. Only the newest feedback.KEEP_REPORTS runs are kept. The ops console reads the latest
+    and serves it as CSV; `knowledge_item_stats --out DIR` also writes CSV files, but only when asked."""
 
     created_at = models.DateTimeField(default=timezone.now, db_index=True)
     window_start = models.DateTimeField()

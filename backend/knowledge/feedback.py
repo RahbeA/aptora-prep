@@ -66,7 +66,10 @@ def _first_answers(start, end):
 
     from learning.models import Answer, Question
 
-    blank = Q(choice__isnull=True) & Q(text="") & (Q(response__isnull=True) | Q(response={}) | Q(response=[]))
+    # No choice, no text, and a response that is missing or empty: SQL NULL, or JSON null, {}, [], "", 0 or false.
+    empty = (Q(response__isnull=True) | Q(response=None) | Q(response={}) | Q(response=[])
+             | Q(response="") | Q(response=0) | Q(response=False))
+    blank = Q(choice__isnull=True) & Q(text="") & empty
     rows = (Answer.objects.filter(created_at__gte=start, created_at__lt=end)
             .annotate(is_blank=Case(When(blank, then=Value(True)), default=Value(False), output_field=BooleanField()))
             .order_by("created_at", "id")
