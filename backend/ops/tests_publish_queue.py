@@ -417,25 +417,26 @@ class RealSolutionsTests(TestCase):
         for x in qs:
             states.setdefault(x["solver"]["state"], []).append(x["slug"])
         self.assertEqual(len(qs), 48)
-        self.assertEqual(states.get("disagree"), ["act-eng-u99-s04-check-wake"])
+        self.assertEqual(states.get("resolved"), ["act-eng-u99-s04-check-wake"])  # Lane 5's review (#127)
+        self.assertNotIn("disagree", states)
         self.assertNotIn("key_changed", states)
         self.assertNotIn("missing", states)
         self.assertEqual(len(states["ok"]), 47)
         self.assertEqual([x["slug"] for x in qs if x["solver"]["warnings"] and x["solver"]["state"] == "ok"], [])
-        self.assertFalse(p["can_publish"])
-        self.assertEqual(len(p["blockers"]), 1)
+        self.assertTrue(p["can_publish"], p["blockers"])
+        self.assertEqual(p["blockers"], [])
 
-    def test_u99_publishes_once_the_disagreement_is_resolved(self):
+    def test_u99_blocks_again_without_the_resolution(self):
         with tempfile.TemporaryDirectory() as tmp:
             shutil.copytree(REAL_SOLUTIONS / "ACT-ENG-U99", Path(tmp) / "ACT-ENG-U99")
             path = Path(tmp) / "ACT-ENG-U99" / "solutions" / "ACT-ENG-U99-S04.json"
             data = json.loads(path.read_text(encoding="utf-8"))
             for e in data["questions"]:
                 if e["slug"] == "act-eng-u99-s04-check-wake":
-                    e["resolved"] = {"by": "Lane 5 review", "note": "The key is right."}
+                    e.pop("resolved")
             path.write_text(json.dumps(data), encoding="utf-8")
             with mock.patch.object(pq, "SOLUTIONS_ROOT", Path(tmp)):
                 p = pq.unit_payload(Domain.objects.get(code="ACT-ENG-U99"))
         states = [x["solver"]["state"] for l in p["lessons"] for x in l["questions"]]
-        self.assertEqual((states.count("ok"), states.count("resolved")), (47, 1))
-        self.assertTrue(p["can_publish"], p["blockers"])
+        self.assertEqual((states.count("ok"), states.count("disagree")), (47, 1))
+        self.assertFalse(p["can_publish"])
