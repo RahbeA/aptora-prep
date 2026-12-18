@@ -44,6 +44,9 @@ SKILL_ID = re.compile(r"^(ACT|SAT|BOTH)-(ENG|MATH|READ|SCI|RW)-U(\d{2})-S(\d{2})
 UNIT_ID = re.compile(r"^(ACT|SAT|BOTH)-(ENG|MATH|READ|SCI|RW)-U(\d{2})$")
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 FORM_QUESTION_TOTAL = 2620
+TRAP_COLUMNS = ["trap_code", "test", "section", "skill_ids", "description", "example_wrong_answer",
+                "why_students_fall_for_it"]
+TRAP_CODE = re.compile(r"^[a-z][a-z0-9_]*$")
 
 errors = []
 
@@ -295,6 +298,73 @@ def check_second_pass(ids):
         err("second-pass-diff.csv: rows are not numbered 1..N without gaps")
 
 
+def db_trap_codes():
+    """{code: description} for the trap codes the database loads (the diagnostics plus trap_codes.json)."""
+    base = os.path.join(HERE, "..", "..", "backend", "learning", "content")
+    files = [os.path.join(base, "act", "diagnostic", "act_diagnostic_dx1.json"),
+             os.path.join(base, "sat", "diagnostic", "sat_diagnostic_dx1.json"), os.path.join(base, "trap_codes.json")]
+    if not all(os.path.exists(f) for f in files):
+        return None
+    import json
+    codes = {}
+    for f in files:
+        with open(f, encoding="utf-8") as fh:
+            for k, v in (json.load(fh).get("trap_codes") or {}).items():
+                codes.setdefault(k, v)
+    return codes
+
+
+def test_for(tests):
+    """ACT or SAT when every skill belongs to that test only, otherwise BOTH."""
+    tests = set(tests)
+    return next(iter(tests)) if tests in ({"ACT"}, {"SAT"}) else "BOTH"
+
+
+def check_traps(skills):
+    """traps.csv (CONTENT_PLAN section 7): every database trap code is listed, mapped to real skills."""
+    path = os.path.join(HERE, "traps.csv")
+    if not os.path.exists(path):
+        err("traps.csv is missing")
+        return
+    rows = read("traps.csv", TRAP_COLUMNS)
+    codes = []
+    for r in rows:
+        where = f"traps.csv line {r['_line']}"
+        code = r["trap_code"]
+        if not TRAP_CODE.match(code):
+            err(f"{where}: bad trap_code {code!r}")
+        if code in codes:
+            err(f"{where}: duplicate trap_code {code}")
+        codes.append(code)
+        ids = [s for s in r["skill_ids"].split(";") if s]
+        if not ids:
+            err(f"{where}: {code} has no skill_ids")
+        if len(set(ids)) != len(ids):
+            err(f"{where}: {code} lists a skill twice")
+        missing = [s for s in ids if s not in skills]
+        for s in missing:
+            err(f"{where}: {s} is not in the course map")
+        if ids and not missing:
+            if r["test"] != test_for(skills[s]["test"] for s in ids):
+                err(f"{where}: test {r['test']} doesn't match its skills (ACT, SAT, or BOTH when mixed or shared)")
+            if r["section"] != skills[ids[0]]["section"]:
+                err(f"{where}: section {r['section']} isn't the section of its first skill {ids[0]}")
+        for col in ("description", "example_wrong_answer", "why_students_fall_for_it"):
+            if not r[col].strip():
+                err(f"{where}: empty {col}")
+            if "\u2014" in r[col]:
+                err(f"{where}: em dash in {col}")
+    if codes != sorted(codes):
+        err("traps.csv: rows are not sorted by trap_code")
+    db = db_trap_codes()
+    if db is not None:
+        for c in sorted(set(db) - set(codes)):
+            err(f"traps.csv: database trap code {c} is missing")
+        for r in rows:
+            if r["trap_code"] in db and r["description"] != db[r["trap_code"]]:
+                err(f"traps.csv line {r['_line']}: description differs from the database's for {r['trap_code']}")
+
+
 def main():
     map_rows = read("course-map.csv", MAP_COLUMNS)
     ids = check_map(map_rows)
@@ -306,13 +376,14 @@ def main():
     sub_codes = check_subskill_crosswalk(read("subskill-crosswalk.csv", SUBSKILL_COLUMNS), ids)
     check_question_map(skills, sub_codes)
     check_second_pass(ids)
+    check_traps(skills)
     if errors:
         print(f"FAIL: {len(errors)} problem(s)")
         for e in errors:
             print(" -", e)
         sys.exit(1)
     print(f"OK: {len(ids)} skills; prerequisites (no cycles, hard prerequisites ranked first), crosswalks, "
-          "question map and second-pass diff all resolve")
+          "question map, second-pass diff and traps all resolve")
 
 
 if __name__ == "__main__":
