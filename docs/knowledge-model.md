@@ -61,7 +61,11 @@ The backfill reconciles against it. A rolled-back answer rolls back its knowledg
   - Once `interactives.csv` lists the game, every `skill` must be mapped to it.
   - `correct` must be a boolean.
   - `seconds` must be a finite number of 0 or more (JSON `1e400`, `Infinity` and `NaN` are rejected); it is capped at 600.
-  - `choices` must be 0 (typed) or 2 to 6. It defaults to 2.
+  - `choices` is optional and must be 0 (typed) or 2 to 6. The server decides the value used (`services.GAME_CHOICES`), because fewer options means a bigger guess and weaker evidence, and a client must not inflate it:
+    - games with a fixed option count use that count (A or B: 2), whatever the client sends;
+    - games whose items have up to n options (duplicates removed) use the smaller of the client's value and n;
+    - a game missing from the map counts as 2;
+    - 0 (typed) is refused for games without typed answers, which today is all of them.
   - Any bad result rejects the whole round.
 - **Caps:**
   - At most 60 results per round.

@@ -1,6 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "react-router";
+import { LaunchLink } from "../components/home/Plans";
 import { Ace } from "../components/Ace";
 import { LogoMark } from "../components/Logo";
 import { SiteFooter } from "../components/SiteFooter";
@@ -132,9 +133,9 @@ function BlogArticle({ post }: { post: BlogPost }) {
           <Ace mood="happy" onView="wave" name="blogcta" className="size-[72px] shrink-0" />
           <div className="flex flex-[1_1_260px] flex-col gap-1">
             <span className="font-display text-xl font-extrabold">Find out where you stand</span>
-            <span className="text-sm text-slate">Take the free 30-minute diagnostic and get a plan built for your test date.</span>
+            <span className="text-sm text-slate">Take a free 30-minute ACT or 36-minute SAT diagnostic and get a daily plan for what to study next.</span>
           </div>
-          <Link to={paths.signup} className="btn btn-primary font-bold">Start free</Link>
+          <LaunchLink to={paths.signup} className="btn btn-primary font-bold" waitlistLabel="Join the waitlist">Start free</LaunchLink>
         </div>
       </article>
       <section className="mx-auto flex max-w-[1200px] flex-col gap-5 px-6 pb-24">

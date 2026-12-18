@@ -1,20 +1,14 @@
 """Knowledge API. Every view sets its permissions explicitly (the project default is changing)."""
 from rest_framework import status
 from rest_framework.authentication import SessionAuthentication
-from rest_framework.permissions import BasePermission, IsAuthenticated
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
 from rest_framework.views import APIView
 
+from config.permissions import IsStudent
+
 from . import content, goals, recommender, services
-
-
-class IsStudent(BasePermission):
-    message = "This area is for student accounts."
-
-    def has_permission(self, request, view):
-        profile = getattr(request.user, "profile", None)
-        return not profile or profile.role != "parent"
 
 
 class EventsThrottle(UserRateThrottle):
