@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('learning', '0021_backfill_preset'),
+        ('learning', '0022_attempt_tools'),
     ]
 
     operations = [
