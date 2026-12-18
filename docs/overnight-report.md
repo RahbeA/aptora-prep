@@ -36,6 +36,7 @@ Running all six lanes from 00:50 to 06:00 ET. This file is updated through the n
 - Confirm: a parent can pay for a student through the student's pay link without being linked first (B2, #55). Unlinking doesn't stop the subscription; the parent cancels it in the portal.
 - `/terms` still mentions "Premium and Family plans" (marked draft pending legal review); it needs your legal wording for Free and Pro.
 - Merge #71 (Playwright step runs even when smoke fails; fail on flaky tests on push). Workflow file.
+- Set `VITE_DESMOS_API_KEY` as a Railway **build** variable (the Dockerfile already accepts it as a build arg). Without it the calculator button stays hidden in production.
 - Whether to delete deactivated under-13 accounts outright.
 - Whether to email Founding 100 people already on the waitlist.
 
