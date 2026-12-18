@@ -27,8 +27,10 @@ MIN_TIMED = 10  # timed answers in a section before pacing flags
 SLOW_RATIO = 1.25  # actual / expected time at or above this: pacing_too_slow
 FAST_RATIO = 0.6  # at or below this, with accuracy under FAST_ACCURACY: pacing_too_fast
 FAST_ACCURACY = 0.7
-MIN_BLANKS = 2  # no penalty for guessing on either test, so two blanks is already a habit
-CARELESS_KNOWN = 0.7  # "should get it": an easy item, or a primary skill at or above this p_known
+MIN_BLANKS = 2  # no penalty for guessing on either test, so two blanks is already a habit...
+BLANK_RATE = 0.05  # ...once they are at least this share of the section's items
+ITEM_TIME_CAP = 3  # one item counts for at most this many times its expected seconds (an idle tab isn't pacing)
+CARELESS_KNOWN = 0.7  # "should get it": the primary skill is at or above this p_known (else it's weakness)
 CARELESS_MIN_ITEMS, CARELESS_MIN_MISSES, CARELESS_RATE = 8, 3, 0.2
 TRAP_REPEATS = 3  # the same trap code picked this many times
 DESMOS_MIN_ITEMS = 5
@@ -124,11 +126,17 @@ def _unanswered(user, test):
     return out
 
 
+def _capped(i):
+    """Seconds for one item, capped at ITEM_TIME_CAP x expected: `time_ms` is client-supplied, and one question
+    left open while the student walks away would otherwise flag a whole section."""
+    return min(i.seconds, ITEM_TIME_CAP * i.expected)
+
+
 def _flags_for_section(items, known):
     flags = {}
     timed = [i for i in items if i.seconds and i.expected and not i.blank]
     if len(timed) >= MIN_TIMED:
-        ratio = sum(i.seconds for i in timed) / sum(i.expected for i in timed)
+        ratio = sum(_capped(i) for i in timed) / sum(i.expected for i in timed)
         accuracy = sum(i.correct for i in timed) / len(timed)
         detail = {"time_ratio": round(ratio, 2), "timed_items": len(timed), "accuracy": round(accuracy, 2)}
         if ratio >= SLOW_RATIO:
@@ -137,10 +145,10 @@ def _flags_for_section(items, known):
             flags["pacing_too_fast"] = detail
 
     blanks = sum(i.blank for i in items)
-    if blanks >= MIN_BLANKS:
-        flags["blanks_left"] = {"blanks": blanks}
+    if blanks >= MIN_BLANKS and blanks / len(items) >= BLANK_RATE:
+        flags["blanks_left"] = {"blanks": blanks, "items": len(items)}
 
-    should = [i for i in items if not i.blank and (i.difficulty <= 2 or known.get(i.primary, 0) >= CARELESS_KNOWN)]
+    should = [i for i in items if not i.blank and known.get(i.primary, 0) >= CARELESS_KNOWN]
     misses = sum(not i.correct for i in should)
     if len(should) >= CARELESS_MIN_ITEMS and misses >= CARELESS_MIN_MISSES and misses / len(should) >= CARELESS_RATE:
         flags["careless_errors"] = {"misses": misses, "items": len(should)}
@@ -166,7 +174,7 @@ def _flags_for_section(items, known):
         if i.passage:
             groups[i.passage].append(i)
     overruns = [g for g in groups.values() if len(g) >= PASSAGE_MIN_ITEMS
-                and sum(i.seconds for i in g) >= PASSAGE_RATIO * sum(i.expected for i in g)]
+                and sum(_capped(i) for i in g) >= PASSAGE_RATIO * sum(i.expected for i in g)]
     if len(overruns) >= PASSAGE_MIN_OVERRUNS:
         flags["passage_time_overrun"] = {"passages": len(overruns), "of": len(groups)}
     return flags

@@ -239,20 +239,22 @@ What K0 (#20, in review) does, and what the `DatabaseProvider` PR will read:
 
 | Flag | Rule (per section) |
 |---|---|
-| `pacing_too_slow` | At least 10 timed answers, and Σ actual / Σ expected ≥ 1.25 |
+| `pacing_too_slow` | At least 10 timed answers, and Σ actual / Σ expected ≥ 1.25, with each item's time capped at 3× its expected time |
 | `pacing_too_fast` | At least 10 timed answers, ratio ≤ 0.6, and accuracy under 70% |
-| `blanks_left` | 2 or more blanks (neither test penalizes a guess) |
-| `careless_errors` | At least 8 "should get it" items, where the item is easy or its skill's `p_known` ≥ 0.7; at least 3 misses; miss rate ≥ 20% |
+| `blanks_left` | 2 or more blanks (neither test penalizes a guess) that are at least 5% of the section's items |
+| `careless_errors` | At least 8 "should get it" items, where the item's skill has `p_known` ≥ 0.7 (an easy miss on a weak skill is weakness, not carelessness); at least 3 misses; miss rate ≥ 20% |
 | `trap_prone` | The same trap code (from `Question.distractors`) picked 3 or more times |
 | `desmos_underused` | At least 5 `desmos_able = true` items with recorded Desmos use, used on under 30% of them |
 | `desmos_overused` | At least 5 `desmos_able = false` items with recorded use, used on 50% or more of them |
-| `passage_time_overrun` | 2 or more passages (3+ timed questions each, in one sitting) taking ≥ 1.5× their expected time |
+| `passage_time_overrun` | 2 or more passages (3+ timed questions each, in one sitting) taking ≥ 1.5× their expected time (item times capped as for pacing) |
 
 **Desmos flags need two things that don't exist yet:**
 - The `desmos_able` tag, which is null until Lane 5 fills it.
 - A per-answer record of Desmos use, `Answer.response["desmos_used"]` (bool). This is requested from Lane 2's runner.
 
 Untagged items are skipped, so these two flags stay off until both exist.
+
+**Capped item time.** `time_ms` comes from the client and has no upper bound, so one question left open in an idle tab could flag a whole section (9 × 60 s plus 1 × 3600 s is a 6.2× ratio). Each item therefore counts for at most `ITEM_TIME_CAP = 3` times its expected seconds. Lane 2 has also been asked to put a `max_value` on `time_ms`.
 
 **Acceptance:** a student who averages 1.5× `est_seconds` on ACT Math gets `pacing_too_slow` for MATH, with `time_ratio` 1.5.
 
@@ -278,7 +280,7 @@ Untagged items are skipped, so these two flags stay off until both exist.
 - The range is the expected raw ± 1 standard deviation.
 - `.5` rounds up.
 
-**Composite.** The rounded average of the E, M and R scores; the low and high bounds are averaged the same way. Science is left out, per decision 5.
+**Composite.** The rounded average of the E, M and R scores. Science is left out, per decision 5. The range is ± 1 composite SD around the unrounded mean, where composite SD = √(Σ section variances) / 3 in scale space. Each section's scale SD is half the scale width of its ± 1 SD raw range. Averaging the section bounds would assume the three sections move together and overstate the range. The bounds always include the score and stay within 1–36.
 
 **Most points if mastered.**
 - For each skill on the section (primary or secondary), the scale-point gain if its `p_known` were 1.
