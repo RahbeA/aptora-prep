@@ -99,11 +99,16 @@ def latest_miss(user):
 def start(user, kind, question_id=None, text=""):
     """Create a conversation with an opening line from Ace. Openers are fixed text, so they work without AI."""
     if kind == "mistake":
-        item = None
+        from .practice import visible_to
+
+        item, q = None, None
         if question_id:
             item = ReviewItem.objects.filter(user=user, question_id=question_id).select_related("question__skill").first()
-        item = item or latest_miss(user)
-        q = item.question if item else Question.objects.filter(id=question_id).select_related("skill").first()
+            q = item.question if item else (
+                Question.objects.filter(visible_to(user), id=question_id).select_related("skill").first())
+        if q is None:  # no question asked for, or one this student may not open: their latest miss
+            item = latest_miss(user)
+            q = item.question if item else None
         if not q:
             return None
         yours = response_label(q, item.last_choice, item.last_text) if item and item.times_missed else None

@@ -53,6 +53,13 @@ def in_practice_pool():
     )
 
 
+def visible_to(user):
+    """Questions this student may open outside a lesson or a sitting (save, review, the tutor): anything practice may
+    serve, plus anything they have already answered. Never a draft, diagnostic or held-back form question they
+    haven't seen, however its id is guessed."""
+    return in_practice_pool() | Q(id__in=Answer.objects.filter(user=user).values("question_id"))
+
+
 def _form_passage_text(q):
     """A form passage as practice text. This question's underlined part becomes [[highlighted]];
     other questions' markers are dropped, so the passage reads cleanly on its own."""
@@ -205,6 +212,7 @@ def review_payload(user):
     items = list(
         ReviewItem.objects.filter(user=user)
         .filter(Q(times_missed__gt=0, cleared_at__isnull=True) | Q(saved=True))
+        .filter(question__in=Question.all_objects.filter(visible_to(user)))
         .select_related("question__skill__domain__section")
     )
     rows = []

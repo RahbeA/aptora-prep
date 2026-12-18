@@ -226,6 +226,40 @@ class DraftQuestionAndPublishTests(TestCase):
                              content_type="application/json")
         self.assertEqual(r.status_code, 403)
 
+    def test_tutor_mistake_chat_never_opens_a_draft_by_id(self):
+        from learning.tutor import start
+
+        convo = start(self.user, "mistake", question_id=self.qs[0].id)
+        self.assertTrue(convo is None or convo.question_id != self.qs[0].id)
+        r = self.client.post("/api/learning/tutor/conversations/", {"kind": "mistake", "question": self.qs[0].id},
+                             content_type="application/json")
+        self.assertNotIn(self.qs[0].prompt, r.content.decode())
+
+    def test_saving_and_review_only_cover_questions_the_student_may_see(self):
+        from learning.models import Answer, Question, ReviewItem
+
+        hidden = [self.qs[0], Question.all_objects.filter(diagnostic=True).first(),
+                  Question.all_objects.filter(form_section__form__usage="full_length").first()]
+        for q in [h for h in hidden if h]:
+            r = self.client.post(f"/api/learning/practice/questions/{q.id}/save/", {"saved": True}, content_type="application/json")
+            self.assertEqual(r.status_code, 404, q.slug)
+            ReviewItem.objects.create(user=self.user, question=q, saved=True)  # e.g. saved before it became hidden
+            self.assertNotIn(q.id, [i["question"] for i in self.client.get("/api/learning/review/").json()["items"]])
+        # A question the student has answered stays theirs to save and review.
+        Answer.objects.create(user=self.user, question=self.qs[1], choice=0, correct=False, source="practice")
+        r = self.client.post(f"/api/learning/practice/questions/{self.qs[1].id}/save/", {"saved": True}, content_type="application/json")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn(self.qs[1].id, [i["question"] for i in self.client.get("/api/learning/review/").json()["items"]])
+
+    def test_a_published_lesson_cant_point_at_a_draft_question(self):
+        from ops.content import validate
+
+        published = Lesson.objects.exclude(steps=[]).first()
+        data = {"title": "T", "minutes": 5, "chapter": published.chapter.slug, "skills": [],
+                "steps": [{"kind": "check", "label": "Check", "question": self.qs[0].slug}]}
+        self.assertTrue(any("question" in e.lower() for e in validate("lesson", data, published.slug)))
+        self.assertFalse(any("question" in e.lower() for e in validate("lesson", data, self.lesson.slug)))
+
     def test_ops_edits_never_change_status_and_new_lessons_start_as_drafts(self):
         from ops.content import apply
 
