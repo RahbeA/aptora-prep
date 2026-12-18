@@ -11,7 +11,7 @@ import { useLoad } from "../../lib/courses";
 import { tutorApi, type Conversation, type PQuestion, type TutorLobby } from "../../lib/practice";
 import { paths } from "../../routes";
 import NotFound from "../NotFound";
-import { useStartSession } from "./Practice";
+import { useStartSession } from "../../lib/practiceHooks";
 
 const NOT_CONNECTED = "Ace's chat isn't connected yet. You can still go over a mistake with its saved explanation and try similar problems.";
 
@@ -270,7 +270,7 @@ function Chat({ id }: { id: string }) {
 function Bubble({ ace, children }: { ace: boolean; children: ReactNode }) {
   return (
     <div className={`flex w-full max-w-[720px] gap-2.5 self-center ${ace ? "justify-start" : "justify-end"}`}>
-      {ace && <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-[#eef4ff]"><img src="/ace-mascot.svg" alt="" className="size-[26px]" /></span>}
+      {ace && <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-[#eef4ff]"><img src="/ace-mascot.svg" alt="" width={26} height={26} className="size-[26px]" /></span>}
       <div className={`flex max-w-[560px] flex-col gap-2 px-[15px] py-3 text-[15px] leading-relaxed ${ace ? "rounded-[4px_16px_16px_16px] border border-line bg-white text-navy" : "rounded-[16px_16px_4px_16px] bg-blue-deep text-white"}`}>
         {children}
       </div>

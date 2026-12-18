@@ -7,7 +7,7 @@ import { Skeleton } from "../../components/ds/feedback";
 import { useTitle } from "../../components/learn/bits";
 import { accountApi, type SearchGroup, type SearchItem } from "../../lib/account";
 import { paths } from "../../routes";
-import { useStartSession } from "./Practice";
+import { useStartSession } from "../../lib/practiceHooks";
 
 const ICON: Record<SearchGroup["key"], LucideIcon> = { lessons: BookOpen, skills: Network, questions: PencilLine, flashcards: Layers };
 const KEY = "aptora-recent-searches";
