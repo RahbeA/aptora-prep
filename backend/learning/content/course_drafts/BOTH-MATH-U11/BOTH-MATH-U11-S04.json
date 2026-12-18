@@ -1,0 +1,664 @@
+{
+  "slug": "both-math-equation-of-a-circle",
+  "title": "Equation of a circle",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U11",
+  "skill_ids": [
+    "BOTH-MATH-U11-S04"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U11-S04-EXP-01",
+    "BOTH-MATH-U11-S04-DESMOS-01",
+    "BOTH-MATH-U11-S04-WALK-01",
+    "BOTH-MATH-U11-S04-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The right side is r squared.",
+      "code": "forgot_root",
+      "body": "In (x - h)^2 + (y - k)^2 = r^2, the number on the right is the radius squared. Reading it as the radius is the most common circle mistake, and the test always offers that number as a choice.",
+      "wrong": [
+        {
+          "m": "(x - 8)^2 + (y + 3)^2 = 25",
+          "note": "what is the radius?"
+        },
+        {
+          "m": "r = 25",
+          "note": "that's r^2"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "25 is r squared, so r = 5",
+          "note": "take the square root"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Right side",
+          "d": "r^2: take its square root for the radius"
+        },
+        {
+          "t": "Center",
+          "d": "flip both signs: (x - 8) means h = 8, (y + 3) means k = -3"
+        },
+        "Not in standard form? Complete the square first.",
+        "Check with a point: the center plus r to the right must satisfy the equation."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Every point is r away from the center.",
+      "body": [
+        "A circle with center (h, k) and radius r is every point (x, y) at distance r from the center. The distance formula gives its equation: (x - h)^2 + (y - k)^2 = r^2.",
+        "**Reading it:** the center's coordinates are the numbers subtracted inside the parentheses, so the signs flip: (x + 6)^2 means h = -6. The radius is the square root of the right side.",
+        "**Writing it:** you need the center and r^2. If you know a point on the circle, r^2 is the squared distance from the center to that point. If you know a diameter, the center is its midpoint.",
+        "**General form** (x^2 + y^2 + Dx + Ey = F): complete the square in x and in y, adding the same amounts to the right side."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Equation",
+            "Center",
+            "Radius"
+          ],
+          "rows": [
+            [
+              "(x - 7)^2 + (y + 2)^2 = 36",
+              "(7, -2)",
+              "6"
+            ],
+            [
+              "(x + 9)^2 + y^2 = 7",
+              "(-9, 0)",
+              "square root of 7"
+            ],
+            [
+              "x^2 + y^2 + 12x - 4y = 9",
+              "(-6, 2)",
+              "7, after completing the square"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** both ask for the center or radius, often from the general form. On either test, graphing the equation in Desmos shows the circle; read its edges for the center and radius."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Equation of a circle",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U11-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "(x - h)^2 + (y - k)^2 = r^2: center (h, k), radius r.",
+        "The signs inside the parentheses flip for the center.",
+        "The right side is r^2: take its square root.",
+        "From the general form, complete the square in x and in y."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Flip the signs, root the right side.",
+      "setup": {
+        "lines": [
+          "A circle has the equation (x - 7)^2 + (y + 2)^2 = 36. What are its center and radius?",
+          "A. center (7, -2), radius 36",
+          "B. center (-7, 2), radius 6",
+          "C. center (7, -2), radius 6",
+          "D. center (-7, 2), radius 36"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Center: flip the signs inside the parentheses.",
+          "m": "(x - 7) gives 7; (y + 2) gives -2"
+        },
+        {
+          "t": "Radius: the right side is r^2.",
+          "m": "r^2 = 36, so r = 6"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A and D read 36 as the radius. B and D keep the signs as printed."
+        },
+        {
+          "t": "Answer",
+          "m": "C. center (7, -2), radius 6"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Complete the square twice.",
+      "setup": {
+        "lines": [
+          "The equation x^2 + y^2 + 12x - 4y = 9 defines a circle in the xy-plane. How long is its radius?",
+          "A. 3",
+          "B. 7",
+          "C. 49",
+          "D. the square root of 41"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Group x's and y's.",
+          "m": "(x^2 + 12x) + (y^2 - 4y) = 9"
+        },
+        {
+          "t": "Complete each square: add (12/2)^2 = 36 and (-4/2)^2 = 4 to both sides.",
+          "m": "(x + 6)^2 + (y - 2)^2 = 9 + 36 + 4"
+        },
+        {
+          "t": "Right side.",
+          "m": "49"
+        },
+        {
+          "t": "Radius.",
+          "m": "square root of 49 = 7"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A forgets to add 36 and 4 to the right. C stops at r^2. D adds the 4 with the wrong sign: 9 + 36 - 4."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 7"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Equation of a circle: the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U11-S04-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type x^2+y^2+12x-4y=9 exactly as printed.",
+        "Read the leftmost and rightmost points: x = -13 and x = 1.",
+        "The width is 14, so the radius is 7.",
+        "The center is halfway: x = -6, and halfway between the top and bottom: y = 2."
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "Graph the circle and find its center and radius.",
+      "expressions": [],
+      "viewport": {
+        "xmin": -16,
+        "xmax": 4,
+        "ymin": -7,
+        "ymax": 11
+      },
+      "steps": [
+        "Type x^2+y^2+12x-4y=9 exactly as printed.",
+        "Click the leftmost and rightmost points of the circle and read their x-coordinates.",
+        "The radius is half the distance between them. The center is halfway between them, and halfway between the top and bottom."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 7
+      },
+      "when_faster": "Desmos is faster when completing the square would mean fractions or big numbers; when the equation is already in standard form, reading the center and radius takes seconds by hand."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Equation of a circle: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U11-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a circle has center (-1, 4) and passes through (2, 8). Write its equation.",
+        "r^2 is the squared distance to (2, 8): 3^2 + 4^2 = 25.",
+        "Equation: (x + 1)^2 + (y - 4)^2 = 25.",
+        "Writing (x - 1) flips the center's sign the wrong way."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Equation of a circle: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U11-S04-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: find the center and radius of x^2 - 12x + y^2 + 4y = -31.",
+        "Add 36 for the x's and 4 for the y's, on both sides.",
+        "(x - 6)^2 + (y + 2)^2 = -31 + 36 + 4 = 9.",
+        "Center (6, -2), radius 3."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s04-check-write"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s04-check-read"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s04-check-center-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u11-s04-check-complete-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Circle equations check",
+      "skills": [
+        "BOTH-MATH-U11-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Equation of a circle",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Standard form",
+              "d": "(x - h)^2 + (y - k)^2 = r^2"
+            },
+            {
+              "t": "Center",
+              "d": "flip the signs",
+              "ex": "(x + 7)^2 + (y - 3)^2: center (-7, 3)"
+            },
+            {
+              "t": "Radius",
+              "d": "square root of the right side"
+            },
+            {
+              "t": "Through a point",
+              "d": "r^2 = squared distance from the center to the point"
+            },
+            {
+              "t": "From a diameter",
+              "d": "center = midpoint; r = half the length"
+            },
+            {
+              "t": "General form",
+              "d": "complete the square in x and y; add to both sides"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U11-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s04-check-write",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which equation describes the circle with center (6, -1) and radius 4?",
+      "choices": [
+        "(x - 6)^2 + (y + 1)^2 = 16",
+        "(x + 6)^2 + (y - 1)^2 = 16",
+        "(x - 6)^2 + (y + 1)^2 = 4",
+        "(x - 6)^2 + (y - 1)^2 = 16"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "forgot_square",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "1": "Both signs are flipped the wrong way: the center would be (-6, 1).",
+        "2": "The right side is r^2, so 4^2 = 16.",
+        "3": "y - (-1) is y + 1."
+      },
+      "explanation": "Put the center's coordinates in with the signs flipped: (x - 6) and (y - (-1)) = (y + 1). The right side is the radius squared: 4 x 4 = 16."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s04-check-read",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 45,
+      "prompt": "Match each equation to its circle.",
+      "data": {
+        "left": [
+          "(x - 7)^2 + (y - 1)^2 = 9",
+          "(x + 8)^2 + (y - 3)^2 = 4",
+          "x^2 + (y + 6)^2 = 1"
+        ],
+        "right": [
+          "center (0, -6), radius 1",
+          "center (-8, 3), radius 2",
+          "center (7, 1), radius 3",
+          "center (7, 1), radius 9",
+          "center (-8, -3), radius 2"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "explanation": "Flip the signs for the center and take the square root of the right side for the radius. x^2 is (x - 0)^2, so h = 0."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s04-check-center-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "The circle (x + 7)^2 + (y - 3)^2 = 64 has its center at ",
+          "(7, -3)",
+          " and a radius of 8."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "(-7, 3)",
+            "(7, -3)",
+            "(-7, -3)"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "sign_error"
+      },
+      "explanation": "x + 7 is x - (-7), so h = -7. y - 3 gives k = 3. The center is (-7, 3), and the radius is the square root of 64, which is 8."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s04-check-complete-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Find the radius of the circle x^2 - 14x + y^2 = 15."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Complete the square: half of -14 is -7, and (-7)^2 = 49. Add it on the left.",
+            "m": "x^2 - 14x + 49 + y^2 = 15"
+          },
+          {
+            "t": "Write the square.",
+            "m": "(x - 7)^2 + y^2 = 15"
+          },
+          {
+            "t": "Read the radius.",
+            "m": "r = the square root of 15"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 0,
+        "fix": "Add 49 to both sides: (x - 7)^2 + y^2 = 64, so r = 8",
+        "trap": "dropped_term"
+      },
+      "explanation": "Whatever you add to complete the square goes on both sides. The right side becomes 15 + 49 = 64, so the radius is 8."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S04",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u11-s04-mastery-on-circle",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which point lies on the circle (x + 6)^2 + (y - 3)^2 = 25?",
+      "choices": [
+        "(-1, 8)",
+        "(-3, 7)",
+        "(-6, 3)",
+        "(19, 3)"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "formula_error",
+        "2": "wrong_quantity",
+        "3": "forgot_root"
+      },
+      "feedback": {
+        "0": "(-1, 8) moves 5 in both directions: 25 + 25 = 50.",
+        "2": "(-6, 3) is the center, not a point on the circle.",
+        "3": "(19, 3) is 25 to the right of the center, but the radius is 5."
+      },
+      "explanation": "Check (-3, 7): (-3 + 6)^2 + (7 - 3)^2 = 9 + 16 = 25. It works."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s04-mastery-through-origin",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A circle has center (-5, 12) and passes through the origin. Which equation describes the circle?",
+      "choices": [
+        "(x - 5)^2 + (y + 12)^2 = 169",
+        "(x + 5)^2 + (y - 12)^2 = 13",
+        "(x + 5)^2 + (y - 12)^2 = 169",
+        "x^2 + y^2 = 169"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "forgot_square",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "Flip the signs: center (-5, 12) gives x + 5 and y - 12.",
+        "1": "The right side is r^2 = 169, not r = 13.",
+        "3": "That circle is centered at the origin."
+      },
+      "explanation": "r^2 is the squared distance from (-5, 12) to (0, 0): 25 + 144 = 169. The center gives (x + 5) and (y - 12)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S04",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u11-s04-mastery-general-form",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "The equation x^2 + y^2 + 14x - 2y = 14 defines a circle in the xy-plane. How long is its radius?",
+      "choices": [
+        "the square root of 14",
+        "64",
+        "the square root of 22",
+        "8"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "dropped_term",
+        "1": "forgot_root",
+        "2": "forgot_square"
+      },
+      "feedback": {
+        "0": "Add the completing terms (49 and 1) to the right side too.",
+        "1": "64 is r^2. Take the square root.",
+        "2": "Square the halves: 7^2 = 49 and (-1)^2 = 1, not 7 and 1."
+      },
+      "explanation": "Complete the squares: add 49 for x and 1 for y to both sides. (x + 7)^2 + (y - 1)^2 = 14 + 49 + 1 = 64, so r = 8."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s04-mastery-other-end",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "The circle (x + 5)^2 + (y - 6)^2 = 13 has a diameter with one endpoint at (-3, 9). What is the other endpoint of that diameter?",
+      "secondary_skill_ids": [
+        "BOTH-MATH-U10-S09"
+      ],
+      "choices": [
+        "(-4, 7.5)",
+        "(-7, 3)",
+        "(-2, -3)",
+        "(-1, 12)"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_direction",
+        "2": "partial_step",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "(-4, 7.5) is halfway to the center. The center is the midpoint.",
+        "2": "(-2, -3) is the step. Add it to the center.",
+        "3": "(-1, 12) steps away from the center on the same side as (-3, 9)."
+      },
+      "explanation": "The center (-5, 6) is the midpoint of the diameter. From (-3, 9) to the center is (-2, -3); take the same step again: (-7, 3). Check: (-7 + 5)^2 + (3 - 6)^2 = 4 + 9 = 13."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s04-mastery-x-intercepts",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 70,
+      "prompt": "The circle x^2 + (y - 5)^2 = 34 crosses the x-axis at two points. What is the distance between those two points?",
+      "choices": [
+        "3",
+        "2 times the square root of 34",
+        "18",
+        "6"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "wrong_quantity",
+        "2": "forgot_root"
+      },
+      "feedback": {
+        "0": "3 is one intercept's distance from the y-axis. There are two, one on each side.",
+        "1": "That is the diameter, but the x-axis doesn't pass through the center.",
+        "2": "18 is 2 x 9. Take the square root of 9 first."
+      },
+      "explanation": "On the x-axis, y = 0: x^2 + 25 = 34, so x^2 = 9 and x = 3 or -3. The distance between (-3, 0) and (3, 0) is 6."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s04-mastery-diameter-endpoints",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "A circle has a diameter with endpoints (-9, 1) and (-3, 9). Which equation describes the circle?",
+      "choices": [
+        "(x + 6)^2 + (y - 5)^2 = 100",
+        "(x - 6)^2 + (y + 5)^2 = 25",
+        "(x + 6)^2 + (y - 5)^2 = 25",
+        "(x - 3)^2 + (y - 4)^2 = 25"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "formula_error",
+        "1": "sign_error",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "100 is the diameter squared. Use the radius: 5^2 = 25.",
+        "1": "Center (-6, 5) gives x + 6 and y - 5.",
+        "3": "(3, 4) is half the differences. The center is the average of the endpoints."
+      },
+      "explanation": "Center: the midpoint, (-6, 5). The diameter is the square root of (6^2 + 8^2) = 10, so r = 5 and the right side is 5 x 5 = 25."
+    },
+    {
+      "skill_id": "BOTH-MATH-U11-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u11-s04-mastery-highest-point",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "The circle (x + 1)^2 + (y - 8)^2 = 121 is graphed in the xy-plane. What is the y-coordinate of its highest point?",
+      "spr_answers": [
+        "19"
+      ],
+      "explanation": "The center is (-1, 8) and the radius is 11. The highest point is 11 above the center: y = 8 + 11 = 19."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Center and radius of (x - 9)^2 + (y + 4)^2 = 36?",
+      "back": "(9, -4), radius 6"
+    },
+    {
+      "front": "What does the right side of the circle equation give?",
+      "back": "r^2, the radius squared"
+    },
+    {
+      "front": "Completing the square for x^2 + 10x: what do you add?",
+      "back": "25",
+      "example": "(10/2)^2"
+    },
+    {
+      "front": "Center of a circle from a diameter's endpoints?",
+      "back": "Their midpoint"
+    },
+    {
+      "front": "Equation of the circle centered at the origin with radius 4?",
+      "back": "x^2 + y^2 = 16"
+    }
+  ]
+}

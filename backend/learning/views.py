@@ -223,12 +223,12 @@ class CourseView(StudentView):
 
 class UnitView(StudentView):
     def get(self, request, slug):
-        return Response(courses.unit_payload(request.user, get_object_or_404(Domain.objects.filter(section__isnull=False).select_related("section"), slug=slug)))
+        return Response(courses.unit_payload(request.user, get_object_or_404(courses.units_with_pages().select_related("section"), slug=slug)))
 
 
 class UnitCheatsheetView(StudentView):
     def get(self, request, slug):
-        return Response(courses.unit_cheatsheet(request.user, get_object_or_404(Domain.objects.filter(section__isnull=False).select_related("section"), slug=slug)))
+        return Response(courses.unit_cheatsheet(request.user, get_object_or_404(courses.units_with_pages().select_related("section"), slug=slug)))
 
 
 class ChapterView(StudentView):
@@ -308,7 +308,7 @@ class SkillMapView(StudentView):
 
 class SkillView(StudentView):
     def get(self, request, slug):
-        skill = get_object_or_404(Skill.objects.filter(domain__section__isnull=False).select_related("domain__section", "chapter"), slug=slug)
+        skill = get_object_or_404(courses.skills_with_pages().select_related("domain__section", "chapter"), slug=slug)
         return Response(courses.skill_payload(request.user, skill))
 
 
@@ -850,7 +850,8 @@ class ActTestGraphView(ActTestView):
 
     # The site-wide DATA_UPLOAD_MAX_MEMORY_SIZE (16 KB) would refuse a busy graph before save_graph sees it, so
     # this view reads its own body with a larger cap. save_graph still holds the state to GRAPH_MAX_CHARS.
-    MAX_BODY = 256 * 1024
+    # Room for a full-size state (GRAPH_MAX_CHARS characters) sent as UTF-8, up to 3 bytes each, plus the envelope.
+    MAX_BODY = 3 * act_runner.GRAPH_MAX_CHARS + 4096
 
     def put(self, request, pk):
         try:

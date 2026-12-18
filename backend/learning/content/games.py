@@ -4,7 +4,14 @@ scores against these slugs and nothing else.
 GAMES = [(slug, name, category, description, skill slug, difficulty 1-3, lucide icon)]
 """
 
+# Display order: the three launch games (LAUNCH_PLAN §1.6) first, the rest as before.
 GAMES = [
+    ("a-or-b", "A or B", "Quick", "Two answers, one is right. Get as many as you can in 60 seconds.",
+     "sat-linear-equations", 1, "split"),
+    ("beat-ace", "Beat Ace", "Quick", "Ace shows his work and gets it wrong. Find the answer, then name his mistake.",
+     "sat-linear-equations", 2, "swords"),
+    ("kart-race", "Kart Race", "Arcade", "Every answer is a lane. Pick the right gate to take the lead.",
+     "sat-linear-equations", 2, "flag"),
     ("comma-splice-sprint", "Comma Splice Sprint", "Grammar", "Is it a correct sentence or a comma splice? Decide fast.",
      "sat-boundaries", 2, "quote"),
     ("transition-match", "Transition Match", "Transitions", "Pick the transition that fits the two sentences.",
@@ -17,21 +24,33 @@ GAMES = [
      "sat-systems", 2, "divide"),
     ("tower-defense", "Tower Defense", "Arcade", "Three mistakes are coming for the base. Right answers power your towers.",
      "sat-linear-equations", 2, "castle"),
-    ("kart-race", "Kart Race", "Arcade", "Every answer is a lane. Pick the right gate to take the lead.",
-     "sat-linear-equations", 2, "flag"),
     ("boat-race", "Boat Race", "Arcade", "Race Riley to the buoy. Right answers speed your boat up.",
      "sat-linear-equations", 1, "sailboat"),
     ("boss-level", "Boss Level", "Arcade", "Three hearts, six hits. Beat the Sign Snatcher and take your minus signs back.",
      "sat-linear-equations", 3, "swords"),
-    ("a-or-b", "A or B", "Quick", "Two answers, one is right. Get as many as you can in 60 seconds.",
-     "sat-linear-equations", 1, "split"),
-    ("beat-ace", "Beat Ace", "Quick", "Ace shows his work and gets it wrong. Find the answer, then name his mistake.",
-     "sat-linear-equations", 2, "swords"),
     ("speed-sprint", "Speed Sprint", "Quick", "Questions get harder every three you clear. See how far you get in 90 seconds.",
      "sat-linear-equations", 2, "zap"),
     ("trap-hunter", "Trap Hunter", "Quick", "Eight pieces of wrong work. Name the mistake in each one.",
      "sat-linear-equations", 2, "search"),
 ]
+
+# The daily challenge rotates through this fixed order (the catalog's order before the launch games moved first),
+# so reordering GAMES for display never changes which game is today's pick.
+DAILY_ROTATION = (
+    "comma-splice-sprint",
+    "transition-match",
+    "context-clues",
+    "percent-blitz",
+    "cancel-out",
+    "tower-defense",
+    "kart-race",
+    "boat-race",
+    "boss-level",
+    "a-or-b",
+    "beat-ace",
+    "speed-sprint",
+    "trap-hunter",
+)
 
 ROUND_SECONDS = 60  # study time logged for a round when the client doesn't send `seconds`
 MAX_ROUND_SECONDS = 240  # the most study time one round can log, unless the game is listed below
