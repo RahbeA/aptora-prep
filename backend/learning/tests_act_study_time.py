@@ -70,7 +70,7 @@ class ActDiagnosticStudyTimeTests(ActStudyBase):
         act_dx.save_answer(attempt, q.id, 0, False, False, 4000)
         started = timezone.now() - timedelta(days=1)
         Attempt.objects.filter(pk=attempt.pk).update(module_started_at=started)
-        Answer.objects.filter(attempt=attempt).update(created_at=started + timedelta(minutes=2))
+        Answer.objects.filter(attempt=attempt).update(created_at=started + timedelta(minutes=2), updated_at=started + timedelta(minutes=2))
         act_dx.submit_module(Attempt.objects.get(pk=attempt.pk), expected=attempt.current_module)
         self.assertAbout(120)
 
@@ -105,10 +105,60 @@ class ActPracticeTestStudyTimeTests(ActStudyBase):
         s.answer(qs[0]["id"], 0)
         started = timezone.now() - timedelta(days=1)
         AttemptSection.objects.filter(attempt_id=s.pk).update(started_at=started)
-        Answer.objects.filter(attempt_id=s.pk).update(created_at=started + timedelta(minutes=5))
+        Answer.objects.filter(attempt_id=s.pk).update(created_at=started + timedelta(minutes=5), updated_at=started + timedelta(minutes=5))
         s.state()  # the expired section is graded when the student comes back
         self.assertEqual(Attempt.objects.get(pk=s.pk).status, Attempt.Status.SUBMITTED)
         self.assertAbout(300)
+
+    def expire_with_answer(self, created, updated):
+        s, qs = self.sitting(1)
+        s.answer(qs[0]["id"], 0)
+        started = timezone.now() - timedelta(days=1)
+        AttemptSection.objects.filter(attempt_id=s.pk).update(started_at=started)
+        Answer.objects.filter(attempt_id=s.pk).update(
+            created_at=started + timedelta(minutes=created), updated_at=None if updated is None else started + timedelta(minutes=updated))
+        s.state()
+        self.assertEqual(Attempt.objects.get(pk=s.pk).status, Attempt.Status.SUBMITTED)
+
+    def test_a_timed_out_section_counts_up_to_the_last_change_not_the_first_save(self):
+        self.expire_with_answer(created=5, updated=20)  # answered at 5 minutes, changed at 20
+        self.assertAbout(1200)
+
+    def test_an_answer_from_before_updated_at_falls_back_to_its_created_time(self):
+        self.expire_with_answer(created=5, updated=None)
+        self.assertAbout(300)
+
+    def test_a_graph_save_moves_the_last_save(self):
+        s, qs = self.sitting(3)
+        s.answer(qs[0]["id"], 0)
+        old = Answer.objects.get(attempt_id=s.pk).created_at - timedelta(minutes=1)
+        Answer.objects.filter(attempt_id=s.pk).update(updated_at=old)
+        r = self.client.put(f"{BASE}{s.pk}/graph/", {"question": qs[0]["id"], "graph": {"version": 11}},
+                            content_type="application/json")
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertGreater(Answer.objects.get(attempt_id=s.pk).updated_at, old)
+
+    def test_a_resent_answer_moves_its_last_save(self):
+        s, qs = self.sitting(3)
+        s.answer(qs[0]["id"], 0)
+        first = Answer.objects.get(attempt_id=s.pk)
+        Answer.objects.filter(pk=first.pk).update(updated_at=first.created_at - timedelta(minutes=1))
+        s.answer(qs[0]["id"], 1)
+        again = Answer.objects.get(pk=first.pk)
+        self.assertGreater(again.updated_at, first.created_at)
+        self.assertEqual(again.created_at, first.created_at)
+
+    def test_extended_time_raises_the_cap_to_time_and_a_half(self):
+        r = self.client.post("/api/auth/prefs/", {"extended_time": True}, content_type="application/json")
+        self.assertEqual(r.status_code, 200, r.content)
+        s, qs = self.sitting(1)
+        asec = AttemptSection.objects.select_related("form_section").get(attempt_id=s.pk)
+        self.assertTrue(asec.attempt.extended_time)
+        extended = int(asec.form_section.time_minutes * 60 * 1.5)
+        # Past the standard limit, inside the extended one plus grace: the whole extended limit counts.
+        AttemptSection.objects.filter(pk=asec.pk).update(started_at=timezone.now() - timedelta(seconds=extended + 5))
+        s.submit("math")
+        self.assertAbout(extended)
 
 
 class ActDiagnosticSectionKeyTests(ActStudyBase):

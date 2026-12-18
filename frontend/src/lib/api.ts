@@ -25,7 +25,8 @@ async function ensureCsrf() {
 
 const GENERIC = "Something went wrong. Please try again.";
 
-export async function api<T>(path: string, body?: unknown, method?: "GET" | "POST" | "PUT"): Promise<T> {
+/** `signal` aborts the request (it then rejects with an ApiError of status 0, like a lost connection). */
+export async function api<T>(path: string, body?: unknown, method?: "GET" | "POST" | "PUT", signal?: AbortSignal): Promise<T> {
   const verb = method ?? (body === undefined ? "GET" : "POST");
   if (verb !== "GET") await ensureCsrf();
   let res: Response;
@@ -38,6 +39,7 @@ export async function api<T>(path: string, body?: unknown, method?: "GET" | "POS
         ...(verb !== "GET" ? { "Content-Type": "application/json", "X-CSRFToken": csrfToken() } : {}),
       },
       body: verb !== "GET" ? JSON.stringify(body ?? {}) : undefined,
+      signal,
     });
   } catch {
     throw new ApiError("We couldn't reach Aptora. Check your connection and try again.", 0);
