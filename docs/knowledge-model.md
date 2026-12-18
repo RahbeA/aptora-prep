@@ -431,9 +431,11 @@ Items take the same shape as the next-up pick.
 
 ## 10. Content feedback (`knowledge/feedback.py`, weekly)
 
-CONTENT_PLAN section 8. `python manage.py knowledge_item_stats [--days 7] [--out DIR] [--no-csv]` runs once a week. Each run:
-- stores a `ContentReport`, which the ops console shows at `/ops/item-stats` (API: `GET /api/knowledge/ops/item-stats/`, ops admins only; `?flagged=1` for flagged rows only, `?download=items|lessons` for CSV);
-- writes `content/reports/item-stats.csv` and `lesson-stats.csv`;
+CONTENT_PLAN section 8. `python manage.py knowledge_item_stats [--days 7] [--out DIR]` runs once a week. Each run:
+- stores a `ContentReport`, keeping the newest 12 (`KEEP_REPORTS`) and pruning older ones. The ops console shows it at `/ops/item-stats` (API: `GET /api/knowledge/ops/item-stats/`, ops admins only; `?flagged=1` for flagged rows only, `?download=items|lessons` for CSV);
+- writes `item-stats.csv` and `lesson-stats.csv` only when `--out` is given. The scheduled run on Railway writes nothing to disk; the report in the DB has everything, and the ops page downloads it as CSV;
+- guards CSV cells, in files and downloads, against formula injection: text starting with `=`, `+`, `-` or `@` gets a leading `'`;
+- reads answers as plain values in chunks and loads each Question once, so memory stays flat as answers grow;
 - records a `JobRun` (`knowledge_item_stats`).
 
 **What counts.** Answers in the window, each student's **first** answer to each question only. Blanks are counted apart.

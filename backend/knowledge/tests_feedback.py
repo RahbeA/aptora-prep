@@ -161,9 +161,47 @@ class CommandAndViewTests(TestCase):
         self.assertTrue(run.ok and run.finished_at)
         self.assertEqual(run.triggered_by, "test")
 
+    def test_no_csv_without_out(self):
+        seed_class()
+        with patch.object(feedback, "write_csv") as write:
+            out = StringIO()
+            call_command("knowledge_item_stats", stdout=out)
+        write.assert_not_called()  # nothing written to disk at runtime; the DB has the report
+        self.assertNotIn("CSVs in", out.getvalue())
+        self.assertEqual(ContentReport.objects.count(), 1)
+
+    def test_keeps_the_newest_twelve_reports(self):
+        now = timezone.now()
+        for k in range(feedback.KEEP_REPORTS + 2):
+            feedback.run(now=now + timedelta(minutes=k))
+        self.assertEqual(ContentReport.objects.count(), feedback.KEEP_REPORTS)
+        oldest = ContentReport.objects.order_by("created_at").first()
+        self.assertEqual(oldest.window_end, now + timedelta(minutes=2))  # the first two runs were pruned
+
+    def test_csv_cells_cannot_run_as_formulas(self):
+        rows = [{"question_slug": v, "answers": n} for v, n in
+                (("=HYPERLINK(1)", 1), ("+1", 2), ("-2", 3), ("@SUM(A1)", 4), ("plain", -5))]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "x.csv"
+            feedback.write_csv(rows, ["question_slug", "answers"], path)
+            with path.open() as f:
+                got = [(r["question_slug"], r["answers"]) for r in csv.DictReader(f)]
+        self.assertEqual(got, [("'=HYPERLINK(1)", "1"), ("'+1", "2"), ("'-2", "3"), ("'@SUM(A1)", "4"), ("plain", "-5")])
+
+    def test_answers_are_read_as_values_with_one_question_per_id(self):
+        seed_class()
+        start, end = timezone.now() - timedelta(days=7), timezone.now() + timedelta(minutes=1)
+        with self.assertNumQueries(2):  # the answers, then their questions in one batch
+            rows = feedback._first_answers(start, end)
+        self.assertGreater(len(rows), 100)
+        by_q = {}
+        for r in rows:
+            self.assertIs(by_q.setdefault(r.question_id, r.question), r.question)  # shared, not one per answer
+        self.assertFalse(any(isinstance(r, Answer) for r in rows))
+
     def test_ops_view_for_admins_only(self):
         seed_class()
-        call_command("knowledge_item_stats", no_csv=True, stdout=StringIO())
+        call_command("knowledge_item_stats", stdout=StringIO())
         self.client.force_login(user("stu@example.com"))
         self.assertEqual(self.client.get("/api/knowledge/ops/item-stats/").status_code, 403)
         self.client.logout()
