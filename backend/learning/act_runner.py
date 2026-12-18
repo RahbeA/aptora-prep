@@ -9,6 +9,7 @@ the open section. Answers autosave as Answer rows (correct=False until the secti
 Scores: raw = correct answers in the section, scale = ScoreTable.raw_to_scale[raw], and on a full-length
 test composite = round(average of English, Math and Reading), halves rounded up.
 """
+import json
 from datetime import timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
@@ -235,7 +236,7 @@ def state_payload(attempt):
         "remaining_seconds": remaining_seconds(asec),
         "current": min(attempt.current, max(0, len(qs) - 1)),
         "passages": passages,
-        "questions": [_question_public(q, answers.get(q.id), flagged) for q in qs],
+        "questions": [dict(_question_public(q, answers.get(q.id), flagged), graph=_graph(answers.get(q.id))) for q in qs],
     }
 
 
@@ -283,6 +284,37 @@ def save_answer(attempt, question_id, choice, guessed, flagged, time_ms, current
         attempt.current = max(0, current)
         fields.append("current")
     attempt.save(update_fields=fields)
+
+
+GRAPH_MAX_CHARS = 200_000  # matches the frame's MAX_STATE
+
+
+def _graph(ans):
+    return (ans.response or {}).get("desmos") if ans is not None and isinstance(ans.response, dict) else None
+
+
+@transaction.atomic
+def save_graph(attempt, question_id, graph):
+    """Keep the student's Desmos graph for one question of the open Math section (or clear it with None).
+    It never touches the answer itself."""
+    attempt, asec = _writable_section(attempt)
+    if SECTION_KEY.get(asec.form_section.section.slug) != "math":
+        raise ValidationError("The calculator is only for Math.")
+    if graph is not None and (not isinstance(graph, dict) or len(json.dumps(graph)) > GRAPH_MAX_CHARS):
+        raise ValidationError("That graph is too big to save.")
+    q = Question.all_objects.filter(pk=question_id, form_section=asec.form_section).first()
+    if q is None:
+        raise ValidationError("That question isn't in this section.")
+    source = Answer.Source.FULL_LENGTH if attempt.kind == Attempt.Kind.FULL_LENGTH else Answer.Source.SECTION
+    ans, _ = Answer.objects.get_or_create(
+        user=attempt.user, attempt=attempt, question=q, defaults={"choice": None, "correct": False, "source": source}
+    )
+    response = dict(ans.response) if isinstance(ans.response, dict) else {}
+    if graph is None:
+        response.pop("desmos", None)
+    else:
+        response["desmos"] = graph
+    Answer.objects.filter(pk=ans.pk).update(response=response or None)
 
 
 @transaction.atomic
