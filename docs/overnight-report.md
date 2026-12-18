@@ -37,6 +37,7 @@ Running all six lanes from 00:50 to 06:00 ET. This file is updated through the n
 - `/terms` still mentions "Premium and Family plans" (marked draft pending legal review); it needs your legal wording for Free and Pro.
 - Merge #71 (Playwright step runs even when smoke fails; fail on flaky tests on push). Workflow file.
 - Set `VITE_DESMOS_API_KEY` as a Railway **build** variable (the Dockerfile already accepts it as a build arg). Without it the calculator button stays hidden in production.
+- Billing: when Aptora cancels a duplicate or orphaned subscription, any charge already taken is not refunded automatically. The ops audit (`billing.duplicate_canceled`, `billing.orphan_canceled`) flags each one for a manual refund in the Stripe dashboard.
 - Whether to delete deactivated under-13 accounts outright.
 - Whether to email Founding 100 people already on the waitlist.
 
