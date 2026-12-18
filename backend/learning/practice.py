@@ -354,7 +354,7 @@ def start_session(user, profile, data):
             return None, "That question isn't available in practice."
         questions, title = [q], q.skill.name
     elif mode == "skill":
-        skill = Skill.objects.filter(slug=data.get("skill")).select_related("domain__section").first()
+        skill = Skill.objects.filter(slug=data.get("skill"), domain__section__isnull=False).select_related("domain__section").first()
         if not skill:
             return None, "That skill doesn't exist."
         questions = choose(user, sections=[skill.domain.section], skills=[skill], n=n)
