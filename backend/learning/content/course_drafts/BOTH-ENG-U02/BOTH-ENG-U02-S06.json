@@ -1,0 +1,622 @@
+{
+  "slug": "both-eng-conjunctive-adverbs-and-their-punctuation",
+  "title": "Conjunctive adverbs and their punctuation",
+  "minutes": 18,
+  "status": "draft",
+  "unit_id": "BOTH-ENG-U02",
+  "skill_ids": [
+    "BOTH-ENG-U02-S06"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "sentence_builder",
+    "a-or-b",
+    "comma-splice-sprint"
+  ],
+  "videos": [
+    "BOTH-ENG-U02-S06-EXP-01",
+    "BOTH-ENG-U02-S06-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "However can't hold two sentences together.",
+      "code": "comma_splice",
+      "body": "Words like however and therefore feel like joining words, so it's tempting to tuck them between two commas and move on. But they're adverbs, not conjunctions. With only commas around them, two full sentences are still a comma splice.",
+      "wrong": [
+        {
+          "m": "The forecast promised sun, however,",
+          "note": "only a comma before however"
+        },
+        {
+          "m": "it poured all afternoon.",
+          "note": "a full sentence"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "The forecast promised sun; however, it poured all afternoon.",
+          "note": "semicolon before, comma after"
+        }
+      ],
+      "fix": [
+        "Find the however word.",
+        {
+          "t": "Read what's before it and after it",
+          "d": "is each a full sentence?"
+        },
+        "Both full? Semicolon or period before, comma after. One sentence? Commas on both sides."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Conjunctive adverbs show the link, but they can't make it.",
+      "body": [
+        "Conjunctive adverbs tell how two ideas connect: however and nevertheless (contrast), therefore, consequently and thus (result), moreover and furthermore (adding on), instead, meanwhile and otherwise.",
+        "**They can't join sentences.** Only a period, a semicolon, or a joining word like and, but or so can do that. So between two full sentences, use a semicolon (or a period) before the adverb and a comma after it.",
+        "**Inside one sentence, use two commas.** If the adverb interrupts a single sentence, put a comma on each side: \"The pears, however, ripened early.\"",
+        "**One connecting word is enough.** \"But however\" and \"; and therefore\" stack two connectors. Keep one.",
+        "**Test it:** cover the adverb. If a full sentence sits on each side, you need a semicolon or period. If it's all one sentence, use commas."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Sentence",
+            "Verdict"
+          ],
+          "rows": [
+            [
+              "We were late; therefore, we ran.",
+              "correct"
+            ],
+            [
+              "We were late. Therefore, we ran.",
+              "correct"
+            ],
+            [
+              "We were late, therefore, we ran.",
+              "wrong: comma splice"
+            ],
+            [
+              "The others, however, walked.",
+              "correct: interrupts one sentence"
+            ],
+            [
+              "We were late, but however we ran.",
+              "wrong: two connectors"
+            ]
+          ]
+        }
+      },
+      "aside": "**Swap test.** Swap the adverb for \"and.\" If the sentence would need \", and\" there, the adverb needs \"; ... ,\" instead.",
+      "after": [
+        "**On the ACT:** the underlined part often holds the adverb plus the punctuation around it, and choice A is NO CHANGE. Sometimes the original is already right, so check both sides before you change it.",
+        "**On the SAT:** a blank sits at the boundary, and the choices move the semicolon and commas around the adverb. Decide where the first sentence ends, then where the adverb sits."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Conjunctive adverbs and their punctuation",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U02-S06-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "However, therefore, moreover and similar words show how two ideas connect.",
+        "They can't join two full sentences by themselves.",
+        "Between two full sentences: a semicolon or period before the word, a comma after it.",
+        "Inside one sentence: a comma on each side.",
+        "Don't stack them with and, but or so."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Therefore between two sentences.",
+      "setup": {
+        "lines": [
+          "The river trail was closed for [[repairs, therefore, we]] hiked the ridge path instead.",
+          "A. NO CHANGE",
+          "B. repairs; therefore, we",
+          "C. repairs therefore we",
+          "D. repairs; and therefore, we"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Cover \"therefore\" and read each side.",
+          "m": "\"The river trail was closed for repairs\" and \"we hiked the ridge path instead\" are both full sentences."
+        },
+        {
+          "t": "Rule out A and C.",
+          "m": "Commas alone (A) make a comma splice. No punctuation (C) is a run-on."
+        },
+        {
+          "t": "Rule out D.",
+          "m": "The semicolon already joins the sentences, so \"and\" is one connector too many."
+        },
+        {
+          "t": "Semicolon before, comma after.",
+          "m": "Answer: B. repairs; therefore, we"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Conjunctive adverbs and their punctuation: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U02-S06-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The lake was too cold for swimming, therefore, we rented kayaks.\"",
+        "Cover \"therefore.\" Both sides are full sentences.",
+        "Commas alone can't join two sentences. That's a comma splice.",
+        "Fix: \"The lake was too cold for swimming; therefore, we rented kayaks.\""
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "However in the middle of one sentence.",
+      "setup": {
+        "lines": [
+          "An early frost wiped out most of the orchard's apples. Its pear ______ produced a record crop.",
+          "Which choice correctly completes the text?",
+          "A. trees, however,",
+          "B. trees however,",
+          "C. trees; however,",
+          "D. trees, however"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Cover \"however.\"",
+          "m": "\"Its pear trees produced a record crop.\" That's one sentence, not two."
+        },
+        {
+          "t": "So \"however\" interrupts one sentence.",
+          "m": "It needs a comma on each side."
+        },
+        {
+          "t": "Rule out C.",
+          "m": "\"Its pear trees\" isn't a full sentence, so it can't come before a semicolon."
+        },
+        {
+          "t": "Rule out B and D.",
+          "m": "Each has only one comma, so the interruption is opened or closed but not both."
+        },
+        {
+          "t": "Commas on both sides.",
+          "m": "Answer: A. trees, however,"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s06-check-oven-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s06-check-cello-recital"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s06-check-museum-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s06-check-sea-otters"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Conjunctive adverbs check",
+      "skills": [
+        "BOTH-ENG-U02-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Conjunctive adverbs and their punctuation",
+      "sections": [
+        {
+          "heading": "The words",
+          "items": [
+            {
+              "t": "Contrast",
+              "d": "however, nevertheless, instead"
+            },
+            {
+              "t": "Result",
+              "d": "therefore, consequently, thus"
+            },
+            {
+              "t": "Adding on",
+              "d": "moreover, furthermore"
+            }
+          ]
+        },
+        {
+          "heading": "The punctuation",
+          "items": [
+            {
+              "t": "Between two full sentences",
+              "d": "semicolon or period before, comma after",
+              "ex": "We were late; therefore, we ran."
+            },
+            {
+              "t": "Inside one sentence",
+              "d": "a comma on each side",
+              "ex": "The others, however, walked."
+            },
+            {
+              "t": "Never just commas between two sentences",
+              "d": "that's a comma splice"
+            },
+            {
+              "t": "Never with and, but or so",
+              "d": "one connecting word is enough"
+            }
+          ]
+        },
+        {
+          "heading": "Formats",
+          "items": [
+            {
+              "t": "ACT",
+              "d": "underlined adverb and punctuation; A is NO CHANGE, and it can be right"
+            },
+            {
+              "t": "SAT",
+              "d": "a blank at the boundary; find where the first sentence ends"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-ENG-U02-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s06-check-oven-match",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 50,
+      "prompt": "Match each sentence to the verdict on its punctuation. One verdict is left over.",
+      "data": {
+        "left": [
+          "The oven broke; therefore, we ordered pizza.",
+          "The oven broke, therefore, we ordered pizza.",
+          "The new oven, however, works perfectly.",
+          "The oven broke, but however we ordered pizza."
+        ],
+        "right": [
+          "Wrong: two connecting words where one belongs",
+          "Correct: a semicolon before the word, a comma after it",
+          "Wrong: a semicolon can never follow \"broke\"",
+          "Correct: commas around a word that interrupts one sentence",
+          "Wrong: a comma alone can't join two full sentences"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "trap": "comma_splice"
+      },
+      "explanation": "\"Therefore\" can't join two sentences by itself, so it needs a semicolon before it. When \"however\" sits inside one sentence, commas go around it. \"But\" and \"however\" are two connecting words doing one job."
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s06-check-cello-recital",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Marco practiced the cello every night for a [[month, consequently, he]] played the recital solo without a single slip.",
+      "choices": [
+        "NO CHANGE",
+        "month consequently he",
+        "month; consequently, he",
+        "month; and consequently, he"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "comma_splice",
+        "1": "run_on",
+        "3": "redundant_conjunction"
+      },
+      "explanation": "\"Marco practiced the cello every night for a month\" and \"he played the recital solo without a single slip\" are both full sentences. \"Consequently\" can't join them alone, so it needs a semicolon in front and a comma behind.",
+      "feedback": {
+        "0": "Commas around \"consequently\" still leave two full sentences joined by only a comma.",
+        "1": "With no punctuation at all, the two sentences run together.",
+        "3": "The semicolon already joins the sentences, so \"and\" is a second connecting word with no job."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s06-check-museum-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Tap the sentence that punctuates \"however\" correctly.",
+      "data": {
+        "prompt": "Tap the sentence that punctuates \"however\" correctly.",
+        "sentences": [
+          "The museum was crowded, however, the dinosaur hall was nearly empty.",
+          "The museum was crowded; however the dinosaur hall, was nearly empty.",
+          "The museum was crowded; the dinosaur hall, however, was nearly empty.",
+          "The museum was crowded, the dinosaur hall, however was nearly empty."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "comma_splice"
+      },
+      "explanation": "Sentence 3 puts a semicolon between the two full sentences and a comma on each side of \"however,\" which interrupts the second one. Sentence 1 is a comma splice, sentence 2 leaves out the comma after \"however\" and puts a stray one between \"hall\" and \"was\", and sentence 4 is a comma splice with an unclosed \"however.\""
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s06-check-sea-otters",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Sea otters have no layer of blubber to keep them ______ rely on extremely thick fur that traps a layer of air against the skin.",
+      "choices": [
+        "warm, instead, they",
+        "warm; instead, they",
+        "warm instead, they",
+        "warm; and instead, they"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "comma_splice",
+        "2": "run_on",
+        "3": "redundant_conjunction"
+      },
+      "explanation": "Both sides are full sentences: \"Sea otters have no layer of blubber to keep them warm\" and \"they rely on extremely thick fur.\" \"Instead\" isn't a joining word, so the sentences need a semicolon before it, with a comma after it.",
+      "feedback": {
+        "0": "\"Instead\" can't join sentences, so commas alone make a comma splice.",
+        "2": "Nothing separates the two sentences before \"instead,\" so they run together.",
+        "3": "The semicolon joins the sentences already. Adding \"and\" stacks a second connecting word on top."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s06-mastery-elkford-gardens",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The town of Elkford gets almost no rain in [[July; nevertheless, its]] gardens stay green all summer, thanks to water piped down from a mountain lake.",
+      "choices": [
+        "NO CHANGE",
+        "July, nevertheless, its",
+        "July nevertheless its",
+        "July; but nevertheless, its"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "comma_splice",
+        "2": "run_on",
+        "3": "redundant_conjunction"
+      },
+      "explanation": "\"The town of Elkford gets almost no rain in July\" and \"its gardens stay green all summer\" are both full sentences. A semicolon before \"nevertheless\" and a comma after it is exactly right. NO CHANGE.",
+      "feedback": {
+        "1": "\"Nevertheless\" can't join two sentences, so commas alone make a comma splice.",
+        "2": "With no punctuation, the two sentences run together.",
+        "3": "\"But\" and \"nevertheless\" both signal a contrast. One connecting word is enough."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s06-mastery-green-bowls",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Most of the vases at the Penwick glass studio sell within a week of being made. The large green bowls, ______ can sit on the shelf for months.",
+      "choices": [
+        "however",
+        "however;",
+        "however. They",
+        "however,"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "unbalanced_commas",
+        "1": "semicolon_misuse",
+        "2": "fragment"
+      },
+      "explanation": "\"However\" interrupts a single sentence here (\"The large green bowls can sit on the shelf for months\"). A comma already opens the interruption, so a second comma closes it.",
+      "feedback": {
+        "0": "The comma before \"however\" opens the interruption, and nothing closes it.",
+        "1": "\"The large green bowls, however\" isn't a full sentence, so it can't come before a semicolon.",
+        "2": "A period leaves \"The large green bowls, however.\" as a fragment with no verb."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s06-mastery-fence-paint",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Rosa planned to paint the back fence on [[Saturday, however, a]] thunderstorm rolled in before she could open the first can.",
+      "choices": [
+        "NO CHANGE",
+        "Saturday; however, a",
+        "Saturday however, a",
+        "Saturday, but however, a"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "comma_splice",
+        "2": "run_on",
+        "3": "redundant_conjunction"
+      },
+      "explanation": "\"Rosa planned to paint the back fence on Saturday\" and \"a thunderstorm rolled in\" are both full sentences. So \"Saturday\" gets a semicolon, and \"however\" gets a comma right after it.",
+      "feedback": {
+        "0": "\"However\" isn't a joining word, so commas around it still leave a comma splice.",
+        "2": "Nothing separates the two sentences before \"however,\" so they run together.",
+        "3": "\"But\" and \"however\" both mean the same thing here. Keep one."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s06-mastery-card-catalog",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "The library's old wooden card catalog takes up an entire ______ still use it to find books that never made it into the computer system.",
+      "choices": [
+        "wall, staff members, however,",
+        "wall, however, staff members",
+        "wall; staff members, however,",
+        "wall; staff members however,"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "comma_splice",
+        "1": "comma_splice",
+        "3": "unbalanced_commas"
+      },
+      "explanation": "The first sentence ends at \"wall,\" so a semicolon goes there. In the second sentence, \"however\" interrupts between the subject and the verb, so it gets a comma on each side.",
+      "feedback": {
+        "0": "The commas around \"however\" are fine, but only a comma sits between the two full sentences.",
+        "1": "\"However\" isn't a joining word, so a comma before it still leaves a comma splice.",
+        "3": "The semicolon is right, but \"however\" gets a comma after it and none before it."
+      },
+      "secondary_skill_ids": [
+        "BOTH-ENG-U02-S03"
+      ]
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s06-mastery-skate-park",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The new skate park on Fenn Road was designed with beginners in mind. Experienced [[skaters; however, have]] claimed the steepest ramp as their own.",
+      "choices": [
+        "NO CHANGE",
+        "skaters, however have",
+        "skaters however, have",
+        "skaters, however, have"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "semicolon_misuse",
+        "1": "unbalanced_commas",
+        "2": "unbalanced_commas"
+      },
+      "explanation": "\"However\" interrupts one sentence here: \"Experienced skaters have claimed the steepest ramp.\" A word that interrupts a single sentence gets a comma on each side.",
+      "feedback": {
+        "0": "\"Experienced skaters\" isn't a full sentence, so a semicolon can't follow it.",
+        "1": "The comma before \"however\" opens the interruption, but nothing closes it.",
+        "2": "The comma after \"however\" closes an interruption that was never opened."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s06-mastery-bat-roost",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Hollow trunks in the old beech forest give bats a safe place to ______ moths that gather above the nearby stream supply a steady meal every night.",
+      "choices": [
+        "roost; moreover, the",
+        "roost, moreover, the",
+        "roost moreover the",
+        "roost. Moreover; the"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "comma_splice",
+        "2": "run_on",
+        "3": "semicolon_misuse"
+      },
+      "explanation": "\"Hollow trunks ... give bats a safe place to roost\" and \"the moths ... supply a steady meal every night\" are both full sentences. \"Moreover\" adds a second point, so \"roost\" gets a semicolon and \"moreover\" is followed by a comma.",
+      "feedback": {
+        "1": "\"Moreover\" can't join two sentences, so commas alone make a comma splice.",
+        "2": "With no punctuation, the two sentences run together.",
+        "3": "\"Moreover\" alone isn't a sentence, so a semicolon can't follow it. Use a comma there."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Can \"however\" join two full sentences by itself?",
+      "back": "No. It needs a semicolon or period before it.",
+      "example": "We were late; however, we made it."
+    },
+    {
+      "front": "How do you punctuate \"therefore\" between two full sentences?",
+      "back": "Semicolon (or period) before, comma after.",
+      "example": "The trail closed; therefore, we left."
+    },
+    {
+      "front": "How do you punctuate \"however\" when it interrupts one sentence?",
+      "back": "A comma on each side.",
+      "example": "The pears, however, ripened early."
+    },
+    {
+      "front": "What's wrong with \"but however\"?",
+      "back": "Two connecting words doing one job. Keep one."
+    }
+  ]
+}
