@@ -8,6 +8,11 @@ import { login, noSideScroll } from "./helpers";
 
 test.describe.configure({ mode: "serial" });
 
+// Every check here is about a 1366x768 screen; fail fast if a project runs it at another size.
+test.beforeEach(({ page }) => {
+  expect(page.viewportSize(), "run with --project=chromebook or chromebook-chrome").toEqual({ width: 1366, height: 768 });
+});
+
 /** Fully inside the 1366x768 window (no page scroll needed to reach it). */
 async function onScreen(loc: Locator) {
   await expect(loc).toBeVisible();
@@ -48,7 +53,7 @@ test("runner: Reading (passage beside the question) from start to score report",
   // Every Reading question has a passage, and Chromium has CSS highlights, so the highlighter is always there.
   await expect(page.getByTestId("passage")).toBeVisible();
   await onScreen(page.getByTestId("highlight"));
-  // The longest question in the section still fits sideways.
+  // The next 3 questions still fit sideways.
   for (let n = 0; n < 3; n++) {
     await page.getByRole("radiogroup", { name: "Answer" }).getByRole("radio").first().click();
     await page.getByTestId("next-q").click();

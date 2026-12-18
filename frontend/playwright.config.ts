@@ -7,6 +7,8 @@ import { defineConfig, devices } from "@playwright/test";
 // against your own dev servers, e.g. `npx playwright test --project=chromium`.
 const actillion = /actillion\.spec\.ts/;
 const chromebook = /(act-dx|act-runner|chromebook)\.spec\.ts/;
+// chromebook.spec.ts checks a 1366x768 screen, so it runs only in the chromebook projects.
+const chromebookOnly = /chromebook\.spec\.ts/;
 
 export default defineConfig({
   testDir: "./e2e",
@@ -21,9 +23,9 @@ export default defineConfig({
     trace: "off",
   },
   projects: [
-    { name: "chromium", testIgnore: actillion, use: { ...devices["Desktop Chrome"] } },
+    { name: "chromium", testIgnore: [actillion, chromebookOnly], use: { ...devices["Desktop Chrome"] } },
     // Uses the Google Chrome already installed on this machine, for when Playwright's own browsers aren't.
-    { name: "chrome", testIgnore: actillion, use: { ...devices["Desktop Chrome"], channel: "chrome" } },
+    { name: "chrome", testIgnore: [actillion, chromebookOnly], use: { ...devices["Desktop Chrome"], channel: "chrome" } },
     // Actillion, keyboard-only, on a phone and a laptop.
     { name: "phone", testMatch: actillion, use: { viewport: { width: 390, height: 844 } } },
     { name: "desktop", testMatch: actillion, use: { viewport: { width: 1280, height: 800 } } },
