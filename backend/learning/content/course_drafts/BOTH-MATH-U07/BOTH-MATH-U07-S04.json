@@ -1,0 +1,649 @@
+{
+  "slug": "both-math-percents",
+  "title": "Percents",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U07",
+  "skill_ids": [
+    "BOTH-MATH-U07-S04"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "percent_bar",
+    "percent-blitz"
+  ],
+  "videos": [
+    "BOTH-MATH-U07-S04-EXP-01",
+    "BOTH-MATH-U07-S04-WALK-01",
+    "BOTH-MATH-U07-S04-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Percent of what?",
+      "code": "wrong_base",
+      "body": "Every percent is a percent OF something, and that something is the base. Taking the percent of the wrong number, usually the new amount instead of the original, is the trap behind most percent questions.",
+      "wrong": [
+        {
+          "m": "After a 20% discount, a jacket costs $80. Original price?",
+          "note": "the 20% is of the original"
+        },
+        {
+          "m": "20% of 80 = 16, so 80 + 16 = $96",
+          "note": "took 20% of the sale price"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "0.8 x p = 80, so p = $100",
+          "note": "the sale price is 80% of the original"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Find the base",
+          "d": "the number right after \"of\", or the original amount"
+        },
+        "Write the percent as a decimal: 20% = 0.2.",
+        "Translate: \"of\" means times, \"is\" means equals.",
+        "Undo a change by dividing by the multiplier, not by adding the percent back."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Percent means per hundred.",
+      "body": [
+        "p% = p / 100, so 15% = 0.15 and 4% = 0.04.",
+        "**Translate the sentence:** \"of\" means multiply and \"is\" means equals. \"15% of 60 is what?\" becomes 0.15 x 60 = n.",
+        "**Three kinds of question, one equation:** part = percent x whole. Find the part (multiply), the percent (part / whole) or the whole (part / percent).",
+        "**Multipliers:** a 15% increase multiplies by 1.15; a 25% decrease multiplies by 0.75. To undo a change, divide by the same multiplier."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Question",
+            "Equation",
+            "Answer"
+          ],
+          "rows": [
+            [
+              "What is 15% of 60?",
+              "0.15 x 60 = n",
+              "9"
+            ],
+            [
+              "12 is what percent of 48?",
+              "12 / 48 = p",
+              "25%"
+            ],
+            [
+              "30% of what number is 27?",
+              "0.3 x n = 27",
+              "90"
+            ]
+          ]
+        }
+      },
+      "aside": "**Mental math:** 10% is the number with the decimal moved one place left. 5% is half of that, 1% moves it two places. 15% of 60 is 6 + 3 = 9."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Percents",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U07-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Percent means per hundred: 15% = 0.15.",
+        "\"Of\" means times and \"is\" means equals.",
+        "part = percent x whole: multiply for the part, divide for the percent or the whole.",
+        "A percent change is the change divided by the ORIGINAL amount.",
+        "Ace's mistake: dividing a $20 drop by the new price, $60, gives about 33%. The base is the old price, $80: 25%."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Of means times.",
+      "setup": {
+        "lines": [
+          "What is 15% of 60?",
+          "A. 4",
+          "B. 9",
+          "C. 45",
+          "D. 900"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Write the percent as a decimal.",
+          "m": "15% = 0.15"
+        },
+        {
+          "t": "Multiply.",
+          "m": "0.15 x 60 = 9"
+        },
+        {
+          "t": "Mental check.",
+          "m": "10% of 60 is 6 and 5% is 3, so 15% is 9"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A divides 60 by 15. C subtracts 15. D forgets to divide by 100."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 9"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Divide by the original.",
+      "setup": {
+        "lines": [
+          "The price of a video game increased from $40 to $52. By what percent did the price increase?",
+          "A. 12%",
+          "B. 23%",
+          "C. 30%",
+          "D. 130%"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the change.",
+          "m": "52 - 40 = 12"
+        },
+        {
+          "t": "The base is the original price.",
+          "m": "40"
+        },
+        {
+          "t": "Divide.",
+          "m": "12 / 40 = 0.30 = 30%"
+        },
+        {
+          "t": "Check with a multiplier.",
+          "m": "40 x 1.30 = 52"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A uses the dollar change as a percent. B divides by 52. D is the new price as a percent of the old."
+        },
+        {
+          "t": "Answer",
+          "m": "C. 30%"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Percents: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U07-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: after a 15% increase, a club has 69 members. How many did it have before?",
+        "A 15% increase multiplies by 1.15: m x 1.15 = 69.",
+        "Divide: m = 69 / 1.15 = 60. Check: 60 x 1.15 = 69.",
+        "69 x 0.85 = 58.65 takes 15% of the new amount, the wrong base."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Percents: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U07-S04-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: 18 is what percent of 72?",
+        "\"Of 72\" makes 72 the base: 18 / 72 = 0.25.",
+        "0.25 = 25%.",
+        "72 / 18 = 4 = 400% divides the wrong way."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Percent bar",
+      "engine": "percent_bar",
+      "prompt": "Set the percent and the whole, and watch the part fill the bar. Then switch to change mode.",
+      "config": {
+        "modes": [
+          "percent",
+          "change"
+        ],
+        "start": {
+          "mode": "percent",
+          "p": 20,
+          "whole": 80
+        },
+        "goals": [
+          {
+            "text": "Show 35% of 80",
+            "when": {
+              "part": 28
+            }
+          },
+          {
+            "text": "In change mode, raise 80 by 25%",
+            "when": {
+              "final": 100
+            }
+          }
+        ],
+        "win": "Part = percent x whole, and a 25% increase multiplies by 1.25."
+      }
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u07-s04-check-of-240"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u07-s04-check-divide-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u07-s04-check-find-whole"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u07-s04-check-discount-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Percents check",
+      "skills": [
+        "BOTH-MATH-U07-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Percents",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "p%",
+              "d": "p / 100",
+              "ex": "15% = 0.15"
+            },
+            {
+              "t": "Translate",
+              "d": "of means times; is means equals"
+            },
+            {
+              "t": "part = percent x whole",
+              "d": "multiply for the part; divide for the percent or the whole"
+            },
+            {
+              "t": "Base",
+              "d": "the number after \"of\", or the original amount"
+            },
+            {
+              "t": "Multipliers",
+              "d": "up 15%: x 1.15; down 25%: x 0.75"
+            },
+            {
+              "t": "Undo a change",
+              "d": "divide by the multiplier",
+              "ex": "after +15%, 69 / 1.15 = 60"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U07-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s04-check-of-240",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "What is 35% of 240?",
+      "choices": [
+        "84",
+        "205",
+        "156",
+        "8.4"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_operation",
+        "2": "wrong_quantity",
+        "3": "arithmetic_error"
+      },
+      "feedback": {
+        "1": "205 subtracts 35 from 240. Take 35% of it.",
+        "2": "156 is the other 65%.",
+        "3": "8.4 is 3.5% of 240. 35% = 0.35."
+      },
+      "explanation": "35% = 0.35, and 0.35 x 240 = 84. Mental check: 10% is 24, so 30% is 72, 5% is 12, and 72 + 12 = 84."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s04-check-divide-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "To find what percent 12 is of 48, divide ",
+          "48 by 12",
+          " and multiply by 100."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "48 by 12",
+            "12 by 60",
+            "12 by 48"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "reversed_ratio"
+      },
+      "explanation": "The part goes on top and the whole (the number after \"of\") on the bottom: 12 / 48 = 0.25 = 25%. 48 / 12 = 4 would say 400%."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s04-check-find-whole",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Put the steps for answering \"30% of what number is 27?\" in order.",
+      "data": {
+        "items": [
+          "Write 30% as 0.3",
+          "Check: 0.3 x 90 = 27",
+          "Set up 0.3 x n = 27",
+          "Divide: n = 27 / 0.3"
+        ]
+      },
+      "key": {
+        "order": [
+          0,
+          2,
+          3,
+          1
+        ]
+      },
+      "explanation": "Convert the percent, translate (of means times, is means equals), solve by dividing, then check: n = 90."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s04-check-discount-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "After a 20% discount, a jacket costs $80.",
+            "What was the price before the discount?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "The discount was 20% of $80, the sale price.",
+            "m": "0.2 x 80 = 16"
+          },
+          {
+            "t": "Add it back.",
+            "m": "80 + 16 = $96"
+          },
+          {
+            "t": "Answer",
+            "m": "$96"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 0,
+        "fix": "The 20% is of the original price, so 0.8 x p = 80 and p = $100",
+        "trap": "wrong_base"
+      },
+      "explanation": "The discount was 20% of the original price, not of $80. The sale price is 80% of the original: 0.8p = 80, so p = 100. Check: 20% of 100 is 20, and 100 - 20 = 80."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s04-mastery-forty-seventy",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "If 40% of a number is 18, what is 70% of the same number?",
+      "choices": [
+        "12.6",
+        "31.5",
+        "45",
+        "48"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_base",
+        "2": "partial_step",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "12.6 is 70% of 18. The 70% is of the original number.",
+        "2": "45 is the number. The question wants 70% of it.",
+        "3": "48 adds 30 to 18. Percents of the same number scale: 18 x 7/4."
+      },
+      "explanation": "0.4n = 18, so n = 45. Then 0.7 x 45 = 31.5. Shortcut: 70% is 7/4 of 40%, and 18 x 7/4 = 31.5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s04-mastery-not-walk",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "In a class of 32 students, 12 walk to school. What percent of the class does not walk to school?",
+      "choices": [
+        "37.5%",
+        "20%",
+        "62.5%",
+        "60%"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "wrong_operation",
+        "3": "wrong_base"
+      },
+      "feedback": {
+        "0": "37.5% is the share that DOES walk.",
+        "1": "20 is the number of students, not a percent of 32.",
+        "3": "60% is 12 / 20. The whole class, 32, is the base."
+      },
+      "explanation": "32 - 12 = 20 students don't walk. 20 / 32 = 0.625 = 62.5%."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s04-mastery-bike",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "After a 25% discount, a bike costs $156. What was the price of the bike before the discount?",
+      "choices": [
+        "$195",
+        "$117",
+        "$181",
+        "$208"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_base",
+        "1": "wrong_direction",
+        "2": "wrong_operation"
+      },
+      "feedback": {
+        "0": "$195 adds 25% of $156. The 25% was of the original price.",
+        "1": "$117 takes another 25% off. Undo the discount instead.",
+        "2": "$181 adds 25 dollars, not 25%."
+      },
+      "explanation": "The sale price is 75% of the original: 0.75p = 156, so p = 156 / 0.75 = 208. Check: 25% of 208 is 52, and 208 - 52 = 156."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s04-mastery-two-steps",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Of the 400 students at a school, 45% play a sport. Of the students who play a sport, 30% play soccer. How many students at the school play soccer?",
+      "choices": [
+        "54",
+        "120",
+        "300",
+        "180"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_base",
+        "2": "combined_percents",
+        "3": "partial_step"
+      },
+      "feedback": {
+        "1": "120 is 30% of all 400. The 30% is of the 180 who play a sport.",
+        "2": "300 adds the percents (75% of 400). Apply them one after the other.",
+        "3": "180 play a sport. Take 30% of them."
+      },
+      "explanation": "Students who play a sport: 0.45 x 400 = 180. Of those, 30% play soccer: 0.3 x 180 = 54."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s04-mastery-chain",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "The number x is 150% of y, and y is 40% of z, where z is positive. The number x is what percent of z?",
+      "choices": [
+        "190%",
+        "60%",
+        "110%",
+        "about 167%"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "combined_percents",
+        "2": "combined_percents",
+        "3": "reversed_ratio"
+      },
+      "feedback": {
+        "0": "190% adds the percents. Multiply them: 1.5 x 0.4.",
+        "2": "110% subtracts them. Multiply instead.",
+        "3": "About 167% is z as a percent of x."
+      },
+      "explanation": "x = 1.5y and y = 0.4z, so x = 1.5(0.4z) = 0.6z. x is 60% of z. Try z = 100: y = 40 and x = 60."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s04-mastery-dough",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A recipe uses 250 grams of flour, which is 40% of the total weight of the dough. What is the total weight of the dough, in grams?",
+      "choices": [
+        "100",
+        "350",
+        "625",
+        "290"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_base",
+        "1": "wrong_base",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "100 is 40% of 250. The 250 is the part, not the whole.",
+        "1": "350 adds 40% of 250. Solve 0.4t = 250.",
+        "3": "290 adds 40 grams, not 40%."
+      },
+      "explanation": "250 is 40% of the total: 0.4t = 250, so t = 625. Check: 40% of 625 is 250."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s04-mastery-what-percent",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "52 is what percent of 80? (Enter the number without the % sign.)",
+      "spr_answers": [
+        "65"
+      ],
+      "explanation": "\"Of 80\" makes 80 the base: 52 / 80 = 0.65 = 65%."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is 10% of a number?",
+      "back": "Move the decimal one place left",
+      "example": "10% of 240 is 24"
+    },
+    {
+      "front": "Translate: 30% of n is 27",
+      "back": "0.3n = 27"
+    },
+    {
+      "front": "Multiplier for a 25% decrease?",
+      "back": "0.75"
+    },
+    {
+      "front": "A price after 20% off is $80. Original?",
+      "back": "$100",
+      "example": "80 / 0.8"
+    },
+    {
+      "front": "12 is what percent of 48?",
+      "back": "25%",
+      "example": "12 / 48"
+    }
+  ]
+}

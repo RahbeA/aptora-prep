@@ -1,0 +1,711 @@
+{
+  "slug": "both-math-function-notation-and-evaluating-functions",
+  "title": "Function notation and evaluating functions",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U06",
+  "skill_ids": [
+    "BOTH-MATH-U06-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "function_machine"
+  ],
+  "videos": [
+    "BOTH-MATH-U06-S01-EXP-01",
+    "BOTH-MATH-U06-S01-WALK-01",
+    "BOTH-MATH-U06-S01-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A negative input needs parentheses.",
+      "code": "substitution_error",
+      "body": "Swapping in a negative number without parentheses changes what gets squared. -2^2 means -(2^2), which is -4, but the input is -2, so the square is (-2)^2 = 4. One missing pair of parentheses flips the whole answer.",
+      "wrong": [
+        {
+          "m": "f(x) = x^2 - 3x. Find f(-2).",
+          "note": "the question"
+        },
+        {
+          "m": "f(-2) = -2^2 - 3(-2) = -4 + 6 = 2",
+          "note": "the square lost its negative input"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "f(-2) = (-2)^2 - 3(-2) = 4 + 6 = 10",
+          "note": "input in parentheses, every time"
+        }
+      ],
+      "fix": [
+        "Rewrite the rule with an empty pair of parentheses wherever x was.",
+        {
+          "t": "Drop the input into every pair",
+          "d": "including the one that gets squared"
+        },
+        "Do exponents first, then multiply, then add and subtract.",
+        "In a calculator, type the parentheses too: (-2)^2, not -2^2."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "f(x) means \"the output when the input is x.\"",
+      "body": [
+        "A function is a rule that turns each input into exactly one output. f(x) is read \"f of x.\" The parentheses hold the input: f(x) is not f times x.",
+        "**To evaluate** f(4), replace every x in the rule with (4) and simplify. Keep the parentheses until the arithmetic is done.",
+        "**Reading it backward:** f(a) = b means input a gives output b. On the graph of y = f(x), that is the point (a, b). So f(3) = 7 says the graph passes through (3, 7).",
+        "**Solving for the input:** if f(x) = 2x + 5 and f(k) = 17, set 2k + 5 = 17 and solve: k = 6. The question asks for the input, so don't plug 17 in."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "You see",
+            "It means"
+          ],
+          "rows": [
+            [
+              "f(4)",
+              "the output when x = 4"
+            ],
+            [
+              "f(4) = 11",
+              "the point (4, 11) is on the graph"
+            ],
+            [
+              "f(k) = 17",
+              "solve the rule = 17 for the input k"
+            ],
+            [
+              "f(x + 1)",
+              "replace every x with (x + 1)"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** the ACT gives four choices (A to D). The SAT may ask the same question as a student-produced response, with no choices to check against, so the parentheses habit matters even more there."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Function notation and evaluating functions",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "A function takes an input and gives exactly one output. f(x) is read \"f of x.\"",
+        "To evaluate f(4), replace every x in the rule with (4), then simplify.",
+        "Negative inputs: (-2)^2 is 4, but -2^2 is -4. Keep the parentheses.",
+        "f(a) = b is the point (a, b) on the graph of y = f(x).",
+        "Hook answer: for f(x) = x^2 - 3x, f(-2) = 4 + 6 = 10, not 2."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Swap x for the input.",
+      "setup": {
+        "lines": [
+          "If f(x) = 4x - 9, what is the value of f(4)?",
+          "A. 7",
+          "B. 16",
+          "C. 25",
+          "D. 35"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Replace x with (4).",
+          "m": "f(4) = 4(4) - 9"
+        },
+        {
+          "t": "Multiply.",
+          "m": "16 - 9"
+        },
+        {
+          "t": "Subtract.",
+          "m": "7"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B stops before the - 9. C adds the 9. D reads 4(4) as the digits 44."
+        },
+        {
+          "t": "Answer",
+          "m": "A. 7"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Every x, in parentheses.",
+      "setup": {
+        "lines": [
+          "The function g is defined by g(x) = x^2 - 4x + 1. What is the value of g(-3)?",
+          "A. -20",
+          "B. -2",
+          "C. 4",
+          "D. 22"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Replace every x with (-3).",
+          "m": "g(-3) = (-3)^2 - 4(-3) + 1"
+        },
+        {
+          "t": "Exponent first: the square of a negative is positive.",
+          "m": "(-3)^2 = 9"
+        },
+        {
+          "t": "Multiply: negative times negative is positive.",
+          "m": "-4(-3) = 12"
+        },
+        {
+          "t": "Add.",
+          "m": "9 + 12 + 1 = 22"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "C writes -3^2 as -9. B treats -4(-3) as -12. A makes both slips."
+        },
+        {
+          "t": "Answer",
+          "m": "D. 22"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "Evaluate g(-3) for g(x) = x^2 - 4x + 1 in the calculator.",
+      "expressions": [],
+      "viewport": {
+        "xmin": -10,
+        "xmax": 10,
+        "ymin": -10,
+        "ymax": 30
+      },
+      "steps": [
+        "On line 1, type g(x)=x^2-4x+1. Desmos graphs the parabola.",
+        "On line 2, type g(-3). Desmos shows the value at the right of the line.",
+        "Check that the typeset line 1 matches the rule in the question."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 22
+      },
+      "when_faster": "Desmos is faster when the rule is messy (fractions, cubes, several negatives) because it keeps the parentheses for you; for a short rule like 4x - 9, doing it in your head is quicker than typing."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Function notation and evaluating functions: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: h(x) = 3x^2 - 2x. What is h(-2) - h(2)?",
+        "h(-2) = 3(-2)^2 - 2(-2) = 12 + 4 = 16.",
+        "h(2) = 3(2)^2 - 2(2) = 12 - 4 = 8.",
+        "h(-2) - h(2) = 16 - 8 = 8.",
+        "Squaring without parentheses gives -12 + 4 = -8 for h(-2), and the wrong answer -16."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Function notation and evaluating functions: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S01-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: f(x) = 5x - 8 and f(c) = 27. What is c?",
+        "f(c) = 27 gives the output, so set the rule equal to 27: 5c - 8 = 27.",
+        "Add 8: 5c = 35. Divide by 5: c = 7.",
+        "Check: f(7) = 35 - 8 = 27.",
+        "Plugging 27 in as the input gives f(27) = 127, which answers a different question."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Function machine",
+      "engine": "function_machine",
+      "prompt": "Feed the machine a few inputs, including a negative one, and watch each output come out.",
+      "config": {
+        "modes": [
+          "run"
+        ],
+        "start": {
+          "mode": "run",
+          "x": 2,
+          "a": 3,
+          "b": -4
+        },
+        "goals": [
+          {
+            "text": "Feed in a negative input",
+            "when": {
+              "fed": {
+                "max": -1
+              }
+            }
+          },
+          {
+            "text": "Find the input that gives an output of 11",
+            "when": {
+              "f": [
+                5,
+                11
+              ]
+            }
+          }
+        ],
+        "win": "Every input gives exactly one output: that's what makes it a function."
+      }
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s01-check-minus-two-x"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s01-check-square-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s01-check-read-points"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s01-check-sum-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Function notation check",
+      "skills": [
+        "BOTH-MATH-U06-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Function notation",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "f(x)",
+              "d": "the output for input x; not f times x"
+            },
+            {
+              "t": "Evaluate",
+              "d": "replace every x with (input), then simplify",
+              "ex": "f(x) = x^2 - 3x: f(-2) = (-2)^2 - 3(-2) = 10"
+            },
+            {
+              "t": "Negatives",
+              "d": "(-2)^2 = 4 but -2^2 = -4"
+            },
+            {
+              "t": "f(a) = b",
+              "d": "the point (a, b) is on the graph of y = f(x)"
+            },
+            {
+              "t": "f(k) = 17",
+              "d": "set the rule equal to 17 and solve for k"
+            },
+            {
+              "t": "f(x + 1)",
+              "d": "replace every x with (x + 1) and distribute"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U06-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s01-check-minus-two-x",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "If f(x) = 5 - 2x, what is the value of f(-3)?",
+      "choices": [
+        "-1",
+        "6",
+        "8",
+        "11"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "partial_step",
+        "2": "substitution_error"
+      },
+      "feedback": {
+        "0": "-2 times -3 is +6, not -6.",
+        "1": "6 is just -2(-3). Add the 5.",
+        "2": "The rule has 2x, so the input is doubled: 5 - 2(-3), not 5 - (-3)."
+      },
+      "explanation": "f(-3) = 5 - 2(-3) = 5 + 6 = 11."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s01-check-square-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "To find f(-5) for f(x) = x^2 + 4, write ",
+          "-5^2 + 4",
+          ", which equals 29."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "-(5^2) + 4",
+            "(-5)^2 + 4",
+            "-5^2 + 4"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "substitution_error"
+      },
+      "explanation": "The input is -5, so it is squared with its sign: (-5)^2 + 4 = 25 + 4 = 29. Written as -5^2 + 4 it means -25 + 4 = -21."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s01-check-read-points",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Match each statement about f to what it says about the graph of y = f(x).",
+      "data": {
+        "left": [
+          "f(2) = 9",
+          "f(9) = 2",
+          "f(0) = 4"
+        ],
+        "right": [
+          "The graph crosses the x-axis at 4.",
+          "The graph passes through (9, 2).",
+          "The graph passes through (2, 9).",
+          "The graph crosses the y-axis at 4."
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "explanation": "f(a) = b is the point (a, b): input first, output second. f(0) = 4 is the point (0, 4), on the y-axis."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s01-check-sum-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "g(x) = 2x^2 - x",
+            "What is g(-1) + g(1)?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Find g(-1).",
+            "m": "2(-1)^2 - (-1) = 2 - 1 = 1"
+          },
+          {
+            "t": "Find g(1).",
+            "m": "2(1)^2 - 1 = 1"
+          },
+          {
+            "t": "Add.",
+            "m": "1 + 1 = 2"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 0,
+        "fix": "2(-1)^2 - (-1) = 2 + 1 = 3, so g(-1) + g(1) = 3 + 1 = 4",
+        "trap": "sign_error"
+      },
+      "explanation": "Subtracting -1 adds 1: 2(-1)^2 - (-1) = 2 + 1 = 3. Then g(-1) + g(1) = 3 + 1 = 4."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S01",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u06-s01-mastery-three-term",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Let f(x) = 3x^2 - 7x + 2. What is f(-2)?",
+      "choices": [
+        "28",
+        "4",
+        "0",
+        "-24"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "substitution_error",
+        "2": "sign_error",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "1": "3(-2)^2 is 3(4) = 12, not -12.",
+        "2": "-7 times -2 is +14.",
+        "3": "Both signs flipped: (-2)^2 is 4 and -7(-2) is +14."
+      },
+      "explanation": "f(-2) = 3(-2)^2 - 7(-2) + 2 = 12 + 14 + 2 = 28."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s01-mastery-solve-input",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "If f(x) = 7x - 4 and f(a) = 24, what is the value of a?",
+      "choices": [
+        "20/7",
+        "4",
+        "24",
+        "164"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "wrong_quantity",
+        "3": "wrong_direction"
+      },
+      "feedback": {
+        "0": "Undo the - 4 by adding 4, not subtracting: 7a = 28.",
+        "2": "24 is the output. The question asks for the input a.",
+        "3": "164 is f(24). Here 24 is the output, so solve 7a - 4 = 24."
+      },
+      "explanation": "f(a) = 24 means 7a - 4 = 24. Add 4: 7a = 28, so a = 4. Check: 7(4) - 4 = 24."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s01-mastery-table",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "The table shows some values of the function f. What is the value of f(2) - f(-1)?",
+      "choices": [
+        "9",
+        "3",
+        "-9",
+        "1"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "wrong_quantity",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "That is f(-1) - f(2). Keep the order: f(2) first.",
+        "1": "3 is 2 - (-1), the inputs. Subtract the outputs.",
+        "3": "1 is -4 + 5. The question subtracts."
+      },
+      "table": {
+        "headers": [
+          "x",
+          "-1",
+          "0",
+          "1",
+          "2"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "5",
+            "2",
+            "-1",
+            "-4"
+          ]
+        ]
+      },
+      "explanation": "Read the outputs: f(2) = -4 and f(-1) = 5. So f(2) - f(-1) = -4 - 5 = -9."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s01-mastery-find-k",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "For a constant k, h(x) = 2x^2 + kx. If h(3) = 12, what is the value of k?",
+      "choices": [
+        "-2",
+        "2",
+        "-6",
+        "-8"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "partial_step",
+        "3": "substitution_error"
+      },
+      "feedback": {
+        "1": "18 + 3k = 12 gives 3k = -6, a negative.",
+        "2": "-6 is 3k. Divide by 3.",
+        "3": "2x^2 squares only the x: 2(9) = 18, not (2 x 3)^2 = 36."
+      },
+      "explanation": "h(3) = 2(3)^2 + 3k = 18 + 3k. Set 18 + 3k = 12, so 3k = -6 and k = -2. Check: 18 + 3(-2) = 12."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s01-mastery-shifted-input",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Given f(x) = 4x + 1, which expression is equal to f(x + 2)?",
+      "choices": [
+        "4x + 3",
+        "4x + 9",
+        "4x + 8",
+        "8x + 1"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "distribution_error",
+        "2": "dropped_term",
+        "3": "substitution_error"
+      },
+      "feedback": {
+        "0": "The 4 multiplies the whole input: 4(x + 2) = 4x + 8.",
+        "2": "4x + 8 is 4(x + 2). The + 1 is still there.",
+        "3": "Replace x with (x + 2), not with 2x."
+      },
+      "explanation": "Replace x with (x + 2): f(x + 2) = 4(x + 2) + 1 = 4x + 8 + 1 = 4x + 9."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s01-mastery-graph-points",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "The graph of y = f(x) passes through the points (-4, 7) and (3, -2). What is the value of f(3) + f(-4)?",
+      "choices": [
+        "-1",
+        "9",
+        "5",
+        "-5"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "wrong_operation",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "-1 is 3 + (-4), the inputs. Add the outputs.",
+        "1": "9 is 7 - (-2). The question adds.",
+        "3": "f(-4) is +7, so the sum is -2 + 7 = 5."
+      },
+      "explanation": "(3, -2) means f(3) = -2, and (-4, 7) means f(-4) = 7. So f(3) + f(-4) = -2 + 7 = 5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S01",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u06-s01-mastery-cube",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "For p(x) = x^3 - 2x, find p(-3).",
+      "spr_answers": [
+        "-21"
+      ],
+      "explanation": "p(-3) = (-3)^3 - 2(-3) = -27 + 6 = -21. A negative number cubed stays negative."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What does f(5) mean?",
+      "back": "The output of f when the input is 5"
+    },
+    {
+      "front": "f(x) = x^2 + 1. What is f(-3)?",
+      "back": "10",
+      "example": "(-3)^2 + 1 = 9 + 1"
+    },
+    {
+      "front": "Why write (-3)^2 and not -3^2?",
+      "back": "-3^2 means -(3^2) = -9. The input is -3, so square the whole thing: 9."
+    },
+    {
+      "front": "f(2) = 6 as a point on the graph?",
+      "back": "(2, 6)"
+    },
+    {
+      "front": "f(x) = 3x - 1 and f(k) = 11. What is k?",
+      "back": "4",
+      "example": "3k - 1 = 11, so 3k = 12"
+    },
+    {
+      "front": "How do you find f(x + 2)?",
+      "back": "Replace every x with (x + 2), then distribute"
+    }
+  ]
+}

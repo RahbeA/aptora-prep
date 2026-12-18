@@ -1,0 +1,653 @@
+{
+  "slug": "act-math-arithmetic-and-geometric-sequences-and-series",
+  "title": "Arithmetic and geometric sequences and series",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U02",
+  "skill_ids": [
+    "ACT-MATH-U02-S06"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-function-lab"
+  ],
+  "videos": [
+    "ACT-MATH-U02-S06-EXP-01",
+    "ACT-MATH-U02-S06-WALK-01",
+    "ACT-MATH-U02-S06-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The 20th term is 19 steps away.",
+      "code": "off_by_one",
+      "body": "To reach the 20th term you start on the 1st term, so you only take 19 steps. Counting 20 steps lands on the 21st term. That one extra (or missing) step is the most common sequence mistake on the ACT.",
+      "wrong": [
+        {
+          "m": "7, 11, 15, 19, ... Find the 20th term.",
+          "note": "d = 4"
+        },
+        {
+          "m": "7 + 20(4) = 87",
+          "note": "20 steps: that's the 21st term"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "7 + (20 - 1)(4) = 7 + 76 = 83",
+          "note": "19 steps from term 1 to term 20"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Steps = n - 1",
+          "d": "from term 1 to term n"
+        },
+        "From term 3 to term 8 is 8 - 3 = 5 steps.",
+        "Check on a small case: the 2nd term is 1 step past the 1st.",
+        "Same count for a geometric sequence: a_n = a_1 x r^(n - 1)."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Add the same number, or multiply by the same number.",
+      "body": [
+        "**Arithmetic sequence:** each term is the one before plus the same number d (the common difference). 7, 11, 15, ... has d = 4. The nth term is a_n = a_1 + (n - 1)d.",
+        "**Geometric sequence:** each term is the one before times the same number r (the common ratio). 2, 6, 18, ... has r = 3. The nth term is a_n = a_1 x r^(n - 1).",
+        "**Which kind?** Subtract neighbors: same difference means arithmetic. Divide neighbors: same ratio means geometric.",
+        "**Series (a sum):** arithmetic: S_n = n(a_1 + a_n)/2, the number of terms times the average of the first and last. Geometric: S_n = a_1(1 - r^n)/(1 - r). With only a few terms, just list them and add."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "",
+            "Arithmetic",
+            "Geometric"
+          ],
+          "rows": [
+            [
+              "Rule",
+              "add d",
+              "multiply by r"
+            ],
+            [
+              "Example",
+              "7, 11, 15, 19",
+              "2, 6, 18, 54"
+            ],
+            [
+              "nth term",
+              "a_1 + (n - 1)d",
+              "a_1 x r^(n - 1)"
+            ],
+            [
+              "Sum of n terms",
+              "n(a_1 + a_n)/2",
+              "a_1(1 - r^n)/(1 - r)"
+            ]
+          ]
+        }
+      },
+      "aside": "Given two terms that aren't next to each other, count the steps between them. Term 2 to term 5 is 3 steps: add 3d, or multiply by r^3."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Arithmetic and geometric sequences and series",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S06-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Arithmetic: add the same d each time. a_n = a_1 + (n - 1)d.",
+        "Geometric: multiply by the same r each time. a_n = a_1 x r^(n - 1).",
+        "From term 1 to term n is n - 1 steps.",
+        "Sum of an arithmetic series: n times the average of the first and last terms.",
+        "For a short geometric series, list the terms and add."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Count the steps, not the terms.",
+      "setup": {
+        "lines": [
+          "What is the 20th term of the arithmetic sequence 7, 11, 15, 19, ...?",
+          "A. 80",
+          "B. 83",
+          "C. 87",
+          "D. 140"
+        ]
+      },
+      "steps": [
+        {
+          "t": "First term and difference.",
+          "m": "a_1 = 7, d = 11 - 7 = 4"
+        },
+        {
+          "t": "Steps from term 1 to term 20.",
+          "m": "20 - 1 = 19"
+        },
+        {
+          "t": "Add 19 differences to the first term.",
+          "m": "7 + 19(4) = 7 + 76 = 83"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "C takes 20 steps. A forgets the starting 7. D multiplies 7 by 20."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 83"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two terms give the ratio.",
+      "setup": {
+        "lines": [
+          "In a geometric sequence, the second term is 6 and the fifth term is 162. What is the sum of the first 5 terms of the sequence?",
+          "A. 242",
+          "B. 162",
+          "C. 290",
+          "D. 80"
+        ]
+      },
+      "steps": [
+        {
+          "t": "From term 2 to term 5 is 3 steps.",
+          "m": "162 = 6 x r^3, so r^3 = 27 and r = 3"
+        },
+        {
+          "t": "Step back once for the first term.",
+          "m": "a_1 = 6 / 3 = 2"
+        },
+        {
+          "t": "List the five terms.",
+          "m": "2, 6, 18, 54, 162"
+        },
+        {
+          "t": "Add.",
+          "m": "2 + 6 + 18 + 54 + 162 = 242"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "D stops at four terms. B is the 5th term, not the sum. C treats the sequence as arithmetic."
+        },
+        {
+          "t": "Answer",
+          "m": "A. 242"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "Add up the auditorium rows: 25 rows, 18 seats in the first, 3 more in each row after.",
+      "expressions": [],
+      "viewport": {
+        "xmin": -5,
+        "xmax": 30,
+        "ymin": -10,
+        "ymax": 100
+      },
+      "steps": [
+        "Type the sum: \\sum, then n=1 at the bottom and 25 at the top.",
+        "After the sum sign, type 18+3(n-1). That's the seats in row n.",
+        "Read the total at the right of the line."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 1350
+      },
+      "when_faster": "Desmos's sum is fastest when you'd otherwise need the formula and might miscount the terms; for a geometric series of four or five terms, listing and adding by hand is just as quick."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Arithmetic and geometric sequences and series: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S06-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: 18 seats in the first row, 3 more in each row after, 25 rows. How many seats in all?",
+        "Last row: 18 + (25 - 1)(3) = 90.",
+        "Total: 25(18 + 90)/2 = 25(54) = 1,350.",
+        "90 is the last row, not the total. 25 x 90 = 2,250 pretends every row is as big as the last."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Arithmetic and geometric sequences and series: worked problem 2",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S06-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: 5, 15, 45, 135, ... What is the 7th term?",
+        "Each term is 3 times the one before, so r = 3.",
+        "7th term: 5 x 3^(7 - 1) = 5 x 729 = 3,645.",
+        "5 x 3^7 = 10,935 takes one step too many."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s06-check-counting-down"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s06-check-which-kind"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s06-check-steps-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s06-check-series-order"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Sequences check",
+      "skills": [
+        "ACT-MATH-U02-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Sequences and series",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Arithmetic",
+              "d": "add d each time",
+              "ex": "a_n = a_1 + (n - 1)d"
+            },
+            {
+              "t": "Geometric",
+              "d": "multiply by r each time",
+              "ex": "a_n = a_1 x r^(n - 1)"
+            },
+            {
+              "t": "Steps",
+              "d": "term 1 to term n is n - 1 steps; term 3 to term 8 is 5"
+            },
+            {
+              "t": "Which kind?",
+              "d": "equal differences: arithmetic; equal ratios: geometric"
+            },
+            {
+              "t": "Arithmetic sum",
+              "d": "n(a_1 + a_n)/2"
+            },
+            {
+              "t": "Geometric sum",
+              "d": "a_1(1 - r^n)/(1 - r), or list a few terms and add"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s06-check-counting-down",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "What is the 12th term of the arithmetic sequence 50, 46, 42, 38, ...?",
+      "choices": [
+        "2",
+        "6",
+        "48",
+        "94"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "off_by_one",
+        "2": "dropped_term",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "That's 12 steps from the first term, the 13th term.",
+        "2": "48 is 12 x 4. Start from 50 and subtract.",
+        "3": "The terms go down, so d = -4: subtract."
+      },
+      "explanation": "d = -4. From term 1 to term 12 is 11 steps: 50 + 11(-4) = 50 - 44 = 6."
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s06-check-which-kind",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 45,
+      "prompt": "Match each sequence to its kind and its rule.",
+      "data": {
+        "left": [
+          "3, 7, 11, 15, ...",
+          "3, 6, 12, 24, ...",
+          "24, 12, 6, 3, ...",
+          "3, 9, 15, 21, ..."
+        ],
+        "right": [
+          "arithmetic, d = -12",
+          "arithmetic, d = 6",
+          "geometric, r = 2",
+          "arithmetic, d = 4",
+          "geometric, r = 1/2"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "explanation": "Subtract neighbors for d, divide them for r. 24, 12, 6, 3 halves each time (r = 1/2); its differences, -12, -6, -3, aren't equal, so it isn't arithmetic."
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s06-check-steps-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "To get the 10th term of 4, 7, 10, 13, ..., start at 4 and add 3 a total of ",
+          "10",
+          " times."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "9",
+            "10",
+            "11"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "off_by_one"
+      },
+      "explanation": "The 1st term is already there, so term 10 is 9 steps away: 4 + 9(3) = 31. Adding 3 ten times gives 34, the 11th term."
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s06-check-series-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Put the steps for adding up an arithmetic series in order.",
+      "data": {
+        "items": [
+          "Multiply the number of terms by the average of the first and last terms",
+          "Check that the total is reasonable, about n times the middle term",
+          "Use a_n = a_1 + (n - 1)d to find the last term",
+          "Find the first term and the common difference"
+        ]
+      },
+      "key": {
+        "order": [
+          3,
+          2,
+          0,
+          1
+        ]
+      },
+      "explanation": "You need the first and last terms before you can average them, so find a_1 and d, then a_n, then S_n = n(a_1 + a_n)/2, then sanity-check."
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s06-mastery-two-terms",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "In an arithmetic sequence, the 3rd term is 14 and the 8th term is 39. What is the 1st term?",
+      "choices": [
+        "4",
+        "9",
+        "-1",
+        "5"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "off_by_one",
+        "2": "off_by_one",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "1": "Term 1 is two steps before term 3, not one.",
+        "2": "That's three steps back from term 3.",
+        "3": "5 is the common difference. Step back from term 3 to term 1."
+      },
+      "explanation": "Term 3 to term 8 is 5 steps, so 5d = 39 - 14 = 25 and d = 5. Term 1 is 2 steps before term 3: 14 - 2(5) = 4."
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s06-mastery-alternating",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "What is the 6th term of the geometric sequence 2, -6, 18, -54, ...?",
+      "choices": [
+        "486",
+        "1,458",
+        "-486",
+        "162"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "off_by_one",
+        "3": "off_by_one"
+      },
+      "feedback": {
+        "0": "The ratio is -3, and an odd power of -3 is negative.",
+        "1": "That's 2(-3)^6, the 7th term.",
+        "3": "162 is the 5th term. Take one more step: 162 x (-3) = -486."
+      },
+      "explanation": "r = -6/2 = -3. The 6th term is 2(-3)^5 = 2(-243) = -486. The signs alternate, and even-numbered terms are negative."
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": true,
+      "slug": "act-math-u02-s06-mastery-series-sum",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 70,
+      "prompt": "What is the sum of the first 30 terms of the arithmetic sequence 5, 9, 13, 17, ...?",
+      "choices": [
+        "121",
+        "1,950",
+        "3,780",
+        "1,890"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "off_by_one",
+        "2": "formula_error"
+      },
+      "feedback": {
+        "0": "121 is the 30th term. The question asks for the sum.",
+        "1": "That uses 5 + 30(4) = 125 as the last term, one step too many.",
+        "2": "The sum is n times the average of the first and last terms: divide by 2."
+      },
+      "explanation": "d = 4. The 30th term is 5 + 29(4) = 121. Sum: 30(5 + 121)/2 = 15(126) = 1,890."
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s06-mastery-doubling",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "A lab culture has 300 cells at noon, and the number of cells doubles every hour. If the pattern continues, how many cells will the culture have at 5:00 p.m. the same day?",
+      "choices": [
+        "9,600",
+        "4,800",
+        "1,500",
+        "19,200"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "off_by_one",
+        "2": "linear_vs_exponential",
+        "3": "off_by_one"
+      },
+      "feedback": {
+        "1": "Noon to 5:00 p.m. is 5 hours, so 5 doublings, not 4.",
+        "2": "300 x 5 multiplies by the hours. Doubling means multiply by 2 each hour.",
+        "3": "That's 6 doublings. Count the hours: 1, 2, 3, 4, 5."
+      },
+      "explanation": "Noon to 5:00 p.m. is 5 doublings: 300 x 2^5 = 300 x 32 = 9,600."
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s06-mastery-nth-term",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which expression gives the nth term of the arithmetic sequence 11, 8, 5, 2, ...?",
+      "choices": [
+        "11 - 3n",
+        "3n + 8",
+        "14 - 3n",
+        "11 + 3n"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "off_by_one",
+        "1": "sign_error",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "At n = 1 this gives 8. The formula uses n - 1 steps, not n.",
+        "1": "The terms go down by 3, so the n term must be -3n.",
+        "3": "The terms go down, so d = -3."
+      },
+      "explanation": "a_n = 11 + (n - 1)(-3) = 11 - 3n + 3 = 14 - 3n. Check n = 1: 14 - 3 = 11."
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s06-mastery-geometric-gap",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "In a geometric sequence of positive numbers, the 1st term is 3 and the 4th term is 81. What is the 2nd term?",
+      "choices": [
+        "29",
+        "27",
+        "26",
+        "9"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "linear_vs_exponential",
+        "1": "off_by_one",
+        "2": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "29 treats the sequence as arithmetic (d = 26). It's geometric: multiply.",
+        "1": "27 is the 3rd term: 3, 9, 27, 81.",
+        "2": "26 is a common difference, but this sequence multiplies."
+      },
+      "explanation": "Term 1 to term 4 is 3 steps: 3 x r^3 = 81, so r^3 = 27 and r = 3. The 2nd term is 3 x 3 = 9."
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s06-mastery-fifteenth",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A list of numbers starts at -9 and goes up by 7 each time: -9, -2, 5, 12, ... What number is 15th in the list?",
+      "spr_answers": [
+        "89"
+      ],
+      "explanation": "This is arithmetic with d = 7. Term 1 to term 15 is 14 steps: -9 + 14(7) = -9 + 98 = 89."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "nth term of an arithmetic sequence",
+      "back": "a_1 + (n - 1)d"
+    },
+    {
+      "front": "nth term of a geometric sequence",
+      "back": "a_1 x r^(n - 1)"
+    },
+    {
+      "front": "How many steps from term 4 to term 10?",
+      "back": "6"
+    },
+    {
+      "front": "Sum of an arithmetic series",
+      "back": "n times the average of the first and last terms",
+      "example": "1 + 2 + ... + 10 = 10(1 + 10)/2 = 55"
+    },
+    {
+      "front": "Arithmetic or geometric: 5, 10, 20, 40?",
+      "back": "Geometric, r = 2"
+    },
+    {
+      "front": "Arithmetic or geometric: 5, 10, 15, 20?",
+      "back": "Arithmetic, d = 5"
+    }
+  ]
+}
