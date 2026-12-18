@@ -1,0 +1,669 @@
+{
+  "slug": "both-eng-commas-after-introductory-elements",
+  "title": "Commas after introductory elements",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-ENG-U03",
+  "skill_ids": [
+    "BOTH-ENG-U03-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "sentence_builder",
+    "a-or-b"
+  ],
+  "videos": [
+    "BOTH-ENG-U03-S01-EXP-01",
+    "BOTH-ENG-U03-S01-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Don't let the opener run into the subject.",
+      "code": "missing_comma",
+      "body": "When an opening clause has no comma, the reader keeps going and grabs the next noun as part of it. The sentence reads wrong for a moment, and on a test that's the missing comma you were supposed to add.",
+      "wrong": [
+        {
+          "m": "As the coach was calling the players",
+          "note": "sounds like the coach is calling the players"
+        },
+        {
+          "m": "lined up at the fence.",
+          "note": "then the verb shows up with no subject"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "As the coach was calling, the players lined up at the fence.",
+          "note": "the comma ends the opener"
+        }
+      ],
+      "fix": [
+        "Spot the opener: a clause, a phrase or a single word before the main subject.",
+        {
+          "t": "Find where it ends",
+          "d": "right before the subject and verb that can stand alone"
+        },
+        "Put one comma there."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "An opener gets a comma before the main sentence starts.",
+      "body": [
+        "Many sentences start with something before the main subject and verb. Call it the **opener**. A comma marks where the opener ends and the main clause begins.",
+        "**Opening clauses** start with words like when, because, although, if, after, while and since. They have a subject and verb but can't stand alone: \"When the bell rang, we ran outside.\"",
+        "**Opening phrases** have no subject and verb of their own: \"Tired from the hike, Leo fell asleep.\" \"To win the prize, you need ten points.\" \"After the long winter, the lake thawed.\"",
+        "**Opening words** link back to the last sentence: \"However, the bus was late.\" \"Still, we made it.\"",
+        "**Not a semicolon, colon or period.** The opener can't stand alone, so a stronger mark leaves it stranded.",
+        "**Only the opener.** The comma goes where the opener ends, not inside it and never between the main subject and its verb. If the \"because\" part comes after the main clause, it usually takes no comma: \"We ran outside when the bell rang.\""
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Sentence",
+            "Opener",
+            "Comma"
+          ],
+          "rows": [
+            [
+              "When the rain stopped, we biked home.",
+              "clause",
+              "after stopped"
+            ],
+            [
+              "Hoping for snow, Mia checked the forecast.",
+              "phrase",
+              "after snow"
+            ],
+            [
+              "To reach the top, climb the north stairs.",
+              "phrase",
+              "after top"
+            ],
+            [
+              "However, the store was closed.",
+              "word",
+              "after However"
+            ],
+            [
+              "We biked home when the rain stopped.",
+              "none",
+              "none"
+            ]
+          ]
+        }
+      },
+      "aside": "**The cover test.** Cover the opener. What's left should be a full sentence. The comma goes right where your finger stops.",
+      "after": [
+        "**On the ACT:** the underlined part sits where the opener meets the main clause. Choice A is NO CHANGE. Rule out semicolons, colons and periods first, then check that the comma is in the right spot.",
+        "**On the SAT:** a short text has a blank at the end of the opener, and the choices differ only in punctuation. Pick the comma unless the opener isn't really an opener."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Commas after introductory elements",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U03-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "An opener is anything before the main subject and verb: a clause, a phrase or a single linking word.",
+        "Put one comma where the opener ends, right before the main subject.",
+        "Cover the opener. What's left should be a full sentence.",
+        "A semicolon, colon or period can't follow an opener, because the opener can't stand alone.",
+        "When the \"because\" or \"when\" part comes last, it usually takes no comma."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Close the opening clause.",
+      "setup": {
+        "lines": [
+          "After the last bus [[left we]] walked home along the river.",
+          "A. NO CHANGE",
+          "B. left; we",
+          "C. left, we",
+          "D. left: we"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Spot the opener.",
+          "m": "\"After the last bus left\" starts with after and can't stand alone."
+        },
+        {
+          "t": "Cover it.",
+          "m": "\"We walked home along the river.\" That's a full sentence, so the opener ends at \"left.\""
+        },
+        {
+          "t": "Rule out the strong marks.",
+          "m": "B and D put a semicolon or a colon after a clause that can't stand alone. A has no mark at all."
+        },
+        {
+          "t": "Add the comma.",
+          "m": "Answer: C. left, we"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A phrase opener on a test.",
+      "setup": {
+        "lines": [
+          "Pressed for time before the regional ______ the robotics team rebuilt its gripper arm in a single weekend.",
+          "Which choice correctly completes the text?",
+          "A. final;",
+          "B. final,",
+          "C. final",
+          "D. final:"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Spot the opener.",
+          "m": "\"Pressed for time before the regional final\" describes the team but has no verb of its own."
+        },
+        {
+          "t": "Find the main clause.",
+          "m": "\"The robotics team rebuilt its gripper arm in a single weekend.\" It can stand alone."
+        },
+        {
+          "t": "Rule out the strong marks.",
+          "m": "A and D need a complete sentence before them. The opener isn't one."
+        },
+        {
+          "t": "Don't leave it bare.",
+          "m": "C runs \"final the robotics team\" together."
+        },
+        {
+          "t": "Pick the comma.",
+          "m": "Answer: B. final,"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Commas after introductory elements: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U03-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"Although the museum closes at five the gift shop stays open until six.\"",
+        "The opener starts with although, so it can't stand alone.",
+        "Cover it: \"The gift shop stays open until six.\" That's a full sentence.",
+        "So the comma goes after \"five\": \"Although the museum closes at five, the gift shop stays open until six.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s01-check-forecast"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s01-check-tide-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s01-check-opener-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s01-check-bakery-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s01-check-bridge"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Opening commas check",
+      "skills": [
+        "BOTH-ENG-U03-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Commas after introductory elements",
+      "sections": [
+        {
+          "heading": "The method",
+          "items": [
+            {
+              "t": "Spot the opener",
+              "d": "a clause, phrase or linking word before the main subject"
+            },
+            {
+              "t": "Cover test",
+              "d": "cover the opener; what's left is a full sentence"
+            },
+            {
+              "t": "One comma",
+              "d": "right where the opener ends",
+              "ex": "When the rain stopped, we biked home."
+            }
+          ]
+        },
+        {
+          "heading": "Quick rules",
+          "items": [
+            {
+              "t": "Openers",
+              "d": "when, because, although, if, after; Hoping to..., Tired from...; To win...; However"
+            },
+            {
+              "t": "No strong marks",
+              "d": "never a semicolon, colon or period after an opener"
+            },
+            {
+              "t": "Opener last?",
+              "d": "usually no comma",
+              "ex": "We biked home when the rain stopped."
+            },
+            {
+              "t": "Subject and verb",
+              "d": "never split by a comma"
+            }
+          ]
+        },
+        {
+          "heading": "Formats",
+          "items": [
+            {
+              "t": "ACT",
+              "d": "underlined spot where the opener ends; A is NO CHANGE"
+            },
+            {
+              "t": "SAT",
+              "d": "a blank; \"Which choice correctly completes the text?\""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-ENG-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s01-check-forecast",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "If the forecast [[holds; the]] harvest festival will go ahead on Saturday.",
+      "choices": [
+        "NO CHANGE",
+        "holds the",
+        "holds. The",
+        "holds, the"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "semicolon_misuse",
+        "1": "missing_comma",
+        "2": "fragment"
+      },
+      "explanation": "\"If the forecast holds\" is an opening clause that can't stand alone. A comma after it hands off to the main clause, \"the harvest festival will go ahead on Saturday.\"",
+      "feedback": {
+        "0": "A semicolon needs a complete sentence on both sides. \"If the forecast holds\" isn't one.",
+        "1": "Without a comma, the opening clause runs straight into the main clause, and the reader can't see where one ends.",
+        "2": "A period leaves \"If the forecast holds.\" as a fragment on its own."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s01-check-tide-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One spot needs a comma to close an opening clause. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "When the tide ",
+          "turned",
+          " the fishing boats slipped out of the ",
+          "harbor",
+          " before sunrise."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "turned",
+            "turned,",
+            "turned;"
+          ],
+          "3": [
+            "harbor",
+            "harbor,",
+            "harbor;"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "missing_comma"
+      },
+      "explanation": "\"When the tide turned\" opens the sentence and can't stand alone. A comma after \"turned\" separates it from the main clause, \"the fishing boats slipped out.\" Nothing goes after \"harbor\": \"before sunrise\" ends the sentence."
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s01-check-opener-order",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put the steps for checking an opening comma in order.",
+      "data": {
+        "items": [
+          "Put one comma right where the opener ends",
+          "Spot an opener: a clause like When the bell rang, a phrase like Hoping to win, or a word like However",
+          "Find where the opener ends and the main subject and verb begin",
+          "Check that no semicolon, colon or period cuts the opener off from the main clause"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "trap": "missing_comma"
+      },
+      "explanation": "First notice that the sentence starts with an opener. Then find where it ends, which is right before the main subject. Put the comma there, and make sure no stronger mark has slipped in instead."
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s01-check-bakery-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "One sentence is missing the comma after its opening phrase. Which one?",
+      "data": {
+        "setup": {
+          "text": "A student wrote this paragraph about a neighborhood bakery."
+        },
+        "steps": [
+          {
+            "t": "Sentence 1",
+            "m": "When the bakery on Pine Street opens at six, a line has usually formed outside."
+          },
+          {
+            "t": "Sentence 2",
+            "m": "Trained by her grandfather in Lisbon the owner can shape a loaf in seconds."
+          },
+          {
+            "t": "Sentence 3",
+            "m": "To keep up with demand, she hired two new bakers last spring."
+          },
+          {
+            "t": "Sentence 4",
+            "m": "The line moves quickly because each customer orders before reaching the counter."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Trained by her grandfather in Lisbon, the owner can shape a loaf in seconds.",
+        "trap": "missing_comma"
+      },
+      "explanation": "Sentence 2 opens with the phrase \"Trained by her grandfather in Lisbon.\" It needs a comma before the main subject, \"the owner.\" Sentences 1 and 3 have their commas. Sentence 4 starts with its main clause, so the \"because\" part needs no comma."
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s01-check-bridge",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Because the old bridge was too narrow for ______ the city built a new one with wide bike lanes.",
+      "choices": [
+        "trucks;",
+        "trucks:",
+        "trucks,",
+        "trucks"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "semicolon_misuse",
+        "1": "colon_misuse",
+        "3": "missing_comma"
+      },
+      "explanation": "\"Because the old bridge was too narrow for trucks\" is an opening clause. A comma after \"trucks\" shows where it ends and the main clause, \"the city built a new one,\" begins.",
+      "feedback": {
+        "0": "A semicolon needs a complete sentence on both sides. The \"because\" clause can't stand alone.",
+        "1": "A colon needs a complete sentence before it. The \"because\" clause isn't one.",
+        "3": "Without a comma, \"trucks the city\" runs together, and the reader can't tell where the opener stops."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s01-mastery-bus-routes",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The council expected the new bus routes to save riders time. [[However riders]] complained that the stops were too far apart.",
+      "choices": [
+        "NO CHANGE",
+        "However; riders",
+        "However, riders",
+        "However: riders"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "missing_comma",
+        "1": "semicolon_misuse",
+        "3": "colon_misuse"
+      },
+      "explanation": "\"However\" is an opening word that links this sentence to the one before. It takes a comma before the main clause, \"riders complained.\"",
+      "feedback": {
+        "0": "An opening transition word like \"however\" needs a comma after it.",
+        "1": "A semicolon needs a complete sentence on both sides. \"However\" alone isn't one.",
+        "3": "A colon needs a complete sentence before it. \"However\" isn't one."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s01-mastery-orchids",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "To keep its rare orchids ______ the greenhouse staff runs a fine mist over the plants every hour.",
+      "choices": [
+        "alive;",
+        "alive,",
+        "alive",
+        "alive:"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "semicolon_misuse",
+        "2": "missing_comma",
+        "3": "colon_misuse"
+      },
+      "explanation": "\"To keep its rare orchids alive\" is an opening phrase that tells why. A comma after \"alive\" separates it from the main clause, \"the greenhouse staff runs a fine mist.\"",
+      "feedback": {
+        "0": "A semicolon needs a complete sentence on both sides. \"To keep its rare orchids alive\" isn't one.",
+        "2": "Without a comma, \"alive the greenhouse staff\" runs together.",
+        "3": "A colon needs a complete sentence before it. The opening phrase isn't one."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s01-mastery-sailing",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "[[Although she had never sailed before Imani, signed]] up for the race across the bay.",
+      "choices": [
+        "NO CHANGE",
+        "Although she had never sailed before, Imani signed",
+        "Although she had never sailed, before Imani signed",
+        "Although, she had never sailed before Imani signed"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "unneeded_comma",
+        "2": "fragment",
+        "3": "unneeded_comma"
+      },
+      "explanation": "The opening clause is \"Although she had never sailed before.\" The comma goes where it ends, right before the main subject \"Imani.\" Nothing goes between \"Imani\" and her verb.",
+      "feedback": {
+        "0": "This comma splits the subject \"Imani\" from her verb \"signed\" and leaves the opener with no comma.",
+        "2": "Now both halves start with a word that makes them depend on something else, so the sentence has no main clause.",
+        "3": "\"Although\" starts the clause; a comma after it cuts the clause apart and leaves no comma where the opener ends."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s01-mastery-monarchs",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) During the first week of the ______ volunteers counted more than two hundred monarch butterflies at the park.",
+      "choices": [
+        "survey;",
+        "survey",
+        "survey:",
+        "survey,"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "semicolon_misuse",
+        "1": "missing_comma",
+        "2": "colon_misuse"
+      },
+      "explanation": "\"During the first week of the survey\" is a long opening phrase. A comma after \"survey\" keeps the reader from running into \"survey volunteers\" and marks where the main clause starts.",
+      "feedback": {
+        "0": "A semicolon needs a complete sentence on both sides. The opening phrase isn't one.",
+        "1": "Without a comma, \"the survey volunteers\" reads as one noun, and the sentence loses its subject.",
+        "2": "A colon needs a complete sentence before it. \"During the first week of the survey\" isn't one."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s01-mastery-lights",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "As the theater lights dimmed, the [[audience grew]] quiet and the curtain began to rise.",
+      "choices": [
+        "NO CHANGE",
+        "audience, grew",
+        "audience; grew",
+        "audience: grew"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "unneeded_comma",
+        "2": "semicolon_misuse",
+        "3": "colon_misuse"
+      },
+      "explanation": "The opening clause already has its comma after \"dimmed.\" \"The audience grew quiet\" is the main clause, and nothing goes between a subject and its verb.",
+      "feedback": {
+        "1": "The comma belongs after the opener, and it's already there. A second comma splits \"audience\" from its verb.",
+        "2": "A semicolon needs a complete sentence on both sides, and it can't split a subject from its verb.",
+        "3": "A colon can't split a subject from its verb."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s01-mastery-statue",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Carved from a single block of ______ the statue in the town square weighs nearly four tons.",
+      "choices": [
+        "granite,",
+        "granite",
+        "granite;",
+        "granite."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "missing_comma",
+        "2": "semicolon_misuse",
+        "3": "fragment"
+      },
+      "explanation": "\"Carved from a single block of granite\" is an opening phrase that describes the statue. A comma after \"granite\" hands off to the main clause, \"the statue in the town square weighs nearly four tons.\"",
+      "feedback": {
+        "1": "Without a comma, \"granite the statue\" runs together, and the reader can't see where the opener ends.",
+        "2": "A semicolon needs a complete sentence on both sides. The opening phrase isn't one.",
+        "3": "A period leaves \"Carved from a single block of granite.\" as a fragment."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Where does the comma go after an opening clause?",
+      "back": "Right where the opener ends, just before the main subject.",
+      "example": "When the rain stopped, we biked home."
+    },
+    {
+      "front": "Can a semicolon follow an opening clause?",
+      "back": "No. The opener can't stand alone, but each side of a semicolon has to be a complete sentence."
+    },
+    {
+      "front": "Does \"However\" at the start of a sentence take a comma?",
+      "back": "Yes. An opening linking word gets a comma.",
+      "example": "However, the store was closed."
+    },
+    {
+      "front": "The \"when\" or \"because\" part comes after the main clause. Comma?",
+      "back": "Usually none.",
+      "example": "We biked home when the rain stopped."
+    },
+    {
+      "front": "How do you find where the opener ends?",
+      "back": "Cover it. What's left should be a full sentence."
+    }
+  ]
+}

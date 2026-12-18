@@ -22,23 +22,23 @@
       "label": "Trap spotlight",
       "title": "Factor first: a canceled factor is a hole.",
       "code": "hole_vs_asymptote",
-      "body": "f(x) = (x^2 + 6x - 27) / (x - 3). The bottom is 0 at x = 3, but the top factors as (x + 9)(x - 3). The x - 3 cancels, so the graph is the line y = x + 9 with one point missing at x = 3.",
+      "body": "f(x) = (x^2 + 3x - 28) / (x - 4). The bottom is 0 at x = 4, but the top factors as (x + 7)(x - 4). The x - 4 cancels, so the graph is the line y = x + 7 with one point missing at x = 4.",
       "wrong": [
         {
-          "m": "x - 3 = 0"
+          "m": "x - 4 = 0"
         },
         {
-          "m": "vertical asymptote at x = 3",
+          "m": "vertical asymptote at x = 4",
           "note": "didn't factor the top"
         }
       ],
       "bad": 1,
       "right": [
         {
-          "m": "(x + 9)(x - 3) / (x - 3) = x + 9, x != 3"
+          "m": "(x + 7)(x - 4) / (x - 4) = x + 7, x != 4"
         },
         {
-          "m": "hole at (3, 12)"
+          "m": "hole at (4, 11)"
         }
       ],
       "fix": [

@@ -2,9 +2,11 @@
  * Starter questions, the same ones as on the design canvas. Every answer and every trap option was checked by hand.
  * Swap these for a server bank when you have one; the README says which fields the backend is missing.
  */
+import { linearSkill } from "./skills.ts";
 import type { Question, Trap, TrapQuestion } from "./types";
 
-const q = (text: string, options: string[], answer: number, why: string): Question => ({ text, options, answer, why });
+/** Every item here is a linear equation, tagged by linearSkill (skills.ts). */
+const q = (text: string, options: string[], answer: number, why: string): Question => ({ text, options, answer, why, skill: linearSkill(text) });
 
 /** Three traps, three enemies. `name` is the mistake in words, and what the student picks for a critical hit. */
 export const TRAPS: { who: string; sprite: "flip" | "halfsy" | "wobble"; does: string; name: string }[] = [
@@ -13,7 +15,8 @@ export const TRAPS: { who: string; sprite: "flip" | "halfsy" | "wobble"; does: s
   { who: "Wobble", sprite: "wobble", does: "Divides part of a side and leaves the rest", name: "Divided only part of a side" },
 ];
 
-const t = (trap: Trap, trapOption: number, base: Question): TrapQuestion => ({ ...base, trap, trapOption });
+/** Halfsy (trap 1) is the distribution trap, so those items test distributing. */
+const t = (trap: Trap, trapOption: number, base: Question): TrapQuestion => ({ ...base, trap, trapOption, skill: base.skill });
 export const TOWER_QUESTIONS: TrapQuestion[] = [
   t(0, 3, q("7x + 4 = 3x − 12", ["−4", "−2", "2", "4"], 0, "4x = −16, so x is −4. The 16 is negative.")),
   t(0, 2, q("6 − 2x = 14", ["−10", "−4", "4", "10"], 1, "−2x = 8, and 8 ÷ −2 is −4.")),
