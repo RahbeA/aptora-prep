@@ -1,0 +1,622 @@
+{
+  "slug": "both-eng-subordination-and-coordination",
+  "title": "Subordination and coordination",
+  "minutes": 18,
+  "status": "draft",
+  "unit_id": "BOTH-ENG-U02",
+  "skill_ids": [
+    "BOTH-ENG-U02-S07"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "sentence_builder",
+    "a-or-b",
+    "comma-splice-sprint"
+  ],
+  "videos": [
+    "BOTH-ENG-U02-S07-EXP-01",
+    "BOTH-ENG-U02-S07-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "One connecting word per link.",
+      "code": "redundant_conjunction",
+      "body": "Words like although and because already link two ideas. Add but or so on top, and the sentence has two connectors fighting over one job. Each word sounds fine alone, which is why the pair slips past.",
+      "wrong": [
+        {
+          "m": "Even though the cafe was packed,",
+          "note": "already a connector"
+        },
+        {
+          "m": "but we found a table by the window.",
+          "note": "a second connector"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Even though the cafe was packed, we found a table by the window.",
+          "note": "one connector"
+        },
+        {
+          "m": "The cafe was packed, but we found a table by the window.",
+          "note": "also one connector"
+        }
+      ],
+      "fix": [
+        "Circle every connecting word in the sentence.",
+        {
+          "t": "Two for one link?",
+          "d": "drop one"
+        },
+        "Then check the punctuation for the one you kept."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Coordinate equals, subordinate the lesser idea.",
+      "body": [
+        "**Coordination** joins two full sentences as equals with a comma plus and, but, or, so, yet, for or nor: \"The bus was late, so we walked.\"",
+        "**Subordination** puts a word like because, although, when, while, since, if or unless in front of one clause. That clause becomes dependent: it can't stand alone, so it has to attach to a main clause.",
+        "**Dependent clause first? Use a comma.** \"Because the bus was late, we walked.\" **Dependent clause second? Usually no comma.** \"We walked because the bus was late.\"",
+        "**One connecting word per link.** \"Because the bus was late, so we walked\" uses two. Pick coordination or subordination, not both.",
+        "**A dependent clause alone is a fragment.** \"Because the bus was late.\" needs a main clause.",
+        "**Pick the right relationship.** Because and since show a cause; although and even though show a contrast; when and while show time."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Sentence",
+            "Verdict"
+          ],
+          "rows": [
+            [
+              "The bus was late, so we walked.",
+              "correct: coordination"
+            ],
+            [
+              "Because the bus was late, we walked.",
+              "correct: subordination"
+            ],
+            [
+              "We walked because the bus was late.",
+              "correct: no comma needed"
+            ],
+            [
+              "Because the bus was late, so we walked.",
+              "wrong: two connectors"
+            ],
+            [
+              "We walked. Because the bus was late.",
+              "wrong: fragment"
+            ]
+          ]
+        }
+      },
+      "aside": "**Count the connectors.** Two clauses need exactly one link: a comma plus and, but or so, OR a word like because or although. Never both.",
+      "after": [
+        "**On the ACT:** the underlined part often holds the connecting word and the punctuation, and choice A is NO CHANGE. Watch for choices that add a second connector or leave a dependent clause on its own.",
+        "**On the SAT:** a blank sits at the boundary and the question asks which choice correctly completes the text. If the sentence opens with although, when or because, the answer usually needs just a comma before the main clause."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Subordination and coordination",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U02-S07-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Coordination: two full sentences joined by a comma plus and, but, or, so, yet, for or nor.",
+        "Subordination: because, although, when or since turns one clause into a dependent clause.",
+        "Dependent clause first: comma. Dependent clause second: usually no comma.",
+        "One connecting word per link. Never \"although ... but\" or \"because ... so.\"",
+        "A dependent clause alone is a fragment."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Because and so in one sentence.",
+      "setup": {
+        "lines": [
+          "Because the lake froze early this [[year, so the]] town's skating rink opened in November.",
+          "A. NO CHANGE",
+          "B. year, the",
+          "C. year. The",
+          "D. year; the"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Count the connecting words.",
+          "m": "\"Because\" and \"so.\" Two connectors for one link."
+        },
+        {
+          "t": "Rule out A.",
+          "m": "Drop \"so\": \"because\" already does the linking."
+        },
+        {
+          "t": "Rule out C and D.",
+          "m": "\"Because the lake froze early this year\" can't stand alone, so a period (C) or semicolon (D) leaves a fragment."
+        },
+        {
+          "t": "Dependent clause first, then a comma.",
+          "m": "Answer: B. year, the"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Subordination and coordination: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U02-S07-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"Since the museum was closing early, so we skipped the gift shop.\"",
+        "Count the connectors: \"since\" and \"so.\" That's one too many.",
+        "Keep \"since\": \"Since the museum was closing early, we skipped the gift shop.\"",
+        "Or keep \"so\": \"The museum was closing early, so we skipped the gift shop.\""
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "An although clause and its main clause.",
+      "setup": {
+        "lines": [
+          "Although the community garden had only six plots when it ______ feeds more than forty families each summer.",
+          "Which choice correctly completes the text?",
+          "A. opened, but it now",
+          "B. opened; it now",
+          "C. opened, it now",
+          "D. opened. It now"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the dependent clause.",
+          "m": "\"Although the community garden had only six plots when it opened\" can't stand alone."
+        },
+        {
+          "t": "Rule out B and D.",
+          "m": "A semicolon or period would leave that clause stranded as a fragment."
+        },
+        {
+          "t": "Rule out A.",
+          "m": "\"Although\" already sets up the contrast, so \"but\" is a second connector."
+        },
+        {
+          "t": "Dependent clause, comma, main clause.",
+          "m": "Answer: C. opened, it now"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s07-check-soup-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s07-check-tuba-train"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s07-check-power-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s07-check-coral-reefs"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Subordination and coordination check",
+      "skills": [
+        "BOTH-ENG-U02-S07"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Subordination and coordination",
+      "sections": [
+        {
+          "heading": "Two ways to link two clauses",
+          "items": [
+            {
+              "t": "Coordination",
+              "d": "comma plus and, but, or, so, yet, for, nor",
+              "ex": "The bus was late, so we walked."
+            },
+            {
+              "t": "Subordination",
+              "d": "because, although, when, while, since, if, unless",
+              "ex": "Because the bus was late, we walked."
+            }
+          ]
+        },
+        {
+          "heading": "Punctuation",
+          "items": [
+            {
+              "t": "Dependent clause first",
+              "d": "comma before the main clause"
+            },
+            {
+              "t": "Dependent clause second",
+              "d": "usually no comma",
+              "ex": "We walked because the bus was late."
+            },
+            {
+              "t": "Dependent clause alone",
+              "d": "fragment: attach it to a main clause"
+            }
+          ]
+        },
+        {
+          "heading": "Traps",
+          "items": [
+            {
+              "t": "Two connectors",
+              "d": "although ... but, because ... so: drop one"
+            },
+            {
+              "t": "Wrong relationship",
+              "d": "because for a cause, although for a contrast"
+            }
+          ]
+        },
+        {
+          "heading": "Formats",
+          "items": [
+            {
+              "t": "ACT",
+              "d": "underlined connector and punctuation; A is NO CHANGE, and it can be right"
+            },
+            {
+              "t": "SAT",
+              "d": "a blank at the boundary; count the connectors first"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-ENG-U02-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s07-check-soup-highlight",
+      "kind": "highlight",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "Tap the sentence with one connecting word too many.",
+      "data": {
+        "prompt": "Tap the sentence with one connecting word too many.",
+        "sentences": [
+          "While the soup simmered, we set the table.",
+          "Although the soup needed another hour, but we set the table early.",
+          "The soup needed another hour, so we set the table early.",
+          "We set the table early because the soup needed another hour."
+        ]
+      },
+      "key": {
+        "sentences": [
+          1
+        ],
+        "trap": "redundant_conjunction"
+      },
+      "explanation": "Sentence 2 uses \"although\" and \"but\" for the same contrast. Drop one: \"Although the soup needed another hour, we set the table early.\" The others each use a single connecting word."
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s07-check-tuba-train",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The orchestra's tuba player missed the first [[rehearsal. Because]] her train was stuck behind a snowdrift for three hours.",
+      "choices": [
+        "NO CHANGE",
+        "rehearsal because",
+        "rehearsal; because",
+        "rehearsal, so because"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "fragment",
+        "2": "semicolon_misuse",
+        "3": "redundant_conjunction"
+      },
+      "explanation": "\"Because her train was stuck behind a snowdrift for three hours\" can't stand alone. Attach it to the main clause. When the \"because\" clause comes second, no comma is needed.",
+      "feedback": {
+        "0": "The period leaves \"Because her train was stuck ...\" as a fragment.",
+        "2": "What follows a semicolon must stand alone, and a \"because\" clause can't.",
+        "3": "\"So\" and \"because\" are two connecting words for one link. Keep one."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s07-check-power-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "This sentence has one connecting word too many. Tap the part that needs to change and pick the fix.",
+      "data": {
+        "segments": [
+          "When the power came back on",
+          ",",
+          " and the whole street cheered."
+        ],
+        "fixable": [
+          1,
+          2
+        ],
+        "options": {
+          "1": [
+            ",",
+            ";"
+          ],
+          "2": [
+            " and the whole street cheered.",
+            " the whole street cheered.",
+            " but the whole street cheered."
+          ]
+        }
+      },
+      "key": {
+        "segment": 2,
+        "option": 1,
+        "trap": "redundant_conjunction"
+      },
+      "explanation": "\"When\" already links the two ideas, so \"and\" has no job. Drop it: \"When the power came back on, the whole street cheered.\" Swapping in \"but\" keeps two connectors, and a semicolon can't follow a \"when\" clause."
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S07",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s07-check-coral-reefs",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Although coral reefs cover only a tiny fraction of the ocean ______ shelter a huge share of the sea creatures that scientists have described.",
+      "choices": [
+        "floor, yet they",
+        "floor; they",
+        "floor, they",
+        "floor. They"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "redundant_conjunction",
+        "1": "semicolon_misuse",
+        "3": "fragment"
+      },
+      "explanation": "\"Although\" already sets up the contrast, so the \"although\" clause needs only a comma before \"they shelter.\"",
+      "feedback": {
+        "0": "\"Although\" and \"yet\" both mark the same contrast. One connecting word is enough.",
+        "1": "\"Although coral reefs cover ... the ocean floor\" can't stand alone, so it can't come before a semicolon.",
+        "3": "A period leaves the \"although\" clause as a fragment."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s07-mastery-cinnamon-rolls",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The Kellan Street bakery stays open until midnight on [[Fridays, and the]] line for its cinnamon rolls often stretches around the corner.",
+      "choices": [
+        "NO CHANGE",
+        "Fridays, the",
+        "Fridays the",
+        "Fridays, and, the"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "comma_splice",
+        "2": "run_on",
+        "3": "unneeded_comma"
+      },
+      "explanation": "Two full sentences joined with a comma plus \"and\" is correct coordination. NO CHANGE.",
+      "feedback": {
+        "1": "Without \"and,\" a comma alone joins two full sentences. That's a comma splice.",
+        "2": "With no comma and no joining word, the two sentences run together.",
+        "3": "The comma goes before \"and,\" not after it too."
+      },
+      "secondary_skill_ids": [
+        "BOTH-ENG-U02-S05"
+      ]
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S07",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s07-mastery-island-sides",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "While the north side of the island is covered in thick ______ side is so dry that cactuses grow along the cliffs.",
+      "choices": [
+        "rainforest, the south",
+        "rainforest, but the south",
+        "rainforest; the south",
+        "rainforest. The south"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "redundant_conjunction",
+        "2": "semicolon_misuse",
+        "3": "fragment"
+      },
+      "explanation": "\"While the north side ... thick rainforest\" is a dependent clause. A comma links it to \"the south side is so dry,\" with no extra joining word.",
+      "feedback": {
+        "1": "\"While\" already sets up the contrast, so \"but\" is a second connecting word.",
+        "2": "The \"while\" clause can't stand alone, so it can't come before a semicolon.",
+        "3": "A period leaves the \"while\" clause as a fragment."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s07-mastery-film-nights",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "When the town's only movie theater closed in [[2019, and residents]] began holding outdoor film nights in the park.",
+      "choices": [
+        "NO CHANGE",
+        "2019, residents",
+        "2019. Residents",
+        "2019; residents"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "redundant_conjunction",
+        "2": "fragment",
+        "3": "semicolon_misuse"
+      },
+      "explanation": "\"When the town's only movie theater closed in 2019\" is a dependent clause. It needs a main clause after a comma: \"residents began holding outdoor film nights in the park.\" Adding \"and\" leaves the sentence with no main clause at all.",
+      "feedback": {
+        "0": "\"When\" already links the ideas. With \"and\" added, the sentence never gets a main clause.",
+        "2": "A period leaves \"When the town's only movie theater closed in 2019.\" as a fragment.",
+        "3": "The \"when\" clause can't stand alone, so it can't come before a semicolon."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s07-mastery-soccer-gym",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "[[Although]] the soccer field was soaked from the overnight storm, the coach moved practice into the gym.",
+      "choices": [
+        "NO CHANGE",
+        "But",
+        "So",
+        "Because"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_transition",
+        "1": "comma_splice",
+        "2": "comma_splice"
+      },
+      "explanation": "The soaked field is the reason practice moved inside, so the clause shows a cause. \"Because\" turns it into a dependent clause, and the comma after \"storm\" leads into the main clause.",
+      "feedback": {
+        "0": "\"Although\" signals a contrast, but a soaked field is the reason for moving inside, not something working against it.",
+        "1": "\"But\" can't open a clause that attaches with a comma, so this joins two full sentences with only a comma.",
+        "2": "\"So\" can't make the first clause dependent, so this joins two full sentences with only a comma."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S07",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s07-mastery-robotics-team",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "The Delgado twins wanted to enter the regional robotics ______ their school had no team, they started one themselves with help from a retired engineer.",
+      "choices": [
+        "contest, because",
+        "contest because",
+        "contest because,",
+        "contest. Because"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "comma_splice",
+        "1": "comma_splice",
+        "2": "unneeded_comma"
+      },
+      "explanation": "\"Because their school had no team\" belongs with the second sentence: \"Because their school had no team, they started one themselves.\" So the first sentence ends at \"contest,\" and a period goes there.",
+      "feedback": {
+        "0": "This attaches \"because\" to the first sentence, so \"they started one\" is joined to it by only a comma.",
+        "1": "With no break after \"contest,\" the \"because\" clause attaches to the first sentence and leaves \"they started one\" joined by only a comma.",
+        "2": "A comma never goes right after \"because\": it cuts the word off from its clause, and the \"because\" clause still attaches to the first sentence."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S07",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s07-mastery-heart-model",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "The science museum's newest exhibit is a walk-through model of a human ______ visitors say they leave with a new respect for their own heartbeat.",
+      "choices": [
+        "heart and many",
+        "heart and, many",
+        "heart, and many",
+        "heart, many"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "missing_comma",
+        "1": "unneeded_comma",
+        "3": "comma_splice"
+      },
+      "explanation": "Both sides are full sentences, so coordination fits: a comma, then \"and.\"",
+      "feedback": {
+        "0": "When \"and\" joins two full sentences, a comma goes before it.",
+        "1": "Put the comma in front of \"and,\" where the first sentence ends.",
+        "3": "A comma alone can't join two full sentences. That's a comma splice."
+      },
+      "secondary_skill_ids": [
+        "BOTH-ENG-U02-S05"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What's coordination?",
+      "back": "Joining two full sentences with a comma plus and, but, or, so, yet, for or nor.",
+      "example": "The bus was late, so we walked."
+    },
+    {
+      "front": "What's subordination?",
+      "back": "Putting because, although, when and similar words in front of a clause so it depends on a main clause.",
+      "example": "Because the bus was late, we walked."
+    },
+    {
+      "front": "Dependent clause first: what punctuation?",
+      "back": "A comma before the main clause."
+    },
+    {
+      "front": "What's wrong with \"Although it rained, but we played\"?",
+      "back": "Two connectors for one link. Drop \"but\" (or drop \"although\")."
+    }
+  ]
+}

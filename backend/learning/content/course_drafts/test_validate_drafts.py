@@ -115,6 +115,82 @@ class DraftCorruption(unittest.TestCase):
         self.save(l)
         self.assertCaught("contains an en dash", "contains a double hyphen (--)")
 
+    def test_dash_lesson_allows_em_dashes_only_in_test_text(self):
+        l = self.load()
+        sid = l["slug"]
+        vd.DASH_LESSONS.add(sid)
+        try:
+            q = next(q for q in l["questions"] if q.get("kind") == "mcq")
+            q["prompt"] += " The fog\u2014thick and gray\u2014rolled in."
+            q["choices"][0] += "\u2014"
+            self.save(l)
+            self.assertEqual(self.errors(), [])
+            q["explanation"] += " Use a dash\u2014here."
+            self.save(l)
+            self.assertCaught("contains an em dash")
+            q["explanation"] = q["explanation"].replace("\u2014", " ")
+            q["prompt"] += " A\u2013B"  # an en dash is never allowed
+            self.save(l)
+            self.assertCaught("contains an en dash")
+            q["prompt"] = q["prompt"].replace("A\u2013B", "")
+            idea = next(st for st in l["steps"] if st.get("kind") == "idea")
+            idea["body"][0] += " a\u2014b"
+            self.save(l)
+            self.assertCaught("contains an em dash")
+        finally:
+            vd.DASH_LESSONS.discard(sid)
+
+    def test_dash_lesson_rejects_dashes_outside_allowed_fields(self):
+        sid = self.load()["slug"]
+        vd.DASH_LESSONS.add(sid)
+        try:
+            def mcq(l):
+                return next(q for q in l["questions"] if q.get("kind") == "mcq")
+
+            def worked(l):
+                return next(st for st in l["steps"] if st.get("kind") == "worked")
+
+            def cheat(l):
+                return next(st for st in l["steps"] if st.get("kind") == "cheatsheet")["sections"][0]["items"][0]
+
+            l = self.load()
+            worked(l)["setup"]["quote"] = "The fog\u2014thick and gray\u2014rolled in."
+            self.save(l)
+            self.assertEqual(self.errors(), [], "a worked-example quote may use em dashes")
+            for name, edit in (
+                ("worked step m", lambda l: worked(l)["steps"][0].__setitem__("m", "a\u2014b")),
+                ("feedback", lambda l: mcq(l)["feedback"].__setitem__(next(iter(mcq(l)["feedback"])), "a\u2014b")),
+                ("cheat sheet", lambda l: cheat(l).__setitem__("d", "a\u2014b")),
+                ("flashcard", lambda l: l["flashcards"][0].__setitem__("back", "a\u2014b")),
+            ):
+                with self.subTest(name):
+                    l = self.load()
+                    edit(l)
+                    self.save(l)
+                    self.assertCaught("contains an em dash")
+            l = self.load()
+            mcq(l)["choices"][0] += " a--b"
+            self.save(l)
+            self.assertCaught("contains a double hyphen (--)")
+        finally:
+            vd.DASH_LESSONS.discard(sid)
+
+    def test_dash_allowlist_keys_off_the_slug(self):
+        l = self.load()
+        vd.DASH_LESSONS.add(l["skill_ids"][0])  # a skill ID alone must not open the allowlist
+        try:
+            next(q for q in l["questions"] if q.get("kind") == "mcq")["prompt"] += " a\u2014b"
+            self.save(l)
+            self.assertCaught("contains an em dash")
+        finally:
+            vd.DASH_LESSONS.discard(l["skill_ids"][0])
+
+    def test_em_dash_fails_outside_dash_lessons(self):
+        l = self.load()
+        next(q for q in l["questions"] if q.get("kind") == "mcq")["prompt"] += " a\u2014b"
+        self.save(l)
+        self.assertCaught("contains an em dash")
+
     def test_key_balance_per_unit(self):
         d = vd.Drafts(self.tmp)
         d.errors, d.keys = [], {"ACT-ENG-U90": list("AAAAAABC"), "ACT-ENG-U99": list("AAAAA")}
@@ -170,6 +246,17 @@ class DraftCorruption(unittest.TestCase):
         dst.parent.mkdir(exist_ok=True)
         src.rename(dst)
         self.assertCaught("belongs in course_drafts/ACT-ENG-U90/")
+
+
+
+class RealDrafts(unittest.TestCase):
+    """The checked-in drafts pass: runs validate_drafts.py's checks inside the Django suite, so CI covers it."""
+
+    def test_checked_in_drafts_pass(self):
+        d = vd.Drafts()
+        files = d.run()
+        self.assertTrue(files, "no draft lessons found")
+        self.assertEqual(d.errors, [], "\n".join(d.errors[:20]))
 
 
 if __name__ == "__main__":

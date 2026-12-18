@@ -1,19 +1,19 @@
 import { Check, Flame, Play, RotateCcw, Star, Timer, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Ace } from "../components/Ace";
 import { useCountdown } from "./countdown";
 import { BIG, Chip, clock, Header, ROOT, Tally, Tiles, useLater, useNarrow, useRepaint } from "./lib";
-import { A_OR_B, sentence, shuffle, type Pair } from "./quick";
+import { grammarPairs, type Pair } from "./quick";
 import type { GameProps } from "./types";
 
 export const TUNE = { seconds: 60, rightMs: 450, missMs: 1700 };
 const mult = (streak: number) => Math.min(4, 1 + Math.floor(streak / 3));
 
-/** Two answers, 60 seconds. Three in a row raises the multiplier. A miss shows the fix before the next one loads. */
+/** Two sentences, 60 seconds: pick the one punctuated correctly. Three in a row raises the multiplier. A miss shows why before the next one loads. */
 export function AOrB({ onFinish, onExit, xp }: GameProps) {
   const [root, phone] = useNarrow();
   const [screen, setScreen] = useState<"ready" | "play" | "over">("ready");
-  const [deck, setDeck] = useState<Pair[]>(A_OR_B);
+  const [deck, setDeck] = useState<Pair[]>(grammarPairs);
   const [n, setN] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const left = useRef(TUNE.seconds);
@@ -32,7 +32,7 @@ export function AOrB({ onFinish, onExit, xp }: GameProps) {
   });
 
   const start = () => {
-    setDeck(shuffle(A_OR_B));
+    setDeck(grammarPairs());
     left.current = TUNE.seconds;
     tally.current = new Tally();
     setN(0);
@@ -62,7 +62,6 @@ export function AOrB({ onFinish, onExit, xp }: GameProps) {
 
   const m = mult(t.streak);
   const pips = m === 4 ? 3 : t.streak % 3;
-  const size = useMemo(() => (q.text.length <= 14 ? (phone ? "text-[42px]" : "text-[60px]") : q.text.length <= 30 ? (phone ? "text-[30px]" : "text-[42px]") : (phone ? "text-[22px]" : "text-[30px]")), [q.text, phone]);
   const low = screen === "play" && left.current <= 10;
   const misses = t.answered - t.correct;
 
@@ -85,9 +84,9 @@ export function AOrB({ onFinish, onExit, xp }: GameProps) {
               <span aria-hidden="true" className="flex gap-1">{[0, 1, 2].map((i) => <span key={i} className={`h-2 w-[22px] rounded ${i < pips ? "bg-amber-500" : "bg-slate-300"}`} />)}</span>
               <span className="text-sm text-slate-600">{m === 4 ? "Top streak" : `${3 - (t.streak % 3)} more for ${m + 1}x`}</span>
             </div>
-            <div className={`flex w-full max-w-[760px] flex-1 flex-col items-center justify-center gap-1.5 rounded-3xl bg-navy bg-[radial-gradient(rgba(147,197,253,0.14)_1.5px,transparent_1.5px)] bg-size-[22px_22px] p-5 text-center text-white ${phone ? "min-h-[170px]" : "min-h-[200px]"}`}>
-              <span className="text-[15px] font-semibold text-[#93c5fd]">{q.ask}</span>
-              <span className={`font-display font-extrabold leading-[1.15] tracking-[-0.02em] ${size}`}>{q.text}</span>
+            <div className={`flex w-full max-w-[760px] flex-col items-center justify-center gap-1.5 rounded-3xl bg-navy bg-[radial-gradient(rgba(147,197,253,0.14)_1.5px,transparent_1.5px)] bg-size-[22px_22px] p-5 text-center text-white ${phone ? "min-h-[120px]" : "min-h-[150px]"}`}>
+              <span className="text-[15px] font-semibold text-[#93c5fd]">A or B</span>
+              <span className={`font-display font-extrabold leading-[1.15] tracking-[-0.02em] ${phone ? "text-[26px]" : "text-[36px]"}`}>{q.ask}</span>
             </div>
             <div className={`grid w-full max-w-[760px] gap-3 ${phone ? "grid-cols-1" : "grid-cols-2"}`}>
               {q.options.map((o, i) => {
@@ -100,7 +99,7 @@ export function AOrB({ onFinish, onExit, xp }: GameProps) {
                       {good ? <Check className="size-7" strokeWidth={3} aria-hidden="true" /> : bad ? <X className="size-7" strokeWidth={3} aria-hidden="true" /> : "AB"[i]}
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col">
-                      <span className={`font-display font-bold leading-tight ${phone ? "text-[28px]" : "text-[32px]"}`}>{o}</span>
+                      <span className={`font-semibold leading-snug ${phone ? "text-[18px]" : "text-[21px]"}`}>{o}</span>
                       {(good || bad) && <span className={`text-sm font-bold ${good ? "text-green-700" : "text-red-700"}`}>{good ? (picked === i ? `Right, +${100 * mult(t.streak)}` : "This one") : "Not this one"}</span>}
                     </span>
                   </button>
@@ -116,7 +115,7 @@ export function AOrB({ onFinish, onExit, xp }: GameProps) {
         <main className="flex flex-1 flex-col items-center justify-center gap-4 px-5 py-8 text-center">
           <Ace skin="student" mood="excited" intro="hop" track={false} className="size-[130px]" />
           <h1 className="text-[34px] font-extrabold tracking-[-0.02em]">A or B</h1>
-          <p className="max-w-[420px] text-[17px] leading-normal text-slate-600">Two answers, one is right. Get as many as you can in 60 seconds. Three in a row doubles your points.</p>
+          <p className="max-w-[420px] text-[17px] leading-normal text-slate-600">Two sentences, and one is punctuated correctly. Pick it, as many times as you can in 60 seconds. Three in a row doubles your points.</p>
           <button type="button" onClick={start} className={BIG}><Play className="size-[18px]" fill="currentColor" aria-hidden="true" />Start, 60 seconds</button>
         </main>
       )}
@@ -128,7 +127,7 @@ export function AOrB({ onFinish, onExit, xp }: GameProps) {
           <div className="w-full max-w-[480px]"><Tiles xp={xp} items={[["Accuracy", `${t.accuracy}%`], ["Best streak", String(t.bestStreak)]]} /></div>
           {misses > 0 && (
             <ul className="flex w-full max-w-[480px] flex-col gap-2 text-left">
-              {t.missed.slice(0, 3).map((x, i) => <li key={i} className="rounded-2xl border border-line bg-white p-3 text-[15px]"><span className="font-bold">{sentence(x.text)}</span> Answer: <span className="font-bold">{x.answer}</span>. {x.why}</li>)}
+              {t.missed.slice(0, 3).map((x, i) => <li key={i} className="rounded-2xl border border-line bg-white p-3 text-[15px]"><span className="font-bold">{x.text}</span> {x.why}</li>)}
             </ul>
           )}
           <div className="flex flex-wrap justify-center gap-2.5">

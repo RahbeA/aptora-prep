@@ -161,6 +161,16 @@ class ExistingAccountTests(Base):
         res = self.post("/api/auth/login/", email="old@example.com", password=STRONG, remember=True)
         self.assertNotEqual(res.status_code, 200)
 
+    def test_under_13_answer_signs_out_every_device(self):
+        other = APIClient(enforce_csrf_checks=False)
+        other.post("/api/auth/login/", {"email": "old@example.com", "password": STRONG, "remember": True}, format="json")
+        self.assertIsNotNone(other.get("/api/auth/me/").json()["user"])
+        self.post("/api/auth/details/", birth_month=2, birth_year=YEAR - 12, agree=True)
+        self.assertIsNone(other.get("/api/auth/me/").json()["user"])
+        from django.contrib.sessions.models import Session
+
+        self.assertFalse([x for x in Session.objects.all() if x.get_decoded().get("_auth_user_id") == str(self.user.pk)])
+
     def test_birth_details_are_stored_once(self):
         self.post("/api/auth/details/", birth_month=2, birth_year=YEAR - 17, agree=True)
         res = self.post("/api/auth/details/", birth_month=2, birth_year=YEAR - 12, agree=True)

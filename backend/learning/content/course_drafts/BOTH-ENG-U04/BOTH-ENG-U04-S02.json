@@ -1,0 +1,645 @@
+{
+  "slug": "both-eng-pronoun-antecedent-agreement",
+  "title": "Pronoun-antecedent agreement",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "BOTH-ENG-U04",
+  "skill_ids": [
+    "BOTH-ENG-U04-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b"
+  ],
+  "videos": [
+    "BOTH-ENG-U04-S02-EXP-01",
+    "BOTH-ENG-U04-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The pronoun has to match its noun.",
+      "code": "pronoun_agreement",
+      "body": "A pronoun like it, its, they or their stands in for a noun. When the pronoun sits far from that noun, or another noun gets in the way, your ear picks the wrong number.",
+      "wrong": [
+        {
+          "m": "The new hiking boots felt stiff at first,",
+          "note": "plural noun: boots"
+        },
+        {
+          "m": "but after a week of walks, it fit perfectly.",
+          "note": "\"it\" is singular"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "The new hiking boots felt stiff at first, but after a week of walks, they fit perfectly.",
+          "note": "boots ... they"
+        }
+      ],
+      "fix": [
+        "Find the pronoun.",
+        {
+          "t": "Ask what it stands for",
+          "d": "go back and point to the exact noun"
+        },
+        "Match the number: one thing takes it or its, more than one takes they or their."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Point to the noun, then match it.",
+      "body": [
+        "A pronoun takes the place of a noun, called its **antecedent**. The two must agree in number. One thing takes **it, its, itself**. Two or more take **they, them, their, themselves**.",
+        "**Point back.** For every pronoun, ask \"what does this stand for?\" and put your finger on that noun. Don't trust the noun that happens to sit closest.",
+        "**Skip the extras.** Phrases with of, in, on, with and clauses with who, which or that can hide the real antecedent. \"The box of old photos lost its lid\": the box lost its lid.",
+        "**Know the special nouns.** A company, team, city, club, school or committee acting as one unit is singular: **it** and **its**. Two nouns joined by **and** are plural. **Each, every, either** and \"one of\" are singular, and so is **neither** on its own (\"Neither of the bridges has reopened its east lane\"). **Either/or and neither/nor:** the pronoun matches the closer noun. \"Neither the coach nor the players forgot their water\" uses \"their\" because \"players\" is closer.",
+        "**Its or it's? Their or they're?** The possessive pronouns have no apostrophe: **its, their**. **It's** means it is; **they're** means they are."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Antecedent",
+            "Pronoun",
+            "Why"
+          ],
+          "rows": [
+            [
+              "The bakery on Pine Street",
+              "its",
+              "one bakery"
+            ],
+            [
+              "The twins",
+              "their",
+              "two people"
+            ],
+            [
+              "The soccer club",
+              "its",
+              "one club acting as a unit"
+            ],
+            [
+              "The map and the compass",
+              "they",
+              "joined by \"and\""
+            ],
+            [
+              "Each of the lockers",
+              "its",
+              "\"each\" is singular"
+            ]
+          ]
+        }
+      },
+      "aside": "**Swap test.** Replace the pronoun with the noun you pointed to. \"The boots ... it fit\" becomes \"the boots fit\": now you can hear that \"they\" was needed.",
+      "after": [
+        "**On the ACT:** a pronoun is underlined in an essay, and choice A is NO CHANGE. The antecedent may be a sentence or two back, so read around the underline.",
+        "**On the SAT:** a short text has a blank, and the question asks which choice correctly completes the text. The choices are usually its, it's, their and they're, or it and they."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Pronoun-antecedent agreement",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U04-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Find the pronoun: it, its, they, them, their.",
+        "Point back to the noun it stands for. Skip phrases and clauses in between.",
+        "Count: one thing takes it or its; more than one takes they or their.",
+        "Check the special nouns: groups acting as one unit, nouns joined by and, and each or every.",
+        "Last, check the spelling: its and their have no apostrophe."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A plural noun up front.",
+      "setup": {
+        "lines": [
+          "Young sunflower plants turn [[its]] flower buds to follow the sun across the sky.",
+          "A. NO CHANGE",
+          "B. it's",
+          "C. their",
+          "D. his"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the pronoun.",
+          "m": "its"
+        },
+        {
+          "t": "Point back.",
+          "m": "Whose buds? The plants'. Antecedent: plants."
+        },
+        {
+          "t": "Count.",
+          "m": "plants: more than one, so plural"
+        },
+        {
+          "t": "Rule out the rest.",
+          "m": "A (its) is singular. B (it's) means \"it is.\" D (his) is for a person."
+        },
+        {
+          "t": "Keep the plural possessive.",
+          "m": "Answer: C. their"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A noun hiding in a clause.",
+      "setup": {
+        "lines": [
+          "The Harbor Point Rowing Club, which was founded by a group of dockworkers more than a century ago, still holds ______ annual race on the first Saturday in June.",
+          "Which choice correctly completes the text?",
+          "A. their",
+          "B. its",
+          "C. it's",
+          "D. they're"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Spot the pull.",
+          "m": "\"dockworkers\" is plural and sits closer to the blank."
+        },
+        {
+          "t": "Skip the clause.",
+          "m": "The Harbor Point Rowing Club [which was founded by a group of dockworkers ...] still holds ______ annual race"
+        },
+        {
+          "t": "Point back.",
+          "m": "Who holds the race? The club: one club acting as a unit, so singular."
+        },
+        {
+          "t": "Rule out the rest.",
+          "m": "A (their) is plural. C (it's) means \"it is.\" D (they're) means \"they are.\""
+        },
+        {
+          "t": "Keep the singular possessive.",
+          "m": "Answer: B. its"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Pronoun-antecedent agreement: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U04-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The two oldest maps in the museum's collection are so fragile that it can be viewed only by appointment.\"",
+        "Find the pronoun: it.",
+        "Point back: what can be viewed only by appointment? The maps, not the collection.",
+        "Maps is plural, so the fix is \"they.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u04-s02-check-county-fair"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u04-s02-check-rehearsal"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u04-s02-check-oak-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u04-s02-check-bridges-highlight"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Pronoun-antecedent agreement check",
+      "skills": [
+        "BOTH-ENG-U04-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Pronoun-antecedent agreement",
+      "sections": [
+        {
+          "heading": "The method",
+          "items": [
+            {
+              "t": "Find the pronoun",
+              "d": "it, its, they, them, their"
+            },
+            {
+              "t": "Point back",
+              "d": "find the exact noun it stands for",
+              "ex": "The boots ... they fit"
+            },
+            {
+              "t": "Skip the extras",
+              "d": "of, in, with phrases; who, which, that clauses"
+            },
+            {
+              "t": "Swap test",
+              "d": "put the noun in place of the pronoun and read it"
+            }
+          ]
+        },
+        {
+          "heading": "Special nouns",
+          "items": [
+            {
+              "t": "Group as one unit",
+              "d": "singular",
+              "ex": "The club holds its race."
+            },
+            {
+              "t": "and",
+              "d": "plural",
+              "ex": "The map and the compass: they"
+            },
+            {
+              "t": "each, every, either, one of, neither alone",
+              "d": "singular",
+              "ex": "Each of the lockers has its own key."
+            },
+            {
+              "t": "either ... or, neither ... nor",
+              "d": "match the closer noun",
+              "ex": "Neither the coach nor the players forgot their water."
+            }
+          ]
+        },
+        {
+          "heading": "Spelling",
+          "items": [
+            {
+              "t": "its / it's",
+              "d": "no apostrophe for ownership (its lid); the apostrophe version is short for it is"
+            },
+            {
+              "t": "their / they're",
+              "d": "no apostrophe for ownership (their lunches); the apostrophe version is short for they are"
+            }
+          ]
+        },
+        {
+          "heading": "Formats",
+          "items": [
+            {
+              "t": "ACT",
+              "d": "underlined pronoun in an essay; A is NO CHANGE"
+            },
+            {
+              "t": "SAT",
+              "d": "a blank in a short text; \"Which choice correctly completes the text?\""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-ENG-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s02-check-county-fair",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "When the county fair moved to the larger fairgrounds outside town, [[they]] gained room for twice as many rides.",
+      "choices": [
+        "NO CHANGE",
+        "it",
+        "them",
+        "its"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "pronoun_agreement",
+        "2": "wrong_case",
+        "3": "wrong_case"
+      },
+      "explanation": "Point back: what gained room? The fair, one event, so the pronoun is singular: \"it.\"",
+      "feedback": {
+        "0": "\"They\" is plural, but it stands for \"the county fair,\" which is one thing.",
+        "2": "\"Them\" is plural, and it's an object pronoun, so it can't be the subject of \"gained.\"",
+        "3": "\"Its\" shows ownership (its rides). The sentence needs a subject here: \"it gained.\""
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s02-check-rehearsal",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Neither the lead actor nor the understudies had memorized ______ lines by the first full rehearsal, so the director handed out scripts again.",
+      "choices": [
+        "his",
+        "its",
+        "their",
+        "they're"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "pronoun_agreement",
+        "1": "pronoun_agreement",
+        "3": "apostrophe_error"
+      },
+      "explanation": "With \"neither ... nor,\" the pronoun matches the closer noun. The closer noun is \"the understudies,\" which is plural, so \"their.\"",
+      "feedback": {
+        "0": "\"His\" matches \"the lead actor,\" but with \"nor\" the pronoun matches the closer noun, \"the understudies.\"",
+        "1": "\"Its\" is for things, and it's singular. The closer noun is \"the understudies,\" which is plural.",
+        "3": "\"They're\" means \"they are,\" which doesn't fit before \"lines.\""
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s02-check-oak-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One pronoun doesn't match its noun. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "The old oak trees along the river lost most of ",
+          "its",
+          " leaves in last week's storm, but the park crew says ",
+          "they",
+          " will recover by summer."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "its",
+            "their",
+            "it's"
+          ],
+          "3": [
+            "they",
+            "it",
+            "them"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "pronoun_agreement"
+      },
+      "explanation": "Whose leaves? The trees'. Trees is plural, so \"their leaves.\" \"They will recover\" also points back to the trees, so it already agrees."
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s02-check-bridges-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Tap the sentence whose pronoun doesn't match its noun.",
+      "data": {
+        "prompt": "Tap the sentence whose pronoun doesn't match its noun.",
+        "sentences": [
+          "The bakery on Pine Street sells its first loaves at six in the morning.",
+          "Both of the twins packed their own lunches for the field trip.",
+          "The city's two bridges are closed this month while workers repaint it.",
+          "The school board approved its budget after a long meeting on Tuesday."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "pronoun_agreement"
+      },
+      "explanation": "In sentence 3, the workers repaint the bridges, and bridges is plural, so the pronoun is \"them.\" The others agree: bakery and its, twins and their, board and its."
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s02-mastery-library-loans",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The Willow Creek Library lends out much more than books: [[it]] also loans telescopes, sewing machines and cake pans to anyone with a library card.",
+      "choices": [
+        "NO CHANGE",
+        "they",
+        "these",
+        "its"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "pronoun_agreement",
+        "2": "pronoun_agreement",
+        "3": "wrong_case"
+      },
+      "explanation": "Point back: who loans the telescopes? The library, one place, so \"it\" is already right. \"Books\" sits closer, but books don't loan anything.",
+      "feedback": {
+        "1": "\"They\" matches \"books,\" the closest noun. The library does the loaning, and it's one place.",
+        "2": "\"These\" is plural, and it would point back to \"books,\" which can't loan anything.",
+        "3": "\"Its\" shows ownership. The sentence needs a subject for \"loans\": \"it.\""
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s02-mastery-owl-museum",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Tucked between two steaming hot springs, the tiny museum in the mountain village owes most of ______ fame to a single painting of a snowy owl.",
+      "choices": [
+        "its",
+        "their",
+        "it's",
+        "they're"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "pronoun_agreement",
+        "2": "apostrophe_error",
+        "3": "apostrophe_error"
+      },
+      "explanation": "Whose fame? The museum's. One museum is singular, and the possessive has no apostrophe: \"its.\"",
+      "feedback": {
+        "1": "\"Their\" matches \"hot springs.\" The fame belongs to the museum, which is singular.",
+        "2": "\"It's\" means \"it is\": \"most of it is fame\" makes no sense.",
+        "3": "\"They're\" means \"they are,\" and it's plural besides."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s02-mastery-sea-otters",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Sea otters often wrap [[itself]] in long strands of kelp so that they don't drift out to sea while they sleep.",
+      "choices": [
+        "NO CHANGE",
+        "themselves",
+        "theirselves",
+        "himself"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "pronoun_agreement",
+        "2": "wrong_case",
+        "3": "pronoun_agreement"
+      },
+      "explanation": "The otters wrap the otters. \"Sea otters\" is plural, so the pronoun is \"themselves.\" The later \"they\" also points to the otters, which confirms it.",
+      "feedback": {
+        "0": "\"Itself\" is singular, but it points back to \"sea otters,\" more than one animal.",
+        "2": "\"Theirselves\" isn't a standard English word. The plural form is \"themselves.\"",
+        "3": "\"Himself\" is singular and points to one male person, not a group of otters."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s02-mastery-garden-tools",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "The members of the town's community garden, which shares ______ tools with the elementary school next door, meet every Sunday to plan the next season's planting.",
+      "choices": [
+        "their",
+        "they're",
+        "its",
+        "it's"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "pronoun_agreement",
+        "1": "apostrophe_error",
+        "3": "apostrophe_error"
+      },
+      "explanation": "The blank sits inside a \"which\" clause, and \"which\" points to the garden, not the members. One garden shares its tools, so \"its.\" The singular verb \"shares\" is a second clue.",
+      "feedback": {
+        "0": "\"Their\" matches \"members.\" But \"which shares\" describes the garden, so the tools belong to one garden.",
+        "1": "\"They're\" means \"they are,\" which doesn't fit before \"tools.\"",
+        "3": "\"It's\" means \"it is\": \"shares it is tools\" makes no sense."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s02-mastery-ferry-companies",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "When the island's two ferry companies agreed to share a single dock last year, [[it]] also lined up schedules so that a boat now leaves every hour.",
+      "choices": [
+        "NO CHANGE",
+        "its",
+        "one",
+        "they"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "pronoun_agreement",
+        "1": "wrong_case",
+        "2": "pronoun_agreement"
+      },
+      "explanation": "Who lined up the schedules? The two ferry companies, which is plural, so \"they.\" The singular \"dock\" sits closer, but a dock doesn't plan schedules.",
+      "feedback": {
+        "0": "\"It\" matches \"dock,\" the closest noun. The companies lined up the schedules, and there are two of them.",
+        "1": "\"Its\" shows ownership and can't be the subject of \"lined up.\" It's singular besides.",
+        "2": "\"One\" points to just one company, but both companies agreed and both lined up schedules."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U04-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u04-s02-mastery-solar-panels",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Each of the solar panels on the community center's roof sends ______ power readings to a small computer in the basement every ten minutes.",
+      "choices": [
+        "their",
+        "it's",
+        "they're",
+        "its"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "pronoun_agreement",
+        "1": "apostrophe_error",
+        "2": "apostrophe_error"
+      },
+      "explanation": "The antecedent is \"Each,\" which is singular, and the verb \"sends\" agrees with it. Each panel sends its own readings: \"its.\"",
+      "feedback": {
+        "0": "\"Their\" matches \"panels.\" The subject is \"Each,\" which is singular.",
+        "1": "\"It's\" means \"it is\": \"sends it is power readings\" makes no sense.",
+        "2": "\"They're\" means \"they are,\" and it's plural besides."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is an antecedent?",
+      "back": "The noun a pronoun stands for. The pronoun must match it in number.",
+      "example": "The boots felt stiff, but they fit."
+    },
+    {
+      "front": "A team, club or company acting as one unit: it or they?",
+      "back": "It (and its)",
+      "example": "The rowing club holds its race in June."
+    },
+    {
+      "front": "Its or it's: which one shows ownership?",
+      "back": "Its. \"It's\" means \"it is.\"",
+      "example": "The museum owes its fame to one painting."
+    },
+    {
+      "front": "\"Each of the panels sends ___ readings\": its or their?",
+      "back": "Its. \"Each\" is singular."
+    },
+    {
+      "front": "How do you stop the closest noun from fooling you?",
+      "back": "Point back to the noun the pronoun really stands for, skipping of phrases and which clauses."
+    }
+  ]
+}
