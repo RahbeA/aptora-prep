@@ -163,43 +163,71 @@ class ConcurrentActDxAnswerTests(TransactionTestCase):
               content_type="application/json", secure=True)
         Answer.objects.filter(attempt_id=self.pk).delete()
 
+    def put(self, choice, codes):
+        c = Client()
+        c.force_login(self.user)
+        try:
+            r = c.put(f"/api/learning/act-diagnostic/{self.pk}/answer/",
+                      {"question": self.q, "choice": choice, "guessed": False, "flagged": False, "time_ms": 5},
+                      content_type="application/json", secure=True)
+            codes.append(r.status_code)
+        finally:
+            close_old_connections()
+            connection.close()
+
     def test_two_simultaneous_saves_leave_one_row(self):
+        """End to end, whatever the view serializes on (T1 locks the attempt row): one row, either choice."""
+        codes = []
+        threads = [threading.Thread(target=self.put, args=(n, codes)) for n in (1, 2)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        self.assertEqual(sorted(codes), [200, 200])
+        rows = Answer.objects.filter(attempt_id=self.pk, question_id=self.q)
+        self.assertEqual(rows.count(), 1)
+        self.assertIn(rows.get().choice, (1, 2))
+
+    def test_racing_creates_hit_the_constraint_not_a_duplicate(self):
+        """The worst case below any view lock: two writers both look for the row, both miss, both insert.
+        The unique constraint makes the second insert fail, and update_or_create falls back to updating."""
+        from learning.models import Attempt, Question
+
+        attempt, question = Attempt.objects.get(pk=self.pk), Question.objects.get(pk=self.q)
         barrier = threading.Barrier(2, timeout=10)
         real_get = QuerySet.get
         racing = set()
 
         def get(qs, *args, **kwargs):
-            # Both requests look for the row and miss it before either creates it: the worst-case interleaving.
             try:
                 return real_get(qs, *args, **kwargs)
             except qs.model.DoesNotExist:
                 if qs.model is Answer and threading.get_ident() in racing:
                     racing.discard(threading.get_ident())
-                    barrier.wait()
+                    barrier.wait()  # both have missed before either inserts
                 raise
 
-        codes = []
+        errors = []
 
-        def put(choice):
+        def save(choice):
             racing.add(threading.get_ident())
-            c = Client()
-            c.force_login(self.user)
             try:
-                r = c.put(f"/api/learning/act-diagnostic/{self.pk}/answer/",
-                          {"question": self.q, "choice": choice, "guessed": False, "flagged": False, "time_ms": 5},
-                          content_type="application/json", secure=True)
-                codes.append(r.status_code)
+                Answer.objects.update_or_create(
+                    user=self.user, attempt=attempt, question=question,
+                    defaults={"choice": choice, "guessed": False, "time_ms": 5, "correct": False,
+                              "source": Answer.Source.DIAGNOSTIC})
+            except Exception as e:  # pragma: no cover - reported below
+                errors.append(e)
             finally:
-                close_old_connections()
                 connection.close()
 
         with patch.object(QuerySet, "get", get):
-            threads = [threading.Thread(target=put, args=(n,)) for n in (1, 2)]
+            threads = [threading.Thread(target=save, args=(n,)) for n in (1, 2)]
             for t in threads:
                 t.start()
             for t in threads:
                 t.join()
-        self.assertEqual(sorted(codes), [200, 200])
+        self.assertEqual(errors, [])
         rows = Answer.objects.filter(attempt_id=self.pk, question_id=self.q)
         self.assertEqual(rows.count(), 1)
         self.assertIn(rows.get().choice, (1, 2))

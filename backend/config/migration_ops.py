@@ -37,7 +37,7 @@ def create_index_concurrently(schema_editor, name, create_sql):
         schema_editor.execute(f"DROP INDEX CONCURRENTLY IF EXISTS {quoted}")
     schema_editor.execute(create_sql.replace(head, f"{head}CONCURRENTLY IF NOT EXISTS ", 1))
     if index_state(schema_editor, name) is not True:
-        raise RuntimeError(f"index {name} was not built (still invalid); run the migration again")
+        raise RuntimeError(f"index {name} is missing or invalid after CREATE INDEX CONCURRENTLY; run the migration again")
 
 
 def drop_index_concurrently(schema_editor, name):
