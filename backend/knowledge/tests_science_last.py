@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 from django.test import TestCase
 
-from . import content, recommender
+from . import content, recommender, services
 from .tests_recommend import know, map_lesson, student
 
 _SOURCE = content.SOURCE
@@ -91,3 +91,19 @@ class ScienceBehaviorFlagTests(TestCase):
         self.assertFalse([p for p in picks if p.to == "/app/lessons/km-sci-pacing"])
         out = recommender.habits(self.u, "ACT", {"sections": {"ENG": slow(1.6)}})
         self.assertNotIn("km-sci-pacing", str(out))
+
+
+class ScienceTopUpTests(TestCase):
+    def test_the_plan_top_up_never_picks_science(self):
+        from types import SimpleNamespace
+
+        from . import plan
+
+        u = student("sci-topup@example.com")
+        know(u, **{SCI.replace("-", "_"): 0.05, OTHER.replace("-", "_"): 0.3})
+        ctx = recommender.context(u)
+        legacy = {s for c in content.skills() for s in content.legacy_skills(c)}
+        self.assertTrue(set(content.legacy_skills(SCI)))
+        pick = plan._top_up(ctx, SimpleNamespace(practice=legacy), services.p_known_map(u), 30, 40, set())
+        self.assertIsNotNone(pick)
+        self.assertNotEqual(content.skill(pick.skill).section, "SCI")

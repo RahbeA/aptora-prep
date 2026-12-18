@@ -3,7 +3,7 @@ from django.test import TestCase
 from django.utils import timezone
 
 from learning.courses import up_next
-from learning.models import Answer, Lesson, LessonProgress, Question, Section, StudyProfile
+from learning.models import Answer, Attempt, Domain, FlashDeck, Lesson, LessonProgress, Question, Section, Skill, StudyProfile
 from learning.practice import bank, start_session, weakest_skills
 from learning.tests import load_content, make_user
 from learning.tutor import lobby
@@ -86,3 +86,99 @@ class ScienceNeverUpNextTests(TestCase):
             self.assertNotIn("act-science", secs, mode)
         s, err = start_session(self.user, profile, {"mode": "timed", "subject": "act-science"})
         self.assertIsNone(err)  # Science's own timed set still works
+
+
+class ScienceOutOfStudentPagesTests(TestCase):
+    """Review of #135: plan, practice fallback, Progress cards, flashcards, parent reports."""
+
+    @classmethod
+    def setUpTestData(cls):
+        load_content()
+
+    def setUp(self):
+        self.user = make_user("sci-pages@example.com")
+        StudyProfile.objects.create(user=self.user, exam="act")
+        self.sci = Section.objects.get(slug="act-science")
+
+    def miss(self, section_slug, n=5, correct=False):
+        q = (bank([Section.objects.get(slug=section_slug)]).filter(difficulty__in=["medium", "hard"])
+             .select_related("skill__domain").first())
+        self.assertIsNotNone(q, section_slug)
+        for _ in range(n):
+            Answer.objects.create(user=self.user, question=q, correct=correct, source="practice",
+                                  choice=q.answer if correct else (q.answer + 1) % len(q.choices))
+        return q
+
+    def master_everything_live(self):
+        from learning.models import SkillMastery
+
+        for sk in Skill.objects.exclude(domain__section__slug="act-science"):
+            SkillMastery.objects.update_or_create(user=self.user, skill=sk, defaults={"level": 3})
+        for les in Lesson.objects.exclude(chapter__domain__section__slug="act-science"):
+            LessonProgress.objects.create(user=self.user, lesson=les, completed_at=timezone.now())
+
+    def test_the_plan_never_practices_a_science_weak_skill(self):
+        from learning.services import plan_for
+
+        sk = bank([self.sci]).select_related("skill").first().skill
+        self.master_everything_live()
+        dx = Attempt.objects.create(user=self.user, exam="act", kind=Attempt.Kind.DIAGNOSTIC, time_limit=60, time_left=0,
+                                    status=Attempt.Status.SUBMITTED, submitted_at=timezone.now(),
+                                    results={"mid": 20, "low": 18, "high": 22, "total": 10, "correct": 10,
+                                             "needs_work": [{"slug": sk.slug}]})
+        items = plan_for(self.user, self.user.study, dx)
+        self.assertNotIn(f"Practice: {sk.name}", [i["title"] for i in items])
+        self.assertNotIn("act-science", str(items))
+
+    def test_a_student_with_every_live_skill_mastered_still_gets_questions(self):
+        self.master_everything_live()
+        self.assertEqual(weakest_skills(self.user, "act", 3), [])
+        for mode in ("quick", "pick", "daily", "custom", "timed"):
+            s, err = start_session(self.user, self.user.study, {"mode": mode})
+            self.assertIsNone(err, mode)
+            secs = set(Question.objects.filter(id__in=s.question_ids).values_list("skill__domain__section__slug", flat=True))
+            self.assertTrue(secs, mode)
+            self.assertNotIn("act-science", secs, mode)
+
+    def test_progress_cards_skip_science(self):
+        from learning.progress import progress_payload
+
+        sci_q = self.miss("act-science", 6)
+        self.miss("act-english", 6, correct=True)
+        p = progress_payload(self.user, self.user.study, "act")
+        focus = [c for c in p["cards"] if c["kind"] == "focus"]
+        self.assertFalse([c for c in focus if c.get("course") == "act-science"])
+        new = [c for c in p["cards"] if c["kind"] == "new"]
+        sci_units = set(Domain.objects.filter(section=self.sci).values_list("name", flat=True))
+        for c in new:
+            self.assertFalse([u for u in sci_units if u in c["desc"]], c)
+        self.assertTrue(next(s for s in p["sections"] if s["course"] == "act-science")["coming_soon"])
+        self.assertTrue(sci_q)
+
+    def test_flashcards_leave_the_science_deck_out_by_default(self):
+        from learning.progress import flashcards_payload
+
+        self.assertTrue(FlashDeck.objects.filter(slug="science").exists())
+        p = flashcards_payload(self.user)
+        self.assertNotIn("science", [d["slug"] for d in p["decks"]])
+        self.assertFalse([c for c in p["queue"] if c["deck"] == "science"])
+        own = flashcards_payload(self.user, "science")
+        self.assertTrue(own["queue"])
+        self.assertTrue(all(c["deck"] == "science" for c in own["queue"]))
+
+    def test_the_timed_set_minutes_skip_science_pace(self):
+        from learning.practice import home_payload
+
+        Section.objects.filter(slug="act-science").update(seconds_per_question=600)  # a pace no live course has
+        live = list(Section.objects.filter(exam="act").exclude(slug="act-science"))
+        want = round(sum(s.seconds_per_question for s in live) / len(live) * 10 / 60)
+        self.assertEqual(home_payload(self.user, self.user.study)["timed"]["minutes"], want)
+
+    def test_parent_reports_leave_science_out(self):
+        from family.data import weak_and_strong
+
+        self.miss("act-science", 6)
+        self.miss("act-english", 6)
+        weak, strong = weak_and_strong(self.user, "act")
+        self.assertTrue(weak)
+        self.assertNotIn("Science", str(weak + strong))

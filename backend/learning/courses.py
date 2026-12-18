@@ -55,6 +55,7 @@ def _chapter_locked(learner, ch):
 # Courses that are "coming soon" (ACT Science, until Rahbe confirms Kentucky's state ACT includes it). Their
 # lessons stay open from the course page, but they're never the up-next lesson, here or in the recommender.
 COMING_SOON_SECTIONS = frozenset({"act-science"})
+COMING_SOON_DECKS = frozenset({"science"})  # flashcard decks of coming-soon courses: only shown when opened by name
 
 
 def live_sections(sections):
