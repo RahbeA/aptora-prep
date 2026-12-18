@@ -3,6 +3,7 @@
 settings.py applies `production_settings()` when DEBUG is off. Tests call it directly so the
 production values are checked whatever DEBUG the test run uses.
 """
+import functools
 import ipaddress
 
 from django.conf import settings
@@ -23,15 +24,16 @@ VIDEO_FRAMES = (  # lesson video blocks (learn/blocks/video.tsx)
 )
 
 
-def build_csp(firebase_auth_domain: str = "") -> str:
-    frames = [*FIREBASE_FRAME, *VIDEO_FRAMES, DESMOS]
+def build_csp(firebase_auth_domain: str = "", report_uri: str = "") -> str:
+    frames = ["'self'", *FIREBASE_FRAME, *VIDEO_FRAMES, DESMOS]  # 'self': the Desmos iframe page
     if firebase_auth_domain:
         frames.append(f"https://{firebase_auth_domain.strip().removeprefix('https://').rstrip('/')}")
     directives = {
         "default-src": ["'self'"],
-        # Desmos's calculator.js compiles expressions with eval/new Function: without 'unsafe-eval' it
-        # fails to start (checked in a browser with v1.11). Our own bundle doesn't need it.
-        "script-src": ["'self'", "'unsafe-eval'", DESMOS, FIREBASE_SCRIPT],
+        # No 'unsafe-eval' site-wide. Desmos's calculator.js needs it (eval/new Function; checked in a
+        # browser with v1.11), so the shared Desmos component must live in its own same-origin iframe
+        # page whose view alone adds it: @csp_allow(script_src=["'unsafe-eval'"], frame_ancestors=["'self'"]).
+        "script-src": ["'self'", DESMOS, FIREBASE_SCRIPT],
         # Inline style attributes come from pre-rendered React markup and the Desmos calculator.
         "style-src": ["'self'", "'unsafe-inline'", DESMOS],
         "img-src": ["'self'", "data:", "blob:", DESMOS],
@@ -45,7 +47,48 @@ def build_csp(firebase_auth_domain: str = "") -> str:
         "form-action": ["'self'"],
         "frame-ancestors": ["'none'"],
     }
+    if report_uri:
+        directives["report-uri"] = [report_uri]
+    return _join(directives)
+
+
+def _join(directives: dict) -> str:
     return "; ".join(f"{k} {' '.join(dict.fromkeys(v))}" for k, v in directives.items())
+
+
+def merge_csp(policy: str, extra: dict) -> str:
+    """Add sources to a policy string. A directive that was 'none' is replaced, not extended."""
+    directives = {}
+    for part in policy.split(";"):
+        words = part.split()
+        if words:
+            directives[words[0]] = words[1:]
+    for name, sources in extra.items():
+        current = [s for s in directives.get(name, []) if s != "'none'"]
+        directives[name] = [*current, *sources]
+    return _join(directives)
+
+
+def csp_allow(**extra):
+    """Per-response CSP override for one view, e.g. the Desmos iframe page:
+
+        @csp_allow(script_src=["'unsafe-eval'"], frame_ancestors=["'self'"])
+        def desmos_embed(request): ...
+
+    Keyword names use underscores for dashes. Works on function views and on `View.as_view()` results.
+    """
+    directives = {k.replace("_", "-"): list(v) for k, v in extra.items()}
+
+    def decorate(view):
+        @functools.wraps(view)
+        def wrapped(request, *args, **kwargs):
+            response = view(request, *args, **kwargs)
+            response.csp_extra = {**getattr(response, "csp_extra", {}), **directives}
+            return response
+
+        return wrapped
+
+    return decorate
 
 
 def production_settings(env, firebase_auth_domain: str = "") -> dict:
@@ -62,14 +105,16 @@ def production_settings(env, firebase_auth_domain: str = "") -> dict:
         "SECURE_CONTENT_TYPE_NOSNIFF": True,
         "SESSION_COOKIE_SECURE": True,
         "CSRF_COOKIE_SECURE": True,
-        "CONTENT_SECURITY_POLICY": build_csp(firebase_auth_domain),
+        # CSP_REPORT_URI (optional) adds a report-uri directive, e.g. for a CSP_REPORT_ONLY trial.
+        "CONTENT_SECURITY_POLICY": build_csp(firebase_auth_domain, env.get("CSP_REPORT_URI", "").strip()),
         # CSP_REPORT_ONLY=1 sends the policy as Content-Security-Policy-Report-Only (for a trial run).
         "CONTENT_SECURITY_POLICY_REPORT_ONLY": env.get("CSP_REPORT_ONLY", "0") == "1",
     }
 
 
 class ContentSecurityPolicyMiddleware:
-    """Adds settings.CONTENT_SECURITY_POLICY to every response that doesn't set its own."""
+    """Adds settings.CONTENT_SECURITY_POLICY to every response that doesn't set its own,
+    plus any per-view additions from @csp_allow."""
 
     def __init__(self, get_response):
         self.get_response = get_response
@@ -78,6 +123,9 @@ class ContentSecurityPolicyMiddleware:
         response = self.get_response(request)
         policy = getattr(settings, "CONTENT_SECURITY_POLICY", "")
         if policy:
+            extra = getattr(response, "csp_extra", None)
+            if extra:
+                policy = merge_csp(policy, extra)
             header = (
                 "Content-Security-Policy-Report-Only"
                 if getattr(settings, "CONTENT_SECURITY_POLICY_REPORT_ONLY", False)

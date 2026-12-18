@@ -67,6 +67,10 @@ export const track = (event: AnalyticsEvent, props: Props = {}, path = typeof wi
   } catch {
     /* a broken provider must not break the page */
   }
-  if ((CLIENT_EVENTS as readonly string[]).includes(event)) sender(event as ClientEvent, props);
-  else if (event === "page_view" && path && isLandingPath(path)) sender("landing_view", { ...props, path: path.slice(0, 200) });
+  try {
+    if ((CLIENT_EVENTS as readonly string[]).includes(event)) sender(event as ClientEvent, props);
+    else if (event === "page_view" && path && isLandingPath(path)) sender("landing_view", { ...props, path: path.slice(0, 200) });
+  } catch {
+    /* analytics must never break the page */
+  }
 };

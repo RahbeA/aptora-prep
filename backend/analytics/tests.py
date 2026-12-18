@@ -1,10 +1,16 @@
 from unittest import mock
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import AnonymousUser
 from django.core.cache import cache
+from datetime import timedelta
+from io import StringIO
+
+from django.core.management import call_command
 from django.db import transaction
-from django.test import TestCase
+from django.test import TestCase, TransactionTestCase
+from django.utils import timezone
 
 from accounts.models import Profile
 from ops.tests import make_admin
@@ -54,6 +60,12 @@ class TrackTests(TestCase):
                                         "contact": "someone@example.com", "method": "google", "nested": {"a": 1}})
         self.assertEqual(Event.objects.get().props, {"method": "google"})
 
+    def test_pii_keys_match_any_case_and_run_together(self):
+        track("onboarding_step", None, {"studentName": "Al", "childname": "Bo", "homeAddr": "1 Main St",
+                                        "Address2": "x", "step": "exam", "when": "2026-12-17 10:20:30",
+                                        "contact": "(502) 555-0142", "intl": "+44 20 7946 0958"})
+        self.assertEqual(Event.objects.get().props, {"step": "exam", "when": "2026-12-17 10:20:30"})
+
     def test_oversize_props_are_not_stored(self):
         big = {f"k{i}": "x" * 200 for i in range(15)}
         with self.assertLogs("analytics.tracking", "WARNING"):
@@ -77,6 +89,37 @@ class TrackTests(TestCase):
             ):
                 self.assertIsNone(track("daily_goal_hit", u))
             self.assertEqual(User.objects.filter(pk=u.pk).count(), 1)  # transaction still usable
+
+
+class SavepointTests(TransactionTestCase):
+    """A real database error inside track() (Postgres JSONB refuses \\u0000) must not break the caller."""
+
+    def test_db_error_is_contained_and_callers_writes_commit(self):
+        u = student()
+        with transaction.atomic():
+            with self.assertLogs("analytics.tracking", "ERROR"):
+                self.assertIsNone(track("daily_goal_hit", u, {"note": "bad\x00byte"}))
+            ok = track("daily_goal_hit", u, {"note": "fine"})
+            self.assertIsNotNone(ok)
+        self.assertEqual(list(Event.objects.values_list("props", flat=True)), [{"note": "fine"}])
+
+
+class PurgeEventsTests(TestCase):
+    def test_purges_only_old_rows_and_is_idempotent(self):
+        old, recent = track("landing_view"), track("landing_view")
+        Event.objects.filter(pk=old.pk).update(created_at=timezone.now() - timedelta(days=200))
+        out = StringIO()
+        call_command("purge_events", "--days", "180", stdout=out)
+        self.assertIn("Deleted 1 event", out.getvalue())
+        self.assertEqual(list(Event.objects.values_list("pk", flat=True)), [recent.pk])
+        call_command("purge_events", "--days", "180", stdout=out)
+        self.assertIn("Deleted 0 event", out.getvalue())
+
+    def test_refuses_a_tiny_window(self):
+        from django.core.management.base import CommandError
+
+        with self.assertRaises(CommandError):
+            call_command("purge_events", "--days", "1", stdout=StringIO())
 
 
 class CleanPropsTests(TestCase):
@@ -133,10 +176,27 @@ class EventEndpointTests(TestCase):
         big = {f"k{i}": "x" * 200 for i in range(15)}
         self.assertEqual(self.post({"name": "landing_view", "props": big}).status_code, 400)
 
+    def test_dropped_echo_is_capped(self):
+        props = {f"email{i}": "x" for i in range(30)}
+        r = self.post({"name": "landing_view", "props": props})
+        self.assertEqual(r.status_code, 201)
+        self.assertEqual(len(r.json()["dropped"]), 20)
+
+    def test_anonymous_posts_have_a_lower_scope(self):
+        from rest_framework.throttling import ScopedRateThrottle
+
+        rates = {**ScopedRateThrottle.THROTTLE_RATES, "events": "100/min", "events_anon": "2/min"}
+        with mock.patch.object(ScopedRateThrottle, "THROTTLE_RATES", rates):
+            codes = [self.post({"name": "landing_view"}).status_code for _ in range(3)]
+            self.assertEqual(codes, [201, 201, 429])
+            self.client.force_login(student())
+            self.assertEqual(self.post({"name": "landing_view"}).status_code, 201)
+        self.assertEqual(settings.REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["events_anon"], "20/min")
+
     def test_throttled(self):
         from rest_framework.throttling import ScopedRateThrottle
 
-        rates = {**ScopedRateThrottle.THROTTLE_RATES, "events": "3/min"}
+        rates = {**ScopedRateThrottle.THROTTLE_RATES, "events_anon": "3/min"}
         with mock.patch.object(ScopedRateThrottle, "THROTTLE_RATES", rates):
             codes = [self.post({"name": "landing_view"}).status_code for _ in range(4)]
         self.assertEqual(codes, [201, 201, 201, 429])

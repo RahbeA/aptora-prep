@@ -15,6 +15,8 @@ from .models import Event
 from .props import PropsTooLarge, clean_props
 from .tracking import record
 
+MAX_ECHOED_DROPPED = 20
+
 
 class EventView(APIView):
     """POST /api/events/ {"name": "landing_view", "props": {...}}
@@ -27,6 +29,11 @@ class EventView(APIView):
     permission_classes = [AllowAny]
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = "events"
+
+    def get_throttles(self):
+        # Signed-out posts get their own, lower scope: each one is a row anyone can write.
+        self.throttle_scope = "events" if self.request.user.is_authenticated else "events_anon"
+        return super().get_throttles()
 
     def post(self, request):
         data = request.data if isinstance(request.data, dict) else {}
@@ -44,7 +51,7 @@ class EventView(APIView):
         except PropsTooLarge as e:
             return Response({"props": [str(e)]}, status=400)
         event = record(name, request.user, clean)
-        return Response({"ok": event is not None, "dropped": dropped}, status=201 if event else 503)
+        return Response({"ok": event is not None, "dropped": dropped[:MAX_ECHOED_DROPPED]}, status=201 if event else 503)
 
 
 def _iso(dt):
