@@ -26,7 +26,7 @@ export function StudentSection() {
         <div className="relative mx-auto w-full max-w-md rounded-3xl bg-blue-deep p-5 sm:p-7">
           <Ace mood="wave" className="absolute -top-16 right-2 w-28" />
           <p className="font-display text-2xl font-bold text-white">This week's plan</p>
-          <p className="text-sm text-blue-100">Concept preview</p>
+          <p className="text-sm text-blue-50">Concept preview</p>
           <div className="mt-5 grid grid-cols-7 gap-1.5" role="img" aria-label="Sample study week with four of seven days completed">
             {[..."MTWTFSS"].map((d, i) => (
               <div key={i} className={`rounded-lg py-2 text-center text-xs font-bold ${i < 4 ? "bg-white text-blue-deep" : "bg-white/15 text-white"}`}>

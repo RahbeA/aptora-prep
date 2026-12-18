@@ -1,0 +1,652 @@
+{
+  "slug": "both-math-exponential-growth-and-decay",
+  "title": "Exponential growth and decay",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U06",
+  "skill_ids": [
+    "BOTH-MATH-U06-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U06-S02-EXP-01",
+    "BOTH-MATH-U06-S02-DESMOS-01",
+    "BOTH-MATH-U06-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A percent rate becomes 1 plus or minus the rate.",
+      "code": "wrong_base",
+      "body": "In y = a(b)^t, b is the multiplier per period. Growth of 6% means b = 1.06, and decay of 6% means b = 0.94. Writing 0.06, or 1.6, as the base is the classic slip.",
+      "wrong": [
+        {
+          "m": "A town of 8,000 grows 6% per year. Model it.",
+          "note": "the question"
+        },
+        {
+          "m": "y = 8,000(0.06)^t",
+          "note": "that shrinks the town to almost nothing"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "y = 8,000(1.06)^t",
+          "note": "keep 100%, add 6%"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Growth by r",
+          "d": "b = 1 + r"
+        },
+        {
+          "t": "Decay by r",
+          "d": "b = 1 - r"
+        },
+        "a is the starting amount: the value at t = 0.",
+        "b > 1 grows; 0 < b < 1 decays."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Same percent every period means multiply.",
+      "body": [
+        "**Exponential model:** y = a(b)^t. a is the starting value, b is the growth factor per period, and t counts periods.",
+        "**Reading b:** b = 1.08 means 8% growth per period; b = 0.75 means 25% decay. Linear models add the same amount each period; exponential models multiply by the same factor.",
+        "**Changing the period:** if the rate is per year but t is in months, the exponent becomes t/12. Doubling every 5 years is a(2)^(t/5); halving every 3 hours is a(1/2)^(t/3).",
+        "**Spotting it in a table:** equal steps in x with a constant RATIO in y (each y divided by the one before) means exponential."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Model",
+            "Start",
+            "Rate per period"
+          ],
+          "rows": [
+            [
+              "y = 500(1.12)^t",
+              "500",
+              "12% growth"
+            ],
+            [
+              "y = 90(0.85)^t",
+              "90",
+              "15% decay"
+            ],
+            [
+              "y = 40(2)^(t/6)",
+              "40",
+              "doubles every 6 periods"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** both tests ask you to read a and b from a model or build one from a story. The SAT often asks which model fits, linear or exponential; in Desmos, graph both and see which passes through the points."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Exponential growth and decay",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "y = a(b)^t: a is the start, b is the factor per period.",
+        "Growth by r: b = 1 + r. Decay by r: b = 1 - r.",
+        "Doubling every k periods: a(2)^(t/k).",
+        "Constant ratio in a table means exponential."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Read the model.",
+      "setup": {
+        "lines": [
+          "The value of a car, in dollars, t years after purchase is modeled by V = 26,000(0.88)^t. Which statement is true?",
+          "A. The car loses $880 of value each year.",
+          "B. The car loses 88% of its value each year.",
+          "C. The car loses 12% of its value each year.",
+          "D. The car was bought for $22,880."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Start value at t = 0.",
+          "m": "26,000(0.88)^0 = 26,000"
+        },
+        {
+          "t": "Factor per year.",
+          "m": "b = 0.88 = 1 - 0.12"
+        },
+        {
+          "t": "Meaning.",
+          "m": "it keeps 88% and loses 12% each year"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A treats it as linear. B reads b as the loss. D is the value after one year, not at purchase."
+        },
+        {
+          "t": "Answer",
+          "m": "C. The car loses 12% of its value each year."
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Build the model.",
+      "setup": {
+        "lines": [
+          "A colony of 300 bacteria doubles every 4 hours. Which expression gives the number of bacteria after h hours?",
+          "A. 300(2)^(4h)",
+          "B. 300(2)^(h/4)",
+          "C. 300(4)^(h/2)",
+          "D. 300 + 2(h/4)"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Start.",
+          "m": "a = 300"
+        },
+        {
+          "t": "Doubling means factor 2 per period.",
+          "m": "b = 2"
+        },
+        {
+          "t": "Periods in h hours.",
+          "m": "h/4"
+        },
+        {
+          "t": "Check: h = 4.",
+          "m": "300(2)^1 = 600, doubled"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A doubles every quarter hour. C quadruples every 2 hours, which doubles every hour. D is linear."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 300(2)^(h/4)"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Exponential growth and decay: the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S02-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: when does y = 300(2)^(h/4) first pass 5,000?",
+        "Graph y=300(2)^(h/4) using x for h, and y=5000.",
+        "Click the intersection: x is about 16.2.",
+        "So a little after 16 hours."
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "A pond has 1,200 fish and loses 9% of them each year. After how many whole years will there first be fewer than 600 fish?",
+      "expressions": [
+        {
+          "latex": "y=1200(0.91)^x"
+        },
+        {
+          "latex": "y=600"
+        }
+      ],
+      "viewport": {
+        "xmin": 0,
+        "xmax": 12,
+        "ymin": 0,
+        "ymax": 1400
+      },
+      "steps": [
+        "Lines 1 and 2 already graph the model and the line y = 600.",
+        "Click where they cross and read x: about 7.3.",
+        "At 7 years there are still a few more than 600; at 8 years there are fewer. The answer is 8."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 8
+      },
+      "when_faster": "Desmos is the fast route whenever the question asks WHEN a model reaches a value; solving that by hand needs logarithms."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Exponential growth and decay: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a table shows x = 0, 1, 2, 3 and y = 50, 60, 72, 86.4. Linear or exponential?",
+        "Differences: 10, 12, 14.4, not constant.",
+        "Ratios: 60/50 = 1.2, 72/60 = 1.2, 86.4/72 = 1.2, constant.",
+        "Exponential: y = 50(1.2)^x."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s02-check-base"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s02-check-read"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s02-check-period-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s02-check-table-order"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Exponential models check",
+      "skills": [
+        "BOTH-MATH-U06-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Exponential growth and decay",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Model",
+              "d": "y = a(b)^t; a = start, b = factor per period"
+            },
+            {
+              "t": "Growth by r",
+              "d": "b = 1 + r",
+              "ex": "6% growth: 1.06"
+            },
+            {
+              "t": "Decay by r",
+              "d": "b = 1 - r",
+              "ex": "15% decay: 0.85"
+            },
+            {
+              "t": "Doubling every k",
+              "d": "a(2)^(t/k); halving: a(1/2)^(t/k)"
+            },
+            {
+              "t": "Linear or exponential",
+              "d": "constant difference: linear; constant ratio: exponential"
+            },
+            {
+              "t": "When does it reach a value?",
+              "d": "graph it in Desmos and read the crossing"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U06-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s02-check-base",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "A savings account starts with $2,000 and earns 3.5% interest per year, compounded yearly. Which expression gives the balance after t years?",
+      "choices": [
+        "2,000(1.035)^t",
+        "2,000(0.035)^t",
+        "2,000(1.35)^t",
+        "2,000 + 0.035t"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_base",
+        "2": "wrong_base",
+        "3": "linear_vs_exponential"
+      },
+      "feedback": {
+        "1": "0.035 would shrink the balance. Keep the 100%: 1.035.",
+        "2": "1.35 is 35% growth. 3.5% is 0.035.",
+        "3": "That's linear and adds only 3.5 cents a year."
+      },
+      "explanation": "Growth of 3.5% means a factor of 1 + 0.035 = 1.035 each year."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s02-check-read",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each model to what it says.",
+      "data": {
+        "left": [
+          "y = 70(1.4)^t",
+          "y = 70(0.6)^t",
+          "y = 140(1.04)^t",
+          "y = 70(0.96)^t"
+        ],
+        "right": [
+          "starts at 70, grows 40% per period",
+          "starts at 140, grows 4% per period",
+          "starts at 70, decays 40% per period",
+          "starts at 70, decays 60% per period",
+          "starts at 70, decays 4% per period"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "explanation": "b above 1 is growth by b - 1; b below 1 is decay by 1 - b. 0.6 keeps 60% and loses 40%."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s02-check-period-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "A sample of 80 grams that halves every 10 days is modeled by 80(1/2)^",
+          "(10t)",
+          ", where t is in days."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "(t - 10)",
+            "(t/10)",
+            "(10t)"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "wrong_operation"
+      },
+      "explanation": "One halving happens every 10 days, so after t days there have been t/10 halvings. (10t) would halve it ten times a day."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s02-check-table-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Put the steps for deciding whether a table is linear or exponential in order.",
+      "data": {
+        "items": [
+          "Find the differences between consecutive y-values",
+          "Check that the x-values go up by equal steps",
+          "Constant ratio: exponential, with b equal to that ratio",
+          "If they aren't constant, find the ratios of consecutive y-values"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          0,
+          3,
+          2
+        ]
+      },
+      "explanation": "Equal x-steps first. A constant difference means linear; a constant ratio means exponential."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s02-mastery-decay-rate",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "The amount of a medicine in a patient's blood, in milligrams, h hours after a dose is modeled by M = 450(0.7)^h. By what percent does the amount decrease each hour?",
+      "choices": [
+        "70%",
+        "0.7%",
+        "30%",
+        "7%"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "wrong_base",
+        "3": "wrong_base"
+      },
+      "feedback": {
+        "0": "70% is what remains each hour. The decrease is 1 - 0.7.",
+        "1": "0.7 is a factor, not a percent. It means 70% remains.",
+        "3": "The loss is 1 - 0.7 = 0.3, which is 30%."
+      },
+      "explanation": "b = 0.7 = 1 - 0.30, so 70% remains each hour and 30% is lost."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s02-mastery-which-model",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "A city had 40,000 residents in 2020, and its population has grown by 2.5% each year since. Which equation models the population P, t years after 2020?",
+      "choices": [
+        "P = 40,000(1.25)^t",
+        "P = 40,000 + 1,000t",
+        "P = 40,000(0.975)^t",
+        "P = 40,000(1.025)^t"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_base",
+        "1": "linear_vs_exponential",
+        "2": "wrong_direction"
+      },
+      "feedback": {
+        "0": "1.25 is 25% growth. 2.5% is 0.025.",
+        "1": "That adds 2.5% of the 2020 population every year, which is linear.",
+        "2": "0.975 is decay. The city is growing."
+      },
+      "explanation": "Each year multiplies by 1 + 0.025 = 1.025, starting from 40,000."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s02-mastery-table",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "A function f has f(0) = 64, f(1) = 48, f(2) = 36 and f(3) = 27. Which equation could define f?",
+      "choices": [
+        "f(x) = 64(0.75)^x",
+        "f(x) = 64 - 16x",
+        "f(x) = 64(1.33)^x",
+        "f(x) = 64(0.25)^x"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "linear_vs_exponential",
+        "2": "reversed_ratio",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "1": "The differences are 16, 12 and 9, not constant, so it's not linear.",
+        "2": "That inverts the ratio. Each value is 0.75 of the one before.",
+        "3": "0.25 is the share lost each step. The factor is what remains, 0.75."
+      },
+      "explanation": "Ratios: 48/64 = 0.75, 36/48 = 0.75, 27/36 = 0.75. Start at 64, multiply by 0.75."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s02-mastery-after",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A painting is worth $5,000 and gains 10% in value each year. What is it worth after 2 years?",
+      "choices": [
+        "$6,000",
+        "$5,500",
+        "$6,050",
+        "$10,000"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "linear_vs_exponential",
+        "1": "partial_step",
+        "3": "wrong_base"
+      },
+      "feedback": {
+        "0": "$6,000 adds $500 twice. The second 10% is of $5,500.",
+        "1": "$5,500 is after 1 year.",
+        "3": "That doubles it. Each year multiplies by 1.1."
+      },
+      "explanation": "5,000(1.1)^2 = 5,000 x 1.21 = $6,050."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s02-mastery-monthly",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "A town's number of streetlights triples every 8 years. There are 150 streetlights now. Which expression gives the number m months from now?",
+      "choices": [
+        "150(3)^(m/96)",
+        "150(3)^(m/8)",
+        "150(3)^(8m)",
+        "150(3)^(96m)"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_quantity",
+        "2": "wrong_operation",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "1": "m/8 counts 8-month periods. The period is 8 years, 96 months.",
+        "2": "8m would triple many times each month.",
+        "3": "96m would triple 96 times a month. Divide by 96."
+      },
+      "explanation": "8 years is 96 months, so after m months there have been m/96 tripling periods."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S02",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u06-s02-mastery-compare",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "Account A starts with $100 and gains $30 each week. Account B starts with $10 and its balance doubles each week. After how many weeks does Account B first hold more than Account A?",
+      "choices": [
+        "3",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_check",
+        "2": "off_by_one",
+        "3": "off_by_one"
+      },
+      "feedback": {
+        "0": "Week 3: A = 190 and B = 80. B is still behind.",
+        "2": "Week 4: A = 220 and B = 160. Not yet.",
+        "3": "B already passes A at week 5: 320 > 250."
+      },
+      "explanation": "Week 4: A = 220, B = 160. Week 5: A = 250, B = 320. Plan B first pays more at week 5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s02-mastery-start-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A quantity grows by 20% each hour. After 2 hours it is 432. What was it at the start?",
+      "spr_answers": [
+        "300"
+      ],
+      "explanation": "a(1.2)^2 = 432, so a = 432 / 1.44 = 300."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Factor for 9% growth?",
+      "back": "1.09"
+    },
+    {
+      "front": "Factor for 20% decay?",
+      "back": "0.8"
+    },
+    {
+      "front": "y = 200(0.95)^t. Start and rate?",
+      "back": "200, decays 5% per period"
+    },
+    {
+      "front": "Doubles every 3 years: exponent?",
+      "back": "t/3"
+    },
+    {
+      "front": "y-values 5, 15, 45, 135: linear or exponential?",
+      "back": "Exponential, factor 3"
+    }
+  ]
+}

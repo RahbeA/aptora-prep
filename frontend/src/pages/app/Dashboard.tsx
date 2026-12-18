@@ -229,7 +229,7 @@ function StatChips({ s }: { s: Summary }) {
   const chips: { k: StatKey; Icon: LucideIcon; value: string; aria: string; ink: string; on: string }[] = [
     { k: "streak", Icon: Flame, value: String(s.streak), aria: `${s.streak}-day streak`, ink: "text-[#ea8a0c]", on: "border-[#fcd9a0] bg-[#fff7ea]" },
     { k: "xp", Icon: Zap, value: s.xp.toLocaleString(), aria: `${s.xp} XP`, ink: "text-blue-deep", on: "border-blue-300 bg-[#eef4ff]" },
-    { k: "goal", Icon: Target, value: `${s.today_minutes}/${s.goal_minutes}`, aria: `${s.today_minutes} of ${s.goal_minutes} minutes today`, ink: "text-green-600", on: "border-green-300 bg-[#effcf3]" },
+    { k: "goal", Icon: Target, value: `${s.today_minutes}/${s.goal_minutes}`, aria: `${s.today_minutes}/${s.goal_minutes} minutes today`, ink: "text-green-600", on: "border-green-300 bg-[#effcf3]" },
   ];
   const panels: Record<StatKey, { kicker: string; kickInk: string; head: string; big: string; sub: string; mood: AceMood; intro: AceAction; bar?: [string, string, number, string]; rows: [string, string][]; to: string; cta: string }> = {
     streak: {

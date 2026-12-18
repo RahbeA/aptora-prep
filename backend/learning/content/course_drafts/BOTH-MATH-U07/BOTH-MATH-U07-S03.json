@@ -1,0 +1,610 @@
+{
+  "slug": "both-math-unit-conversion",
+  "title": "Unit conversion",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U07",
+  "skill_ids": [
+    "BOTH-MATH-U07-S03"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-word-problem-builder"
+  ],
+  "videos": [
+    "BOTH-MATH-U07-S03-EXP-01",
+    "BOTH-MATH-U07-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Square units square the factor.",
+      "code": "forgot_square",
+      "body": "1 yard is 3 feet, but 1 square yard is 3 × 3 = 9 square feet. Converting an area with the plain length factor is the most common unit slip, and the wrong answer is always among the choices.",
+      "wrong": [
+        {
+          "m": "Convert 135 square feet to square yards.",
+          "note": "the question"
+        },
+        {
+          "m": "135 / 3 = 45 square yards",
+          "note": "used the length factor"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "135 / 9 = 15 square yards",
+          "note": "1 square yard = 9 square feet"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Length",
+          "d": "use the factor once"
+        },
+        {
+          "t": "Area",
+          "d": "square the factor"
+        },
+        {
+          "t": "Volume",
+          "d": "cube the factor"
+        },
+        "Write the factor as a fraction so the old unit cancels."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Multiply by fractions that equal 1.",
+      "body": [
+        "**Conversion factors:** 1 foot = 12 inches means 12 inches / 1 foot = 1. Multiplying by it changes the unit without changing the amount.",
+        "**Pick the right way up:** put the unit you want to get rid of on the bottom so it cancels. 7.5 feet × (12 inches / 1 foot) = 90 inches.",
+        "**Chain factors:** for two steps, multiply by two factors. 3 hours × (60 min / 1 h) × (60 s / 1 min) = 10,800 seconds.",
+        "**Area and volume:** square or cube the length factor. 1 square meter = 100^2 = 10,000 square centimeters; 1 cubic foot = 12^3 = 1,728 cubic inches."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Change",
+            "Factor",
+            "Example"
+          ],
+          "rows": [
+            [
+              "feet to inches",
+              "× 12",
+              "7.5 ft = 90 in"
+            ],
+            [
+              "square feet to square yards",
+              "÷ 9",
+              "135 sq ft = 15 sq yd"
+            ],
+            [
+              "cubic yards to cubic feet",
+              "× 27",
+              "2 cu yd = 54 cu ft"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** questions give the conversion facts, so the skill is setting them up correctly. The SAT likes rates with two unit changes (meters per second to kilometers per hour); the ACT likes area and volume conversions."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Unit conversion",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U07-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Write each fact as a fraction equal to 1.",
+        "Put the old unit on the bottom so it cancels.",
+        "Chain factors for two-step changes.",
+        "Square the factor for area, cube it for volume."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Match the units, then divide.",
+      "setup": {
+        "lines": [
+          "A bottle holds 1.75 liters of water. How many full 250-milliliter glasses can it fill? (1 liter = 1,000 milliliters)",
+          "A. 7",
+          "B. 0.007",
+          "C. 70",
+          "D. 437.5"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Convert to milliliters.",
+          "m": "1.75 × 1,000 = 1,750 mL"
+        },
+        {
+          "t": "Divide by the glass size.",
+          "m": "1,750 / 250 = 7"
+        },
+        {
+          "t": "Check.",
+          "m": "7 × 250 = 1,750"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B divides 1.75 by 250 without converting. C slips a decimal place. D multiplies."
+        },
+        {
+          "t": "Answer",
+          "m": "A. 7"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Area conversions square the factor.",
+      "setup": {
+        "lines": [
+          "A rectangular rug measures 4 yards by 3 yards. What is its area in square feet? (1 yard = 3 feet)",
+          "A. 36",
+          "B. 108",
+          "C. 12",
+          "D. 324"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Area in square yards.",
+          "m": "4 × 3 = 12 square yards"
+        },
+        {
+          "t": "1 square yard is 3 × 3 square feet.",
+          "m": "12 × 9 = 108 square feet"
+        },
+        {
+          "t": "Check another way.",
+          "m": "12 ft by 9 ft = 108 square feet"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A multiplies by 3 once. C forgets to convert. D multiplies by 27."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 108"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Unit conversion: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U07-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: convert 63 kilometers per hour to meters per second.",
+        "63 km/h × (1,000 m / 1 km) = 63,000 m/h.",
+        "63,000 m/h × (1 h / 3,600 s) = 17.5 m/s.",
+        "Two units change, so two factors are needed."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u07-s03-check-seconds"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u07-s03-check-convert"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u07-s03-check-board-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u07-s03-check-cubic-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Unit conversion check",
+      "skills": [
+        "BOTH-MATH-U07-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Unit conversion",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Factor",
+              "d": "a fraction equal to 1"
+            },
+            {
+              "t": "Cancel",
+              "d": "old unit on the bottom"
+            },
+            {
+              "t": "Two changes",
+              "d": "two factors",
+              "ex": "km/h to m/s: × 1,000, ÷ 3,600"
+            },
+            {
+              "t": "Area",
+              "d": "square the length factor"
+            },
+            {
+              "t": "Volume",
+              "d": "cube the length factor"
+            },
+            {
+              "t": "Sanity check",
+              "d": "smaller unit, bigger number"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U07-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s03-check-seconds",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "How many seconds are in 2.4 hours?",
+      "choices": [
+        "144",
+        "8,640",
+        "86.4",
+        "0.04"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_step",
+        "2": "arithmetic_error",
+        "3": "reversed_ratio"
+      },
+      "feedback": {
+        "0": "144 is the number of minutes. Multiply by 60 again.",
+        "2": "2.4 × 3,600 = 8,640.",
+        "3": "Hours to seconds makes the number bigger. Multiply."
+      },
+      "explanation": "2.4 × 60 × 60 = 8,640 seconds."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s03-check-convert",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each amount to an equal amount.",
+      "data": {
+        "left": [
+          "3.2 kilometers",
+          "4,500 milliliters",
+          "2.5 square meters"
+        ],
+        "right": [
+          "25,000 square centimeters",
+          "250 square centimeters",
+          "4.5 liters",
+          "3,200 meters",
+          "45 liters"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "explanation": "3.2 × 1,000 = 3,200 m. 4,500 / 1,000 = 4.5 L. 1 square meter is 100^2 = 10,000 square centimeters, so 2.5 square meters is 25,000."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s03-check-board-tap",
+      "kind": "tap_fix",
+      "difficulty": 1,
+      "est_seconds": 25,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "A board that is 6 feet long is ",
+          "18 inches",
+          " long."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "0.5 inches",
+            "72 inches",
+            "18 inches"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "wrong_operation"
+      },
+      "explanation": "1 foot = 12 inches, so 6 feet = 6 × 12 = 72 inches."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s03-check-cubic-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Convert 2 cubic yards to cubic feet. (1 yard = 3 feet)"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Cubic factor.",
+            "m": "1 cubic yard = 3 cubic feet"
+          },
+          {
+            "t": "Multiply.",
+            "m": "2 × 3 = 6"
+          },
+          {
+            "t": "Answer",
+            "m": "6 cubic feet"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 0,
+        "fix": "1 cubic yard = 3 × 3 × 3 = 27 cubic feet, so 2 cubic yards = 54 cubic feet",
+        "trap": "formula_error"
+      },
+      "explanation": "A cube 1 yard on each side is 3 feet by 3 feet by 3 feet, which is 27 cubic feet."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s03-mastery-fuel",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "A car travels 14 kilometers per liter of fuel. Using 1 mile = 1.6 kilometers and 1 gallon = 3.8 liters, which is closest to the car's fuel use in miles per gallon?",
+      "choices": [
+        "33",
+        "5.9",
+        "85",
+        "2.3"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "reversed_ratio",
+        "2": "wrong_operation",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "1": "That multiplies by 1.6 and divides by 3.8. Kilometers to miles divides by 1.6; per liter to per gallon multiplies by 3.8.",
+        "2": "That multiplies by both factors. Kilometers to miles makes the number smaller.",
+        "3": "That divides by both factors. Per gallon covers more distance than per liter."
+      },
+      "explanation": "14 km/L ÷ 1.6 = 8.75 miles per liter. × 3.8 = 33.25, about 33 miles per gallon."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s03-mastery-mulch",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A garden is 18 feet by 12 feet. Mulch is sold by the square yard. How many square yards does the garden cover? (1 yard = 3 feet)",
+      "choices": [
+        "72",
+        "24",
+        "648",
+        "10"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "forgot_square",
+        "2": "wrong_operation",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "Dividing by 3 converts length. Square yards need ÷ 9.",
+        "2": "Square feet to square yards makes the number smaller.",
+        "3": "That adds 6 and 4 instead of multiplying them."
+      },
+      "explanation": "Area = 216 square feet. 216 / 9 = 24 square yards. (Or 6 yd × 4 yd = 24.)"
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s03-mastery-box",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "A box measures 50 centimeters by 40 centimeters by 30 centimeters. What is its volume in cubic meters? (1 meter = 100 centimeters)",
+      "choices": [
+        "60,000",
+        "600",
+        "0.06",
+        "6"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "formula_error",
+        "3": "formula_error"
+      },
+      "feedback": {
+        "0": "60,000 is in cubic centimeters. Convert.",
+        "1": "Dividing by 100 converts length once. A cubic meter is 100^3 cubic centimeters.",
+        "3": "That divides by 10,000. Volume needs 100^3 = 1,000,000."
+      },
+      "explanation": "0.5 m × 0.4 m × 0.3 m = 0.06 cubic meters."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s03-mastery-printer",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A printer prints 0.4 pages per second. At this rate, how many pages does it print in one hour?",
+      "choices": [
+        "24",
+        "9,000",
+        "144",
+        "1,440"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "reversed_ratio",
+        "2": "arithmetic_error"
+      },
+      "feedback": {
+        "0": "24 is pages per minute. An hour is 60 minutes.",
+        "1": "That divides 3,600 by 0.4. Multiply the rate by the time.",
+        "2": "0.4 × 3,600 = 1,440."
+      },
+      "explanation": "0.4 × 3,600 seconds = 1,440 pages."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s03-mastery-dose",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "A dose is 15 milligrams of medicine per kilogram of body weight. How many milligrams is the dose for someone who weighs 132 pounds? (1 kilogram = 2.2 pounds)",
+      "choices": [
+        "4,356",
+        "1,980",
+        "60",
+        "900"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_operation",
+        "1": "partial_step",
+        "2": "partial_step"
+      },
+      "feedback": {
+        "0": "Pounds to kilograms divides by 2.2.",
+        "1": "That uses pounds as if they were kilograms. Convert first.",
+        "2": "60 is the weight in kilograms. Multiply by 15 mg."
+      },
+      "explanation": "132 / 2.2 = 60 kg. 60 × 15 = 900 mg."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s03-mastery-pace",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A runner's pace is 5 minutes per kilometer. What is the runner's speed in kilometers per hour?",
+      "choices": [
+        "0.2",
+        "300",
+        "12",
+        "5"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "reversed_ratio",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "0.2 is kilometers per minute. Multiply by 60.",
+        "1": "300 is minutes for 60 km. Speed is km per hour: 60 / 5.",
+        "3": "5 is the pace, minutes per kilometer."
+      },
+      "explanation": "1 km every 5 minutes is 60 / 5 = 12 km in an hour."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s03-mastery-sq-in-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "How many square inches are in 2 square feet? (1 foot = 12 inches)",
+      "spr_answers": [
+        "288"
+      ],
+      "explanation": "1 square foot = 12 × 12 = 144 square inches. 2 × 144 = 288."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Square feet in a square yard?",
+      "back": "9"
+    },
+    {
+      "front": "Cubic inches in a cubic foot?",
+      "back": "1,728"
+    },
+    {
+      "front": "Seconds in an hour?",
+      "back": "3,600"
+    },
+    {
+      "front": "2.5 km in meters?",
+      "back": "2,500"
+    },
+    {
+      "front": "Square centimeters in a square meter?",
+      "back": "10,000"
+    }
+  ]
+}

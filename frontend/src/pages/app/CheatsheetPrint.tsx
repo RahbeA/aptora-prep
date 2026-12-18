@@ -5,6 +5,7 @@ import { CardSkeleton, ErrorState } from "../../components/ds/feedback";
 import { PrintSheet } from "../../components/learn/blocks/cheatsheet";
 import { useTitle } from "../../components/learn/bits";
 import { courses, useLoad, type CheatsheetStep } from "../../lib/courses";
+import { paths } from "../../routes";
 import NotFound from "../NotFound";
 
 /** Paper versions of cheat sheets: one lesson's sheet, or every sheet in a unit. The print CSS in
@@ -60,7 +61,7 @@ function UnitSheets() {
   if (!data) return <div className="mx-auto max-w-xl p-6"><CardSkeleton /></div>;
   return (
     <>
-      <Bar back={`/app/courses/${data.course.slug}/units/${data.unit.slug}`} label={`Back to ${data.unit.name}`} />
+      <Bar back={paths.unit(data.course.slug, data.unit.slug)} label={`Back to ${data.unit.name}`} />
       <Shell>
         {data.sheets.length === 0 ? (
           <p className="mx-auto max-w-md rounded-2xl bg-white p-6 text-center text-[15px] text-slate-600">This unit has no cheat sheets yet.</p>

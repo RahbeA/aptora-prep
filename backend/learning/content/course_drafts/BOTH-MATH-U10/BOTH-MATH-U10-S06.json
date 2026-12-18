@@ -1,0 +1,664 @@
+{
+  "slug": "both-math-area-and-perimeter",
+  "title": "Area and perimeter",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U10",
+  "skill_ids": [
+    "BOTH-MATH-U10-S06"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "shape"
+  ],
+  "videos": [
+    "BOTH-MATH-U10-S06-EXP-01",
+    "BOTH-MATH-U10-S06-WALK-01",
+    "BOTH-MATH-U10-S06-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The height meets the base at a right angle.",
+      "code": "formula_error",
+      "body": "Triangle and parallelogram areas use the height, the straight-up distance from the base. The slanted side is usually longer, and it's printed right there on the figure, so it's the number students grab.",
+      "wrong": [
+        {
+          "m": "Parallelogram: base 10, slanted side 6, height 5.",
+          "note": "two lengths besides the base"
+        },
+        {
+          "m": "Area = 10 x 6 = 60",
+          "note": "used the slanted side"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Area = 10 x 5 = 50",
+          "note": "the height is perpendicular to the base"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Find the right-angle mark",
+          "d": "the height meets the base (or its extension) at 90 degrees"
+        },
+        "A triangle's area is half of base x height.",
+        "If only slanted sides are given, use the Pythagorean theorem to find the height.",
+        "Perimeter uses the outside edges, slanted ones included."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Area fills the inside; perimeter walks the outside.",
+      "body": [
+        "**Perimeter** is the distance around: add the outside edges. A rectangle's is 2l + 2w.",
+        "**Area** counts square units inside. Rectangle: lw. Parallelogram: bh. Triangle: bh/2. Trapezoid: (b_1 + b_2)h/2, the average of the parallel sides times the height.",
+        "**Composite shapes:** split them into rectangles and triangles and add, or take a big rectangle and subtract the missing piece.",
+        "Read the question's last words: area and perimeter answers are both among the choices."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Shape",
+            "Area",
+            "Perimeter"
+          ],
+          "rows": [
+            [
+              "Rectangle",
+              "lw",
+              "2l + 2w"
+            ],
+            [
+              "Triangle",
+              "bh/2",
+              "sum of the 3 sides"
+            ],
+            [
+              "Parallelogram",
+              "bh",
+              "sum of the 4 sides"
+            ],
+            [
+              "Trapezoid",
+              "(b_1 + b_2)h/2",
+              "sum of the 4 sides"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** the SAT gives a reference sheet with these formulas. The ACT doesn't, so memorize them. Both tests label the height with a right-angle mark."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Area and perimeter",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S06-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Perimeter adds the outside edges; area counts the square units inside.",
+        "Rectangle lw, parallelogram bh, triangle bh/2, trapezoid (b_1 + b_2)h/2.",
+        "The height is perpendicular to the base, not the slanted side.",
+        "Composite shapes: add the pieces, or subtract a missing piece from a rectangle."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Perimeter first, then area.",
+      "setup": {
+        "lines": [
+          "A rectangle has a perimeter of 40 centimeters and a length of 12 centimeters. What is its area, in square centimeters?",
+          "A. 336",
+          "B. 480",
+          "C. 96",
+          "D. 64"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Perimeter: 2l + 2w = 40.",
+          "m": "2(12) + 2w = 40, so 2w = 16 and w = 8"
+        },
+        {
+          "t": "Area: length times width.",
+          "m": "12 x 8 = 96"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A uses 40 - 12 = 28 as the width. B multiplies the perimeter by the length. D squares the width."
+        },
+        {
+          "t": "Answer",
+          "m": "C. 96"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A notch doesn't change the perimeter.",
+      "setup": {
+        "lines": [
+          "A 4-by-3 rectangle is cut from one corner of a 10-by-8 rectangle, leaving an L-shaped figure. What is the perimeter of the L-shaped figure?",
+          "A. 68",
+          "B. 36",
+          "C. 29",
+          "D. 43"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Walk around the L.",
+          "m": "The two cut edges, 4 and 3, replace the 4 and 3 that were removed from the outside."
+        },
+        {
+          "t": "So the perimeter matches the original rectangle.",
+          "m": "2(10) + 2(8) = 36"
+        },
+        {
+          "t": "Check by adding all six edges.",
+          "m": "10 + 5 + 4 + 3 + 6 + 8 = 36"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A is the area, 80 - 12. C subtracts the 4 and 3. D adds them on."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 36"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Area and perimeter: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S06-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a trapezoid has parallel sides 6 and 14 and height 5. What is its area?",
+        "Average the parallel sides: (6 + 14) / 2 = 10.",
+        "Multiply by the height: 10 x 5 = 50.",
+        "Forgetting to halve gives 100."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Area and perimeter: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S06-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: a triangle has a base of 10 and two other sides of 13. What is its area?",
+        "The height splits the base into 5 and 5.",
+        "Height: 5^2 + h^2 = 13^2, so h^2 = 144 and h = 12.",
+        "Area: 10 x 12 / 2 = 60. Using 13 as the height gives 65."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Perimeter and area",
+      "engine": "shape",
+      "prompt": "Change the rectangle's sides and watch the area and perimeter.",
+      "config": {
+        "modes": [
+          "rectangle"
+        ],
+        "start": {
+          "mode": "rectangle",
+          "w": 5,
+          "h": 5
+        },
+        "goals": [
+          {
+            "text": "Make a rectangle with area 24 and perimeter 22",
+            "when": {
+              "area": 24,
+              "perimeter": 22
+            }
+          },
+          {
+            "text": "Now find one with area 24 and perimeter 20",
+            "when": {
+              "area": 24,
+              "perimeter": 20
+            }
+          }
+        ],
+        "win": "Same area, different perimeters: the two measure different things."
+      }
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s06-check-triangle"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s06-check-formulas"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s06-check-square-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s06-check-height-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Area and perimeter check",
+      "skills": [
+        "BOTH-MATH-U10-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Area and perimeter",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Perimeter",
+              "d": "add the outside edges; rectangle 2l + 2w"
+            },
+            {
+              "t": "Rectangle",
+              "d": "lw"
+            },
+            {
+              "t": "Triangle",
+              "d": "bh/2, with h perpendicular to b"
+            },
+            {
+              "t": "Parallelogram",
+              "d": "bh, not base x slanted side"
+            },
+            {
+              "t": "Trapezoid",
+              "d": "(b_1 + b_2)h/2",
+              "ex": "(7 + 15) / 2 x 6 = 66"
+            },
+            {
+              "t": "Composite",
+              "d": "add pieces, or subtract a cut-out from a rectangle"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U10-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s06-check-triangle",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "A triangle has a base of 9 inches and a height of 6 inches. What is its area, in square inches?",
+      "choices": [
+        "54",
+        "27",
+        "15",
+        "13.5"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "formula_error",
+        "2": "wrong_operation",
+        "3": "formula_error"
+      },
+      "feedback": {
+        "0": "54 is base x height. A triangle is half of that.",
+        "2": "15 adds the base and height.",
+        "3": "13.5 halves twice. Halve once: 54 / 2."
+      },
+      "explanation": "Triangle area is half of base times height: 9 x 6 / 2 = 27."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s06-check-formulas",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Match each shape to its area formula.",
+      "data": {
+        "left": [
+          "rectangle",
+          "triangle",
+          "parallelogram",
+          "trapezoid"
+        ],
+        "right": [
+          "(b_1 + b_2)h/2",
+          "bh",
+          "lw",
+          "2l + 2w",
+          "bh/2"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "explanation": "2l + 2w is a rectangle's perimeter, not an area. A parallelogram is a slanted rectangle (bh); a triangle is half of one."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s06-check-square-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "A square with a perimeter of 36 has sides of 9, so its area is ",
+          "36",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "18",
+            "36",
+            "81"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "wrong_quantity"
+      },
+      "explanation": "The side is 36 / 4 = 9, and the area is 9 x 9 = 81. 36 is the perimeter."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s06-check-height-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "A parallelogram has a base of 10, slanted sides of 6, and a height of 5.",
+            "What is its area?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Area of a parallelogram.",
+            "m": "base x height"
+          },
+          {
+            "t": "Use the slanted side as the height.",
+            "m": "10 x 6 = 60"
+          },
+          {
+            "t": "Answer",
+            "m": "60"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "The height is the perpendicular distance, 5: 10 x 5 = 50",
+        "trap": "formula_error"
+      },
+      "explanation": "The height meets the base at a right angle. The slanted side, 6, is longer than the height. Area = 10 x 5 = 50."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s06-mastery-three-times",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A rectangle's length is 3 times its width, and its perimeter is 48. What is the area of the rectangle?",
+      "choices": [
+        "144",
+        "108",
+        "36",
+        "432"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "formula_error",
+        "2": "wrong_quantity",
+        "3": "formula_error"
+      },
+      "feedback": {
+        "0": "144 is the area of a square with perimeter 48. The length is 3 times the width.",
+        "2": "36 is the width squared. Multiply the length, 18, by the width, 6.",
+        "3": "432 uses 48 / 4 = 12 as the width. The perimeter counts each side twice: 8w = 48."
+      },
+      "explanation": "Let the width be w. Then 2(3w) + 2w = 48, so 8w = 48 and w = 6. The length is 18, and the area is 18 x 6 = 108."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s06-mastery-trapezoid",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A trapezoid has parallel sides of 7 and 15 and a height of 6. What is its area?",
+      "choices": [
+        "132",
+        "630",
+        "66",
+        "28"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "formula_error",
+        "1": "formula_error",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "132 forgets to halve the sum of the parallel sides.",
+        "1": "630 multiplies all three numbers.",
+        "3": "28 adds the three numbers."
+      },
+      "explanation": "Average the parallel sides and multiply by the height: (7 + 15) / 2 x 6 = 11 x 6 = 66."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s06-mastery-path",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 70,
+      "prompt": "A rectangular garden is 20 feet by 12 feet. A path 2 feet wide runs around the outside of the garden. What is the area of the path, in square feet?",
+      "choices": [
+        "128",
+        "384",
+        "240",
+        "144"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "formula_error",
+        "1": "partial_step",
+        "2": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "128 is the garden's perimeter times 2, which misses the four 2-by-2 corners.",
+        "1": "384 is the garden plus the path. Subtract the garden.",
+        "2": "240 is the garden itself."
+      },
+      "explanation": "The garden plus the path is (20 + 4) by (12 + 4), or 24 by 16, so 384 square feet. Subtract the garden, 20 x 12 = 240: the path is 384 - 240 = 144."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s06-mastery-right-triangle",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A right triangle has legs of 8 and 15. What is its perimeter?",
+      "secondary_skill_ids": [
+        "BOTH-MATH-U10-S03"
+      ],
+      "choices": [
+        "40",
+        "60",
+        "23",
+        "120"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_quantity",
+        "2": "dropped_term",
+        "3": "formula_error"
+      },
+      "feedback": {
+        "1": "60 is the area, 8 x 15 / 2.",
+        "2": "23 adds only the legs. Include the hypotenuse.",
+        "3": "120 is 8 x 15."
+      },
+      "explanation": "The hypotenuse is the square root of 8^2 + 15^2 = 64 + 225 = 289, which is 17. The perimeter is 8 + 15 + 17 = 40."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s06-mastery-same-perimeter",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "A square and a rectangle each have a perimeter of 32. The rectangle is 10 units long. How much greater is the area of the square than the area of the rectangle?",
+      "choices": [
+        "0",
+        "64",
+        "4",
+        "60"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "formula_error",
+        "1": "partial_step",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "The same perimeter doesn't mean the same area.",
+        "1": "64 is the square's area. Subtract the rectangle's.",
+        "3": "60 is the rectangle's area. The question asks for the difference."
+      },
+      "explanation": "The square's side is 32 / 4 = 8, so its area is 64. The rectangle's width is (32 - 20) / 2 = 6, so its area is 10 x 6 = 60. The difference is 64 - 60 = 4."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s06-mastery-coordinates",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "A triangle in the xy-plane has vertices at (0, 0), (8, 0) and (3, 6). What is the area of the triangle?",
+      "choices": [
+        "48",
+        "9",
+        "18",
+        "24"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "formula_error",
+        "1": "wrong_quantity",
+        "2": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "48 is base x height. Halve it.",
+        "1": "9 uses 3 as the base. The base is the side on the x-axis, 8.",
+        "2": "18 is 3 x 6. The base is 8."
+      },
+      "explanation": "The base runs along the x-axis from 0 to 8, so it is 8. The height is the distance from (3, 6) to the x-axis, 6. Area = 8 x 6 / 2 = 24."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s06-mastery-perimeter-from-area",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A rectangle has an area of 84 square meters and a width of 7 meters. What is its perimeter, in meters?",
+      "spr_answers": [
+        "38"
+      ],
+      "explanation": "The length is 84 / 7 = 12. The perimeter is 2(12) + 2(7) = 24 + 14 = 38."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Area of a triangle",
+      "back": "bh/2"
+    },
+    {
+      "front": "Area of a trapezoid",
+      "back": "(b_1 + b_2)h/2"
+    },
+    {
+      "front": "Which length is the height?",
+      "back": "The one at a right angle to the base"
+    },
+    {
+      "front": "Square with perimeter 20: area?",
+      "back": "25",
+      "example": "side 5"
+    },
+    {
+      "front": "Does cutting a corner notch out of a rectangle change its perimeter?",
+      "back": "No. The two cut edges replace the two missing edges."
+    }
+  ]
+}
