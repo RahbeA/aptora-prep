@@ -187,7 +187,7 @@ All access to skills, prerequisites, question tags and game mappings goes throug
 - Game mappings come from `interactives.csv` once Lane 5 adds it. Until then any non-whole-test course-map skill is accepted.
 
 **Source selection (`SOURCE = "db"`, the default).** `provider()` returns `DatabaseProvider` when K0's schema exists and `import_course_map` has loaded course-map skills. Otherwise it falls back to `FixtureProvider`, which covers a fresh database, the test database and a branch without K0. `SOURCE = "fixtures"` forces the CSVs.
-- The choice and the data are cached per process. Call `content.clear_cache()` (or restart) after an import.
+- The choice and the data are cached per process for `CACHE_SECONDS` (300). The importers run in their own process, so web workers pick up a new import within five minutes without a restart. `content.clear_cache()` drops the cache at once in the current process (tests use it).
 - Knowledge tests that build questions from CSV slugs force fixtures in `setUpModule`.
 - `tests_db_provider.py` runs only when K0's fields exist. It imports the course map and the A01 crosswalk and checks that the DB provider matches the fixtures exactly:
   - 271 skills and whole-test flags;
@@ -227,7 +227,7 @@ The original request:
 | Trap codes | Stay in `Question.distractors` (`{"<choice index>": code}`) |
 | Difficulty | 1-5, or keep `easy`/`medium`/`hard` |
 
-What K0 (#20, in review) does, and what the `DatabaseProvider` PR will read:
+What K0 (#20, merged) provides, and what `DatabaseProvider` reads:
 - **Question skill:** K0 keeps `Question.skill_id` as it is and adds `Question.map_skill_id` (FK to the course-map `Skill`). The provider reads `map_skill_id`, not `skill_id`.
 - **Prerequisites:** `SkillPrerequisite(skill, prerequisite, strength)`, filtered on `skill__code__isnull=False`.
 - **Units:** `Domain.code` is the unit. `Domain.is_whole_test` marks U90/U99.
@@ -238,7 +238,7 @@ What K0 (#20, in review) does, and what the `DatabaseProvider` PR will read:
 - **Tags still null:** `desmos_able` and `est_seconds` stay null until Lane 5 tags them. Pacing uses the section's official pace instead, and the Desmos flags skip untagged items.
 - **Recommender inputs:** the lesson for a skill is `Skill.lesson_slug`. Only `Video.status == "published"` counts as available.
 - **Game mappings:** no DB table exists for `interactives.csv`, so the CSV fixture stays.
-- **Where the provider lives:** `DatabaseProvider` (with `SOURCE = "db"` and fallback to the fixtures) is written and tested against K0 on a local branch. It ships in a follow-up PR once K0 merges. Until then `SOURCE = "fixtures"`.
+- **Where the provider lives:** `DatabaseProvider` (with `SOURCE = "db"` and fallback to the fixtures) shipped in [KM-db] after K0 merged.
 
 ## 6. Behavior signals (`knowledge/behavior.py`)
 

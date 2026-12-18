@@ -10,8 +10,9 @@ the real course-map CSVs in `knowledge/fixtures/` (the `content/` folder is not 
 course-map `skill_id` strings either way, so no stored knowledge row changes. See docs/knowledge-model.md.
 """
 import csv
+import time
 from dataclasses import dataclass, field
-from functools import cached_property, lru_cache
+from functools import cached_property
 from pathlib import Path
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
@@ -270,18 +271,27 @@ class DatabaseProvider:
         )
 
 
-@lru_cache(maxsize=1)
+CACHE_SECONDS = 300  # web workers re-read the course map this often, so an import shows up without a restart
+_cached = {"provider": None, "at": 0.0}
+
+
 def provider():
     """SOURCE "db": K0's tables once the course map is loaded there, else the fixtures (tests, fresh
-    databases, branches without K0). SOURCE "fixtures": always the fixtures."""
-    if SOURCE == "db" and DatabaseProvider.available():
-        return DatabaseProvider()
-    return FixtureProvider()
+    databases, branches without K0). SOURCE "fixtures": always the fixtures. Cached per process for
+    CACHE_SECONDS: the importers run in their own process and can't clear a web worker's cache."""
+    now = time.monotonic()
+    if _cached["provider"] is None or now - _cached["at"] > CACHE_SECONDS:
+        if SOURCE == "db" and DatabaseProvider.available():
+            _cached["provider"] = DatabaseProvider()
+        else:
+            _cached["provider"] = FixtureProvider()
+        _cached["at"] = now
+    return _cached["provider"]
 
 
 def clear_cache():
-    """Drop cached content (tests, or after a content import)."""
-    provider.cache_clear()
+    """Drop cached content (tests, or after a content import in this process)."""
+    _cached["provider"] = None
 
 
 # ---------- The interface the rest of `knowledge` uses ----------

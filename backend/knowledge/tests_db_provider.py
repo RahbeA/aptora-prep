@@ -1,6 +1,7 @@
 """DatabaseProvider against Lane 2's K0 tables. Skipped where K0 isn't merged yet."""
 import unittest
 from io import StringIO
+from unittest.mock import patch
 
 from django.core.management import call_command
 from django.test import TestCase
@@ -31,6 +32,14 @@ class EmptyDatabaseTests(TestCase):
         content.clear_cache()
         self.assertIsInstance(content.provider(), content.FixtureProvider)
         self.assertEqual(len(content.skills()), 271)
+
+    def test_a_worker_picks_up_new_content_after_the_cache_window(self):
+        """The importers run in another process, so a web worker can't be told to clear its cache."""
+        content.clear_cache()
+        first = content.provider()
+        self.assertIs(content.provider(), first)
+        with patch("knowledge.content.time.monotonic", return_value=content._cached["at"] + content.CACHE_SECONDS + 1):
+            self.assertIsNot(content.provider(), first)
 
 
 @unittest.skipUnless(HAS_K0, "K0 (Skill.code, SkillPrerequisite, Question.map_skill) not merged")
