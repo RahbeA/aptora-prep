@@ -22,6 +22,7 @@ urlpatterns = [
     path("act-tests/<int:pk>/begin/", views.ActTestBeginView.as_view()),
     path("act-tests/<int:pk>/answer/", views.ActTestAnswerView.as_view()),
     path("act-tests/<int:pk>/position/", views.ActTestPositionView.as_view()),
+    path("act-tests/<int:pk>/graph/", views.ActTestGraphView.as_view()),
     path("act-tests/<int:pk>/submit-section/", views.ActTestSubmitSectionView.as_view()),
     path("act-tests/<int:pk>/results/", views.ActTestResultsView.as_view()),
     path("attempts/<int:pk>/", views.AttemptView.as_view()),

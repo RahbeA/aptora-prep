@@ -126,6 +126,14 @@ function Runner({ state, note, onState }: {
     });
 
   const q = qs[Math.min(i, qs.length - 1)];
+  // Each Math question keeps its own calculator graph, saved on the server.
+  const graphs = useRef<Record<number, unknown>>(Object.fromEntries(qs.map((x) => [x.id, x.graph ?? null])));
+  const onGraph = useCallback((tag: string, graph: unknown) => {
+    const qid = Number(tag);
+    if (!qid || !(qid in graphs.current)) return;
+    graphs.current[qid] = graph;
+    learning.actTestGraph(state.id, qid, graph).catch(() => {});
+  }, [state.id]);
   const live = answers[q.id] || { choice: q.choice, guessed: q.guessed, flagged: q.flagged, started: Date.now() };
 
   const save = useCallback(async (qid: number, patch: Partial<Live>) => {
@@ -218,7 +226,7 @@ function Runner({ state, note, onState }: {
       <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 border-b border-line bg-white px-4 py-3">
         <h1 className="font-display text-lg font-bold">ACT {state.form} · {name}</h1>
         {/* The ACT allows a calculator on Math only. */}
-        {sec.key === "math" && <DesmosCalculator storageKey={`aptora:desmos:act-test:${state.id}`} className="ml-auto" />}
+        {sec.key === "math" && <DesmosCalculator storageKey={`aptora:desmos:act-test:${state.id}`} tag={String(q.id)} graph={graphs.current[q.id]} onGraph={onGraph} className="ml-auto" />}
         <span role="timer" aria-label={`${Math.ceil(timeLeft / 60)} minutes left`} className={`font-mono text-lg font-bold tabular-nums ${timeLeft < 60 ? "text-red-600" : ""}`} data-testid="timer">{mmss(timeLeft)}</span>
       </header>
       {(note || saveError) && <p className="bg-amber-50 px-4 py-2 text-sm text-amber-800" role="status">{saveError || note}</p>}

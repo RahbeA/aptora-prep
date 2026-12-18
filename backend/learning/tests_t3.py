@@ -59,3 +59,57 @@ class DesmosFrameTests(TestCase):
 
     def test_frame_is_get_only(self):
         self.assertEqual(self.client.post("/api/learning/embed/desmos/").status_code, 405)
+
+
+class RunnerGraphTests(TestCase):
+    """The Math calculator's graph is kept per question on the server, apart from the answer."""
+
+    @classmethod
+    def setUpTestData(cls):
+        from django.core.management import call_command
+
+        from learning.tests import load_content
+
+        load_content()
+        call_command("load_act_forms", form="A01", verbosity=0)
+
+    def setUp(self):
+        from learning.models import StudyProfile
+
+        self.user = make_user("t3graph@example.com")
+        StudyProfile.objects.get_or_create(user=self.user)
+        self.client.force_login(self.user)
+
+    def sitting(self, section):
+        r = self.client.post("/api/learning/act-tests/start/", {"form": "A01", "section": section}, content_type="application/json")
+        pk = r.json()["id"]
+        qs = self.client.post(f"/api/learning/act-tests/{pk}/begin/").json()["questions"]
+        return pk, qs
+
+    def put(self, pk, body):
+        return self.client.put(f"/api/learning/act-tests/{pk}/graph/", body, content_type="application/json")
+
+    def test_graph_round_trips_per_question_and_leaves_the_answer_alone(self):
+        pk, qs = self.sitting("math")
+        q12, q13 = qs[11]["id"], qs[12]["id"]
+        self.client.put(f"/api/learning/act-tests/{pk}/answer/", {"question": q12, "choice": 2}, content_type="application/json")
+        graph = {"version": 11, "expressions": {"list": [{"id": "1", "type": "expression", "latex": "y=2x+1"}]}}
+        self.assertEqual(self.put(pk, {"question": q12, "graph": graph}).status_code, 200)
+        state = {q["id"]: q for q in self.client.get(f"/api/learning/act-tests/{pk}/").json()["questions"]}
+        self.assertEqual(state[q12]["graph"], graph)
+        self.assertEqual(state[q12]["choice"], 2)
+        self.assertIsNone(state[q13]["graph"])
+        self.assertIsNone(state[q13]["choice"])
+        self.assertEqual(self.put(pk, {"question": q12, "graph": None}).status_code, 200)
+        self.assertIsNone({q["id"]: q for q in self.client.get(f"/api/learning/act-tests/{pk}/").json()["questions"]}[q12]["graph"])
+
+    def test_graph_refused_outside_math_too_big_or_foreign(self):
+        pk, qs = self.sitting("english")
+        self.assertEqual(self.put(pk, {"question": qs[0]["id"], "graph": {}}).status_code, 400)
+        pk, qs = self.sitting("math")
+        self.assertEqual(self.put(pk, {"question": qs[0]["id"], "graph": {"x": "y" * 200_001}}).status_code, 400)
+        self.assertEqual(self.put(pk, {"question": qs[0]["id"], "graph": "nope"}).status_code, 400)
+        self.assertEqual(self.put(pk, {"question": 999999, "graph": {}}).status_code, 400)
+        self.assertEqual(self.put(pk, {"question": "1", "graph": {}}).status_code, 400)
+        self.client.force_login(make_user("other@example.com"))
+        self.assertEqual(self.put(pk, {"question": qs[0]["id"], "graph": {}}).status_code, 404)

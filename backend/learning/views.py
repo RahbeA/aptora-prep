@@ -826,6 +826,17 @@ class ActTestPositionView(ActTestView):
         return Response({"ok": True})
 
 
+class ActTestGraphView(ActTestView):
+    """PUT {"question": id, "graph": <Desmos state> | null}: the Math calculator's graph for that question."""
+
+    def put(self, request, pk):
+        q = request.data.get("question")
+        if not isinstance(q, int) or isinstance(q, bool):
+            return Response({"detail": "question must be a question id."}, status=status.HTTP_400_BAD_REQUEST)
+        act_runner.save_graph(_own_test(request, pk), q, request.data.get("graph"))
+        return Response({"ok": True})
+
+
 class ActTestSubmitSectionView(ActTestView):
     """Submit the section named in the body ("section": slug or key). If that section is no longer the open one
     (a double click, a second tab, or a timer that fired after the server already submitted it), nothing
