@@ -563,6 +563,10 @@ Sizes: S = under a day, M = 1 to 3 days, L = more than 3 days.
 
 Decisions in `docs/LAUNCH_PLAN.md` section 2 answer the questions in section 7 above and supersede them. Post-launch items listed there are out of scope until Jan 15.
 
+### Launch progress (updated by the orchestrator)
+
+Merged into `course-ui`: #11-#16 (Phase 0), #21 P1, #23 F4, #24 log, #22 L5-manifest, #17 A1, #19 N1-core, #20 K0, #27 S2. Full per-merge log: `docs/LAUNCH_PLAN.md` §10. Overnight run: `docs/overnight-report.md`.
+
 ### Cross-lane requests
 
 Lanes add one line here when they need a change in files another lane owns: `date | from lane | to lane | request | status`.
