@@ -1,7 +1,7 @@
 """App-wide search for the student Search page: lessons, skills, practice questions and flashcards."""
 from django.db.models import Q
 
-from .courses import course_info
+from .courses import course_info, skills_with_pages
 from .models import FlashCard, Lesson, LessonProgress, SkillMastery, Skill
 from .practice import search as question_search
 
@@ -26,7 +26,7 @@ def site_search(user, profile, text):
     if rows:
         groups.append({"key": "lessons", "label": "Lessons", "items": rows})
 
-    skills = list(Skill.objects.filter(domain__section__isnull=False).filter(Q(name__icontains=text) | Q(domain__name__icontains=text) | Q(description__icontains=text))
+    skills = list(skills_with_pages().filter(Q(name__icontains=text) | Q(domain__name__icontains=text) | Q(description__icontains=text))
                   .select_related("domain__section").order_by("domain__section__order", "domain__order", "order")[:PER_GROUP])
     levels = dict(SkillMastery.objects.filter(user=user, skill__in=skills).values_list("skill_id", "level"))
     rows = [{"title": s.name, "meta": f"{course_info(s.domain)['title']} · {LEVELS[levels.get(s.id, 0)]}", "to": f"/app/skills/{s.slug}"} for s in skills]

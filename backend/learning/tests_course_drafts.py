@@ -214,6 +214,14 @@ class CourseDraftTests(TestCase):
         r = post("/api/learning/practice/sessions/", mode="skill", skill=skill.slug)
         self.assertEqual(r.status_code, 201, r.content[:300])  # a session with no questions is refused with a 400
 
+        step = next(i for i, s in enumerate(Lesson.objects.get(slug=self.slug).steps) if s["kind"] == "mastery")
+        r = post("/api/learning/practice/sessions/", mode="mastery", lesson=self.slug, step=step)
+        self.assertEqual(r.status_code, 201, r.content[:300])  # the mastery check starts with course-map questions
+        session = self.client.get(f"/api/learning/practice/sessions/{r.json()['id']}/").json()
+        self.assertTrue(session["questions"])
+        r = self.client.get("/api/learning/search/", {"q": skill.name[:12]})
+        self.assertIn(f"/app/skills/{skill.slug}", r.content.decode())
+
         a = Attempt.objects.create(user=user, exam="ACT", question_ids=[q.id], answers={str(q.id): q.answer},
                                    time_limit=60, time_left=60)
         self.assertEqual(services.runner_payload(a)["questions"][0]["math"], False)

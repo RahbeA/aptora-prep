@@ -1183,12 +1183,19 @@ class GraderTests(TestCase):
     def test_match(self):
         from learning import graders
 
-        q = self.q("match", {"left": ["slope", "y-intercept"], "right": ["b", "m"]}, {"pairs": [[0, 1], [1, 0]]})
-        b, m = graders.opaque_ids(q, 2, "match")
-        self.check(q, {"pairs": [[1, b], [0, m]]}, [{"pairs": [[0, b], [1, m]]}, {"pairs": [[0, m]]}, {"pairs": [[0, 1], [1, 0]]}],
+        q = self.q("match", {"left": ["slope", "y-intercept", "x-intercept"], "right": ["b", "m", "-b/m"]},
+                   {"pairs": [[0, 1], [1, 0], [2, 2]]})
+        b, m, r = graders.opaque_ids(q, 3, "match")
+        self.check(q, {"pairs": [[1, b], [0, m], [2, r]]},
+                   [{"pairs": [[0, b], [1, m], [2, r]]}, {"pairs": [[0, m]]}, {"pairs": [[0, 1], [1, 0], [2, 2]]}],
                    self.MALFORMED + [{"pairs": [[0, m], [0, m]]}, {"pairs": [[0, 9]]}])
-        self.assertEqual(graders.public_solution(q), {"pairs": [[0, m], [1, b]]})
+        self.assertEqual(graders.public_solution(q), {"pairs": [[0, m], [1, b], [2, r]]})
         self.assertTrue(self.bad(q, key={"pairs": [[0, 1]]}))
+        # Two-item match and order questions are refused: one re-roll would skew so few layouts.
+        self.assertEqual(graders.validate(self.q("match", {"left": ["a", "b"], "right": ["c", "d"]}, {"pairs": [[0, 0], [1, 1]]})),
+                         ["data.left needs at least three items."])
+        self.assertEqual(graders.validate(self.q("order", {"items": ["a", "b"]}, {"order": [1, 0]})),
+                         ["data.items needs at least three items."])
 
     def test_match_labels_name_graphs_by_their_line(self):
         from learning import graders
