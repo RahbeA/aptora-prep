@@ -2,7 +2,9 @@
 
 Stdlib only:  python3 -I backend/learning/content/course_drafts/test_validate_drafts.py
 """
+import contextlib
 import copy
+import io
 import json
 import shutil
 import sys
@@ -247,6 +249,81 @@ class DraftCorruption(unittest.TestCase):
         src.rename(dst)
         self.assertCaught("belongs in course_drafts/ACT-ENG-U90/")
 
+    # trap codes from another section: a warning with lesson, question, choice and code; the run still passes
+    def test_wrong_test_code_warns_and_still_passes(self):
+        l = self.load(PLAYBOOK)
+        q = next(q for q in l["questions"] if q["kind"] == "mcq" and q.get("trap_codes"))
+        k = next(iter(q["trap_codes"]))
+        q["trap_codes"][k] = "off_by_one"  # an ACT-only MATH code; the playbook is a BOTH lesson
+        self.save(l, PLAYBOOK)
+        d = vd.Drafts(self.tmp)
+        d.run()
+        self.assertEqual(d.errors, [])
+        self.assertTrue(any(f"question {q['slug']} choice {k}: trap code 'off_by_one'" in w and PLAYBOOK in w
+                            for w in d.warnings), d.warnings)
+
+    def test_main_exits_0_with_warnings(self):
+        l = self.load(PLAYBOOK)
+        q = next(q for q in l["questions"] if q["kind"] == "mcq" and q.get("trap_codes"))
+        q["trap_codes"][next(iter(q["trap_codes"]))] = "off_by_one"
+        self.save(l, PLAYBOOK)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = vd.main(["--root", str(self.tmp)])
+        self.assertEqual(code, 0)
+        self.assertIn("Warning: trap codes from another section", out.getvalue())
+
+
+class TrapSection(unittest.TestCase):
+    """A trap code must fit the lesson's section: its traps.csv row lists the skill, or a skill of the same section
+    on a compatible test. Reported as a warning for now (exit 0)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.d = vd.Drafts(HERE)
+        cls.d.load_refs()
+        by = {}
+        for sid, r in cls.d.skills.items():
+            by.setdefault((r["test"], r["section"], vd.is_strategy(r["unit_id"])), []).append(sid)
+        cls.both_math, cls.other_both_math = by[("BOTH", "MATH", False)][:2]
+        cls.act_math = by[("ACT", "MATH", False)][0]
+        cls.both_read = by[("BOTH", "READ", False)][0]
+        cls.strategy_eng = by[("ACT", "ENG", True)][0]
+
+    def setUp(self):
+        self.saved = self.d.trap_skills
+        self.d.trap_skills = {"math_code": {self.both_math}, "read_code": {self.both_read}, "act_code": {self.act_math}}
+        self.d.warnings = []
+
+    def tearDown(self):
+        self.d.trap_skills = self.saved
+
+    def test_listed_skill_fits(self):
+        self.assertTrue(self.d.trap_fits("math_code", self.both_math))
+
+    def test_same_section_other_skill_fits(self):
+        self.assertTrue(self.d.trap_fits("math_code", self.other_both_math))
+        self.assertTrue(self.d.trap_fits("math_code", self.act_math))  # a BOTH skill covers ACT
+
+    def test_other_section_does_not_fit(self):
+        self.assertFalse(self.d.trap_fits("read_code", self.both_math))
+        self.d.check_trap_section("L.json question q choice 2", "read_code", self.both_math)
+        self.assertEqual(len(self.d.warnings), 1)
+        w = self.d.warnings[0]
+        for part in ("L.json question q choice 2", "'read_code'", "BOTH-READ", f"not BOTH-MATH ({self.both_math})"):
+            self.assertIn(part, w)
+
+    def test_act_only_code_on_a_both_skill_does_not_fit(self):
+        self.assertFalse(self.d.trap_fits("act_code", self.both_math))
+
+    def test_strategy_units_may_mix_sections_but_not_tests(self):
+        self.assertTrue(self.d.trap_fits("math_code", self.strategy_eng))
+        self.d.trap_skills["sat_code"] = {s for s, r in self.d.skills.items() if r["test"] == "SAT"}
+        if self.d.trap_skills["sat_code"]:
+            self.assertFalse(self.d.trap_fits("sat_code", self.strategy_eng))
+
+    def test_unknown_codes_are_left_to_the_unknown_code_error(self):
+        self.assertTrue(self.d.trap_fits("made_up_trap", self.both_math))
 
 
 class RealDrafts(unittest.TestCase):
