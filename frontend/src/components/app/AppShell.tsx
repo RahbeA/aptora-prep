@@ -4,6 +4,7 @@ import { Navigate, useLocation } from "react-router";
 import { useAuth, type User } from "../../lib/auth";
 import { useSummary } from "../../lib/learning";
 import { useStudentSummary } from "../../lib/student";
+import { stashInviteToken } from "../../lib/family";
 import { homeFor, paths } from "../../routes";
 import { CardSkeleton, OfflineBanner } from "../ds/feedback";
 import { AppNav } from "./AppNav";
@@ -27,6 +28,7 @@ function Loading() {
 export function Guard({ role, allowUnboarded = false, children }: { role: Role; allowUnboarded?: boolean; children: (user: User) => ReactNode }) {
   const { status, user } = useAuth();
   const { pathname, search } = useLocation();
+  stashInviteToken(); // keep a parent invite token (#parent=...) across the sign-in and onboarding redirects
   const student = !!user && user.email_verified && user.role !== "parent";
   const summary = useSummary(role === "student" && student);
 
