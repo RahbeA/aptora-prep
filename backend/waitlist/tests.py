@@ -12,6 +12,13 @@ from .importer import import_signups
 from .models import WaitlistSignup
 
 URL = "/api/waitlist/"
+LANDING = {
+    "utm_source": "tiktok", "utm_medium": "social", "utm_campaign": "launch", "utm_content": "clip-a",
+    "utm_term": "act math", "ref": "MSRIVERA", "series": "beat-ace", "ep": "4", "landing_path": "/",
+    "referrer": "https://www.tiktok.com/",
+}
+ATTR_FIELDS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "referred_by_code",
+               "series", "ep", "landing_path", "referrer"]
 
 
 class WaitlistTests(TestCase):
@@ -53,6 +60,38 @@ class WaitlistTests(TestCase):
     def test_rejects_bad_source_content(self):
         res = self.post(first_name="A", email="a@b.co", source_content="<script>")
         self.assertEqual(res.status_code, 400)
+
+    def test_stores_first_touch_attribution(self):
+        """Acceptance: landed on /?utm_source=tiktok&series=beat-ace&ep=4, browsed, then joined."""
+        self.post(first_name="Sam", email="sam@example.com", **LANDING)
+        s = WaitlistSignup.objects.get()
+        self.assertEqual(
+            {f: getattr(s, f) for f in ATTR_FIELDS},
+            {**{k: v for k, v in LANDING.items() if k != "ref"}, "referred_by_code": "MSRIVERA"},
+        )
+
+    def test_attribution_is_capped_not_rejected(self):
+        res = self.post(first_name="Sam", email="sam@example.com", utm_source="s" * 500, ep="9" * 99,
+                        utm_term="sam@example.com", referrer="https://www.google.com/search?q=sam",
+                        landing_path="/x?email=sam", referred_by_code="R" * 200)
+        self.assertEqual(res.status_code, 200)
+        s = WaitlistSignup.objects.get()
+        self.assertEqual((len(s.utm_source), s.ep, s.utm_term, len(s.referred_by_code)), (100, "9" * 16, "", 64))
+        self.assertEqual((s.referrer, s.landing_path), ("https://www.google.com/search", "/x"))
+
+    def test_attribution_falls_back_to_the_first_touch_cookie(self):
+        from accounts.test_attribution import cookie_value
+
+        self.client.cookies["aptora_ft"] = cookie_value(LANDING)
+        self.post(first_name="Sam", email="sam@example.com")
+        s = WaitlistSignup.objects.get()
+        self.assertEqual((s.utm_source, s.series, s.ep, s.referred_by_code), ("tiktok", "beat-ace", "4", "MSRIVERA"))
+
+    def test_repeat_signup_keeps_first_attribution(self):
+        self.post(first_name="Sam", email="sam@example.com", **LANDING)
+        self.post(first_name="Sam", email="sam@example.com", utm_source="youtube", series="a-or-b", ep="1")
+        s = WaitlistSignup.objects.get()
+        self.assertEqual((s.utm_source, s.series, s.ep), ("tiktok", "beat-ace", "4"))
 
     def test_rejects_bad_input(self):
         for data in (
@@ -163,8 +202,10 @@ CSV = (
 ).encode()
 FIELDS = [
     "first_name", "email", "role", "signup_location", "utm_source", "utm_medium", "utm_campaign",
-    "referrer", "referred_by_code", "source_content", "source_score", "created_at",
+    "referrer", "referred_by_code", "utm_content", "utm_term", "series", "ep", "landing_path",
+    "source_content", "source_score", "created_at",
 ]
+NEW_HEADER = ",".join(FIELDS) + "\n"
 TZ = [dt.timezone.utc, dt.timezone(dt.timedelta(hours=-5)), dt.timezone(dt.timedelta(hours=5, minutes=30))]
 
 
@@ -172,6 +213,7 @@ def row(**over):
     base = {
         "first_name": "Dee", "email": "dee@example.com", "role": "student", "signup_location": "hero",
         "utm_source": "", "utm_medium": "", "utm_campaign": "", "referrer": "", "referred_by_code": "",
+        "utm_content": "", "utm_term": "", "series": "", "ep": "", "landing_path": "",
         "source_content": "", "source_score": "", "created_at": "2026-12-01 10:00:00+00:00",
     }
     base.update(over)
@@ -217,6 +259,8 @@ class ImportTests(TestCase):
                 first_name=name, email=f"p{i}@example.com", role=["student", "parent", ""][i % 3],
                 signup_location=f"loc{i}", utm_source=f"src{i}", utm_medium="+m", utm_campaign="@c",
                 referrer=f"https://example.com/{i}", referred_by_code=f"REF{i}",
+                utm_content=f"=clip{i}", utm_term="-act math", series=["beat-ace", "'a-or-b", ""][i % 3],
+                ep=str(i), landing_path=f"/diagnostic/{i}",
                 source_content="diagnostic_math", source_score=f"{i}/10",
             )
         for i, s in enumerate(WaitlistSignup.objects.order_by("email")):
@@ -235,8 +279,23 @@ class ImportTests(TestCase):
         self.assertEqual(after, before)
         self.assertContains(self.client.get("/admin/waitlist/waitlistsignup/"), "Import signups from CSV")
 
+    def test_csv_from_before_attribution_columns_still_imports(self):
+        r = import_signups(CSV)  # HEADER has no utm_content, utm_term, series, ep or landing_path
+        self.assertEqual(r.added, 2)
+        ana = WaitlistSignup.objects.get(email="ana@example.com")
+        self.assertEqual((ana.series, ana.ep, ana.landing_path), ("", "", ""))
+
+    def test_new_attribution_columns_import_and_are_length_checked(self):
+        data = (NEW_HEADER + row(email="a@example.com", series="beat-ace", ep="4", landing_path="/", utm_content="c",
+                                 utm_term="t") + row(email="b@example.com", ep="9" * 17)).encode()
+        r = import_signups(data)
+        self.assertEqual((r.added, len(r.errors)), (1, 1))
+        self.assertIn("ep is longer than 16", r.errors[0])
+        a = WaitlistSignup.objects.get()
+        self.assertEqual((a.series, a.ep, a.landing_path, a.utm_content, a.utm_term), ("beat-ace", "4", "/", "c", "t"))
+
     def test_bad_or_missing_dates_are_reported_not_replaced(self):
-        data = (HEADER + row(email="a@example.com", created_at="") + row(email="b@example.com", created_at="12/03/2026 04:15")
+        data = (NEW_HEADER + row(email="a@example.com", created_at="") + row(email="b@example.com", created_at="12/03/2026 04:15")
                 + row(email="c@example.com", created_at="2026-13-01 00:00:00+00:00")
                 + row(email="d@example.com", created_at="2026-12-01 10:00:00")).encode()
         r = import_signups(data)
@@ -246,7 +305,7 @@ class ImportTests(TestCase):
         self.assertIn("time zone", r.errors[3])
 
     def test_problem_rows_are_reported_not_changed(self):
-        data = (HEADER + row(email="") + row(email="x@example.com", first_name="") + row(email="y@example.com", role="teacher")
+        data = (NEW_HEADER + row(email="") + row(email="x@example.com", first_name="") + row(email="y@example.com", role="teacher")
                 + row(email="z@example.com", first_name="n" * 81) + row(email="ok@example.com")
                 + row(email="OK@example.com") + row(email="a" * 250 + "@example.com")).encode()
         r = import_signups(data)
@@ -254,16 +313,16 @@ class ImportTests(TestCase):
         self.assertFalse(WaitlistSignup.objects.exclude(email="ok@example.com").exists())
 
     def test_nul_and_broken_csv_do_not_crash(self):
-        page = self.upload((HEADER + row(first_name="a\x00b")).encode())
+        page = self.upload((NEW_HEADER + row(first_name="a\x00b")).encode())
         self.assertEqual(page.status_code, 200)
         self.assertContains(page, "NUL")
-        page = self.upload((HEADER + row(first_name="x" * 140000)).encode())
+        page = self.upload((NEW_HEADER + row(first_name="x" * 140000)).encode())
         self.assertEqual(page.status_code, 200)
         self.assertContains(page, "nothing was imported")
         self.assertFalse(WaitlistSignup.objects.exists())
 
     def test_more_than_twenty_problems_says_how_many(self):
-        data = (HEADER + "".join(row(email=f"bad{i}") for i in range(30))).encode()
+        data = (NEW_HEADER + "".join(row(email=f"bad{i}") for i in range(30))).encode()
         page = self.upload(data)
         self.assertContains(page, "30 rows had problems and were not imported (first 20 shown)")
 
