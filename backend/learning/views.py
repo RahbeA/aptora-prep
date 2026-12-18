@@ -780,6 +780,13 @@ class ActDxAnswerView(ActDxView):
         return Response({"ok": True})
 
 
+class ActDxToolsView(ActDxView):
+    """PUT an eliminator or highlighter update for the open module (see learning.test_tools.apply)."""
+
+    def put(self, request, pk):
+        return Response({"tools": act_dx.save_tools(_own_act(request, pk), request.data)})
+
+
 class ActDxSubmitModuleView(ActDxView):
     def post(self, request, pk):
         attempt = act_dx.maybe_autosubmit(_own_act(request, pk))
@@ -945,6 +952,13 @@ class ActTestGraphView(ActTestView):
             return Response({"detail": "question must be a question id."}, status=status.HTTP_400_BAD_REQUEST)
         act_runner.save_graph(_own_test(request, pk), q, data.get("graph"))
         return Response({"ok": True})
+
+
+class ActTestToolsView(ActTestView):
+    """PUT an eliminator or highlighter update for the open section (see learning.test_tools.apply)."""
+
+    def put(self, request, pk):
+        return Response({"tools": act_runner.save_tools(_own_test(request, pk), request.data)})
 
 
 class ActTestSubmitSectionView(ActTestView):
