@@ -15,8 +15,12 @@ def _apply_knowledge(attempt):
     if not apps.is_installed("knowledge"):
         return
     try:
+        from knowledge.seed import forget
         from knowledge.services import apply_attempt
 
+        # A just-submitted diagnostic can change the user's seed: drop the cached one for this request (by user
+        # id, so the request user's own object reads fresh too, not only attempt.user).
+        forget(attempt.user)
         apply_attempt(attempt)
     except Exception as e:  # noqa: BLE001 - knowledge must never break grading
         logger.warning("knowledge.apply_attempt failed for attempt %s: %s", attempt.pk, type(e).__name__)
@@ -38,9 +42,6 @@ def attempt_graded(attempt, event, props=None):
     """After an attempt is graded: update the knowledge model and record the analytics event."""
 
     def run():
-        from knowledge.seed import forget
-
-        forget(attempt.user)  # a just-submitted diagnostic may change the seed this user object has cached
         _apply_knowledge(attempt)
         track(event, attempt.user, props)
 

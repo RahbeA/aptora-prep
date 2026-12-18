@@ -348,12 +348,16 @@ def rebuild_user(user, dry_run=False):
                 first_at[o[0]] = min(first_at.get(o[0], when), when)
         skills = len({o[0] for o in observations})
         if not dry_run:
+            from .seed import forget, priors_at
+
+            # Before the delete: priors_at locks the diagnostics (seed write), and apply_attempt takes the
+            # diagnostic's lock before knowledge rows, so the same order here can't deadlock.
+            start = priors_at(user, first_at, params_for(list(first_at)))
             SkillKnowledge.objects.filter(user=user).delete()
             AppliedAnswer.objects.filter(answer__user=user).delete()
             AppliedAnswer.objects.bulk_create([AppliedAnswer(answer_id=a.pk) for a in answers])
-            from .seed import priors_at
-
-            apply_observations(user, observations, start=priors_at(user, first_at, params_for(list(first_at))))
+            apply_observations(user, observations, start=start)
+            forget(user)
     return {"answers": len(answers), "events": len(events), "skills": skills}
 
 

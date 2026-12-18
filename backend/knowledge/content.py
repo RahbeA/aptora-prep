@@ -372,11 +372,11 @@ def provider():
 
 def start_request(**kwargs):
     """request_started: pin the provider the request first reads, so a cache refresh mid-request can't mix two."""
-    _request.active, _request.provider = True, None
+    _request.active, _request.provider, _request.seeds = True, None, None
 
 
 def end_request(**kwargs):
-    _request.active, _request.provider = False, None
+    _request.active, _request.provider, _request.seeds = False, None, None
 
 
 def clear_cache():

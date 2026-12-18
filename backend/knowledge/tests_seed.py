@@ -250,6 +250,43 @@ class SeedTests(TestCase):
                                SkillKnowledge.objects.get(user=ref, skill=moved).p_known, places=6)
         self.assertIn(moved, Attempt.objects.get(user=u).results["knowledge_seed"]["tested"])
 
+    def test_a_rebuild_refreshes_a_retake_that_only_retested_existing_skills(self):
+        """From the round-3 review: a second diagnostic that seeds no row during the rebuild must still be
+        recomputed, because rows created after the rebuild start from it live."""
+        u = user("seedretake@example.com")
+        qa = question(MATH[0])
+        diagnostic(u, 20, 20, 20, answers=[(qa, True)])
+        dx2 = diagnostic(u, 30, 30, 30, answers=[(qa, False)])  # only re-tests a skill that already has a row
+        services.p_known_map(u)
+        dx2.refresh_from_db()
+        fresh = dict(dx2.results["knowledge_seed"]["sections"])
+        stale = {**dx2.results["knowledge_seed"], "sections": {"ENG": 0.85, "MATH": 0.85, "READ": 0.85}}
+        Attempt.objects.filter(pk=dx2.pk).update(results={**dx2.results, "knowledge_seed": stale})  # old params
+        services.rebuild_user(u)  # the backfill after a parameter change
+        dx2.refresh_from_db()
+        self.assertEqual(dx2.results["knowledge_seed"]["sections"], fresh)
+        other = next(s for s in MATH if primary(question(s)) != primary(qa))
+        practice(u, question(other))  # live, after the backfill: a new row from dx2's stored seed
+        live = SkillKnowledge.objects.get(user=u, skill=primary(question(other))).p_known
+        services.rebuild_user(u)
+        self.assertAlmostEqual(live, SkillKnowledge.objects.get(user=u, skill=primary(question(other))).p_known, places=6)
+
+    def test_forget_clears_the_request_cache_for_every_user_object(self):
+        from django.contrib.auth import get_user_model
+
+        u = user("seedreq@example.com")
+        content.start_request()
+        try:
+            self.assertEqual(seed.seeds_for(u), ({}, set()))  # cached for the request, by user id
+            Attempt.objects.create(user=u, exam="act", kind=Attempt.Kind.DIAGNOSTIC, status=Attempt.Status.SUBMITTED,
+                                   time_limit=60, time_left=0, submitted_at=timezone.now(), results={"sections": {
+                                       s: {"estimate": 30} for s in ("english", "math", "reading")}})
+            self.assertEqual(seed.seeds_for(u), ({}, set()))  # still the request's cached answer
+            seed.forget(get_user_model().objects.get(pk=u.pk))  # as the submit hook does, with attempt.user
+            self.assertEqual(set(seed.seeds_for(u)[0]), {"ENG", "MATH", "READ"})
+        finally:
+            content.end_request()
+
     def test_the_seed_is_looked_up_once_per_user_object(self):
         u = user("seedcache@example.com")
         diagnostic(u, 20, 20, 20)

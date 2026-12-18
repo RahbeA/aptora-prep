@@ -207,23 +207,45 @@ def _stored(dx, refresh=False):
     return dict(record["sections"]), set(record["tested"])
 
 
+def _request_cache():
+    """{user pk: (seeds, tested)} for the current request (content.start_request/end_request), else None."""
+    req = content._request
+    if not getattr(req, "active", False):
+        return None
+    if getattr(req, "seeds", None) is None:
+        req.seeds = {}
+    return req.seeds
+
+
 def seeds_for(user, as_of=None):
     """(seeds {section code: seed}, tested skill codes) from the latest eligible ACT diagnostic submitted by `as_of`
-    (now by default), or ({}, set()). The live answer (as_of None) is cached on the user object, so one request
-    (or a game round, which locks rows twice) looks the diagnostic up once."""
+    (now by default), or ({}, set()). The live answer (as_of None) is cached for the request, by user id, so every
+    user object in it (the request's, a freshly loaded attempt.user) shares one lookup; outside a request it's
+    cached on the user object."""
     if user is None or not getattr(user, "pk", None):
         return {}, set()
-    if as_of is None and hasattr(user, "_knowledge_seed"):
-        return user._knowledge_seed
+    cache = _request_cache() if as_of is None else None
+    if as_of is None:
+        if cache is not None and user.pk in cache:
+            return cache[user.pk]
+        if cache is None and hasattr(user, "_knowledge_seed"):
+            return user._knowledge_seed
     dx = _latest_act_diagnostic(user, as_of)
     out = _stored(dx) if dx is not None else ({}, set())
     if as_of is None:
-        user._knowledge_seed = out
+        if cache is not None:
+            cache[user.pk] = out
+        else:
+            user._knowledge_seed = out
     return out
 
 
 def forget(user):
-    """Drop the cached seed. learning.hooks.attempt_graded calls it on every submit (act_dx.finish included)."""
+    """Drop the cached seed for this user: the request's cache (so the request user's own object reads fresh too)
+    and the object's. learning.hooks.attempt_graded calls it on every submit (act_dx.finish included)."""
+    cache = _request_cache()
+    if cache is not None:
+        cache.pop(getattr(user, "pk", None), None)
     user.__dict__.pop("_knowledge_seed", None)
 
 
@@ -236,11 +258,12 @@ def priors_at(user, first_at, params):
     dxs = [] if since is None else list(
         Attempt.objects.filter(user=user, exam="act", kind=Attempt.Kind.DIAGNOSTIC, status=Attempt.Status.SUBMITTED,
                                submitted_at__gte=since).order_by("submitted_at", "id"))
-    out, fresh = {}, {}
+    # Every eligible diagnostic is recomputed from today's mapping and parameters, not only those some row starts
+    # from: a retake that only re-tested existing skills still seeds rows created later, live.
+    fresh = {dx.pk: _stored(dx, refresh=True) for dx in dxs}
+    out = {}
     for c, when in first_at.items():
         dx = next((d for d in reversed(dxs) if d.submitted_at <= when), None)
-        if dx is not None and dx.pk not in fresh:  # recomputed from today's mapping, once per diagnostic
-            fresh[dx.pk] = _stored(dx, refresh=True)
         seeds, tested = fresh[dx.pk] if dx is not None else ({}, set())
         info = content.skill(c) if seeds and c not in tested else None
         sec = info.section_on("ACT") if info and not info.whole_test else None

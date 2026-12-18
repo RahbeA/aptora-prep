@@ -177,7 +177,7 @@ When `KNOWLEDGE_SEED_SINCE` is set, a skill's starting `p_known` can come from t
   - Every other ACT English, Math or Reading skill starts at the section seed.
   - Science, whole-test skills and SAT-only skills keep `p_init`.
   - Existing rows are never changed.
-- **Storage.** Seeds and the tested skills are stored in the diagnostic's `results["knowledge_seed"]`. `rebuild_user` (`knowledge_backfill`) recomputes them from today's mapping and parameters, and uses each skill's first-observation time, so a rebuild equals live.
+- **Storage.** Seeds and the tested skills are stored in the diagnostic's `results["knowledge_seed"]`. `rebuild_user` (`knowledge_backfill`) recomputes them for every eligible diagnostic of the student, from today's mapping and parameters. It also uses each skill's first-observation time. So a rebuild equals live, both now and for rows created after it.
 - **The setting.** `KNOWLEDGE_SEED_SINCE` is an ISO date and time with an offset, for example `2026-12-28T09:00:00-05:00`. When it's unset or unparseable, seeding is off; a bad value logs a warning and never raises.
 - **Shared rows.** Knowledge rows are shared across tests, so a BOTH student's SAT view shows the ACT seed on BOTH skills.
 
