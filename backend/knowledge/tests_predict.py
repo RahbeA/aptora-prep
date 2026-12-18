@@ -338,6 +338,8 @@ class PredictorTests(TestCase):
             SkillKnowledge.objects.create(user=u, skill=code, p_known=0.99, n_obs=10)
         after = self.client.get("/api/knowledge/predicted-score/?form=A01").json()
         self.assertGreater(after["composite"]["score"], before["composite"]["score"])
+        self.assertEqual((before["evidence"], before["ready"]), (0, False))  # Progress hides a blank-state score
+        self.assertEqual((after["evidence"], after["ready"]), (10 * len(content.skills()), True))
         self.assertEqual(self.client.get("/api/knowledge/predicted-score/?form=A99").status_code, 404)
         self.assertEqual(self.client.get("/api/knowledge/predicted-score/?test=SAT").status_code, 404)
         self.client.force_login(user("p@example.com", role="parent"))

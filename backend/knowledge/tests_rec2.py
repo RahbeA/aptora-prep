@@ -237,3 +237,36 @@ class SkillKnowledgeUntouched(TestCase):
         know(u, **{DEP.replace("-", "_"): 0.3})
         fail_checks(u)
         self.assertEqual(SkillKnowledge.objects.get(user=u, skill=DEP).p_known, 0.3)
+
+
+class HabitsTests(TestCase):
+    URL = "/api/knowledge/behaviors/?test=ACT"
+
+    def setUp(self):
+        self.u = student()
+        know(self.u)
+        self.client.force_login(self.u)
+
+    def test_each_flag_comes_with_its_sentence_and_fix(self):
+        strategy = lesson("km-act-math-pacing", "Pacing the Math section")
+        strategy.behaviors = ["pacing_too_slow"]
+        strategy.save()
+        slow_math(self.u)
+        body = self.client.get(self.URL).json()
+        self.assertEqual(body["flags"], ["pacing_too_slow"])
+        self.assertEqual(body["habits"], [{
+            "section": "MATH", "section_name": "Math", "flag": "pacing_too_slow", "label": "Slow pacing",
+            "sentence": "Your recent ACT Math answers took 1.5 times the expected time.",
+            "fix": {"kind": "strategy", "title": "Strategy: Pacing the Math section", "minutes": strategy.minutes,
+                    "to": "/app/lessons/km-act-math-pacing", "start": None},
+        }])
+
+    def test_a_pacing_flag_without_a_unit_offers_a_timed_set(self):
+        slow_math(self.u)
+        fix = self.client.get(self.URL).json()["habits"][0]["fix"]
+        self.assertEqual((fix["kind"], fix["title"], fix["start"]),
+                         ("timed_set", "Timed set: ACT Math", {"mode": "timed", "subject": "act-math"}))
+
+    def test_no_flags_no_habits(self):
+        body = self.client.get(self.URL).json()
+        self.assertEqual((body["flags"], body["habits"]), ([], []))
