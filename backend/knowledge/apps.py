@@ -6,4 +6,9 @@ class KnowledgeConfig(AppConfig):
     name = "knowledge"
 
     def ready(self):
-        from . import signals  # noqa: F401
+        from django.core.signals import request_finished, request_started
+
+        from . import content, signals  # noqa: F401
+
+        request_started.connect(content.start_request, dispatch_uid="knowledge-content-start")
+        request_finished.connect(content.end_request, dispatch_uid="knowledge-content-end")
