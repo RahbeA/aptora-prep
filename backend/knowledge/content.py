@@ -10,11 +10,14 @@ the real course-map CSVs in `knowledge/fixtures/` (the `content/` folder is not 
 course-map `skill_id` strings either way, so no stored knowledge row changes. See docs/knowledge-model.md.
 """
 import csv
+import logging
+import threading
 import time
 from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
 
+log = logging.getLogger(__name__)
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 FIXTURE_FILES = ("course-map.csv", "prerequisites.csv", "question-skill-map.csv")
 OPTIONAL_FIXTURE_FILES = ("interactives.csv",)  # Lane 5's games/simulators map; used once it exists
@@ -188,16 +191,27 @@ class DatabaseProvider:
 
     @staticmethod
     def available():
-        """True when K0's schema exists and import_course_map has loaded the course map."""
+        """True when K0's schema exists, import_course_map has loaded the course map, and apply_skill_crosswalk
+        has tagged the questions: no question that question-skill-map.csv maps is missing its `map_skill`.
+        Between the two importers (or if the crosswalk failed) the database would tag nothing, so the
+        fixtures are used and a warning is logged."""
         from django.db import DatabaseError
-        from learning.models import Skill
+        from learning.models import Question, Skill
 
         if not any(f.name == "code" for f in Skill._meta.get_fields()):
             return False
         try:
-            return Skill.objects.filter(code__isnull=False).exists()
+            if not Skill.objects.filter(code__isnull=False).exists():
+                return False
+            untagged = Question.all_objects.filter(slug__in=list(FixtureProvider().question_skills),
+                                                   map_skill__isnull=True).count()
         except DatabaseError:
             return False
+        if untagged:
+            log.warning("knowledge: %d mapped questions have no map_skill (run apply_skill_crosswalk); "
+                        "reading the course map from the fixtures", untagged)
+            return False
+        return True
 
     @cached_property
     def skills(self):
@@ -258,10 +272,15 @@ class DatabaseProvider:
         return FixtureProvider().game_skills
 
     def question_tags(self, question):
-        primary = self._codes_by_id.get(question.map_skill_id)
-        if primary is None and question.map_skill_id:  # a skill added after this provider loaded
+        sid = question.map_skill_id
+        if sid in self._codes_by_id:
+            primary = self._codes_by_id[sid]
+        elif sid:  # a skill added after this provider loaded: one query, then remembered (a miss as None)
             primary = type(question).map_skill.field.related_model.objects.filter(
-                pk=question.map_skill_id).values_list("code", flat=True).first()
+                pk=sid).values_list("code", flat=True).first()
+            self._codes_by_id[sid] = primary
+        else:
+            primary = None
         if not primary:
             return None
         return QuestionTags(
@@ -278,20 +297,21 @@ class DatabaseProvider:
 
 CACHE_SECONDS = 300  # web workers re-read the course map this often, so an import shows up without a restart
 _cached = {"provider": None, "at": 0.0}
+_rebuild_lock = threading.Lock()
 
 
 def provider():
     """SOURCE "db": K0's tables once the course map is loaded there, else the fixtures (tests, fresh
     databases, branches without K0). SOURCE "fixtures": always the fixtures. Cached per process for
     CACHE_SECONDS: the importers run in their own process and can't clear a web worker's cache."""
-    now = time.monotonic()
-    if _cached["provider"] is None or now - _cached["at"] > CACHE_SECONDS:
-        if SOURCE == "db" and DatabaseProvider.available():
-            _cached["provider"] = DatabaseProvider()
-        else:
-            _cached["provider"] = FixtureProvider()
-        _cached["at"] = now
-    return _cached["provider"]
+    current = _cached["provider"]
+    if current is not None and time.monotonic() - _cached["at"] <= CACHE_SECONDS:
+        return current
+    with _rebuild_lock:  # one thread rebuilds; the others wait and reuse its result
+        if _cached["provider"] is None or time.monotonic() - _cached["at"] > CACHE_SECONDS:
+            chosen = DatabaseProvider() if SOURCE == "db" and DatabaseProvider.available() else FixtureProvider()
+            _cached["provider"], _cached["at"] = chosen, time.monotonic()
+        return _cached["provider"]
 
 
 def clear_cache():

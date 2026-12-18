@@ -142,7 +142,10 @@ def _flags_for_section(items, known):
     flags = {}
     timed = [i for i in items if i.seconds and i.expected and not i.blank]
     if len(timed) >= MIN_TIMED:
-        ratio = sum(_capped(i) for i in timed) / sum(i.expected for i in timed)
+        # Drop the one slowest item (by capped/expected): a single idle question can't decide the flag, even
+        # when its expected time is several times the others' (K0 est_seconds vary per question).
+        kept = sorted(timed, key=lambda i: _capped(i) / i.expected)[:-1]
+        ratio = sum(_capped(i) for i in kept) / sum(i.expected for i in kept)
         accuracy = sum(i.correct for i in timed) / len(timed)
         detail = {"time_ratio": round(ratio, 2), "timed_items": len(timed), "accuracy": round(accuracy, 2)}
         if ratio >= SLOW_RATIO:
