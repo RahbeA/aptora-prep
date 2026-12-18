@@ -1,4 +1,18 @@
-from django.test import TestCase, override_settings
+import tempfile
+from pathlib import Path
+from unittest import mock
+
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.core.cache import cache
+from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
+from django.urls import URLPattern, URLResolver, get_resolver, include, path
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from rest_framework.throttling import SimpleRateThrottle
+from rest_framework.views import APIView
+
+from config.security import build_csp, client_ip, production_settings
 
 
 class MaintenanceTests(TestCase):
@@ -20,3 +34,171 @@ class MaintenanceTests(TestCase):
         self.assertEqual(self.client.get("/healthz").status_code, 200)
         self.assertEqual(self.client.get("/admin/login/").status_code, 200)
         self.assertEqual(self.client.get("/api/status/").json()["until"], "6:00 AM ET")
+
+
+# ---------- F4: production security defaults ----------
+
+
+class _NoPermsView(APIView):
+    """A view that forgot permission_classes (and throttle_classes)."""
+
+    def get(self, request):
+        return Response({"ok": True})
+
+
+urlpatterns = [path("t/no-perms/", _NoPermsView.as_view()), path("", include("config.urls"))]
+
+# Every DRF endpoint anyone can call signed out. Adding one? Give it `permission_classes = [AllowAny]`
+# on purpose, add it here, and tell Lane 1.
+PUBLIC_API = {
+    "api/actillion/today", "api/actillion/plays", "api/actillion/plays/<uuid:play_id>/rounds/<int:n>/open",
+    "api/actillion/plays/<uuid:play_id>/rounds/<int:n>/answer", "api/actillion/plays/<uuid:play_id>/rounds/<int:n>/timeout",
+    "api/actillion/plays/<uuid:play_id>/results", "api/actillion/leaderboards", "api/actillion/invite",
+    "api/actillion/name", "api/actillion/friends", "api/actillion/inviter/<str:code>",
+    "api/waitlist/",
+    "api/auth/me/", "api/auth/signup/", "api/auth/login/", "api/auth/logout/", "api/auth/providers/", "api/auth/google/",
+    "api/auth/password/forgot/", "api/auth/password/reset/check/", "api/auth/password/reset/",
+    "api/contact/",
+    "api/ops/auth/login/", "api/ops/auth/logout/", "api/ops/auth/invite/",
+}
+# Plain Django views: DRF permissions don't apply, so each is public by design.
+PUBLIC_PLAIN = {
+    "healthz", "api/status/", "actillion/f/<str:code>/", "actillion/f/<str:code>", "terms.html", "privacy.html",
+    r"^(?!api/|admin/|static/)(?!.*\.[a-zA-Z0-9]{1,8}/?$).*$",  # SPA pages (spa_page)
+}
+
+
+def _routes(patterns, prefix=""):
+    for p in patterns:
+        if isinstance(p, URLResolver):
+            if str(p.pattern) != "admin/":  # Django admin has its own staff login
+                yield from _routes(p.url_patterns, prefix + str(p.pattern))
+        elif isinstance(p, URLPattern):
+            yield prefix + str(p.pattern), p.callback
+
+
+class PermissionDefaultsTests(TestCase):
+    @override_settings(ROOT_URLCONF=__name__)
+    def test_view_without_permission_classes_is_closed(self):
+        self.assertEqual(self.client.get("/t/no-perms/").status_code, 403)
+        user = get_user_model().objects.create_user("p@aptora.test", "p@aptora.test", "Secret-pass-77")
+        self.client.force_login(user)
+        self.assertEqual(self.client.get("/t/no-perms/").status_code, 200)
+
+    def test_public_endpoints_are_exactly_the_listed_ones(self):
+        public_api, plain = set(), set()
+        for route, cb in _routes(get_resolver().url_patterns):
+            cls = getattr(cb, "view_class", None) or getattr(cb, "cls", None)
+            if cls is not None and issubclass(cls, APIView):
+                if any(p is AllowAny or (isinstance(p, type) and issubclass(p, AllowAny)) for p in cls.permission_classes):
+                    public_api.add(route)
+            else:
+                plain.add(route)
+        self.assertEqual(public_api, PUBLIC_API, "A DRF endpoint became public or closed; update PUBLIC_API on purpose.")
+        self.assertEqual(plain, PUBLIC_PLAIN, "A plain Django view was added or removed; it is public; update PUBLIC_PLAIN.")
+
+    def test_public_endpoints_answer_signed_out(self):
+        for url in ("/healthz", "/api/status/", "/api/auth/me/", "/api/auth/providers/", "/api/actillion/today",
+                    "/api/actillion/leaderboards"):
+            self.assertNotIn(self.client.get(url).status_code, (401, 403), url)
+        for url in ("/api/waitlist/", "/api/contact/", "/api/auth/login/"):
+            self.assertNotIn(self.client.post(url, {}, content_type="application/json").status_code, (401, 403), url)
+        self.assertEqual(self.client.get("/api/learning/summary/").status_code, 403)
+
+
+class ThrottleBehindProxyTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    @override_settings(ROOT_URLCONF=__name__, REST_FRAMEWORK={**settings.REST_FRAMEWORK, "NUM_PROXIES": 1})
+    def test_two_clients_behind_one_proxy_get_separate_buckets(self):
+        with mock.patch.object(_NoPermsView, "permission_classes", [AllowAny]), \
+                mock.patch.object(SimpleRateThrottle, "THROTTLE_RATES", {**SimpleRateThrottle.THROTTLE_RATES, "anon": "2/min"}):
+            # Railway's proxy connects from one address and appends the real client to X-Forwarded-For.
+            def get(xff):
+                return self.client.get("/t/no-perms/", REMOTE_ADDR="10.0.0.1", HTTP_X_FORWARDED_FOR=xff).status_code
+
+            self.assertEqual([get("203.0.113.5"), get("203.0.113.5"), get("203.0.113.5")], [200, 200, 429])
+            self.assertEqual(get("198.51.100.7"), 200)  # second client: its own bucket
+            # A forged left-hand hop doesn't buy a fresh bucket.
+            self.assertEqual(get("1.2.3.4, 203.0.113.5"), 429)
+
+
+class ProductionHeadersTests(TestCase):
+    PROD = production_settings({}, "aptora-demo.firebaseapp.com")
+
+    @override_settings(DEBUG=False, **PROD)
+    def test_non_debug_response_has_hsts_and_csp(self):
+        r = self.client.get("/api/status/", secure=True)
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r["Strict-Transport-Security"], "max-age=31536000")
+        csp = r["Content-Security-Policy"]
+        self.assertIn("script-src 'self' 'unsafe-eval' https://www.desmos.com https://apis.google.com", csp)
+        self.assertNotIn("'unsafe-inline'", csp.split("script-src")[1].split(";")[0])  # no inline scripts
+        self.assertIn("https://aptora-demo.firebaseapp.com", csp)
+        self.assertIn("frame-ancestors 'none'", csp)
+        self.assertEqual(r["X-Content-Type-Options"], "nosniff")
+
+    @override_settings(DEBUG=False, **PROD)
+    def test_http_redirects_to_https_except_healthcheck(self):
+        r = self.client.get("/api/status/")
+        self.assertEqual(r.status_code, 301)
+        self.assertTrue(r["Location"].startswith("https://"))
+        self.assertEqual(self.client.get("/healthz").status_code, 200)
+        # Railway's proxy marks HTTPS with X-Forwarded-Proto.
+        self.assertEqual(self.client.get("/api/status/", HTTP_X_FORWARDED_PROTO="https").status_code, 200)
+
+    def test_report_only_switch(self):
+        self.assertTrue(production_settings({"CSP_REPORT_ONLY": "1"})["CONTENT_SECURITY_POLICY_REPORT_ONLY"])
+        with override_settings(CONTENT_SECURITY_POLICY="default-src 'self'", CONTENT_SECURITY_POLICY_REPORT_ONLY=True):
+            r = self.client.get("/healthz")
+        self.assertIn("Content-Security-Policy-Report-Only", r.headers)
+        self.assertNotIn("Content-Security-Policy", r.headers)
+
+    def test_csp_never_contains_a_desmos_key(self):
+        self.assertNotIn("apiKey", build_csp("x.firebaseapp.com"))
+
+
+class DevRoutesTests(TestCase):
+    def setUp(self):
+        self.dist = Path(tempfile.mkdtemp())
+        (self.dist / "app.html").write_text("<!doctype html><div id=root></div>")
+
+    def test_dev_routes_404_in_production(self):
+        with override_settings(DEBUG=False, FRONTEND_DIST=self.dist):
+            for url in ("/dev/game-kit", "/dev/design-system", "/dev/states", "/dev/course-kit", "/dev"):
+                self.assertEqual(self.client.get(url).status_code, 404, url)
+            self.assertEqual(self.client.get("/signup").status_code, 200)
+            self.assertEqual(self.client.get("/developers").status_code, 200)  # only the /dev/ tree is gated
+
+    def test_dev_routes_served_in_debug(self):
+        with override_settings(DEBUG=True, FRONTEND_DIST=self.dist):
+            self.assertEqual(self.client.get("/dev/game-kit").status_code, 200)
+
+
+class ClientIpTests(SimpleTestCase):
+    def req(self, xff=None, remote="10.0.0.1"):
+        extra = {"REMOTE_ADDR": remote}
+        if xff is not None:
+            extra["HTTP_X_FORWARDED_FOR"] = xff
+        return RequestFactory().get("/", **extra)
+
+    def test_without_proxies_xff_is_ignored(self):
+        with override_settings(REST_FRAMEWORK={**settings.REST_FRAMEWORK, "NUM_PROXIES": 0}):
+            self.assertEqual(client_ip(self.req("6.6.6.6")), "10.0.0.1")
+
+    def test_right_most_trusted_hop(self):
+        with override_settings(REST_FRAMEWORK={**settings.REST_FRAMEWORK, "NUM_PROXIES": 1}):
+            self.assertEqual(client_ip(self.req("203.0.113.5")), "203.0.113.5")
+            self.assertEqual(client_ip(self.req("6.6.6.6, 203.0.113.5")), "203.0.113.5")  # forged left hop ignored
+            self.assertEqual(client_ip(self.req("not-an-ip")), "10.0.0.1")
+            self.assertEqual(client_ip(self.req("")), "10.0.0.1")
+            self.assertIsNone(client_ip(None))
+        with override_settings(REST_FRAMEWORK={**settings.REST_FRAMEWORK, "NUM_PROXIES": 2}):
+            self.assertEqual(client_ip(self.req("6.6.6.6, 203.0.113.5, 172.16.0.9")), "203.0.113.5")
+
+    def test_audit_log_uses_it(self):
+        from ops.audit import client_ip as audit_ip
+
+        with override_settings(REST_FRAMEWORK={**settings.REST_FRAMEWORK, "NUM_PROXIES": 1}):
+            self.assertEqual(audit_ip(self.req("6.6.6.6, 203.0.113.5")), "203.0.113.5")
