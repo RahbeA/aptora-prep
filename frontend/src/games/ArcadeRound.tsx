@@ -46,7 +46,8 @@ export function ArcadeRound({ slug, daily }: { slug: string; daily: boolean }) {
   const [xp, setXp] = useState<number | null>(null);
   const [params] = useSearchParams();
   // Boss Level unit review: ?unit=BOTH-MATH-U01. Picked once, so the questions don't reshuffle mid-fight.
-  const asked = slug === "boss-level" ? params.get("unit") : null;
+  // has(), not get(): an empty ?unit= is still an explicit request and gets the not-ready notice.
+  const asked = slug === "boss-level" && params.has("unit") ? (params.get("unit") ?? "") : null;
   const [unit] = useState(() => (asked ? bossUnit(asked) : null));
   const save = async (r: GameResult) => {
     setXp(null);
@@ -62,7 +63,7 @@ export function ArcadeRound({ slug, daily }: { slug: string; daily: boolean }) {
   };
   const props = { onFinish: (r: GameResult) => void save(r), onExit: () => void go(paths.games), xp };
   // A unit that has no review yet (unknown, another subject, or too few questions) gets a plain notice, never another unit's boss.
-  if (asked && !unit) return <UnitNotReady onBack={() => void go(paths.games)} />;
+  if (asked !== null && !unit) return <UnitNotReady onBack={() => void go(paths.games)} />;
   if (unit) return <BossLevel {...props} questions={unit.questions} final={unit.final} unit={unit.title} />;
   return <Game {...props} />;
 }

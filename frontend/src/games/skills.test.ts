@@ -5,7 +5,7 @@ import { GAME_DEFS } from "../content/games.ts";
 import { bossPool, bossUnit, bossUnits, MIN_POOL } from "./bossUnits.ts";
 import { BOAT_QUESTIONS, BOSS_FINAL, BOSS_QUESTIONS, KART_QUESTIONS, KART_SHORTCUTS, TOWER_QUESTIONS } from "./content.ts";
 import { BEAT_ACE, GRAMMAR_RIGHT, GRAMMAR_WRONG, grammarPairs, SPRINT, TRAP_HUNT } from "./quick.ts";
-import { bankSkill, MAX_RESULTS, SKILL, SKILL_UNIT, SkillLog } from "./skills.ts";
+import { bankSkill, linearSkill, MAX_RESULTS, SKILL, SKILL_UNIT, SkillLog } from "./skills.ts";
 
 const repo = (path: string) => readFileSync(new URL(`../../../${path}`, import.meta.url), "utf8");
 
@@ -94,7 +94,7 @@ test("A or B is grammar: one correct and one incorrect sentence, copied word for
 });
 
 test("Boss Level unit review only uses that unit's skills", () => {
-  assert.deepEqual(bossUnits(), ["BOTH-MATH-U01"]);
+  assert.deepEqual(bossUnits(), ["BOTH-MATH-U01", "BOTH-MATH-U04"]);
   const u = bossUnit("BOTH-MATH-U01")!;
   assert.ok(u.questions.length + 1 >= MIN_POOL);
   for (const q of [...u.questions, u.final]) assert.equal(SKILL_UNIT(q.skill!), "BOTH-MATH-U01", q.text);
@@ -103,9 +103,10 @@ test("Boss Level unit review only uses that unit's skills", () => {
   assert.equal(new Set(u.questions.map((q) => q.text)).size, u.questions.length, "no repeats");
   assert.equal(bossUnit("BOTH-MATH-U99"), null);
   assert.equal(bossUnit(null), null);
-  // Too few distribution questions for a fight yet, so no U04 review until more items land.
-  assert.ok(bossPool().filter((q) => SKILL_UNIT(q.skill!) === "BOTH-MATH-U04").length < MIN_POOL);
-  assert.equal(bossUnit("BOTH-MATH-U04"), null);
+  // With the Unicode minus counted, the banks have enough distribution questions for a U04 review.
+  assert.ok(bossPool().filter((q) => SKILL_UNIT(q.skill!) === "BOTH-MATH-U04").length >= MIN_POOL);
+  const u4 = bossUnit("BOTH-MATH-U04")!;
+  for (const q of [...u4.questions, u4.final]) assert.equal(q.skill, SKILL.distribute, q.text);
 });
 
 test("the same equation gets the same skill in every game", () => {
@@ -119,6 +120,13 @@ test("the same equation gets the same skill in every game", () => {
     else seen.set(k, q.skill);
   }
   assert.equal(seen.get("2(x + 4) = 18"), SKILL.distribute);
+});
+
+test("distributing is spotted with the Unicode minus the banks use, as well as ASCII", () => {
+  for (const t of ["5(x − 2) = 15", "−(x + 3) = 5", "-(x - 3) = 4", "3(x + 1) = 12", "4 − 2(x − 1) = 0"]) assert.equal(linearSkill(t), SKILL.distribute, t);
+  for (const t of ["3x − 2 = 10", "−4x + 5 = 1", "2x = −(6)"]) assert.equal(linearSkill(t), SKILL.linearSolve, t);
+  const tower = TOWER_QUESTIONS.find((q) => q.text.includes("5(x − 2) = 15"));
+  if (tower) assert.equal(tower.skill, SKILL.distribute, tower.text);
 });
 
 test("SkillLog skips untagged items, keeps choices in range and stops at the batch limit", () => {

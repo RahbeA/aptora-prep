@@ -25,8 +25,8 @@ export const SKILL_UNIT = (skill: string) => skill.replace(/-S\d+$/, "");
 /** The linear-equation trap codes used by Beat Ace and Trap Hunter (TrapCode in quick.ts). */
 type LinearTrap = "sign_error" | "distribution_error" | "partial_division" | "wrong_quantity";
 
-/** A number or a minus sign multiplying a bracketed sum or difference, as in 2(x + 4) or -(x - 3). */
-const DISTRIBUTES = /(\d|-)\s*\([^()]*[a-z][^()]*[+-][^()]*\)|(\d|-)\s*\([^()]*[+-][^()]*[a-z][^()]*\)/i;
+/** A number or a minus sign (ASCII - or Unicode −) multiplying a bracketed sum or difference, as in 2(x + 4) or −(x − 3). */
+const DISTRIBUTES = /(\d|[-−])\s*\([^()]*[a-z][^()]*[+\-−][^()]*\)|(\d|[-−])\s*\([^()]*[+\-−][^()]*[a-z][^()]*\)/i;
 
 /**
  * Tagging rule for the linear-equation games, decided by the item alone so the same equation gets the same skill
