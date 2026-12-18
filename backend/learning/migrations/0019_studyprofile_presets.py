@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('learning', '0017_course_map_contract'),
+        ('learning', '0018_f6_indexes_unique_dx_answers'),
     ]
 
     operations = [

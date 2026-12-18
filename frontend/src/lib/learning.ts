@@ -175,6 +175,41 @@ export type ActDxResults = {
   review: ActDxReviewItem[];
 };
 
+export type ActTestSectionKey = "english" | "math" | "reading" | "science";
+export type ActTestForm = {
+  code: string;
+  sections: { key: ActTestSectionKey; slug: string; name: string; minutes: number; questions: number }[];
+  open: { id: number; kind: "full_length" | "section"; section: string | null }[];
+  done: { id: number; kind: "full_length" | "section"; section: string | null; composite: number | null; date: string | null }[];
+};
+export type ActTestState = {
+  id: number;
+  kind: "full_length" | "section";
+  form: string;
+  status: string;
+  phase: "section" | "done";
+  section?: { key: ActTestSectionKey; slug: string; name: string; minutes: number; directions: string; index: number; count: number };
+  sections?: { key: ActTestSectionKey; name: string; done: boolean }[];
+  started?: boolean;
+  question_count?: number;
+  remaining_seconds?: number;
+  current?: number;
+  passages?: ActDxPassage[];
+  questions?: ActDxQuestion[];
+};
+export type ActTestResults = {
+  id: number;
+  kind: "full_length" | "section";
+  form: string;
+  status: string;
+  composite: number | null;
+  sections: { key: ActTestSectionKey; name: string; raw: number; max_raw: number; scale: number; estimated: boolean; seconds: number | null }[];
+  correct: number;
+  total: number;
+  timed_out: string[];
+  submitted_at: string | null;
+};
+
 let actDxStartInflight: Promise<ActDxResults & { resumed?: boolean; status?: string }> | null = null;
 
 export const learning = {
@@ -191,13 +226,23 @@ export const learning = {
   actDxBegin: (id: number) => api<ActDxState>(`learning/act-diagnostic/${id}/begin/`, {}),
   actDxAnswer: (id: number, data: { question: number; choice: number | null; guessed: boolean; flagged: boolean; time_ms: number | null }) =>
     api<{ ok: true }>(`learning/act-diagnostic/${id}/answer/`, data, "PUT"),
-  actDxSubmitModule: (id: number, data: { include_science?: boolean } = {}) =>
+  actDxSubmitModule: (id: number, data: { include_science?: boolean; module?: string } = {}) =>
     api<ActDxState>(`learning/act-diagnostic/${id}/submit-module/`, data),
   actDxResults: (id: number | string) => api<ActDxResults>(`learning/act-diagnostic/${id}/results/`),
+  actTests: () => api<{ forms: ActTestForm[] }>("learning/act-tests/"),
+  actTestStart: (form: string, section?: ActTestSectionKey) =>
+    api<{ id: number; resumed: boolean }>("learning/act-tests/start/", section ? { form, section } : { form }),
+  actTestState: (id: number | string) => api<ActTestState>(`learning/act-tests/${id}/`),
+  actTestBegin: (id: number) => api<ActTestState>(`learning/act-tests/${id}/begin/`, {}),
+  actTestAnswer: (id: number, data: { question: number; choice: number | null; guessed: boolean; flagged: boolean; time_ms: number | null; current: number }) =>
+    api<{ ok: true }>(`learning/act-tests/${id}/answer/`, data, "PUT"),
+  actTestPosition: (id: number, current: number) => api<{ ok: true }>(`learning/act-tests/${id}/position/`, { current }, "PUT"),
+  actTestSubmitSection: (id: number, section: string) => api<ActTestState>(`learning/act-tests/${id}/submit-section/`, { section }),
+  actTestResults: (id: number | string) => api<ActTestResults>(`learning/act-tests/${id}/results/`),
   attempt: (id: number | string) => api<Runner>(`learning/attempts/${id}/`),
   save: (id: number, data: { answers?: Record<string, number | string>; marked?: number[]; current?: number; time_left?: number; elapsed?: number; begin?: boolean }) =>
     api<{ ok: true; time_left: number }>(`learning/attempts/${id}/save/`, data),
-  submit: (id: number) => api<{ id: number; done: boolean }>(`learning/attempts/${id}/submit/`, {}),
+  submit: (id: number, module?: string) => api<{ id: number; done: boolean }>(`learning/attempts/${id}/submit/`, module ? { module } : {}),
   results: (id: number | string) => api<Results>(`learning/attempts/${id}/results/`),
 };
 

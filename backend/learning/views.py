@@ -1,24 +1,19 @@
 from datetime import date
 
+from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import serializers, status
 from rest_framework.authentication import SessionAuthentication
-from rest_framework.permissions import BasePermission, IsAuthenticated
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
+from config.permissions import IsStudent
 
 from . import courses, services
 from .content.test_dates import PRESETS, is_national, preset_info, upcoming
 from .models import Answer, Attempt, Chapter, Domain, Exam, Lesson, Section, Skill, StudyProfile
-
-
-class IsStudent(BasePermission):
-    message = "This area is for student accounts."
-
-    def has_permission(self, request, view):
-        profile = getattr(request.user, "profile", None)
-        return not profile or profile.role != "parent"
 
 
 class StudentView(APIView):
@@ -150,7 +145,8 @@ class StartDiagnosticView(StudentView):
 
 
 def own_attempt(request, pk):
-    return get_object_or_404(Attempt, pk=pk, user=request.user)
+    """A diagnostic sitting of this user. Practice-test sittings (act_runner) have their own endpoints."""
+    return get_object_or_404(Attempt, pk=pk, user=request.user, kind=Attempt.Kind.DIAGNOSTIC)
 
 
 class AttemptView(StudentView):
@@ -186,15 +182,26 @@ class SaveSerializer(serializers.Serializer):
 
 
 class SaveAttemptView(StudentView):
-    """Autosave. Answers are only accepted for this attempt's questions; the clock only runs down."""
+    """Autosave. Answers are only accepted for this attempt's questions; the clock only runs down.
+
+    Runs under the sitting's row lock (the same one submit and grade() take) and writes only its own fields,
+    so a save racing the final submit can never reopen a graded sitting or land answers in a closed module."""
 
     def post(self, request, pk):
-        attempt = own_attempt(request, pk)
-        if attempt.status != Attempt.Status.IN_PROGRESS:
-            return Response({"detail": "This test has already been submitted."}, status=status.HTTP_409_CONFLICT)
+        own_attempt(request, pk)  # 404 for someone else's sitting or a practice test
         ser = SaveSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
         data = ser.validated_data
+        with transaction.atomic():
+            attempt = Attempt.objects.select_for_update().get(pk=pk)
+            if attempt.status != Attempt.Status.IN_PROGRESS:
+                return Response({"detail": "This test has already been submitted."}, status=status.HTTP_409_CONFLICT)
+            time_left = self._save(attempt, data)
+        services.record_study(request.user, data["elapsed"])
+        return Response({"ok": True, "time_left": time_left})
+
+    @staticmethod
+    def _save(attempt, data):
         from learning import sat_dx
 
         adaptive = sat_dx.is_sat_dx(attempt)
@@ -223,9 +230,9 @@ class SaveAttemptView(StudentView):
             attempt.current = min(data["current"], len(open_ids))
         if "time_left" in data:
             attempt.time_left = min(attempt.time_left, data["time_left"])
-        attempt.save()
-        services.record_study(request.user, data["elapsed"])
-        return Response({"ok": True, "time_left": attempt.time_left})
+        # Only this view's fields: never status, results or the module bookkeeping that submit owns.
+        attempt.save(update_fields=["answers", "marked", "current", "time_left"])
+        return attempt.time_left
 
 
 class SubmitAttemptView(StudentView):
@@ -235,10 +242,12 @@ class SubmitAttemptView(StudentView):
 
         if attempt.status == Attempt.Status.IN_PROGRESS and sat_dx.is_sat_dx(attempt):
             # Submitting an adaptive SAT module opens the next one; the last one grades the sitting.
-            done = sat_dx.submit_module(attempt)
+            # "module" names the module being submitted, so a repeated submit can't close the next one.
+            module = request.data.get("module")
+            done = sat_dx.submit_module(attempt, expected=module if isinstance(module, str) and module else None)
             return Response({"id": attempt.id, "done": done})
         if attempt.status == Attempt.Status.IN_PROGRESS:
-            services.grade(attempt)
+            services.grade(attempt)  # locks and re-checks the status itself
         return Response({"id": attempt.id, "done": True})
 
 
@@ -748,7 +757,8 @@ class ActDxSubmitModuleView(ActDxView):
         include = request.data.get("include_science")
         if include is not None:
             include = bool(include)
-        attempt = act_dx.submit_module(attempt, include_science=include)
+        module = request.data.get("module")
+        attempt = act_dx.submit_module(attempt, include_science=include, expected=module if isinstance(module, str) and module else None)
         if attempt.status == Attempt.Status.SUBMITTED:
             return Response({"id": attempt.id, "status": "submitted", "phase": "done"})
         return Response(act_dx.state_payload(attempt))
@@ -801,3 +811,98 @@ class ActDxDebugView(ActDxView):
             return Response(status=status.HTTP_404_NOT_FOUND)
         attempt = act_dx.expire_open_module(_own_act(request, pk))
         return Response({"ok": True, "module": attempt.current_module})
+
+
+# ---------- ACT practice tests (forms A01-A20): full-length and section sittings ----------
+
+from . import act_runner  # noqa: E402
+
+
+class ActTestView(APIView):
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [IsAuthenticated, IsStudent]
+    throttle_classes = [_Scoped]
+    throttle_scope = "learning"
+
+
+def _own_test(request, pk):
+    return get_object_or_404(Attempt.objects.select_related("practice_form"), pk=pk, user=request.user,
+                             kind__in=act_runner.KINDS, exam=Exam.ACT)
+
+
+class ActTestCatalogView(ActTestView):
+    def get(self, request):
+        return Response({"forms": act_runner.catalog(request.user)})
+
+
+class ActTestStartSerializer(serializers.Serializer):
+    form = serializers.CharField(max_length=8)
+    section = serializers.CharField(max_length=20, required=False, allow_blank=True)
+
+
+class ActTestStartView(ActTestView):
+    def post(self, request):
+        ser = ActTestStartSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        attempt, resumed = act_runner.start(request.user, ser.validated_data["form"], ser.validated_data.get("section") or None)
+        return Response({"id": attempt.id, "resumed": resumed}, status=status.HTTP_200_OK if resumed else status.HTTP_201_CREATED)
+
+
+class ActTestStateView(ActTestView):
+    def get(self, request, pk):
+        return Response(act_runner.state_payload(_own_test(request, pk)))
+
+
+class ActTestBeginView(ActTestView):
+    """Start the open section's clock when the student leaves its intro screen."""
+
+    def post(self, request, pk):
+        return Response(act_runner.state_payload(act_runner.begin(_own_test(request, pk))))
+
+
+class ActTestAnswerSerializer(serializers.Serializer):
+    question = serializers.IntegerField()
+    choice = serializers.IntegerField(min_value=0, allow_null=True, required=False)
+    guessed = serializers.BooleanField(required=False, default=False)
+    flagged = serializers.BooleanField(required=False, default=False)
+    time_ms = serializers.IntegerField(min_value=0, max_value=24 * 3600 * 1000, required=False, allow_null=True)
+    current = serializers.IntegerField(min_value=0, max_value=200, required=False)
+
+
+class ActTestAnswerView(ActTestView):
+    def put(self, request, pk):
+        ser = ActTestAnswerSerializer(data=request.data)
+        ser.is_valid(raise_exception=True)
+        d = ser.validated_data
+        act_runner.save_answer(_own_test(request, pk), d["question"], d.get("choice"), d["guessed"], d["flagged"], d.get("time_ms"), d.get("current"))
+        return Response({"ok": True})
+
+
+class ActTestPositionView(ActTestView):
+    def put(self, request, pk):
+        current = request.data.get("current")
+        if not isinstance(current, int) or current < 0:
+            return Response({"detail": "current must be a question index."}, status=status.HTTP_400_BAD_REQUEST)
+        act_runner.save_position(_own_test(request, pk), current)
+        return Response({"ok": True})
+
+
+class ActTestSubmitSectionView(ActTestView):
+    """Submit the section named in the body ("section": slug or key). If that section is no longer the open one
+    (a double click, a second tab, or a timer that fired after the server already submitted it), nothing
+    changes and the current state comes back."""
+
+    def post(self, request, pk):
+        section = request.data.get("section")
+        if not isinstance(section, str) or not section:
+            return Response({"detail": "Say which section to submit."}, status=status.HTTP_400_BAD_REQUEST)
+        attempt = act_runner.submit_section(_own_test(request, pk), section)
+        return Response(act_runner.state_payload(attempt))
+
+
+class ActTestResultsView(ActTestView):
+    def get(self, request, pk):
+        attempt = act_runner.maybe_autosubmit(_own_test(request, pk))
+        if attempt.status != Attempt.Status.SUBMITTED:
+            return Response({"detail": "This test hasn't been submitted yet."}, status=status.HTTP_409_CONFLICT)
+        return Response(act_runner.results_payload(attempt))

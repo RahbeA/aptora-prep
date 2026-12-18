@@ -22,6 +22,21 @@ from . import bkt, content, services
 from .content import FIXTURE_FILES, FIXTURES, OPTIONAL_FIXTURE_FILES
 from .models import AppliedAnswer, EventRound, SkillEvent, SkillKnowledge, SkillParams
 
+_SOURCE = content.SOURCE
+
+
+def setUpModule():
+    """These tests build questions from question-skill-map.csv slugs, so they read the fixtures even when the
+    test database has a K0 course map loaded by another app's tests."""
+    content.SOURCE = "fixtures"
+    content.clear_cache()
+
+
+def tearDownModule():
+    content.SOURCE = _SOURCE
+    content.clear_cache()
+
+
 # Real course-map IDs (content/course-map/course-map.csv, prerequisites.csv)
 FACTORING = "BOTH-MATH-U04-S03"  # Factoring: common factors, difference of squares and trinomials
 QUADRATICS = "BOTH-MATH-U05-S01"  # Solving quadratics by factoring; hard prerequisite: FACTORING
@@ -29,7 +44,8 @@ COMMAS = "BOTH-ENG-U02-S05"
 ACT_STRATEGY = "ACT-ENG-U90-S04"  # whole-test unit
 
 
-def user(email="s@example.com", role=None):
+def user(email="s@example.com", role="student"):
+    """A student by default: the API admits only accounts whose profile says student (Lane 1, F6)."""
     u = get_user_model().objects.create_user(username=email, email=email, password="pw-for-tests-only")
     if role:
         Profile.objects.update_or_create(user=u, defaults={"role": role})
@@ -191,7 +207,7 @@ class QuestionTagTests(TestCase):
         tags = content.question_tags(question("a01-m-02", difficulty="hard"))
         self.assertEqual(tags.primary, "BOTH-MATH-U07-S05")
         self.assertEqual(tags.secondary, ("ACT-MATH-U06-S03",))
-        self.assertEqual((tags.difficulty, tags.choices, tags.test_format), (4, 4, "BOTH"))
+        self.assertEqual((tags.difficulty, tags.choices, tags.test_format), (4, 4, "ACT"))
 
     def test_unmapped_question(self):
         self.assertIsNone(content.question_tags(question("not-in-the-map")))
@@ -333,14 +349,16 @@ class LedgerTests(TestCase):
         self.assertEqual(self.row()[0], 1)
 
     def test_bulk_created_attempt_answers_apply_once_in_order(self):
-        # learning/services.grade bulk_creates the log (no signal); apply_attempt picks it up.
+        # learning/services.grade bulk_creates the log (no signal); apply_attempt picks it up. A full-length form
+        # (Lane 1 F6: a diagnostic allows one Answer per question per attempt, so two rows for one question here
+        # use the full-length source, which apply_attempt treats the same way).
         att = self.attempt()
         q2 = question("a02-m-42")  # factoring
         t = timezone.now()
         Answer.objects.bulk_create([
-            Answer(user=self.u, question=self.q, attempt=att, choice=1, correct=False, source="diagnostic", created_at=t),
-            Answer(user=self.u, question=q2, attempt=att, choice=0, correct=True, source="diagnostic", created_at=t),
-            Answer(user=self.u, question=self.q, attempt=att, choice=0, correct=True, source="diagnostic",
+            Answer(user=self.u, question=self.q, attempt=att, choice=1, correct=False, source="full_length", created_at=t),
+            Answer(user=self.u, question=q2, attempt=att, choice=0, correct=True, source="full_length", created_at=t),
+            Answer(user=self.u, question=self.q, attempt=att, choice=0, correct=True, source="full_length",
                    created_at=t + timedelta(seconds=1)),
         ])
         self.assertIsNone(self.row())

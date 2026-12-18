@@ -340,8 +340,14 @@ function SettingsBody() {
 
         <Card title="Subscription" id="subscription">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-slate-600"><strong className="text-navy">Free plan.</strong> Paid plans aren't available yet.</p>
-            <Link to={paths.pricing} className="btn btn-secondary btn-sm">See plans</Link>
+            {user?.founding_100 ? (
+              <p className="text-sm text-slate-600"><strong className="text-navy">Pro, free for good.</strong> You were one of the first 100 people on the waitlist.</p>
+            ) : (
+              <>
+                <p className="text-sm text-slate-600"><strong className="text-navy">Free plan.</strong> Paid plans aren't available yet.</p>
+                <Link to={paths.pricing} className="btn btn-secondary btn-sm">See plans</Link>
+              </>
+            )}
           </div>
         </Card>
 
