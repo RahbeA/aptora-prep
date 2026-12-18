@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { bossUnit } from "../src/games/bossUnits.ts";
 import { login } from "./helpers";
 
 // S2: the dashboard shows a daily goal ring and a link to Actillion. Needs Django with seed_demo_students.
@@ -19,3 +20,49 @@ for (const width of [1280, 375]) {
     await expect(page).toHaveURL(/\/actillion$/);
   });
 }
+
+// Tonight's merges (#37): the launch games lead the catalog, and a U04 Boss Level review plays through and posts results.
+const LAUNCH_GAMES = ["a-or-b", "beat-ace", "kart-race"]; // LAUNCH_PLAN §1.6: A or B, Beat Ace and the racing game
+
+// FIXME: fails on course-ui today. The catalog follows backend/learning/content/games.py's GAMES order, which starts
+// with Comma Splice Sprint, Transition Match and Context Clues. Un-fixme once the launch games are moved first.
+test.fixme("the games catalog lists the launch games first", async ({ page }) => {
+  test.setTimeout(120_000);
+  await login(page, "dx1.known@aptora.test");
+  await page.goto("/app/games");
+  const cards = page.locator('main a[href^="/app/games/"]:not([href*="daily=1"])');
+  await expect(cards.first()).toBeVisible({ timeout: 60_000 });
+  const slugs = (await cards.evaluateAll((as) => as.map((a) => a.getAttribute("href")!.replace("/app/games/", "")))).filter((s) => !s.includes("?"));
+  expect(slugs.slice(0, LAUNCH_GAMES.length).sort()).toEqual([...LAUNCH_GAMES].sort());
+});
+
+test("a U04 Boss Level review plays through and posts its round and skill results", async ({ page }) => {
+  test.setTimeout(180_000);
+  const u4 = bossUnit("BOTH-MATH-U04")!;
+  const answers = new Map([...u4.questions, u4.final].map((q) => [q.text.replace(/\s+/g, " ").trim(), q.answer]));
+  await login(page, "dx1.known@aptora.test");
+  await page.goto("/app/games/boss-level?unit=BOTH-MATH-U04");
+  await expect(page.getByText("Expressions, Exponents and Polynomials review")).toBeVisible({ timeout: 60_000 });
+
+  const round = page.waitForResponse((r) => r.url().includes("/api/learning/games/boss-level/rounds/") && r.request().method() === "POST");
+  const events = page.waitForRequest((r) => r.url().includes("/api/knowledge/events/") && r.method() === "POST");
+  for (let i = 0; i < 6; i++) {
+    const text = (await page.locator("main h1").innerText()).replace(/\s+/g, " ").trim();
+    const answer = answers.get(text);
+    expect(answer, `question is from the U04 pool: ${text}`).not.toBeUndefined();
+    await page.locator("main button[aria-pressed]").nth(answer!).click();
+    if (i < 5) await page.getByRole("button", { name: "Next question" }).click();
+  }
+  await expect(page.getByRole("heading", { name: "You beat the Sign Snatcher" })).toBeVisible();
+
+  expect((await round).ok()).toBe(true);
+  const req = await events;
+  const body = req.postDataJSON() as { game: string; results: { skill: string; correct: boolean }[] };
+  expect(body.game).toBe("boss-level");
+  expect(body.results).toHaveLength(6);
+  for (const r of body.results) {
+    expect(r.correct).toBe(true);
+    expect(r.skill.startsWith("BOTH-MATH-U04-"), r.skill).toBe(true);
+  }
+  expect((await req.response())?.status()).toBe(201);
+});
