@@ -1,0 +1,715 @@
+{
+  "slug": "both-eng-commas-around-nonessential-elements-and-appositives",
+  "title": "Commas around nonessential elements and appositives",
+  "minutes": 22,
+  "status": "draft",
+  "unit_id": "BOTH-ENG-U03",
+  "skill_ids": [
+    "BOTH-ENG-U03-S03"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b",
+    "comma-splice-sprint"
+  ],
+  "videos": [
+    "BOTH-ENG-U03-S03-EXP-01",
+    "BOTH-ENG-U03-S03-WALK-01",
+    "BOTH-ENG-U03-S03-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Close what you open.",
+      "code": "unbalanced_commas",
+      "body": "Extra information in the middle of a sentence needs a comma on both sides. Students add the first comma, then forget the second one, because the closing spot is several words away.",
+      "wrong": [
+        {
+          "m": "Our neighbor, a retired pilot",
+          "note": "a comma opens the extra phrase"
+        },
+        {
+          "m": "still flies small planes on weekends.",
+          "note": "nothing closes it before the verb"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Our neighbor, a retired pilot, still flies small planes on weekends.",
+          "note": "delete the phrase: Our neighbor still flies small planes"
+        }
+      ],
+      "fix": [
+        "Find the extra phrase.",
+        {
+          "t": "Run the delete test",
+          "d": "cover it; if the sentence still works and means the same thing, it's extra"
+        },
+        "Put a comma on both sides, unless the phrase starts or ends the sentence."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Extra information gets a pair of commas.",
+      "body": [
+        "A **nonessential** element adds bonus information. Take it out and the sentence still works and still points to the same person or thing. It needs a comma to open it and a comma to close it.",
+        "An **appositive** is a noun phrase that renames the noun next to it. In \"Dev, my lab partner, built the circuit,\" the phrase \"my lab partner\" just renames Dev, so it's set off with commas.",
+        "**Essential** information tells you which one. Without it, the meaning changes. It gets no commas: \"The student who found the error got extra credit.\" Which student? The one who found the error.",
+        "**Which and that.** A \"which\" clause that adds bonus detail takes commas. A \"that\" clause is essential and never takes commas.",
+        "**At the edges.** If the extra part starts the sentence, it needs only a closing comma. If it ends the sentence, one opening comma is enough, because the period closes it."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Sentence",
+            "Extra?",
+            "Commas"
+          ],
+          "rows": [
+            [
+              "Rosa, our team captain, scored twice.",
+              "yes: renames Rosa",
+              "both sides"
+            ],
+            [
+              "The bike that I borrowed has a flat.",
+              "no: tells which bike",
+              "none"
+            ],
+            [
+              "The pier, which opened in 1910, is closing.",
+              "yes: bonus detail",
+              "both sides"
+            ],
+            [
+              "A skilled baker, Lou sells out by noon.",
+              "yes: starts the sentence",
+              "closing only"
+            ],
+            [
+              "We met Kim, a nurse from Maine.",
+              "yes: ends the sentence",
+              "opening only"
+            ]
+          ]
+        }
+      },
+      "aside": "**The delete test.** Cover the phrase with your finger. If you still have a full sentence with the same meaning, the phrase is extra and needs its commas.",
+      "after": [
+        "**On the ACT:** the underlined part usually holds the spot where one comma of the pair goes. Find the other comma first, then match it. Choice A is NO CHANGE, and sometimes it's right.",
+        "**On the SAT:** a short text has a blank, and the choices differ only in punctuation. Look for an opening or closing comma already in the text; the blank usually supplies its partner."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Commas around nonessential elements and appositives",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U03-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Extra information can be deleted without breaking the sentence or changing who or what it's about.",
+        "Extra information in the middle of a sentence gets a comma on both sides.",
+        "An appositive renames a noun; set it off when the noun is already clear.",
+        "Essential information tells you which one, so it gets no commas. \"That\" clauses never take commas.",
+        "At the start or end of a sentence, one comma plus the sentence edge does the job."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Find the open comma, then close it.",
+      "setup": {
+        "lines": [
+          "Pickles, my grandmother's old tabby [[cat sleeps]] on the porch swing every afternoon.",
+          "A. NO CHANGE",
+          "B. cat, sleeps",
+          "C. cat; sleeps",
+          "D. cat: sleeps"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Spot the opening comma.",
+          "m": "Pickles, my grandmother's old tabby cat ..."
+        },
+        {
+          "t": "Run the delete test.",
+          "m": "Pickles sleeps on the porch swing every afternoon. Still works, so the phrase is extra."
+        },
+        {
+          "t": "Find where the extra part ends.",
+          "m": "It ends at \"cat,\" right before the verb \"sleeps.\""
+        },
+        {
+          "t": "Rule out the wrong marks.",
+          "m": "C and D use a semicolon or a colon, and neither one pairs with an opening comma. A leaves it open."
+        },
+        {
+          "t": "Close it with a comma.",
+          "m": "Answer: B. cat, sleeps"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A which clause on a test.",
+      "setup": {
+        "lines": [
+          "The Varga Bridge, which carries more than forty thousand cars each ______ will close for repairs next spring.",
+          "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "A. day;",
+          "B. day",
+          "C. day,",
+          "D. day:"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Spot the opening comma.",
+          "m": "The Varga Bridge, which carries ..."
+        },
+        {
+          "t": "Run the delete test.",
+          "m": "The Varga Bridge will close for repairs next spring. Still works: the clause is bonus detail."
+        },
+        {
+          "t": "Find where the clause ends.",
+          "m": "After \"each day,\" right before the verb \"will close.\""
+        },
+        {
+          "t": "Rule out the mismatches.",
+          "m": "B leaves it open. A and D put a semicolon or a colon where the closing comma belongs."
+        },
+        {
+          "t": "Match the pair.",
+          "m": "Answer: C. day,"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Commas around nonessential elements: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U03-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The library's newest room, a quiet space for reading on the second floor opens on Monday.\"",
+        "The comma after \"room\" opens an appositive.",
+        "Delete test: \"The library's newest room opens on Monday.\" Still works.",
+        "The appositive ends at \"floor,\" so the fix is a comma after \"floor.\""
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Commas around nonessential elements: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U03-S03-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The old ______ which was built in 1850, now houses a bakery.\" Choices: mill, mill, (with a comma), mill; and mill:",
+        "The comma after \"1850\" closes a \"which\" clause, so something has to open it.",
+        "A semicolon and a colon can't open a comma phrase.",
+        "So the answer is \"mill,\" with a comma, making a matched pair."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s03-check-jazz-trio"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s03-check-band-director-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s03-check-extras-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s03-check-pumpkin-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u03-s03-check-garden-founder"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Nonessential elements check",
+      "skills": [
+        "BOTH-ENG-U03-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Commas around nonessential elements",
+      "sections": [
+        {
+          "heading": "The method",
+          "items": [
+            {
+              "t": "Delete test",
+              "d": "cover the phrase; same meaning and still a sentence means it's extra"
+            },
+            {
+              "t": "Extra in the middle",
+              "d": "a comma on both sides",
+              "ex": "Rosa, our team captain, scored twice."
+            },
+            {
+              "t": "Extra at the start or end",
+              "d": "one comma; the sentence edge does the other job",
+              "ex": "We met Kim, a nurse from Maine."
+            },
+            {
+              "t": "Essential",
+              "d": "tells which one; no commas",
+              "ex": "The bike that I borrowed has a flat."
+            }
+          ]
+        },
+        {
+          "heading": "Quick rules",
+          "items": [
+            {
+              "t": "that",
+              "d": "never takes commas"
+            },
+            {
+              "t": "which",
+              "d": "bonus detail; set it off with commas"
+            },
+            {
+              "t": "Match the marks",
+              "d": "a comma opens it, a comma closes it; never a semicolon or colon"
+            }
+          ]
+        },
+        {
+          "heading": "Formats",
+          "items": [
+            {
+              "t": "ACT",
+              "d": "underlined spot; find the partner comma first; A is NO CHANGE"
+            },
+            {
+              "t": "SAT",
+              "d": "a blank; \"conforms to the conventions of Standard English\""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-ENG-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s03-check-jazz-trio",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The festival's headliner, a jazz trio from the [[coast will]] play two sets on Saturday night.",
+      "choices": [
+        "NO CHANGE",
+        "coast; will",
+        "coast, will",
+        "coast: will"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "unbalanced_commas",
+        "1": "semicolon_misuse",
+        "3": "colon_misuse"
+      },
+      "explanation": "\"A jazz trio from the coast\" renames the headliner, so it's extra. A comma opens it after \"headliner,\" so a comma must close it after \"coast.\"",
+      "feedback": {
+        "0": "A comma opens \"a jazz trio from the coast\" after \"headliner,\" but nothing closes it before \"will.\"",
+        "1": "A semicolon needs a complete sentence on both sides. \"The festival's headliner, a jazz trio from the coast\" isn't one.",
+        "3": "A colon can't split a subject from its verb, and it doesn't close a phrase that a comma opened."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s03-check-band-director-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One spot is missing a comma that closes extra information. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "Mr. Alvarez, our band ",
+          "director",
+          " ordered new music stands for the ",
+          "spring",
+          " concert."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "director",
+            "director,",
+            "director;"
+          ],
+          "3": [
+            "spring",
+            "spring,",
+            "spring;"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "unbalanced_commas"
+      },
+      "explanation": "\"Our band director\" renames Mr. Alvarez, so it's extra. The comma after \"Alvarez\" opens it, and a comma after \"director\" has to close it. \"Spring concert\" needs nothing: \"spring\" just describes the concert."
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s03-check-extras-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Tap the sentence that doesn't close its extra information.",
+      "data": {
+        "prompt": "Tap the sentence that doesn't close its extra information.",
+        "sentences": [
+          "Juniper Lake, the largest lake in the county, freezes over every January.",
+          "My uncle, who runs a bakery on Front Street, gets up at four each morning.",
+          "The north trail, which climbs nearly two thousand feet takes most hikers about five hours.",
+          "The volunteers who signed up early received free shirts."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "unbalanced_commas"
+      },
+      "explanation": "In sentence 3, a comma opens \"which climbs nearly two thousand feet\" but nothing closes it before \"takes.\" It needs a comma after \"feet.\" Sentences 1 and 2 close their extras, and sentence 4 has no commas because \"who signed up early\" tells you which volunteers."
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s03-check-pumpkin-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "One sentence opens extra information with a comma but never closes it. Which one?",
+      "data": {
+        "setup": {
+          "text": "A student wrote this paragraph about a town tradition."
+        },
+        "steps": [
+          {
+            "t": "Sentence 1",
+            "m": "Every October, the town of Millbrook holds a pumpkin race on Hill Street."
+          },
+          {
+            "t": "Sentence 2",
+            "m": "Racers roll their pumpkins down the steep road, which drops about eighty feet."
+          },
+          {
+            "t": "Sentence 3",
+            "m": "The winner, usually a farmer with a heavy round pumpkin takes home a blue ribbon."
+          },
+          {
+            "t": "Sentence 4",
+            "m": "The pumpkins that survive the race end up as pies at the town supper."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "The winner, usually a farmer with a heavy round pumpkin, takes home a blue ribbon.",
+        "trap": "unbalanced_commas"
+      },
+      "explanation": "In sentence 3, \"usually a farmer with a heavy round pumpkin\" renames the winner. A comma opens it, so a comma must close it after \"pumpkin.\" Sentence 2's extra clause ends the sentence, so the period closes it. Sentence 4 needs no commas: \"that survive the race\" tells you which pumpkins."
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s03-check-garden-founder",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "Built by volunteers over two summers, the community garden on Elm Street now feeds dozens of families. Its founder, retired science teacher Omar ______ still waters the tomato beds every morning.",
+      "choices": [
+        "Haddad;",
+        "Haddad",
+        "Haddad:",
+        "Haddad,"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "semicolon_misuse",
+        "1": "unbalanced_commas",
+        "2": "colon_misuse"
+      },
+      "explanation": "\"Retired science teacher Omar Haddad\" renames \"Its founder,\" so it's extra. It opens with a comma after \"founder\" and has to close with a comma after \"Haddad.\"",
+      "feedback": {
+        "0": "A semicolon needs a complete sentence on both sides. \"Its founder, retired science teacher Omar Haddad\" isn't one.",
+        "1": "The comma after \"founder\" opens the extra phrase. With no comma after \"Haddad,\" it never closes.",
+        "2": "A colon can't separate a subject from its verb, and it never pairs with an opening comma."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s03-mastery-book-club",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The [[novel, that]] my book club picked this month is set on a fishing boat off the coast of Alaska.",
+      "choices": [
+        "NO CHANGE",
+        "novel that",
+        "novel, which",
+        "novel; that"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "unneeded_comma",
+        "2": "unbalanced_commas",
+        "3": "semicolon_misuse"
+      },
+      "explanation": "\"That my book club picked this month\" tells you which novel, so it's essential and gets no commas. \"That\" clauses never take commas.",
+      "feedback": {
+        "0": "A \"that\" clause is always essential, so it never takes commas. This one tells you which novel.",
+        "2": "\"Which\" with a comma opens extra information, but nothing closes it before \"is.\" And the clause is essential anyway: it tells you which novel.",
+        "3": "A semicolon needs a complete sentence on both sides. \"The novel\" can't stand alone."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s03-mastery-titan",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "Saturn's largest moon, Titan, is wrapped in a thick orange haze. The moon's ______ hidden beneath that haze, holds lakes of liquid methane.",
+      "choices": [
+        "surface,",
+        "surface",
+        "surface;",
+        "surface:"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "unbalanced_commas",
+        "2": "semicolon_misuse",
+        "3": "colon_misuse"
+      },
+      "explanation": "\"Hidden beneath that haze\" is extra: delete it and \"The moon's surface holds lakes of liquid methane\" still works. The closing comma is already after \"haze,\" so the opening comma goes after \"surface.\"",
+      "feedback": {
+        "1": "A comma after \"haze\" closes the extra phrase, so a comma has to open it after \"surface.\" Without it, the marks don't match.",
+        "2": "A semicolon needs a complete sentence on both sides. \"The moon's surface\" isn't one.",
+        "3": "A colon needs a complete sentence before it, and it doesn't pair with the closing comma."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s03-mastery-glassblower",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The museum's newest exhibit features the work of Teo [[Brandt; a]] glassblower who learned his craft in Venice.",
+      "choices": [
+        "NO CHANGE",
+        "Brandt a",
+        "Brandt. A",
+        "Brandt, a"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "semicolon_misuse",
+        "1": "missing_comma",
+        "2": "fragment"
+      },
+      "explanation": "\"A glassblower who learned his craft in Venice\" renames Teo Brandt, so it's extra. It ends the sentence, so one comma opens it and the period closes it.",
+      "feedback": {
+        "0": "What follows a semicolon has to be a full sentence on its own. \"A glassblower who learned his craft in Venice\" isn't one.",
+        "1": "\"A glassblower who learned his craft in Venice\" renames Teo Brandt. It needs a comma to set it off.",
+        "2": "\"A glassblower who learned his craft in Venice\" has no main verb, so on its own it's a fragment."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s03-mastery-bus-driver",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The bus [[driver who]] spotted the lost dog called the animal shelter right away.",
+      "choices": [
+        "NO CHANGE",
+        "driver, who",
+        "driver; who",
+        "driver who,"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "unneeded_comma",
+        "2": "semicolon_misuse",
+        "3": "unneeded_comma"
+      },
+      "explanation": "\"Who spotted the lost dog\" tells you which driver called the shelter. Delete it and the meaning changes, so it's essential and takes no commas.",
+      "feedback": {
+        "1": "A comma would mark \"who spotted the lost dog\" as extra. But it tells you which driver, so it's essential. There's no closing comma either.",
+        "2": "A semicolon needs a complete sentence on both sides. \"The bus driver\" can't stand alone.",
+        "3": "A comma after \"who\" splits the clause from its own verb, \"spotted.\""
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s03-mastery-kestrel-point",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "Kestrel Point, the rocky ______ of the island, became a state park in 1962.",
+      "choices": [
+        "tip,",
+        "tip",
+        "tip;",
+        "tip:"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "unneeded_comma",
+        "2": "semicolon_misuse",
+        "3": "colon_misuse"
+      },
+      "explanation": "The extra phrase is \"the rocky tip of the island.\" It opens after \"Point\" and closes after \"island,\" so nothing goes between \"tip\" and \"of.\"",
+      "feedback": {
+        "0": "This comma closes the extra phrase too early. \"Of the island\" belongs inside it, and the closing comma is already after \"island.\"",
+        "2": "A semicolon needs a complete sentence on both sides, and it would split \"the rocky tip\" from \"of the island.\"",
+        "3": "A colon needs a complete sentence before it. \"Kestrel Point, the rocky tip\" isn't one."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s03-mastery-puffin-crew",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The survey [[crew, which included two students and a boat pilot spent]] the summer counting puffins on the outer islands.",
+      "choices": [
+        "NO CHANGE",
+        "crew which included two students and a boat pilot, spent",
+        "crew, which included two students and a boat pilot, spent",
+        "crew, which included, two students and a boat pilot, spent"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "unbalanced_commas",
+        "1": "unbalanced_commas",
+        "3": "unneeded_comma"
+      },
+      "explanation": "\"Which included two students and a boat pilot\" is extra: delete it and \"The survey crew spent the summer counting puffins\" still works. It needs a comma on both sides, and no comma inside it.",
+      "feedback": {
+        "0": "A comma opens the \"which\" clause, but nothing closes it before \"spent.\"",
+        "1": "A comma closes the \"which\" clause, but nothing opens it after \"crew.\"",
+        "3": "The comma after \"included\" splits the verb from what the crew included."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U03-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u03-s03-mastery-train-station",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "A former train ______ the Pine Street Library still has the original ticket window beside its front doors.",
+      "choices": [
+        "station;",
+        "station",
+        "station,",
+        "station:"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "semicolon_misuse",
+        "1": "missing_comma",
+        "3": "colon_misuse"
+      },
+      "explanation": "\"A former train station\" renames the Pine Street Library. It starts the sentence, so it needs only a closing comma, right after \"station.\"",
+      "feedback": {
+        "0": "A semicolon needs a complete sentence on both sides. \"A former train station\" isn't one.",
+        "1": "Without a comma, \"station\" and \"the Pine Street Library\" run together, and the reader can't tell where the subject starts.",
+        "3": "A colon needs a complete sentence before it. \"A former train station\" isn't one."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "How do you tell if a phrase is nonessential?",
+      "back": "Delete it. If the sentence still works and means the same thing, it's extra and gets commas.",
+      "example": "Dev, my lab partner, built the circuit."
+    },
+    {
+      "front": "Extra information in the middle of a sentence needs how many commas?",
+      "back": "Two: one to open it, one to close it."
+    },
+    {
+      "front": "Does a \"that\" clause take commas?",
+      "back": "Never. \"That\" clauses are essential.",
+      "example": "The bike that I borrowed has a flat."
+    },
+    {
+      "front": "Extra phrase at the very start or end of a sentence?",
+      "back": "One comma. The start or the period does the other job.",
+      "example": "A skilled baker, Lou sells out by noon."
+    },
+    {
+      "front": "Can a semicolon or colon close a phrase that a comma opened?",
+      "back": "No. Match the marks: comma with comma."
+    }
+  ]
+}

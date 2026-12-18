@@ -1,0 +1,688 @@
+{
+  "slug": "both-eng-modifier-placement-dangling-and-misplaced-modifiers",
+  "title": "Modifier placement: dangling and misplaced modifiers",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-ENG-U06",
+  "skill_ids": [
+    "BOTH-ENG-U06-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b"
+  ],
+  "videos": [
+    "BOTH-ENG-U06-S01-EXP-01",
+    "BOTH-ENG-U06-S01-WALK-01",
+    "BOTH-ENG-U06-S01-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The noun after the comma is the doer.",
+      "code": "dangling_modifier",
+      "body": "When a sentence opens with a describing phrase, the reader attaches it to the first noun after the comma. You know who you meant, so the sentence sounds fine to you. But if the wrong noun lands there, the sentence says something silly.",
+      "wrong": [
+        {
+          "m": "Glowing in the night sky,",
+          "note": "who or what is glowing?"
+        },
+        {
+          "m": "we watched the full moon rise over the lake.",
+          "note": "the first noun is \"we,\" so we are glowing"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Glowing in the night sky, the full moon rose over the lake as we watched.",
+          "note": "the moon glows, and it comes right after the comma"
+        }
+      ],
+      "fix": [
+        "Ask who or what is doing the opening phrase.",
+        {
+          "t": "Check the first noun after the comma",
+          "d": "it has to be that doer"
+        },
+        {
+          "t": "If it isn't",
+          "d": "pick the choice that puts the doer there, or turns the opening into a full clause"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Put the describer next to what it describes.",
+      "body": [
+        "A **modifier** is a word or phrase that describes something. It describes whatever it sits next to.",
+        "**Dangling modifier.** A sentence opens with a phrase that has no subject of its own, like \"Hoping to win,\" \"Built in 1920,\" \"To save time,\" or \"After eating lunch.\" The first noun after the comma has to be the one doing or being that phrase.",
+        "**Misplaced modifier.** A describing phrase lands next to the wrong noun in the middle or end of a sentence: \"I gave the dog a bath in my pajamas.\" Move it next to what it describes.",
+        "**Two fixes.** Put the doer right after the comma, or turn the opening phrase into a full clause with its own subject: \"While we were hiking...\""
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Opening phrase",
+            "First noun after the comma",
+            "Works?"
+          ],
+          "rows": [
+            [
+              "Hoping to win,",
+              "the team",
+              "yes: the team hopes"
+            ],
+            [
+              "Hoping to win,",
+              "the coach's plan",
+              "no: a plan can't hope"
+            ],
+            [
+              "Built in 1920,",
+              "the theater",
+              "yes: the theater was built"
+            ],
+            [
+              "Built in 1920,",
+              "we",
+              "no: we weren't built in 1920"
+            ]
+          ]
+        }
+      },
+      "aside": "**Watch for possessives.** In \"the runner's legs,\" the subject is \"legs,\" not \"runner.\" A possessive owner doesn't count as the doer.",
+      "after": [
+        "**On the ACT:** the underlined part usually starts right after the comma, or covers the whole sentence. Choice A is NO CHANGE. Reworded choices often keep the same wrong subject.",
+        "**On the SAT:** the blank usually comes right after the opening phrase, and each choice is the rest of the sentence. Pick the one that starts with the doer."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Modifier placement: dangling and misplaced modifiers",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U06-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "A modifier describes whatever it sits next to.",
+        "For an opening phrase, ask who or what is doing it.",
+        "The first noun after the comma has to be that doer. A possessive like \"Maya's\" doesn't count.",
+        "For a phrase in the middle or end, move it next to the noun it describes."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Who was running late?",
+      "setup": {
+        "lines": [
+          "Running late for practice, [[Maya's cleats were left]] on the porch.",
+          "A. NO CHANGE",
+          "B. Maya left her cleats",
+          "C. the cleats were left by Maya",
+          "D. Maya's cleats, left"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Ask who did the opening phrase.",
+          "m": "Who was running late? Maya."
+        },
+        {
+          "t": "Check the first noun after the comma.",
+          "m": "In A, the subject is \"cleats.\" Cleats can't run late."
+        },
+        {
+          "t": "Rule out the rest.",
+          "m": "C starts with \"the cleats.\" D still starts with the cleats and has no main verb."
+        },
+        {
+          "t": "Put Maya right after the comma.",
+          "m": "Answer: B. Maya left her cleats"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "What was carved?",
+      "setup": {
+        "lines": [
+          "The sculpture took four years to make. Carved from a single block of marble, ______",
+          "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "A. the sculptor finally unveiled the statue in the town square.",
+          "B. the statue was finally unveiled in the town square.",
+          "C. the town square finally displayed the statue.",
+          "D. the unveiling of the statue finally took place in the town square."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Ask what was carved.",
+          "m": "The statue was carved from marble."
+        },
+        {
+          "t": "Check the first noun in each choice.",
+          "m": "A: the sculptor. B: the statue. C: the town square. D: the unveiling."
+        },
+        {
+          "t": "Rule out the rest.",
+          "m": "A sculptor, a square and an unveiling weren't carved from marble."
+        },
+        {
+          "t": "Keep the doer after the comma.",
+          "m": "Answer: B. the statue was finally unveiled in the town square."
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Dangling and misplaced modifiers: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U06-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"Hoping to see a whale, the boat carried us far from shore.\"",
+        "Who was hoping? We were, not the boat.",
+        "Put the doer right after the comma.",
+        "Fix: \"Hoping to see a whale, we rode the boat far from shore.\""
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Dangling and misplaced modifiers: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U06-S01-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The man walked his dog in a yellow raincoat.\"",
+        "The phrase \"in a yellow raincoat\" sits next to \"dog,\" so the dog is wearing it.",
+        "Move the phrase next to the noun it describes.",
+        "Fix: \"The man in a yellow raincoat walked his dog.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u06-s01-check-runner-stretch"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u06-s01-check-bus-stop-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u06-s01-check-method-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u06-s01-check-movie-reviews-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u06-s01-check-clownfish"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Modifier placement check",
+      "skills": [
+        "BOTH-ENG-U06-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Modifier placement",
+      "sections": [
+        {
+          "heading": "The method",
+          "items": [
+            {
+              "t": "Name the doer",
+              "d": "who or what is doing the opening phrase?"
+            },
+            {
+              "t": "Check the first noun after the comma",
+              "d": "it has to be the doer",
+              "ex": "Built in 1890, the bridge..."
+            },
+            {
+              "t": "Fix it",
+              "d": "put the doer after the comma, or give the opening its own subject",
+              "ex": "While we were hiking, a hawk circled."
+            }
+          ]
+        },
+        {
+          "heading": "Watch for",
+          "items": [
+            {
+              "t": "Possessives",
+              "d": "\"Maya's cleats\": the subject is cleats, not Maya"
+            },
+            {
+              "t": "Rewordings",
+              "d": "\"the legs of the runner\" still has legs as the subject"
+            },
+            {
+              "t": "Misplaced phrases",
+              "d": "move the phrase next to what it describes",
+              "ex": "a scarf knitted from blue yarn"
+            }
+          ]
+        },
+        {
+          "heading": "Formats",
+          "items": [
+            {
+              "t": "ACT",
+              "d": "underline starts after the comma or covers the sentence; A is NO CHANGE"
+            },
+            {
+              "t": "SAT",
+              "d": "blank after the opening phrase; pick the choice that starts with the doer"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-ENG-U06-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s01-check-runner-stretch",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Stretching before the race, [[the runner's legs felt]] loose and ready.",
+      "choices": [
+        "NO CHANGE",
+        "the legs of the runner felt",
+        "there was a feeling in the runner's legs that was",
+        "the runner felt"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "dangling_modifier",
+        "1": "dangling_modifier",
+        "2": "dangling_modifier"
+      },
+      "explanation": "Ask who was stretching: the runner. So \"the runner\" has to come right after the comma: \"Stretching before the race, the runner felt loose and ready.\"",
+      "feedback": {
+        "0": "The subject is \"legs,\" so the sentence says the legs were stretching. \"Runner's\" is only a describing word here.",
+        "1": "The subject is still \"the legs,\" so the legs are doing the stretching.",
+        "2": "The opening phrase now has no doer at all, and the sentence gets wordy."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s01-check-bus-stop-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Tap the sentence whose opening phrase describes the wrong noun.",
+      "data": {
+        "prompt": "Tap the sentence whose opening phrase describes the wrong noun.",
+        "sentences": [
+          "Tired after the long hike, the campers fell asleep early.",
+          "Waiting at the bus stop, my shoes got soaked by a passing truck.",
+          "Wrapped in bright paper, the gift sat on the kitchen table.",
+          "To finish the mural on time, the students painted every afternoon."
+        ]
+      },
+      "key": {
+        "sentences": [
+          1
+        ],
+        "trap": "dangling_modifier"
+      },
+      "explanation": "In sentence 2, the noun right after the comma is \"my shoes,\" so the shoes were waiting at the bus stop. A fix: \"Waiting at the bus stop, I got my shoes soaked by a passing truck.\" In the others, the first noun after the comma is the one doing or being the opening phrase: campers were tired, the gift was wrapped, students wanted to finish."
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s01-check-method-order",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put the steps for checking an opening phrase in order.",
+      "data": {
+        "items": [
+          "Reread the whole sentence to make sure it still makes sense.",
+          "Find the opening phrase and ask who or what is doing it.",
+          "Pick the choice that puts that doer right after the comma.",
+          "Look at the first noun after the comma."
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "trap": "dangling_modifier"
+      },
+      "explanation": "First name the doer of the opening phrase. Then check the first noun after the comma. If it isn't the doer, pick the choice that puts the doer there. Last, reread to be sure the fixed sentence makes sense."
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s01-check-movie-reviews-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "The opening phrase describes the wrong noun. Tap the part to fix and pick the fix.",
+      "data": {
+        "segments": [
+          "After reading the reviews, ",
+          "the movie",
+          " seemed worth seeing, so ",
+          "we",
+          " bought tickets for Friday."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "the movie",
+            "we decided the movie",
+            "the reviews"
+          ],
+          "3": [
+            "we",
+            "us",
+            "they"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "dangling_modifier"
+      },
+      "explanation": "People read reviews; a movie doesn't. Putting \"we\" right after the comma fixes it: \"After reading the reviews, we decided the movie seemed worth seeing.\" \"The reviews\" can't read reviews either."
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s01-check-clownfish",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "Known for its bright orange body and white stripes, ______",
+      "choices": [
+        "visitors to the reef often photograph the clownfish.",
+        "the clownfish is often photographed by visitors to the reef.",
+        "the reef's visitors often photograph the clownfish.",
+        "photographing the clownfish is popular with visitors to the reef."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "dangling_modifier",
+        "2": "dangling_modifier",
+        "3": "dangling_modifier"
+      },
+      "explanation": "The fish is the one with the orange body and white stripes, so \"the clownfish\" has to come right after the comma.",
+      "feedback": {
+        "0": "This says the visitors have an orange body and white stripes.",
+        "2": "The subject is \"visitors,\" so the visitors are the striped ones. \"Reef's\" only describes them.",
+        "3": "The subject is \"photographing,\" an activity, which can't have stripes."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s01-mastery-pottery-curator",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "The city museum needed an expert to run its new collection of ceramics. After decades of studying ancient pottery, ______",
+      "choices": [
+        "the museum hired the archaeologist as its head curator.",
+        "the archaeologist's skills earned her the job of head curator.",
+        "a job as head curator was offered to the archaeologist.",
+        "the archaeologist was hired by the museum as its head curator."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "dangling_modifier",
+        "1": "dangling_modifier",
+        "2": "dangling_modifier"
+      },
+      "explanation": "The archaeologist did the studying, so she has to be the subject right after the comma. Choice D puts her there; the passive verb is fine because the doer of the opening phrase is still the subject.",
+      "feedback": {
+        "0": "This says the museum spent decades studying pottery.",
+        "1": "The subject is \"skills,\" so the skills did the studying. \"Archaeologist's\" only describes them.",
+        "2": "This says a job studied pottery for decades."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s01-mastery-blue-scarf",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "At the party, my aunt [[gave my cousin a scarf knitted from soft blue yarn]].",
+      "choices": [
+        "NO CHANGE",
+        "gave a scarf to my cousin knitted from soft blue yarn",
+        "knitted from soft blue yarn, gave my cousin a scarf",
+        "gave my cousin, knitted from soft blue yarn, a scarf"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "dangling_modifier",
+        "2": "dangling_modifier",
+        "3": "dangling_modifier"
+      },
+      "explanation": "\"Knitted from soft blue yarn\" describes the scarf, and it sits right after \"a scarf.\" The sentence is already right.",
+      "feedback": {
+        "1": "Now the phrase sits next to \"my cousin,\" so the cousin is knitted from yarn.",
+        "2": "Now the phrase describes \"my aunt.\"",
+        "3": "Now the phrase sits right after \"my cousin,\" so it describes the cousin."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s01-mastery-stone-bridge",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Built in 1890, [[the town's residents still use the old stone bridge]] every day.",
+      "choices": [
+        "NO CHANGE",
+        "the old stone bridge is still used by the town's residents",
+        "the residents of the town still use the old stone bridge",
+        "it is still the case that residents use the old stone bridge"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "dangling_modifier",
+        "2": "dangling_modifier",
+        "3": "dangling_modifier"
+      },
+      "explanation": "The bridge was built in 1890, so \"the old stone bridge\" has to be the subject right after the comma.",
+      "feedback": {
+        "0": "The subject is \"residents,\" so the residents were built in 1890.",
+        "2": "The subject is still \"the residents,\" just reworded.",
+        "3": "\"It\" is the subject, so the opening phrase still has nothing to describe, and the sentence gets wordy."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s01-mastery-varsity-swimmer",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "The coach posted the rules for tryouts on Monday. To earn a spot on the varsity team, ______",
+      "choices": [
+        "daily practice was required of every swimmer.",
+        "the coach required daily practice from every swimmer.",
+        "every swimmer had to practice daily.",
+        "daily practice by every swimmer was the requirement."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "dangling_modifier",
+        "1": "dangling_modifier",
+        "3": "dangling_modifier"
+      },
+      "explanation": "The swimmers are the ones trying to earn a spot, so \"every swimmer\" has to come right after the comma.",
+      "feedback": {
+        "0": "The subject is \"daily practice,\" which can't earn a spot on a team.",
+        "1": "This says the coach is trying to earn a spot on the team.",
+        "3": "The subject is \"daily practice\" again, so the opening phrase describes the wrong thing."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s01-mastery-ridge-hawk",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "While [[hiking along the ridge, a hawk circled]] above our heads.",
+      "choices": [
+        "NO CHANGE",
+        "hiking along the ridge, a hawk was seen circling",
+        "we were hiking along the ridge, a hawk circled",
+        "hiking along the ridge, a hawk's shadow circled"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "dangling_modifier",
+        "1": "dangling_modifier",
+        "3": "dangling_modifier"
+      },
+      "explanation": "\"Our heads\" shows that we were the hikers. Turning the opening into a full clause with its own subject (\"While we were hiking\") fixes it, and the hawk can circle in the main clause.",
+      "feedback": {
+        "0": "The subject is \"a hawk,\" so the hawk was hiking.",
+        "1": "The hawk is still the subject, so it is still doing the hiking.",
+        "3": "Now the shadow is the subject, so the shadow was hiking."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s01-mastery-last-train",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "The concert ran much later than expected. Having missed the last train, ______",
+      "choices": [
+        "Priya took a taxi home.",
+        "a taxi was the only way for Priya to get home.",
+        "Priya's only option was a taxi home.",
+        "the only way home for Priya was a taxi."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "dangling_modifier",
+        "2": "dangling_modifier",
+        "3": "dangling_modifier"
+      },
+      "explanation": "Priya missed the train, so \"Priya\" has to be the subject right after the comma.",
+      "feedback": {
+        "1": "The subject is \"a taxi,\" so the taxi missed the train.",
+        "2": "The subject is \"option.\" \"Priya's\" only describes it, so the option missed the train.",
+        "3": "The subject is \"the only way home,\" which can't miss a train."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s01-mastery-barn-bicycle",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "[[Rusted and missing a wheel, my grandfather found the old bicycle]] in the back of his barn.",
+      "choices": [
+        "NO CHANGE",
+        "My grandfather found the old bicycle, rusted and missing a wheel,",
+        "My grandfather, rusted and missing a wheel, found the old bicycle",
+        "Rusted and missing a wheel, my grandfather was the one who found the old bicycle"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "dangling_modifier",
+        "2": "dangling_modifier",
+        "3": "dangling_modifier"
+      },
+      "explanation": "The bicycle is rusted and missing a wheel, so the phrase has to sit right next to \"the old bicycle.\"",
+      "feedback": {
+        "0": "The first noun after the comma is \"my grandfather,\" so he is rusted and missing a wheel.",
+        "2": "The phrase sits right after \"my grandfather,\" so it still describes him.",
+        "3": "\"My grandfather\" is still right after the comma, so he is the rusty one."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What does an opening phrase describe?",
+      "back": "The first noun after the comma.",
+      "example": "Built in 1890, the bridge is still in use."
+    },
+    {
+      "front": "What's a dangling modifier?",
+      "back": "An opening phrase whose doer isn't the first noun after the comma.",
+      "example": "Hoping to see a whale, the boat carried us. (The boat wasn't hoping.)"
+    },
+    {
+      "front": "Two ways to fix a dangling modifier?",
+      "back": "Put the doer right after the comma, or turn the opening into a full clause with its own subject.",
+      "example": "While we were hiking, a hawk circled."
+    },
+    {
+      "front": "In \"the runner's legs felt loose,\" what is the subject?",
+      "back": "Legs. A possessive owner isn't the subject."
+    },
+    {
+      "front": "What's a misplaced modifier?",
+      "back": "A describing phrase next to the wrong noun. Move it next to what it describes.",
+      "example": "The man in a yellow raincoat walked his dog."
+    }
+  ]
+}

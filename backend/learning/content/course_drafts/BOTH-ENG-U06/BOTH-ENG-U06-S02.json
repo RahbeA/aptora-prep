@@ -1,0 +1,712 @@
+{
+  "slug": "both-eng-plural-and-possessive-nouns",
+  "title": "Plural and possessive nouns",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-ENG-U06",
+  "skill_ids": [
+    "BOTH-ENG-U06-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b"
+  ],
+  "videos": [
+    "BOTH-ENG-U06-S02-EXP-01",
+    "BOTH-ENG-U06-S02-WALK-01",
+    "BOTH-ENG-U06-S02-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "An apostrophe doesn't make a plural.",
+      "code": "apostrophe_error",
+      "body": "When a word ends in s, it's tempting to toss in an apostrophe just in case. But most words that end in s are plain plurals: more than one, owning nothing. An extra apostrophe turns a plural into an owner that has nothing to own.",
+      "wrong": [
+        {
+          "m": "On Saturdays, the farm stand sells",
+          "note": "fine so far"
+        },
+        {
+          "m": "peach's and plum's.",
+          "note": "more than one peach, but nothing is owned"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "On Saturdays, the farm stand sells peaches and plums.",
+          "note": "plain plurals: no apostrophe"
+        }
+      ],
+      "fix": [
+        "Look at the word right after the noun.",
+        {
+          "t": "Nothing owned?",
+          "d": "it's a plain plural: add s or es, no apostrophe"
+        },
+        {
+          "t": "Something owned?",
+          "d": "find the owner, then add the apostrophe"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Find the owner, then place the mark.",
+      "body": [
+        "A **plural** means more than one: dogs, boxes, cities. Plurals never need an apostrophe.",
+        "A **possessive** shows that something belongs to the noun. The thing owned usually comes right after it: the dog's bowl.",
+        "**Place the apostrophe by the owner.** One owner: add 's (the dog's bowl, the class's mural). A plural owner that ends in s: add only the apostrophe (the dogs' bowls). A plural owner that doesn't end in s: add 's (the children's books, the mice's nest).",
+        "**The \"of\" test.** Flip the phrase: \"the bowls of the dogs.\" The word after \"of\" is the owner, spelled the way you need it. Write that word, then add the mark."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Flip it",
+            "Owner",
+            "Possessive"
+          ],
+          "rows": [
+            [
+              "the leash of the puppy",
+              "puppy (one)",
+              "the puppy's leash"
+            ],
+            [
+              "the leashes of the puppies",
+              "puppies (plural, ends in s)",
+              "the puppies' leashes"
+            ],
+            [
+              "the shoes of the men",
+              "men (plural, no s)",
+              "the men's shoes"
+            ],
+            [
+              "the desk of the boss",
+              "boss (one)",
+              "the boss's desk"
+            ]
+          ]
+        }
+      },
+      "aside": "**Count the owners first.** Look for clues like \"one,\" \"two,\" \"every,\" or \"a flock of\" before you place the mark.",
+      "after": [
+        "**On the ACT:** a noun is underlined in a short essay, and choice A is NO CHANGE. The choices move the apostrophe around or drop it. Sometimes the plain plural is already right.",
+        "**On the SAT:** a short text has a blank, and the question asks which choice conforms to the conventions of Standard English. The choices are usually one noun spelled four ways."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Plural and possessive nouns",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U06-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Check the word after the noun. If nothing is owned, use a plain plural with no apostrophe.",
+        "If something is owned, flip it with \"of\" to find the owner.",
+        "One owner: add 's. Plural owner ending in s: add only the apostrophe.",
+        "Plural owner not ending in s (children, people, mice): add 's."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "One owner.",
+      "setup": {
+        "lines": [
+          "Our town has one bakery, and the [[bakerys]] ovens run all night.",
+          "A. NO CHANGE",
+          "B. bakery's",
+          "C. bakeries",
+          "D. bakeries'"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Look at the word after it.",
+          "m": "\"ovens\": something is owned, so you need a possessive."
+        },
+        {
+          "t": "Flip it.",
+          "m": "the ovens of the bakery"
+        },
+        {
+          "t": "Count the owners.",
+          "m": "\"one bakery\": a single owner"
+        },
+        {
+          "t": "Rule out the rest.",
+          "m": "A has no apostrophe. C is a plain plural. D means many bakeries."
+        },
+        {
+          "t": "One owner gets 's.",
+          "m": "Answer: B. bakery's"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Count the owners.",
+      "setup": {
+        "lines": [
+          "Each spring, the town's three beekeepers set out their hives along the orchard fence. By June, the ______ honey is for sale at the Saturday market.",
+          "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "A. beekeeper's",
+          "B. beekeepers",
+          "C. beekeepers'",
+          "D. beekeepers's"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Look at the word after the blank.",
+          "m": "\"honey\": something is owned."
+        },
+        {
+          "t": "Flip it.",
+          "m": "the honey of the beekeepers"
+        },
+        {
+          "t": "Count the owners.",
+          "m": "\"three beekeepers\": plural, and it ends in s"
+        },
+        {
+          "t": "Rule out the rest.",
+          "m": "A means one beekeeper. B has no apostrophe. D isn't the standard form for a plural ending in s."
+        },
+        {
+          "t": "Plural ending in s gets only the apostrophe.",
+          "m": "Answer: C. beekeepers'"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Plural and possessive nouns: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U06-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The two pilot's uniforms were pressed before the flight.\"",
+        "Flip it: the uniforms of the two pilots.",
+        "Two pilots is plural and ends in s, so add only the apostrophe.",
+        "Fix: \"The two pilots' uniforms were pressed before the flight.\""
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Plural and possessive nouns: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U06-S02-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"Volunteers packed the ______ lunches in a big cooler.\" The owners are the children.",
+        "Children is already plural, and it doesn't end in s.",
+        "A plural that doesn't end in s takes 's.",
+        "So the answer is \"children's lunches.\" \"Childrens'\" is never a word."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u06-s02-check-hallway-drawings"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u06-s02-check-owner-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u06-s02-check-bus-seats-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u06-s02-check-mill-houses"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u06-s02-check-womens-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Plural and possessive nouns check",
+      "skills": [
+        "BOTH-ENG-U06-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Plural and possessive nouns",
+      "sections": [
+        {
+          "heading": "Plural or possessive?",
+          "items": [
+            {
+              "t": "Nothing owned",
+              "d": "plain plural, no apostrophe",
+              "ex": "The farm sells peaches."
+            },
+            {
+              "t": "Something owned",
+              "d": "the thing owned comes right after",
+              "ex": "the dog's bowl"
+            },
+            {
+              "t": "Flip it with of",
+              "d": "the word after \"of\" is the owner",
+              "ex": "the bowls of the dogs"
+            }
+          ]
+        },
+        {
+          "heading": "Where the apostrophe goes",
+          "items": [
+            {
+              "t": "One owner",
+              "d": "add 's",
+              "ex": "the bakery's ovens, the boss's desk"
+            },
+            {
+              "t": "Plural owner ending in s",
+              "d": "add only the apostrophe",
+              "ex": "the parks' parking lots"
+            },
+            {
+              "t": "Plural owner not ending in s",
+              "d": "add 's",
+              "ex": "children's, women's, geese's"
+            },
+            {
+              "t": "Never",
+              "d": "childrens', geeses', an apostrophe on the thing owned"
+            }
+          ]
+        },
+        {
+          "heading": "Formats",
+          "items": [
+            {
+              "t": "ACT",
+              "d": "underlined noun in an essay; A is NO CHANGE"
+            },
+            {
+              "t": "SAT",
+              "d": "a blank in a short text; \"conforms to the conventions of Standard English\""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-ENG-U06-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s02-check-hallway-drawings",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The art teacher hung the [[students drawings]] along the hallway, one from every member of the class.",
+      "choices": [
+        "NO CHANGE",
+        "student's drawings",
+        "students drawing's",
+        "students' drawings"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "apostrophe_error",
+        "1": "apostrophe_error",
+        "2": "apostrophe_error"
+      },
+      "explanation": "The drawings belong to the students, and \"one from every member of the class\" tells you there are many students. A plural owner ending in s takes only an apostrophe: students' drawings. The word \"drawings\" is a plain plural, so it gets no apostrophe.",
+      "feedback": {
+        "0": "\"Students\" owns the drawings, so it needs an apostrophe to show possession.",
+        "1": "\"Student's\" means one student. The drawings come from every member of the class.",
+        "2": "The apostrophe is on the wrong word. \"Drawings\" is a plain plural; the owner is \"students.\""
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s02-check-owner-match",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 50,
+      "prompt": "Match each phrase to the possessive word that replaces it. Some words are left over.",
+      "data": {
+        "left": [
+          "the tails of the cats",
+          "the nest of the robin",
+          "the toys of the children",
+          "the office of the manager"
+        ],
+        "right": [
+          "cats'",
+          "cat's",
+          "robin's",
+          "robins'",
+          "children's",
+          "childrens'",
+          "manager's",
+          "managers'"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "trap": "apostrophe_error"
+      },
+      "explanation": "Find the owner, then add the mark. Cats is plural and ends in s, so cats'. Robin and manager are singular, so robin's and manager's. Children is plural but doesn't end in s, so it takes 's: children's. \"Childrens'\" is never a word."
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s02-check-bus-seats-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One word has an apostrophe problem. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "Before the field trip, the driver checked all forty ",
+          "seat's",
+          " for lost items, and the ",
+          "teacher's",
+          " list for missing names."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "seat's",
+            "seats",
+            "seats'"
+          ],
+          "3": [
+            "teacher's",
+            "teachers",
+            "teachers's"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "apostrophe_error"
+      },
+      "explanation": "\"Forty seats\" is a plain plural: the seats don't own anything, so no apostrophe. \"The teacher's list\" is right: one teacher owns the list."
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s02-check-mill-houses",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "In the old mill town, the ______ were built close together so that workers could walk to the factory in a few minutes.",
+      "choices": [
+        "houses",
+        "houses'",
+        "house's",
+        "houses's"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "apostrophe_error",
+        "2": "apostrophe_error",
+        "3": "apostrophe_error"
+      },
+      "explanation": "The houses don't own anything here; the word after the blank is the verb \"were.\" So you want the plain plural with no apostrophe: houses.",
+      "feedback": {
+        "1": "\"Houses'\" shows possession, but nothing follows that the houses own. The next word is the verb \"were.\"",
+        "2": "\"House's\" means something belongs to one house. The sentence needs a plain plural.",
+        "3": "\"Houses's\" isn't a standard form, and nothing here is owned."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s02-check-womens-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "A student fixed the underlined word. Which step went wrong?",
+      "data": {
+        "setup": {
+          "lines": [
+            "The [[womens]] soccer league added two new teams this year."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Step 1",
+            "m": "\"Soccer league\" belongs to someone, so the word before it is a possessive."
+          },
+          {
+            "t": "Step 2",
+            "m": "So the word needs an apostrophe."
+          },
+          {
+            "t": "Step 3",
+            "m": "The owner is women, the plural of woman."
+          },
+          {
+            "t": "Step 4",
+            "m": "A plural owner takes only an apostrophe, so write womens'."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 3,
+        "fix": "Women doesn't end in s, so it takes 's: women's soccer league.",
+        "trap": "apostrophe_error"
+      },
+      "explanation": "Steps 1 to 3 are right. The \"apostrophe only\" rule is for plurals that already end in s, like players'. Women doesn't end in s, so add 's: women's."
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s02-mastery-older-brothers",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "My two older [[brothers]] share a bedroom that looks out over the train yard.",
+      "choices": [
+        "NO CHANGE",
+        "brother's",
+        "brothers'",
+        "brothers's"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "apostrophe_error",
+        "2": "apostrophe_error",
+        "3": "apostrophe_error"
+      },
+      "explanation": "\"Brothers\" is the subject, and the next word is the verb \"share.\" The brothers don't own anything in this spot, so the plain plural is already right.",
+      "feedback": {
+        "1": "\"Brother's\" shows that one brother owns something, but the next word is a verb, not a thing owned.",
+        "2": "\"Brothers'\" shows possession, but the brothers don't own the word after it. \"Share\" is a verb.",
+        "3": "\"Brothers's\" isn't a standard form, and nothing here is owned."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s02-mastery-library-doors",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "Our town has just one library. For eighty years, the ______ front doors faced Main Street, but since the renovation, visitors have entered from the garden side.",
+      "choices": [
+        "librarys",
+        "libraries",
+        "library's",
+        "libraries'"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "apostrophe_error",
+        "1": "apostrophe_error",
+        "3": "apostrophe_error"
+      },
+      "explanation": "The front doors belong to the library, and the text says there is just one. A singular owner takes 's: library's.",
+      "feedback": {
+        "0": "\"Librarys\" isn't a word, and the doors belong to the library, so you need an apostrophe.",
+        "1": "\"Libraries\" is a plain plural. The doors belong to one library, so you need a possessive.",
+        "3": "\"Libraries'\" means more than one library owns the doors. The town has just one."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s02-mastery-two-parks",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Riverside Park and Elm Park each had a cracked parking lot, so over the summer the city repaved [[the two parks parking lots]].",
+      "choices": [
+        "NO CHANGE",
+        "the two parks' parking lots",
+        "the two park's parking lots",
+        "the two parks parking lot's"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "apostrophe_error",
+        "2": "apostrophe_error",
+        "3": "apostrophe_error"
+      },
+      "explanation": "The parking lots belong to the two parks. A plural owner ending in s takes only an apostrophe: parks'. \"Lots\" is a plain plural with no apostrophe.",
+      "feedback": {
+        "0": "The lots belong to the parks, so \"parks\" needs an apostrophe.",
+        "2": "\"Park's\" is singular, but there are two parks.",
+        "3": "The apostrophe is on the thing owned, not the owner. \"Lots\" is a plain plural."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s02-mastery-childrens-choir",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "The ______ choir at Maple Street School will sing three songs at the winter concert, including one written by a fourth grader.",
+      "choices": [
+        "childrens",
+        "children's",
+        "childrens'",
+        "childs'"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "apostrophe_error",
+        "2": "apostrophe_error",
+        "3": "apostrophe_error"
+      },
+      "explanation": "The choir belongs to the children. Children is already plural and doesn't end in s, so it takes 's: children's.",
+      "feedback": {
+        "0": "\"Childrens\" isn't a word. Children is already plural, and the choir belongs to them, so it needs 's.",
+        "2": "\"Childrens'\" adds an s to a word that's already plural. Plurals that don't end in s take 's.",
+        "3": "\"Childs'\" isn't a word. The plural of child is children."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s02-mastery-geese-honking",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "A flock of geese landed on the pond at dawn, and [[the geeses' honking]] woke every camper on the shore.",
+      "choices": [
+        "NO CHANGE",
+        "the goose's honking",
+        "the geeses honking",
+        "the geese's honking"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "apostrophe_error",
+        "1": "apostrophe_error",
+        "2": "apostrophe_error"
+      },
+      "explanation": "The honking belongs to the geese, a whole flock. Geese is already plural and doesn't end in s, so it takes 's: geese's.",
+      "feedback": {
+        "0": "\"Geeses'\" isn't a word. Geese is already plural, so don't add another s.",
+        "1": "\"Goose's\" means one goose. The sentence describes a whole flock.",
+        "2": "\"Geeses\" isn't a word, and the honking belongs to the geese, so you need an apostrophe."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U06-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u06-s02-mastery-gull-eggs",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "Researchers spent May counting the nests of herring gulls on a rocky island off the coast. They found that the ______ eggs were smaller than in past years, which they linked to a shortage of small fish.",
+      "choices": [
+        "gull's",
+        "gulls",
+        "gulls'",
+        "gulls's"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "apostrophe_error",
+        "1": "apostrophe_error",
+        "3": "apostrophe_error"
+      },
+      "explanation": "The eggs belong to the gulls, and the text is about many nests, so there are many gulls. A plural owner ending in s takes only an apostrophe: gulls'.",
+      "feedback": {
+        "0": "\"Gull's\" means one gull. The researchers counted the nests of many gulls.",
+        "1": "\"Gulls\" is a plain plural. The eggs belong to the gulls, so you need an apostrophe.",
+        "3": "\"Gulls's\" isn't the standard form. A plural owner that ends in s takes only an apostrophe."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Does a plain plural ever need an apostrophe?",
+      "back": "No. Plurals that own nothing just add s or es.",
+      "example": "The farm stand sells peaches and plums."
+    },
+    {
+      "front": "Where does the apostrophe go for one owner?",
+      "back": "Add 's.",
+      "example": "the bakery's ovens"
+    },
+    {
+      "front": "Where does the apostrophe go for a plural owner ending in s?",
+      "back": "After the s, with no extra s.",
+      "example": "the two parks' parking lots"
+    },
+    {
+      "front": "How do you make children, women or geese possessive?",
+      "back": "Add 's. They're already plural.",
+      "example": "the children's choir"
+    },
+    {
+      "front": "What's the quick way to find the owner?",
+      "back": "Flip it with \"of.\" The word after \"of\" is the owner.",
+      "example": "the honey of the beekeepers: the beekeepers' honey"
+    }
+  ]
+}

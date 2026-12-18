@@ -1,0 +1,666 @@
+{
+  "slug": "both-eng-run-ons-and-comma-splices",
+  "title": "Run-ons and comma splices",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-ENG-U02",
+  "skill_ids": [
+    "BOTH-ENG-U02-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "sentence_builder",
+    "a-or-b",
+    "comma-splice-sprint"
+  ],
+  "videos": [
+    "BOTH-ENG-U02-S02-EXP-01",
+    "BOTH-ENG-U02-S02-WALK-01",
+    "BOTH-ENG-U02-S02-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A comma can't hold two sentences together.",
+      "code": "comma_splice",
+      "body": "Two ideas that feel connected seem to need only a little pause, so a comma looks like enough. It isn't. When both sides are full sentences, a comma alone is a comma splice.",
+      "wrong": [
+        {
+          "m": "The pizza came out of the oven,",
+          "note": "a full sentence"
+        },
+        {
+          "m": "the cheese was still bubbling.",
+          "note": "another full sentence, with only a comma before it"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "The pizza came out of the oven, and the cheese was still bubbling.",
+          "note": "comma plus \"and\""
+        },
+        {
+          "m": "The pizza came out of the oven; the cheese was still bubbling.",
+          "note": "a semicolon works too"
+        }
+      ],
+      "fix": [
+        "Find each subject and verb pair.",
+        {
+          "t": "Two full sentences?",
+          "d": "they need period strength (a period or semicolon), or a comma with and, but, so, or, for, nor, yet"
+        },
+        "Or make one side depend on the other with because, when or although."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Two full sentences need a real boundary.",
+      "body": [
+        "A **run-on** (fused sentence) jams two full sentences together with nothing between them. A **comma splice** joins them with only a comma. Both are wrong on the test.",
+        "**Four fixes that work:** a period; a semicolon; a comma plus a joining word (**and, but, so, or, for, nor, yet**: the FANBOYS); or a word like **because, when** or **although** that makes one side depend on the other.",
+        "**Fake joiners.** Words like **however, therefore, then, also** and **for example** can't join two sentences with a comma. They need a period or a semicolon before them.",
+        "**Long isn't wrong.** A long sentence with one subject and one main verb is not a run-on. Count the full sentences, not the words."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Sentence",
+            "Verdict"
+          ],
+          "rows": [
+            [
+              "The bus was late we walked.",
+              "run-on"
+            ],
+            [
+              "The bus was late, we walked.",
+              "comma splice"
+            ],
+            [
+              "The bus was late, so we walked.",
+              "correct"
+            ],
+            [
+              "The bus was late; we walked.",
+              "correct"
+            ],
+            [
+              "The bus was late, then we walked.",
+              "comma splice"
+            ],
+            [
+              "Because the bus was late, we walked.",
+              "correct"
+            ]
+          ]
+        }
+      },
+      "aside": "**Period test.** Try a period at the spot. If both sides make full sentences, a comma alone won't do.",
+      "after": [
+        "**On the ACT:** the spot where two clauses meet is underlined, and choice A is NO CHANGE. The choices swap commas, semicolons, periods and joining words.",
+        "**On the SAT:** a blank sits at the boundary, and the question asks which choice conforms to the conventions of Standard English. If two choices are both correct for the same reason (a period and a semicolon in the same spot, for example), the answer is usually a different choice."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Run-ons and comma splices",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U02-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "A run-on puts two full sentences together with nothing between them.",
+        "A comma splice joins two full sentences with only a comma.",
+        "Fix either one with period strength (a period or semicolon), or put a comma and a joining word such as and, but or so between them.",
+        "Or turn one side into a dependent clause with because, when or although.",
+        "However, therefore and then aren't joining words, so a comma in front of them isn't enough."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Nothing between two sentences.",
+      "setup": {
+        "lines": [
+          "Mr. Delgado's class grew bean plants on the [[windowsill the]] tallest one reached the top of the glass by May.",
+          "A. NO CHANGE",
+          "B. windowsill, the",
+          "C. windowsill; the",
+          "D. windowsill, then the"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the subject and verb pairs.",
+          "m": "class grew ... / tallest one reached ..."
+        },
+        {
+          "t": "Two full sentences, so A is a run-on.",
+          "m": "Nothing separates them."
+        },
+        {
+          "t": "B is a comma splice.",
+          "m": "A comma alone can't join two sentences."
+        },
+        {
+          "t": "D is still a splice.",
+          "m": "\"Then\" isn't a joining word."
+        },
+        {
+          "t": "A semicolon has period strength.",
+          "m": "Answer: C. windowsill; the"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Run-ons and comma splices: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U02-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The bus broke down on the highway, everyone walked to the next exit.\"",
+        "Find the pairs: \"The bus broke down\" and \"everyone walked.\" Two full sentences.",
+        "Only a comma sits between them, so it's a comma splice.",
+        "Fix: \"The bus broke down on the highway, so everyone walked to the next exit.\""
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Pick the joiner that works.",
+      "setup": {
+        "lines": [
+          "The city planted two hundred oak saplings along Bay Road last ______ trees will need many years to give real shade.",
+          "Which choice completes the text so that it conforms to the conventions of Standard English?",
+          "A. spring, the",
+          "B. spring, but the",
+          "C. spring but, the",
+          "D. spring, however the"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Period test.",
+          "m": "\"The city planted ... last spring.\" and \"The trees will need many years ...\" are both full sentences."
+        },
+        {
+          "t": "Rule out A.",
+          "m": "A comma alone is a comma splice."
+        },
+        {
+          "t": "Rule out D.",
+          "m": "\"However\" isn't a joining word, so a comma before it is still a splice."
+        },
+        {
+          "t": "Check the comma spot.",
+          "m": "With \"but,\" the comma goes before it, so C is wrong."
+        },
+        {
+          "t": "Keep comma plus \"but.\"",
+          "m": "Answer: B. spring, but the"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Run-ons and comma splices: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U02-S02-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"My brother loves scary movies he watches one every Friday night.\"",
+        "Find the pairs: \"My brother loves\" and \"he watches.\" Two full sentences with nothing between them.",
+        "That's a run-on.",
+        "Fix with a semicolon: \"My brother loves scary movies; he watches one every Friday night.\""
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s02-check-snow-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s02-check-bees-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s02-check-candlelight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s02-check-sourdough-loaf"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Run-ons and comma splices check",
+      "skills": [
+        "BOTH-ENG-U02-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Run-ons and comma splices",
+      "sections": [
+        {
+          "heading": "Spot it",
+          "items": [
+            {
+              "t": "Run-on",
+              "d": "two full sentences, nothing between",
+              "ex": "The bus was late we walked."
+            },
+            {
+              "t": "Comma splice",
+              "d": "two full sentences, only a comma",
+              "ex": "The bus was late, we walked."
+            },
+            {
+              "t": "Period test",
+              "d": "a period works there? Then a comma alone doesn't"
+            }
+          ]
+        },
+        {
+          "heading": "Fix it",
+          "items": [
+            {
+              "t": "Period",
+              "ex": "The bus was late. We walked."
+            },
+            {
+              "t": "Semicolon",
+              "ex": "The bus was late; we walked."
+            },
+            {
+              "t": "Comma plus FANBOYS",
+              "d": "and, but, so, or, for, nor, yet",
+              "ex": "The bus was late, so we walked."
+            },
+            {
+              "t": "Make one side depend",
+              "ex": "Because the bus was late, we walked."
+            }
+          ]
+        },
+        {
+          "heading": "Watch out",
+          "items": [
+            {
+              "t": "however, therefore, then, also",
+              "d": "not joining words; need a semicolon or period before them"
+            },
+            {
+              "t": "Long sentences",
+              "d": "one subject and one main verb is not a run-on"
+            },
+            {
+              "t": "Comma goes before FANBOYS",
+              "d": "not after",
+              "ex": "long, but it"
+            }
+          ]
+        },
+        {
+          "heading": "Formats",
+          "items": [
+            {
+              "t": "ACT",
+              "d": "underlined boundary; A is NO CHANGE"
+            },
+            {
+              "t": "SAT",
+              "d": "a blank at the boundary; \"conforms to the conventions of Standard English\""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-ENG-U02-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s02-check-snow-highlight",
+      "kind": "highlight",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "Tap the comma splice.",
+      "data": {
+        "prompt": "Tap the comma splice.",
+        "sentences": [
+          "The snow stopped at noon, and the plows came through an hour later.",
+          "The snow stopped at noon, the plows came through an hour later.",
+          "When the snow stopped at noon, the plows came through.",
+          "The snow stopped at noon; the plows came through an hour later."
+        ]
+      },
+      "key": {
+        "sentences": [
+          1
+        ],
+        "trap": "comma_splice"
+      },
+      "explanation": "Sentence 2 has two full sentences (\"The snow stopped at noon\" and \"the plows came through an hour later\") joined by only a comma. Sentence 1 adds \"and,\" sentence 3 makes the first part depend on \"when,\" and sentence 4 uses a semicolon."
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s02-check-bees-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "This sentence has a boundary error. Tap the part that needs to change and pick the fix.",
+      "data": {
+        "segments": [
+          "Our neighbor keeps bees in her backyard",
+          ",",
+          " she ",
+          "sells",
+          " the honey at the Saturday market."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            ",",
+            ";",
+            ", then"
+          ],
+          "3": [
+            "sells",
+            "selling",
+            "to sell"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "comma_splice"
+      },
+      "explanation": "Both halves are full sentences: \"Our neighbor keeps bees in her backyard\" and \"she sells the honey at the Saturday market.\" A comma alone can't join them, and neither can \", then.\" A semicolon can."
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s02-check-candlelight",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The power went out during the [[storm we]] played board games by candlelight until midnight.",
+      "choices": [
+        "NO CHANGE",
+        "storm, we",
+        "storm, so we",
+        "storm so, we"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "run_on",
+        "1": "comma_splice",
+        "3": "unneeded_comma"
+      },
+      "explanation": "\"The power went out during the storm\" and \"we played board games\" are both full sentences. A comma plus \"so\" joins them correctly.",
+      "feedback": {
+        "0": "Nothing separates the two full sentences, so they run together.",
+        "1": "A comma alone can't join two full sentences. That's a comma splice.",
+        "3": "The comma goes before \"so,\" not after it."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s02-check-sourdough-loaf",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "Lena's first try at sourdough came out flat and ______ second loaf, made with a livelier starter, rose beautifully.",
+      "choices": [
+        "dense, her",
+        "dense her",
+        "dense, then her",
+        "dense; her"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "comma_splice",
+        "1": "run_on",
+        "2": "comma_splice"
+      },
+      "explanation": "Each side can stand alone, so you need period strength. A semicolon joins two full sentences.",
+      "feedback": {
+        "0": "Both sides are full sentences, so a comma alone makes a comma splice.",
+        "1": "Leaving the boundary bare fuses the two sentences into a run-on.",
+        "2": "\"Then\" isn't a joining word like \"and\" or \"but,\" so a comma plus \"then\" is still a comma splice."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s02-mastery-marlow-trail",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The Marlow Creek trail is only two miles [[long, it]] climbs almost a thousand feet.",
+      "choices": [
+        "NO CHANGE",
+        "long, but it",
+        "long it",
+        "long, yet, it"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "comma_splice",
+        "2": "run_on",
+        "3": "unneeded_comma"
+      },
+      "explanation": "A comma plus \"but\" joins the two full sentences and shows the contrast: short, but steep.",
+      "feedback": {
+        "0": "Two full sentences joined by only a comma make a comma splice.",
+        "2": "With nothing between them, the two sentences run together.",
+        "3": "\"Yet\" can join the sentences, but it takes a comma before it, not after it."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s02-mastery-octopus-hearts",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "Octopuses have three ______ pump blood through the gills, and the third pumps it through the rest of the body.",
+      "choices": [
+        "hearts; two",
+        "hearts, two",
+        "hearts two",
+        "hearts; two of which"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "comma_splice",
+        "2": "run_on",
+        "3": "semicolon_misuse"
+      },
+      "explanation": "\"Octopuses have three hearts\" and \"two pump blood through the gills, and the third pumps it through the rest of the body\" are both full sentences. A semicolon joins them.",
+      "feedback": {
+        "1": "\"Two pump blood through the gills ...\" is a full sentence, so a comma alone makes a comma splice.",
+        "2": "With no punctuation, the two sentences run together.",
+        "3": "\"Two of which pump blood ...\" can't stand alone, so it can't follow a semicolon."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s02-mastery-port-ellis-ferry",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The ferry from Port Ellis, which runs every hour in summer but only twice a day in [[winter, carries]] cars, bikes and foot passengers across the bay.",
+      "choices": [
+        "NO CHANGE",
+        "winter. It carries",
+        "winter; it carries",
+        "winter carries"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "fragment",
+        "2": "semicolon_misuse",
+        "3": "unbalanced_commas"
+      },
+      "explanation": "This sentence is long, but it's not a run-on. Its one subject is \"The ferry\" and its one main verb is \"carries.\" The \"which\" clause sits between two commas. NO CHANGE.",
+      "feedback": {
+        "1": "The period strands \"The ferry from Port Ellis, which runs ... in winter.\" That part has no main verb.",
+        "2": "A semicolon needs a full sentence on the left, and \"The ferry ..., which runs ...\" has no main verb.",
+        "3": "The \"which\" clause opens with a comma, so it needs a comma to close it, too."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s02-mastery-taco-trucks",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "The festival's organizers expected about five hundred ______ two thousand people showed up, and the food trucks ran out of tacos by noon.",
+      "choices": [
+        "guests, nearly",
+        "guests, however, nearly",
+        "guests; nearly",
+        "guests nearly"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "comma_splice",
+        "1": "comma_splice",
+        "3": "run_on"
+      },
+      "explanation": "\"The festival's organizers expected about five hundred guests\" is a full sentence, and so is what follows. A semicolon joins them.",
+      "feedback": {
+        "0": "Both sides are full sentences, so a comma alone makes a comma splice.",
+        "1": "\"However\" isn't a joining word. A comma before it still leaves a comma splice.",
+        "3": "With no punctuation, the two sentences run together."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s02-mastery-library-cake-pans",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Our town's library lends out more than [[books, you]] can also borrow fishing rods, telescopes and cake pans.",
+      "choices": [
+        "NO CHANGE",
+        "books you",
+        "books, for example, you",
+        "books. You"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "comma_splice",
+        "1": "run_on",
+        "2": "comma_splice"
+      },
+      "explanation": "\"Our town's library lends out more than books\" and \"You can also borrow ...\" are both full sentences. A period separates them.",
+      "feedback": {
+        "0": "Two full sentences joined by only a comma make a comma splice.",
+        "1": "With nothing between them, the two sentences run together.",
+        "2": "\"For example\" isn't a joining word, so the sentence is still a comma splice."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s02-mastery-dried-basil",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "passage": "The recipe calls for fresh ______ basil works almost as well if you use about a third as much.",
+      "choices": [
+        "basil, however, dried",
+        "basil; however, dried",
+        "basil however, dried",
+        "basil, but however, dried"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "comma_splice",
+        "2": "run_on",
+        "3": "redundant_conjunction"
+      },
+      "explanation": "Both sides are full sentences. \"However\" needs a semicolon (or a period) before it and a comma after it.",
+      "feedback": {
+        "0": "\"However\" isn't a joining word like \"but,\" so commas around it still leave a comma splice.",
+        "2": "Nothing with period strength sits between the two sentences, so they run together.",
+        "3": "\"But\" and \"however\" both signal contrast. Using both doubles the connecting words."
+      },
+      "secondary_skill_ids": [
+        "BOTH-ENG-U02-S06"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is a comma splice?",
+      "back": "Two full sentences joined by only a comma.",
+      "example": "The bus was late, we walked."
+    },
+    {
+      "front": "What is a run-on (fused sentence)?",
+      "back": "Two full sentences with nothing between them.",
+      "example": "The bus was late we walked."
+    },
+    {
+      "front": "Name four ways to join two full sentences.",
+      "back": "A period, a semicolon, a comma plus FANBOYS, or a dependent word like because.",
+      "example": "The bus was late, so we walked."
+    },
+    {
+      "front": "Can \"however\" join two sentences with just a comma?",
+      "back": "No. Use a semicolon or a period before it and a comma after it.",
+      "example": "The bus was late; however, we made it."
+    },
+    {
+      "front": "Is every long sentence a run-on?",
+      "back": "No. Count the full sentences, not the words."
+    }
+  ]
+}
