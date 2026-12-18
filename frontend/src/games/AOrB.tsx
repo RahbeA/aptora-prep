@@ -84,7 +84,7 @@ export function AOrB({ onFinish, onExit, xp }: GameProps) {
               <span aria-hidden="true" className="flex gap-1">{[0, 1, 2].map((i) => <span key={i} className={`h-2 w-[22px] rounded ${i < pips ? "bg-amber-500" : "bg-slate-300"}`} />)}</span>
               <span className="text-sm text-slate-600">{m === 4 ? "Top streak" : `${3 - (t.streak % 3)} more for ${m + 1}x`}</span>
             </div>
-            <div className={`flex w-full max-w-[760px] flex-1 flex-col items-center justify-center gap-1.5 rounded-3xl bg-navy bg-[radial-gradient(rgba(147,197,253,0.14)_1.5px,transparent_1.5px)] bg-size-[22px_22px] p-5 text-center text-white ${phone ? "min-h-[120px]" : "min-h-[150px]"}`}>
+            <div className={`flex w-full max-w-[760px] flex-col items-center justify-center gap-1.5 rounded-3xl bg-navy bg-[radial-gradient(rgba(147,197,253,0.14)_1.5px,transparent_1.5px)] bg-size-[22px_22px] p-5 text-center text-white ${phone ? "min-h-[120px]" : "min-h-[150px]"}`}>
               <span className="text-[15px] font-semibold text-[#93c5fd]">A or B</span>
               <span className={`font-display font-extrabold leading-[1.15] tracking-[-0.02em] ${phone ? "text-[26px]" : "text-[36px]"}`}>{q.ask}</span>
             </div>
