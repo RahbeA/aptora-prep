@@ -162,25 +162,78 @@ def deep_terms(text):
 
 
 def _terms(side):
+    """Top-level signed terms: a sign splits only outside brackets and not right after ^ or another sign."""
     terms, depth, cur = [], 0, ""
     for ch in side:
         depth += ch == "("
         depth -= ch == ")"
-        if ch in "+-" and depth == 0 and cur:
+        if ch in "+-" and depth == 0 and cur and cur[-1] not in "^+-":
             terms.append(cur)
             cur = ch
         else:
             cur += ch
     terms.append(cur)
-    return sorted(t if t[:1] in "+-" else "+" + t for t in terms)
+    return [t if t[:1] in "+-" else "+" + t for t in terms if t]
+
+
+def _group(s, i):
+    """(inside of the bracket that opens at s[i], index after its closing bracket)."""
+    depth = 0
+    for j in range(i, len(s)):
+        depth += s[j] == "("
+        depth -= s[j] == ")"
+        if depth == 0:
+            return s[i + 1:j], j + 1
+    return s[i + 1:], len(s)
+
+
+def _atom(s, i):
+    ch = s[i]
+    if ch in "+-":
+        a, j = _atom(s, i + 1) if i + 1 < len(s) else ("", i + 1)
+        return ch + a, j
+    if ch == "(":
+        inner, j = _group(s, i)
+        return "(" + _canon_sum(inner) + ")", j
+    if ch in (ABS, "\u221a"):  # abs(...) and sqrt(...): sort inside, keep the function
+        if i + 1 < len(s):
+            a, j = _atom(s, i + 1)
+            return ch + a, j
+        return ch, i + 1
+    m = re.match(r"\d+(?:\.\d+)?|\.\d+", s[i:])
+    if m:
+        return m.group(0), i + len(m.group(0))
+    return ch, i + 1
+
+
+def _canon_term(t):
+    """One product: every factor (number, variable, bracket, abs, sqrt, with its power) sorted, so
+    5(n-2), (n-2)5 and (x+2)(x-4) against (x-4)(x+2) all come out the same."""
+    factors, i = [], 0
+    while i < len(t):
+        op = ""
+        if t[i] in "*/":
+            op, i = ("/" if t[i] == "/" else ""), i + 1
+            if i >= len(t):
+                break
+        a, i = _atom(t, i)
+        while i < len(t) and t[i] == "^" and i + 1 < len(t):
+            p, i = _atom(t, i + 1)
+            a += "^" + p
+        factors.append(op + a)
+    return "*".join(sorted(factors))
+
+
+def _canon_sum(e):
+    return "".join(sorted(t[0] + _canon_term(t[1:]) for t in _terms(e)))
 
 
 def _canon_form(e):
     m = re.search(r"<=|>=|!=|=|<|>", e)
     if not m:
-        return "+".join(_terms(e))
+        return _canon_sum(e)
     rel, left, right = m.group(0), e[:m.start()], e[m.end():]
-    a, b = "+".join(_terms(left)), "+".join(_terms(right))
+    a, b = _canon_sum(left), _canon_sum(right)
     if rel in ("=", "!="):
         a, b = sorted((a, b))
     elif rel in (">", ">="):  # write every inequality as <
@@ -190,7 +243,8 @@ def _canon_form(e):
 
 def canon(e):
     """The same equation after reordering terms, swapping sides, renaming variables (x/y swaps too) and
-    writing products the same way: x^2-6x+y^2+4y=12, 12=y^2+4y+x^2-6x and a^2+b^2-6a+4b=12 all match.
+    writing products the same way, at every bracket depth (inside abs and sqrt too, and factors in any order):
+    x^2-6x+y^2+4y=12, 12=y^2+4y+x^2-6x and a^2+b^2-6a+4b=12 all match, and so do 5(-2+n) and 5(n-2).
     Variables get the names that give the smallest form, so the naming never depends on order."""
     e = e.replace("*", "").replace("sqrt", "\u221a").replace("abs", ABS)
     letters = sorted(set(re.findall(r"[a-z]", e)))
@@ -209,6 +263,22 @@ def corpus_canon(raw):
     out = {}
     for e in deep_terms(raw):
         out.setdefault(canon(e), e)
+    return out
+
+
+# Exact official wording that must never appear in our content, reviewed or not.
+BANNED = ("which choice completes the text so that it conforms to the conventions of standard english",)
+
+
+def banned(paths):
+    """[(file name, phrase)] for every official phrase in BANNED found in a file (case and spacing ignored)."""
+    out = []
+    for p in paths:
+        text = Path(p).read_text(encoding="utf-8")
+        if p.endswith(".json"):
+            text = "\n".join(json_strings(json.loads(text)))
+        text = " ".join(text.lower().split())
+        out += [(Path(p).name, b) for b in BANNED if b in text]
     return out
 
 
@@ -269,12 +339,16 @@ def main(argv=None):
             ap.error(f"no such file or folder: {p}")
     if not paths:
         ap.error("no .md or .json files to scan")
+    bad = banned(paths)
+    for name, phrase in bad:
+        print(f"{name}: uses the official College Board wording {phrase!r}; write our own (\"Which choice "
+              f"correctly completes the text?\"). This can't be reviewed away.")
     hits = scan(paths, deep=a.deep)
-    ok = reviewed()
+    ok = {r for r in reviewed() if not any(b in r[1] for b in BANNED)}
     new = [h for h in hits if (h[0], h[2]) not in ok]
     for name, kind, m in new:
         print(f"{name}: {kind} {m!r} also appears in backend/learning/content")
-    if new:
+    if new or bad:
         print(f"{len(new)} possible copy(ies) in {len(paths)} file(s) ({len(hits) - len(new)} already reviewed); "
               f"rewrite them, or add a row with a reason to {REVIEWED.name}")
         return 1

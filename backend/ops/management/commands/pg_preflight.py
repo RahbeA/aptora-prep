@@ -1,68 +1,39 @@
-"""Report SQLite rows that Postgres would reject, before any export."""
-from django.apps import apps
+"""Report SQLite rows that Postgres would reject, before any export.
+
+    python manage.py pg_preflight --sqlite /path/to/copy.sqlite3
+
+The copy must already be migrated to this code's schema (scripts/sqlite_to_postgres.sh does that on a
+second copy). Without --sqlite it reads the default database, which must be SQLite.
+"""
 from django.core.management.base import BaseCommand, CommandError
-from django.db import connection, models
+from django.db import DEFAULT_DB_ALIAS, connections
 
-
-SKIP_APPS = {"contenttypes", "sessions", "admin", "auth"}
-# auth.User is production data; permissions/groups are recreated by migrate.
-INCLUDE_AUTH_MODELS = {"User"}
-
-
-def iter_models():
-    for model in apps.get_models():
-        label = model._meta.app_label
-        if label == "auth" and model.__name__ in INCLUDE_AUTH_MODELS:
-            yield model
-        elif label in SKIP_APPS:
-            continue
-        else:
-            yield model
-
-
-def manager(model):
-    return getattr(model, "all_objects", model._base_manager)
+from ops.management import cutover
 
 
 class Command(BaseCommand):
-    help = "Check the current database for values Postgres would reject."
+    help = "Check a SQLite copy for values Postgres would reject (broken FKs, NUL bytes, long strings, bad choices, big ints)."
+
+    def add_arguments(self, parser):
+        parser.add_argument("--sqlite", help="SQLite copy to check (opened read-only). Default: the default database.")
 
     def handle(self, *args, **opts):
-        if connection.vendor != "sqlite":
-            raise CommandError(f"pg_preflight reads a SQLite copy (got {connection.vendor}).")
-        problems = []
-        for model in iter_models():
-            qs = manager(model)
-            table = model._meta.db_table
-            fields = [f for f in model._meta.concrete_fields if not f.auto_created or f.primary_key]
-            for f in fields:
-                att = f.attname
-                if isinstance(f, models.ForeignKey):
-                    ids = set(qs.exclude(**{att: None}).values_list(att, flat=True))
-                    if not ids:
-                        continue
-                    related = getattr(f.related_model, "all_objects", f.related_model._base_manager)
-                    existing = set(related.filter(pk__in=ids).values_list("pk", flat=True))
-                    missing = ids - existing
-                    for pk in sorted(missing)[:50]:
-                        problems.append(f"{table}.{att}: FK {pk} is missing on {f.related_model._meta.db_table}")
-                    continue
-                if not isinstance(f, (models.CharField, models.TextField)):
-                    continue
-                values = qs.exclude(**{f.name: None}).exclude(**{f.name: ""}).values_list("pk", f.name)
-                choices = set(dict(f.choices)) if f.choices else None
-                max_len = getattr(f, "max_length", None) if not isinstance(f, models.TextField) else None
-                for pk, val in values.iterator(chunk_size=500):
-                    if not isinstance(val, str):
-                        continue
-                    if "\x00" in val:
-                        problems.append(f"{table}.{f.name} pk={pk}: NUL byte in text")
-                    if max_len is not None and len(val) > max_len:
-                        problems.append(f"{table}.{f.name} pk={pk}: length {len(val)} > max_length {max_len}")
-                    if choices is not None and val not in choices:
-                        problems.append(f"{table}.{f.name} pk={pk}: {val!r} is not a valid choice")
+        alias = cutover.open_sqlite(opts["sqlite"]) if opts["sqlite"] else DEFAULT_DB_ALIAS
+        try:
+            if connections[alias].vendor != "sqlite":
+                raise CommandError(f"pg_preflight reads a SQLite copy (got {connections[alias].vendor}).")
+            pending = cutover.unapplied_migrations(alias)
+            if pending:
+                raise CommandError(
+                    f"The SQLite copy is missing {len(pending)} migration(s) of this code (first: {pending[0]}). "
+                    "Migrate a second copy first; scripts/sqlite_to_postgres.sh does this for you."
+                )
+            problems = cutover.preflight_problems(alias)
+        finally:
+            if opts["sqlite"]:
+                cutover.close(alias)
         if problems:
             for line in problems:
                 self.stderr.write(line)
-            raise CommandError(f"Preflight failed: {len(problems)} problem(s). Fix them before exporting.")
-        self.stdout.write("Preflight OK: no over-length strings, bad choices, NUL bytes, or broken FKs.")
+            raise CommandError(f"Preflight failed: {len(problems)} problem(s). Fix them in the copy before exporting.")
+        self.stdout.write("Preflight OK: no broken FKs, NUL bytes, over-length strings, bad choices or out-of-range integers.")
