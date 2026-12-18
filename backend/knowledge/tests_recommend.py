@@ -1,4 +1,5 @@
 """Recommender (next up), the next-up API, and the game_played / daily_goal_hit analytics events."""
+import time
 from datetime import timedelta
 from unittest import skipUnless
 from unittest.mock import patch
@@ -474,7 +475,7 @@ class ProviderSnapshotTests(TestCase):
     def test_one_request_reads_one_snapshot(self):
         content.start_request()
         first = content.provider()
-        content._cached["at"] = 0.0  # the cache expires mid-request
+        content._cached["at"] = time.monotonic() - content.CACHE_SECONDS - 1  # the cache expires mid-request
         self.assertIs(content.provider(), first)
         content.end_request()
         self.assertIsNot(content.provider(), first)  # the next request gets the rebuilt one
