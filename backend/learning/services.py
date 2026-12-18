@@ -311,13 +311,14 @@ def summary(user):
     mastered = sum(1 for l in levels if l == 3)
     learning = sum(1 for l in levels if 0 < l < 3)
 
-    days_left = (profile.test_date - today).days if profile.test_date and profile.test_date >= today else None
+    test_date = profile.effective_test_date
+    days_left = (test_date - today).days if test_date and test_date >= today else None
     level = profile.xp // XP_PER_LEVEL + 1
     return {
         "onboarded": profile.onboarded,
         "exam": profile.exam,
         "exam_label": exam_label(exam),
-        "test_date": profile.test_date.isoformat() if profile.test_date else None,
+        "test_date": test_date.isoformat() if test_date else None,
         "days_left": days_left,
         "target_score": profile.target_score,
         "goal_minutes": profile.daily_minutes,
@@ -395,7 +396,7 @@ def results_payload(attempt):
     return {
         "id": attempt.id, "kind": attempt.kind, "exam": attempt.exam, "exam_label": exam_label(attempt.exam),
         "date": timezone.localtime(attempt.submitted_at).date().isoformat(), **r, "missed": missed, "history": history,
-        "goal": target, "test_date": profile.test_date.isoformat() if profile.test_date else None,
+        "goal": target, "test_date": profile.effective_test_date.isoformat() if profile.effective_test_date else None,
         "plan": plan_for(attempt.user, profile, attempt),
     }
 

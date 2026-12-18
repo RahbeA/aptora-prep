@@ -6,7 +6,7 @@ import { AppShell } from "../../components/app/AppShell";
 import { ProgressBar } from "../../components/ds/meters";
 import { CardSkeleton, ErrorState } from "../../components/ds/feedback";
 import { useAuth } from "../../lib/auth";
-import { fmtDate, useSummary, type PlanItem, type Summary } from "../../lib/learning";
+import { fmtDate, learning, monthCountdown, useSummary, type PlanItem, type Summary, type TestPreset } from "../../lib/learning";
 import { paths } from "../../routes";
 
 export default function Dashboard() {
@@ -170,10 +170,7 @@ function DashboardBody() {
             </span>
           </Link>
         ) : (
-          <Link to={`${paths.onboarding}?step=2`} className="flex flex-col justify-center gap-1 rounded-[20px] border-[1.5px] border-dashed border-slate-400 bg-white p-5 text-navy hover:border-slate-500">
-            <span className="font-display text-[17px] font-bold">Add your test date</span>
-            <span className="text-[13px] text-slate">See a countdown to test day here.</span>
-          </Link>
+          <NoDateCard target={s.target_score} />
         )}
       </div>
     </div>
@@ -183,6 +180,40 @@ function DashboardBody() {
 /** Today's minutes against the daily goal, as a ring. */
 /** The ring and the text both use this, so a goal of 0 can't read as met while the ring shows 0%. */
 export const goalMet = (minutes: number, goal: number) => minutes >= Math.max(1, goal);
+
+/** No exact test date: a month-level preset (Kentucky state ACT), or the prompt to add one. */
+function NoDateCard({ target }: { target: number | null }) {
+  const [preset, setPreset] = useState<TestPreset | null>(null);
+  useEffect(() => {
+    let live = true;
+    learning.profile().then((r) => live && setPreset(r.profile.preset ?? null), () => {});
+    return () => { live = false; };
+  }, []);
+  if (preset && !preset.date) {
+    const [y, m] = preset.month.split("-").map(Number);
+    const month = new Date(y, m - 1, 1);
+    const away = monthCountdown(preset.month);
+    return (
+      <Link to={`${paths.onboarding}?step=2`} className="flex items-center gap-3.5 rounded-[20px] border border-line bg-white p-5 text-navy hover:border-slate-300" data-testid="preset-card">
+        <span className="w-14 shrink-0 rounded-[14px] border border-line py-1.5 text-center">
+          <span className="block text-[11px] font-bold tracking-[0.04em] text-red-600">{month.toLocaleDateString("en-US", { month: "short" }).toUpperCase()}</span>
+          <span className="font-display text-lg font-extrabold leading-tight">{y}</span>
+        </span>
+        <span className="flex flex-col gap-[3px]">
+          <span className="text-sm font-medium text-slate">Test day</span>
+          <span className="font-display text-[17px] font-bold leading-tight">{preset.label}</span>
+          {(away || target) && <span className="text-[13px] text-slate">{[away && away[0].toUpperCase() + away.slice(1), target && `goal ${target}`].filter(Boolean).join(" · ")}</span>}
+        </span>
+      </Link>
+    );
+  }
+  return (
+    <Link to={`${paths.onboarding}?step=2`} className="flex flex-col justify-center gap-1 rounded-[20px] border-[1.5px] border-dashed border-slate-400 bg-white p-5 text-navy hover:border-slate-500">
+      <span className="font-display text-[17px] font-bold">Add your test date</span>
+      <span className="text-[13px] text-slate">See a countdown to test day here.</span>
+    </Link>
+  );
+}
 
 export function GoalRing({ minutes, goal, size = 72 }: { minutes: number; goal: number; size?: number }) {
   const pct = Math.min(100, Math.round((minutes / Math.max(1, goal)) * 100));
