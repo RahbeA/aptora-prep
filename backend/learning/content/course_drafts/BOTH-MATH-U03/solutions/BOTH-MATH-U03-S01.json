@@ -1,0 +1,228 @@
+{
+  "unit_id": "BOTH-MATH-U03",
+  "skill_id": "BOTH-MATH-U03-S01",
+  "lesson_slug": "both-math-solving-a-system-of-two-linear-equations",
+  "questions": [
+    {
+      "slug": "both-math-u03-s01-check-two-lines",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "3x - 2 = -x + 10, so 4x = 12, x = 3, y = 7."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "3x - 2 = -x + 10, so 4x = 12, x = 3, y = 7."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s01-check-solutions",
+      "key": {
+        "pairs": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "work": "Add equations: x = (13+5)/2 = 9, y = 4; x = (13-5)/2 = 4, y = 9; x = (5+13)/2 = 9, y = -4."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "work": "Add each pair: 2x = 18 gives (9, 4); 2x = 8 gives (4, 9); 2x = 18 with x - y = 13 gives (9, -4)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s01-check-add-tap",
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "arithmetic_error"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "2x + 4x = 6x and 11 + 1 = 12, so 6x = 12 and x = 2."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "2x + 4x = 6x and 11 + 1 = 12, so 6x = 12 and x = 2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s01-check-sub-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "3 multiplies the -1 too: 12y - 3 + 2y = 25, so 14y = 28 and y = 2",
+        "trap": "distribution_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "3(4y - 1) = 12y - 3, so 14y - 3 = 25, 14y = 28, y = 2 and x = 7."
+        },
+        "work": "Step 0 is right. Step 1 fails to distribute the 3 to the -1."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "3(4y - 1) = 12y - 3, so 14y - 3 = 25, 14y = 28, y = 2 (and x = 7)."
+        },
+        "work": "The 3 was not distributed to the -1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s01-mastery-sum",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Subtract: 2x = 4 so x = 2; then 6 + 2y = 0 so y = -3; x + y = -1."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Subtract: 2x = 4, x = 2. Then 6 + 2y = 0, y = -3. x + y = -1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s01-mastery-equal-y",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "4x - 9 = x + 3, so x = 4 and y = 7."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "4x - 9 = x + 3, so 3x = 12, x = 4, y = 7."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s01-mastery-scale",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Double the first and multiply the second by 5: 8x + 10y = 14 and 15x - 10y = 55; add: 23x = 69, x = 3 (y = -1)."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Multiply the first by 2 and the second by 5: 8x + 10y = 14 and 15x - 10y = 55. Add: 23x = 69, x = 3 (y = -1)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s01-mastery-find-b",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "k = -3(3) + 17 = 8; then 8 = 2(3) + b so b = 2."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "k = -3(3) + 17 = 8. Then 8 = 2(3) + b, so b = 2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s01-mastery-difference",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Triple the first: 3x + 12y = -27; subtract the second: 14y = -56, y = -4; x = -9 + 16 = 7; x - y = 11."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "x = -9 - 4y; 3(-9 - 4y) - 2y = 29 gives -14y = 56, y = -4, x = 7. x - y = 11."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s01-mastery-shortcut",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Add: 4x + 4y = 28, so x + y = 7."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Add the equations: 4x + 4y = 28, so x + y = 7."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s01-mastery-x-spr",
+      "key": [
+        "4"
+      ],
+      "solver_a": {
+        "answer": "4",
+        "work": "Double the second: 4x + 14y = 2; subtract from the first: -11y = 11, y = -1; 4x = 16, x = 4."
+      },
+      "solver_b": {
+        "answer": "4",
+        "work": "Double the second: 4x + 14y = 2. Subtract from the first: -11y = 11, y = -1. Then 4x - 3 = 13, x = 4."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
