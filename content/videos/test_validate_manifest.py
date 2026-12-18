@@ -251,12 +251,12 @@ class ManifestCorruption(unittest.TestCase):
         self.assertCaught("status is empty; a row with no spec yet is status=planned")
 
     def test_planned_with_spec_path(self):
-        self.row("ACT-ENG-U00-S01-EXP-01")["spec_path"] = "content/videos/specs/ACT-ENG-U00-S01-EXP-01.md"
+        self.row("SAT-RW-U00-S01-EXP-01")["spec_path"] = "content/videos/specs/SAT-RW-U00-S01-EXP-01.md"
         self.save()
         self.assertCaught("a planned row (no spec yet) has an empty spec_path")
 
     def test_spec_ready_needs_spec_path(self):
-        r = self.row("ACT-ENG-U00-S01-EXP-01")
+        r = self.row("SAT-RW-U00-S01-EXP-01")
         r["status"], r["updated_at"] = "spec_ready", "2026-12-20"
         self.save()
         self.assertCaught("status spec_ready needs a spec_path")
@@ -289,6 +289,19 @@ class ManifestCorruption(unittest.TestCase):
         self.save()
         self.assertCaught("title has an em dash")
 
+    def test_title_en_dash_and_double_hyphen(self):
+        self.row("ACT-ENG-U00-S01-EXP-01")["title"] = "Pacing \u2013 the basics"
+        self.row("ACT-ENG-U00-S02-EXP-01")["title"] = "Pacing -- the basics"
+        self.save()
+        self.assertCaught("title has an en dash", "title has a double hyphen (--)")
+
+    def test_retired_without_spec_passes(self):
+        r = self.row("SAT-RW-U00-S01-EXP-01")
+        r["status"], r["updated_at"] = "retired", "2026-12-20"
+        self.save()
+        # (coverage then reports the skill's missing EXP, as it should; the row itself is fine)
+        self.assertEqual([e for e in self.errors() if "SAT-RW-U00-S01-EXP-01" in e], [])
+
     def test_title_too_long(self):
         self.row("ACT-ENG-U00-S01-EXP-01")["title"] = "x" * 70
         self.save()
@@ -318,24 +331,54 @@ class ManifestCorruption(unittest.TestCase):
 
     # ---- specs ----
     def test_valid_spec_passes(self):
-        r = self.row("ACT-ENG-U90-STRAT-01")
+        r = self.row("SAT-RW-U90-STRAT-01")
         self.spec_ready(r)
         self.write_spec(r)
         self.save()
         self.assertEqual(self.errors(), [])
 
-    def test_spec_path_missing_file(self):
-        self.spec_ready(self.row("ACT-ENG-U90-STRAT-01"))
+    def test_spec_dashes(self):
+        r = self.row("SAT-RW-U90-STRAT-01")
+        self.spec_ready(r)
+        text = SPEC.format(skills=", ".join(r["skill_ids"].split(";")), **r)
+        self.write_spec(r, text.replace("## Goal\n", "## Goal\nPace \u2013 then check -- then &mdash; go.\n\n| a | b |\n|---|---|\n| 1 | 2 |\n"))
         self.save()
-        self.assertCaught("spec_path content/videos/specs/ACT-ENG-U90-STRAT-01.md doesn't exist")
+        self.assertCaught("has an en dash", "has a double hyphen (--)", "has &mdash;")
+        self.assertNotIn("table", " ".join(self.errors()))
+
+    def test_key_letters_skewed(self):
+        r = self.row("SAT-RW-U90-STRAT-01")
+        self.spec_ready(r)
+        text = SPEC.format(skills=", ".join(r["skill_ids"].split(";")), **r)
+        self.write_spec(r, text.replace("## Practice prompt\n", "## Practice prompt\n" + "Answer: A\n" * 8))
+        self.save()
+        self.assertCaught("specs (RW): A is the key for 100% of 8 keyed answers", "specs (RW): B is the key for 0%")
+
+    def test_key_letters_balanced_pass(self):
+        r = self.row("SAT-RW-U90-STRAT-01")
+        self.spec_ready(r)
+        text = SPEC.format(skills=", ".join(r["skill_ids"].split(";")), **r)
+        self.write_spec(r, text.replace("## Practice prompt\n", "## Practice prompt\n" + "- Answer: A (x)\nAnswer: B.\nAnswer (revealed in the lesson): C\nAnswer: D\n" * 2))
+        self.save()
+        self.assertEqual(self.errors(), [])
+
+    def test_priority_compared_as_number(self):
+        import validate_manifest as vm
+        self.assertLess(vm._int("2"), vm._int("10"))
+        self.assertEqual(vm._int("x"), 99)
+
+    def test_spec_path_missing_file(self):
+        self.spec_ready(self.row("SAT-RW-U90-STRAT-01"))
+        self.save()
+        self.assertCaught("spec_path content/videos/specs/SAT-RW-U90-STRAT-01.md doesn't exist")
 
     def test_spec_without_row(self):
-        r = self.row("ACT-ENG-U90-STRAT-01")
+        r = self.row("SAT-RW-U90-STRAT-01")
         self.write_spec(r)  # the row still has no spec_path
-        self.assertCaught("specs/ACT-ENG-U90-STRAT-01.md: has 0 manifest rows pointing to it")
+        self.assertCaught("specs/SAT-RW-U90-STRAT-01.md: has 0 manifest rows pointing to it")
 
     def test_spec_headings_out_of_order(self):
-        r = self.row("ACT-ENG-U90-STRAT-01")
+        r = self.row("SAT-RW-U90-STRAT-01")
         self.spec_ready(r)
         text = SPEC.format(skills=", ".join(r["skill_ids"].split(";")), **r)
         text = text.replace("## Goal", "## TEMP").replace("## Concepts", "## Goal").replace("## TEMP", "## Concepts")
@@ -344,14 +387,14 @@ class ManifestCorruption(unittest.TestCase):
         self.assertCaught("headings are")
 
     def test_spec_front_matter_mismatch(self):
-        r = self.row("ACT-ENG-U90-STRAT-01")
+        r = self.row("SAT-RW-U90-STRAT-01")
         self.spec_ready(r)
         self.write_spec(r, SPEC.format(skills=", ".join(r["skill_ids"].split(";")), **{**r, "priority": "2"}))
         self.save()
-        self.assertCaught("priority is '2' but the manifest says '1'")
+        self.assertCaught("priority is '2' but the manifest says '3'")
 
     def test_spec_unknown_trap_code(self):
-        r = self.row("ACT-ENG-U90-STRAT-01")
+        r = self.row("SAT-RW-U90-STRAT-01")
         self.spec_ready(r)
         self.write_spec(r, SPEC.format(skills=", ".join(r["skill_ids"].split(";")), **r).replace(
             "`wrong_quantity`", "`made_up_trap`"))

@@ -67,6 +67,37 @@ class DatabaseProviderTests(TestCase):
         finally:
             content.SOURCE = "db"
 
+    def test_partial_load_before_the_crosswalk_falls_back_to_the_fixtures(self):
+        """Between import_course_map and apply_skill_crosswalk every map_skill is null: the database would tag
+        nothing, so the fixtures stay the source (and a warning says why) until the crosswalk has run."""
+        Question.all_objects.update(map_skill=None)
+        content.clear_cache()
+        with self.assertLogs("knowledge.content", level="WARNING") as logs:
+            self.assertIsInstance(content.provider(), content.FixtureProvider)
+        self.assertIn("apply_skill_crosswalk", logs.output[0])
+        call_command("apply_skill_crosswalk", verbosity=0, stdout=StringIO())
+        content.clear_cache()
+        self.assertIsInstance(content.provider(), content.DatabaseProvider)
+
+    def test_one_untagged_mapped_question_is_enough_to_fall_back(self):
+        q = Question.all_objects.filter(form_section__form__code="A01").first()
+        Question.all_objects.filter(pk=q.pk).update(map_skill=None)
+        self.assertFalse(content.DatabaseProvider.available())
+
+    def test_an_unknown_map_skill_is_looked_up_once(self):
+        q = Question.objects.filter(form_section__form__code="A01").first()
+        self.db.question_tags(q)  # load the provider's maps
+        self.db._codes_by_id.pop(q.map_skill_id)
+        with self.assertNumQueries(1):
+            self.db.question_tags(q)
+        with self.assertNumQueries(0):
+            self.db.question_tags(q)
+        q.map_skill_id = 10**9  # a skill id that doesn't exist: the miss is remembered too
+        with self.assertNumQueries(1):
+            self.assertIsNone(self.db.question_tags(q))
+        with self.assertNumQueries(0):
+            self.assertIsNone(self.db.question_tags(q))
+
     def test_skills_match_the_course_map(self):
         self.assertEqual(self.db.skills, self.fx.skills)
         self.assertEqual(len(self.db.skills), 271)
