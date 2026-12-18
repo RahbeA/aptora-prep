@@ -12,7 +12,7 @@ const STEPS = 4;
 const EXAMS: { value: ExamGoal; name: string; desc: string }[] = [
   { value: "sat", name: "SAT", desc: "Digital SAT · Reading and Writing, Math" },
   { value: "act", name: "ACT", desc: "English, Math, Reading, Science" },
-  { value: "both", name: "Both", desc: "Shared skills count toward both. You'll choose which diagnostic to take first." },
+  { value: "both", name: "Both", desc: "Prepare for both. You'll choose which diagnostic to take first." },
   { value: "unsure", name: "Not sure yet", desc: "You'll choose a diagnostic first. You can switch later." },
 ];
 const MINUTES = [[15, "Light"], [30, "Recommended"], [45, "Focused"], [60, "Intensive"]] as const;
@@ -21,7 +21,7 @@ const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Satu
 
 const ACE: Record<number, [AceMood, string, string]> = {
   1: ["idle", "Hi, I’m Ace. Let’s set up your plan. This takes about two minutes.", "Which test are you preparing for?"],
-  2: ["thinking", "Your test date sets the pace. Your target helps me choose what to focus on.", "When is your test, and what are you aiming for?"],
+  2: ["thinking", "Your test date sets your countdown. Your target gives you something to aim for.", "When is your test, and what are you aiming for?"],
   3: ["curious", "Short, regular sessions work better than long ones. Pick what you can keep up.", "When do you want to study?"],
   4: ["focused", "This tells me where to start, so you don’t spend time on skills you already know.", "Take the diagnostic"],
 };
@@ -243,9 +243,6 @@ function OnboardingFlow() {
                       <>That's about <strong>{Math.floor(weekly / 60)}h{weekly % 60 ? ` ${weekly % 60}m` : ""}</strong> a week.</>
                     ) : (
                       <strong className="text-red-600">Pick at least one day.</strong>
-                    )}
-                    {dayCount > 0 && p.test_date && (
-                      <> Your plan will pace the course to finish by <strong>{fmtDate(new Date(new Date(`${p.test_date}T12:00:00`).getTime() - 14 * 86_400_000).toISOString().slice(0, 10), { month: "short", day: "numeric" })}</strong>, leaving two weeks for practice tests.</>
                     )}
                   </p>
                 </div>
