@@ -328,3 +328,7 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · T3b · #74 · Desmos follow-ups: graph-only rows don't count as answers, panel stays on screen, graph saves when leaving mid-section.
 - 2026-12-18 · T3c · #83 · Graph saves up to 256 KB (413 above), the 200k state limit is now reachable, and an oversized graph shows an amber bar instead of wiping the last save.
 - 2026-12-18 · decision · — · The ACT score report shows the full answer key and explanations even though A01 can be retaken; accepted for launch (practice forms), revisit post-launch (orchestrator).
+- 2026-12-18 · C5 · #37 · Game catalog: all 13 games wired to skills (launch 3 first), distributing items tagged U04-S01 incl. Unicode minus, U04 Boss Level review opens.
+- 2026-12-18 · F8b · #77 · Scheduled-job edge fixes: digests stop cleanly when email is switched off mid-run, a failed report releases its claim, rehearsal runs use per-run PID files.
+- 2026-12-18 · decision · — · The tutor API is gated server-side behind a FEATURE_TUTOR setting (404 when off) for launch, not only hidden in the UI (orchestrator).
+- 2026-12-18 · decision · — · Lessons describe the SAT transitions question in our own words and never claim our reworded stem is what the real test says (orchestrator).
