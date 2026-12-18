@@ -108,3 +108,24 @@ test("a parent sees the Kentucky preset as TBC, with no day count, before the da
   await expect(line).toContainText("Kentucky state ACT, March 2027 (TBC)", { timeout: 60_000 });
   await expect(page.locator("main")).not.toContainText(/\d+\s*days? away/);
 });
+
+test("a Kentucky student can save the profile form without losing the preset", async ({ page }) => {
+  const csrf = async () => (await page.context().cookies()).find((c) => c.name === "csrftoken")?.value ?? "";
+  await login(page, "dx1.ky@aptora.test");
+  const set = await page.request.post("/api/learning/profile/", {
+    headers: { "X-CSRFToken": await csrf(), "Content-Type": "application/json" },
+    data: { exam: "act", target_score: 28, daily_minutes: 15, test_preset: "ky_state_2027" },
+  });
+  expect(set.ok()).toBe(true);
+
+  await page.goto("/app/profile"); // the study goal form (Account.tsx) that the Settings tabs link to
+  const dateSelect = page.getByTestId("settings-test-date");
+  await expect(dateSelect).toHaveValue("ky_state_2027");
+  await expect(dateSelect.locator("option:checked")).toHaveText("Kentucky state ACT, March 2027 (TBC)");
+  await page.getByLabel("Daily goal").selectOption("45");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByText("Changes saved")).toBeVisible();
+
+  const p = (await (await page.request.get("/api/learning/profile/")).json()).profile;
+  expect([p.test_preset, p.daily_minutes, p.test_date]).toEqual(["ky_state_2027", 45, null]);
+});

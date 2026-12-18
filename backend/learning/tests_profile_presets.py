@@ -169,8 +169,42 @@ class ProfilePresetTests(TestCase):
         dated = StudyProfile.objects.create(user=self.user, test_date=day)
         other = get_user_model().objects.create_user(username="nodate@aptora.test", email="nodate@aptora.test", password="Secret-pass-77")
         undated = StudyProfile.objects.create(user=other)
+        third = get_user_model().objects.create_user(username="offcal@aptora.test", email="offcal@aptora.test", password="Secret-pass-77")
+        off_calendar = StudyProfile.objects.create(user=third, test_date=date(2027, 2, 3))
         import_module("learning.migrations.0021_backfill_preset").backfill(apps, None)
         dated.refresh_from_db()
         undated.refresh_from_db()
         self.assertEqual(dated.test_preset, "national")
         self.assertEqual(undated.test_preset, "", "profiles with no date are left alone")
+        off_calendar.refresh_from_db()
+        self.assertEqual(off_calendar.test_preset, "", "a date on no national calendar isn't marked national")
+
+    def ky_student(self):
+        r = self.post(exam="act", lead_exam="act", target_score=28, daily_minutes=15, test_preset="ky_state_2027", finish=True)
+        self.assertEqual(r.status_code, 200, r.content)
+        return r.json()["profile"]
+
+    def test_settings_saves_that_send_the_date_back_keep_the_kentucky_preset(self):
+        # Settings sends test_date (null before the day is announced) without test_preset; that must not wipe the preset.
+        self.ky_student()
+        r = self.post(daily_minutes=45, test_date=None)
+        self.assertEqual(r.status_code, 200, r.content)
+        s = self.study()
+        self.assertEqual((s.daily_minutes, s.test_preset, s.test_date), (45, "ky_state_2027", None))
+
+    def test_once_the_kentucky_day_is_set_settings_can_still_save(self):
+        self.ky_student()
+        day = date(2027, 3, 9)
+        with patch.dict(test_dates.PRESETS["ky_state_2027"], {"date": day}):
+            body = self.client.get(URL).json()["profile"]
+            self.assertEqual(body["test_date"], day.isoformat(), "the profile reports the announced day")
+            # Settings echoes the preset's announced day back with no test_preset.
+            r = self.post(daily_minutes=30, test_date=day.isoformat())
+            self.assertEqual(r.status_code, 200, r.content)
+            s = self.study()
+            self.assertEqual((s.daily_minutes, s.test_preset, s.test_date), (30, "ky_state_2027", day))
+            self.assertEqual(self.post(daily_minutes=60, test_date=day.isoformat()).status_code, 200, "a second save also works")
+        # A real change to a national date still switches the preset.
+        nat = test_dates.upcoming("act", timezone.localdate())[0]
+        self.assertEqual(self.post(test_date=nat.isoformat()).status_code, 200)
+        self.assertEqual(self.study().test_preset, "national")

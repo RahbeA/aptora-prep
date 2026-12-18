@@ -95,7 +95,11 @@ class ProfileSerializer(serializers.ModelSerializer):
         """Keep test_preset and test_date consistent. A preset with no announced day stores no test_date."""
         preset = data.get("test_preset")
         if preset is None:  # an older client sending only test_date, or a change that doesn't touch the date
-            if "test_date" in data:
+            saved = getattr(self.instance, "test_preset", "")
+            if "test_date" in data and saved in PRESETS and data["test_date"] in (None, PRESETS[saved]["date"]):
+                # Sending back the date a preset already set (or none, before its day is announced) keeps the preset.
+                preset = data["test_preset"] = saved
+            elif "test_date" in data:
                 preset = data["test_preset"] = StudyProfile.TestPreset.NATIONAL if data["test_date"] else StudyProfile.TestPreset.NOT_BOOKED
             else:
                 # Revalidate the saved preset when the exam changes: the Kentucky ACT preset needs an ACT student.

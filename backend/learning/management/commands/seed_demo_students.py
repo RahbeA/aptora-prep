@@ -25,6 +25,7 @@ DEMO = [
     ("dx1.both@aptora.test", "Both", "student", "both", False),
     ("dx1.lead@aptora.test", "Lead", "student", "both", False),  # e2e: "ACT first" after a SAT setup
     ("dx1.sat@aptora.test", "Sat", "student", "sat", False),
+    ("dx1.ky@aptora.test", "Ky", "student", "act", True),  # e2e: Kentucky preset kept through a profile save
     ("dx1.parent@aptora.test", "Pat", "parent", None, False),
 ]
 
