@@ -232,8 +232,11 @@ class NotifyTests(TestCase):
     def test_after_the_first_100_no_founding_line(self):
         from django.core import mail
 
+        from .founding import assign
+
         for i in range(100):
-            WaitlistSignup.objects.create(first_name="F", email=f"f{i}@example.com", founding_100=True)
+            WaitlistSignup.objects.create(first_name="F", email=f"f{i}@example.com")
+        assign()
         self.post()
         confirm = next(m for m in mail.outbox if m.to == ["maya@example.com"])
         self.assertNotIn("first 100", confirm.body)
