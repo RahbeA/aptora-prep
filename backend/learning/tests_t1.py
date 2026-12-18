@@ -332,10 +332,12 @@ class GradedHookTests(TransactionTestCase):
             act_runner.submit_section(attempt, "english")
         self.assertEqual(calls, [("k", attempt.pk), ("test_complete", None)])
         attempt2, _ = act_runner.start(self.user, "A01", "math")
+        # Both apps fail (whether or not they're installed on this branch): logged, never raised.
         with patch("learning.hooks.apps.is_installed", return_value=True), \
+                patch.dict("sys.modules", {"knowledge.services": None, "analytics": None}), \
                 self.assertLogs("learning.hooks", "WARNING") as logs:
             act_runner.begin(attempt2)
-            act_runner.submit_section(attempt2, "math")  # knowledge / analytics aren't importable here: logged, not raised
+            act_runner.submit_section(attempt2, "math")
         self.assertEqual(Attempt.objects.get(pk=attempt2.pk).status, "submitted")
         self.assertTrue(all("Error" in line for line in logs.output))
 
