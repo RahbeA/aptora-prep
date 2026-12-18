@@ -1,6 +1,5 @@
 """#32 (T3) Desmos graph saves: the size limit at its edge, saves after grading, and other users."""
 import json
-import unittest
 
 from django.core.management import call_command
 from django.test import TestCase
@@ -12,11 +11,15 @@ from learning.tests import load_content, make_user
 BASE = "/api/learning/act-tests/"
 
 
+def compact(g):
+    return json.dumps(g, ensure_ascii=False, separators=(",", ":"))
+
+
 def graph_of(chars):
-    """A dict whose JSON is exactly `chars` characters long."""
-    base = len(json.dumps({"x": ""}))
+    """A dict whose JSON, counted as the frame does (JSON.stringify: compact), is exactly `chars` characters."""
+    base = len(compact({"x": ""}))
     g = {"x": "y" * (chars - base)}
-    assert len(json.dumps(g)) == chars
+    assert len(compact(g)) == chars
     return g
 
 
@@ -43,14 +46,13 @@ class GraphEdgeTests(TestCase):
     def test_limit_in_the_runner_itself(self):
         """save_graph: exactly GRAPH_MAX_CHARS is kept, one more is refused (called directly, no HTTP)."""
         from learning.models import Attempt
-        from rest_framework.exceptions import ValidationError
 
         pk, qs = self.sitting()
         attempt = Attempt.objects.get(pk=pk)
         act_runner.save_graph(attempt, qs[0]["id"], graph_of(act_runner.GRAPH_MAX_CHARS))
-        self.assertEqual(len(json.dumps(Answer.objects.get(attempt_id=pk, question_id=qs[0]["id"]).response["desmos"])),
+        self.assertEqual(len(compact(Answer.objects.get(attempt_id=pk, question_id=qs[0]["id"]).response["desmos"])),
                          act_runner.GRAPH_MAX_CHARS)
-        with self.assertRaises(ValidationError):
+        with self.assertRaises(act_runner.GraphTooBig):
             act_runner.save_graph(attempt, qs[0]["id"], graph_of(act_runner.GRAPH_MAX_CHARS + 1))
 
     def test_a_small_graph_saves_over_http(self):
@@ -114,11 +116,8 @@ class SectionlessLessonTests(TestCase):
 
         load_content()
 
-    @unittest.expectedFailure
     def test_a_lesson_in_a_course_map_unit_without_a_section_loads(self):
-        """BUG: lesson_payload's new `math` fallback handles `section is None`, but the next line reads
-        `section.slug` for "course" (and `later` filters on that section), so such a lesson is a 500 before the
-        fallback can matter."""
+        """Was a 500: lesson_payload read `section.slug` when the unit had no legacy section. Fixed by #58."""
         from learning.models import Chapter, Domain, Lesson, StudyProfile
 
         user = make_user("sectionless@example.com")
