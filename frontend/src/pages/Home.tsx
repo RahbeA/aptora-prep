@@ -2,12 +2,14 @@ import { SiteFooter } from "../components/SiteFooter";
 import { SiteNav } from "../components/SiteNav";
 import { Hero } from "../components/home/Hero";
 import { HomeFAQ } from "../components/home/HomeFAQ";
-import { DailyPlan, Exams, FinalCTA, ForParents, HowItWorks, Mastery, Motivation, Testimonials } from "../components/home/Sections";
+import { KentuckyBanner } from "../components/home/KentuckyBanner";
+import { DailyPlan, Exams, FinalCTA, ForParents, HowItWorks, Mastery, Motivation, PricingSection } from "../components/home/Sections";
 
 export default function Home() {
   return (
     <>
       <SkipLink />
+      <KentuckyBanner />
       <SiteNav />
       <main id="main">
         <Hero />
@@ -17,7 +19,7 @@ export default function Home() {
         <DailyPlan />
         <Motivation />
         <ForParents />
-        <Testimonials />
+        <PricingSection />
         <HomeFAQ />
         <FinalCTA />
       </main>

@@ -8,7 +8,7 @@ export function WaitlistSection() {
         <div>
           <h2 id="waitlist-title" className="text-5xl font-extrabold leading-[1.02] tracking-[-0.025em] sm:text-6xl">Be part of the first Aptora class.</h2>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-300">
-            We're building a better way to prepare for the ACT and SAT. Join the waitlist to follow our progress and get the opportunity to access Aptora early.
+            We're building a better way to prepare for the ACT and SAT. Join the waitlist to follow our progress and get the opportunity to access Aptora early. The first 100 people on the list get Aptora Pro free, for good.
           </p>
           <Ace mood="wave" className="mt-6 hidden w-40 lg:block" />
         </div>

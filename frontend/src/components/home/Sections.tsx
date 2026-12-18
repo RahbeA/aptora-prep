@@ -1,18 +1,19 @@
-import { ArrowRight, Award, Check, Crosshair, Flame, Lock, MessageCircle, Route, Trophy, Zap } from "lucide-react";
+import { ArrowRight, Award, Check, Crosshair, Flame, Lock, RotateCcw, Route, Trophy, Zap } from "lucide-react";
 import { Link } from "react-router";
 import { paths } from "../../routes";
 import { Ace } from "../Ace";
 import { Eyebrow, Pips } from "../ui";
+import { PlanCards } from "./Plans";
 import { TryQuestion } from "./TryQuestion";
 
 const h2 = "font-display text-[clamp(32px,4vw,48px)] font-extrabold leading-[1.05] tracking-[-0.025em]";
 
 export function HowItWorks() {
   const steps = [
-    ["Diagnose", "A 30-minute diagnostic maps where you stand on every domain of the test you're taking."],
+    ["Diagnose", "A 30-minute ACT diagnostic, or a 36-minute SAT one, shows where you stand in each section."],
     ["Learn", "Short lessons with worked examples and checks along the way. You do something every few minutes."],
-    ["Practice", "Questions written in the style of the real exam, with explanations for every answer choice."],
-    ["Master", "A skill counts as mastered once you've answered it correctly across difficulty levels and over time."],
+    ["Practice", "Questions written in the style of the real exam, each with an explanation."],
+    ["Master", "A skill counts as mastered once you get hard questions on it right on two days at least a week apart."],
   ];
   return (
     <section id="how" className="wrap scroll-mt-16 py-24" aria-labelledby="how-title">
@@ -49,10 +50,10 @@ const exams = [
   {
     name: "ACT",
     to: paths.act,
-    meta: "English, Math, Reading, Science · Writing optional",
+    meta: "English, Math and Reading · Science and Writing optional",
     groups: [
       ["English and Reading", ["Production of Writing", "Conventions of Standard English", "Key Ideas and Details", "Craft and Structure"]],
-      ["Math and Science", ["Algebra and Functions", "Geometry and Statistics", "Interpretation of Data", "Scientific Investigation"]],
+      ["Math", ["Number and Quantity", "Algebra and Functions", "Geometry", "Statistics and Probability"]],
     ],
   },
 ] as const;
@@ -63,8 +64,8 @@ export function Exams() {
       <div className="wrap flex flex-col gap-10 py-24">
         <div className="max-w-[680px]">
           <Eyebrow>Two exams, one system</Eyebrow>
-          <h2 id="exams-title" className={`mt-3 ${h2}`}>Full courses for the SAT and the ACT.</h2>
-          <p className="lead mt-4">Skills that both tests share, like linear equations or comma rules, carry your mastery across. Skills that differ are taught separately.</p>
+          <h2 id="exams-title" className={`mt-3 ${h2}`}>Courses for the SAT and the ACT.</h2>
+          <p className="lead mt-4">Each course follows the sections of its test, broken into units and skills, so you always know which skill you're working on.</p>
         </div>
         <div className="flex flex-wrap gap-5">
           {exams.map((exam) => (
@@ -97,8 +98,8 @@ export function Exams() {
 
 const levels = [
   { name: "Familiar", filled: 1, color: "bg-blue", note: "Finished the lesson and passed its checks" },
-  { name: "Proficient", filled: 2, color: "bg-blue", note: "80% correct on medium questions" },
-  { name: "Mastered", filled: 3, color: "bg-navy", note: "Hard questions correct, again a week later" },
+  { name: "Proficient", filled: 2, color: "bg-blue", note: "8 of your last 10 medium or hard questions right" },
+  { name: "Mastered", filled: 3, color: "bg-navy", note: "Hard questions right, again a week later" },
 ];
 
 export function Mastery() {
@@ -107,7 +108,7 @@ export function Mastery() {
       <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-[18px]">
         <Eyebrow>Mastery, not minutes</Eyebrow>
         <h2 id="mastery-title" className={h2}>Watching a video doesn't count. Getting it right does.</h2>
-        <p className="lead">Each skill moves through three levels. You level up by answering questions you haven't seen before, at harder difficulties, days apart.</p>
+        <p className="lead">Each skill moves through three levels. You level up by getting harder questions right, on days apart.</p>
         <ul className="mt-2 flex flex-col">
           {levels.map((l, i) => (
             <li key={l.name} className={`flex items-center gap-3.5 py-3 ${i < levels.length - 1 ? "border-b border-line" : ""}`}>
@@ -125,9 +126,9 @@ export function Mastery() {
 
 export function DailyPlan() {
   const features = [
-    { Icon: Route, title: "Built around your test date", body: "Your plan paces the full course to finish two weeks before test day, leaving room for practice exams." },
-    { Icon: Crosshair, title: "Weak skills come first", body: "Missed questions feed back into the plan. Skills you keep missing return as review, spaced out over days." },
-    { Icon: MessageCircle, title: "Ace explains your mistakes", body: "Ask Ace, the AI tutor, why an answer was wrong. Ace walks you through it step by step and gives a hint before the answer." },
+    { Icon: Route, title: "Your next lesson, ready to go", body: "Today's plan picks up the next lesson in your course, so you never spend time deciding where to start." },
+    { Icon: Crosshair, title: "Practice on your weakest skill", body: "Your plan adds practice on the skill where your accuracy is lowest." },
+    { Icon: RotateCcw, title: "Mistakes come back", body: "Every question you miss goes to Mistake review. It clears once you get it right on two different days." },
   ];
   return (
     <section className="sheet-dark bg-navy text-white" aria-labelledby="plan-title">
@@ -135,7 +136,7 @@ export function DailyPlan() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-[720px]">
             <Eyebrow light>Personalized every day</Eyebrow>
-            <h2 id="plan-title" className={`mt-3 ${h2}`}>Open Aptora and your next 30 minutes are already planned.</h2>
+            <h2 id="plan-title" className={`mt-3 ${h2}`}>Open Aptora and today's plan is waiting.</h2>
           </div>
           <Ace mood="curious" onView="glance" dir={1} name="plan" className="size-[120px] shrink-0" />
         </div>
@@ -170,16 +171,16 @@ export function Motivation() {
             <span className="font-display text-[30px] font-extrabold text-navy">12 days</span>
           </span>
           <h3 className="text-[19px] font-bold">Daily streaks</h3>
-          <p className="text-[15px] leading-relaxed text-slate">Hit your daily minutes to keep it going. Earn a freeze for busy days.</p>
+          <p className="text-[15px] leading-relaxed text-slate">Hit your daily minutes to keep it going.</p>
         </div>
         <div className="flex flex-col gap-3 rounded-[18px] border border-line p-[22px]">
           <span className="flex flex-wrap gap-1.5">
-            {["Comma Splice Sprint", "Slope Shot", "Transition Match"].map((g) => (
+            {["Comma Splice Sprint", "Transition Match", "Beat Ace"].map((g) => (
               <span key={g} className="rounded-lg bg-sky px-[9px] py-[5px] text-xs font-semibold text-blue-deep">{g}</span>
             ))}
           </span>
-          <h3 className="text-[19px] font-bold">Mini-games tied to real skills</h3>
-          <p className="text-[15px] leading-relaxed text-slate">Three-minute rounds of grammar, mental math and graph reading. Every round counts toward mastery.</p>
+          <h3 className="text-[19px] font-bold">Games that drill test skills</h3>
+          <p className="text-[15px] leading-relaxed text-slate">Thirteen games, from 60-second grammar and math sprints to a kart race, plus a daily game.</p>
         </div>
         <div className="flex flex-col gap-3 rounded-[18px] border border-line p-[22px]">
           <span className="flex gap-2">
@@ -194,7 +195,7 @@ export function Motivation() {
             ))}
           </span>
           <h3 className="text-[19px] font-bold">Achievements for real milestones</h3>
-          <p className="text-[15px] leading-relaxed text-slate">Badges for mastering a domain, finishing a practice test, or a 30-day streak.</p>
+          <p className="text-[15px] leading-relaxed text-slate">Badges for mastering a domain, clearing ten mistakes, or a 30-day streak.</p>
         </div>
       </div>
     </section>
@@ -202,8 +203,8 @@ export function Motivation() {
 }
 
 export function ForParents() {
-  const shared = ["Weekly study time", "Course and skill progress", "Practice test results", "Goals and streaks"];
-  const kept = ["Ace tutor conversations", "Notes and bookmarks", "Individual answers", "Anything the student turns off"];
+  const shared = ["Study time and streaks", "Course and skill progress", "Diagnostic results", "Goals and milestones"];
+  const kept = ["Notes and bookmarks", "Individual answers", "Anything the student turns off"];
   return (
     <section id="parents" className="scroll-mt-16 bg-sky" aria-labelledby="parents-title">
       <div className="wrap flex flex-wrap items-center gap-14 py-24">
@@ -213,7 +214,7 @@ export function ForParents() {
             <Eyebrow>For parents</Eyebrow>
           </div>
           <h2 id="parents-title" className={h2}>See the progress without hovering over it.</h2>
-          <p className="lead">Parents connect to a student's account only after the student accepts. You get a weekly summary of study time, progress and areas that need attention.</p>
+          <p className="lead">Parents connect to a student's account only after the student accepts, and see only the areas the student chooses to share. Connected parents get a weekly email summary.</p>
           <Link to={`${paths.signup}?role=parent`} className="btn btn-secondary mt-2 self-start">Create a parent account</Link>
           <Link to={paths.parents} className="inline-flex items-center gap-1.5 self-start text-[15px] font-semibold text-blue-deep hover:text-[#1d54d0]">
             More for parents
@@ -249,27 +250,15 @@ export function ForParents() {
   );
 }
 
-// TODO before launch: replace with real quotes from pilot students (with permission).
-const quotes = [
-  ["I finally know why I keep missing transition questions. The skill map made it obvious.", "Maya, junior · SAT"],
-  ["The daily plan means I don't spend 20 minutes deciding what to study.", "Andre, senior · ACT"],
-  ["I get a short Sunday email and that's all I need. No nagging required.", "Priya's mom · Parent"],
-];
-
-export function Testimonials() {
+export function PricingSection() {
   return (
-    <section className="wrap flex flex-col gap-9 py-24" aria-labelledby="quotes-title">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <h2 id="quotes-title" className={`${h2} max-w-[620px]`}>From students in our early pilot.</h2>
-        <span className="font-mono text-xs text-slate-400">Placeholder quotes · replace before launch</span>
-      </div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-4">
-        {quotes.map(([quote, who]) => (
-          <figure key={who} className="flex flex-col gap-[18px] rounded-[18px] border border-line p-6">
-            <blockquote className="font-display text-xl font-medium leading-snug">"{quote}"</blockquote>
-            <figcaption className="text-sm text-slate">{who}</figcaption>
-          </figure>
-        ))}
+    <section id="pricing" className="scroll-mt-16" aria-labelledby="pricing-title">
+      <div className="wrap flex flex-col gap-9 py-24">
+        <div className="max-w-[680px]">
+          <Eyebrow>Pricing</Eyebrow>
+          <h2 id="pricing-title" className={`mt-3 ${h2}`}>Start free. Go Pro for $25 a month.</h2>
+        </div>
+        <PlanCards headingLevel={3} />
       </div>
     </section>
   );
@@ -281,7 +270,7 @@ export function FinalCTA() {
       <div className="sheet-light mx-auto flex max-w-[1152px] flex-wrap items-center gap-8 rounded-3xl bg-blue-deep px-[clamp(24px,5vw,64px)] py-14 text-white">
         <div className="flex flex-[1_1_420px] flex-col gap-3.5">
           <h2 className={h2}>Find out where you stand in about 30 minutes.</h2>
-          <p className="text-lg leading-relaxed text-blue-100">Take the free diagnostic and get a study plan built for your test date.</p>
+          <p className="text-lg leading-relaxed text-blue-100">Take the free diagnostic and get a daily plan for what to study next.</p>
           <div className="mt-2 flex flex-wrap gap-3">
             <Link to={paths.signup} className="btn min-h-[52px] bg-white px-6 text-[17px] font-bold text-navy shadow-[0_3px_0_#1b46a8] hover:bg-sky">
               Create a free account

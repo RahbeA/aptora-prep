@@ -1,3 +1,4 @@
+import { posts } from "./content/blog";
 import { diagnostics } from "./diagnostics";
 
 /**
@@ -159,22 +160,60 @@ export type PageMeta = {
   /** Keep the page out of search results. */
   noindex?: boolean;
 };
+const waitlistDescription =
+  "Aptora is an upcoming ACT and SAT study platform with structured courses, online practice questions and progress tracking. Join the waitlist for early access.";
+
+/**
+ * Every pre-rendered page needs its own description. The build fails if one is missing or shared,
+ * unless the page sets `canonical` to another page (see scripts/page-meta-check.mjs).
+ * Canonical paths never end in "/" (except the homepage): see docs/BUILD_STATUS.md, cross-lane requests.
+ */
 export const pageMeta: Record<string, PageMeta> = {
   ...(LAUNCHED
-    ? {}
-    : {
+    ? {
         [paths.home]: {
           description:
-            "Aptora is an upcoming ACT and SAT study platform with structured courses, online practice questions and progress tracking. Join the waitlist for early access.",
+            "ACT and SAT prep that teaches each skill with a lesson, then tracks it to mastery. Start with a free diagnostic. Free plan, or Pro at $25 a month.",
         },
-        // Until launch /waitlist duplicates "/", and the new homepage is only a preview.
         [paths.waitlist]: {
-          canonical: paths.home,
-          description:
-            "Aptora is an upcoming ACT and SAT study platform with structured courses, online practice questions and progress tracking. Join the waitlist for early access.",
+          description: "Join the Aptora waitlist for news about ACT and SAT prep. The first 100 people on the list get Aptora Pro free, for good.",
         },
-        [paths.homePreview]: { noindex: true },
+      }
+    : {
+        [paths.home]: { description: waitlistDescription },
+        // Until launch /waitlist duplicates "/", and the new homepage is only a preview.
+        [paths.waitlist]: { canonical: paths.home, description: waitlistDescription },
+        [paths.homePreview]: {
+          noindex: true,
+          description: "A preview of Aptora's next homepage: ACT and SAT prep with lessons, practice, mastery tracking and a daily plan.",
+        },
       }),
+  [paths.sat]: {
+    description: "Aptora's SAT course covers Reading and Writing and Math, organized by the skills the digital SAT tests, with lessons, practice and mastery tracking.",
+  },
+  [paths.act]: {
+    description: "Aptora's ACT course covers English, Math and Reading, organized by the skills the ACT tests, with lessons, practice and mastery tracking.",
+  },
+  [paths.pricing]: {
+    description: "Aptora pricing: a Free plan, and Pro at $25 a month with your price locked in. The first 100 people on the waitlist get Pro free, for good.",
+  },
+  [paths.parents]: {
+    description: "How parents follow a student's ACT or SAT prep on Aptora: a free parent account, sharing the student controls, and weekly email summaries.",
+  },
+  [paths.about]: {
+    description: "Why we built Aptora: ACT and SAT prep that teaches the concept before the questions and measures mastery honestly. Meet Ace, our mascot.",
+  },
+  [paths.faq]: {
+    description: "Answers to common questions about Aptora: how the daily plan works, ACT and SAT coverage, student and parent accounts, and practice questions.",
+  },
+  [paths.terms]: { description: "The terms of service for using Aptora, the ACT and SAT prep platform." },
+  [paths.privacy]: { description: "How Aptora collects, uses and protects the data of students and parents who use the platform." },
+  [paths.contact]: { description: "Get in touch with the Aptora team about ACT and SAT prep, your account, or anything else." },
+  [paths.maintenance]: { description: "Aptora is down for maintenance and will be back shortly." },
+  [paths.blog]: {
+    description: "ACT and SAT study tips from the Aptora team: choosing a test, reading and writing, math, study habits, test day and advice for parents.",
+  },
+  ...Object.fromEntries(posts.map((p) => [paths.blogPost(p.slug), { description: p.excerpt }])),
   [paths.diagnostics]: {
     description: "Free 10-question diagnostics in math, English, reading and science. Find your strengths and weak spots in minutes.",
   },
