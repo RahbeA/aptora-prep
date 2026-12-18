@@ -10,7 +10,7 @@ const falseClaims: RegExp[] = [
   /\btrial\b/i, /\bFamily\b/, /\bPremium\b/, /\bAI tutor\b/i, /\btutor (conversations|chats)\b/i, /\bhint at a time\b/i,
   /\bcarry (your )?mastery\b/i, /\bcount toward both\b/i, /\bfirst unit of every course\b/i, /\b20 practice questions\b/i,
   /\bsecond example\b/i, /\b188\b/, /\b3,400\+/, /\b2,800\+/, /\bretake section tests\b/i, /\bis on track\b/i,
-  /\bnext week's plan\b/i, /\bAptora username\b/i, /\bMost students choose\b/i, /\brefund/i, /\$19\b|\$29\b/,
+  /\bnext week's plan\b/i, /\ball four sections\b/i, /\bdomain-level results\b/i, /\bfull-length practice exams\b/i, /\bScience passages in the real format\b/i, /\bAptora username\b/i, /\bMost students choose\b/i, /\brefund/i, /\$19\b|\$29\b/,
 ];
 
 /** Every text node in the body, joined with spaces so words in neighbouring elements stay apart (textContent
