@@ -9,6 +9,7 @@
 (function () {
   "use strict";
   var NS = "aptora-desmos";
+  var PRESET = "aptora-preset-";
   var VERSION = "v1.11";
   var MAX_STATE = 200000; // characters of JSON; a bigger graph isn't saved
   var origin = window.location.origin;
@@ -89,7 +90,16 @@
 
   function applyPreset() {
     if (!preset) return;
-    if (Array.isArray(preset.expressions) && preset.expressions.length) calc.setExpressions(preset.expressions);
+    if (Array.isArray(preset.expressions) && preset.expressions.length) {
+      // Preset lines get ids of their own, so checks can tell them from the student's work.
+      calc.setExpressions(
+        preset.expressions.map(function (e, i) {
+          var o = { id: PRESET + i, latex: String(e.latex || "") };
+          if (e.color) o.color = e.color;
+          return o;
+        })
+      );
+    }
     var v = preset.viewport;
     if (v && typeof v.xmin === "number") calc.setMathBounds({ left: v.xmin, right: v.xmax, bottom: v.ymin, top: v.ymax });
   }
@@ -178,46 +188,140 @@
     var helpers = latexes.map(function (l) {
       return calc.HelperExpression({ latex: l });
     });
-    // Helpers evaluate asynchronously; give them a moment, then read.
-    setTimeout(function () {
-      done(
-        helpers.map(function (h) {
-          var v = h.numericValue;
-          return typeof v === "number" && isFinite(v) ? v : null;
-        })
-      );
-    }, 400);
+    var read = function () {
+      return helpers.map(function (h) {
+        var v = h.numericValue;
+        return typeof v === "number" && isFinite(v) ? v : null;
+      });
+    };
+    // Helpers evaluate asynchronously, and later than usual while the graph is busy: poll until every value
+    // is in (or 2.5 s pass; expressions with no number, like a line's ".x", never fill in).
+    var started = Date.now();
+    (function poll() {
+      var v = read();
+      var waited = Date.now() - started;
+      if (waited >= 2500 || (waited >= 300 && v.every(function (n) { return n !== null; }))) return done(v);
+      setTimeout(poll, 100);
+    })();
   }
 
   function near(a, b, tol) {
     return a !== null && Math.abs(a - b) <= tol;
   }
 
+  // Put numbers in for x and y (the variables, not letters inside commands like \max or \exp).
+  function subst(latex, x, y) {
+    return latex.replace(/\\[a-zA-Z]+|[xy](?!_)/g, function (t) {
+      if (t.charAt(0) === "\\") return t;
+      return "\\left(" + String(t === "x" ? x : y) + "\\right)";
+    });
+  }
+
+  // "a=b" -> ["a", "b"]; anything without exactly one "=" (or with an inequality) -> null.
+  function sides(latex) {
+    if (/\\(?:le|ge|leq|geq|lt|gt)(?![a-zA-Z])|<|>/.test(latex)) return null; // not \left
+    var parts = latex.split("=");
+    return parts.length === 2 && parts[0].trim() && parts[1].trim() ? parts : null;
+  }
+
+  function studentWork() {
+    return calc.getExpressions().filter(function (e) {
+      return e.type === "expression" && typeof e.latex === "string" && e.latex.trim() && String(e.id || "").indexOf(PRESET) !== 0;
+    });
+  }
+
+  var XS = [-1.7, -0.6, 0.45, 1.3, 2.2];
+  var YS = [0.8, -1.3, 1.9, -0.4, 2.7];
+
+  // Equal at every sample (relative tolerance), or, for equations, proportional (k * answer, k not 0).
+  function sameValues(a, b, proportional) {
+    var k = null;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] === null || b[i] === null) return false;
+      if (!proportional) {
+        if (Math.abs(a[i] - b[i]) > 1e-6 * Math.max(1, Math.abs(b[i]))) return false;
+      } else if (Math.abs(b[i]) < 1e-9) {
+        if (Math.abs(a[i]) > 1e-6) return false;
+      } else {
+        var r = a[i] / b[i];
+        if (k === null) k = r;
+        if (Math.abs(k) < 1e-9 || Math.abs(r - k) > 1e-6 * Math.max(1, Math.abs(k))) return false;
+      }
+    }
+    return true;
+  }
+
+  // Lesson checks read the student's own expressions (not the preset ones):
+  //   point {x, y}: a point the student typed is at (x, y), or two of their equations both pass through it
+  //   value {equals} (or {latex, equals}): one of their expressions evaluates to the number
+  //   expression {latex}: one of their expressions is the same function (y = ...) or the same equation
   function runCheck(id, check) {
     if (!calc || kind !== "graphing" || !check) return post("checked", { id: id, ok: false });
     var tol = typeof check.tol === "number" ? check.tol : 0.01;
-    var exprs = calc.getExpressions().filter(function (e) {
-      return e.type === "expression" && typeof e.latex === "string" && e.latex.trim();
+    var mine = studentWork().map(function (e) {
+      return e.latex;
     });
+    var done = function (ok) {
+      post("checked", { id: id, ok: !!ok });
+    };
     if (check.kind === "point") {
-      // Passes when one of the student's expressions is a point at (x, y).
+      var x = Number(check.x), y = Number(check.y);
       var lat = [];
-      exprs.forEach(function (e) {
-        lat.push("\\left(" + e.latex + "\\right).x", "\\left(" + e.latex + "\\right).y");
+      mine.forEach(function (l) {
+        var sd = sides(l);
+        // A typed point gives its .x and .y; an equation gives lhs - rhs at (x, y). One number is left blank.
+        lat.push(sd ? "0" : "\\left(" + l + "\\right).x", sd ? "0" : "\\left(" + l + "\\right).y");
+        lat.push(sd ? "\\left(" + subst(sd[0], x, y) + "\\right)-\\left(" + subst(sd[1], x, y) + "\\right)" : "0");
       });
-      if (!lat.length) return post("checked", { id: id, ok: false });
+      if (!lat.length) return done(false);
       helperValues(lat, function (v) {
-        var ok = false;
-        for (var i = 0; i < v.length; i += 2) if (near(v[i], check.x, tol) && near(v[i + 1], check.y, tol)) ok = true;
-        post("checked", { id: id, ok: ok });
+        var through = 0;
+        for (var i = 0; i < v.length; i += 3) {
+          var eq = sides(mine[i / 3]);
+          if (!eq && near(v[i], x, tol) && near(v[i + 1], y, tol)) return done(true);
+          if (eq && v[i + 2] !== null && Math.abs(v[i + 2]) <= tol) through++;
+        }
+        done(through >= 2);
       });
     } else if (check.kind === "value") {
-      // Passes when the expression (e.g. a variable the student defined) evaluates to `equals`.
-      helperValues([String(check.latex || "")], function (v) {
-        post("checked", { id: id, ok: near(v[0], check.equals, tol) });
+      var want = Number(check.equals);
+      var list = check.latex ? [String(check.latex)] : mine.filter(function (l) { return !sides(l); });
+      if (!list.length) return done(false);
+      helperValues(list, function (v) {
+        done(v.some(function (n) { return near(n, want, tol); }));
+      });
+    } else if (check.kind === "expression") {
+      var ans = String(check.latex || "");
+      var aSides = sides(ans);
+      var lats = [], cands = [];
+      var sample = function (expr, eq) {
+        for (var i = 0; i < XS.length; i++) lats.push(eq ? "\\left(" + subst(eq[0], XS[i], YS[i]) + "\\right)-\\left(" + subst(eq[1], XS[i], YS[i]) + "\\right)" : subst(expr, XS[i], 0));
+      };
+      if (aSides) sample(null, aSides);
+      else sample(ans, null);
+      mine.forEach(function (l) {
+        var sd = sides(l);
+        if (aSides) {
+          if (!sd) return;
+          cands.push(l);
+          sample(null, sd);
+        } else {
+          // A function answer: the student writes y = ... (or just the expression in x).
+          var rhs = sd ? (/^\s*y\s*$/.test(sd[0]) ? sd[1] : /^\s*y\s*$/.test(sd[1]) ? sd[0] : null) : l;
+          if (rhs === null) return;
+          cands.push(l);
+          sample(rhs, null);
+        }
+      });
+      if (!cands.length) return done(false);
+      helperValues(lats, function (v) {
+        var n = XS.length;
+        var ref = v.slice(0, n);
+        for (var c = 1; c <= cands.length; c++) if (sameValues(v.slice(c * n, c * n + n), ref, !!aSides)) return done(true);
+        done(false);
       });
     } else {
-      post("checked", { id: id, ok: false });
+      done(false);
     }
   }
 
