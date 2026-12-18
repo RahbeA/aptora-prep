@@ -132,3 +132,40 @@ class DeactivatedLoginTests(TestCase):
         self.deactivate()
         User.objects.filter(pk=self.user.pk).update(is_active=True)
         self.assertEqual(self.post("/api/auth/login/", email="closed@example.com", password=STRONG, remember=True).status_code, 200)
+
+
+class UnderThirteenClosureSessionTests(TestCase):
+    """#66: the under-13 answer signs the account out everywhere, and only that account."""
+
+    def login(self, email):
+        c = APIClient()
+        r = c.post("/api/auth/login/", {"email": email, "password": STRONG, "remember": True}, format="json")
+        self.assertEqual(r.status_code, 200, r.content)
+        return c
+
+    def setUp(self):
+        cache.clear()
+        for email in ("kid@example.com", "bystander@example.com"):
+            u = User.objects.create_user(email, email, STRONG, first_name="K")
+            Profile.objects.create(user=u, role="student", grade="11th", email_verified=True)
+        self.kid = User.objects.get(email="kid@example.com")
+
+    def test_three_devices_all_signed_out_and_another_account_untouched(self):
+        from django.contrib.sessions.models import Session
+
+        devices = [self.login("kid@example.com") for _ in range(3)]
+        bystander = self.login("bystander@example.com")
+        year = datetime.date.today().year
+        r = devices[0].post("/api/auth/details/", {"birth_month": 2, "birth_year": year - 12, "agree": True}, format="json")
+        self.assertEqual((r.status_code, r.json()["code"]), (403, "under_13_closed"))
+        for c in devices:
+            self.assertIsNone(c.get("/api/auth/me/").json()["user"])
+        self.assertIsNotNone(bystander.get("/api/auth/me/").json()["user"])
+        owners = [s.get_decoded().get("_auth_user_id") for s in Session.objects.all()]
+        self.assertNotIn(str(self.kid.pk), owners)
+        self.assertIn(str(User.objects.get(email="bystander@example.com").pk), owners)
+        # And it can't simply sign back in.
+        again = APIClient().post("/api/auth/login/", {"email": "kid@example.com", "password": STRONG}, format="json")
+        self.assertNotEqual(again.status_code, 200)
+        self.kid.refresh_from_db()
+        self.assertFalse(self.kid.is_active)

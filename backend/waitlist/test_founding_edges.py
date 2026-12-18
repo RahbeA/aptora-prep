@@ -3,7 +3,7 @@ import datetime as dt
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import AnonymousUser
-from django.test import TestCase
+from django.test import TestCase, override_settings
 
 from accounts.entitlements import has_pro, match_waitlist
 from accounts.models import Profile
@@ -73,10 +73,10 @@ class DeletedRowTests(TestCase):
         u = account("row2@example.com")
         match_waitlist(u)
         u.profile.refresh_from_db()
-        self.assertTrue(has_pro(u))
+        self.assertTrue(has_pro(User.objects.get(pk=u.pk)))  # a fresh load: the profile was updated in the database
         WaitlistSignup.objects.filter(email="row2@example.com").delete()
         u.profile.refresh_from_db()
-        self.assertTrue(has_pro(u))
+        self.assertTrue(has_pro(User.objects.get(pk=u.pk)))  # a fresh load: the profile was updated in the database
         self.assertEqual(FoundingSpot.objects.count(), 5)
         self.assertEqual(FoundingSpot.objects.filter(signup__isnull=True).count(), 1)
 
@@ -124,7 +124,7 @@ class HasProTests(TestCase):
         match_waitlist(u)
         match_waitlist(u)
         u.profile.refresh_from_db()
-        self.assertTrue(has_pro(u))
+        self.assertTrue(has_pro(User.objects.get(pk=u.pk)))  # a fresh load: the profile was updated in the database
         self.assertEqual(WaitlistSignup.objects.get(email="row1@example.com").account_id, u.pk)
 
     def test_a_non_founder_row_links_but_grants_nothing(self):
@@ -135,3 +135,66 @@ class HasProTests(TestCase):
         u.profile.refresh_from_db()
         self.assertFalse(has_pro(u))
         self.assertEqual(WaitlistSignup.objects.get(email="row101@example.com").account_id, u.pk)
+
+
+class AdminEmailLockTests(TestCase):
+    """#66: in Django admin a waitlist row's email is read-only once it holds a Founding 100 spot or is linked."""
+
+    def setUp(self):
+        from django.contrib import admin
+
+        self.admin = admin.site._registry[WaitlistSignup]
+        self.boss = User.objects.create_superuser("boss@aptora.test", "boss@aptora.test", "Correct-Horse-42")
+
+    def fields(self, obj):
+        from django.test import RequestFactory
+
+        req = RequestFactory().get("/")
+        req.user = self.boss
+        return self.admin.get_readonly_fields(req, obj)
+
+    def test_which_rows_lock_the_email(self):
+        plain = WaitlistSignup.objects.create(email="plain@example.com")
+        founder = WaitlistSignup.objects.create(email="f@example.com", founding_100=True)
+        linked = WaitlistSignup.objects.create(email="l@example.com", account=account("l@example.com"))
+        self.assertNotIn("email", self.fields(None))  # adding a row
+        self.assertNotIn("email", self.fields(plain))
+        self.assertIn("email", self.fields(founder))
+        self.assertIn("email", self.fields(linked))
+        self.assertEqual(self.fields(founder).count("email"), 1)  # not added twice on repeat calls
+        self.assertEqual(self.fields(founder).count("email"), 1)
+
+    @override_settings(STORAGES={"default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+                                 "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"}})
+    def test_posting_a_new_email_for_a_founder_changes_nothing(self):
+        founder = WaitlistSignup.objects.create(email="f2@example.com", founding_100=True)
+        self.client.force_login(self.boss)
+        url = f"/admin/waitlist/waitlistsignup/{founder.pk}/change/"
+        page = self.client.get(url)
+        self.assertEqual(page.status_code, 200)
+        self.assertNotContains(page, 'name="email"')
+        self.client.post(url, {"email": "thief@example.com", "first_name": "X"})
+        founder.refresh_from_db()
+        self.assertEqual(founder.email, "f2@example.com")
+
+
+class LinkedAccountGrantTests(TestCase):
+    """#66: a row already linked to an account gives that account Pro the moment the row is flagged."""
+
+    def test_flagging_a_linked_row_flags_its_account(self):
+        u = account("early@example.com")
+        WaitlistSignup.objects.create(email="early@example.com", account=u)
+        self.assertFalse(Profile.objects.get(user=u).founding_100)
+        assign()
+        self.assertTrue(flagged("early@example.com"))
+        self.assertTrue(Profile.objects.get(user=u).founding_100)
+        self.assertTrue(has_pro(User.objects.get(pk=u.pk)))  # a fresh load: the profile was updated in the database
+
+    def test_an_unflagged_linked_row_leaves_its_account_alone(self):
+        make_rows(FOUNDING_SPOTS)
+        assign()
+        u = account("late@example.com")
+        WaitlistSignup.objects.create(email="late@example.com", account=u)
+        assign()
+        self.assertFalse(flagged("late@example.com"))
+        self.assertFalse(Profile.objects.get(user=u).founding_100)
