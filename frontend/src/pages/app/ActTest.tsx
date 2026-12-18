@@ -8,6 +8,7 @@ import { DataTable } from "../../components/ds/table";
 import { DesmosCalculator } from "../../components/learn/DesmosCalculator";
 import { useTitle } from "../../components/learn/bits";
 import { ChoiceList, HighlightablePassage, QuestionNavigator, ReviewList, TestTimer, useTestTools, type Range3 } from "../../components/learn/testTools";
+import { createTabOrder } from "../../components/learn/testTools.math.ts";
 import { ApiError } from "../../lib/api";
 import { learning, type ActTestState } from "../../lib/learning";
 import { paths } from "../../routes";
@@ -131,13 +132,15 @@ function Runner({ state, note, onState }: {
   const q = qs[Math.min(i, qs.length - 1)];
   // Each Math question keeps its own calculator graph, saved on the server.
   const graphs = useRef<Record<number, unknown>>(Object.fromEntries(qs.map((x) => [x.id, x.graph ?? null])));
+  // Tab + counter, as for the tools: an older graph save that lands late is ignored by the server.
+  const [graphOrder] = useState(createTabOrder);
   const onGraph = useCallback((tag: string, graph: unknown) => {
     const qid = Number(tag);
     if (!qid || !(qid in graphs.current)) return;
     graphs.current[qid] = graph;
     // A refused graph (too big) rejects back to the calculator, which shows its "too large" bar.
-    return learning.actTestGraph(state.id, qid, graph);
-  }, [state.id]);
+    return learning.actTestGraph(state.id, qid, graph, { tab: graphOrder.tab, seq: graphOrder.next() });
+  }, [state.id, graphOrder]);
   const live = answers[q.id] || { choice: q.choice, guessed: q.guessed, flagged: q.flagged, started: Date.now() };
 
   const save = useCallback(async (qid: number, patch: Partial<Live>) => {

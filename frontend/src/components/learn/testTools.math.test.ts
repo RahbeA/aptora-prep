@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { afterFailedSave, createKeyedSaver, createTabOrder, resyncAfterTimeout, toggleRanges, type Range3 } from "./testTools.math.ts";
+import { afterFailedSave, createKeyedSaver, createTabOrder, randomTabId, resyncAfterTimeout, toggleRanges, type Range3 } from "./testTools.math.ts";
 
 test("new highlights merge with overlapping ones in the same paragraph", () => {
   assert.deepEqual(toggleRanges([[0, 0, 5], [1, 3, 8]], [[0, 4, 10]]), [[0, 0, 10], [1, 3, 8]]);
@@ -250,4 +250,31 @@ test("a tab's order is a random id and a counter that only goes up, with no cloc
   assert.match(b.tab, /^[A-Za-z0-9_-]{8,64}$/); // what the server accepts
   assert.notEqual(b.tab, c.tab); // each tab (and each reload) is its own
   assert.equal(b.next(), 1);
+});
+
+test("a tab id comes from randomUUID, then getRandomValues, and Math.random only without either", () => {
+  const ok = /^[A-Za-z0-9_-]{8,64}$/;
+  assert.equal(randomTabId({ randomUUID: () => "12345678-aaaa-bbbb-cccc-1234567890ab" }), "12345678aaaabbbbcccc1234567890ab");
+  let filled = 0;
+  const bytes = randomTabId({
+    getRandomValues: (a) => {
+      filled++;
+      a.forEach((_, k) => (a[k] = k * 17));
+      return a;
+    },
+  });
+  assert.equal(filled, 1);
+  assert.equal(bytes, Array.from({ length: 16 }, (_, k) => (k * 17).toString(16).padStart(2, "0")).join(""));
+  assert.match(bytes, ok);
+  const real = Math.random;
+  let calls = 0;
+  Math.random = () => (calls++, 0.5);
+  try {
+    randomTabId({ getRandomValues: (a) => a });
+    assert.equal(calls, 0); // getRandomValues was enough
+    assert.match(randomTabId({}), ok);
+    assert.ok(calls > 0);
+  } finally {
+    Math.random = real;
+  }
 });
