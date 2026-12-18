@@ -1,0 +1,305 @@
+"""Knowledge updates and reads. Content (skills, prerequisites, tags) comes only from knowledge.content."""
+import math
+import uuid
+from datetime import datetime, time
+
+from django.db import IntegrityError, transaction
+from django.utils import timezone
+
+from . import bkt, content
+from .models import AppliedAnswer, EventRound, SkillEvent, SkillKnowledge, SkillParams
+
+SECONDARY_WEIGHT = 0.5
+WEAK_BELOW = 0.4  # a skill under this is weak; a hard prerequisite under this blocks Mastered
+# p_known -> the existing 0-3 display levels (learning.mastery.LEVEL_NAMES)
+LEVEL_FLOORS = ((3, 0.95), (2, 0.7), (1, 0.4))
+LEVEL_NAMES = ["Not started", "Familiar", "Proficient", "Mastered"]
+
+MAX_RESULTS_PER_ROUND = 60
+GAME_WEIGHT = 0.5  # game results are quick, low-stakes items: the same blend as a secondary skill
+# Games alone never make a skill Mastered: game evidence can't raise p_known above this (Mastered is 0.95).
+# Only practice, test and diagnostic answers can cross it.
+GAME_CEILING = 0.9
+MAX_GAME_UPDATES_PER_SKILL_PER_ROUND = 3  # more results on one skill are logged (applied=False), not applied
+MAX_GAME_UPDATES_PER_SKILL_PER_DAY = 10  # across rounds, per local day
+MAX_EVENT_SECONDS = 600
+
+# Answers saved inside a sitting before they are graded. Applied by apply_attempt, never from post_save.
+ATTEMPT_SOURCES = frozenset({"diagnostic", "full_length", "section"})
+
+
+# ---------- Parameters and state ----------
+
+
+def params_for(codes):
+    """{code: bkt.Params}, defaults where a skill has no SkillParams row."""
+    rows = {p.skill: p.as_params() for p in SkillParams.objects.filter(skill__in=list(codes))}
+    return {c: rows.get(c, bkt.Params()) for c in codes}
+
+
+def p_known_map(user, codes=None):
+    """{code: p_known} for the given skills (all course-map skills by default). Unseen skills sit at p_init."""
+    codes = list(codes) if codes is not None else list(content.skills())
+    stored = dict(SkillKnowledge.objects.filter(user=user, skill__in=codes).values_list("skill", "p_known"))
+    params = params_for([c for c in codes if c not in stored])
+    return {c: stored[c] if c in stored else params[c].p_init for c in codes}
+
+
+def _lock_rows(user, codes, params):
+    """Create missing rows at p_init, then lock every row (in code order, so concurrent writers can't deadlock)."""
+    SkillKnowledge.objects.bulk_create(
+        [SkillKnowledge(user=user, skill=c, p_known=params[c].p_init) for c in codes], ignore_conflicts=True)
+    return {r.skill: r for r in SkillKnowledge.objects.select_for_update().filter(user=user, skill__in=codes).order_by("skill")}
+
+
+def apply_observations(user, observations):
+    """Fold observations into knowledge, in order. `observations`: [(code, correct, difficulty, choices, weight)]
+    or the same with a sixth item, `ceiling`: an observation with a ceiling can't raise p_known above it (it
+    never lowers a value already above it either; wrong answers still count). Each skill's row is locked once,
+    its updates are folded in memory, and all rows are written in one statement. Returns {code: p_known}."""
+    codes = sorted({o[0] for o in observations})
+    if not codes:
+        return {}
+    params = params_for(codes)
+    with transaction.atomic():
+        rows = _lock_rows(user, codes, params)
+        for code, correct, difficulty, choices, weight, *rest in observations:
+            row = rows[code]
+            new = bkt.update(row.p_known, correct, params[code], difficulty=difficulty, choices=choices, weight=weight)
+            ceiling = rest[0] if rest else None
+            if ceiling is not None and new > row.p_known:
+                new = min(new, max(row.p_known, ceiling))
+            row.p_known = new
+            row.n_obs += 1
+        now = timezone.now()
+        for row in rows.values():
+            row.updated_at = now
+        SkillKnowledge.objects.bulk_update(list(rows.values()), ["p_known", "n_obs", "updated_at"])
+    return {c: rows[c].p_known for c in codes}
+
+
+def observe(user, code, correct, difficulty=3, choices=0, weight=1.0):
+    """Apply one observation to one skill. Returns the new p_known."""
+    return apply_observations(user, [(code, correct, difficulty, choices, weight)])[code]
+
+
+def tag_observations(tags, correct):
+    """An answer on a tagged question: primary skill at full weight, each secondary at half weight."""
+    out = []
+    for code, weight in [(tags.primary, 1.0)] + [(s, SECONDARY_WEIGHT) for s in tags.secondary if s != tags.primary]:
+        if content.is_skill(code):
+            out.append((code, correct, tags.difficulty, tags.choices, weight))
+    return out
+
+
+# ---------- Answers (learning.Answer), through the AppliedAnswer ledger ----------
+
+
+def belongs_to_attempt(answer):
+    """Sitting answers are saved before they are graded (ACT-DX1 autosaves correct=False, then grading sets
+    `correct` with .update()), so they must wait for apply_attempt."""
+    return bool(answer.attempt_id) or answer.source in ATTEMPT_SOURCES
+
+
+def apply_answers(answers):
+    """Apply graded learning.Answers that aren't in the AppliedAnswer ledger yet, oldest first, and record them
+    there. Answers on questions without a course-map skill are recorded too (nothing to apply).
+    Returns how many answers were newly applied."""
+    answers = sorted(answers, key=lambda a: (a.created_at, a.pk))
+    if not answers:
+        return 0
+    with transaction.atomic():
+        done = set(AppliedAnswer.objects.filter(answer_id__in=[a.pk for a in answers]).values_list("answer_id", flat=True))
+        fresh = [a for a in answers if a.pk not in done]
+        if not fresh:
+            return 0
+        # A concurrent caller that recorded one of these first makes this raise and roll back: nothing counts twice.
+        AppliedAnswer.objects.bulk_create([AppliedAnswer(answer_id=a.pk) for a in fresh])
+        by_user = {}
+        for a in fresh:
+            tags = content.question_tags(a.question)
+            if tags is not None:
+                by_user.setdefault(a.user_id, (a.user, []))[1].extend(tag_observations(tags, a.correct))
+        for user, observations in by_user.values():
+            apply_observations(user, observations)
+    return len(fresh)
+
+
+def apply_answer(answer):
+    """A standalone answer (practice, lesson check), from post_save. Sitting answers are left to apply_attempt."""
+    if belongs_to_attempt(answer):
+        return 0
+    return apply_answers([answer])
+
+
+def apply_attempt(attempt):
+    """Apply every graded answer of a learning.Attempt, once. Returns answers newly applied.
+
+    Contract: an attempt's grading is final only when the attempt is SUBMITTED. Before that, rows can still be
+    autosaves (ACT-DX1 writes correct=False on every pick) or per-section grades that the final submit can
+    change, so this does nothing (returns 0) until the attempt, re-read under a row lock, is submitted. Once
+    #29 (T1) lands, Lane 2 calls it after the final grade commits (learning/hooks.py attempt_graded:
+    services.grade, act_dx.finish and the T1 runner's finish). Calling it again is a no-op."""
+    from learning.models import Answer, Attempt
+
+    with transaction.atomic():
+        status = Attempt.objects.select_for_update().filter(pk=attempt.pk).values_list("status", flat=True).first()
+        if status != Attempt.Status.SUBMITTED:
+            return 0
+        return apply_answers(list(Answer.objects.filter(attempt_id=attempt.pk).select_related("question", "user")))
+
+
+# ---------- Game events ----------
+
+
+class RoundError(ValueError):
+    pass
+
+
+def _clean_result(r, allowed):
+    if not isinstance(r, dict):
+        raise RoundError("Each result must be an object.")
+    code = r.get("skill")
+    if not content.is_skill(code):
+        raise RoundError(f"Unknown skill: {str(code)[:40]}")
+    if content.skill(code).whole_test:
+        raise RoundError(f"{code} is a whole-test strategy skill; games can't report it.")
+    if allowed is not None and code not in allowed:
+        raise RoundError(f"{code} isn't mapped to this game.")
+    if not isinstance(r.get("correct"), bool):
+        raise RoundError("`correct` must be true or false.")
+    seconds = r.get("seconds")
+    if seconds is not None:
+        if isinstance(seconds, bool) or not isinstance(seconds, (int, float)) or not math.isfinite(seconds) or seconds < 0:
+            raise RoundError("`seconds` must be a finite, non-negative number.")
+        seconds = min(int(seconds), MAX_EVENT_SECONDS)
+    choices = r.get("choices", 2)
+    if isinstance(choices, bool) or not isinstance(choices, int) or not (choices == 0 or 2 <= choices <= 6):
+        raise RoundError("`choices` must be 0 (typed) or 2 to 6.")
+    return code, r["correct"], seconds, choices
+
+
+def record_round(user, game, round_id, results):
+    """Write one game round's per-skill results as SkillEvents and update knowledge.
+
+    `results`: [{"skill": course-map skill_id, "correct": bool, "seconds": number?, "choices": int?}].
+    `choices` defaults to 2 (A or B); 0 means a typed answer. Raises RoundError on bad input.
+    Applied at GAME_WEIGHT, capped per skill per round and per day; results over a cap are logged applied=False.
+    Returns (EventRound, created). A repeated round_id returns the existing round and changes nothing.
+    """
+    from learning.progress import game_meta  # read-only: the game catalog
+
+    if not game_meta(game):
+        raise RoundError("Unknown game.")
+    try:
+        round_id = uuid.UUID(str(round_id))
+    except (TypeError, ValueError, AttributeError):
+        raise RoundError("`round_id` must be a UUID.") from None
+    if not isinstance(results, list) or not results:
+        raise RoundError("`results` must be a non-empty list.")
+    if len(results) > MAX_RESULTS_PER_ROUND:
+        raise RoundError(f"At most {MAX_RESULTS_PER_ROUND} results per round.")
+    allowed = content.game_skills(game)
+    cleaned = [_clean_result(r, allowed) for r in results]
+
+    with transaction.atomic():
+        try:
+            with transaction.atomic():
+                rnd = EventRound.objects.create(user=user, game=game, round_id=round_id)
+        except IntegrityError:
+            return EventRound.objects.get(user=user, round_id=round_id), False
+        codes = sorted({c for c, *_ in cleaned})
+        params = params_for(codes)
+        _lock_rows(user, codes, params)  # held until commit, so the daily count below can't race another round
+        day_start = timezone.make_aware(datetime.combine(timezone.localdate(), time.min))
+        today = dict.fromkeys(codes, 0)
+        applied_today = SkillEvent.objects.filter(user=user, skill__in=codes, applied=True, created_at__gte=day_start)
+        for code in applied_today.values_list("skill", flat=True):
+            today[code] += 1
+        in_round = dict.fromkeys(codes, 0)
+        events, observations = [], []
+        for code, correct, seconds, choices in cleaned:
+            applied = in_round[code] < MAX_GAME_UPDATES_PER_SKILL_PER_ROUND and today[code] < MAX_GAME_UPDATES_PER_SKILL_PER_DAY
+            if applied:
+                in_round[code] += 1
+                today[code] += 1
+                observations.append((code, correct, 3, choices, GAME_WEIGHT, GAME_CEILING))
+            events.append(SkillEvent(user=user, skill=code, correct=correct, source=SkillEvent.Source.GAME,
+                                     seconds=seconds, round=rnd, applied=applied))
+        SkillEvent.objects.bulk_create(events)
+        apply_observations(user, observations)
+    return rnd, True
+
+
+# ---------- Reads: levels, mastery gate, test views ----------
+
+
+def level_for(p_known):
+    """p_known -> 0 Not started, 1 Familiar, 2 Proficient, 3 Mastered (before the prerequisite gate)."""
+    for level, floor in LEVEL_FLOORS:
+        if p_known >= floor:
+            return level
+    return 0
+
+
+def blocking_prerequisites(code, known):
+    """Hard prerequisites under WEAK_BELOW. `known` is a {code: p_known} that covers them."""
+    return [p for p in content.hard_prerequisites(code) if known.get(p, bkt.P_INIT) < WEAK_BELOW]
+
+
+def display_level(code, known):
+    """The 0-3 level to show. A skill can't show as Mastered while a hard prerequisite is below 0.4."""
+    level = level_for(known[code])
+    if level == 3 and blocking_prerequisites(code, known):
+        return 2
+    return level
+
+
+def _with_prereqs(codes):
+    out = set(codes)
+    for c in codes:
+        out.update(content.hard_prerequisites(c))
+    return out
+
+
+def skill_states(user, codes):
+    """{code: {"p_known", "n_obs", "level"}} with the prerequisite gate applied."""
+    codes = list(codes)
+    known = p_known_map(user, _with_prereqs(codes))
+    n_obs = dict(SkillKnowledge.objects.filter(user=user, skill__in=codes).values_list("skill", "n_obs"))
+    return {c: {"p_known": round(known[c], 4), "n_obs": n_obs.get(c, 0), "level": display_level(c, known)} for c in codes}
+
+
+def test_view(user, test):
+    """One test's view of the student: every skill on that test's course (BOTH skills included, with the
+    same state on ACT and SAT), plus section averages that leave out whole-test strategy skills."""
+    infos = content.skills_for_test(test)
+    states = skill_states(user, [s.code for s in infos])
+    skills, sections = [], {}
+    for s in infos:
+        st = states[s.code]
+        section = s.section_on(test)
+        skills.append({"skill": s.code, "title": s.title, "section": section, "whole_test": s.whole_test, **st})
+        if not s.whole_test and section:
+            sections.setdefault(section, []).append(st["p_known"])
+    return {
+        "test": test,
+        "skills": skills,
+        "sections": {k: {"p_known": round(sum(v) / len(v), 4), "skills": len(v)} for k, v in sorted(sections.items())},
+    }
+
+
+# ---------- Prerequisite awareness ----------
+
+
+def prerequisite_first(user, code, known=None):
+    """What to study for `code`: if it is weak and one of its hard prerequisites is also weak, the weakest
+    such prerequisite; otherwise `code` itself. One step only: the recommender (a later PR) decides how far
+    down the graph to walk."""
+    known = known if known is not None else p_known_map(user, _with_prereqs([code]))
+    if known.get(code, bkt.P_INIT) >= WEAK_BELOW:
+        return code
+    weak = blocking_prerequisites(code, known)
+    if not weak:
+        return code
+    return min(weak, key=lambda p: (known.get(p, bkt.P_INIT), p))

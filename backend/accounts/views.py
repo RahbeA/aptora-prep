@@ -19,7 +19,7 @@ from analytics import track
 
 from . import serializers as s
 from .attribution import record_signup_source
-from .consent import accept_terms, under_13_response
+from .consent import ACCOUNT_CLOSED, accept_current_terms, accept_terms, under_13_response
 from .entitlements import match_waitlist
 from .emails import send_password_reset, send_verification_code
 from .models import EmailCode, Profile
@@ -252,10 +252,12 @@ class GoogleUnlinkView(AuthView):
 
 
 class DetailsView(AuthView):
-    """POST /api/auth/details/ {birth_month, birth_year, agree}: for accounts made before the age gate.
+    """POST /api/auth/details/ {birth_month, birth_year, agree}: for accounts with no birth details or no
+    acceptance of the current terms. Asked after login and in the app, and skippable.
 
-    Asked once after login and skippable, so nobody is locked out. An answer under 13 stores nothing,
-    leaves the account as it is, and is written to the audit log so the team can follow up.
+    Birth details are stored once: after that only {agree} is taken (when the terms change) and otherwise 409.
+    An answer under 13 stores nothing, closes the account (inactive, signed out) and is written to the audit
+    log. Whether such accounts are deleted is Rahbe's call; nothing here deletes them.
     """
 
     permission_classes = [IsAuthenticated]
@@ -264,19 +266,28 @@ class DetailsView(AuthView):
     def post(self, request):
         from ops.audit import record
 
-        profile = getattr(request.user, "profile", None)
+        user = request.user
+        profile = getattr(user, "profile", None)
         if profile is None:
             return Response({"detail": "This account has no profile."}, status=status.HTTP_400_BAD_REQUEST)
-        blocked = under_13_response(request.data)
-        if blocked:
-            record(request, "user.reported_under_13", "user", request.user.pk, request.user.email,
-                   actor=request.user, actor_type="user")
-            return blocked
+        if profile.birth_year is not None:
+            if not profile.needs_details:
+                return Response({"detail": "Your details are already saved.", "code": "details_saved"},
+                                status=status.HTTP_409_CONFLICT)
+            s.TermsSerializer(data=request.data).is_valid(raise_exception=True)
+            profile.save(update_fields=accept_current_terms(profile))
+            return Response({"user": s.user_payload(user)})
+        if under_13_response(request.data):
+            record(request, "user.reported_under_13", "user", user.pk, user.email, actor=user, actor_type="user")
+            user.is_active = False
+            user.save(update_fields=["is_active"])
+            logout(request)
+            return Response({"detail": ACCOUNT_CLOSED, "code": "under_13_closed"}, status=status.HTTP_403_FORBIDDEN)
         ser = s.DetailsSerializer(data=request.data)
         ser.is_valid(raise_exception=True)
         fields = accept_terms(profile, ser.validated_data["birth_month"], ser.validated_data["birth_year"])
         profile.save(update_fields=fields)
-        return Response({"user": s.user_payload(request.user)})
+        return Response({"user": s.user_payload(user)})
 
 
 class LogoutView(AuthView):

@@ -40,8 +40,10 @@ class Profile(models.Model):
 
     @property
     def needs_details(self):
-        """Made before A2: no birth month and year, or no terms acceptance on record."""
-        return self.birth_year is None or self.terms_accepted_at is None
+        """No birth month and year, or no acceptance of the current terms (made before A2, or the terms changed)."""
+        from .consent import TERMS_VERSION
+
+        return self.birth_year is None or self.terms_accepted_at is None or self.terms_version != TERMS_VERSION
 
     def __str__(self):
         return f"{self.user.email} ({self.role})"

@@ -143,14 +143,50 @@ class ExistingAccountTests(Base):
     def test_details_need_terms(self):
         self.assertIn("agree", self.post("/api/auth/details/", birth_month=2, birth_year=YEAR - 17, agree=False).json())
 
-    def test_under_13_answer_stores_nothing_and_is_audited(self):
+    def test_under_13_answer_closes_the_account_stores_nothing_and_is_audited(self):
         from ops.models import AuditEvent
 
-        self.assert_blocked(self.post("/api/auth/details/", birth_month=2, birth_year=YEAR - 12, agree=True))
+        res = self.post("/api/auth/details/", birth_month=2, birth_year=YEAR - 12, agree=True)
+        self.assertEqual(res.status_code, 403)
+        self.assertEqual(res.json()["code"], "under_13_closed")
+        self.assertIn("closed this account", res.json()["detail"])
+        self.assertNotIn("haven't saved", res.json()["detail"])
         p = Profile.objects.get(user=self.user)
         self.assertEqual((p.birth_year, p.terms_accepted_at), (None, None))
+        self.user.refresh_from_db()
+        self.assertFalse(self.user.is_active)
+        self.assertTrue(User.objects.filter(pk=self.user.pk).exists())  # closed, not deleted
         self.assertTrue(AuditEvent.objects.filter(action="user.reported_under_13", target_id=str(self.user.pk)).exists())
-        self.assertIsNotNone(self.c.get("/api/auth/me/").json()["user"])  # not locked out
+        self.assertIsNone(self.c.get("/api/auth/me/").json()["user"])  # signed out
+        res = self.post("/api/auth/login/", email="old@example.com", password=STRONG, remember=True)
+        self.assertNotEqual(res.status_code, 200)
+
+    def test_birth_details_are_stored_once(self):
+        self.post("/api/auth/details/", birth_month=2, birth_year=YEAR - 17, agree=True)
+        res = self.post("/api/auth/details/", birth_month=2, birth_year=YEAR - 12, agree=True)
+        self.assertEqual(res.status_code, 409)
+        p = Profile.objects.get(user=self.user)
+        self.assertEqual(p.birth_year, YEAR - 17)
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.is_active)
+
+    def test_new_terms_version_asks_again_for_terms_only(self):
+        self.post("/api/auth/details/", birth_month=2, birth_year=YEAR - 17, agree=True)
+        Profile.objects.filter(user=self.user).update(terms_version="2026-01-old")
+        me = self.c.get("/api/auth/me/").json()["user"]
+        self.assertTrue(me["needs_details"])
+        self.assertFalse(me["needs_birth"])
+        self.assertIn("agree", self.post("/api/auth/details/", agree=False).json())
+        res = self.post("/api/auth/details/", birth_month=5, birth_year=YEAR - 30, agree=True)
+        self.assertEqual(res.status_code, 200)
+        self.assertFalse(res.json()["user"]["needs_details"])
+        p = Profile.objects.get(user=self.user)
+        self.assertEqual((p.birth_month, p.birth_year, p.terms_version), (2, YEAR - 17, TERMS_VERSION))  # birth unchanged
+
+    def test_month_out_of_range_says_choose_your_month(self):
+        for m in (0, 13):
+            res = self.post("/api/auth/details/", birth_month=m, birth_year=YEAR - 17, agree=True)
+            self.assertEqual(res.json()["birth_month"], ["Choose your birth month."], m)
 
     def test_details_need_login_and_csrf(self):
         anon = APIClient(enforce_csrf_checks=True)
