@@ -107,6 +107,14 @@ for (const width of [1280, 375]) {
       await expect(page.getByText(/The first 100 people on the waitlist get Pro free, for good, while spots remain/)).toBeVisible();
     });
 
+    test("/pricing has the price-lock line and no tutor wording", async ({ page }) => {
+      await page.goto("/pricing");
+      const main = page.locator("main");
+      await expect(main).toContainText("Pro at $25 a month with your price locked in");
+      await expect(main).toContainText("your price stays at $25 for as long as your subscription stays active");
+      await expect(main).not.toContainText(/Ask Ace|AI tutor|tutor/i);
+    });
+
     test("waitlist landing has an uncovered Kentucky banner and pricing", async ({ page }) => {
       await page.goto("/");
       await expectBannerUncovered(page);
