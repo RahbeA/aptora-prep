@@ -31,7 +31,7 @@ class GlobalSearchView(OpsView):
             role = getattr(getattr(u, "profile", None), "role", "")
             out.append({"type": "user", "id": u.id, "label": " ".join(x for x in (u.first_name, u.last_name) if x) or "(no name)",
                         "meta": f"{role} · {mask_email(u.email)}", "to": f"/ops/database/users/{u.id}"})
-        for s in Skill.objects.filter(name__icontains=q)[:4]:
+        for s in Skill.objects.filter(name__icontains=q, code__isnull=True)[:4]:
             out.append({"type": "content", "label": s.name, "meta": "Skill", "to": f"/ops/content?kind=skill&key={s.slug}"})
         for l in Lesson.all_objects.filter(title__icontains=q)[:4]:
             out.append({"type": "content", "label": l.title, "meta": "Lesson", "to": f"/ops/content?kind=lesson&key={l.slug}"})
