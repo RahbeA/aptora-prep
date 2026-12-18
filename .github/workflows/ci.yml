@@ -60,6 +60,12 @@ jobs:
           python -I content/course-map/validate.py
           python -I content/videos/validate_manifest.py
           (cd content/videos && python -m unittest -v)
+      # Draft lessons (contract fields, skills, trap codes, videos, grading keys) and the validator's own tests.
+      - name: Validate draft lessons
+        working-directory: .
+        run: |
+          python -I backend/learning/content/course_drafts/validate_drafts.py
+          (cd backend/learning/content/course_drafts && python -m unittest -v)
 
   frontend:
     name: Frontend (tsc, unit tests, build)
@@ -104,6 +110,8 @@ jobs:
       DJANGO_DEBUG: "1"
       DJANGO_SECRET_KEY: ci-throwaway-not-a-secret
       DATABASE_URL: postgres://aptora:aptora@localhost:5432/aptora
+      # Vite's origin, for CSRF on the POSTs the a11y spec makes (DEBUG also adds :5173; explicit here).
+      DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
       E2E_EMAIL: dx1.strong@aptora.test
       E2E_PASSWORD: Aptora-demo-77
     steps:
@@ -176,6 +184,12 @@ jobs:
       - name: Marketing, attribution and home hub
         working-directory: frontend
         run: npx playwright test marketing attribution home-hub --project=chromium --retries=1
+      # axe (WCAG A/AA, serious and critical fail) at 375 and 1280 on the main public and app pages, plus
+      # keyboard-only runs of a lesson check and the test runner. Last: it answers questions as the demo
+      # student. Needs load_content, load_act_forms (A01), load_act_diagnostic and seed_demo_students above.
+      - name: Accessibility (axe) and keyboard
+        working-directory: frontend
+        run: npx playwright test a11y --project=chromium
       - name: Server logs on failure
         if: failure()
         run: cat "$RUNNER_TEMP/django.log" "$RUNNER_TEMP/vite.log"
