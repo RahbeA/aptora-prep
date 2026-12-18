@@ -87,6 +87,8 @@ class GoogleFlowTests(TestCase):
         return self.c.post(url, data, format="json", HTTP_X_CSRFTOKEN=self.c.cookies["csrftoken"].value)
 
     def google(self, c=None, **data):
+        if "role" in data:
+            data = {"birth_month": 3, "birth_year": datetime.date.today().year - 16, **data}
         with mock.patch.object(google, "_decode", return_value=c or claims()):
             return self.post("/api/auth/google/", id_token="t", **data)
 

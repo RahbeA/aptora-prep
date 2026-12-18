@@ -2,6 +2,7 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { paths } from "../routes";
+import { LaunchLink } from "./home/Plans";
 import { LogoMark } from "./Logo";
 
 export const siteNavLinks = [
@@ -73,9 +74,9 @@ export function SiteNav() {
             <Link to={paths.login} className="hidden px-3 text-sm font-semibold text-navy hover:text-blue-deep min-[900px]:block">
               Log in
             </Link>
-            <Link to={paths.signup} className="btn btn-primary min-h-10! rounded-xl px-4! text-sm!">
+            <LaunchLink to={paths.signup} className="btn btn-primary min-h-10! rounded-xl px-4! text-sm!" waitlistLabel="Join the waitlist">
               Get started free
-            </Link>
+            </LaunchLink>
             <button
               type="button"
               onClick={() => setOpen(!open)}

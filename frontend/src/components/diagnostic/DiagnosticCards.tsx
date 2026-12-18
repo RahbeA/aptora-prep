@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, Calculator, Clock, FlaskConical, ListChecks, Scale, SpellCheck, type LucideIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 import { diagnostics } from "../../diagnostics";
+import { paths } from "../../routes";
 import { Ace } from "../Ace";
 
 export const subjectIcons: Record<string, LucideIcon> = {
@@ -41,7 +42,7 @@ export function DiagnosticCards() {
         return (
           <li key={d.slug}>
             <a
-              href={`/diagnostics/${d.slug}/`}
+              href={paths.diagnostic(d.slug)}
               className="dcard group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white"
               style={{ "--glow": t.glow } as CSSProperties}
             >
@@ -112,7 +113,7 @@ export function DiagnosticCards() {
 function SimulatorCard() {
   return (
     <a
-      href="/simulators/balance/"
+      href={paths.balanceSim}
       className="dcard group relative flex flex-col gap-5 overflow-hidden rounded-3xl bg-navy p-6 text-white sm:flex-row sm:items-center sm:p-7"
       style={{ "--glow": "52 120 246" } as CSSProperties}
     >
