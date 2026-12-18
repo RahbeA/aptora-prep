@@ -66,6 +66,7 @@ def load_drafts(root=DRAFTS_DIR, stats=None):
     stats.update(new_lessons=0, new_questions=0)
     from django.db import transaction
 
+    from learning import graders
     from learning.content import course_files
     from learning.management.commands.load_content import upsert
     from learning.models import Chapter, Domain, FlashCard, FlashDeck, Lesson, Question, Skill
@@ -104,6 +105,7 @@ def load_drafts(root=DRAFTS_DIR, stats=None):
                 errs.append(f"question {q.get('slug')!r}: skill {q.get('skill_id')!r} isn't in the course map")
             if q.get("difficulty") not in DIFFICULTY:
                 errs.append(f"question {q.get('slug')!r}: difficulty must be 1 to 5")
+            errs += [f"question {q.get('slug')!r}: {e}" for e in graders.validate(course_files.question_ns(q))]
         if errs:
             problems[name] = errs
             continue

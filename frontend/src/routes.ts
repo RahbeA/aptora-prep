@@ -33,7 +33,10 @@ export const paths = {
   onboarding: "/app/onboarding",
   courses: "/app/courses",
   course: (slug: string) => `/app/courses/${slug}`,
-  unit: (course: string, unit: string) => `/app/courses/${course}/units/${unit}`,
+  // A course-map unit has no legacy course (slug ""): the unit page reads only :unit, so any segment fills :course.
+  unit: (course: string, unit: string) => `/app/courses/${course || "map"}/units/${unit}`,
+  /** A list filtered to one course, or unfiltered for a course-map unit's empty course slug. */
+  forCourse: (list: string, course: string) => (course ? `${list}?course=${course}` : list),
   chapter: (slug: string) => `/app/chapters/${slug}`,
   lesson: (slug: string) => `/app/lessons/${slug}`,
   practice: "/app/practice",
