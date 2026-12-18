@@ -1,0 +1,631 @@
+{
+  "slug": "both-eng-colons",
+  "title": "Colons",
+  "minutes": 16,
+  "status": "draft",
+  "unit_id": "BOTH-ENG-U02",
+  "skill_ids": [
+    "BOTH-ENG-U02-S04"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "a-or-b"
+  ],
+  "videos": [
+    "BOTH-ENG-U02-S04-EXP-01",
+    "BOTH-ENG-U02-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A colon needs a full sentence before it.",
+      "code": "colon_misuse",
+      "body": "A colon feels like the natural mark before a list, so it's tempting to add one every time a list shows up. But the words before a colon have to make a full sentence on their own.",
+      "wrong": [
+        {
+          "m": "Our road trip snacks were:",
+          "note": "can't stand alone"
+        },
+        {
+          "m": "crackers, grapes, and trail mix.",
+          "note": "the list"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "Our road trip snacks were crackers, grapes, and trail mix.",
+          "note": "no mark after a verb"
+        },
+        {
+          "m": "We brought three road trip snacks: crackers, grapes, and trail mix.",
+          "note": "full sentence, then the colon"
+        }
+      ],
+      "fix": [
+        "Cover the colon.",
+        {
+          "t": "Read only the words before it",
+          "d": "do they make a full sentence?"
+        },
+        "Yes? Keep the colon. No? Take it out."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "A colon says \"here it is.\"",
+      "body": [
+        "A colon points ahead. The first part of the sentence sets something up, and what comes after the colon spells it out: a list, a single word, a phrase, a quote, or a full sentence that explains.",
+        "**A full sentence before it.** The words before a colon must be able to stand alone. \"The recipe needs three spices:\" works. \"The recipe needs:\" doesn't.",
+        "**Almost anything after it.** The part after the colon doesn't have to be a sentence. \"We had one problem: the map.\" is fine.",
+        "**No colon after a verb, such as, including or like.** Those words already lead straight into what follows, so they never take a colon.",
+        "**Colon vs. semicolon.** A semicolon needs a full sentence on BOTH sides. A colon needs one only on the left. Before a list or a single phrase, pick the colon."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Sentence",
+            "Verdict"
+          ],
+          "rows": [
+            [
+              "The recipe needs three spices: cumin, ginger, and clove.",
+              "correct"
+            ],
+            [
+              "We had one problem: the map was upside down.",
+              "correct"
+            ],
+            [
+              "The recipe needs: cumin, ginger, and clove.",
+              "wrong: no colon after a verb"
+            ],
+            [
+              "It uses spices such as: cumin and clove.",
+              "wrong: no colon after such as"
+            ],
+            [
+              "We had one problem; the map.",
+              "wrong: use a colon"
+            ]
+          ]
+        }
+      },
+      "aside": "**Period test.** Put a period where the colon is. If the words before it make a real sentence, the colon can stay.",
+      "after": [
+        "**On the ACT:** the mark is underlined and choice A is NO CHANGE. Watch for a colon tucked between a verb and its list, and for a correct colon you shouldn't change.",
+        "**On the SAT:** a blank sits at the boundary, and the question asks which choice correctly completes the text. The choices often differ only by a comma, a semicolon, a colon or a period, so test the words before the mark first."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Colons",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U02-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "A colon introduces something the first part of the sentence sets up.",
+        "The words before a colon must make a full sentence.",
+        "After the colon, a list, a word, a phrase or a full sentence can follow.",
+        "Never put a colon right after a verb, such as, including or like.",
+        "A semicolon needs a sentence on both sides; a colon only on the left."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Introducing a list.",
+      "setup": {
+        "lines": [
+          "The farm stand's chalkboard listed three pie [[flavors, peach]], cherry, and maple pecan.",
+          "A. NO CHANGE",
+          "B. flavors; peach",
+          "C. flavors peach",
+          "D. flavors: peach"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Read the words before the mark alone.",
+          "m": "\"The farm stand's chalkboard listed three pie flavors.\" Full sentence."
+        },
+        {
+          "t": "Look at what follows.",
+          "m": "A list that names the three flavors."
+        },
+        {
+          "t": "Rule out A and C.",
+          "m": "A comma (A) makes \"flavors\" read like one more item. No mark (C) runs the noun into the list."
+        },
+        {
+          "t": "Rule out B.",
+          "m": "\"Peach, cherry, and maple pecan\" isn't a full sentence, so no semicolon."
+        },
+        {
+          "t": "Full sentence, then a list: use a colon.",
+          "m": "Answer: D. flavors: peach"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Colons: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U02-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The chef's secret ingredient was: smoked paprika.\"",
+        "Cover the colon. \"The chef's secret ingredient was\" can't stand alone.",
+        "\"Was\" leads straight into what follows, so no colon belongs there.",
+        "Fix 1: \"The chef's secret ingredient was smoked paprika.\"",
+        "Fix 2: \"The chef had one secret ingredient: smoked paprika.\""
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A colon before an explanation.",
+      "setup": {
+        "lines": [
+          "The climbers turned back an hour short of the ______ thunderstorm was building over the western ridge.",
+          "Which choice correctly completes the text?",
+          "A. summit, a",
+          "B. summit a",
+          "C. summit: a",
+          "D. summit, because: a"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the boundary.",
+          "m": "The first sentence ends at \"summit.\" The second is \"A thunderstorm was building over the western ridge.\""
+        },
+        {
+          "t": "Rule out A and B.",
+          "m": "A comma alone (A) is a comma splice. No mark (B) is a run-on."
+        },
+        {
+          "t": "Rule out D.",
+          "m": "\"Because\" leads straight into its clause, so it can't take a colon."
+        },
+        {
+          "t": "The second sentence explains why they turned back.",
+          "m": "Answer: C. summit: a"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s04-check-greenhouse-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s04-check-rocket-igniter"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s04-check-soccer-gear-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s04-check-bathtub-race"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Colons check",
+      "skills": [
+        "BOTH-ENG-U02-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Colons",
+      "sections": [
+        {
+          "heading": "The rule",
+          "items": [
+            {
+              "t": "Full sentence : what it sets up",
+              "ex": "The recipe needs three spices: cumin, ginger, and clove."
+            },
+            {
+              "t": "Period test",
+              "d": "a period works before the colon? Then the colon can stay"
+            },
+            {
+              "t": "After the colon",
+              "d": "a list, a word, a phrase, a quote or a full sentence"
+            }
+          ]
+        },
+        {
+          "heading": "Never a colon after",
+          "items": [
+            {
+              "t": "A verb",
+              "d": "is, are, was, were, includes, needs",
+              "ex": "Our snacks were crackers and grapes."
+            },
+            {
+              "t": "such as, including, like",
+              "ex": "spices such as cumin and clove"
+            },
+            {
+              "t": "because, that, of",
+              "d": "they lead straight into what follows"
+            }
+          ]
+        },
+        {
+          "heading": "Colon or semicolon?",
+          "items": [
+            {
+              "t": "Semicolon",
+              "d": "a full sentence on both sides"
+            },
+            {
+              "t": "Colon",
+              "d": "a full sentence on the left only"
+            },
+            {
+              "t": "\"the following\" or \"as follows\"",
+              "d": "completes the sentence, so a colon can follow",
+              "ex": "Bring the following: a pen and a ruler."
+            }
+          ]
+        },
+        {
+          "heading": "Formats",
+          "items": [
+            {
+              "t": "ACT",
+              "d": "underlined mark; A is NO CHANGE, and it can be right"
+            },
+            {
+              "t": "SAT",
+              "d": "a blank at the boundary; \"Which choice correctly completes the text?\""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-ENG-U02-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s04-check-greenhouse-highlight",
+      "kind": "highlight",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Tap the sentence that uses its colon correctly.",
+      "data": {
+        "prompt": "Tap the sentence that uses its colon correctly.",
+        "sentences": [
+          "For the bake sale, Jonah made: lemon bars, brownies, and oatmeal cookies.",
+          "The greenhouse grows several herbs, such as: basil, mint, and dill.",
+          "The fire drill had one surprise: the alarm rang in the middle of lunch.",
+          "The goats got out of the pen because: someone left the gate unlatched."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "colon_misuse"
+      },
+      "explanation": "Cover each colon and read the words before it. Only \"The fire drill had one surprise\" stands alone. \"Jonah made,\" \"such as\" and \"because\" all leave the sentence hanging, so those colons have to go."
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s04-check-rocket-igniter",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The science club's rocket never left the pad for a simple [[reason, nobody]] had packed the igniter.",
+      "choices": [
+        "NO CHANGE",
+        "reason nobody",
+        "reason. Because nobody",
+        "reason: nobody"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "comma_splice",
+        "1": "run_on",
+        "2": "fragment"
+      },
+      "explanation": "\"The science club's rocket never left the pad for a simple reason\" is a full sentence, and the next part explains what the reason was. A colon introduces that explanation.",
+      "feedback": {
+        "0": "\"Nobody had packed the igniter\" is a full sentence, so a comma alone makes a comma splice.",
+        "1": "With no mark, the two sentences run together.",
+        "2": "\"Because nobody had packed the igniter.\" can't stand alone, so it's a fragment."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s04-check-soccer-gear-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One mark in this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "Every player on the soccer team ",
+          "needs:",
+          " cleats, shin guards",
+          ",",
+          " and a full water bottle."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "needs:",
+            "needs",
+            "needs;"
+          ],
+          "3": [
+            ",",
+            ":",
+            ";"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "colon_misuse"
+      },
+      "explanation": "\"Every player on the soccer team needs\" can't stand alone, because \"needs\" leads straight into its object. Take the colon out. The comma before \"and\" in the list is fine."
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s04-check-bathtub-race",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "The harbor village of Port Arnel is famous for one odd ______ spring, its residents race homemade bathtub boats from the pier to the lighthouse.",
+      "choices": [
+        "tradition, every",
+        "tradition every",
+        "tradition: every",
+        "tradition; because every"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "comma_splice",
+        "1": "run_on",
+        "3": "semicolon_misuse"
+      },
+      "explanation": "The first part is a full sentence that sets something up (one odd tradition), and the second part tells what it is. A colon fits.",
+      "feedback": {
+        "0": "Both sides are full sentences, so a comma alone makes a comma splice.",
+        "1": "With no mark, the two sentences run together.",
+        "3": "\"Because every spring, its residents race ...\" can't stand alone, so it can't follow a semicolon."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s04-mastery-costume-crew",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "For the spring play, the costume crew still [[needs: three]] velvet capes, a paper crown, and a wooden sword.",
+      "choices": [
+        "NO CHANGE",
+        "needs three",
+        "needs; three",
+        "needs, three"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "colon_misuse",
+        "2": "semicolon_misuse",
+        "3": "unneeded_comma"
+      },
+      "explanation": "\"Needs\" leads straight into the list of things the crew needs, so no mark belongs between them.",
+      "feedback": {
+        "0": "\"The costume crew still needs\" isn't a full sentence. A colon can't come right after a verb.",
+        "2": "A semicolon needs a full sentence on both sides, and neither side is one here.",
+        "3": "A comma between a verb and its object breaks up the sentence."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s04-mastery-zucchini",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Marisol's garden produced only one vegetable this ______ and far more of it than her family could ever eat.",
+      "choices": [
+        "summer: zucchini,",
+        "summer; zucchini,",
+        "summer. Zucchini,",
+        "summer: zucchini:"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "semicolon_misuse",
+        "2": "fragment",
+        "3": "colon_misuse"
+      },
+      "explanation": "\"Marisol's garden produced only one vegetable this summer\" is a full sentence. The colon names the vegetable, and a comma before \"and\" adds the rest.",
+      "feedback": {
+        "1": "\"Zucchini, and far more of it ...\" isn't a full sentence, so it can't follow a semicolon.",
+        "2": "\"Zucchini, and far more of it than her family could ever eat.\" has no verb of its own, so it's a fragment.",
+        "3": "One colon is enough. The second one cuts \"and far more of it\" off from the rest."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s04-mastery-glass-museum",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The glass museum in Harrow Point has one strict [[rule: visitors]] may not touch any of the sculptures.",
+      "choices": [
+        "NO CHANGE",
+        "rule, visitors",
+        "rule visitors",
+        "rule. That visitors"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "comma_splice",
+        "2": "run_on",
+        "3": "fragment"
+      },
+      "explanation": "\"The glass museum in Harrow Point has one strict rule\" is a full sentence, and the next part states the rule. The colon is right. NO CHANGE.",
+      "feedback": {
+        "1": "Both sides are full sentences, so a comma alone makes a comma splice.",
+        "2": "With no mark, the two sentences run together.",
+        "3": "\"That visitors may not touch any of the sculptures.\" can't stand alone as a sentence."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s04-mastery-seabird-survey",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Over the summer, the coastal survey team counted several kinds of ______ puffins, terns, and two species of gull.",
+      "choices": [
+        "seabirds, including:",
+        "seabirds; including",
+        "seabirds, including,",
+        "seabirds, including"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "colon_misuse",
+        "1": "semicolon_misuse",
+        "2": "unneeded_comma"
+      },
+      "explanation": "\"Including\" does the introducing on its own. Put a comma before it and no mark after it.",
+      "feedback": {
+        "0": "\"Including\" leads straight into the examples, so a colon after it is wrong.",
+        "1": "\"Including puffins, terns, and two species of gull\" isn't a full sentence, so it can't follow a semicolon.",
+        "2": "No comma goes between \"including\" and the examples it introduces."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s04-mastery-drum-solo",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "After three weeks of rehearsal, the band had finally mastered the hardest part of the [[song; the]] drum solo in the bridge.",
+      "choices": [
+        "NO CHANGE",
+        "song: the",
+        "song. The",
+        "song, it was the"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "semicolon_misuse",
+        "2": "fragment",
+        "3": "comma_splice"
+      },
+      "explanation": "The left side is a full sentence, and \"the drum solo in the bridge\" names the hardest part. A colon can introduce a phrase like that; a semicolon can't.",
+      "feedback": {
+        "0": "\"The drum solo in the bridge\" has no verb, so it can't follow a semicolon.",
+        "2": "\"The drum solo in the bridge.\" is a fragment.",
+        "3": "\"It was the drum solo in the bridge\" is a full sentence, so a comma alone makes a comma splice."
+      },
+      "secondary_skill_ids": [
+        "BOTH-ENG-U02-S03"
+      ]
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s04-mastery-robotics-entry",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "To enter the regional robotics contest, each team must ______ a design sketch, a parts list, and a one-minute video of the robot in motion.",
+      "choices": [
+        "submit:",
+        "submit the following;",
+        "submit the following:",
+        "submit, the following:"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "colon_misuse",
+        "1": "semicolon_misuse",
+        "3": "unneeded_comma"
+      },
+      "explanation": "\"Each team must submit the following\" is a full sentence, because \"the following\" is the object. Now a colon can introduce the list.",
+      "feedback": {
+        "0": "\"Each team must submit\" stops right after the verb, so it can't come before a colon.",
+        "1": "The list after the mark isn't a full sentence, so a semicolon doesn't work.",
+        "3": "A comma between \"submit\" and its object breaks up the sentence."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What has to come before a colon?",
+      "back": "A full sentence (an independent clause).",
+      "example": "We had one problem: the map."
+    },
+    {
+      "front": "Colon after \"such as\" or \"including\"?",
+      "back": "Never. Those words already introduce what follows.",
+      "example": "herbs such as basil and mint"
+    },
+    {
+      "front": "What can come after a colon?",
+      "back": "A list, a single word, a phrase, a quote or a full sentence that explains."
+    },
+    {
+      "front": "Colon or semicolon before a phrase like \"the drum solo\"?",
+      "back": "A colon. A semicolon needs a full sentence on both sides."
+    }
+  ]
+}
