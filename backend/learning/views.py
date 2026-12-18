@@ -395,7 +395,7 @@ class QuestionSearchView(StudentView):
 
 class SaveQuestionView(StudentView):
     def post(self, request, pk):
-        q = get_object_or_404(QuestionModel, pk=pk)
+        q = get_object_or_404(QuestionModel.objects.filter(practice.visible_to(request.user)), pk=pk)
         practice.toggle_saved(request.user, q, bool(request.data.get("saved", True)))
         return Response({"ok": True})
 

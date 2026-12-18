@@ -43,7 +43,7 @@ def site_search(user, profile, text):
         groups.append({"key": "questions", "label": "Questions", "items": rows})
 
     rows = [{"title": c.front, "meta": f"{c.deck.name} · {c.back}", "to": f"/app/flashcards?deck={c.deck.slug}"}
-            for c in FlashCard.objects.filter(Q(front__icontains=text) | Q(back__icontains=text)).select_related("deck")[:PER_GROUP]]
+            for c in FlashCard.objects.filter(Q(front__icontains=text) | Q(back__icontains=text), deck__status="published").select_related("deck")[:PER_GROUP]]
     if rows:
         groups.append({"key": "flashcards", "label": "Flashcards", "items": rows[:PER_GROUP]})
     return {"q": text, "groups": groups}
