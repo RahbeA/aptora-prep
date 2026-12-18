@@ -1,0 +1,627 @@
+{
+  "slug": "both-eng-complete-sentences-and-fragments",
+  "title": "Complete sentences and fragments",
+  "minutes": 16,
+  "status": "draft",
+  "unit_id": "BOTH-ENG-U02",
+  "skill_ids": [
+    "BOTH-ENG-U02-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "sentence_builder",
+    "a-or-b"
+  ],
+  "videos": [
+    "BOTH-ENG-U02-S01-EXP-01",
+    "BOTH-ENG-U02-S01-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Long isn't the same as complete.",
+      "code": "fragment",
+      "body": "A group of words can be long, have a capital letter and end with a period, and still not be a sentence. If the subject never gets a main verb, or the whole thing starts with a word like \"because,\" it's a fragment.",
+      "wrong": [
+        {
+          "m": "The lighthouse keeper, who had trimmed the lamp every night for thirty years,",
+          "note": "a subject plus a \"who\" clause"
+        },
+        {
+          "m": "finally retiring last spring.",
+          "note": "\"retiring\" can't be a main verb alone"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "The lighthouse keeper, who had trimmed the lamp every night for thirty years, finally retired last spring.",
+          "note": "\"retired\" is a real main verb"
+        }
+      ],
+      "fix": [
+        "Find the subject.",
+        {
+          "t": "Find its main verb",
+          "d": "skip verbs inside who, which and that clauses"
+        },
+        "Check the first word: because, although, when or since makes it a dependent clause."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "A sentence needs a subject, a main verb and a complete thought.",
+      "body": [
+        "A complete sentence (an **independent clause**) has a subject, a main verb, and makes sense on its own. Anything less is a **fragment**, even if it ends with a period.",
+        "**No main verb.** An -ing word (running) or a to-verb (to run) can't be the main verb by itself. \"The dog running across the field.\" needs \"ran\" or \"is running.\"",
+        "**A dependent clause alone.** Words like **because, although, when, since, if, while** and **after** make a clause depend on another one. \"When the bell rang.\" leaves you waiting.",
+        "**A subject with only a describing clause.** \"The girl who won the race.\" describes the girl but never says what she did.",
+        "**Three fixes:** give it a real verb, drop the connecting word, or attach the piece to the sentence next to it."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Fragment",
+            "Fixed",
+            "How"
+          ],
+          "rows": [
+            [
+              "The dog running across the field.",
+              "The dog ran across the field.",
+              "real verb"
+            ],
+            [
+              "When the bell rang.",
+              "When the bell rang, we left.",
+              "attach it"
+            ],
+            [
+              "The girl who won the race.",
+              "The girl who won the race smiled.",
+              "add a main verb"
+            ],
+            [
+              "Because it rained. We stayed in.",
+              "Because it rained, we stayed in.",
+              "join with a comma"
+            ]
+          ]
+        }
+      },
+      "aside": "**Cover test.** Cover everything except the words in question. Could you say them to a friend as a full statement? If not, it's a fragment.",
+      "after": [
+        "**On the ACT:** a whole sentence or the spot where two sentences meet is underlined, and choice A is NO CHANGE. Wrong choices often turn the main verb into an -ing word or add a word like \"which\" or \"since.\"",
+        "**On the SAT:** a short text has a blank, and the question asks which choice correctly completes the text. The choices may differ in verb form (rest, resting) or in the punctuation at a boundary (a period, comma or semicolon)."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Complete sentences and fragments",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U02-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "A complete sentence needs a subject, a main verb and a complete thought.",
+        "An -ing word or a to-verb alone isn't a main verb.",
+        "A clause that starts with because, although, when or since can't stand alone.",
+        "A subject with only a who or which clause is still missing its main verb.",
+        "Fix it: give it a real verb, drop the connecting word, or attach it to the sentence next to it."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "An -ing word isn't a main verb.",
+      "setup": {
+        "lines": [
+          "The community garden on Elm Street opened in April. [[Volunteers planting tomatoes and beans in the raised beds.]]",
+          "A. NO CHANGE",
+          "B. Volunteers planted tomatoes and beans in the raised beds.",
+          "C. Volunteers, who planted tomatoes and beans in the raised beds.",
+          "D. Because volunteers planted tomatoes and beans in the raised beds."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the subject.",
+          "m": "Volunteers"
+        },
+        {
+          "t": "Look for its main verb.",
+          "m": "\"Planting\" is an -ing word, so A has no main verb."
+        },
+        {
+          "t": "Check C.",
+          "m": "The \"who\" clause describes the volunteers, but they still never get a main verb."
+        },
+        {
+          "t": "Check D.",
+          "m": "\"Because\" makes it a dependent clause that can't stand alone."
+        },
+        {
+          "t": "Keep the full sentence.",
+          "m": "Answer: B. Volunteers planted tomatoes and beans in the raised beds."
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "An opening phrase needs a sentence after it.",
+      "setup": {
+        "lines": [
+          "Built in 1887 and repaired twice since ______ covered bridge still carries cars across Miller Creek.",
+          "Which choice correctly completes the text?",
+          "A. then. The",
+          "B. then, the",
+          "C. then; the",
+          "D. then: the"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Cover test on the first part.",
+          "m": "\"Built in 1887 and repaired twice since then\" has no subject. It can't stand alone."
+        },
+        {
+          "t": "Rule out the period.",
+          "m": "A would leave that phrase as its own fragment."
+        },
+        {
+          "t": "Rule out the semicolon and colon.",
+          "m": "C needs a full sentence on both sides, and D needs a full sentence before it."
+        },
+        {
+          "t": "Attach the phrase with a comma.",
+          "m": "Answer: B. Built in 1887 and repaired twice since then, the covered bridge still carries cars."
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Complete sentences and fragments: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U02-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The marching band practiced in the gym all week. Because the field was covered in snow.\"",
+        "The second part starts with \"Because,\" so it can't stand alone.",
+        "Attach it to the sentence before it: \"The marching band practiced in the gym all week because the field was covered in snow.\"",
+        "When the \"because\" clause comes last, it usually needs no comma."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s01-check-ferry-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s01-check-scarecrows"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s01-check-library-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s01-check-sourdough-ingredients"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Complete sentences and fragments check",
+      "skills": [
+        "BOTH-ENG-U02-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Complete sentences and fragments",
+      "sections": [
+        {
+          "heading": "A complete sentence has",
+          "items": [
+            {
+              "t": "A subject",
+              "d": "who or what the sentence is about"
+            },
+            {
+              "t": "A main verb",
+              "d": "not an -ing word or to-verb alone",
+              "ex": "The dog ran."
+            },
+            {
+              "t": "A complete thought",
+              "d": "no \"because\" or \"when\" leaving you waiting"
+            }
+          ]
+        },
+        {
+          "heading": "Fragment warning signs",
+          "items": [
+            {
+              "t": "-ing word as the only verb",
+              "ex": "Volunteers planting beans."
+            },
+            {
+              "t": "Starts with because, although, when, since, if, while",
+              "ex": "When the bell rang."
+            },
+            {
+              "t": "Subject plus only a who, which or that clause",
+              "ex": "The girl who won the race."
+            }
+          ]
+        },
+        {
+          "heading": "Fixes",
+          "items": [
+            {
+              "t": "Give it a real verb",
+              "ex": "Volunteers planted beans."
+            },
+            {
+              "t": "Attach it with a comma",
+              "d": "when the dependent part comes first",
+              "ex": "When the bell rang, we left."
+            },
+            {
+              "t": "Never with a semicolon",
+              "d": "a semicolon needs a full sentence on both sides"
+            }
+          ]
+        },
+        {
+          "heading": "Formats",
+          "items": [
+            {
+              "t": "ACT",
+              "d": "underlined sentence or boundary; A is NO CHANGE"
+            },
+            {
+              "t": "SAT",
+              "d": "a blank; \"Which choice correctly completes the text?\""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-ENG-U02-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s01-check-ferry-highlight",
+      "kind": "highlight",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "Tap the fragment: the one that is not a complete sentence.",
+      "data": {
+        "prompt": "Tap the fragment: the one that is not a complete sentence.",
+        "sentences": [
+          "The ferry leaves the dock at seven sharp.",
+          "Passengers who arrive late wait for the next boat.",
+          "Because thick fog rolls into the harbor most mornings.",
+          "The captain sounds the horn twice before pulling away."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "fragment"
+      },
+      "explanation": "Sentence 3 starts with \"Because,\" so it is a dependent clause: it leaves you waiting for the rest of the thought. Sentence 2 is long, but \"Passengers ... wait\" is a full subject and verb, so it stands."
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s01-check-scarecrows",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Every October, the town of Pell Ridge holds a scarecrow contest on the village green. [[Dozens of families entering, each with a handmade figure dressed in old clothes.]]",
+      "choices": [
+        "NO CHANGE",
+        "Dozens of families, who enter each with a handmade figure dressed in old clothes.",
+        "Since dozens of families enter, each with a handmade figure dressed in old clothes.",
+        "Dozens of families enter, each with a handmade figure dressed in old clothes."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "fragment",
+        "1": "fragment",
+        "2": "fragment"
+      },
+      "explanation": "\"Dozens of families enter\" has a subject and a full verb and makes a complete thought. The phrase after the comma just adds detail.",
+      "feedback": {
+        "0": "\"Entering\" is an -ing word. It can't be the main verb on its own, so the sentence has no real verb.",
+        "1": "The \"who\" clause describes the families, but the families never get a main verb of their own.",
+        "2": "\"Since\" turns the whole thing into a dependent clause, which can't stand alone as a sentence."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s01-check-library-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "This is a fragment. Tap the word that needs to change and pick the fix.",
+      "data": {
+        "segments": [
+          "The new library, ",
+          "which",
+          " has a rooftop reading garden, ",
+          "opening",
+          " next month on Fulton Avenue."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "which",
+            "and it",
+            "because it"
+          ],
+          "3": [
+            "opening",
+            "opens",
+            "to open"
+          ]
+        }
+      },
+      "key": {
+        "segment": 3,
+        "option": 1,
+        "trap": "fragment"
+      },
+      "explanation": "Cross out the \"which\" clause and you get \"The new library ... opening next month.\" \"Opening\" can't be a main verb by itself. \"The new library ... opens next month\" is a complete sentence."
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s01-check-sourdough-ingredients",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Although the bread recipe calls for only four ingredients ______ loaf takes almost two days to make because the dough rises slowly in the refrigerator.",
+      "choices": [
+        "ingredients, the",
+        "ingredients. The",
+        "ingredients; the",
+        "ingredients, but the"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "fragment",
+        "2": "semicolon_misuse",
+        "3": "redundant_conjunction"
+      },
+      "explanation": "The sentence opens with an \"although\" clause, which can't stand alone. Attach it to the main clause with a comma: \"Although ... ingredients, the loaf takes almost two days.\"",
+      "feedback": {
+        "1": "A period leaves \"Although the bread recipe calls for only four ingredients.\" on its own, and an \"although\" clause can't stand alone.",
+        "2": "Both halves around a semicolon must stand alone. The \"although\" clause can't.",
+        "3": "\"Although\" already connects the two ideas. Adding \"but\" gives the sentence two connecting words."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s01-mastery-steam-engine",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The Tullis Valley Railway once hauled coal from the hill mines down to the river docks. [[Today, a restored steam engine that pulls tourist cars along the same route.]]",
+      "choices": [
+        "NO CHANGE",
+        "Today, a restored steam engine pulls tourist cars along the same route.",
+        "Today, a restored steam engine, pulling tourist cars along the same route.",
+        "Today, with a restored steam engine pulling tourist cars along the same route."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "fragment",
+        "2": "fragment",
+        "3": "fragment"
+      },
+      "explanation": "Only B gives \"engine\" a main verb: \"a restored steam engine pulls tourist cars.\" The others are fragments.",
+      "feedback": {
+        "0": "\"That pulls\" belongs to a describing clause, so \"engine\" never gets its own main verb.",
+        "2": "\"Pulling\" is an -ing word, so it can't be the main verb.",
+        "3": "\"With\" turns the engine into part of a phrase. There is no subject and main verb left."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s01-mastery-letters-chest",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Marisol's grandmother saved every letter she received while working as a nurse overseas. The letters, tied in small bundles with blue ribbon, ______ in a cedar chest at the foot of her bed.",
+      "choices": [
+        "resting",
+        "which rest",
+        "rest",
+        "having rested"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "fragment",
+        "1": "fragment",
+        "3": "fragment"
+      },
+      "explanation": "Cross out \"tied in small bundles with blue ribbon\" and read it short: \"The letters ______ in a cedar chest.\" The subject needs a main verb, and only \"rest\" is one.",
+      "feedback": {
+        "0": "\"Resting\" is an -ing word. Without a helper like \"are,\" it can't be the main verb.",
+        "1": "\"Which rest\" makes a describing clause, so \"The letters\" never gets a main verb.",
+        "3": "\"Having rested\" is a phrase, not a main verb, so the sentence stays a fragment."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s01-mastery-bakery-mural",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The art club painted a mural on the side of the bakery last spring. It shows the town's [[founders. Standing]] in front of the first flour mill.",
+      "choices": [
+        "NO CHANGE",
+        "founders; standing",
+        "founders standing",
+        "founders, they are standing"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "fragment",
+        "1": "semicolon_misuse",
+        "3": "comma_splice"
+      },
+      "explanation": "The \"standing\" phrase describes the founders, so attach it with no punctuation: \"It shows the town's founders standing in front of the first flour mill.\"",
+      "feedback": {
+        "0": "\"Standing in front of the first flour mill.\" has no subject or main verb, so it can't be its own sentence.",
+        "1": "Whatever follows a semicolon must be able to stand alone, and \"standing in front of the first flour mill\" can't.",
+        "3": "\"They are standing ...\" is a full sentence, so joining it to another full sentence with only a comma is a comma splice."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s01-mastery-observatory",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Ever since the Brandt Hill observatory began opening its telescope to the public, ______ on clear Friday nights for a look at Saturn's rings.",
+      "choices": [
+        "visitors lining up",
+        "and visitors have lined up",
+        "which visitors line up",
+        "visitors have lined up"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "fragment",
+        "1": "redundant_conjunction",
+        "2": "fragment"
+      },
+      "explanation": "The opening \"ever since\" clause is dependent. It needs a main clause after the comma: \"visitors have lined up.\"",
+      "feedback": {
+        "0": "\"Lining up\" can't be a main verb alone. The \"ever since\" clause needs a full sentence after it.",
+        "1": "\"Ever since\" already links the two parts. Adding \"and\" gives the sentence two connecting words.",
+        "2": "\"Which\" makes the second part a describing clause too, so nothing in the sentence can stand alone."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s01-mastery-dark-sky",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The village of Corran has no streetlights at all. [[Which is why]] amateur astronomers drive there from all over the region to photograph the night sky.",
+      "choices": [
+        "NO CHANGE",
+        "For this reason,",
+        "Being that",
+        "In which"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "fragment",
+        "2": "fragment",
+        "3": "fragment"
+      },
+      "explanation": "\"For this reason\" is a transition, not a connecting word, so \"amateur astronomers drive there\" stays a full sentence. The other choices all leave a piece that can't stand on its own.",
+      "feedback": {
+        "0": "\"Which is why ...\" leans on the sentence before it and can't stand alone, so it's a fragment.",
+        "2": "\"Being that\" turns the sentence into a dependent clause with no main clause.",
+        "3": "\"In which\" makes a describing clause with nothing to attach to."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s01-mastery-quartet-album",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "Recorded in a single afternoon in an empty concert hall, the Harrow Quartet's new album ______ the soft echo of the room in every track.",
+      "choices": [
+        "captures",
+        "capturing",
+        "which captures",
+        "having captured"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "fragment",
+        "2": "fragment",
+        "3": "fragment"
+      },
+      "explanation": "The opening \"recorded in ...\" phrase only describes the album. Read it short: \"the album ______ the soft echo.\" Only \"captures\" is a main verb.",
+      "feedback": {
+        "1": "\"Capturing\" is an -ing word, so \"album\" would have no main verb.",
+        "2": "\"Which captures\" is a describing clause. The album still needs its own main verb.",
+        "3": "\"Having captured\" is a phrase, not a main verb."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What three things does a complete sentence need?",
+      "back": "A subject, a main verb and a complete thought.",
+      "example": "The bell rang."
+    },
+    {
+      "front": "Can an -ing word be the main verb by itself?",
+      "back": "No. It needs a helper (is, was) or a real verb form.",
+      "example": "The dog running. (fragment) The dog ran. (sentence)"
+    },
+    {
+      "front": "Is \"Because it rained.\" a sentence?",
+      "back": "No. \"Because\" makes it a dependent clause. Attach it to a full sentence.",
+      "example": "Because it rained, we stayed in."
+    },
+    {
+      "front": "Is \"The girl who won the race.\" a sentence?",
+      "back": "No. The \"who\" clause describes her, but she never gets a main verb.",
+      "example": "The girl who won the race smiled."
+    }
+  ]
+}
