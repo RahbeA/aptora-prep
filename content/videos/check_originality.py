@@ -89,13 +89,24 @@ def _is_math(e):
             or "sqrt" in e and len(e) >= 7 and re.search(r"\d", e)) and re.search(r"[-+*/^=<>]|sqrt", e)
 
 
+def math_runs(text):
+    """The text's math runs, normalized. Short glue words and words of 3+ letters split runs, so prose
+    never sticks to an equation ("equivalent to x^2-5x-24" gives x^2-5x-24)."""
+    t = GLUE.sub("|", re.sub(r"sqrt", "\u221a", text.lower()))
+    t = re.sub(r"[a-z]{3,}", "|", t)
+    return [norm_math(m.group(0)) for m in MATH_RUN.finditer(t)]
+
+
+def corpus_math(raw):
+    """All corpus math runs joined by |, the same way equations() reads a scanned file."""
+    return "|".join(r.strip(".") for r in math_runs(raw) if r.strip("."))
+
+
 def equations(text):
     """Every equation, inequality and expression in the text, plus each side of a relation."""
     out = set()
-    t = GLUE.sub("|", re.sub(r"sqrt", "\u221a", text.lower()))
-    t = re.sub(r"[a-z]{3,}", "|", t)  # words split math runs
-    for m in MATH_RUN.finditer(t):
-        e = norm_math(m.group(0)).strip(".")
+    for run in math_runs(text):
+        e = run.strip(".")
         e = re.sub(r"^[=<>!+*/^]+|[=<>!+*/^-]+$", "", e)
         if not e or not _is_math(e):
             continue
@@ -131,7 +142,7 @@ def reviewed():
 def scan(paths):
     """[(file name, kind, match)] for every equation or 8-gram shared with the corpus."""
     raw = corpus_text()
-    c_math = norm_math(raw)
+    c_math = corpus_math(raw)
     c_grams = grams(WORD.findall(norm_math_words(raw)))
     hits = []
     for p in paths:
@@ -159,7 +170,17 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("paths", nargs="*")
     a = ap.parse_args(argv)
-    paths = a.paths or sorted(str(p) for p in SPECS.glob("*.md"))
+    paths = []
+    for p in a.paths or [str(SPECS)]:
+        q = Path(p)
+        if q.is_dir():
+            paths += sorted(str(f) for f in q.rglob("*") if f.suffix in (".md", ".json") and f.is_file() and f.name != "README.md")
+        elif q.is_file():
+            paths.append(p)
+        else:
+            ap.error(f"no such file or folder: {p}")
+    if not paths:
+        ap.error("no .md or .json files to scan")
     hits = scan(paths)
     ok = reviewed()
     new = [h for h in hits if (h[0], h[2]) not in ok]

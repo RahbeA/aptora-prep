@@ -137,7 +137,7 @@
       "title": "A line that just touches a parabola.",
       "setup": {
         "lines": [
-          "y = x^2 + 4",
+          "y = x^2 + 9",
           "y = kx",
           "In the system above, k is a positive constant. For what value of k does the system have exactly one solution?"
         ]
@@ -145,23 +145,23 @@
       "steps": [
         {
           "t": "Type both and add a slider for k.",
-          "m": "y=x^2 [right arrow] +4    y=kx"
+          "m": "y=x^2 [right arrow] +9    y=kx"
         },
         {
           "t": "Drag k up from 0: no crossings, then two crossings.",
           "m": "in between, the line just touches"
         },
         {
-          "t": "Type k = 4. The line touches the parabola once.",
-          "m": "touching point (2, 8)"
+          "t": "Type k = 6. The line touches the parabola once.",
+          "m": "touching point (3, 18)"
         },
         {
           "t": "Check by hand with the discriminant.",
-          "m": "x^2 - kx + 4 = 0 has one solution when k^2 - 16 = 0, so k = 4"
+          "m": "x^2 - kx + 9 = 0 has one solution when k^2 - 36 = 0, so k = 6"
         },
         {
-          "t": "k must be positive, so -4 is out.",
-          "m": "k = 4"
+          "t": "k must be positive, so -6 is out.",
+          "m": "k = 6"
         }
       ]
     },

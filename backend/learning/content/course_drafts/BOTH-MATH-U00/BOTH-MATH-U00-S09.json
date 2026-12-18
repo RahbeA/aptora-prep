@@ -311,21 +311,21 @@
       "test_format": "BOTH",
       "desmos_able": true,
       "est_seconds": 60,
-      "prompt": "A student checks whether x^2 + 1 is equivalent to (x + 1)^2 + 2x. Which step has the mistake?",
+      "prompt": "A student checks whether (x + 3)^2 + 2x is equivalent to x^2 + 9. Which step has the mistake?",
       "data": {
         "setup": {
           "lines": [
-            "Is x^2 + 1 equivalent to (x + 1)^2 + 2x?"
+            "Original: (x + 3)^2 + 2x. Choice: x^2 + 9. Are they equivalent?"
           ]
         },
         "steps": [
           {
             "t": "Plug in x = 0 to the original",
-            "m": "(0 + 1)^2 + 2(0) = 1"
+            "m": "(0 + 3)^2 + 2(0) = 9"
           },
           {
             "t": "Plug in x = 0 to the choice",
-            "m": "0^2 + 1 = 1"
+            "m": "0^2 + 9 = 9"
           },
           {
             "t": "Compare",
@@ -335,10 +335,10 @@
       },
       "key": {
         "wrong_step": 2,
-        "fix": "One match isn't proof: at x = 1 the original is 6 and x^2 + 1 is 2, so they are not equivalent",
+        "fix": "One match isn't proof: at x = 1 the original is 18 and x^2 + 9 is 10, so they are not equivalent",
         "trap": "partial_check"
       },
-      "explanation": "Steps 1 and 2 are correct arithmetic. Step 3 jumps to a conclusion from one input. The original expands to x^2 + 4x + 1. In Desmos the two parabolas touch only at x = 0."
+      "explanation": "Steps 1 and 2 are correct arithmetic. Step 3 jumps to a conclusion from one input. The original expands to x^2 + 8x + 9. In Desmos the two parabolas touch only at x = 0."
     },
     {
       "slug": "both-math-u00-s09-check-sights",
