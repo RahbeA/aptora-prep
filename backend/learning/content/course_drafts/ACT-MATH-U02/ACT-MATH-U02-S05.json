@@ -1,0 +1,510 @@
+{
+  "slug": "act-math-piecewise-functions",
+  "title": "Piecewise functions",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U02",
+  "skill_ids": [
+    "ACT-MATH-U02-S05"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "ACT-MATH-U02-S05-EXP-01",
+    "ACT-MATH-U02-S05-DESMOS-01",
+    "ACT-MATH-U02-S05-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Check the condition before you plug in.",
+      "code": "wrong_piece",
+      "body": "f(x) = x^2 + 3 if x < 2, and f(x) = 5x - 6 if x >= 2. To find f(2), the first piece doesn't apply: 2 is not less than 2. The second piece does, because 2 >= 2.",
+      "wrong": [
+        {
+          "m": "f(2) = 2^2 + 3"
+        },
+        {
+          "m": "= 7",
+          "note": "x < 2 is false at x = 2"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "2 >= 2, so f(2) = 5(2) - 6 = 4"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Find the piece",
+          "d": "test the input against each condition"
+        },
+        {
+          "t": "Boundaries",
+          "d": "< and > leave the point out; <= and >= include it"
+        },
+        {
+          "t": "Then evaluate",
+          "d": "use only that piece's rule"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Different rules for different inputs.",
+      "body": [
+        "A **piecewise function** uses a different rule on each part of the domain, like f(x) = x^2 + 3 if x < 2, and 5x - 6 if x >= 2.",
+        "**Evaluate:** first find which condition the input meets, then use that rule only.",
+        "**Graph:** each piece is drawn only over its interval. At a boundary, an included endpoint is a filled dot; an excluded one is an open dot.",
+        "**Real life:** shipping, phone plans and tax brackets charge one way up to a point and another way after it.",
+        "**Solving f(x) = c:** solve each piece, then keep only solutions that meet that piece's condition.",
+        "**Absolute value is piecewise:** |x - 5| is x - 5 when x >= 5 and 5 - x when x < 5."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Piecewise functions",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Each piece has its own rule and its own interval.",
+        "Test the input against the conditions first.",
+        "Watch the boundary: < versus <=.",
+        "Keep only solutions that fit their piece."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two inputs, two pieces.",
+      "setup": {
+        "quote": "g(x) = -x + 4 if x <= -1; g(x) = x^2 if -1 < x < 3; g(x) = 10 if x >= 3. What is g(-1) + g(3)?\nA. 11\nB. 14\nC. 15\nD. 10"
+      },
+      "steps": [
+        {
+          "t": "x = -1 meets x <= -1.",
+          "m": "g(-1) = 1 + 4 = 5"
+        },
+        {
+          "t": "x = 3 meets x >= 3.",
+          "m": "g(3) = 10"
+        },
+        {
+          "t": "Add.",
+          "m": "5 + 10 = 15"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "11 uses x^2 at -1. 14 uses x^2 at 3. 10 forgets the first term."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A pricing rule.",
+      "setup": {
+        "quote": "A shipping company charges $6 for a package of up to 2 pounds. For a package over 2 pounds, it charges $6 plus $1.50 for each pound over 2. What does a 7-pound package cost?\nA. $10.50\nB. $13.50\nC. $16.50\nD. $7.50"
+      },
+      "steps": [
+        {
+          "t": "7 is over 2: use the second rule.",
+          "m": "6 + 1.50(7 - 2)"
+        },
+        {
+          "t": "Pounds over 2.",
+          "m": "7 - 2 = 5, and 1.50 x 5 = 7.50"
+        },
+        {
+          "t": "Add the base.",
+          "m": "6 + 7.50 = $13.50"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "$10.50 charges every pound and drops the $6. $16.50 charges all 7 pounds on top of the $6. $7.50 drops the $6."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Graph a piecewise function",
+      "prompt": "Graph f(x) = x^2 + 3 if x < 2, and 5x - 6 if x >= 2, then find f(2).",
+      "expressions": [],
+      "viewport": {
+        "xmin": -4,
+        "xmax": 6,
+        "ymin": -2,
+        "ymax": 25
+      },
+      "steps": [
+        "Line 1: type y={x<2:x^2+3, 5x-6}. The braces make a piecewise rule: the part after the comma is used everywhere else.",
+        "Look at x = 2: the curve stops just before it and the line starts there.",
+        "Line 2: type f(x)={x<2:x^2+3, 5x-6}, then line 3: type f(2). Desmos shows the value."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 4
+      },
+      "when_faster": "Graphing is faster for questions about where the graph jumps, its highest point, or how many times it reaches a value; to evaluate at one input, checking the conditions by hand is quicker."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Piecewise functions, the Desmos way",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S05-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Use braces: {condition: rule, other rule}.",
+        "Each piece draws only on its interval.",
+        "Define it as f(x) to evaluate at a point.",
+        "Look for jumps at the boundaries."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Piecewise functions: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U02-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Read every condition.",
+        "Match the input to one condition.",
+        "Evaluate with that rule only.",
+        "Check the boundary symbol."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s05-check-eval"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s05-check-sum"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s05-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u02-s05-check-fix"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Piecewise functions check",
+      "skills": [
+        "ACT-MATH-U02-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Piecewise functions",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Evaluate",
+              "d": "find the piece, then use only its rule"
+            },
+            {
+              "t": "Boundary",
+              "d": "< > exclude the point; <= >= include it"
+            },
+            {
+              "t": "Graph",
+              "d": "filled dot included, open dot excluded"
+            },
+            {
+              "t": "Solve f(x) = c",
+              "d": "solve each piece; keep solutions inside its interval"
+            },
+            {
+              "t": "No jump",
+              "d": "set the pieces equal at the boundary"
+            },
+            {
+              "t": "|x - a|",
+              "d": "x - a if x >= a; a - x if x < a"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s05-check-eval",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "h(x) = 2x + 1 if x < 0, and h(x) = 1 - x^2 if x >= 0. What is h(-3)?",
+      "choices": [
+        "-8",
+        "-5",
+        "-7",
+        "10"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_piece",
+        "2": "sign_error",
+        "3": "wrong_piece"
+      },
+      "explanation": "-3 < 0, so use 2x + 1: 2(-3) + 1 = -5.",
+      "feedback": {
+        "0": "That uses 1 - x^2, which is only for x >= 0.",
+        "2": "2(-3) + 1 is -6 + 1 = -5.",
+        "3": "That squares -3 and adds 1. -3 < 0, so use 2x + 1."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s05-check-sum",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "k(x) = 3x if x <= 4, and k(x) = x + 8 if x > 4. What is k(4) + k(5)? Enter a number.",
+      "explanation": "4 <= 4, so k(4) = 12. 5 > 4, so k(5) = 13. The sum is 25.",
+      "spr_answers": [
+        "25"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s05-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "p(x) = |x| if x < 1; p(x) = 4x - 3 if 1 <= x <= 5; p(x) = 9 if x > 5. Match each input with its output.",
+      "explanation": "-4 < 1: |-4| = 4. 1 is in 1 <= x <= 5: 4(1) - 3 = 1. 8 > 5: 9.",
+      "data": {
+        "left": [
+          "p(-4)",
+          "p(1)",
+          "p(8)"
+        ],
+        "right": [
+          "1",
+          "4",
+          "9",
+          "-4"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s05-check-fix",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "f(x) = x + 6 if x < 0, and f(x) = x^2 if x >= 0. A student found f(-3). Tap the mistake and pick the fix.",
+      "explanation": "-3 < 0, so the first piece applies: f(-3) = -3 + 6 = 3.",
+      "data": {
+        "segments": [
+          "f(-3) = ",
+          "(-3)^2 = 9"
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "(-3)^2 = 9",
+            "-3 + 6 = 3",
+            "-3 - 6 = -9"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "wrong_piece"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s05-m-no-jump",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "f(x) = x^2 + a if x < 3, and f(x) = 6x - 7 if x >= 3. For what value of a does the graph have no jump at x = 3? Enter a number.",
+      "explanation": "The pieces must meet at x = 3: 3^2 + a = 6(3) - 7, so 9 + a = 11 and a = 2.",
+      "spr_answers": [
+        "2"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s05-m-abs",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which piecewise rule is the same as |x - 5|?",
+      "choices": [
+        "x - 5 if x >= 0; -x - 5 if x < 0",
+        "x + 5 if x >= 5; x - 5 if x < 5",
+        "x - 5 if x >= 5; x + 5 if x < 5",
+        "x - 5 if x >= 5; 5 - x if x < 5"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_piece",
+        "1": "sign_error",
+        "2": "sign_error"
+      },
+      "explanation": "|x - 5| is x - 5 when x - 5 is not negative (x >= 5), and -(x - 5) = 5 - x when x < 5.",
+      "feedback": {
+        "0": "The switch happens where x - 5 changes sign, at x = 5, not x = 0.",
+        "1": "At x = 6, |6 - 5| = 1, not 11.",
+        "2": "At x = 1, |1 - 5| = 4, but 1 + 5 = 6."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s05-m-plan",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A phone plan costs $25 a month if you use at most 2 GB of data. Above 2 GB, it costs $25 plus $8 for each whole GB over 2. What does a month with exactly 6 GB cost?",
+      "choices": [
+        "$48",
+        "$73",
+        "$57",
+        "$33"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "wrong_part",
+        "3": "partial_step"
+      },
+      "explanation": "6 is over 2, so the cost is 25 + 8(6 - 2) = 25 + 32 = $57.",
+      "feedback": {
+        "0": "$48 charges $8 for all 6 GB and drops the $25.",
+        "1": "$73 charges $8 for all 6 GB on top of the $25. Only the 4 GB over 2 cost extra.",
+        "3": "$33 charges for only 1 GB over. 6 GB is 4 over 2."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s05-m-max",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "f(x) = x + 2 if x < 0, and f(x) = 4 - x if x >= 0. What is the maximum value of f?",
+      "choices": [
+        "4",
+        "2",
+        "6",
+        "There is no maximum."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_piece",
+        "2": "arithmetic_error",
+        "3": "wrong_piece"
+      },
+      "explanation": "For x < 0, x + 2 stays below 2. For x >= 0, 4 - x is largest at x = 0, where it equals 4. So the maximum is 4.",
+      "feedback": {
+        "1": "x + 2 only gets close to 2. The second piece reaches 4 at x = 0.",
+        "2": "That adds the two pieces' values at 0.",
+        "3": "The second piece includes x = 0, so f(0) = 4 is reached."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u02-s05-m-solve",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "f(x) = 3x - 8 if x < 2, and f(x) = x^2 - 2 if x >= 2. What value of x makes f(x) = 7? Enter a number.",
+      "explanation": "First piece: 3x - 8 = 7 gives x = 5, but 5 is not less than 2, so it doesn't count. Second piece: x^2 - 2 = 7 gives x = 3 or -3; only 3 meets x >= 2.",
+      "spr_answers": [
+        "3"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Evaluating a piecewise function",
+      "back": "Find the piece whose condition fits, then use only that rule"
+    },
+    {
+      "front": "x < 2 vs x <= 2",
+      "back": "The first leaves out 2; the second includes it"
+    },
+    {
+      "front": "Solving f(x) = c",
+      "back": "Solve each piece; keep only solutions in that piece's interval"
+    },
+    {
+      "front": "No jump at x = b",
+      "back": "Set the pieces equal at b"
+    },
+    {
+      "front": "|x - a| as pieces",
+      "back": "x - a if x >= a; a - x if x < a"
+    }
+  ]
+}

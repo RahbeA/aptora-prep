@@ -1,0 +1,655 @@
+{
+  "slug": "both-math-volume-and-surface-area",
+  "title": "Volume and surface area",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U10",
+  "skill_ids": [
+    "BOTH-MATH-U10-S07"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "shape"
+  ],
+  "videos": [
+    "BOTH-MATH-U10-S07-EXP-01",
+    "BOTH-MATH-U10-S07-WALK-01",
+    "BOTH-MATH-U10-S07-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Radius, not diameter.",
+      "code": "formula_error",
+      "body": "Every round-solid formula uses the radius. Questions often give the diameter instead, and plugging it straight in makes a cylinder's volume 4 times too big and a sphere's 8 times too big.",
+      "wrong": [
+        {
+          "m": "A can is 10 across and 4 tall. Volume?",
+          "note": "10 is the diameter"
+        },
+        {
+          "m": "π(10^2)(4) = 400π",
+          "note": "used the diameter as r"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "r = 5, so π(5^2)(4) = 100π",
+          "note": "halve the diameter first"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Circle the word radius or diameter",
+          "d": "before you write any formula"
+        },
+        "r = d / 2.",
+        "Square (or cube) the radius before multiplying by anything else.",
+        "Leave π in the answer if the choices have π."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Volume fills it; surface area wraps it.",
+      "body": [
+        "**Volume** counts cubic units inside. A prism or cylinder is base area times height: box lwh, cylinder πr^2h.",
+        "**Pointed solids are one third:** a cone is πr^2h/3 and a pyramid is Bh/3, one third of the prism or cylinder with the same base and height. A sphere is 4πr^3/3.",
+        "**Surface area** adds the area of every face. A box has 3 pairs of matching faces: 2(lw + lh + wh). A cube with edge s has 6s^2. A cylinder has two circles plus a rolled-up rectangle: 2πr^2 + 2πrh.",
+        "**Displacement:** an object dropped into water pushes the level up. Its volume is the volume of the water that rose."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Solid",
+            "Volume",
+            "Surface area"
+          ],
+          "rows": [
+            [
+              "Box",
+              "lwh",
+              "2(lw + lh + wh)"
+            ],
+            [
+              "Cube",
+              "s^3",
+              "6s^2"
+            ],
+            [
+              "Cylinder",
+              "πr^2h",
+              "2πr^2 + 2πrh"
+            ],
+            [
+              "Cone",
+              "πr^2h/3",
+              "(given on the test)"
+            ],
+            [
+              "Sphere",
+              "4πr^3/3",
+              "4πr^2"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** the SAT's reference sheet lists these volume formulas. The ACT usually gives the formula for a cone or sphere in the question, but expects you to know box and cylinder volume."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Volume and surface area",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S07-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Volume = base area x height for boxes and cylinders.",
+        "Cones and pyramids are one third of that.",
+        "Surface area adds every face: a box has 3 pairs of faces.",
+        "Round solids use the radius: halve a diameter first."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Length times width times height.",
+      "setup": {
+        "lines": [
+          "A rectangular box is 5 inches long, 4 inches wide and 3 inches tall. What is its volume, in cubic inches?",
+          "A. 60",
+          "B. 94",
+          "C. 47",
+          "D. 12"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Volume of a box.",
+          "m": "lwh"
+        },
+        {
+          "t": "Multiply.",
+          "m": "5 x 4 x 3 = 60"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B is the surface area, 2(20 + 15 + 12). C is half of that. D adds the edges."
+        },
+        {
+          "t": "Answer",
+          "m": "A. 60"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Halve the diameter first.",
+      "setup": {
+        "lines": [
+          "A tin is 4 cm tall, and its circular base is 10 cm across. How many cubic centimeters does it hold?",
+          "A. 400π",
+          "B. 100π",
+          "C. 40π",
+          "D. 100π/3"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the radius.",
+          "m": "r = 10 / 2 = 5"
+        },
+        {
+          "t": "Base area.",
+          "m": "π(5^2) = 25π"
+        },
+        {
+          "t": "Times the height.",
+          "m": "25π x 4 = 100π"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A uses 10 as the radius. C is 2πrh, the curved side's area. D is a cone's volume."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 100π"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Volume and surface area: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S07-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a cone has radius 3 and height 8. What is its volume?",
+        "A cylinder with the same base and height holds π(3^2)(8) = 72π.",
+        "A cone is one third of that: 72π / 3 = 24π.",
+        "Forgetting the one third gives 72π."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Volume and surface area: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U10-S07-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: a closed cylinder has radius 2 and height 5. What is its surface area?",
+        "Two circles: 2 x π(2^2) = 8π.",
+        "The side unrolls into a rectangle 2π(2) long and 5 tall: 20π.",
+        "Total: 8π + 20π = 28π."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Build a box",
+      "engine": "shape",
+      "prompt": "Change the box's length, width and height. Watch the volume and the surface area.",
+      "config": {
+        "modes": [
+          "box"
+        ],
+        "start": {
+          "mode": "box",
+          "l": 3,
+          "w": 3,
+          "h": 3
+        },
+        "goals": [
+          {
+            "text": "Build a box with a volume of 60",
+            "when": {
+              "volume": 60
+            }
+          },
+          {
+            "text": "Find a box with volume 60 and surface area 94",
+            "when": {
+              "volume": 60,
+              "surface": 94
+            }
+          }
+        ],
+        "win": "Boxes with the same volume can have different surface areas."
+      }
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s07-check-box"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s07-check-formulas"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s07-check-cube-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u10-s07-check-cylinder-order"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Volume and surface area check",
+      "skills": [
+        "BOTH-MATH-U10-S07"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Volume and surface area",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Box",
+              "d": "V = lwh; SA = 2(lw + lh + wh)"
+            },
+            {
+              "t": "Cube",
+              "d": "V = s^3; SA = 6s^2"
+            },
+            {
+              "t": "Cylinder",
+              "d": "V = πr^2h; SA = 2πr^2 + 2πrh"
+            },
+            {
+              "t": "Cone, pyramid",
+              "d": "one third of the matching cylinder or prism"
+            },
+            {
+              "t": "Sphere",
+              "d": "V = 4πr^3/3; SA = 4πr^2"
+            },
+            {
+              "t": "Radius",
+              "d": "halve a diameter before using any formula",
+              "ex": "d = 6 means r = 3"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U10-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s07-check-box",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "A rectangular box is 6 centimeters long, 4 centimeters wide and 5 centimeters tall. What is its volume, in cubic centimeters?",
+      "choices": [
+        "120",
+        "148",
+        "15",
+        "60"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_quantity",
+        "2": "wrong_operation",
+        "3": "formula_error"
+      },
+      "feedback": {
+        "1": "148 is the surface area, 2(24 + 30 + 20).",
+        "2": "15 adds the edges. Multiply them.",
+        "3": "Only cones and pyramids divide; a box is lwh."
+      },
+      "explanation": "Volume = lwh = 6 x 4 x 5 = 120."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s07-check-formulas",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Match each solid to its volume formula.",
+      "data": {
+        "left": [
+          "cylinder",
+          "cone",
+          "sphere",
+          "rectangular box"
+        ],
+        "right": [
+          "4πr^3/3",
+          "4πr^2",
+          "πr^2h",
+          "πr^2h/3",
+          "lwh"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "explanation": "4πr^2 is a sphere's surface area. A cone is one third of the cylinder with the same base and height."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s07-check-cube-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "A cube with edges of 3 has a surface area of ",
+          "27",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "54",
+            "9",
+            "27"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "wrong_quantity"
+      },
+      "explanation": "A cube has 6 square faces, each 3 x 3 = 9, so the surface area is 54. 27 is the volume."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s07-check-cylinder-order",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put the steps for finding the volume of a cylinder with diameter 10 and height 4 in order.",
+      "data": {
+        "items": [
+          "Square the radius: 5^2 = 25",
+          "Multiply by π and by the height: 25 x π x 4",
+          "Halve the diameter: r = 5",
+          "Write the volume: 100π"
+        ]
+      },
+      "key": {
+        "order": [
+          2,
+          0,
+          1,
+          3
+        ]
+      },
+      "explanation": "Radius first, then square it, then multiply by π and the height: 100π."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s07-mastery-cylinder",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A cylinder has a radius of 4 and a height of 9. What is its volume?",
+      "choices": [
+        "144π",
+        "72π",
+        "36π",
+        "144"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "formula_error",
+        "2": "forgot_square",
+        "3": "forgot_pi"
+      },
+      "feedback": {
+        "1": "72π is 2πrh, the area of the curved side.",
+        "2": "36π uses r instead of r^2.",
+        "3": "Volume of a cylinder includes π."
+      },
+      "explanation": "V = πr^2h = π(16)(9) = 144π."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s07-mastery-cone",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A cone has a radius of 6 and a height of 10. What is its volume?",
+      "choices": [
+        "360π",
+        "120π",
+        "20π",
+        "40π"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "formula_error",
+        "2": "forgot_square",
+        "3": "formula_error"
+      },
+      "feedback": {
+        "0": "360π is the cylinder. A cone is one third of it.",
+        "2": "20π uses r instead of r^2.",
+        "3": "40π divides by 3 twice."
+      },
+      "explanation": "V = πr^2h/3 = π(36)(10)/3 = 120π."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s07-mastery-rock",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "A rectangular tank is 50 centimeters long and 30 centimeters wide, and the water in it is 20 centimeters deep. When a rock is placed in the tank, the water rises to 22 centimeters. What is the volume of the rock, in cubic centimeters?",
+      "choices": [
+        "33,000",
+        "30,000",
+        "3,000",
+        "1,500"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "wrong_quantity",
+        "3": "partial_step"
+      },
+      "feedback": {
+        "0": "33,000 is all the water plus the rock. Only the 2 cm rise counts.",
+        "1": "30,000 is the water before the rock.",
+        "3": "1,500 is the floor area, 50 x 30. Multiply by the 2 cm rise."
+      },
+      "explanation": "The water level went up 2 cm across the whole 50-by-30 floor of the tank. That extra layer is the space the rock takes up: 50 x 30 x 2 = 3,000 cubic centimeters."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s07-mastery-box-surface",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "A closed rectangular box is 8 inches long, 5 inches wide and 2 inches tall. What is its surface area, in square inches?",
+      "choices": [
+        "80",
+        "66",
+        "15",
+        "132"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "partial_step",
+        "2": "wrong_operation"
+      },
+      "feedback": {
+        "0": "80 is the volume.",
+        "1": "66 counts each pair of faces once. A box has two of each.",
+        "2": "15 adds the edges."
+      },
+      "explanation": "Three pairs of faces: 8 x 5 = 40, 8 x 2 = 16, 5 x 2 = 10. Surface area = 2(40 + 16 + 10) = 132."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s07-mastery-sphere",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "A sphere has a diameter of 6. What is its volume? (The volume of a sphere is 4πr^3/3.)",
+      "choices": [
+        "36π",
+        "288π",
+        "36",
+        "12π"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "formula_error",
+        "2": "forgot_pi",
+        "3": "formula_error"
+      },
+      "feedback": {
+        "1": "288π uses the diameter, 6, as the radius.",
+        "2": "The volume keeps the π.",
+        "3": "12π squares the radius. The formula cubes it."
+      },
+      "explanation": "r = 3, so V = 4π(27)/3 = 36π."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s07-mastery-cube",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "A cube has a volume of 64 cubic feet. What is its surface area, in square feet?",
+      "choices": [
+        "16",
+        "96",
+        "64",
+        "384"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_step",
+        "2": "wrong_quantity",
+        "3": "formula_error"
+      },
+      "feedback": {
+        "0": "16 is one face. A cube has 6.",
+        "2": "64 is the volume.",
+        "3": "384 is 6 x 64. Multiply 6 by the area of one face, 16."
+      },
+      "explanation": "The edge is the cube root of 64, which is 4. Each face is 4 x 4 = 16, and a cube has 6 faces: 96."
+    },
+    {
+      "skill_id": "BOTH-MATH-U10-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u10-s07-mastery-height",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A cylinder has a volume of 200π cubic inches and a radius of 5 inches. What is its height, in inches?",
+      "spr_answers": [
+        "8"
+      ],
+      "explanation": "πr^2h = 200π, so 25h = 200 and h = 8."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Volume of a cylinder",
+      "back": "πr^2h"
+    },
+    {
+      "front": "Volume of a cone",
+      "back": "πr^2h/3"
+    },
+    {
+      "front": "Surface area of a box",
+      "back": "2(lw + lh + wh)"
+    },
+    {
+      "front": "Cube with volume 27: surface area?",
+      "back": "54",
+      "example": "edge 3, six faces of 9"
+    },
+    {
+      "front": "A rock raises the water in a tank. How do you find its volume?",
+      "back": "Floor area of the tank times the rise in the water level"
+    }
+  ]
+}

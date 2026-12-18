@@ -80,6 +80,8 @@ export type SkillRef = { slug: string; name: string; level: MasteryLevel };
 export type Unit = {
   course: CourseRef;
   slug: string;
+  /** Course-map unit id (e.g. BOTH-MATH-U01), or null for a unit not on the course map. */
+  code: string | null;
   n: number;
   name: string;
   weight: number | null;

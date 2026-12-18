@@ -11,7 +11,7 @@ import { useTitle } from "../../components/learn/bits";
 import { useLoad } from "../../lib/courses";
 import { learning, type ActDxPassage, type ActTestForm, type ActTestResults, type ActTestReviewItem, type ActTestSectionKey } from "../../lib/learning";
 import { paths } from "../../routes";
-import { ReviewPassage, markedText as reviewText } from "./Results";
+import { ReviewPassage, markedText as reviewText } from "../../components/app/ReviewPassage";
 
 const SECTION_NAME: Record<string, string> = { english: "English", math: "Math", reading: "Reading", science: "Science" };
 const hm = (min: number) => (min >= 60 ? `${Math.floor(min / 60)} hr ${min % 60} min` : `${min} min`);
@@ -145,7 +145,7 @@ function Results({ r }: { r: ActTestResults }) {
         </span>
         <span className="text-[13px] text-slate-300">{r.correct} of {r.total} questions right.</span>
       </section>
-      <section className="overflow-x-auto rounded-2xl border border-line bg-white" data-testid="act-test-sections">
+      <section className="overflow-x-auto rounded-2xl border border-line bg-white" data-testid="act-test-sections" tabIndex={0} role="region" aria-label="Section scores">
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="bg-canvas text-left text-xs text-slate">

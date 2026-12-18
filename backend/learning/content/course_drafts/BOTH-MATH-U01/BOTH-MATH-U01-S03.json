@@ -1,0 +1,678 @@
+{
+  "slug": "both-math-solving-linear-and-compound-inequalities",
+  "title": "Solving linear and compound inequalities",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U01",
+  "skill_ids": [
+    "BOTH-MATH-U01-S03"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "number_line",
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U01-S03-EXP-01",
+    "BOTH-MATH-U01-S03-DESMOS-01",
+    "BOTH-MATH-U01-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Dividing by a negative flips the sign.",
+      "code": "inequality_flip",
+      "body": "Inequalities solve like equations except for one rule: multiplying or dividing both sides by a negative number reverses the direction. Forgetting it gives exactly the wrong half of the number line.",
+      "wrong": [
+        {
+          "m": "-7x + 2 > 30",
+          "note": "the question"
+        },
+        {
+          "m": "-7x > 28, so x > -4",
+          "note": "kept the sign"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "-7x > 28, so x < -4",
+          "note": "divided by -7 and flipped"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Flip",
+          "d": "only when multiplying or dividing by a negative"
+        },
+        "Adding or subtracting never flips.",
+        "Check with a test number from your answer.",
+        "Compound: do the same step to all three parts."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Solve like an equation, but watch the direction.",
+      "body": [
+        "**Steps:** distribute, collect x-terms, isolate x. Flip the sign whenever you multiply or divide by a negative.",
+        "**Check:** pick a number in your solution set and plug it in. -5 should work in x < -4.",
+        "**\"And\" compound (between):** -7 ≤ 2x + 3 < 11. Do each step to all three parts: -10 ≤ 2x < 8, so -5 ≤ x < 4.",
+        "**\"Or\" compound:** solve each inequality on its own; the answer is everything that works for either one. On a number line, ≤ and ≥ get a closed dot, < and > an open dot."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Inequality",
+            "Solution",
+            "Graph"
+          ],
+          "rows": [
+            [
+              "-7x + 2 > 30",
+              "x < -4",
+              "open dot at -4, shade left"
+            ],
+            [
+              "-7 ≤ 2x + 3 < 11",
+              "-5 ≤ x < 4",
+              "closed at -5, open at 4, shade between"
+            ],
+            [
+              "2x - 1 < -5 or 3x ≥ 12",
+              "x < -2 or x ≥ 4",
+              "two rays pointing outward"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** expect \"which value satisfies\", \"how many integers satisfy\" and word problems with \"at least\" or \"at most\". Plugging in the answer choices is often the fastest check."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Solving linear and compound inequalities",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U01-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Solve like an equation.",
+        "Multiply or divide by a negative: flip the sign.",
+        "Compound \"and\": same step to all three parts.",
+        "Check with a test number."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Number line",
+      "engine": "number_line",
+      "prompt": "Drag the test point and see whether it's in the solution set of x < -4.",
+      "config": {
+        "modes": [
+          "inequality"
+        ],
+        "start": {
+          "mode": "inequality",
+          "edge": -4,
+          "op": "<",
+          "test": 0
+        },
+        "goals": [
+          {
+            "text": "Move the test point to a number that makes x < -4 true",
+            "when": {
+              "test_in": true
+            }
+          }
+        ],
+        "win": "Every point in the shaded part makes the inequality true; -4 itself doesn't, because the dot is open."
+      }
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Divide by a negative, then flip.",
+      "setup": {
+        "lines": [
+          "Solve -6x - 1 ≥ 17. Which inequality describes every solution?",
+          "A. x ≥ -3",
+          "B. x ≤ -3",
+          "C. x ≤ 3",
+          "D. x ≥ 3"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Add 1.",
+          "m": "-6x ≥ 18"
+        },
+        {
+          "t": "Divide by -6 and flip.",
+          "m": "x ≤ -3"
+        },
+        {
+          "t": "Check with x = -4.",
+          "m": "24 - 1 = 23 ≥ 17"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A forgets to flip. C and D lose the sign of 18 / -6."
+        },
+        {
+          "t": "Answer",
+          "m": "B. x ≤ -3"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Count the integers in a compound inequality.",
+      "setup": {
+        "lines": [
+          "How many integers x satisfy -7 ≤ 2x + 3 < 11?",
+          "A. 8",
+          "B. 9",
+          "C. 10",
+          "D. 7"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Subtract 3 from all three parts.",
+          "m": "-10 ≤ 2x < 8"
+        },
+        {
+          "t": "Divide all three by 2.",
+          "m": "-5 ≤ x < 4"
+        },
+        {
+          "t": "List them.",
+          "m": "-5, -4, -3, -2, -1, 0, 1, 2, 3"
+        },
+        {
+          "t": "Count.",
+          "m": "9 integers"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A drops -5, which is allowed. C includes 4, which isn't. D drops both ends."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 9"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Inequalities: the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U01-S03-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type 0.4(3-x)>=0.3x-2.3.",
+        "Desmos shades the x-values that work.",
+        "The shading stops at x = 5 and goes left: x ≤ 5.",
+        "Useful when decimals make the algebra slow."
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "What is the greatest value of x that satisfies 0.4(3 - x) ≥ 0.3x - 2.3?",
+      "expressions": [
+        {
+          "latex": "0.4(3-x)>=0.3x-2.3"
+        }
+      ],
+      "viewport": {
+        "xmin": -4,
+        "xmax": 10,
+        "ymin": -6,
+        "ymax": 6
+      },
+      "steps": [
+        "Line 1 shades every x that makes the inequality true.",
+        "The shaded region ends at the solid boundary x = 5.",
+        "By hand: 1.2 - 0.4x ≥ 0.3x - 2.3, so 3.5 ≥ 0.7x and x ≤ 5."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 5
+      },
+      "when_faster": "Desmos is fastest with decimals; with small integers, solving by hand takes two lines."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Inequalities: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U01-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: solve 2x - 1 < -5 or 3x ≥ 12.",
+        "First part: 2x < -4, so x < -2.",
+        "Second part: x ≥ 4.",
+        "Answer: x < -2 or x ≥ 4. Numbers from -2 up to 4 (not including 4) don't work."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s03-check-satisfies"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s03-check-graphs"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s03-check-flip-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s03-check-compound-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Inequalities check",
+      "skills": [
+        "BOTH-MATH-U01-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Linear and compound inequalities",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Solve",
+              "d": "like an equation"
+            },
+            {
+              "t": "Negative × or ÷",
+              "d": "flip the sign",
+              "ex": "-7x > 28 gives x < -4"
+            },
+            {
+              "t": "And (between)",
+              "d": "same step to all three parts"
+            },
+            {
+              "t": "Or",
+              "d": "solve each part; either one works"
+            },
+            {
+              "t": "Graph",
+              "d": "open dot for < >, closed for ≤ ≥"
+            },
+            {
+              "t": "Check",
+              "d": "test a number from the answer"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s03-check-satisfies",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Which value of x satisfies 4 - 2x ≤ -6?",
+      "choices": [
+        "4",
+        "5",
+        "-5",
+        "0"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "inequality_flip",
+        "2": "sign_error",
+        "3": "inequality_flip"
+      },
+      "feedback": {
+        "0": "-2x ≤ -10 flips to x ≥ 5. 4 is too small.",
+        "2": "Dividing -10 by -2 gives +5: x ≥ 5.",
+        "3": "4 - 0 = 4, which isn't ≤ -6."
+      },
+      "explanation": "-2x ≤ -10, so x ≥ 5. Only 5 works: 4 - 10 = -6."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s03-check-graphs",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each inequality to its graph.",
+      "data": {
+        "left": [
+          "x > 3",
+          "x ≤ 3",
+          "-1 < x ≤ 3"
+        ],
+        "right": [
+          "open dot at 3, shaded right",
+          "open dots at -1 and 3, shaded outside",
+          "closed dot at 3, shaded left",
+          "closed dot at 3, shaded right",
+          "open dot at -1, closed dot at 3, shaded between"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "explanation": "Strict < and > use open dots; ≤ and ≥ use closed dots. A between inequality shades between its ends."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s03-check-flip-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "Dividing both sides of -5x < 30 by -5 gives ",
+          "x < -6",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "x > 6",
+            "x < -6",
+            "x > -6"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "inequality_flip"
+      },
+      "explanation": "Dividing by a negative flips the sign: x > -6."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s03-check-compound-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Solve 1 < 3 - 2x ≤ 9."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Subtract 3 from all three parts.",
+            "m": "-2 < -2x ≤ 6"
+          },
+          {
+            "t": "Divide all three parts by -2.",
+            "m": "1 < x ≤ -3"
+          },
+          {
+            "t": "Answer",
+            "m": "1 < x ≤ -3"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Dividing by -2 flips both signs: 1 > x ≥ -3, so -3 ≤ x < 1",
+        "trap": "inequality_flip"
+      },
+      "explanation": "Both inequality signs must flip. The answer is -3 ≤ x < 1. Check x = 0: 1 < 3 ≤ 9."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s03-mastery-distribute",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which inequality describes every solution of 7 - 3(x + 2) > 2x - 9?",
+      "choices": [
+        "x > 2",
+        "x < 4.4",
+        "x < 2",
+        "x > -2"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "inequality_flip",
+        "1": "distribution_error",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "10 > 5x means x < 2.",
+        "1": "-3 times +2 is -6: 7 - 3x - 6.",
+        "3": "1 - 3x > 2x - 9 gives 10 > 5x."
+      },
+      "explanation": "7 - 3x - 6 > 2x - 9, so 1 - 3x > 2x - 9, 10 > 5x and x < 2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s03-mastery-count",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "How many integers n satisfy -4 < 3n + 2 ≤ 17?",
+      "choices": [
+        "7",
+        "8",
+        "6",
+        "5"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "off_by_one",
+        "2": "off_by_one",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "1": "n > -2, so -2 itself isn't included.",
+        "2": "n ≤ 5 includes 5.",
+        "3": "5 is the largest n, not the count."
+      },
+      "explanation": "-6 < 3n ≤ 15, so -2 < n ≤ 5: -1, 0, 1, 2, 3, 4, 5. That's 7."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s03-mastery-texts",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A phone plan costs $25 a month plus $0.10 per text. What is the greatest number of texts that keeps one month's bill at no more than $40?",
+      "choices": [
+        "400",
+        "650",
+        "15",
+        "150"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "sign_error",
+        "2": "partial_step"
+      },
+      "feedback": {
+        "0": "Take off the $25 fee first: 0.10t ≤ 15.",
+        "1": "Subtract the fee, don't add it.",
+        "2": "15 is the dollars left for texts. Divide by 0.10."
+      },
+      "explanation": "25 + 0.10t ≤ 40, so 0.10t ≤ 15 and t ≤ 150."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s03-mastery-or",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which value of x is NOT a solution of x - 3 < -5 or 2x + 1 ≥ 9?",
+      "choices": [
+        "-3",
+        "0",
+        "4",
+        "7"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_check",
+        "2": "wrong_inequality",
+        "3": "partial_check"
+      },
+      "feedback": {
+        "0": "-3 < -2, so it satisfies the first part.",
+        "2": "2(4) + 1 = 9 ≥ 9, so 4 works.",
+        "3": "7 satisfies the second part."
+      },
+      "explanation": "The solutions are x < -2 or x ≥ 4. 0 is in neither part."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s03-mastery-greatest",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "If -2 ≤ x ≤ 5, what is the greatest possible value of 3 - 2x?",
+      "choices": [
+        "-7",
+        "13",
+        "3",
+        "7"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_direction",
+        "1": "sign_error",
+        "2": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "That uses x = 5, which makes 3 - 2x smallest.",
+        "1": "At x = -2: 3 - 2(-2) = 3 + 4 = 7.",
+        "2": "3 is the value at x = 0."
+      },
+      "explanation": "3 - 2x gets bigger as x gets smaller, so use x = -2: 3 + 4 = 7."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s03-mastery-fraction",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which inequality describes every solution of -x/4 + 1 ≥ 3?",
+      "choices": [
+        "x ≥ -8",
+        "x ≤ 8",
+        "x ≤ -8",
+        "x ≥ 16"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "inequality_flip",
+        "1": "sign_error",
+        "3": "arithmetic_error"
+      },
+      "feedback": {
+        "0": "Multiplying by -4 flips the sign.",
+        "1": "-x/4 ≥ 2 gives x ≤ -8.",
+        "3": "Subtract 1 first: -x/4 ≥ 2."
+      },
+      "explanation": "-x/4 ≥ 2. Multiply by -4 and flip: x ≤ -8."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s03-mastery-least-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "What is the least integer x that satisfies 5 - 2x < -6?",
+      "spr_answers": [
+        "6"
+      ],
+      "explanation": "-2x < -11, so x > 5.5. The least integer is 6."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "-2x < 8 gives?",
+      "back": "x > -4"
+    },
+    {
+      "front": "x + 3 ≥ 1 gives?",
+      "back": "x ≥ -2"
+    },
+    {
+      "front": "Dot for x < 5?",
+      "back": "Open"
+    },
+    {
+      "front": "Integers with -1 < x ≤ 2?",
+      "back": "0, 1, 2"
+    },
+    {
+      "front": "When do you flip the sign?",
+      "back": "Multiplying or dividing by a negative"
+    }
+  ]
+}

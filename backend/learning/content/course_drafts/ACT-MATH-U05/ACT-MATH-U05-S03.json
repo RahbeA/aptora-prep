@@ -1,0 +1,526 @@
+{
+  "slug": "act-math-compound-events-and-or-complements-and-independence",
+  "title": "Compound events: and, or, complements and independence",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U05",
+  "skill_ids": [
+    "ACT-MATH-U05-S03"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-probability-lab"
+  ],
+  "videos": [
+    "ACT-MATH-U05-S03-EXP-01",
+    "ACT-MATH-U05-S03-WALK-01",
+    "ACT-MATH-U05-S03-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Or means add, then subtract the overlap.",
+      "code": "overlap_counted_twice",
+      "body": "When two events can happen together, adding their chances counts the shared outcomes twice. Cards numbered 1 to 30: what is the chance a random card is a multiple of 3 or a multiple of 5?",
+      "wrong": [
+        {
+          "m": "multiples of 3: 10 cards; multiples of 5: 6 cards"
+        },
+        {
+          "m": "10 + 6 = 16, so 16/30",
+          "note": "15 and 30 counted twice"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "10 + 6 - 2 = 14, so 14/30 = 7/15",
+          "note": "subtract the 2 cards in both lists"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Or rule",
+          "d": "P(A or B) = P(A) + P(B) - P(A and B)"
+        },
+        {
+          "t": "Find the overlap",
+          "d": "multiples of both 3 and 5 are multiples of 15"
+        },
+        {
+          "t": "No overlap?",
+          "d": "if A and B can't happen together, P(A and B) = 0 and you just add"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "And multiplies, or adds, not flips.",
+      "body": [
+        "**And (independent):** P(A and B) = P(A) x P(B) when one event doesn't change the other's chances, like a coin and a die.",
+        "**And (dependent):** drawing without replacement changes what's left. Multiply P(first) by P(second, given the first happened).",
+        "**Or:** P(A or B) = P(A) + P(B) - P(A and B). Subtract the overlap so it isn't counted twice.",
+        "**Not:** P(not A) = 1 - P(A).",
+        "**At least one:** 1 - P(none). It's almost always faster than adding up every case.",
+        "**Independent?** A and B are independent exactly when P(A and B) = P(A) x P(B)."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Compound events: and, or, complements and independence",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U05-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "And: multiply. With independent events, use the plain chances.",
+        "Without replacement, the second chance uses what's left.",
+        "Or: add, then subtract the overlap.",
+        "Not and at least one: subtract from 1."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two independent events.",
+      "setup": {
+        "quote": "A fair coin is flipped and a fair 8-sided die, numbered 1 through 8, is rolled. What is the probability of getting heads and a number greater than 5?\nA. 3/8\nB. 7/8\nC. 3/16\nD. 1/2"
+      },
+      "steps": [
+        {
+          "t": "Find each chance.",
+          "m": "P(heads) = 1/2; P(greater than 5) = 3/8, since 6, 7 and 8 work"
+        },
+        {
+          "t": "And with independent events: multiply.",
+          "m": "1/2 x 3/8 = 3/16"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "3/8 and 1/2 each ignore one of the two events. 7/8 adds the chances; and means multiply."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Without replacement.",
+      "setup": {
+        "quote": "A raffle jar holds 12 tickets: Ana has 5, Ben has 4 and Cy has 3. Two prize tickets are pulled, and the first one is not put back before the second pull. What is the chance that Ana wins both prizes?\nA. 25/144\nB. 5/33\nC. 5/6\nD. 4/11"
+      },
+      "steps": [
+        {
+          "t": "First pull.",
+          "m": "P(Ana) = 5/12"
+        },
+        {
+          "t": "Second pull, given Ana won the first.",
+          "m": "4 of her tickets are left out of 11: 4/11"
+        },
+        {
+          "t": "Multiply.",
+          "m": "5/12 x 4/11 = 20/132 = 5/33"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "25/144 puts the first ticket back. 5/6 adds. 4/11 is only the second pull."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Compound events and independence: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U05-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Name each event and decide: and, or, or not?",
+        "Check whether the first event changes the second.",
+        "Multiply for and; add and subtract the overlap for or.",
+        "Simplify the fraction last."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Compound events and independence: worked problem 2",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U05-S03-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Spot the words at least one.",
+        "Find the chance that none happen.",
+        "Subtract it from 1.",
+        "Check that the answer is between 0 and 1."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u05-s03-check-complement"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u05-s03-check-or"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u05-s03-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u05-s03-check-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Compound events check",
+      "skills": [
+        "ACT-MATH-U05-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Compound events",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "And, independent",
+              "d": "P(A) x P(B)"
+            },
+            {
+              "t": "And, dependent",
+              "d": "P(A) x P(B given A)",
+              "ex": "without replacement, the second draw has one fewer"
+            },
+            {
+              "t": "Or",
+              "d": "P(A) + P(B) - P(A and B)"
+            },
+            {
+              "t": "Not",
+              "d": "1 - P(A)"
+            },
+            {
+              "t": "At least one",
+              "d": "1 - P(none)"
+            },
+            {
+              "t": "Independence test",
+              "d": "P(A and B) = P(A) x P(B)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U05-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s03-check-complement",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "On each of two days, the chance of rain is 0.35, and the days are independent. What is the probability that it rains on at least one of the two days?",
+      "choices": [
+        "0.70",
+        "0.1225",
+        "0.5775",
+        "0.4225"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "overlap_counted_twice",
+        "1": "wrong_quantity",
+        "3": "complement_error"
+      },
+      "explanation": "P(no rain on a day) = 0.65, so P(no rain on either day) = 0.65 x 0.65 = 0.4225. At least one rainy day: 1 - 0.4225 = 0.5775.",
+      "feedback": {
+        "0": "Adding 0.35 + 0.35 counts the chance of rain on both days twice.",
+        "1": "0.1225 is the chance it rains on both days.",
+        "3": "0.4225 is the chance of no rain at all. Subtract it from 1."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s03-check-or",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "A number is chosen at random from the whole numbers 1 through 40. What is the probability that it is a multiple of 4 or a multiple of 6? Enter a fraction or decimal.",
+      "explanation": "10 multiples of 4 and 6 multiples of 6. The multiples of 12 (12, 24, 36) are on both lists. 10 + 6 - 3 = 13, so 13/40.",
+      "spr_answers": [
+        "13/40",
+        ".325",
+        "0.325"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s03-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Match each probability with its rule.",
+      "explanation": "And with independent events multiplies. Or adds and subtracts the overlap. Not subtracts from 1.",
+      "data": {
+        "left": [
+          "P(A and B), A and B independent",
+          "P(A or B)",
+          "P(not A)"
+        ],
+        "right": [
+          "1 - P(A)",
+          "P(A) x P(B)",
+          "P(A) + P(B) - P(A and B)",
+          "P(A) + P(B) + P(A and B)"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s03-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "Two cards are drawn without replacement from 10 cards numbered 1 through 10. A student found the probability that both are even. Which step has the mistake?",
+      "explanation": "Without replacement, the second draw has one fewer card in total and one fewer even card.",
+      "data": {
+        "setup": {
+          "lines": [
+            "10 cards, 5 of them even, two drawn without replacement"
+          ]
+        },
+        "steps": [
+          {
+            "t": "First card even.",
+            "m": "5/10"
+          },
+          {
+            "t": "Second card even.",
+            "m": "5/10"
+          },
+          {
+            "t": "Both even.",
+            "m": "5/10 x 5/10 = 1/4"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "After an even card is drawn, 4 even cards are left out of 9: 4/9. Both even: 5/10 x 4/9 = 2/9.",
+        "trap": "with_replacement"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s03-m-or-independent",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Events A and B are independent, with P(A) = 0.6 and P(B) = 0.25. What is P(A or B)?",
+      "choices": [
+        "0.85",
+        "0.70",
+        "0.15",
+        "0.55"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "overlap_counted_twice",
+        "2": "add_vs_multiply",
+        "3": "formula_error"
+      },
+      "explanation": "Independent, so P(A and B) = 0.6 x 0.25 = 0.15. Then P(A or B) = 0.6 + 0.25 - 0.15 = 0.70.",
+      "feedback": {
+        "0": "0.85 adds without subtracting the overlap, 0.15.",
+        "2": "0.15 is P(A and B). Or adds the chances and subtracts the overlap.",
+        "3": "That subtracts the overlap twice. Subtract it once."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s03-m-at-least-six",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A fair 6-sided die is rolled 3 times. What is the probability of rolling at least one 6? Enter a fraction, or a decimal rounded to 4 places.",
+      "explanation": "P(no 6 in one roll) = 5/6, so P(no 6 in 3 rolls) = 125/216. At least one 6: 1 - 125/216 = 91/216.",
+      "spr_answers": [
+        "91/216",
+        ".4212",
+        ".4213",
+        "0.4212",
+        "0.4213"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s03-m-spinner",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A spinner has 5 equal sections numbered 1 through 5. It is spun twice. What is the probability that the two numbers add to 8?",
+      "choices": [
+        "3/25",
+        "1/5",
+        "2/25",
+        "1/25"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_total",
+        "2": "partial_step",
+        "3": "partial_step"
+      },
+      "explanation": "There are 5 x 5 = 25 equally likely ordered results. Sums of 8: (3, 5), (5, 3) and (4, 4). That's 3/25.",
+      "feedback": {
+        "1": "That counts 15 unordered pairs as the total. (3, 5) and (5, 3) are different spins, so there are 25 results.",
+        "2": "That misses one way: (3, 5), (5, 3) and (4, 4) all work.",
+        "3": "(4, 4) isn't the only way; 3 + 5 and 5 + 3 work too."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s03-m-socks",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "A drawer holds 6 black socks and 4 white socks. Without looking, Rafi pulls out one sock and then a second, keeping the first out. What is the chance the two socks are the same color?",
+      "choices": [
+        "7/15",
+        "13/25",
+        "1/3",
+        "2/15"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "with_replacement",
+        "2": "partial_step",
+        "3": "partial_step"
+      },
+      "explanation": "Both black: 6/10 x 5/9 = 30/90. Both white: 4/10 x 3/9 = 12/90. Same color is either one: 42/90 = 7/15.",
+      "feedback": {
+        "1": "That puts the first sock back: (6/10)^2 + (4/10)^2. The second sock comes from 9.",
+        "2": "1/3 is only the chance both are black. Add the chance both are white.",
+        "3": "2/15 is only the chance both are white."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s03-m-free-throws",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Ines makes 70% of her free throws, and each shot is independent. If she takes 3 free throws, what is the probability that she misses at least one?",
+      "choices": [
+        "0.343",
+        "0.027",
+        "0.900",
+        "0.657"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "complement_error",
+        "1": "wrong_quantity",
+        "2": "add_vs_multiply"
+      },
+      "explanation": "P(makes all 3) = 0.7^3 = 0.343. Missing at least one is everything else: 1 - 0.343 = 0.657.",
+      "feedback": {
+        "0": "0.343 is the chance she makes all 3. Subtract it from 1.",
+        "1": "0.027 is the chance she misses all 3.",
+        "2": "That adds 0.3 three times. Chances of separate shots multiply, and at least one is easiest as 1 - P(none)."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U05-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u05-s03-m-find-b",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Events A and B are independent. P(A) = 0.3 and P(A and B) = 0.12. What is P(B)? Enter a decimal.",
+      "explanation": "Independent means P(A and B) = P(A) x P(B). So 0.12 = 0.3 x P(B), and P(B) = 0.12 / 0.3 = 0.4.",
+      "spr_answers": [
+        "0.4",
+        ".4",
+        "2/5"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "P(A and B), independent",
+      "back": "P(A) x P(B)"
+    },
+    {
+      "front": "P(A or B)",
+      "back": "P(A) + P(B) - P(A and B)"
+    },
+    {
+      "front": "P(at least one)",
+      "back": "1 - P(none)"
+    },
+    {
+      "front": "Without replacement",
+      "back": "The second pick has one fewer item in total, and one fewer of the kind already picked."
+    },
+    {
+      "front": "How to test independence",
+      "back": "Check whether P(A and B) = P(A) x P(B)."
+    }
+  ]
+}
