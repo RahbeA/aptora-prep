@@ -312,7 +312,7 @@ def item_payload(kind, key):
                         for v in ContentVersion.objects.filter(kind=kind, key=key)[:30]],
            "errors": validate(kind, draft.data, key, new=obj is None) if draft else []}
     if kind == "question" and obj:
-        lessons = [l.slug for l in Lesson.objects.all() if any(s.get("question") == key for s in l.steps if s.get("kind") == "check")]
+        lessons = [l.slug for l in Lesson.all_objects.filter(archived=False) if any(s.get("question") == key for s in l.steps if s.get("kind") == "check")]
         out["used_in"] = {"diagnostic": obj.diagnostic, "lessons": lessons, "practice": not obj.diagnostic and not lessons}
         since = timezone.now() - timedelta(days=30)
         agg = Answer.objects.filter(question=obj).aggregate(n=Count("id"), right=Count("id", filter=Q(correct=True)),
@@ -335,7 +335,8 @@ def tree_payload():
     new_drafts = list(ContentDraft.objects.filter(key__startswith="new-"))
     lessons_by_chapter = {}
     for l in Lesson.all_objects.all().order_by("order"):
-        lessons_by_chapter.setdefault(l.chapter_id, []).append({"key": l.slug, "label": l.title, "archived": l.archived, "draft": ("lesson", l.slug) in drafts})
+        lessons_by_chapter.setdefault(l.chapter_id, []).append({"key": l.slug, "label": l.title, "archived": l.archived, "draft": ("lesson", l.slug) in drafts,
+                                                       "status": l.status})
     qs_by_skill = {}
     for q in Question.all_objects.all().order_by("order"):
         qs_by_skill.setdefault(q.skill_id, []).append({"key": q.slug, "label": " ".join(q.prompt.split())[:70], "difficulty": q.difficulty,

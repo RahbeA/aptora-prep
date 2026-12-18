@@ -480,11 +480,27 @@ class ScoreTable(models.Model):
         return f"{self.form_section} v{self.version}"
 
 
+class PublishedLessonManager(LiveManager):
+    """Lessons students can see: not archived and published. Drafts show only in ops (Lesson.all_objects)."""
+
+    def get_queryset(self):
+        return super().get_queryset().filter(status=Lesson.Status.PUBLISHED)
+
+
 class Lesson(models.Model):
-    """A short interactive lesson. `steps` is a list of idea / worked / try / check blocks (see docs/course-system.md)."""
+    """A short interactive lesson. `steps` is a list of idea / worked / try / check blocks (see docs/course-system.md).
+
+    `status`: a draft lesson is hidden from students and the recommender (the default manager and every related
+    manager skip it) but listed in ops. Publishing needs Rahbe, so no code path or loader sets PUBLISHED on a
+    draft; lessons that existed before the field default to PUBLISHED."""
+
+    class Status(models.TextChoices):
+        DRAFT = "draft", "Draft"
+        PUBLISHED = "published", "Published"
 
     chapter = models.ForeignKey(Chapter, on_delete=models.CASCADE, related_name="lessons")
-    slug = models.SlugField(unique=True)
+    slug = models.SlugField(max_length=120, unique=True)  # course-map lesson ids run past 50 characters
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PUBLISHED, db_index=True)
     title = models.CharField(max_length=120)
     minutes = models.PositiveSmallIntegerField(default=10)
     order = models.PositiveSmallIntegerField(default=0)
@@ -494,7 +510,7 @@ class Lesson(models.Model):
     archived = models.BooleanField(default=False)
     console_edited = models.BooleanField(default=False)
 
-    objects = LiveManager()
+    objects = PublishedLessonManager()
     all_objects = models.Manager()
 
     class Meta:
