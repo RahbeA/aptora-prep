@@ -93,14 +93,12 @@ def _items(form_section):
     return out
 
 
-def _section(form_section, known, params):
+def _model(form_section, known, params):
+    """The section at today's knowledge: expected raw, its scale score, and each skill's raw gain if mastered."""
     table = form_section.score_tables.filter(is_active=True).order_by("-version").first().raw_to_scale
     items = _items(form_section)
     probs = [p_correct(t, known, params) for t in items]
     expected = sum(probs)
-    sd = math.sqrt(sum(p * (1 - p) for p in probs))
-    scale = to_scale(table, expected)
-
     gains = {}
     for t, p in zip(items, probs):
         for code in {t.primary, *t.secondary}:
@@ -110,8 +108,18 @@ def _section(form_section, known, params):
             gains.setdefault(code, [0.0, 0])
             gains[code][0] += p_correct(t, {**known, code: 1.0}, params) - p
             gains[code][1] += 1
+    return {
+        "form_section": form_section, "table": table, "items": items, "probs": probs, "expected": expected,
+        "sd": math.sqrt(sum(p * (1 - p) for p in probs)), "scale": to_scale(table, expected), "gains": gains,
+        # Raw points above guessing: what the section loses on items the student never reaches or leaves blank.
+        "above_guess": sum(max(0.0, p - bkt.base_guess(t.choices)) for t, p in zip(items, probs)),
+    }
+
+
+def _section(m, known):
+    table, expected, sd, scale = m["table"], m["expected"], m["sd"], m["scale"]
     ranked = sorted(
-        ((to_scale(table, expected + g) - scale, g, n, code) for code, (g, n) in gains.items()),
+        ((to_scale(table, expected + g) - scale, g, n, code) for code, (g, n) in m["gains"].items()),
         key=lambda r: (-r[0], -r[1], r[3]),
     )
     top = [
@@ -120,17 +128,39 @@ def _section(form_section, known, params):
         for points, g, n, code in ranked[:TOP_SKILLS] if g > 0
     ]
     return {
-        "section": SECTIONS[form_section.section.slug],
-        "name": form_section.section.name,
+        "section": SECTIONS[m["form_section"].section.slug],
+        "name": m["form_section"].section.name,
         "score": half_up(scale),
         "low": half_up(to_scale(table, expected - sd)),
         "high": half_up(to_scale(table, expected + sd)),
         "expected_raw": round(expected, 1),
-        "max_raw": len(items),
+        "max_raw": len(m["items"]),
         "top_skills": top,
         "_scale": scale,
         "_scale_sd": (to_scale(table, expected + sd) - to_scale(table, expected - sd)) / 2,
     }
+
+
+def _models(known, form_code=None):
+    _form, form_sections = reference_form(form_code)
+    params = params_for(list(content.skills()))
+    return [_model(fs, known, params) for fs in form_sections]
+
+
+def gains(known, form_code=None):
+    """What the recommender ranks by, in composite points on the reference form:
+    {"skills": {code: points if mastered}, "pace": {section: points recovered per unit of lost fraction}}.
+    A skill on several sections sums its sections. `pace[s] * f` is the composite gain from no longer losing
+    fraction `f` of section s's items to time (unreached or blank items score only a guess).
+    Raises NoReferenceForm when there's no ACT form with score tables."""
+    skills, pace = {}, {}
+    for m in _models(known, form_code):
+        n = len(SECTIONS)
+        for code, (g, _q) in m["gains"].items():
+            skills[code] = skills.get(code, 0.0) + (to_scale(m["table"], m["expected"] + g) - m["scale"]) / n
+        sec = SECTIONS[m["form_section"].section.slug]
+        pace[sec] = (m["scale"] - to_scale(m["table"], m["expected"] - m["above_guess"])) / n
+    return {"skills": skills, "pace": pace}
 
 
 def predict(user, form_code=None, known=None):
@@ -139,7 +169,7 @@ def predict(user, form_code=None, known=None):
     if known is None:
         known = p_known_map(user)
     params = params_for(list(content.skills()))
-    sections = [_section(fs, known, params) for fs in form_sections]
+    sections = [_section(_model(fs, known, params), known) for fs in form_sections]
     n = len(sections)
     score = half_up(sum(s["score"] for s in sections) / n)
     mean = sum(s.pop("_scale") for s in sections) / n

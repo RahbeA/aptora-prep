@@ -7,4 +7,5 @@ urlpatterns = [
     path("state/", views.StateView.as_view()),
     path("behaviors/", views.BehaviorView.as_view()),
     path("predicted-score/", views.PredictedScoreView.as_view()),
+    path("next-up/", views.NextUpView.as_view()),
 ]

@@ -1,0 +1,423 @@
+"""Next up: the one thing a student should do now, for the home hub. Every pick carries one short sentence
+that says why, built only from facts the pick was made from.
+
+Order of decisions:
+1. **Diagnostic.** No submitted diagnostic for the student's test: take it (or finish the one in progress).
+   Without one there is no evidence to rank anything by.
+2. **Full-length test (ACT, once the T1 runner is live).** One in progress: finish it. Otherwise one is due when
+   the test date is within FULL_LENGTH_WINDOW_DAYS and the last full-length was FULL_LENGTH_EVERY_DAYS or more
+   ago (or never), and the test is at least FULL_LENGTH_MIN_DAYS_LEFT days away.
+3. **Ranked candidates**, by predicted-point gain (`predictor.gains`, composite points on the ACT reference
+   form). Without a reference form (the SAT today) they rank by weakness instead and the sentence names no
+   number. Candidates:
+   - **Skill work** for each skill under Proficient (p_known < 0.7). A skill whose hard prerequisite is weak
+     (< 0.4) is replaced by that prerequisite, walking down until the prerequisites are met; the prerequisite
+     inherits the dependent's gain when that is larger. The action is the first that exists: an unfinished
+     lesson for the skill (none in the last TEST_WEEK_DAYS before the test), a published video in an existing
+     lesson, a `ready` game (never `needs_wiring` or planned ones), then skill practice. A skill with none of
+     these is skipped.
+   - **Mistake review**, when review items are due today. Gain: the largest gain among their skills.
+   - **Timed set**, for a section flagged `pacing_too_slow`, `blanks_left` or `passage_time_overrun`. Gain:
+     the points the section loses to the share of items that pacing costs (`predictor.gains()["pace"]`).
+   Candidates that don't fit today's remaining daily-goal minutes (at least MIN_SLOT_MINUTES) rank after
+   those that do.
+"""
+import math
+from dataclasses import dataclass, field
+
+from django.urls import Resolver404, resolve
+from django.utils import timezone
+
+from . import bkt, content, predictor
+from .behavior import PASSAGE_RATIO, behavior_flags
+from .services import WEAK_BELOW, blocking_prerequisites, p_known_map
+
+WORKING_BELOW = 0.7  # skills under Proficient are candidates
+PREREQ_DEPTH = 6  # how far down the hard-prerequisite graph to walk
+TEST_WEEK_DAYS = 7  # no new lessons this close to the test: review and timed work only
+FULL_LENGTH_WINDOW_DAYS = 56
+FULL_LENGTH_EVERY_DAYS = 14
+FULL_LENGTH_MIN_DAYS_LEFT = 7  # none in the last 7 days (test week = review and timed work); first offered at 8
+MIN_SLOT_MINUTES = 10  # anything this short fits, even once the daily goal is met
+REVIEW_MAX_ITEMS = 10  # a mistake-review session serves at most this many
+TIMED_SET_ITEMS = 10  # a timed practice set is 10 questions
+PRACTICE_MINUTES = 10
+GAME_MINUTES = 2  # one 60-second round plus the results screen
+TIMED_FLAGS = ("pacing_too_slow", "blanks_left", "passage_time_overrun")
+ACT_RUNNER_URL = "/api/learning/act-tests/"  # T1's runner; full-length picks switch on when it resolves
+
+# Course-map section -> the app's learning.Section slug (practice sessions take it as `subject`).
+APP_SECTION = {("ACT", "ENG"): "act-english", ("ACT", "MATH"): "act-math", ("ACT", "READ"): "act-reading",
+               ("ACT", "SCI"): "act-science", ("SAT", "RW"): "sat-rw", ("SAT", "MATH"): "sat-math"}
+SECTION_NAME = {"ENG": "English", "MATH": "Math", "READ": "Reading", "SCI": "Science", "RW": "Reading and Writing"}
+KIND_ORDER = ("diagnostic", "full_length", "review", "timed_set", "lesson", "video", "game", "practice")
+
+
+@dataclass
+class Pick:
+    kind: str
+    title: str
+    reason: str
+    minutes: int | None
+    to: str
+    start: dict | None = None  # POST body for /api/learning/practice/sessions/, when the pick is a session
+    skill: str | None = None  # course-map code the pick works on
+    for_skill: str | None = None  # the dependent skill when `skill` is its prerequisite
+    points: float | None = None  # predicted composite points (ACT reference form), when known
+    value: float = 0.0  # the ranking value: points, or weakness when there is no predictor
+    fits: bool = True
+    extra: dict = field(default_factory=dict)
+
+    def as_dict(self):
+        out = {"kind": self.kind, "title": self.title, "reason": self.reason, "minutes": self.minutes, "to": self.to}
+        for key in ("start", "skill", "for_skill"):
+            if getattr(self, key):
+                out[key] = getattr(self, key)
+        if self.points is not None:
+            out["points"] = round(self.points, 1)
+        return out
+
+
+@dataclass
+class Context:
+    user: object
+    exam: str  # "act" / "sat"
+    test: str  # "ACT" / "SAT"
+    daily_minutes: int
+    done_minutes: int
+    days_left: int | None
+    today: object
+
+    @property
+    def remaining(self):
+        return max(0, self.daily_minutes - self.done_minutes)
+
+    @property
+    def slot(self):
+        return max(self.remaining, MIN_SLOT_MINUTES)
+
+
+def context(user, today=None):
+    from learning.models import DailyActivity, StudyProfile
+
+    today = today or timezone.localdate()
+    profile = StudyProfile.objects.filter(user=user).first()
+    exam = profile.primary_exam if profile else "sat"
+    test_date = profile.test_date if profile else None
+    seconds = DailyActivity.objects.filter(user=user, date=today).values_list("seconds", flat=True).first() or 0
+    return Context(
+        user=user, exam=exam, test=exam.upper(),
+        daily_minutes=(profile.daily_minutes if profile and profile.daily_minutes else 30),
+        done_minutes=seconds // 60,
+        days_left=(test_date - today).days if test_date and test_date >= today else None,
+        today=today,
+    )
+
+
+def _plural(n, word, plural=None):
+    return f"{n} {word if n == 1 else (plural or word + 's')}"
+
+
+def _points_text(points):
+    return f"about {points:.1f} point{'' if round(points, 1) == 1 else 's'}"
+
+
+# ---------- 1. Diagnostic ----------
+
+
+def _diagnostic(ctx):
+    from learning.models import Attempt
+
+    dx = Attempt.objects.filter(user=ctx.user, kind=Attempt.Kind.DIAGNOSTIC, exam=ctx.exam)
+    if dx.filter(status=Attempt.Status.SUBMITTED).exists():
+        return None
+    minutes = _diagnostic_minutes(ctx.exam)
+    open_ = dx.filter(status=Attempt.Status.IN_PROGRESS).order_by("-id").first()
+    if open_:
+        to = "/app/act-diagnostic" if ctx.exam == "act" else f"/app/assessments/{open_.id}"
+        return Pick("diagnostic", f"Finish your {ctx.test} diagnostic",
+                    f"You started the {ctx.test} diagnostic and haven't finished it yet.", minutes, to)
+    to = "/app/act-diagnostic" if ctx.exam == "act" else "/app/assessments"
+    return Pick("diagnostic", f"Take the {ctx.test} diagnostic",
+                f"You haven't taken the {ctx.test} diagnostic yet, and it shows where to start.", minutes, to)
+
+
+def _diagnostic_minutes(exam):
+    from learning.services import diagnostic_overview
+
+    try:
+        return int(diagnostic_overview(exam)["minutes"]) or None
+    except Exception:  # no active diagnostic form loaded: the pick still stands, without a length
+        return None
+
+
+# ---------- 2. Full-length test ----------
+
+
+def runner_live():
+    """True once T1's ACT runner is routed (its API resolves)."""
+    try:
+        resolve(ACT_RUNNER_URL)
+        return True
+    except Resolver404:
+        return False
+
+
+def _full_length(ctx):
+    from learning.models import Attempt, PracticeForm
+
+    if ctx.exam != "act" or not runner_live():
+        return None
+    runs = Attempt.objects.filter(user=ctx.user, kind=Attempt.Kind.FULL_LENGTH, exam="act")
+    open_ = runs.filter(status=Attempt.Status.IN_PROGRESS).order_by("-id").first()
+    if open_:
+        return Pick("full_length", "Finish your ACT practice test", "You have an ACT practice test in progress.",
+                    None, f"/app/act-test/{open_.id}")
+    if ctx.days_left is None or not FULL_LENGTH_MIN_DAYS_LEFT < ctx.days_left <= FULL_LENGTH_WINDOW_DAYS:
+        return None
+    last = runs.filter(status=Attempt.Status.SUBMITTED).order_by("-submitted_at").values_list("submitted_at", flat=True).first()
+    since = (ctx.today - timezone.localtime(last).date()).days if last else None
+    if since is not None and since < FULL_LENGTH_EVERY_DAYS:
+        return None
+    form = PracticeForm.objects.filter(exam="act", usage=PracticeForm.Usage.ASSESSMENT).order_by("code").first()
+    if form is None:
+        return None
+    minutes = sum(fs.time_minutes for fs in form.form_sections.select_related("section")
+                  if fs.section.slug in predictor.SECTIONS) or None
+    days = _plural(ctx.days_left, "day")
+    reason = (f"Your ACT is in {days} and your last full practice test was {_plural(since, 'day')} ago."
+              if since is not None else f"Your ACT is in {days} and you haven't taken a full practice test yet.")
+    return Pick("full_length", "Take a full ACT practice test", reason, minutes, "/app/act-tests")
+
+
+# ---------- 3. Ranked candidates ----------
+
+
+class Catalog:
+    """What exists to assign on `test`, loaded once per call: live lessons, published videos, ready games and
+    the legacy skills that have practice questions. Content built for the other exam is left out: the app's
+    pages for it wouldn't load it for this student."""
+
+    def __init__(self, user, test):
+        from learning.models import LessonProgress, Lesson, Question, Video
+        from learning.practice import in_practice_pool
+
+        self.test = test
+        self.lessons = {}  # slug -> Lesson (live only; archived and draft lessons don't exist for students)
+        self.by_skill = {}  # course-map code or legacy slug -> [lesson slug, ...]
+        for lesson in (Lesson.objects.select_related("chapter__domain__section").prefetch_related("skills")
+                       .order_by("order", "id")):
+            if not content.exam_matches(_lesson_exam(lesson), test):
+                continue
+            self.lessons[lesson.slug] = lesson
+            for s in lesson.skills.all():
+                for key in filter(None, (getattr(s, "code", None), s.slug)):
+                    self.by_skill.setdefault(key, []).append(lesson.slug)
+        progress = LessonProgress.objects.filter(user=user, lesson__slug__in=self.lessons)
+        self.completed = set(progress.filter(completed_at__isnull=False).values_list("lesson__slug", flat=True))
+        self.started = set(progress.values_list("lesson__slug", flat=True))
+        self.videos = {}  # course-map code -> [(Video, lesson slug)] for published videos in an existing lesson
+        for v in (Video.objects.filter(status=Video.Status.PUBLISHED, test__in=[test, "BOTH"])
+                  .exclude(mux_playback_id="").prefetch_related("skills")):
+            lesson = next((s for s in v.lesson_slugs or [] if s in self.lessons), None)
+            if lesson:
+                for s in v.skills.all():
+                    if s.code:
+                        self.videos.setdefault(s.code, []).append((v, lesson))
+        legacy = {slug for code in content.skills() for slug in content.legacy_skills(code)}
+        self.practice = set(Question.objects.filter(in_practice_pool(), skill__slug__in=legacy,
+                                                    skill__domain__section__exam=test.lower())
+                            .values_list("skill__slug", flat=True).distinct())
+
+    def lessons_for(self, code):
+        info = content.skill(code)
+        slugs = []
+        if info and info.lesson_slug in self.lessons:
+            slugs.append(info.lesson_slug)
+        for key in [code, *content.legacy_skills(code)]:
+            slugs.extend(s for s in self.by_skill.get(key, []) if s not in slugs)
+        return [self.lessons[s] for s in slugs]
+
+
+def _lesson_exam(lesson):
+    """"act"/"sat" for a legacy lesson (its unit's Section), the unit's test for a course-map one (may be BOTH)."""
+    domain = lesson.chapter.domain
+    return domain.section.exam if domain.section_id else domain.test
+
+
+def _skill_action(ctx, catalog, code):
+    """The first assignable thing for a skill, as (kind, title, minutes, to, start) or None."""
+    info = content.skill(code)
+    test_week = ctx.days_left is not None and ctx.days_left <= TEST_WEEK_DAYS
+    for lesson in catalog.lessons_for(code):
+        if lesson.slug in catalog.completed or (test_week and lesson.slug not in catalog.started):
+            continue
+        verb = "Finish" if lesson.slug in catalog.started else "Lesson"
+        return "lesson", f"{verb}: {lesson.title}", lesson.minutes, f"/app/lessons/{lesson.slug}", None
+    if not test_week:
+        for video, lesson in catalog.videos.get(code, []):
+            if lesson not in catalog.completed:
+                minutes = math.ceil(video.target_minutes) if video.target_minutes else None
+                return "video", f"Watch: {video.title}", minutes, f"/app/lessons/{lesson}", None
+    for game in content.ready_interactives(code, kind="game", test=ctx.test):
+        return "game", f"Play {game['name']}", GAME_MINUTES, f"/app/games/{game['id']}", None
+    for slug in content.legacy_skills(code):
+        if slug in catalog.practice:
+            return ("practice", f"Practice: {info.title}", PRACTICE_MINUTES, f"/app/practice?skill={slug}",
+                    {"mode": "skill", "skill": slug})
+    return None
+
+
+def _ready_skill(code, known):
+    """Walk down weak hard prerequisites until one whose own hard prerequisites are met."""
+    seen = {code}
+    for _ in range(PREREQ_DEPTH):
+        weak = [p for p in blocking_prerequisites(code, known) if p not in seen]
+        if not weak:
+            return code
+        code = min(weak, key=lambda p: (known.get(p, bkt.P_INIT), p))
+        seen.add(code)
+    return code
+
+
+def _skill_picks(ctx, catalog, known, gain):
+    """One pick per skill that can be worked on now. A prerequisite reached from a weak dependent keeps the
+    dependent (the most valuable one) for its sentence, and ranks by the larger of the two gains."""
+    targets = {}  # ready skill -> {"value", "dependent", "dep_value"}
+    for code, info in content.skills().items():
+        if info.whole_test or not info.section_on(ctx.test) or known.get(code, bkt.P_INIT) >= WORKING_BELOW:
+            continue
+        target = _ready_skill(code, known)
+        t = targets.setdefault(target, {"value": gain(target), "dependent": None, "dep_value": None})
+        if target != code:
+            value = gain(code)
+            t["value"] = max(t["value"], value)
+            if t["dependent"] is None or value > t["dep_value"]:
+                t["dependent"], t["dep_value"] = code, value
+    picks = []
+    for code, t in targets.items():
+        action = _skill_action(ctx, catalog, code)
+        if action is None:
+            continue
+        kind, title, minutes, to, start = action
+        picks.append(Pick(kind, title, "", minutes, to, start=start, skill=code, for_skill=t["dependent"],
+                          value=t["value"], extra={"p": known.get(code, bkt.P_INIT), "dep_value": t["dep_value"],
+                                                   "own_value": gain(code)}))
+    return picks
+
+
+def _skill_reason(pick, basis):
+    title = content.skill(pick.skill).title
+    numbers = basis == "predicted_points"
+    if pick.for_skill:
+        dep, dep_points = content.skill(pick.for_skill).title, pick.extra.get("dep_value") or 0
+        if numbers and dep_points >= 0.05:
+            return (f"{title} comes first: it's a prerequisite for {dep}, which could add {_points_text(dep_points)} "
+                    f"to your predicted ACT composite.")
+        return f"{title} comes first: it's a prerequisite for {dep}, and it isn't solid yet."
+    if numbers and pick.value >= 0.05:
+        return f"Mastering {title} could add {_points_text(pick.value)} to your predicted ACT composite."
+    return f"You haven't reached Proficient in {title} yet."
+
+
+def _review_pick(ctx, known, gain):
+    from learning.practice import due_items
+
+    due = list(due_items(ctx.user).select_related(
+        "question__skill__domain__section", "question__form_section__form", "question__diagnostic_module__diagnostic"))
+    due = [item for item in due if (content.question_exam(item.question) or ctx.test) == ctx.test]  # this test's only
+    if not due:
+        return None
+    n = min(len(due), REVIEW_MAX_ITEMS)
+    seconds, values = 0, [0.0]
+    for item in due[:n]:
+        tags = content.question_tags(item.question)
+        info = content.skill(tags.primary) if tags else None
+        section = info.section_on(ctx.test) if info else None
+        seconds += content.est_seconds(tags, ctx.test, section) or 75
+        if tags:
+            values.append(gain(tags.primary))
+    reason = f"{_plural(len(due), 'question')} you missed {'is' if len(due) == 1 else 'are'} due for review today."
+    return Pick("review", "Mistake review", reason, max(1, math.ceil(seconds / 60)), "/app/review",
+                start={"mode": "review"}, value=max(values))
+
+
+def _timed_pick(ctx, pace_gain):
+    from learning.models import Section
+
+    flags = behavior_flags(ctx.user, ctx.test)["sections"]
+    best = None
+    for section, data in flags.items():
+        for flag, detail in data["flags"].items():
+            if flag not in TIMED_FLAGS or (ctx.test, section) not in APP_SECTION:
+                continue
+            if flag == "pacing_too_slow":
+                share = 1 - 1 / detail["time_ratio"]
+                why = f"Your recent {ctx.test} {SECTION_NAME[section]} answers took {detail['time_ratio']:g} times the expected time."
+            elif flag == "blanks_left":
+                share = detail["blanks"] / max(detail.get("items") or data["items"], 1)
+                why = f"You left {_plural(detail['blanks'], ctx.test + ' ' + SECTION_NAME[section] + ' question')} blank in recent work."
+            else:
+                share = (1 - 1 / PASSAGE_RATIO) * detail["passages"] / max(detail["of"], 1)
+                why = f"You ran over time on {detail['passages']} of {detail['of']} recent {ctx.test} {SECTION_NAME[section]} passages."
+            value = pace_gain(section, share)
+            if best is None or value > best[0]:
+                best = (value, section, why)
+    if best is None:
+        return None
+    value, section, why = best
+    slug = APP_SECTION[(ctx.test, section)]
+    per_q = Section.objects.filter(slug=slug).values_list("seconds_per_question", flat=True).first() or 75
+    return Pick("timed_set", f"Timed set: {ctx.test} {SECTION_NAME[section]}", why,
+                max(1, round(per_q * TIMED_SET_ITEMS / 60)), "/app/practice",
+                start={"mode": "timed", "subject": slug}, value=value)
+
+
+def _gain_functions(ctx, known):
+    """(skill gain, pace gain, basis). Points on the ACT reference form, else weakness (no number shown)."""
+    if ctx.test == "ACT":
+        try:
+            g = predictor.gains(known)
+            return (lambda code: g["skills"].get(code, 0.0),
+                    lambda section, share: g["pace"].get(section, 0.0) * share, "predicted_points")
+        except predictor.NoReferenceForm:
+            pass
+    return (lambda code: 1 - known.get(code, bkt.P_INIT), lambda section, share: share, "weakness")
+
+
+def ranked(user, today=None):
+    """(context, basis, [Pick, ...] best first). Diagnostic and full-length gates come first when they apply."""
+    ctx = context(user, today)
+    for gate in (_diagnostic, _full_length):
+        pick = gate(ctx)
+        if pick:
+            return ctx, None, [pick]
+    known = p_known_map(user)
+    gain, pace_gain, basis = _gain_functions(ctx, known)
+    catalog = Catalog(user, ctx.test)
+    picks = _skill_picks(ctx, catalog, known, gain)
+    for pick in picks:
+        # Ranked by the larger of its own and its dependent's gain, but `points` is what this skill itself adds.
+        pick.points = pick.extra["own_value"] if basis == "predicted_points" else None
+        pick.reason = _skill_reason(pick, basis)
+    for extra in (_review_pick(ctx, known, gain), _timed_pick(ctx, pace_gain)):
+        if extra:
+            extra.points = extra.value if basis == "predicted_points" else None
+            picks.append(extra)
+    for pick in picks:
+        pick.fits = pick.minutes is None or pick.minutes <= ctx.slot
+    picks.sort(key=lambda p: (not p.fits, -p.value, KIND_ORDER.index(p.kind), p.extra.get("p", 1), p.skill or ""))
+    return ctx, basis, picks
+
+
+def next_up(user, today=None):
+    """The home hub's pick: {"test", "basis", "daily_goal", "pick"}. `pick` is None when nothing is
+    assignable (every candidate skill is Proficient or has no lesson, video, game or practice yet)."""
+    ctx, basis, picks = ranked(user, today)
+    return {
+        "test": ctx.test,
+        "basis": basis,
+        "daily_goal": {"minutes": ctx.daily_minutes, "done": ctx.done_minutes, "met": ctx.done_minutes >= ctx.daily_minutes},
+        "pick": picks[0].as_dict() if picks else None,
+    }
+

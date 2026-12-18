@@ -10,7 +10,7 @@ from learning.management.commands.load_content import load_content
 from learning.models import Answer, Attempt, DiagnosticForm, DiagnosticModule, Passage, PracticeForm, Question
 
 from . import content, predictor
-from .behavior import behavior_flags
+from .behavior import Item, _flags_for_section, behavior_flags
 from .models import SkillKnowledge
 from .tests import question, user
 
@@ -227,6 +227,21 @@ class BehaviorTests(TestCase):
         self.assertEqual(self.client.get("/api/knowledge/behaviors/?test=xyz").status_code, 400)
         self.client.force_login(user("p@example.com", role="parent"))
         self.assertEqual(self.client.get("/api/knowledge/behaviors/?test=ACT").status_code, 403)
+
+
+class PacingTrimTests(TestCase):
+    @staticmethod
+    def items(seconds):
+        return [Item("MATH", True, False, s, 60, 3, None, None, None, None, None) for s in seconds]
+
+    def test_one_instant_guess_or_one_idle_item_does_not_decide_pacing(self):
+        steady = [80] * 10  # 1.33x expected: slow
+        self.assertIn("pacing_too_slow", _flags_for_section(self.items(steady), {}))
+        self.assertIn("pacing_too_slow", _flags_for_section(self.items([1] + steady[1:]), {}))  # fastest trimmed
+        quick = [30] * 10  # 0.5x expected; accuracy is high, so not "too fast" either way
+        self.assertNotIn("pacing_too_slow", _flags_for_section(self.items(quick[:-1] + [10_000]), {}))  # slowest trimmed
+        detail = _flags_for_section(self.items([1] + steady[1:] + [10_000]), {})["pacing_too_slow"]
+        self.assertEqual(detail["time_ratio"], round(80 / 60, 2))  # both ends dropped
 
 
 class PredictorTests(TestCase):
