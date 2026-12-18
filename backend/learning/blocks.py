@@ -161,6 +161,39 @@ def _sim(step, ctx):
     return errs + validate_sim(step)
 
 
+def _num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _desmos(step, ctx):
+    """A guided Desmos activity: preset expressions and viewport, steps to follow, and a check the calculator
+    grades (a point, a value, or an expression). It doesn't gate the lesson, like a simulator."""
+    errs = _extra(step, ("prompt", "expressions", "viewport", "steps", "check", "when_faster"))
+    if not _text(step.get("prompt")):
+        errs.append("needs a prompt.")
+    ex = step.get("expressions", [])
+    if not isinstance(ex, list) or any(not isinstance(e, dict) or not _text(e.get("latex")) for e in ex):
+        errs.append("expressions must be a list of {\"latex\": ...} (it may be empty).")
+    vp = step.get("viewport")
+    if vp is not None and not (isinstance(vp, dict) and all(_num(vp.get(k)) for k in ("xmin", "xmax", "ymin", "ymax"))
+                               and vp["xmin"] < vp["xmax"] and vp["ymin"] < vp["ymax"]):
+        errs.append("viewport needs numbers xmin < xmax and ymin < ymax.")
+    if not isinstance(step.get("steps"), list) or not step["steps"] or not all(_text(s) for s in step["steps"]):
+        errs.append("needs guided steps (a list of text).")
+    ck = step.get("check")
+    if not isinstance(ck, dict) or ck.get("type") not in ("point", "value", "expression") or "answer" not in ck:
+        errs.append("needs a check: {\"type\": point | value | expression, \"answer\": ...}.")
+    elif ck["type"] == "point" and not (isinstance(ck["answer"], list) and len(ck["answer"]) == 2 and all(_num(v) for v in ck["answer"])):
+        errs.append("a point check's answer is [x, y].")
+    elif ck["type"] == "value" and not _num(ck["answer"]):
+        errs.append("a value check's answer is a number.")
+    elif ck["type"] == "expression" and not _text(ck["answer"]):
+        errs.append("an expression check's answer is the expression.")
+    if isinstance(ck, dict) and "tol" in ck and not (_num(ck["tol"]) and ck["tol"] >= 0):
+        errs.append("check tol must be a number 0 or more.")
+    return errs
+
+
 @dataclass(frozen=True)
 class Block:
     kind: str
@@ -169,6 +202,7 @@ class Block:
     titled: bool = True  # needs a title
     gates: bool = False  # the student must pass it before moving on
     refs: Callable = lambda step: []  # question slugs the step points at
+    rendered: bool = True  # the student app can show it; a lesson with an unrendered step can't be published
 
 
 BLOCKS = {b.kind: b for b in (
@@ -182,6 +216,7 @@ BLOCKS = {b.kind: b for b in (
     Block("cards", "flashcards", _cards, titled=False),
     Block("mastery", "mastery check", _mastery),
     Block("sim", "simulator", _sim),
+    Block("desmos", "Desmos", _desmos),
 )}
 STEP_KINDS = tuple(BLOCKS)
 

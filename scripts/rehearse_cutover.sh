@@ -18,7 +18,17 @@ BASE="http://127.0.0.1:$PORT"
 WORK=${WORK:-$(mktemp -d)}
 LOG="$WORK/rehearsal.log"
 mkdir -p "$WORK"
-rm -f "$WORK/server.pid"  # a reused WORK must not point stop() at an old PID
+# This run's own PID file: a reused or shared WORK can't point stop() at another run's server, and this run
+# never deletes another run's file.
+PIDFILE="$WORK/server.$$.pid"
+# A WORK that another run is still using would share its log, load, CSV and cookie files: refuse it.
+for f in "$WORK"/server.*.pid; do
+  [ -f "$f" ] || continue
+  other=$(cat "$f" 2>/dev/null || true)
+  if [ -n "$other" ] && kill -0 "$other" 2>/dev/null; then
+    echo "Refusing: WORK $WORK is in use by a running rehearsal (PID $other). Use another WORK." >&2; exit 2
+  fi
+done
 
 case "$DEST" in
   *railway*|*rlwy*|*amazonaws*|*neon.tech*) echo "Refusing a hosted database. Use a local, empty one." >&2; exit 2 ;;
@@ -39,7 +49,7 @@ serve() {
   if curl -s -o /dev/null --max-time 2 "$BASE/healthz"; then
     echo "  FAIL something is already serving $BASE. Stop it or set PORT to a free port." >&2; exit 1
   fi
-  b0=$(date +%s); sh "$ROOT/deploy/start.sh" >>"$LOG" 2>&1 & echo $! > "$WORK/server.pid"
+  b0=$(date +%s); sh "$ROOT/deploy/start.sh" >>"$LOG" 2>&1 & echo $! > "$PIDFILE"
   for _ in $(seq 1 900); do
     if curl -sf "$BASE/healthz" >/dev/null; then echo "  ok   booted in $(( $(date +%s) - b0 ))s (healthcheck timeout must be above this)"; return 0; fi
     sleep 1
@@ -49,12 +59,14 @@ fail() { echo "  FAIL $*"; exit 1; }
 indented() { if out=$("$@" 2>&1); then rc=0; else rc=$?; fi; printf '%s\n' "$out" | sed 's/^/  /'; return "$rc"; }
 # Stop only the server this run started (start.sh execs gunicorn, so the saved PID is its master).
 # No PID file means this run never started one: leave whatever is on the port alone.
-stop() { [ -f "$WORK/server.pid" ] || return 0
-  pid=$(cat "$WORK/server.pid"); rm -f "$WORK/server.pid"
+stop() { [ -f "$PIDFILE" ] || return 0
+  pid=$(cat "$PIDFILE"); rm -f "$PIDFILE"
   kill "$pid" 2>/dev/null || return 0
   for _ in $(seq 1 30); do kill -0 "$pid" 2>/dev/null || return 0; sleep 1; done
   kill -9 "$pid" 2>/dev/null || true; }
 trap stop EXIT
+# dash runs the EXIT trap only on a normal exit, so turn signals into exits that clean up.
+trap 'exit 143' TERM; trap 'exit 130' INT HUP
 manage() { (cd "$ROOT/backend" && $PY manage.py "$@"); }
 
 step "Runbook B2: deploy with CUTOVER_HOLD=1 (empty Postgres, no migrate)"

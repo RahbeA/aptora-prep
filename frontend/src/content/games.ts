@@ -1,6 +1,8 @@
 /** Round logic for games. Item banks live on the server (editable in the admin console); Percent Blitz and Cancel Out are generated. */
+import { bankSkill, SKILL } from "../games/skills.ts";
 
-export type GameItem = { text: string; options: string[]; answer: number; why: string };
+/** `skill` is the course-map skill the item tests, reported to the knowledge model (games/skills.ts). */
+export type GameItem = { text: string; options: string[]; answer: number; why: string; skill?: string };
 export type GameDef = { rules: string[]; skillLine: string; generate?: () => GameItem; binary?: boolean };
 
 const shuffle = <T,>(a: T[]) => {
@@ -31,20 +33,26 @@ function choices(correct: string, wrong: string[], why: string, text: string): G
 /** A bank item from the server (edited in the admin console). Binary items have `ok`; the others `answer` + `wrong`. */
 export type BankItem = { key: string; text: string; why: string; ok?: boolean; answer?: string; wrong?: string[] };
 
-const fromBank = (it: BankItem, binary?: boolean): GameItem =>
-  binary ? { text: it.text, options: ["Correct", "Comma splice"], answer: it.ok ? 0 : 1, why: it.why } : choices(it.answer ?? "", it.wrong ?? [], it.why, it.text);
+const fromBank = (slug: string, it: BankItem, binary?: boolean): GameItem => ({
+  ...(binary ? { text: it.text, options: ["Correct", "Comma splice"], answer: it.ok ? 0 : 1, why: it.why } : choices(it.answer ?? "", it.wrong ?? [], it.why, it.text)),
+  skill: bankSkill(slug, it.key),
+});
 
 /** Next-item function for a game: from its server bank, or generated for Percent Blitz and Cancel Out. */
 export function makeNext(slug: string, bank: BankItem[]): () => GameItem {
   const def = GAME_DEFS[slug];
   if (def.generate) return def.generate;
-  const next = deck(bank, (it) => fromBank(it, def.binary));
+  const next = deck(bank, (it) => fromBank(slug, it, def.binary));
   return bank.length ? next : () => ({ text: "This game has no items yet.", options: ["OK"], answer: 0, why: "" });
 }
 
 // ---- Percent Blitz (generated) ----
+/** Percent change items test percent change; the rest test percents. */
 function percentItem(): GameItem {
   const kind = pick(["of", "off", "back", "change"]);
+  return { ...percentBase(kind), skill: kind === "change" ? SKILL.percentChange : SKILL.percents };
+}
+function percentBase(kind: string): GameItem {
   if (kind === "of") {
     const p = pick([10, 15, 20, 25, 30, 40, 50, 75]);
     const base = pick([20, 40, 60, 80, 120, 160, 200]);
@@ -95,7 +103,7 @@ function cancelItem(): GameItem {
   const text = `${eq(a1, b1, c1)}\n${eq(a2, b2, c2)}\nMultiply the second equation by what so y cancels when you add?`;
   const correct = `× ${k < 0 ? "−" : ""}${Math.abs(k)}`;
   const wrongs = [-k, Math.abs(b1) === Math.abs(k) ? k + (k > 0 ? 1 : -1) : Math.abs(b1), k * 2].map((v) => `× ${v < 0 ? "−" : ""}${Math.abs(v)}`);
-  return choices(correct, uniq(wrongs, correct), `Then the y terms are ${b1}y and ${k * b2}y, which add to 0.`, text);
+  return { ...choices(correct, uniq(wrongs, correct), `Then the y terms are ${b1}y and ${k * b2}y, which add to 0.`, text), skill: SKILL.systems };
 }
 
 export const GAME_DEFS: Record<string, GameDef> = {

@@ -2,6 +2,7 @@ import { ArrowRight, Clock, Lightbulb, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import type { MasteryStep } from "../../../lib/courses";
+import { FEATURE_TUTOR } from "../../../lib/features";
 import { practiceApi } from "../../../lib/practice";
 import { Ace } from "../../Ace";
 import { field, inputCls } from "../../ops/ui";
@@ -47,7 +48,7 @@ function Player({ step: m, index, lesson }: { step: MasteryStep; index: number; 
       )}
       <ul className="flex flex-col divide-y divide-line rounded-2xl border border-line bg-white px-4">
         <li className="flex min-h-12 items-center gap-3 text-[15px]"><Clock className="size-[18px] shrink-0 text-blue-deep" aria-hidden="true" />No timer.</li>
-        <li className="flex min-h-12 items-center gap-3 text-[15px]"><Lightbulb className="size-[18px] shrink-0 text-blue-deep" aria-hidden="true" />Hints and Ask Ace are off, and answers show at the end, so the result means something.</li>
+        <li className="flex min-h-12 items-center gap-3 text-[15px]"><Lightbulb className="size-[18px] shrink-0 text-blue-deep" aria-hidden="true" />{FEATURE_TUTOR ? "Hints and Ask Ace are off" : "Hints are off"}, and answers show at the end, so the result means something.</li>
         <li className="flex min-h-12 items-center gap-3 text-[15px]"><RotateCcw className="size-[18px] shrink-0 text-blue-deep" aria-hidden="true" />Not passing costs nothing. It doesn't hold up the lesson, and you can try again.</li>
       </ul>
     </div>

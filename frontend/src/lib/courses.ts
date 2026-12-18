@@ -80,6 +80,8 @@ export type SkillRef = { slug: string; name: string; level: MasteryLevel };
 export type Unit = {
   course: CourseRef;
   slug: string;
+  /** Course-map unit id (e.g. BOTH-MATH-U01), or null for a unit not on the course map. */
+  code: string | null;
   n: number;
   name: string;
   weight: number | null;
@@ -148,7 +150,15 @@ export type MasteryStep = {
 };
 /** A simulator. `config` is checked per engine on the server (learning/sims.py); goals never gate. */
 export type SimStep = { kind: "sim"; label: string; title: string; engine: string; prompt?: string; config: Record<string, unknown> };
-export type LessonStep = IdeaStep | WorkedStep | TryStep | CheckStep | VideoStep | TrapStep | CheatsheetStep | CardsStep | MasteryStep | SimStep;
+/** A guided Desmos activity (learning/blocks.py `_desmos`). Never gates. */
+export type DesmosStep = {
+  kind: "desmos"; label: string; title: string; prompt: string;
+  expressions?: { latex: string }[]; viewport?: { xmin: number; xmax: number; ymin: number; ymax: number };
+  steps: string[];
+  check: { type: "point"; answer: [number, number]; tol?: number } | { type: "value"; answer: number; tol?: number } | { type: "expression"; answer: string; tol?: number };
+  when_faster?: string;
+};
+export type LessonStep = IdeaStep | WorkedStep | TryStep | CheckStep | VideoStep | TrapStep | CheatsheetStep | CardsStep | MasteryStep | SimStep | DesmosStep;
 export type UnitCheatsheet = {
   unit: { slug: string; name: string }; course: { slug: string; title: string };
   sheets: { lesson: string; lesson_title: string; title: string; sections: SheetSection[] }[];
@@ -159,6 +169,7 @@ export type Lesson = {
   title: string;
   minutes: number;
   xp: number;
+  math: boolean; // shows the Desmos calculator
   course: CourseRef;
   unit: { slug: string; name: string };
   chapter: { slug: string; n: string; name: string };

@@ -124,6 +124,15 @@ class ControlTests(Base):
         self.assertEqual(r.status_code, 403)
         self.assertTrue(AuditEvent.objects.filter(action="control.switch").exists())
 
+    def test_tutor_provider_check_is_gated_on_feature_tutor(self):
+        from django.test import override_settings
+
+        self.assertEqual(self.post("/api/ops/control/tutor-test/").status_code, 404)
+        with override_settings(FEATURE_TUTOR=True):
+            r = self.post("/api/ops/control/tutor-test/")
+            self.assertEqual(r.status_code, 200)
+            self.assertIn("ok", r.json())
+
     def test_banner_and_flags_in_public_status(self):
         self.post("/api/ops/control/", banner_text="Practice tests are back", banner_audience="student", reason="Announce")
         self.post("/api/ops/control/flags/", key="new-practice", enabled=True, rollout=100, reason="Try it")
@@ -149,7 +158,7 @@ class ControlTests(Base):
     def test_digest_run_with_a_failed_send_shows_the_failed_run(self):
         from unittest import mock
         with mock.patch("family.management.commands.send_digests.Command.run",
-                        lambda self, opts, dry, lines, failed: failed.append("weekly report → x@x.test") or 0):
+                        lambda self, opts, dry, lines, failed, off: failed.append("weekly report → x@x.test") or 0):
             r = self.post("/api/ops/control/jobs/", dry_run=False, reason="Retry")
         self.assertEqual(r.status_code, 200)
         run = JobRun.objects.get(dry_run=False)

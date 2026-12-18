@@ -1,0 +1,594 @@
+{
+  "slug": "act-eng-concision-cutting-wordiness",
+  "title": "Concision: cutting wordiness",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U03",
+  "skill_ids": [
+    "ACT-ENG-U03-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-essay-editor"
+  ],
+  "videos": [
+    "ACT-ENG-U03-S01-EXP-01",
+    "ACT-ENG-U03-S01-WALK-01",
+    "ACT-ENG-U03-S01-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Longer sounds more formal, not more correct.",
+      "code": "wordy",
+      "body": "Long phrases like \"due to the fact that\" sound careful and grown-up, so students assume they're right. On the ACT, extra words that add no meaning are an error, even when nothing is repeated.",
+      "wrong": [
+        {
+          "m": "Due to the fact that it rained, the game was postponed.",
+          "note": "five words doing the job of one"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "Because it rained, the game was postponed.",
+          "note": "same meaning, fewer words"
+        }
+      ],
+      "fix": [
+        "Spot the stock wordy phrases: due to the fact that, in order to, has the ability to.",
+        {
+          "t": "Swap in the short form",
+          "d": "because, to, can"
+        },
+        "Check that the meaning and grammar still work.",
+        "Don't cut words the sentence needs."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Use the fewest words that say it all.",
+      "body": [
+        "A concise sentence says everything it needs to with no wasted words. Wordiness isn't always repetition: it's often a long phrase standing in for a short one.",
+        "**The short-form test:** for each wordy phrase, ask whether one or two words could do its job. \"Made a decision to\" is just \"decided to.\"",
+        "Shorter wins only when nothing is lost. If cutting words drops a fact or breaks the grammar, the longer choice is right."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Wordy",
+            "Concise"
+          ],
+          "rows": [
+            [
+              "due to the fact that",
+              "because"
+            ],
+            [
+              "at this point in time",
+              "now"
+            ],
+            [
+              "in order to",
+              "to"
+            ],
+            [
+              "has the ability to",
+              "can"
+            ],
+            [
+              "made a decision to",
+              "decided to"
+            ]
+          ]
+        }
+      },
+      "aside": "When two choices both keep the meaning and the grammar, pick the shorter one. Then reread the full sentence to be sure the short version still works."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Concision: cutting wordiness",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U03-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Wordy phrases use many words to do the job of one or two.",
+        "Swap in the short form: because, to, can, now, decided.",
+        "Shortest wins when the meaning and grammar survive.",
+        "Don't cut a fact the sentence needs.",
+        "Reread the full sentence before you pick."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Swap a stock phrase.",
+      "setup": {
+        "lines": [
+          "[[In order to]] qualify for the state meet, a swimmer must finish the 100-meter freestyle in under fifty-five seconds.",
+          "A. NO CHANGE",
+          "B. So as to be able to",
+          "C. To",
+          "D. With the goal in mind to"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Spot the wordy phrase.",
+          "m": "\"In order to\""
+        },
+        {
+          "t": "Short form?",
+          "m": "\"To\""
+        },
+        {
+          "t": "Reread with C.",
+          "m": "To qualify for the state meet, a swimmer must finish... in under fifty-five seconds."
+        },
+        {
+          "t": "Nothing lost.",
+          "m": "B and D are even longer."
+        },
+        {
+          "t": "Answer",
+          "m": "C. To"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A verb hiding in a noun.",
+      "setup": {
+        "lines": [
+          "The museum [[made the decision to extend its hours]] after attendance doubled over the summer.",
+          "A. NO CHANGE",
+          "B. decided to extend its hours",
+          "C. came to a decision that it would extend the hours that it is open",
+          "D. made a choice to extend its hours"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Spot the wordy phrase.",
+          "m": "\"made the decision to\""
+        },
+        {
+          "t": "Find the verb inside the noun.",
+          "m": "decision → decided"
+        },
+        {
+          "t": "Check D.",
+          "m": "\"Made a choice to\" is the same wordy pattern."
+        },
+        {
+          "t": "Check C.",
+          "m": "Even longer, and \"the hours that it is open\" just means \"its hours.\""
+        },
+        {
+          "t": "Answer",
+          "m": "B. decided to extend its hours"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Concision: cutting wordiness: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U03-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"[[At this point in time,]] the clinic accepts walk-in patients on weekdays only.\"",
+        "\"At this point in time\" means \"now.\"",
+        "Reread: \"Now, the clinic accepts walk-in patients on weekdays only.\"",
+        "Same meaning, three fewer words. Pick \"Now,\"."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Concision: cutting wordiness: worked problem 2",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U03-S01-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"Every night, the bakery [[gives its unsold bread to a shelter on Elm Street.]]\" One choice is DELETE the underlined portion.",
+        "DELETE is shortest, but reread: \"Every night, the bakery.\" No verb, no meaning.",
+        "\"Gives its unsold bread away\" drops where the bread goes.",
+        "Shortest isn't right when it loses meaning or grammar. NO CHANGE."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u03-s01-check-phone"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u03-s01-check-cables-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u03-s01-check-phrases-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u03-s01-check-bakery-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Concision check",
+      "skills": [
+        "ACT-ENG-U03-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Concision: cutting wordiness",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Wordy",
+              "d": "a long phrase standing in for a short one"
+            },
+            {
+              "t": "Swaps",
+              "d": "due to the fact that → because; in order to → to; has the ability to → can"
+            },
+            {
+              "t": "Hidden verbs",
+              "d": "made a decision → decided; made repairs → repaired"
+            },
+            {
+              "t": "Shortest wins",
+              "d": "only if meaning and grammar survive"
+            },
+            {
+              "t": "Reread",
+              "d": "always read the full sentence with your choice in place"
+            },
+            {
+              "t": "DELETE",
+              "d": "check the sentence still has a verb and its key facts"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s01-check-phone",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The new phone [[has the ability to]] translate spoken English into twelve other languages.",
+      "choices": [
+        "NO CHANGE",
+        "can",
+        "is able to have the ability to",
+        "possesses the capability to"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wordy",
+        "2": "redundant",
+        "3": "wordy"
+      },
+      "explanation": "\"Has the ability to\" just means \"can.\" B says it in one word without losing anything.",
+      "feedback": {
+        "0": "Four words doing the job of one.",
+        "2": "\"Is able to\" and \"have the ability to\" say the same thing twice.",
+        "3": "Even longer than the original, with no new meaning."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s01-check-cables-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One part of this sentence is wordy. Tap it and pick the concise fix.",
+      "data": {
+        "segments": [
+          "The engineers ",
+          "concluded",
+          " that the old bridge ",
+          "was in need of",
+          " new steel cables."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "concluded",
+            "conclude",
+            "concluding"
+          ],
+          "3": [
+            "was in need of",
+            "needed",
+            "was needing to have"
+          ]
+        }
+      },
+      "key": {
+        "segment": 3,
+        "option": 1,
+        "trap": "wordy"
+      },
+      "explanation": "\"Was in need of\" means \"needed.\" \"Concluded\" is already short and correct, so leave it."
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s01-check-phrases-match",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Match each wordy phrase to its concise form.",
+      "data": {
+        "left": [
+          "due to the fact that",
+          "at this point in time",
+          "in the event that"
+        ],
+        "right": [
+          "now",
+          "if",
+          "because"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "trap": "wordy"
+      },
+      "explanation": "Each long phrase has a one-word form that says the same thing: because, now, if."
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s01-check-bakery-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "Every night, the bakery [[gives its unsold bread to a shelter on Elm Street.]]",
+            "A. NO CHANGE",
+            "B. gives, for the purpose of donation, its unsold bread to a shelter on Elm Street.",
+            "C. gives its unsold bread away.",
+            "D. DELETE the underlined portion and end the sentence with a period."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Check for wordiness.",
+            "m": "B adds \"for the purpose of donation,\" which says nothing new."
+          },
+          {
+            "t": "Concision questions reward short choices, as long as nothing is lost.",
+            "m": "D is the shortest."
+          },
+          {
+            "t": "D is shortest, so pick it without rereading.",
+            "m": "D"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "A. NO CHANGE: with D the sentence reads \"Every night, the bakery.\", which has no verb, and C drops where the bread goes.",
+        "trap": "fragment"
+      },
+      "explanation": "Steps 1 and 2 are fine, but step 3 skips the reread. Shortest wins only when the meaning and grammar survive. D leaves a fragment, and C loses the shelter."
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s01-mastery-trail",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "[[Despite the fact that]] the trail was muddy, more than two hundred runners finished the race.",
+      "choices": [
+        "NO CHANGE",
+        "Although",
+        "In spite of the fact that it is true that",
+        "Regardless of the fact that"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wordy",
+        "2": "wordy",
+        "3": "wordy"
+      },
+      "explanation": "\"Although\" does the same job as \"despite the fact that\" in one word.",
+      "feedback": {
+        "0": "\"Despite the fact that\" is four words for what \"although\" says in one.",
+        "2": "This piles on even more words with no new meaning.",
+        "3": "Still wordy, and \"regardless\" suggests the mud didn't matter at all, which shifts the meaning."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s01-mastery-scholarship",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The committee will review the applications next week and [[make a final decision about who will receive]] the scholarship.",
+      "choices": [
+        "NO CHANGE",
+        "make a decision that is final about who will be receiving",
+        "decide who will receive",
+        "finally decide who will be the person that receives"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wordy",
+        "1": "wordy",
+        "3": "wordy"
+      },
+      "explanation": "\"Make a final decision about\" is just \"decide.\" C keeps the meaning in the fewest words.",
+      "feedback": {
+        "0": "\"Make a final decision about\" hides the verb \"decide\" inside a noun.",
+        "1": "Even longer, with \"that is final\" and \"will be receiving\" adding nothing.",
+        "3": "\"Who will be the person that receives\" is a long way to say \"who will receive.\""
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s01-mastery-swings",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Working together, the volunteers [[repaired]] the playground's broken swings in a single afternoon.",
+      "choices": [
+        "NO CHANGE",
+        "made repairs to",
+        "did the repairing of",
+        "went about the repair of"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wordy",
+        "2": "wordy",
+        "3": "wordy"
+      },
+      "explanation": "\"Repaired\" is already one precise verb. Every other choice turns it into a longer phrase. NO CHANGE.",
+      "feedback": {
+        "1": "\"Made repairs to\" is a wordy way to say \"repaired.\"",
+        "2": "\"Did the repairing of\" is wordy and awkward.",
+        "3": "\"Went about the repair of\" adds words and no meaning."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s01-mastery-letters",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Before the holidays, Ms. Tran's fourth graders [[wrote letters, and the letters they wrote were sent]] to soldiers stationed overseas.",
+      "choices": [
+        "NO CHANGE",
+        "wrote letters, and these letters were then sent",
+        "wrote letters, sending the letters they had written",
+        "wrote and sent letters"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wordy",
+        "1": "wordy",
+        "2": "redundant"
+      },
+      "explanation": "The students wrote letters and sent them. D says both actions in four words, and the sentence still reads \"wrote and sent letters to soldiers stationed overseas.\"",
+      "feedback": {
+        "0": "\"The letters they wrote\" repeats what we just read.",
+        "1": "Shorter than A, but \"these letters were then sent\" is still far more than it needs.",
+        "2": "\"The letters they had written\" repeats \"wrote letters.\""
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s01-mastery-swim",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "[[It is my belief that]] every student should learn to swim before starting high school.",
+      "choices": [
+        "NO CHANGE",
+        "It is my belief and opinion that",
+        "My belief is the belief that",
+        "I believe"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wordy",
+        "1": "redundant",
+        "2": "redundant"
+      },
+      "explanation": "\"It is my belief that\" means \"I believe.\" D keeps the meaning in two words, and the sentence still reads cleanly.",
+      "feedback": {
+        "0": "Five words for what \"I believe\" says in two.",
+        "1": "\"Belief\" and \"opinion\" say the same thing twice.",
+        "2": "\"Belief\" appears twice."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is wordiness?",
+      "back": "Using a long phrase where one or two words would say the same thing"
+    },
+    {
+      "front": "Concise form of \"due to the fact that\"?",
+      "back": "because"
+    },
+    {
+      "front": "Concise form of \"made the decision to\"?",
+      "back": "decided to"
+    },
+    {
+      "front": "When is the shortest choice wrong?",
+      "back": "When it drops a needed fact or breaks the grammar.",
+      "example": "Every night, the bakery."
+    },
+    {
+      "front": "Wordy vs redundant?",
+      "back": "Redundant repeats an idea; wordy uses too many words for one idea. Both get cut."
+    }
+  ]
+}

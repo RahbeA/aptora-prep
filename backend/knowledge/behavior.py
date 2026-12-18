@@ -57,7 +57,10 @@ class Item:
 
 
 def _is_blank(a):
-    return a.choice is None and not a.text and not a.response
+    """No answer given. A row holding only a saved Desmos graph is blank too (same rule as services._answered)."""
+    from .services import _answered
+
+    return not _answered(a)
 
 
 def _desmos_used(a):
@@ -142,9 +145,9 @@ def _flags_for_section(items, known):
     flags = {}
     timed = [i for i in items if i.seconds and i.expected and not i.blank]
     if len(timed) >= MIN_TIMED:
-        # Drop the one slowest item (by capped/expected): a single idle question can't decide the flag, even
-        # when its expected time is several times the others' (K0 est_seconds vary per question).
-        kept = sorted(timed, key=lambda i: _capped(i) / i.expected)[:-1]
+        # Drop the one slowest and the one fastest item (by capped/expected): a single idle question, or a single
+        # instant guess, can't decide a flag, even when its expected time is several times the others'.
+        kept = sorted(timed, key=lambda i: _capped(i) / i.expected)[1:-1]
         ratio = sum(_capped(i) for i in kept) / sum(i.expected for i in kept)
         accuracy = sum(i.correct for i in timed) / len(timed)
         detail = {"time_ratio": round(ratio, 2), "timed_items": len(timed), "accuracy": round(accuracy, 2)}

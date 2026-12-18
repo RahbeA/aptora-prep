@@ -1,0 +1,570 @@
+{
+  "slug": "act-eng-purpose-of-a-word-phrase-or-sentence",
+  "title": "Purpose of a word, phrase or sentence",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U01",
+  "skill_ids": [
+    "ACT-ENG-U01-S03"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-essay-editor"
+  ],
+  "videos": [
+    "ACT-ENG-U01-S03-EXP-01",
+    "ACT-ENG-U01-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "True about the topic isn't the same as its job.",
+      "code": "misses_goal",
+      "body": "Purpose questions ask what a sentence does in the paragraph. Wrong choices often describe something accurate about the subject, so they feel right, but they don't name the job the sentence is doing where it sits.",
+      "wrong": [
+        {
+          "m": "Sentence: \"Even the town's mayor, who had voted against the park, showed up with a shovel.\"",
+          "note": "the sentence"
+        },
+        {
+          "m": "Choice: \"information about how the mayor voted\"",
+          "note": "true, but not its job"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "\"an example showing how widely the project was supported\"",
+          "note": "its job in the paragraph"
+        }
+      ],
+      "fix": [
+        "Read the sentence before and after the underlined part.",
+        {
+          "t": "Ask",
+          "d": "what does this part add that the paragraph would miss?"
+        },
+        "Name the job in a few words: an example, a contrast, a definition, a reason.",
+        "Pick the choice that names that job, and check it doesn't claim more than the sentence does."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Ask what the words do, not just what they say.",
+      "body": [
+        "Every sentence in a good paragraph has a job: it introduces, explains, gives an example, shows a contrast, defines a term, or adds a detail that builds a picture.",
+        "**Purpose questions** ask for that job. **Deletion questions** (\"what would the paragraph lose without it?\") ask the same thing from the other side: what goes missing if it's cut?",
+        "Wrong choices usually do one of three things: describe a different job, claim the sentence does something it never does, or name something true about the topic that isn't the point here."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Job",
+            "Clue words in the choices"
+          ],
+          "rows": [
+            [
+              "give an example",
+              "illustrates, shows, for instance"
+            ],
+            [
+              "show a contrast",
+              "contrasts, unlike, however"
+            ],
+            [
+              "define or explain",
+              "clarifies, explains what X means"
+            ],
+            [
+              "add a vivid detail",
+              "helps the reader picture"
+            ],
+            [
+              "set up what follows",
+              "introduces, leads into"
+            ]
+          ]
+        }
+      },
+      "aside": "A choice can be partly right. If it claims the sentence \"proves\" something or \"explains why\" when the sentence only mentions it, cross it out."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Purpose of a word, phrase or sentence",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U01-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Purpose questions ask what a sentence does, not what it says.",
+        "Read the sentences before and after it.",
+        "Name the job: example, contrast, definition, detail, setup.",
+        "Deletion questions ask the same thing: what would go missing?",
+        "Cross out choices that claim more than the sentence does."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Name the job.",
+      "setup": {
+        "lines": [
+          "The new library has a reading room with tall windows, a children's corner and a small recording studio. [[Teenagers have already used the studio to record two albums and a weekly podcast.]] On weekends, every table is full.",
+          "What would the paragraph lose without the underlined portion?",
+          "A. an example showing that people are using the library's new features",
+          "B. an explanation of how the studio was paid for",
+          "C. a description of the library's tall windows",
+          "D. a contrast between the old library and the new one"
+        ]
+      },
+      "steps": [
+        {
+          "t": "What comes before?",
+          "m": "a list of the library's new features"
+        },
+        {
+          "t": "What does the sentence add?",
+          "m": "proof that one feature is actually being used"
+        },
+        {
+          "t": "Check B and D.",
+          "m": "Neither payment nor the old library is mentioned."
+        },
+        {
+          "t": "Check C.",
+          "m": "The windows are in another sentence."
+        },
+        {
+          "t": "Answer",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Don't let a choice claim too much.",
+      "setup": {
+        "lines": [
+          "Mount Washington in New Hampshire is only about 6,300 feet tall, [[yet it has some of the worst weather recorded in North America]]. Climbers who expect an easy hike are often caught in sudden storms.",
+          "The underlined portion mainly serves to:",
+          "A. explain how the mountain was measured",
+          "B. prove that taller mountains have calmer weather",
+          "C. set up a contrast between the mountain's modest height and its dangerous weather",
+          "D. describe the route most climbers take"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Spot the signal word.",
+          "m": "\"yet\" sets up a contrast."
+        },
+        {
+          "t": "What's contrasted?",
+          "m": "the modest height and the harsh weather"
+        },
+        {
+          "t": "Check B.",
+          "m": "It claims a proof the sentence never makes."
+        },
+        {
+          "t": "Check A and D.",
+          "m": "Neither is in the sentence."
+        },
+        {
+          "t": "Answer",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Purpose of a word, phrase or sentence: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U01-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a paragraph about a baker who starts work at 3 a.m. includes \"[[while the rest of the street is still dark]].\" What would the paragraph lose without it?",
+        "The phrase adds a picture of how early it is.",
+        "It doesn't explain why she starts early, and it doesn't describe the bread.",
+        "Answer: a detail that helps the reader picture how early the baker's day begins."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s03-check-bees"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s03-check-jobs-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s03-check-ferry-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s03-check-chess-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Purpose check",
+      "skills": [
+        "ACT-ENG-U01-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Purpose of a word, phrase or sentence",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Ask",
+              "d": "what does it do here, not what does it say"
+            },
+            {
+              "t": "Context",
+              "d": "read the sentence before and after"
+            },
+            {
+              "t": "Jobs",
+              "d": "example, contrast, definition, vivid detail, setup"
+            },
+            {
+              "t": "Deletion",
+              "d": "\"would lose\" asks for the same job"
+            },
+            {
+              "t": "Cross out",
+              "d": "choices that name things not there"
+            },
+            {
+              "t": "Cross out",
+              "d": "choices that claim more (proves, explains why)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s03-check-bees",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "What would the paragraph lose without the underlined portion?",
+      "passage": "Honeybees tell each other where to find flowers by dancing. [[A bee that waggles its body while moving in a straight line is pointing its hive mates toward food.]] The longer the waggle lasts, the farther away the flowers are.",
+      "choices": [
+        "an example of the kind of dance the first sentence mentions",
+        "a contrast between honeybees and other insects",
+        "an explanation of why bees need flowers",
+        "a description of what the inside of a hive looks like"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "not_in_passage",
+        "2": "not_in_passage",
+        "3": "not_in_passage"
+      },
+      "explanation": "The first sentence says bees dance to give directions. The underlined sentence shows one such dance, so it's an example.",
+      "feedback": {
+        "1": "No other insects are mentioned.",
+        "2": "The paragraph never says why bees need flowers.",
+        "3": "The inside of the hive isn't described."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s03-check-jobs-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A paragraph says: \"Most deserts are hot. [[Antarctica, however, is a desert too.]] [[A desert is any place that gets very little rain or snow.]] [[At the South Pole, a whole year's snow melts down to less than an inch of water.]]\" Match each underlined sentence to its job.",
+      "data": {
+        "left": [
+          "Antarctica, however, is a desert too.",
+          "A desert is any place that gets very little rain or snow.",
+          "At the South Pole, a whole year's snow melts down to less than an inch of water."
+        ],
+        "right": [
+          "defines a term",
+          "gives evidence for a claim",
+          "sets up a contrast"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "trap": "misses_goal"
+      },
+      "explanation": "\"However\" sets up the contrast with hot deserts. The next sentence defines desert. The snow-to-water figure is evidence that Antarctica fits the definition."
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s03-check-ferry-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Tap the sentence whose main job is to help the reader picture the scene.",
+      "data": {
+        "prompt": "Tap the sentence that mainly helps the reader picture the scene.",
+        "sentences": [
+          "The ferry to Hale Island leaves twice a day.",
+          "On foggy mornings, the boat's horn sounds every minute, and gulls follow the wake.",
+          "The trip takes forty minutes.",
+          "Islanders depend on it for groceries and mail."
+        ]
+      },
+      "key": {
+        "sentences": [
+          1
+        ],
+        "trap": "misses_goal"
+      },
+      "explanation": "The second sentence adds sights and sounds. The others give facts about the schedule, the length of the trip and why islanders need the ferry."
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s03-check-chess-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "Our school's chess club had four members last year. [[This year, forty students signed up on the first day.]] We had to borrow tables from the cafeteria.",
+            "What would the paragraph lose without this sentence?",
+            "A. a detail showing how quickly the club grew",
+            "B. an explanation of how to play chess",
+            "C. a description of how students sign up for clubs",
+            "D. a description of the cafeteria"
+          ]
+        },
+        "steps": [
+          {
+            "t": "The sentence before says the club was small last year.",
+            "m": "four members"
+          },
+          {
+            "t": "The underlined sentence gives this year's number, forty.",
+            "m": "a big jump"
+          },
+          {
+            "t": "The underlined sentence mentions students signing up, so its main job is to describe how students sign up for clubs.",
+            "m": "C"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "A: the sentence's main job is to show the jump from four to forty. It never explains how signing up works.",
+        "trap": "not_in_passage"
+      },
+      "explanation": "Steps 1 and 2 are right. Step 3 latches onto a word in the sentence instead of its job. The sentence shows how fast the club grew, which is why the club then needs more tables."
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s03-mastery-lighthouse",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "What would the paragraph lose without the underlined portion?",
+      "passage": "For more than fifty years, Ida Lewis kept the lighthouse at Lime Rock, Rhode Island. [[She is credited with rescuing at least eighteen people from the water, often rowing out alone in rough seas.]] In her lifetime, she became one of the most famous women in the country.",
+      "choices": [
+        "details that help explain why Lewis became famous",
+        "a description of how lighthouses work",
+        "a contrast between Lewis and other keepers",
+        "the date Lewis started her job"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "not_in_passage",
+        "2": "not_in_passage",
+        "3": "not_in_passage"
+      },
+      "explanation": "The last sentence says she became famous. The rescues in the underlined sentence are what explain that fame.",
+      "feedback": {
+        "1": "The paragraph never explains how lighthouses work.",
+        "2": "No other keepers are mentioned.",
+        "3": "The underlined sentence gives no date."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s03-mastery-subway",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "The underlined sentence mainly serves to:",
+      "passage": "Most riders of the city's subway never notice the tile mosaics on the station walls. [[At the Elm Street stop, though, a mosaic of a blue whale stretches the length of the platform, and children press their faces to it while waiting for trains.]]",
+      "choices": [
+        "prove that the mosaics were expensive to make",
+        "explain how the tiles were put on the walls",
+        "list every station that has a mosaic",
+        "give an example of a mosaic that riders do notice"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "not_in_passage",
+        "1": "not_in_passage",
+        "2": "extreme"
+      },
+      "explanation": "\"Though\" signals a contrast with riders not noticing. The whale mosaic is an example of one that people do notice.",
+      "feedback": {
+        "0": "Cost is never mentioned.",
+        "1": "The sentence doesn't explain how the mosaic was made.",
+        "2": "It names one station, not every station."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s03-mastery-glacier",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "What would the paragraph lose without the underlined portion?",
+      "passage": "The word glacier comes from a French word for ice. [[A glacier is a large body of ice that moves slowly over land, pulled by its own weight.]] Some glaciers move only a few inches a day.",
+      "choices": [
+        "a comparison of glaciers and icebergs",
+        "a definition of a term the paragraph is about",
+        "an explanation of where the word glacier comes from",
+        "a description of one particular glacier"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "not_in_passage",
+        "2": "wrong_part",
+        "3": "not_in_passage"
+      },
+      "explanation": "The underlined sentence explains what a glacier is: a definition.",
+      "feedback": {
+        "0": "Icebergs are never mentioned.",
+        "2": "The word's origin is in the first sentence, not the underlined one.",
+        "3": "No particular glacier is named."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s03-mastery-marathon",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "The underlined sentence mainly serves to:",
+      "passage": "Marisol trained for the city marathon for six months. [[Twice a week, she ran before dawn, when the only other people on the streets were delivery drivers.]] On race day, she finished in just under four hours.",
+      "choices": [
+        "show that Marisol disliked running in daylight",
+        "explain why delivery drivers work early",
+        "add a detail that shows how committed Marisol was to her training",
+        "compare Marisol's time with other runners' times"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "not_in_passage",
+        "1": "misses_goal",
+        "3": "not_in_passage"
+      },
+      "explanation": "Running before dawn twice a week shows her commitment during the six months of training.",
+      "feedback": {
+        "0": "The paragraph never says she disliked daylight.",
+        "1": "The drivers are part of the picture, not the point.",
+        "3": "No other runners' times are given."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s03-mastery-pigeons",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "What would the paragraph lose without the underlined portion?",
+      "passage": "During World War I, soldiers often used homing pigeons to carry messages, because telephone lines were easily cut. [[One pigeon, named Cher Ami, delivered a message that helped save nearly two hundred soldiers, even after being wounded.]] Today, Cher Ami is on display at the Smithsonian.",
+      "choices": [
+        "a specific example that shows how valuable message pigeons could be",
+        "an explanation of how homing pigeons find their way",
+        "a reason telephone lines were easily cut",
+        "a description of the Smithsonian"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "not_in_passage",
+        "2": "not_in_passage",
+        "3": "not_in_passage"
+      },
+      "explanation": "The first sentence says pigeons carried messages. Cher Ami's story is a specific example of how much one could matter.",
+      "feedback": {
+        "1": "How pigeons navigate is never explained.",
+        "2": "The paragraph states that lines were cut but gives no reason, and that's in another sentence.",
+        "3": "The Smithsonian is only named, in the last sentence."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What does a purpose question ask?",
+      "back": "What a word, phrase or sentence does in the paragraph, not just what it says."
+    },
+    {
+      "front": "\"What would the paragraph lose without it?\" means?",
+      "back": "Same question from the other side: what job goes missing if it's cut?"
+    },
+    {
+      "front": "Five common jobs?",
+      "back": "Give an example, show a contrast, define a term, add a vivid detail, set up what follows."
+    },
+    {
+      "front": "Red flag in a choice?",
+      "back": "It claims more than the sentence does (proves, explains why) or names something not there."
+    },
+    {
+      "front": "First step?",
+      "back": "Read the sentences before and after the underlined part."
+    }
+  ]
+}

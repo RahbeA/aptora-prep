@@ -1,6 +1,6 @@
 /** Connects the arcade games to the routes and the round API that the repo already has. */
 import { useState, type ComponentType } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 import { loadSummary } from "../lib/learning";
 import { progressApi } from "../lib/progress";
 import { paths } from "../routes";
@@ -8,8 +8,10 @@ import { AOrB } from "./AOrB";
 import { BeatAce } from "./BeatAce";
 import { BoatRace } from "./BoatRace";
 import { BossLevel } from "./BossLevel";
+import { bossUnit } from "./bossUnits";
 import { KartRace } from "./KartRace";
 import { SpeedSprint } from "./SpeedSprint";
+import { reportSkills } from "./report";
 import { Sprite } from "./sprites";
 import { TowerDefense } from "./TowerDefense";
 import { TrapHunter } from "./TrapHunter";
@@ -42,9 +44,15 @@ export function ArcadeRound({ slug, daily }: { slug: string; daily: boolean }) {
   const Game = ARCADE[slug];
   const go = useNavigate();
   const [xp, setXp] = useState<number | null>(null);
+  const [params] = useSearchParams();
+  // Boss Level unit review: ?unit=BOTH-MATH-U01. Picked once, so the questions don't reshuffle mid-fight.
+  // has(), not get(): an empty ?unit= is still an explicit request and gets the not-ready notice.
+  const asked = slug === "boss-level" && params.has("unit") ? (params.get("unit") ?? "") : null;
+  const [unit] = useState(() => (asked ? bossUnit(asked) : null));
   const save = async (r: GameResult) => {
     setXp(null);
     if (!r.answered) return;
+    reportSkills(slug, r.results);
     try {
       const saved = await progressApi.round(slug, { score: r.score, correct: r.correct, answered: r.answered, best_streak: r.bestStreak, daily, seconds: r.seconds });
       setXp(saved.xp);
@@ -53,5 +61,20 @@ export function ArcadeRound({ slug, daily }: { slug: string; daily: boolean }) {
       // The finish screen still works without a saved round. It just doesn't show XP.
     }
   };
-  return <Game onFinish={(r) => void save(r)} onExit={() => void go(paths.games)} xp={xp} />;
+  const props = { onFinish: (r: GameResult) => void save(r), onExit: () => void go(paths.games), xp };
+  // A unit that has no review yet (unknown, another subject, or too few questions) gets a plain notice, never another unit's boss.
+  if (asked !== null && !unit) return <UnitNotReady onBack={() => void go(paths.games)} />;
+  if (unit) return <BossLevel {...props} questions={unit.questions} final={unit.final} unit={unit.title} end={unit.end} />;
+  return <Game {...props} />;
+}
+
+function UnitNotReady({ onBack }: { onBack: () => void }) {
+  return (
+    <div className="mx-auto flex max-w-[480px] flex-col items-center gap-4 px-5 py-16 text-center">
+      <Sprite name="sign-snatcher" pose="gloat" className="h-20" />
+      <h1 className="text-[22px] font-extrabold text-[#101C38]">This unit's review isn't ready yet</h1>
+      <p className="text-[17px] text-slate-600">Boss Level reviews open once a unit has enough practice questions. Try another game for now.</p>
+      <button type="button" onClick={onBack} className="rounded-xl bg-[#3478F6] px-5 py-3 text-[16px] font-bold text-white">Back to games</button>
+    </div>
+  );
 }
