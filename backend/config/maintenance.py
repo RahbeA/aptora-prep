@@ -2,6 +2,9 @@
 
 Every page returns the maintenance screen with HTTP 503 and every API call a 503 JSON error.
 The admin, the Railway health check, /api/status/ and static files keep working.
+
+CUTOVER_HOLD=1 is stricter, for the database cutover: it never touches the database (which may be empty),
+so the admin and the ops console are down too and /api/status/ answers from settings alone.
 """
 import re
 
@@ -9,6 +12,7 @@ from django.conf import settings
 from django.http import FileResponse, HttpResponse, JsonResponse
 
 ALLOWED = ("/admin/", "/static/", "/assets/", "/healthz", "/api/status/", "/api/ops/", "/ops")
+HOLD_ALLOWED = ("/static/", "/assets/", "/healthz")
 FILE = re.compile(r"\.[a-zA-Z0-9]{1,8}$")
 
 
@@ -56,8 +60,21 @@ class MaintenanceMiddleware:
 
     def __call__(self, request):
         path = request.path
+        if settings.CUTOVER_HOLD:
+            if path.startswith(HOLD_ALLOWED) or FILE.search(path):
+                return self.get_response(request)
+            if path == "/api/status/":
+                return JsonResponse({
+                    "maintenance": True, "until": settings.MAINTENANCE_UNTIL, "message": settings.MAINTENANCE_MESSAGE,
+                    "banner": None, "flags": [],
+                })
+            return self.down(path)
         if path.startswith(ALLOWED) or FILE.search(path) or not maintenance_on():
             return self.get_response(request)
+        return self.down(path)
+
+    @staticmethod
+    def down(path):
         if path.startswith("/api/"):
             response = JsonResponse({"detail": "Aptora is down for maintenance. Please try again soon."}, status=503)
         else:
