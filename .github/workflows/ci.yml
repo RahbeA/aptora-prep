@@ -59,6 +59,7 @@ jobs:
         run: |
           python -I content/course-map/validate.py
           python -I content/videos/validate_manifest.py
+          python -I content/videos/check_originality.py --deep
           (cd content/videos && python -m unittest -v)
 
   frontend:
