@@ -20,16 +20,26 @@ def _decks(lesson):
 
 
 def _questions(lesson, status):
-    """The lesson's questions now in `status`: those its steps name, plus those on its skills."""
+    """The lesson's questions now in `status`: those its steps name, plus those on its skills. Drafts only ever
+    come from the lesson's own skills, so publishing one lesson can't publish another lesson's draft question."""
     refs = set(question_refs(lesson.steps or []))
-    return Question.all_objects.filter(Q(slug__in=refs) | Q(skill__in=lesson.skills.all()), status=status)
+    qs = Question.all_objects.filter(Q(slug__in=refs) | Q(skill__in=lesson.skills.all()), status=status)
+    return qs.filter(skill__in=lesson.skills.all()) if status == DRAFT else qs
+
+
+def foreign_drafts(lesson):
+    """Draft questions the lesson's steps name that belong to another lesson's skills."""
+    refs = set(question_refs(lesson.steps or []))
+    return sorted(Question.all_objects.filter(slug__in=refs, status=DRAFT).exclude(skill__in=lesson.skills.all())
+                  .values_list("slug", flat=True))
 
 
 def unpublishable(lesson):
     """Why this lesson can't be published yet ([] when it can)."""
     kinds = sorted({s.get("kind") for s in lesson.steps or [] if isinstance(s, dict)
                     and s.get("kind") in BLOCKS and not BLOCKS[s.get("kind")].rendered})
-    return [f"The app can't show {k} steps yet." for k in kinds]
+    return [f"The app can't show {k} steps yet." for k in kinds] + [
+        f"Question {s} is a draft; publish its lesson first." for s in foreign_drafts(lesson)]
 
 
 @transaction.atomic
