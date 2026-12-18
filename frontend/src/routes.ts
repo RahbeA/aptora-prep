@@ -168,7 +168,11 @@ export const pageMeta: Record<string, PageMeta> = {
             "Aptora is an upcoming ACT and SAT study platform with structured courses, online practice questions and progress tracking. Join the waitlist for early access.",
         },
         // Until launch /waitlist duplicates "/", and the new homepage is only a preview.
-        [paths.waitlist]: { canonical: paths.home },
+        [paths.waitlist]: {
+          canonical: paths.home,
+          description:
+            "Aptora is an upcoming ACT and SAT study platform with structured courses, online practice questions and progress tracking. Join the waitlist for early access.",
+        },
         [paths.homePreview]: { noindex: true },
       }),
   [paths.diagnostics]: {
