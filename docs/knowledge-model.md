@@ -353,7 +353,7 @@ Untagged items are skipped, so these two flags stay off until both exist.
        1. an unfinished live lesson for the skill: the course-map `lesson_slug`, a lesson tagged with the skill, or one tagged with its legacy skill (`Skill.map_skill` or the crosswalk);
        2. a **published** video (with a playback id) inside an existing lesson;
        3. a **`ready`** game from `interactives.csv` (`needs_wiring`, `needs_content` and `new_needed` are never assigned);
-       4. skill practice, when the legacy skill has practice questions.
+       4. skill practice, when the legacy skill has practice questions: 10 questions, timed at the section's official pace.
      - **Same exam only:** lessons (by their unit's section, or the course-map unit's test), videos (`Video.test`), games (`interactives.csv` `test`) and practice skills (their section's exam) must be built for the student's test or BOTH. The app's pages for the other exam wouldn't load them.
      - **Drafts:** never picked. Lessons come from the default manager, which hides archived lessons and (with #49) drafts.
      - **Skipped:** a skill with none of these. A skill whose prerequisite has nothing to assign is skipped too; it is never offered past a weak prerequisite.
@@ -377,7 +377,45 @@ Untagged items are skipped, so these two flags stay off until both exist.
 
 **Known gap.** 65 of the 271 course-map `lesson_slug`s are longer than `Lesson.slug`'s 50 characters, so those lessons can't be created at their course-map slug yet. A cross-lane row asks Lane 2 for `max_length=120`, matching `Skill.lesson_slug`. Until then, those lessons are found through their skill tags.
 
-## 9. Analytics events
+## 9. Plan v1 (`knowledge/plan.py`, flag `plan_v1`)
+
+`GET /api/knowledge/plan/` (students only) returns today's items filling the daily goal. While the ops feature flag `plan_v1` is off for the student, it returns `{"enabled": false, "items": []}` and the home hub keeps its current plan. The flag check follows the same rollout rule as `/api/status/`: `knowledge/flags.py`.
+
+```json
+{"enabled": true, "test": "ACT", "basis": "predicted_points", "daily_minutes": 20, "done_minutes": 0, "goal_met": false,
+ "budget_minutes": 20, "limit_minutes": 23, "total_minutes": 22,
+ "items": [{"kind": "lesson", "minutes": 10, "reason": "...", "to": "..."}, ...]}
+```
+
+Items take the same shape as the next-up pick.
+
+**Budget and limit.**
+- While today's goal isn't met, the budget is `max(remaining minutes, 10)`, the same number next-up fits picks to (`ctx.slot`).
+- Once the goal is met, the plan is empty and `goal_met` is true, so the hub can say the goal is done. Next-up still offers one optional pick (`FillTests.test_goal_met_means_an_empty_plan_but_next_up_still_offers_one`).
+- The hard limit is `floor(budget × 1.15)`, measured against that budget, floor included: 4 minutes left gives a budget of 10 and a limit of 11 (`FillTests.test_cap_is_measured_against_the_floored_budget`). Nothing the fill adds goes past it, including the top-up and its rounding minute.
+- **Daily goal:** the profile's `daily_minutes`, with a floor of 5 minutes (`goals.MIN_GOAL_MINUTES`), so a goal of 0 means 5. The 30-minute default applies only when the student has no profile. `recommender.context()` and `goals.check_daily_goal` use the same rule (`goals.goal_minutes`).
+
+**Item lengths:**
+
+| Item | Length |
+|---|---|
+| Lesson | `Lesson.minutes` |
+| Video | The manifest's `target_minutes`, rounded up |
+| Mistake review | The due items' `est_seconds` (the section pace when untagged), up to 10 items |
+| Skill practice and timed sets | 10 questions at the section's pace |
+| Game | 2 minutes |
+
+**Fill:**
+1. Go down the recommender's ranking. An item goes in when the plan stays within the limit. Only one item per skill.
+2. If 4 or more minutes of the budget are left, add a top-up: a skill-practice set on the weakest skill that has practice questions. It is the largest length (20, 10 or 5 questions) that fits the remainder plus one minute for rounding, and that still fits under the limit.
+3. If nothing fits, the plan is empty for today. Next-up still offers its single pick.
+4. **Gates:** when the diagnostic or a due full-length test is the pick, it is the whole plan, and it may run past the limit. Each is a single item the student starts deliberately (`FillTests.test_gates_may_run_past_the_limit`).
+
+**Acceptance:** a student with 20 daily minutes gets about 20 minutes of items:
+- on test fixtures: `FillTests.test_twenty_daily_minutes_gets_about_twenty_minutes`;
+- on real content (`load_content` lessons and practice plus form A01), for an ACT and an SAT student: `RealContentTests`. The total is between 16 and 23 minutes, and no item belongs to the other exam: not its `to` path, its `start.skill`, a practice URL's `skill=` or a lesson URL's slug, checked over the plan and every ranked pick.
+
+## 10. Analytics events
 
 Both go through `analytics.track()` into our own Event table (decision 10):
 - **`game_played`:** tracked on every new `learning.GameRound` (`post_save`). Props: `game`, `score`, `correct`, `answered`, `daily`.
@@ -385,7 +423,7 @@ Both go through `analytics.track()` into our own Event table (decision 10):
   - Study time lands through `learning.services.record_study`, which uses `.update()` and fires no signal. So `knowledge.goals.check_daily_goal(user)` runs from `next-up/` and `state/`, checking today and yesterday.
   - Lane 2 is asked to call it right after `record_study`. Then `detected` is `"live"` on the same day; `"later"` means it was noticed on a later request.
 
-## 10. Not now
+## 11. Not now
 
 - **Seeding `p_init` from ACT-DX1.** A later PR writes each student's starting `p_known` from their diagnostic, by skill.
 - **Fitting parameters per skill with pyBKT.** This waits until there is enough answer data. The fitted values go into `SkillParams`.
@@ -396,7 +434,6 @@ Both go through `analytics.track()` into our own Event table (decision 10):
   - Knowledge from deleted answers persists. The `AppliedAnswer` row cascades away, but `p_known` doesn't, so backfill must rebuild from scratch: clear `SkillKnowledge` and the ledger, then replay `Answer`s and applied `SkillEvent`s in time order. It must not patch incrementally.
   - A `DatabaseProvider` that raises inside the `post_save` signal is only logged. The answer is kept and knowledge silently stops moving, so backfill (and a check after the K0 switch) must catch that.
 - **Later PRs in this lane:**
-  - plan v1 (`plan_v1` flag)
   - the content feedback job
   - the backfill command
   - the Progress page switching to these levels

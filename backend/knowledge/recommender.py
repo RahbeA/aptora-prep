@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 from django.urls import Resolver404, resolve
 from django.utils import timezone
 
-from . import bkt, content, predictor
+from . import bkt, content, goals, predictor
 from .behavior import PASSAGE_RATIO, behavior_flags
 from .services import WEAK_BELOW, blocking_prerequisites, p_known_map
 
@@ -41,7 +41,7 @@ FULL_LENGTH_MIN_DAYS_LEFT = 7  # none in the last 7 days (test week = review and
 MIN_SLOT_MINUTES = 10  # anything this short fits, even once the daily goal is met
 REVIEW_MAX_ITEMS = 10  # a mistake-review session serves at most this many
 TIMED_SET_ITEMS = 10  # a timed practice set is 10 questions
-PRACTICE_MINUTES = 10
+PRACTICE_ITEMS = 10  # a skill-practice session's default length
 GAME_MINUTES = 2  # one 60-second round plus the results screen
 TIMED_FLAGS = ("pacing_too_slow", "blanks_left", "passage_time_overrun")
 ACT_RUNNER_URL = "/api/learning/act-tests/"  # T1's runner; full-length picks switch on when it resolves
@@ -107,7 +107,7 @@ def context(user, today=None):
     seconds = DailyActivity.objects.filter(user=user, date=today).values_list("seconds", flat=True).first() or 0
     return Context(
         user=user, exam=exam, test=exam.upper(),
-        daily_minutes=(profile.daily_minutes if profile and profile.daily_minutes else 30),
+        daily_minutes=goals.goal_minutes(profile.daily_minutes if profile else None, profile is not None),
         done_minutes=seconds // 60,
         days_left=(test_date - today).days if test_date and test_date >= today else None,
         today=today,
@@ -263,9 +263,16 @@ def _skill_action(ctx, catalog, code):
         return "game", f"Play {game['name']}", GAME_MINUTES, f"/app/games/{game['id']}", None
     for slug in content.legacy_skills(code):
         if slug in catalog.practice:
-            return ("practice", f"Practice: {info.title}", PRACTICE_MINUTES, f"/app/practice?skill={slug}",
-                    {"mode": "skill", "skill": slug})
+            minutes = practice_minutes(ctx.test, info, PRACTICE_ITEMS)
+            return ("practice", f"Practice: {info.title}", minutes, f"/app/practice?skill={slug}",
+                    {"mode": "skill", "skill": slug, "length": PRACTICE_ITEMS})
     return None
+
+
+def practice_minutes(test, info, n):
+    """n questions at the skill's section pace on `test` (content.DEFAULT_SECONDS), in whole minutes."""
+    pace = content.DEFAULT_SECONDS.get((test, info.section_on(test))) or 75
+    return math.ceil(n * pace / 60)
 
 
 def _ready_skill(code, known):

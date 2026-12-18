@@ -290,7 +290,7 @@ class CrossExamTests(TestCase):
         self.assertEqual((pick["kind"], pick["title"]), ("lesson", f"Lesson: {exam.upper()} lesson"))
         LessonProgress.objects.create(user=u, lesson=les, completed_at=timezone.now())
         pick = recommender.next_up(u)["pick"]
-        self.assertEqual((pick["kind"], pick["start"]), ("practice", {"mode": "skill", "skill": own}))
+        self.assertEqual((pick["kind"], pick["start"]["mode"], pick["start"]["skill"]), ("practice", "skill", own))
 
     def test_act_student_gets_act_content_only(self):
         self.check("act", "act-quadratics", "sat-quadratics")
