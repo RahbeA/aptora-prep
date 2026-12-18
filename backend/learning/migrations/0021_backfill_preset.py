@@ -10,7 +10,7 @@ def backfill(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("learning", "0019_studyprofile_presets"),
+        ("learning", "0020_studyprofile_presets"),
     ]
 
     operations = [

@@ -169,7 +169,7 @@ class ProfilePresetTests(TestCase):
         dated = StudyProfile.objects.create(user=self.user, test_date=day)
         other = get_user_model().objects.create_user(username="nodate@aptora.test", email="nodate@aptora.test", password="Secret-pass-77")
         undated = StudyProfile.objects.create(user=other)
-        import_module("learning.migrations.0020_studyprofile_preset_backfill").backfill(apps, None)
+        import_module("learning.migrations.0021_backfill_preset").backfill(apps, None)
         dated.refresh_from_db()
         undated.refresh_from_db()
         self.assertEqual(dated.test_preset, "national")

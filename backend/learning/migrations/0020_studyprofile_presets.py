@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('learning', '0018_f6_indexes_unique_dx_answers'),
+        ('learning', '0019_lesson_and_deck_status'),
     ]
 
     operations = [
