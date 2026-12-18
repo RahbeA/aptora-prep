@@ -50,7 +50,7 @@ None
 
 ### On the ACT / On the SAT
 - On the ACT: the transition is an underlined portion inside an essay passage. Choice A is NO CHANGE. Read the sentence before it in the essay, and sometimes the whole paragraph.
-- On the SAT: a short text of one to a few sentences has a blank, and the question reads "Which choice completes the text with the most logical transition?" There is no NO CHANGE option. Everything you need is in the short text.
+- On the SAT: a short text of one to a few sentences has a blank, and the question asks which transition is most logical. There is no NO CHANGE option. Everything you need is in the short text.
 
 ## Worked examples
 ### Worked example 1 (ACT format, easy)
@@ -65,7 +65,7 @@ Answer: B.
 Why the others are wrong: A, C and D all signal contrast, but nothing in the second sentence goes against the first. (A and D are from the same family, a hint that both are wrong.)
 
 ### Worked example 2 (SAT format, test level)
-On screen: "Botanist Lena Morales expected the seedlings grown in shade to grow more slowly than those grown in full sun. ______ after six weeks, the shade-grown seedlings were, on average, 3 centimeters taller than the sun-grown ones. Which choice completes the text with the most logical transition?"
+On screen: "Botanist Lena Morales expected the seedlings grown in shade to grow more slowly than those grown in full sun. ______ after six weeks, the shade-grown seedlings were, on average, 3 centimeters taller than the sun-grown ones. Which transition fits best here?"
 - A. Similarly,
 - B. Therefore,
 - C. However,

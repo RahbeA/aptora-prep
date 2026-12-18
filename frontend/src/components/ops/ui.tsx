@@ -1,5 +1,5 @@
 import {
-  Activity, BarChart3, ClipboardList, Database, FileText, LogOut, Menu, Search, Settings, ShieldCheck, SlidersHorizontal, Users, X, type LucideIcon,
+  Activity, BarChart3, ClipboardList, Database, FileText, Flag, LogOut, Menu, Search, Settings, ShieldCheck, SlidersHorizontal, Users, X, type LucideIcon,
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router";
@@ -13,6 +13,7 @@ export const NAV: { label: string; to: string; Icon: LucideIcon }[] = [
   { label: "Events", to: "/ops/events", Icon: Activity },
   { label: "Database", to: "/ops/database", Icon: Database },
   { label: "Content", to: "/ops/content", Icon: FileText },
+  { label: "Item stats", to: "/ops/item-stats", Icon: Flag },
   { label: "Test forms", to: "/ops/forms", Icon: ClipboardList },
   { label: "Audit log", to: "/ops/audit", Icon: ShieldCheck },
   { label: "Control", to: "/ops/control", Icon: SlidersHorizontal },

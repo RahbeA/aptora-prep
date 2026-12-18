@@ -216,6 +216,36 @@ class DigestEmailFailureTests(FamilyBase):
         self.assertIn("Sent 0 email(s).", self.run_digests())  # and only once
 
 
+    def test_email_switched_off_mid_run_is_recorded_as_email_off_not_a_failure(self):
+        from django.core.cache import cache
+        from ops.models import SiteConfig
+
+        def switch_off_then_send(*a, **k):  # the ops switch flips while the run is sending
+            SiteConfig.objects.update_or_create(pk=1, defaults={"email_enabled": False})
+            cache.clear()
+            return 0
+
+        with mock.patch("family.emails.send_mail", side_effect=switch_off_then_send):
+            out = self.run_digests()  # no CommandError: email being off is not a failure
+        run = JobRun.objects.latest("started_at")
+        self.assertTrue(run.ok)
+        self.assertIn("Email is off", run.output)
+        self.assertIn("Email is off", out)
+        self.assertEqual(DigestLog.objects.count(), 0)  # released, so a later run in the window sends it
+        SiteConfig.objects.filter(pk=1).update(email_enabled=True)
+        cache.clear()
+        self.assertIn("Sent 1 email(s).", self.run_digests())
+
+    def test_a_report_that_fails_to_build_releases_its_claim(self):
+        with mock.patch("family.data.plain_report", side_effect=RuntimeError("bad data")), self.assertRaises(CommandError):
+            self.run_digests()
+        run = JobRun.objects.latest("started_at")
+        self.assertFalse(run.ok)
+        self.assertIn("RuntimeError", run.output)
+        self.assertEqual(DigestLog.objects.count(), 0)
+        self.assertIn("Sent 1 email(s).", self.run_digests())
+
+
 class DigestCatchUpTests(FamilyBase):
     """A day where every send fails is not lost: the next days catch up, and the failed run is marked failed."""
 
