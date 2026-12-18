@@ -187,7 +187,7 @@ export type ActTestState = {
   remaining_seconds?: number;
   current?: number;
   passages?: ActDxPassage[];
-  questions?: ActDxQuestion[];
+  questions?: (ActDxQuestion & { graph?: unknown })[];
 };
 export type ActTestResults = {
   id: number;
@@ -229,6 +229,7 @@ export const learning = {
   actTestAnswer: (id: number, data: { question: number; choice: number | null; guessed: boolean; flagged: boolean; time_ms: number | null; current: number }) =>
     api<{ ok: true }>(`learning/act-tests/${id}/answer/`, data, "PUT"),
   actTestPosition: (id: number, current: number) => api<{ ok: true }>(`learning/act-tests/${id}/position/`, { current }, "PUT"),
+  actTestGraph: (id: number, question: number, graph: unknown) => api<{ ok: true }>(`learning/act-tests/${id}/graph/`, { question, graph }, "PUT"),
   actTestSubmitSection: (id: number, section: string) => api<ActTestState>(`learning/act-tests/${id}/submit-section/`, { section }),
   actTestResults: (id: number | string) => api<ActTestResults>(`learning/act-tests/${id}/results/`),
   attempt: (id: number | string) => api<Runner>(`learning/attempts/${id}/`),

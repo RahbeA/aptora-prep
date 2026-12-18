@@ -1,0 +1,467 @@
+{
+  "slug": "act-math-picking-numbers",
+  "title": "Picking numbers",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U00",
+  "skill_ids": [
+    "ACT-MATH-U00-S04"
+  ],
+  "behaviors": [
+    "trap_prone",
+    "careless_errors"
+  ],
+  "interactives": [
+    "new-strategy-picker"
+  ],
+  "videos": [
+    "ACT-MATH-U00-S04-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "Picking 1 and stopping at the first match.",
+      "body": [
+        "Picking numbers works only if your numbers can tell the choices apart. 0 and 1 often can't: lots of expressions give the same value.",
+        "Then the first choice that matches looks right, even when other choices match too."
+      ],
+      "example": {
+        "lines": [
+          "Which equals (x^2 + x)/x for every positive x?",
+          "A. x + 1  B. 2x  C. x^2 + 1  D. 2",
+          "Pick x = 1: target 2. A = 2, B = 2, C = 2, D = 2. All four match!",
+          "Pick x = 3: target 4. A = 4, B = 6, C = 10, D = 2. Only A."
+        ]
+      },
+      "aside": "**Test all four choices.** If more than one matches, pick new numbers and test just those."
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Turn algebra into arithmetic.",
+      "body": [
+        "**Picking numbers:** when the choices have variables, replace each variable with a simple number you choose.",
+        "1. Pick numbers that follow every rule in the question (if x is 3 more than y, keep it that way).",
+        "2. Work out the **target**: the value the question asks for, with your numbers. Circle it.",
+        "3. Put the same numbers into **every** choice. Keep only the ones that equal the target.",
+        "Good picks: small and different, like 2, 3, 5. Avoid 0 and 1. For percents, start at 100."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Picking numbers",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U00-S04-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Variables in the choices? Pick numbers.",
+        "Find the target with your numbers and circle it.",
+        "Test all four choices with the same numbers.",
+        "Avoid 0 and 1; use 100 for percents.",
+        "Two matches? Pick new numbers and test those two."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Pick, target, test.",
+      "setup": {
+        "lines": [
+          "Which expression is equivalent to 2(x + 3) - x?",
+          "A. x + 3  B. x + 6  C. 3x + 6  D. x + 5"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Pick x = 2.",
+          "m": "Target: 2(2 + 3) - 2 = 10 - 2 = 8"
+        },
+        {
+          "t": "Test every choice with x = 2.",
+          "m": "A 5, B 8, C 12, D 7"
+        },
+        {
+          "t": "Only B matches.",
+          "m": "Answer: B (x + 6)"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two variables, one target.",
+      "setup": {
+        "lines": [
+          "Tickets cost d dollars each. A group of g people buys one ticket each, plus pays a $12 group fee.",
+          "They split the whole cost equally. How many dollars does each person pay?",
+          "A. d + 12/g  B. (d + 12)/g  C. dg + 12  D. d + 12"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Pick d = 5 and g = 4.",
+          "m": "Total: 4 x 5 + 12 = 32 dollars"
+        },
+        {
+          "t": "Target: each person's share.",
+          "m": "32 / 4 = 8"
+        },
+        {
+          "t": "Test the choices with d = 5, g = 4.",
+          "m": "A: 5 + 12/4 = 8. B: 17/4 = 4.25. C: 32. D: 17"
+        },
+        {
+          "t": "Only A matches.",
+          "m": "Answer: A (d + 12/g)"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s04-check-best-fit"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s04-check-good-picks"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s04-check-spot-percent"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s04-check-two-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Picking numbers check",
+      "skills": [
+        "ACT-MATH-U00-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Picking numbers",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "When",
+              "d": "the choices have variables, or the question says must be true"
+            },
+            {
+              "t": "Pick",
+              "d": "small, different numbers that follow the rules",
+              "ex": "x is 3 more than y: y = 2, x = 5"
+            },
+            {
+              "t": "Target",
+              "d": "work out the asked-for value with your numbers; circle it"
+            },
+            {
+              "t": "Test all four",
+              "d": "two matches? pick new numbers for just those two"
+            },
+            {
+              "t": "Avoid 0 and 1",
+              "d": "use 100 for percents",
+              "ex": "up 40%, down 40%: 100, 140, 84"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s04-check-best-fit",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 35,
+      "prompt": "Which question is the best fit for picking numbers?",
+      "choices": [
+        "A bike costs $240 after a 20% discount. What was the original price?  Choices: $192, $260, $288, $300",
+        "Points A, B, C and D lie on a line in that order. What is the length of BD?  Choices: 4, 6, 9, 13",
+        "If r is 3 more than s, which expression equals r^2 - s^2?  Choices are four expressions in s.",
+        "A pump moves 12 gallons per minute. How many hours to move 1,440 gallons?  Choices: 2, 12, 120, 17,280"
+      ],
+      "answer": 2,
+      "explanation": "The choices are expressions with a variable, so choose a number for s (say s = 2, so r = 5), find the target, and test each choice.",
+      "feedback": {
+        "0": "The choices are numbers, so plugging in the answers fits better.",
+        "1": "A described figure calls for drawing it.",
+        "3": "This is a units question: convert minutes to hours."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s04-check-good-picks",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each situation with the best numbers to pick.",
+      "data": {
+        "left": [
+          "A percent question that needs a starting amount",
+          "Numbers to avoid, since they make many expressions look the same",
+          "x is 3 more than y"
+        ],
+        "right": [
+          "y = 5, x = 2",
+          "100",
+          "0 and 1",
+          "y = 2, x = 5"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "explanation": "100 makes percents easy. 0 and 1 make x, x^2 and 1/x look alike. Picked numbers must follow the rules in the question: if x is 3 more than y, then y = 2 and x = 5 (not the other way around)."
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s04-check-spot-percent",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Find the step where the picking-numbers work goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "A price of p dollars is raised 20%, and then the new price is cut 25%.",
+            "Which expression gives the final price?",
+            "A. 0.9p  B. 0.95p  C. p  D. 1.05p"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Pick p = 100.",
+            "m": ""
+          },
+          {
+            "t": "Raise 20%.",
+            "m": "100 + 20 = 120"
+          },
+          {
+            "t": "Cut 25%.",
+            "m": "25% of 100 is 25, so 120 - 25 = 95"
+          },
+          {
+            "t": "With p = 100, B gives 95.",
+            "m": "Answer: B"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "The cut is 25% of the new price: 25% of 120 is 30, so 120 - 30 = 90. The answer is A (0.9p).",
+        "trap": "combined_percents"
+      },
+      "explanation": "The second percent is taken of the new amount, 120, not the starting 100. Target 90, and only 0.9p gives 90 when p = 100."
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s04-check-two-match",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Pick numbers. If k is an even integer, which of the following must be odd?",
+      "choices": [
+        "k/2",
+        "k + 2",
+        "3k + 1",
+        "k^2"
+      ],
+      "answer": 2,
+      "explanation": "With k = 2: k/2 = 1 (odd), k + 2 = 4, 3k + 1 = 7 (odd), k^2 = 4. Two choices match, so pick again with k = 4: k/2 = 2 (even), 3k + 1 = 13 (odd). Only 3k + 1 works both times. It always works: 3k is even, and even + 1 is odd.",
+      "feedback": {
+        "0": "k/2 is odd when k = 2 but even when k = 4. If two choices match, pick a new number.",
+        "1": "Even + 2 is even.",
+        "3": "An even number squared is even."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s04-mastery-solve-for",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "If x = 2y + 1, which expression is equal to 4y?",
+      "choices": [
+        "2x - 2",
+        "2x - 1",
+        "(x - 1)/2",
+        "x - 1"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "2": "wrong_quantity",
+        "3": "partial_step"
+      },
+      "explanation": "Pick y = 3, so x = 7. Target: 4y = 12. A: 2(7) - 2 = 12. B: 13. C: 3. D: 6. Only A matches. (Algebra: 2y = x - 1, so 4y = 2x - 2.)",
+      "feedback": {
+        "1": "With y = 3 and x = 7, 2x - 1 = 13, not 12.",
+        "2": "(x - 1)/2 equals y, not 4y.",
+        "3": "x - 1 equals 2y. It needs to be doubled."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s04-mastery-average",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 70,
+      "prompt": "The average of a and b is m. What is the average of a, b and 4m?",
+      "choices": [
+        "5m/3",
+        "2m",
+        "3m",
+        "6m"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "3": "partial_step"
+      },
+      "explanation": "Pick a = 2 and b = 4, so m = 3. The average of 2, 4 and 12 is 18/3 = 6. With m = 3: A 5, B 6, C 9, D 18. Only B matches.",
+      "feedback": {
+        "0": "With m = 3, 5m/3 = 5, not 6.",
+        "2": "With m = 3, 3m = 9, not 6.",
+        "3": "6m is the sum of the three numbers. Divide by 3 for the average."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s04-mastery-up-down",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "The price of a lamp is p dollars. The price is raised 40%, and then the new price is cut 40%. Which expression gives the final price, in dollars?",
+      "choices": [
+        "0.6p",
+        "0.84p",
+        "0.96p",
+        "p"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "3": "combined_percents"
+      },
+      "explanation": "Pick p = 100. Up 40%: 140. Down 40% of 140 = 56: 140 - 56 = 84. Target 84, so 0.84p.",
+      "feedback": {
+        "0": "0.6p is a single 40% cut from the starting price.",
+        "2": "0.96p is what 20% up and then 20% down would give.",
+        "3": "The changes don't cancel: the cut is 40% of a bigger amount."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s04-mastery-must-be-even",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "If a and b are positive integers and a is even, which of the following must be even?",
+      "choices": [
+        "a + b",
+        "ab",
+        "b^2",
+        "a/2"
+      ],
+      "answer": 1,
+      "explanation": "Pick a = 2 and b = 3: a + b = 5, ab = 6, b^2 = 9, a/2 = 1. Only ab is even. It always is: an even number times any integer is even.",
+      "feedback": {
+        "0": "With a = 2 and b = 3, a + b = 5, which is odd.",
+        "2": "b^2 is odd whenever b is odd.",
+        "3": "With a = 2, a/2 = 1, which is odd."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s04-mastery-pages",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 70,
+      "prompt": "Dana reads p pages per hour for h hours, and then reads 20 more pages. Mira reads twice as many pages as Dana in total. Which expression gives the number of pages Mira reads?",
+      "choices": [
+        "2ph + 20",
+        "2ph + 40",
+        "2(p + h) + 40",
+        "ph + 40"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "distribution_error"
+      },
+      "explanation": "Pick p = 10 and h = 3. Dana: 30 + 20 = 50 pages. Mira: 100. A 80, B 100, C 66, D 70. Only B matches.",
+      "feedback": {
+        "0": "Twice Dana's total doubles the 20 pages too: 2(ph + 20) = 2ph + 40.",
+        "2": "Dana reads p times h pages in the hours, not p + h.",
+        "3": "The pages from the hours need to be doubled as well."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "When do you pick numbers?",
+      "back": "When the answer choices contain variables"
+    },
+    {
+      "front": "What is the target?",
+      "back": "The value the question asks for, worked out with your numbers"
+    },
+    {
+      "front": "Which numbers should you avoid picking?",
+      "back": "0 and 1",
+      "example": "With x = 1, x, x^2 and 1/x are all 1."
+    },
+    {
+      "front": "Two choices match the target. Now what?",
+      "back": "Pick new numbers and test just those two"
+    },
+    {
+      "front": "Best starting amount for a percent question?",
+      "back": "100"
+    }
+  ]
+}

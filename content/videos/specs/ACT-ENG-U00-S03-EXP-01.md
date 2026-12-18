@@ -83,11 +83,11 @@ None
 ## Practice prompt
 "The scientist <u>repeated the experiment again a second time</u> to confirm her results."
 - A. NO CHANGE
-- B. repeated the experiment
+- B. did the experiment again and repeated it
 - C. repeated the experiment again, a second time,
-- D. did the experiment again and repeated it
+- D. repeated the experiment
 
-Answer: B. "Repeated" already means "did again," so "again" and "a second time" both repeat it. B is the shortest choice and is complete and correct. A and C keep the repeats; D says the same action twice.
+Answer: D. "Repeated" already means "did again," so "again" and "a second time" both repeat it. D is the shortest choice and is complete and correct. A and C keep the repeats; B says the same action twice.
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves

@@ -1,0 +1,463 @@
+{
+  "slug": "act-eng-how-to-treat-no-change",
+  "title": "How to treat NO CHANGE",
+  "minutes": 12,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U00",
+  "skill_ids": [
+    "ACT-ENG-U00-S04"
+  ],
+  "behaviors": [
+    "trap_prone",
+    "careless_errors"
+  ],
+  "interactives": [
+    "new-strategy-picker"
+  ],
+  "videos": [
+    "ACT-ENG-U00-S04-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "Two opposite mistakes with NO CHANGE.",
+      "body": [
+        "Some students almost never pick A. They think the ACT wouldn't underline something unless it was wrong.",
+        "Others pick A whenever the original sounds fine to them, without checking for a real error.",
+        "Both are guessing. NO CHANGE is right on some questions and wrong on others, and the only way to know is to look for a specific error."
+      ],
+      "example": {
+        "lines": [
+          "Avoider: \"A can't be right. Something must be wrong.\"",
+          "Default picker: \"It sounds fine, so A.\"",
+          "Better: \"I can't name an error, and no choice says it better, so A.\""
+        ]
+      },
+      "aside": "**NO CHANGE means keep the original.** Judge it like any other choice."
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Name the error, or say none.",
+      "body": [
+        "On underlined questions, choice A is NO CHANGE: keep the words as they are. It is a real answer, not a trick and not a default.",
+        "Routine: read the original in the whole sentence. Try to **name a specific error** (comma splice, wrong verb, repeated words). If you can, A is out. If you can't, check B, C and D: one might still say the same thing more briefly or clearly.",
+        "Pick NO CHANGE only when you can't name an error and no other choice beats the original."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "How to treat NO CHANGE",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U00-S04-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "NO CHANGE means keep the original.",
+        "It's a real answer: right on some questions, wrong on others.",
+        "Read the original in the full sentence, name an error or say none, then check the others."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "When the original is right.",
+      "setup": {
+        "quote": "The garden club meets on [[Tuesdays; its members]] trade seeds and advice.\nA. NO CHANGE  B. Tuesdays, its members  C. Tuesdays its members  D. Tuesdays; it's members"
+      },
+      "steps": [
+        {
+          "t": "Read the original in the full sentence.",
+          "m": "The garden club meets on Tuesdays; its members trade seeds and advice."
+        },
+        {
+          "t": "Look for an error.",
+          "m": "Both sides of the semicolon are complete sentences, and \"its\" shows ownership. No error."
+        },
+        {
+          "t": "Check the others.",
+          "m": "B is a comma splice, C is a run-on, D uses \"it's\" (it is)."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "When the original only sounds right.",
+      "setup": {
+        "quote": "The orchestra's new conductor, [[along with her two assistants, plan]] every rehearsal a month ahead.\nA. NO CHANGE  B. along with her two assistants, plans  C. along with her two assistants plan  D. and her two assistants, plans"
+      },
+      "steps": [
+        {
+          "t": "Find the subject.",
+          "m": "conductor (singular)"
+        },
+        {
+          "t": "\"Along with\" adds a phrase, not a second subject.",
+          "m": "The conductor ... plans"
+        },
+        {
+          "t": "Name the error in A.",
+          "m": "\"Plan\" is plural. A is out."
+        },
+        {
+          "t": "Check the others.",
+          "m": "C drops the closing comma and keeps \"plan.\" D has \"and,\" which makes a plural subject, with \"plans.\""
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s04-check-campers"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s04-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s04-check-routine"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s04-check-sister"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "NO CHANGE check",
+      "skills": [
+        "ACT-ENG-U00-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "How to treat NO CHANGE",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "What it means",
+              "d": "keep the original wording"
+            },
+            {
+              "t": "It's a real answer",
+              "d": "right on some questions, wrong on others"
+            },
+            {
+              "t": "Routine",
+              "d": "read in context, name an error or say none, then check B, C and D"
+            },
+            {
+              "t": "Pick A when",
+              "d": "you can't name an error and no choice says it better"
+            },
+            {
+              "t": "Ignore streaks",
+              "d": "A can be right several times in a row"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s04-check-campers",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "explanation": "\"The campers lit lanterns and kept telling stories\" is one subject with two verbs. No comma is needed before \"and,\" and nothing else is wrong. No error can be named, so NO CHANGE.",
+      "passage": "When the power went out, the campers [[lit lanterns and]] kept telling stories.",
+      "choices": [
+        "NO CHANGE",
+        "lit lanterns, and",
+        "lit lanterns, they",
+        "lighting lanterns and"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "unneeded_comma",
+        "2": "comma_splice",
+        "3": "fragment"
+      },
+      "feedback": {
+        "1": "\"Kept telling stories\" isn't a complete sentence, so no comma goes before \"and.\"",
+        "2": "This joins two complete sentences with only a comma: a comma splice.",
+        "3": "\"The campers lighting lanterns and kept telling stories\" has no proper main verb."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s04-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each student's thought to what it is.",
+      "explanation": "\"Sounds fine\" isn't a rule. Naming a specific error (a comma splice) is a real reason. Answer patterns tell you nothing: NO CHANGE can be right several times in a row.",
+      "data": {
+        "left": [
+          "\"It sounds fine to me, so A.\"",
+          "\"The original joins two sentences with only a comma, so A is out.\"",
+          "\"I've picked A three times in a row, so this one can't be A.\""
+        ],
+        "right": [
+          "Judging by sound instead of a rule",
+          "A real reason to rule out NO CHANGE",
+          "Guessing from answer patterns",
+          "A real reason to pick NO CHANGE"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s04-check-routine",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 35,
+      "prompt": "Put the NO CHANGE routine in order.",
+      "explanation": "Read the original in context, name an error or say none, then compare the other choices before settling on A.",
+      "data": {
+        "items": [
+          "Look at B, C and D for a choice that fixes the error or says it more clearly",
+          "Read the original in the whole sentence",
+          "Pick NO CHANGE only if no other choice beats the original",
+          "Name a specific error, or say \"none\""
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s04-check-sister",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Which choice works best for the underlined portion?",
+      "explanation": "Take out \"My sister and\": \"me built the treehouse\" is wrong, \"I built the treehouse\" is right. So the subject needs \"I.\" You can name the error, so NO CHANGE is out.",
+      "passage": "My sister and [[me]] built the treehouse last summer.",
+      "choices": [
+        "NO CHANGE",
+        "I",
+        "myself",
+        "mine"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_case",
+        "2": "wrong_case",
+        "3": "wrong_case"
+      },
+      "feedback": {
+        "0": "\"Me\" can't be the subject of \"built.\" Try it alone: \"me built\" fails.",
+        "2": "\"Myself\" needs an earlier \"I\" in the sentence to point back to.",
+        "3": "\"Mine\" shows ownership. It can't be the subject here."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s04-mastery-recipe",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "explanation": "\"The recipe calls for three ingredients\" is a complete sentence, so a colon can introduce the list after it. The list commas are right too. No error, so NO CHANGE.",
+      "passage": "The recipe calls for three [[ingredients: flour, water, and]] salt.",
+      "choices": [
+        "NO CHANGE",
+        "ingredients, flour, water, and",
+        "ingredients; flour, water, and",
+        "ingredients flour, water, and"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "2": "semicolon_misuse"
+      },
+      "feedback": {
+        "1": "A comma here makes \"ingredients\" look like the first item in a list of four.",
+        "2": "A semicolon needs a complete sentence after it. \"Flour, water, and salt\" isn't one.",
+        "3": "Without a colon, nothing signals that the list explains \"three ingredients.\""
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s04-mastery-each",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "explanation": "The subject is \"Each,\" which is singular. \"Of the paintings in the hall\" sits in between. \"Each was cleaned.\"",
+      "passage": "Each of the paintings in the hall [[were]] cleaned before the show.",
+      "choices": [
+        "NO CHANGE",
+        "was",
+        "have been",
+        "are being"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "agreement_intervening",
+        "2": "agreement_intervening",
+        "3": "agreement_intervening"
+      },
+      "feedback": {
+        "0": "\"Were\" matches \"paintings,\" but the subject is \"Each.\"",
+        "2": "\"Have been\" is plural. \"Each\" takes a singular verb.",
+        "3": "\"Are being\" is plural. \"Each\" takes a singular verb."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s04-mastery-bus",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "explanation": "\"That leaves at noon\" tells which bus, so it takes no commas. \"The bus that leaves at noon goes straight to the airport\" has no error. NO CHANGE.",
+      "passage": "The [[bus that leaves]] at noon goes straight to the airport.",
+      "choices": [
+        "NO CHANGE",
+        "bus, that leaves",
+        "bus which leaves,",
+        "bus, leaving,"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "unbalanced_commas",
+        "2": "unneeded_comma",
+        "3": "unneeded_comma"
+      },
+      "feedback": {
+        "1": "This opens a comma but never closes it, and \"that\" clauses don't take commas.",
+        "2": "The comma after \"leaves\" splits the verb from \"at noon.\"",
+        "3": "The commas cut \"at noon\" off from \"leaving\" and break up the sentence."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s04-mastery-streak",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "On the last 8 English questions, you've picked NO CHANGE 4 times. What should you do?",
+      "explanation": "Each question stands alone. If you named no error in each original and no choice beat it, NO CHANGE was right each time.",
+      "choices": [
+        "Nothing special: judge each question on its own, since NO CHANGE can be right several times in a row",
+        "Change two of them to other answers to balance things out",
+        "Change all four, since NO CHANGE is rarely right",
+        "Erase two of them and leave those blank"
+      ],
+      "answer": 0,
+      "trap_codes": {},
+      "feedback": {
+        "1": "Answer patterns don't decide answers. Changing a right answer to balance a pattern just loses points.",
+        "2": "NO CHANGE is a real answer. It isn't rare, and it isn't a trick.",
+        "3": "A blank can't earn a point, and there's no penalty for a wrong answer."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s04-mastery-drill",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "explanation": "\"Repeated\" already means did again, so \"again\" is extra. The original has an error you can name (a repeat), so NO CHANGE is out. B fixes it.",
+      "passage": "The coach [[repeated the drill again]] until every player could do it.",
+      "choices": [
+        "NO CHANGE",
+        "repeated the drill",
+        "repeated, again, the drill",
+        "repeated the drill once again"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "redundant",
+        "2": "redundant",
+        "3": "redundant"
+      },
+      "feedback": {
+        "0": "It sounds natural, but \"repeated\" and \"again\" say the same thing.",
+        "2": "\"Again\" still repeats \"repeated,\" and the commas break up the verb and its object.",
+        "3": "\"Once again\" repeats \"repeated.\""
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What does NO CHANGE mean?",
+      "back": "Keep the original wording"
+    },
+    {
+      "front": "When do you pick NO CHANGE?",
+      "back": "When you can't name an error and no choice says it better"
+    },
+    {
+      "front": "Is \"it sounds fine\" a reason to pick A?",
+      "back": "No. Look for a specific error first"
+    },
+    {
+      "front": "You've picked A four times in a row. Now what?",
+      "back": "Nothing. Judge each question on its own"
+    }
+  ]
+}
