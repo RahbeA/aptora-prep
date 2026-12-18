@@ -44,7 +44,7 @@ Running all six lanes from 00:50 to 06:00 ET. This file is updated through the n
 - After the next production deploy, check for console-edited questions that still use a College Board stem (`Question.all_objects.filter(prompt__icontains="most logical transition")` and the Standard English conventions stem) and fix them in the console; `load_content` skips console-edited rows.
 
 - Brand blue #3478F6 as small text on white is 4.07:1 (below WCAG AA 4.5:1), on the 01–04 step numbers in /preview/home. Keep, darken for text only, or enlarge.
-- Merge the workflow-only CI PR that wires the accessibility spec and draft validators (after #92).
+- Merge the workflow-only CI PR that wires the accessibility spec and draft validators (after #92). It should also add `onboarding-preset` to the Marketing, attribution and home hub Playwright step (after #41).
 
 ## At risk for Jan 15
 
