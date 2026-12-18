@@ -30,4 +30,13 @@ test("Ask Ace is hidden at launch", async ({ page }) => {
   await expect(page.getByRole("link", { name: /Ask Ace/ })).toHaveCount(0);
   await page.goto("/app/tutor");
   await expect(page.getByRole("heading", { name: "This page skipped the test." })).toBeVisible({ timeout: 60_000 });
+  await expect(page).not.toHaveTitle(/Ask Ace/);
+  await page.goto("/app/tutor/1");
+  await expect(page).not.toHaveTitle(/Ask Ace/);
+  // No-results search offers no Ask Ace link.
+  await page.goto("/app/search?q=zzqxv");
+  await expect(page.getByText(/Try a skill name/)).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole("link", { name: /ask Ace/i })).toHaveCount(0);
+  // The server agrees: the tutor API is off.
+  expect((await page.request.get("/api/learning/tutor/")).status()).toBe(404);
 });

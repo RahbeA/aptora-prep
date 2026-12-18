@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router";
 import { useLoad } from "../../lib/courses";
 import { familyApi, type Link as FamilyLink, type Shared } from "../../lib/family";
 import { paths } from "../../routes";
+import { FEATURE_TUTOR } from "../../lib/features";
 
 /** The parent's connections, plus which connected student the page is about (?s=<link id>). */
 export function useStudents() {
@@ -65,7 +66,7 @@ export function PrivacyNote({ name, shared }: { name: string; shared: Shared }) 
       <Lock className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
       <span>
         {shared.on.length ? `${name} chose to share ${andList(shared.on.map(lower))}.` : `${name} isn't sharing anything right now.`}{" "}
-        Ask Ace chats, notes and individual answers stay private.
+        {FEATURE_TUTOR ? "Ask Ace chats, notes" : "Notes"} and individual answers stay private.
       </span>
     </p>
   );
