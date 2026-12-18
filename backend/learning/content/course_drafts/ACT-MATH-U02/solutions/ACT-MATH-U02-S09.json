@@ -1,0 +1,194 @@
+{
+  "unit_id": "ACT-MATH-U02",
+  "skill_id": "ACT-MATH-U02-S09",
+  "lesson_slug": "act-math-quadratic-and-polynomial-inequalities",
+  "questions": [
+    {
+      "slug": "act-math-u02-s09-check-between",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "(x - 2)(x - 7) < 0 between the roots: 2 < x < 7 (strict, so not inclusive)."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "(x - 2)(x - 7) < 0 between the roots: 2 < x < 7 (strict)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s09-check-greatest",
+      "key": [
+        "7"
+      ],
+      "solver_a": {
+        "answer": "7",
+        "work": "(x - 7)(x + 4) <= 0 gives -4 <= x <= 7; greatest integer 7."
+      },
+      "solver_b": {
+        "answer": "7",
+        "work": "(x - 7)(x + 4) <= 0 gives -4 <= x <= 7; greatest integer 7."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s09-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "x^2 > 49: |x| > 7. x^2 <= 49: -7 <= x <= 7. x^2 is never negative, so no real solution."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "x^2 > 49: |x| > 7. x^2 <= 49: -7 <= x <= 7. x^2 < -49: impossible."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s09-check-fix",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "between_outside_swap"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Upward parabola is >= 0 outside the roots -2 and 7: x <= -2 or x >= 7."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Upward parabola is >= 0 outside the roots -2 and 7: x <= -2 or x >= 7."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s09-m-negative",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Multiply by -1: x^2 - 5x - 6 < 0, (x - 6)(x + 1) < 0, so -1 < x < 6."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Multiply by -1: x^2 - 5x - 6 < 0, (x - 6)(x + 1) < 0, so -1 < x < 6."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s09-m-cubic",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Roots -2, 0, 3. Sign test: x > 3 positive, 0 to 3 negative, -2 to 0 positive, below -2 negative. So -2 < x < 0 or x > 3."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Roots -2, 0, 3; positive leading term, so positive for x > 3 and -2 < x < 0 (sign alternates)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s09-m-height",
+      "key": [
+        "2"
+      ],
+      "solver_a": {
+        "answer": "2",
+        "work": "-5t^2 + 30t > 40 gives t^2 - 6t + 8 < 0, (t - 2)(t - 4) < 0, 2 < t < 4: 2 seconds."
+      },
+      "solver_b": {
+        "answer": "2",
+        "work": "-5t^2 + 30t > 40 gives t^2 - 6t + 8 < 0, (t - 2)(t - 4) < 0, 2 < t < 4: 2 seconds."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s09-m-always",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Need discriminant 36 - 4c < 0, so c > 9. Only c = 10 works; c = 9 gives (x + 3)^2 = 0 at x = -3."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Need discriminant 36 - 4c < 0, so c > 9. Only c = 10 works; c = 9 gives 0 at x = -3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s09-m-count",
+      "key": [
+        "9"
+      ],
+      "solver_a": {
+        "answer": "9",
+        "work": "x^2 < 20 means |x| <= 4 for integers: -4 to 4, 9 integers."
+      },
+      "solver_b": {
+        "answer": "9",
+        "work": "x^2 < 20 for integers -4 to 4 (16 < 20, 25 > 20): 9 integers."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "unit_id": "ACT-MATH-U04",
+  "skill_id": "ACT-MATH-U04-S03",
+  "lesson_slug": "act-math-polygons-and-their-angles",
+  "questions": [
+    {
+      "slug": "act-math-u04-s03-check-sum",
+      "key": [
+        "900"
+      ],
+      "solver_a": {
+        "answer": "900",
+        "work": "(7 - 2)(180) = 900."
+      },
+      "solver_b": {
+        "answer": "900",
+        "work": "(7 - 2)(180) = 900."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s03-check-missing",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Pentagon sum 540; 540 - (100 + 120 + 95 + 110) = 540 - 425 = 115°."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Sum = 540; 540 - (100 + 120 + 95 + 110) = 540 - 425 = 115."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s03-check-spot",
+      "key": {
+        "wrong_step": 2,
+        "fix": "An interior and exterior angle at one vertex form a straight line: 180 - 120 = 60°. Check: 360 / 6 = 60°.",
+        "trap": "wrong_total"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "Exterior angle = 180 - 120 = 60°"
+        },
+        "work": "Interior and exterior angles at a vertex are supplementary, so each exterior angle is 60° (also 360/6)."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "Each exterior angle = 180 - 120 = 60 deg"
+        },
+        "work": "Interior and exterior angles at a vertex are supplementary, so 180 - 120 = 60 (also 360/6 = 60), not 360 - 120."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s03-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "trap": "wrong_total"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        "work": "Sum = (n - 2)180: 180, 360, 540, 720."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        "work": "(n - 2)180: triangle 180, quadrilateral 360, pentagon 540, hexagon 720."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s03-mastery-sides",
+      "key": [
+        "20"
+      ],
+      "solver_a": {
+        "answer": "20",
+        "work": "Each exterior angle is 180 - 162 = 18°, so n = 360/18 = 20."
+      },
+      "solver_b": {
+        "answer": "20",
+        "work": "Exterior angle = 180 - 162 = 18; n = 360/18 = 20."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s03-mastery-exterior",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Exterior angles sum to 360: 70 + 80 + 60 + 3x = 360, so 3x = 150 and x = 50."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Exterior angles sum to 360: 70 + 80 + 60 + 3x = 360, 3x = 150, x = 50."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s03-mastery-diagonals",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "n(n - 3)/2 = 10(7)/2 = 35."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "n(n - 3)/2 = 10(7)/2 = 35."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s03-mastery-hexagon",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Hexagon sum 720; 720 - 200 = 520; 520/4 = 130°."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Hexagon sum 720; 720 - 200 = 520; 520/4 = 130."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u04-s03-mastery-pentagon",
+      "key": [
+        "36"
+      ],
+      "solver_a": {
+        "answer": "36",
+        "work": "Angle B = 108° and BA = BC, so angle BAC = (180 - 108)/2 = 36°."
+      },
+      "solver_b": {
+        "answer": "36",
+        "work": "Each interior angle is 108. Triangle ABC is isosceles with AB = BC, so angle BAC = (180 - 108)/2 = 36."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

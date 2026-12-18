@@ -1,0 +1,228 @@
+{
+  "unit_id": "BOTH-MATH-U02",
+  "skill_id": "BOTH-MATH-U02-S03",
+  "lesson_slug": "both-math-writing-the-equation-of-a-line",
+  "questions": [
+    {
+      "slug": "both-math-u02-s03-check-b",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "y = 2x + b: 3 = 2(5) + b gives b = -7, so the y-intercept is (0, -7)."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "y = 2x + b; 3 = 2(5) + b gives b = -7, so the intercept is (0, -7)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s03-check-given",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "Slope 4 through (0,-2): y = 4x - 2. Through (1,1) and (3,9): slope 8/2 = 4, b = 1 - 4 = -3, so y = 4x - 3. Slope -1 through (2,5): b = 5 + 2 = 7, so y = -x + 7."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "Slope 4 through (0,-2) is y = 4x - 2. Through (1,1),(3,9): slope 8/2 = 4, 1 = 4 + b so b = -3, y = 4x - 3. Slope -1 through (2,5): 5 = -2 + b, b = 7, y = -x + 7."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s03-check-perp-tap",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "slope_rule"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Perpendicular slopes are negative reciprocals; the negative reciprocal of 5 is -1/5, not -5."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Perpendicular slopes are negative reciprocals; the negative reciprocal of 5 is -1/5, not -5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s03-check-slope-spot",
+      "key": {
+        "wrong_step": 0,
+        "fix": "(10 - 2)/(1 - (-3)) = 8/4 = 2",
+        "trap": "sign_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 0,
+          "fix": "Slope = (10 - 2)/(1 - (-3)) = 8/4 = 2, so b = 8 and y = 2x + 8."
+        },
+        "work": "The student subtracted 3 instead of -3 in the denominator. Correct slope is 8/4 = 2; then 10 = 2 + b gives b = 8."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 0,
+          "fix": "Slope = (10 - 2)/(1 - (-3)) = 8/4 = 2"
+        },
+        "work": "The student used 1 - 3 instead of 1 - (-3). Correct slope 2, then 10 = 2 + b gives b = 8, line y = 2x + 8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s03-mastery-two-points",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Slope = (-2 - 6)/(3 - (-1)) = -8/4 = -2. Then 6 = -2(-1) + b gives b = 4, so y = -2x + 4."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Slope = (-2 - 6)/(3 - (-1)) = -8/4 = -2. 6 = -2(-1) + b gives b = 4, so y = -2x + 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s03-mastery-table",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Slope = (20 - 11)/(5 - 2) = 3. Then 11 = 3(2) + b gives b = 5, so y = 3x + 5."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Slope = 9/3 = 3. 11 = 3(2) + b gives b = 5, so y = 3x + 5 (check 3(8)+5 = 29)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s03-mastery-intercepts",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Slope = (6 - 0)/(0 - (-4)) = 3/2, and the y-intercept is 6, so y = (3/2)x + 6."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Slope = (6 - 0)/(0 - (-4)) = 3/2, y-intercept 6, so y = (3/2)x + 6."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s03-mastery-perp",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Perpendicular slope is -1/3. 1 = -(1/3)(6) + b gives b = 3, so y = -(1/3)x + 3."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Perpendicular slope is -1/3. 1 = -(1/3)(6) + b gives b = 3, so y = -(1/3)x + 3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s03-mastery-model",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Rate = (21 - 9)/(6 - 2) = 3 cm per week. 9 = 3(2) + b gives b = 3, so h = 3w + 3."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Rate = (21 - 9)/(6 - 2) = 3 cm per week. 9 = 3(2) + b gives b = 3, so h = 3w + 3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s03-mastery-point-slope",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "y - 4 = -2x - 6, so y = -2x - 2."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "y - 4 = -2x - 6, so y = -2x - 2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s03-mastery-spr",
+      "key": [
+        "-5"
+      ],
+      "solver_a": {
+        "answer": "-5",
+        "work": "1 = (3/4)(8) + b = 6 + b, so b = -5."
+      },
+      "solver_b": {
+        "answer": "-5",
+        "work": "1 = (3/4)(8) + b = 6 + b, so b = -5."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
