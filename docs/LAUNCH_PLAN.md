@@ -363,3 +363,4 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · L2 · #94 · Boss Level link on course-map unit pages (unit payload returns its code).
 - 2026-12-18 · L6-both-math · #84 · BOTH Math U10 right-triangle lesson drafts (S02–S05); review passed with one low (u10-s02-m-solve-x choice 2 trap code) left for Lane 6.
 - 2026-12-18 · L1-traps · #104 · ACT-MATH-U05-S05 mastery-compare: two Reading trap codes retagged to wrong_quantity (orchestrator verified the 2-line trap-only diff).
+- 2026-12-18 · decision · — · traps.csv merge order: no other trap-touching PR merges while a big lesson PR (#52) is mid merge-up; it goes in first (orchestrator).
