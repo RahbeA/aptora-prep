@@ -50,7 +50,7 @@ const exams = [
   {
     name: "ACT",
     to: paths.act,
-    meta: "English, Math and Reading · Science and Writing optional",
+    meta: "English, Math and Reading · Science and Writing after launch",
     groups: [
       ["English and Reading", ["Production of Writing", "Conventions of Standard English", "Key Ideas and Details", "Craft and Structure"]],
       ["Math", ["Number and Quantity", "Algebra and Functions", "Geometry", "Statistics and Probability"]],

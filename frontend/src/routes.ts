@@ -186,7 +186,7 @@ export const pageMeta: Record<string, PageMeta> = {
         [paths.waitlist]: { canonical: paths.home, description: waitlistDescription },
         [paths.homePreview]: {
           noindex: true,
-          description: "A preview of Aptora's next homepage: ACT and SAT prep with lessons, practice, mastery tracking and a daily plan.",
+          description: "A preview of Aptora's next homepage: ACT lessons, SAT practice, mastery tracking and a daily plan.",
         },
       }),
   [paths.sat]: {
