@@ -135,6 +135,47 @@ class PurgeUnderThirteenTests(TestCase):
         self.assertFalse(cmd.Command().purge(self.kid.pk))
         self.assertTrue(User.objects.filter(pk=self.kid.pk).exists())
 
+    def test_a_parents_gmail_linked_by_the_child_keeps_the_parents_rows(self):
+        # Shared laptop: the child linked the parent's Google account.
+        from accounts.models import GoogleIdentity
+
+        GoogleIdentity.objects.create(user=self.kid, uid="kid-uid", email="Mum@Gmail.com")
+        mum = make("mum@gmail.com", role="parent")
+        ContactMessage.objects.create(name="Mum", email="mum@gmail.com", message="question")
+        WaitlistSignup.objects.create(first_name="Mum", email="mum@gmail.com", founding_100=True)
+        out = run("--delete")
+        self.assertIn("Deleted 1 under-13 account(s).", out)
+        self.assertTrue(ContactMessage.objects.filter(email="mum@gmail.com").exists())
+        self.assertTrue(WaitlistSignup.objects.filter(email="mum@gmail.com", founding_100=True).exists())
+        self.assertTrue(User.objects.filter(pk=mum.pk).exists())
+
+    def test_an_old_email_someone_else_signed_up_with_later_keeps_their_rows(self):
+        # The child changed email (the report's audit label keeps the old one); a parent then signed up with it.
+        User.objects.filter(pk=self.kid.pk).update(email="kid-new@example.com", username="kid-new@example.com")
+        WaitlistSignup.objects.filter(email="kid@example.com").update(account=None)
+        newcomer = make("kid@example.com", role="parent")
+        ContactMessage.objects.filter(email="kid@example.com").update(name="Parent")
+        run("--delete")
+        self.assertFalse(User.objects.filter(pk=self.kid.pk).exists())
+        self.assertTrue(ContactMessage.objects.filter(email="kid@example.com").exists())
+        self.assertTrue(WaitlistSignup.objects.filter(email="kid@example.com").exists())
+        self.assertTrue(User.objects.filter(pk=newcomer.pk).exists())
+
+    def test_another_accounts_google_email_is_not_matched(self):
+        from accounts.models import GoogleIdentity
+
+        sib = make("sibling@example.com")
+        GoogleIdentity.objects.create(user=sib, uid="sib-uid", email="KID@example.com")
+        run("--delete")
+        self.assertTrue(ContactMessage.objects.filter(email="kid@example.com").exists())
+
+    def test_skips_an_account_that_signed_in_after_its_report(self):
+        # Reactivated outside ops (e.g. the Django admin), used, then closed again: no unsuspend event, but a sign-in.
+        from django.utils import timezone
+
+        User.objects.filter(pk=self.kid.pk).update(last_login=timezone.now() + timezone.timedelta(seconds=5))
+        self.assertIn("Dry run: 0 under-13 account(s)", run())
+
     def test_help_says_audit_events_are_kept(self):
         from ops.management.commands import purge_under_13 as cmd
 

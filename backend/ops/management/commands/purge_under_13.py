@@ -4,8 +4,9 @@
     python manage.py purge_under_13 --delete   # deletes
 
 An account qualifies when it is deactivated and the audit log has its `user.reported_under_13` event
-(accounts.views.DetailsView) with no `user.unsuspend` after it. Staff, superusers and admin accounts are never
-touched. Output names accounts by id only, never by email.
+(accounts.views.DetailsView) with no `user.unsuspend` and no sign-in after it. Staff, superusers and admin accounts
+are never touched. Output names accounts by id only, never by email. Limit: an account reactivated without an ops
+unsuspend (say in the Django admin), never signed in, then closed again, still counts as reported.
 
 Deleting the user cascades to the profile, study data, notifications, codes, Google link, signup source and
 parent connections. This command also deletes the rows that don't cascade: the user's analytics events, its
@@ -18,6 +19,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.db.models import Q
 
+from accounts.models import GoogleIdentity
 from analytics.models import Event
 from contact.models import ContactMessage
 from family.models import ParentLink
@@ -28,35 +30,45 @@ from waitlist.models import WaitlistSignup
 
 REPORTED = "user.reported_under_13"
 HELP = ("Delete deactivated under-13 accounts and their data. Dry run unless --delete is given. "
-        "Audit events are kept as they are, including the email in their labels.")
+        "Audit events are kept as they are, including the email in their labels. Accounts with an ops unsuspend or a "
+        "sign-in after the report are skipped; a reactivation that left neither (say, in the Django admin) isn't detected.")
 
 
 def _eligible(users):
     return users.filter(is_active=False, is_staff=False, is_superuser=False, admin_account__isnull=True)
 
 
-def _reported_and_not_reinstated(pk):
-    events = AuditEvent.objects.filter(target_type="user", target_id=str(pk))
+def _reported_and_not_reinstated(user):
+    """Reported, and not active since: no ops unsuspend after the report, and no sign-in after it (a closed account
+    can't sign in, so a later last_login means it was reactivated some other way, such as the Django admin)."""
+    events = AuditEvent.objects.filter(target_type="user", target_id=str(user.pk))
     report = events.filter(action=REPORTED).order_by("-at").values_list("at", flat=True).first()
-    return report is not None and not events.filter(action="user.unsuspend", at__gt=report).exists()
+    if report is None or events.filter(action="user.unsuspend", at__gt=report).exists():
+        return False
+    return not (user.last_login and user.last_login > report)
 
 
 def candidates():
     ids = AuditEvent.objects.filter(action=REPORTED, target_type="user").values_list("target_id", flat=True)
     pks = {int(i) for i in ids if str(i).isdigit()}
     users = _eligible(get_user_model().objects.filter(pk__in=pks)).order_by("pk")
-    return [u for u in users if _reported_and_not_reinstated(u.pk)]
+    return [u for u in users if _reported_and_not_reinstated(u)]
 
 
 def emails(user):
-    """The account's email and any earlier ones on record."""
+    """The account's email and any earlier ones on record, minus any address another account uses now (as its
+    email or its Google sign-in): a linked parent's Gmail, or an old address someone else has since signed up with."""
     found = {user.email}
     google = getattr(user, "google_identity", None)  # the missing-row error is an AttributeError
     if google is not None:
         found.add(google.email)
     found.update(AuditEvent.objects.filter(target_type="user", target_id=str(user.pk)).values_list("target_label", flat=True))
     found.update(AuditEvent.objects.filter(actor=user).values_list("actor_label", flat=True))
-    return sorted({e.strip().lower() for e in found if e and "@" in e})
+    found = {e.strip().lower() for e in found if e and "@" in e}
+    others = _any_email("email", found) if found else Q(pk__in=[])
+    taken = {e.lower() for e in get_user_model().objects.filter(others).exclude(pk=user.pk).values_list("email", flat=True)}
+    taken |= {e.lower() for e in GoogleIdentity.objects.filter(others).exclude(user=user).values_list("email", flat=True)}
+    return sorted(found - taken)
 
 
 def _any_email(field, addresses):
@@ -104,7 +116,7 @@ class Command(BaseCommand):
     def purge(self, pk):
         """Lock the account and check it again: it may have changed since the list was made."""
         user = _eligible(get_user_model().objects.select_for_update(of=("self",)).filter(pk=pk)).first()
-        if user is None or not _reported_and_not_reinstated(pk):
+        if user is None or not _reported_and_not_reinstated(user):
             return False
         rows = related(user)
         extras = {k: q.count() for k, q in rows.items()}
