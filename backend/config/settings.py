@@ -77,6 +77,7 @@ INSTALLED_APPS = [
     "family",
     "ops",
     "actillion",
+    "knowledge",
     "analytics",
 ]
 
