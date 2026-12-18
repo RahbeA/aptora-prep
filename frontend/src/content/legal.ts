@@ -3,6 +3,8 @@
  * The audience includes teens. Keep every line true about what the product does today, and keep
  * the version in step with TERMS_VERSION in backend/accounts/consent.py.
  *
+ * Section 3 matches billing/gating.py as wired in the gating PR: one free full-length test, Pro for the rest;
+ * no course unit is gated. If Rahbe later marks units as Pro, add them here.
  * Sections 3-7 (Free, Pro and billing) are a DRAFT for legal review before Stripe live keys. Each line matches
  * the code as of B2 (#55):
  * - Price lock: a subscription keeps the Stripe price it started on; the app shows that price from
@@ -20,7 +22,7 @@ export const legalUpdated = "Draft, not final · Last updated December 2026 · V
 export const terms = [
   { h: "1. Using Aptora", p: "Aptora provides ACT and SAT preparation content, practice and progress tracking. You must be 13 or older to create an account. Aptora is not available to children under 13." },
   { h: "2. Your account", p: "Keep your password secure and do not share your account. You are responsible for activity on your account. A parent account can connect to a student account only after the student accepts." },
-  { h: "3. Free and Pro", p: "The Free plan costs nothing and has no time limit. Pro is a paid plan that unlocks more, such as more full practice tests. The Pricing page shows what each plan includes. Founding 100 members get Pro free for good and never pay. Parent accounts are always free. Until we turn payments on, Pro can't be bought." },
+  { h: "3. Free and Pro", p: "The Free plan costs nothing and has no time limit. It includes one full-length practice test, which you can come back to and finish any time; starting it uses it, even if you don't finish. Pro adds every other full-length practice test. A test you have already started stays open to you whatever your plan. Founding 100 members get Pro free for good and never pay. Parent accounts are always free. Until we turn payments on, Pro can't be bought." },
   { h: "4. Paying for Pro", p: "Pro is a subscription that renews automatically each billing period, monthly unless the price you're shown says otherwise. The price is shown before you pay. Payments are handled by Stripe; Aptora never sees or stores your card number. A parent can pay for a student's Pro through a link the student sends. The parent doesn't need to be connected to the student's account to pay, and paying doesn't connect them. The person who pays manages the subscription." },
   { h: "5. Your price stays the same", p: "Your price is locked for as long as your subscription stays active: if we raise the price of Pro, you keep paying the price you signed up at. If you cancel and subscribe again later, the new subscription is at the price at that time." },
   { h: "6. Canceling", p: "You can cancel any time under Manage subscription in Settings, with no cancellation fee. Pro stays on until the end of the period you've already paid for, and you won't be charged again. If a renewal payment fails, Pro stays on while Stripe tries the payment again; if it still fails, the subscription ends. Deleting your account cancels any subscription on it straight away, including one a parent pays for. Disconnecting a parent and a student doesn't cancel a subscription; it keeps going until the person who pays cancels it." },
