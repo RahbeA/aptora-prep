@@ -197,7 +197,7 @@ export function States() {
           <LockedCard title="Nonlinear systems" prereqs={[{ name: "Systems by elimination", status: "Done", done: true }, { name: "Nonlinear equations", status: "1 lesson left" }]} action={{ label: "Start that lesson", to: paths.courses }} />
         </Card>
         <Card label="UPGRADE PROMPT">
-          <UpgradePrompt title="You've used today's 20 free questions" body="Premium unlocks unlimited practice, every course and the Ace tutor." cta="Start 7-day trial" to={paths.pricing} note="Resets in 6h" />
+          <UpgradePrompt title="This unit is part of Pro" body="Pro is $25 a month and unlocks every course unit." cta="See pricing" to={paths.pricing} />
         </Card>
         <Card label="CONFIRMATION DIALOG">
           <button type="button" className="btn btn-secondary btn-sm self-start" onClick={() => setDialog(true)}>Open dialog</button>

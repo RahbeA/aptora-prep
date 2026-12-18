@@ -1,14 +1,6 @@
 import { PlanCards } from "../components/home/Plans";
 import { PublicPage } from "../components/PublicPage";
 
-/**
- * @deprecated There is no Family plan at launch. Only Parents.tsx still reads this, for its Family plan block;
- * delete both once that block is removed (cross-lane request in docs/BUILD_STATUS.md).
- */
-export const prices = {
-  family: { monthly: "$29", yearly: "$18.75" },
-};
-
 const questions: [string, string][] = [
   ["Is there a free trial?", "No. The Free plan has no time limit, so you can use it for as long as you like before deciding on Pro."],
   ["What is the price lock?", "Pro is $25 a month, and your price stays at $25 for as long as your subscription stays active."],

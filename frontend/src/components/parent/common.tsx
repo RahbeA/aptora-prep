@@ -65,7 +65,7 @@ export function PrivacyNote({ name, shared }: { name: string; shared: Shared }) 
       <Lock className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
       <span>
         {shared.on.length ? `${name} chose to share ${andList(shared.on.map(lower))}.` : `${name} isn't sharing anything right now.`}{" "}
-        Tutor chats, notes and individual answers stay private.
+        Ask Ace chats, notes and individual answers stay private.
       </span>
     </p>
   );
