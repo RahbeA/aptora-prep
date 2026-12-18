@@ -1,0 +1,199 @@
+{
+  "unit_id": "ACT-ENG-U90",
+  "skill_id": "ACT-ENG-U90-S07",
+  "lesson_slug": "act-eng-digital-vs-paper-test-day",
+  "questions": [
+    {
+      "slug": "act-eng-u90-s07-check-who-desmos",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Desmos is built into online ACT testing for Math; paper testers bring their own calculator."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Desmos is built into the online test platform; paper testers bring their own calculator."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u90-s07-check-format-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "work": "On the enhanced ACT, the online test has a built-in Desmos calculator, while paper testers can use only their own permitted calculator. Neither format penalizes wrong answers."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "work": "AMBIGUOUS: the two formats are not named; read as the ACT on paper vs online. Desmos is built into the online test only; on paper your own permitted calculator is the only one available; neither format penalizes wrong answers, so Both."
+      },
+      "agree": true,
+      "notes": "Reworded in this PR. First solve: both solvers matched the key but flagged that online testers may also bring a permitted calculator, so 'You bring your own permitted calculator' wasn't strictly 'Paper only'. The left item is now 'Your own permitted calculator is the only calculator you can use' and the explanation says online testers may also bring one. Key unchanged. Solver answers here are a fresh two-solver solve of the reworded question; both match."
+    },
+    {
+      "slug": "act-eng-u90-s07-check-paper-plan",
+      "key": {
+        "sentences": [
+          2
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "sentences": [
+            2
+          ]
+        },
+        "work": "Paper testers do not get the on-screen Desmos calculator."
+      },
+      "solver_b": {
+        "answer": {
+          "sentences": [
+            2
+          ]
+        },
+        "work": "A paper tester has no on-screen Desmos; he must use his own permitted calculator."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u90-s07-check-first-step",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Know the format early so practice matches test day."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Format decides the calculator and setup, so confirm it first and practice in it."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u90-s07-mastery-online-plan",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Calculators are allowed only on Math, so practice in Desmos for Math; not on Science or Reading."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Desmos is for Math only; practice in it so it feels familiar. No calculator on Science or Reading."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u90-s07-mastery-same-both",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "No guessing penalty and the E/M/R Composite are the same in both formats; calculator access differs."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "No penalty and the E/M/R Composite apply to both; calculator access differs."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u90-s07-mastery-night-before",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Paper testers must bring a permitted calculator; phones and sharing are banned and none is provided."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Paper testers must bring their own permitted calculator; phones and sharing aren't allowed."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u90-s07-mastery-spot-online",
+      "key": {
+        "wrong_step": 2,
+        "fix": "No calculator on Science; Desmos is for Math only"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "Calculators (including Desmos) are allowed only on Math, not Science."
+        },
+        "work": "Steps 1-2 are fine; Step 3 breaks the rule that no calculator is allowed on Science."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "Calculators, including Desmos, are for Math only; no calculator on Science."
+        },
+        "work": "Steps 1-2 are right; step 3 breaks the Math-only calculator rule."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u90-s07-mastery-where-check",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "act.org (and the school for school-day tests) has the current official rules."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Official rules come from act.org, or the school for school-day testing."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
