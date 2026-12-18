@@ -1,0 +1,221 @@
+{
+  "unit_id": "BOTH-MATH-U08",
+  "skill_id": "BOTH-MATH-U08-S04",
+  "lesson_slug": "both-math-scatterplots-and-lines-of-best-fit",
+  "questions": [
+    {
+      "slug": "both-math-u08-s04-check-five",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "The slope -14 means each added degree lowers predicted sales by 14, so 5 degrees changes it by -14 · 5 = -70. \"Down by 14\" is the change for only one degree."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The slope is -14 drinks per degree, so 5 degrees warmer gives -14 x 5 = -70 drinks. \"down by 14\" is the change for one degree. \"down to 450\" confuses the change with a predicted total. \"up by 70\" gets the sign wrong."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s04-check-residual",
+      "key": [
+        "2"
+      ],
+      "solver_a": {
+        "answer": "2",
+        "work": "Predicted y = 0.6(20) + 3 = 15, so the residual is 17 - 15 = 2. Reversing the order would give -2."
+      },
+      "solver_b": {
+        "answer": "2",
+        "work": "Predicted y = 0.6(20) + 3 = 15. Residual = actual - predicted = 17 - 15 = 2. Reversing the order would give -2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s04-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "misread_association"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "Rising together with points close to a line is strong positive. Price falling with age but widely scattered is weak negative. Heating cost falling tightly as temperature rises is strong negative, and no pattern is no association."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "Both rising together and close to a line is strong positive; age up, price down but widely scattered is weak negative. Temperature up, heating cost down tightly is strong negative, and 'no pattern' is no association. Weak positive is left over."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s04-check-tap",
+      "key": {
+        "segment": 3,
+        "option": 0,
+        "trap": "misread_slope"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 3,
+          "option": 0
+        },
+        "work": "In h = 2.4w + 30, the slope 2.4 is centimeters gained per week, not the height at one week (that would be 32.4). The intercept 30 as height at w = 0, birth, is already correct."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 3,
+          "option": 0
+        },
+        "work": "In h = 2.4w + 30, the intercept 30 is the height at w = 0 (birth), so segment 1 is correct. The coefficient 2.4 is the slope, growth in cm per week, not the height after one week, which would be 32.4. So segment 3 should become \"the predicted growth in centimeters per week.\""
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s04-m-battery",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "y = -0.8(45) + 92 = -36 + 92 = 56, so 56% remains. 36% is just the amount used, and 128% adds instead of subtracting."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "y = -0.8(45) + 92 = -36 + 92 = 56. 128% comes from adding 36, 36% is just the slope term, and 55.2% looks like a slip in multiplying."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s04-m-two-points",
+      "key": [
+        "3"
+      ],
+      "solver_a": {
+        "answer": "3",
+        "work": "Slope = (55 - 31)/(10 - 2) = 24/8 = 3 points per hour. Using a single point such as 31/2 does not give the rate."
+      },
+      "solver_b": {
+        "answer": "3",
+        "work": "The slope of the fit line is the change per hour: (55 - 31)/(10 - 2) = 24/8 = 3 points per hour. Using 24 as the answer forgets to divide by the 8-hour change in x."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s04-m-farthest",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Predicted values are 13, 16, 19, 22, giving residuals +1, -4, +2, +3. The largest size is |-4| at (4, 12). (8, 25) has residual 3, the next biggest."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Predictions: x=2 gives 13 (residual +1), x=4 gives 16 (residual -4), x=6 gives 19 (residual +2), x=8 gives 22 (residual +3). The largest size is |-4| at (4, 12). (8, 25) is tempting because it has the biggest y, but its residual is only 3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s04-m-sleep",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "A strong positive association means higher sleep tends to go with higher scores. It is an observational scatterplot, so it does not show causation, and \"every volunteer\" overstates a trend."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "A strong positive association means higher sleep tends to go with higher scores, nothing more. It doesn't prove causation without an experiment, it doesn't mean every single case follows the pattern, and 'unrelated' contradicts it."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s04-m-intercept",
+      "key": [
+        "180"
+      ],
+      "solver_a": {
+        "answer": "180",
+        "work": "Slope = (1680 - 780)/(100 - 40) = 900/60 = 15 dollars per guest. Then b = 780 - 15·40 = 780 - 600 = 180."
+      },
+      "solver_b": {
+        "answer": "180",
+        "work": "Slope = (1,680 - 780)/(100 - 40) = 900/60 = 15 dollars per guest. Using (40, 780): b = 780 - 15·40 = 780 - 600 = 180. Check with (100, 1,680): 180 + 1,500 = 1,680."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s04-m-trees",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "A difference of 5 inches times the slope 3.4 feet per inch gives 3.4 · 5 = 17 feet; the intercept 11 cancels. 3.4 is the difference for only 1 inch."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "The slope is 3.4 feet per inch, so a 5-inch difference gives 3.4 x 5 = 17 feet. The intercept 11 cancels out when you subtract. 3.4 is only the change for one inch, and 28 wrongly adds the intercept back in."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
