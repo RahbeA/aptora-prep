@@ -1,0 +1,684 @@
+{
+  "slug": "both-math-parallel-and-perpendicular-lines",
+  "title": "Parallel and perpendicular lines",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U02",
+  "skill_ids": [
+    "BOTH-MATH-U02-S04"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "graph",
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U02-S04-EXP-01",
+    "BOTH-MATH-U02-S04-DESMOS-01",
+    "BOTH-MATH-U02-S04-WALK-01",
+    "BOTH-MATH-U02-S04-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Perpendicular means flip AND change the sign.",
+      "code": "slope_rule",
+      "body": "Perpendicular slopes are negative reciprocals: their product is -1. Students often do only half of it, flipping without changing the sign or changing the sign without flipping.",
+      "wrong": [
+        {
+          "m": "A line has slope 4/7. A perpendicular line has slope?",
+          "note": "the question"
+        },
+        {
+          "m": "7/4",
+          "note": "flipped, but kept the sign"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "-7/4",
+          "note": "flip and change the sign: (4/7)(-7/4) = -1"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Parallel",
+          "d": "same slope, different intercept"
+        },
+        {
+          "t": "Perpendicular",
+          "d": "negative reciprocal: m and -1/m"
+        },
+        "Get each line into y = mx + b before comparing slopes.",
+        "Horizontal and vertical lines are perpendicular to each other."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Compare slopes, nothing else.",
+      "body": [
+        "**Parallel lines** never meet, so they rise at the same rate: equal slopes and different y-intercepts. (Same slope and same intercept is the same line.)",
+        "**Perpendicular lines** meet at a right angle. Their slopes multiply to -1: if one is m, the other is -1/m. Slope 3 pairs with -1/3; slope -2/5 pairs with 5/2.",
+        "**Standard form first:** for Ax + By = C, the slope is -A/B. 2x + 3y = 15 has slope -2/3.",
+        "**Writing the line:** use the slope you found and the given point in y - y_1 = m(x - x_1), then simplify."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Line",
+            "Slope",
+            "Parallel slope",
+            "Perpendicular slope"
+          ],
+          "rows": [
+            [
+              "y = 3x - 5",
+              "3",
+              "3",
+              "-1/3"
+            ],
+            [
+              "2x + 3y = 15",
+              "-2/3",
+              "-2/3",
+              "3/2"
+            ],
+            [
+              "y = 6",
+              "0",
+              "0",
+              "undefined (vertical)"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** both tests ask which line is parallel or perpendicular, often with the given line in standard form. Desmos settles it at a glance: graph both and look for the right angle or the gap that never closes."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Parallel and perpendicular lines",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U02-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Parallel: same slope, different intercept.",
+        "Perpendicular: slopes multiply to -1.",
+        "From Ax + By = C, the slope is -A/B.",
+        "Then use point-slope form with the given point."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Standard form, then flip and negate.",
+      "setup": {
+        "lines": [
+          "Which of the following is the slope of a line perpendicular to 5x - 2y = 9?",
+          "A. 5/2",
+          "B. -5/2",
+          "C. 2/5",
+          "D. -2/5"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Solve for y.",
+          "m": "-2y = -5x + 9, so y = (5/2)x - 9/2"
+        },
+        {
+          "t": "Slope of the given line.",
+          "m": "5/2"
+        },
+        {
+          "t": "Negative reciprocal.",
+          "m": "-2/5"
+        },
+        {
+          "t": "Check.",
+          "m": "(5/2)(-2/5) = -1"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A is the given slope, which is for a parallel line. B only changes the sign. C only flips."
+        },
+        {
+          "t": "Answer",
+          "m": "D. -2/5"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Slope plus a point.",
+      "setup": {
+        "lines": [
+          "Which equation describes the line through (6, -1) that is parallel to y = -(2/3)x + 7?",
+          "A. y = -(2/3)x + 3",
+          "B. y = -(2/3)x - 1",
+          "C. y = (3/2)x - 10",
+          "D. y = -(2/3)x + 7"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Parallel: same slope.",
+          "m": "m = -2/3"
+        },
+        {
+          "t": "Point-slope form.",
+          "m": "y + 1 = -(2/3)(x - 6)"
+        },
+        {
+          "t": "Simplify.",
+          "m": "y + 1 = -(2/3)x + 4, so y = -(2/3)x + 3"
+        },
+        {
+          "t": "Check the point.",
+          "m": "-(2/3)(6) + 3 = -4 + 3 = -1"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B uses the point's y-value as the intercept. C is perpendicular. D is the original line."
+        },
+        {
+          "t": "Answer",
+          "m": "A. y = -(2/3)x + 3"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Parallel and perpendicular lines: the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U02-S04-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type 4x+3y=9 and then y=(3/4)x+5.",
+        "The two lines cross at a right angle: perpendicular.",
+        "Change the second to y=-(4/3)x+5: the lines never meet, so they're parallel.",
+        "Desmos also shows the slope if you click a line written in y = mx + b form."
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "Is the line 3x - 4y = 20 parallel, perpendicular or neither to y = -(4/3)x + 1? Find the slope of 3x - 4y = 20.",
+      "expressions": [
+        {
+          "latex": "3x-4y=20"
+        },
+        {
+          "latex": "y=-(4/3)x+1"
+        }
+      ],
+      "viewport": {
+        "xmin": -8,
+        "xmax": 8,
+        "ymin": -8,
+        "ymax": 8
+      },
+      "steps": [
+        "Lines 1 and 2 already graph both lines.",
+        "Look where they cross: the corner is square, so they're perpendicular.",
+        "Check the slopes: 3x - 4y = 20 is y = (3/4)x - 5, slope 3/4, and (3/4)(-4/3) = -1."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 0.75
+      },
+      "when_faster": "Desmos is fastest when both lines are in standard form and the choices mix up parallel and perpendicular; for y = mx + b lines, comparing slopes by eye is quicker."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Parallel and perpendicular lines: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U02-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: write the line through (-4, 5) perpendicular to y = 2x - 9.",
+        "Perpendicular slope: -1/2.",
+        "y - 5 = -(1/2)(x + 4), so y = -(1/2)x + 3.",
+        "Check: -(1/2)(-4) + 3 = 5."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Parallel and perpendicular lines: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U02-S04-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: for what value of k is kx + 6y = 5 parallel to y = -(1/3)x + 2?",
+        "The slope of kx + 6y = 5 is -k/6.",
+        "Set -k/6 = -1/3, so k = 2.",
+        "k = -2 is the sign trap."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s04-check-perp"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s04-check-relation"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s04-check-standard-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u02-s04-check-perp-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Parallel and perpendicular check",
+      "skills": [
+        "BOTH-MATH-U02-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Parallel and perpendicular lines",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Parallel",
+              "d": "same slope, different intercept"
+            },
+            {
+              "t": "Perpendicular",
+              "d": "slopes multiply to -1",
+              "ex": "2/3 and -3/2"
+            },
+            {
+              "t": "Standard form",
+              "d": "Ax + By = C has slope -A/B"
+            },
+            {
+              "t": "Line through a point",
+              "d": "y - y_1 = m(x - x_1)"
+            },
+            {
+              "t": "Vertical and horizontal",
+              "d": "always perpendicular"
+            },
+            {
+              "t": "Same slope and intercept",
+              "d": "the same line"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U02-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s04-check-perp",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "A line has slope -3. What is the slope of a line perpendicular to it?",
+      "choices": [
+        "1/3",
+        "3",
+        "-1/3",
+        "-3"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "slope_rule",
+        "2": "slope_rule",
+        "3": "slope_rule"
+      },
+      "feedback": {
+        "1": "3 only changes the sign. Also flip.",
+        "2": "-1/3 only flips. Also change the sign.",
+        "3": "-3 is the parallel slope."
+      },
+      "explanation": "Flip -3 to -1/3, then change the sign: 1/3. Check: (-3)(1/3) = -1."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s04-check-relation",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each pair of lines to how they relate.",
+      "data": {
+        "left": [
+          "y = 2x + 1 and y = 2x - 6",
+          "y = 2x + 1 and y = -(1/2)x + 4",
+          "y = 2x + 1 and 4x - 2y = -2"
+        ],
+        "right": [
+          "the same line",
+          "they cross, but not at a right angle",
+          "neither",
+          "parallel",
+          "perpendicular"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "explanation": "Same slope, different intercepts: parallel. Slopes 2 and -1/2: perpendicular. 4x - 2y = -2 is y = 2x + 1, the same line."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s04-check-standard-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "The line 6x + 2y = 7 has a slope of ",
+          "3",
+          ", so any parallel line has that slope too."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "3",
+            "-1/3",
+            "-3"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "sign_error"
+      },
+      "explanation": "2y = -6x + 7, so y = -3x + 3.5. The slope is -A/B = -6/2 = -3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s04-check-perp-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Find the line through (2, 3) perpendicular to y = 4x + 1."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Perpendicular slope.",
+            "m": "-4"
+          },
+          {
+            "t": "Point-slope form.",
+            "m": "y - 3 = -4(x - 2)"
+          },
+          {
+            "t": "Simplify.",
+            "m": "y = -4x + 11"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 0,
+        "fix": "The perpendicular slope is the negative reciprocal of 4: -1/4",
+        "trap": "slope_rule"
+      },
+      "explanation": "Changing the sign isn't enough; flip too. The slope is -1/4, and the line is y = -(1/4)x + 3.5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S04",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u02-s04-mastery-which-parallel",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which line is parallel to 3x + 7y = 14?",
+      "choices": [
+        "y = (3/7)x + 2",
+        "y = (7/3)x - 3",
+        "6x + 14y = 5",
+        "3x - 7y = 14"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "slope_rule",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "3/7 has the wrong sign. The slope of Ax + By = C is -A/B.",
+        "1": "7/3 is the perpendicular slope, not the parallel one.",
+        "3": "3x - 7y = 14 has slope +3/7."
+      },
+      "explanation": "3x + 7y = 14 has slope -3/7. 6x + 14y = 5 has slope -6/14 = -3/7 and a different intercept: parallel."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s04-mastery-perp-line",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "Which equation describes the line through (3, -2) that is perpendicular to y = (3/5)x - 4?",
+      "choices": [
+        "y = -(5/3)x + 3",
+        "y = (3/5)x - 3.8",
+        "y = -(5/3)x - 2",
+        "y = (5/3)x - 7"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "slope_rule",
+        "2": "wrong_quantity",
+        "3": "slope_rule"
+      },
+      "feedback": {
+        "1": "That's the parallel line through the point.",
+        "2": "-2 is the point's y-value, not the intercept.",
+        "3": "Flip and change the sign: -5/3."
+      },
+      "explanation": "Slope -5/3. y + 2 = -(5/3)(x - 3) = -(5/3)x + 5, so y = -(5/3)x + 3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s04-mastery-find-k",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "The lines y = (k - 2)x + 1 and y = -(1/4)x + 9 are perpendicular. What is k?",
+      "choices": [
+        "-2",
+        "1.75",
+        "6",
+        "4"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "slope_rule",
+        "1": "slope_rule",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "That sets k - 2 = -4. The negative reciprocal of -1/4 is +4.",
+        "1": "That makes k - 2 = -1/4, which is parallel.",
+        "3": "4 is the slope k - 2. Add 2."
+      },
+      "explanation": "Perpendicular to slope -1/4 means slope 4. k - 2 = 4, so k = 6."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s04-mastery-vertical",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which line is perpendicular to the line x = -3?",
+      "choices": [
+        "x = 3",
+        "y = -3x",
+        "y = x - 3",
+        "y = 5"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_axis",
+        "1": "wrong_quantity",
+        "2": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "x = 3 is also vertical, so it's parallel.",
+        "1": "y = -3x is slanted; it doesn't meet a vertical line at 90°.",
+        "2": "y = x - 3 is slanted at 45°."
+      },
+      "explanation": "x = -3 is vertical. A horizontal line like y = 5 meets it at a right angle."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s04-mastery-parallel-k",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "For what value of a are the lines ax - 3y = 4 and y = 2x + 5 parallel?",
+      "choices": [
+        "-6",
+        "2",
+        "6",
+        "2/3"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "partial_step",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "-3y moves to give y = (a/3)x, so a/3 = 2 and a = 6.",
+        "1": "2 is the slope. The slope of the first line is a/3.",
+        "3": "2/3 divides 2 by 3. Multiply."
+      },
+      "explanation": "ax - 3y = 4 gives y = (a/3)x - 4/3. Set a/3 = 2: a = 6."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S04",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u02-s04-mastery-right-triangle",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "Points A(0, 0), B(4, 2) and C(1, k) form a triangle with a right angle at A. What is k?",
+      "secondary_skill_ids": [
+        "BOTH-MATH-U10-S01"
+      ],
+      "choices": [
+        "-2",
+        "2",
+        "-1/2",
+        "1/2"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "slope_rule",
+        "3": "slope_rule"
+      },
+      "feedback": {
+        "1": "The slope of AC must be the negative reciprocal of 1/2, which is -2.",
+        "2": "-1/2 only changes the sign. Flip as well.",
+        "3": "1/2 is the slope of AB itself."
+      },
+      "explanation": "AB has slope 2/4 = 1/2, so AC must have slope -2. From (0, 0) to (1, k): k/1 = -2, so k = -2."
+    },
+    {
+      "skill_id": "BOTH-MATH-U02-S04",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u02-s04-mastery-slope-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Line p is perpendicular to the line 2x - 7y = 3. What is the slope of line p?",
+      "spr_answers": [
+        "-3.5",
+        "-7/2"
+      ],
+      "explanation": "2x - 7y = 3 has slope 2/7. The negative reciprocal is -7/2."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Perpendicular to slope 5?",
+      "back": "-1/5"
+    },
+    {
+      "front": "Parallel to slope -3/4?",
+      "back": "-3/4"
+    },
+    {
+      "front": "Slope of 3x + 2y = 11?",
+      "back": "-3/2"
+    },
+    {
+      "front": "Perpendicular to y = 2?",
+      "back": "Any vertical line, like x = 1"
+    },
+    {
+      "front": "Product of perpendicular slopes?",
+      "back": "-1"
+    }
+  ]
+}

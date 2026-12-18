@@ -26,6 +26,9 @@ def record_study(user, seconds):
         return
     day, _ = DailyActivity.objects.get_or_create(user=user, date=timezone.localdate())
     DailyActivity.objects.filter(pk=day.pk).update(seconds=day.seconds + seconds)
+    from knowledge.goals import check_daily_goal
+
+    check_daily_goal(user)  # .update() sends no signal: record daily_goal_hit here, the moment the goal is met
 
 
 def streak_info(user, goal_minutes):
