@@ -406,7 +406,9 @@ class Graph(Grader):
 
 
 class Match(Grader):
-    """data {left: [str], right: [str]}; key {pairs: [[l, r]]}; response {pairs: [[l, r]]}"""
+    """data {left: [str], right: [str]}; key {pairs: [[l, r]]}; response {pairs: [[l, r]]}.
+    Students see the right column shuffled (stable per seed, so a reload doesn't reshuffle) as {id, text} with
+    its original index as id; responses and the key always use original indexes."""
 
     kind = "match"
 
@@ -445,10 +447,29 @@ class Match(Grader):
         d, pairs = _data(q), self._pairs(q, v)
         if not pairs:
             return NO_ANSWER
-        # The player draws a right side of "y = …" lines as graphs lettered A, B, C, so name them the same way.
+        # The right column is shuffled per student, so name items by their text, never a position letter.
+        # A right side of "y = …" lines is drawn as graphs, so call those "the graph of …".
         graphs = all(re.match(r"\s*y\s*=", str(x), re.I) for x in d["right"])
-        name = (lambda r: f"Graph {'ABCDEFGH'[r]}") if graphs else (lambda r: d["right"][r])
+        name = (lambda r: f"the graph of {d['right'][r]}") if graphs else (lambda r: d["right"][r])
         return "; ".join(f"{d['left'][l]} → {name(r)}" for l, r in sorted(pairs))
+
+    def public_data(self, q, seed=""):
+        d = _data(q)
+        right = list(enumerate(d.get("right") or []))
+        want = dict(self._pairs(q, _key(q).get("pairs")) or set())
+        rng = random.Random(hashlib.sha256(f"{getattr(q, 'pk', '')}:{seed}:match".encode()).hexdigest())
+
+        def aligned(order):  # answers sitting on the same row as their prompt
+            return sum(1 for pos, (r, _) in enumerate(order) if want.get(pos) == r)
+
+        best = None
+        for _ in range(20):
+            rng.shuffle(right)
+            if best is None or aligned(right) < aligned(best):
+                best = list(right)
+            if not aligned(best):
+                break
+        return {**d, "right": [{"id": i, "text": t} for i, t in (best or right)]}
 
     def response_label(self, q, response):
         return self._label(q, _get(response, "pairs"))

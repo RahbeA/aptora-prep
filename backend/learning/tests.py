@@ -1181,11 +1181,12 @@ class GraderTests(TestCase):
                    self.MALFORMED + [{"pairs": [[0, 1], [0, 1]]}, {"pairs": [[0, 9]]}])
         self.assertTrue(self.bad(q, key={"pairs": [[0, 1]]}))
 
-    def test_match_labels_name_graphs_by_letter(self):
+    def test_match_labels_name_graphs_by_their_line(self):
         from learning import graders
 
+        # The right column is shuffled per student, so labels never use a position letter.
         lines = self.q("match", {"left": ["y = 2x", "y = 3"], "right": ["y = 3", "y = 2x"]}, {"pairs": [[0, 1], [1, 0]]})
-        self.assertEqual(graders.answer_label(lines), "y = 2x → Graph B; y = 3 → Graph A")
+        self.assertEqual(graders.answer_label(lines), "y = 2x → the graph of y = 2x; y = 3 → the graph of y = 3")
         words = self.q("match", {"left": ["cat", "dog"], "right": ["bark", "meow"]}, {"pairs": [[0, 1], [1, 0]]})
         self.assertEqual(graders.answer_label(words), "cat → meow; dog → bark")
 
@@ -1214,7 +1215,7 @@ class BlockRegistryTests(TestCase):
             "Step 5 has no type."])
         self.assertTrue(gated([{"kind": "check", "question": "real"}]))
         self.assertFalse(gated([{"kind": "idea"}]))
-        self.assertEqual(set(BLOCKS), {"idea", "worked", "try", "check", "video", "trap", "cheatsheet", "cards", "mastery", "sim"})
+        self.assertEqual(set(BLOCKS), {"idea", "worked", "try", "check", "video", "trap", "cheatsheet", "cards", "mastery", "sim", "desmos"})
 
     def test_lesson_block_validators(self):
         from learning.blocks import Context, validate_steps
