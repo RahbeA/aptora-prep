@@ -4,6 +4,7 @@ Usage: python3 -I content/course-map/validate.py
 Exits non-zero and prints every problem found.
 """
 
+import collections
 import csv
 import os
 import re
@@ -17,6 +18,27 @@ MAP_COLUMNS = [
 ]
 PREREQ_COLUMNS = ["skill_id", "prerequisite_skill_id", "strength"]
 CROSSWALK_COLUMNS = ["old_skill_slug", "new_skill_id", "notes"]
+SUBSKILL_COLUMNS = ["subskill_code", "new_skill_id", "notes"]
+QMAP_COLUMNS = ["question_slug", "source", "subskill_code", "old_skill_slug", "skill_id", "secondary_skill_ids", "rule"]
+QMAP_SOURCES = {"form", "diagnostic", "bank", "example"}
+OLD_SKILL_TOTAL = 62
+# The 62 old skill slugs (backend/learning/content/catalog.py). Fixed: slugs are never renamed.
+OLD_SKILLS = [
+    "sat-central-ideas", "sat-inferences", "sat-command-of-evidence", "sat-quant-evidence",
+    "sat-words-in-context", "sat-text-structure-purpose", "sat-cross-text", "sat-transitions",
+    "sat-rhetorical-synthesis", "sat-boundaries", "sat-form-structure-sense", "sat-linear-equations",
+    "sat-linear-two-var", "sat-linear-functions", "sat-systems", "sat-linear-inequalities",
+    "sat-equivalent-expressions", "sat-quadratics", "sat-nonlinear-functions", "sat-ratios-rates",
+    "sat-percentages", "sat-one-var-data", "sat-two-var-data", "sat-probability", "sat-inference",
+    "sat-stat-claims", "sat-area-volume", "sat-lines-angles", "sat-right-triangles", "sat-trigonometry",
+    "sat-circles", "act-topic-development", "act-organization", "act-concision", "act-style-tone",
+    "act-sentence-boundaries", "act-possessives", "act-usage", "act-expressions", "act-linear-graphs",
+    "act-quadratics", "act-functions", "act-plane-figures", "act-coordinate-geometry", "act-trig",
+    "act-mean", "act-probability", "act-main-idea", "act-sequence", "act-reading-inferences",
+    "act-word-meaning", "act-author-purpose", "act-arguments", "act-visual-data", "act-paired-passages",
+    "act-read-tables", "act-read-trends", "act-extrapolate", "act-experimental-design", "act-controls",
+    "act-hypotheses", "act-model-predictions",
+]
 
 SKILL_ID = re.compile(r"^(ACT|SAT|BOTH)-(ENG|MATH|READ|SCI|RW)-U(\d{2})-S(\d{2})$")
 UNIT_ID = re.compile(r"^(ACT|SAT|BOTH)-(ENG|MATH|READ|SCI|RW)-U(\d{2})$")
@@ -148,31 +170,111 @@ def check_prereqs(rows, ids):
                 path.append(nxt)
 
 
+def catalog_old_skills():
+    """The fixed list of old skill slugs. When the repo's catalog.py is present, it must agree."""
+    path = os.path.join(HERE, "..", "..", "backend", "learning", "content", "catalog.py")
+    if not os.path.exists(path):
+        return OLD_SKILLS
+    ns = {}
+    with open(path) as f:
+        exec(compile(f.read(), path, "exec"), ns)
+    slugs = []
+    for section in ns["SECTIONS"]:
+        for domain in section[7]:
+            for skill in domain[4]:
+                slugs.append(skill[0])
+    if slugs != OLD_SKILLS:
+        err("catalog.py skill slugs differ from OLD_SKILLS in validate.py; old slugs must never change")
+    return slugs
+
+
 def check_crosswalk(rows, ids):
-    olds = set()
+    olds = []
     for r in rows:
         where = f"skill-crosswalk.csv line {r['_line']}"
         if r["new_skill_id"] not in ids:
             err(f"{where}: {r['new_skill_id']} is not in the course map")
         if r["old_skill_slug"] in olds:
             err(f"{where}: duplicate old_skill_slug {r['old_skill_slug']}")
-        olds.add(r["old_skill_slug"])
+        olds.append(r["old_skill_slug"])
         if not r["notes"].strip():
             err(f"{where}: empty notes")
-    n_old = sum(1 for o in olds if not o.startswith("subskill:"))
-    if n_old != 62:
-        err(f"skill-crosswalk.csv maps {n_old} old skills, expected 62")
+    expected = catalog_old_skills()
+    if len(expected) != OLD_SKILL_TOTAL:
+        err(f"catalog.py lists {len(expected)} skills, expected {OLD_SKILL_TOTAL}")
+    for o in sorted(set(expected) - set(olds)):
+        err(f"skill-crosswalk.csv: old skill {o} from catalog.py is missing")
+    for o in sorted(set(olds) - set(expected)):
+        err(f"skill-crosswalk.csv: {o} is not an old skill in catalog.py")
 
 
-def check_question_map(ids):
+def check_subskill_crosswalk(rows, ids):
+    codes = set()
+    for r in rows:
+        where = f"subskill-crosswalk.csv line {r['_line']}"
+        code = r["subskill_code"]
+        if not code or ":" in code:
+            err(f"{where}: bad subskill_code {code!r}")
+        if code in codes:
+            err(f"{where}: duplicate subskill_code {code}")
+        codes.add(code)
+        if r["new_skill_id"] not in ids:
+            err(f"{where}: {r['new_skill_id']} is not in the course map")
+        if not r["notes"].strip():
+            err(f"{where}: empty notes")
+    return codes
+
+
+def check_question_map(skills, sub_codes):
     path = os.path.join(HERE, "question-skill-map.csv")
-    if not os.path.exists(path):
-        return
     with open(path, newline="") as f:
-        for n, r in enumerate(csv.DictReader(f), start=2):
-            for x in [r["skill_id"]] + [s for s in r["secondary_skill_ids"].split(";") if s]:
-                if x not in ids:
-                    err(f"question-skill-map.csv line {n}: {x} is not in the course map")
+        reader = csv.reader(f)
+        header = next(reader)
+        if header != QMAP_COLUMNS:
+            err(f"question-skill-map.csv: columns are {header}, expected {QMAP_COLUMNS}")
+            return
+        rows = [dict(zip(QMAP_COLUMNS, r)) for r in reader]
+    slugs = collections.Counter(r["question_slug"] for r in rows)
+    for slug, n in slugs.items():
+        if n > 1:
+            err(f"question-skill-map.csv: question {slug} appears {n} times")
+    form = collections.Counter()
+    used_codes = set()
+    for n, r in enumerate(rows, start=2):
+        if r["source"] not in QMAP_SOURCES:
+            err(f"question-skill-map.csv line {n}: bad source {r['source']!r}")
+        for x in [r["skill_id"]] + [s for s in r["secondary_skill_ids"].split(";") if s]:
+            if x not in skills:
+                err(f"question-skill-map.csv line {n}: {x} is not in the course map")
+        if r["source"] == "form":
+            form[r["skill_id"]] += 1
+        if r["source"] != "example" and r["subskill_code"]:
+            used_codes.add(r["subskill_code"])
+    n_form = sum(form.values())
+    if n_form != FORM_QUESTION_TOTAL:
+        err(f"question-skill-map.csv has {n_form} form rows, expected {FORM_QUESTION_TOTAL}")
+    for sid, row in skills.items():
+        stated = row["question_count_act_forms"]
+        if stated.isdigit() and int(stated) != form[sid]:
+            err(f"course-map.csv: {sid} says {stated} form questions, question-skill-map.csv has {form[sid]}")
+    for code in sorted(used_codes - sub_codes):
+        err(f"subskill-crosswalk.csv: no row for subskill_code {code} used in question-skill-map.csv")
+
+
+def check_prereq_rules(prereqs, skills):
+    """BOTH skills may only depend on BOTH skills; ACT and SAT skills never depend on each other;
+    a hard prerequisite is always ranked before its dependent."""
+    for r in prereqs:
+        a, b = skills.get(r["skill_id"]), skills.get(r["prerequisite_skill_id"])
+        if not a or not b:
+            continue
+        ta, tb = a["test"], b["test"]
+        if (ta == "BOTH" and tb != "BOTH") or {ta, tb} == {"ACT", "SAT"}:
+            err(f"prerequisites.csv line {r['_line']}: {ta} skill {a['skill_id']} can't depend on {tb} skill {b['skill_id']}")
+        if r["strength"] == "hard" and a["priority"].isdigit() and b["priority"].isdigit():
+            if int(b["priority"]) > int(a["priority"]):
+                err(f"prerequisites.csv line {r['_line']}: hard prerequisite {b['skill_id']} (priority {b['priority']}) "
+                    f"is ranked after {a['skill_id']} (priority {a['priority']})")
 
 
 def check_second_pass(ids):
@@ -194,17 +296,23 @@ def check_second_pass(ids):
 
 
 def main():
-    ids = check_map(read("course-map.csv", MAP_COLUMNS))
-    check_prereqs(read("prerequisites.csv", PREREQ_COLUMNS), ids)
+    map_rows = read("course-map.csv", MAP_COLUMNS)
+    ids = check_map(map_rows)
+    skills = {r["skill_id"]: r for r in map_rows}
+    prereqs = read("prerequisites.csv", PREREQ_COLUMNS)
+    check_prereqs(prereqs, ids)
+    check_prereq_rules(prereqs, skills)
     check_crosswalk(read("skill-crosswalk.csv", CROSSWALK_COLUMNS), ids)
-    check_question_map(ids)
+    sub_codes = check_subskill_crosswalk(read("subskill-crosswalk.csv", SUBSKILL_COLUMNS), ids)
+    check_question_map(skills, sub_codes)
     check_second_pass(ids)
     if errors:
         print(f"FAIL: {len(errors)} problem(s)")
         for e in errors:
             print(" -", e)
         sys.exit(1)
-    print(f"OK: {len(ids)} skills; prerequisites, crosswalk and question map and second-pass diff all resolve; no cycles")
+    print(f"OK: {len(ids)} skills; prerequisites (no cycles, hard prerequisites ranked first), crosswalks, "
+          "question map and second-pass diff all resolve")
 
 
 if __name__ == "__main__":
