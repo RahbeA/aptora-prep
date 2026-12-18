@@ -257,7 +257,7 @@ function UnitPage({ code }: { code: string }) {
           ? <>Hides the unit's {d.counts.published_lessons} published lesson{d.counts.published_lessons === 1 ? "" : "s"} from students again, with the questions and flashcards no other published lesson uses.</>
           : <>Makes {d.counts.lessons} lesson{d.counts.lessons === 1 ? "" : "s"}, {num(d.counts.questions)} questions and their flashcards visible to students, all at once. Nothing in other units changes.</>)}
         onConfirm={async (reason, typed) => {
-          const r = await ops.unitAction(code, pending!, { confirm: typed, reason, lessons: d!.counts.lessons, questions: d!.counts.questions });
+          const r = await ops.unitAction(code, pending!, { confirm: typed, reason, lessons: d!.counts.lessons, questions: d!.counts.questions, content_hash: d!.content_hash });
           setState(r);
           toast.show({ tone: "dark", text: `${r.changed.lessons} lesson${r.changed.lessons === 1 ? "" : "s"} and ${r.changed.questions} questions ${pending === "unpublish" ? "unpublished" : "published"}` });
         }}

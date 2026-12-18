@@ -19,6 +19,7 @@ Publishing only flips status (through learning.publishing.set_lesson_status, les
 transaction): it never rewrites content and never sets or clears `console_edited`, so console edits survive and
 load_content keeps skipping those rows.
 """
+import hashlib
 import json
 import math
 import random
@@ -291,7 +292,7 @@ def _question(q, entry, file_state):
 
 
 def _lessons(unit):
-    return list(Lesson.all_objects.filter(chapter__domain=unit, archived=False).select_related("chapter").prefetch_related("skills")
+    return list(Lesson.all_objects.filter(chapter__domain=unit, archived=False).select_related("chapter").prefetch_related("skills__domain")
                 .order_by("chapter__order", "chapter__slug", "order", "slug"))
 
 
@@ -304,9 +305,16 @@ def sample_for(unit_code, question_slugs, lesson_slugs):
             "percent": round(SAMPLE_SHARE * 100)}
 
 
+def content_hash(lessons, raw_steps):
+    """A fingerprint of everything the unit page shows (lessons, steps, cards, questions, keys, solver work), so a
+    publish confirmed on a page that's out of date is refused."""
+    blob = json.dumps({"lessons": lessons, "steps": raw_steps}, sort_keys=True, default=str, ensure_ascii=False)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
 def unit_payload(unit):
     entries, files = load_solutions(unit.code)
-    lessons, blockers = [], []
+    lessons, blockers, raw = [], [], []
     draft_q, draft_l = 0, 0
     for lesson in _lessons(unit):
         codes = sorted(s.code or s.slug for s in lesson.skills.all())
@@ -317,6 +325,9 @@ def unit_payload(unit):
         is_draft = lesson.status == DRAFT
         questions = [_question(q, entries.get(q.slug), file_state) for q in qs]
         problems = unpublishable(lesson) if is_draft else []
+        if is_draft:  # shown before the owner confirms; _apply re-checks after the change as a safety net
+            problems += [f"Skill {s.code or s.slug} belongs to another unit ({s.domain.code or s.domain.slug})."
+                         for s in lesson.skills.all() if s.domain_id != unit.id]
         if is_draft:
             draft_l += 1
             blockers += [f"{lesson.title}: {p}" for p in problems]
@@ -325,6 +336,7 @@ def unit_payload(unit):
                     draft_q += 1
                     if item["solver"]["state"] not in PUBLISHABLE:
                         blockers.append(f"{item['slug']}: {' '.join(item['solver']['problems'])}")
+        raw.append(lesson.steps)
         cards = [{"front": c.front, "back": c.back, "example": c.example}
                  for d in FlashDeck.all_objects.filter(slug__in=_decks(lesson)) for c in d.cards.all()]
         lessons.append({"slug": lesson.slug, "title": lesson.title, "minutes": lesson.minutes, "status": lesson.status,
@@ -339,7 +351,7 @@ def unit_payload(unit):
                      "strategy": unit.is_strategy, "whole_test": unit.is_whole_test},
             "counts": {"lessons": draft_l, "questions": draft_q,
                        "published_lessons": sum(1 for l in lessons if l["status"] == PUBLISHED)},
-            "sample": sample, "lessons": lessons, "blockers": blockers,
+            "sample": sample, "lessons": lessons, "blockers": blockers, "content_hash": content_hash(lessons, raw),
             "can_publish": draft_l > 0 and not blockers,
             "can_unpublish": any(l["status"] == PUBLISHED for l in lessons)}
 
@@ -381,7 +393,10 @@ class UnitView(OpsView):
 
 
 class UnitActionView(OwnerView):
-    """Publish or unpublish a whole unit (owner only): typed unit ID, a reason, the counts the page showed."""
+    """Publish or unpublish a whole unit (owner only): typed unit ID, a reason, the counts and content hash the
+    page showed."""
+
+    throttle_scope = "ops_publish"
 
     def post(self, request, unit, action):
         if action not in ("publish", "unpublish"):
@@ -432,7 +447,7 @@ def _publish(unit, request):
     if p["counts"]["lessons"] == 0:
         return {"lessons": [], "questions": [], "decks": []}  # already published: nothing to do
     expected = request.data.get("lessons"), request.data.get("questions")
-    if expected != (p["counts"]["lessons"], p["counts"]["questions"]):
+    if expected != (p["counts"]["lessons"], p["counts"]["questions"]) or request.data.get("content_hash") != p["content_hash"]:
         raise Conflict("This unit changed since the page loaded. Reload and check it again.")
     if p["blockers"]:
         raise ValueError("Can't publish yet: " + " ".join(p["blockers"][:5]))
