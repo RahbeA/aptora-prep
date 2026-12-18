@@ -57,15 +57,15 @@
       "title": "Graph it, read the edges, confirm with an overlay.",
       "body": [
         "Standard form is (x - h)^2 + (y - k)^2 = r^2: center (h, k), radius r. Signs flip inside the parentheses: (y + 2)^2 means k = -2.",
-        "Desmos draws a circle typed in any form, including expanded ones like x^2 + y^2 - 6x + 4y - 12 = 0. Read the leftmost and rightmost points: the center's x is halfway between them, and the radius is the distance from the center to an edge. Do the same with the top and bottom for the center's y.",
+        "Desmos draws a circle typed in any form, including expanded ones like x^2 + y^2 - 10x + 8y + 5 = 0. Read the leftmost and rightmost points: the center's x is halfway between them, and the radius is the distance from the center to an edge. Do the same with the top and bottom for the center's y.",
         "Then type the standard form with your center and r^2. If it lands exactly on top of the first circle, it's the same circle."
       ],
       "example": {
         "lines": [
-          "x^2 + y^2 - 6x + 4y - 12 = 0",
-          "Edges: x = -2 and 8, y = -7 and 3",
-          "Center (3, -2), radius 5",
-          "Overlay: (x - 3)^2 + (y + 2)^2 = 25"
+          "x^2 + y^2 - 10x + 8y + 5 = 0",
+          "Edges: x = -1 and 11, y = -10 and 2",
+          "Center (5, -4), radius 6",
+          "Overlay: (x - 5)^2 + (y + 4)^2 = 36"
         ]
       },
       "aside": "**On the SAT:** Desmos is built into Bluebook for the whole Math section, with a graphing and a scientific mode. **On the ACT:** online testers have Desmos built into the Math section; paper testers bring an approved handheld calculator, so complete the square: add (half the x coefficient)^2 and (half the y coefficient)^2 to both sides."
@@ -127,30 +127,30 @@
       "title": "An expanded equation.",
       "setup": {
         "lines": [
-          "x^2 + y^2 - 10x + 2y + 10 = 0",
+          "x^2 + y^2 - 2x + 12y + 21 = 0",
           "The equation defines a circle. What is its radius?"
         ]
       },
       "steps": [
         {
-          "t": "Type x^2+y^2-10x+2y+10=0. Desmos draws the circle.",
-          "m": "edges: x = 1 and x = 9, y = -5 and y = 3"
+          "t": "Type x^2+y^2-2x+12y+21=0. Desmos draws the circle.",
+          "m": "edges: x = -3 and x = 5, y = -10 and y = -2"
         },
         {
           "t": "Center halfway between the edges.",
-          "m": "((1 + 9)/2, (-5 + 3)/2) = (5, -1)"
+          "m": "((-3 + 5)/2, (-10 + (-2))/2) = (1, -6)"
         },
         {
           "t": "Radius from the center to an edge.",
-          "m": "9 - 5 = 4"
+          "m": "5 - 1 = 4"
         },
         {
           "t": "Confirm with an overlay.",
-          "m": "(x - 5)^2 + (y + 1)^2 = 16 lands exactly on top"
+          "m": "(x - 1)^2 + (y + 6)^2 = 16 lands exactly on top"
         },
         {
           "t": "By hand: complete the square.",
-          "m": "(x - 5)^2 + (y + 1)^2 = -10 + 25 + 1 = 16, so r = 4"
+          "m": "(x - 1)^2 + (y + 6)^2 = -21 + 1 + 36 = 16, so r = 4"
         }
       ]
     },
@@ -486,8 +486,8 @@
       "back": "(x - h)^2 + (y - k)^2 = r^2, with center (h, k) and radius r"
     },
     {
-      "front": "(x + 5)^2 + (y - 2)^2 = 9: center and radius?",
-      "back": "Center (-5, 2), radius 3"
+      "front": "(x + 6)^2 + (y - 1)^2 = 4: center and radius?",
+      "back": "Center (-6, 1), radius 2"
     },
     {
       "front": "How do you find a circle's center on a Desmos graph?",
