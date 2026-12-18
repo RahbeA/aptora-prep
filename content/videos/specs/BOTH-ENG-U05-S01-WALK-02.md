@@ -48,7 +48,7 @@ BOTH-ENG-U05-S01-EXP-01
 
 ## Worked examples
 ### Worked problem (test level, SAT format)
-On screen: "Ms. Ortiz is one of the longest-serving teachers at Lakeview High. Ms. Ortiz ______ at the school for twelve years, and she still coaches the debate team. Which choice correctly completes the text?"
+On screen: "Ms. Ortiz is one of the longest-serving teachers at Lakeview High. She ______ at the school for twelve years, and she still coaches the debate team. Which choice correctly completes the text?"
 - A. taught
 - B. has taught
 - C. had taught

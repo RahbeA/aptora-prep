@@ -42,7 +42,7 @@ ACT-ENG-U01-S01-EXP-01
 
 ## Worked examples
 ### Worked problem (test level)
-On screen: "[1] At the Fairhaven Art Museum, conservator Lin Okada can spend weeks cleaning a single painting. [2] She first rubs a tiny corner with a cotton swab to find a solvent that lifts the yellowed varnish without harming the paint. [3] The painting on her table now once hung in the dining room of a sea captain who, according to family legend, won it in a card game. [4] Once she has chosen a solvent, she works across the canvas one small square at a time." Question: "The writer is considering deleting Sentence 3. Should the sentence be kept or deleted?"
+On screen: "(This passage describes a made-up study written for practice. The people and results are invented.) [1] At the Fairhaven Art Museum, conservator Lin Okada can spend weeks cleaning a single painting. [2] She first rubs a tiny corner with a cotton swab to find a solvent that lifts the yellowed varnish without harming the paint. [3] The painting on her table now once hung in the dining room of a sea captain who, according to family legend, won it in a card game. [4] Once she has chosen a solvent, she works across the canvas one small square at a time." Question: "The writer is considering deleting Sentence 3. Should the sentence be kept or deleted?"
 - A. Kept, because it adds a colorful story that makes the painting more interesting to readers.
 - B. Kept, because it explains why the painting's varnish turned yellow.
 - C. Deleted, because it contradicts the claim that Okada works one small square at a time.

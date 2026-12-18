@@ -44,7 +44,7 @@ None
 
 ## Worked examples
 ### Worked example 1 (easy)
-On screen: "The Fenwick Aquarium added a new shark tank in May. Since then, attendance <u>has gone through the roof, no joke,</u> [1] rising by about 30 percent."
+On screen: "(This passage describes a made-up study written for practice. The people and results are invented.) The Fenwick Aquarium added a new shark tank in May. Since then, attendance <u>has gone through the roof, no joke,</u> [1] rising by about 30 percent."
 - A. NO CHANGE
 - B. has increased sharply,
 - C. has experienced a most remarkable and unprecedented augmentation,
