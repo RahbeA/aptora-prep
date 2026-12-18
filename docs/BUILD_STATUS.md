@@ -569,6 +569,19 @@ Merged into `course-ui`: #11-#16 (Phase 0), #21 P1, #23 F4, #24 log, #22 L5-mani
 
 Overnight Dec 18 (00:50 to 06:00 ET): 66 more PRs merged, among them F6, F7, F8, T1, T3, T5, the Desmos block, A2, A5, P1b to P1d, S1, C5, Boss Level, N2, the whole knowledge model (KM-core to KM-progress), the course-map draft loader, the trap-code validator and 216 draft lessons (211 load; 5 ACT Science drafts stay unloaded) (ACT English, Math and Reading, BOTH English, Math and Reading, strategy and Test Week). Still open: billing (#45, #50, #55), A3 (#80), T2 (#62), T8 (#70), N3 (#99), P2 specs (#86, #96, #107). See `docs/overnight-report.md`.
 
+### Day run, Dec 18 (lane queues after Rahbe's decisions)
+
+| Lane | Now | Then |
+|---|---|---|
+| 1 | F7d: startup order, cutover-runbook steps for the profile check and `knowledge_backfill`, `SITE_URL` on staging, configurable dev proxy | Command to delete deactivated under-13 accounts and their data (dry run by default; Rahbe runs it on production); CI and test hardening |
+| 2 | #62 T2 CI fix | #70 T8 (keep); calculator in the ACT diagnostic; ACT diagnostic and runner time counted toward the daily goal |
+| 3 | #80 A3 CI fix | Billing round 5 (#45, #50, #55); parent pays by pay link without linking, and unlinking doesn't cancel; draft Free and Pro terms in `legal.ts` |
+| 4 | P1e: darker blue for small text, `/app` redirect, 404 inside the app, game-card skill labels, ACT pre-selected, Science copy audit | Fix #96's review findings if Lane 5 is busy |
+| 5 | L5-solve-1: two-solver work for U90, U99, the U00 strategy units and the Desmos Playbook | Fix #96 (made-up-study notes, stock stems); next units in queue order; #86 and #107 reviews; 167 priority 2 Math specs |
+| 6 | OPS-publish: publish queue (one unit at a time, 10% spot-check, both solvers' work, publish unit) and the fix for lessons locked behind unpublished prerequisites | Recommender ranks Science last when skipped; predictor and the two scores on Progress; #101 from warning to error |
+
+Parked until after Jan 15: #99, #93, #103, #106.
+
 ### Cross-lane requests
 
 Lanes add one line here when they need a change in files another lane owns: `date | from lane | to lane | request | status`.
