@@ -23,13 +23,15 @@ def seconds(attempt, minutes):
     return int(base * EXTENDED) if attempt.extended_time else base
 
 
-def payload(attempt, unit):
-    """The tools for the open section or module `unit`: highlights keyed by passage ref, eliminated by question id."""
+def payload(attempt, unit, question_ids):
+    """The tools for the open section or module `unit`: highlights keyed by passage ref, and eliminations for
+    `question_ids` (the open unit's questions) keyed by question id. Other sections' marks stay stored but aren't sent."""
     tools = attempt.tools or {}
     prefix = f"{unit}:"
+    own = {str(q) for q in question_ids}
     return {
         "highlights": {k[len(prefix):]: v for k, v in (tools.get("highlights") or {}).items() if k.startswith(prefix)},
-        "eliminated": tools.get("eliminated") or {},
+        "eliminated": {k: v for k, v in (tools.get("eliminated") or {}).items() if k in own},
     }
 
 
@@ -80,4 +82,4 @@ def apply(attempt, unit, data, questions, passage_refs):
         raise ValidationError("Unknown tool.")
     attempt.tools = tools
     attempt.save(update_fields=["tools"])
-    return payload(attempt, unit)
+    return payload(attempt, unit, questions)

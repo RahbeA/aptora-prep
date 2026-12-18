@@ -1,0 +1,228 @@
+{
+  "unit_id": "BOTH-MATH-U09",
+  "skill_id": "BOTH-MATH-U09-S02",
+  "lesson_slug": "both-math-conditional-probability",
+  "questions": [
+    {
+      "slug": "both-math-u09-s02-check-row",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Restrict to the 80 annual members; 45 take evening classes: 45/80 = 9/16."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Given the annual plan, the denominator is 80. 45/80 = 9/16."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s02-check-denominators",
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "Given 'plays a sport' divides by all who play a sport; given 'sophomore' divides by all sophomores; a joint 'and' probability divides by all students surveyed."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "P(sophomore given sport) divides by all who play a sport. P(sport given sophomore) divides by all sophomores. The joint P(sophomore and sport) divides by all students surveyed."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s02-check-formula-tap",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "wrong_operation"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "P(A|B) = P(A and B)/P(B) = 0.12/0.4 = 0.3. 0.048 multiplies instead of divides."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "P(A given B) = P(A and B)/P(B) = 0.12/0.4 = 0.3. 0.048 multiplies instead of dividing."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s02-check-cards-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "One novel is gone: 2/10, so (3/11)(2/10) = 3/55",
+        "trap": "with_replacement"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Without replacement the second pick is 2/10, so P = (3/11)(2/10) = 6/110 = 3/55."
+        },
+        "work": "Step 0 is right. Step 1 ignores that one novel is gone: 2 novels of 10 books remain."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Without replacement, the second pick is 2/10, so P = (3/11)(2/10) = 6/110 = 3/55."
+        },
+        "work": "After one novel is taken there are 2 novels among 10 books. The student treated the picks as with replacement."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s02-mastery-online-return",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Among 120 online orders, 24 returned: 24/120 = 1/5."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Given online, denominator is 120. 24/120 = 1/5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s02-mastery-return-online",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Returned orders total 24 + 8 = 32; online share 24/32 = 3/4."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Returned orders total 24 + 8 = 32. 24/32 = 3/4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s02-mastery-kept-store",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Kept: online 120 - 24 = 96, in store 80 - 8 = 72, total 168. In-store fraction 72/168 = 3/7."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Kept: online 120 - 24 = 96, in store 80 - 8 = 72, total 168. 72/168 = 3/7."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s02-mastery-independent",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Independent means P(A|B) = P(A) = 0.5."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "For independent events P(A given B) = P(A) = 0.5. 0.15 is P(A and B)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s02-mastery-drawer",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "(6/14)(5/13) = 30/182 = 15/91."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "(6/14)(5/13) = 30/182 = 15/91. Equivalently C(6,2)/C(14,2) = 15/91."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s02-mastery-formula",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "P(A|B) = 0.1/0.25 = 0.4."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "P(A given B) = 0.1/0.25 = 0.4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s02-mastery-ratio-spr",
+      "key": [
+        "2"
+      ],
+      "solver_a": {
+        "answer": "2",
+        "work": "Online return rate 24/120 = 0.2; in-store 8/80 = 0.1; 0.2/0.1 = 2."
+      },
+      "solver_b": {
+        "answer": "2",
+        "work": "Online return rate 24/120 = 0.2; in-store 8/80 = 0.1. 0.2/0.1 = 2 times as likely."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

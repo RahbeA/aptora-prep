@@ -1,0 +1,240 @@
+{
+  "unit_id": "BOTH-MATH-U10",
+  "skill_id": "BOTH-MATH-U10-S06",
+  "lesson_slug": "both-math-area-and-perimeter",
+  "questions": [
+    {
+      "slug": "both-math-u10-s06-check-triangle",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "(1/2)(9)(6) = 27."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "(1/2)(9)(6) = 27."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s06-check-formulas",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        "work": "Rectangle lw, triangle bh/2, parallelogram bh, trapezoid (b1+b2)h/2. 2l+2w is a perimeter, so it is unused."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        "work": "Rectangle lw, triangle bh/2, parallelogram bh, trapezoid (b1+b2)h/2; 2l+2w is a perimeter."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s06-check-square-tap",
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "wrong_quantity"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "Side 9, so area = 9^2 = 81 (36 is the perimeter)."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "Side 9, so area 9^2 = 81."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s06-check-height-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "The height is the perpendicular distance, 5: 10 x 5 = 50",
+        "trap": "formula_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Use the perpendicular height 5, not the slanted side: 10 x 5 = 50."
+        },
+        "work": "Step 0 is correct. The height must be perpendicular to the base, so the area is 50."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Use the perpendicular height 5: 10 x 5 = 50."
+        },
+        "work": "The slanted side is not the height."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s06-mastery-three-times",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "2(3w + w) = 48 gives w = 6 and l = 18. Area = 108."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "w + 3w = 24 so w = 6, l = 18; area 108."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s06-mastery-trapezoid",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "(7 + 15)/2 x 6 = 11 x 6 = 66."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "(7 + 15)/2 x 6 = 66."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s06-mastery-path",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Outer area 24 x 16 = 384, minus garden 240, gives 144."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Outer 24 x 16 = 384 minus garden 240 = 144."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s06-mastery-right-triangle",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Hypotenuse = sqrt(64 + 225) = 17, so the perimeter is 8 + 15 + 17 = 40."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Hypotenuse sqrt(64 + 225) = 17; 8 + 15 + 17 = 40."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s06-mastery-same-perimeter",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Square side 8, area 64. Rectangle 10 x 6, area 60. 64 - 60 = 4."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Square side 8, area 64; rectangle 10 x 6 = 60; difference 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s06-mastery-coordinates",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Base 8 along the x-axis, height 6, so (1/2)(8)(6) = 24."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Base 8 on the x-axis, height 6: (1/2)(8)(6) = 24."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u10-s06-mastery-perimeter-from-area",
+      "key": [
+        "38"
+      ],
+      "solver_a": {
+        "answer": "38",
+        "work": "Length = 84/7 = 12. Perimeter = 2(12 + 7) = 38."
+      },
+      "solver_b": {
+        "answer": "38",
+        "work": "Length 84/7 = 12; perimeter 2(12 + 7) = 38."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

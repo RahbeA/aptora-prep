@@ -1,0 +1,194 @@
+{
+  "unit_id": "ACT-MATH-U05",
+  "skill_id": "ACT-MATH-U05-S02",
+  "lesson_slug": "act-math-permutations-and-combinations",
+  "questions": [
+    {
+      "slug": "act-math-u05-s02-check-prizes",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Order matters: 10 x 9 x 8 = 720."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Order matters (different prizes): 10 x 9 x 8 = 720. 120 would ignore order."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s02-check-books",
+      "key": [
+        "56"
+      ],
+      "solver_a": {
+        "answer": "56",
+        "work": "Order does not matter: C(8,3) = (8 x 7 x 6)/6 = 56."
+      },
+      "solver_b": {
+        "answer": "56",
+        "work": "Order does not matter: C(8,3) = (8 x 7 x 6)/(3 x 2 x 1) = 56."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s02-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "Medals are ordered: 8 x 7 x 6. A photo group is unordered: (8 x 7 x 6)/3!. Codes with repeats: 8^3. The sum is a distractor."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "Medals are ordered: 8 x 7 x 6. A photo group is unordered: (8 x 7 x 6)/3!. A code with repeats: 8 x 8 x 8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s02-check-songs",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "order_matters"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Order doesn't matter, so divide the 42 ordered pairs by 2: 21."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Order doesn't matter, so divide the 42 ordered pairs by 2: 21."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s02-m-pepper",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "PEPPER has 6 letters with P x3, E x2, R x1: 6!/(3!2!) = 720/12 = 60."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "PEPPER has 6 letters with P three times and E twice: 6!/(3! 2!) = 720/12 = 60."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s02-m-together",
+      "key": [
+        "48"
+      ],
+      "solver_a": {
+        "answer": "48",
+        "work": "Treat Ana+Ben as one block: 4! = 24 arrangements, times 2 internal orders = 48."
+      },
+      "solver_b": {
+        "answer": "48",
+        "work": "Treat Ana and Ben as one block: 4! = 24 arrangements, times 2 orders within the block = 48."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s02-m-triangles",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Any 3 points on a circle form a triangle (none collinear): C(10,3) = 120."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "No three points on a circle are collinear, so C(10,3) = 120 triangles."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s02-m-at-least",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Total C(9,4) = 126; all-adult crews C(5,4) = 5; at least one teen = 121."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "All crews C(9,4) = 126, minus all-adult crews C(5,4) = 5, gives 121."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u05-s02-m-solve-n",
+      "key": [
+        "12"
+      ],
+      "solver_a": {
+        "answer": "12",
+        "work": "n(n - 1) = 132 gives n = 12 (12 x 11 = 132)."
+      },
+      "solver_b": {
+        "answer": "12",
+        "work": "n(n - 1) = 132 and 12 x 11 = 132, so n = 12."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

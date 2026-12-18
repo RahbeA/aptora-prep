@@ -1,0 +1,181 @@
+{
+  "unit_id": "BOTH-MATH-U00",
+  "skill_id": "BOTH-MATH-U00-S02",
+  "lesson_slug": "both-math-solving-one-variable-equations-by-graphing-both-sides",
+  "questions": [
+    {
+      "slug": "both-math-u00-s02-check-order",
+      "key": {
+        "order": [
+          1,
+          3,
+          4,
+          2,
+          0
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            4,
+            2,
+            0
+          ]
+        },
+        "work": "Type left side, type right side, zoom out to see all crossings, click the intersection dots, answer with x-coordinates."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            4,
+            2,
+            0
+          ]
+        },
+        "work": "Type each side, zoom out to see all crossings, click the dots, answer with x-coordinates."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s02-check-radical",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Solution is the x-coordinate of the crossing: x = 3, so {3}."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The solution is the x-coordinate of the crossing, 3 (check: 5-3 = 2 = sqrt(4))."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s02-check-highlight",
+      "key": {
+        "sentences": [
+          3
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "sentences": [
+            3
+          ]
+        },
+        "work": "Solutions are the x-coordinates -1 and 4, not the y-values -3 and 12."
+      },
+      "solver_b": {
+        "answer": {
+          "sentences": [
+            3
+          ]
+        },
+        "work": "The solutions are the x-coordinates -1 and 4, not the y-values -3 and 12."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s02-check-tapfix",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "wrong_quantity"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Solutions of a one-variable equation are the x-coordinates of the crossings."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Solutions of a one-variable equation are the x-coordinates of crossings."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s02-mastery-1",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Squaring gives x^2-8x = 0, x = 0 or 8; x = 0 gives 3 = -3 (extraneous); x = 8 gives 5 = 5."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Squaring gives x^2 - 8x = 0, x = 0 or 8; x = 0 gives 3 = -3 (extraneous); x = 8 gives 5 = 5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s02-mastery-2",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "g(x) = x^3-4x-1: g(-2)=-1, g(-1)=2, g(0)=-1, g(2)=-1, g(3)=14; three sign changes, three real roots."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "g(x)=x^3-4x-1: g(-2)=-1, g(-1)=2, g(0)=-1, g(2)=-1, g(3)=14; three sign changes, so 3 real roots."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s02-mastery-3",
+      "key": [
+        "9"
+      ],
+      "solver_a": {
+        "answer": "9",
+        "work": "x^2+x-90 = 0 = (x+10)(x-9); positive solution 9."
+      },
+      "solver_b": {
+        "answer": "9",
+        "work": "x^2 + x - 90 = 0 = (x+10)(x-9); positive solution 9."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s02-mastery-4",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "2x+1 = x+5 gives x = 4; 2x+1 = -(x+5) gives x = -2; both check, sum 2."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "2x+1 = x+5 gives 4; 2x+1 = -(x+5) gives -2 (x+5 = 3 >= 0, valid); sum 2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s02-mastery-5",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "2^x = 10 - x mixes exponential and linear, not solvable easily by hand; the others are one-step linear."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "2^x = 10 - x mixes exponential and linear and can't be solved neatly by algebra."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

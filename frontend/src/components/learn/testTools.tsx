@@ -5,7 +5,7 @@ import { Eye, EyeOff, Highlighter, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import type { Range3, TestTools, ToolUpdate } from "../../lib/learning";
 import { AnswerChoice } from "../ds/controls";
-import { toggleRanges } from "./testTools.math.ts";
+import { createKeyedSaver, toggleRanges } from "./testTools.math.ts";
 
 export type { Range3 };
 export { toggleRanges };
@@ -144,24 +144,55 @@ export function ChoiceList({ qid, letters, choices, choice, eliminated, onChoose
   );
 }
 
-/** Tool state for one sitting, saved to the server as it changes. */
+const empty = (t?: TestTools): TestTools => ({ highlights: t?.highlights || {}, eliminated: t?.eliminated || {} });
+const applyTool = (t: TestTools, u: ToolUpdate): TestTools =>
+  u.tool === "eliminated"
+    ? { ...t, eliminated: { ...t.eliminated, [String(u.question)]: u.choices } }
+    : { ...t, highlights: { ...t.highlights, [u.passage]: u.ranges } };
+
+/** Put one key (the update's question or passage) back to its value in `from`. */
+function restoreTool(t: TestTools, from: TestTools, u: ToolUpdate): TestTools {
+  if (u.tool === "eliminated") {
+    const k = String(u.question);
+    const { [k]: _drop, ...rest } = t.eliminated;
+    return { ...t, eliminated: k in from.eliminated ? { ...rest, [k]: from.eliminated[k] } : rest };
+  }
+  const { [u.passage]: _drop, ...rest } = t.highlights;
+  return { ...t, highlights: u.passage in from.highlights ? { ...rest, [u.passage]: from.highlights[u.passage] } : rest };
+}
+
+/** Tool state for one sitting, saved to the server as it changes: one save at a time per question or passage,
+ * newest change wins, and a refused save puts that question or passage back to what was last saved. */
 export function useTestTools(initial: TestTools | undefined, send: (u: ToolUpdate) => Promise<unknown>, onError: (msg: string) => void) {
-  const [tools, setTools] = useState<TestTools>(() => ({ highlights: initial?.highlights || {}, eliminated: initial?.eliminated || {} }));
+  const [tools, setTools] = useState<TestTools>(() => empty(initial));
   const seeded = useRef(initial);
+  const confirmed = useRef<TestTools>(empty(initial)); // what the server has
+  const live = useRef({ send, onError });
+  live.current = { send, onError };
   useEffect(() => {
     if (initial && initial !== seeded.current) {
       seeded.current = initial;
-      setTools({ highlights: initial.highlights || {}, eliminated: initial.eliminated || {} });
+      confirmed.current = empty(initial);
+      setTools(empty(initial));
     }
   }, [initial]);
+  const [save] = useState(() =>
+    createKeyedSaver<ToolUpdate>({
+      key: (u) => (u.tool === "eliminated" ? `e:${u.question}` : `h:${u.passage}`),
+      send: (u) => live.current.send(u),
+      saved: (u) => {
+        confirmed.current = applyTool(confirmed.current, u);
+      },
+      failed: (u) => {
+        setTools((t) => restoreTool(t, confirmed.current, u));
+        live.current.onError(u.tool === "eliminated" ? "That elimination didn't save." : "That highlight didn't save.");
+      },
+    }),
+  );
   const update = useCallback((u: ToolUpdate) => {
-    setTools((t) =>
-      u.tool === "eliminated"
-        ? { ...t, eliminated: { ...t.eliminated, [String(u.question)]: u.choices } }
-        : { ...t, highlights: { ...t.highlights, [u.passage]: u.ranges } },
-    );
-    send(u).catch(() => onError(u.tool === "eliminated" ? "That elimination didn't save." : "That highlight didn't save."));
-  }, [send, onError]);
+    setTools((t) => applyTool(t, u));
+    save(u);
+  }, [save]);
   return { tools, update };
 }
 

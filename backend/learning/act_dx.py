@@ -205,6 +205,7 @@ def state_payload(attempt):
         "module": {
             "code": module.code,
             "section": module.section.name,
+            "key": SECTION_KEY.get(module.section.slug, ""),  # the app shows the calculator on "math"
             "stage": module.stage,
             "route": module.route,
             "optional": module.optional,
@@ -212,7 +213,7 @@ def state_payload(attempt):
             "directions": module.directions,
         },
         "extended_time": attempt.extended_time,
-        "tools": test_tools.payload(attempt, module.code) if _started(attempt) else {"highlights": {}, "eliminated": {}},
+        "tools": test_tools.payload(attempt, module.code, [q.id for q in qs]) if _started(attempt) else {"highlights": {}, "eliminated": {}},
         "passages": passages,
         "questions": [_question_public(q, answers.get(q.id), flagged) for q in qs],
         "remaining_seconds": 0 if expired else remaining_seconds(attempt, module),
@@ -330,6 +331,12 @@ def submit_module(attempt, include_science=None, expected=None):
 
     module = _module(form, attempt.current_module)
     code = module.code
+    from learning.services import record_timed_study
+
+    # attempt.time_limit is this module's limit (set in _open_module).
+    record_timed_study(attempt.user, attempt.module_started_at, attempt.time_limit,
+                       Answer.objects.filter(attempt=attempt, question__diagnostic_module=module),
+                       timed_out=_expired(attempt, module))
     served = list(attempt.served_modules)
     if code not in served:
         served.append(code)
@@ -373,7 +380,7 @@ def finish(attempt):
     dx = Diagnostic.from_db()
     responses = _responses(attempt)
     include = "S" in attempt.served_modules
-    scored = dx.score(responses, include_science=include)
+    scored = dx.score(responses, include_science=include, time_multiplier=test_tools.EXTENDED if attempt.extended_time else 1)
     composite = scored.get("composite") or {}
     rng = composite.get("range") or [1, 1]
     results = {

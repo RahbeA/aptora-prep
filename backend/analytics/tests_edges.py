@@ -1,5 +1,4 @@
 """N1-core edge cases: odd event names and props on /api/events/, and the ops Events page's `days`."""
-import unittest
 
 from django.core.cache import cache
 from django.test import TestCase
@@ -26,10 +25,9 @@ class EventEndpointEdgeTests(TestCase):
             self.assertEqual(r.status_code, 400, repr(name))
         self.assertFalse(Event.objects.exists())
 
-    @unittest.expectedFailure
     def test_a_list_or_object_name_is_a_400_not_a_500(self):
-        """BUG: EventView checks `name in SERVER_EVENTS` to pick its error message before checking the type, and a
-        list or dict can't be looked up in a dict, so {"name": ["x"]} raises TypeError (a 500)."""
+        """EventView used to look `name` up in SERVER_EVENTS before checking its type, so {"name": ["x"]} raised
+        TypeError (a 500). Fixed in #80."""
         for name in (["landing_view"], {"a": 1}):
             r = self.post({"name": name})
             self.assertEqual(r.status_code, 400, repr(name))

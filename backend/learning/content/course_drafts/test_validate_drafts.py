@@ -265,8 +265,8 @@ class DraftCorruption(unittest.TestCase):
         src.rename(dst)
         self.assertCaught("belongs in course_drafts/ACT-ENG-U90/")
 
-    # trap codes from another section: a warning with lesson, question, choice and code; the run still passes
-    def test_wrong_test_code_warns_and_still_passes(self):
+    # trap codes from another section: an error with lesson, question, choice and code
+    def test_wrong_test_code_is_an_error(self):
         l = self.load(PLAYBOOK)
         q = next(q for q in l["questions"] if q["kind"] == "mcq" and q.get("trap_codes"))
         k = next(iter(q["trap_codes"]))
@@ -275,11 +275,10 @@ class DraftCorruption(unittest.TestCase):
         d = vd.Drafts(self.tmp)
         with self.run_with_fake_act_code():
             d.run()
-        self.assertEqual(d.errors, [])
         self.assertTrue(any(f"question {q['slug']} choice {k}: trap code {FAKE_ACT_CODE!r}" in w and PLAYBOOK in w
-                            for w in d.warnings), d.warnings)
+                            for w in d.errors), d.errors)
 
-    def test_key_trap_warns(self):
+    def test_key_trap_is_an_error(self):
         l = self.load(PLAYBOOK)
         q = next(q for q in l["questions"] if isinstance(q.get("key"), dict) and q["key"].get("trap"))
         q["key"]["trap"] = FAKE_ACT_CODE
@@ -287,11 +286,10 @@ class DraftCorruption(unittest.TestCase):
         d = vd.Drafts(self.tmp)
         with self.run_with_fake_act_code():
             d.run()
-        self.assertEqual(d.errors, [])
-        self.assertTrue(any(f"question {q['slug']} choice key: trap code {FAKE_ACT_CODE!r}" in w for w in d.warnings),
-                        d.warnings)
+        self.assertTrue(any(f"question {q['slug']} choice key: trap code {FAKE_ACT_CODE!r}" in w for w in d.errors),
+                        d.errors)
 
-    def test_trap_step_warns(self):
+    def test_trap_step_is_an_error(self):
         l = self.load(PLAYBOOK)
         i, st = next((i, st) for i, st in enumerate(l["steps"], 1) if st.get("kind") == "trap")
         st["code"] = FAKE_ACT_CODE
@@ -299,10 +297,9 @@ class DraftCorruption(unittest.TestCase):
         d = vd.Drafts(self.tmp)
         with self.run_with_fake_act_code():
             d.run()
-        self.assertEqual(d.errors, [])
-        self.assertTrue(any(f"step {i} (trap): trap code {FAKE_ACT_CODE!r}" in w for w in d.warnings), d.warnings)
+        self.assertTrue(any(f"step {i} (trap): trap code {FAKE_ACT_CODE!r}" in w for w in d.errors), d.errors)
 
-    def test_main_exits_0_with_warnings(self):
+    def test_main_exits_1_on_a_wrong_section_code(self):
         l = self.load(PLAYBOOK)
         q = next(q for q in l["questions"] if q["kind"] == "mcq" and q.get("trap_codes"))
         q["trap_codes"][next(iter(q["trap_codes"]))] = FAKE_ACT_CODE
@@ -310,13 +307,13 @@ class DraftCorruption(unittest.TestCase):
         out = io.StringIO()
         with self.run_with_fake_act_code(), contextlib.redirect_stdout(out):
             code = vd.main(["--root", str(self.tmp)])
-        self.assertEqual(code, 0)
-        self.assertIn("Warning: trap codes from another section", out.getvalue())
+        self.assertEqual(code, 1)
+        self.assertIn(f"trap code {FAKE_ACT_CODE!r} is for", out.getvalue())
 
 
 class TrapSection(unittest.TestCase):
     """A trap code must fit the lesson's section: its traps.csv row lists the skill, or a skill of the same section
-    on a compatible test. Reported as a warning for now (exit 0)."""
+    on a compatible test. A violation is an error."""
 
     @classmethod
     def setUpClass(cls):
@@ -333,7 +330,7 @@ class TrapSection(unittest.TestCase):
     def setUp(self):
         self.saved = self.d.trap_skills
         self.d.trap_skills = {"math_code": {self.both_math}, "read_code": {self.both_read}, "act_code": {self.act_math}}
-        self.d.warnings = []
+        self.d.errors = []
 
     def tearDown(self):
         self.d.trap_skills = self.saved
@@ -348,8 +345,8 @@ class TrapSection(unittest.TestCase):
     def test_other_section_does_not_fit(self):
         self.assertFalse(self.d.trap_fits("read_code", self.both_math))
         self.d.check_trap_section("L.json question q choice 2", "read_code", self.both_math)
-        self.assertEqual(len(self.d.warnings), 1)
-        w = self.d.warnings[0]
+        self.assertEqual(len(self.d.errors), 1)
+        w = self.d.errors[0]
         for part in ("L.json question q choice 2", "'read_code'", "BOTH-READ", f"not BOTH-MATH ({self.both_math})"):
             self.assertIn(part, w)
 

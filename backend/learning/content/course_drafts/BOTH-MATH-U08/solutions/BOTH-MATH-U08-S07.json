@@ -1,0 +1,227 @@
+{
+  "unit_id": "BOTH-MATH-U08",
+  "skill_id": "BOTH-MATH-U08-S07",
+  "lesson_slug": "both-math-observational-studies-and-experiments",
+  "questions": [
+    {
+      "slug": "both-math-u08-s07-check-design",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Randomly drawing which 20 plots get the food balances other factors between groups, allowing a cause-and-effect conclusion. Choosing the healthiest plots builds in a difference before treatment."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "A cause-and-effect conclusion needs random assignment, and the random draw of 20 of 40 plots gives that. Letting members choose (A) or picking the healthiest plots (D) builds in bias. C has no comparison group at all."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s07-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "correlation_as_cause"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "Random sampling allows generalizing to the population; random assignment allows cause and effect. Sample-only gives a population association; volunteers with assignment give cause for people like them; both give population cause; neither gives an association only among those studied. \"No conclusion\" is left over."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "Random sampling lets results extend to the population, while random assignment allows cause and effect. So random sampling with self-chosen habits gives a population association, random assignment of volunteers gives cause and effect only for people like them, both together give cause and effect in the whole population, and neither gives only an association among those studied. 'No conclusion of any kind' isn't needed since every design supports something."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s07-check-highlight",
+      "key": {
+        "sentences": [
+          1
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "sentences": [
+            1
+          ]
+        },
+        "work": "Placing students in groups by coin flip is random assignment, which is what makes a cause-and-effect conclusion possible. Recruiting volunteers (sentence 0) affects who it generalizes to, not causation."
+      },
+      "solver_b": {
+        "answer": {
+          "sentences": [
+            1
+          ]
+        },
+        "work": "Cause-and-effect conclusions need random assignment to groups, and the \"coin flip\" is exactly that. Sentence 0 (volunteers recruited) limits who the results apply to but doesn't support cause. Sentences 2 and 3 describe the treatment and the result, not how bias was ruled out."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s07-check-spot",
+      "key": {
+        "wrong_step": 3,
+        "fix": "the result applies to students at Ridgeview High",
+        "trap": "wrong_population"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 3,
+          "fix": "The result applies only to students at Ridgeview High."
+        },
+        "work": "Random assignment supports the causal claim in step 1, and the random sample does represent a population, but that population is Ridgeview High students. Extending it to all high school students in the country goes beyond the sample."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 3,
+          "fix": "The sample was drawn only from Ridgeview High, so the result applies to Ridgeview High students, not all high school students in the country."
+        },
+        "work": "Steps 0-1 are right: random assignment supports a causal claim. Step 2 is right too: a random sample represents the population it was drawn from. Step 3 goes past that population, because the students were sampled only from Ridgeview High, so the findings can't be stretched to every student in the country."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s07-m-survey",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "The survey is a random sample of state residents, so it supports a statewide association, but with no random assignment it cannot show that walking lowers stress. Other states lie outside the sampled population."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Random sampling lets the result stand for the state's residents. With no random assignment, though, it shows only an association, not cause. A and C claim causation. B stretches the result to every state, which the sample doesn't cover."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s07-m-trial",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Random assignment of the routines supports causation, but the patients were volunteers, so it applies to patients like those studied. \"Every patient in the country\" overreaches; \"no conclusion\" ignores the random assignment."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Random assignment supports a causal claim, but the patients were volunteers, not a random sample, so it applies only to \"patients like those in the study.\" B undersells the result, because random assignment does let you claim cause. C overgeneralizes to the whole country. D wrongly says volunteering rules out any conclusion."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s07-m-generalize",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Generalizing to the whole school needs participants randomly selected from all its students. More chess club volunteers still represent only chess club members, and letting volunteers choose a method breaks the random assignment."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "To generalize to every student, the sample must be drawn at random from all students, not just chess club volunteers. Doubling the volunteers still samples only the club, and letting people pick methods would also ruin the random assignment."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s07-m-confounding",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Hot, sunny weather is a lurking variable that raises both ice cream sales and sunburns, explaining the correlation. Claiming ice cream causes burns reads causation into observational records."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "This is a correlation with an obvious lurking variable: hot, sunny weather drives both ice cream sales and sunburn. Neither ice cream nor sunburn causes the other, and the data say nothing about sunscreen."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s07-m-gym",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "70% ± 6 gives 64% to 76%, and the random sample was of this gym's members, so the conclusion is limited to them. Town adults weren't sampled, and with no experiment it cannot show joining causes working out."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "A 70% estimate with a 6-point margin gives about 64% to 76%, and a random sample of members supports a claim about the gym's members only. 'All adults in the town' generalizes beyond the population, 'joining makes people' claims causation, and 'exactly 70%' ignores the margin."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s07-m-both",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Random selection from the city's voter list lets results generalize to that list's voters, and random assignment of the reminder type permits a causal claim. So the cause claim holds for the city's registered voters; limiting it to the 400 studied undersells the random sampling, while 'every city' overreaches beyond the sampled population."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Prediction: the 400 were randomly selected from the city's voter list and randomly assigned, so a causal claim generalizes to that population. Random assignment rules out choice 0's 'no cause can be claimed.' Random sampling from the whole list means the result isn't limited to the 400 studied (choice 2). 'Every city' (choice 3) overreaches, since only one city's voters were sampled."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

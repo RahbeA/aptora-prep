@@ -1,0 +1,184 @@
+{
+  "unit_id": "BOTH-MATH-U08",
+  "skill_id": "BOTH-MATH-U08-S06",
+  "lesson_slug": "both-math-sampling-inference-and-margin-of-error",
+  "questions": [
+    {
+      "slug": "both-math-u08-s06-check-majority",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "52% ± 3 gives about 49% to 55%, which includes values below 50%, so a majority is plausible but not certain. \"Definitely\" and \"exactly\" ignore the margin of error."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "52 +/- 3 gives 49% to 55%. That range includes values below 50%, so a majority is plausible but not certain. A treats the estimate as certain and C treats it as exact. D reverses the evidence, since the estimate itself is above 50%."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s06-check-order",
+      "key": {
+        "order": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "trap": "wrong_direction"
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            2,
+            0,
+            3
+          ]
+        },
+        "work": "Margin of error shrinks as sample size grows (about 1/√n), so ordering from largest to smallest sample gives 1,600, 400, 100, 25. Each step quarters n and doubles the margin."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            2,
+            0,
+            3
+          ]
+        },
+        "work": "Margin of error shrinks roughly with 1/sqrt(n), so larger samples have smaller margins: 1,600, then 400, then 100, then 25."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s06-check-count",
+      "key": [
+        "120"
+      ],
+      "solver_a": {
+        "answer": "120",
+        "work": "The sample defect rate is 6/250 = 0.024, and 0.024 · 5,000 = 120. Equivalently 5,000 is 20 times 250, so 6 · 20 = 120."
+      },
+      "solver_b": {
+        "answer": "120",
+        "work": "The sample defect rate is 6/250 = 0.024. Applied to all 5,000 bulbs: 0.024 × 5,000 = 120 defective bulbs."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s06-check-tap",
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "forgot_root"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "Margin of error scales with 1/√n, and √4 = 2, so quadrupling the sample roughly halves it. One fourth would need a sample 16 times as large."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "Margin of error is proportional to 1/sqrt(n), so a sample 4 times as large gives 1/sqrt(4) = one half the margin. 'One fourth' assumes it shrinks in direct proportion to n, and 'one sixteenth' squares it."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s06-m-race",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Ruiz is plausibly 43% to 51% and Okafor 40% to 48%; the intervals overlap heavily, so either could lead. \"Exactly 3 points\" treats the estimates as exact."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "With a ±4 margin, Ruiz could be anywhere from 43% to 51% and Okafor from 40% to 48%, and the ranges overlap, so either could be ahead. 'Certain to win' and 'exactly 3 points' ignore the margin of error. Nothing supports Okafor being more likely to win."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s06-m-online",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "An online vote is a self-selected sample, so those who chose to respond may differ from other visitors. A large count does not fix bias, and margin of error applies only to random samples."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "This is a voluntary-response sample, so the people who chose to vote may differ from typical visitors; large size does not remove that bias. The 'margin of error is tiny' and 'represent everyone' choices wrongly treat sample size as a cure for self-selection."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s06-m-max-count",
+      "key": [
+        "5040",
+        "5,040"
+      ],
+      "solver_a": {
+        "answer": "5040",
+        "work": "Sample percent = 150/600 = 25%, and the upper plausible value is 25% + 3% = 28%. 0.28 · 18,000 = 5,040. Using 25% alone gives 4,500, the estimate, not the largest plausible value."
+      },
+      "solver_b": {
+        "answer": "5040",
+        "work": "150/600 = 25%, and the upper end of the margin of error is 25% + 3% = 28%. 0.28 x 18,000 = 5,040 adults. Using 25% alone (4,500) gives the point estimate, not the largest plausible number."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s06-m-mean",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "The plausible range is 14.2 ± 0.6, from 13.6 to 14.8 meters, and 14.5 lies inside it. 13.5 and 13.4 fall just below 13.6, and 15.0 is above 14.8."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The plausible range is 14.2 +/- 0.6, which runs from 13.6 to 14.8 meters. Only 14.5 falls inside it. 13.5 and 13.4 sit just below the lower end and 15.0 is above the top, so they're traps for anyone who only roughly estimates the interval."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s06-m-shrink",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Margin of error decreases as a random sample grows. Phone-during-work or website sign-ups add bias without shrinking the margin, and decimal places change only reporting."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Margin of error shrinks as a random sample gets bigger, roughly with 1/sqrt(n). Phone-hours and website sign-ups give biased samples but don't make them more precise. Extra decimal places only make the number look precise; the uncertainty doesn't change."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u08-s06-m-scope",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "40% ± 9 gives 31% to 49%, and the sample came only from ninth graders, so the conclusion is limited to Lakeside's ninth graders. Choice 0 wrongly extends it to all Lakeside students."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "40% with a 9-point margin gives about 31% to 49%, and the sample is ninth graders, so the conclusion applies only to Lakeside's ninth graders. 'All Lakeside students' and 'all students' generalize beyond that population, and 'exactly' ignores the margin."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

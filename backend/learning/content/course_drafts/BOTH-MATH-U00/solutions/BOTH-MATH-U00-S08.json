@@ -1,0 +1,203 @@
+{
+  "unit_id": "BOTH-MATH-U00",
+  "skill_id": "BOTH-MATH-U00-S08",
+  "lesson_slug": "both-math-circles-and-their-equations",
+  "questions": [
+    {
+      "slug": "both-math-u00-s08-check-center",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "(x - (-9))^2 + (y - 3)^2: center (-9, 3)."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "(x - (-9))^2 + (y - 3)^2: center (-9, 3)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s08-check-edges",
+      "key": [
+        "25"
+      ],
+      "solver_a": {
+        "answer": "25",
+        "work": "Width 10 and height 10, so r = 5 and r^2 = 25 (center (-1, 2))."
+      },
+      "solver_b": {
+        "answer": "25",
+        "work": "Width 10 (and height 10) gives diameter 10, r = 5, r^2 = 25."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s08-check-parts",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "Right side is r^2; center x-coordinate is h; center-to-point distance is r."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "Right side is r^2; center x is h; distance to circle is r."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s08-check-steps",
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "Type the equation, read the extreme points, compute center and radius, then type standard form and confirm it overlaps."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "Type the equation, read the extreme points, find center and radius, type standard form to check."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s08-mastery-1",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "(x-3)^2 + (y+7)^2 = -42 + 9 + 49 = 16, radius 4."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "(x-3)^2 + (y+7)^2 = -42 + 9 + 49 = 16, r = 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s08-mastery-2",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "(x+6)^2 + (y-1)^2 = 36; center (-6, 1)."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "(x+6)^2 + (y-1)^2 = -1 + 36 + 1 = 36; center (-6, 1)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s08-mastery-3",
+      "key": [
+        "8"
+      ],
+      "solver_a": {
+        "answer": "8",
+        "work": "x^2 + (y-7)^2 = 15 + 49 = 64, radius 8."
+      },
+      "solver_b": {
+        "answer": "8",
+        "work": "x^2 + (y-7)^2 = 15 + 49 = 64, r = 8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s08-mastery-4",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "(4-1)^2 + (2+2)^2 = 9 + 16 = 25. (1,-2) is the center; (6,3) gives 50; (3,3) gives 29."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "(4-1)^2 + (2+2)^2 = 9 + 16 = 25."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u00-s08-mastery-5",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Overlaying the standard-form circle on the original confirms the center and radius you read."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "If the typed circle lands exactly on the original, your center and radius are confirmed."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

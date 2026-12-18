@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 // npx playwright test
-// Starts Django on :8000 (fresh SQLite, Actillion sample puzzle) and Vite on :5173, or reuses servers
+// Starts Django on :8001 (fresh SQLite, Actillion sample puzzle) and Vite on :5173, or reuses servers
 // already running there. Set PYTHON to the Python that has backend/requirements.txt installed.
 // The app specs (act-dx, course-ui) expect a backend with content loaded and DEBUG on; run them
 // against your own dev servers, e.g. `npx playwright test --project=chromium`.
@@ -32,7 +32,7 @@ export default defineConfig({
     { name: "chromebook-chrome", testMatch: chromebook, use: { ...devices["Desktop Chrome"], channel: "chrome", viewport: { width: 1366, height: 768 } } },
   ],
   webServer: [
-    { command: "./e2e/start-backend.sh", url: "http://127.0.0.1:8000/healthz", reuseExistingServer: true, timeout: 60_000 },
+    { command: "./e2e/start-backend.sh", url: "http://127.0.0.1:8001/healthz", reuseExistingServer: true, timeout: 60_000 },
     { command: "npx vite --port 5173 --strictPort", url: "http://localhost:5173/actillion", reuseExistingServer: true, timeout: 60_000 },
   ],
 });
