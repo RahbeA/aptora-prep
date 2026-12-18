@@ -55,6 +55,7 @@ urlpatterns = [
     path("api/learning/", include("learning.urls")),
     path("api/knowledge/", include("knowledge.urls")),
     path("api/family/", include("family.urls")),
+    path("api/billing/", include("billing.urls")),
     path("api/events/", include("analytics.urls")),
     path("api/ops/events/", OpsEventsView.as_view()),
     path("api/ops/", include("ops.urls")),

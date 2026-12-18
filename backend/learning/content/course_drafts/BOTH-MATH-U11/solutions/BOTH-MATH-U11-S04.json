@@ -1,0 +1,228 @@
+{
+  "unit_id": "BOTH-MATH-U11",
+  "skill_id": "BOTH-MATH-U11-S04",
+  "lesson_slug": "both-math-equation-of-a-circle",
+  "questions": [
+    {
+      "slug": "both-math-u11-s04-check-write",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "(x-h)^2 + (y-k)^2 = r^2 with h=6, k=-1, r^2=16."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "(x - h)^2 + (y - k)^2 = r^2 with h = 6, k = -1, r^2 = 16."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s04-check-read",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "Center is (h, k) with signs flipped from the equation, radius is sqrt of the right side: (7,1) r=3; (-8,3) r=2; (0,-6) r=1."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "Center is the opposite sign of the numbers inside; radius is the square root of the right side: 9 -> 3, 4 -> 2, 1 -> 1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s04-check-center-tap",
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "sign_error"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "(x+7) means h = -7 and (y-3) means k = 3, so center (-7, 3); radius sqrt(64) = 8 is right."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "(x + 7) and (y - 3) give center (-7, 3); radius sqrt(64) = 8 is fine."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s04-check-complete-spot",
+      "key": {
+        "wrong_step": 0,
+        "fix": "Add 49 to both sides: (x - 7)^2 + y^2 = 64, so r = 8",
+        "trap": "dropped_term"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 0,
+          "fix": "Add 49 to both sides: (x - 7)^2 + y^2 = 64, so r = 8."
+        },
+        "work": "Completing the square requires adding 49 to both sides; the student added it only on the left. Correct: (x-7)^2 + y^2 = 64, r = 8."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 0,
+          "fix": "Add 49 to both sides: x^2 - 14x + 49 + y^2 = 64, so r = 8"
+        },
+        "work": "Completing the square must add 49 to both sides; the student only added it on the left, which leads to r = sqrt(15) instead of 8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s04-mastery-on-circle",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Center (-6, 3). (-3,7): 3^2 + 4^2 = 25. Others: (-1,8) gives 50, (-6,3) gives 0, (19,3) gives 625."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "(-3+6)^2 + (7-3)^2 = 9 + 16 = 25. (-1,8) gives 50; (-6,3) is the center; (19,3) gives 625."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s04-mastery-through-origin",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "r^2 = (0+5)^2 + (0-12)^2 = 169, center (-5,12) gives (x+5)^2 + (y-12)^2 = 169."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "r^2 = (0+5)^2 + (0-12)^2 = 169, center (-5, 12) gives (x + 5)^2 + (y - 12)^2 = 169."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s04-mastery-general-form",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "(x+7)^2 + (y-1)^2 = 14 + 49 + 1 = 64, so r = 8."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "(x + 7)^2 + (y - 1)^2 = 14 + 49 + 1 = 64, so r = 8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s04-mastery-other-end",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Center (-5, 6) is the midpoint; other end = (2(-5)-(-3), 2(6)-9) = (-7, 3)."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Center (-5, 6) is the midpoint: other end = (2(-5) + 3, 2(6) - 9) = (-7, 3)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s04-mastery-x-intercepts",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Set y = 0: x^2 + 25 = 34, x = ±3, distance 6."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Set y = 0: x^2 + 25 = 34, x = 3 or -3, distance 6."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s04-mastery-diameter-endpoints",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Center = midpoint (-6, 5); diameter = sqrt(36+64) = 10, r = 5, r^2 = 25."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Center = midpoint (-6, 5). Diameter = sqrt(36 + 64) = 10, so r = 5 and r^2 = 25."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s04-mastery-highest-point",
+      "key": [
+        "19"
+      ],
+      "solver_a": {
+        "answer": "19",
+        "work": "Highest point is center y + radius = 8 + 11 = 19."
+      },
+      "solver_b": {
+        "answer": "19",
+        "work": "Center (-1, 8), radius 11; highest point y = 8 + 11 = 19."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

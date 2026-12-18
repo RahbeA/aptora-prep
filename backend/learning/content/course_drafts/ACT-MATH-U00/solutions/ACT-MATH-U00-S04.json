@@ -1,0 +1,188 @@
+{
+  "unit_id": "ACT-MATH-U00",
+  "skill_id": "ACT-MATH-U00-S04",
+  "lesson_slug": "act-math-picking-numbers",
+  "questions": [
+    {
+      "slug": "act-math-u00-s04-check-best-fit",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Variables with expression choices suit picking numbers (e.g. s = 1, r = 4: r^2 - s^2 = 15)."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Variables in the question and answer choices (r and s) are the classic picking-numbers setup."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s04-check-good-picks",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "work": "Percent: start at 100. Avoid 0 and 1 (they make many expressions equal). x is 3 more than y: y = 2, x = 5."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "work": "Percent: start at 100; avoid 0 and 1; x is 3 more than y: y = 2, x = 5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s04-check-spot-percent",
+      "key": {
+        "wrong_step": 2,
+        "fix": "The cut is 25% of the new price: 25% of 120 is 30, so 120 - 30 = 90. The answer is A (0.9p).",
+        "trap": "combined_percents"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "Take 25% of the new price 120: 0.25 x 120 = 30, so 120 - 30 = 90, which matches A (0.9p)."
+        },
+        "work": "The cut applies to the raised price, not the original."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "Cut 25% of the new price 120: 0.25 x 120 = 30, so 120 - 30 = 90; answer A (0.9p)."
+        },
+        "work": "The cut applies to the raised price, not the original."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s04-check-two-match",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "k even -> 3k even -> 3k + 1 odd. k/2 can be even (k = 4); k+2 and k^2 are even."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Try k = 2: k/2 = 1 (odd here but k = 4 gives 2), k + 2 = 4, 3k + 1 = 7, k^2 = 4. Only 3k + 1 is always odd."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s04-mastery-solve-for",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "2y = x - 1, so 4y = 2x - 2."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "x - 1 = 2y, so 4y = 2(x - 1) = 2x - 2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s04-mastery-average",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "a + b = 2m; (2m + 4m)/3 = 2m."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "a + b = 2m, so (2m + 4m)/3 = 2m."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s04-mastery-up-down",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "1.4 x 0.6 = 0.84, so 0.84p."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "1.4 x 0.6 = 0.84, so 0.84p."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s04-mastery-must-be-even",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Even times any integer is even. a+b, b^2 fail when b is odd; a/2 fails for a = 2."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Even times any integer is even, so ab. a + b, b^2 depend on b; a/2 can be odd (a = 2)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u00-s04-mastery-pages",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Dana reads ph + 20; Mira reads 2(ph + 20) = 2ph + 40."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Dana reads ph + 20; Mira reads 2(ph + 20) = 2ph + 40."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

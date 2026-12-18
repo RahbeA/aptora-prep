@@ -79,6 +79,7 @@ PUBLIC_API = {
     "api/auth/password/forgot/", "api/auth/password/reset/check/", "api/auth/password/reset/",
     "api/contact/",
     "api/events/",
+    "api/billing/webhook/",  # Stripe; trusted by signature (billing/views.py WebhookView)
     "api/ops/auth/login/", "api/ops/auth/logout/", "api/ops/auth/invite/",
 }
 # Plain Django views: DRF permissions don't apply, so each is public by design.

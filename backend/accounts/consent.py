@@ -8,6 +8,8 @@ from django.utils import timezone
 from rest_framework import serializers
 from rest_framework.response import Response
 
+from config.parsing import AsciiIntegerField
+
 MIN_AGE = 13
 # Bump when the Terms or Privacy Policy change; keep in step with frontend/src/content/legal.ts.
 TERMS_VERSION = "2026-12-draft"
@@ -28,10 +30,10 @@ def may_be_under_13(month: int, year: int, today=None) -> bool:
 
 
 class BirthSerializer(serializers.Serializer):
-    birth_month = serializers.IntegerField(min_value=1, max_value=12, error_messages={
+    birth_month = AsciiIntegerField(min_value=1, max_value=12, error_messages={
         "required": "Choose your birth month.", "null": "Choose your birth month.", "invalid": "Choose your birth month.",
         "min_value": "Choose your birth month.", "max_value": "Choose your birth month."})
-    birth_year = serializers.IntegerField(error_messages={
+    birth_year = AsciiIntegerField(error_messages={
         "required": "Choose your birth year.", "null": "Choose your birth year.", "invalid": "Choose your birth year."})
 
     def validate_birth_year(self, value):

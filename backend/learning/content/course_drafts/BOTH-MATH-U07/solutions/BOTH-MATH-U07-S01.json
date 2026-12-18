@@ -1,0 +1,228 @@
+{
+  "unit_id": "BOTH-MATH-U07",
+  "skill_id": "BOTH-MATH-U07-S01",
+  "lesson_slug": "both-math-ratios-proportions-scale-drawings-and-variation",
+  "questions": [
+    {
+      "slug": "both-math-u07-s01-check-split",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "60 * 7/12 = 35."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "60/12 = 5 per part, larger share 7 x 5 = 35."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s01-check-flip-tap",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "additive_reasoning"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "$7.50/3 = $2.50 each; 8 * 2.50 = $20.00."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Unit price 7.50/3 = 2.50, times 8 = $20.00."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s01-check-variation",
+      "key": {
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "Direct: y = 3x gives 12. Inverse: xy = 12 gives 3. y = x + 4 (consistent with 6 at x = 2) gives 8."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "Direct: y = 3x gives 12. Inverse: xy = 12 gives 3. y = x + 4 (fits 6 = 2 + 4) gives 8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s01-check-area-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "Areas scale by the square: 12 x 2.5^2 = 12 x 6.25 = 75",
+        "trap": "forgot_square"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Areas scale by the square of the factor: 12 x 2.5^2 = 12 x 6.25 = 75 square inches."
+        },
+        "work": "Lengths scale by 2.5 but areas scale by 2.5^2 = 6.25, so the area is 75 square inches."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Areas scale by the square: 12 x 2.5^2 = 75"
+        },
+        "work": "Lengths scale by 2.5, so areas scale by 6.25: 12 x 6.25 = 75 square inches."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s01-mastery-proportion",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "45/2.5 = 18 pages per minute; 18 * 7 = 126."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "45/2.5 = 18 pages per minute, times 7 = 126."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s01-mastery-inverse",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Worker-hours constant: 6*10 = 60, 60/15 = 4 hours."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Worker-hours 6 x 10 = 60; 60/15 = 4 hours."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s01-mastery-three-part",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Sand is 3 of 10 parts: 1 part = 8 lb, total = 80 lb."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Sand is 3 parts = 24 lb, so 8 lb per part; 10 parts = 80 lb."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s01-mastery-scale-volume",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Volume ratio (3/2)^3 = 27/8; 40 * 27/8 = 135."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Volumes scale by (3/2)^3 = 27/8; 40 x 27/8 = 135."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s01-mastery-direct",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "k = 21/6 = 3.5, y = 3.5*10 = 35."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "k = 21/6 = 3.5; y = 3.5 x 10 = 35."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s01-mastery-blueprint",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "2.5 / 0.25 = 10 quarter-inches, 10 * 3 ft = 30 ft."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "2.5 / 0.25 = 10 quarter-inches, times 3 ft = 30 ft."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s01-mastery-split-spr",
+      "key": [
+        "6"
+      ],
+      "solver_a": {
+        "answer": "6",
+        "work": "Blue is 2/11 of the mix: 33 * 2/11 = 6."
+      },
+      "solver_b": {
+        "answer": "6",
+        "work": "Total parts 11; 33/11 = 3 per part; blue = 2 x 3 = 6."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
