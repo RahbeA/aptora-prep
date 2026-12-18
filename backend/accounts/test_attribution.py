@@ -232,3 +232,41 @@ class SourceForTests(TestCase):
         self.assertEqual(attribution.source_for(self.make()), "direct")
         self.assertEqual(attribution.source_for(User.objects.create_user("old@example.com")), "")
         self.assertEqual(attribution.source_for(None), "")
+
+
+class AnalyticsTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.c = APIClient(enforce_csrf_checks=True)
+        self.c.get("/api/auth/me/")
+
+    def post(self, url, **data):
+        return self.c.post(url, data, format="json", HTTP_X_CSRFTOKEN=self.c.cookies["csrftoken"].value)
+
+    def test_signup_complete_event_carries_signup_source(self):
+        from analytics.models import Event
+
+        self.c.cookies[attribution.COOKIE] = cookie_value(LANDING)
+        self.post("/api/auth/signup/", role="student", first_name="Jordan", email="jordan@example.com", password=STRONG,
+                  grade="11th", agree=True, birth_month=3, birth_year=date.today().year - 16)
+        e = Event.objects.get(name="signup_complete")
+        self.assertEqual((e.user.email, e.role, e.signup_source, e.props), ("jordan@example.com", "student", "tiktok",
+                                                                           {"method": "password", "role": "student"}))
+
+    @override_settings(**FB)
+    def test_google_signup_complete_event(self):
+        from analytics.models import Event
+
+        with mock.patch.object(google, "_decode", return_value=claims()):
+            self.post("/api/auth/google/", id_token="t", role="parent", agree=True, birth_month=3, birth_year=date.today().year - 40)
+            self.post("/api/auth/logout/")
+            self.post("/api/auth/google/", id_token="t")  # signing in again is not a signup
+        e = Event.objects.get(name="signup_complete")
+        self.assertEqual((e.props, e.signup_source), ({"method": "google", "role": "parent"}, "direct"))
+
+    def test_blocked_signup_records_nothing(self):
+        from analytics.models import Event
+
+        self.post("/api/auth/signup/", role="student", first_name="Kid", email="kid@example.com", password=STRONG,
+                  grade="8th", agree=True, birth_month=12, birth_year=date.today().year - 12)
+        self.assertFalse(Event.objects.exists())
