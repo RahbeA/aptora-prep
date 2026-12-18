@@ -10,12 +10,44 @@ from rest_framework.test import APIClient
 from accounts.entitlements import has_pro
 from accounts.models import Profile
 
-from . import gating, stripe_api
-from .models import StripeEvent, Subscription
+from . import cancel, gating, stripe_api
+from .models import EndedSubscription, StripeEvent, Subscription
 
 User = get_user_model()
 SECRET = "whsec_test_123"
 TEST_ENV = {"STRIPE_SECRET_KEY": "sk_test_abc", "STRIPE_WEBHOOK_SECRET": SECRET, "STRIPE_PRICE_PRO": "price_pro"}
+REAL_CALL = stripe_api.call
+
+
+class FakeStripe:
+    """Stands in for stripe_api.call in every test: no request ever leaves the machine.
+    `subs` maps subscription id -> status for the customer; `fail` maps (method, path) -> StripeError."""
+
+    def __init__(self):
+        self.calls, self.subs, self.fail, self.sessions = [], {}, {}, 0
+
+    def __call__(self, method, path, params=None, idempotency_key=None):
+        self.calls.append((method, path, params))
+        if (method, path) in self.fail:
+            raise self.fail[(method, path)]
+        if (method, path) == ("POST", "customers"):
+            return {"id": "cus_new"}
+        if (method, path) == ("POST", "checkout/sessions"):
+            self.sessions += 1
+            return {"id": f"cs_{self.sessions}", "url": f"https://checkout.stripe.com/c/{self.sessions}"}
+        if (method, path) == ("GET", "subscriptions"):
+            return {"data": [{"id": k, "status": v} for k, v in self.subs.items()]}
+        if path.startswith("subscriptions/"):
+            sid = path.split("/", 1)[1]
+            if method == "DELETE":
+                self.subs[sid] = "canceled"
+            return {"id": sid, "status": self.subs.get(sid, "active")}
+        if path.startswith("prices/"):
+            return {"id": "price_pro", "unit_amount": 2500, "currency": "usd", "recurring": {"interval": "month"}}
+        return {}
+
+    def made(self, method, path):
+        return [c for c in self.calls if c[0] == method and c[1] == path]
 
 
 def make_user(email="sam@example.com", role="student", verified=True, founding=False):
@@ -41,9 +73,13 @@ class Base(TestCase):
         env = mock.patch.dict("os.environ", TEST_ENV)
         env.start()
         self.addCleanup(env.stop)
-        for k in ("STRIPE_LIVE_OK",):
+        for k in ("STRIPE_LIVE_OK", "STRIPE_OFFLINE"):
             __import__("os").environ.pop(k, None)
         cache.clear()
+        self.stripe = FakeStripe()
+        patcher = mock.patch.object(stripe_api, "call", self.stripe)
+        patcher.start()
+        self.addCleanup(patcher.stop)
         self.c = APIClient()
         self.user = make_user()
 
@@ -146,13 +182,13 @@ class WebhookTests(Base):
         self.assertEqual(self.hook(sub_event(self.user, livemode=True)).json()["result"], "ignored")
         self.assertFalse(has_pro(self.user))
 
-    def test_unknown_user_and_other_events_are_ignored(self):
-        ev = sub_event(self.user)
-        ev["data"]["object"]["metadata"] = {"user_id": "999999"}
-        ev["data"]["object"]["customer"] = "cus_unknown"
-        self.assertEqual(self.hook(ev).json()["result"], "ignored")
+    def test_other_events_and_ownerless_objects_are_ignored(self):
         self.assertEqual(self.hook({"id": "evt_x", "type": "invoice.paid", "data": {"object": {}}}).json()["result"], "ignored")
+        ev = sub_event(self.user)
+        ev["data"]["object"]["metadata"], ev["data"]["object"]["customer"] = {}, ""
+        self.assertEqual(self.hook(ev).json()["result"], "ignored")
         self.assertFalse(Subscription.objects.exists())
+        self.assertEqual(self.stripe.calls, [])
 
     def test_customer_mismatch_is_ignored(self):
         self.hook(sub_event(self.user, eid="a"))
@@ -173,17 +209,19 @@ class CheckoutTests(Base):
         return self.c.post(url, {}, format="json")
 
     def test_checkout_returns_stripe_url_and_grants_nothing(self):
-        with mock.patch.object(stripe_api, "call", return_value={"url": "https://checkout.stripe.com/c/x"}) as call:
-            res = self.post("/api/billing/checkout/")
+        res = self.post("/api/billing/checkout/")
         self.assertEqual(res.status_code, 200)
-        self.assertEqual(res.json()["url"], "https://checkout.stripe.com/c/x")
-        method, path, params = call.call_args.args
+        self.assertEqual(res.json()["url"], "https://checkout.stripe.com/c/1")
+        method, path, params = self.stripe.calls[-1]
         self.assertEqual((method, path), ("POST", "checkout/sessions"))
         self.assertEqual(params["mode"], "subscription")
         self.assertEqual(params["line_items"][0], {"price": "price_pro", "quantity": 1})
         self.assertEqual(params["subscription_data"]["metadata"]["user_id"], str(self.user.pk))
         self.assertEqual(params["client_reference_id"], str(self.user.pk))
         self.assertTrue(params["success_url"].startswith("https://example.test/app/settings?checkout=success"))
+        self.assertEqual(params["customer"], "cus_new")  # always a customer, never customer_email
+        self.assertNotIn("customer_email", params)
+        self.assertGreaterEqual(params["expires_at"] - time.time(), 30 * 60)
         self.assertFalse(has_pro(self.user))  # only the webhook grants Pro
 
     def test_refuses_non_test_key_unless_live_ok(self):
@@ -194,14 +232,26 @@ class CheckoutTests(Base):
             call.assert_not_called()
         with mock.patch.dict("os.environ", {"STRIPE_SECRET_KEY": "rk_test_abc"}):
             self.assertEqual(self.post("/api/billing/checkout/").status_code, 503)
-        with mock.patch.dict("os.environ", {"STRIPE_SECRET_KEY": "sk_live_abc", "STRIPE_LIVE_OK": "1"}), \
-                mock.patch.object(stripe_api, "call", return_value={"url": "u"}):
+        with mock.patch.dict("os.environ", {"STRIPE_SECRET_KEY": "sk_live_abc", "STRIPE_LIVE_OK": "1"}):
             self.assertEqual(self.post("/api/billing/checkout/").status_code, 200)
+
+    def test_offline_switch_blocks_every_request(self):
+        with mock.patch.dict("os.environ", {"STRIPE_OFFLINE": "1"}), mock.patch("urllib.request.urlopen") as op:
+            with self.assertRaises(stripe_api.StripeError):
+                REAL_CALL("GET", "prices")
+            op.assert_not_called()
+
+    def test_live_ok_must_be_exactly_1(self):
+        for v in (" 1", "1 ", "true", "yes", "01", ""):
+            with mock.patch.dict("os.environ", {"STRIPE_LIVE_OK": v}):
+                self.assertFalse(stripe_api.live_ok(), repr(v))
+        with mock.patch.dict("os.environ", {"STRIPE_LIVE_OK": "1"}):
+            self.assertTrue(stripe_api.live_ok())
 
     def test_low_level_client_refuses_live_key_too(self):
         with mock.patch.dict("os.environ", {"STRIPE_SECRET_KEY": "sk_live_abc"}), mock.patch("urllib.request.urlopen") as op:
             with self.assertRaises(stripe_api.StripeError):
-                stripe_api.call("GET", "prices")
+                REAL_CALL("GET", "prices")
             op.assert_not_called()
 
     def test_not_configured(self):
@@ -222,15 +272,43 @@ class CheckoutTests(Base):
 
     def test_existing_customer_is_reused(self):
         Subscription.objects.create(user=self.user, stripe_customer_id="cus_1", status="canceled")
-        with mock.patch.object(stripe_api, "call", return_value={"url": "u"}) as call:
-            self.post("/api/billing/checkout/")
-        params = call.call_args.args[2]
+        self.post("/api/billing/checkout/")
+        self.assertEqual(self.stripe.made("POST", "customers"), [])
+        params = self.stripe.made("POST", "checkout/sessions")[0][2]
         self.assertEqual(params["customer"], "cus_1")
         self.assertNotIn("customer_email", params)
+
+    def test_customer_is_made_once_with_an_idempotency_key(self):
+        with mock.patch.object(stripe_api, "call", wraps=self.stripe) as call:
+            self.post("/api/billing/checkout/")
+        self.assertEqual(call.call_args_list[0].kwargs["idempotency_key"], f"aptora-customer-{self.user.pk}")
+        self.assertEqual(Subscription.objects.get(user=self.user).stripe_customer_id, "cus_new")
+
+    def test_second_checkout_while_one_is_open_is_refused(self):
+        first = self.post("/api/billing/checkout/")
+        again = self.post("/api/billing/checkout/")
+        self.assertEqual(again.status_code, 409)
+        self.assertEqual(again.json()["code"], "checkout_open")
+        self.assertEqual(again.json()["url"], first.json()["url"])  # the card sends them back to that one
+        self.assertEqual(len(self.stripe.made("POST", "checkout/sessions")), 1)
+        self.assertEqual(len(self.stripe.made("POST", "customers")), 1)
+
+    def test_checkout_can_start_again_after_the_session_expires_or_ends(self):
+        self.post("/api/billing/checkout/")
+        row = Subscription.objects.get(user=self.user)
+        row.checkout_expires_at = row.checkout_expires_at - __import__("datetime").timedelta(minutes=40)
+        row.save()
+        self.assertEqual(self.post("/api/billing/checkout/").status_code, 200)
+        # Stripe's "expired" event also frees it straight away.
+        self.hook({"id": "evt_exp", "type": "checkout.session.expired", "created": int(time.time()),
+                   "data": {"object": {"id": "cs_2", "client_reference_id": str(self.user.pk), "customer": "cus_new"}}})
+        self.assertFalse(Subscription.objects.get(user=self.user).open_checkout())
+        self.assertEqual(self.post("/api/billing/checkout/").status_code, 200)
 
     def test_stripe_failure(self):
         with mock.patch.object(stripe_api, "call", side_effect=stripe_api.StripeError("HTTP 500")):
             self.assertEqual(self.post("/api/billing/checkout/").status_code, 502)
+        self.assertFalse(Subscription.objects.get(user=self.user).open_checkout())
 
     def test_portal(self):
         self.assertEqual(self.post("/api/billing/portal/").status_code, 400)
@@ -246,6 +324,14 @@ class CheckoutTests(Base):
         d = self.c.get("/api/billing/").json()
         self.assertEqual((d["pro"], d["source"], d["cancel_at_period_end"], d["can_manage"]), (True, "stripe", True, True))
         self.assertEqual(d["price"]["amount"], 2500)
+
+    def test_price_is_read_from_stripe_with_a_fallback(self):
+        self.c.force_login(self.user)
+        with mock.patch.object(stripe_api, "call", return_value={"unit_amount": 2900, "currency": "usd", "recurring": {"interval": "month"}}):
+            self.assertEqual(self.c.get("/api/billing/").json()["price"]["amount"], 2900)
+        cache.clear()
+        with mock.patch.object(stripe_api, "call", side_effect=stripe_api.StripeError("x")):
+            self.assertEqual(self.c.get("/api/billing/").json()["price"]["amount"], 2500)
 
 
 class EntitlementTests(Base):
@@ -263,32 +349,255 @@ class EntitlementTests(Base):
         self.assertTrue(gating.may_start_full_test(self.user, 19))
         self.assertTrue(gating.may_open_unit(self.user, True))
 
+    def test_free_sitting_can_always_be_resumed_but_not_restarted(self):
+        self.assertTrue(gating.may_start_full_test(self.user, 0))
+        self.assertTrue(gating.may_start_full_test(self.user, 1, resuming=True))
+        self.assertTrue(gating.may_start_full_test(self.user, 5, resuming=True))
+        self.assertFalse(gating.may_start_full_test(self.user, 1))  # abandoning gives no second sitting
+
+    def test_trialing_is_not_pro_and_past_due_is(self):
+        self.hook(sub_event(self.user, status="trialing"))
+        self.assertFalse(has_pro(self.user))
+        self.hook(sub_event(self.user, status="past_due", eid="evt_2", created=int(time.time()) + 1))
+        self.assertTrue(has_pro(self.user))
+
     def test_anonymous_has_no_pro(self):
         from django.contrib.auth.models import AnonymousUser
 
         self.assertFalse(has_pro(AnonymousUser()))
 
 
-class DeleteAccountTests(Base):
-    def test_deleting_cancels_the_subscription_first(self):
+class CanceledIsFinalTests(Base):
+    def test_deleted_then_updated_in_the_same_second_stays_canceled(self):
+        t = int(time.time())
+        self.hook(sub_event(self.user, eid="a", created=t))
+        self.hook(sub_event(self.user, eid="b", kind="customer.subscription.deleted", status="canceled", created=t))
+        self.assertEqual(self.hook(sub_event(self.user, eid="c", created=t)).json()["result"], "ignored")
+        self.assertFalse(has_pro(self.user))
+        self.assertEqual(Subscription.objects.get(user=self.user).status, "canceled")
+
+    def test_a_later_event_cannot_revive_a_canceled_id_either(self):
+        t = int(time.time())
+        self.hook(sub_event(self.user, eid="a", kind="customer.subscription.deleted", status="canceled", created=t))
+        self.assertEqual(self.hook(sub_event(self.user, eid="b", created=t + 60)).json()["result"], "ignored")
+        self.assertFalse(has_pro(self.user))
+        self.assertTrue(EndedSubscription.objects.filter(stripe_subscription_id="sub_1").exists())
+
+    def test_a_new_subscription_after_a_canceled_one_works(self):
+        t = int(time.time())
+        self.hook(sub_event(self.user, eid="a", kind="customer.subscription.deleted", status="canceled", created=t))
+        ev = sub_event(self.user, eid="b", kind="customer.subscription.created", created=t + 60)
+        ev["data"]["object"]["id"] = "sub_2"
+        self.assertEqual(self.hook(ev).json()["result"], "applied")
+        self.assertTrue(has_pro(self.user))
+
+
+class DuplicateSubscriptionTests(Base):
+    def second(self, eid="evt_2", status="active"):
+        ev = sub_event(self.user, eid=eid, kind="customer.subscription.created", status=status, created=int(time.time()) + 5)
+        ev["data"]["object"]["id"] = "sub_2"
+        return ev
+
+    def test_a_second_active_subscription_is_canceled_and_audited(self):
+        from ops.models import AuditEvent
+
         self.hook(sub_event(self.user))
+        self.assertEqual(self.hook(self.second()).json()["result"], "canceled")
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_2")), 1)
+        row = Subscription.objects.get(user=self.user)
+        self.assertEqual((row.stripe_subscription_id, row.status), ("sub_1", "active"))
+        ev = AuditEvent.objects.get(action="billing.duplicate_canceled")
+        self.assertEqual(ev.after, {"kept": "sub_1", "canceled": "sub_2"})
+        # Its own "deleted" event later is recorded and changes nothing for the kept one.
+        gone = self.second(eid="evt_3", status="canceled")
+        gone["type"] = "customer.subscription.deleted"
+        self.hook(gone)
+        self.assertTrue(has_pro(self.user))
+
+    def test_if_stripe_cannot_cancel_the_duplicate_the_event_is_retried(self):
+        self.hook(sub_event(self.user))
+        self.stripe.fail[("DELETE", "subscriptions/sub_2")] = stripe_api.StripeError("x")
+        res = self.hook(self.second())
+        self.assertEqual(res.status_code, 503)
+        self.assertFalse(StripeEvent.objects.filter(event_id="evt_2").exists())  # Stripe sends it again
+        del self.stripe.fail[("DELETE", "subscriptions/sub_2")]
+        self.assertEqual(self.hook(self.second()).json()["result"], "canceled")
+
+
+class OrphanTests(Base):
+    def test_subscription_for_a_deleted_user_is_canceled(self):
+        from ops.models import AuditEvent
+
+        ev = sub_event(self.user)
+        ev["data"]["object"]["metadata"] = {"user_id": "999999"}
+        self.assertEqual(self.hook(ev).json()["result"], "canceled")
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
+        self.assertTrue(AuditEvent.objects.filter(action="billing.orphan_canceled").exists())
+
+    def test_subscription_for_an_unknown_customer_is_canceled(self):
+        ev = sub_event(self.user, customer="cus_gone")
+        ev["data"]["object"]["metadata"] = {}
+        self.assertEqual(self.hook(ev).json()["result"], "canceled")
+
+    def test_checkout_completed_for_a_deleted_user_cancels_its_subscription(self):
+        obj = {"id": "cs_1", "client_reference_id": "999999", "customer": "cus_x", "subscription": "sub_9", "metadata": {"user_id": "999999"}}
+        res = self.hook({"id": "evt_c", "type": "checkout.session.completed", "created": int(time.time()), "data": {"object": obj}})
+        self.assertEqual(res.json()["result"], "canceled")
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_9")), 1)
+
+    def test_an_orphans_deleted_event_needs_no_call(self):
+        ev = sub_event(self.user, kind="customer.subscription.deleted", status="canceled")
+        ev["data"]["object"]["metadata"] = {"user_id": "999999"}
+        self.assertEqual(self.hook(ev).json()["result"], "ignored")
+        self.assertEqual(self.stripe.calls, [])
+
+
+class StopBillingTests(Base):
+    def setUp(self):
+        super().setUp()
+        self.hook(sub_event(self.user))
+        self.stripe.calls.clear()
+
+    def test_cancels_every_live_subscription_on_the_customer(self):
+        self.stripe.subs = {"sub_1": "active", "sub_2": "past_due", "sub_3": "canceled"}
+        self.assertTrue(cancel.stop_billing(self.user))
+        self.assertEqual(sorted(c[1] for c in self.stripe.calls if c[0] == "DELETE"), ["subscriptions/sub_1", "subscriptions/sub_2"])
+        self.assertFalse(has_pro(self.user))
+
+    def test_leaves_alone_a_subscription_whose_metadata_names_someone_else(self):
+        listed = {"data": [{"id": "sub_1", "status": "active", "metadata": {"user_id": str(self.user.pk)}},
+                           {"id": "sub_x", "status": "active", "metadata": {"user_id": "424242"}}]}
+        with mock.patch.object(stripe_api, "call", side_effect=lambda m, p, *a, **k: listed if p == "subscriptions" else {}) as call:
+            self.assertTrue(cancel.stop_billing(self.user))
+        self.assertNotIn("subscriptions/sub_x", [c.args[1] for c in call.call_args_list])
+
+    def test_already_gone_counts_as_success(self):
+        """404 resource_missing, or an error from Stripe on a subscription that turns out to be canceled."""
+        listed = {"data": [{"id": "sub_1", "status": "active"}, {"id": "sub_2", "status": "active"}]}
+
+        def fake(method, path, params=None, idempotency_key=None):
+            if path == "subscriptions":
+                return listed
+            if path == "subscriptions/sub_1":
+                raise stripe_api.StripeError("HTTP 404", status=404, code="resource_missing")
+            if (method, path) == ("DELETE", "subscriptions/sub_2"):
+                raise stripe_api.StripeError("HTTP 400", status=400)
+            return {"status": "canceled"}
+
+        with mock.patch.object(stripe_api, "call", side_effect=fake):
+            self.assertTrue(cancel.stop_billing(self.user))
+        self.assertEqual(set(EndedSubscription.objects.values_list("stripe_subscription_id", flat=True)), {"sub_1", "sub_2"})
+
+    def test_keeps_going_after_a_failure_and_reports_it(self):
+        self.stripe.subs = {"sub_1": "active", "sub_2": "active"}
+        self.stripe.fail[("DELETE", "subscriptions/sub_1")] = stripe_api.StripeError("timeout")
+        self.assertFalse(cancel.stop_billing(self.user))
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_2")), 1)  # still tried
+        self.assertTrue(has_pro(self.user))  # not marked canceled while one may still charge
+
+    def test_list_failure_is_a_failure(self):
+        self.stripe.fail[("GET", "subscriptions")] = stripe_api.StripeError("timeout")
+        self.assertFalse(cancel.stop_billing(self.user))
+
+    def test_stripe_error_carries_status_and_code(self):
+        import io
+        import urllib.error
+
+        err = urllib.error.HTTPError("u", 404, "nf", {}, io.BytesIO(b'{"error": {"code": "resource_missing", "message": "x"}}'))
+        with mock.patch("urllib.request.urlopen", side_effect=err):
+            with self.assertRaises(stripe_api.StripeError) as ctx:
+                REAL_CALL("DELETE", "subscriptions/sub_1")
+        self.assertEqual((ctx.exception.status, ctx.exception.code), (404, "resource_missing"))
+
+
+class DeleteAccountTests(Base):
+    def setUp(self):
+        super().setUp()
+        self.hook(sub_event(self.user))
+        self.stripe.subs = {"sub_1": "active"}
+        self.stripe.calls.clear()
+
+    def delete(self):
         self.c.force_login(self.user)
-        with mock.patch.object(stripe_api, "call", return_value={}) as call:
-            res = self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json")
-        self.assertEqual(res.status_code, 200)
-        call.assert_called_once_with("DELETE", "subscriptions/sub_1")
+        return self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json")
+
+    def test_deleting_cancels_the_subscription_first(self):
+        self.assertEqual(self.delete().status_code, 200)
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
         self.assertFalse(User.objects.filter(pk=self.user.pk).exists())
 
     def test_deletion_stops_if_stripe_cannot_cancel(self):
-        self.hook(sub_event(self.user))
-        self.c.force_login(self.user)
-        with mock.patch.object(stripe_api, "call", side_effect=stripe_api.StripeError("x")):
-            res = self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json")
+        self.stripe.fail[("DELETE", "subscriptions/sub_1")] = stripe_api.StripeError("x")
+        res = self.delete()
         self.assertEqual(res.status_code, 502)
         self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
 
     def test_no_subscription_no_stripe_call(self):
+        u = make_user("free@example.com")
+        self.c.force_login(u)
+        self.assertEqual(self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json").status_code, 200)
+        self.assertEqual(self.stripe.calls, [])
+
+    def test_deletion_is_blocked_while_a_checkout_is_open(self):
+        u = make_user("new@example.com")
+        self.c.force_login(u)
+        self.assertEqual(self.c.post("/api/billing/checkout/", {}, format="json").status_code, 200)
+        res = self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json")
+        self.assertEqual(res.status_code, 409)
+        self.assertEqual(res.json()["code"], "checkout_pending")
+        self.assertTrue(User.objects.filter(pk=u.pk).exists())
+
+    def test_under_13_closure_cancels_billing_and_open_checkout(self):
+        Subscription.objects.filter(user=self.user).update(checkout_session_id="cs_open", checkout_url="https://checkout.stripe.com/c/x",
+                                                           checkout_expires_at=__import__("django.utils.timezone", fromlist=["now"]).now()
+                                                           + __import__("datetime").timedelta(minutes=20))
+        Profile.objects.filter(user=self.user).update(birth_year=None)
         self.c.force_login(self.user)
-        with mock.patch.object(stripe_api, "call") as call:
-            self.assertEqual(self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json").status_code, 200)
-        call.assert_not_called()
+        with mock.patch("accounts.views.under_13_response", return_value=True):
+            res = self.c.post("/api/auth/details/", {}, format="json")
+        self.assertEqual(res.status_code, 403)
+        self.assertEqual(len(self.stripe.made("POST", "checkout/sessions/cs_open/expire")), 1)
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
+        self.assertFalse(has_pro(self.user))
+
+    def test_under_13_closure_still_closes_if_stripe_fails_and_audits_it(self):
+        from ops.models import AuditEvent
+
+        self.stripe.fail[("DELETE", "subscriptions/sub_1")] = stripe_api.StripeError("x")
+        Profile.objects.filter(user=self.user).update(birth_year=None)
+        self.c.force_login(self.user)
+        with mock.patch("accounts.views.under_13_response", return_value=True):
+            self.assertEqual(self.c.post("/api/auth/details/", {}, format="json").status_code, 403)
+        self.user.refresh_from_db()
+        self.assertFalse(self.user.is_active)
+        self.assertTrue(AuditEvent.objects.filter(action="billing.cancel_failed").exists())
+
+    def test_django_admin_delete_goes_through_the_same_gate(self):
+        from django.contrib import admin as dj_admin
+
+        staff = User.objects.create_superuser("root@example.com", "root@example.com", "Secret-pass-77")
+        self.c.force_login(staff)
+        self.stripe.fail[("DELETE", "subscriptions/sub_1")] = stripe_api.StripeError("x")
+        model_admin = dj_admin.site._registry[User]
+        url = f"/{__import__('django.urls', fromlist=['reverse']).reverse('admin:auth_user_delete', args=[self.user.pk]).lstrip('/')}"
+        self.c.post(url, {"post": "yes"})
+        self.assertTrue(User.objects.filter(pk=self.user.pk).exists())
+        del self.stripe.fail[("DELETE", "subscriptions/sub_1")]
+        self.c.post(url, {"post": "yes"})
+        self.assertFalse(User.objects.filter(pk=self.user.pk).exists())
+        self.assertEqual(type(model_admin).__name__, "BillingSafeUserAdmin")
+
+    def test_any_other_delete_path_still_cancels_through_the_signal(self):
+        self.user.delete()
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
+
+
+class WebhookSizeTests(Base):
+    def test_large_events_up_to_256_kb_are_accepted_and_bigger_are_refused(self):
+        ev = sub_event(self.user)
+        ev["data"]["object"]["padding"] = "x" * 100_000
+        self.assertEqual(self.hook(ev).status_code, 200)
+        self.assertTrue(has_pro(self.user))
+        ev = sub_event(self.user, eid="big")
+        ev["data"]["object"]["padding"] = "x" * 300_000
+        self.assertEqual(self.hook(ev).status_code, 413)

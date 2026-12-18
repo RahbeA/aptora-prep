@@ -21,7 +21,11 @@ TOLERANCE = 300  # seconds a webhook timestamp may differ from now
 
 
 class StripeError(Exception):
-    pass
+    """`status` is the HTTP status (None if Stripe wasn't reached); `code` is Stripe's error code, e.g. resource_missing."""
+
+    def __init__(self, message="", status=None, code=""):
+        super().__init__(message)
+        self.status, self.code = status, code
 
 
 def secret_key():
@@ -33,7 +37,7 @@ def webhook_secret():
 
 
 def live_ok():
-    return os.environ.get("STRIPE_LIVE_OK", "").strip() == "1"
+    return os.environ.get("STRIPE_LIVE_OK") == "1"  # exactly "1": no stripping, no "true"
 
 
 def key_allowed(key=None):
@@ -65,6 +69,8 @@ def call(method, path, params=None, idempotency_key=None):
     key = secret_key()
     if not key_allowed(key):
         raise StripeError("Stripe is not configured for test mode")
+    if os.environ.get("STRIPE_OFFLINE") == "1":  # e2e runs: never send a request to Stripe
+        raise StripeError("STRIPE_OFFLINE is set")
     data = urllib.parse.urlencode(_flatten(params or {})).encode()
     url = API + path
     if method == "GET" and data:
@@ -78,8 +84,14 @@ def call(method, path, params=None, idempotency_key=None):
         with urllib.request.urlopen(req, timeout=20) as resp:  # noqa: S310 (fixed https host)
             return json.loads(resp.read().decode())
     except urllib.error.HTTPError as e:
-        log.error("Stripe %s %s failed: HTTP %s", method, path.split("/")[0], e.code)
-        raise StripeError(f"HTTP {e.code}") from None
+        code = ""
+        try:
+            err = json.loads(e.read().decode()).get("error") or {}
+            code = str(err.get("code") or "")[:64]
+        except (ValueError, AttributeError, OSError):
+            pass
+        log.error("Stripe %s %s failed: HTTP %s %s", method, path.split("/")[0], e.code, code)
+        raise StripeError(f"HTTP {e.code}", status=e.code, code=code) from None
     except (urllib.error.URLError, TimeoutError, ValueError) as e:
         log.error("Stripe %s %s failed: %s", method, path.split("/")[0], type(e).__name__)
         raise StripeError(type(e).__name__) from None

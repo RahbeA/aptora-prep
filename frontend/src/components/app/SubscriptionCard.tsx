@@ -54,6 +54,12 @@ export function SubscriptionCard({ Card }: { Card: (p: { title: string; id?: str
     try {
       window.location.assign((await fn()).url);
     } catch (e) {
+      // A checkout is already open (double click, another tab): go back to that one instead of a new one.
+      const open = e instanceof ApiError && e.status === 409 && e.fields.code === "checkout_open" ? e.fields.url : "";
+      if (open && open.startsWith("https://checkout.stripe.com/")) {
+        window.location.assign(open);
+        return;
+      }
       toast.show({ tone: "dark", text: e instanceof ApiError ? e.message : "Couldn't open the payment page. Try again." });
       setBusy(false);
     }
@@ -73,14 +79,15 @@ export function SubscriptionCard({ Card }: { Card: (p: { title: string; id?: str
           ) : b.pro ? (
             <>
               <p className="text-sm text-slate-600"><strong className="text-navy">Pro, {priceLabel(b)}.</strong>{" "}
-                {b.cancel_at_period_end ? `Cancelled. Pro stays on until ${date(b.current_period_end)}.` : b.current_period_end ? `Renews ${date(b.current_period_end)}.` : ""}</p>
+                {b.cancel_at_period_end ? `Cancelled. Pro stays on until ${date(b.current_period_end)}.` : b.current_period_end ? `Renews ${date(b.current_period_end)}.` : ""}
+                {!b.cancel_at_period_end && ` Your price stays ${priceLabel(b)} while you stay subscribed.`}</p>
               {b.can_manage && <button type="button" disabled={busy} onClick={() => go(billingApi.portal)} className="btn btn-secondary btn-sm">Manage subscription</button>}
             </>
           ) : waiting ? (
             <p role="status" className="text-sm text-slate-600"><strong className="text-navy">Thanks!</strong> Pro turns on as soon as Stripe confirms your payment.</p>
           ) : (
             <>
-              <p className="text-sm text-slate-600"><strong className="text-navy">Free plan.</strong>{b.available ? ` Pro is ${priceLabel(b)}. Cancel any time.` : " Paid plans aren't available yet."}</p>
+              <p className="text-sm text-slate-600"><strong className="text-navy">Free plan.</strong>{b.available ? ` Pro is ${priceLabel(b)}. Cancel any time. Your price stays ${priceLabel(b)} while you stay subscribed.` : " Paid plans aren't available yet."}</p>
               {b.available
                 ? <button type="button" disabled={busy} aria-busy={busy} onClick={() => go(billingApi.checkout)} className="btn btn-primary btn-sm">Upgrade to Pro</button>
                 : <Link to={paths.pricing} className="btn btn-secondary btn-sm">See plans</Link>}

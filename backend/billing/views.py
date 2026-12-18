@@ -1,7 +1,12 @@
+import datetime as dt
 import json
 import logging
+import time
 
 from django.conf import settings
+from django.core.cache import cache
+from django.db import transaction
+from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
 from rest_framework.authentication import SessionAuthentication
@@ -18,6 +23,30 @@ from .models import Subscription
 log = logging.getLogger(__name__)
 OFF = {"detail": "Payments aren't available yet.", "code": "billing_off"}
 FAILED = {"detail": "We couldn't reach the payment service. Please try again.", "code": "billing_error"}
+CHECKOUT_MINUTES = 31  # Stripe's shortest Checkout lifetime is 30 minutes
+WEBHOOK_MAX_BYTES = 256 * 1024  # Stripe events can be larger than the site-wide 16 KB cap
+PRICE_CACHE = "billing:pro_price"
+
+
+def display_price():
+    """The Pro price shown in the app: read from the configured Stripe price (cached for an hour), falling
+    back to the launch price if Stripe can't be asked."""
+    fallback = {"amount": stripe_api.PRO_AMOUNT_CENTS, "currency": "usd", "interval": "month"}
+    if not stripe_api.configured():
+        return fallback
+    cached = cache.get(PRICE_CACHE)
+    if cached:
+        return cached
+    price = fallback
+    try:
+        p = stripe_api.call("GET", f"prices/{stripe_api.pro_price_id()}")
+        if isinstance(p.get("unit_amount"), int):
+            price = {"amount": p["unit_amount"], "currency": str(p.get("currency") or "usd"),
+                     "interval": str((p.get("recurring") or {}).get("interval") or "month")}
+        cache.set(PRICE_CACHE, price, 3600)
+    except stripe_api.StripeError:
+        cache.set(PRICE_CACHE, price, 300)
+    return price
 
 
 def billing_payload(user):
@@ -32,7 +61,7 @@ def billing_payload(user):
         "cancel_at_period_end": bool(sub and sub.cancel_at_period_end),
         "can_manage": bool(sub and sub.stripe_customer_id),
         "available": stripe_api.configured(),
-        "price": {"amount": stripe_api.PRO_AMOUNT_CENTS, "currency": "usd", "interval": "month"},
+        "price": display_price(),
     }
 
 
@@ -64,7 +93,6 @@ class CheckoutView(APIView):
             return Response({"detail": "Verify your email before upgrading."}, status=403)
         if has_pro(user):
             return Response({"detail": "You already have Pro.", "code": "already_pro"}, status=400)
-        sub = Subscription.objects.filter(user=user).first()
         site = settings.SITE_URL
         params = {
             "mode": "subscription",
@@ -75,15 +103,30 @@ class CheckoutView(APIView):
             "success_url": f"{site}/app/settings?checkout=success#subscription",
             "cancel_url": f"{site}/app/settings?checkout=cancel#subscription",
         }
-        if sub and sub.stripe_customer_id:
-            params["customer"] = sub.stripe_customer_id
-        else:
-            params["customer_email"] = user.email
-        try:
-            params["line_items"][0]["price"] = stripe_api.pro_price_id()
-            session = stripe_api.call("POST", "checkout/sessions", params)
-        except stripe_api.StripeError:
-            return Response(FAILED, status=502)
+        with transaction.atomic():
+            # The row lock makes a double click or a second tab wait here, then see the open session.
+            sub, _ = Subscription.objects.select_for_update().get_or_create(user=user)
+            if sub.open_checkout():
+                return Response({"detail": "You already have a checkout open. Finish paying there, or try again "
+                                           "once it expires.", "code": "checkout_open", "url": sub.checkout_url}, status=409)
+            try:
+                if not sub.stripe_customer_id:
+                    # One Stripe customer per user, made before Checkout and always passed to it, so two
+                    # Checkouts can never make two customers.
+                    customer = stripe_api.call("POST", "customers", {"email": user.email, "metadata": {"user_id": str(user.pk)}},
+                                               idempotency_key=f"aptora-customer-{user.pk}")
+                    sub.stripe_customer_id = str(customer["id"])[:64]
+                    sub.save(update_fields=["stripe_customer_id", "updated_at"])
+                params["customer"] = sub.stripe_customer_id
+                params["expires_at"] = int(time.time()) + CHECKOUT_MINUTES * 60
+                params["line_items"][0]["price"] = stripe_api.pro_price_id()
+                session = stripe_api.call("POST", "checkout/sessions", params)
+            except (stripe_api.StripeError, KeyError, TypeError):
+                return Response(FAILED, status=502)
+            sub.checkout_session_id = str(session.get("id") or "")[:80]
+            sub.checkout_url = str(session.get("url") or "")
+            sub.checkout_expires_at = timezone.now() + dt.timedelta(minutes=CHECKOUT_MINUTES)
+            sub.save(update_fields=["checkout_session_id", "checkout_url", "checkout_expires_at", "updated_at"])
         return Response({"url": session.get("url")})
 
 
@@ -98,6 +141,7 @@ class PortalView(APIView):
     def post(self, request):
         if not stripe_api.configured():
             return Response(OFF, status=503)
+        # The user's own row: the customer whose subscription is live, which is the one Checkout used.
         sub = Subscription.objects.filter(user=request.user).exclude(stripe_customer_id="").first()
         if not sub:
             return Response({"detail": "There's no subscription to manage."}, status=400)
@@ -119,7 +163,16 @@ class WebhookView(APIView):
 
     def post(self, request):
         secret = stripe_api.webhook_secret()
-        payload = request.body
+        try:
+            size = int(request.META.get("CONTENT_LENGTH") or 0)
+        except ValueError:
+            size = 0
+        if size > WEBHOOK_MAX_BYTES:
+            return Response({"detail": "Payload too large."}, status=413)
+        # Read the stream directly: request.body enforces the site-wide 16 KB DATA_UPLOAD_MAX_MEMORY_SIZE.
+        payload = request._request.read(WEBHOOK_MAX_BYTES + 1)
+        if len(payload) > WEBHOOK_MAX_BYTES:
+            return Response({"detail": "Payload too large."}, status=413)
         if not secret or not stripe_api.verify_signature(payload, request.headers.get("Stripe-Signature", ""), secret):
             return Response({"detail": "Invalid signature."}, status=400)
         try:
@@ -128,4 +181,7 @@ class WebhookView(APIView):
             return Response({"detail": "Invalid payload."}, status=400)
         if not isinstance(event, dict):
             return Response({"detail": "Invalid payload."}, status=400)
-        return Response({"result": webhooks.handle(event)})
+        try:
+            return Response({"result": webhooks.handle(event)})
+        except webhooks.MustRetry:
+            return Response({"detail": "Try again later."}, status=503)  # nothing saved; Stripe retries
