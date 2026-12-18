@@ -1,0 +1,532 @@
+{
+  "slug": "act-math-geometric-transformations",
+  "title": "Geometric transformations",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U04",
+  "skill_ids": [
+    "ACT-MATH-U04-S02"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-geometry-lab"
+  ],
+  "videos": [
+    "ACT-MATH-U04-S02-EXP-01",
+    "ACT-MATH-U04-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Reflecting over the x-axis changes y.",
+      "code": "wrong_axis",
+      "body": "A reflection over the x-axis flips a point up or down, so its y-coordinate changes sign and its x-coordinate stays. Students often change the coordinate whose letter matches the axis.",
+      "wrong": [
+        {
+          "m": "(3, -5) over the x-axis"
+        },
+        {
+          "m": "(-3, -5)",
+          "note": "x changed; that's the y-axis reflection"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "(3, 5)",
+          "note": "the point moves across the x-axis, so y flips"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Over the x-axis",
+          "d": "(x, y) to (x, -y)"
+        },
+        {
+          "t": "Over the y-axis",
+          "d": "(x, y) to (-x, y)"
+        },
+        {
+          "t": "Check",
+          "d": "sketch the point; the mirror line should sit halfway between it and its image"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Four moves and their rules.",
+      "body": [
+        "**Translation:** slide every point the same way. Right a and up b: (x, y) to (x + a, y + b).",
+        "**Reflection:** flip over a line. x-axis: (x, -y). y-axis: (-x, y). Line y = x: (y, x). Line y = -x: (-y, -x).",
+        "**Rotation about the origin:** 90° counterclockwise: (-y, x). 180°: (-x, -y). 90° clockwise: (y, -x).",
+        "**Dilation:** scale distances from a center by k. About the origin: (kx, ky). Lengths multiply by k and areas by k squared. Translations, reflections and rotations keep size and shape; a dilation keeps shape only."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Move",
+            "Rule",
+            "(4, 1) becomes"
+          ],
+          "rows": [
+            [
+              "reflect over x-axis",
+              "(x, -y)",
+              "(4, -1)"
+            ],
+            [
+              "reflect over y-axis",
+              "(-x, y)",
+              "(-4, 1)"
+            ],
+            [
+              "rotate 90° counterclockwise",
+              "(-y, x)",
+              "(-1, 4)"
+            ],
+            [
+              "rotate 180°",
+              "(-x, -y)",
+              "(-4, -1)"
+            ],
+            [
+              "dilate by 3 from origin",
+              "(3x, 3y)",
+              "(12, 3)"
+            ]
+          ]
+        }
+      },
+      "aside": "If you forget a rotation rule, rotate the point (1, 0) in your head: 90° counterclockwise sends it to (0, 1). The rule that does that is (-y, x)."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Geometric transformations",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U04-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Translation: add to x and y.",
+        "Reflections: x-axis flips y; y-axis flips x; y = x swaps.",
+        "Rotations: 90° counterclockwise (-y, x); 180° (-x, -y).",
+        "Dilation by k: lengths times k, areas times k squared.",
+        "Test a rule on (1, 0) when unsure."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Reflect over the y-axis.",
+      "setup": {
+        "quote": "Point (3, -5) is reflected over the y-axis. What are the coordinates of its image?\nA. (3, 5)\nB. (-3, 5)\nC. (-3, -5)\nD. (-5, 3)"
+      },
+      "steps": [
+        {
+          "t": "Rule.",
+          "m": "over the y-axis: (x, y) to (-x, y)"
+        },
+        {
+          "t": "Apply.",
+          "m": "(3, -5) to (-3, -5)"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A reflects over the x-axis. B changes both signs, a 180° rotation. D swaps and changes a sign."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Rotate 90° counterclockwise.",
+      "setup": {
+        "quote": "Point (4, 1) is rotated 90° counterclockwise about the origin. What are the coordinates of its image?\nA. (-1, 4)\nB. (1, -4)\nC. (-4, -1)\nD. (4, -1)"
+      },
+      "steps": [
+        {
+          "t": "Rule.",
+          "m": "90° counterclockwise: (x, y) to (-y, x)"
+        },
+        {
+          "t": "Apply.",
+          "m": "(4, 1) to (-1, 4)"
+        },
+        {
+          "t": "Sense check.",
+          "m": "a point in quadrant I turns a quarter left into quadrant II"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "B is the clockwise rotation. C is 180°. D reflects over the x-axis."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Geometric transformations: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U04-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Point (2, 3) is reflected over the y-axis, then translated 4 units down.",
+        "Reflect: (-2, 3).",
+        "Translate down 4: (-2, -1).",
+        "Order matters: doing them the other way gives the same here, but not for every pair of moves."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u04-s02-check-translate"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u04-s02-check-area"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u04-s02-check-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u04-s02-check-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Transformations check",
+      "skills": [
+        "ACT-MATH-U04-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Geometric transformations",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Translate",
+              "d": "(x + a, y + b)",
+              "ex": "5 left, 4 up: (x - 5, y + 4)"
+            },
+            {
+              "t": "Reflect",
+              "d": "x-axis (x, -y); y-axis (-x, y); y = x (y, x)"
+            },
+            {
+              "t": "Rotate",
+              "d": "90° ccw (-y, x); 180° (-x, -y); 90° cw (y, -x)"
+            },
+            {
+              "t": "Dilate",
+              "d": "about origin (kx, ky)",
+              "ex": "area times k squared"
+            },
+            {
+              "t": "Other center",
+              "d": "scale the offset from the center, then add the center back"
+            },
+            {
+              "t": "Congruent",
+              "d": "translations, reflections, rotations; not dilations"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s02-check-translate",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Point P(2, -3) slides 5 units left, then 4 units up. What are the coordinates of the image of P?",
+      "choices": [
+        "(7, 1)",
+        "(-3, 1)",
+        "(-3, -7)",
+        "(6, 2)"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "sign_error",
+        "3": "wrong_axis"
+      },
+      "explanation": "Left 5 subtracts 5 from x: 2 - 5 = -3. Up 4 adds 4 to y: -3 + 4 = 1.",
+      "feedback": {
+        "0": "Moving left subtracts from x.",
+        "2": "Moving up adds to y.",
+        "3": "This adds 4 to x and 5 to y, mixing up the directions."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s02-check-area",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A square with side length 4 is dilated by a scale factor of 2.5. What is the area of the image?",
+      "explanation": "Each side becomes 4 x 2.5 = 10, so the area is 10 x 10 = 100. Check: the original area 16 times 2.5 squared (6.25) is 100.",
+      "spr_answers": [
+        "100"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s02-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "Point (1, 4) is reflected over the x-axis and then translated 3 units to the right. A student found the image. Which step has the first mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "(1, 4): reflect over the x-axis, then 3 units right"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Reflect over the x-axis.",
+            "m": "(1, -4)"
+          },
+          {
+            "t": "Translate 3 units right.",
+            "m": "(1, -4 + 3) = (1, -1)"
+          },
+          {
+            "t": "Image.",
+            "m": "(1, -1)"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Moving right changes x: (1 + 3, -4) = (4, -4).",
+        "trap": "wrong_axis"
+      },
+      "explanation": "Step 0 is right. Step 1 adds the 3 to y, which would move the point up, not right."
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s02-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each transformation to its rule for a point (x, y).",
+      "data": {
+        "left": [
+          "reflection over the x-axis",
+          "reflection over the y-axis",
+          "rotation of 180° about the origin",
+          "reflection over the line y = x"
+        ],
+        "right": [
+          "(-x, y)",
+          "(y, x)",
+          "(x, -y)",
+          "(-x, -y)"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "trap": "wrong_axis"
+      },
+      "explanation": "The x-axis reflection flips y; the y-axis reflection flips x; 180° flips both; y = x swaps the coordinates."
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s02-mastery-clockwise",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Point (-2, 5) is rotated 90° clockwise about the origin. What are the coordinates of its image?",
+      "choices": [
+        "(-5, -2)",
+        "(2, -5)",
+        "(5, 2)",
+        "(5, -2)"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_axis",
+        "1": "wrong_angle",
+        "3": "sign_error"
+      },
+      "explanation": "90° clockwise: (x, y) to (y, -x). For (-2, 5): (5, -(-2)) = (5, 2). A point in quadrant II turns a quarter right into quadrant I.",
+      "feedback": {
+        "0": "This is the counterclockwise rotation.",
+        "1": "This is the 180° rotation.",
+        "3": "-x for x = -2 is +2, not -2."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s02-mastery-congruent",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which transformation does NOT always produce an image congruent to the original figure?",
+      "choices": [
+        "A translation 6 units up",
+        "A reflection over the line y = x",
+        "A rotation of 90° about the origin",
+        "A dilation with scale factor 3"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_feature",
+        "1": "wrong_feature",
+        "2": "wrong_feature"
+      },
+      "explanation": "Translations, reflections and rotations keep every length, so the image is congruent. A dilation by 3 triples every length, so the image is similar but not congruent.",
+      "feedback": {
+        "0": "Sliding a figure doesn't change its size.",
+        "1": "Flipping a figure doesn't change its size.",
+        "2": "Turning a figure doesn't change its size."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s02-mastery-center",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "A dilation centered at (1, 1) with a scale factor of 2 is applied to the point (4, 3). What are the coordinates of the image?",
+      "choices": [
+        "(8, 6)",
+        "(7, 5)",
+        "(6, 4)",
+        "(5, 4)"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_feature",
+        "2": "partial_step",
+        "3": "arithmetic_error"
+      },
+      "explanation": "From the center (1, 1) to (4, 3) is 3 right and 2 up. Doubling gives 6 right and 4 up, so the image is (1 + 6, 1 + 4) = (7, 5).",
+      "feedback": {
+        "0": "This dilates about the origin instead of (1, 1).",
+        "2": "This doubles the offset but doesn't add the center back.",
+        "3": "This adds the center to the point without scaling."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s02-mastery-which",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "A transformation maps A(1, 2) to A'(-2, -1) and B(3, 1) to B'(-1, -3). Which single transformation could it be?",
+      "choices": [
+        "A reflection over the line y = -x",
+        "A translation 3 units left and 3 units down",
+        "A rotation of 180° about the origin",
+        "A reflection over the line y = x"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "partial_check",
+        "2": "wrong_angle",
+        "3": "sign_error"
+      },
+      "explanation": "Reflection over y = -x sends (x, y) to (-y, -x): A(1, 2) to (-2, -1) and B(3, 1) to (-1, -3). Both match.",
+      "feedback": {
+        "1": "This works for A but sends B to (0, -2), not (-1, -3).",
+        "2": "This sends A to (-1, -2).",
+        "3": "This sends A to (2, 1)."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s02-mastery-half",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A triangle with an area of 12 square units is dilated by a scale factor of 1/2. What is the area of the image, in square units?",
+      "explanation": "Areas scale by the square of the scale factor: 12 x (1/2)^2 = 12 x 1/4 = 3.",
+      "spr_answers": [
+        "3"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Reflect over the x-axis",
+      "back": "(x, y) to (x, -y)"
+    },
+    {
+      "front": "Reflect over the y-axis",
+      "back": "(x, y) to (-x, y)"
+    },
+    {
+      "front": "Rotate 90° counterclockwise about the origin",
+      "back": "(x, y) to (-y, x)"
+    },
+    {
+      "front": "Rotate 180° about the origin",
+      "back": "(x, y) to (-x, -y)"
+    },
+    {
+      "front": "Dilation by k",
+      "back": "Lengths times k, areas times k squared."
+    }
+  ]
+}
