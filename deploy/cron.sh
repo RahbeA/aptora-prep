@@ -23,10 +23,10 @@ fi
 
 # New code on an old schema would fail halfway through. Wait for the web deploy to migrate.
 # `migrate --check` exits 1 both for unapplied migrations and for errors (e.g. the database is down), so
-# its own output is printed to tell them apart.
-if ! out=$(python manage.py migrate --check 2>&1); then
-  echo "CRON ERROR: 'manage.py migrate --check' failed, so '$JOB' was skipped. Its output:" >&2
-  printf '%s\n' "$out" | tail -20 >&2
+# its own output is printed to tell them apart; --plan makes it name the pending migrations.
+if ! out=$(python manage.py migrate --check --plan 2>&1); then
+  echo "CRON ERROR: 'manage.py migrate --check --plan' failed, so '$JOB' was skipped. Its output:" >&2
+  printf '%s\n' "$out" | grep -v '^ ' | tail -20 >&2  # unindented lines: migration names, or the error itself
   exit 1
 fi
 

@@ -87,7 +87,7 @@ class ActillionCronKeeps21Days(TestCase):
 class CronScriptTests(SimpleTestCase):
     """deploy/cron.sh with a fake `python` that logs each manage.py call."""
 
-    def run_cron(self, job, fail=(), env=None):
+    def run_cron(self, job, fail=(), env=None, say=""):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             log = tmp / "calls.log"
@@ -97,7 +97,7 @@ class CronScriptTests(SimpleTestCase):
                 "#!/bin/sh\n"
                 f'echo "$*" >> "{log}"\n'
                 'case " $* " in\n'
-                + "".join(f'  *" {f} "*) echo "fake failure: {f}" >&2; exit 1 ;;\n' for f in fail)
+                + "".join(f'  *" {f} "*) printf "{say}"; echo "fake failure: {f}" >&2; exit 1 ;;\n' for f in fail)
                 + "esac\nexit 0\n"
             )
             fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
@@ -110,7 +110,7 @@ class CronScriptTests(SimpleTestCase):
     def test_digests(self):
         r, calls = self.run_cron("digests")
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(calls, ["manage.py migrate --check", "manage.py run_cron digests"])
+        self.assertEqual(calls, ["manage.py migrate --check --plan", "manage.py run_cron digests"])
 
     def test_actillion(self):
         r, calls = self.run_cron("actillion")
@@ -120,9 +120,15 @@ class CronScriptTests(SimpleTestCase):
     def test_failed_migrate_check_stops_the_job_and_shows_why(self):
         r, calls = self.run_cron("digests", fail=["--check"])
         self.assertEqual(r.returncode, 1)
-        self.assertEqual(calls, ["manage.py migrate --check"])
-        self.assertIn("migrate --check' failed", r.stderr)
+        self.assertEqual(calls, ["manage.py migrate --check --plan"])
+        self.assertIn("migrate --check --plan' failed", r.stderr)
         self.assertIn("fake failure: --check", r.stderr)  # the real reason is shown
+
+    def test_pending_migrations_are_named_without_their_operations(self):
+        plan = "Planned operations:\\nlearning.0019_new_thing\\n    Add field x to answer\\n"
+        r, _ = self.run_cron("digests", fail=["--check"], say=plan)
+        self.assertIn("learning.0019_new_thing", r.stderr)
+        self.assertNotIn("Add field x", r.stderr)
 
     def test_cutover_hold_skips_everything(self):
         r, calls = self.run_cron("digests", env={"CUTOVER_HOLD": "1"})
@@ -199,12 +205,81 @@ class DigestEmailFailureTests(FamilyBase):
         self.assertEqual(DigestLog.objects.count(), 1)
 
     def test_an_email_that_does_not_go_out_is_retried_next_run(self):
-        with mock.patch("family.emails.send_mail", return_value=0):
-            self.assertIn("Sent 0 email(s).", self.run_digests())
+        with mock.patch("family.emails.send_mail", return_value=0), self.assertRaises(CommandError):
+            self.run_digests()
         self.assertEqual(DigestLog.objects.count(), 0)  # claim released
-        with mock.patch("family.emails.send_mail", side_effect=OSError("smtp down")):
-            self.assertIn("Sent 0 email(s).", self.run_digests())
+        with mock.patch("family.emails.send_mail", side_effect=OSError("smtp down")), self.assertRaises(CommandError):
+            self.run_digests()
         self.assertEqual(DigestLog.objects.count(), 0)
         self.assertIn("Sent 1 email(s).", self.run_digests())
         self.assertEqual(DigestLog.objects.count(), 1)
         self.assertIn("Sent 0 email(s).", self.run_digests())  # and only once
+
+
+class DigestCatchUpTests(FamilyBase):
+    """A day where every send fails is not lost: the next days catch up, and the failed run is marked failed."""
+
+    def setUp(self):
+        super().setUp()
+        self.connect(share={"time": True, "progress": True, "tests": True, "goals": True, "attention": True})
+        self.as_(self.parent)
+        self.post("/api/auth/prefs/", n_weekly=True, n_monthly=True, n_streak_broken=True)
+        type(self.student).objects.filter(pk=self.student.pk).update(
+            date_joined=dt.datetime(2000, 1, 1, tzinfo=dt.timezone.utc))
+        mail.outbox.clear()
+
+    def run_on(self, day, fail=False):
+        out = io.StringIO()
+        if fail:
+            with mock.patch("family.emails.send_mail", return_value=0), self.assertRaises(CommandError):
+                call_command("send_digests", date=day.isoformat(), stdout=out)
+        else:
+            call_command("send_digests", date=day.isoformat(), stdout=out)
+        return out.getvalue()
+
+    def subjects(self, word):
+        return [m.subject for m in mail.outbox if word in m.subject]
+
+    def test_failed_sunday_is_caught_up_on_monday_and_the_run_is_marked_failed(self):
+        sunday = dt.date(2027, 8, 1)
+        DailyActivity.objects.update_or_create(user=self.student, date=sunday - dt.timedelta(days=2), defaults={"seconds": 900})
+        self.run_on(sunday, fail=True)
+        run = JobRun.objects.filter(job="send_digests").latest("started_at")
+        self.assertFalse(run.ok)
+        self.assertIn("not sent", run.output)
+        self.run_on(sunday + dt.timedelta(days=1))
+        self.assertEqual(len(self.subjects("Weekly Aptora report")), 1)
+        self.assertEqual(DigestLog.objects.get(kind__startswith="weekly:").period, "2027-07-26")
+        self.assertTrue(JobRun.objects.filter(job="send_digests").latest("started_at").ok)
+        self.run_on(sunday + dt.timedelta(days=2))
+        self.assertEqual(len(self.subjects("Weekly Aptora report")), 1)
+
+    def test_a_sent_sunday_is_not_sent_again_on_monday(self):
+        sunday = dt.date(2027, 8, 1)
+        DailyActivity.objects.update_or_create(user=self.student, date=sunday - dt.timedelta(days=2), defaults={"seconds": 900})
+        self.run_on(sunday)
+        self.run_on(sunday + dt.timedelta(days=1))
+        self.assertEqual(len(self.subjects("Weekly Aptora report")), 1)
+
+    def test_monthly_report_is_caught_up_on_days_2_and_3_only(self):
+        first = dt.date(2027, 9, 1)
+        DailyActivity.objects.update_or_create(user=self.student, date=first - dt.timedelta(days=5), defaults={"seconds": 900})
+        self.run_on(first, fail=True)
+        self.run_on(first + dt.timedelta(days=1), fail=True)
+        self.run_on(first + dt.timedelta(days=2))
+        self.assertEqual(len(self.subjects("Monthly Aptora report")), 1)
+        self.assertEqual(DigestLog.objects.get(kind__startswith="monthly:").period, "2027-08-01")
+        DigestLog.objects.filter(kind__startswith="monthly:").delete()
+        self.run_on(first + dt.timedelta(days=3))
+        self.assertEqual(len(self.subjects("Monthly Aptora report")), 1)  # day 4 is past the window
+
+    def test_streak_alert_is_caught_up_at_a_four_day_gap_only(self):
+        day = dt.date(2027, 8, 10)  # a Tuesday: no weekly or monthly noise
+        DailyActivity.objects.filter(user=self.student).delete()
+        DailyActivity.objects.create(user=self.student, date=day - dt.timedelta(days=3), seconds=900)
+        self.run_on(day, fail=True)
+        self.run_on(day + dt.timedelta(days=1))
+        self.assertEqual(len(self.subjects("hasn't studied")), 1)
+        DigestLog.objects.filter(kind__startswith="streak:").delete()
+        self.run_on(day + dt.timedelta(days=2))
+        self.assertEqual(len(self.subjects("hasn't studied")), 1)  # a 5-day gap is past the window
