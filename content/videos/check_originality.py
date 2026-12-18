@@ -88,7 +88,7 @@ def scan(paths):
         name = Path(p).name
         text = Path(p).read_text(encoding="utf-8")
         if name.endswith(".json"):
-            text = json.dumps(json.loads(text), ensure_ascii=False)
+            text = "\n".join(json_strings(json.loads(text)))
         for e in sorted(equations(text)):
             if e in c_math:
                 hits.append((name, "equation", e))
@@ -96,6 +96,19 @@ def scan(paths):
             if not set(g.split()) <= STOCK:
                 hits.append((name, "8-gram", g))
     return hits
+
+
+def json_strings(o):
+    """The text a student reads in a lesson file: string values only, no field names or trap-code maps."""
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k not in ("trap_codes", "trap", "kind", "slug", "skill_id", "secondary_skill_ids", "test_format"):
+                yield from json_strings(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from json_strings(v)
+    elif isinstance(o, str):
+        yield o
 
 
 def norm_math_words(s):

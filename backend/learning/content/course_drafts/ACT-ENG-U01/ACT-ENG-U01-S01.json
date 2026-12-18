@@ -1,0 +1,616 @@
+{
+  "slug": "act-eng-relevance-keeping-adding-or-deleting-a-sentence",
+  "title": "Relevance: keeping, adding or deleting a sentence",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U01",
+  "skill_ids": [
+    "ACT-ENG-U01-S01"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-essay-editor"
+  ],
+  "videos": [
+    "ACT-ENG-U01-S01-EXP-01",
+    "ACT-ENG-U01-S01-WALK-01",
+    "ACT-ENG-U01-S01-WALK-02",
+    "ACT-ENG-U01-S01-WALK-03"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Interesting isn't the same as relevant.",
+      "code": "off_topic_kept",
+      "body": "The writer offers a sentence that is true, lively and about the same person or place. It feels like a loss to cut it, so students keep it. But a sentence earns its spot only if it helps this paragraph's focus, right here.",
+      "wrong": [
+        {
+          "m": "Focus: how Mara glazes a clay bowl"
+        },
+        {
+          "m": "Kept: \"Mara also coaches her daughter's soccer team.\"",
+          "note": "true and friendly, but off focus"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Deleted: it breaks into the steps of glazing the bowl.",
+          "note": "the focus decides"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Name the focus",
+          "d": "three to six words for what the paragraph keeps talking about"
+        },
+        {
+          "t": "Test the spot",
+          "d": "does the sentence help THIS focus at THIS place?"
+        },
+        {
+          "t": "Decide, then match",
+          "d": "of the two choices with your decision, pick the true reason"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Relevant means it helps this paragraph, here.",
+      "body": [
+        "Two question forms: \"Should the writer make this addition here?\" and \"Should the sentence be kept or deleted?\" Both ask the same thing: does this sentence help the paragraph do its job at this spot?",
+        "**Name the focus.** Read the first sentence and notice what the others keep returning to. Say it in a few words.",
+        "**Relevant sentences do a job** for that focus: give an example, give evidence for a claim, add a step in a process, or explain why something happens.",
+        "A sentence can be true, vivid and about the same person and still be off focus. A sentence that only repeats what's already there doesn't help either."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Job",
+            "Sounds like"
+          ],
+          "rows": [
+            [
+              "Example",
+              "\"For instance, one orchard...\""
+            ],
+            [
+              "Evidence",
+              "a number or result that backs a claim"
+            ],
+            [
+              "Step",
+              "\"Next,\" \"then,\" \"after that\""
+            ],
+            [
+              "Explanation",
+              "\"This happens because...\""
+            ]
+          ]
+        }
+      },
+      "aside": "**Decide first.** Two choices say Yes (or Kept) and two say No (or Deleted). Keep your two, then pick the reason that is true."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Relevance: keeping, adding or deleting a sentence",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U01-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Name the paragraph's focus in a few words.",
+        "Ask whether the sentence helps that focus at that exact spot: example, evidence, step or explanation.",
+        "True and interesting isn't enough. Off focus means No, or Deleted.",
+        "Decide first, then pick the reason that is true of the sentence and the passage."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Same club, different topic.",
+      "setup": {
+        "quote": "[1] Each fall, the Brightwater Theater Club builds its own sets for the winter play. [2] Students sketch the stage on graph paper and vote on the best design. [3] Then they cut plywood panels and paint them to look like brick walls or forest trees. [4] On opening night, the finished set rolls onto the stage in pieces and locks together.\nAt this point, the writer is considering adding the following sentence after Sentence 2: \"The club's president plans to study law in college.\" Should the writer make this addition here?\nA. Yes, because it tells more about a member of the club.\nB. Yes, because it explains how the students choose a design.\nC. No, because it breaks away from the paragraph's account of how the club builds its sets.\nD. No, because it contradicts the claim that students vote on the design."
+      },
+      "steps": [
+        {
+          "t": "Name the focus.",
+          "m": "how the club builds its sets"
+        },
+        {
+          "t": "Test the sentence.",
+          "m": "A member's college plans don't help explain set building: No."
+        },
+        {
+          "t": "Cross out A and B.",
+          "m": "Left: C and D."
+        },
+        {
+          "t": "Check the reasons.",
+          "m": "C is true. D is false: college plans don't contradict the vote."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "The sentence that does the explaining.",
+      "setup": {
+        "quote": "[1] Owls can hunt in near silence. [2] The front edge of each of their flight feathers is lined with tiny comb-like fringes. [3] These fringes break up the rush of air over the wing, which softens the whooshing sound most birds make when they fly. [4] As a result, a mouse often has no warning before an owl swoops down.\nThe writer is considering deleting Sentence 3. Should the sentence be kept or deleted?\nA. Kept, because it explains how the fringes make the owl's flight quiet.\nB. Kept, because it describes what owls usually eat.\nC. Deleted, because it repeats the description of the feathers in Sentence 2.\nD. Deleted, because it shifts the focus from owls to other birds."
+      },
+      "steps": [
+        {
+          "t": "Name the focus.",
+          "m": "why owls fly so quietly"
+        },
+        {
+          "t": "Test the sentence.",
+          "m": "Sentence 2 names the fringes; Sentence 3 explains how they quiet the flight. Without it, Sentence 4's \"As a result\" has nothing to point to: Kept."
+        },
+        {
+          "t": "Cross out C and D.",
+          "m": "Left: A and B."
+        },
+        {
+          "t": "Check the reasons.",
+          "m": "A is true. B is false: nothing about food."
+        },
+        {
+          "t": "Why C and D tempt.",
+          "m": "C: Sentence 2 says what the fringes are, not what they do. D: \"most birds\" is a comparison that keeps the focus on owls."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Keeping, adding or deleting a sentence: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U01-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Name the focus from what most sentences are about.",
+        "Read the sentence before the spot, the new sentence, then the sentence after it.",
+        "Same person, different topic: the focus decides, not the name.",
+        "Decide No, then pick the No reason that is true of the passage."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Keeping, adding or deleting a sentence: worked problem 2",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U01-S01-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Name the focus and find the paragraph's claim.",
+        "Ask whether the sentence backs the claim with an example or evidence.",
+        "If it does, keep it, even if it names one specific case.",
+        "Check each Deleted reason against the passage: most describe the sentence wrongly."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Keeping, adding or deleting a sentence: worked problem 3",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U01-S01-WALK-03",
+      "minutes": 3,
+      "steps": [
+        "Name the focus: in a process paragraph, it's the steps in order.",
+        "Check whether the new sentence fills a gap between two steps or repeats one.",
+        "A missing step at the right spot is a Yes; a repeat is a No.",
+        "Pick the reason that names what the sentence actually does."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s01-check-blankets"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s01-check-ferry"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s01-check-glass"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u01-s01-check-jobs"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Relevance check",
+      "skills": [
+        "ACT-ENG-U01-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Keep, add or delete?",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Name the focus",
+              "d": "what the paragraph keeps talking about, in a few words"
+            },
+            {
+              "t": "Relevant jobs",
+              "d": "example, evidence, step, explanation"
+            },
+            {
+              "t": "Test the spot",
+              "d": "read the sentence before, the new one, and the one after"
+            },
+            {
+              "t": "Off focus",
+              "d": "true and interesting isn't enough",
+              "ex": "a ferry's chowder in a paragraph on docking in fog"
+            },
+            {
+              "t": "Repeats",
+              "d": "a sentence that only restates a point adds nothing"
+            },
+            {
+              "t": "Decide, then match",
+              "d": "keep your two choices, pick the true reason"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s01-check-blankets",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "At this point, the writer is considering adding the following sentence after Sentence 3: \"In the three months after the blankets arrived, the average cat found a home in 11 days instead of 18.\" Should the writer make this addition here?",
+      "passage": "[1] Last winter, volunteers at the Sandy Point animal shelter began knitting small blankets for the cats. [2] Staff noticed that cats with a blanket in their cage seemed calmer around visitors. [3] Calm cats tend to be adopted sooner, the shelter's director explained.",
+      "choices": [
+        "Yes, because it explains how the volunteers learned to knit.",
+        "Yes, because it gives evidence that the blankets may have helped the cats get adopted sooner.",
+        "No, because it repeats a figure the paragraph already gave.",
+        "No, because it moves the focus to the shelter's dogs."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_reason",
+        "2": "wrong_reason",
+        "3": "wrong_reason"
+      },
+      "explanation": "Focus: the blankets seem to help shelter cats. Sentence 3 links calm cats to faster adoptions, and the new sentence backs that up with numbers (18 days down to 11). It helps the paragraph, so Yes, and B is the true reason.",
+      "feedback": {
+        "0": "The sentence says nothing about how anyone learned to knit.",
+        "2": "There is no earlier number in the paragraph.",
+        "3": "The sentence is about cats, not dogs."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s01-check-ferry",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Which sentence should the writer delete because it doesn't fit the paragraph's focus?",
+      "data": {
+        "prompt": "Tap the sentence that is off the paragraph's focus.",
+        "sentences": [
+          "Docking the island ferry in thick fog takes careful teamwork.",
+          "Captain Delia Moss slows the engines to a crawl about a mile from shore.",
+          "The ferry's snack bar is known for its clam chowder.",
+          "A deckhand at the bow listens for the bell on the harbor buoy and radios its direction to the wheelhouse.",
+          "Moss then lines the ferry up by radar and eases it against the dock."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "off_topic_kept"
+      },
+      "explanation": "Focus: how the crew docks the ferry in fog. Every sentence is a step in that teamwork except the one about the snack bar's chowder, which is about the same ferry but a different topic."
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s01-check-glass",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A student answered an add question about a paragraph on how a glassblower shapes a vase. The proposed sentence is: \"The studio sells its vases at a weekend craft fair.\" Tap the step where the reasoning first goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "Paragraph focus: how a glassblower shapes a vase",
+            "Proposed sentence: The studio sells its vases at a weekend craft fair."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Name the focus.",
+            "m": "how the glassblower shapes a vase"
+          },
+          {
+            "t": "Test the sentence.",
+            "m": "It's about the studio's vases, so it fits the focus."
+          },
+          {
+            "t": "Decide.",
+            "m": "Yes, add it."
+          },
+          {
+            "t": "Pick the reason.",
+            "m": "Yes, because it gives a detail about the vases."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Selling vases isn't shaping them, so the sentence doesn't help the focus: No.",
+        "trap": "off_topic_kept"
+      },
+      "explanation": "Step 2 is the first slip. The sentence mentions vases, but it's about selling them, not shaping them. Sharing a word with the focus isn't the same as serving it. The wrong decision and reason follow from that slip."
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s01-check-jobs",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "A paragraph explains how the Riverside Food Bank gets fresh produce from local farms to families. Match each sentence the writer might add to what it would do in that paragraph.",
+      "data": {
+        "left": [
+          "Every Monday, volunteers sort the donated crates by type before packing them into family boxes.",
+          "For instance, Hollis Orchard drops off apples that are too small to sell in stores.",
+          "The food bank's building was a bowling alley in the 1960s."
+        ],
+        "right": [
+          "Off the focus, so it should not be added",
+          "A step in how the produce reaches families",
+          "An example of a farm donation"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "off_topic_kept"
+      },
+      "explanation": "Sorting crates is a step in getting produce to families. The orchard's apples are an example of a donation. The building's history is true but has nothing to do with moving produce, so it doesn't belong."
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s01-mastery-coral",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "At this point, the writer is considering adding the following sentence after Sentence 2: \"Brooks grew up in Ohio, hundreds of miles from any ocean.\" Should the writer make this addition here?",
+      "passage": "[1] The marine biologist Dr. Imani Brooks studies how coral reefs recover after storms. [2] After a hurricane, she dives to the damaged reef and photographs the same patches of coral every month. [3] By comparing the photos, she can measure how quickly new coral grows back. [4] Some patches recover within two years, while others show little growth even after five.",
+      "choices": [
+        "Yes, because it reveals a surprising fact about Brooks's background.",
+        "Yes, because it explains why Brooks photographs the coral every month.",
+        "No, because it contradicts the claim that Brooks is a marine biologist.",
+        "No, because it interrupts the description of how Brooks tracks the reef's recovery."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "off_topic_kept",
+        "1": "wrong_reason",
+        "2": "wrong_reason"
+      },
+      "explanation": "Focus: how Brooks measures reef recovery. Sentences 2 and 3 are steps in her method, and a sentence about where she grew up would split them. Same person, different topic: No, and D is the true reason.",
+      "feedback": {
+        "0": "True and surprising, but her childhood isn't the focus. The paragraph is about tracking reef recovery.",
+        "1": "The sentence says nothing about the monthly photos.",
+        "2": "Right decision, false reason. Growing up far from the ocean doesn't contradict being a marine biologist."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s01-mastery-derby",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The writer is considering deleting Sentence 3. Should the sentence be kept or deleted?",
+      "passage": "[1] The town of Pell Lake holds an ice-fishing derby every February. [2] Before anyone can drill a hole, safety officers measure the ice to make sure it is at least four inches thick. [3] The town's summer festival features a sandcastle contest on the beach. [4] Once the ice passes inspection, anglers spread out across the lake with their drills and folding chairs.",
+      "choices": [
+        "Kept, because it shows that Pell Lake holds events all year.",
+        "Kept, because it explains why the ice must be measured.",
+        "Deleted, because it breaks up the paragraph's description of how the derby begins.",
+        "Deleted, because it contradicts the claim that the ice must be at least four inches thick."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "off_topic_kept",
+        "1": "wrong_reason",
+        "3": "wrong_reason"
+      },
+      "explanation": "Focus: how the ice-fishing derby begins. Sentence 3 jumps to a summer sandcastle contest between two steps of the derby (inspection, then fishing). Delete it, and C gives the true reason.",
+      "feedback": {
+        "0": "Same town, different topic. The paragraph is about how the winter derby starts.",
+        "1": "Sentence 3 is about sandcastles, not ice safety.",
+        "3": "Right decision, false reason. A summer contest doesn't contradict anything about ice thickness."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s01-mastery-tortoise",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "At this point, the writer is considering adding the following sentence after Sentence 3: \"This cooler air lets the tortoise avoid overheating until evening, when it comes out to eat.\" Should the writer make this addition here?",
+      "passage": "[1] Desert tortoises spend most of the hottest months underground. [2] Each tortoise digs a burrow that can stretch several feet into the soil. [3] Inside the burrow, the air stays far cooler than the ground's surface on a summer afternoon.",
+      "choices": [
+        "Yes, because it describes how the tortoise digs its burrow.",
+        "Yes, because it explains how the burrow helps the tortoise survive the heat.",
+        "No, because it shifts the focus from tortoises to other desert animals.",
+        "No, because it repeats the information in Sentence 3."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_reason",
+        "2": "wrong_reason",
+        "3": "redundant"
+      },
+      "explanation": "Focus: why tortoises go underground in the heat. Sentence 3 says the burrow is cooler; the new sentence explains how that cool air keeps the tortoise from overheating. It finishes the explanation, so Yes, and B is the true reason.",
+      "feedback": {
+        "0": "Digging is Sentence 2's job. The new sentence is about what the cool air does for the tortoise.",
+        "2": "The sentence is still about the tortoise.",
+        "3": "Sentence 3 says the air is cooler; the new sentence adds why that matters. That's new information."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s01-mastery-goats",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "The writer is considering deleting Sentence 3. Should the sentence be kept or deleted?",
+      "passage": "[1] Some cities now use goats instead of mowers to clear weeds from steep hillsides. [2] Goats can climb slopes that are too steep or rocky for machines. [3] In one city, a herd of about eighty goats cleared a two-acre hillside in under a week. [4] The goats also leave behind no gas fumes and make far less noise than mowers.",
+      "choices": [
+        "Kept, because it explains why goats are better climbers than other animals.",
+        "Kept, because it gives a specific example of how well goats can clear a hillside.",
+        "Deleted, because it shifts the focus to the history of one city.",
+        "Deleted, because the paragraph is about goats in general, not one particular herd."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_reason",
+        "2": "wrong_reason",
+        "3": "misread_focus"
+      },
+      "explanation": "Focus: why cities use goats to clear hillsides. Sentence 3 is a concrete example (eighty goats, two acres, under a week) that shows the idea works. Keep it, and B is the true reason.",
+      "feedback": {
+        "0": "Sentence 3 never compares goats with other animals.",
+        "2": "The sentence is about one week of weed clearing, not the city's history.",
+        "3": "A specific case is exactly how a paragraph supports a general point. One herd is an example, not a new topic."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s01-mastery-booth",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "At this point, the writer is considering adding the following sentence after Sentence 4: \"Many people have reserved the booth since it was added.\" Should the writer make this addition here?",
+      "passage": "[1] The Carver Street Library added a recording booth last spring. [2] The small soundproof room has a microphone, headphones and a laptop with free editing software. [3] Patrons can reserve it for two hours at a time to record podcasts, songs or audiobooks. [4] Since it opened, the booth has been booked almost every afternoon.",
+      "choices": [
+        "Yes, because it shows that the booth is popular.",
+        "Yes, because it explains what patrons record in the booth.",
+        "No, because it repeats what Sentence 4 already says about how often the booth is used.",
+        "No, because it contradicts the claim that patrons can reserve the booth."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "redundant",
+        "1": "wrong_reason",
+        "3": "wrong_reason"
+      },
+      "explanation": "The proposed sentence is on topic, but Sentence 4 already says the booth is booked almost every afternoon. Adding it just repeats that point, so No, and C is the true reason.",
+      "feedback": {
+        "0": "Sentence 4 already shows that. Saying it again adds nothing.",
+        "1": "What patrons record is in Sentence 3; the new sentence doesn't mention it.",
+        "3": "Right decision, false reason. The new sentence agrees that people reserve the booth."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u01-s01-mastery-paper",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "At this point, the writer is considering adding the following sentence after Sentence 4: \"The wet layer is pressed between cloths to squeeze out most of the water.\" Should the writer make this addition here?",
+      "passage": "[1] Making paper by hand takes patience. [2] First, scraps of old paper are torn up and soaked in water overnight. [3] The next morning, the wet scraps are blended into a thick pulp. [4] A screen is then dipped into the pulp and lifted out, leaving a thin layer of fibers on top. [5] After the sheet dries, it can be peeled off the screen.",
+      "choices": [
+        "Yes, because it adds a step that comes between lifting the screen and letting the sheet dry.",
+        "Yes, because it explains why the scraps must soak overnight.",
+        "No, because it interrupts the paragraph's list of the steps in making paper.",
+        "No, because it repeats the step described in Sentence 3."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_reason",
+        "2": "wrong_reason",
+        "3": "redundant"
+      },
+      "explanation": "Focus: the steps of making paper by hand. Pressing out the water fits right after lifting the screen (Sentence 4) and before drying (Sentence 5). It adds a missing step in order, so Yes, and A is the true reason.",
+      "feedback": {
+        "1": "The sentence is about pressing the wet layer, not soaking the scraps.",
+        "2": "It doesn't interrupt the list; it is one of the steps, in the right order.",
+        "3": "Sentence 3 is about blending. Pressing is a new step."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "When is a sentence relevant?",
+      "back": "When it helps the paragraph's focus at that spot."
+    },
+    {
+      "front": "Four jobs a relevant sentence can do",
+      "back": "Give an example, give evidence, add a step, or explain why."
+    },
+    {
+      "front": "A sentence is true and about the same person. Keep it?",
+      "back": "Only if it serves the paragraph's focus.",
+      "example": "A violin maker's childhood lessons don't belong in a paragraph on choosing wood."
+    },
+    {
+      "front": "Two-step routine for add or delete questions",
+      "back": "Decide Yes or No first, then pick the reason that is true."
+    }
+  ]
+}
