@@ -15,10 +15,7 @@ import { homeFor, paths } from "../routes";
 export default function Pay() {
   useTitle("Pay for Aptora Pro");
   // Move the token out of the URL before anything else runs (see stashPayToken).
-  const [token] = useState(() => {
-    stashPayToken();
-    return payToken() ?? "";
-  });
+  const [token] = useState(() => stashPayToken() ?? payToken() ?? "");
   const { status, user } = useAuth();
   return (
     <main id="main" className="flex min-h-svh flex-col items-center justify-center gap-5 bg-canvas px-5 py-14">

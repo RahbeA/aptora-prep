@@ -265,3 +265,71 @@ class PayTests(Base):
         self.checkout(token, self.parent)
         res = self.c.post("/api/auth/account/delete/", {"password": "Secret-pass-77"}, format="json")
         self.assertEqual((res.status_code, res.json()["code"]), (409, "checkout_pending"))
+
+
+@override_settings(SITE_URL="https://example.test")
+class PayRound3Tests(Base):
+    """#55 review round 3."""
+
+    customer_on_row = False
+    ask, checkout = PayTests.ask, PayTests.checkout
+
+    def setUp(self):
+        super().setUp()
+        self.parent = make_user("dana@example.com", "parent")
+
+    def ask_raw(self, note="hi"):
+        self.c.force_login(self.user)
+        return self.c.post("/api/billing/ask/", {"note": note}, format="json")
+
+    # 1. A new link is refused while a parent is paying through the old one.
+    def test_a_new_link_is_refused_while_a_parent_pays_through_the_old_one(self):
+        token = self.ask()
+        self.assertEqual(self.checkout(token, self.parent).status_code, 200)
+        res = self.ask_raw()
+        self.assertEqual((res.status_code, res.json()["code"]), (409, "parent_paying"))
+        self.assertIn("a parent is paying through your earlier link", res.json()["detail"].lower())
+        self.assertEqual(PayRequest.objects.get().status, PayRequest.Status.OPEN)  # the old link still works
+        PayRequest.objects.update(checkout_expires_at=timezone.now() - timedelta(minutes=1))
+        self.assertEqual(self.ask_raw().status_code, 201)
+
+    # 2. The student's own Checkout and a parent's pay Checkout block each other.
+    def test_a_parent_cannot_pay_while_the_students_own_checkout_is_open(self):
+        token = self.ask()
+        self.c.force_login(self.user)
+        self.assertEqual(self.c.post("/api/billing/checkout/", {}, format="json").status_code, 200)
+        res = self.checkout(token, self.parent)
+        self.assertEqual((res.status_code, res.json()["code"]), (409, "student_paying"))
+        self.assertEqual(len(self.stripe.made("POST", "checkout/sessions")), 1)
+
+    def test_the_student_cannot_start_checkout_while_a_parent_pays(self):
+        token = self.ask()
+        self.assertEqual(self.checkout(token, self.parent).status_code, 200)
+        self.c.force_login(self.user)
+        res = self.c.post("/api/billing/checkout/", {}, format="json")
+        self.assertEqual((res.status_code, res.json()["code"]), (409, "parent_paying"))
+        self.assertEqual(len(self.stripe.made("POST", "checkout/sessions")), 1)
+
+    def test_a_parent_cannot_pay_while_the_students_subscription_is_recorded(self):
+        token = self.ask()
+        Subscription.objects.update_or_create(user=self.user, defaults={"stripe_customer_id": "cus_s", "stripe_subscription_id": "sub_s", "status": ""})
+        res = self.checkout(token, self.parent)
+        self.assertEqual((res.status_code, res.json()["code"]), (409, "subscription_exists"))
+
+    # 3. Cancelling a link expires its open Checkout.
+    def test_cancelling_a_link_expires_its_open_checkout(self):
+        token = self.ask()
+        self.assertEqual(self.checkout(token, self.parent).status_code, 200)
+        self.c.force_login(self.user)
+        self.assertEqual(self.c.post("/api/billing/ask/", {"cancel": True}, format="json").status_code, 200)
+        self.assertEqual(len(self.stripe.made("POST", "checkout/sessions/cs_1/expire")), 1)
+        req = PayRequest.objects.get()
+        self.assertEqual((req.status, req.checkout_session_id), (PayRequest.Status.CANCELLED, ""))
+
+    def test_cancelling_is_refused_when_stripe_cannot_be_reached(self):
+        token = self.ask()
+        self.checkout(token, self.parent)
+        self.stripe.fail[("POST", "checkout/sessions/cs_1/expire")] = stripe_api.StripeError("down")
+        self.c.force_login(self.user)
+        self.assertEqual(self.c.post("/api/billing/ask/", {"cancel": True}, format="json").status_code, 502)
+        self.assertEqual(PayRequest.objects.get().status, PayRequest.Status.OPEN)

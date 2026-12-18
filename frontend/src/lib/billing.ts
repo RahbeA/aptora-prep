@@ -50,15 +50,18 @@ export const askApi = {
  * cleared, so it survives sign-in, sign-up, email verification and the round trip to Stripe Checkout.
  */
 const PAY_TOKEN = "aptora_pay_token";
-export function stashPayToken() {
+/** Moves a token in the fragment into sessionStorage and returns it (or null if the URL has none), so the
+ * page can use it this time even when storage is blocked. */
+export function stashPayToken(): string | null {
   const m = window.location.hash.match(/^#t=([A-Za-z0-9_-]{20,64})$/);
-  if (!m) return;
+  if (!m) return null;
   try {
     sessionStorage.setItem(PAY_TOKEN, m[1]);
   } catch {
-    /* storage blocked: the page still has the token from the URL this time */
+    /* storage blocked: the caller still gets the token from the return value this time */
   }
   window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+  return m[1];
 }
 export function payToken(): string | null {
   try {

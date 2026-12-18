@@ -140,6 +140,9 @@ class CheckoutView(APIView):
             if sub.open_checkout():
                 return Response({"detail": "You already have a checkout open. Finish paying there, or try again "
                                            "once it expires.", "code": "checkout_open", "url": sub.checkout_url}, status=409)
+            if pay.paying_through_link(user):
+                return Response({"detail": "A parent is paying for your Pro right now. If they don't finish, you can "
+                                           "try again in about 30 minutes.", "code": "parent_paying"}, status=409)
             if sub.stripe_subscription_id and sub.status not in GONE:
                 # Paid, or just paid and the subscription events haven't arrived yet (status still empty).
                 return Response({"detail": "You already have a Pro subscription. Manage it under Manage subscription, "
@@ -230,6 +233,12 @@ SOMEONE_PAYING = {"detail": "Someone is already paying for this. If they don't f
                             "30 minutes.", "code": "someone_paying"}
 
 
+PARENT_PAYING = {"detail": "A parent is paying through your earlier link. If they don't finish, you can make a new "
+                           "link in about 30 minutes.", "code": "parent_paying"}
+STUDENT_PAYING = {"detail": "Your student has their own Pro checkout open. If they don't finish, you can try again in "
+                            "about 30 minutes.", "code": "student_paying"}
+
+
 def ask_payload(req):
     if req is None:
         return None
@@ -256,13 +265,23 @@ class AskView(APIView):
         if _role(user) in ("", "parent"):
             return Response({"detail": "Only student accounts can ask a parent to pay."}, status=403)
         if request.data.get("cancel"):
-            PayRequest.objects.filter(student=user, status=PayRequest.Status.OPEN).update(status=PayRequest.Status.CANCELLED)
+            with transaction.atomic():
+                pay.lock_student(user)
+                for req in PayRequest.objects.select_for_update().filter(student=user, status=PayRequest.Status.OPEN):
+                    if not pay.expire_link_checkout(req):  # a parent mid-payment can't finish on a canceled link
+                        return Response(FAILED, status=502)
+                    req.status = PayRequest.Status.CANCELLED
+                    req.save(update_fields=["status"])
             return Response({"request": ask_payload(PayRequest.objects.filter(student=user).first())})
         if not user.profile.email_verified:
             return Response({"detail": "Verify your email first."}, status=403)
         if has_pro(user):
             return Response({"detail": "You already have Pro.", "code": "already_pro"}, status=400)
-        req, token = pay.create(user, request.data.get("note"))
+        with transaction.atomic():
+            pay.lock_student(user)
+            if pay.paying_through_link(user):
+                return Response(PARENT_PAYING, status=409)
+            req, token = pay.create(user, request.data.get("note"))
         return Response({"request": ask_payload(req), "url": f"{settings.SITE_URL}/pay#t={token}"}, status=201)
 
 
@@ -323,11 +342,17 @@ class PayCheckoutView(APIView):
         if found is None:
             return _bad_link(400)
         with transaction.atomic():
+            student_row = pay.lock_student(found.student)  # first, as the student's own CheckoutView does
             req = PayRequest.objects.select_for_update().select_related("student").get(pk=found.pk)
             if pay.state(req) != "open":
                 return _bad_link(400)
             if has_pro(req.student):
                 return Response({"detail": "Your student already has Pro.", "code": "already_pro"}, status=400)
+            if student_row.open_checkout():
+                return Response(STUDENT_PAYING, status=409)
+            if student_row.stripe_subscription_id and student_row.status not in GONE:
+                return Response({"detail": "Your student already has a Pro subscription.", "code": "subscription_exists"},
+                                status=409)
             if req.open_checkout():
                 if req.checkout_payer_id == parent.pk:  # their own earlier tab: send them back to it
                     return Response({"detail": "You already have a checkout open for this.", "code": "checkout_open",
