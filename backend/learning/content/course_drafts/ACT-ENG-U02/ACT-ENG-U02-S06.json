@@ -1,0 +1,564 @@
+{
+  "slug": "act-eng-ordering-paragraphs-in-an-essay-legacy-item-type",
+  "title": "Ordering paragraphs in an essay (legacy item type)",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U02",
+  "skill_ids": [
+    "ACT-ENG-U02-S06"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-essay-editor"
+  ],
+  "videos": [
+    "ACT-ENG-U02-S06-EXP-01",
+    "ACT-ENG-U02-S06-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Follow the clues, not the topic.",
+      "code": "misplaced_paragraph",
+      "body": "When a question asks where a paragraph belongs, the spot that matches its topic looks right. But the strongest clues are small words that point backward (\"After that,\" \"this new plan,\" \"the second problem\"). Those words need something before them.",
+      "wrong": [
+        {
+          "m": "Paragraph 3 begins: \"This new route cut the trip in half.\"",
+          "note": "\"This new route\" needs a route already named"
+        },
+        {
+          "m": "Placing it first because it's about the trip",
+          "note": "nothing introduced the route yet"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Place it right after the paragraph that first describes the new route.",
+          "note": "the clue has its reference"
+        }
+      ],
+      "fix": [
+        "Read the first and last sentence of the paragraph in question.",
+        {
+          "t": "Circle pointing words",
+          "d": "this, that, these, the second, after, then, however"
+        },
+        "Find the paragraph that gives them something to point to.",
+        "Check time order: events usually go in the order they happened."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Paragraphs leave clues about their neighbors.",
+      "body": [
+        "Ordering questions ask where a paragraph or sentence fits best in the essay. Most of the clues are at the edges: the first and last sentence of each paragraph.",
+        "**Pointing words** (this, these, such, the other) need a noun named earlier. **Sequence words** (first, next, finally, later) and **dates** set time order. **Contrast words** (however, but) need the opposite idea right before.",
+        "This item type is less common on the current ACT, but the clue-reading skill is the same one that answers sentence-placement questions."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Clue at the start",
+            "What must come before"
+          ],
+          "rows": [
+            [
+              "\"This decision...\"",
+              "the paragraph where the decision is made"
+            ],
+            [
+              "\"Two years later,...\"",
+              "the earlier event"
+            ],
+            [
+              "\"The second reason...\"",
+              "the first reason"
+            ],
+            [
+              "\"However, not everyone agreed.\"",
+              "a paragraph where people agree"
+            ]
+          ]
+        }
+      },
+      "aside": "Don't move paragraphs in your head all at once. Test one placement at a time: read the end of the paragraph before and the start of the one you're placing."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Ordering paragraphs in an essay (legacy item type)",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U02-S06-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "The clues are at the edges: first and last sentences.",
+        "Pointing words need something named earlier.",
+        "Sequence words and dates set time order.",
+        "Contrast words need the opposite idea right before.",
+        "Test one placement at a time."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Find what the pointer points to.",
+      "setup": {
+        "lines": [
+          "Paragraph 1: Lena's town had no place for teens to go after school. Paragraph 2: She wrote to the mayor proposing a teen center in the old fire station. Paragraph 3: This proposal was approved a year later, and the center opened that fall. Paragraph 4: Today, more than a hundred teens use it every week.",
+          "Suppose Paragraph 3 had been placed after Paragraph 1. Why would that be a problem?",
+          "A. \"This proposal\" would come before any proposal is mentioned.",
+          "B. Paragraph 3 is too short to follow Paragraph 1.",
+          "C. Paragraph 1 mentions the mayor.",
+          "D. Paragraph 3 describes the town's history."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the pointer.",
+          "m": "\"This proposal\""
+        },
+        {
+          "t": "Where is the proposal named?",
+          "m": "Paragraph 2"
+        },
+        {
+          "t": "So Paragraph 3 must follow Paragraph 2.",
+          "m": "after 1 would break the reference"
+        },
+        {
+          "t": "Check B, C, D.",
+          "m": "Length isn't a clue; 1 doesn't mention the mayor; 3 isn't history."
+        },
+        {
+          "t": "Answer",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Use time order.",
+      "setup": {
+        "lines": [
+          "Paragraph 1: Finally, in 1903, the brothers flew for twelve seconds. Paragraph 2: Within twenty years, airmail planes crossed the country. Paragraph 3: In the years before their first powered flight, Wilbur and Orville Wright tested gliders on the dunes at Kitty Hawk.",
+          "For the sake of logic and cohesion, Paragraph 3 should be placed:",
+          "A. where it is now.",
+          "B. before Paragraph 1.",
+          "C. after Paragraph 2.",
+          "D. between Paragraphs 1 and 2."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the clues.",
+          "m": "\"Finally\" and \"the brothers\" in Paragraph 1"
+        },
+        {
+          "t": "\"The brothers\" points back.",
+          "m": "Paragraph 3 is the one that names Wilbur and Orville Wright"
+        },
+        {
+          "t": "\"Finally\" needs earlier work before it.",
+          "m": "the years of glider tests"
+        },
+        {
+          "t": "Time order agrees.",
+          "m": "gliders, then 1903, then the 1920s"
+        },
+        {
+          "t": "Answer",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Ordering paragraphs in an essay: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U02-S06-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a paragraph that begins \"The second challenge was money\" sits before the paragraph about the first challenge.",
+        "\"The second challenge\" needs the first one already described.",
+        "Move it to right after the paragraph about the first challenge.",
+        "Then check the paragraph after it still follows."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u02-s06-check-recipe"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u02-s06-check-clues-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u02-s06-check-order-steps"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u02-s06-check-lake-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Paragraph order check",
+      "skills": [
+        "ACT-ENG-U02-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Ordering paragraphs in an essay (legacy item type)",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Clues",
+              "d": "first and last sentences"
+            },
+            {
+              "t": "Pointers",
+              "d": "this, these, that need something named earlier"
+            },
+            {
+              "t": "Sequence",
+              "d": "the second, then, later, dates"
+            },
+            {
+              "t": "Contrast",
+              "d": "however needs the opposite idea before it"
+            },
+            {
+              "t": "Test",
+              "d": "one placement at a time"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s06-check-recipe",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "For the sake of logic and cohesion, Paragraph 3 should be placed:",
+      "passage": "Paragraph 1: My grandfather's bread recipe was never written down. Paragraph 2: These notes now hang, framed, in my kitchen. Paragraph 3: The summer I turned twelve, I followed him around the kitchen and wrote down every step on index cards.",
+      "choices": [
+        "before Paragraph 2.",
+        "where it is now.",
+        "before Paragraph 1.",
+        "after Paragraph 1 and Paragraph 2, as the essay's last paragraph, adding a closing sentence."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "misplaced_paragraph",
+        "2": "misplaced_paragraph",
+        "3": "misplaced_paragraph"
+      },
+      "explanation": "\"These notes\" in Paragraph 2 needs the notes to be described first. Paragraph 3 describes writing them, so it goes before Paragraph 2: 1, 3, 2.",
+      "feedback": {
+        "1": "Then \"These notes\" in Paragraph 2 comes before any notes are mentioned.",
+        "2": "Paragraph 1 sets up the recipe that was never written down; it needs to come first.",
+        "3": "Adding a sentence doesn't fix the problem with \"These notes.\""
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s06-check-clues-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each opening phrase to what must come right before it.",
+      "data": {
+        "left": [
+          "\"However, the plan had a flaw.\"",
+          "\"The second experiment...\"",
+          "\"Ten years later,...\""
+        ],
+        "right": [
+          "the first experiment",
+          "an earlier event",
+          "a paragraph praising the plan"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "trap": "misplaced_paragraph"
+      },
+      "explanation": "However needs the opposite idea before it. The second experiment needs the first. Ten years later needs the earlier event."
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s06-check-order-steps",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Put these paragraph openings in the most logical order.",
+      "data": {
+        "items": [
+          "Within a month, the shelter had found homes for forty dogs.",
+          "Last spring, the county shelter was so full it had to turn animals away.",
+          "That success convinced the county to fund the program for good.",
+          "To fix this, volunteers started bringing dogs to the Saturday market."
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "trap": "misplaced_paragraph"
+      },
+      "explanation": "The problem comes first. \"To fix this\" points back to it. \"Within a month\" gives the result, and \"That success\" points back to the result."
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s06-check-lake-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "A student worked this question. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "Paragraph 1: Lake Elm was once too polluted for swimming. Paragraph 2: Then a group of students began testing the water every week. Paragraph 3: Their data finally persuaded the town to fix the old drain pipes. Paragraph 4: Today, the lake hosts a summer swim race.",
+            "Where should Paragraph 3 go?",
+            "A. where it is now",
+            "B. before Paragraph 1",
+            "C. before Paragraph 2",
+            "D. after Paragraph 4"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Paragraph 3 starts with \"Their data.\"",
+            "m": "a pointer"
+          },
+          {
+            "t": "Paragraph 3 says the town fixed the old drain pipes.",
+            "m": "what it says"
+          },
+          {
+            "t": "Fixing the pipes is the most important event, and the most important event should open an essay, so it goes before Paragraph 1.",
+            "m": "B"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "A: \"Their data\" points back to the students testing the water in Paragraph 2, so Paragraph 3 must follow it, where it is now.",
+        "trap": "misplaced_paragraph"
+      },
+      "explanation": "Steps 1 and 2 are true. Step 3 ignores the pointer. \"Their data\" needs the students and their testing before it."
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s06-mastery-violin",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "For the sake of logic and cohesion, Paragraph 3 should be placed:",
+      "passage": "Paragraph 1: At six, Ana begged for violin lessons. Paragraph 2: By fifteen, she was playing with the city youth orchestra. Paragraph 3: Those first lessons were a struggle; for months, every note squeaked.",
+      "choices": [
+        "before Paragraph 1.",
+        "after Paragraph 1.",
+        "where it is now.",
+        "after Paragraph 2, with \"Those\" changed to \"Her.\""
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "misplaced_paragraph",
+        "2": "misplaced_paragraph",
+        "3": "misplaced_paragraph"
+      },
+      "explanation": "\"Those first lessons\" points to the lessons in Paragraph 1, and the struggle comes before age fifteen. So Paragraph 3 goes after Paragraph 1.",
+      "feedback": {
+        "0": "\"Those first lessons\" would come before any lessons are mentioned.",
+        "2": "This puts the early struggle after age fifteen, out of time order.",
+        "3": "Changing one word still leaves the struggle out of time order."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s06-mastery-bridge",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "For the sake of logic and cohesion, Paragraph 3 should be placed:",
+      "passage": "Paragraph 1: For years, the only way across Pike River was a narrow ferry. Paragraph 2: However, the bridge's high toll kept many families on the ferry. Paragraph 3: In 1958, the state finally opened a four-lane bridge. Paragraph 4: When the toll was removed in 1975, ferry service ended for good.",
+      "choices": [
+        "before Paragraph 2.",
+        "where it is now.",
+        "after Paragraph 4.",
+        "before Paragraph 1."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "misplaced_paragraph",
+        "2": "misplaced_paragraph",
+        "3": "misplaced_paragraph"
+      },
+      "explanation": "Paragraph 2 talks about \"the bridge's high toll,\" so the bridge must be introduced first. Paragraph 3 introduces it, so it goes before Paragraph 2: 1, 3, 2, 4.",
+      "feedback": {
+        "1": "Then \"the bridge's high toll\" comes before any bridge is mentioned.",
+        "2": "1975 can't come before 1958.",
+        "3": "Paragraph 1 sets up the problem the bridge solves."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s06-mastery-garden",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "For the sake of logic and cohesion, Paragraph 4 should be placed:",
+      "passage": "Paragraph 1: Our school's courtyard used to be bare concrete. Paragraph 2: Then the science club proposed a garden. Paragraph 3: This garden now grows enough lettuce for the cafeteria twice a week. Paragraph 4: Building it took two years of fundraising and a lot of borrowed shovels.",
+      "choices": [
+        "before Paragraph 1.",
+        "after Paragraph 1.",
+        "after Paragraph 2.",
+        "where it is now."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "misplaced_paragraph",
+        "1": "misplaced_paragraph",
+        "3": "misplaced_paragraph"
+      },
+      "explanation": "\"Building it\" points to the garden proposed in Paragraph 2, and building comes before the garden grows lettuce. So Paragraph 4 goes after Paragraph 2: 1, 2, 4, 3.",
+      "feedback": {
+        "0": "\"It\" would have nothing to point to.",
+        "1": "The garden isn't proposed until Paragraph 2.",
+        "3": "Building the garden happens before it grows lettuce."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s06-mastery-market",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "For the sake of logic and cohesion, Paragraph 4 should be placed:",
+      "passage": "Paragraph 1: The Harbor Street market began with six farmers and a few folding tables. Paragraph 2: The other change was the opening of a covered hall, which kept the market running through winter. Paragraph 3: Today more than eighty vendors sell there year-round. Paragraph 4: The first big change came when the city closed the street to cars on Saturdays.",
+      "choices": [
+        "after Paragraph 1.",
+        "where it is now.",
+        "before Paragraph 1.",
+        "after Paragraph 2."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "misplaced_paragraph",
+        "2": "misplaced_paragraph",
+        "3": "misplaced_paragraph"
+      },
+      "explanation": "\"The other change\" in Paragraph 2 needs a first change before it, and Paragraph 4 describes that first change. So Paragraph 4 goes after Paragraph 1: 1, 4, 2, 3.",
+      "feedback": {
+        "1": "Then \"The other change\" comes before the first change is described.",
+        "2": "Paragraph 1 introduces the market; the changes come after it.",
+        "3": "The first change has to come before \"The other change.\""
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U02-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u02-s06-mastery-whale",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "For the sake of logic and cohesion, Paragraph 3 should be placed:",
+      "passage": "Paragraph 1: In 2019, a fishing crew spotted a white humpback whale off the coast. Paragraph 2: Since then, scientists have tracked it on its yearly migration. Paragraph 3: The crew's photographs spread around the world within days.",
+      "choices": [
+        "after Paragraph 1.",
+        "before Paragraph 1.",
+        "where it is now.",
+        "between Paragraphs 2 and 3, as a new paragraph."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "misplaced_paragraph",
+        "2": "misplaced_paragraph",
+        "3": "misplaced_paragraph"
+      },
+      "explanation": "\"The crew's photographs\" points to the crew in Paragraph 1, and the photos spread right after the sighting, before the years of tracking. So: 1, 3, 2.",
+      "feedback": {
+        "1": "\"The crew\" would come before any crew is mentioned.",
+        "2": "The photos spread within days, before the years of tracking in Paragraph 2.",
+        "3": "That's where it is now, so it doesn't change anything."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Where are the clues for paragraph order?",
+      "back": "At the edges: the first and last sentences."
+    },
+    {
+      "front": "Pointing words?",
+      "back": "this, these, that, such: they need something named earlier."
+    },
+    {
+      "front": "\"The second reason\" needs?",
+      "back": "The first reason, before it."
+    },
+    {
+      "front": "\"However, ...\" at the start needs?",
+      "back": "The opposite idea right before it."
+    },
+    {
+      "front": "How to test a placement?",
+      "back": "One at a time: read the end of the paragraph before and the start of the one you're placing."
+    }
+  ]
+}
