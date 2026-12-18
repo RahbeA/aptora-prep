@@ -1,4 +1,5 @@
 import { api } from "./api";
+import type { StartOptions } from "./practice";
 
 /** Lane 6 knowledge model: /api/knowledge/ (docs/knowledge-model.md). */
 export type TopSkill = { skill: string; title: string; points: number; questions: number; p_known: number };
@@ -19,7 +20,8 @@ export type Habit = {
   flag: string;
   label: string;
   sentence: string;
-  fix: { kind: "strategy" | "video" | "timed_set"; title: string; minutes: number | null; to: string } | null;
+  /** `start`, when set, is the practice session to open (a timed set: mode "timed" and its subject), as next-up sends it. */
+  fix: { kind: "strategy" | "video" | "timed_set"; title: string; minutes: number | null; to: string; start: StartOptions | null } | null;
 };
 export type Behaviors = { test: string; flags: string[]; sections: Record<string, { flags: Record<string, unknown>; items: number }>; habits: Habit[] };
 

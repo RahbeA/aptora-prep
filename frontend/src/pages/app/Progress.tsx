@@ -68,7 +68,7 @@ function ProgressView({ d }: { d: ProgressData }) {
         </section>
       )}
 
-      <KnowledgeProgress exam={d.exam} />
+      <KnowledgeProgress exam={d.exam} hasScore={!!s} />
 
       {d.cards.length > 0 && (
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-3">

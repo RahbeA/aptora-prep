@@ -2,12 +2,13 @@ import { Clock, Gauge, PlayCircle, Target } from "lucide-react";
 import { Link } from "react-router";
 import { useLoad } from "../../lib/courses";
 import { knowledgeApi, type Habit, type PredictedScore } from "../../lib/knowledge";
+import { useStartSession } from "../../pages/app/Practice";
 
 /** Progress page: the Aptora predicted score (ACT) and test habits, from the knowledge model. */
-export function KnowledgeProgress({ exam }: { exam: "sat" | "act" }) {
+export function KnowledgeProgress({ exam, hasScore }: { exam: "sat" | "act"; hasScore: boolean }) {
   return (
     <>
-      {exam === "act" && <Predicted />}
+      {exam === "act" && hasScore && <Predicted />}{/* no predicted card under "No ACT score yet" */}
       <Habits test={exam === "act" ? "ACT" : "SAT"} />
     </>
   );
@@ -93,17 +94,21 @@ function Habits({ test }: { test: "ACT" | "SAT" }) {
 
 function HabitRow({ h }: { h: Habit }) {
   const Icon = h.fix ? FIX_ICON[h.fix.kind] : null;
+  const { start, busy } = useStartSession();
+  const label = h.fix && <>{Icon && <Icon className="size-4" aria-hidden="true" />}{h.fix.title}{h.fix.minutes ? ` · ${h.fix.minutes} min` : ""}</>;
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-2xl bg-[#fff7ea] p-3.5">
       <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-0.5">
         <span className="text-[13px] font-bold text-amber-700">{h.label} · {h.section_name}</span>
         <span className="text-sm leading-normal">{h.sentence}</span>
       </div>
-      {h.fix && Icon && (
-        <Link to={h.fix.to} className="btn btn-secondary flex min-h-10 items-center gap-1.5 text-[13px]">
-          <Icon className="size-4" aria-hidden="true" />{h.fix.title}{h.fix.minutes ? ` · ${h.fix.minutes} min` : ""}
-        </Link>
-      )}
+      {h.fix && Icon && (h.fix.start ? (
+        // A timed set opens the session directly, with its mode and subject, the same as the next-up card
+        <button type="button" disabled={busy} onClick={() => h.fix?.start && start(h.fix.start)}
+          className="btn btn-secondary flex min-h-10 cursor-pointer items-center gap-1.5 text-[13px]">{label}</button>
+      ) : (
+        <Link to={h.fix.to} className="btn btn-secondary flex min-h-10 items-center gap-1.5 text-[13px]">{label}</Link>
+      ))}
     </li>
   );
 }

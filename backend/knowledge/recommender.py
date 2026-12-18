@@ -13,12 +13,8 @@ Order of decisions:
    review and pacing timed sets. Full rules: docs/knowledge-model.md section 8.
 """
 import math
-<<<<<<< HEAD
 from dataclasses import dataclass, field, replace
-=======
 from datetime import timedelta
-from dataclasses import dataclass, field
->>>>>>> origin/lane/6-backfill
 
 from django.db.models import Max
 from django.urls import Resolver404, resolve
@@ -553,7 +549,7 @@ def habits(user, test, flags=None):
             act = _habit_fix(ctx, catalog, section, flag, used)
             fix = None
             if act:
-                fix = {"kind": act.kind, "title": act.title, "minutes": act.minutes, "to": act.to, "start": None}
+                fix = {"kind": act.kind, "title": act.title, "minutes": act.minutes, "to": act.to, "start": act.start}
             elif flag in TIMED_FLAGS and (test, section) in APP_SECTION:
                 fix = {"kind": "timed_set", "title": f"Timed set: {test} {SECTION_NAME[section]}", "minutes": None,
                        "to": "/app/practice", "start": {"mode": "timed", "subject": APP_SECTION[(test, section)]}}
