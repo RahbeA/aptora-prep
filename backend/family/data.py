@@ -81,7 +81,10 @@ def period_stats(student, start, end):
 
 
 def weak_and_strong(student, exam, min_answers=3):
-    rows = [dict(r, course=sec["name"]) for sec in domain_accuracy(student, exam) for r in sec["rows"] if r["pct"] is not None and r["answered"] >= min_answers]
+    from learning.courses import COMING_SOON_SECTIONS  # parents' reports leave coming-soon courses (Science) out
+
+    rows = [dict(r, course=sec["name"]) for sec in domain_accuracy(student, exam) if sec["course"] not in COMING_SOON_SECTIONS
+            for r in sec["rows"] if r["pct"] is not None and r["answered"] >= min_answers]
     rows.sort(key=lambda r: r["pct"])
     weak = [r for r in rows if r["pct"] < 70][:3]
     strong = [r for r in reversed(rows) if r["pct"] >= 70][:3]
@@ -506,7 +509,11 @@ def report(link, kind, key=None, today=None):
     if share["attention"]:
         lo, hi = local_range(start, end)
         acc = defaultdict(lambda: [0, 0])
-        for did, ok in Answer.objects.filter(user=student, created_at__gte=lo, created_at__lt=hi, question__difficulty__in=["medium", "hard"]).values_list("question__skill__domain_id", "correct"):
+        from learning.courses import COMING_SOON_SECTIONS
+
+        for did, ok in (Answer.objects.filter(user=student, created_at__gte=lo, created_at__lt=hi, question__difficulty__in=["medium", "hard"])
+                        .exclude(question__skill__domain__section__slug__in=COMING_SOON_SECTIONS)
+                        .values_list("question__skill__domain_id", "correct")):
             acc[did][0] += ok
             acc[did][1] += 1
         low = sorted((round(100 * v[0] / v[1]), did, v[1]) for did, v in acc.items() if v[1] >= 3)
