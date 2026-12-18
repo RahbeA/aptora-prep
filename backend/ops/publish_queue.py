@@ -13,7 +13,7 @@ Without an ACT reference form, step 2 is a tie and steps 3-4 decide.
 
 Solver work comes from learning/content/course_drafts/<unit_id>/solutions/<skill_id>.json (Lane 5), matched
 by question slug. A unit can't be published while any of its draft questions is missing solver work, has a
-disagreement, or has a stored key that no longer matches the question.
+disagreement no reviewer has resolved, or has a stored key that no longer matches the question.
 
 Publishing only flips status (through learning.publishing.set_lesson_status, lesson by lesson, in one
 transaction): it never rewrites content and never sets or clears `console_edited`, so console edits survive and
@@ -207,29 +207,46 @@ def load_solutions(unit_code):
     return entries, files
 
 
+PUBLISHABLE = ("ok", "resolved")
+
+
+def _resolution(entry):
+    """Lane 5's optional {"by", "note"}: a reviewer confirmed the key after the solvers disagreed."""
+    r = entry.get("resolved")
+    if isinstance(r, dict) and str(r.get("by") or "").strip() and str(r.get("note") or "").strip():
+        return {"by": str(r["by"]).strip(), "note": str(r["note"]).strip()}
+    return None
+
+
 def solver_check(q, entry, file_state):
-    """{state, problems, a, b, agree, notes, stored_key}. state is "ok" only when publishing may go ahead."""
+    """{state, problems, a, b, agree, notes, stored_key, resolved}. Publishing may go ahead on "ok" (both solvers
+    agree with the key) and "resolved" (they disagreed, a reviewer confirmed the key); "missing", "disagree" and
+    "key_changed" block."""
     problems = []
     if entry is None:
         problems.append("No solver entry for this question." if file_state == "ok" else
                         "Solutions file is missing." if file_state is None else "Solutions file isn't valid JSON.")
-        return {"state": "missing", "problems": problems, "a": None, "b": None, "agree": None, "notes": "", "stored_key": None, "warnings": []}
+        return {"state": "missing", "problems": problems, "a": None, "b": None, "agree": None, "notes": "", "stored_key": None,
+                "resolved": None, "warnings": []}
     out = {"a": entry.get("solver_a"), "b": entry.get("solver_b"), "agree": entry.get("agree"),
-           "notes": str(entry.get("notes") or ""), "stored_key": entry.get("key")}
+           "notes": str(entry.get("notes") or ""), "stored_key": entry.get("key"), "resolved": _resolution(entry)}
     state = "ok"
     for name, s in (("A", out["a"]), ("B", out["b"])):
         if not isinstance(s, dict) or s.get("answer") in (None, "") or not str(s.get("work") or "").strip():
             problems.append(f"Solver {name}'s answer or work is missing.")
             state = "missing"
-    if state == "ok" and out["agree"] is not True:
-        problems.append("The solvers disagree (agree isn't true).")
-        state = "disagree"
     match = key_matches(q, out["stored_key"])
-    if match is not True:
+    if match is not True:  # a resolution is about the key as solved, so a changed key always blocks
         problems.append("The solved key no longer matches the question's key." if match is False
                         else "The solved key is missing or in a format this page can't read.")
         if state == "ok":
             state = "key_changed"
+    if state == "ok" and out["agree"] is not True:
+        if out["resolved"]:
+            state = "resolved"
+        else:
+            problems.append("The solvers disagree (agree isn't true) and no reviewer has resolved it.")
+            state = "disagree"
     warnings = []
     for name, s in (("A", out["a"]), ("B", out["b"])):
         if isinstance(s, dict) and answer_matches(q, s.get("answer")) is False:
@@ -306,7 +323,7 @@ def unit_payload(unit):
             for item in questions:
                 if item["status"] == DRAFT:
                     draft_q += 1
-                    if item["solver"]["state"] != "ok":
+                    if item["solver"]["state"] not in PUBLISHABLE:
                         blockers.append(f"{item['slug']}: {' '.join(item['solver']['problems'])}")
         cards = [{"front": c.front, "back": c.back, "example": c.example}
                  for d in FlashDeck.all_objects.filter(slug__in=_decks(lesson)) for c in d.cards.all()]
@@ -332,7 +349,7 @@ def _summary(unit, facts):
     states = [q["solver"]["state"] for l in p["lessons"] if l["status"] == DRAFT for q in l["questions"] if q["status"] == DRAFT]
     return {"code": unit.code, "name": unit.name, "test": unit.test, "section": unit.section_code, **facts,
             "lessons": p["counts"]["lessons"], "questions": p["counts"]["questions"],
-            "solver": {"ok": states.count("ok"), "missing": states.count("missing"), "disagree": states.count("disagree"),
+            "solver": {"ok": states.count("ok"), "resolved": states.count("resolved"), "missing": states.count("missing"), "disagree": states.count("disagree"),
                        "key_changed": states.count("key_changed"), "total": len(states)},
             "blockers": len(p["blockers"]), "ready": p["can_publish"]}
 

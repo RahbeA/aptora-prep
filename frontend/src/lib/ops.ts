@@ -150,11 +150,11 @@ export type UserDetail = {
   private: { revealed: boolean; tutor_chats: number; notes: number; goals: number; items: { kind: string; text: string; id: number }[] };
   stats: { answers: number; lessons: number; minutes: number };
 };
-export type SolverState = "ok" | "missing" | "disagree" | "key_changed";
+export type SolverState = "ok" | "resolved" | "missing" | "disagree" | "key_changed";
 export type QueueUnit = {
   code: string; name: string; test: string; section: string; group: number; points: number; dependents: number; priority: number | null;
   lessons: number; questions: number; blockers: number; ready: boolean;
-  solver: { ok: number; missing: number; disagree: number; key_changed: number; total: number };
+  solver: { ok: number; resolved: number; missing: number; disagree: number; key_changed: number; total: number };
 };
 export type PublishQueue = { rule: string; basis: string; current: QueueUnit | null; upcoming: QueueUnit[] };
 export type Solver = { answer: unknown; work: string } | null;
@@ -163,7 +163,7 @@ export type PQuestionReview = {
   passage: string; prompt: string; table: { headers: string[]; rows: string[][] } | null; choices: string[]; answer: number;
   spr_answers: string[] | null; data: unknown; key: unknown; key_text: string; explanation: string;
   feedback: Record<string, string>; trap_codes: Record<string, string>;
-  solver: { state: SolverState; problems: string[]; warnings: string[]; a: Solver; b: Solver; agree: boolean | null; notes: string; stored_key: unknown };
+  solver: { state: SolverState; problems: string[]; warnings: string[]; a: Solver; b: Solver; agree: boolean | null; notes: string; stored_key: unknown; resolved: { by: string; note: string } | null };
 };
 export type StepText = { kind: string; label: string; title: string; fields: { name: string; lines: string[] }[] };
 export type LessonReview = {

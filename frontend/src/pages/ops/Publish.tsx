@@ -5,8 +5,9 @@ import { useToast } from "../../components/ds/feedback";
 import { useLoad } from "../../lib/courses";
 import { num, ops, useAdmin, type LessonReview, type PQuestionReview, type PublishUnit, type QueueUnit, type SolverState } from "../../lib/ops";
 
-const STATE: Record<SolverState, { tone: "green" | "amber" | "red"; label: string }> = {
+const STATE: Record<SolverState, { tone: "green" | "blue" | "amber" | "red"; label: string }> = {
   ok: { tone: "green", label: "Solvers agree" },
+  resolved: { tone: "blue", label: "Disagreed · key confirmed" },
   missing: { tone: "amber", label: "Solver work missing" },
   disagree: { tone: "red", label: "Solvers disagree" },
   key_changed: { tone: "red", label: "Key changed" },
@@ -21,8 +22,9 @@ export default function OpsPublish() {
 function solverSummary(u: QueueUnit) {
   const s = u.solver;
   if (s.total === 0) return "No draft questions";
-  if (s.ok === s.total) return `All ${s.total} solved twice`;
-  return [s.missing && `${s.missing} missing`, s.disagree && `${s.disagree} disagree`, s.key_changed && `${s.key_changed} key changed`, `${s.ok}/${s.total} ready`]
+  const ready = s.ok + s.resolved;
+  if (ready === s.total) return `All ${s.total} solved twice${s.resolved ? ` (${s.resolved} resolved by review)` : ""}`;
+  return [s.missing && `${s.missing} missing`, s.disagree && `${s.disagree} disagree`, s.key_changed && `${s.key_changed} key changed`, s.resolved && `${s.resolved} resolved`, `${ready}/${s.total} ready`]
     .filter(Boolean).join(" · ");
 }
 
@@ -138,6 +140,11 @@ function QuestionCard({ q, sampled }: { q: PQuestionReview; sampled?: boolean })
       </div>
       {s.stored_key !== null && s.stored_key !== undefined && <p className="text-[12px] text-slate">Key when solved: {show(s.stored_key)}</p>}
       {s.notes && <p className="text-[12px] text-slate-600">Notes: {s.notes}</p>}
+      {s.resolved && (
+        <p className="rounded-lg border border-blue/30 bg-sky p-2 text-[12px] text-navy">
+          <span className="font-bold">Resolved by {s.resolved.by}: </span>{s.resolved.note}
+        </p>
+      )}
       {[...s.problems, ...s.warnings].map((p) => <p key={p} className="text-[12px] font-semibold text-red-700">{p}</p>)}
     </div>
   );

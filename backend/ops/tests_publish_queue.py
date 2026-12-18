@@ -193,6 +193,34 @@ class SolverTests(Base):
         self.assertEqual(len(p["blockers"]), 4)
         self.assertEqual(self.act("ACT-ENG-U01").status_code, 400)
 
+    def test_a_resolved_disagreement_is_publishable(self):
+        def change(e):
+            e[0].update(agree=False, solver_b={"answer": "C", "work": "Picked C."},
+                        resolved={"by": "Reviewer", "note": "B is right: C misreads the question."})
+            e[1].update(agree=False, key="C", resolved={"by": "Reviewer", "note": "Checked."})  # key changed: still blocks
+            e[2].update(agree=False, resolved={"by": "Reviewer", "note": " "})  # no note: not a resolution
+
+        self.solve(ENG1, change)
+        self.sign_in()
+        p = self.client.get("/api/ops/publish-queue/ACT-ENG-U01/").json()
+        qs = p["lessons"][0]["questions"]
+        self.assertEqual([x["solver"]["state"] for x in qs[:4]], ["resolved", "key_changed", "disagree", "ok"])
+        self.assertEqual(qs[0]["solver"]["resolved"], {"by": "Reviewer", "note": "B is right: C misreads the question."})
+        self.assertEqual(qs[0]["solver"]["b"]["work"], "Picked C.")
+        self.assertEqual(qs[0]["solver"]["problems"], [])
+        self.assertEqual(len(p["blockers"]), 2)
+
+        def only_resolved(e):
+            e[0].update(agree=False, resolved={"by": "Reviewer", "note": "Key confirmed."})
+
+        self.solve(ENG1, only_resolved)
+        p = self.client.get("/api/ops/publish-queue/ACT-ENG-U01/").json()
+        self.assertTrue(p["can_publish"], p["blockers"])
+        summary = pq._summary(Domain.objects.get(code="ACT-ENG-U01"), {})
+        self.assertEqual((summary["solver"]["resolved"], summary["solver"]["ok"], summary["ready"]), (1, 9, True))
+        self.assertEqual(self.act("ACT-ENG-U01").status_code, 200)
+        self.assertEqual(Lesson.all_objects.get(slug=self.lessons[ENG1]["slug"]).status, "published")
+
     def test_key_matching(self):
         x = Question.all_objects.get(slug=self.lessons[ENG1]["questions"][0]["slug"])
         self.assertEqual([pq.key_matches(x, v) for v in ("B", "b", 1, "1", "A", "zzz", None)], [True, True, True, True, False, None, None])
@@ -350,3 +378,18 @@ class RealSolutionsTests(TestCase):
         self.assertEqual([x["slug"] for x in qs if x["solver"]["warnings"] and x["solver"]["state"] == "ok"], [])
         self.assertFalse(p["can_publish"])
         self.assertEqual(len(p["blockers"]), 1)
+
+    def test_u99_publishes_once_the_disagreement_is_resolved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            shutil.copytree(REAL_SOLUTIONS / "ACT-ENG-U99", Path(tmp) / "ACT-ENG-U99")
+            path = Path(tmp) / "ACT-ENG-U99" / "solutions" / "ACT-ENG-U99-S04.json"
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for e in data["questions"]:
+                if e["slug"] == "act-eng-u99-s04-check-wake":
+                    e["resolved"] = {"by": "Lane 5 review", "note": "The key is right."}
+            path.write_text(json.dumps(data), encoding="utf-8")
+            with mock.patch.object(pq, "SOLUTIONS_ROOT", Path(tmp)):
+                p = pq.unit_payload(Domain.objects.get(code="ACT-ENG-U99"))
+        states = [x["solver"]["state"] for l in p["lessons"] for x in l["questions"]]
+        self.assertEqual((states.count("ok"), states.count("resolved")), (47, 1))
+        self.assertTrue(p["can_publish"], p["blockers"])
