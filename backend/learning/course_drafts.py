@@ -7,7 +7,8 @@ without it nothing loads and the reason is reported.
 What a draft becomes:
 - a Lesson (status DRAFT on create; the loader never changes an existing lesson's status, so a lesson
   Rahbe has published stays published) in a Chapter named after its first skill, in the unit's Domain;
-- its questions, on the course-map Skill, with difficulty 1-2 easy, 3 medium, 4-5 hard, the section 8
+- its questions (status DRAFT when created, or the lesson's status if the lesson already exists; an existing
+  question's status is never changed), on the course-map Skill, with difficulty 1-2 easy, 3 medium, 4-5 hard, the section 8
   tags (test_format, desmos_able, est_seconds, secondary skills) and trap codes as `distractors`;
 - a FlashDeck from its flashcards (also a DRAFT), shown by a cards step placed before the cheat sheet.
 
@@ -113,6 +114,8 @@ def load_drafts(root=DRAFTS_DIR):
             continue
 
         with transaction.atomic():
+            existing = Lesson.all_objects.filter(slug=lesson["slug"]).values_list("status", flat=True).first()
+            new_status = existing or Lesson.Status.DRAFT  # for questions created now; publishing moves the rest
             first = skills[ids[0]]
             chapter, _ = upsert(Chapter, {"domain": units[unit], "name": lesson["title"][:120], "order": first.order},
                                 slug=ids[0].lower())
@@ -125,6 +128,8 @@ def load_drafts(root=DRAFTS_DIR):
                     skills[q["skill_id"]], order)
                 fields.update(map_skill=skills[q["skill_id"]], test_format=q.get("test_format") or "",
                               desmos_able=q.get("desmos_able"), est_seconds=q.get("est_seconds"))
+                if not Question.all_objects.filter(slug=q["slug"]).exists():
+                    fields["status"] = new_status
                 obj, changed = upsert(Question, fields, slug=q["slug"])
                 if changed:
                     obj.secondary_skills.set([skills[s] for s in q.get("secondary_skill_ids") or [] if s in skills])

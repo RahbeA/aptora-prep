@@ -69,10 +69,10 @@ None
 ## Practice prompt
 On screen: "Which is the best use of your review time in the last week before the ACT?"
 A) Learning a big math topic you have never studied
-B) Reviewing your practice test mistakes, starting with the skills that cost you the most points, plus your formulas
+B) Only rereading your strongest section to feel confident
 C) Taking a full practice test every day
-D) Only rereading your strongest section to feel confident
-Answer (revealed in the lesson, not the video): B. Ranked review of your own mistakes wins back the most points, and formulas matter because you shouldn't count on a formula sheet. A is unlikely to pay off in a few days. C leaves no time to fix anything and wears you out. D skips the places where points are being lost.
+D) Reviewing your practice test mistakes, starting with the skills that cost you the most points, plus your formulas
+Answer (revealed in the lesson, not the video): D. Ranked review of your own mistakes wins back the most points, and formulas matter because you shouldn't count on a formula sheet. A is unlikely to pay off in a few days. C leaves no time to fix anything and wears you out. B skips the places where points are being lost.
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves

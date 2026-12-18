@@ -47,8 +47,8 @@ MARKER = re.compile(r"\{\{(\d+)(?:\|([^}]*))?\}\}")
 
 def in_practice_pool():
     """Questions practice may serve: the catalog bank plus whole ACT forms an admin put in the practice
-    bank. Never diagnostic items, and never forms kept for full-length tests."""
-    return Q(diagnostic=False, diagnostic_module__isnull=True) & (
+    bank. Never diagnostic items, never forms kept for full-length tests, and never a draft lesson's questions."""
+    return Q(diagnostic=False, diagnostic_module__isnull=True, status=Question.Status.PUBLISHED) & (
         Q(form_section__isnull=True) | Q(form_section__form__usage=PracticeForm.Usage.PRACTICE)
     )
 
@@ -142,7 +142,7 @@ def reveal(q, choice=None, text="", response=None):
         "kind": q.kind,
         "answer": q.answer if q.kind == Question.Kind.MCQ else None, "answer_label": answer_label(q),
         # The key for structured kinds, so the player can mark the right parts. Only ever sent here.
-        "solution": q.key if q.kind not in (Question.Kind.MCQ, Question.Kind.SPR) else None,
+        "solution": graders.public_solution(q) if q.kind not in (Question.Kind.MCQ, Question.Kind.SPR) else None,
         "explanation": q.explanation,
         "wrongs": [{"label": f"{'ABCD'[int(k)]}) {q.choices[int(k)]}", "text": t} for k, t in sorted(fb.items(), key=lambda kv: int(kv[0]))
                    if int(k) < len(q.choices)],
@@ -640,7 +640,7 @@ def search(user, profile, text, limit=40):
     saved = set(ReviewItem.objects.filter(user=user, saved=True, question__in=qs).values_list("question_id", flat=True))
     out = []
     for q in qs:
-        row = public(q)
+        row = public(q, f"{user.id}:search")
         row["status"] = None if q.id not in last else ("correct" if last[q.id] else "missed")
         row["saved"] = q.id in saved
         row["preview"] = " ".join((texts(q)[0] or texts(q)[1]).replace("[[", "").replace("]]", "").split())[:200]

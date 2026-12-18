@@ -202,6 +202,7 @@ class Block:
     titled: bool = True  # needs a title
     gates: bool = False  # the student must pass it before moving on
     refs: Callable = lambda step: []  # question slugs the step points at
+    rendered: bool = True  # the student app can show it; a lesson with an unrendered step can't be published
 
 
 BLOCKS = {b.kind: b for b in (
@@ -215,7 +216,7 @@ BLOCKS = {b.kind: b for b in (
     Block("cards", "flashcards", _cards, titled=False),
     Block("mastery", "mastery check", _mastery),
     Block("sim", "simulator", _sim),
-    Block("desmos", "Desmos", _desmos),
+    Block("desmos", "Desmos", _desmos, rendered=False),  # the app can't show it yet, so such a lesson can't be published
 )}
 STEP_KINDS = tuple(BLOCKS)
 

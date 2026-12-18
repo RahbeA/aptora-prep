@@ -1,0 +1,519 @@
+{
+  "slug": "both-math-reading-points-and-tables",
+  "title": "Reading points and tables",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U00",
+  "skill_ids": [
+    "BOTH-MATH-U00-S10"
+  ],
+  "behaviors": [
+    "desmos_underused",
+    "careless_errors"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U00-S10-EXP-01",
+    "BOTH-MATH-U00-S10-DESMOS-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Read the value, then finish the question.",
+      "code": "partial_step",
+      "body": "Desmos makes f(4) easy to get, and students stop there. Check what the question really asks: a difference, a sum, or a comparison.",
+      "wrong": [
+        {
+          "m": "f(x) = x^2 + 3x. What is f(4) - f(1)?"
+        },
+        {
+          "m": "f(4) = 28, so the answer is 28",
+          "note": "f(1) never got subtracted"
+        }
+      ],
+      "right": [
+        {
+          "m": "f(4) = 16 + 12 = 28"
+        },
+        {
+          "m": "f(1) = 1 + 3 = 4"
+        },
+        {
+          "m": "f(4) - f(1) = 24"
+        }
+      ],
+      "bad": 1,
+      "fix": [
+        "Reread the question after you get a value.",
+        {
+          "t": "In Desmos",
+          "d": "type the whole thing on one line, like f(4)-f(1)."
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Three ways to read values.",
+      "body": [
+        "**Type it.** Once f(x) is defined on a line, typing f(5) on a new line shows its value. Desmos does arithmetic with these too: f(5)-f(2) on one line gives the difference.",
+        "**Table it.** From the + menu, add a table. Put inputs in the x_1 column, click the second column header and type f(x_1). Desmos fills in every output.",
+        "**Click it.** Clicking a curve shows gray points at special spots like intercepts, turning points and intersections; click one to see its coordinates. For a specific input, type it instead: a clicked spot is only as exact as your click.",
+        "Type exponents with the caret: 2^x is not 2x."
+      ],
+      "aside": "**On the SAT:** Desmos is built into Bluebook for the whole Math section, with a graphing and a scientific mode. **On the ACT:** online testers have Desmos built into the Math section; paper testers bring an approved handheld calculator, and many approved handhelds have a table feature too. Otherwise substitute by hand, with parentheses around negatives."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Reading points and tables",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U00-S10-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "f(a) means the output when the input is a.",
+        "A table gives many outputs at once.",
+        "After reading values, finish what the question asks."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Desmos keystrokes: Reading points and tables",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U00-S10-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Define f(x) on line 1, then type f(a) on a new line.",
+        "Make a table with x_1 and a column headed f(x_1).",
+        "Click the curve for intercepts and turning points."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "One value, typed in.",
+      "setup": {
+        "lines": [
+          "g(x) = 3x^2 - 2x",
+          "What is g(-2)?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Line 1: define the function.",
+          "m": "g(x)=3x^2-2x"
+        },
+        {
+          "t": "Line 2: type g(-2).",
+          "m": "Desmos shows 16"
+        },
+        {
+          "t": "By hand, with parentheses around -2.",
+          "m": "3(-2)^2 - 2(-2) = 12 + 4 = 16"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Three values at once.",
+      "setup": {
+        "lines": [
+          "The function k is defined by k(x) = x^2 - 4x + 1.",
+          "What is the value of k(-1) + k(2) + k(5)?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Line 1: define k.",
+          "m": "k(x)=x^2-4x+1"
+        },
+        {
+          "t": "Add a table: x_1 values -1, 2, 5; second header k(x_1).",
+          "m": "outputs 6, -3, 6"
+        },
+        {
+          "t": "Add them, or type k(-1)+k(2)+k(5) on one line.",
+          "m": "6 + (-3) + 6 = 9"
+        },
+        {
+          "t": "By hand check.",
+          "m": "k(-1) = 1 + 4 + 1 = 6, k(2) = 4 - 8 + 1 = -3, k(5) = 25 - 20 + 1 = 6"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Let Desmos do the arithmetic.",
+      "prompt": "The function f is defined by f(x) = x^3 - 2x^2 + 5. What is the value of f(3) - f(-1)? f is already defined on line 1. Type one line that gives the answer.",
+      "expressions": [
+        {
+          "latex": "f\\left(x\\right)=x^{3}-2x^{2}+5"
+        }
+      ],
+      "viewport": {
+        "xmin": -3,
+        "xmax": 5,
+        "ymin": -5,
+        "ymax": 20
+      },
+      "steps": [
+        "On line 2 type f(3). Desmos shows 14.",
+        "On line 3 type f(-1). Desmos shows 2.",
+        "On line 4 type f(3)-f(-1). Desmos shows 12.",
+        "By hand: f(3) = 27 - 18 + 5 = 14 and f(-1) = -1 - 2 + 5 = 2, so 14 - 2 = 12."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 12
+      },
+      "when_faster": "Desmos wins when the function has cubes, exponents or negative inputs, where hand arithmetic slips; for one value of a simple linear function, doing it in your head is faster."
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s10-check-tools"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s10-check-sum"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s10-check-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s10-check-table"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Reading values check",
+      "skills": [
+        "BOTH-MATH-U00-S10"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Reading values in Desmos",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "One value",
+              "d": "define f(x), then type f(a) on a new line"
+            },
+            {
+              "t": "Many values",
+              "d": "table: x_1 column, second header f(x_1)"
+            },
+            {
+              "t": "Arithmetic",
+              "d": "one line does it",
+              "ex": "f(5)-f(2)"
+            },
+            {
+              "t": "Special points",
+              "d": "click the curve for intercepts, turning points and intersections"
+            },
+            {
+              "t": "Exponents",
+              "d": "2^x needs the caret; 2x means 2 times x"
+            },
+            {
+              "t": "Finish the job",
+              "d": "reread the question after you read a value"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "slug": "both-math-u00-s10-check-tools",
+      "kind": "match",
+      "skill_id": "BOTH-MATH-U00-S10",
+      "difficulty": 1,
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "est_seconds": 40,
+      "prompt": "Match each job to the best Desmos move.",
+      "data": {
+        "left": [
+          "One exact value, like f(6)",
+          "Outputs for five different inputs",
+          "The x-intercepts of a curve"
+        ],
+        "right": [
+          "Click the curve and read its gray points",
+          "Type f(6) on its own line",
+          "Drag along the curve and estimate",
+          "Make a table with x_1 and a column headed f(x_1)"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "explanation": "Type f(a) for one value, use a table for many, and click the curve for special points like intercepts. Dragging along a curve gives readouts that depend on where you click, so it's a poor way to get an exact number."
+    },
+    {
+      "slug": "both-math-u00-s10-check-sum",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S10",
+      "difficulty": 2,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 50,
+      "prompt": "The function f is defined by f(x) = 2^x - x. What is the value of f(3) + f(0)?",
+      "choices": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "substitution_error",
+        "1": "wrong_operation",
+        "2": "partial_step"
+      },
+      "feedback": {
+        "0": "This uses 2x instead of 2^x: f(3) = 6 - 3 = 3 and f(0) = 0.",
+        "1": "This is f(3) - f(0). The question adds them.",
+        "2": "That's f(3) alone. Add f(0) = 2^0 - 0 = 1."
+      },
+      "explanation": "In Desmos, define f(x)=2^x-x and type f(3)+f(0): it shows 6. By hand: f(3) = 8 - 3 = 5 and f(0) = 1 - 0 = 1, so 5 + 1 = 6."
+    },
+    {
+      "slug": "both-math-u00-s10-check-spot",
+      "kind": "spot_mistake",
+      "skill_id": "BOTH-MATH-U00-S10",
+      "difficulty": 2,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 60,
+      "prompt": "A student finds g(-3) by hand for g(x) = 2x^2 + x. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "g(x) = 2x^2 + x",
+            "What is g(-3)?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Substitute -3 for x",
+            "m": "g(-3) = 2(-3)^2 + (-3)"
+          },
+          {
+            "t": "Square -3",
+            "m": "(-3)^2 = -9"
+          },
+          {
+            "t": "Finish",
+            "m": "2(-9) - 3 = -21"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "(-3)^2 = 9, so g(-3) = 18 - 3 = 15",
+        "trap": "substitution_error"
+      },
+      "explanation": "A negative number squared is positive: (-3)^2 = 9. Then g(-3) = 2(9) - 3 = 15. In Desmos, define g(x)=2x^2+x and type g(-3): it shows 15."
+    },
+    {
+      "slug": "both-math-u00-s10-check-table",
+      "kind": "order",
+      "skill_id": "BOTH-MATH-U00-S10",
+      "difficulty": 1,
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "est_seconds": 40,
+      "prompt": "f(x)=x^2-1 is already on line 1 in Desmos. Put the steps for making a table of its values in order.",
+      "data": {
+        "items": [
+          "Read each output in the second column",
+          "Enter the inputs in the x_1 column",
+          "Check one output by hand, like f(2) = 3",
+          "Add a table from the + menu and head its second column f(x_1)"
+        ]
+      },
+      "key": {
+        "order": [
+          3,
+          1,
+          0,
+          2
+        ]
+      },
+      "explanation": "Make the table and head the second column f(x_1), enter the inputs so Desmos fills in the outputs, read them, then check one by hand: f(2) = 4 - 1 = 3."
+    },
+    {
+      "slug": "both-math-u00-s10-mastery-1",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S10",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 60,
+      "prompt": "The function f is defined by f(x) = x^2 - 7x + 4. What is the value of f(6) - f(-2)?",
+      "choices": [
+        "-24",
+        "-2",
+        "20",
+        "24"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "partial_step",
+        "2": "sign_error",
+        "3": "wrong_order"
+      },
+      "feedback": {
+        "1": "That's f(6) alone. Subtract f(-2) = 22.",
+        "2": "This adds f(-2) instead of subtracting it: -2 + 22.",
+        "3": "This is f(-2) - f(6). Keep the order the question gives."
+      },
+      "explanation": "Desmos: define f, then type f(6)-f(-2); it shows -24. By hand: f(6) = 36 - 42 + 4 = -2 and f(-2) = 4 + 14 + 4 = 22, so -2 - 22 = -24."
+    },
+    {
+      "slug": "both-math-u00-s10-mastery-2",
+      "kind": "spr",
+      "skill_id": "BOTH-MATH-U00-S10",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 60,
+      "prompt": "The function g is defined by g(x) = 4x - x^2. What is the value of g(1) + g(2) + g(3)?",
+      "spr_answers": [
+        "10"
+      ],
+      "explanation": "A Desmos table with x_1 = 1, 2, 3 and header g(x_1) shows 3, 4 and 3. Or type g(1)+g(2)+g(3) on one line: 10. By hand: 3 + 4 + 3 = 10."
+    },
+    {
+      "slug": "both-math-u00-s10-mastery-3",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S10",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 60,
+      "prompt": "The function p is defined by p(x) = 2^x + 3. A Desmos table has x_1 values 0, 1, 2 and 3 and a column headed p(x_1). Which list shows the outputs in that column, in order?",
+      "choices": [
+        "3, 5, 7, 9",
+        "4, 5, 7, 11",
+        "1, 2, 4, 8",
+        "3, 5, 7, 11"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "substitution_error",
+        "2": "dropped_term",
+        "3": "exponent_rule"
+      },
+      "feedback": {
+        "0": "These are the outputs of 2x + 3. Typing 2x instead of 2^x changes the function.",
+        "2": "These are the values of 2^x. The +3 is missing.",
+        "3": "2^0 is 1, not 0, so p(0) = 4."
+      },
+      "explanation": "p(0) = 1 + 3 = 4, p(1) = 2 + 3 = 5, p(2) = 4 + 3 = 7, p(3) = 8 + 3 = 11."
+    },
+    {
+      "slug": "both-math-u00-s10-mastery-4",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S10",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "est_seconds": 40,
+      "prompt": "You need the exact value of f(2.5) for a function you've defined in Desmos. Which move is most reliable?",
+      "choices": [
+        "Click the curve near x = 2.5 and read the label",
+        "Type f(2.5) on its own line",
+        "Zoom in until x = 2.5 lines up with a gridline, then read the graph",
+        "Look for a gray point at x = 2.5"
+      ],
+      "answer": 1,
+      "trap_codes": {},
+      "feedback": {
+        "0": "A clicked point is wherever you clicked, which may not be exactly x = 2.5.",
+        "2": "Reading a graph by eye is an estimate, even zoomed in.",
+        "3": "Gray points mark special spots, like intercepts and turning points, not any x you choose."
+      },
+      "explanation": "Typing f(2.5) gives the value Desmos computes for exactly that input. A clicked point depends on where your finger lands, and gray points only appear at special spots like intercepts and turning points."
+    },
+    {
+      "slug": "both-math-u00-s10-mastery-5",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S10",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 50,
+      "prompt": "You graph y = x^2 - 2x - 8 in Desmos and click the curve to see its gray points. Which point is the lowest point of the graph?",
+      "choices": [
+        "(0, -8)",
+        "(-2, 0)",
+        "(1, -8)",
+        "(1, -9)"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_feature",
+        "1": "wrong_feature"
+      },
+      "feedback": {
+        "0": "(0, -8) is the y-intercept. The curve keeps going down past it.",
+        "1": "(-2, 0) is an x-intercept, not the lowest point.",
+        "2": "Check the value at x = 1: 1 - 2 - 8 = -9."
+      },
+      "explanation": "The lowest point (vertex) is at x = 1, and 1 - 2 - 8 = -9. Desmos marks it with a gray point you can click: (1, -9)."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "How do you get f(7) in Desmos?",
+      "back": "Define f(x) on one line, then type f(7) on a new line."
+    },
+    {
+      "front": "How do you get f of many inputs at once?",
+      "back": "Make a table: inputs in x_1, and head the second column f(x_1)."
+    },
+    {
+      "front": "When should you click the graph instead of typing?",
+      "back": "For special points: intercepts, turning points and intersections."
+    },
+    {
+      "front": "f(x) = 2^x. Why does typing 2x give wrong values?",
+      "back": "2x means 2 times x. Use the caret: 2^x.",
+      "example": "At x = 3, 2^x = 8 but 2x = 6."
+    }
+  ]
+}

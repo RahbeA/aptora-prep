@@ -3,8 +3,8 @@ import { describeLine, MiniGraph, parseLine } from "../graphing";
 import { Say } from "./parts";
 import { int, list, obj, str, type KindDef, type KindProps } from "./types";
 
-/** The right column arrives shuffled as {id, text}, id = the item's original index (what pairs use).
- * Plain strings (older payloads, the course kit) keep their position as id. */
+/** The right column arrives shuffled as {id, text}. The id is opaque (it says nothing about the key); pairs are
+ * [left index, right id] and the server maps ids back. Plain strings (the course kit) keep their position as id. */
 const read = (q: KindProps["q"]) => ({
   left: list(q.data.left).map(str),
   right: list(q.data.right).map((x, i) => (typeof x === "string" ? { id: i, text: x } : { id: int(obj(x).id) ?? i, text: str(obj(x).text) })),

@@ -1,0 +1,453 @@
+{
+  "slug": "act-math-a-guessing-plan-for-the-last-5-minutes",
+  "title": "A guessing plan for the last 5 minutes",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U00",
+  "skill_ids": [
+    "ACT-MATH-U00-S08"
+  ],
+  "behaviors": [
+    "blanks_left",
+    "pacing_too_slow"
+  ],
+  "interactives": [
+    "new-pacing-drill"
+  ],
+  "videos": [
+    "ACT-MATH-U00-S08-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "Leaving blanks to play it safe.",
+      "body": [
+        "Some students leave questions blank because a wrong answer feels like it should cost something. On the ACT, it doesn't.",
+        "Your score is based on the number of questions you answer correctly. A blank is always worth 0. A guess is sometimes worth a point."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "6 questions left",
+            "Right on average"
+          ],
+          "rows": [
+            [
+              "Leave all 6 blank",
+              "0"
+            ],
+            [
+              "Guess on all 6",
+              "6 x 1/4 = 1.5"
+            ]
+          ]
+        }
+      },
+      "aside": "**No penalty for wrong answers.** Never let the clock run out on a blank."
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Fill every blank, then keep working.",
+      "body": [
+        "With 4 choices, a random guess is right **1 time in 4** on average. Cross out one wrong choice and it's **1 in 3**; cross out two and it's **1 in 2**.",
+        "When about **5 minutes** remain:",
+        "1. Put an answer on **every blank**, crossing out any choice you can rule out in a few seconds (wrong sign, far too big, wrong unit).",
+        "2. Use the time left on the **quickest** unanswered or marked questions.",
+        "3. If you solve one, **change your guess**.",
+        "Why blanks first? 5 minutes at about 67 seconds each is only about 4 or 5 questions of real work."
+      ],
+      "aside": "On paper, fill in the answer document for every question. Online, select a choice for every question. Check the current test-day rules on act.org."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "A guessing plan for the last 5 minutes",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U00-S08-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "No penalty for wrong answers, so a blank can never help.",
+        "A random guess with 4 choices is right 1 time in 4 on average.",
+        "Cross out one choice and it's 1 in 3.",
+        "At about 5 minutes left: fill every blank, work the quickest leftovers, change a guess if you solve it."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Guesses add up.",
+      "setup": {
+        "lines": [
+          "Max guesses at random on 12 ACT Math questions. Each has 4 answer choices.",
+          "On average, how many of the 12 guesses will be correct?",
+          "A. 0  B. 3  C. 6  D. 12"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Each random guess is right 1 time in 4 on average.",
+          "m": "12 x 1/4 = 3"
+        },
+        {
+          "t": "Answer.",
+          "m": "B (3)"
+        },
+        {
+          "t": "Compare with blanks.",
+          "m": "12 blanks are worth 0"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Cross out first, then guess.",
+      "setup": {
+        "lines": [
+          "With 5 minutes left, Nia has 9 blank questions.",
+          "On 3 she can cross out 2 choices. On 2 she can cross out 1 choice. On 4 she can't cross out any.",
+          "If she guesses at random on all 9, how many does she get right on average?",
+          "A. 9/4  B. 3  C. 19/6  D. 9/2"
+        ]
+      },
+      "steps": [
+        {
+          "t": "2 choices crossed out: 1 in 2.",
+          "m": "3 x 1/2 = 3/2"
+        },
+        {
+          "t": "1 choice crossed out: 1 in 3.",
+          "m": "2 x 1/3 = 2/3"
+        },
+        {
+          "t": "Nothing crossed out: 1 in 4.",
+          "m": "4 x 1/4 = 1"
+        },
+        {
+          "t": "Add them.",
+          "m": "3/2 + 2/3 + 1 = 9/6 + 4/6 + 6/6 = 19/6, about 3.17"
+        },
+        {
+          "t": "Answer.",
+          "m": "C (19/6). Without crossing anything out it's only 9/4 = 2.25."
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s08-check-no-penalty"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s08-check-plan-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s08-check-expected-20"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s08-check-cross-out-two"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Last 5 minutes check",
+      "skills": [
+        "ACT-MATH-U00-S08"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "The last 5 minutes",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "No penalty",
+              "d": "a wrong answer costs nothing more than a blank"
+            },
+            {
+              "t": "Random guess, 4 choices",
+              "d": "right 1 time in 4 on average",
+              "ex": "20 guesses: about 5 right"
+            },
+            {
+              "t": "Cross out first",
+              "d": "1 choice out: 1 in 3; 2 out: 1 in 2"
+            },
+            {
+              "t": "At about 5:00 left",
+              "d": "1. fill every blank  2. work the quickest leftovers  3. change a guess you solve"
+            },
+            {
+              "t": "Why blanks first",
+              "d": "5 minutes is only about 4 or 5 questions of real work"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U00-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s08-check-no-penalty",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "Which statement about ACT Math scoring is true?",
+      "choices": [
+        "Your score is based on the number of questions you answer correctly, so a wrong answer costs no more than a blank.",
+        "Each wrong answer subtracts a quarter point, so blanks are safer.",
+        "Blanks are left out of your score, so they raise your percent correct.",
+        "You may guess only on the last 5 questions of the section."
+      ],
+      "answer": 0,
+      "explanation": "There's no penalty for wrong answers. A guess can only help, and a blank can never score.",
+      "feedback": {
+        "1": "There's no penalty for wrong answers on the ACT.",
+        "2": "A blank is simply not a correct answer. It can't help your score.",
+        "3": "You can answer any question, any way, any time in the section."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s08-check-plan-order",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put the last-5-minutes plan in order.",
+      "data": {
+        "items": [
+          "If you solve one, change your guess",
+          "Notice that about 5 minutes are left",
+          "Work the quickest unanswered or marked question",
+          "Put an answer on every blank, crossing out any choice you can rule out fast"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      "explanation": "Fill every blank first, so the clock can't take points. Then use the time left on the quickest questions and upgrade guesses you can solve."
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s08-check-expected-20",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "A student guesses at random on 20 ACT Math questions. Each has 4 answer choices. On average, how many of the 20 guesses will be correct?",
+      "spr_answers": [
+        "5"
+      ],
+      "explanation": "Each random guess is right 1 time in 4 on average. 20 x 1/4 = 5."
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s08-check-cross-out-two",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "On one ACT Math question you can rule out 2 of the 4 choices. If you guess at random between the rest, how often is the guess right, on average?",
+      "choices": [
+        "1 time in 4",
+        "1 time in 3",
+        "1 time in 2",
+        "2 times in 3"
+      ],
+      "answer": 2,
+      "explanation": "Two choices are left, and one of them is right: 1 time in 2.",
+      "feedback": {
+        "0": "1 in 4 is a guess with no choices crossed out.",
+        "1": "1 in 3 is what you get after crossing out one choice. You crossed out two.",
+        "3": "Only one of the two remaining choices is right."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s08-mastery-expected-mix",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "With 4 minutes left, Omar has 10 blank questions. On 6 of them he can cross out one choice; on the other 4 he can't cross out any. If he guesses at random on all 10, how many does he get right on average?",
+      "choices": [
+        "2.5",
+        "3",
+        "10/3",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "The 6 with one choice crossed out: 6 x 1/3 = 2. The other 4: 4 x 1/4 = 1. Total: 2 + 1 = 3.",
+      "feedback": {
+        "0": "2.5 = 10 x 1/4 ignores the choices he crossed out.",
+        "2": "10/3 treats all 10 as if one choice were crossed out.",
+        "3": "5 treats each guess as 1 in 2."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s08-mastery-what-first",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "With 5 minutes left on ACT Math, Zoe has 3 blank questions and 2 marked questions she already guessed on. What should she do first?",
+      "choices": [
+        "Rework the 2 marked questions, since they already have answers to check.",
+        "Spend all 5 minutes on the hardest blank so she gets at least one right.",
+        "Put a guess on the 3 blanks, then work whichever remaining question looks quickest.",
+        "Leave the blanks so a wrong guess can't lower her score."
+      ],
+      "answer": 2,
+      "explanation": "Blanks can never score, so fill them first. Then the remaining time goes to the quickest question she can actually solve.",
+      "feedback": {
+        "0": "The 3 blanks are still worth nothing. Fill them before anything else.",
+        "1": "5 minutes on one hard question leaves 2 blanks that can't score.",
+        "3": "There's no penalty for wrong answers. Blanks can only lose points."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s08-mastery-expected-12",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 90,
+      "prompt": "A student will guess at random on 12 ACT Math questions. On 4 of them she can cross out 2 choices, on 3 she can cross out 1 choice, and on 5 she can't cross out any. On average, how many will she get right? Enter a decimal or a fraction.",
+      "spr_answers": [
+        "4.25",
+        "17/4"
+      ],
+      "explanation": "4 x 1/2 = 2. 3 x 1/3 = 1. 5 x 1/4 = 1.25. Total: 2 + 1 + 1.25 = 4.25."
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s08-mastery-five-minutes",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "At the average ACT Math pace of about 67 seconds per question, about how many questions of real work fit in the last 5 minutes?",
+      "choices": [
+        "About 1 or 2",
+        "About 4 or 5",
+        "About 9 or 10",
+        "About 15"
+      ],
+      "answer": 1,
+      "explanation": "5 minutes = 300 seconds. 300 / 67 is about 4.5. That's why blanks get filled first: there isn't time to solve many more.",
+      "feedback": {
+        "0": "300 seconds is more than 2 questions' worth at 67 seconds each.",
+        "2": "9 or 10 questions would take about 10 to 11 minutes.",
+        "3": "15 questions take about 16:40 at the average pace."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s08-mastery-rule-out",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "With 30 seconds left, you reach this question: \"A rectangle has area 48 and length 8. What is its perimeter?\" The choices are -28, 14, 20 and 28. Which choice can you rule out without doing any math?",
+      "choices": [
+        "-28",
+        "14",
+        "20",
+        "28"
+      ],
+      "answer": 0,
+      "explanation": "A perimeter is a length, so it can't be negative. Cross out -28, then guess among the rest. (The answer is 28: the width is 6, and 2(8 + 6) = 28.)",
+      "feedback": {
+        "1": "14 is positive, so you'd need math to rule it out. (It's half the perimeter.)",
+        "2": "20 is a possible-looking length. You'd need to work it out.",
+        "3": "28 is the actual perimeter. Never cross out the answer."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s08-mastery-tap-fix-tip",
+      "kind": "tap_fix",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Tap the part of this tip that's wrong and fix it.",
+      "data": {
+        "segments": [
+          "When time is almost up, ",
+          "leave the hardest questions blank",
+          ", because ",
+          "a wrong answer costs nothing more than a blank",
+          "."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "leave the hardest questions blank",
+            "put an answer on every question"
+          ],
+          "3": [
+            "a wrong answer costs nothing more than a blank",
+            "a wrong answer lowers your score"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1
+      },
+      "explanation": "There's no penalty for wrong answers, so every question should get an answer. The reason in the tip is right; the advice before it is wrong."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Is there a penalty for a wrong answer on ACT Math?",
+      "back": "No. Never leave a blank."
+    },
+    {
+      "front": "Chance a random guess is right with 4 choices?",
+      "back": "1 in 4, on average"
+    },
+    {
+      "front": "Cross out one choice. Now what are the odds?",
+      "back": "1 in 3"
+    },
+    {
+      "front": "First thing to do with about 5 minutes left?",
+      "back": "Put an answer on every blank"
+    }
+  ]
+}

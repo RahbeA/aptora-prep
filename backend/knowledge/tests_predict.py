@@ -80,6 +80,19 @@ class BehaviorTests(TestCase):
             answer(u2, q, att2, seconds=3 * ACT_MATH_PACE)
         self.assertNotIn("pacing_too_slow", behavior_flags(u2, "ACT")["sections"]["MATH"]["flags"])
 
+    def test_one_idle_item_with_a_long_expected_time_does_not_flag_pacing(self):
+        # Exactly MIN_TIMED items: 9 at 30 s (expected 30 s) and one with expected 300 s left open for an hour.
+        # Capping alone gives (270 + 900) / (270 + 300) = 2.05x; dropping the slowest item gives 1.0x.
+        real = content.question_tags
+        slow_pk = self.qs[9].pk
+        with patch.object(content, "question_tags",
+                          lambda q: dataclasses.replace(real(q), est_seconds=300 if q.pk == slow_pk else 30)):
+            for q in self.qs[:9]:
+                answer(self.u, q, self.att, seconds=30)
+            answer(self.u, self.qs[9], self.att, seconds=3600)
+            flags = self.flags()
+        self.assertNotIn("pacing_too_slow", flags)
+
     def test_fast_and_inaccurate_is_pacing_too_fast(self):
         for i, q in enumerate(self.qs):
             answer(self.u, q, self.att, correct=i < 4, seconds=0.4 * ACT_MATH_PACE)

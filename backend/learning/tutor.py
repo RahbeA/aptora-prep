@@ -154,7 +154,7 @@ def similar_problem(convo):
     answered = set(Answer.objects.filter(user=user, question__skill=skill).values_list("question_id", flat=True))
     pool = list(
         # The chat's "try one" card is multiple choice or a typed answer only.
-        Question.objects.filter(skill=skill, diagnostic=False, diagnostic_module__isnull=True, form_section__isnull=True,
+        Question.objects.filter(skill=skill, diagnostic=False, diagnostic_module__isnull=True, form_section__isnull=True, status="published",
                                 kind__in=[Question.Kind.MCQ, Question.Kind.SPR])
         .exclude(id__in=shown)
         .order_by("order")
@@ -207,7 +207,8 @@ def convo_payload(convo):
 
     msgs = []
     for m in convo.messages.select_related("problem__skill__domain__section"):
-        msgs.append({"id": m.id, "role": m.role, "text": m.text, "problem": public(m.problem) if m.problem else None})
+        msgs.append({"id": m.id, "role": m.role, "text": m.text,
+                     "problem": public(m.problem, f"{convo.user_id}:tutor:{m.id}") if m.problem else None})
     q = convo.question
     return {
         "id": convo.id, "title": convo.title, "hints": convo.hints, "xp": convo.xp, "enabled": configured(),

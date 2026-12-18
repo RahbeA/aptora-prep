@@ -1,0 +1,516 @@
+{
+  "slug": "act-math-when-to-use-the-calculator-and-desmos",
+  "title": "When to use the calculator and Desmos",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U00",
+  "skill_ids": [
+    "ACT-MATH-U00-S07"
+  ],
+  "behaviors": [
+    "desmos_underused",
+    "desmos_overused",
+    "careless_errors"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "ACT-MATH-U00-S07-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Right setup, wrong keys.",
+      "code": "arithmetic_error",
+      "body": "Most calculator mistakes are typing slips, not math mistakes. A tile costs $6.40, and you need 15 tiles. The setup is right; the keys aren't.",
+      "wrong": [
+        {
+          "m": "Setup: 6.4 x 15"
+        },
+        {
+          "m": "Typed 6.4 x 1.5 = 9.6, answer $9.60",
+          "note": "a slipped decimal"
+        }
+      ],
+      "right": [
+        {
+          "m": "Estimate first: about 6 x 15 = 90"
+        },
+        {
+          "m": "6.4 x 15 = 96, so $96.00",
+          "note": "matches the estimate"
+        }
+      ],
+      "bad": 1,
+      "fix": [
+        "Estimate before you type.",
+        {
+          "t": "Compare",
+          "d": "if the screen is far from your estimate, retype"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Head, calculator or graph?",
+      "body": [
+        "**The rules:** calculators are allowed only on the Math section. On the online test, the Desmos graphing calculator is built in. On paper, bring your own permitted calculator. Calculators with CAS (computer algebra system) are banned, for example the TI-89, TI-92 and TI-Nspire CAS (the non-CAS TI-Nspire is allowed). No phones, tablets, laptops, QWERTY keys or sharing. Don't count on a formula sheet. Check the full list on act.org.",
+        "**In your head** when the numbers are friendly: 25%, halves, tens. Typing takes time too.",
+        "**Calculator** for long multiplication, messy decimals and square roots. **Estimate first.**",
+        "**Graph it** when the question asks where graphs meet, how many solutions there are, or the equation is slow to solve by hand."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Question",
+            "Fastest"
+          ],
+          "rows": [
+            [
+              "25% of 48",
+              "In your head"
+            ],
+            [
+              "37.8 x 16.25",
+              "Calculator plus estimate"
+            ],
+            [
+              "How many solutions?",
+              "Graph it"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "When to use the calculator and Desmos",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U00-S07-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Calculators only on Math. Desmos is built into the online test; paper testers bring a permitted calculator.",
+        "Friendly numbers: do it in your head.",
+        "Long arithmetic: calculator, with an estimate first.",
+        "Graphs meeting or counting solutions: graph each side and look."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Your head wins.",
+      "setup": {
+        "lines": [
+          "What is 15% of 60?",
+          "A. 4  B. 9  C. 45  D. 900"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Split the percent.",
+          "m": "10% of 60 = 6, and 5% is half of that, 3"
+        },
+        {
+          "t": "Add.",
+          "m": "6 + 3 = 9, choice B"
+        },
+        {
+          "t": "Faster than typing.",
+          "m": "About 5 seconds, no keys"
+        },
+        {
+          "t": "The traps.",
+          "m": "4 = 60 / 15, 45 = 60 - 15, 900 = 15 x 60"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "The graph wins.",
+      "setup": {
+        "lines": [
+          "How many real solutions does the equation 2^x = x + 2 have?",
+          "A. 0  B. 1  C. 2  D. 3"
+        ]
+      },
+      "steps": [
+        {
+          "t": "By hand, there's no algebra step that isolates x.",
+          "m": "Exponents and a line: graph it"
+        },
+        {
+          "t": "In Desmos, graph each side.",
+          "m": "y = 2^x and y = x + 2"
+        },
+        {
+          "t": "Count the crossings.",
+          "m": "Two points: about (-1.69, 0.31) and (2, 4)"
+        },
+        {
+          "t": "Two crossings means two solutions.",
+          "m": "Answer: C (2)"
+        },
+        {
+          "t": "On paper?",
+          "m": "Use a permitted graphing calculator the same way"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s07-check-pick-tool"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s07-check-rules"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s07-check-spot-estimate"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s07-check-by-hand"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Calculator and Desmos check",
+      "skills": [
+        "ACT-MATH-U00-S07"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Calculator and Desmos",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Rules",
+              "d": "calculators on Math only; Desmos built in online; bring a permitted one on paper"
+            },
+            {
+              "t": "Banned",
+              "d": "CAS calculators (TI-89, TI-92, TI-Nspire CAS), phones, tablets, laptops, QWERTY keys, sharing"
+            },
+            {
+              "t": "In your head",
+              "d": "friendly numbers",
+              "ex": "12.5% of 240 = 240 / 8 = 30"
+            },
+            {
+              "t": "Calculator",
+              "d": "long arithmetic; estimate first",
+              "ex": "0.48 x 315 is about 150"
+            },
+            {
+              "t": "Graph it",
+              "d": "where graphs meet, how many solutions, messy equations"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U00-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s07-check-pick-tool",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each ACT Math question with the fastest tool for it.",
+      "data": {
+        "left": [
+          "What is 20% of 45?",
+          "What is 37.8 x 16.25?",
+          "How many real solutions does x^3 = 4x - 1 have?"
+        ],
+        "right": [
+          "Graph it (Desmos online, or your graphing calculator on paper)",
+          "In your head",
+          "Leave it blank",
+          "Calculator, with an estimate first"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "explanation": "20% is one fifth, and 45 / 5 = 9: faster in your head. Long decimal multiplication goes on the calculator, with a quick estimate (about 40 x 16 = 640) to catch typing slips. Counting solutions of a cubic is a graphing job: in Desmos online, or on a permitted graphing calculator on paper, graph y = x^3 and y = 4x - 1 and count where they meet. Never leave a blank."
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s07-check-rules",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "Which statement about calculators on the ACT is true?",
+      "choices": [
+        "Calculators are allowed only on the Math section.",
+        "Paper testers get Desmos built into their test booklet.",
+        "A TI-89 is allowed because it's a graphing calculator.",
+        "Each tester may share one calculator with a partner."
+      ],
+      "answer": 0,
+      "explanation": "Calculators are allowed only on ACT Math. Online testers have Desmos built in; paper testers bring their own permitted calculator.",
+      "feedback": {
+        "1": "Desmos is built into the online test. Paper testers bring their own permitted calculator.",
+        "2": "The TI-89 has CAS (computer algebra system) functionality, and CAS calculators are banned.",
+        "3": "No sharing: every tester uses their own permitted calculator."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s07-check-spot-estimate",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Find the first step that goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "A store sells 48 boxes at $12.75 each. What is the total?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Set it up.",
+            "m": "total = 48 x $12.75"
+          },
+          {
+            "t": "Estimate first.",
+            "m": "about 50 x 13 = 650"
+          },
+          {
+            "t": "The calculator shows 6,120. That's close enough to the estimate.",
+            "m": "6,120"
+          },
+          {
+            "t": "Answer.",
+            "m": "$6,120"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "6,120 is about 10 times the estimate, so a decimal slipped. Retype: 48 x 12.75 = 612, so $612.",
+        "trap": "arithmetic_error"
+      },
+      "explanation": "The estimate did its job, but the student ignored it. 6,120 is nowhere near 650, which signals a typing slip. The real total is 48 x 12.75 = 612."
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s07-check-by-hand",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Which question is fastest to answer without a calculator?",
+      "choices": [
+        "What is √1,850, to the nearest tenth?",
+        "What is 7.36 x 0.0485?",
+        "How many times do the graphs of y = x^3 - 2x and y = 0.5x + 1 intersect?",
+        "What is 3/4 of 64?"
+      ],
+      "answer": 3,
+      "explanation": "3/4 of 64: 64 / 4 = 16, and 3 x 16 = 48. Friendly numbers are faster in your head than typing.",
+      "feedback": {
+        "0": "The square root of a non-perfect square needs a calculator.",
+        "1": "Long decimal multiplication is a calculator job, with an estimate.",
+        "2": "Counting intersections of a cubic and a line is fastest on a graph."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S07",
+      "test_format": "ACT",
+      "desmos_able": true,
+      "slug": "act-math-u00-s07-mastery-count-solutions",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "How many real solutions does the equation x^3 - 2x = 1 have?",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 3,
+      "explanation": "Graph y = x^3 - 2x and y = 1 in Desmos: the line crosses the curve 3 times (at x = -1 and at about x = -0.62 and x = 1.62). By hand: x^3 - 2x - 1 = (x + 1)(x^2 - x - 1), and x^2 - x - 1 = 0 has two more solutions.",
+      "feedback": {
+        "0": "The curve and the line y = 1 do cross. Graph them and count.",
+        "1": "x = -1 works, but it isn't the only crossing.",
+        "2": "Zoom out on the graph: the line y = 1 crosses the curve three times."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S07",
+      "test_format": "ACT",
+      "desmos_able": true,
+      "slug": "act-math-u00-s07-mastery-closest-x",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "The graphs of y = 3^x and y = 10 - x intersect at exactly one point. Which of the following is closest to the x-coordinate of that point?",
+      "choices": [
+        "1.5",
+        "1.9",
+        "2.1",
+        "8.1"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "3": "wrong_quantity"
+      },
+      "explanation": "This can't be solved with algebra you'd do by hand, so graph both in Desmos and click the intersection: about (1.904, 8.096). The x-coordinate is closest to 1.9.",
+      "feedback": {
+        "0": "At x = 1.5, 3^x is about 5.2 but 10 - x is 8.5. The graphs haven't met yet.",
+        "2": "At x = 2.1, 3^x is about 10.0 but 10 - x is 7.9. They've already crossed.",
+        "3": "8.1 is the y-coordinate of the point. The question asks for x."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s07-mastery-paper-calc",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A student is taking the ACT on paper and wants to use a calculator on the Math section. Which choice is allowed?",
+      "choices": [
+        "A TI-89",
+        "A non-CAS TI-Nspire",
+        "A calculator app on her phone",
+        "Sharing a friend's calculator during the test"
+      ],
+      "answer": 1,
+      "explanation": "The non-CAS TI-Nspire is allowed. CAS calculators such as the TI-89 are banned, phones aren't allowed, and calculators can't be shared. Check the full current list on act.org before test day.",
+      "feedback": {
+        "0": "The TI-89 has CAS functionality, which is banned.",
+        "2": "Phones aren't allowed as calculators.",
+        "3": "Calculators can't be shared during the test."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s07-mastery-trust-estimate",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A student types 0.48 x 315 into a calculator and the screen shows 1,512. What is the best conclusion?",
+      "choices": [
+        "0.48 x 315 is about 0.5 x 300 = 150, so a decimal slipped. Retype it: the product is 151.2.",
+        "The calculator is never wrong, so the product is 1,512.",
+        "Divide by 1,000: the product is 1.512.",
+        "Round it: the product is about 1,500."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "arithmetic_error",
+        "3": "arithmetic_error"
+      },
+      "explanation": "Estimate first: 0.48 is about one half, and half of 315 is about 158. 1,512 is about 10 times too big, so the student mistyped (probably 4.8). 0.48 x 315 = 151.2.",
+      "feedback": {
+        "1": "Calculators do what you type. Most calculator errors are typing slips; an estimate catches them.",
+        "2": "1.512 is about 100 times too small compared with the estimate of 150.",
+        "3": "Rounding a wrong number doesn't fix it. The estimate says the answer is about 150."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s07-mastery-head-math",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Do it in your head: what is 12.5% of 240?",
+      "spr_answers": [
+        "30"
+      ],
+      "explanation": "12.5% is one eighth. 240 / 8 = 30. Faster than typing it."
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S07",
+      "test_format": "ACT",
+      "desmos_able": true,
+      "slug": "act-math-u00-s07-mastery-desmos-wins",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "On the online ACT, which question is Desmos most likely to make faster than working by hand?",
+      "choices": [
+        "Find 30% of 70.",
+        "Solve 3x + 4 = 19.",
+        "Find the x-coordinate where y = 2^x and y = 5 - x meet.",
+        "Find the area of a rectangle that is 6 by 9."
+      ],
+      "answer": 2,
+      "explanation": "2^x = 5 - x can't be solved with ordinary algebra steps. Graph both sides and click the intersection.",
+      "feedback": {
+        "0": "30% of 70 is 21: quicker in your head.",
+        "1": "Two quick steps by hand: x = 5.",
+        "3": "6 x 9 = 54. Typing takes longer than knowing it."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "On which ACT section can you use a calculator?",
+      "back": "Math only"
+    },
+    {
+      "front": "Online ACT calculator?",
+      "back": "Desmos is built into the test platform"
+    },
+    {
+      "front": "Name a banned calculator type.",
+      "back": "CAS calculators, like the TI-89, TI-92 and TI-Nspire CAS"
+    },
+    {
+      "front": "How do you catch a calculator typing slip?",
+      "back": "Estimate first and compare",
+      "example": "0.48 x 315 is about 150, not 1,512"
+    },
+    {
+      "front": "When is graphing the fastest tool?",
+      "back": "Where graphs meet, how many solutions, or a messy equation"
+    }
+  ]
+}
