@@ -215,6 +215,8 @@ test.describe.serial("ACT-DX1 e2e", () => {
     await page.getByTestId("review-english-q1").screenshot({ path: path.join(shots, "english.png") });
     await page.getByTestId("review-math-q6").screenshot({ path: path.join(shots, "math-q6.png") });
     await page.getByTestId("show-passage-reading-q7").locator("summary").click();
+    await expect(page.getByTestId("show-passage-reading-q7")).toHaveAttribute("open", "");
+    await noSideScroll(page);
     await page.getByTestId("review-reading-q7").screenshot({ path: path.join(shots, "reading-q7.png") });
     await page.getByTestId("review-math-q6").screenshot({ path: path.join(shots, "math-q6-table.png") });
   });

@@ -45,8 +45,9 @@ test("runner: Reading (passage beside the question) from start to score report",
   await noSideScroll(page);
   for (const id of ["timer", "navigator", "submit-section", "next-q"]) await onScreen(page.getByTestId(id));
   await onScreen(page.getByRole("radiogroup", { name: "Answer" }).getByRole("radio").first());
-  const passage = page.getByTestId("passage");
-  if (await passage.count()) await onScreen(page.getByTestId("highlight"));
+  // Every Reading question has a passage, and Chromium has CSS highlights, so the highlighter is always there.
+  await expect(page.getByTestId("passage")).toBeVisible();
+  await onScreen(page.getByTestId("highlight"));
   // The longest question in the section still fits sideways.
   for (let n = 0; n < 3; n++) {
     await page.getByRole("radiogroup", { name: "Answer" }).getByRole("radio").first().click();
@@ -59,13 +60,10 @@ test("runner: Reading (passage beside the question) from start to score report",
   await page.getByTestId("confirm-submit").click();
   await expect(page).toHaveURL(/\/results$/, { timeout: 30_000 });
   await expect(page.getByTestId("act-test-score")).toBeVisible();
+  // The section results table, the whole report here, fits sideways. (Practice-test results have no review
+  // rows; the opened review passage is checked on the ACT-DX1 results in act-dx.spec.ts.)
+  await expect(page.getByRole("row", { name: /Reading/ })).toBeVisible();
   await noSideScroll(page);
-  // Open a review row with its passage: still nothing wider than the screen.
-  const row = page.locator("[data-testid^='review-reading-q']").first();
-  if (await row.count()) {
-    await row.locator("summary").first().click();
-    await noSideScroll(page);
-  }
 });
 
 test("runner: Math section question view", async ({ page }) => {
