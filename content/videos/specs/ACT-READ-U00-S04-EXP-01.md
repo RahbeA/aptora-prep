@@ -80,10 +80,10 @@ Passage A (by a city planner): "Our city should plant fast-growing trees along n
 Passage B (by a forester): "Fast-growing trees tend to have weak wood. In storms they drop limbs onto cars and power lines, and many must be replaced within twenty years. Slower-growing trees cost more patience but last for generations."
 Question: "The author of Passage B would most likely respond to Passage A's point that fast-growing trees give real shade within five years by noting that:"
 A) residents notice the difference in shade right away.
-B) such trees often have weak wood and may need replacing within twenty years.
-C) cities should stop planting trees along new streets.
+B) cities should stop planting trees along new streets.
+C) such trees often have weak wood and may need replacing within twenty years.
 D) fast-growing trees give more shade than slow-growing trees ever do.
-Answer (revealed in the lesson): B. The forester answers the quick-shade point with the cost: weak wood, falling limbs, early replacement. A) is Passage A's own point. C) the forester favors slower-growing trees, not no trees. D) the forester never compares shade and says slow trees "last for generations".
+Answer (revealed in the lesson): C. The forester answers the quick-shade point with the cost: weak wood, falling limbs, early replacement. A) is Passage A's own point. B) the forester favors slower-growing trees, not no trees. D) the forester never compares shade and says slow trees "last for generations".
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves

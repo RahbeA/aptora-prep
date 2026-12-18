@@ -100,7 +100,7 @@ A. 4%
 B. 18%
 C. 25%
 D. 400%
-Answer: C (25%). Part / whole = 18 / 72 = 0.25 = 25%. A is 72 / 18 = 4 written as a percent. B repeats the part as if it were the percent. D is 72 / 18 = 4 = 400%, the whole as a percent of the part.
+Answer: C (25%). Part / whole = 18 / 72 = 0.25 = 25%. A takes the quotient 72 / 18 = 4 and misreads it as "4%". B repeats the part as if it were the percent. D is 72 / 18 = 4 = 400%, the whole as a percent of the part.
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves

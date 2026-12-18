@@ -23,7 +23,7 @@ Pace: English 42 seconds a question, Math and Reading about 67 seconds, Science 
 Flag and return: guess, flag slow questions, and come back on a second pass.
 Guess smart: rule out choices first; fill every blank before time runs out.
 Format: online or paper; online has Desmos built in for Math, paper testers bring their own permitted calculator.
-Calculators only on Math; CAS calculators, phones, tablets, laptops and QWERTY-key calculators banned; no sharing; no formula sheet.
+Calculators only on Math; CAS calculators, phones, tablets, laptops and QWERTY-key calculators banned; no sharing; know your formulas (check act.org for your test).
 Superscore: best English, Math and Reading across test events; Science not included; each college decides whether it accepts superscores.
 
 ## Prerequisites
@@ -42,7 +42,7 @@ None
 - 8:30 Guessing: the odds ladder and the last-minute fill
 - 9:00 Demonstration item 3: a Math question solved by ruling out choices
 - 10:15 Digital vs paper: both exist; the calculator is the big difference
-- 11:00 Calculator rules: Math only, banned devices, no sharing, no formula sheet
+- 11:00 Calculator rules: Math only, banned devices, no sharing, know your formulas
 - 12:15 Superscoring and retakes; demonstration item 4
 - 14:00 Recap: the one-page plan, and the practice prompt
 
@@ -55,7 +55,7 @@ None
 - Flag and return: if a question will take more than about twice your pace, enter a guess, flag it, move on; return on pass 2. How to flag depends on the format; tell students to check act.org for their format's tools.
 - Guessing: rule out impossible choices first (1 in 4, then 1 in 3, then 1 in 2). In the last minute or two, stop solving and fill every blank, using one letter for blind guesses (it saves time; it does not change the odds).
 - Formats: online on national dates since April 2025, paper since September 2025, state and district testing since spring 2026. Online: Desmos graphing calculator built into the test platform for Math. Paper: bring your own permitted calculator.
-- Calculators: only on Math; none on Science. Banned: CAS models such as TI-89, TI-92, TI-Nspire CAS (the non-CAS TI-Nspire is allowed); phones, tablets, laptops, calculators with QWERTY keys. No sharing. No formula sheet. For other models, check the calculator policy on act.org.
+- Calculators: only on Math; none on Science. Banned: CAS models such as TI-89, TI-92, TI-Nspire CAS (the non-CAS TI-Nspire is allowed); phones, tablets, laptops, calculators with QWERTY keys. No sharing. Know your formulas. For other models, check the calculator policy on act.org.
 - Superscore: best English, best Math, best Reading across test events (legacy or Enhanced), averaged and rounded. Science is not part of it. Each college decides whether to accept superscores. Retake planning: target your weakest section. Do not state retake limits or dates.
 
 ## Worked examples
@@ -113,7 +113,7 @@ D) 27
 - 8:30 Odds ladder 1 in 4, 1 in 3, 1 in 2.
 - 9:00 Demonstration item 3; A and B struck with "fourth must be above 15", D struck with "average would be 25.5"; C lights up after the sum work. Ace gives one fist pump (the only celebration).
 - 10:15 Split screen: "Online: Desmos built in (Math)" | "Paper: your own permitted calculator (Math)"; timeline April 2025, September 2025, spring 2026.
-- 11:00 Allowed vs banned board: green "TI-Nspire (non-CAS)"; red "TI-89, TI-92, TI-Nspire CAS, phones, tablets, laptops, QWERTY keys". Cards: "No sharing", "No formula sheet", "Math only".
+- 11:00 Allowed vs banned board: green "TI-Nspire (non-CAS)"; red "TI-89, TI-92, TI-Nspire CAS, phones, tablets, laptops, QWERTY keys". Cards: "No sharing", "Know your formulas", "Math only".
 - 12:15 Two score cards with the best scores outlined in gold, moving into a "Superscore" card; tags "Science not included", "Colleges decide".
 - 14:00 The one-page plan, fully lit; practice prompt.
 

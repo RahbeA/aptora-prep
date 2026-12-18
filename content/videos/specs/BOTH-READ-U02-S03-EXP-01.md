@@ -64,20 +64,20 @@ Paragraph 1: "For most of the twentieth century, the town of Carver Falls measur
 Paragraph 2: "That prediction turned out to be wrong. By 2008, the population had dropped by only about a tenth, and the empty mill building had been divided into studios, a bakery, and a climbing gym."
 Paragraph 3: "Residents give different reasons for the town's survival. Some credit the low rents that drew artists from the city; others point to the river trail that brought weekend visitors. Almost everyone, though, agrees that the mill building itself, too large to tear down cheaply, ended up as the town's most useful asset."
 Question: "The main function of the second paragraph is to:"
-A) show that an earlier prediction about the town did not come true.
+A) prove that every town that loses its main employer will recover.
 B) explain in detail why residents think the town survived.
 C) argue that the paper mill should never have closed.
-D) prove that every town that loses its main employer will recover.
+D) show that an earlier prediction about the town did not come true.
 - Step 1, summarize paragraph 2: "prediction wrong; population fell only a tenth; mill reused."
 - Step 2, neighbors: paragraph 1 ends with the prediction; paragraph 2 opens "That prediction turned out to be wrong." Its job is to answer that prediction with what actually happened.
-- Answer: A.
-- B) the reasons are paragraph 3's job. C) no one argues about the closing. D) the passage is about one town; "every town" goes far beyond it.
+- Answer: D.
+- A) the passage is about one town; "every town" goes far beyond it. B) the reasons are paragraph 3's job. C) no one argues about the closing.
 
 ## Traps to call out
 - `wrong_part` at 0:00 and 1:20: Ace's pick C in worked example 1 is the third sentence's job; at 2:30, choice B in worked example 2 is paragraph 3's job.
 - `misread_focus` at 1:20: choice B in worked example 1 treats the dinosaur hall as the director's topic.
 - `not_in_passage` at 2:30: choice C in worked example 2 (an argument about the closing).
-- `extreme` at 2:30: choice D in worked example 2 ("every town").
+- `extreme` at 2:30: choice A in worked example 2 ("every town").
 
 ## Visuals
 - 0:00 Paper-studio desk: the museum passage with the first sentence underlined; question and choices below. Ace taps C.
@@ -96,11 +96,11 @@ None
 ## Practice prompt
 On screen: Passage: "City planners in Brookdale expected the new bike lanes on Hale Street to reduce car traffic. A year later, car traffic on Hale Street had barely changed. Store owners on the street, however, reported that their sales had risen, and a survey found that shoppers who arrived by bike visited more often than those who drove."
 Question: "Which choice best describes the function of the second sentence in the text as a whole?"
-A) It reports a result that differs from what the planners expected.
+A) It shows that the bike lanes made car traffic much worse.
 B) It explains why store sales on Hale Street rose.
-C) It shows that the bike lanes made car traffic much worse.
+C) It reports a result that differs from what the planners expected.
 D) It argues that the city should remove the bike lanes.
-Answer (revealed in the lesson): A. The first sentence gives the planners' expectation (less traffic); the second says traffic "barely changed", a result that did not match. B) sales come in the third sentence, and no cause is given there either. C) "barely changed" is not "much worse". D) no one argues for removing the lanes.
+Answer (revealed in the lesson): C. The first sentence gives the planners' expectation (less traffic); the second says traffic "barely changed", a result that did not match. A) "barely changed" is not "much worse". B) sales come in the third sentence, and no cause is given there either. D) no one argues for removing the lanes.
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves

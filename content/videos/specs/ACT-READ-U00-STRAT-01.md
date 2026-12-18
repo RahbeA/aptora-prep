@@ -118,10 +118,10 @@ None
 ## Practice prompt
 On screen: "You have 3 minutes left in the Reading section and 6 questions you have not reached. You do not have time to read their passage. What should you do?"
 A) Leave them blank so wrong answers do not lower your score.
-B) Pick an answer for every one of them.
+B) Use the time to recheck earlier answers and leave these blank.
 C) Answer only the ones where one choice looks familiar.
-D) Use the time to recheck earlier answers and leave these blank.
-Answer (revealed in the lesson): B. Scores count correct answers only, and there is no penalty for wrong answers, so every blank is a guaranteed zero while a guess can earn points. A) and D) rely on a penalty that does not exist. C) still leaves blanks.
+D) Pick an answer for every one of them.
+Answer (revealed in the lesson): D. Scores count correct answers only, and there is no penalty for wrong answers, so every blank is a guaranteed zero while a guess can earn points. A) and B) rely on a penalty that does not exist. C) still leaves blanks.
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves

@@ -72,10 +72,10 @@ None
 On screen: same clock-repair passage.
 Question: "According to the narrator, the grandfather worked without a radio because he:"
 A) did not want to disturb the store's customers.
-B) needed to hear each clock's tick to tell what was wrong with it.
+B) could not afford to buy one.
 C) wanted to listen for the 5:10 bus.
-D) could not afford to buy one.
-Answer (revealed in the lesson): B. Sentence 3: "he needed to hear each clock's tick to know what was wrong with it." A) customers are never mentioned in connection with noise. C) customers used the window clock to check the bus; the grandfather listening for it is never said. D) cost is never mentioned.
+D) needed to hear each clock's tick to tell what was wrong with it.
+Answer (revealed in the lesson): D. Sentence 3: "he needed to hear each clock's tick to know what was wrong with it." A) customers are never mentioned in connection with noise. B) cost is never mentioned. C) customers used the window clock to check the bus; the grandfather listening for it is never said.
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves

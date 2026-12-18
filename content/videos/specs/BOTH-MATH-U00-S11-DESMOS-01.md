@@ -25,8 +25,8 @@ Desmos shows decimals; when choices are fractions or radicals you must still mat
 BOTH-MATH-U00-S01 (video BOTH-MATH-U00-S01-DESMOS-01). Helpful: BOTH-MATH-U00-S09 (video BOTH-MATH-U00-S09-DESMOS-01).
 
 ## Outline
-- 0:00 Hook: race on a split screen; Ace types into Desmos while a pencil solves 3(x - 4) = 2x + 5
-- 0:20 Worked example 1: pencil finishes in two lines, x = 17; Desmos needs a zoom out to find the crossing at x = 17
+- 0:00 Hook: race on a split screen; Ace types into Desmos while a pencil solves (x + 6)/2 = x - 9
+- 0:20 Worked example 1: pencil finishes in two lines, x = 24; Desmos needs a zoom out to find the crossing at x = 24
 - 1:00 The quick test: "Can I finish this in two lines?" If yes, write it
 - 1:15 Worked example 2: 2x + 3y = 7, find 6x + 9y; Desmos draws a line with endless points and no single answer; multiply by 3: 21
 - 2:00 Other by-hand signals: letters in the answer choices, and exact fractions or radicals in the choices
@@ -43,24 +43,24 @@ BOTH-MATH-U00-S01 (video BOTH-MATH-U00-S01-DESMOS-01). Helpful: BOTH-MATH-U00-S0
 ## Worked examples
 ### Worked example 1 (easy)
 On screen:
-What value of x satisfies the equation 3(x - 4) = 2x + 5?
-A) -9
-B) -7
-C) 9
-D) 17
+What value of x satisfies the equation (x + 6)/2 = x - 9?
+A) 12
+B) 15
+C) 24
+D) 30
 
 By hand:
-1. Distribute: 3x - 12 = 2x + 5.
-2. Subtract 2x and add 12: x = 17.
+1. Multiply both sides by 2: x + 6 = 2x - 18.
+2. Subtract x and add 18: x = 24.
 
-Desmos route (shown for comparison): y = 3(x - 4) and y = 2x + 5 cross at (17, 39), which is off the default screen, so you have to zoom out before you can click it.
+Desmos route (shown for comparison): y = (x + 6)/2 and y = x - 9 cross at (24, 15), which is off the default screen, so you have to zoom out before you can click it.
 
-Answer: D) 17. Check: 3(13) = 39 and 2(17) + 5 = 39.
+Answer: C) 24. Check: (24 + 6)/2 = 15 and 24 - 9 = 15.
 
 Why the wrong choices are wrong:
-- A) -9: divides only the left side by 3: x - 4 = 2x + 5 gives x = -9.
-- B) -7: moves the -12 across without changing its sign: x = 5 - 12.
-- C) 9: distributes the 3 to x only: 3x - 4 = 2x + 5 gives x = 9.
+- A) 12: moves the 6 across without changing its sign: -x = -18 + 6 gives x = 12.
+- B) 15: multiplies only the x on the right by 2: x + 6 = 2x - 9 gives x = 15.
+- D) 30: divides only the x by 2 on the left: x/2 + 6 = x - 9 gives x = 30.
 
 ### Worked example 2 (test level)
 On screen:
@@ -82,14 +82,14 @@ Why the wrong choices are wrong:
 - D) 63: multiplies 7 by 9, the coefficient of y, instead of by the common factor 3.
 
 ## Traps to call out
-- `partial_division` at 0:20: choice A divides only one side by 3.
-- `distribution_error` at 0:20: choice C multiplies only the x by 3.
-- `sign_error` at 0:20: choice B, -12 moved across as -12.
+- `partial_division` at 0:20: choice D divides only the x by 2.
+- `distribution_error` at 0:20: choice B multiplies only the x on the right by 2.
+- `sign_error` at 0:20: choice A, the 6 moved across without changing its sign.
 - `wrong_quantity` at 1:15: solving for x or y alone (the question asks for 6x + 9y).
 
 ## Visuals
-- 0:00 Split screen race. Left: a pencil hand writes 3x - 12 = 2x + 5, then x = 17, with a small timer. Right: Ace types both sides into Desmos, sees two lines that do not meet on screen, and starts scrolling.
-- 0:20 Desmos panel, default view, then zoomed out to x from -5 to 25, y from -10 to 60; gray dot at (17, 39). Pencil side already shows a check mark.
+- 0:00 Split screen race. Left: a pencil hand writes x + 6 = 2x - 18, then x = 24, with a small timer. Right: Ace types both sides into Desmos, sees two lines that do not meet on screen, and starts scrolling.
+- 0:20 Desmos panel, default view, then zoomed out to x from -5 to 30, y from -10 to 25; gray dot at (24, 15). Pencil side already shows a check mark.
 - 1:00 Card: "Two lines of algebra? Write it."
 - 1:15 Desmos panel: 2x + 3y = 7 as one line, window x from -4 to 8, y from -4 to 6, with several points on it labeled (2, 1), (5, -1), (-1, 3). Each shows 6x + 9y = 21 in a small tag. Ace clicks one point after another, then stops and shrugs.
 - 1:40 Algebra: 6x + 9y = 3(2x + 3y) with the 3 pulled out in a highlight, = 21.
@@ -98,7 +98,7 @@ Why the wrong choices are wrong:
 
 ## Desmos segment
 Comparison only; the lesson's point is when not to graph.
-1. Type `y=3(x-4)` and `y=2x+5`. In the default view the two lines do not meet on screen, because the crossing is far up and to the right. Zoom out until it appears; click it: (17, 39). The answer is the x-coordinate, 17.
+1. Type `y=(x+6)/2` and `y=x-9`. In the default view the two lines do not meet on screen, because the crossing is far up and to the right. Zoom out until it appears; click it: (24, 15). The answer is the x-coordinate, 24.
 2. Type `2x+3y=7`. One line appears. Type `(2,1)`, `(5,-1)` and `(-1,3)`: all three lie on the line, showing there is no single solution point. On a new line type `6(2)+9(1)`: shows 21.
 
 ## Practice prompt

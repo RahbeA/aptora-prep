@@ -129,7 +129,7 @@ Why the others are wrong: A is true of the sentence but the detail is off focus;
 - 8:00 Demo 4 paragraph with a two-step flowchart: "1. Fits the focus? Yes or No" then "2. Which reason is true?"
 - 9:30 Pointer-word card: "this, these, that, then, also, he, she, they" with an arrow pointing back to an earlier sentence.
 - 10:45 One-pass plan card: "Answer in order. Mark the slow ones. Come back if time is left. No blanks."
-- 11:30 Recap list of the six habits, then the practice prompt. Ace nods once at the recap (single celebration: a small fist pump when the checklist completes).
+- 11:30 Recap list of the six habits, then the practice prompt. Ace gives a small fist pump when the checklist completes (the only celebration).
 
 ## Desmos segment
 None

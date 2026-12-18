@@ -86,15 +86,15 @@ Why the wrong choices are wrong:
 4. Optional speed tip: type `2+3` on a new line to show 5, or just add mentally.
 
 ## Practice prompt
-y = x^2 - 4x + 1
-y = x - 3
-The system above has two solutions. If (a, b) is the solution with a > 2, what is the value of a + b?
-A) -1
-B) 1
-C) 4
-D) 5
+y = x^2 - 2x - 1
+y = x + 3
+The system above has two solutions. If (a, b) is the solution with a > 0, what is the value of a + b?
+A) 1
+B) 4
+C) 7
+D) 11
 
-Answer: D) 5. Graph both; the crossings are (1, -2) and (4, 1). The one with a > 2 is (4, 1), so a + b = 5. By hand: x^2 - 4x + 1 = x - 3 gives x^2 - 5x + 4 = 0, so x = 1 or x = 4, and y = x - 3 gives 1 when x = 4. A) -1 is the sum for the other point (1, -2). B) 1 is b alone. C) 4 is a alone.
+Answer: D) 11. Graph both; the crossings are (-1, 2) and (4, 7). The one with a > 0 is (4, 7), so a + b = 11. By hand: x^2 - 2x - 1 = x + 3 gives x^2 - 3x - 4 = 0, so (x - 4)(x + 1) = 0, x = 4 or x = -1, and y = x + 3 gives 7 when x = 4. A) 1 is the sum for the other point (-1, 2). B) 4 is a alone. C) 7 is b alone.
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves

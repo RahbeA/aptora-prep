@@ -19,7 +19,7 @@ The last week is for sharpening, not for learning big new topics.
 Take one full timed practice test early in the week, a week before test day if possible, at the time of day your real test starts.
 Use the next day to review every mistake and sort it: did not know it, knew it but slipped, or ran out of time.
 Spend the middle days on your top three weak spots, plus one timed section to practice pace.
-The last two days are light: formulas (there is no formula sheet), flashcards, and logistics.
+The last two days are light: formulas (don't count on a formula sheet), flashcards, and logistics.
 The night before: no new material and a normal, early bedtime.
 
 ## Prerequisites
@@ -39,7 +39,7 @@ ACT-ENG-U90-STRAT-01
 - "Weak spot" means a skill where you missed several questions. Rank them by how many points they cost you on the practice test, and pick the top three.
 - Sort mistakes into three buckets: "didn't know it" (study the skill), "knew it but slipped" (slow down, check work), "ran out of time" (pacing and flag and return).
 - One timed section mid-week keeps your pace sharp: for example English, 50 questions in 35 minutes, checking the 7-minute checkpoints.
-- The ACT gives no formula sheet, so the light days include a formula review.
+- Don't count on a formula sheet (check act.org for your test), so the light days include a formula review.
 - Adjusting: if your test is on a weekday (for example school-day testing), count back seven days from it the same way. If you have fewer than seven days, keep the order (practice test, review, weak spots, rest) and shrink each part.
 
 ## Worked examples
@@ -50,7 +50,7 @@ On screen: "Your ACT is on Saturday. Plan the seven days before it."
 - Monday: weak spot 1, short lesson plus 10 practice questions.
 - Tuesday: weak spot 2, plus one timed section (English, 35 minutes, 50 questions).
 - Wednesday: weak spot 3, plus a pacing drill using your checkpoints.
-- Thursday: light mixed review and formulas (no formula sheet on test day).
+- Thursday: light mixed review and formulas (don't count on a formula sheet).
 - Friday: very light: pack your bag, confirm logistics, early bedtime. No new material.
 - Saturday: test day.
 

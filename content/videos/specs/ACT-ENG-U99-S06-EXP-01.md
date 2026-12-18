@@ -16,7 +16,7 @@ The student has a calm, specific routine for the night before and the morning of
 
 ## Concepts
 The night before is for a short review, packing and sleep, not for new material or a practice test.
-A short review means about 20 to 30 minutes: your formula card (no formula sheet on test day) and your pacing checkpoints.
+A short review means about 20 to 30 minutes: your formula card (don't count on a formula sheet) and your pacing checkpoints.
 Pack the bag and confirm logistics the night before; set two alarms.
 The morning: wake at the planned time, eat breakfast, and leave with your buffer.
 A quick warm-up of two or three easy questions gets your brain going; do not start a timed section.
@@ -34,7 +34,7 @@ ACT-ENG-U99-S04, ACT-ENG-U99-S05
 - 3:30 Recap and practice prompt
 
 ## Script notes
-- The night before, learning new material adds stress and little score. A full practice test leaves you tired. Keep it to a 20 to 30 minute review of the formula card (the ACT gives no formula sheet) and the pacing checkpoints, then pack and sleep.
+- The night before, learning new material adds stress and little score. A full practice test leaves you tired. Keep it to a 20 to 30 minute review of the formula card (don't count on a formula sheet; check act.org for your test) and the pacing checkpoints, then pack and sleep.
 - Pack using the checklist from the What to bring lesson: the right calculator for your format (paper testers bring their own permitted calculator), and the ID and documents act.org lists.
 - Two alarms: one phone alarm and one other alarm, in case one fails.
 - Morning: wake at the time you worked out in the Sleep and logistics lesson, eat a normal breakfast, and leave on time with your buffer.
@@ -74,7 +74,7 @@ A) Take a full practice test to stay sharp
 B) Learn one last new math topic
 C) Do a short review of your formulas and checkpoints, pack your bag, and go to bed at your planned time
 D) Stay up late rereading all of your notes
-Answer (revealed in the lesson, not the video): C. A short review keeps formulas and pacing fresh (there is no formula sheet), packing removes morning stress, and sleep protects focus. A and D leave you tired. B adds stress for very little gain.
+Answer (revealed in the lesson, not the video): C. A short review keeps formulas and pacing fresh (don't count on a formula sheet), packing removes morning stress, and sleep protects focus. A and D leave you tired. B adds stress for very little gain.
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves

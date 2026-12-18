@@ -17,7 +17,7 @@ The student can run their whole ACT test week: a seven-day plan, one full timed 
 ## Concepts
 The week's shape: one full practice test early, targeted review in the middle, light days at the end.
 A full practice test copies the real one: English 35 minutes, Math 50, Reading 40, Science 40 if you take it, in that order, adding up to 125 or 165 minutes before breaks.
-Review your own mistakes, ranked by points lost, plus formulas (there is no formula sheet).
+Review your own mistakes, ranked by points lost, plus formulas (don't count on a formula sheet).
 Protect sleep all week and work backward from your arrival time to a wake-up time.
 Pack the night before: paper testers bring their own permitted calculator; online testers have Desmos built in; banned devices stay home; check act.org for ID and documents.
 The night before: short review, pack, sleep. The morning: breakfast, buffer, an easy warm-up, and your game plan.
@@ -39,7 +39,7 @@ ACT-ENG-U90-STRAT-01
 - Define "full practice test" (all your sections, back to back, real times, no pausing), "error log" (missed question, skill, reason), "buffer" (spare minutes for things going wrong) and "CAS" (computer algebra system) at first use.
 - The plan for a Saturday test: practice test the Saturday before at your real start time of day; review and rank on Sunday; top three weak spots Monday to Wednesday with one timed section; light review and formulas Thursday; pack and rest Friday.
 - Times: English 35, Math 50, Reading 40, Science 40. They add up to 125 minutes without Science and 165 with it; breaks are extra. Science is your choice on national dates; on school-day testing, your state or district decides.
-- Review: rank skills by questions missed; fix by reason (didn't know: lesson and practice; slipped: a checking habit; ran out of time: checkpoints and flag and return). There is no formula sheet, so keep a formula card.
+- Review: rank skills by questions missed; fix by reason (didn't know: lesson and practice; slipped: a checking habit; ran out of time: checkpoints and flag and return). Don't count on a formula sheet, so keep a formula card.
 - Sleep: health guidelines for teens recommend 8 to 10 hours; shift your wake-up time earlier a few days before. Back-plan: arrival time minus travel, minus buffer, minus getting-ready time gives the wake-up time.
 - Bring: paper testers must bring their own permitted calculator; online testers have Desmos built into the test platform; calculators are for Math only. Banned: CAS models (TI-89, TI-92, TI-Nspire CAS), phones, tablets, laptops, QWERTY-key calculators; no sharing; the non-CAS TI-Nspire is allowed. ID, admission documents, arrival time and phone rules: check act.org, or your school for school-day testing.
 - Night before: 20 to 30 minutes of formulas and checkpoints, pack, two alarms, sleep. Morning: breakfast, leave with your buffer, two or three easy warm-up questions, and the game plan card: checkpoints, guess and flag slow questions, no blanks (there is no penalty).
@@ -79,7 +79,7 @@ None from traps.csv. The mistakes, in words: trying to study everything in the l
 - 0:00 A seven-day calendar; a long sticky note "STUDY EVERYTHING" stretched across all seven days. Ace stands proudly by it.
 - 0:20 The note peels off; three bands appear: "Test" (Saturday, Sunday), "Target" (Monday to Wednesday), "Rest" (Thursday, Friday), with the test day circled.
 - 1:00 Section blocks with clock labels for the 1:00 p.m. start: 1:00 English, 1:35 Math, 2:25 Reading, 3:05 Science, 3:45 done; brackets "125 minutes" and "165 minutes"; tag "breaks are extra".
-- 2:30 Bar chart from the error log, sorted (example skills: commas 6, linear equations 5, Reading pacing 4, inference 3; axis 0 to 7), top three bars gold; a formula card "No formula sheet".
+- 2:30 Bar chart from the error log, sorted (example skills: commas 6, linear equations 5, Reading pacing 4, inference 3; axis 0 to 7), top three bars gold; a formula card "Know your formulas".
 - 3:30 Week strip with moons and "8 to 10 hours"; backward timeline 8:00 arrive, 7:40, 7:25 leave, 6:45 wake.
 - 5:00 Pack bins: "Pack" with TI-Nspire (non-CAS); "Banned" with TI-Nspire CAS, TI-89, TI-92, phone, tablet, laptop, QWERTY keyboard calculator. Card: "ID, documents, arrival time, phone rules: act.org (or your school)". Split card "Online: Desmos built in | Paper: your own permitted calculator".
 - 6:15 Night timeline (pack, 30-minute review, two alarms, lights out) and morning timeline (wake, breakfast, warm-up, leave with buffer). Game plan card: "Checkpoints", "Slow? Guess, flag, move on", "No blanks". Ace pockets the card and gives one small fist pump at the door (the only celebration).

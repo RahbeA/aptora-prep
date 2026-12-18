@@ -80,11 +80,11 @@ None
 ## Practice prompt
 On screen: Paragraph 1: "The town of Brennan once held its harvest fair in a field outside the town, and attendance was small." Paragraph 2: "In 2009, organizers moved the fair to Main Street. Shops stayed open late, and crowds tripled within three years." Paragraph 3: "Not everyone was pleased. Residents of Main Street complained about noise, and in 2015 the town limited the fair to two nights instead of five."
 Question: "The main purpose of the third paragraph is to:"
-A) describe a drawback of the fair's move and how the town responded.
+A) argue that the fair should return to the field.
 B) explain why the fair was first held outside the town.
 C) show that the fair's crowds kept growing after 2015.
-D) argue that the fair should return to the field.
-Answer (revealed in the lesson): A. Paragraph 3 opens with the turn "Not everyone was pleased", names the noise complaints and the town's limit. B) is paragraph 1 territory, and no reason is given there. C) nothing is said about crowds after 2015. D) no one argues for moving it back.
+D) describe a drawback of the fair's move and how the town responded.
+Answer (revealed in the lesson): D. Paragraph 3 opens with the turn "Not everyone was pleased", names the noise complaints and the town's limit. A) no one argues for moving it back. B) is paragraph 1 territory, and no reason is given there. C) nothing is said about crowds after 2015.
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves

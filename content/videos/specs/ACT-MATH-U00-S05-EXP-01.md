@@ -38,7 +38,7 @@ None. Overview: ACT-MATH-U00-STRAT-01.
 - What to draw: the points or shapes in the order the question gives, every number written on the part it belongs to, and a question mark on what you need to find.
 - A sketch is not a measurement. Do not read lengths off your drawing; compute them.
 - Coordinates: plot the points on a quick grid. A horizontal length is the difference of the x-coordinates; a vertical length is the difference of the y-coordinates.
-- Right triangles: in a right triangle, the two shorter sides are the legs and the longest side, across from the right angle, is the hypotenuse. The Pythagorean theorem: leg^2 + leg^2 = hypotenuse^2. The ACT gives no formula sheet, so know it cold.
+- Right triangles: in a right triangle, the two shorter sides are the legs and the longest side, across from the right angle, is the hypotenuse. The Pythagorean theorem: leg^2 + leg^2 = hypotenuse^2. Don't count on a formula sheet (check act.org for your test), so know it cold.
 - After you find c^2, take the square root to get c.
 
 ## Worked examples

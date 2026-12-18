@@ -35,7 +35,7 @@ None
 
 ## Script notes
 - "Evidence" means the exact words in the passage that answer the question. On the ACT, every keyed answer can be pointed to in the text.
-- "Predict" means saying the answer in your own words before you look at A to D. It keeps the choices from steering you.
+- "Predict" means saying the answer in your own words before you look at the choices. It keeps the choices from steering you.
 - "Find the line": go to the part of the passage the question names (a paragraph, a name, a date). Read the sentence before and after too, because the answer often sits next to the key word.
 - "Match" means finding the choice that restates the line. The right choice usually uses different words from the passage; a choice that copies passage words but changes the meaning is a classic trap.
 - For each choice you reject, ask "Where is the line for this?" If there is none, it is out.
@@ -75,11 +75,11 @@ None
 ## Practice prompt
 On screen: Passage: "Painter Lucia Moreno worked only at night for most of her career. She claimed the dark helped her concentrate, but her letters tell another story. In them, she explains that her small studio faced west, and the afternoon sun made the canvases glare so badly that she could not judge her colors."
 Question: "According to Moreno's letters, she painted at night because:"
-A) the dark helped her concentrate.
-B) afternoon glare in her studio made it hard to judge colors.
+A) afternoon glare in her studio made it hard to judge colors.
+B) the dark helped her concentrate.
 C) her studio had no windows.
 D) she was busy with another job during the day.
-Answer (revealed in the lesson): B. The letters "tell another story": the west-facing studio's afternoon glare kept her from judging colors. A) is what she claimed in public, which the letters contradict. C) the studio faced west and got sun, so it had windows. D) no other job is mentioned.
+Answer (revealed in the lesson): A. The letters "tell another story": the west-facing studio's afternoon glare kept her from judging colors. B) is what she claimed in public, which the letters contradict. C) the studio faced west and got sun, so it had windows. D) no other job is mentioned.
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves

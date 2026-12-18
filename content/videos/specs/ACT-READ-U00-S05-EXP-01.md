@@ -54,13 +54,13 @@ On screen: "Jordan's practice log (average over three practice tests)."
 | History article | 55% | 12 |
 Question: "Using the rule (highest accuracy first, lowest last), which kind of passage should Jordan do first?"
 A) Story
-B) Science article
+B) History article
 C) Arts essay
-D) History article
+D) Science article
 - Step 1: rank by accuracy: Science 90%, Arts 75%, Story 65%, History 55%.
 - Step 2: first = Science article; last = History article.
-- Answer: B) Science article. Jordan's full order: Science, Arts, Story, History.
-- A) Story is third by accuracy. C) Arts essay is second. D) History article has the lowest accuracy, so it goes last, not first.
+- Answer: D) Science article. Jordan's full order: Science, Arts, Story, History.
+- A) Story is third by accuracy. B) History article has the lowest accuracy, so it goes last, not first. C) Arts essay is second.
 - Note: the science article is also Jordan's fastest, which makes it an even better opener.
 
 ## Traps to call out

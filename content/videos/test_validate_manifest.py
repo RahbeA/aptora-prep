@@ -289,6 +289,19 @@ class ManifestCorruption(unittest.TestCase):
         self.save()
         self.assertCaught("title has an em dash")
 
+    def test_title_en_dash_and_double_hyphen(self):
+        self.row("ACT-ENG-U00-S01-EXP-01")["title"] = "Pacing \u2013 the basics"
+        self.row("ACT-ENG-U00-S02-EXP-01")["title"] = "Pacing -- the basics"
+        self.save()
+        self.assertCaught("title has an en dash", "title has a double hyphen (--)")
+
+    def test_retired_without_spec_passes(self):
+        r = self.row("SAT-RW-U00-S01-EXP-01")
+        r["status"], r["updated_at"] = "retired", "2026-12-20"
+        self.save()
+        # (coverage then reports the skill's missing EXP, as it should; the row itself is fine)
+        self.assertEqual([e for e in self.errors() if "SAT-RW-U00-S01-EXP-01" in e], [])
+
     def test_title_too_long(self):
         self.row("ACT-ENG-U00-S01-EXP-01")["title"] = "x" * 70
         self.save()
@@ -323,6 +336,36 @@ class ManifestCorruption(unittest.TestCase):
         self.write_spec(r)
         self.save()
         self.assertEqual(self.errors(), [])
+
+    def test_spec_dashes(self):
+        r = self.row("SAT-RW-U90-STRAT-01")
+        self.spec_ready(r)
+        text = SPEC.format(skills=", ".join(r["skill_ids"].split(";")), **r)
+        self.write_spec(r, text.replace("## Goal\n", "## Goal\nPace \u2013 then check -- then &mdash; go.\n\n| a | b |\n|---|---|\n| 1 | 2 |\n"))
+        self.save()
+        self.assertCaught("has an en dash", "has a double hyphen (--)", "has &mdash;")
+        self.assertNotIn("table", " ".join(self.errors()))
+
+    def test_key_letters_skewed(self):
+        r = self.row("SAT-RW-U90-STRAT-01")
+        self.spec_ready(r)
+        text = SPEC.format(skills=", ".join(r["skill_ids"].split(";")), **r)
+        self.write_spec(r, text.replace("## Practice prompt\n", "## Practice prompt\n" + "Answer: A\n" * 8))
+        self.save()
+        self.assertCaught("specs (RW): A is the key for 100% of 8 keyed answers", "specs (RW): B is the key for 0%")
+
+    def test_key_letters_balanced_pass(self):
+        r = self.row("SAT-RW-U90-STRAT-01")
+        self.spec_ready(r)
+        text = SPEC.format(skills=", ".join(r["skill_ids"].split(";")), **r)
+        self.write_spec(r, text.replace("## Practice prompt\n", "## Practice prompt\n" + "- Answer: A (x)\nAnswer: B.\nAnswer (revealed in the lesson): C\nAnswer: D\n" * 2))
+        self.save()
+        self.assertEqual(self.errors(), [])
+
+    def test_priority_compared_as_number(self):
+        import validate_manifest as vm
+        self.assertLess(vm._int("2"), vm._int("10"))
+        self.assertEqual(vm._int("x"), 99)
 
     def test_spec_path_missing_file(self):
         self.spec_ready(self.row("SAT-RW-U90-STRAT-01"))

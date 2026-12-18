@@ -15,7 +15,7 @@ visual_style: clean-white
 The student can run a complete plan for the ACT Math section: pace 45 questions in 50 minutes, work in easy-first passes, pick the right tool (plug in, pick numbers, draw, check units, Desmos) for each question, and guess on every blank in the last 5 minutes.
 
 ## Concepts
-- The ACT Math section is 45 questions in 50 minutes, and every question has 4 answer choices (A to D).
+- The ACT Math section is 45 questions in 50 minutes, and every question has 4 answer choices.
 - That is about 67 seconds per question on average.
 - There is no penalty for wrong answers, so a blank is always a lost chance at a point.
 - Easy-first passes: answer what is quick for you, mark the slow ones, come back.
@@ -43,7 +43,7 @@ None. This is the overview for the unit; each lesson's EXP video (ACT-MATH-U00-S
 - 11:30 Recap and practice prompt.
 
 ## Script notes
-- Format: the ACT Math section has 45 questions and 50 minutes. Each question has 4 answer choices, labeled A to D. 50 minutes is 3,000 seconds; 3,000 divided by 45 is about 67 seconds per question. Say "about 67 seconds", never "exactly a minute".
+- Format: the ACT Math section has 45 questions and 50 minutes. Each question has 4 answer choices. 50 minutes is 3,000 seconds; 3,000 divided by 45 is about 67 seconds per question. Say "about 67 seconds", never "exactly a minute".
 - Checkpoints: at the 50-minute pace, 15 questions take 16 minutes 40 seconds and 30 questions take 33 minutes 20 seconds. These are checkpoints for questions answered, not for question numbers, because easy-first passes skip around.
 - No penalty: the score is based on the number of questions answered correctly. A wrong answer costs nothing more than a blank, so a guess can only help.
 - Easy-first passes: a "pass" is one trip through the section. In pass 1, answer every question you can do quickly and confidently. If a question looks long or you are stuck after about a minute, mark it and move on. In pass 2, return to the marked questions. Marking means making it easy to find again: on paper, circle the number in your test booklet; online, use the review tools the platform gives you (check the current tools on act.org).
@@ -52,7 +52,7 @@ None. This is the overview for the unit; each lesson's EXP video (ACT-MATH-U00-S
 - Picking numbers: when the choices contain variables, choose simple numbers (avoid 0 and 1, which make many expressions look alike), work out the target value, and test every choice. If two choices match, pick a new number and test those two again.
 - Drawing the figure: if a question describes a shape, a line of points, or coordinates in words, sketch it and label every given number. Most figure mistakes happen when students keep the picture in their head.
 - Checking units: before you pick, ask "what unit does the question want?" Convert hours to minutes or grams to kilograms before the last step.
-- Calculator rules: calculators are allowed only on the Math section. Online testers have the Desmos graphing calculator built into the test platform. Paper testers must bring their own permitted calculator. Calculators with computer algebra system (CAS) functionality are banned, for example the TI-89, TI-92 and TI-Nspire CAS; the non-CAS TI-Nspire is allowed. No phones, tablets, laptops, or calculators with QWERTY keys, and no sharing. The ACT gives no formula sheet. For the full list, check act.org.
+- Calculator rules: calculators are allowed only on the Math section. Online testers have the Desmos graphing calculator built into the test platform. Paper testers must bring their own permitted calculator. Calculators with computer algebra system (CAS) functionality are banned, for example the TI-89, TI-92 and TI-Nspire CAS; the non-CAS TI-Nspire is allowed. No phones, tablets, laptops, or calculators with QWERTY keys, and no sharing. Don't count on a formula sheet (check act.org for your test). For the full list, check act.org.
 - When to use Desmos: graph when the question asks how many solutions, where graphs meet, or for a messy equation. Do it by hand when the arithmetic is short; typing takes time too.
 - The last 5 minutes: when about 5 minutes remain, stop and answer every blank question with a guess. Then use the time left on the quickest unanswered questions, changing a guess if you solve one. With 4 choices, a random guess is right 1 time in 4 on average; cross out one wrong choice and it is 1 in 3.
 
@@ -90,15 +90,15 @@ D. 162,000
 - A: 18 x 2.5 = 45 treats hours as minutes. B: 18 x 60 = 1,080 is only 1 hour. D: 18 x 2.5 x 3,600 = 162,000 converts hours to seconds but uses a per-minute rate.
 
 ### Demo 4 (when Desmos wins)
-On screen: How many real solutions does the equation x^2 - 4x + 7 = 2x - 2 have?
-A. 0
-B. 1
-C. 2
-D. Infinitely many
-- Graph y = x^2 - 4x + 7 and y = 2x - 2. The line touches the parabola at exactly one point, (3, 4).
-- By hand check: x^2 - 6x + 9 = 0, so (x - 3)^2 = 0 and x = 3 is the only solution.
-- Answer: B (1).
-- A: the line does touch the curve. C: a line that only touches a parabola meets it once, not twice. D: a line and a parabola cannot share infinitely many points.
+On screen: How many distinct real solutions does the equation x^3 - 3x = 2 have?
+A. 1
+B. 2
+C. 3
+D. 0
+- Graph y = x^3 - 3x and y = 2. The horizontal line touches the curve at its peak, (-1, 2), and crosses it at (2, 2): two points.
+- By hand check: x^3 - 3x - 2 = (x + 1)^2 (x - 2), so x = -1 and x = 2 are the only solutions.
+- Answer: B (2).
+- A: misses the touching point at (-1, 2). C: counts x = -1 twice because the factor (x + 1) is squared; it is still one solution. D: the line clearly meets the curve.
 
 ### Worked scenario (the guessing plan)
 With 5 minutes left, a student has 8 blank questions. Guessing at random on all 8 gives about 8 x 1/4 = 2 correct on average. Leaving them blank gives 0. If she can cross out one wrong choice on each, it is about 8 x 1/3, a little more than 2.6 correct on average.
@@ -111,10 +111,10 @@ With 5 minutes left, a student has 8 blank questions. Guessing at random on all 
 
 ## Visuals
 - 0:00 Clean white board, a large digital clock reading 50:00, and a fanned stack of 45 numbered cards. Ace stands beside the stack and starts flipping cards in order, one by one.
-- 0:30 Text callout table: "Questions: 45 | Time: 50 minutes | Choices: 4 (A to D) | Average: about 67 seconds each". A progress bar marks "15 answered by 16:40" and "30 answered by 33:20".
+- 0:30 Text callout table: "Questions: 45 | Time: 50 minutes | Choices: 4 | Average: about 67 seconds each". A progress bar marks "15 answered by 16:40" and "30 answered by 33:20".
 - 2:00 Callout: "No penalty for wrong answers. Never leave a blank."
 - 2:40 Two lanes labeled "Pass 1" and "Pass 2". Cards slide into Pass 1 (quick) or get a circle mark and slide into Pass 2 (slow). Ace stops flipping in order and starts sorting cards into the two lanes.
-- 4:00 Demo 1 card with choices A to D. Choice B highlighted, then "24 + 26 + 28 = 78" written below. Ace points at C, then shrugs when "smallest" is underlined in the stem.
+- 4:00 Demo 1 card with its four choices. Choice B highlighted, then "24 + 26 + 28 = 78" written below. Ace points at C, then shrugs when "smallest" is underlined in the stem.
 - 5:30 Demo 2 card. A table with columns "Choice | n = 3 | Even?" and rows A 7 no, B 5 no, C 9 no, D 10 yes.
 - 6:50 A sketch of points A, B, C, D on a line labeled with lengths, drawn quickly by hand.
 - 7:40 Demo 3 card. Unit conversion strip: "2.5 hours x 60 minutes per hour = 150 minutes", then "18 pages per minute x 150 minutes = 2,700 pages", with the minute units crossed out.
@@ -123,10 +123,10 @@ With 5 minutes left, a student has 8 blank questions. Guessing at random on all 
 - 11:30 Recap list of the eight lesson titles, then the practice prompt card.
 
 ## Desmos segment
-- Type `y=x^2-4x+7`: an upward parabola with vertex at (2, 3).
-- Type `y=2x-2`: a line with slope 2 and y-intercept -2.
-- Click where they meet: one gray point appears at (3, 4). The line only touches the parabola, so there is exactly one solution.
-- Suggested window: x from -2 to 7, y from -8 to 12.
+- Type `y=x^3-3x`: an S-shaped cubic with a peak at (-1, 2) and a valley at (1, -2).
+- Type `y=2`: a horizontal line.
+- Click where they meet: gray points appear at (-1, 2) and (2, 2). The line touches the peak and crosses once more, so there are exactly two solutions.
+- Suggested window: x from -3 to 3, y from -4 to 5.
 
 ## Practice prompt
 The sum of two numbers is 29. The larger number is 5 more than twice the smaller number. What is the larger number?

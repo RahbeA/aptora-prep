@@ -73,11 +73,11 @@ None
 ## Practice prompt
 On screen: same cello passage.
 Question: "The last sentence of the passage ('That was the afternoon I asked for lessons.') mainly serves to:"
-A) show the result of the experience the narrator has just described.
+A) suggest that the narrator never played music after that afternoon.
 B) introduce a new conflict between the narrator and the aunt.
 C) explain why the rice boiled over.
-D) suggest that the narrator never played music after that afternoon.
-Answer (revealed in the lesson): A. After an afternoon that overturned the narrator's view of classical music, the last sentence tells what came of it: the narrator asked for lessons. B) no conflict between them appears. C) the rice is in the third sentence, and no cause is ever given. D) asking for lessons points the other way.
+D) show the result of the experience the narrator has just described.
+Answer (revealed in the lesson): D. After an afternoon that overturned the narrator's view of classical music, the last sentence tells what came of it: the narrator asked for lessons. A) asking for lessons points the other way. B) no conflict between them appears. C) the rice is in the third sentence, and no cause is ever given.
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves

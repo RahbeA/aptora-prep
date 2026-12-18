@@ -29,7 +29,7 @@ BOTH-MATH-U01-S01 (solving linear equations in one variable), soft prerequisite.
 - 0:00 Hook: the trap question. On screen: "f(x) = x^2 - 3x. Ace's card: f(-2) = 2. Is he right?" (No, it is 10.)
 - 0:30 What a function is: input, rule, output. Reading f(x) aloud.
 - 1:10 Evaluating: swap every x for the input, in parentheses.
-- 1:40 Worked example 1: f(x) = 3x - 5, find f(4).
+- 1:40 Worked example 1: f(x) = 4x - 9, find f(4).
 - 2:30 Worked example 2: g(x) = x^2 - 4x + 1, find g(-3).
 - 3:40 Back to the hook: why parentheses fix it. f(a) = b as a point on a graph.
 - 4:10 On the ACT / On the SAT.
@@ -47,16 +47,16 @@ BOTH-MATH-U01-S01 (solving linear equations in one variable), soft prerequisite.
 
 ## Worked examples
 ### Worked example 1 (easy)
-On screen: If f(x) = 3x - 5, what is the value of f(4)?
+On screen: If f(x) = 4x - 9, what is the value of f(4)?
 A. 7
-B. 12
-C. 17
-D. 29
-- Replace x with (4): f(4) = 3(4) - 5.
-- Multiply: 12 - 5.
+B. 16
+C. 25
+D. 35
+- Replace x with (4): f(4) = 4(4) - 9.
+- Multiply: 16 - 9.
 - Subtract: 7.
 - Answer: A (7).
-- B: 12 is 3(4), one step short (the - 5 was dropped). C: 17 is 12 + 5, a sign slip. D: 29 reads 3x as the digits "3" and "4" side by side, 34 - 5, instead of 3 times 4.
+- B: 16 is 4(4), one step short (the - 9 was dropped). C: 25 is 16 + 9, a sign slip. D: 35 reads 4x as the digits "4" and "4" side by side, 44 - 9, instead of 4 times 4.
 
 ### Worked example 2 (test level)
 On screen: The function g is defined by g(x) = x^2 - 4x + 1. What is the value of g(-3)?
@@ -77,11 +77,11 @@ D. 22
 
 ## Visuals
 - 0:00 Blueprint grid background. Text: "f(x) = x^2 - 3x" and "f(-2) = ?". Ace writes 2 on the board and crosses his arms, satisfied.
-- 0:30 A function machine diagram: an input chute labeled "x", a box labeled "rule: 3x - 5", an output chute labeled "f(x)". The number 4 drops in; 7 comes out.
+- 0:30 A function machine diagram: an input chute labeled "x", a box labeled "rule: 4x - 9", an output chute labeled "f(x)". The number 4 drops in; 7 comes out.
 - 1:10 Callout: "Replace every x with ( input )". The rule x^2 - 3x with each x turning into an empty pair of parentheses.
 - 1:40 Worked example 1 card with each step appearing under it.
 - 2:30 Worked example 2 card. Each x in x^2 - 4x + 1 is highlighted, then replaced by (-3) in a different color.
-- 3:40 Side by side: "-2^2 = -4" in red and "(-2)^2 = 4" in green. Ace looks at the red one, then the green one, and erases his 2. Then a small graph of y = 3x - 5 (x from -1 to 6, y from -8 to 14) with the point (4, 7) marked and labeled "f(4) = 7".
+- 3:40 Side by side: "-2^2 = -4" in red and "(-2)^2 = 4" in green. Ace looks at the red one, then the green one, and erases his 2. Then a small graph of y = 4x - 9 (x from -1 to 6, y from -14 to 16) with the point (4, 7) marked and labeled "f(4) = 7".
 - 4:10 Two-column card: "On the ACT: 4 choices, Desmos online or your own calculator on paper" | "On the SAT: multiple choice or enter your own answer; Desmos in Bluebook for all of Math".
 - 4:30 Recap card: "f(x) = output for input x. Swap every x for (input). Parentheses on negatives." Then the practice prompt card.
 

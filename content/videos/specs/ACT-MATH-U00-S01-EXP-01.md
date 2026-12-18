@@ -16,7 +16,7 @@ The student knows the ACT Math format (45 questions, 50 minutes, 4 choices each)
 
 ## Concepts
 - ACT Math: 45 questions in 50 minutes.
-- Every question has 4 answer choices, A to D.
+- Every question has 4 answer choices.
 - Average pace: 3,000 seconds divided by 45 is about 67 seconds per question.
 - Checkpoints: 15 questions answered by 16:40, 30 by 33:20, all 45 by 50:00.
 - To check pace, compare the time used with the time budget for the number of questions answered.
@@ -35,7 +35,7 @@ None. Overview: ACT-MATH-U00-STRAT-01.
 - 3:40 Recap and practice prompt.
 
 ## Script notes
-- The format: the ACT Math section is 45 questions in 50 minutes. Each question has 4 answer choices, A to D. Calculators are allowed on this section only: online testers have Desmos built in, and paper testers bring their own permitted calculator.
+- The format: the ACT Math section is 45 questions in 50 minutes. Each question has 4 answer choices. Calculators are allowed on this section only: online testers have Desmos built in, and paper testers bring their own permitted calculator.
 - Pace means the average time per question. 50 minutes is 50 x 60 = 3,000 seconds, and 3,000 / 45 is about 67 seconds (66.7, to be exact). Say "about 67 seconds".
 - Some questions take 20 seconds and some take 2 minutes. Pace is an average, not a rule for every question.
 - Checkpoints: one question's share of time is 50/45 = 10/9 of a minute. 15 questions: 15 x 10/9 = 16 2/3 minutes, which is 16 minutes 40 seconds. 30 questions: 33 1/3 minutes, which is 33 minutes 20 seconds.
@@ -74,7 +74,7 @@ None from traps.csv. At 3:20, the mistake shown is spending far too long on one 
 
 ## Visuals
 - 0:00 Clean white board. Large text: "45 questions | 50 minutes". A stopwatch reads 1:00 with a question mark. Ace looks at the stopwatch and nods confidently.
-- 0:20 Format card: "45 questions | 50 minutes | 4 choices (A to D) | Calculator allowed (Math only)".
+- 0:20 Format card: "45 questions | 50 minutes | 4 choices | Calculator allowed (Math only)".
 - 0:50 Worked example 1 card, then the line "3,000 seconds / 45 = 66.7, about 67 seconds".
 - 1:30 A horizontal timeline from 0:00 to 50:00 with flags at 16:40 ("15 answered"), 33:20 ("30 answered") and 50:00 ("45 answered").
 - 2:10 Worked example 2 card. A table: "Used 30:00 | Budget for 24 answered 26:40 | Behind by 3:20". Then "Left: 21 questions, 1,200 seconds, about 57 seconds each".

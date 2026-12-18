@@ -98,11 +98,11 @@ None
 ## Practice prompt
 On screen: Passage: "For decades, mapmakers labeled the hill behind Elton as 'unnamed.' Local hikers, however, had called it Sorrel Hill since at least the 1920s, after the reddish plants that cover it each fall. In 2019, after residents gathered old letters and photographs showing the name in use, the state agreed to put Sorrel Hill on official maps."
 Question: "Which choice best states the main idea of the text?"
-A) Residents' evidence of a long-used local name led the state to make that name official.
+A) Local hikers stopped using the name Sorrel Hill in the 1920s.
 B) The hill behind Elton is covered with reddish plants each fall.
 C) Official state maps are often full of errors.
-D) Local hikers stopped using the name Sorrel Hill in the 1920s.
-Answer (revealed in the lesson): A. The text moves from "unnamed" on maps, to the local name, to the evidence that got it made official; A covers all three. B) a detail explaining the name. C) the text is about one hill, not maps in general. D) hikers had used the name "since at least the 1920s".
+D) Residents' evidence of a long-used local name led the state to make that name official.
+Answer (revealed in the lesson): D. The text moves from "unnamed" on maps, to the local name, to the evidence that got it made official; D covers all three. A) hikers had used the name "since at least the 1920s". B) a detail explaining the name. C) the text is about one hill, not maps in general.
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves

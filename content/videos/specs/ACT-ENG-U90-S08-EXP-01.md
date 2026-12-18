@@ -12,7 +12,7 @@ visual_style: clean-white
 ---
 
 ## Goal
-The student knows where a calculator is allowed on the ACT, what online and paper testers use, which devices are banned, and that there is no formula sheet.
+The student knows where a calculator is allowed on the ACT, what online and paper testers use, which devices are banned, and that they should know their formulas rather than count on a formula sheet.
 
 ## Concepts
 Calculators are allowed only on the Math section; there is no calculator on Science.
@@ -21,7 +21,7 @@ Paper testers must bring their own permitted calculator.
 Calculators with a computer algebra system (CAS) are banned, for example the TI-89, TI-92 and TI-Nspire CAS; the non-CAS TI-Nspire is allowed.
 Phones, tablets, laptops and calculators with QWERTY (typewriter-style) keys are not allowed as calculators.
 No sharing calculators.
-The ACT gives no formula sheet, so formulas must be memorized.
+Don't count on a formula sheet (check act.org for your test). Know your formulas.
 
 ## Prerequisites
 None
@@ -33,7 +33,7 @@ None
 - 1:10 What "CAS" means and why it is banned; the named examples
 - 1:40 Worked example 1: the hook, sorted into allowed and banned
 - 2:20 Worked example 2: a test-day calculator plan, section by section
-- 2:55 No formula sheet; no sharing; for any model not named here, check the calculator policy on act.org
+- 2:55 Know your formulas; no sharing; for any model not named here, check the calculator policy on act.org
 - 3:30 Recap and practice prompt
 
 ## Script notes
@@ -43,7 +43,7 @@ None
 - "CAS" stands for computer algebra system: a calculator feature that can do algebra symbolically, such as solving or factoring an expression with letters in it. Calculators with CAS are banned. Named examples: TI-89, TI-92, TI-Nspire CAS. The plain (non-CAS) TI-Nspire is allowed, so read the exact model name on the case.
 - "QWERTY keys" means a keyboard laid out like a computer's. Calculators with those keys are banned, and so are phones, tablets and laptops.
 - No sharing calculators during the test.
-- No formula sheet: the ACT does not give one, so know your formulas (area, the Pythagorean theorem, slope, and so on) before test day.
+- Know your formulas: don't count on a formula sheet (check act.org for your test), so learn the common ones (area, the Pythagorean theorem, slope, and so on) before test day.
 - For any calculator not named in this lesson, do not guess: check ACT's calculator policy on act.org. Only claim what is listed here.
 
 ## Worked examples
@@ -64,7 +64,7 @@ On screen: "Noor takes the Enhanced ACT on paper, with Science. For each section
 - Math: yes, her own permitted calculator.
 - Reading: no.
 - Science: no.
-- Extra: she cannot share it, and there is no formula sheet, so she reviews formulas the night before.
+- Extra: she cannot share it, and you shouldn't count on a formula sheet, so she reviews formulas the night before.
 - If Noor tested online instead: Math uses the built-in Desmos graphing calculator; the other sections still have no calculator.
 
 ## Traps to call out
@@ -77,7 +77,7 @@ None from traps.csv. The mistakes, in words: assuming any TI-Nspire is fine (1:1
 - 1:10 Callout: "CAS = computer algebra system: solves and factors with letters. Banned." The examples TI-89, TI-92 and TI-Nspire CAS appear in a red box; "TI-Nspire (non-CAS): allowed" in a green box.
 - 1:40 The four cards from the hook move into two bins, "Allowed" (B) and "Not allowed" (A, C, D). Ace puts the phone back in his pocket.
 - 2:20 Noor's table: English no, Math yes, Reading no, Science no.
-- 2:55 Three small cards: "No formula sheet", "No sharing", "Other models: check act.org".
+- 2:55 Three small cards: "Know your formulas", "No sharing", "Other models: check act.org".
 - 3:30 Recap card and practice prompt.
 
 ## Desmos segment

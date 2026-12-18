@@ -95,10 +95,10 @@ None
 On screen: Passage: "In a study of urban parks, researchers counted songbird species in parks of different sizes. Parks larger than 20 hectares had an average of 31 species, while parks smaller than 5 hectares averaged 12. However, small parks that were connected to other green spaces by tree-lined corridors averaged 24 species."
 Question: "Based on the text, what can most reasonably be inferred?"
 A) Park size is the only factor that affects how many songbird species a park has.
-B) Connecting a small park to other green spaces may help it support more songbird species.
-C) Every park larger than 20 hectares has more songbird species than every park smaller than 5 hectares.
+B) Every park larger than 20 hectares has more songbird species than every park smaller than 5 hectares.
+C) Connecting a small park to other green spaces may help it support more songbird species.
 D) Building corridors will double the number of songbird species in every small park.
-Answer (revealed in the lesson): B. Small connected parks averaged 24 species against 12 for small parks in general, so connection appears to matter, and "may help" keeps the claim modest. A) the corridor result shows size is not the only factor. C) the numbers are averages; they say nothing about every single park. D) "will double" and "every" go far past an average comparison.
+Answer (revealed in the lesson): C. Small connected parks averaged 24 species against 12 for small parks in general, so connection appears to matter, and "may help" keeps the claim modest. A) the corridor result shows size is not the only factor. B) the numbers are averages; they say nothing about every single park. D) "will double" and "every" go far past an average comparison.
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves

@@ -46,7 +46,7 @@ BOTH-MATH-U06-S01 (function notation), soft prerequisite. Video: BOTH-MATH-U06-S
 - Why n - 1: picture fence posts. From post 1 to post 20 there are 19 gaps. Term 1 is already there, so term 20 needs 19 more steps of d.
 - a_n = a_1 + (n - 1)d for arithmetic. a_n = a_1 x r^(n - 1) for geometric.
 - A series is what you get when you add the terms. Arithmetic: S_n = n(a_1 + a_n) / 2, the number of terms times the average of the first and last. Geometric: S_n = a_1(1 - r^n) / (1 - r), for r not equal to 1. For short sums, listing the terms and adding works too.
-- The ACT gives no formula sheet. The arithmetic formulas come from the step picture; the geometric sum is worth memorizing, but listing 5 or 6 terms is often just as fast.
+- Don't count on a formula sheet (check act.org for your test). The arithmetic formulas come from the step picture; the geometric sum is worth memorizing, but listing 5 or 6 terms is often just as fast.
 - Read what is asked: a term, or a sum. They are different numbers.
 
 ## Worked examples
@@ -62,17 +62,18 @@ D. 140
 - A: 80 is 20 x 4, which forgets the starting 7 and takes 20 steps. C: 87 is 7 + 20 x 4, one step too many. D: 140 is 7 x 20, treating the 7 as if it were added 20 times.
 
 ### Worked example 2 (test level)
-On screen: The first term of a geometric sequence is 3, and the fourth term is 81. What is the sum of the first 5 terms of the sequence?
-A. 120
-B. 243
-C. 275
-D. 363
-- a_4 = a_1 x r^3, so 81 = 3r^3, r^3 = 27, r = 3.
-- Terms: 3, 9, 27, 81, 243.
-- Sum: 3 + 9 + 27 + 81 + 243 = 363.
-- Formula check: S_5 = 3(1 - 3^5) / (1 - 3) = 3(1 - 243) / (-2) = 3(-242) / (-2) = 363.
-- Answer: D (363).
-- A: 120 is the sum of the first 4 terms, one term short. B: 243 is the 5th term, not the sum. C: 275 treats the sequence as arithmetic (d = (81 - 3) / 3 = 26, terms 3, 29, 55, 81, 107).
+On screen: In a geometric sequence, the second term is 6 and the fifth term is 162. What is the sum of the first 5 terms of the sequence?
+A. 80
+B. 162
+C. 290
+D. 242
+- From term 2 to term 5 is 3 steps: a_5 = a_2 x r^3, so 162 = 6r^3, r^3 = 27, r = 3.
+- Step back once for the first term: a_1 = 6 / 3 = 2.
+- Terms: 2, 6, 18, 54, 162.
+- Sum: 2 + 6 + 18 + 54 + 162 = 242.
+- Formula check: S_5 = 2(1 - 3^5) / (1 - 3) = 2(1 - 243) / (-2) = 2(-242) / (-2) = 242.
+- Answer: D (242).
+- A: 80 is the sum of the first 4 terms, one term short. B: 162 is the 5th term, not the sum. C: 290 treats the sequence as arithmetic (d = (162 - 6) / 3 = 52, terms -46, 6, 58, 110, 162).
 
 ## Traps to call out
 - `off_by_one` at 0:00 and again at 4:20: Ace answers 87 for the 20th term by using 20 steps instead of 19.
@@ -84,14 +85,14 @@ D. 363
 - 0:50 Fence-post diagram: 20 posts numbered 1 to 20, the 19 gaps highlighted and labeled "19 steps". Formula cards: "a_n = a_1 + (n - 1)d" and "a_n = a_1 x r^(n - 1)".
 - 1:40 Worked example 1 card. "a_20 = 7 + 19(4) = 83".
 - 2:30 Formula cards: "S_n = n(a_1 + a_n) / 2" and "S_n = a_1(1 - r^n) / (1 - r)". A bar picture pairing the first and last terms of 1 to 10 to show the average idea.
-- 3:00 Worked example 2 card. "81 = 3r^3, r = 3". Five tiles 3, 9, 27, 81, 243 slide together into a sum box reading 363.
+- 3:00 Worked example 2 card. "162 = 6r^3, r = 3", then "a_1 = 6 / 3 = 2". Five tiles 2, 6, 18, 54, 162 slide together into a sum box reading 242.
 - 4:20 Ace looks at the fence posts, counts the gaps on his fingers, and erases 87.
 - 4:40 Recap card: "Add d: arithmetic. Multiply by r: geometric. n - 1 steps. Term or sum? Read the question." Then the practice prompt card.
 
 ## Desmos segment
 - Optional check for online ACT testers (Desmos is built into the online test).
-- Type `a(n)=3*3^(n-1)`. Then type `a(5)`: Desmos shows = 243.
-- Type `total(a([1...5]))`: Desmos shows = 363 (the list [1...5] is 1, 2, 3, 4, 5, and total adds the outputs).
+- Type `a(n)=2*3^(n-1)`. Then type `a(5)`: Desmos shows = 162.
+- Type `total(a([1...5]))`: Desmos shows = 242 (the list [1...5] is 1, 2, 3, 4, 5, and total adds the outputs).
 
 ## Practice prompt
 In an arithmetic sequence, the 3rd term is 14 and the 7th term is 30. What is the 1st term?
