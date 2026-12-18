@@ -302,3 +302,7 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · decision · — · The dashes-and-parentheses lesson (BOTH-ENG-U03-S06) uses real dashes in its passage, stem and choice text through a one-lesson validator allowlist; explanations stay dash-free (orchestrator).
 - 2026-12-18 · decision · — · Billing: a free user gets one full-test sitting and can always resume it; `trialing` no longer counts as Pro; `past_due` keeps Pro during Stripe's retry window; a canceled subscription can never be revived by a later event (orchestrator).
 - 2026-12-18 · decision · — · The made-up-study note is required only for invented data framed as a real study, survey or person; unnamed hypotheticals (a club, a town) don't need it (orchestrator).
+- 2026-12-18 · T3 · #32 · One shared Desmos calculator in a same-origin frame (the only page allowed unsafe-eval), graphing/scientific toggle, per-question graphs saved on the server and locked after grading; no key, no button.
+- 2026-12-18 · T-e2e · #43 · ACT-DX1 Playwright spec fixed (time-based polling, single skip click, strict heading match); 13/13 three runs in a row on fresh seeds.
+- 2026-12-18 · decision · — · The College Board SAT stem wording is replaced with in-house stems in every lesson ("Which choice correctly completes the text?"); the 72 stock-stem whitelist rows go (orchestrator).
+- 2026-12-18 · decision · — · One exact made-up-study note string everywhere; variants are switched to it (orchestrator).

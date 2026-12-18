@@ -35,6 +35,7 @@ Running all six lanes from 00:50 to 06:00 ET. This file is updated through the n
 - Merge #67 (draft validators and the --deep originality scan in CI; workflow file, so it needs your token or the GitHub UI). Merge it after #33.
 - Confirm: a parent can pay for a student through the student's pay link without being linked first (B2, #55). Unlinking doesn't stop the subscription; the parent cancels it in the portal.
 - `/terms` still mentions "Premium and Family plans" (marked draft pending legal review); it needs your legal wording for Free and Pro.
+- Merge #71 (Playwright step runs even when smoke fails; fail on flaky tests on push). Workflow file.
 - Whether to delete deactivated under-13 accounts outright.
 - Whether to email Founding 100 people already on the waitlist.
 
