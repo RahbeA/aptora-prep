@@ -382,7 +382,7 @@ Untagged items are skipped, so these two flags stay off until both exist.
 `GET /api/knowledge/plan/` (students only) returns today's items filling the daily goal. While the ops feature flag `plan_v1` is off for the student, it returns `{"enabled": false, "items": []}` and the home hub keeps its current plan. The flag check follows the same rollout rule as `/api/status/`: `knowledge/flags.py`.
 
 ```json
-{"enabled": true, "test": "ACT", "basis": "predicted_points", "daily_minutes": 20, "done_minutes": 0,
+{"enabled": true, "test": "ACT", "basis": "predicted_points", "daily_minutes": 20, "done_minutes": 0, "goal_met": false,
  "budget_minutes": 20, "limit_minutes": 23, "total_minutes": 22,
  "items": [{"kind": "lesson", "minutes": 10, "reason": "...", "to": "..."}, ...]}
 ```
@@ -390,8 +390,9 @@ Untagged items are skipped, so these two flags stay off until both exist.
 Items take the same shape as the next-up pick.
 
 **Budget and limit.**
-- The budget is what's left of today's goal, the same number next-up fits picks to: the remaining minutes, at least 10 (`ctx.slot`).
-- The hard limit is `floor(budget × 1.15)`. Nothing the fill adds goes past it, including the top-up and its rounding minute.
+- While today's goal isn't met, the budget is `max(remaining minutes, 10)`, the same number next-up fits picks to (`ctx.slot`).
+- Once the goal is met, the plan is empty and `goal_met` is true, so the hub can say the goal is done. Next-up still offers one optional pick (`FillTests.test_goal_met_means_an_empty_plan_but_next_up_still_offers_one`).
+- The hard limit is `floor(budget × 1.15)`, measured against that budget, floor included: 4 minutes left gives a budget of 10 and a limit of 11 (`FillTests.test_cap_is_measured_against_the_floored_budget`). Nothing the fill adds goes past it, including the top-up and its rounding minute.
 - **Daily goal:** the profile's `daily_minutes`, with a floor of 5 minutes (`goals.MIN_GOAL_MINUTES`), so a goal of 0 means 5. The 30-minute default applies only when the student has no profile. `recommender.context()` and `goals.check_daily_goal` use the same rule (`goals.goal_minutes`).
 
 **Item lengths:**
@@ -412,7 +413,7 @@ Items take the same shape as the next-up pick.
 
 **Acceptance:** a student with 20 daily minutes gets about 20 minutes of items:
 - on test fixtures: `FillTests.test_twenty_daily_minutes_gets_about_twenty_minutes`;
-- on real content (`load_content` lessons and practice plus form A01), for an ACT and an SAT student: `RealContentTests`. The total is between 16 and 23 minutes, and no item belongs to the other exam.
+- on real content (`load_content` lessons and practice plus form A01), for an ACT and an SAT student: `RealContentTests`. The total is between 16 and 23 minutes, and no item belongs to the other exam: not its `to` path, its `start.skill`, a practice URL's `skill=` or a lesson URL's slug, checked over the plan and every ranked pick.
 
 ## 10. Analytics events
 
