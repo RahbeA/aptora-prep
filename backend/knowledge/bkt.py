@@ -10,7 +10,8 @@ Knowledge goes down after wrong answers: a wrong answer from a student who knows
 which is rare, so the posterior drops. Standard BKT has a floor, though: the learning step adds
 (1 - p) * p_learn after every item, so repeated wrong answers settle at a fixed point p* where
 update(p*, wrong) == p* (about 0.17 with the defaults on a 4-choice item). Above p*, a wrong answer always
-lowers p; below it, a wrong answer raises p a little. `wrong_fixed_point` computes p*. Never seed p_init below it.
+lowers p; below it, a wrong answer raises p a little. `wrong_fixed_point` computes p*. Seeds (p_init, or a
+starting p_known from ACT-DX1) should not go below it; Params doesn't enforce this because p* depends on the item.
 """
 from dataclasses import dataclass
 

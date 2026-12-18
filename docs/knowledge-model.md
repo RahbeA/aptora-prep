@@ -31,7 +31,10 @@ What reaches the model **today**, and what waits for Lane 2:
 **Sitting answers.** An answer counts as a sitting answer if `attempt_id` is set or its source is `diagnostic`, `full_length` or `section`. Sitting answers are never applied from `post_save`. They are applied once, after grading, by `knowledge.services.apply_attempt(attempt)`:
 - It applies every answer of the attempt that is not yet in the `AppliedAnswer` ledger, oldest first, and records each one there.
 - Calling it again does nothing.
-- Lane 2 calls it at the end of `services.grade()` (which also covers `sat_dx.submit_module`) and of `act_dx.finish()`. The exact call sites are in the cross-lane request in `docs/BUILD_STATUS.md`.
+- **Contract: grading is final only when the attempt is `submitted`.** `apply_attempt` locks the attempt row, re-reads its status, and does nothing (returns 0, writes no ledger rows) unless it is `submitted`. Before that, rows can still be ACT-DX1 autosaves (`correct=False` on every pick) or per-section grades in the T1 runner that the final submit can still change.
+  - SAT-DX1 is graded only once, by `services.grade()` after the last module, so it has no per-module case to handle.
+  - An abandoned attempt never updates knowledge.
+- Lane 2 calls it through `learning/hooks.py` `attempt_graded`, on commit, after `services.grade()`, `act_dx.finish()` and the T1 runner's `finish()`. Each of these sets `status = submitted` in the same transaction first, so those call sites need no change.
 - Until then, sitting answers simply don't update knowledge. That is safe; counting them before grading would be wrong.
 
 **The ledger.** `AppliedAnswer(answer unique)` records every `learning.Answer` that has been applied, on both paths. It makes the following idempotent:
@@ -57,7 +60,7 @@ The backfill reconciles against it. A rolled-back answer rolls back its knowledg
   - Every `skill` must be a course-map skill and not a whole-test skill.
   - Once `interactives.csv` lists the game, every `skill` must be mapped to it.
   - `correct` must be a boolean.
-  - `seconds` must be a number of 0 or more; it is capped at 600.
+  - `seconds` must be a finite number of 0 or more (JSON `1e400`, `Infinity` and `NaN` are rejected); it is capped at 600.
   - `choices` must be 0 (typed) or 2 to 6. It defaults to 2.
   - Any bad result rejects the whole round.
 - **Caps:**
@@ -65,7 +68,12 @@ The backfill reconciles against it. A rolled-back answer rolls back its knowledg
   - Game evidence is applied at **weight 0.5**, the same blend as a secondary skill.
   - Per skill, at most **3** results per round and **10** per local day update BKT. Results beyond either cap are still logged, with `applied=false`.
   - A repeated `round_id` returns the existing round (200) and changes nothing.
-  - Effect: one full round can't take a fresh skill (0.3) to Mastered. The most it can reach is 0.886 (typed items); A or B reaches 0.613. A student already at Proficient (0.7 or higher) can reach Mastered with 3 correct typed results.
+  - **Games alone never produce Mastered** (orchestrator decision, Dec 18). Game evidence can't raise `p_known` above `GAME_CEILING = 0.90`; Mastered starts at 0.95.
+    - Without it, 10 correct game results a day took a fresh skill from 0.30 to 0.943, and two days reached Mastered.
+    - A wrong game result still lowers `p_known`.
+    - A correct game result never lowers a value already above 0.90.
+    - Only practice, test and diagnostic answers can cross into Mastered.
+  - Effect per round: one full round takes a fresh skill (0.3) to at most 0.886 (typed items). With A or B it reaches 0.613.
 - **Throttle rate** is set on the view class (`EventsThrottle.rate`), so `config/settings.py` (Lane 1) is not touched.
 - **Response:** `201 {"round", "events", "created": true}`.
 
@@ -111,7 +119,7 @@ This is standard BKT, which we keep. The learning step adds `(1-p)·p_learn` aft
 
 At weight 0.5 the fixed points are the same. So the lowest `p_known` a struggling student shows is about 0.16-0.20, which is level 0 either way.
 
-**Seeding must not go below the floor.** The ACT-DX1 seeding PR must not set any `p_init` below the item's fixed point (keep seeds at 0.2 or higher). Otherwise the first wrong answer would *raise* knowledge.
+**Seeds should not go below the floor.** The ACT-DX1 seeding PR should not set any `p_init` (or starting `p_known`) below the item's fixed point; keep seeds at 0.2 or higher. Otherwise the first wrong answer would *raise* knowledge. `bkt.Params` doesn't enforce this, because the fixed point depends on the item. The seeding PR should check it.
 
 **Validation.** `bkt.Params` raises on out-of-range parameters instead of clamping them:
 - `p_init` must be 0.001-0.999.
