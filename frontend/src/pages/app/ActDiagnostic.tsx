@@ -8,6 +8,7 @@ import { DataTable } from "../../components/ds/table";
 import { withRadicals } from "../../components/ds/prose";
 import { ApiError } from "../../lib/api";
 import { learning, type ActDxPassage, type ActDxQuestion, type ActDxState } from "../../lib/learning";
+import { DesmosCalculator } from "../../components/learn/DesmosCalculator";
 
 export default function ActDiagnostic() {
   return <Guard role="student" allowUnboarded>{() => <ActDxLoader />}</Guard>;
@@ -344,6 +345,8 @@ function ActDxRunner({
     <div className="flex min-h-svh flex-col bg-canvas min-[800px]:h-svh">
       <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 border-b border-line bg-white px-4 py-3">
         <h1 className="font-display text-lg font-bold">ACT<span className="hidden sm:inline"> diagnostic</span> · {state.module!.section}</h1>
+        {/* The ACT allows a calculator on Math only. Graphs are kept per question for this tab's session. */}
+        {state.module!.key === "math" && <DesmosCalculator storageKey={`aptora:desmos:act-dx:${state.id}`} tag={String(q.id)} className="ml-auto" />}
         <TestTimer timeLeft={timeLeft} />
       </header>
       {(note || toolError) && <p className="bg-amber-50 px-4 py-2 text-sm text-amber-800" role="status">{toolError || note}</p>}

@@ -3,6 +3,7 @@
 Edits never touch live content until Publish. Publishing marks the item `console_edited`, so
 `load_content` (which runs on every deploy) stops overwriting it from the files in learning/content.
 """
+import logging
 import re
 import secrets
 from collections import defaultdict
@@ -22,6 +23,13 @@ from learning.models import Answer, Chapter, Domain, FlashCard, FlashDeck, GameI
 from .audit import record
 from .core import OpsView, OwnerView, need_reason
 from .models import ContentDraft, ContentVersion
+
+logger = logging.getLogger(__name__)
+
+
+class PublishError(ValueError):
+    """A check in apply() whose message is written for the person publishing."""
+
 
 KINDS = ("section", "domain", "skill", "lesson", "question", "deck", "game")
 BANK_GAMES = {"comma-splice-sprint": "binary", "transition-match": "choice", "context-clues": "choice"}
@@ -250,7 +258,7 @@ def apply(kind, key, data, new=False):
             obj = Lesson.all_objects.get(slug=key)
         minutes = ascii_int(data.get("minutes")) or 8
         if minutes > 600:
-            raise ValueError("Minutes must be 600 or less.")
+            raise PublishError("Minutes must be 600 or less.")
         obj.chapter, obj.title, obj.minutes, obj.steps, obj.console_edited = chapter, data["title"], minutes, data["steps"], True
         obj.save()
         obj.skills.set(Skill.objects.filter(slug__in=data["skills"], code__isnull=True))
@@ -262,7 +270,7 @@ def apply(kind, key, data, new=False):
         else:
             obj = Question.all_objects.get(slug=key)
         if obj.kind not in STRUCTURED_EDITABLE or data.get("kind") not in (None, *STRUCTURED_EDITABLE):
-            raise ValueError("This question kind can't be edited in the console yet.")
+            raise PublishError("This question kind can't be edited in the console yet.")
         spr = data.get("type") == "spr"
         obj.skill, obj.difficulty, obj.passage, obj.prompt, obj.explanation = skill, data["difficulty"], data.get("passage", ""), data["prompt"], data["explanation"]
         obj.choices = [] if spr else [str(c) for c in data["choices"]]
@@ -274,7 +282,7 @@ def apply(kind, key, data, new=False):
             if not str(v).strip() or spr or n is None or n == data["answer"]:
                 continue
             if str(n) in fb:  # "1" and "01" name the same choice
-                raise ValueError("Each choice can have only one feedback text.")
+                raise PublishError("Each choice can have only one feedback text.")
             fb[str(n)] = v
         obj.choice_feedback = fb or None
         obj.diagnostic = bool(data.get("diagnostic"))
@@ -469,8 +477,12 @@ class ItemActionView(OpsView):
                     if obj and not ContentVersion.objects.filter(kind=kind, key=key).exists():
                         snapshot(kind, key, before, None, "Before first console edit")
                     final = apply(kind, key, draft.data, new=new)
-            except ValueError as e:  # apply's own checks: a 400 with the reason, never a 500
+            except PublishError as e:  # apply's own checks: a 400 with the reason
                 return Response({"detail": "Fix these before publishing.", "errors": [str(e)]}, status=400)
+            except ValueError:  # anything else is unexpected data: a 400, without internal messages
+                logger.warning("Publishing %s %s failed", kind, key, exc_info=True)
+                return Response({"detail": "Fix these before publishing.",
+                                 "errors": ["This draft has a value the console can't save. Check its fields and try again."]}, status=400)
             after = serialize(kind, get_live(kind, final))
             snapshot(kind, final, after, request.user, str(request.data.get("note") or "")[:200])
             draft.delete()

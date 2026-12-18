@@ -1,0 +1,228 @@
+{
+  "unit_id": "BOTH-MATH-U02",
+  "skill_id": "BOTH-MATH-U02-S06",
+  "lesson_slug": "both-math-linear-inequalities-in-two-variables-and-their-graphs",
+  "questions": [
+    {
+      "slug": "both-math-u02-s06-check-dashed",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Dashed means strict, shading below means y is less than the line: y < 3x - 2."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Dashed means strict, shading below means y <, so y < 3x - 2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s06-check-shade",
+      "key": {
+        "pairs": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "work": "y >= x + 2: solid, shaded above. y < x + 2: dashed, shaded below. -y >= -x - 2 multiplies by -1 to give y <= x + 2: solid, shaded below."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "work": "y >= x + 2: solid, above. y < x + 2: dashed, below. -y >= -x - 2 becomes y <= x + 2: solid, below."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s06-check-flip-tap",
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "inequality_flip"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "-3y <= -6x + 9; dividing by -3 flips the sign: y >= 2x - 3."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "-3y <= -6x + 9; dividing by -3 flips the sign: y >= 2x - 3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s06-check-test-spot",
+      "key": {
+        "wrong_step": 2,
+        "fix": "11 < 10 is false, so (3, 1) isn't a solution",
+        "trap": "wrong_inequality"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "11 < 10 is false, so (3, 1) is not a solution."
+        },
+        "work": "Substitution and arithmetic are right (11), but 11 is not less than 10."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "11 < 10 is false, so (3, 1) is not a solution"
+        },
+        "work": "Substitution and arithmetic are right; 11 is not less than 10."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s06-mastery-point",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "(5,2): 2(5) + 5(2) = 20 >= 20, true. Others give 15, 18 and 17, all below 20."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "(5,2): 10 + 10 = 20 >= 20. Others give 15, 18, 17, all below 20."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s06-mastery-story",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Total weight 30m + 20a must be at most 900: 30m + 20a <= 900."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Total weight 30m + 20a must be at most 900."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s06-mastery-graph",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Slope = (3 - (-3))/2 = 3, intercept -3. Solid line and shading above give y >= 3x - 3."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Slope (3 - (-3))/2 = 3, intercept -3; solid line with shading above means y >= 3x - 3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s06-mastery-system",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "(1,3): 3 > 2 and 3 <= 4, both true. (2,3) fails 3 > 3; (0,6) fails 6 <= 5; (3,1) fails 1 > 4."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "(1,3): 3 > 2 and 3 <= 4. (2,3) fails 3 > 3; (0,6) fails 6 <= 5; (3,1) fails 1 > 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s06-mastery-origin",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "At (0,0): 4x - y < 3 becomes 0 < 3, true. The others give 0 > 3, 0 > 3 and 0 >= 3, all false."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "At (0,0): 4(0) - 0 = 0 < 3 is true; the other three give 0 > 3 or 0 >= 3, false."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s06-mastery-budget",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "12(6) + 9c > 180 gives 9c > 108, so c > 12. Fewest whole number is 13 (12 gives exactly 180, not more)."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "12(6) + 9c > 180 gives 9c > 108, c > 12, so at least 13 hours."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u02-s06-mastery-spr",
+      "key": [
+        "7"
+      ],
+      "solver_a": {
+        "answer": "7",
+        "work": "On the boundary 3k - 4(4) = 5, so 3k = 21 and k = 7."
+      },
+      "solver_b": {
+        "answer": "7",
+        "work": "Boundary 3k - 4(4) = 5 gives 3k = 21, k = 7."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

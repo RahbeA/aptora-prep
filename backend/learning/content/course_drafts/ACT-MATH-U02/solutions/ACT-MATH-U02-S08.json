@@ -1,0 +1,195 @@
+{
+  "unit_id": "ACT-MATH-U02",
+  "skill_id": "ACT-MATH-U02-S08",
+  "lesson_slug": "act-math-rational-functions-and-asymptotes",
+  "questions": [
+    {
+      "slug": "act-math-u02-s08-check-va",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "2x - 7 = 0 at x = 7/2 and the numerator is not 0 there. y = 1/2 is the horizontal asymptote."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "2x - 7 = 0 at x = 7/2; numerator nonzero there. y = 1/2 is the horizontal asymptote."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s08-check-ha",
+      "key": [
+        "5/2",
+        "2.5"
+      ],
+      "solver_a": {
+        "answer": "5/2",
+        "work": "Equal degrees: ratio of leading coefficients 5/2 (2.5)."
+      },
+      "solver_b": {
+        "answer": "5/2",
+        "work": "Equal degrees: ratio of leading coefficients 5/2 = 2.5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s08-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "Degree top < bottom: y = 0. Equal degrees: 4/2 = 2. Top degree greater: none."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "Degree 1 over 2: y = 0. Equal degree: 4/2 = 2. Degree 3 over 1: none."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s08-check-fix",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "hole_vs_asymptote"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "x^2 - 6x - 16 = (x - 8)(x + 2), so the factor cancels: f = x - 8 with a hole at x = -2, y = -2 - 8 = -10."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "x^2 - 6x - 16 = (x - 8)(x + 2), so f = x - 8 with x != -2: a hole at (-2, -10), not an asymptote."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s08-m-count",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "(x - 1)/((x - 1)(x + 1)) = 1/(x + 1): hole at x = 1, one vertical asymptote at x = -1."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "(x - 1)/((x - 1)(x + 1)) = 1/(x + 1): hole at x = 1, one vertical asymptote at x = -1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s08-m-find-a",
+      "key": [
+        "12"
+      ],
+      "solver_a": {
+        "answer": "12",
+        "work": "Horizontal asymptote a/4 = 3, so a = 12."
+      },
+      "solver_b": {
+        "answer": "12",
+        "work": "Horizontal asymptote a/4 = 3, so a = 12."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s08-m-intercept",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "f(0) = -12/5, so (0, -12/5). (4, 0) is the x-intercept."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "f(0) = -12/5, so y-intercept (0, -12/5). (4, 0) is the x-intercept."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s08-m-which",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Denominator x - 2 gives x = 2; leading coefficient ratio -3/1 gives y = -3."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "-3x/(x - 2): VA x = 2, HA -3/1 = -3. A has HA 3, C has VA -2, D has HA -1/3 and VA 0."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s08-m-hole",
+      "key": [
+        "12"
+      ],
+      "solver_a": {
+        "answer": "12",
+        "work": "x^2 - 2x - 35 = (x - 7)(x + 5), so f = x + 5 with a hole at x = 7, y = 12."
+      },
+      "solver_b": {
+        "answer": "12",
+        "work": "(x - 7)(x + 5)/(x - 7) = x + 5 with hole at x = 7; y = 12."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

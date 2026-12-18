@@ -161,7 +161,7 @@ export type ActDxState = {
   exam: string;
   status: string;
   phase: "module" | "science_optional" | "done";
-  module?: { code: string; section: string; stage: string; route: string; optional: boolean; time_minutes: number; directions: string };
+  module?: { code: string; section: string; key?: "english" | "math" | "reading" | "science"; stage: string; route: string; optional: boolean; time_minutes: number; directions: string };
   passages?: ActDxPassage[];
   questions?: ActDxQuestion[];
   remaining_seconds?: number;

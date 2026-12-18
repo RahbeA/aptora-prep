@@ -13,4 +13,8 @@ class Command(BaseCommand):
     help = "Create or update the course-map lesson drafts (run import_course_map first)."
 
     def handle(self, *args, **options):
-        report_drafts(self)
+        if "course map" in report_drafts(self):
+            # On a fresh database this means import_course_map failed or was skipped (SKIP_CONTENT_IMPORT=1):
+            # say so in the form deploy/start.sh uses, so it's found in the boot log.
+            self.stderr.write("STARTUP WARNING: no course map in the database, so no course drafts were loaded. "
+                              "Run manage.py import_course_map, then manage.py load_course_drafts.")

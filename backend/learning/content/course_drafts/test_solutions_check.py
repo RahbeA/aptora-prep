@@ -97,6 +97,16 @@ class SolutionsCheck(unittest.TestCase):
         self.save(s)
         self.assertFails("lesson_slug")
 
+    def test_identical_work_is_counted(self):
+        s = self.load()
+        s["questions"][0]["solver_b"]["work"] = s["questions"][0]["solver_a"]["work"]
+        s["questions"][1]["solver_b"]["work"] = s["questions"][1]["solver_a"]["work"] + " Extra reasoning."
+        self.save(s)
+        c = sc.Check(self.tmp)
+        c.run()
+        self.assertEqual(c.summary["ACT-ENG-U90"][3], 1 + sum(
+            q["solver_a"]["work"] == q["solver_b"]["work"] for q in s["questions"][2:]))
+
     def test_spr_numeric_match(self):
         self.assertTrue(sc.matches("spr", "0.5", ["1/2"]))
         self.assertFalse(sc.matches("spr", "2", ["20"]))

@@ -32,6 +32,28 @@ def record_study(user, seconds):
     check_daily_goal(user)  # .update() sends no signal: record daily_goal_hit here, the moment the goal is met
 
 
+def record_timed_study(user, started_at, limit_seconds, answers, timed_out):
+    """Study time for one closed ACT module or section, credited once, when it closes.
+
+    The server owns these clocks, so the time is the clock's own: from Start to the close, never past the time
+    limit. A section that ran out of time may have been left open (closed only when the student came back), so
+    it counts up to the last answer saved in it instead. Called inside the close's lock, after the guard that
+    makes a repeated or racing close a no-op, so it can't count twice; resubmitting an answer changes nothing.
+    """
+    if started_at is None:
+        return 0
+    end = min(timezone.now(), started_at + timedelta(seconds=max(0, int(limit_seconds or 0))))
+    if timed_out:
+        last = max(answers.values_list("created_at", flat=True), default=None)
+        end = min(end, last) if last else started_at
+    total = max(0, int((end - started_at).total_seconds()))
+    left = total
+    while left > 0:  # in pieces record_study accepts
+        record_study(user, min(left, MAX_STUDY_INCREMENT))
+        left -= MAX_STUDY_INCREMENT
+    return total
+
+
 def streak_info(user, goal_minutes):
     """Consecutive days the daily goal was met, ending today (or yesterday if today isn't done yet)."""
     today = timezone.localdate()

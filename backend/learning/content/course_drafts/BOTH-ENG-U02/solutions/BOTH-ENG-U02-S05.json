@@ -1,0 +1,215 @@
+{
+  "unit_id": "BOTH-ENG-U02",
+  "skill_id": "BOTH-ENG-U02-S05",
+  "lesson_slug": "both-eng-commas-with-coordinating-conjunctions",
+  "questions": [
+    {
+      "slug": "both-eng-u02-s05-check-umpire-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "trap": "missing_comma"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        "work": "Sentence 1 joins two full clauses with ', and', which is correct. Sentence 2 joins the same two clauses with 'and' but no comma, so it needs a comma before 'and'. Sentence 3 joins two clauses with only a comma, a comma splice. Sentence 4 has one subject, 'The umpires', with two verbs, so no comma before 'and'; 'the comma belongs after and' is left over."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        "work": "Sentences 0-2 each join two full clauses (subject 'the storm' then 'the umpires'), so the rule is comma plus 'and'. Sentence 0 has it, so it is correct; sentence 1 drops the comma; sentence 2 drops 'and', a comma splice. Sentence 3 has only one subject ('the umpires' checked and waved), so the comma before 'and' must go. 'The comma belongs after and' fits none and is left over."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u02-s05-check-eclipse-roof",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "'Lena hoped to watch the eclipse from the roof' and 'her parents made her stay in the backyard' are both full clauses. Two independent clauses joined by 'but' need a comma before it: 'roof, but'. 'Roof, her' is a comma splice, and 'but,' puts the comma on the wrong side."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Two independent clauses ('Lena hoped...' and 'her parents made...') joined by 'but' need a comma before the conjunction. 'Roof but,' puts the comma on the wrong side, and 'roof, her' is a comma splice."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u02-s05-check-puppy-leash-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "Read what comes after \"and\": \"ran across the park\" has no subject of its own. One subject with two verbs takes no comma. Answer: A. NO CHANGE",
+        "trap": "unneeded_comma"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Here 'and' joins two verbs, 'chewed' and 'ran', that share the subject 'The puppy', so no comma goes before it; keep NO CHANGE (A)."
+        },
+        "work": "Step 2 claims every 'and' joining two parts needs a comma, but that holds only when 'and' joins two independent clauses. After 'and' there is no new subject, just 'ran across the park', so it is a compound predicate. That makes A correct and B wrong."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Here 'and' joins two verbs (chewed, ran) with one subject, so no comma is needed; the answer is A, NO CHANGE."
+        },
+        "work": "Step 0 is fine. Step 1 applies the comma-before-and rule, which only holds when 'and' joins two independent clauses; 'ran across the park' has no subject of its own. So B is wrong and the original is correct."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u02-s05-check-kiln-glaze",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "'The first batch of mugs cracked in the kiln' and 'the potter lowered the temperature' are both full clauses. Joining them with 'so' requires a comma before it: 'kiln, so the'. A comma alone is a comma splice, and 'so the' with no comma runs the clauses together."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Two independent clauses ('The first batch of mugs cracked in the kiln' and 'the potter lowered the temperature') are joined with a comma plus 'so'. No comma creates a run-on, a comma alone is a splice, and 'so, the' misplaces the comma."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u02-s05-mastery-donated-books",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "The subject 'the volunteers' has two verbs, 'sorted' and 'stacked', with no new subject after 'and'. A compound predicate takes no comma before 'and', so 'books and' is right. 'Books, they' creates a comma splice, and a semicolon needs a full clause after it."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "'The volunteers sorted ... and stacked' is one subject with two verbs, a compound predicate, so no comma goes before 'and'. 'Books; and' needs full clauses on both sides, and 'books, they' creates a comma splice."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u02-s05-mastery-town-pool",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "'The Dunmore town pool usually opens in late May' and 'a broken pump kept it closed' are independent clauses. Two clauses joined by 'but' need a comma before it: 'May, but a'. 'But' with no comma runs them together, and commas after 'but' have no job."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Two independent clauses ('The ... pool usually opens in late May' / 'a broken pump kept it closed...') joined by 'but' take a comma before the conjunction. A comma after 'but' (choices 1 and 2) is wrong, and no comma at all (choice 3) makes a run-on in formal style."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u02-s05-mastery-switchbacks",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "'The ranger warned us ... near the top' and 'we packed two extra bottles of water' are both full clauses joined by 'so'. The comma before 'so' is correct. Removing it creates a run-on, and 'top, we' is a comma splice."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Two independent clauses ('The ranger warned us...' and 'we packed two extra bottles') joined by the conjunction 'so' take a comma before it. Dropping the comma is a run-on, dropping 'so' is a splice, and 'so, we' misplaces the comma."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u02-s05-mastery-mill-road-bridge",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "'The Mill Road bridge was closed to traffic' and 'the river had risen above the warning line' are both full clauses, and 'for' means 'because' here. A coordinating 'for' needs a comma before it: 'traffic, for the'. Without the comma, 'for the river' reads as a prepositional phrase, and 'traffic, the' is a comma splice."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "'For' here is the coordinating conjunction meaning 'because', joining two full clauses, so it needs a comma before it: 'traffic, for the river had risen'. Without the conjunction it is a comma splice; without the comma it misreads as 'closed to traffic for the river'; a comma after 'for' is wrong."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u02-s05-mastery-trail-map-nor",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "'The old trail map didn't show the new highway' and 'nor did it mark the footbridge' are two full clauses joined by 'nor'. They need a comma before 'nor'. 'Highway, it did not mark...' is a comma splice, and 'nor, did it' puts a comma with no job after the conjunction."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Two independent clauses joined by the conjunction 'nor' need a comma before it, and 'nor' flips the word order to 'did it mark.' Choice 0 has no comma. Choice 1 is a comma splice. Choice 3 puts a wrong comma after 'nor.'"
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u02-s05-mastery-3d-printer",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "'The library's new 3D printer can make a small gear in ten minutes' and 'a full chess set takes almost a whole day' are both full clauses joined by 'but'. The standard joiner is a comma before 'but'. A semicolon before 'but' is unneeded here, 'but' without a comma runs on, and 'but,' adds a comma with no job."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "The two independent clauses ('The ... printer can make a small gear in ten minutes' / 'a full chess set takes almost a whole day') are joined by the coordinating conjunction 'but,' so the comma goes before it. A semicolon before 'but' is wrong. 'minutes but' leaves out the needed comma. 'but,' adds a stray comma after the conjunction."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
