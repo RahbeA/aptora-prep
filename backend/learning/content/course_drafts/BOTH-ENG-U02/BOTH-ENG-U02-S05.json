@@ -1,0 +1,652 @@
+{
+  "slug": "both-eng-commas-with-coordinating-conjunctions",
+  "title": "Commas with coordinating conjunctions",
+  "minutes": 16,
+  "status": "draft",
+  "unit_id": "BOTH-ENG-U02",
+  "skill_ids": [
+    "BOTH-ENG-U02-S05"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "sentence_builder",
+    "a-or-b",
+    "comma-splice-sprint"
+  ],
+  "videos": [
+    "BOTH-ENG-U02-S05-EXP-01",
+    "BOTH-ENG-U02-S05-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Two sentences joined by and need a comma before and.",
+      "code": "missing_comma",
+      "body": "Short sentences read smoothly without a pause, so the comma before and, but or so is easy to skip. When the words on each side of the joining word are full sentences, the comma has to be there.",
+      "wrong": [
+        {
+          "m": "The bell rang and everyone rushed to the door.",
+          "note": "two full sentences, no comma"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "The bell rang, and everyone rushed to the door.",
+          "note": "comma before and"
+        }
+      ],
+      "fix": [
+        "Find the joining word (and, but, so, or, yet, for, nor).",
+        {
+          "t": "Read the part after it",
+          "d": "does it have its own subject and verb?"
+        },
+        "Yes? Comma before the joining word. No? No comma."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Comma plus FANBOYS joins two sentences.",
+      "body": [
+        "The seven coordinating conjunctions are for, and, nor, but, or, yet and so. Their first letters spell **FANBOYS**. When one of them joins two full sentences, put a comma right before it.",
+        "**Two subjects, two verbs: comma.** \"The bell rang, and everyone rushed out.\" Each side has its own subject and verb.",
+        "**One subject, two verbs: no comma.** \"Everyone grabbed a bag and rushed out.\" The second part has no subject of its own, so it isn't a full sentence.",
+        "**Before, not after.** The comma goes before the joining word. \"The bell rang and, everyone rushed out\" is wrong.",
+        "**Both pieces matter.** A comma without the joining word is a comma splice. The joining word without the comma leaves out a comma the sentence needs."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Sentence",
+            "Verdict"
+          ],
+          "rows": [
+            [
+              "The bell rang, and everyone rushed out.",
+              "correct"
+            ],
+            [
+              "Everyone grabbed a bag and rushed out.",
+              "correct: one subject"
+            ],
+            [
+              "The bell rang and everyone rushed out.",
+              "wrong: needs a comma"
+            ],
+            [
+              "The bell rang, everyone rushed out.",
+              "wrong: comma splice"
+            ],
+            [
+              "Everyone grabbed a bag, and rushed out.",
+              "wrong: no new subject"
+            ]
+          ]
+        }
+      },
+      "aside": "**Cover test.** Cover everything up to the joining word. If what's left after it could be its own sentence, you need the comma.",
+      "after": [
+        "**On the ACT:** the joining word and the mark around it are underlined, and choice A is NO CHANGE. Check whether a subject follows the joining word before you add a comma.",
+        "**On the SAT:** a blank sits at the boundary, and the choices shift the comma before or after the joining word, or drop one of them. Exactly one comma, right before the joining word, is the usual winner when two full sentences meet."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Commas with coordinating conjunctions",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U02-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "FANBOYS is a memory trick for the seven joining words.",
+        "Two full sentences joined by one of them: comma before the joining word.",
+        "One subject doing two things: no comma.",
+        "The comma goes before the joining word, never after it.",
+        "A comma alone is a comma splice; the joining word alone is missing its comma."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Adding the missing comma.",
+      "setup": {
+        "lines": [
+          "The ferry was running an hour [[late so]] we bought hot chocolate at the snack stand on the dock.",
+          "A. NO CHANGE",
+          "B. late, so",
+          "C. late so,",
+          "D. late, we"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the joining word.",
+          "m": "so"
+        },
+        {
+          "t": "Read the part after it.",
+          "m": "\"We bought hot chocolate at the snack stand on the dock.\" It has a subject (we) and a verb (bought)."
+        },
+        {
+          "t": "Read the part before it.",
+          "m": "\"The ferry was running an hour late.\" Also a full sentence."
+        },
+        {
+          "t": "Rule out A, C and D.",
+          "m": "A has no comma. C puts it after \"so.\" D drops \"so\" and makes a comma splice."
+        },
+        {
+          "t": "Two full sentences plus so: comma before so.",
+          "m": "Answer: B. late, so"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Commas with coordinating conjunctions: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-ENG-U02-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"My sister finished her chemistry homework and she started on her history essay.\"",
+        "Find the joining word: and.",
+        "Read the part after it: \"she started on her history essay\" has a subject and a verb.",
+        "Both sides are full sentences, so a comma goes before and.",
+        "Fix: \"My sister finished her chemistry homework, and she started on her history essay.\""
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "When no comma belongs.",
+      "setup": {
+        "lines": [
+          "The new librarian reorganized the poetry ______ added a shelf of graphic novels near the front desk.",
+          "Which choice correctly completes the text?",
+          "A. section, and",
+          "B. section and",
+          "C. section; and",
+          "D. section, she"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Read the part after the blank.",
+          "m": "\"added a shelf of graphic novels near the front desk\" has no subject."
+        },
+        {
+          "t": "So who added the shelf?",
+          "m": "The librarian, the same subject. One subject, two verbs."
+        },
+        {
+          "t": "Rule out A and C.",
+          "m": "A comma (A) or semicolon (C) treats the second part like a full sentence. It isn't one."
+        },
+        {
+          "t": "Rule out D.",
+          "m": "\"She added a shelf\" is a full sentence, so a comma alone makes a comma splice."
+        },
+        {
+          "t": "No mark before and.",
+          "m": "Answer: B. section and"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s05-check-umpire-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s05-check-eclipse-roof"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s05-check-puppy-leash-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-eng-u02-s05-check-kiln-glaze"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Commas with conjunctions check",
+      "skills": [
+        "BOTH-ENG-U02-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Commas with coordinating conjunctions",
+      "sections": [
+        {
+          "heading": "The rule",
+          "items": [
+            {
+              "t": "FANBOYS",
+              "d": "the seven joining words: and, but, or, so, for, nor, yet"
+            },
+            {
+              "t": "Full sentence , FANBOYS full sentence",
+              "ex": "The bell rang, and everyone rushed out."
+            },
+            {
+              "t": "Cover test",
+              "d": "the part after the joining word could stand alone? Add the comma"
+            }
+          ]
+        },
+        {
+          "heading": "No comma when",
+          "items": [
+            {
+              "t": "One subject, two verbs",
+              "ex": "Everyone grabbed a bag and rushed out."
+            },
+            {
+              "t": "After the joining word",
+              "d": "the comma goes before it, not after"
+            }
+          ]
+        },
+        {
+          "heading": "What goes wrong",
+          "items": [
+            {
+              "t": "Comma, no joining word",
+              "d": "comma splice"
+            },
+            {
+              "t": "Joining word, no comma",
+              "d": "missing comma"
+            },
+            {
+              "t": "Semicolon plus and, but or so",
+              "d": "on these tests, after a semicolon, don't add and or but; use a comma before the joining word instead"
+            },
+            {
+              "t": "for and nor",
+              "d": "\"for\" can mean because; \"nor did it\" is a full clause. Both take the comma"
+            }
+          ]
+        },
+        {
+          "heading": "Formats",
+          "items": [
+            {
+              "t": "ACT",
+              "d": "underlined joining word; A is NO CHANGE, and it can be right"
+            },
+            {
+              "t": "SAT",
+              "d": "a blank at the boundary; \"Which choice correctly completes the text?\""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-ENG-U02-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s05-check-umpire-match",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 50,
+      "prompt": "Match each sentence to the verdict on its punctuation. One verdict is left over.",
+      "data": {
+        "left": [
+          "The storm finally passed, and the umpires restarted the game.",
+          "The storm finally passed and the umpires restarted the game.",
+          "The storm finally passed, the umpires restarted the game.",
+          "The umpires checked the soggy field, and waved the players back out."
+        ],
+        "right": [
+          "Wrong: no new subject after and, so no comma",
+          "Correct: a comma before and joins two full sentences",
+          "Wrong: the comma belongs after and",
+          "Wrong: two full sentences need a comma before and",
+          "Wrong: a comma alone can't join two full sentences"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "trap": "missing_comma"
+      },
+      "explanation": "Two full sentences joined by and need a comma before and (sentence 1). Drop the comma and they need one (sentence 2). Drop the and and it's a comma splice (sentence 3). In sentence 4, \"waved the players back out\" has no subject of its own, so no comma."
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s05-check-eclipse-roof",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Lena hoped to watch the eclipse from the [[roof but]] her parents made her stay in the backyard.",
+      "choices": [
+        "NO CHANGE",
+        "roof, but",
+        "roof but,",
+        "roof, her"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "missing_comma",
+        "2": "unneeded_comma",
+        "3": "comma_splice"
+      },
+      "explanation": "Both sides are full sentences joined by \"but,\" so a comma goes right before \"but.\"",
+      "feedback": {
+        "0": "\"Her parents made her stay in the backyard\" is a full sentence, so it needs a comma before \"but.\"",
+        "2": "Move the comma in front of \"but.\" It never follows the joining word.",
+        "3": "Without \"but,\" a comma alone joins two full sentences. That's a comma splice."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s05-check-puppy-leash-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "The puppy chewed through its [[leash and]] ran across the park.",
+            "A. NO CHANGE",
+            "B. leash, and",
+            "C. leash; and",
+            "D. leash and,"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Find the joining word.",
+            "m": "and"
+          },
+          {
+            "t": "\"And\" joins two parts, so it needs a comma before it.",
+            "m": "leash, and"
+          },
+          {
+            "t": "Check the others.",
+            "m": "C uses a semicolon, and D puts the comma after \"and.\""
+          },
+          {
+            "t": "Pick B.",
+            "m": "B"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Read what comes after \"and\": \"ran across the park\" has no subject of its own. One subject with two verbs takes no comma. Answer: A. NO CHANGE",
+        "trap": "unneeded_comma"
+      },
+      "explanation": "The comma rule is for two FULL sentences. Step 2 adds a comma just because \"and\" is there. The puppy chewed and ran: one subject, two verbs, no comma."
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s05-check-kiln-glaze",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "The first batch of mugs cracked in the ______ potter lowered the temperature for the second batch.",
+      "choices": [
+        "kiln so the",
+        "kiln, the",
+        "kiln, so the",
+        "kiln so, the"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "missing_comma",
+        "1": "comma_splice",
+        "3": "unneeded_comma"
+      },
+      "explanation": "\"The first batch of mugs cracked in the kiln\" and \"the potter lowered the temperature\" are full sentences. Join them with a comma plus \"so.\"",
+      "feedback": {
+        "0": "Both sides are full sentences, so \"so\" needs a comma before it.",
+        "1": "A comma alone can't join two full sentences. That's a comma splice.",
+        "3": "The comma goes before \"so,\" not after it."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s05-mastery-donated-books",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "On Saturday the volunteers sorted the donated [[books, and]] stacked them by reading level.",
+      "choices": [
+        "NO CHANGE",
+        "books and",
+        "books; and",
+        "books, they"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "unneeded_comma",
+        "2": "semicolon_misuse",
+        "3": "comma_splice"
+      },
+      "explanation": "The volunteers sorted and stacked: one subject with two verbs. No comma goes before \"and.\"",
+      "feedback": {
+        "0": "\"Stacked them by reading level\" has no subject of its own, so no comma goes before \"and.\"",
+        "2": "\"And stacked them by reading level\" isn't a full sentence, so it can't follow a semicolon.",
+        "3": "\"They stacked them by reading level\" is a full sentence, so a comma alone makes a comma splice."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s05-mastery-town-pool",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "The Dunmore town pool usually opens in late ______ broken pump kept it closed until the middle of June this year.",
+      "choices": [
+        "May, but a",
+        "May but, a",
+        "May, but, a",
+        "May but a"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "unneeded_comma",
+        "2": "unneeded_comma",
+        "3": "missing_comma"
+      },
+      "explanation": "\"The Dunmore town pool usually opens in late May\" and \"a broken pump kept it closed\" are full sentences, so put a comma before \"but\" and nothing after it.",
+      "feedback": {
+        "1": "The comma belongs before \"but,\" not after it.",
+        "2": "One comma, before \"but,\" is all you need. The second comma breaks up the sentence.",
+        "3": "Both sides are full sentences, so \"but\" needs a comma before it."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s05-mastery-switchbacks",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The ranger warned us about the steep switchbacks near the [[top, so we]] packed two extra bottles of water.",
+      "choices": [
+        "NO CHANGE",
+        "top so we",
+        "top, we",
+        "top so, we"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "missing_comma",
+        "2": "comma_splice",
+        "3": "unneeded_comma"
+      },
+      "explanation": "\"The ranger warned us about the steep switchbacks near the top\" and \"we packed two extra bottles of water\" are both full sentences, joined by a comma plus \"so.\" NO CHANGE.",
+      "feedback": {
+        "1": "Both sides are full sentences, so \"so\" needs a comma before it.",
+        "2": "Without \"so,\" a comma alone joins two full sentences. That's a comma splice.",
+        "3": "The comma goes before \"so,\" not after it."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s05-mastery-mill-road-bridge",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "The Mill Road bridge was closed to ______ river had risen above the warning line overnight.",
+      "choices": [
+        "traffic, the",
+        "traffic for the",
+        "traffic, for, the",
+        "traffic, for the"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "comma_splice",
+        "1": "missing_comma",
+        "2": "unneeded_comma"
+      },
+      "explanation": "\"For\" can mean \"because,\" and then it's a joining word like \"and\" or \"so.\" Both sides are full sentences, so a comma goes before \"for.\"",
+      "feedback": {
+        "0": "\"The river had risen above the warning line overnight\" is a full sentence, so a comma alone makes a comma splice.",
+        "1": "Here \"for\" means \"because\" and joins two full sentences, so it needs a comma before it. Without one, it reads like \"traffic for the river.\"",
+        "2": "The comma goes before \"for,\" not after it too."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s05-mastery-trail-map-nor",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice correctly completes the text?",
+      "passage": "The old trail map didn't show the new ______ mark the footbridge over Cedar Creek.",
+      "choices": [
+        "highway nor did it",
+        "highway, it did not",
+        "highway, nor did it",
+        "highway; nor, did it"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "missing_comma",
+        "1": "comma_splice",
+        "3": "unneeded_comma"
+      },
+      "explanation": "\"Nor\" is a joining word. \"Nor did it mark the footbridge\" has a subject (it) and a verb (did mark), so it's a full clause, and \"nor\" takes a comma before it.",
+      "feedback": {
+        "0": "\"Nor did it mark the footbridge\" has its own subject (it) and verb, so \"nor\" needs a comma before it.",
+        "1": "\"It did not mark the footbridge\" is a full sentence, so a comma alone makes a comma splice.",
+        "3": "No comma goes right after \"nor.\" It splits \"nor\" from the clause it starts."
+      }
+    },
+    {
+      "skill_id": "BOTH-ENG-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "both-eng-u02-s05-mastery-3d-printer",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The library's new 3D printer can make a small gear in ten [[minutes; but]] a full chess set takes almost a whole day.",
+      "choices": [
+        "NO CHANGE",
+        "minutes but",
+        "minutes, but,",
+        "minutes, but"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "semicolon_misuse",
+        "1": "missing_comma",
+        "2": "unneeded_comma"
+      },
+      "explanation": "\"The library's new 3D printer can make a small gear in ten minutes\" and \"a full chess set takes almost a whole day\" are full sentences, joined by a comma plus \"but.\"",
+      "feedback": {
+        "0": "On these tests, after a semicolon, don't add \"but\": the semicolon already joins the two sentences. Use a comma before \"but\" instead.",
+        "1": "Both sides are full sentences, so \"but\" needs a comma before it.",
+        "2": "One comma, before \"but,\" is all you need."
+      },
+      "secondary_skill_ids": [
+        "BOTH-ENG-U02-S03"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What are the FANBOYS?",
+      "back": "F for, A and, N nor, B but, O or, Y yet, S so."
+    },
+    {
+      "front": "Two full sentences joined by but: where does the comma go?",
+      "back": "Right before but.",
+      "example": "The rain stopped, but the field stayed muddy."
+    },
+    {
+      "front": "Comma before and when the second part has no subject?",
+      "back": "No. One subject with two verbs takes no comma.",
+      "example": "Everyone grabbed a bag and rushed out."
+    },
+    {
+      "front": "A comma with no joining word between two sentences is a...",
+      "back": "Comma splice. Add a FANBOYS word after the comma or use a semicolon or period."
+    }
+  ]
+}

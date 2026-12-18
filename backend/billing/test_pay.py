@@ -10,7 +10,7 @@ from accounts.entitlements import has_pro
 
 from . import pay, stripe_api
 from .models import PayRequest, Subscription
-from .tests import Base, make_user, sub_event
+from .tests import Base, make_user, meta, sub_event
 
 
 def paid_event(student, parent, req, kind="customer.subscription.created", eid="evt_p1", customer="cus_parent", status="active",
@@ -23,6 +23,8 @@ def paid_event(student, parent, req, kind="customer.subscription.created", eid="
 
 @override_settings(SITE_URL="https://example.test")
 class PayTests(Base):
+    customer_on_row = False
+
     def setUp(self):
         super().setUp()
         self.parent = make_user("dana@example.com", "parent")
@@ -52,7 +54,7 @@ class PayTests(Base):
         Subscription.objects.update_or_create(user=parent, defaults={"stripe_customer_id": customer})
         cs = {"id": f"evt_cs_{sub_id}", "type": "checkout.session.completed", "created": int(time.time()), "livemode": False,
               "data": {"object": {"id": "cs_1", "client_reference_id": str(self.user.pk), "customer": customer, "subscription": sub_id,
-                                  "metadata": {"user_id": str(self.user.pk), "payer_id": str(parent.pk), "pay_request": str(req.pk)}}}}
+                                  "metadata": meta(user_id=str(self.user.pk), payer_id=str(parent.pk), pay_request=str(req.pk))}}}
         self.hook(cs)
         return self.hook(paid_event(self.user, parent, req, eid=f"evt_{sub_id}", customer=customer, sub_id=sub_id)).json()["result"]
 
@@ -116,7 +118,7 @@ class PayTests(Base):
         res = self.checkout(token, self.parent)
         self.assertEqual(res.json()["url"], "https://checkout.stripe.com/c/1")
         params = self.stripe.made("POST", "checkout/sessions")[0][2]
-        ids = {"user_id": str(self.user.pk), "payer_id": str(self.parent.pk), "pay_request": str(req.pk)}
+        ids = meta(user_id=str(self.user.pk), payer_id=str(self.parent.pk), pay_request=str(req.pk))
         self.assertEqual(params["subscription_data"]["metadata"], ids)
         self.assertEqual(params["metadata"], ids)
         self.assertEqual(params["customer"], "cus_new")
@@ -136,7 +138,7 @@ class PayTests(Base):
         self.assertEqual(len(self.stripe.made("POST", "checkout/sessions")), 1)
         # Expired: the other parent can start one.
         self.hook({"id": "evt_x", "type": "checkout.session.expired", "created": int(time.time()),
-                   "data": {"object": {"id": "cs_1", "client_reference_id": str(self.user.pk)}}})
+                   "data": {"object": {"id": "cs_1", "client_reference_id": str(self.user.pk), "metadata": meta()}}})
         self.assertEqual(self.checkout(token, make_user("dad2@example.com", "parent")).status_code, 200)
 
     def test_two_parents_paying_the_second_is_canceled(self):

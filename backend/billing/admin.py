@@ -64,8 +64,15 @@ class BillingSafeUserAdmin(_base):
 
         blocked = before_delete(obj)
         if blocked:
+            request._billing_blocked = True
             self.message_user(request, f"{obj.email} was not deleted: {blocked[0]['detail']}", messages.ERROR)
         return blocked is None
+
+    def message_user(self, request, message, level=messages.INFO, *args, **kwargs):
+        # Django adds "deleted successfully" after delete_model / delete_queryset; drop it when a delete was blocked.
+        if getattr(request, "_billing_blocked", False) and level == messages.SUCCESS:
+            return
+        super().message_user(request, message, level, *args, **kwargs)
 
     def delete_model(self, request, obj):
         if self._may_delete(request, obj):

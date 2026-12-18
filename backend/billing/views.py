@@ -18,6 +18,7 @@ from rest_framework.views import APIView
 from accounts.entitlements import has_pro
 
 from . import pay, stripe_api, webhooks
+from .cancel import GONE
 from .models import PayRequest, Subscription
 
 log = logging.getLogger(__name__)
@@ -88,7 +89,7 @@ def ensure_customer(row, user):
     """One Stripe customer per user, made before their first Checkout and stored on their own row, so two
     Checkouts can never make two customers. `row` must be locked. Raises StripeError."""
     if not row.stripe_customer_id:
-        customer = stripe_api.call("POST", "customers", {"email": user.email, "metadata": {"user_id": str(user.pk)}},
+        customer = stripe_api.call("POST", "customers", {"email": user.email, "metadata": {"user_id": str(user.pk), stripe_api.ENV_KEY: stripe_api.env_marker()}},
                                    idempotency_key=f"aptora-customer-{user.pk}")
         row.stripe_customer_id = str(customer["id"])[:64]
         row.save(update_fields=["stripe_customer_id", "updated_at"])
@@ -128,8 +129,8 @@ class CheckoutView(APIView):
             "mode": "subscription",
             "line_items": [{"price": None, "quantity": 1}],
             "client_reference_id": str(user.pk),
-            "metadata": {"user_id": str(user.pk)},
-            "subscription_data": {"metadata": {"user_id": str(user.pk)}},
+            "metadata": {"user_id": str(user.pk), stripe_api.ENV_KEY: stripe_api.env_marker()},
+            "subscription_data": {"metadata": {"user_id": str(user.pk), stripe_api.ENV_KEY: stripe_api.env_marker()}},
             "success_url": f"{site}/app/settings?checkout=success#subscription",
             "cancel_url": f"{site}/app/settings?checkout=cancel#subscription",
         }
@@ -139,6 +140,11 @@ class CheckoutView(APIView):
             if sub.open_checkout():
                 return Response({"detail": "You already have a checkout open. Finish paying there, or try again "
                                            "once it expires.", "code": "checkout_open", "url": sub.checkout_url}, status=409)
+            if sub.stripe_subscription_id and sub.status not in GONE:
+                # Paid, or just paid and the subscription events haven't arrived yet (status still empty).
+                return Response({"detail": "You already have a Pro subscription. Manage it under Manage subscription, "
+                                           "or try again in a few minutes if you just paid.",
+                                 "code": "subscription_exists"}, status=409)
             try:
                 params["customer"] = ensure_customer(sub, user)
                 params["expires_at"] = int(time.time()) + CHECKOUT_MINUTES * 60
@@ -328,7 +334,8 @@ class PayCheckoutView(APIView):
                                      "url": req.checkout_url}, status=409)
                 return Response(SOMEONE_PAYING, status=409)
             row, _ = Subscription.objects.select_for_update().get_or_create(user=parent)
-            ids = {"user_id": str(req.student_id), "payer_id": str(parent.pk), "pay_request": str(req.pk)}
+            ids = {"user_id": str(req.student_id), "payer_id": str(parent.pk), "pay_request": str(req.pk),
+                   stripe_api.ENV_KEY: stripe_api.env_marker()}
             params = {
                 "mode": "subscription",
                 "line_items": [{"price": None, "quantity": 1}],

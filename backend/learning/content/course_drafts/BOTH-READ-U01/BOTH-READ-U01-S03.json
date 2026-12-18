@@ -1,0 +1,655 @@
+{
+  "slug": "both-read-drawing-inferences",
+  "title": "Drawing inferences",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "BOTH-READ-U01",
+  "skill_ids": [
+    "BOTH-READ-U01-S03"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-reading-lens"
+  ],
+  "videos": [
+    "BOTH-READ-U01-S03-EXP-01",
+    "BOTH-READ-U01-S03-WALK-01",
+    "BOTH-READ-U01-S03-WALK-02",
+    "BOTH-READ-U01-S03-WALK-03"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The answer that goes too far.",
+      "code": "extreme",
+      "body": "A bakery's rye bread sold out by 9 a.m. every day this week. An inference takes a small step from that. The tempting wrong answer takes a giant leap, usually with a word like always, all, every or completely.",
+      "wrong": [
+        {
+          "m": "Clue: the rye sold out by 9 a.m. every day this week"
+        },
+        {
+          "m": "Pick: rye is the most popular bread in town",
+          "note": "the whole town? way too far"
+        }
+      ],
+      "right": [
+        {
+          "m": "Small step: the bakery bakes less rye than its morning customers want",
+          "note": "the clue makes this nearly certain"
+        }
+      ],
+      "bad": 1,
+      "fix": [
+        "Circle always, never, all, every, only, completely and proves in the choices",
+        {
+          "t": "Ask: which line makes this almost certainly true?",
+          "d": "No line, no pick"
+        },
+        "If you have to imagine extra facts, the step is too big"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Add up the clues, take the smallest step.",
+      "body": [
+        "An **inference** question asks what the passage suggests but doesn't say outright. Signal words: \"suggests\", \"implies\", \"most reasonably inferred\", \"most strongly supported\".",
+        "**1. List the clues.** What people do or don't do, what changes, what the numbers show.",
+        "**2. Add them up.** Ask what one idea explains all the clues together.",
+        "**3. Take the smallest step.** The right answer is nearly certain from the clues. For each choice, ask: which line makes this almost certainly true?"
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Wrong choice",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "Goes too far",
+              "always, every, never, proves"
+            ],
+            [
+              "Contradicts",
+              "fights a detail in the text"
+            ],
+            [
+              "Not in the text",
+              "brings in something the passage never discusses"
+            ],
+            [
+              "Backward",
+              "flips the cause and the effect"
+            ]
+          ]
+        }
+      },
+      "aside": "**Small words are your friends.** \"May\", \"some\" and \"often\" usually beat \"will\", \"all\" and \"always\".",
+      "after": [
+        "**On the ACT:** longer passages with several questions each, and the clues for one inference can be spread across a paragraph, often about a character's feelings. **On the SAT:** one short passage per question, often about a study or a claim, and some ask you to finish the last sentence logically."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Drawing inferences",
+      "provider": "mux",
+      "video_id": "BOTH-READ-U01-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "An inference is supported by the text but not stated outright.",
+        "List the clues: actions, changes, numbers.",
+        "Ask what they add up to, and take the smallest step.",
+        "Reject choices that go too far, contradict a detail, bring in something new, or flip cause and effect."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "What the empty hook tells you.",
+      "setup": {
+        "quote": "Priya unlocked the front door and stopped. Her brother's muddy soccer cleats, which usually sat in a heap by the mat, were gone, and so was the duffel bag that hung on the hook above them. On the kitchen table was a note in her mother's handwriting: \"Back by six. Soup is in the fridge. Don't forget to feed Biscuit.\" Through the window, Priya could see that the family's van was not in the driveway. She checked the calendar on the fridge, where that day's square read \"Tournament, Maple Grove\" in her brother's messy capitals. Biscuit thumped his tail against the kitchen floor as she read. She smiled, poured food into the dog's bowl, and sat down at the table to start her history essay.\n\nBased on the passage, what can most reasonably be inferred?\nA) Priya's mother and brother have gone to a soccer tournament.\nB) Priya's brother has quit his soccer team.\nC) Priya is upset that her family left her home alone.\nD) Priya's family drives to Maple Grove every weekend."
+      },
+      "steps": [
+        {
+          "t": "List the clues.",
+          "m": "cleats and duffel bag gone; van gone; Mom's note says back by six; today's square says \"Tournament, Maple Grove\""
+        },
+        {
+          "t": "Add them up.",
+          "m": "someone left with the soccer gear, in the van, for today's tournament, and Mom wrote the note"
+        },
+        {
+          "t": "Take the smallest step.",
+          "m": "A"
+        },
+        {
+          "t": "Cross out the rest.",
+          "m": "B: the gear went to a tournament, so he's still playing. C: she smiles and gets to work. D: one tournament isn't every weekend."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Read what the numbers say.",
+      "setup": {
+        "quote": "[1] For decades, the Brennick County Library charged ten cents a day for each overdue book. In 2019 the library board voted to drop late fines for a one-year trial. Some board members predicted that the shelves would empty as borrowers stopped bothering to bring anything back.\n[2] At the end of the trial, the head librarian, Odile Marchetti, presented the numbers. The share of books returned within a week of their due date had changed by less than one percent. Over the same year, the number of active library cards rose by 14 percent, and nearly a third of the new or renewed cards belonged to people whose accounts had been blocked because of unpaid fines. Marchetti also noted that staff had spent far less time at the front desk arguing over small charges. The board voted to make the change permanent.\n\nBased on the passage, which of the following is most strongly suggested about the library's old late fines?\nA) They were the main reason borrowers returned books on time.\nB) They kept some people from using the library.\nC) They will be brought back if the number of library cards falls.\nD) They caused every borrower to return books late."
+      },
+      "steps": [
+        {
+          "t": "List the clues.",
+          "m": "returns changed by less than 1%; active cards up 14%; nearly a third of those were people blocked by unpaid fines"
+        },
+        {
+          "t": "Add them up.",
+          "m": "dropping fines barely changed returns but brought blocked people back"
+        },
+        {
+          "t": "Take the smallest step.",
+          "m": "the fines had kept some people away: B"
+        },
+        {
+          "t": "Cross out the rest.",
+          "m": "A contradicts the return numbers. C: no plan to bring fines back is mentioned. D: \"every borrower\" goes too far."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "A character's feelings, start to finish",
+      "provider": "mux",
+      "video_id": "BOTH-READ-U01-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Stories show feelings through actions, so underline what each character does.",
+        "Note the setup: what came before frames every action after it.",
+        "Find the one feeling that explains every action.",
+        "Drop choices that ignore a clue or stretch one moment into \"never\" or \"always\"."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Inferring from a study",
+      "provider": "mux",
+      "video_id": "BOTH-READ-U01-S03-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Note what was compared and what changed between the groups.",
+        "Averages describe groups, not every single case.",
+        "Pick the choice that stays as modest as the results.",
+        "Watch for \"will\", \"all\" and \"proves\": a study rarely supports them."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Inferring an unstated reason",
+      "provider": "mux",
+      "video_id": "BOTH-READ-U01-S03-WALK-03",
+      "minutes": 3,
+      "steps": [
+        "Put the events in time order.",
+        "A cause comes before its effect, so check which came first.",
+        "Ask what reason explains the change best.",
+        "Reject a choice that flips the order or adds a reason no line supports."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-read-u01-s03-check-wrasse"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-read-u01-s03-check-osei-proud"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-read-u01-s03-check-pool-flaws"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-read-u01-s03-check-theater-leap"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Inference check",
+      "skills": [
+        "BOTH-READ-U01-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Inference questions",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Spot it",
+              "d": "\"suggests\", \"implies\", \"most reasonably inferred\", \"most strongly supported\""
+            },
+            {
+              "t": "1. List the clues",
+              "d": "actions, changes, numbers, what's missing"
+            },
+            {
+              "t": "2. Add them up",
+              "d": "one idea that explains every clue"
+            },
+            {
+              "t": "3. Smallest step",
+              "d": "nearly certain from the clues",
+              "ex": "\"may help\" beats \"will double\""
+            },
+            {
+              "t": "Test each choice",
+              "d": "which line makes this almost certainly true?"
+            },
+            {
+              "t": "Four wrong-answer types",
+              "d": "too far, contradicts, not in the text, backward"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-READ-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u01-s03-check-wrasse",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 70,
+      "prompt": "Based on the passage, it can most reasonably be inferred that cleaner wrasse:",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Cleaner wrasse are small reef fish that earn their meals by picking parasites off larger fish, called clients, which visit the wrasse's patch of reef and hold still to be cleaned. Most clients could just as easily visit a different wrasse. A wrasse can also cheat: it sometimes bites off a bit of its client's protective mucus, which it prefers to the parasites. Biologists studying wrasse in large tanks compared two setups. In some tanks, a second client fish waited in plain view nearby; in others, no other fish was present. In the tanks with a waiting fish, the wrasse bit their clients far less often. The biologists also saw that a client that had been bitten often swam away before its cleaning was finished.",
+      "choices": [
+        "never bite their clients when another fish can see them.",
+        "eat only parasites when they live on an open reef.",
+        "cheat less when a possible future client is watching.",
+        "bite their clients because the clients swim away early."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "extreme",
+        "1": "out_of_scope",
+        "3": "reversed_logic"
+      },
+      "explanation": "Clues: biting is cheating, and with a waiting client in view the wrasse bit \"far less often.\" The smallest step: they cheat less when a possible future client is watching. C keeps the claim as modest as the clues.",
+      "feedback": {
+        "0": "The wrasse bit \"far less often\" with a watcher, not never.",
+        "1": "The study was in tanks. The passage says nothing about what wrasse eat on an open reef.",
+        "3": "Backward. Clients swim away after being bitten, so the bite comes first."
+      }
+    },
+    {
+      "skill_id": "BOTH-READ-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u01-s03-check-osei-proud",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Which sentence best supports the inference that Mr. Osei was proud of his daughter's project? Tap it.",
+      "data": {
+        "prompt": "Tap the sentence that best shows Mr. Osei was proud of Efua's project.",
+        "sentences": [
+          "Mr. Osei had never cared much for science fairs, which he called a waste of good poster board.",
+          "When his daughter, Efua, spent three weekends building a water filter from sand and charcoal, he mostly complained about the mess in the garage.",
+          "On the night of the fair, he stood at the back of the gym with his arms folded while the judges made their rounds.",
+          "After the judges left her table, he walked over and asked how much the charcoal had cost.",
+          "The next morning, a photo of Efua beside her filter was taped to the family's refrigerator, and a second copy was tucked into his wallet.",
+          "He never did say anything about the fair, and the garage stayed messy for the rest of the year."
+        ]
+      },
+      "key": {
+        "sentences": [
+          4
+        ],
+        "trap": "contradicts_text"
+      },
+      "explanation": "Sentence 5: he taped her photo to the refrigerator and carried a copy in his wallet. Those are things people do with something they're proud of. The other sentences show doubt, distance or only a question about cost."
+    },
+    {
+      "skill_id": "BOTH-READ-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u01-s03-check-pool-flaws",
+      "kind": "match",
+      "difficulty": 3,
+      "est_seconds": 80,
+      "prompt": "Each choice below is a wrong inference about the passage. Match each one to its flaw.",
+      "passage": "Last summer the town of Garnet Falls kept its public pool open until 9 p.m. for the first time, instead of closing at 6. The council had expected the late hours to draw teenagers, so it scheduled extra lifeguards and added a snack cart by the gate. Instead, attendance after 6 p.m. averaged about 80 swimmers a night, and the lifeguards reported that most of them were adults who came straight from work, many still carrying briefcases or lunch boxes. The lap lanes, which usually sat empty in the afternoons, were full by 7. The snack cart, meanwhile, sold so little that it was gone by mid-July. In September the council voted to keep the evening hours for at least one more summer.",
+      "data": {
+        "left": [
+          "The evening hours made the pool the most popular place in Garnet Falls.",
+          "Few adults used the pool after 6 p.m.",
+          "The council plans to build a second pool next summer.",
+          "Adults took daytime jobs so that they could swim in the evening."
+        ],
+        "right": [
+          "Goes too far",
+          "Contradicts the text",
+          "Not in the text",
+          "Backward cause and effect",
+          "Supported by the text"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "extreme"
+      },
+      "explanation": "\"Most popular place in town\" stretches 80 swimmers a night into a claim about the whole town. The lifeguards said most evening swimmers were adults, so \"few adults\" contradicts the text. A second pool is never mentioned. The text suggests adults swam in the evening because they worked by day, not the other way around."
+    },
+    {
+      "skill_id": "BOTH-READ-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u01-s03-check-theater-leap",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "A student wrote these steps to answer \"What can most reasonably be inferred about the play?\" Which step goes beyond what the passage supports?",
+      "data": {
+        "setup": {
+          "quote": "When the Fenwick Theater opened its new comedy in March, the director, Ruth Amadi, scheduled six evening showings for the first week in its two-hundred-seat hall, a cautious plan for a play by an unknown writer. All six sold out, most of them two days ahead. For the second week, Amadi added two afternoon showings, and those sold out as well, even though afternoon tickets cost the same as evening ones. A local reviewer called the play the funniest thing on any stage in the county. At the end of the second week, Amadi told a reporter that she had signed the cast for another month and was asking the owners about moving the show to the larger hall next door."
+        },
+        "steps": [
+          {
+            "t": "Clue",
+            "m": "All six first-week showings sold out, most two days early."
+          },
+          {
+            "t": "Clue",
+            "m": "The added afternoon showings sold out too."
+          },
+          {
+            "t": "Clue",
+            "m": "Amadi signed the cast for another month and asked about a larger hall."
+          },
+          {
+            "t": "Add up",
+            "m": "More people want tickets than the theater first planned for."
+          },
+          {
+            "t": "Conclusion",
+            "m": "So the play will sell out every showing for the rest of the year."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 4,
+        "fix": "So the theater expects ticket demand to stay strong for at least another month.",
+        "trap": "extreme"
+      },
+      "explanation": "The clues support strong demand and a plan for at least another month. \"Every showing for the rest of the year\" is a prediction no line supports."
+    },
+    {
+      "skill_id": "BOTH-READ-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u01-s03-mastery-squirrel-fake",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "Based on the passage, the squirrels' fake burials most likely serve to:",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) [1] Every autumn, gray squirrels in Whitlow Park bury thousands of acorns, one at a time, in scattered spots across the lawns. Ecologist Hana Brightwater wanted to know whether the squirrels behaved differently when other squirrels were watching. Over two autumns, she and her students recorded more than eight hundred burials.\n[2] When no other squirrel was nearby, a squirrel usually dug a hole, dropped in the acorn and covered it within a few seconds. But when another squirrel was watching from a few meters away, the burying squirrel often dug a hole, pretended to drop in an acorn, patted the empty hole closed, and then carried the acorn off to bury somewhere else. Squirrels that had recently had a buried acorn dug up and eaten by another squirrel faked burials more than twice as often as squirrels that had not.",
+      "choices": [
+        "mislead watching squirrels about where acorns are hidden.",
+        "help the burying squirrel remember where it put each acorn.",
+        "prove that squirrels are smarter than any other animal in the park.",
+        "show that every animal that stores food tricks its neighbors."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "out_of_scope",
+        "2": "extreme",
+        "3": "overgeneralize"
+      },
+      "explanation": "Clues: fake burials happen mainly when another squirrel is watching, and the real acorn is carried off to another spot. Squirrels that had lost an acorn to a thief faked more. The smallest step: the fakes fool watchers about where the acorn really is.",
+      "feedback": {
+        "1": "Memory is never discussed, and a fake hole holds nothing to remember.",
+        "2": "No other park animals are studied, so \"smarter than any other\" goes far past the text.",
+        "3": "The study is about gray squirrels in one park, not every animal that stores food."
+      }
+    },
+    {
+      "skill_id": "BOTH-READ-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u01-s03-mastery-squirrel-robbed",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 80,
+      "prompt": "Based on the passage, which of the following is most strongly suggested about squirrels that had recently had an acorn dug up and eaten by another squirrel?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) [1] Every autumn, gray squirrels in Whitlow Park bury thousands of acorns, one at a time, in scattered spots across the lawns. Ecologist Hana Brightwater wanted to know whether the squirrels behaved differently when other squirrels were watching. Over two autumns, she and her students recorded more than eight hundred burials.\n[2] When no other squirrel was nearby, a squirrel usually dug a hole, dropped in the acorn and covered it within a few seconds. But when another squirrel was watching from a few meters away, the burying squirrel often dug a hole, pretended to drop in an acorn, patted the empty hole closed, and then carried the acorn off to bury somewhere else. Squirrels that had recently had a buried acorn dug up and eaten by another squirrel faked burials more than twice as often as squirrels that had not.",
+      "choices": [
+        "They stopped burying acorns altogether.",
+        "They lost acorns because they faked their burials.",
+        "They took more care to hide their acorns from other squirrels.",
+        "They began digging up other squirrels' acorns in return."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "extreme",
+        "1": "reversed_logic",
+        "3": "out_of_scope"
+      },
+      "explanation": "They faked burials \"more than twice as often\" as other squirrels, and faking is a way to hide where an acorn goes. So they took more care hiding acorns, which is C.",
+      "feedback": {
+        "0": "They kept burying; they just faked burials more often. \"Altogether\" goes too far.",
+        "1": "Backward. The theft came first, and the extra faking came after it.",
+        "3": "The passage never says what these squirrels did to other squirrels' acorns."
+      },
+      "secondary_skill_ids": [
+        "BOTH-READ-U01-S02"
+      ]
+    },
+    {
+      "skill_id": "BOTH-READ-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u01-s03-mastery-shop-bell",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "Based on the passage, which choice best describes how Lena feels about the bell by the end of the passage?",
+      "passage": "[1] Lena's grandmother had run the fabric shop on Corliss Avenue for forty years, and for forty years the bell above the door had rung a little flat. On Lena's first Saturday behind the counter, she offered to replace it. Her grandmother looked up from the bolt of linen she was measuring, said nothing for a moment, and then went back to measuring.\n[2] That afternoon a woman came in with a torn christening gown wrapped in tissue paper. Lena's grandmother held the fabric up to the window, ran her thumb along the seam, and named the year the lace had been made before the woman said a word. The woman laughed and said that her own mother had bought that lace here, from Lena's grandmother, when the shop was new.\n[3] When Lena locked up that evening, she stood under the bell for a long moment. Then she opened the door again, just to hear it ring.",
+      "choices": [
+        "She is still determined to replace it the next morning.",
+        "She plans to take over the shop when her grandmother retires.",
+        "She believes it is the most valuable object in the shop.",
+        "She has come to value it as part of the shop's long history."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "contradicts_text",
+        "1": "out_of_scope",
+        "2": "extreme"
+      },
+      "explanation": "Clues: the bell has rung flat for forty years; that day Lena saw how much history the shop holds; at closing she stands under the bell and opens the door again \"just to hear it ring.\" The smallest step: she now values it as part of the shop's history.",
+      "feedback": {
+        "0": "She reopens the door \"just to hear it ring,\" which is the opposite of wanting it gone.",
+        "1": "Lena's future plans for the shop are never mentioned.",
+        "2": "Nothing compares the bell with anything else in the shop. \"Most valuable\" goes too far."
+      }
+    },
+    {
+      "skill_id": "BOTH-READ-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u01-s03-mastery-shop-grandmother",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "Based on the passage, the grandmother's response to Lena's offer most strongly suggests that she:",
+      "passage": "[1] Lena's grandmother had run the fabric shop on Corliss Avenue for forty years, and for forty years the bell above the door had rung a little flat. On Lena's first Saturday behind the counter, she offered to replace it. Her grandmother looked up from the bolt of linen she was measuring, said nothing for a moment, and then went back to measuring.\n[2] That afternoon a woman came in with a torn christening gown wrapped in tissue paper. Lena's grandmother held the fabric up to the window, ran her thumb along the seam, and named the year the lace had been made before the woman said a word. The woman laughed and said that her own mother had bought that lace here, from Lena's grandmother, when the shop was new.\n[3] When Lena locked up that evening, she stood under the bell for a long moment. Then she opened the door again, just to hear it ring.",
+      "choices": [
+        "was furious that Lena wanted to change anything in the shop.",
+        "did not want the bell replaced but chose not to argue.",
+        "planned to replace the bell herself after Lena went home.",
+        "wanted Lena to replace the bell that same afternoon."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "extreme",
+        "2": "contradicts_text",
+        "3": "contradicts_text"
+      },
+      "explanation": "Clues: the bell has stayed for forty years; she says nothing to the offer and goes back to measuring; the bell is still there at closing. A quiet no is the smallest step. B fits every clue.",
+      "feedback": {
+        "0": "She pauses and goes back to work. Nothing shows anger, let alone fury.",
+        "2": "No line suggests any plan to replace it, and the bell is still there that evening.",
+        "3": "She says nothing in reply, and the bell still rings that evening."
+      }
+    },
+    {
+      "skill_id": "BOTH-READ-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u01-s03-mastery-canal-grain",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 80,
+      "prompt": "Based on the passage, which of the following can most reasonably be inferred about why grain shippers switched to the railroad?",
+      "passage": "[1] In 1850 the Kettering Canal carried almost all the grain shipped out of the Ardwell Valley. Barges took about six days to reach the port at Selby, and the canal closed every winter when its water froze. In 1857 a railroad opened along the same route. Trains made the trip in under a day and ran all year.\n[2] The canal company did not give up at once. It cut its tolls in half in 1858 and again in 1861, and for a few years the number of barges on the canal held steady. Most of their cargo, however, was now coal and building stone: heavy goods that did not spoil and did not need to arrive quickly. By 1870 almost no grain moved by canal, and in 1884 the company sold its towpaths to the railroad, which laid a second track on them.",
+      "choices": [
+        "Speed and year-round service mattered more for grain than for coal and stone.",
+        "The canal raised its tolls after the railroad opened.",
+        "The railroad charged less than the canal for every kind of cargo.",
+        "The canal company sold its towpaths, so grain shippers had no other way to ship."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "contradicts_text",
+        "2": "out_of_scope",
+        "3": "reversed_logic"
+      },
+      "explanation": "Clues: trains took under a day and ran all year; barges took six days and stopped in winter; the cargo that stayed on the canal was goods that \"did not spoil and did not need to arrive quickly.\" So speed and year-round service mattered for grain in a way they didn't for coal and stone.",
+      "feedback": {
+        "1": "Paragraph 2 says the canal cut its tolls, twice.",
+        "2": "The passage never gives the railroad's prices.",
+        "3": "Backward. Grain had almost left the canal by 1870; the towpaths were sold in 1884, after the decline."
+      }
+    },
+    {
+      "skill_id": "BOTH-READ-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u01-s03-mastery-canal-tolls",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 70,
+      "prompt": "The passage most strongly suggests that the canal company cut its tolls in order to:",
+      "passage": "[1] In 1850 the Kettering Canal carried almost all the grain shipped out of the Ardwell Valley. Barges took about six days to reach the port at Selby, and the canal closed every winter when its water froze. In 1857 a railroad opened along the same route. Trains made the trip in under a day and ran all year.\n[2] The canal company did not give up at once. It cut its tolls in half in 1858 and again in 1861, and for a few years the number of barges on the canal held steady. Most of their cargo, however, was now coal and building stone: heavy goods that did not spoil and did not need to arrive quickly. By 1870 almost no grain moved by canal, and in 1884 the company sold its towpaths to the railroad, which laid a second track on them.",
+      "choices": [
+        "pay for a second track along its towpaths.",
+        "keep shippers from moving their goods to the railroad.",
+        "make up for the weeks the canal was closed each winter.",
+        "drive the railroad out of the Ardwell Valley for good."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_part",
+        "2": "wrong_part",
+        "3": "extreme"
+      },
+      "explanation": "Paragraph 2 opens \"The canal company did not give up at once\" and then describes the toll cuts, after which barge traffic \"held steady.\" Cheaper tolls were a way to keep shippers from leaving for the railroad.",
+      "feedback": {
+        "0": "The second track was laid by the railroad, years later, on towpaths it bought.",
+        "2": "The winter closing is a detail from paragraph 1; nothing ties it to the toll cuts.",
+        "3": "\"Did not give up at once\" shows the canal was trying to hold on, not to wipe out the railroad."
+      }
+    },
+    {
+      "skill_id": "BOTH-READ-U01-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-read-u01-s03-mastery-tomato",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "Based on the text, what can most reasonably be inferred?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Researchers grew two groups of tomato seedlings in a greenhouse. Both groups received the same water, soil and light, and each group held forty plants grown from the same packet of seed. The seedlings in the first group were brushed lightly by hand for thirty seconds each day, imitating the push of a breeze; the seedlings in the second group were left alone. After six weeks, the brushed plants were about 20 percent shorter than the unbrushed plants, but their stems were thicker, and fewer of them bent over when the researchers ran a fan on high for an hour. The researchers noted that tomato seedlings raised indoors are usually moved outdoors in spring, where many of them snap in their first strong wind.",
+      "choices": [
+        "Brushed tomato plants produce more fruit than unbrushed plants.",
+        "Every plant raised indoors will snap in its first strong wind.",
+        "The brushed plants were shorter because they received less light.",
+        "Brushing seedlings before they are moved outdoors may help them stand up to wind."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "out_of_scope",
+        "1": "overgeneralize",
+        "2": "contradicts_text"
+      },
+      "explanation": "Brushed plants grew thicker stems, and fewer bent under the fan. Indoor seedlings often snap when moved outside. Putting those together, brushing may help. \"May help\" keeps the step small.",
+      "feedback": {
+        "0": "Fruit is never measured.",
+        "1": "The text says many indoor tomato seedlings snap, not every plant raised indoors.",
+        "2": "Both groups got the same light, water and soil."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What signals an inference question?",
+      "back": "suggests, implies, most reasonably inferred, most strongly supported"
+    },
+    {
+      "front": "What makes a good inference?",
+      "back": "The smallest step the clues make nearly certain"
+    },
+    {
+      "front": "Four ways an inference choice goes wrong",
+      "back": "Goes too far, contradicts the text, not in the text, backward cause and effect"
+    },
+    {
+      "front": "Red-flag words in an answer choice",
+      "back": "always, never, all, every, only, completely, proves",
+      "example": "\"may help\" is safer than \"will double\""
+    },
+    {
+      "front": "The one test for every choice",
+      "back": "Which line makes this almost certainly true?"
+    }
+  ]
+}

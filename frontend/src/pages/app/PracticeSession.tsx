@@ -5,6 +5,7 @@ import { Ace } from "../../components/Ace";
 import { Guard } from "../../components/app/AppShell";
 import { CardSkeleton, ErrorState } from "../../components/ds/feedback";
 import { useTitle } from "../../components/learn/bits";
+import { DesmosCalculator } from "../../components/learn/DesmosCalculator";
 import { QuestionView } from "../../components/learn/questions/QuestionView";
 import { kindFor } from "../../components/learn/questions/registry";
 import { ApiError } from "../../lib/api";
@@ -153,6 +154,7 @@ function Runner({ session }: { session: Session }) {
             <TimerIcon className="size-[17px]" aria-hidden="true" />{mmss(left ?? secs)}
           </span>
         )}
+        {Q.some((x) => x.math) && <DesmosCalculator storageKey={`aptora:desmos:practice:${session.id}`} hidden={!q.math} />}
         <button type="button" onClick={toggleFlag} aria-pressed={flagged}
           className={`flex h-[38px] cursor-pointer items-center gap-1.5 rounded-[10px] border px-3 text-[13px] font-semibold ${flagged ? "border-streak bg-[#fffaf0] text-amber-700" : "border-line bg-white text-slate-600"}`}>
           <Flag className="size-[15px]" aria-hidden="true" /><span className="max-sm:sr-only">{flagged ? "Flagged" : "Flag"}</span>

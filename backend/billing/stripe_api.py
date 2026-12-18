@@ -46,6 +46,22 @@ def key_allowed(key=None):
     return bool(key) and (key.startswith("sk_test_") or live_ok())
 
 
+ENV_KEY = "aptora_env"
+
+
+def env_marker():
+    """Which deployment made a Stripe object: APP_ENV and SITE_URL. Put in the metadata of every customer,
+    Checkout session and subscription we create; webhooks ignore objects without this exact marker, so
+    staging and production (or two developers) sharing a Stripe test account never act on each other's."""
+    from django.conf import settings
+
+    return f"{settings.APP_ENV}|{settings.SITE_URL}"[:400]
+
+
+def ours(obj):
+    return isinstance(obj, dict) and (obj.get("metadata") or {}).get(ENV_KEY) == env_marker()
+
+
 def configured():
     return key_allowed() and bool(webhook_secret())
 

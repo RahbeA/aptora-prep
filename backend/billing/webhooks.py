@@ -1,9 +1,16 @@
 """Apply verified Stripe events. The only place Pro is granted or removed for a paid subscription.
 
 Safety rules, each with a test in billing/tests.py:
-- A canceled subscription id is final: no later or same-second event makes it active again.
+- Only objects this deployment made are touched: anything without our `aptora_env` metadata marker
+  (stripe_api.env_marker) is ignored, never applied and never canceled.
+- A canceled subscription id is final: no later or same-second event makes it active again. The check runs
+  after the row lock, so a `deleted` and an `updated` handled at the same moment can't revive it.
 - One paying subscription per user: a second active one is canceled through Stripe and audited.
 - A subscription whose user or customer no longer exists (account deleted before the webhook) is canceled.
+  Canceled duplicates and orphans are audited as needing a refund (by hand).
+- A live subscription on an inactive (closed or suspended) account is recorded and audited as
+  billing.inactive_payer for review, never canceled here: closures cancel through cancel.on_close, and
+  suspension must never stop billing silently.
 If a needed Stripe cancel fails, the event raises, nothing is saved, and Stripe retries it.
 """
 import datetime as dt
@@ -86,7 +93,9 @@ def _owner(obj):
         if not get_user_model().objects.filter(pk=uid).exists():
             return None, "orphan"
         row, _ = Subscription.objects.select_for_update().get_or_create(user_id=uid)
-        if row.stripe_customer_id and customer and row.stripe_customer_id != customer and not _paid_by_parent(obj, customer):
+        # The customer must be the one Checkout was made with (always created first and stored on the row),
+        # or, for B2, the paying parent's own customer.
+        if row.stripe_customer_id != customer and not _paid_by_parent(obj, customer):
             return None, "mismatch"
         return row, ""
     if customer:
@@ -107,11 +116,41 @@ def _cancel_or_retry(sub_id):
         raise MustRetry()
 
 
+REFUND_SUBJECT = "We canceled a duplicate Aptora Pro subscription"
+REFUND_BODY = (
+    "Hi,\n\nA second Aptora Pro subscription was started on your account, so we canceled it. Your first "
+    "subscription is unchanged. If you were charged for the second one, we'll refund that charge to the same card; "
+    "there's nothing you need to do.\n\nQuestions? Reply to this email or use the Contact page.\n\nAptora"
+)
+
+
+def _tell_payer(user_id):
+    """Email the account holder that a duplicate was canceled and a refund (made by hand) is coming. Sent after
+    the event commits, so a retried event doesn't email twice. Never raises."""
+    from django.conf import settings
+    from django.core.mail import send_mail
+
+    user = get_user_model().objects.filter(pk=user_id, is_active=True).first()
+    if not user or not user.email:
+        return
+
+    def send():
+        try:
+            send_mail(REFUND_SUBJECT, REFUND_BODY, settings.DEFAULT_FROM_EMAIL, [user.email])
+        except Exception as exc:  # the audit row still says a refund is needed
+            log.warning("Duplicate-subscription email failed: %s", type(exc).__name__)
+
+    transaction.on_commit(send)
+
+
 def handle(event) -> str:
     """Apply one verified event. Returns "duplicate", "ignored", "applied" or "canceled".
     Raises MustRetry if a Stripe cancel it needs didn't go through."""
     event_id, kind = event.get("id"), event.get("type")
     if not event_id or not kind:
+        return "ignored"
+    if kind in HANDLED and not stripe_api.ours((event.get("data") or {}).get("object")):
+        log.info("Stripe %s from another environment or app ignored", kind)  # never applied, never canceled
         return "ignored"
     if event.get("livemode") and not stripe_api.live_ok():
         log.error("Live-mode Stripe event refused (STRIPE_LIVE_OK is not set)")
@@ -135,7 +174,7 @@ def _checkout(kind, obj):
     if row is None:
         if why == "orphan" and kind == "checkout.session.completed" and sub_id:
             _cancel_or_retry(sub_id)
-            _audit("billing.orphan_canceled", None, {"subscription": sub_id})
+            _audit("billing.orphan_canceled", _user_id(obj), {"subscription": sub_id, "needs_refund": True})
             return "canceled"
         log.warning("Stripe %s for an unknown user or customer", kind)
         return "ignored"
@@ -154,20 +193,22 @@ def _checkout(kind, obj):
 def _subscription(kind, obj, created_at):
     sub_id = str(obj.get("id") or "")[:64]
     status = "canceled" if kind == "customer.subscription.deleted" else str(obj.get("status") or "")[:24]
+    row, why = _owner(obj)  # locks the row first: the ended check below then sees any concurrent `deleted`
     if status in GONE and sub_id:
         EndedSubscription.objects.get_or_create(stripe_subscription_id=sub_id)
     elif sub_id and EndedSubscription.objects.filter(stripe_subscription_id=sub_id).exists():
         return "ignored"  # canceled is final, whatever order or second the events arrive in
-    row, why = _owner(obj)
     if row is None and why == "mismatch" and sub_id and status not in GONE:
-        # Names our user but someone else's customer: a second payment for the same student. Cancel it.
+        # Ours (it carries our marker) and names our user, but someone else's customer: a second payment for
+        # the same student. Cancel it; the refund is made by hand.
         _cancel_or_retry(sub_id)
-        _audit("billing.duplicate_canceled", _user_id(obj), {"canceled": sub_id, "why": "other customer"})
+        _audit("billing.duplicate_canceled", _user_id(obj), {"canceled": sub_id, "why": "other customer", "needs_refund": True})
+        _tell_payer(_meta_id(obj, "payer_id") or _user_id(obj))
         return "canceled"
     if row is None:
         if why == "orphan" and sub_id and status not in GONE:
             _cancel_or_retry(sub_id)
-            _audit("billing.orphan_canceled", None, {"subscription": sub_id})
+            _audit("billing.orphan_canceled", _user_id(obj), {"subscription": sub_id, "needs_refund": True})
             return "canceled"
         log.warning("Stripe %s for an unknown user or customer (%s)", kind, why or "no owner")
         return "ignored"
@@ -178,22 +219,27 @@ def _subscription(kind, obj, created_at):
             and not EndedSubscription.objects.filter(stripe_subscription_id=current).exists():
         # A second live subscription for someone who already has one (two Checkouts). Keep the first.
         _cancel_or_retry(sub_id)
-        _audit("billing.duplicate_canceled", row.user_id, {"kept": current, "canceled": sub_id})
+        _audit("billing.duplicate_canceled", row.user_id, {"kept": current, "canceled": sub_id, "needs_refund": True})
+        _tell_payer(row.user_id)
         row.save()
         return "canceled"
     if sub_id and current and sub_id != current and status in GONE:
         row.save()
         return "ignored"  # the end of some other subscription, not the one this row tracks
-    if (not current or sub_id == current) and created_at < row.last_event_at:
+    ending_this_one = status in GONE and bool(sub_id) and sub_id == current
+    if (not current or sub_id == current) and created_at < row.last_event_at and not ending_this_one:
         row.save()
         return "ignored"  # an older state of the same subscription arriving late
+    # (Its end is applied whenever it arrives: a canceled subscription never comes back.)
     row.stripe_subscription_id = sub_id or current
     row.status = status
     row.current_period_end = _period_end(obj)
     row.cancel_at_period_end = bool(obj.get("cancel_at_period_end"))
-    row.last_event_at = created_at
+    row.last_event_at = max(created_at, row.last_event_at)
     if sub_id != current:
         row.payer = None  # a new subscription: its payer, if any, is set from its own metadata
     _set_payer(row, obj)
     row.save()
+    if status not in GONE and not get_user_model().objects.filter(pk=row.user_id, is_active=True).exists():
+        _audit("billing.inactive_payer", row.user_id, {"subscription": row.stripe_subscription_id, "status": status})
     return "applied"
