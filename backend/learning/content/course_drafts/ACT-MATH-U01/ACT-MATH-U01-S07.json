@@ -1,0 +1,467 @@
+{
+  "slug": "act-math-vectors",
+  "title": "Vectors",
+  "minutes": 10,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U01",
+  "skill_ids": [
+    "ACT-MATH-U01-S07"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-number-lab"
+  ],
+  "videos": [
+    "ACT-MATH-U01-S07-EXP-01",
+    "ACT-MATH-U01-S07-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A vector's length isn't the sum of its parts.",
+      "code": "magnitude_sum",
+      "body": "The components of <-9, 12> are the legs of a right triangle, and the vector is the hypotenuse. Adding the legs gives a number that's too big, or even negative.",
+      "wrong": [
+        {
+          "m": "|<-9, 12>| = -9 + 12"
+        },
+        {
+          "m": "= 3",
+          "note": "added the components"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "|<-9, 12>| = sqrt((-9)^2 + 12^2) = sqrt(225) = 15",
+          "note": "Pythagorean theorem"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Magnitude",
+          "d": "|<a, b>| = sqrt(a^2 + b^2)"
+        },
+        {
+          "t": "Never negative",
+          "d": "a length is 0 or more"
+        },
+        {
+          "t": "Sense check",
+          "d": "longer than either component, shorter than their sizes added"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Vectors work one component at a time.",
+      "body": [
+        "**Component form:** <a, b> moves a right and b up. In i and j form it's ai + bj.",
+        "**Add and subtract:** combine matching components. <1, 4> + <3, -2> = <4, 2>.",
+        "**Scalar multiple:** multiply every component. -3<4, -1> = <-12, 3>.",
+        "**From point A to point B:** subtract the start from the end: B - A.",
+        "**Magnitude:** |<a, b>| = sqrt(a^2 + b^2).",
+        "**Unit vector:** divide the vector by its magnitude. **Parallel vectors** are scalar multiples of each other."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Vectors",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U01-S07-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Add, subtract and scale one component at a time.",
+        "The vector from A to B is B - A.",
+        "Magnitude is the Pythagorean theorem.",
+        "Parallel vectors are scalar multiples."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Scale, then subtract.",
+      "setup": {
+        "quote": "Vectors u = <3, -2> and v = <-1, 5>. What is 2u - v?\nA. <5, 3>\nB. <7, -9>\nC. <6, -4>\nD. <8, -14>"
+      },
+      "steps": [
+        {
+          "t": "Scale u.",
+          "m": "2u = <6, -4>"
+        },
+        {
+          "t": "Subtract v, component by component.",
+          "m": "<6 - (-1), -4 - 5> = <7, -9>"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "<5, 3> adds v. <6, -4> stops at 2u. <8, -14> doubles v too."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "From one point to another.",
+      "setup": {
+        "quote": "Point P is (2, -1) and point Q is (-10, 4). What is the magnitude of the vector from P to Q?\nA. 17\nB. 13\nC. sqrt(73)\nD. -7"
+      },
+      "steps": [
+        {
+          "t": "End minus start.",
+          "m": "Q - P = <-10 - 2, 4 - (-1)> = <-12, 5>"
+        },
+        {
+          "t": "Magnitude.",
+          "m": "sqrt(144 + 25) = sqrt(169) = 13"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "17 and -7 add the components. sqrt(73) adds the points instead of subtracting them."
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Vectors: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U01-S07-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Write each vector in component form.",
+        "Do the operations one component at a time.",
+        "Use end minus start for a vector between points.",
+        "Find the magnitude last, if asked."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s07-check-scalar"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s07-check-length"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s07-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s07-check-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Vectors check",
+      "skills": [
+        "ACT-MATH-U01-S07"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Vectors",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Add or subtract",
+              "d": "matching components"
+            },
+            {
+              "t": "Scalar multiple",
+              "d": "multiply every component"
+            },
+            {
+              "t": "A to B",
+              "d": "B - A"
+            },
+            {
+              "t": "Magnitude",
+              "d": "sqrt(a^2 + b^2)",
+              "ex": "|<-9, 12>| = 15"
+            },
+            {
+              "t": "Unit vector",
+              "d": "the vector divided by its magnitude"
+            },
+            {
+              "t": "Parallel",
+              "d": "one is a scalar multiple of the other"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U01-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s07-check-scalar",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "What is -3<4, -1>?",
+      "choices": [
+        "<-12, 3>",
+        "<-12, -1>",
+        "<12, -3>",
+        "<1, -4>"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "distribution_error",
+        "2": "sign_error",
+        "3": "wrong_operation"
+      },
+      "explanation": "Multiply each component by -3: <-12, 3>.",
+      "feedback": {
+        "1": "The -3 multiplies both components.",
+        "2": "A negative scalar flips both signs: 4 becomes -12 and -1 becomes 3.",
+        "3": "That adds -3 to each component. A scalar multiplies."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s07-check-length",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "What is the magnitude of the vector <-12, 35>? Enter a number.",
+      "explanation": "sqrt((-12)^2 + 35^2) = sqrt(144 + 1225) = sqrt(1369) = 37.",
+      "spr_answers": [
+        "37"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s07-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Let u = <1, 4> and v = <3, -2>. Match each expression with its value.",
+      "explanation": "u + v = <1 + 3, 4 - 2> = <4, 2>. u - v = <1 - 3, 4 + 2> = <-2, 6>. 2u = <2, 8>.",
+      "data": {
+        "left": [
+          "u + v",
+          "u - v",
+          "2u"
+        ],
+        "right": [
+          "<2, 8>",
+          "<4, 2>",
+          "<4, 6>",
+          "<-2, 6>"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s07-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student found the vector from A(3, 5) to B(-1, 2). Which step has the mistake?",
+      "explanation": "A - B points from B to A. The magnitude is the same either way, but the direction is reversed.",
+      "data": {
+        "setup": {
+          "lines": [
+            "from A(3, 5) to B(-1, 2)"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Vector from A to B.",
+            "m": "A - B = <3 - (-1), 5 - 2> = <4, 3>"
+          },
+          {
+            "t": "Its magnitude.",
+            "m": "sqrt(16 + 9) = 5"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 0,
+        "fix": "From A to B is end minus start: B - A = <-4, -3>. The magnitude is still 5.",
+        "trap": "wrong_order"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s07-m-unit",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which of the following is the unit vector in the direction of <20, -21>?",
+      "choices": [
+        "<20/29, -21/29>",
+        "<20/41, -21/41>",
+        "<1/20, -1/21>",
+        "<20/29, 21/29>"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "magnitude_sum",
+        "2": "wrong_operation",
+        "3": "sign_error"
+      },
+      "explanation": "|<20, -21>| = sqrt(400 + 441) = sqrt(841) = 29. Divide each component by 29: <20/29, -21/29>.",
+      "feedback": {
+        "1": "41 adds 20 and 21. The magnitude is sqrt(400 + 441) = 29.",
+        "2": "That takes the reciprocal of each component; divide by the magnitude.",
+        "3": "Dividing by a positive magnitude keeps the -21 negative."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s07-m-find-k",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The vector <k, 9> has magnitude 15, and k is positive. What is k? Enter a number.",
+      "explanation": "k^2 + 81 = 225, so k^2 = 144 and k = 12.",
+      "spr_answers": [
+        "12"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s07-m-ij",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "What is (4i - j) - 2(i + 3j)?",
+      "choices": [
+        "2i + 5j",
+        "2i - 7j",
+        "6i + 5j",
+        "2i - 4j"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "wrong_operation",
+        "3": "distribution_error"
+      },
+      "explanation": "2(i + 3j) = 2i + 6j. Then (4 - 2)i + (-1 - 6)j = 2i - 7j.",
+      "feedback": {
+        "0": "Subtracting 6j from -j gives -7j, not 5j.",
+        "2": "That adds the two vectors instead of subtracting.",
+        "3": "The 2 multiplies the 3j too: 6j."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s07-m-parallel",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which vector is parallel to <6, -4>?",
+      "choices": [
+        "<4, 6>",
+        "<6, 4>",
+        "<-9, 6>",
+        "<-6, -4>"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_condition",
+        "1": "sign_error",
+        "3": "sign_error"
+      },
+      "explanation": "<-9, 6> = -1.5<6, -4>, a scalar multiple, so it's parallel (pointing the opposite way).",
+      "feedback": {
+        "0": "<4, 6> is perpendicular to <6, -4>: 6(4) + (-4)(6) = 0.",
+        "1": "6/6 = 1 but 4/(-4) = -1: not a single scalar.",
+        "3": "-6/6 = -1 but -4/(-4) = 1: not a single scalar."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s07-m-move",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A robot starts at (1, -2) and moves by the vector 3<2, -1>. What is the y-coordinate of where it stops? Enter a number.",
+      "explanation": "3<2, -1> = <6, -3>. The stop is (1 + 6, -2 - 3) = (7, -5).",
+      "spr_answers": [
+        "-5"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "u + v and ku",
+      "back": "Component by component"
+    },
+    {
+      "front": "Vector from A to B",
+      "back": "B - A"
+    },
+    {
+      "front": "|<a, b>|",
+      "back": "sqrt(a^2 + b^2)"
+    },
+    {
+      "front": "Unit vector",
+      "back": "The vector divided by its magnitude"
+    },
+    {
+      "front": "Parallel vectors",
+      "back": "Scalar multiples of each other"
+    }
+  ]
+}
