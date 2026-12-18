@@ -252,7 +252,7 @@ function ParentBillingCard() {
       </div>
       {paying.map((p, i) => (
         <p key={i} className="text-sm text-slate-600" data-testid="paying-for">
-          <strong className="text-navy">{p.name}: Pro{data ? `, ${priceLabel(data)}` : ""}.</strong>{" "}
+          <strong className="text-navy">{p.name}: Pro{p.price ? `, ${priceLabel(p.price)}` : ""}.</strong>{" "}
           {!p.active ? "Ended." : p.cancel_at_period_end ? `Cancelled. Pro stays on until ${date(p.current_period_end)}.` : p.current_period_end ? `Renews ${date(p.current_period_end)}.` : ""}
         </p>
       ))}

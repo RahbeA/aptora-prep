@@ -1,0 +1,532 @@
+{
+  "slug": "act-math-matrices",
+  "title": "Matrices",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U01",
+  "skill_ids": [
+    "ACT-MATH-U01-S06"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-number-lab"
+  ],
+  "videos": [
+    "ACT-MATH-U01-S06-EXP-01",
+    "ACT-MATH-U01-S06-WALK-01",
+    "ACT-MATH-U01-S06-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Matrices multiply row by column.",
+      "code": "entrywise_multiply",
+      "body": "Adding two matrices works entry by entry, so it feels natural to multiply that way too. It isn't how matrix products work. Each entry of the product comes from a whole row of the first matrix and a whole column of the second.",
+      "wrong": [
+        {
+          "m": "[1 2; 3 4] x [2 0; 1 3]"
+        },
+        {
+          "m": "= [2 0; 3 12]",
+          "note": "multiplied matching entries"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Row 1 with column 1: 1(2) + 2(1) = 4. The full product is [4 6; 10 12].",
+          "note": "row times column, then add"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Check sizes first",
+          "d": "(m x n)(n x p) gives m x p"
+        },
+        {
+          "t": "Row i, column j",
+          "d": "multiply pair by pair and add"
+        },
+        {
+          "t": "Order matters",
+          "d": "AB and BA are usually different"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Add entry by entry; multiply row by column.",
+      "body": [
+        "We write a matrix row by row, with a semicolon between rows: [1 2; 3 4] has first row 1 2 and second row 3 4.",
+        "**Size** is rows x columns. A 2 x 3 matrix has 2 rows and 3 columns.",
+        "**Add or subtract** matrices of the same size entry by entry. **A number times a matrix** multiplies every entry.",
+        "**Multiply** AB only when A's columns match B's rows: (m x n)(n x p) gives an m x p matrix.",
+        "**Entry in row i, column j of AB:** multiply row i of A by column j of B, pair by pair, and add.",
+        "**Order matters:** AB and BA are usually different, and one may not exist at all.",
+        "**Determinant** of [a b; c d] is ad - bc. The matrix has an inverse only if the determinant isn't 0."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Matrices",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U01-S06-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Size is rows x columns.",
+        "Add and scale entry by entry.",
+        "Multiply row by column; the inner sizes must match.",
+        "Determinant of [a b; c d] is ad - bc; zero means no inverse."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A scalar times a matrix, then subtract.",
+      "setup": {
+        "quote": "Which of the following is equal to 3[2 -1; 0 4] - [1 5; -2 3]?\nA. [5 -8; -2 9]\nB. [1 -6; 2 1]\nC. [5 -8; 2 9]\nD. [7 2; -2 15]"
+      },
+      "steps": [
+        {
+          "t": "Multiply every entry by 3.",
+          "m": "3[2 -1; 0 4] = [6 -3; 0 12]"
+        },
+        {
+          "t": "Subtract entry by entry.",
+          "m": "[6 - 1, -3 - 5; 0 - (-2), 12 - 3]"
+        },
+        {
+          "t": "Simplify.",
+          "m": "[5 -8; 2 9]"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "[5 -8; -2 9] gets 0 - (-2) wrong. [1 -6; 2 1] skips the 3. [7 2; -2 15] adds."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "One entry of a product.",
+      "setup": {
+        "quote": "A = [1 0 2; -1 3 1] and B = [2 1; 0 4; 1 -1]. What is the entry in row 2, column 1 of AB?\nA. 10\nB. -3\nC. -2\nD. -1"
+      },
+      "steps": [
+        {
+          "t": "Check the sizes.",
+          "m": "(2 x 3)(3 x 2) works and gives a 2 x 2 matrix"
+        },
+        {
+          "t": "Row 2 of A, column 1 of B.",
+          "m": "(-1, 3, 1) and (2, 0, 1)"
+        },
+        {
+          "t": "Multiply pairs and add.",
+          "m": "(-1)(2) + (3)(0) + (1)(1) = -2 + 0 + 1 = -1"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "10 uses column 2. -3 adds -2 and -1 for the last pair. -2 stops after the first pair."
+        },
+        {
+          "t": "Answer.",
+          "m": "D"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Matrices: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U01-S06-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Check that the inner sizes match.",
+        "Find each entry: row of the first matrix, column of the second.",
+        "Multiply pairs and add.",
+        "Write the product in the right size."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Matrices: worked problem 2",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U01-S06-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Find the determinant with ad - bc.",
+        "Set it to 0 when the question asks for no inverse.",
+        "Solve for the unknown.",
+        "Check by computing the determinant again."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s06-check-size"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s06-check-det"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s06-check-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u01-s06-check-match-sizes"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Matrices check",
+      "skills": [
+        "ACT-MATH-U01-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Matrices",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Size",
+              "d": "rows x columns"
+            },
+            {
+              "t": "Add, subtract, scale",
+              "d": "entry by entry; same sizes to add"
+            },
+            {
+              "t": "Product sizes",
+              "d": "(m x n)(n x p) = m x p; inner numbers must match"
+            },
+            {
+              "t": "Product entry",
+              "d": "row i of the first times column j of the second, then add",
+              "ex": "[1 2; 3 4][2 0; 1 3] row 1, col 1: 2 + 2 = 4"
+            },
+            {
+              "t": "Order",
+              "d": "AB is usually not BA"
+            },
+            {
+              "t": "Determinant",
+              "d": "[a b; c d]: ad - bc"
+            },
+            {
+              "t": "No inverse",
+              "d": "when the determinant is 0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U01-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s06-check-size",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Matrix A has 3 rows and 2 columns. Matrix B has 2 rows and 4 columns. What are the dimensions of AB?",
+      "choices": [
+        "3 x 4",
+        "2 x 2",
+        "4 x 3",
+        "AB is not defined."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "matrix_dimension_error",
+        "2": "wrong_order",
+        "3": "matrix_dimension_error"
+      },
+      "explanation": "(3 x 2)(2 x 4): the inner 2s match, so AB exists, and its size comes from the outer numbers: 3 x 4.",
+      "feedback": {
+        "1": "The matching inner numbers decide whether AB exists; the outer numbers give its size.",
+        "2": "That's rows of B by columns of A, the wrong way around.",
+        "3": "A's 2 columns match B's 2 rows, so it is defined."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s06-check-det",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "What is the determinant of the matrix [5 3; 4 2]? Enter a number.",
+      "explanation": "ad - bc = 5(2) - 3(4) = 10 - 12 = -2.",
+      "spr_answers": [
+        "-2"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s06-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A student multiplied two matrices. Which step has the mistake?",
+      "explanation": "Step 3 pairs row 2 with the second matrix's first row (1, 4) instead of its first column (1, 2).",
+      "data": {
+        "setup": {
+          "lines": [
+            "[2 1; 0 3] x [1 4; 2 0]"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Row 1, column 1.",
+            "m": "2(1) + 1(2) = 4"
+          },
+          {
+            "t": "Row 1, column 2.",
+            "m": "2(4) + 1(0) = 8"
+          },
+          {
+            "t": "Row 2, column 1.",
+            "m": "0(1) + 3(4) = 12"
+          },
+          {
+            "t": "Row 2, column 2.",
+            "m": "0(4) + 3(0) = 0"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "Column 1 of the second matrix is 1 and 2, so row 2, column 1 is 0(1) + 3(2) = 6. The product is [4 8; 6 0].",
+        "trap": "wrong_order"
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s06-check-match-sizes",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each product with its size.",
+      "explanation": "Each product is defined because the inner numbers match, and its size is the outer pair: 2 x 1, 1 x 2 and 3 x 2.",
+      "data": {
+        "left": [
+          "(2 x 3)(3 x 1)",
+          "(1 x 2)(2 x 2)",
+          "(3 x 3)(3 x 2)"
+        ],
+        "right": [
+          "2 x 1",
+          "1 x 2",
+          "3 x 2",
+          "Not defined"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s06-m-product",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "Which of the following is equal to [3 -1; 2 0] x [1 2; 4 -3]?",
+      "choices": [
+        "[3 -2; 8 0]",
+        "[-1 9; 2 4]",
+        "[7 -1; 6 -4]",
+        "[7 9; 2 4]"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "entrywise_multiply",
+        "2": "wrong_order",
+        "3": "sign_error"
+      },
+      "explanation": "Row 1: 3(1) + (-1)(4) = -1 and 3(2) + (-1)(-3) = 9. Row 2: 2(1) + 0(4) = 2 and 2(2) + 0(-3) = 4. The product is [-1 9; 2 4].",
+      "feedback": {
+        "0": "That multiplies matching entries. Products go row by column.",
+        "2": "That's the product in the other order, [1 2; 4 -3] x [3 -1; 2 0].",
+        "3": "(-1)(4) is -4, so 3 + (-4) = -1, not 7."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s06-m-no-inverse",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "For what value of k does the matrix [k 6; 2 3] have no inverse? Enter a number.",
+      "explanation": "No inverse means the determinant is 0: 3k - 6(2) = 0, so 3k = 12 and k = 4.",
+      "spr_answers": [
+        "4"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s06-m-solve",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "Matrix X satisfies 2X + [1 -3; 4 0] = [7 1; 0 6]. Which of the following is X?",
+      "choices": [
+        "[6 4; -4 6]",
+        "[4 -1; 2 3]",
+        "[3 2; 2 3]",
+        "[3 2; -2 3]"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "wrong_operation",
+        "2": "sign_error"
+      },
+      "explanation": "Subtract first: 2X = [7 - 1, 1 - (-3); 0 - 4, 6 - 0] = [6 4; -4 6]. Then halve every entry: X = [3 2; -2 3].",
+      "feedback": {
+        "0": "That's 2X. Divide every entry by 2.",
+        "1": "That adds the matrices before halving; subtract to undo the +.",
+        "2": "0 - 4 is -4, so that entry of X is -2."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s06-m-unknown",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "A = [2 x; 1 3] and B = [1 0; 4 2]. The entry in row 1, column 2 of AB is 10. What is the entry in row 1, column 1 of AB?",
+      "choices": [
+        "5",
+        "20",
+        "22",
+        "12"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "dropped_term",
+        "3": "wrong_table_value"
+      },
+      "explanation": "Row 1, column 2 of AB is 2(0) + x(2) = 2x = 10, so x = 5. Row 1, column 1 is 2(1) + x(4) = 2 + 20 = 22.",
+      "feedback": {
+        "0": "5 is x, not the entry.",
+        "1": "That leaves out the 2(1) from the first pair.",
+        "3": "Column 1 of B is 1 and 4. Using the 2 from column 2 gives 12."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s06-m-find-size",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Matrix M has 4 rows and 3 columns. For a matrix N, the product MN has 4 rows and 5 columns. What are the dimensions of N?",
+      "choices": [
+        "3 x 5",
+        "5 x 3",
+        "4 x 5",
+        "5 x 4"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_order",
+        "2": "matrix_dimension_error",
+        "3": "wrong_order"
+      },
+      "explanation": "(4 x 3)(? x ?) = 4 x 5. N's rows must match M's 3 columns, and N's columns give the product's 5 columns: 3 x 5.",
+      "feedback": {
+        "1": "Rows come first: N needs 3 rows to match M's 3 columns.",
+        "2": "4 x 5 is the size of MN, not N.",
+        "3": "That flips the size of MN; N needs 3 rows."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U01-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u01-s06-m-det-neg",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "What is the determinant of the matrix [-2 5; 3 -4]? Enter a number.",
+      "explanation": "ad - bc = (-2)(-4) - (5)(3) = 8 - 15 = -7.",
+      "spr_answers": [
+        "-7"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "When is AB defined?",
+      "back": "When the number of columns of A equals the number of rows of B."
+    },
+    {
+      "front": "Size of (m x n)(n x p)",
+      "back": "m x p"
+    },
+    {
+      "front": "Entry in row i, column j of AB",
+      "back": "Row i of A times column j of B, pair by pair, then add."
+    },
+    {
+      "front": "Determinant of [a b; c d]",
+      "back": "ad - bc",
+      "example": "[5 3; 4 2]: 10 - 12 = -2"
+    },
+    {
+      "front": "When does a 2 x 2 matrix have no inverse?",
+      "back": "When its determinant is 0."
+    }
+  ]
+}

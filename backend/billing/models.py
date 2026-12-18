@@ -21,6 +21,9 @@ class Subscription(models.Model):
     cancel_at_period_end = models.BooleanField(default=False)
     # B2: a parent who pays for this student's Pro. Only the payer can open the customer portal.
     payer = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="paid_subscriptions")
+    # What this subscriber pays ({"amount", "currency", "interval"}, from the subscription item), so the app
+    # shows their own price, not whatever the configured price is today. None until an event carries it.
+    price = models.JSONField(null=True, blank=True)
     # `created` of the newest Stripe event applied, so an older event delivered late can't undo a newer one.
     last_event_at = models.PositiveBigIntegerField(default=0)
     # The Checkout session this user has open, if any. One at a time, so a double click or two tabs can't
@@ -39,9 +42,10 @@ class Subscription(models.Model):
 
     @property
     def active(self):
-        if self.status not in PRO_STATUSES:
+        # No period end means the event didn't say how long Pro lasts: no Pro (fails closed), never Pro for good.
+        if self.status not in PRO_STATUSES or self.current_period_end is None:
             return False
-        return self.current_period_end is None or self.current_period_end > timezone.now()
+        return self.current_period_end > timezone.now()
 
 
 class EndedSubscription(models.Model):

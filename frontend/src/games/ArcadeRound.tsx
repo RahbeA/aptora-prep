@@ -64,7 +64,7 @@ export function ArcadeRound({ slug, daily }: { slug: string; daily: boolean }) {
   const props = { onFinish: (r: GameResult) => void save(r), onExit: () => void go(paths.games), xp };
   // A unit that has no review yet (unknown, another subject, or too few questions) gets a plain notice, never another unit's boss.
   if (asked !== null && !unit) return <UnitNotReady onBack={() => void go(paths.games)} />;
-  if (unit) return <BossLevel {...props} questions={unit.questions} final={unit.final} unit={unit.title} />;
+  if (unit) return <BossLevel {...props} questions={unit.questions} final={unit.final} unit={unit.title} end={unit.end} />;
   return <Game {...props} />;
 }
 

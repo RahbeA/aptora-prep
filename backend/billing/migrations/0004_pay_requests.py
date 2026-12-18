@@ -9,7 +9,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('billing', '0002_checkout_lock_and_ended'),
+        ('billing', '0003_subscription_price'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 

@@ -1,0 +1,625 @@
+{
+  "slug": "both-math-combining-like-terms-and-distributing",
+  "title": "Combining like terms and distributing",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U04",
+  "skill_ids": [
+    "BOTH-MATH-U04-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "trap-hunter",
+    "beat-ace"
+  ],
+  "videos": [
+    "BOTH-MATH-U04-S01-EXP-01",
+    "BOTH-MATH-U04-S01-WALK-01",
+    "BOTH-MATH-U04-S01-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A minus sign multiplies everything in the parentheses.",
+      "code": "distribution_error",
+      "body": "When a minus sign or a negative number sits in front of parentheses, it multiplies every term inside. Students change the sign of the first term and forget the rest, so a + becomes a + when it should have flipped.",
+      "wrong": [
+        {
+          "m": "4x - (3x - 7)",
+          "note": "the minus is in front of both terms"
+        },
+        {
+          "m": "= 4x - 3x - 7 = x - 7",
+          "note": "only the 3x was subtracted"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "= 4x - 3x + 7 = x + 7",
+          "note": "the minus flips both signs"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Rewrite the minus as -1",
+          "d": "4x + (-1)(3x - 7)"
+        },
+        "Multiply the outside number by EVERY term inside.",
+        "Negative times negative is positive.",
+        "Combine like terms only at the end."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Distribute first, then collect.",
+      "body": [
+        "**Like terms** have exactly the same variable part: 3x and -5x are like terms; 4x^2 and 4x are not; 2xy and 7yx are (order doesn't matter). Combine like terms by adding their coefficients.",
+        "**Distributing:** a(b + c) = ab + ac. The number outside multiplies each term inside, including its sign.",
+        "**Order:** clear the parentheses first (innermost first if they're nested), then collect like terms.",
+        "**Equal for all x:** if two expressions are equal for every x, their x-coefficients match and their constants match. That's how you find an unknown constant like k."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Step",
+            "3(2x - 5) + 4x"
+          ],
+          "rows": [
+            [
+              "Distribute",
+              "6x - 15 + 4x"
+            ],
+            [
+              "Collect like terms",
+              "10x - 15"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** both tests write these as \"which expression is equivalent.\" The SAT also asks for a single coefficient or constant as a student-produced response. Checking with x = 1 is a fast way to rule choices out."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Combining like terms and distributing",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U04-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Like terms have the same variable part; add their coefficients.",
+        "Distribute the outside number to every term inside, sign included.",
+        "A minus in front of parentheses flips every sign inside.",
+        "Clear parentheses first, then collect like terms."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Distribute, then collect.",
+      "setup": {
+        "lines": [
+          "Which expression is equivalent to 3(2x - 5) + 4x?",
+          "A. 10x - 5",
+          "B. 10x - 15",
+          "C. 6x - 1",
+          "D. 9x - 15"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Distribute the 3.",
+          "m": "6x - 15 + 4x"
+        },
+        {
+          "t": "Collect the x terms.",
+          "m": "6x + 4x = 10x"
+        },
+        {
+          "t": "Result.",
+          "m": "10x - 15"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A multiplies only the 2x by 3. C treats 4x as the number 4. D adds 3 instead of multiplying."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 10x - 15"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "The minus reaches both terms.",
+      "setup": {
+        "lines": [
+          "Which expression is equivalent to 4x - (3x - 7) + 2(x + 1)?",
+          "A. 3x - 5",
+          "B. 3x + 8",
+          "C. 3x + 9",
+          "D. 9x + 9"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Distribute the minus: both signs flip.",
+          "m": "4x - 3x + 7"
+        },
+        {
+          "t": "Distribute the 2.",
+          "m": "2x + 2"
+        },
+        {
+          "t": "Collect the x terms.",
+          "m": "4x - 3x + 2x = 3x"
+        },
+        {
+          "t": "Collect the constants.",
+          "m": "7 + 2 = 9"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A only subtracts the 3x. B multiplies only the x by 2. D adds the 3x instead of subtracting it."
+        },
+        {
+          "t": "Answer",
+          "m": "C. 3x + 9"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Combining like terms and distributing: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U04-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: simplify 5(a - 2b) - 3(a - 4b).",
+        "Distribute: 5a - 10b - 3a + 12b. The -3 times -4b is +12b.",
+        "Collect: 2a + 2b.",
+        "Writing -12b instead gives 2a - 22b."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Combining like terms and distributing: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U04-S01-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: simplify 2x^2 + 3x - x(x - 4).",
+        "Distribute -x: -x^2 + 4x.",
+        "Collect: 2x^2 - x^2 = x^2 and 3x + 4x = 7x.",
+        "Result: x^2 + 7x. x^2 and x are not like terms."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s01-check-minus-two"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s01-check-sign-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s01-check-simplify"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s01-check-negative-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Like terms and distributing check",
+      "skills": [
+        "BOTH-MATH-U04-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Like terms and distributing",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Like terms",
+              "d": "same variable part; add the coefficients",
+              "ex": "3x - 5x = -2x"
+            },
+            {
+              "t": "Not like terms",
+              "d": "x^2 and x; x and a number"
+            },
+            {
+              "t": "Distribute",
+              "d": "a(b + c) = ab + ac, to every term"
+            },
+            {
+              "t": "Minus before parentheses",
+              "d": "flips every sign inside",
+              "ex": "-(3x - 7) = -3x + 7"
+            },
+            {
+              "t": "Nested",
+              "d": "work from the inside out"
+            },
+            {
+              "t": "Equal for all x",
+              "d": "match the x-coefficients and the constants"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U04-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s01-check-minus-two",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Which expression is equivalent to 7y - 2(y - 3)?",
+      "choices": [
+        "5y + 6",
+        "5y - 6",
+        "5y - 3",
+        "9y + 6"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "distribution_error",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "1": "-2 times -3 is +6.",
+        "2": "The 2 multiplies the 3 too: -2(-3) = +6.",
+        "3": "7y - 2y is 5y, not 9y."
+      },
+      "explanation": "-2 times y is -2y, and -2 times -3 is +6: 7y - 2y + 6 = 5y + 6."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s01-check-sign-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this line is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "-4(x - 5) = -4x ",
+          "- 20",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "- 20",
+            "- 5",
+            "+ 20"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "sign_error"
+      },
+      "explanation": "-4 times -5 is +20, so -4(x - 5) = -4x + 20."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s01-check-simplify",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each expression to its simplified form.",
+      "data": {
+        "left": [
+          "2(x + 3) + x",
+          "2(x + 3) - x",
+          "-2(x - 3) + x",
+          "-2(x + 3) - x"
+        ],
+        "right": [
+          "-3x - 6",
+          "3x + 6",
+          "-x + 6",
+          "x + 6",
+          "3x - 6"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "explanation": "2(x + 3) = 2x + 6 and -2(x - 3) = -2x + 6; -2(x + 3) = -2x - 6. Then add or subtract the x."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s01-check-negative-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Simplify 6 - 3(2x - 4)."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Distribute the -3.",
+            "m": "6 - 6x - 12"
+          },
+          {
+            "t": "Combine the constants.",
+            "m": "-6x - 6"
+          },
+          {
+            "t": "Answer",
+            "m": "-6x - 6"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 0,
+        "fix": "-3 times -4 is +12: 6 - 6x + 12 = -6x + 18",
+        "trap": "sign_error"
+      },
+      "explanation": "The -3 multiplies both terms: -3(2x) = -6x and -3(-4) = +12. So 6 - 6x + 12 = -6x + 18."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s01-mastery-two-groups",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which expression is equivalent to 3(4x - 1) - 2(x + 5)?",
+      "choices": [
+        "10x + 2",
+        "10x - 13",
+        "10x + 7",
+        "10x - 11"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "distribution_error",
+        "2": "sign_error",
+        "3": "distribution_error"
+      },
+      "feedback": {
+        "0": "The -2 multiplies the 5 too: -2(5) = -10.",
+        "2": "-2 times 5 is -10, not +10.",
+        "3": "The 3 multiplies the -1 too: 3(-1) = -3."
+      },
+      "explanation": "3(4x - 1) = 12x - 3 and -2(x + 5) = -2x - 10. Together: 12x - 2x - 3 - 10 = 10x - 13."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s01-mastery-find-k",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "If 5(x + k) - 2x = 3x + 20 for all values of x, what is the value of k?",
+      "choices": [
+        "20",
+        "15",
+        "4",
+        "10"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "wrong_operation",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "20 is 5k. Divide by 5.",
+        "1": "15 subtracts 5. The 5 multiplies k.",
+        "3": "10 divides by 2. The 5 multiplies k."
+      },
+      "explanation": "5(x + k) - 2x = 3x + 5k. Match the constants: 5k = 20, so k = 4."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s01-mastery-perimeter",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "A rectangle has a length of 3x + 2 and a width of x - 4. Which expression represents its perimeter?",
+      "secondary_skill_ids": [
+        "BOTH-MATH-U10-S06"
+      ],
+      "choices": [
+        "4x - 2",
+        "8x",
+        "8x + 12",
+        "8x - 4"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "distribution_error",
+        "2": "sign_error"
+      },
+      "feedback": {
+        "0": "4x - 2 adds one length and one width. A rectangle has two of each.",
+        "1": "8x uses 2(x - 4) = 2x - 4. The 2 multiplies the 4 too.",
+        "2": "2 times -4 is -8, not +8."
+      },
+      "explanation": "Perimeter = 2(3x + 2) + 2(x - 4) = 6x + 4 + 2x - 8 = 8x - 4."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s01-mastery-nested",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which expression is equivalent to 2a - [3 - (a - 4)]?",
+      "choices": [
+        "a - 7",
+        "3a - 7",
+        "3a + 1",
+        "a + 1"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "distribution_error",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "Subtracting -a adds a: 2a + a = 3a.",
+        "2": "3 - (a - 4) is 3 - a + 4. The minus flips the -4.",
+        "3": "Two sign slips: work from the inside out."
+      },
+      "explanation": "Inside first: 3 - (a - 4) = 3 - a + 4 = 7 - a. Then 2a - (7 - a) = 2a - 7 + a = 3a - 7."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s01-mastery-squares",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "Which expression is equivalent to x(2x - 3) - (x^2 - 5x)?",
+      "choices": [
+        "x^2 - 8x",
+        "3x^2 - 8x",
+        "x^2 + 2x",
+        "2x^2 + 2x"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "sign_error",
+        "3": "distribution_error"
+      },
+      "feedback": {
+        "0": "Subtracting -5x adds 5x: -3x + 5x = 2x.",
+        "1": "The minus applies to x^2 too: 2x^2 - x^2 = x^2.",
+        "3": "The minus flips the x^2 as well as the -5x."
+      },
+      "explanation": "x(2x - 3) = 2x^2 - 3x. Subtract x^2 - 5x: 2x^2 - 3x - x^2 + 5x = x^2 + 2x."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s01-mastery-match-constant",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "If 4(2x - 3) - 3(x - k) = 5x + 3 for all values of x, what is the value of k?",
+      "choices": [
+        "-5",
+        "15",
+        "1",
+        "5"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "distribution_error",
+        "2": "dropped_term"
+      },
+      "feedback": {
+        "0": "-3 times -k is +3k.",
+        "1": "The -3 multiplies the k too: +3k, not +k.",
+        "2": "Don't drop the -12 from 4(-3)."
+      },
+      "explanation": "Distribute: 8x - 12 - 3x + 3k = 5x + (3k - 12). Match the constants: 3k - 12 = 3, so 3k = 15 and k = 5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S01",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s01-mastery-coefficient",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The expression 6(x - 2) - 4(2 - x) can be written as ax + b, where a and b are constants. What is the value of a?",
+      "spr_answers": [
+        "10"
+      ],
+      "explanation": "6x - 12 - 8 + 4x = 10x - 20, so a = 10. Note -4 times -x is +4x."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Are 5x^2 and 5x like terms?",
+      "back": "No. The variable parts differ."
+    },
+    {
+      "front": "-(2x - 9) = ?",
+      "back": "-2x + 9"
+    },
+    {
+      "front": "3(x - 4) - x = ?",
+      "back": "2x - 12"
+    },
+    {
+      "front": "Fast check for equivalent expressions?",
+      "back": "Plug in x = 1 (or 2) into both and compare"
+    },
+    {
+      "front": "ax + 6 = 4x + 6 for all x. What is a?",
+      "back": "4"
+    }
+  ]
+}

@@ -650,7 +650,7 @@ class FounderInEveryBillingStateTests(TestCase):
 
     def test_without_founding_only_a_live_active_or_past_due_counts(self):
         for (status, label), pro in self.check(founding=False).items():
-            want = status in ("active", "past_due") and label != "lapsed"
+            want = status in ("active", "past_due") and label == "open"  # no period end is no Pro (fails closed)
             self.assertEqual(pro, want, (status, label))
 
     def test_anonymous_never_has_pro(self):
@@ -1011,3 +1011,81 @@ class AdminDeleteLogTests(Base):
         self.assertIn(("success", "Deleted 1 account."), texts)
         self.assertEqual([m for t, m in texts if t == "success"], ["Deleted 1 account."])
         self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)  # the gate ran once per account
+
+
+class Round6Tests(Base):
+    """#50 review round 6: event order at Checkout, malformed signed events, no period end, the subscriber's price."""
+
+    def completed(self, sub_id, eid):
+        return Round5Tests.completed(self, sub_id, eid)
+
+    def sub2(self, **kw):
+        ev = sub_event(self.user, **kw)
+        ev["data"]["object"]["id"] = "sub_2"
+        return ev
+
+    def test_deleted_before_completed_records_the_new_one_as_canceled(self):
+        now = int(time.time())
+        self.hook(sub_event(self.user, eid="a", created=now))
+        self.hook(sub_event(self.user, eid="b", created=now + 1, kind="customer.subscription.deleted", status="canceled"))
+        # sub_2 is started and canceled at once; its `deleted` arrives before the Checkout session's `completed`.
+        self.assertEqual(self.hook(self.sub2(eid="c", created=now + 2, kind="customer.subscription.deleted",
+                                             status="canceled")).json()["result"], "ignored")
+        self.assertEqual(self.hook(self.completed("sub_2", "cs_late")).json()["result"], "applied")
+        row = Subscription.objects.get(user=self.user)
+        self.assertEqual((row.stripe_subscription_id, row.status), ("sub_2", "canceled"))
+        self.assertFalse(has_pro(self.user))
+        self.c.force_login(self.user)
+        res = self.c.post("/api/billing/checkout/", {}, format="json")
+        self.assertEqual(res.status_code, 200)  # not a 409 "subscription_exists" for good
+        # A late `created` for sub_2 can't bring it back either.
+        self.assertEqual(self.hook(self.sub2(eid="d", created=now + 3, kind="customer.subscription.created")).json()["result"], "ignored")
+        self.assertFalse(has_pro(User.objects.get(pk=self.user.pk)))
+
+    def test_malformed_signed_events_are_never_a_500(self):
+        good = sub_event(self.user, eid="ok")
+        bad = []
+        for created in ("abc", [1], {"a": 1}, 1.5, float("inf"), -1, 10**30, True, "²"):
+            bad.append(dict(good, id=f"cr{len(bad)}", created=created))
+        for end in ("abc", [1], 1e300, 10**30, -5, True, "٣"):
+            ev = sub_event(self.user, eid=f"end{len(bad)}")
+            ev["data"]["object"]["current_period_end"] = end
+            bad.append(ev)
+        ev = sub_event(self.user, eid=f"items{len(bad)}", new_shape=True)
+        ev["data"]["object"]["items"] = {"data": ["x"]}
+        bad.append(ev)
+        for kind in (5, ["customer.subscription.updated"], {"a": 1}, None):
+            bad.append(dict(good, id=f"type{len(bad)}", type=kind))
+        for eid in (5, ["x"], {"a": 1}):
+            bad.append(dict(good, id=eid))
+        for data in ("x", [1], {"object": "x"}, {"object": [1]}):
+            bad.append(dict(good, id=f"data{len(bad)}", data=data))
+        for ev in bad:
+            res = self.hook(ev)
+            self.assertEqual(res.status_code, 200, repr(ev)[:120])
+        self.assertFalse(has_pro(User.objects.get(pk=self.user.pk)))  # an unreadable period end is no Pro
+
+    def test_no_period_end_is_no_pro(self):
+        ev = sub_event(self.user)
+        del ev["data"]["object"]["current_period_end"]
+        self.assertEqual(self.hook(ev).json()["result"], "applied")
+        row = Subscription.objects.get(user=self.user)
+        self.assertEqual((row.status, row.current_period_end), ("active", None))
+        self.assertFalse(row.active)
+        self.assertFalse(has_pro(self.user))
+
+    def test_the_card_gets_the_subscribers_own_price(self):
+        ev = sub_event(self.user, new_shape=True)
+        ev["data"]["object"]["items"]["data"][0]["price"] = {"unit_amount": 1500, "currency": "usd", "recurring": {"interval": "month"}}
+        self.hook(ev)
+        self.c.force_login(self.user)
+        data = self.c.get("/api/billing/").json()
+        self.assertEqual(data["price"]["amount"], 2500)  # the configured price, for new subscribers
+        self.assertEqual(data["subscribed_price"], {"amount": 1500, "currency": "usd", "interval": "month"})
+        # A later event of the same subscription without a price keeps the known one.
+        self.hook(sub_event(self.user, eid="evt_2", created=int(time.time()) + 1))
+        self.assertEqual(self.c.get("/api/billing/").json()["subscribed_price"]["amount"], 1500)
+
+    def test_no_subscribed_price_on_the_free_plan(self):
+        self.c.force_login(self.user)
+        self.assertIsNone(self.c.get("/api/billing/").json()["subscribed_price"])

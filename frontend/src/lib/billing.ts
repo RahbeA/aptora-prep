@@ -13,8 +13,13 @@ export type Billing = {
   paying_for?: PayingFor[];
   /** Stripe is configured (test mode, or live once Rahbe allows it). */
   available: boolean;
-  price: { amount: number; currency: string; interval: string };
+  /** The configured Pro price: what a new subscriber would pay. */
+  price: Price;
+  /** What this subscriber pays, while on a paid plan. Null if Stripe didn't send it. */
+  subscribed_price: Price | null;
 };
+
+export type Price = { amount: number; currency: string; interval: string };
 
 export const billingApi = {
   status: () => api<Billing>("billing/"),
@@ -23,7 +28,7 @@ export const billingApi = {
   portal: () => api<{ url: string }>("billing/portal/", {}),
 };
 
-export const priceLabel = (b: { price: Billing["price"] }) => `$${(b.price.amount / 100).toFixed(b.price.amount % 100 ? 2 : 0)}/${b.price.interval}`;
+export const priceLabel = (p: Price) => `$${(p.amount / 100).toFixed(p.amount % 100 ? 2 : 0)}/${p.interval}`;
 
 // ---- B2: ask a parent to pay ----
 export type AskRequest = { status: "open" | "paid" | "cancelled" | "expired"; note: string; created: string; expires: string };
@@ -32,7 +37,8 @@ export type PayPreview = {
   status: AskRequest["status"]; is_parent: boolean; available: boolean; price: Billing["price"];
   student?: string; note?: string; student_has_pro?: boolean; paid_by_you?: boolean; can_pay?: boolean;
 };
-export type PayingFor = { name: string; active: boolean; status: string; current_period_end: string | null; cancel_at_period_end: boolean };
+/** `price` is what that subscription pays (null if Stripe didn't send it), never today's configured price. */
+export type PayingFor = { name: string; active: boolean; status: string; current_period_end: string | null; cancel_at_period_end: boolean; price: Price | null };
 
 export const askApi = {
   get: () => api<{ request: AskRequest | null }>("billing/ask/"),

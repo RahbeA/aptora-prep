@@ -1,0 +1,644 @@
+{
+  "slug": "both-math-data-displays-tables-bar-charts-box-plots-histograms-and-dot-plots",
+  "title": "Data displays: tables, bar charts, box plots, histograms and dot plots",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U08",
+  "skill_ids": [
+    "BOTH-MATH-U08-S03"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "data_explorer"
+  ],
+  "videos": [
+    "BOTH-MATH-U08-S03-EXP-01",
+    "BOTH-MATH-U08-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Count through the data, not the counts.",
+      "code": "ignored_frequency",
+      "body": "In a frequency table or a dot plot, each value appears as many times as its frequency says. The median is the middle of all those values, not the middle of the frequency column, and a mean has to weight each value by its count.",
+      "wrong": [
+        {
+          "m": "Pets: 0 (6 students), 1 (9), 2 (7), 3 (3), 4 (1)",
+          "note": "26 students"
+        },
+        {
+          "m": "Median = 7, the middle frequency",
+          "note": "7 is a count of students"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "13th and 14th students both have 1 pet: median 1",
+          "note": "6 have 0, the next 9 have 1"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Find n",
+          "d": "add the frequencies"
+        },
+        {
+          "t": "Locate the middle",
+          "d": "count through the values in order"
+        },
+        {
+          "t": "Mean",
+          "d": "multiply each value by its frequency, add, divide by n"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Know what each display can tell you.",
+      "body": [
+        "**Dot plots, bar charts and frequency tables** show each value (or category) and how many times it occurs. You can find exact medians, modes and means from them.",
+        "**Histograms** group values into intervals and show how many fall in each. You can say which interval holds the median or how many values lie in a range, but not the exact values.",
+        "**Box plots** show five numbers: minimum, first quartile Q1, median, third quartile Q3 and maximum. About 25% of the data falls in each of the four pieces, so the box holds the middle half. IQR = Q3 - Q1, range = max - min.",
+        "A box plot doesn't show the mean or how many values there are, and a histogram doesn't show exact values: a statement that needs those can't be concluded."
+      ],
+      "aside": "Ask first: does this display show values, intervals or a five-number summary?"
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Data displays",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U08-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Dot plots and frequency tables: values and how many.",
+        "Histograms: how many in each interval.",
+        "Box plots: min, Q1, median, Q3, max; a quarter of the data in each piece.",
+        "Don't conclude what the display doesn't show."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Count to the middle.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Number of pets",
+            "Frequency"
+          ],
+          "rows": [
+            [
+              "0",
+              "6"
+            ],
+            [
+              "1",
+              "9"
+            ],
+            [
+              "2",
+              "7"
+            ],
+            [
+              "3",
+              "3"
+            ],
+            [
+              "4",
+              "1"
+            ]
+          ],
+          "caption": "Pets owned by 26 students"
+        }
+      },
+      "steps": [
+        {
+          "t": "The question.",
+          "m": "What is the median number of pets? A. 7 B. 2 C. 1 D. 9"
+        },
+        {
+          "t": "How many students?",
+          "m": "6 + 9 + 7 + 3 + 1 = 26, so the median is between the 13th and 14th"
+        },
+        {
+          "t": "Count through.",
+          "m": "students 1 to 6 have 0 pets; 7 to 15 have 1 pet"
+        },
+        {
+          "t": "Both middle students have 1 pet.",
+          "m": "median 1: C"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A and D are counts of students. B is the middle of the values 0 to 4"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Quarters of a box plot.",
+      "setup": {
+        "lines": [
+          "A box plot of the commute times of 80 workers has minimum 12, Q1 18, median 24, Q3 31 and maximum 45 minutes. About how many workers commute more than 31 minutes?",
+          "A. 14",
+          "B. 20",
+          "C. 31",
+          "D. 40"
+        ]
+      },
+      "steps": [
+        {
+          "t": "31 is Q3.",
+          "m": "about 25% of the data is above Q3"
+        },
+        {
+          "t": "25% of 80.",
+          "m": "20: B"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "D is the half above the median. C is a time, not a count"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Data displays: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U08-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a histogram of 40 wait times. Which interval holds the median?",
+        "The median is between the 20th and 21st values.",
+        "Add the bars from the left: 14, then 14 + 9 = 23.",
+        "The 20th and 21st values are in the second interval, 10 to 20 minutes."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s03-check-bin"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s03-check-iqr"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s03-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u08-s03-check-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Data display check",
+      "skills": [
+        "BOTH-MATH-U08-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Data displays",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Frequency table or dot plot",
+              "d": "n = sum of the frequencies; count through to the middle"
+            },
+            {
+              "t": "Mean from frequencies",
+              "d": "sum of value x frequency, over n"
+            },
+            {
+              "t": "Histogram",
+              "d": "intervals and counts; no exact values"
+            },
+            {
+              "t": "Box plot",
+              "d": "min, Q1, median, Q3, max; 25% in each piece"
+            },
+            {
+              "t": "IQR",
+              "d": "Q3 - Q1, the width of the box"
+            },
+            {
+              "t": "Not shown",
+              "d": "box plots: no mean, no count; histograms: no exact values"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U08-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s03-check-bin",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "The table summarizes a histogram of the wait times, in minutes, of 40 customers. Which interval contains the median wait time?",
+      "choices": [
+        "0 to less than 10",
+        "20 to less than 30",
+        "10 to less than 20",
+        "30 to less than 40"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_table_value",
+        "1": "wrong_table_value",
+        "3": "ignored_frequency"
+      },
+      "explanation": "The median is between the 20th and 21st wait times. The first interval holds 14, and the first two hold 14 + 9 = 23, so both are in 10 to less than 20.",
+      "feedback": {
+        "0": "That's the tallest bar, which holds the mode interval, not the median.",
+        "1": "That's the middle interval of five, but the intervals don't hold equal numbers of customers.",
+        "3": "Count from the left: the 20th and 21st customers come before this interval."
+      },
+      "table": {
+        "headers": [
+          "Wait time (minutes)",
+          "Frequency"
+        ],
+        "rows": [
+          [
+            "0 to less than 10",
+            "14"
+          ],
+          [
+            "10 to less than 20",
+            "9"
+          ],
+          [
+            "20 to less than 30",
+            "6"
+          ],
+          [
+            "30 to less than 40",
+            "7"
+          ],
+          [
+            "40 to less than 50",
+            "4"
+          ]
+        ],
+        "caption": "Wait times of 40 customers"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s03-check-iqr",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A box plot of a data set has minimum 3, first quartile 8, median 11, third quartile 17 and maximum 26. What is the interquartile range?",
+      "explanation": "IQR = Q3 - Q1 = 17 - 8 = 9.",
+      "spr_answers": [
+        "9"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s03-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "A box plot of 200 test scores has minimum 15, Q1 22, median 27, Q3 34 and maximum 50. Match each statistic to its value.",
+      "explanation": "Median 27. IQR = 34 - 22 = 12. Range = 50 - 15 = 35. 34 is Q3, so about 25% of the scores are above it; 50% would be the share above the median.",
+      "data": {
+        "left": [
+          "The median",
+          "The interquartile range",
+          "The range",
+          "About what percent of the scores are above 34"
+        ],
+        "right": [
+          "27",
+          "12",
+          "35",
+          "25%",
+          "50%"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "wrong_table_value"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s03-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "Tap the step where the student's work goes wrong.",
+      "explanation": "Each value must be counted once per dot: 2 + 12 + 12 + 10 = 36, and 36 / 10 = 3.6. A mean of 1.4 is below every value, which is a sign something went wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "A dot plot shows these values: one dot at 2, four dots at 3, three dots at 4 and two dots at 5. Find the mean."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Count the dots.",
+            "m": "1 + 4 + 3 + 2 = 10"
+          },
+          {
+            "t": "Add the values.",
+            "m": "2 + 3 + 4 + 5 = 14"
+          },
+          {
+            "t": "Divide.",
+            "m": "14 / 10 = 1.4"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "2(1) + 3(4) + 4(3) + 5(2) = 36, so the mean is 3.6",
+        "trap": "ignored_frequency"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s03-m-compare",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "Box plots compare test scores in two classes. Class A: minimum 55, Q1 68, median 75, Q3 84, maximum 97. Class B: minimum 60, Q1 70, median 78, Q3 81, maximum 92. Which statement must be true?",
+      "choices": [
+        "Class B has more students than Class A.",
+        "Class A has the lower mean score.",
+        "Class B has the higher median score.",
+        "Class A has the smaller interquartile range."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "claim_beyond_display",
+        "1": "claim_beyond_display",
+        "3": "wrong_table_value"
+      },
+      "explanation": "The medians are 75 and 78, so Class B's is higher. Box plots don't show how many students there are or the means, and Class A's IQR is 84 - 68 = 16 against Class B's 81 - 70 = 11.",
+      "feedback": {
+        "0": "A box plot doesn't show how many values it summarizes.",
+        "1": "A box plot doesn't show the mean.",
+        "3": "Class A's IQR is 16 and Class B's is 11."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s03-m-mean",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "The table shows how many hours each of 20 students volunteered last month. What is the mean number of hours?",
+      "explanation": "Sum of value x frequency: 1(3) + 2(5) + 3(8) + 4(2) + 5(2) = 55. Mean: 55 / 20 = 2.75.",
+      "spr_answers": [
+        "2.75",
+        "11/4"
+      ],
+      "table": {
+        "headers": [
+          "Hours",
+          "Frequency"
+        ],
+        "rows": [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "2",
+            "5"
+          ],
+          [
+            "3",
+            "8"
+          ],
+          [
+            "4",
+            "2"
+          ],
+          [
+            "5",
+            "2"
+          ]
+        ],
+        "caption": "Volunteer hours of 20 students"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s03-m-at-least",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The table summarizes a histogram of the heights of trees in a park. How many trees are at least 30 feet tall?",
+      "choices": [
+        "13",
+        "9",
+        "25",
+        "30"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_table_value",
+        "2": "wrong_table_value",
+        "3": "ignored_frequency"
+      },
+      "explanation": "At least 30 feet means the last two intervals: 9 + 4 = 13.",
+      "feedback": {
+        "1": "The 40 to 50 feet interval counts too.",
+        "2": "The 20 to 30 feet interval is below 30 feet.",
+        "3": "30 is a height, not a count of trees."
+      },
+      "table": {
+        "headers": [
+          "Height (feet)",
+          "Frequency"
+        ],
+        "rows": [
+          [
+            "10 to less than 20",
+            "5"
+          ],
+          [
+            "20 to less than 30",
+            "12"
+          ],
+          [
+            "30 to less than 40",
+            "9"
+          ],
+          [
+            "40 to less than 50",
+            "4"
+          ]
+        ],
+        "caption": "Heights of 30 trees"
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s03-m-box-count",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A box plot summarizes 120 values: minimum 4, Q1 9, median 13, Q3 20, maximum 35. About how many of the values are between 9 and 20?",
+      "choices": [
+        "30",
+        "60",
+        "90",
+        "11"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_table_value",
+        "2": "wrong_table_value",
+        "3": "ignored_frequency"
+      },
+      "explanation": "9 is Q1 and 20 is Q3, so the box holds about half the data: 60 values.",
+      "feedback": {
+        "0": "That's one quarter. Q1 to Q3 spans two quarters.",
+        "2": "That's three quarters: everything above Q1.",
+        "3": "20 - 9 = 11 is the IQR, a spread in the data's units, not a count."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U08-S03",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u08-s03-m-median",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "The table shows the scores of 16 players in a game. What is the median score?",
+      "choices": [
+        "4",
+        "5",
+        "7.5",
+        "8"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "ignored_frequency",
+        "1": "ignored_frequency",
+        "2": "wrong_table_value"
+      },
+      "explanation": "The median is between the 8th and 9th scores. Two players scored 6 and five scored 7 (7 so far), so the 8th and 9th are both 8.",
+      "feedback": {
+        "0": "4 is the median of the frequencies, not of the scores.",
+        "1": "5 is the largest frequency: how many players scored 7.",
+        "2": "Count through: the 8th and 9th scores are both 8."
+      },
+      "table": {
+        "headers": [
+          "Score",
+          "Frequency"
+        ],
+        "rows": [
+          [
+            "6",
+            "2"
+          ],
+          [
+            "7",
+            "5"
+          ],
+          [
+            "8",
+            "4"
+          ],
+          [
+            "9",
+            "4"
+          ],
+          [
+            "10",
+            "1"
+          ]
+        ],
+        "caption": "Scores of 16 players"
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Median from a frequency table",
+      "back": "add the frequencies, then count through to the middle value"
+    },
+    {
+      "front": "Mean from a frequency table",
+      "back": "sum of value x frequency, divided by the total frequency"
+    },
+    {
+      "front": "Box plot: share of data from Q1 to Q3",
+      "back": "about 50%"
+    },
+    {
+      "front": "IQR",
+      "back": "Q3 - Q1"
+    },
+    {
+      "front": "What a box plot can't tell you",
+      "back": "the mean or how many values there are"
+    },
+    {
+      "front": "What a histogram can't tell you",
+      "back": "the exact values inside each interval"
+    }
+  ]
+}

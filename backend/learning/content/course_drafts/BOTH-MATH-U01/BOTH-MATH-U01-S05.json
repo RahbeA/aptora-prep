@@ -1,0 +1,611 @@
+{
+  "slug": "both-math-solving-a-formula-for-one-variable",
+  "title": "Solving a formula for one variable",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U01",
+  "skill_ids": [
+    "BOTH-MATH-U01-S05"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-word-problem-builder"
+  ],
+  "videos": [
+    "BOTH-MATH-U01-S05-EXP-01",
+    "BOTH-MATH-U01-S05-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Divide the whole side, not just one term.",
+      "code": "partial_division",
+      "body": "When you divide to get the variable alone, every term on the other side gets divided. Brackets keep you honest: write (18 - 7x)/2, not 18 - 7x/2.",
+      "wrong": [
+        {
+          "m": "7x + 2y = 18. Solve for y.",
+          "note": "the question"
+        },
+        {
+          "m": "2y = 18 - 7x, so y = 18 - 7x/2",
+          "note": "divided only the last term"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "y = (18 - 7x)/2 = 9 - (7/2)x",
+          "note": "divided both terms by 2"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Solve for a variable",
+          "d": "get it alone on one side, with only other letters and numbers on the other"
+        },
+        {
+          "t": "Other letters",
+          "d": "treat them exactly like numbers"
+        },
+        "Bracket the whole side before you divide.",
+        "Check with easy numbers: pick values, see if both versions agree."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Treat every other letter as a number, and undo the operations in reverse.",
+      "body": [
+        "**Same moves as always:** add, subtract, multiply or divide both sides. The other letters just ride along.",
+        "**Undo in reverse order:** whatever happened to the variable last gets undone first.",
+        "**Variable in two places:** collect those terms on one side and factor the variable out, then divide.",
+        "**Check with numbers:** plug simple values into the original and your answer. If they disagree, look for a term you didn't divide."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Formula",
+            "Solve for",
+            "Result"
+          ],
+          "rows": [
+            [
+              "C = 2πr",
+              "r",
+              "r = C/(2π)"
+            ],
+            [
+              "P = F/A",
+              "A",
+              "A = F/P"
+            ],
+            [
+              "a_n = a_1 + (n - 1)d",
+              "d",
+              "d = (a_n - a_1)/(n - 1)"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** these questions give a science or money formula and ask for one variable in terms of the others. The answer choices differ by exactly the slips this lesson is about: one term not divided, a sign, or a flipped fraction."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Solving a formula for one variable",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U01-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Treat every other letter like a number.",
+        "Undo the operations in reverse order.",
+        "If the variable shows up twice, collect and factor it out.",
+        "Divide the whole side, then check with easy numbers."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "One step at a time.",
+      "setup": {
+        "lines": [
+          "Q = mcT\nThe equation above gives the heat Q needed to warm an object. Solve it for c.",
+          "A. c = Q/(mT)",
+          "B. c = QmT",
+          "C. c = Q - mT",
+          "D. c = mT/Q"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Spot what's attached to c.",
+          "m": "c is multiplied by m and by T"
+        },
+        {
+          "t": "Divide both sides by mT.",
+          "m": "Q/(mT) = c"
+        },
+        {
+          "t": "Check with numbers.",
+          "m": "m = 2, c = 3, T = 5 gives Q = 30, and 30/(2 × 5) = 3"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B multiplies instead. C subtracts. D is upside down."
+        },
+        {
+          "t": "Answer",
+          "m": "A. c = Q/(mT)"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "The variable shows up twice.",
+      "setup": {
+        "lines": [
+          "ax + 5 = bx + 9\nIn the equation above, a and b are constants and a ≠ b. Solve for x.",
+          "A. x = 4/(a - b)",
+          "B. x = 14/(a + b)",
+          "C. x = 4/(b - a)",
+          "D. x = (4 - b)/a"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Collect the x-terms on the left.",
+          "m": "ax - bx = 9 - 5"
+        },
+        {
+          "t": "Factor out x.",
+          "m": "x(a - b) = 4"
+        },
+        {
+          "t": "Divide.",
+          "m": "x = 4/(a - b)"
+        },
+        {
+          "t": "Check with numbers.",
+          "m": "a = 3, b = 1 gives 3x + 5 = x + 9, so x = 2, and 4/(3 - 1) = 2"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B adds where it should subtract. C flips the sign. D never factors."
+        },
+        {
+          "t": "Answer",
+          "m": "A. x = 4/(a - b)"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Solving a formula for one variable: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U01-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a sphere's surface area is S = 4πr^2. Solve for r.",
+        "Divide by 4π: r^2 = S/(4π).",
+        "Take the square root. A radius is positive, so keep only +.",
+        "r = √(S/(4π))."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s05-check-isolate"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s05-check-pairs"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s05-check-undo-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u01-s05-check-negative-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Solving formulas check",
+      "skills": [
+        "BOTH-MATH-U01-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Solving a formula for one variable",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Goal",
+              "d": "the variable alone on one side"
+            },
+            {
+              "t": "Other letters",
+              "d": "treat them like numbers"
+            },
+            {
+              "t": "Order",
+              "d": "undo the last operation first"
+            },
+            {
+              "t": "Divide",
+              "d": "the whole side: bracket it",
+              "ex": "y = (18 - 7x)/2"
+            },
+            {
+              "t": "Variable twice",
+              "d": "collect, factor, divide"
+            },
+            {
+              "t": "Check",
+              "d": "pick easy numbers and compare"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U01-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s05-check-isolate",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "p = 4s + 3\nSolve the equation above for s.",
+      "choices": [
+        "s = p/4 - 3",
+        "s = (p + 3)/4",
+        "s = (p - 3)/4",
+        "s = 4p - 3"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_division",
+        "1": "sign_error",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "Divide all of p - 3 by 4, not just p.",
+        "1": "Undo + 3 by subtracting 3.",
+        "3": "s is multiplied by 4, so divide by 4."
+      },
+      "explanation": "Subtract 3: p - 3 = 4s. Divide by 4: s = (p - 3)/4."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s05-check-pairs",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each formula to the version solved for the named variable.",
+      "data": {
+        "left": [
+          "d = rt, for t",
+          "V = IR, for R",
+          "W = Fd, for F"
+        ],
+        "right": [
+          "R = IV",
+          "F = W/d",
+          "t = r/d",
+          "R = V/I",
+          "t = d/r"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "explanation": "Each time, divide both sides by the letter multiplying the one you want."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s05-check-undo-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "Solving y = (x + 5)/4 for x gives ",
+          "x = 4y + 5",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "x = (y - 5)/4",
+            "x = 4y - 5",
+            "x = 4y + 5"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "sign_error"
+      },
+      "explanation": "Multiply by 4: 4y = x + 5. Then subtract 5: x = 4y - 5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s05-check-negative-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Solve 6x - 2y = 10 for y."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Subtract 6x.",
+            "m": "-2y = 10 - 6x"
+          },
+          {
+            "t": "Divide by -2.",
+            "m": "y = -5 - 3x"
+          },
+          {
+            "t": "Rewrite.",
+            "m": "y = -3x - 5"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Dividing -6x by -2 gives +3x: y = -5 + 3x, so y = 3x - 5",
+        "trap": "sign_error"
+      },
+      "explanation": "Both terms change sign when you divide by -2. Check: x = 2 gives 12 - 2y = 10, so y = 1, and 3(2) - 5 = 1."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s05-mastery-density",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "D = m/V\nThe formula above gives the density D of an object with mass m and volume V. Solve it for V.",
+      "choices": [
+        "V = mD",
+        "V = m/D",
+        "V = D/m",
+        "V = m - D"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_operation",
+        "2": "reversed_ratio",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "0": "Multiply by V first: DV = m. Then divide by D.",
+        "2": "DV = m gives V = m/D, not D/m.",
+        "3": "V divides m, so subtracting won't undo it."
+      },
+      "explanation": "Multiply by V: DV = m. Divide by D: V = m/D."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s05-mastery-sequence",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "a_n = a_1 + (n - 1)d\nThe formula above gives the nth term of an arithmetic sequence. Solve it for d.",
+      "choices": [
+        "d = a_n - a_1/(n - 1)",
+        "d = (a_n + a_1)/(n - 1)",
+        "d = (a_n - a_1)/n - 1",
+        "d = (a_n - a_1)/(n - 1)"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_division",
+        "1": "sign_error",
+        "2": "partial_division"
+      },
+      "feedback": {
+        "0": "Divide all of a_n - a_1 by n - 1.",
+        "1": "Undo + a_1 by subtracting it.",
+        "2": "Divide by the whole factor n - 1."
+      },
+      "explanation": "Subtract a_1: a_n - a_1 = (n - 1)d. Divide by n - 1."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s05-mastery-twice",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "kx - 3 = 2x + k\nIn the equation above, k is a constant and k ≠ 2. Solve for x.",
+      "choices": [
+        "x = (k + 3)/(k - 2)",
+        "x = (k - 3)/(k - 2)",
+        "x = (k + 3)/(k + 2)",
+        "x = (k + 3)/k - 2"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "sign_error",
+        "3": "partial_division"
+      },
+      "feedback": {
+        "1": "Moving -3 to the right makes it +3.",
+        "2": "kx - 2x = x(k - 2).",
+        "3": "Divide by the whole factor k - 2."
+      },
+      "explanation": "kx - 2x = k + 3, so x(k - 2) = k + 3 and x = (k + 3)/(k - 2)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s05-mastery-tax",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "T = p(1 + r)\nThe formula above gives the total cost T of an item with price p after a tax rate r. Solve it for r.",
+      "choices": [
+        "r = T - p",
+        "r = T/p + 1",
+        "r = (T - p)/p",
+        "r = p/T - 1"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_division",
+        "1": "sign_error",
+        "3": "reversed_ratio"
+      },
+      "feedback": {
+        "0": "Divide by p as well.",
+        "1": "T/p = 1 + r, so subtract 1.",
+        "3": "Divide T by p, not p by T."
+      },
+      "explanation": "Divide by p: T/p = 1 + r. Subtract 1: r = T/p - 1 = (T - p)/p."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s05-mastery-two-letters",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "3a - 4b = 2c\nSolve the equation above for b.",
+      "choices": [
+        "b = (2c - 3a)/4",
+        "b = (3a - 2c)/4",
+        "b = 3a/4 - 2c",
+        "b = (3a + 2c)/4"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "partial_division",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "-4b = 2c - 3a, so dividing by -4 flips both signs.",
+        "2": "Divide 2c by 4 too.",
+        "3": "4b = 3a - 2c."
+      },
+      "explanation": "Move 4b and 2c: 3a - 2c = 4b, so b = (3a - 2c)/4."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s05-mastery-reciprocal",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "1/x + 1/y = 1/z\nIn the equation above, x, y and z are positive. Solve for z.",
+      "choices": [
+        "z = x + y",
+        "z = (x + y)/(xy)",
+        "z = xy",
+        "z = xy/(x + y)"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "reversed_ratio",
+        "1": "reversed_ratio",
+        "2": "partial_step"
+      },
+      "feedback": {
+        "0": "Flipping a sum of fractions doesn't flip each one.",
+        "1": "That's 1/z. Flip it.",
+        "2": "Combine the fractions first: (x + y)/(xy)."
+      },
+      "explanation": "1/x + 1/y = (y + x)/(xy), so 1/z = (x + y)/(xy) and z = xy/(x + y)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U01-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u01-s05-mastery-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "K = (t - 6)/3\nSolve the equation above for t. What is t when K = 7?",
+      "spr_answers": [
+        "27"
+      ],
+      "explanation": "Multiply by 3: 3K = t - 6, so t = 3K + 6. When K = 7, t = 27."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "C = 2πr, for r?",
+      "back": "r = C/(2π)"
+    },
+    {
+      "front": "y = mx + b, for x?",
+      "back": "x = (y - b)/m"
+    },
+    {
+      "front": "A = lw, for w?",
+      "back": "w = A/l"
+    },
+    {
+      "front": "First move for 5k - 2 = n, solving for k?",
+      "back": "Add 2"
+    },
+    {
+      "front": "ax = bx + 6, for x (a ≠ b)?",
+      "back": "x = 6/(a - b)"
+    }
+  ]
+}

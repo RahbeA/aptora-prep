@@ -144,7 +144,7 @@ function Preview({ token, home }: { token: string; home: string }) {
         </blockquote>
       )}
       <p className="text-sm leading-relaxed text-slate-600">
-        Pro is {priceLabel(d)} for {d.student}'s account, paid by you. You can cancel any time in your parent settings, and Pro stays on until the end of the paid month.
+        Pro is {priceLabel(d.price)} for {d.student}'s account, paid by you. You can cancel any time in your parent settings, and Pro stays on until the end of the paid month.
       </p>
       {error && <p role="alert" className="text-sm font-medium text-red-600">{error}</p>}
       {d.available

@@ -39,12 +39,42 @@ def _user_id(obj):
     return int(raw) if isinstance(raw, str) and raw.isdigit() else None
 
 
+def _stamp(value):
+    """A Unix time from a signed event: an int, or a string of ASCII digits. Anything else is None, so a
+    malformed (but correctly signed) event is ignored or treated as undated, never a 500."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, str) and value.isascii() and value.isdigit() and len(value) <= 12:
+        value = int(value)
+    return value if isinstance(value, int) and 0 <= value < 10**11 else None
+
+
+def _item(sub):
+    """The subscription's first item (newer API versions keep the period end there), or {}."""
+    items = sub.get("items")
+    data = items.get("data") if isinstance(items, dict) else None
+    return data[0] if isinstance(data, list) and data and isinstance(data[0], dict) else {}
+
+
 def _period_end(sub):
     end = sub.get("current_period_end")
-    if end is None:  # newer API versions keep it on the subscription item
-        items = (sub.get("items") or {}).get("data") or []
-        end = items[0].get("current_period_end") if items else None
-    return dt.datetime.fromtimestamp(int(end), tz=dt.timezone.utc) if end else None
+    if end is None:
+        end = _item(sub).get("current_period_end")
+    end = _stamp(end)
+    return dt.datetime.fromtimestamp(end, tz=dt.timezone.utc) if end else None
+
+
+def _price(sub):
+    """What this subscriber pays, from the subscription item: {"amount", "currency", "interval"} or None."""
+    price = _item(sub).get("price")
+    if not isinstance(price, dict):
+        return None
+    amount, recurring = price.get("unit_amount"), price.get("recurring")
+    if isinstance(amount, bool) or not isinstance(amount, int) or not 0 <= amount < 10**8:
+        return None
+    interval = recurring.get("interval") if isinstance(recurring, dict) else None
+    return {"amount": amount, "currency": str(price.get("currency") or "usd")[:8],
+            "interval": interval if interval in ("day", "week", "month", "year") else "month"}
 
 
 def _meta_id(obj, key):
@@ -147,24 +177,25 @@ def handle(event) -> str:
     """Apply one verified event. Returns "duplicate", "ignored", "applied" or "canceled".
     Raises MustRetry if a Stripe cancel it needs didn't go through."""
     event_id, kind = event.get("id"), event.get("type")
-    if not event_id or not kind:
-        return "ignored"
-    if kind in HANDLED and not stripe_api.ours((event.get("data") or {}).get("object")):
+    if not isinstance(event_id, str) or not isinstance(kind, str) or not event_id or not kind:
+        return "ignored"  # a signed but malformed event: nothing to apply, and never a 500
+    data = event.get("data")
+    obj = data.get("object") if isinstance(data, dict) else None
+    if kind in HANDLED and not stripe_api.ours(obj):
         log.info("Stripe %s from another environment or app ignored", kind)  # never applied, never canceled
         return "ignored"
     if event.get("livemode") and not stripe_api.live_ok():
         log.error("Live-mode Stripe event refused (STRIPE_LIVE_OK is not set)")
         return "ignored"
     with transaction.atomic():
-        _, created = StripeEvent.objects.get_or_create(event_id=event_id, defaults={"type": kind[:80]})
+        _, created = StripeEvent.objects.get_or_create(event_id=event_id[:80], defaults={"type": kind[:80]})
         if not created:
             return "duplicate"
         if kind not in HANDLED:
             return "ignored"
-        obj = (event.get("data") or {}).get("object") or {}
         if kind in CHECKOUT_EVENTS:
             return _checkout(kind, obj)
-        return _subscription(kind, obj, int(event.get("created") or 0))
+        return _subscription(kind, obj, _stamp(event.get("created")) or 0)
 
 
 def _checkout(kind, obj):
@@ -186,8 +217,13 @@ def _checkout(kind, obj):
     ended = not current or row.status in GONE or EndedSubscription.objects.filter(stripe_subscription_id=current).exists()
     if kind == "checkout.session.completed" and sub_id and sub_id != current and ended:
         # Records the new subscription (a first one, or a returning subscriber's after the old one ended), so the
-        # Checkout guard sees it straight away. Pro itself comes from the subscription events.
-        row.stripe_subscription_id, row.status, row.last_event_at = sub_id, "", 0
+        # Checkout guard sees it straight away. Pro itself comes from the subscription events. If its `deleted`
+        # already arrived (events can come in any order), it's recorded as canceled: an empty status here would
+        # never be replaced, and Checkout would refuse this user for good.
+        gone = EndedSubscription.objects.filter(stripe_subscription_id=sub_id).exists()
+        row.stripe_subscription_id, row.status, row.last_event_at = sub_id, "canceled" if gone else "", 0
+        if gone:
+            row.current_period_end, row.cancel_at_period_end, row.price = None, False, None
         row.payer = None  # whoever paid for the ended one; the new Checkout says who pays now
         _set_payer(row, obj)
     row.save()
@@ -239,6 +275,7 @@ def _subscription(kind, obj, created_at):
     row.status = status
     row.current_period_end = _period_end(obj)
     row.cancel_at_period_end = bool(obj.get("cancel_at_period_end"))
+    row.price = _price(obj) or (row.price if sub_id == current else None)
     row.last_event_at = max(created_at, row.last_event_at)
     if sub_id != current:
         row.payer = None  # a new subscription: its payer, if any, is set from its own metadata

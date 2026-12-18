@@ -39,8 +39,8 @@ function AuthLayout({ aside, mood, children }: { aside: string; mood: AceMood; c
         <main id="main" className="flex flex-1 items-center justify-center py-10">
           <div className="flex w-full max-w-[420px] flex-col gap-[22px]">{children}</div>
         </main>
-        <p className="text-xs text-slate-400">
-          © 2026 Aptora · <a href={paths.privacy} className="hover:text-slate">Privacy</a> · <a href={paths.terms} className="hover:text-slate">Terms</a>
+        <p className="text-xs text-slate">
+          © 2026 Aptora · <a href={paths.privacy} className="hover:text-navy">Privacy</a> · <a href={paths.terms} className="hover:text-navy">Terms</a>
         </p>
       </div>
       <aside className="sheet-dark hidden flex-[0_0_44%] flex-col items-center justify-center gap-7 bg-navy p-12 text-white min-[960px]:flex">

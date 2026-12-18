@@ -73,12 +73,14 @@ def billing_payload(user):
         "paid_by": _first(sub.payer) if paid and paid_by_other and sub.payer else None,
         "available": stripe_api.configured(),
         "price": display_price(),
+        # The subscriber's own price while they're on a paid plan (None if Stripe didn't send it).
+        "subscribed_price": sub.price if paid else None,
     }
     if _role(user) == "parent":
         out["paying_for"] = [
             {"name": (s.user.first_name or "Your student"), "active": s.active, "status": s.status,
              "current_period_end": s.current_period_end.isoformat() if s.current_period_end else None,
-             "cancel_at_period_end": s.cancel_at_period_end}
+             "cancel_at_period_end": s.cancel_at_period_end, "price": s.price}
             for s in Subscription.objects.filter(payer=user).select_related("user")
         ]
         out["can_manage"] = bool(sub and sub.stripe_customer_id)  # the parent's own customer pays for every student
