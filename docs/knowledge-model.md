@@ -179,14 +179,40 @@ All access to skills, prerequisites, question tags and game mappings goes throug
 | `game_skills(game)` | The set of skills a game is mapped to, or `None` if it isn't mapped yet |
 | `clear_cache()` | Drops cached content |
 
-**Today (`SOURCE = "fixtures"`).** `FixtureProvider` reads exact copies of `course-map.csv`, `prerequisites.csv` and `question-skill-map.csv` in `backend/knowledge/fixtures/`.
+**Fixtures.** `FixtureProvider` reads exact copies of `course-map.csv`, `prerequisites.csv` and `question-skill-map.csv` in `backend/knowledge/fixtures/`.
 - `content/` is not in the Docker image, which is why the copies exist.
 - `manage.py sync_knowledge_fixtures` refreshes them, and a test fails if they drift from `content/course-map/`.
 - Question tags join `question-skill-map.csv` (by `Question.slug`) with fields `learning.Question` already has: `difficulty`, `kind`, `choices` and `distractors` (the trap codes).
 - `desmos_able` and `est_seconds` are `None` until K0.
 - Game mappings come from `interactives.csv` once Lane 5 adds it. Until then any non-whole-test course-map skill is accepted.
 
-**After K0 (`SOURCE = "db"`).** `DatabaseProvider` reads the K0 tables and exposes the same attributes. It is a stub today, because it will be written against K0's merged field names. Switching needs no data migration, because rows are keyed on the same codes.
+**Source selection (`SOURCE = "db"`, the default).** `provider()` returns `DatabaseProvider` when K0's schema exists, `import_course_map` has loaded course-map skills, **and** `apply_skill_crosswalk` has tagged the questions: no question that `question-skill-map.csv` maps may have a null `map_skill`. Between the two importers, or if the crosswalk failed, the database would tag nothing (the reviewer saw a composite of 17 instead of 32). So the fixtures stay the source, and the log says how many questions are untagged. Otherwise it falls back to `FixtureProvider`, which covers a fresh database, the test database and a branch without K0. `SOURCE = "fixtures"` forces the CSVs.
+- Secondary skills come from one bulk map built with the provider. A caller that `prefetch_related("secondary_skills")` (the predictor and behavior collection do) is read from its prefetch instead, so questions newer than the cache cost no extra query each.
+- Deploy order: the loaders (`load_act_diagnostic` and others) run before `apply_skill_crosswalk` on every boot, so questions they recreate get tagged again. #34's `deploy/start.sh` already runs loaders, then `import_course_map`, then `apply_skill_crosswalk`. A `map_skill` id the provider hasn't seen is looked up once and remembered, a miss included.
+- The choice and the data are cached per process for `CACHE_SECONDS` (300). The importers run in their own process, so web workers pick up a new import within five minutes without a restart. `content.clear_cache()` drops the cache at once in the current process (tests use it).
+- Knowledge tests that build questions from CSV slugs force fixtures in `setUpModule`.
+- `tests_db_provider.py` runs only when K0's fields exist. It imports the course map and the A01 crosswalk and checks that the DB provider matches the fixtures exactly:
+  - 271 skills and whole-test flags;
+  - 214 prerequisite edges, with legacy edges ignored;
+  - tags for all 131 A01 questions;
+  - the same prediction.
+
+**`DatabaseProvider` (K0, as merged in #20):**
+
+| Data | Where it comes from |
+|---|---|
+| Skills | `Skill` rows with `code` not null (62 legacy rows have none). Section from `Skill.section_code`, unit from `Skill.domain.code`, whole-test from `Skill.is_whole_test` or `Domain.is_whole_test`. |
+| Prerequisites | `SkillPrerequisite.skill` / `.prerequisite` / `.strength` (DB columns `from_skill_id` / `to_skill_id`), where both ends have a code. The table also holds 41 legacy edges. |
+| Question skill | `Question.map_skill.code`, not `Question.skill` (that stays the legacy app skill) |
+| Secondary skills | `Question.secondary_skills` with a code |
+| Other question tags | `desmos_able`, `est_seconds` (null until Lane 5 tags them; see `est_seconds()`), `test_format` (ACT or SAT, filled from the exam; the fixtures now follow the same rule) |
+| Trap codes | `Question.distractors` |
+| Difficulty | easy/medium/hard, mapped to 2/3/4 |
+| Game mappings | No table exists for `interactives.csv`, so they still come from the fixture copy |
+
+For the recommender, two things still to note:
+- The skill-to-lesson link is `Skill.lesson_slug`.
+- Only videos with `status == "published"` count as available.
 
 ### What K0 must provide (Lane 2)
 
@@ -203,7 +229,7 @@ The original request:
 | Trap codes | Stay in `Question.distractors` (`{"<choice index>": code}`) |
 | Difficulty | 1-5, or keep `easy`/`medium`/`hard` |
 
-What K0 (#20, in review) does, and what the `DatabaseProvider` PR will read:
+What K0 (#20, merged) provides, and what `DatabaseProvider` reads:
 - **Question skill:** K0 keeps `Question.skill_id` as it is and adds `Question.map_skill_id` (FK to the course-map `Skill`). The provider reads `map_skill_id`, not `skill_id`.
 - **Prerequisites:** `SkillPrerequisite(skill, prerequisite, strength)`, filtered on `skill__code__isnull=False`.
 - **Units:** `Domain.code` is the unit. `Domain.is_whole_test` marks U90/U99.
@@ -214,7 +240,7 @@ What K0 (#20, in review) does, and what the `DatabaseProvider` PR will read:
 - **Tags still null:** `desmos_able` and `est_seconds` stay null until Lane 5 tags them. Pacing uses the section's official pace instead, and the Desmos flags skip untagged items.
 - **Recommender inputs:** the lesson for a skill is `Skill.lesson_slug`. Only `Video.status == "published"` counts as available.
 - **Game mappings:** no DB table exists for `interactives.csv`, so the CSV fixture stays.
-- **Where the provider lives:** `DatabaseProvider` (with `SOURCE = "db"` and fallback to the fixtures) is written and tested against K0 on a local branch. It ships in a follow-up PR once K0 merges. Until then `SOURCE = "fixtures"`.
+- **Where the provider lives:** `DatabaseProvider` (with `SOURCE = "db"` and fallback to the fixtures) shipped in [KM-db] after K0 merged.
 
 ## 6. Behavior signals (`knowledge/behavior.py`)
 
@@ -254,7 +280,7 @@ What K0 (#20, in review) does, and what the `DatabaseProvider` PR will read:
 
 Untagged items are skipped, so these two flags stay off until both exist.
 
-**Capped item time.** `time_ms` comes from the client and has no upper bound, so one question left open in an idle tab could flag a whole section (9 × 60 s plus 1 × 3600 s is a 6.2× ratio). Each item therefore counts for at most `ITEM_TIME_CAP = 3` times its expected seconds. Lane 2 has also been asked to put a `max_value` on `time_ms`.
+**Capped item time.** `time_ms` comes from the client and has no upper bound, so one question left open in an idle tab could flag a whole section (9 × 60 s plus 1 × 3600 s is a 6.2× ratio). Each item therefore counts for at most `ITEM_TIME_CAP = 3` times its expected seconds, and the pacing ratio leaves out the single slowest item (by capped/expected). With K0's per-question `est_seconds`, one idle 300-second item would otherwise still decide a 10-item section (9 × 30 s plus that item is 2.05×). Lane 2 has also been asked to put a `max_value` on `time_ms`.
 
 **Acceptance:** a student who averages 1.5× `est_seconds` on ACT Math gets `pacing_too_slow` for MATH, with `time_ratio` 1.5.
 

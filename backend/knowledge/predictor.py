@@ -83,7 +83,9 @@ def _items(form_section):
     from learning.models import Question
 
     out = []
-    for q in Question.objects.filter(form_section=form_section).select_related("form_section__form"):
+    questions = (Question.objects.filter(form_section=form_section).select_related("form_section__form")
+                 .prefetch_related("secondary_skills"))
+    for q in questions:
         tags = content.question_tags(q)
         if tags is None:  # untagged: counted at the default prior on its own, with the item's guess
             tags = content.QuestionTags(primary="", difficulty=3, choices=len(q.choices or []))
