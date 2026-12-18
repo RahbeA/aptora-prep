@@ -1,0 +1,501 @@
+{
+  "slug": "both-math-circles-and-their-equations",
+  "title": "Circles and their equations",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U00",
+  "skill_ids": [
+    "BOTH-MATH-U00-S08"
+  ],
+  "behaviors": [
+    "desmos_underused",
+    "trap_prone"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U00-S08-EXP-01",
+    "BOTH-MATH-U00-S08-DESMOS-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The number on the right is r squared.",
+      "code": "forgot_root",
+      "body": "In (x - h)^2 + (y - k)^2 = r^2, the right side is the radius squared. Students read it as the radius and pick the wrong choice.",
+      "wrong": [
+        {
+          "m": "(x + 3)^2 + (y - 2)^2 = 64"
+        },
+        {
+          "m": "radius = 64",
+          "note": "64 is r squared"
+        }
+      ],
+      "right": [
+        {
+          "m": "r^2 = 64"
+        },
+        {
+          "m": "r = 8"
+        }
+      ],
+      "bad": 1,
+      "fix": [
+        "Take the square root of the right side.",
+        {
+          "t": "Desmos check",
+          "d": "the circle's width on the grid is 2r, so here it is 16 units wide."
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Graph it, read the edges, confirm with an overlay.",
+      "body": [
+        "Standard form is (x - h)^2 + (y - k)^2 = r^2: center (h, k), radius r. Signs flip inside the parentheses: (y + 2)^2 means k = -2.",
+        "Desmos draws a circle typed in any form, including expanded ones like x^2 + y^2 - 10x + 8y + 5 = 0. Read the leftmost and rightmost points: the center's x is halfway between them, and the radius is the distance from the center to an edge. Do the same with the top and bottom for the center's y.",
+        "Then type the standard form with your center and r^2. If it lands exactly on top of the first circle, it's the same circle."
+      ],
+      "example": {
+        "lines": [
+          "x^2 + y^2 - 10x + 8y + 5 = 0",
+          "Edges: x = -1 and 11, y = -10 and 2",
+          "Center (5, -4), radius 6",
+          "Overlay: (x - 5)^2 + (y + 4)^2 = 36"
+        ]
+      },
+      "aside": "**On the SAT:** Desmos is built into Bluebook for the whole Math section, with a graphing and a scientific mode. **On the ACT:** online testers have Desmos built into the Math section; paper testers bring an approved handheld calculator, so complete the square: add (half the x coefficient)^2 and (half the y coefficient)^2 to both sides."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Circles and their equations",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U00-S08-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Standard form: (x - h)^2 + (y - k)^2 = r^2.",
+        "Signs flip inside the parentheses.",
+        "The right side is r^2, so take its square root for the radius."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Desmos keystrokes: Circles and their equations",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U00-S08-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type the equation exactly as printed.",
+        "Read the edges on the grid to find the center and radius.",
+        "Type the standard form and check that it lands exactly on top."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Read it straight from standard form.",
+      "setup": {
+        "lines": [
+          "(x - 7)^2 + (y + 6)^2 = 81",
+          "What are the center and radius?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Flip the signs inside the parentheses.",
+          "m": "center (7, -6)"
+        },
+        {
+          "t": "The right side is r^2.",
+          "m": "r = sqrt(81) = 9"
+        },
+        {
+          "t": "Desmos check: the circle runs from x = -2 to x = 16.",
+          "m": "(-2 + 16)/2 = 7, and 16 - 7 = 9"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "An expanded equation.",
+      "setup": {
+        "lines": [
+          "x^2 + y^2 - 2x + 12y + 21 = 0",
+          "The equation defines a circle. What is its radius?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Type x^2+y^2-2x+12y+21=0. Desmos draws the circle.",
+          "m": "edges: x = -3 and x = 5, y = -10 and y = -2"
+        },
+        {
+          "t": "Center halfway between the edges.",
+          "m": "((-3 + 5)/2, (-10 + (-2))/2) = (1, -6)"
+        },
+        {
+          "t": "Radius from the center to an edge.",
+          "m": "5 - 1 = 4"
+        },
+        {
+          "t": "Confirm with an overlay.",
+          "m": "(x - 1)^2 + (y + 6)^2 = 16 lands exactly on top"
+        },
+        {
+          "t": "By hand: complete the square.",
+          "m": "(x - 1)^2 + (y + 6)^2 = -21 + 1 + 36 = 16, so r = 4"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Overlay the standard form.",
+      "prompt": "The circle x^2 + y^2 + 6x - 8y = 0 is graphed. Read its center and radius from the grid, then type its standard-form equation so the new circle lands exactly on top.",
+      "expressions": [
+        {
+          "latex": "x^{2}+y^{2}+6x-8y=0"
+        }
+      ],
+      "viewport": {
+        "xmin": -10,
+        "xmax": 4,
+        "ymin": -3,
+        "ymax": 11
+      },
+      "steps": [
+        "Find the leftmost and rightmost points: x = -8 and x = 2. The center's x is (-8 + 2)/2 = -3.",
+        "Find the bottom and top: y = -1 and y = 9. The center's y is (-1 + 9)/2 = 4.",
+        "The radius is 2 - (-3) = 5, so r^2 = 25.",
+        "On a new line type (x+3)^2, right arrow, +(y-4)^2, right arrow, =25. The new circle lands exactly on the first one."
+      ],
+      "check": {
+        "type": "expression",
+        "answer": "\\left(x+3\\right)^{2}+\\left(y-4\\right)^{2}=25"
+      },
+      "when_faster": "Desmos wins on expanded equations, where completing the square takes several steps; when the equation is already in standard form, reading h, k and r by hand is faster."
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s08-check-center"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s08-check-edges"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s08-check-parts"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s08-check-steps"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Circles check",
+      "skills": [
+        "BOTH-MATH-U00-S08"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Circles in Desmos",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Standard form",
+              "d": "(x - h)^2 + (y - k)^2 = r^2, center (h, k)"
+            },
+            {
+              "t": "Signs flip",
+              "d": "(x + 3)^2 means h = -3"
+            },
+            {
+              "t": "Right side",
+              "d": "is r^2: take the square root",
+              "ex": "= 25 means r = 5"
+            },
+            {
+              "t": "Read the grid",
+              "d": "center halfway between the edges; radius from center to edge"
+            },
+            {
+              "t": "Confirm",
+              "d": "type the standard form; an exact overlay means you're right"
+            },
+            {
+              "t": "By hand",
+              "d": "add (half the x coefficient)^2 and (half the y coefficient)^2 to both sides"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "slug": "both-math-u00-s08-check-center",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S08",
+      "difficulty": 2,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 40,
+      "prompt": "What is the center of the circle (x + 9)^2 + (y - 3)^2 = 20?",
+      "choices": [
+        "(9, -3)",
+        "(-9, -3)",
+        "(-9, 3)",
+        "(9, 3)"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "sign_error",
+        "1": "sign_error",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "Both signs are flipped. x + 9 means h = -9.",
+        "1": "y - 3 means k = 3, not -3.",
+        "3": "x + 9 means h = -9. Inside the parentheses, the sign flips."
+      },
+      "explanation": "Standard form is (x - h)^2 + (y - k)^2 = r^2. x + 9 is x - (-9), so h = -9; y - 3 gives k = 3. Center (-9, 3). In Desmos, the circle runs from about x = -13.47 to x = -4.53, centered at x = -9."
+    },
+    {
+      "slug": "both-math-u00-s08-check-edges",
+      "kind": "spr",
+      "skill_id": "BOTH-MATH-U00-S08",
+      "difficulty": 2,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 60,
+      "prompt": "You graph a circle in Desmos. Its leftmost point is at x = -6 and its rightmost point is at x = 4. Its top is at y = 7 and its bottom is at y = -3. In standard form (x - h)^2 + (y - k)^2 = r^2, what is r^2?",
+      "spr_answers": [
+        "25"
+      ],
+      "explanation": "The width is 4 - (-6) = 10, so the radius is 5 and r^2 = 25. (The center is (-1, 2), halfway between the edges.)"
+    },
+    {
+      "slug": "both-math-u00-s08-check-parts",
+      "kind": "match",
+      "skill_id": "BOTH-MATH-U00-S08",
+      "difficulty": 1,
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "est_seconds": 40,
+      "prompt": "Match each part of the circle to its symbol in (x - h)^2 + (y - k)^2 = r^2.",
+      "data": {
+        "left": [
+          "The number on the right side of the equation",
+          "The x-coordinate of the center",
+          "The distance from the center to any point on the circle"
+        ],
+        "right": [
+          "r",
+          "-h",
+          "r^2",
+          "h",
+          "2r"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "explanation": "The right side is r squared, the center is (h, k), and the radius r is the distance from the center to the circle. 2r is the diameter."
+    },
+    {
+      "slug": "both-math-u00-s08-check-steps",
+      "kind": "order",
+      "skill_id": "BOTH-MATH-U00-S08",
+      "difficulty": 1,
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "est_seconds": 45,
+      "prompt": "Put the steps for reading a circle in Desmos in order.",
+      "data": {
+        "items": [
+          "Find the center halfway between the edges, and the radius out to one edge",
+          "Type the equation exactly as printed",
+          "Type the standard form with that center and r^2, and check that it lands exactly on top",
+          "Read the leftmost, rightmost, top and bottom points on the grid"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      },
+      "explanation": "Graph it, read the edges, work out the center and radius, then confirm with an overlay."
+    },
+    {
+      "slug": "both-math-u00-s08-mastery-1",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S08",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 75,
+      "prompt": "The equation x^2 + y^2 - 6x + 14y + 42 = 0 defines a circle in the xy-plane. What is the radius of the circle?",
+      "choices": [
+        "sqrt(42)",
+        "4",
+        "42",
+        "16"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "dropped_term",
+        "2": "dropped_term",
+        "3": "forgot_root"
+      },
+      "feedback": {
+        "0": "This uses the constant 42 without completing the square.",
+        "2": "42 is the constant in the expanded equation, not r or r^2.",
+        "3": "16 is r^2. The radius is its square root."
+      },
+      "explanation": "Complete the square: (x^2 - 6x + 9) + (y^2 + 14y + 49) = -42 + 9 + 49, so (x - 3)^2 + (y + 7)^2 = 16 and r = 4. In Desmos the circle runs from x = -1 to x = 7, so the radius is 4."
+    },
+    {
+      "slug": "both-math-u00-s08-mastery-2",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S08",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 75,
+      "prompt": "The equation x^2 + y^2 + 12x - 2y + 1 = 0 defines a circle in the xy-plane. What are the coordinates of its center?",
+      "choices": [
+        "(6, -1)",
+        "(-12, 2)",
+        "(12, -2)",
+        "(-6, 1)"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "sign_error"
+      },
+      "feedback": {
+        "0": "The signs are flipped. (x + 6)^2 means the center's x is -6.",
+        "1": "Use half of each coefficient: half of 12 is 6 and half of -2 is -1.",
+        "2": "Use half of each coefficient, and flip the signs: (x + 6)^2 gives -6."
+      },
+      "explanation": "Complete the square: (x + 6)^2 + (y - 1)^2 = -1 + 36 + 1 = 36. The center is (-6, 1) and the radius is 6. In Desmos the circle runs from x = -12 to x = 0 and from y = -5 to y = 7."
+    },
+    {
+      "slug": "both-math-u00-s08-mastery-3",
+      "kind": "spr",
+      "skill_id": "BOTH-MATH-U00-S08",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 60,
+      "prompt": "The equation x^2 + y^2 - 14y = 15 defines a circle in the xy-plane. What is the radius of the circle?",
+      "spr_answers": [
+        "8"
+      ],
+      "explanation": "Complete the square in y: x^2 + (y - 7)^2 = 15 + 49 = 64, so r = 8. In Desmos the circle runs from y = -1 to y = 15, a height of 16."
+    },
+    {
+      "slug": "both-math-u00-s08-mastery-4",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S08",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "est_seconds": 60,
+      "prompt": "Which point lies on the circle (x - 1)^2 + (y + 2)^2 = 25?",
+      "choices": [
+        "(1, -2)",
+        "(6, 3)",
+        "(4, 2)",
+        "(3, 3)"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_feature"
+      },
+      "feedback": {
+        "0": "(1, -2) is the center, which is inside the circle, not on it.",
+        "1": "(6 - 1)^2 + (3 + 2)^2 = 50. Moving 5 right and 5 up goes past the circle.",
+        "3": "(3 - 1)^2 + (3 + 2)^2 = 29, not 25."
+      },
+      "explanation": "(4 - 1)^2 + (2 + 2)^2 = 9 + 16 = 25. In Desmos, type the circle and the four points: only (4, 2) sits on the curve."
+    },
+    {
+      "slug": "both-math-u00-s08-mastery-5",
+      "kind": "mcq",
+      "skill_id": "BOTH-MATH-U00-S08",
+      "difficulty": 3,
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "est_seconds": 40,
+      "prompt": "You read a circle's center and radius from its Desmos graph. Why type the standard-form equation next?",
+      "choices": [
+        "Desmos can only draw circles typed in standard form",
+        "If the new circle lands exactly on the first one, your center and radius are right",
+        "Typing it makes Desmos label the center as a point",
+        "It turns the radius into r^2 for you"
+      ],
+      "answer": 1,
+      "trap_codes": {},
+      "feedback": {
+        "0": "Desmos graphs the expanded form too. That's how you got the first circle.",
+        "2": "The center isn't a point on the curve, so don't count on Desmos marking it. Type (h,k) yourself if you want it shown.",
+        "3": "You write r^2 yourself. The overlay checks it."
+      },
+      "explanation": "Desmos draws a circle typed in any form. Reading edges by eye can be a little off, so the overlay is the proof: an exact match means the same circle."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Standard form of a circle?",
+      "back": "(x - h)^2 + (y - k)^2 = r^2, with center (h, k) and radius r"
+    },
+    {
+      "front": "(x + 6)^2 + (y - 1)^2 = 4: center and radius?",
+      "back": "Center (-6, 1), radius 2"
+    },
+    {
+      "front": "How do you find a circle's center on a Desmos graph?",
+      "back": "Halfway between the leftmost and rightmost points, and halfway between the top and bottom."
+    },
+    {
+      "front": "How do you confirm a center and radius in Desmos?",
+      "back": "Type the standard form. If it lands exactly on the first circle, it's right."
+    }
+  ]
+}

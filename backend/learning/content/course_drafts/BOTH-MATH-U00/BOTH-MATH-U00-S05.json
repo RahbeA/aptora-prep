@@ -1,0 +1,636 @@
+{
+  "slug": "both-math-regressions-from-tables",
+  "title": "Regressions from tables",
+  "minutes": 28,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U00",
+  "skill_ids": [
+    "BOTH-MATH-U00-S05"
+  ],
+  "behaviors": [
+    "desmos_underused"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U00-S05-EXP-01",
+    "BOTH-MATH-U00-S05-DESMOS-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "Pick the model before you fit.",
+      "body": [
+        "Desmos will fit a line to any data, even curved data. It still gives you numbers, and the numbers look official. If the model is the wrong shape, every prediction is off.",
+        "Check the table first. Equal jumps: linear. Equal ratios: exponential. Then check the fit statistic. If r^2 or R^2 isn't close to 1 and the question promised an exact model, you picked the wrong one."
+      ],
+      "example": {
+        "lines": [
+          "x: 0, 1, 2, 3    y: 3, 6, 12, 24",
+          "Wrong: y_1 ~ mx_1 + b gives y = 6.9x + 0.9, r^2 = 0.92",
+          "  predicts about 35.4 at x = 5",
+          "Right: y_1 ~ ab^(x_1) gives a = 3, b = 2",
+          "  predicts 3(2)^5 = 96 at x = 5"
+        ]
+      },
+      "aside": "**Doubling every step is exponential.** A line can't keep up."
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Let Desmos find the equation.",
+      "body": [
+        "Open the + menu at the top of the expression list and choose **table**. The columns are x_1 and y_1. Type the data; each row becomes a point.",
+        "On a new line, type the model with a tilde (~), which means \"fit this\". For x_1, type x, an underscore, then 1, and press the right arrow to leave the subscript.",
+        "Desmos shows the parameters under the line, plus r^2 for a line or R^2 for other models. A value of 1 means the curve goes through every point, so the parameters are the exact coefficients.",
+        "Then use the model: write the equation with the parameters and evaluate it on a new line."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Shape",
+            "Type"
+          ],
+          "rows": [
+            [
+              "linear",
+              "y_1 ~ mx_1 + b"
+            ],
+            [
+              "quadratic",
+              "y_1 ~ ax_1^2 + bx_1 + c"
+            ],
+            [
+              "exponential",
+              "y_1 ~ ab^(x_1)"
+            ]
+          ]
+        }
+      },
+      "aside": "**Tilde, not equals.** The ~ is what tells Desmos to fit.",
+      "after": [
+        "**On the SAT:** Desmos is built into Bluebook for the whole Math section, with a graphing and a scientific mode, and you may also bring an approved calculator. **On the ACT:** online testers have Desmos built in on the Math section only. Paper testers bring their own approved handheld, so the idea is the same but the keys are different: practice on the calculator you will bring."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Regressions from tables",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U00-S05-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Choose the model from the problem's words or the table's pattern.",
+        "Enter the table and type the model with ~.",
+        "Read the parameters and use them to answer the question."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Desmos keystrokes: Regressions from tables",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U00-S05-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Use the + menu to make a table with columns x_1 and y_1.",
+        "Type y_1 ~ mx_1 + b, y_1 ~ ax_1^2 + bx_1 + c, or y_1 ~ ab^(x_1).",
+        "A fit statistic of 1 means the parameters are exact."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A linear table.",
+      "setup": {
+        "table": {
+          "headers": [
+            "x",
+            "1",
+            "3",
+            "6",
+            "10"
+          ],
+          "rows": [
+            [
+              "y",
+              "7",
+              "13",
+              "22",
+              "34"
+            ]
+          ],
+          "caption": "The table shows four points on a line. What is the value of y when x = 20?"
+        }
+      },
+      "steps": [
+        {
+          "t": "Make a table and enter the data.",
+          "m": "x_1: 1, 3, 6, 10    y_1: 7, 13, 22, 34"
+        },
+        {
+          "t": "Fit a line.",
+          "m": "y_1~mx_1+b"
+        },
+        {
+          "t": "Read the parameters.",
+          "m": "m = 3, b = 4, r^2 = 1"
+        },
+        {
+          "t": "Use the model.",
+          "m": "y = 3(20) + 4 = 64"
+        },
+        {
+          "t": "Check by hand: the slope from the first two points.",
+          "m": "(13 - 7)/(3 - 1) = 3, and 7 = 3(1) + 4"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "An exponential table.",
+      "setup": {
+        "table": {
+          "headers": [
+            "x",
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "rows": [
+            [
+              "f(x)",
+              "4",
+              "10",
+              "25",
+              "62.5"
+            ]
+          ],
+          "caption": "The table shows four values of the exponential function f. What is the value of f(4)?"
+        }
+      },
+      "steps": [
+        {
+          "t": "Spot the shape: each value is 2.5 times the one before.",
+          "m": "10/4 = 25/10 = 62.5/25 = 2.5"
+        },
+        {
+          "t": "Enter the table and fit an exponential.",
+          "m": "y_1~ab^(x_1)"
+        },
+        {
+          "t": "Read the parameters.",
+          "m": "a = 4, b = 2.5"
+        },
+        {
+          "t": "Use the model.",
+          "m": "f(4) = 4(2.5)^4 = 4(39.0625) = 156.25"
+        },
+        {
+          "t": "Check by hand: one more step.",
+          "m": "62.5 x 2.5 = 156.25"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Fit a quadratic and predict",
+      "prompt": "The lists x_1 and y_1 hold four values of a quadratic function q: q(1) = 2, q(2) = 7, q(3) = 14, q(4) = 23. Fit a quadratic and find q(7).",
+      "expressions": [
+        {
+          "latex": "x_{1}=\\left[1,2,3,4\\right]"
+        },
+        {
+          "latex": "y_{1}=\\left[2,7,14,23\\right]"
+        }
+      ],
+      "viewport": {
+        "xmin": -1,
+        "xmax": 9,
+        "ymin": -5,
+        "ymax": 70
+      },
+      "steps": [
+        "The data are already in the lists x_1 and y_1. (A table works the same way.)",
+        "On a new line, type y_1~ax_1^2+bx_1+c. Press the right arrow after each subscript and after the exponent.",
+        "Read the parameters under the line: a, b and c.",
+        "On a new line, type the model at x = 7 using those numbers, such as 7^2+2(7)-1, and read the value."
+      ],
+      "check": {
+        "type": "value",
+        "answer": 62
+      },
+      "when_faster": "A regression beats hand work when the data are exponential or quadratic or the numbers are messy; for a clean linear table, two points and the slope formula are faster."
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s05-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s05-check-model"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s05-check-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s05-check-use"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Regression check",
+      "skills": [
+        "BOTH-MATH-U00-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Regressions from tables",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Table",
+              "d": "+ menu, then table; columns x_1 and y_1"
+            },
+            {
+              "t": "Linear",
+              "d": "equal jumps",
+              "ex": "y_1 ~ mx_1 + b"
+            },
+            {
+              "t": "Quadratic",
+              "d": "equal second differences",
+              "ex": "y_1 ~ ax_1^2 + bx_1 + c"
+            },
+            {
+              "t": "Exponential",
+              "d": "equal ratios",
+              "ex": "y_1 ~ ab^(x_1)"
+            },
+            {
+              "t": "Fit statistic",
+              "d": "r^2 or R^2 of 1 means an exact fit"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U00-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u00-s05-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each pattern in a table to the regression you would type in Desmos.",
+      "explanation": "Equal differences mean linear, equal ratios mean exponential, and equal second differences mean quadratic. A regression needs the tilde (~); an equals sign doesn't fit anything.",
+      "data": {
+        "left": [
+          "y goes up by the same amount each time x goes up by 1",
+          "y is multiplied by the same number each time x goes up by 1",
+          "the jumps in y grow by the same amount each time x goes up by 1"
+        ],
+        "right": [
+          "y_1 ~ mx_1 + b",
+          "y_1 ~ ab^(x_1)",
+          "y_1 ~ ax_1^2 + bx_1 + c",
+          "y_1 = mx_1 + b"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S05",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s05-check-model",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Which regression should you type in Desmos to model the data in the table?",
+      "explanation": "Each y is 3 times the one before (2, 6, 18, 54, 162), so the data are exponential: y_1 ~ ab^(x_1). Desmos gives a = 2 and b = 3.",
+      "choices": [
+        "y_1 ~ mx_1 + b",
+        "y_1 ~ ax_1^2 + bx_1 + c",
+        "y_1 ~ ab^(x_1)",
+        "y_1 ~ ax_1^2"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "linear_vs_exponential"
+      },
+      "feedback": {
+        "0": "The jumps are 4, 12, 36, 108: not equal, so not linear.",
+        "1": "The second differences are 8, 24, 72: not equal, so not quadratic.",
+        "3": "The values grow by a constant factor of 3, which is exponential, not quadratic."
+      },
+      "table": {
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "y",
+            "2",
+            "6",
+            "18",
+            "54",
+            "162"
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u00-s05-check-order",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put the steps for fitting a model to a table in Desmos in order.",
+      "explanation": "Make the table, fill it in, type the regression, read the parameters, then use them.",
+      "data": {
+        "items": [
+          "On a new line, type the model with ~",
+          "Open the + menu and choose table",
+          "Use the parameters to answer the question",
+          "Enter the x-values in x_1 and the y-values in y_1",
+          "Read the parameters Desmos shows under the line"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S05",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s05-check-use",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A student fits y_1 ~ ab^(x_1) to a table in Desmos. Desmos shows a = 6 and b = 1.5, and the curve passes through every point. According to the model, what is y when x = 4?",
+      "explanation": "The model is y = 6(1.5)^x. At x = 4: 6(1.5)^4 = 6(5.0625) = 30.375.",
+      "spr_answers": [
+        "30.375",
+        "243/8"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S05",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s05-mastery-1",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "The table shows four points on a line. According to the line, what is the value of y when x = 15?",
+      "explanation": "Fit y_1 ~ mx_1 + b: Desmos shows m = 3 and b = -5, with r^2 = 1. So y = 3x - 5, and at x = 15, y = 45 - 5 = 40.",
+      "choices": [
+        "37",
+        "40",
+        "45",
+        "85"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "off_by_one",
+        "2": "dropped_term"
+      },
+      "feedback": {
+        "0": "That is the value at x = 14: 3(14) - 5. Use x = 15.",
+        "2": "That is 3(15) without the intercept -5.",
+        "3": "The slope is 6/2 = 3 per unit of x, not 6. The x-values go up by 2."
+      },
+      "table": {
+        "headers": [
+          "x",
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        "rows": [
+          [
+            "y",
+            "1",
+            "7",
+            "13",
+            "19"
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S05",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s05-mastery-2",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 70,
+      "prompt": "The table shows four values of the quadratic function q. What is the value of q(5)?",
+      "explanation": "Fit y_1 ~ ax_1^2 + bx_1 + c: Desmos shows a = 3, b = -2, c = 1. So q(x) = 3x^2 - 2x + 1, and q(5) = 75 - 10 + 1 = 66. Check with differences: the jumps are 1, 7, 13 (each 6 more), so the next jumps are 19 and 25, giving q(4) = 41 and q(5) = 66.",
+      "spr_answers": [
+        "66"
+      ],
+      "table": {
+        "headers": [
+          "x",
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            "q(x)",
+            "1",
+            "2",
+            "9",
+            "22"
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S05",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s05-mastery-3",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "The table shows four values of an exponential function f. Which equation defines f?",
+      "explanation": "Fit y_1 ~ ab^(x_1): Desmos shows a = 8 and b = 1.5. Check: 8(1.5) = 12, 8(1.5)^2 = 18, 8(1.5)^3 = 27, 8(1.5)^4 = 40.5.",
+      "choices": [
+        "f(x) = 8(1.5)^x",
+        "f(x) = 12(1.5)^x",
+        "f(x) = 1.5(8)^x",
+        "f(x) = 6x + 6"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "off_by_one",
+        "3": "linear_vs_exponential"
+      },
+      "feedback": {
+        "1": "12 is the value at x = 1, not at x = 0. This equation gives 18 at x = 1.",
+        "2": "The base and the starting value are swapped: 1.5(8)^1 = 12 works, but 1.5(8)^2 = 96, not 18.",
+        "3": "A line through the first two points misses the rest: at x = 3 it gives 24, not 27."
+      },
+      "table": {
+        "headers": [
+          "x",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "f(x)",
+            "12",
+            "18",
+            "27",
+            "40.5"
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u00-s05-mastery-4",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A student fits two models to the same data in Desmos. The linear fit shows r^2 = 0.62. The exponential fit shows R^2 = 0.99. Which statement is best supported?",
+      "explanation": "The closer r^2 or R^2 is to 1, the closer the curve comes to the points. 0.99 is far closer to 1 than 0.62.",
+      "choices": [
+        "The exponential model fits the data much better.",
+        "The linear model fits better, because 0.62 is closer to 0.5.",
+        "Both models fit equally well.",
+        "Neither statistic says anything about fit."
+      ],
+      "answer": 0,
+      "trap_codes": {},
+      "feedback": {
+        "1": "Closer to 1 means a better fit, not closer to 0.5.",
+        "2": "0.62 and 0.99 are very different. The exponential curve is much closer to the points.",
+        "3": "These statistics measure how closely the model matches the data."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S05",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s05-mastery-5",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "The table shows the value of a car, in dollars, t years after it was bought. An exponential model fits the data exactly. By what percent does the car's value decrease each year?",
+      "explanation": "Fit y_1 ~ ab^(x_1): Desmos shows a = 24,000 and b = 0.85. Each year the value is 85% of the year before, so it drops by 100% - 85% = 15%. Check: 24,000(0.85) = 20,400.",
+      "choices": [
+        "15%",
+        "85%",
+        "3.6%",
+        "0.85%"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "factor_vs_rate",
+        "3": "factor_vs_rate"
+      },
+      "feedback": {
+        "1": "0.85 is the factor that remains each year. The decrease is 15%.",
+        "2": "$3,600 is the drop in the first year only, and it isn't a percent.",
+        "3": "0.85 is a factor, not a percent. Written as a percent it is 85%, and that is what remains."
+      },
+      "table": {
+        "headers": [
+          "t (years)",
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            "Value (dollars)",
+            "24,000",
+            "20,400",
+            "17,340",
+            "14,739"
+          ]
+        ]
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What does ~ mean in Desmos?",
+      "back": "Fit this model to the data (a regression)."
+    },
+    {
+      "front": "Table with equal ratios: which regression?",
+      "back": "Exponential: y_1 ~ ab^(x_1)"
+    },
+    {
+      "front": "Table with equal second differences: which regression?",
+      "back": "Quadratic: y_1 ~ ax_1^2 + bx_1 + c"
+    },
+    {
+      "front": "What does a fit statistic of 1 tell you?",
+      "back": "The curve passes through every point, so the parameters are exact."
+    }
+  ]
+}

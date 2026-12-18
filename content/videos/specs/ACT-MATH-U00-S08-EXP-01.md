@@ -86,11 +86,11 @@ None.
 
 ## Practice prompt
 With 3 minutes left in ACT Math, Theo has 5 questions he has not answered. Which plan gives him the best chance at the most points?
-A. Leave all 5 blank so that wrong answers cannot lower his score.
-B. Put an answer on all 5 now, then use the time left to work the quickest one and change that guess if he solves it.
+A. Put an answer on all 5 now, then use the time left to work the quickest one and change that guess if he solves it.
+B. Leave all 5 blank so that wrong answers cannot lower his score.
 C. Spend the 3 minutes working the hardest of the 5 questions.
 D. Answer only the questions he is sure about and leave the rest blank.
-Answer: B. There is no penalty for wrong answers, so every blank should get a guess first, and the remaining time can then turn a guess into a sure answer. A is based on a penalty that does not exist. C and D leave blanks that can never score.
+Answer: A. There is no penalty for wrong answers, so every blank should get a guess first, and the remaining time can then turn a guess into a sure answer. B is based on a penalty that does not exist. C and D leave blanks that can never score.
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves
