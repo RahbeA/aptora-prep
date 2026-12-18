@@ -315,3 +315,5 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · F7b · #54 · Cutover runbook polish: rehearsal refuses a busy port and only stops its own server; crosswalk runs last in start.sh.
 - 2026-12-18 · decision · — · Ask Ace (the in-app AI tutor nav and page) is hidden for launch, since the AI tutor comes after launch; copy no longer mentions tutor chats (orchestrator).
 - 2026-12-18 · decision · — · College Board's SAT transitions stem is banned too, and both banned stems are replaced in the existing SAT lesson, practice and diagnostic content (stem text only, no key or id changes) (orchestrator).
+- 2026-12-18 · L5-lessons · #63 · Nine more BOTH-ENG draft lessons, including dashes and parentheses (one-lesson dash allowlist in the validator); keys solved twice.
+- 2026-12-18 · L5-lessons · #72 · The remaining nine BOTH-ENG draft lessons; every BOTH-ENG skill now has a draft.
