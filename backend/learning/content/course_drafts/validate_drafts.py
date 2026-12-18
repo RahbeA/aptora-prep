@@ -47,6 +47,12 @@ VIDEO_REQUIRED = {"EXP", "WALK", "DESMOS"}
 sys.path.insert(0, str(REPO / "content" / "videos"))
 from validate_manifest import DASH_NAMES, DASHES  # noqa: E402
 
+# Lessons that teach the dash itself: em dashes are allowed in the text a student reads as test content
+# (passages, stems, choices, worked-example quotes, sentence parts), never in explanations, hints, feedback
+# or the idea step, which describe the mark in words ("a pair of dashes").
+DASH_LESSONS = {"BOTH-ENG-U03-S06"}
+DASH_FIELDS = {"passage", "prompt", "choices", "quote", "segments", "options", "sentences"}
+
 KEY_MIN_ITEMS, KEY_MAX_SHARE, KEY_MIN_SHARE = 8, 0.40, 0.10
 
 
@@ -59,6 +65,38 @@ def _strings(o):
             yield from _strings(v)
     elif isinstance(o, str):
         yield o
+
+
+def _dash_checked_text(lesson):
+    """The lesson's text that must be dash-free: everything, except, in a DASH_LESSONS lesson, the em dashes in
+    DASH_FIELDS of its questions and worked examples."""
+    if not (set(lesson.get("skill_ids") or []) & DASH_LESSONS):
+        return "\n".join(_strings(lesson))
+
+    def walk(o, allow):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k in DASH_FIELDS and allow:
+                    for t in _strings(v):
+                        yield t.replace("\u2014", "")
+                else:
+                    yield from walk(v, allow)
+        elif isinstance(o, list):
+            for v in o:
+                yield from walk(v, allow)
+        elif isinstance(o, str):
+            yield o
+
+    parts = []
+    for k, v in lesson.items():
+        if k == "questions":
+            parts += walk(v, True)
+        elif k == "steps":
+            for st in v if isinstance(v, list) else []:
+                parts += walk(st, isinstance(st, dict) and st.get("kind") == "worked")
+        else:
+            parts += walk(v, False)
+    return "\n".join(parts)
 
 
 def is_strategy(unit_id):
@@ -315,7 +353,7 @@ class Drafts:
         if sorted(lesson.get("videos") or []) != sorted(got):
             self.err(where, "videos must list exactly the lesson's video step IDs")
 
-        text = "\n".join(_strings(lesson))
+        text = _dash_checked_text(lesson)
         for d in DASHES:
             if d in text:
                 self.err(where, f"contains {DASH_NAMES[d]}; use a colon, comma, parentheses or dots")

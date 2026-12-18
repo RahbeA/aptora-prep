@@ -115,6 +115,37 @@ class DraftCorruption(unittest.TestCase):
         self.save(l)
         self.assertCaught("contains an en dash", "contains a double hyphen (--)")
 
+    def test_dash_lesson_allows_em_dashes_only_in_test_text(self):
+        l = self.load()
+        sid = l["skill_ids"][0]
+        vd.DASH_LESSONS.add(sid)
+        try:
+            q = next(q for q in l["questions"] if q.get("kind") == "mcq")
+            q["prompt"] += " The fog\u2014thick and gray\u2014rolled in."
+            q["choices"][0] += "\u2014"
+            self.save(l)
+            self.assertEqual(self.errors(), [])
+            q["explanation"] += " Use a dash\u2014here."
+            self.save(l)
+            self.assertCaught("contains an em dash")
+            q["explanation"] = q["explanation"].replace("\u2014", " ")
+            q["prompt"] += " A\u2013B"  # an en dash is never allowed
+            self.save(l)
+            self.assertCaught("contains an en dash")
+            q["prompt"] = q["prompt"].replace("A\u2013B", "")
+            idea = next(st for st in l["steps"] if st.get("kind") == "idea")
+            idea["body"][0] += " a\u2014b"
+            self.save(l)
+            self.assertCaught("contains an em dash")
+        finally:
+            vd.DASH_LESSONS.discard(sid)
+
+    def test_em_dash_fails_outside_dash_lessons(self):
+        l = self.load()
+        next(q for q in l["questions"] if q.get("kind") == "mcq")["prompt"] += " a\u2014b"
+        self.save(l)
+        self.assertCaught("contains an em dash")
+
     def test_key_balance_per_unit(self):
         d = vd.Drafts(self.tmp)
         d.errors, d.keys = [], {"ACT-ENG-U90": list("AAAAAABC"), "ACT-ENG-U99": list("AAAAA")}
