@@ -354,12 +354,12 @@ Untagged items are skipped, so these two flags stay off until both exist.
    - **Skill work:** every skill on the test short of Mastered (`p_known` < 0.95).
      - **Prerequisite awareness:** a skill with a weak hard prerequisite (< 0.4) is replaced by that prerequisite. The walk goes down until a skill's own hard prerequisites are met (at most 6 steps). The prerequisite ranks by the larger of the two values, and its sentence names the dependent.
      - **Action ladder:** the first step whose content exists.
-       1. **Failing checks:** the first-try lesson checks on the skill are failing (at least 2, under half right) and its lesson was started. Next is the skill's published **EXP** video, else a `ready` simulator mapped to the skill.
+       1. **Failing checks:** the first-try lesson checks on the skill are failing (at least 2, under half right) and its lesson was started. Lesson checks and last-practice dates come from the last 90 days only (`HISTORY_DAYS`), since this is read on every request. Next is the skill's published **EXP** video, else a `ready` simulator mapped to the skill.
        2. **Lesson in progress:** finish it.
        3. **Lesson not started** (`p_known` < 0.8, not in the test week): the lesson. It is found by the course-map `lesson_slug`, a skill tag, or a legacy skill tag.
        4. **`p_known` < 0.4 with the lesson done:** a **WALK** video, else the **EXP** video.
        5. **`p_known` < 0.8:** skill practice (10 questions at the section pace) or a `ready` game, rotating. The option used least recently goes first, judged by the last practice answer on the skill and the last round of each game; never-used counts as oldest.
-       6. **`p_known` ≥ 0.8:** a timed set on the skill's section, one per section.
+       6. **`p_known` ≥ 0.8:** a timed set on the skill's section, one per section. When a pacing flag also asks for a timed set on that section, the pacing one (with its why) replaces it.
      - **Same exam only:** lessons (by their unit's section, or the course-map unit's test), videos (`Video.test`), games and simulators (`interactives.csv` `test`) and practice skills (their section's exam) must be built for the student's test or BOTH. The app's pages for the other exam wouldn't load them.
      - **Drafts:** never picked. Lessons come from the default manager, which hides archived lessons and (with #49) drafts.
      - **Points:** a prerequisite pick's `points` are its own gain; the dependent's appear only in the sentence.
