@@ -99,3 +99,16 @@ class AppliedAnswer(models.Model):
 
     answer = models.OneToOneField("learning.Answer", on_delete=models.CASCADE, related_name="+")
     applied_at = models.DateTimeField(default=timezone.now)
+
+
+class DailyGoalHit(models.Model):
+    """The student reached their daily goal on `date` (local day). One row per day, so `daily_goal_hit` is
+    tracked once however many requests notice it."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    date = models.DateField()
+    goal_minutes = models.PositiveSmallIntegerField()
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user", "date"], name="one_goal_hit_per_day")]

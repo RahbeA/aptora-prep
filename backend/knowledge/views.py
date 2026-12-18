@@ -6,7 +6,7 @@ from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
 from rest_framework.views import APIView
 
-from . import content, services
+from . import content, goals, recommender, services
 
 
 class IsStudent(BasePermission):
@@ -53,6 +53,7 @@ class StateView(APIView):
         test = (request.query_params.get("test") or "").upper()
         if test not in content.TESTS:
             return Response({"detail": "test must be ACT or SAT."}, status=status.HTTP_400_BAD_REQUEST)
+        goals.check_daily_goal(request.user, days=(0, 1))
         return Response(services.test_view(request.user, test))
 
 
@@ -88,3 +89,14 @@ class PredictedScoreView(APIView):
             return Response(predictor.predict(request.user, request.query_params.get("form") or None))
         except predictor.NoReferenceForm as e:
             return Response({"detail": str(e)}, status=status.HTTP_404_NOT_FOUND)
+
+
+class NextUpView(APIView):
+    """GET: the home hub's one pick for the student's own test, with a one-sentence reason (recommender.py)."""
+
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [IsAuthenticated, IsStudent]
+
+    def get(self, request):
+        goals.check_daily_goal(request.user, days=(0, 1))
+        return Response(recommender.next_up(request.user))

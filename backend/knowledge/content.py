@@ -16,7 +16,7 @@ from functools import cached_property
 from pathlib import Path
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
-FIXTURE_FILES = ("course-map.csv", "prerequisites.csv", "question-skill-map.csv")
+FIXTURE_FILES = ("course-map.csv", "prerequisites.csv", "question-skill-map.csv", "skill-crosswalk.csv")
 OPTIONAL_FIXTURE_FILES = ("interactives.csv",)  # Lane 5's games/simulators map; used once it exists
 
 SOURCE = "db"  # K0's tables when the course map is loaded there, else the fixtures; "fixtures" forces the CSVs
@@ -64,6 +64,7 @@ class SkillInfo:
     unit_id: str
     title: str
     is_whole_test: bool | None = None  # from K0 (Skill.is_whole_test); None: derived from the unit ID
+    lesson_slug: str = ""  # the course-map lesson for this skill (it may not be written yet)
 
     @property
     def whole_test(self):
@@ -119,7 +120,7 @@ class FixtureProvider:
         """{code: SkillInfo}"""
         return {
             r["skill_id"]: SkillInfo(r["skill_id"], r["test"], r["section"], r["unit_id"], r["skill_title"],
-                                     is_whole_test=r["unit_id"] in WHOLE_TEST_UNITS)
+                                     is_whole_test=r["unit_id"] in WHOLE_TEST_UNITS, lesson_slug=r["lesson_slug"])
             for r in self._rows("course-map.csv")
         }
 
@@ -140,6 +141,25 @@ class FixtureProvider:
                 continue
             secondary = tuple(s for s in (r.get("secondary_skill_ids") or "").split(";") if s)
             out[r["question_slug"]] = (r["skill_id"], secondary[:2])
+        return out
+
+    @cached_property
+    def interactives(self):
+        """Every interactives.csv row: {"id", "kind", "name", "skills", "placements", "test", "status"}."""
+        return [
+            {"id": r["interactive_id"], "kind": r["kind"], "name": r["name"],
+             "skills": frozenset(x for x in r["skill_ids"].split(";") if x),
+             "placements": frozenset(x for x in r["placements"].split(";") if x), "test": r["test"], "status": r["status"]}
+            for r in self._rows("interactives.csv")
+        ]
+
+    @cached_property
+    def legacy_skills(self):
+        """{course-map code: [old learning.Skill slug, ...]} from skill-crosswalk.csv (legacy app skills whose
+        lessons and practice map onto the course-map skill)."""
+        out = {}
+        for r in self._rows("skill-crosswalk.csv"):
+            out.setdefault(r["new_skill_id"], []).append(r["old_skill_slug"])
         return out
 
     @cached_property
@@ -206,9 +226,22 @@ class DatabaseProvider:
         rows = Skill.objects.filter(code__isnull=False).select_related("domain").order_by("code")
         return {
             s.code: SkillInfo(s.code, s.test, s.section_code, (s.domain.code or "") if s.domain else "", s.name,
-                              is_whole_test=bool(s.is_whole_test or (s.domain and s.domain.is_whole_test)))
+                              is_whole_test=bool(s.is_whole_test or (s.domain and s.domain.is_whole_test)),
+                              lesson_slug=s.lesson_slug or "")
             for s in rows
         }
+
+    @cached_property
+    def legacy_skills(self):
+        """{course-map code: [legacy learning.Skill slug, ...]} from `Skill.map_skill` (apply_skill_crosswalk);
+        the crosswalk CSV if that hasn't run."""
+        from learning.models import Skill
+
+        out = {}
+        rows = Skill.objects.filter(map_skill__code__isnull=False).values_list("map_skill__code", "slug").order_by("slug")
+        for code, slug in rows:
+            out.setdefault(code, []).append(slug)
+        return out or FixtureProvider().legacy_skills
 
     @cached_property
     def _codes_by_id(self):
@@ -256,6 +289,10 @@ class DatabaseProvider:
     @cached_property
     def game_skills(self):
         return FixtureProvider().game_skills
+
+    @cached_property
+    def interactives(self):
+        return FixtureProvider().interactives  # no table for interactives.csv
 
     def question_tags(self, question):
         primary = self._codes_by_id.get(question.map_skill_id)
@@ -339,6 +376,18 @@ def est_seconds(tags, test, section):
     if tags is not None and tags.est_seconds:
         return tags.est_seconds
     return DEFAULT_SECONDS.get((test, section))
+
+
+def ready_interactives(code, kind=None, placement="practice"):
+    """Interactives that can be assigned for a skill: status `ready` (they report per-skill results), mapped to
+    the skill, with the placement. `needs_wiring` and planned ones are never returned."""
+    return [i for i in provider().interactives if i["status"] == "ready" and code in i["skills"]
+            and (kind is None or i["kind"] == kind) and placement in i["placements"]]
+
+
+def legacy_skills(code):
+    """Old learning.Skill slugs that map to a course-map skill (skill-crosswalk.csv; K0: Skill.map_skill)."""
+    return list(provider().legacy_skills.get(code, []))
 
 
 def game_skills(game):
