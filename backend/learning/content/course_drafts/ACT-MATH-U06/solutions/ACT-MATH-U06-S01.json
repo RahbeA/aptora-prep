@@ -1,0 +1,171 @@
+{
+  "unit_id": "ACT-MATH-U06",
+  "skill_id": "ACT-MATH-U06-S01",
+  "lesson_slug": "act-math-multi-step-word-problems",
+  "questions": [
+    {
+      "slug": "act-math-u06-s01-check-fuel",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "400/32 = 12.5 gallons; 12.5 x 3.50 = $43.75."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "400/32 = 12.5 gallons; 12.5(3.50) = $43.75."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u06-s01-check-tiles",
+      "key": [
+        "80"
+      ],
+      "solver_a": {
+        "answer": "80",
+        "work": "Floor 180 sq ft; tile 2.25 sq ft; 180/2.25 = 80 (8 by 10 tiles fit exactly)."
+      },
+      "solver_b": {
+        "answer": "80",
+        "work": "12/1.5 = 8 tiles by 15/1.5 = 10 tiles = 80 (180/2.25 = 80)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u06-s01-check-hours",
+      "key": {
+        "wrong_step": 2,
+        "fix": "An hour has 60 minutes, so 60 minutes is 60 / 60 = 1 hour.",
+        "trap": "arithmetic_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "60 minutes = 1 hour"
+        },
+        "work": "There are 60 minutes in an hour, so 60 minutes is 1 hour, not 0.6."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "60 minutes = 1 hour"
+        },
+        "work": "5 min/km and 60 minutes are correct; 60 minutes is 1 hour, not 0.6 hour."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u06-s01-check-order",
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "trap": "wrong_order"
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "Read the goal, compute gallons, multiply by price, then check units."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "Read the goal, compute gallons (miles / mpg), multiply by price, then check units."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u06-s01-mastery-paint",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "(240 - 21) x 2 = 438 sq ft; 438/100 = 4.38, so 5 cans must be bought."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Area = 240 - 21 = 219 sq ft; two coats = 438 sq ft; 438/100 = 4.38 so round up to 5 cans."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u06-s01-mastery-left",
+      "key": [
+        "70.65"
+      ],
+      "solver_a": {
+        "answer": "70.65",
+        "work": "150 - 13.50 - 18.75 = 117.75; she keeps 60%: 0.6 x 117.75 = 70.65."
+      },
+      "solver_b": {
+        "answer": "70.65",
+        "work": "Spent 3(4.50) + 18.75 = 32.25, leaving 117.75. Backpack is 40%, so she keeps 60%: 0.6(117.75) = 70.65."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u06-s01-mastery-teachers",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Now 900/18 = 50 teachers; needed 900/15 = 60; hire 10 more."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Now 900/18 = 50 teachers; need 900/15 = 60; hire 10."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u06-s01-mastery-train",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "210/60 = 3.5 h, plus 15 min = 3 h 45 min; 9:40 a.m. + 3:45 = 1:25 p.m."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Travel 210/60 = 3.5 h, plus 15 min = 3 h 45 min; 9:40 a.m. + 3:45 = 1:25 p.m."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u06-s01-mastery-punch",
+      "key": [
+        "15"
+      ],
+      "solver_a": {
+        "answer": "15",
+        "work": "Juice is 3/5 of the punch: (3/5)(25) = 15."
+      },
+      "solver_b": {
+        "answer": "15",
+        "work": "Juice is 3/5 of the punch: (3/5)(25) = 15 cups."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "unit_id": "BOTH-MATH-U06",
+  "skill_id": "BOTH-MATH-U06-S04",
+  "lesson_slug": "both-math-polynomial-and-simple-rational-functions-zeros-and-graphs",
+  "questions": [
+    {
+      "slug": "both-math-u06-s04-check-zeros",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Set each factor to zero: x = 0, x = -5, x = 3."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Setting each factor to 0 gives x = 0, -5, 3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s04-check-remainder",
+      "key": [
+        "16"
+      ],
+      "solver_a": {
+        "answer": "16",
+        "work": "Remainder theorem: p(2) = 2(8) - 4 + 4 = 16."
+      },
+      "solver_b": {
+        "answer": "16",
+        "work": "By the remainder theorem, p(2) = 16 - 4 + 4 = 16."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s04-check-spot",
+      "key": {
+        "wrong_step": 2,
+        "fix": "At x = 3 the denominator is 0, so f is undefined there. The only zero is x = -3.",
+        "trap": "extraneous_root"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "f is undefined at x = 3 (hole), so the only zero is x = -3."
+        },
+        "work": "Steps 0 and 1 are true statements about the numerator, but x = 3 also makes the denominator 0, so it is not in the domain and cannot be a zero."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "x = 3 is excluded from the domain (denominator 0), so the only zero is x = -3"
+        },
+        "work": "Factoring and the numerator's zeros are correct, but f is undefined at x = 3, which is a hole, not a zero."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s04-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "trap": "wrong_feature"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        "work": "Squared factor (even multiplicity) touches at x = 2. Single factor x + 1 crosses at x = -1. Denominator x - 5 gives an asymptote at x = 5. Odd degree with negative leading coefficient rises left and falls right."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        "work": "Even multiplicity touches at x = 2; single factor crosses at x = -1; x - 5 in the denominator gives asymptote x = 5; negative odd leading term rises left, falls right."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s04-mastery-factor",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Factor theorem: p(-3) = 0 means x - (-3) = x + 3 is a factor."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "By the factor theorem, p(-3) = 0 means x - (-3) = x + 3 is a factor."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s04-mastery-asym",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Denominator is zero at x = -4, and the numerator 2(-4)+1 = -7 is not zero there, so x = -4 is the vertical asymptote. y = 2 is the horizontal asymptote."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Denominator is 0 at x = -4 and the numerator is -7 there, so x = -4. y = 2 is the horizontal asymptote."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s04-mastery-touch",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "(x - 1)^2 has even multiplicity, so the graph touches at x = 1; x = -2 has odd multiplicity and crosses."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "(x - 1)^2 has even multiplicity, so the graph touches at x = 1; it crosses at x = -2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s04-mastery-k",
+      "key": [
+        "-1"
+      ],
+      "solver_a": {
+        "answer": "-1",
+        "work": "p(2) = 8 + 2k - 6 = 0, so 2k = -2 and k = -1."
+      },
+      "solver_b": {
+        "answer": "-1",
+        "work": "p(2) = 8 + 2k - 6 = 0, so k = -1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s04-mastery-end",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Even degree (4) with negative leading coefficient: both ends fall."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Even degree with negative leading coefficient: falls on both ends."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

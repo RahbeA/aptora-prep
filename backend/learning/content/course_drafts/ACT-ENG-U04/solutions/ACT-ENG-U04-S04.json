@@ -1,0 +1,199 @@
+{
+  "unit_id": "ACT-ENG-U04",
+  "skill_id": "ACT-ENG-U04-S04",
+  "lesson_slug": "act-eng-shifts-in-verb-voice-and-pronoun-person",
+  "questions": [
+    {
+      "slug": "act-eng-u04-s04-check-gym",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "The subject 'students' is third person plural, so 'they'."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "The sentence is about 'students' (third person), so the pronoun should be 'they'; 'you' shifts person."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u04-s04-check-tap-bakers",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "voice_shift"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Keep active voice to match 'The bakers mixed': 'they shaped the loaves'."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "The first clause is active ('The bakers mixed'); the second shifts to passive. Use active 'they shaped the loaves' to keep voice consistent. 'Opened' is fine."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u04-s04-check-shift-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "person_shift"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "we -> you is a person shift; planted -> was watered by him is a voice shift; the third has no shift."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "'If we study together, you remember more' shifts from we to you (person). 'Leo planted... it was watered by him' shifts from active to passive (voice). 'We packed... and left' has no shift."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u04-s04-check-scouts-spot",
+      "key": {
+        "wrong_step": 2,
+        "fix": "B: naming the doer doesn't fix the switch. Keep the voice active, as in the first half: \"they used it.\"",
+        "trap": "voice_shift"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "Switching from active to passive is a needless shift; use active 'they used it' (B)."
+        },
+        "work": "Steps 0 and 1 correctly identify the shift; a passive with 'by' is still wordy and inconsistent with the active first half."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "Switching from active to passive in the same sentence is an unneeded shift; use active 'they used it': B."
+        },
+        "work": "Steps 0 and 1 correctly label the voices. Step 2 is wrong: naming the doer with 'by' does not justify the shift; parallel active voice 'they used it' (B) is clearer and consistent."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u04-s04-mastery-visitors",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "'Visitors' is third person plural, so 'they are'."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "The subject is 'Visitors' (third person), so 'they are asked' keeps the person consistent; 'you' shifts person."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u04-s04-mastery-chef",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Keep active voice to match 'The chef chopped': 'and she stirred the soup'."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "The first clause is active ('The chef chopped'), so keep the second active: 'and she stirred the soup'. The passive version shifts voice."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u04-s04-mastery-we",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The sentence is in first person 'we'; keeping 'we' is consistent."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "The sentence is in first person ('we got lost'), so 'we had to ask' keeps it consistent."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u04-s04-mastery-campers",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "'Campers' is third person, so 'they will find'."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The subject is 'Campers' (third person), so 'they will find' is consistent; 'you' and 'we' shift person."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-eng-u04-s04-mastery-mural",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Active 'they painted it' matches 'Local artists designed'."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "'Local artists designed' is active, so the second clause should be active too: 'they painted it'."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
