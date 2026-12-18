@@ -336,3 +336,12 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · decision · — · Invented people quoted in news-style practice passages also carry the made-up-study note (orchestrator).
 - 2026-12-18 · decision · — · Stock official-test stem wording (e.g. 'the paragraph would primarily lose') is replaced with our own phrasing, same as the College Board stems (orchestrator).
 - 2026-12-18 · decision · — · Graph save cap is 3 × 200k chars + 4 KB (about 600 KB) so a valid 200k-character UTF-8 state is never refused (orchestrator).
+- 2026-12-18 · L2-drafts · #49 · Lesson and deck draft/published status: drafts hidden from students, tutor, saves and review; ops publishes a lesson with its own draft questions.
+- 2026-12-18 · KM-rec · #44 · Recommender: ranked next picks from knowledge, diagnostics and pacing.
+- 2026-12-18 · KM-plan · #47 · Daily plan v1 capped to the student's goal minutes, no cross-exam picks.
+- 2026-12-18 · KM-rec2 · #51 · One timed set per section, 90-day history window for picks.
+- 2026-12-18 · KM-feedback · #56 · Content feedback stats (knowledge_item_stats) with streaming, 12-report retention, CSV formula guard.
+- 2026-12-18 · KM-backfill · #57 · knowledge_backfill rebuilds student knowledge from history (students only, locked per user).
+- 2026-12-18 · KM-progress · #60 · Progress page: predicted ACT score card, habit buttons start timed sets.
+- 2026-12-18 · L6-tests · #85 · 32 property tests for BKT bounds, play caps, game ceiling and provider fallback.
+- 2026-12-18 · decision · — · Brand blue #3478F6 text on white (4.07:1) is left as is pending Rahbe; the accessibility spec reports it without failing (orchestrator).
