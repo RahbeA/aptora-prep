@@ -32,6 +32,7 @@ def export_data(user):
             "birth_month": profile.birth_month if profile else None, "birth_year": profile.birth_year if profile else None,
             "terms_accepted_at": _iso(profile.terms_accepted_at) if profile else None,
             "terms_version": profile.terms_version if profile else "",
+            "founding_100": bool(profile and profile.founding_100),
         },
         "signup_source": _signup_source(user),
         "notifications": [

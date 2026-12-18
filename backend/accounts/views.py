@@ -20,6 +20,7 @@ from analytics import track
 from . import serializers as s
 from .attribution import record_signup_source
 from .consent import ACCOUNT_CLOSED, accept_current_terms, accept_terms, under_13_response
+from .entitlements import match_waitlist
 from .emails import send_password_reset, send_verification_code
 from .models import EmailCode, Profile
 
@@ -98,6 +99,7 @@ class LoginView(AuthView):
         if not user or not user.is_active or not user.check_password(ser.validated_data["password"]):
             return Response({"detail": BAD_LOGIN}, status=status.HTTP_400_BAD_REQUEST)
         login(request, user, backend="django.contrib.auth.backends.ModelBackend")
+        match_waitlist(user)
         if not ser.validated_data["remember"]:
             request.session.set_expiry(0)  # Ends when the browser closes.
         return Response({"user": s.user_payload(user)})
@@ -201,6 +203,7 @@ class GoogleView(AuthView):
             return Response({"detail": "Admin accounts sign in at the admin console."}, status=status.HTTP_403_FORBIDDEN)
         GoogleIdentity.objects.filter(pk=identity.pk).update(last_used_at=timezone.now())
         login(request, user, backend="django.contrib.auth.backends.ModelBackend")
+        match_waitlist(user)
         return Response({"user": s.user_payload(user), "created": created},
                         status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)
 
@@ -316,6 +319,7 @@ class VerifyView(AuthView):
         latest.save(update_fields=["used"])
         profile.email_verified = True
         profile.save(update_fields=["email_verified"])
+        match_waitlist(request.user)
         return Response({"user": s.user_payload(request.user)})
 
 

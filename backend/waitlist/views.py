@@ -9,6 +9,7 @@ from rest_framework.views import APIView
 from accounts import attribution
 from analytics import track
 
+from .founding import assign as assign_founding
 from .models import WaitlistSignup
 from .notify import notify_new_signup
 from .serializers import WaitlistSignupSerializer
@@ -62,6 +63,7 @@ class WaitlistSignupView(APIView):
         # get_or_create is safe against double clicks thanks to the unique constraint.
         signup, created = WaitlistSignup.objects.get_or_create(email=email, defaults=fields)
         if created:
+            assign_founding()
             notify_new_signup(signup)
             # No account yet, so the first touch goes in props (never the name or email).
             track("waitlist_join", None, {

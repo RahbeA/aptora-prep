@@ -196,12 +196,50 @@ class NotifyTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTrue(WaitlistSignup.objects.filter(email="maya@example.com").exists())
 
-    def test_sends_through_resend(self):
-        with mock.patch("waitlist.notify.urllib.request.urlopen") as urlopen:
-            self.post()
-        request = urlopen.call_args.args[0]
-        self.assertEqual(request.full_url, "https://api.resend.com/emails")
-        self.assertEqual(request.headers["Authorization"], "Bearer test-key")
+    def test_team_alert_and_confirmation_go_through_django_mail(self):
+        from django.core import mail
+
+        self.post()
+        by_to = {tuple(m.to): m for m in mail.outbox}
+        self.assertEqual(set(by_to), {("team@example.com", "other@example.com"), ("maya@example.com",)})
+        confirm = by_to[("maya@example.com",)]
+        self.assertEqual(confirm.subject, "You're on the Aptora waitlist")
+        self.assertIn("Hi Maya", confirm.body)
+        self.assertIn("first 100 signups", confirm.body)  # the first row is a Founding 100 row
+        self.assertIn("You're on the list, Maya.", confirm.alternatives[0][0])
+
+    @override_settings(EMAIL_BACKEND="ops.mail.SwitchableBackend",
+                       EMAIL_BACKEND_REAL="django.core.mail.backends.locmem.EmailBackend")
+    def test_kill_switch_stops_both_emails(self):
+        from django.core import mail
+        from ops.models import SiteConfig
+
+        cfg = SiteConfig.objects.get_or_create(pk=1)[0]
+        cfg.email_enabled = False
+        cfg.save()
+        cache.clear()
+        response = self.post()
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(mail.outbox, [])
+
+    @override_settings(WAITLIST_NOTIFY_EMAILS=[])
+    def test_confirmation_is_sent_without_team_recipients(self):
+        from django.core import mail
+
+        self.post()
+        self.assertEqual([m.to for m in mail.outbox], [["maya@example.com"]])
+
+    def test_after_the_first_100_no_founding_line(self):
+        from django.core import mail
+
+        from .founding import assign
+
+        for i in range(100):
+            WaitlistSignup.objects.create(first_name="F", email=f"f{i}@example.com")
+        assign()
+        self.post()
+        confirm = next(m for m in mail.outbox if m.to == ["maya@example.com"])
+        self.assertNotIn("first 100", confirm.body)
 
     @override_settings(WAITLIST_NOTIFY_EMAILS=[])
     def test_no_recipients_no_email(self):
