@@ -399,7 +399,7 @@ Playwright suites exist but were not run: `main` `e2e/actillion.spec.ts`; `cours
 18. **No committed secrets found.**
     - Hits were a DEBUG-only fallback `SECRET_KEY` (`settings.py:18` on `main`, `:43` on `course-ui`), a build-only key in `Dockerfile:30`, and test-fixture passwords in test files.
     - No `.env` was ever committed.
-    - The untracked `.dev-test-accounts.txt` (local test logins) is **not gitignored** and could be committed by accident.
+    - The untracked `.dev-test-accounts.txt` (local test logins) is **not gitignored on `main`** and could be committed by accident there (`course-ui` has ignored it since edf1dd5; after F1 it is ignored everywhere).
 19. **Local working copy notes (not repo problems):**
     - Local `main` is 23 commits behind `origin/main`. I didn't pull.
     - During today's "run locally" step, before this audit was requested, I ran `migrate` from `main`, which applied `waitlist.0002_source_content` to the local `backend/db.sqlite3` (a `course-ui`-schema DB). `course-ui` doesn't know those two columns, so a waitlist insert from `course-ui` against this local DB could fail on NOT NULL. This is local only.
@@ -569,3 +569,6 @@ Lanes add one line here when they need a change in files another lane owns: `dat
 
 | Date | From | To | Request | Status |
 |---|---|---|---|---|
+| 2026-12-17 | Lane 0 (F1) | Lane 3 | `backend/waitlist/notify.py` posts to Resend directly and skips the ops email kill switch (`ops.mail.SwitchableBackend`): send through Django's mail backend. | Open |
+| 2026-12-17 | Lane 0 (F1 review) | Lane 4 | Canonical URLs lost main's trailing slash (`/actillion/`, `/diagnostics/math/` now canonicalize without it; both still 200). Pick one form and 301 the other in `spa_page`. | Open |
+| 2026-12-17 | Lane 0 (F1 review) | Rahbe / deploy | Confirm `SITE_URL` is set in Railway: the merged default is the apex `https://aptoraprep.com` (main's was `www`). | Open |
