@@ -73,7 +73,7 @@ function ProgressView({ d }: { d: ProgressData }) {
       {d.cards.length > 0 && (
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-3">
           {d.cards.map((c) => {
-            const meta = { best: ["Strongest area", TrendingUp, "text-green-600", "See skills", `${paths.skills}?course=${d.sections[0]?.course}`],
+            const meta = { best: ["Strongest area", TrendingUp, "text-green-600", "See skills", d.sections[0]?.course ? `${paths.skills}?course=${d.sections[0].course}` : paths.skills],
               focus: ["Focus next", Crosshair, "text-amber-600", "Practice it", paths.practice], new: ["Not started", CircleDashed, "text-slate", "Open courses", paths.courses] }[c.kind] as [string, typeof Flag, string, string, string];
             const [kicker, Icon, ink, cta, to] = meta;
             return (

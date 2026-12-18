@@ -110,6 +110,15 @@ class GraphBodyCapTests(TestCase):
         self.client.force_login(other)
         self.assertEqual(self.put(pk, {"question": qs[0]["id"], "graph": {"a": 1}}).status_code, 404)
 
+    def test_the_app_knows_the_too_big_message(self):
+        """DesmosCalculator shows the bar only for a 413 or this exact 400, not for time up or a closed section."""
+        from pathlib import Path
+
+        from django.conf import settings
+
+        tsx = Path(settings.BASE_DIR).parent / "frontend/src/components/learn/DesmosCalculator.tsx"
+        self.assertIn(f'GRAPH_TOO_BIG = "{act_runner.GraphTooBig.default_detail}"', tsx.read_text(encoding="utf-8"))
+
     def test_the_frame_shows_a_message_instead_of_dropping_a_big_graph(self):
         r = self.client.get("/api/learning/embed/desmos/")
         self.assertEqual(r.status_code, 200)
@@ -117,5 +126,5 @@ class GraphBodyCapTests(TestCase):
         js_text = self.client.get("/api/learning/embed/desmos.js").content.decode()
         self.assertIn("a new question's graph starts with no warning", js_text)  # hidden on load and switch
         js = self.client.get("/api/learning/embed/desmos.js").content.decode()
-        self.assertIn("if (st === undefined) return;", js)
-        self.assertIn('d.type === "refused"', js)  # the app's save was refused: show the bar  # too large: keep the last saved graph, don't clear it
+        self.assertIn("if (st === undefined) return;", js)  # too large: keep the last saved graph, don't clear it
+        self.assertIn('d.type === "refused"', js)  # the app's save was refused: show the bar
