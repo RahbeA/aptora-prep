@@ -1,0 +1,573 @@
+{
+  "slug": "both-math-interpreting-graphs-and-key-features-of-functions",
+  "title": "Interpreting graphs and key features of functions",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U06",
+  "skill_ids": [
+    "BOTH-MATH-U06-S07"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "graph",
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U06-S07-EXP-01",
+    "BOTH-MATH-U06-S07-DESMOS-01",
+    "BOTH-MATH-U06-S07-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The maximum value is an output, not an input.",
+      "code": "wrong_feature",
+      "body": "When a question asks for the maximum value of a function, it wants the highest y-value. The x-value where that happens is a different answer, and it's usually sitting among the choices.",
+      "wrong": [
+        {
+          "m": "f(x) = -(x - 2)² + 9"
+        },
+        {
+          "m": "maximum value = 2",
+          "note": "that's where the maximum happens"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "maximum value = 9, reached at x = 2",
+          "note": "the value is the output"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Value",
+          "d": "a y-value: the maximum, minimum, f(a)"
+        },
+        {
+          "t": "Location",
+          "d": "an x-value: where it happens, a zero, an interval"
+        },
+        {
+          "t": "Reread",
+          "d": "check which one the question asks for before you choose"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Every key feature is either an input or an output.",
+      "body": [
+        "**Intercepts:** x-intercepts (zeros) are where f(x) = 0. The y-intercept is f(0).",
+        "**Maximum and minimum:** the value is the y-coordinate of the highest or lowest point; the x-coordinate tells you where it happens.",
+        "**Increasing and decreasing:** described with x-intervals. A parabola that opens up decreases to the left of its vertex and increases to the right.",
+        "**Domain and range:** the domain is every allowed input; the range is every output the function actually reaches.",
+        "**Average rate of change** from x = a to x = b is (f(b) - f(a)) / (b - a), the slope between the two points."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Feature of f(x) = (x - 1)(x - 5)",
+            "Value"
+          ],
+          "rows": [
+            [
+              "zeros",
+              "x = 1 and x = 5"
+            ],
+            [
+              "y-intercept",
+              "f(0) = 5"
+            ],
+            [
+              "vertex (minimum)",
+              "(3, -4), so the minimum value is -4"
+            ],
+            [
+              "decreasing",
+              "x < 3"
+            ],
+            [
+              "range",
+              "y ≥ -4"
+            ]
+          ]
+        }
+      },
+      "aside": "In a word problem, attach units: \"the highest temperature\" is in degrees, but \"when\" it happens is in hours. The units tell you whether the answer is an input or an output."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Interpreting graphs and key features of functions",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S07-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Zeros: f(x) = 0. y-intercept: f(0).",
+        "Max and min values are outputs.",
+        "Increasing and decreasing are stated with x-intervals.",
+        "Range lists the outputs the graph reaches.",
+        "Average rate of change is the slope between two points."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A value, not a location.",
+      "setup": {
+        "quote": "A model rocket's height, in meters, t seconds after launch is h(t) = -5t² + 20t + 3. What is the rocket's maximum height, in meters?\nA. 2\nB. 3\nC. 63\nD. 23"
+      },
+      "steps": [
+        {
+          "t": "Vertex time.",
+          "m": "t = -20 / (2 x -5) = 2 seconds"
+        },
+        {
+          "t": "Height then.",
+          "m": "h(2) = -5(4) + 20(2) + 3 = -20 + 40 + 3 = 23"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A is when the maximum happens. B is the launch height. C treats -5(4) as +20."
+        },
+        {
+          "t": "Answer.",
+          "m": "D"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Average rate of change from values.",
+      "setup": {
+        "quote": "Some values of f are f(0) = 5, f(2) = 9, f(4) = 21 and f(6) = 41. What is the average rate of change of f from x = 2 to x = 6?\nA. 8\nB. 32\nC. 6\nD. 1/8"
+      },
+      "steps": [
+        {
+          "t": "Change in output.",
+          "m": "f(6) - f(2) = 41 - 9 = 32"
+        },
+        {
+          "t": "Change in input.",
+          "m": "6 - 2 = 4"
+        },
+        {
+          "t": "Divide.",
+          "m": "32 / 4 = 8"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "B stops before dividing. C uses x = 0 to 6. D divides the wrong way."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Find the turning point",
+      "prompt": "Graph f(x) = x³ - 6x² + 9x + 1 and click the local maximum, the highest point of the hump on the left.",
+      "expressions": [],
+      "viewport": {
+        "xmin": -2,
+        "xmax": 6,
+        "ymin": -4,
+        "ymax": 10
+      },
+      "steps": [
+        "Line 1: type f(x)=x^3-6x^2+9x+1.",
+        "Click the curve. Gray dots appear at the turning points and intercepts.",
+        "Click the dot at the top of the left hump and read its coordinates.",
+        "The y-coordinate is the local maximum value; the x-coordinate is where it happens."
+      ],
+      "check": {
+        "type": "point",
+        "answer": [
+          1,
+          5
+        ]
+      },
+      "when_faster": "Graphing is faster for turning points of cubics and other curves with no vertex formula; for a parabola, x = -b / 2a gives the vertex quicker."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Interpreting graphs and key features, the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S07-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type the function as given.",
+        "Click the curve to show turning points and intercepts.",
+        "Read the y-coordinate for a value and the x-coordinate for a location.",
+        "Zoom out if the graph runs off the screen."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Interpreting graphs and key features of functions: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S07-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "g(x) = |x - 2| - 3.",
+        "Vertex (2, -3): the minimum value is -3.",
+        "Decreasing for x < 2, increasing for x > 2.",
+        "Zeros: |x - 2| = 3, so x = -1 and x = 5. y-intercept: g(0) = -1."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s07-check-zeros"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s07-check-max"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s07-check-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s07-check-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Key features check",
+      "skills": [
+        "BOTH-MATH-U06-S07"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Interpreting graphs and key features of functions",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Zeros",
+              "d": "solve f(x) = 0",
+              "ex": "x² - 2x - 8: x = -2, 4"
+            },
+            {
+              "t": "y-intercept",
+              "d": "f(0)"
+            },
+            {
+              "t": "Max or min",
+              "d": "value = y; location = x",
+              "ex": "-(x - 2)² + 9: max 9 at x = 2"
+            },
+            {
+              "t": "Increasing or decreasing",
+              "d": "x-intervals, split at turning points"
+            },
+            {
+              "t": "Range",
+              "d": "outputs reached",
+              "ex": "|x - 4| + 2: y ≥ 2"
+            },
+            {
+              "t": "Average rate",
+              "d": "(f(b) - f(a)) / (b - a)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U06-S07",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u06-s07-check-zeros",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "What are the x-intercepts of the graph of f(x) = x² - 2x - 8 in the xy-plane?",
+      "choices": [
+        "(0, -8)",
+        "(-2, 0) and (4, 0)",
+        "(2, 0) and (-4, 0)",
+        "(1, -9)"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_feature",
+        "2": "sign_error",
+        "3": "wrong_feature"
+      },
+      "explanation": "x² - 2x - 8 = (x + 2)(x - 4), which is 0 at x = -2 and x = 4.",
+      "feedback": {
+        "0": "This is the y-intercept, f(0).",
+        "2": "The factor x + 2 gives x = -2, not 2.",
+        "3": "This is the vertex."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s07-check-max",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "What is the maximum value of g(x) = -2(x + 1)² + 7?",
+      "explanation": "The squared term is never positive after multiplying by -2, so g is largest when x + 1 = 0. The maximum value is 7, reached at x = -1.",
+      "spr_answers": [
+        "7"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s07-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "For a function f, f(1) = 4 and f(3) = 16. A student found the average rate of change of f from x = 1 to x = 3. Which step has the first mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "f(1) = 4, f(3) = 16"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Change in output.",
+            "m": "16 - 4 = 12"
+          },
+          {
+            "t": "Change in input.",
+            "m": "3 - 1 = 2"
+          },
+          {
+            "t": "Rate.",
+            "m": "2 / 12 = 1/6"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "Rate of change is output change over input change: 12 / 2 = 6.",
+        "trap": "formula_error"
+      },
+      "explanation": "Steps 0 and 1 are right. Step 2 divides the input change by the output change."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s07-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "For f(x) = (x + 1)(x - 7), match each feature to its value.",
+      "data": {
+        "left": [
+          "x-intercepts",
+          "y-intercept",
+          "vertex",
+          "axis of symmetry"
+        ],
+        "right": [
+          "(0, -7)",
+          "x = 3",
+          "(-1, 0) and (7, 0)",
+          "(3, -16)"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "trap": "wrong_feature"
+      },
+      "explanation": "Zeros at -1 and 7; f(0) = (1)(-7) = -7; the axis is halfway between the zeros, x = 3; f(3) = (4)(-4) = -16."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s07-mastery-decr",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "On which interval is f(x) = x² - 6x + 2 decreasing?",
+      "choices": [
+        "x < 3",
+        "x > 3",
+        "x < -7",
+        "y < -7"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "misread_trend",
+        "2": "wrong_feature",
+        "3": "wrong_axis"
+      },
+      "explanation": "The vertex is at x = -(-6) / 2 = 3. The parabola opens up, so f falls to the left of x = 3.",
+      "feedback": {
+        "1": "That's where the graph rises.",
+        "2": "-7 is the minimum value, f(3), not an x-value.",
+        "3": "Increasing and decreasing are described with x-values."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s07-mastery-range",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "What is the range of h(x) = |x - 4| + 2?",
+      "choices": [
+        "y ≥ 4",
+        "All real numbers",
+        "y ≥ 2",
+        "y ≤ 2"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_feature",
+        "1": "wrong_feature",
+        "3": "sign_error"
+      },
+      "explanation": "|x - 4| is never negative and is 0 at x = 4, so h(x) is never less than 2 and reaches every value from 2 up.",
+      "feedback": {
+        "0": "4 is where the minimum happens, not the minimum value.",
+        "1": "That's the domain; the outputs can't go below 2.",
+        "3": "The absolute value adds, so outputs are at least 2."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s07-mastery-rate",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "For p(x) = x² + 3x, what is the average rate of change of p from x = 1 to x = 5?",
+      "explanation": "p(1) = 4 and p(5) = 25 + 15 = 40. (40 - 4) / (5 - 1) = 36 / 4 = 9.",
+      "spr_answers": [
+        "9"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S07",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s07-mastery-when",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "On a spring day, the temperature T, in degrees Fahrenheit, h hours after 6:00 a.m. is modeled by T(h) = -0.5h² + 6h + 50 for 0 ≤ h ≤ 12. At what time does the model give the highest temperature?",
+      "choices": [
+        "6:00 a.m.",
+        "6:00 p.m.",
+        "68 hours after 6:00 a.m.",
+        "12:00 noon"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "misread_data",
+        "1": "wrong_feature",
+        "2": "wrong_feature"
+      },
+      "explanation": "The vertex is at h = -6 / (2 x -0.5) = 6, so the temperature peaks 6 hours after 6:00 a.m., at noon. The peak value is 68°F.",
+      "feedback": {
+        "0": "h = 6 means 6 hours after 6:00 a.m., not 6:00 itself.",
+        "1": "That's the end of the window, h = 12.",
+        "2": "68 is the highest temperature, an output, not a time."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S07",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u06-s07-mastery-sign",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "For f(x) = (x + 2)(x - 1)(x - 4), on which interval is f(x) > 0 for every x?",
+      "choices": [
+        "1 < x < 4",
+        "-2 < x < 1",
+        "x < -2",
+        "-4 < x < -1"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "sign_error",
+        "2": "sign_error",
+        "3": "sign_error"
+      },
+      "explanation": "The zeros are -2, 1 and 4. Test a point in each gap: f(0) = (2)(-1)(-4) = 8 > 0, so f is positive for -2 < x < 1. f(2) = (4)(1)(-2) < 0, and f(-3) = (-1)(-4)(-7) < 0.",
+      "feedback": {
+        "0": "f(2) = -8, so f is negative here.",
+        "2": "f(-3) = -28, so f is negative here.",
+        "3": "The zeros are -2, 1 and 4, not -4, -1 and 2."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Maximum value vs where",
+      "back": "The value is the y-coordinate; where is the x-coordinate."
+    },
+    {
+      "front": "Zeros of f",
+      "back": "x-values where f(x) = 0: the x-intercepts."
+    },
+    {
+      "front": "y-intercept",
+      "back": "f(0)"
+    },
+    {
+      "front": "Increasing or decreasing",
+      "back": "Stated with x-intervals."
+    },
+    {
+      "front": "Average rate of change",
+      "back": "(f(b) - f(a)) / (b - a)"
+    }
+  ]
+}
