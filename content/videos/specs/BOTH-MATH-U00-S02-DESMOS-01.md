@@ -28,8 +28,8 @@ BOTH-MATH-U00-S01 (video BOTH-MATH-U00-S01-DESMOS-01).
 - 0:00 Hook: the question on screen; Ace squares both sides on a whiteboard and circles two answers
 - 0:15 The idea: each side becomes its own graph; where they cross, the two sides are equal
 - 0:35 Keystrokes: type both sides, zoom out until you see the crossing
-- 1:20 Click the curve, click the gray dot, read (9, 4); the answer is x = 9
-- 1:45 Why only one crossing: x = 2 makes the left side 3 and the right side -3
+- 1:20 Click the curve, click the gray dot, read (6, 4); the answer is x = 6
+- 1:45 Why only one crossing: x = -1 makes the left side 3 and the right side -3
 - 2:10 By-hand check and the wrong choices
 - 2:40 Recap and practice prompt
 
@@ -43,46 +43,46 @@ BOTH-MATH-U00-S01 (video BOTH-MATH-U00-S01-DESMOS-01).
 ## Worked examples
 ### Worked example 1 (test level)
 On screen:
-What is the solution set of the equation sqrt(x + 7) = x - 5?
-A) {2}
-B) {9}
-C) {2, 9}
+What is the solution set of the equation sqrt(x + 10) = x - 2?
+A) {-1}
+B) {6}
+C) {-1, 6}
 D) There is no real solution.
 
 Steps:
-1. Line 1: y = sqrt(x + 7). Line 2: y = x - 5.
+1. Line 1: y = sqrt(x + 10). Line 2: y = x - 2.
 2. Zoom out until both graphs and their crossing are visible. There is exactly one crossing.
-3. Click either graph; a gray dot appears at the crossing. Click it: (9, 4).
-4. The solution is x = 9.
+3. Click either graph; a gray dot appears at the crossing. Click it: (6, 4).
+4. The solution is x = 6.
 
-Answer: B) {9}.
+Answer: B) {6}.
 
-By-hand check: square both sides: x + 7 = x^2 - 10x + 25, so x^2 - 11x + 18 = 0, so (x - 2)(x - 9) = 0, giving x = 2 or x = 9. Check x = 9: sqrt(16) = 4 and 9 - 5 = 4. Works. Check x = 2: sqrt(9) = 3 but 2 - 5 = -3. Fails, so 2 is extraneous.
+By-hand check: square both sides: x + 10 = x^2 - 4x + 4, so x^2 - 5x - 6 = 0, so (x + 1)(x - 6) = 0, giving x = -1 or x = 6. Check x = 6: sqrt(16) = 4 and 6 - 2 = 4. Works. Check x = -1: sqrt(9) = 3 but -1 - 2 = -3. Fails, so -1 is extraneous.
 
 Why the wrong choices are wrong:
-- A) {2}: 2 is the extraneous root; it makes the left side 3 and the right side -3.
-- C) {2, 9}: keeps both algebra answers without checking them.
-- D) No real solution: the graphs do cross, at (9, 4).
+- A) {-1}: -1 is the extraneous root; it makes the left side 3 and the right side -3.
+- C) {-1, 6}: keeps both algebra answers without checking them.
+- D) No real solution: the graphs do cross, at (6, 4).
 
 ## Traps to call out
-- `extraneous_root` at 1:45: choice C keeps x = 2, which does not check.
-- `wrong_quantity` at 1:20: reading the y-coordinate 4 instead of the x-coordinate 9.
+- `extraneous_root` at 1:45: choice C keeps x = -1, which does not check.
+- `wrong_quantity` at 1:20: reading the y-coordinate 4 instead of the x-coordinate 6.
 
 ## Visuals
-- 0:00 Question card. Ace at a whiteboard squares both sides, gets x = 2 and x = 9, circles both and looks proud.
-- 0:35 Desmos screen. Line 1 y = sqrt(x + 7) (a half-parabola shape starting at (-7, 0)); line 2 y = x - 5. Final window: x from -8 to 14, y from -6 to 8.
-- 1:20 Gray dot at (9, 4) with its label open. Big callout: "x = 9 is the answer. 4 is just the height."
-- 1:45 Vertical dashed guide at x = 2 with two markers: (2, 3) on the root curve and (2, -3) on the line, labeled "3 is not -3". Ace looks at the gap and erases the 2 from his whiteboard.
-- 2:10 By-hand factoring shown in three lines, check table for x = 2 and x = 9.
+- 0:00 Question card. Ace at a whiteboard squares both sides, gets x = -1 and x = 6, circles both and looks proud.
+- 0:35 Desmos screen. Line 1 y = sqrt(x + 10) (a half-parabola shape starting at (-10, 0)); line 2 y = x - 2. Final window: x from -11 to 10, y from -6 to 8.
+- 1:20 Gray dot at (6, 4) with its label open. Big callout: "x = 6 is the answer. 4 is just the height."
+- 1:45 Vertical dashed guide at x = -1 with two markers: (-1, 3) on the root curve and (-1, -3) on the line, labeled "3 is not -3". Ace looks at the gap and erases the -1 from his whiteboard.
+- 2:10 By-hand factoring shown in three lines, check table for x = -1 and x = 6.
 - Recap card: "Each side gets its own y =. Read x at every crossing."
 
 ## Desmos segment
-1. Line 1 type: `y=sqrt(x+7)`. Typing sqrt turns into a square root symbol; the x+7 goes under it. Press the right arrow to leave the root if anything follows.
-   Students see a curve starting at (-7, 0) and rising slowly to the right.
-2. Line 2 type: `y=x-5`. Students see a straight line with slope 1.
+1. Line 1 type: `y=sqrt(x+10)`. Typing sqrt turns into a square root symbol; the x+10 goes under it. Press the right arrow to leave the root if anything follows.
+   Students see a curve starting at (-10, 0) and rising slowly to the right.
+2. Line 2 type: `y=x-2`. Students see a straight line with slope 1.
 3. If the crossing is off screen, zoom out (scroll or use the minus button) or drag the graph until both are visible.
-4. Click the line. A gray dot appears where it crosses the curve (other gray dots may appear at intercepts). Click the dot: the label shows (9, 4).
-5. Point out that there is no second crossing anywhere, even zoomed out: the root curve stays at or above the x-axis, and the line is below the x-axis for x < 5.
+4. Click the line. A gray dot appears where it crosses the curve (other gray dots may appear at intercepts). Click the dot: the label shows (6, 4).
+5. Point out that there is no second crossing anywhere, even zoomed out: the root curve stays at or above the x-axis, and the line is below the x-axis for x < 2.
 
 ## Practice prompt
 What is the sum of all solutions to the equation |2x - 3| = 5?
