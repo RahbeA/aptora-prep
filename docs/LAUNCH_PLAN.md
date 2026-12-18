@@ -266,3 +266,11 @@ Merge only if the review passes and CI is green. Merge one PR at a time, oldest 
 - 2026-12-18 · decision · — · Video P4 holds strategy-unit UNIT videos, Playbook EXPs, and the idiom and paragraph-ordering videos; ACT Science stays P2 until Kentucky's test is confirmed (orchestrator).
 - 2026-12-18 · decision · — · The Kentucky preset shows "March 2027 (exact date TBC)" with no day countdown until Rahbe gives the date; Lane 4 may add `test_preset`, `current_score` and `school` to `StudyProfile` after K0 (orchestrator).
 - 2026-12-18 · decision · — · The predictor uses a predictive slip of 0.2× the BKT tracking slip, to be calibrated on spring 2027 Kentucky results (orchestrator).
+- 2026-12-18 · A1 · #17 · First-touch attribution on waitlist and signup (`aptora_ft` cookie, 30 days); hardened against malformed cookies so it can't lock anyone out of signup.
+- 2026-12-18 · N1-core · #19 · `track()` and `/api/events/` with an ops events page; PII stripped, anonymous events throttled, `purge_events`. Also F4 follow-ups: `unsafe-eval` removed site-wide (`csp_allow` per view), DB cache size, content validators in CI.
+- 2026-12-18 · K0 · #20 · Course map in the database: 51 units, 271 skills, 214 prerequisites, all 2,775 questions tagged, answers untouched; importers for the course map, crosswalk and video manifest.
+- 2026-12-18 · S2 · #27 · Home hub: daily goal ring and today's Actillion card on the dashboard.
+- 2026-12-18 · decision · — · Rahbe approved: production deploys from a pinned `production` branch with sign-ups closed until launch, and the Railway health-check and restart settings move to the dashboard before Jan 1 (Rahbe).
+- 2026-12-18 · decision · — · Games alone can't reach Mastered: game evidence is capped at p_known 0.90 (orchestrator).
+- 2026-12-18 · decision · — · Lesson difficulty 1-2 is easy, 3 medium, 4-5 hard; the `desmos` lesson step is rendered by Lane 2 (orchestrator).
+- 2026-12-18 · decision · — · No SAT full-length "Coming soon" teaser; SAT full-length tests aren't in launch scope (orchestrator).
