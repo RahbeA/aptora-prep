@@ -1,0 +1,724 @@
+{
+  "slug": "both-math-graph-transformations",
+  "title": "Graph transformations",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U06",
+  "skill_ids": [
+    "BOTH-MATH-U06-S06"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "graph",
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U06-S06-EXP-01",
+    "BOTH-MATH-U06-S06-DESMOS-01",
+    "BOTH-MATH-U06-S06-WALK-01",
+    "BOTH-MATH-U06-S06-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Inside the brackets, the shift goes the opposite way.",
+      "code": "wrong_direction",
+      "body": "A change inside f( ) moves the graph left or right, and the direction is the opposite of the sign you see. f(x - 3) moves the graph 3 to the right, because x has to be 3 bigger to give the same output.",
+      "wrong": [
+        {
+          "m": "g(x) = f(x - 3). Which way does the graph move?",
+          "note": "the question"
+        },
+        {
+          "m": "3 units left",
+          "note": "followed the minus sign"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "3 units right",
+          "note": "x - 3 = 0 when x = 3, so the old origin point now sits at x = 3"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Outside f( )",
+          "d": "moves up or down, the way the sign says"
+        },
+        {
+          "t": "Inside f( )",
+          "d": "moves left or right, opposite to the sign"
+        },
+        "-f(x) flips over the x-axis; f(-x) flips over the y-axis.",
+        "Check with one point: plug it in and see where it lands."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Every transformation moves points in a predictable way.",
+      "body": [
+        "**Up and down:** y = f(x) + k moves every point up k (down if k is negative). The point (a, b) goes to (a, b + k).",
+        "**Left and right:** y = f(x - h) moves every point right h. The point (a, b) goes to (a + h, b). So f(x + 2) moves the graph 2 to the left.",
+        "**Reflections:** y = -f(x) flips over the x-axis, so (a, b) goes to (a, -b). y = f(-x) flips over the y-axis, so (a, b) goes to (-a, b).",
+        "**Stretches:** y = c·f(x) multiplies every y-value by c. Vertex form y = a(x - h)^2 + k is just y = x^2 stretched by a, moved right h and up k, so its vertex is (h, k)."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "New graph",
+            "What happens",
+            "(2, 5) goes to"
+          ],
+          "rows": [
+            [
+              "f(x) - 4",
+              "down 4",
+              "(2, 1)"
+            ],
+            [
+              "f(x + 6)",
+              "left 6",
+              "(-4, 5)"
+            ],
+            [
+              "-f(x)",
+              "flip over the x-axis",
+              "(2, -5)"
+            ],
+            [
+              "3f(x)",
+              "vertical stretch by 3",
+              "(2, 15)"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** expect \"the graph of g is the graph of f shifted...\", a point that moves, or a vertex read from vertex form. On the SAT, graphing f and g together in Desmos shows the shift directly."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Graph transformations",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S06-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "f(x) + k: up k. f(x) - k: down k.",
+        "f(x - h): right h. f(x + h): left h.",
+        "-f(x) flips over the x-axis; f(-x) flips over the y-axis.",
+        "Vertex form a(x - h)^2 + k has its vertex at (h, k)."
+      ]
+    },
+    {
+      "kind": "sim",
+      "label": "Simulator",
+      "title": "Move the parabola",
+      "engine": "graph",
+      "prompt": "Change a, h and k in y = a(x - h)^2 + k and watch the parabola move.",
+      "config": {
+        "modes": [
+          "parabola"
+        ],
+        "start": {
+          "mode": "parabola",
+          "a": 1,
+          "h": 0,
+          "k": 0
+        },
+        "goals": [
+          {
+            "text": "Slide the parabola so its vertex is at (3, -2)",
+            "when": {
+              "through": [
+                3,
+                -2
+              ]
+            }
+          },
+          {
+            "text": "Flip it to open downward and pass through (0, 1)",
+            "when": {
+              "through": [
+                0,
+                1
+              ]
+            }
+          }
+        ],
+        "win": "h moves the parabola sideways, k moves it up and down, and a negative a flips it."
+      }
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Move the point, not the equation.",
+      "setup": {
+        "lines": [
+          "The point (1, 6) is on the graph of y = f(x). The function g is defined by g(x) = f(x + 4) - 2. Which point must be on the graph of g?",
+          "A. (5, 4)",
+          "B. (-3, 4)",
+          "C. (-3, 8)",
+          "D. (5, 8)"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Inside: + 4 moves the graph left 4.",
+          "m": "x: 1 - 4 = -3"
+        },
+        {
+          "t": "Outside: - 2 moves it down 2.",
+          "m": "y: 6 - 2 = 4"
+        },
+        {
+          "t": "Check.",
+          "m": "g(-3) = f(-3 + 4) - 2 = f(1) - 2 = 6 - 2 = 4"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A and D move right instead of left. C and D move up instead of down."
+        },
+        {
+          "t": "Answer",
+          "m": "B. (-3, 4)"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Order matters for a flip.",
+      "setup": {
+        "lines": [
+          "Start with the graph of y = x^2. Move it 3 units left, reflect it across the x-axis, and then move it 8 units up. Which equation describes the result?",
+          "A. y = -(x - 3)^2 + 8",
+          "B. y = -(x + 3)^2 - 8",
+          "C. y = (x + 3)^2 + 8",
+          "D. y = -(x + 3)^2 + 8"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Left 3.",
+          "m": "y = (x + 3)^2"
+        },
+        {
+          "t": "Reflect across the x-axis.",
+          "m": "y = -(x + 3)^2"
+        },
+        {
+          "t": "Up 8.",
+          "m": "y = -(x + 3)^2 + 8"
+        },
+        {
+          "t": "Check the vertex.",
+          "m": "(-3, 8), and the parabola opens down"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A shifts right. B reflects after moving up, which flips the 8 too. C forgets the reflection."
+        },
+        {
+          "t": "Answer",
+          "m": "D. y = -(x + 3)^2 + 8"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Graph transformations: the Desmos way",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S06-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type f(x)=x^3-4x, then g(x)=f(x-2)+1.",
+        "Desmos draws both graphs; g is f moved right 2 and up 1.",
+        "Type g(3) to get a value straight away: -2.",
+        "Use this whenever the question defines g in terms of f."
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "The Desmos way",
+      "prompt": "Let f(x) = x^3 - 4x and g(x) = f(x - 2) + 1. What is g(3)?",
+      "expressions": [
+        {
+          "latex": "f(x)=x^3-4x"
+        },
+        {
+          "latex": "g(x)=f(x-2)+1"
+        },
+        {
+          "latex": "g(3)"
+        }
+      ],
+      "viewport": {
+        "xmin": -6,
+        "xmax": 8,
+        "ymin": -10,
+        "ymax": 10
+      },
+      "steps": [
+        "Lines 1 and 2 define f and g exactly as written.",
+        "Line 3 evaluates g(3).",
+        "By hand: g(3) = f(1) + 1 = (1 - 4) + 1 = -2."
+      ],
+      "check": {
+        "type": "value",
+        "answer": -2
+      },
+      "when_faster": "Desmos is fastest when f is a messy formula; for a single point shift, moving the point by hand is quicker."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Graph transformations: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S06-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: (-2, 5) is on the graph of f. Where does it go on y = -f(x), and on y = f(-x)?",
+        "-f(x) changes the sign of y: (-2, -5).",
+        "f(-x) changes the sign of x: (2, 5).",
+        "Mixing these two up is the most common slip."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Graph transformations: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U06-S06-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: find the vertex of y = 3(x + 1)^2 - 4.",
+        "Rewrite as 3(x - (-1))^2 + (-4): h = -1, k = -4.",
+        "The vertex is (-1, -4); the 3 only makes it narrower.",
+        "(1, -4) is the sign trap."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s06-check-right"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s06-check-moves"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s06-check-vertex-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u06-s06-check-shift-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Graph transformations check",
+      "skills": [
+        "BOTH-MATH-U06-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Graph transformations",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "f(x) + k",
+              "d": "up k"
+            },
+            {
+              "t": "f(x - h)",
+              "d": "right h (opposite to the sign)"
+            },
+            {
+              "t": "-f(x)",
+              "d": "flip over the x-axis: (a, b) to (a, -b)"
+            },
+            {
+              "t": "f(-x)",
+              "d": "flip over the y-axis: (a, b) to (-a, b)"
+            },
+            {
+              "t": "c·f(x)",
+              "d": "y-values times c"
+            },
+            {
+              "t": "a(x - h)^2 + k",
+              "d": "vertex (h, k)",
+              "ex": "3(x + 1)^2 - 4 has vertex (-1, -4)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U06-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s06-check-right",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "The graph of g is the graph of y = f(x) shifted 5 units to the right. Which equation defines g?",
+      "choices": [
+        "g(x) = f(x - 5)",
+        "g(x) = f(x + 5)",
+        "g(x) = f(x) + 5",
+        "g(x) = f(x) - 5"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_direction",
+        "2": "wrong_axis",
+        "3": "wrong_axis"
+      },
+      "feedback": {
+        "1": "f(x + 5) moves the graph left. Right uses x - 5.",
+        "2": "Adding outside f moves the graph up, not right.",
+        "3": "Subtracting outside f moves the graph down."
+      },
+      "explanation": "A shift right by 5 replaces x with x - 5: g(x) = f(x - 5)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s06-check-moves",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each new graph to what happens to the graph of y = f(x).",
+      "data": {
+        "left": [
+          "y = f(x) + 3",
+          "y = f(x + 3)",
+          "y = -f(x)",
+          "y = f(-x)"
+        ],
+        "right": [
+          "flip over the x-axis",
+          "right 3",
+          "up 3",
+          "flip over the y-axis",
+          "left 3"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "explanation": "Outside + 3 moves up. Inside + 3 moves left. A minus outside flips over the x-axis; a minus on x flips over the y-axis."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s06-check-vertex-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "The vertex of y = (x - 4)^2 + 9 is ",
+          "(-4, 9)",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "(-4, 9)",
+            "(4, -9)",
+            "(4, 9)"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "sign_error"
+      },
+      "explanation": "In a(x - h)^2 + k the vertex is (h, k). Here h = 4 and k = 9, so the vertex is (4, 9)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s06-check-shift-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "(6, 1) is on the graph of f. Which point is on the graph of g(x) = f(x + 2)?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Which way does f(x + 2) move the graph?",
+            "m": "left 2"
+          },
+          {
+            "t": "Move the point.",
+            "m": "(6 + 2, 1) = (8, 1)"
+          },
+          {
+            "t": "Answer",
+            "m": "(8, 1)"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Moving left subtracts from x: (6 - 2, 1) = (4, 1)",
+        "trap": "wrong_direction"
+      },
+      "explanation": "Step 0 is right: the graph moves left 2. But then the x-coordinate goes down by 2, giving (4, 1). Check: g(4) = f(6) = 1."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s06-mastery-vertex-shift",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Let f(x) = (x - 2)^2 + 3. The graph of g is the graph of f shifted 6 units left and 2 units down. What is the vertex of g?",
+      "choices": [
+        "(8, 1)",
+        "(-4, 5)",
+        "(-4, 1)",
+        "(8, 5)"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_direction",
+        "1": "sign_error",
+        "3": "wrong_direction"
+      },
+      "feedback": {
+        "0": "Left 6 subtracts 6 from x: 2 - 6 = -4.",
+        "1": "Down 2 subtracts 2 from y: 3 - 2 = 1.",
+        "3": "Both shifts went the wrong way."
+      },
+      "explanation": "f has vertex (2, 3). Left 6 and down 2 give (-4, 1)."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s06-mastery-flip-then-up",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The point (3, -4) is on the graph of y = f(x). Which point must be on the graph of y = -f(x) + 2?",
+      "choices": [
+        "(3, 2)",
+        "(3, 6)",
+        "(-3, -2)",
+        "(3, -6)"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_order",
+        "2": "wrong_axis",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "That adds 2 before flipping. Flip first: -(-4) = 4, then add 2.",
+        "2": "-f(x) changes y, not x.",
+        "3": "-f(3) = -(-4) = 4, not -4."
+      },
+      "explanation": "-f(3) + 2 = -(-4) + 2 = 6, so (3, 6) is on the graph."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s06-mastery-stretch",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The graph of y = |x| is stretched vertically by a factor of 3 and then shifted 2 units up. Which point is on the new graph?",
+      "choices": [
+        "(-2, 12)",
+        "(2, 4)",
+        "(-2, -4)",
+        "(-2, 8)"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_order",
+        "1": "partial_step",
+        "2": "absolute_value_error"
+      },
+      "feedback": {
+        "0": "That shifts up before stretching: 3(|x| + 2). The new graph is 3|x| + 2.",
+        "1": "That skips the stretch: |2| + 2 = 4.",
+        "2": "|-2| is 2, so 3|-2| + 2 = 8."
+      },
+      "explanation": "The new graph is y = 3|x| + 2. At x = -2: 3(2) + 2 = 8."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s06-mastery-intercepts",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "The graph of y = f(x) crosses the x-axis only at x = -1 and x = 5. Where does the graph of y = f(x - 3) cross the x-axis?",
+      "choices": [
+        "x = 2 and x = 8",
+        "x = -4 and x = 2",
+        "x = -1 and x = 5",
+        "x = -3 and x = 15"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_direction",
+        "2": "partial_step",
+        "3": "wrong_operation"
+      },
+      "feedback": {
+        "1": "f(x - 3) moves the graph right 3, so add 3.",
+        "2": "A sideways shift moves the x-intercepts too.",
+        "3": "A shift adds 3; it doesn't multiply by 3."
+      },
+      "explanation": "The graph moves right 3, so each x-intercept goes up by 3: 2 and 8."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s06-mastery-zeros-vertex",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "The graph of y = 2(x + 1)^2 - 8 crosses the x-axis at two points. What is the distance between them?",
+      "choices": [
+        "2",
+        "8",
+        "4",
+        "6"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "wrong_quantity",
+        "3": "arithmetic_error"
+      },
+      "feedback": {
+        "0": "2 is the distance from the axis x = -1 to each crossing. There are two.",
+        "1": "8 is how far the vertex sits below the axis.",
+        "3": "(x + 1)^2 = 4 gives x = 1 or x = -3."
+      },
+      "explanation": "2(x + 1)^2 = 8, so (x + 1)^2 = 4 and x + 1 = 2 or -2. The crossings are x = 1 and x = -3, 4 apart."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s06-mastery-table",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "A function f has f(-1) = 7, f(0) = 3, f(1) = -2 and f(2) = 0. The function g is defined by g(x) = f(x + 1) - 4. What is g(0)?",
+      "choices": [
+        "-1",
+        "-6",
+        "3",
+        "2"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_step",
+        "2": "wrong_direction",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "That uses f(0). g(0) = f(0 + 1) - 4 = f(1) - 4.",
+        "2": "That uses f(-1). The input is 0 + 1 = 1.",
+        "3": "f(1) - 4 = -2 - 4 = -6."
+      },
+      "explanation": "g(0) = f(1) - 4 = -2 - 4 = -6."
+    },
+    {
+      "skill_id": "BOTH-MATH-U06-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u06-s06-mastery-shift-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Let f(x) = x^2 + 11 and g(x) = f(x - 4). What is g(1)?",
+      "spr_answers": [
+        "20"
+      ],
+      "explanation": "g(1) = f(1 - 4) = f(-3) = 9 + 11 = 20."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "f(x + 7) moves the graph which way?",
+      "back": "Left 7"
+    },
+    {
+      "front": "f(x) - 2 moves the graph which way?",
+      "back": "Down 2"
+    },
+    {
+      "front": "(4, 1) on f. Point on -f(x)?",
+      "back": "(4, -1)"
+    },
+    {
+      "front": "(4, 1) on f. Point on f(-x)?",
+      "back": "(-4, 1)"
+    },
+    {
+      "front": "Vertex of y = (x - 6)^2 - 1?",
+      "back": "(6, -1)"
+    }
+  ]
+}

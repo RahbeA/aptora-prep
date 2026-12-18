@@ -1,0 +1,612 @@
+{
+  "slug": "both-math-rational-exponents-and-radicals",
+  "title": "Rational exponents and radicals",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U04",
+  "skill_ids": [
+    "BOTH-MATH-U04-S05"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-exponent-lab"
+  ],
+  "videos": [
+    "BOTH-MATH-U04-S05-EXP-01",
+    "BOTH-MATH-U04-S05-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A fraction exponent is a root and a power, not a multiplication.",
+      "code": "exponent_rule",
+      "body": "In a^(m/n), the bottom number n is the root and the top number m is the power. Students who multiply the base by the fraction get a number that is usually one of the choices.",
+      "wrong": [
+        {
+          "m": "What is 81^(3/4)?",
+          "note": "the question"
+        },
+        {
+          "m": "81 × 3/4 = 60.75",
+          "note": "multiplied by the exponent"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "The 4th root of 81 is 3, and 3^3 = 27",
+          "note": "root first, then power"
+        }
+      ],
+      "fix": [
+        {
+          "t": "a^(1/n)",
+          "d": "the nth root of a"
+        },
+        {
+          "t": "a^(m/n)",
+          "d": "(nth root of a)^m"
+        },
+        "Take the root first when it keeps the numbers small.",
+        "A negative exponent means 1 over the positive power."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Roots are exponents in disguise.",
+      "body": [
+        "**Unit fractions:** a^(1/2) = √a, a^(1/3) = ∛a, and in general a^(1/n) is the nth root of a.",
+        "**Other fractions:** a^(m/n) = (nth root of a)^m. 8^(5/3) = 2^5 = 32. The order doesn't change the answer, but rooting first keeps numbers small.",
+        "**Same rules as whole exponents:** multiply powers by adding exponents, divide by subtracting, raise a power to a power by multiplying. √x · ∛x = x^(1/2 + 1/3) = x^(5/6).",
+        "**Simplifying radicals:** pull out perfect-square factors. √112 = √(16 · 7) = 4√7. Only like radicals add: 2√7 + 4√7 = 6√7, but √2 + √7 doesn't combine."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Expression",
+            "As a root",
+            "Value"
+          ],
+          "rows": [
+            [
+              "121^(1/2)",
+              "√121",
+              "11"
+            ],
+            [
+              "8^(5/3)",
+              "(∛8)^5",
+              "32"
+            ],
+            [
+              "25^(-3/2)",
+              "1 / (√25)^3",
+              "1/125"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** expect \"which expression is equivalent\" with radicals and fraction exponents, and numeric values like 32^(3/5). Rewriting every root as a fraction exponent first makes the rules easy to apply."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Rational exponents and radicals",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U04-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "a^(1/n) is the nth root of a.",
+        "a^(m/n): the bottom is the root, the top is the power.",
+        "Exponent rules still apply: add, subtract, multiply exponents.",
+        "Simplify radicals by pulling out perfect squares."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Root first, then power.",
+      "setup": {
+        "lines": [
+          "What is the value of 32^(2/5)?",
+          "A. 4",
+          "B. 12.8",
+          "C. 64",
+          "D. 2"
+        ]
+      },
+      "steps": [
+        {
+          "t": "The bottom number is the root.",
+          "m": "fifth root of 32 = 2, since 2^5 = 32"
+        },
+        {
+          "t": "The top number is the power.",
+          "m": "2^2 = 4"
+        },
+        {
+          "t": "Check.",
+          "m": "4^5 = 1,024 = 32^2, so 4 = 32^(2/5)"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B multiplies 32 by 2/5. C squares 32 and halves it. D stops after the root."
+        },
+        {
+          "t": "Answer",
+          "m": "A. 4"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Rewrite the roots as exponents.",
+      "setup": {
+        "lines": [
+          "For x > 0, which expression is equivalent to √(x^3) · ∛x?",
+          "A. x^(11/6)",
+          "B. x^(4/5)",
+          "C. x^(1/2)",
+          "D. x^4"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Rewrite each root.",
+          "m": "√(x^3) = x^(3/2) and ∛x = x^(1/3)"
+        },
+        {
+          "t": "Multiplying powers adds exponents.",
+          "m": "3/2 + 1/3 = 9/6 + 2/6 = 11/6"
+        },
+        {
+          "t": "Result.",
+          "m": "x^(11/6)"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B adds the tops and the bottoms. C subtracts. D adds the powers and ignores the roots."
+        },
+        {
+          "t": "Answer",
+          "m": "A. x^(11/6)"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Rational exponents and radicals: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U04-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: for x > 0, simplify √(12x^5).",
+        "Split off perfect squares: 12x^5 = (4x^4)(3x).",
+        "√(4x^4) = 2x^2, so √(12x^5) = 2x^2√(3x).",
+        "Leaving x^5 as x^(5/2) is also right; the trap is writing 2x^5√3, which takes the root of only the 12."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s05-check-cube-root"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s05-check-values"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s05-check-root-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u04-s05-check-negative-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Rational exponents check",
+      "skills": [
+        "BOTH-MATH-U04-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Rational exponents and radicals",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "a^(1/n)",
+              "d": "nth root of a"
+            },
+            {
+              "t": "a^(m/n)",
+              "d": "(nth root of a)^m",
+              "ex": "8^(5/3) = 2^5 = 32"
+            },
+            {
+              "t": "a^(-n)",
+              "d": "1 / a^n"
+            },
+            {
+              "t": "Multiply / divide",
+              "d": "add / subtract exponents"
+            },
+            {
+              "t": "Power of a power",
+              "d": "multiply exponents"
+            },
+            {
+              "t": "Simplify √",
+              "d": "pull out perfect squares: √112 = 4√7"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U04-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s05-check-cube-root",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 25,
+      "prompt": "What is the value of 125^(1/3)?",
+      "choices": [
+        "41.67",
+        "5",
+        "375",
+        "25"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_operation",
+        "2": "wrong_operation",
+        "3": "exponent_rule"
+      },
+      "feedback": {
+        "0": "That divides by 3. The exponent 1/3 means the cube root.",
+        "2": "That multiplies by 3.",
+        "3": "25 squared is 625, not 125. The cube root of 125 is 5."
+      },
+      "explanation": "125^(1/3) is the cube root of 125, which is 5 because 5^3 = 125."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s05-check-values",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each expression to its value.",
+      "data": {
+        "left": [
+          "196^(1/2)",
+          "8^(2/3)",
+          "4^(-1/2)",
+          "1,000^(2/3)"
+        ],
+        "right": [
+          "1/2",
+          "100",
+          "14",
+          "-2",
+          "4"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "explanation": "√196 = 14. (∛8)^2 = 4. 4^(-1/2) = 1/√4 = 1/2. (∛1,000)^2 = 10^2 = 100. A negative exponent never makes the value negative."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s05-check-root-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "√(64x^6) simplifies to ",
+          "64x^3",
+          " for x ≥ 0."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "64x^3",
+            "8x^6",
+            "8x^3"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "radical_error"
+      },
+      "explanation": "The square root applies to both factors: √64 = 8 and √(x^6) = x^3, so the result is 8x^3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s05-check-negative-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Write x^(-3/2) using a radical, for x > 0."
+          ]
+        },
+        "steps": [
+          {
+            "t": "A negative exponent means a reciprocal.",
+            "m": "1 / x^(3/2)"
+          },
+          {
+            "t": "Rewrite the fraction exponent.",
+            "m": "1 / ∛(x^2)"
+          },
+          {
+            "t": "Answer",
+            "m": "1 / ∛(x^2)"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "The bottom number 2 is the root and the top number 3 is the power: 1 / √(x^3)",
+        "trap": "exponent_rule"
+      },
+      "explanation": "The student swapped the root and the power. x^(3/2) is the square root of x^3."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s05-mastery-solve",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "For x > 0, x^(2/3) = 9. Find x.",
+      "choices": [
+        "6",
+        "13.5",
+        "729",
+        "27"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_operation",
+        "1": "wrong_operation",
+        "2": "exponent_rule"
+      },
+      "feedback": {
+        "0": "That multiplies 9 by 2/3. Undo the exponent by raising to 3/2.",
+        "1": "That multiplies 9 by 3/2. Raise 9 to the 3/2 power instead.",
+        "2": "That cubes 9 but skips the square root: 9^(3/2) = (√9)^3."
+      },
+      "explanation": "Raise both sides to the 3/2 power: x = 9^(3/2) = (√9)^3 = 27."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s05-mastery-power",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "For a > 0 and b > 0, which expression is equivalent to (a^(1/2) b^(-3))^4?",
+      "choices": [
+        "a^2 / b^12",
+        "a^2 b^12",
+        "a^(9/2) / b",
+        "4a^(1/2) / b^12"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "2": "exponent_rule",
+        "3": "exponent_rule"
+      },
+      "feedback": {
+        "1": "b^(-12) is 1 / b^12, so b goes in the denominator.",
+        "2": "A power of a power multiplies exponents; it doesn't add them.",
+        "3": "The 4th power applies to the exponent of a, not as a coefficient."
+      },
+      "explanation": "(a^(1/2))^4 = a^2 and (b^(-3))^4 = b^(-12) = 1 / b^12."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s05-mastery-simplify",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "If √245 = a√5, where a is a positive integer, what is the value of a?",
+      "choices": [
+        "49",
+        "24.5",
+        "5",
+        "7"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "radical_error",
+        "1": "wrong_operation",
+        "2": "wrong_part"
+      },
+      "feedback": {
+        "0": "49 is the perfect square inside. Its square root, 7, comes out.",
+        "1": "245 / 10 isn't a square-root step. 245 = 49 × 5.",
+        "2": "The 5 stays under the root. a is the square root of 49, which is 7."
+      },
+      "explanation": "245 = 49 × 5, so √245 = 7√5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s05-mastery-divide",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "For x > 0, which expression is equivalent to ∜(x^6) / √x?",
+      "choices": [
+        "x^3",
+        "x^2",
+        "x",
+        "x^(5/2)"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_operation",
+        "1": "sign_error",
+        "3": "radical_error"
+      },
+      "feedback": {
+        "0": "Dividing powers subtracts exponents: 3/2 - 1/2, not 3/2 ÷ 1/2.",
+        "1": "That adds the exponents. Division subtracts them.",
+        "3": "∜(x^6) is x^(6/4) = x^(3/2), not x^3."
+      },
+      "explanation": "∜(x^6) = x^(3/2) and √x = x^(1/2). x^(3/2 - 1/2) = x^1 = x."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s05-mastery-same-base",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "If 2^(x/3) = 8^(1/2), what is the value of x?",
+      "choices": [
+        "4.5",
+        "1.5",
+        "0.5",
+        "12"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "partial_step",
+        "2": "wrong_operation",
+        "3": "exponent_rule"
+      },
+      "feedback": {
+        "1": "1.5 is x/3. Multiply by 3.",
+        "2": "x/3 = 3/2 means x = 3 × 3/2, not 3/2 ÷ 3.",
+        "3": "8^(1/2) is 2^(3/2), not 2^4."
+      },
+      "explanation": "8^(1/2) = (2^3)^(1/2) = 2^(3/2). So x/3 = 3/2 and x = 4.5."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s05-mastery-negative",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "What is the value of 27^(-2/3)?",
+      "choices": [
+        "-18",
+        "1/9",
+        "-9",
+        "9"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_operation",
+        "2": "sign_error",
+        "3": "sign_error"
+      },
+      "feedback": {
+        "0": "That multiplies 27 by -2/3. The exponent means a root, a power and a reciprocal.",
+        "2": "A negative exponent gives a reciprocal, not a negative number.",
+        "3": "27^(2/3) = 9, but the negative exponent flips it to 1/9."
+      },
+      "explanation": "27^(2/3) = (∛27)^2 = 9, so 27^(-2/3) = 1/9."
+    },
+    {
+      "skill_id": "BOTH-MATH-U04-S05",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u04-s05-mastery-value-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "What is the value of 64^(5/6)?",
+      "spr_answers": [
+        "32"
+      ],
+      "explanation": "The sixth root of 64 is 2, and 2^5 = 32."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "16^(1/2)?",
+      "back": "4"
+    },
+    {
+      "front": "x^(1/3) as a radical?",
+      "back": "∛x"
+    },
+    {
+      "front": "9^(-1/2)?",
+      "back": "1/3"
+    },
+    {
+      "front": "√75 simplified?",
+      "back": "5√3"
+    },
+    {
+      "front": "x^(1/2) · x^(1/4)?",
+      "back": "x^(3/4)"
+    }
+  ]
+}

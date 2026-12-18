@@ -1,0 +1,619 @@
+{
+  "slug": "both-math-rates-and-unit-rates",
+  "title": "Rates and unit rates",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U07",
+  "skill_ids": [
+    "BOTH-MATH-U07-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-word-problem-builder"
+  ],
+  "videos": [
+    "BOTH-MATH-U07-S02-EXP-01",
+    "BOTH-MATH-U07-S02-WALK-01",
+    "BOTH-MATH-U07-S02-WALK-02"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Compare price per unit, not total price.",
+      "code": "wrong_comparison",
+      "body": "When two packages differ in size, the cheaper total isn't always the better deal. Divide each price by its amount to get the price of one unit, then compare.",
+      "wrong": [
+        {
+          "m": "Jar A: 18 ounces for $4.50. Jar B: 24 ounces for $5.76. Which costs less per ounce?",
+          "note": "the question"
+        },
+        {
+          "m": "Jar A, because $4.50 is less than $5.76",
+          "note": "compared totals"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "A: 4.50 / 18 = $0.25 per ounce. B: 5.76 / 24 = $0.24 per ounce. Jar B.",
+          "note": "compared unit prices"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Unit rate",
+          "d": "the amount for exactly 1 unit"
+        },
+        "Price per item = price / number of items.",
+        "Write units on every number; they tell you what to divide.",
+        "Same units on both sides before you compare."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "A rate compares two different units; a unit rate makes the second one equal to 1.",
+      "body": [
+        "**Unit rate:** divide. 210 miles in 3.5 hours is 210 / 3.5 = 60 miles per hour.",
+        "**Using a rate:** amount = rate × time. At 60 miles per hour, 2.25 hours covers 135 miles. To find the time, divide: time = amount / rate.",
+        "**Converting units:** multiply by fractions equal to 1, like (60 minutes / 1 hour), arranged so the unwanted units cancel.",
+        "**Working together:** add the rates, not the times. If one pump fills 1/18 of a tank per hour and another fills 1/9, together they fill 1/18 + 2/18 = 1/6 per hour, so 6 hours."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Situation",
+            "Unit rate"
+          ],
+          "rows": [
+            [
+              "$13.80 for 6 pounds",
+              "$2.30 per pound"
+            ],
+            [
+              "1,200 words in 25 minutes",
+              "48 words per minute"
+            ],
+            [
+              "45 miles in 1.5 hours",
+              "30 miles per hour"
+            ]
+          ]
+        }
+      },
+      "aside": "**On the ACT / On the SAT:** rates show up as unit prices, speeds, unit conversions and work problems. The SAT often adds a unit change (minutes to hours, centimeters to meters) in the middle of the question."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Rates and unit rates",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U07-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "A unit rate is the amount for 1 unit: divide.",
+        "Amount = rate × time; time = amount / rate.",
+        "Convert units by multiplying by fractions equal to 1.",
+        "Working together: add the rates."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Find the unit rate, then scale.",
+      "setup": {
+        "lines": [
+          "A cyclist rides 39 miles in 2.5 hours. At this rate, how many miles will the cyclist ride in 4 hours?",
+          "A. 62.4",
+          "B. 41.5",
+          "C. 24.4",
+          "D. 97.5"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Unit rate.",
+          "m": "39 / 2.5 = 15.6 miles per hour"
+        },
+        {
+          "t": "Scale to 4 hours.",
+          "m": "15.6 × 4 = 62.4 miles"
+        },
+        {
+          "t": "Check.",
+          "m": "4 hours is 1.6 times 2.5 hours, and 39 × 1.6 = 62.4"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "B adds 2.5 to 39. C scales the wrong way (39 × 2.5 / 4). D multiplies 39 by 2.5."
+        },
+        {
+          "t": "Answer",
+          "m": "A. 62.4"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Chain the unit conversions.",
+      "setup": {
+        "lines": [
+          "A faucet leaks 3 milliliters every 20 seconds. At this rate, how many liters does it leak in one day? (1 liter = 1,000 milliliters)",
+          "A. 0.216",
+          "B. 12.96",
+          "C. 1.296",
+          "D. 129.6"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Per second.",
+          "m": "3 / 20 = 0.15 milliliters per second"
+        },
+        {
+          "t": "Seconds in a day.",
+          "m": "60 × 60 × 24 = 86,400"
+        },
+        {
+          "t": "Per day.",
+          "m": "0.15 × 86,400 = 12,960 milliliters"
+        },
+        {
+          "t": "To liters.",
+          "m": "12,960 / 1,000 = 12.96 liters"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "A uses minutes as if they were seconds. C and D slip a decimal place."
+        },
+        {
+          "t": "Answer",
+          "m": "B. 12.96"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Rates and unit rates: worked problem 1",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U07-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a recipe uses 2.5 cups of flour for 30 cookies. How much flour for 72 cookies?",
+        "Flour per cookie: 2.5 / 30 = 1/12 cup.",
+        "72 × 1/12 = 6 cups.",
+        "Or scale: 72 / 30 = 2.4, and 2.5 × 2.4 = 6. Adding 42 to anything is the trap."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Rates and unit rates: worked problem 2",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U07-S02-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: hose A fills a pond in 18 hours and hose B in 9 hours. How long with both?",
+        "Rates: 1/18 and 1/9 of the pond per hour.",
+        "Together: 1/18 + 2/18 = 3/18 = 1/6 per hour, so 6 hours.",
+        "Averaging the times (13.5 hours) is the trap: two hoses must be faster than either one alone."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u07-s02-check-mpg"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u07-s02-check-unit-rates"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u07-s02-check-typing-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u07-s02-check-convert-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Rates check",
+      "skills": [
+        "BOTH-MATH-U07-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Rates and unit rates",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Unit rate",
+              "d": "divide: amount / units",
+              "ex": "210 miles / 3.5 hours = 60 mph"
+            },
+            {
+              "t": "Amount",
+              "d": "rate × time"
+            },
+            {
+              "t": "Time",
+              "d": "amount / rate"
+            },
+            {
+              "t": "Convert",
+              "d": "multiply by fractions equal to 1 so units cancel"
+            },
+            {
+              "t": "Best buy",
+              "d": "compare price per unit"
+            },
+            {
+              "t": "Together",
+              "d": "add the rates, then divide"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U07-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s02-check-mpg",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 25,
+      "prompt": "A car uses 7 gallons of gas to travel 245 miles. What is its rate in miles per gallon?",
+      "choices": [
+        "0.029",
+        "252",
+        "1,715",
+        "35"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "reversed_ratio",
+        "1": "additive_reasoning",
+        "2": "wrong_operation"
+      },
+      "feedback": {
+        "0": "That's gallons per mile. Miles per gallon puts miles on top.",
+        "1": "That adds the numbers. A rate divides them.",
+        "2": "That multiplies. Divide miles by gallons."
+      },
+      "explanation": "245 miles / 7 gallons = 35 miles per gallon."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s02-check-unit-rates",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each situation to its unit rate.",
+      "data": {
+        "left": [
+          "$13.80 for 6 pounds",
+          "1,200 words in 25 minutes",
+          "45 miles in 1.5 hours"
+        ],
+        "right": [
+          "$0.43 per pound",
+          "$2.30 per pound",
+          "67.5 miles per hour",
+          "30 miles per hour",
+          "48 words per minute"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "explanation": "Divide the first quantity by the second: 13.80 / 6 = 2.30, 1,200 / 25 = 48, 45 / 1.5 = 30."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s02-check-typing-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "One part of this sentence is wrong. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "Typing 540 words in 12 minutes is a rate of ",
+          "65 words per minute",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "0.022 words per minute",
+            "65 words per minute",
+            "45 words per minute"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "arithmetic_error"
+      },
+      "explanation": "540 / 12 = 45 words per minute."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s02-check-convert-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "Convert 25 meters per second to kilometers per hour."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Meters per hour.",
+            "m": "25 × 60 = 1,500"
+          },
+          {
+            "t": "Kilometers per hour.",
+            "m": "1,500 / 1,000 = 1.5"
+          },
+          {
+            "t": "Answer",
+            "m": "1.5 km/h"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 0,
+        "fix": "An hour has 3,600 seconds: 25 × 3,600 = 90,000 meters per hour, so 90 km/h",
+        "trap": "partial_step"
+      },
+      "explanation": "Multiplying by 60 gives meters per minute. One more × 60 is needed for an hour: 90,000 m, which is 90 km."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s02-mastery-unit-price",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Brand P sells 15 ounces of rice for $3.90. Brand Q sells 22 ounces for $5.50. How much less per ounce does Brand Q cost than Brand P?",
+      "choices": [
+        "$0.01",
+        "$1.60",
+        "$0.10",
+        "$0.04"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_quantity",
+        "2": "arithmetic_error",
+        "3": "arithmetic_error"
+      },
+      "feedback": {
+        "1": "$1.60 is the difference in total price. Compare per ounce.",
+        "2": "3.90 / 15 = 0.26 and 5.50 / 22 = 0.25; the gap is one cent.",
+        "3": "Recheck: 5.50 / 22 = 0.25."
+      },
+      "explanation": "P: 3.90 / 15 = $0.26 per ounce. Q: 5.50 / 22 = $0.25 per ounce. Q costs $0.01 less per ounce."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s02-mastery-snail",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A snail moves at 1.8 meters per hour. What is its speed in centimeters per minute? (1 meter = 100 centimeters)",
+      "choices": [
+        "108",
+        "0.03",
+        "3",
+        "30"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_operation",
+        "1": "partial_step",
+        "3": "arithmetic_error"
+      },
+      "feedback": {
+        "0": "Per minute should be smaller than per hour. Divide by 60.",
+        "1": "That's meters per minute. Convert to centimeters too.",
+        "3": "180 / 60 = 3."
+      },
+      "explanation": "1.8 m/h = 180 cm/h. 180 / 60 = 3 cm per minute."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s02-mastery-machines",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "Machine A makes 140 parts per hour and machine B makes 100 parts per hour. Working together, how many hours do they take to make 1,500 parts?",
+      "choices": [
+        "12.5",
+        "15",
+        "6.25",
+        "10.7"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "unweighted_mean",
+        "1": "partial_step",
+        "3": "partial_step"
+      },
+      "feedback": {
+        "0": "That uses the average rate of one machine. Two machines together make 240 parts per hour.",
+        "1": "That's machine B alone.",
+        "3": "That's machine A alone."
+      },
+      "explanation": "Together: 140 + 100 = 240 parts per hour. 1,500 / 240 = 6.25 hours."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s02-mastery-tank",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Water flows from a tap at 9 liters per minute. How many hours does it take to fill an empty 2,700-liter tank?",
+      "choices": [
+        "300",
+        "5",
+        "0.2",
+        "18"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_step",
+        "2": "reversed_ratio",
+        "3": "arithmetic_error"
+      },
+      "feedback": {
+        "0": "300 is the time in minutes. Convert to hours.",
+        "2": "That divides hours the wrong way. 300 minutes / 60 = 5.",
+        "3": "2,700 / 9 = 300 minutes, then / 60 = 5 hours."
+      },
+      "explanation": "2,700 / 9 = 300 minutes, and 300 / 60 = 5 hours."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s02-mastery-runner",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "A runner covers 400 meters in 80 seconds. At this pace, how many kilometers does the runner cover in 30 minutes?",
+      "choices": [
+        "150",
+        "9,000",
+        "9",
+        "0.15"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "1": "partial_step",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "0": "That treats 30 minutes as 30 seconds (and gives meters). 30 minutes is 1,800 seconds.",
+        "1": "9,000 is in meters. Divide by 1,000 for kilometers.",
+        "3": "That is 30 seconds of running, in kilometers. 30 minutes is 1,800 seconds."
+      },
+      "explanation": "400 / 80 = 5 meters per second. 30 minutes = 1,800 seconds. 5 × 1,800 = 9,000 meters = 9 km."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s02-mastery-apples",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A store sells 3 pounds of apples for $4.20. At this price, how many pounds can be bought with $11.90?",
+      "choices": [
+        "8.5",
+        "16.66",
+        "2.83",
+        "7"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_operation",
+        "2": "reversed_ratio",
+        "3": "arithmetic_error"
+      },
+      "feedback": {
+        "1": "That multiplies dollars by the price per pound. Divide instead.",
+        "2": "That divides 11.90 by 4.20. Use the price of one pound: $1.40.",
+        "3": "11.90 / 1.40 = 8.5."
+      },
+      "explanation": "4.20 / 3 = $1.40 per pound. 11.90 / 1.40 = 8.5 pounds."
+    },
+    {
+      "skill_id": "BOTH-MATH-U07-S02",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u07-s02-mastery-copies-spr",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A copier makes 45 copies in 1.5 minutes. At this rate, how many copies does it make in 4 minutes?",
+      "spr_answers": [
+        "120"
+      ],
+      "explanation": "45 / 1.5 = 30 copies per minute. 30 × 4 = 120."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "$9 for 4 pounds. Per pound?",
+      "back": "$2.25"
+    },
+    {
+      "front": "60 mph for 2.5 hours. Distance?",
+      "back": "150 miles"
+    },
+    {
+      "front": "Seconds in an hour?",
+      "back": "3,600"
+    },
+    {
+      "front": "Two workers together: add the...",
+      "back": "Rates"
+    },
+    {
+      "front": "135 km at 45 km/h. Time?",
+      "back": "3 hours"
+    }
+  ]
+}
