@@ -11,7 +11,6 @@ import { auth, updateUser, useAuth, type Prefs } from "../../lib/auth";
 import { useLoad } from "../../lib/courses";
 import { familyApi, SHARE_LABELS, shortDate, type Link as FamilyLink, type ShareKey } from "../../lib/family";
 import { paths } from "../../routes";
-import { FEATURE_TUTOR } from "../../lib/features";
 
 export default function ParentSettings() {
   useTitle("Settings");
@@ -186,7 +185,7 @@ function PermissionsCard({ links, replace }: { links: FamilyLink[]; replace: (l:
               {(Object.keys(SHARE_LABELS) as ShareKey[]).map((k) => l.share[k]
                 ? <span key={k} className="flex items-center gap-2"><Check className="size-4 text-green-600" aria-hidden="true" />{SHARE_LABELS[k]}</span>
                 : <span key={k} className="flex items-center gap-2 text-slate-400"><Minus className="size-4" aria-hidden="true" />{SHARE_LABELS[k]} (off)</span>)}
-              <span className="flex items-center gap-2 text-slate-400"><Lock className="size-4" aria-hidden="true" />{FEATURE_TUTOR ? "Ask Ace chats, notes, answers" : "Notes, answers"} (never)</span>
+              <span className="flex items-center gap-2 text-slate-400"><Lock className="size-4" aria-hidden="true" />Notes and answers (never)</span>
             </div>
             {off.length > 0 && (
               <button type="button" disabled={askedRecently} onClick={() => ask(l)}

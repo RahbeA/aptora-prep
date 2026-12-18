@@ -11,7 +11,6 @@ import { ApiError } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
 import { familyApi, type Link as FamilyLink } from "../../lib/family";
 import { paths } from "../../routes";
-import { FEATURE_TUTOR } from "../../lib/features";
 
 const FREQ = [
   { k: "weekly", t: "Weekly", d: "A short summary every Sunday", prefs: { n_weekly: true, n_monthly: false } },
@@ -102,7 +101,7 @@ function Flow() {
               <Ace mood="idle" intro="wave" className="size-20 shrink-0" />
               <h1 className="text-[clamp(28px,4vw,38px)] font-extrabold tracking-[-0.02em]">Welcome{user?.first_name ? `, ${user.first_name}` : ""}. Here's how parent access works.</h1>
               <ol className="flex flex-col gap-2.5">
-                {["You invite your student by email.", "Your student accepts from their own account and picks what to share.", `You get a dashboard and a weekly email. ${FEATURE_TUTOR ? "Ask Ace chats, notes" : "Notes"} and answers always stay private.`].map((t, i) => (
+                {["You invite your student by email.", "Your student accepts from their own account and picks what to share.", "You get a dashboard and a weekly email. Notes and answers always stay private."].map((t, i) => (
                   <li key={i} className="flex gap-3.5 rounded-[14px] border border-line bg-white p-4"><span className="font-display font-extrabold text-blue-deep">{i + 1}</span><span className="leading-relaxed">{t}</span></li>
                 ))}
               </ol>
