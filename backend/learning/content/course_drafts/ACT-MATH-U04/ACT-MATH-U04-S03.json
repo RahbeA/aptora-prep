@@ -1,0 +1,521 @@
+{
+  "slug": "act-math-polygons-and-their-angles",
+  "title": "Polygons and their angles",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U04",
+  "skill_ids": [
+    "ACT-MATH-U04-S03"
+  ],
+  "behaviors": [],
+  "interactives": [
+    "new-geometry-lab"
+  ],
+  "videos": [
+    "ACT-MATH-U04-S03-EXP-01",
+    "ACT-MATH-U04-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "360° is not the total for every polygon.",
+      "code": "wrong_total",
+      "body": "A pentagon's interior angles don't add to 360°. Only a quadrilateral's do. The interior total grows by 180° for each extra side, while the exterior angles always total 360°, whatever the number of sides.",
+      "wrong": [
+        {
+          "m": "pentagon: x = 360 - (100 + 120 + 95 + 110)"
+        },
+        {
+          "m": "= -65",
+          "note": "a quadrilateral's total used for five sides"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "(5 - 2)180 = 540; x = 540 - 425 = 115",
+          "note": "the pentagon's total"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Interior sum",
+          "d": "(n - 2) x 180°"
+        },
+        {
+          "t": "Exterior sum",
+          "d": "always 360°, one angle at each vertex"
+        },
+        {
+          "t": "At one vertex",
+          "d": "interior + exterior = 180°"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Split into triangles, walk around the outside.",
+      "body": [
+        "**Interior angles:** from one vertex, an n-sided polygon splits into n - 2 triangles, so its interior angles add to (n - 2) x 180°.",
+        "**Exterior angles:** walking around any convex polygon you turn a full 360°, so the exterior angles (one per vertex) add to 360°.",
+        "**Regular polygons:** all sides and angles are equal. Each exterior angle is 360° / n, and each interior angle is 180° minus that. To find n from an angle, find the exterior angle first, then n = 360° / exterior.",
+        "**Diagonals:** each vertex connects to n - 3 others by a diagonal, and each diagonal has two ends, so there are n(n - 3) / 2 in all."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Polygon",
+            "Interior sum",
+            "Each angle if regular"
+          ],
+          "rows": [
+            [
+              "triangle (3)",
+              "180°",
+              "60°"
+            ],
+            [
+              "quadrilateral (4)",
+              "360°",
+              "90°"
+            ],
+            [
+              "pentagon (5)",
+              "540°",
+              "108°"
+            ],
+            [
+              "hexagon (6)",
+              "720°",
+              "120°"
+            ],
+            [
+              "octagon (8)",
+              "1,080°",
+              "135°"
+            ]
+          ]
+        }
+      },
+      "aside": "To find the number of sides of a regular polygon, use the exterior angle: 360 divided by it. Solving (n - 2)180 / n = angle works too, but it takes longer."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Polygons and their angles",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U04-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Interior sum: (n - 2) x 180°.",
+        "Exterior angles always total 360°.",
+        "Regular: each exterior is 360° / n.",
+        "Interior + exterior = 180° at each vertex.",
+        "Diagonals: n(n - 3) / 2."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "One angle of a regular polygon.",
+      "setup": {
+        "quote": "What is the measure of each interior angle of a regular octagon?\nA. 135°\nB. 1,080°\nC. 45°\nD. 112.5°"
+      },
+      "steps": [
+        {
+          "t": "Interior sum.",
+          "m": "(8 - 2) x 180 = 1,080°"
+        },
+        {
+          "t": "Share it.",
+          "m": "1,080 / 8 = 135°"
+        },
+        {
+          "t": "Check with exterior.",
+          "m": "360 / 8 = 45°, and 180 - 45 = 135°"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "B is the total. C is the exterior angle. D uses n - 3 instead of n - 2."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Sides from an angle.",
+      "setup": {
+        "quote": "Each exterior angle of a regular polygon measures 24°. How many sides does the polygon have?\nA. 13\nB. 7.5\nC. 15\nD. 24"
+      },
+      "steps": [
+        {
+          "t": "Exterior angles total 360°.",
+          "m": "n = 360 / 24"
+        },
+        {
+          "t": "Divide.",
+          "m": "n = 15"
+        },
+        {
+          "t": "Why the others tempt.",
+          "m": "A subtracts 2 from the answer. B divides 180 by 24. D repeats the angle."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Polygons and their angles: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U04-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "A regular polygon has interior angles of 140°.",
+        "Exterior angle: 180 - 140 = 40°.",
+        "Sides: 360 / 40 = 9.",
+        "Check: (9 - 2)180 / 9 = 1,260 / 9 = 140°."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u04-s03-check-sum"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u04-s03-check-missing"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u04-s03-check-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u04-s03-check-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Polygon angles check",
+      "skills": [
+        "ACT-MATH-U04-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Polygons and their angles",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Interior sum",
+              "d": "(n - 2) x 180°",
+              "ex": "heptagon: 900°"
+            },
+            {
+              "t": "Exterior sum",
+              "d": "360°, any number of sides"
+            },
+            {
+              "t": "Regular, each exterior",
+              "d": "360° / n",
+              "ex": "octagon: 45°"
+            },
+            {
+              "t": "Regular, each interior",
+              "d": "180° - exterior",
+              "ex": "octagon: 135°"
+            },
+            {
+              "t": "Sides from an angle",
+              "d": "360 / exterior",
+              "ex": "162° interior: 20 sides"
+            },
+            {
+              "t": "Diagonals",
+              "d": "n(n - 3) / 2",
+              "ex": "decagon: 35"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s03-check-sum",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "What is the sum, in degrees, of the interior angles of a heptagon (a 7-sided polygon)?",
+      "explanation": "(7 - 2) x 180 = 5 x 180 = 900.",
+      "spr_answers": [
+        "900"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s03-check-missing",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Four of the interior angles of a pentagon measure 100°, 120°, 95° and 110°. What is the measure of the fifth interior angle?",
+      "choices": [
+        "295°",
+        "115°",
+        "65°",
+        "135°"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_total",
+        "2": "arithmetic_error",
+        "3": "wrong_operation"
+      },
+      "explanation": "A pentagon's angles total (5 - 2) x 180 = 540°. The four known angles add to 425°, so x = 540 - 425 = 115°.",
+      "feedback": {
+        "0": "295 uses 720°, the hexagon total.",
+        "2": "The known angles add to 425°, not 475°.",
+        "3": "135 is 540 / 4, an average, not the missing angle."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s03-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A student found the measure of each exterior angle of a regular hexagon. Which step has the first mistake?",
+      "data": {
+        "setup": {
+          "lines": [
+            "regular hexagon: find each exterior angle"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Interior sum.",
+            "m": "(6 - 2) x 180 = 720°"
+          },
+          {
+            "t": "Each interior angle.",
+            "m": "720 / 6 = 120°"
+          },
+          {
+            "t": "Each exterior angle.",
+            "m": "360 - 120 = 240°"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "An interior and exterior angle at one vertex form a straight line: 180 - 120 = 60°. Check: 360 / 6 = 60°.",
+        "trap": "wrong_total"
+      },
+      "explanation": "Steps 0 and 1 are right. Step 2 uses 360°, but the interior and exterior angles at a vertex add to 180°."
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s03-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each polygon to the sum of its interior angles.",
+      "data": {
+        "left": [
+          "triangle",
+          "quadrilateral",
+          "pentagon",
+          "hexagon"
+        ],
+        "right": [
+          "540°",
+          "180°",
+          "720°",
+          "360°"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "trap": "wrong_total"
+      },
+      "explanation": "Each extra side adds a triangle, so 180° more: 180°, 360°, 540°, 720°."
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s03-mastery-sides",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Each interior angle of a regular polygon measures 162°. How many sides does the polygon have?",
+      "explanation": "Each exterior angle is 180 - 162 = 18°. Sides: 360 / 18 = 20. Check: (20 - 2) x 180 / 20 = 3,240 / 20 = 162°.",
+      "spr_answers": [
+        "20"
+      ]
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s03-mastery-exterior",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A pentagon has exterior angles, one at each vertex, measuring 70°, 80°, 60°, x° and 2x°. What is the value of x?",
+      "choices": [
+        "110",
+        "150",
+        "50",
+        "100"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_total",
+        "1": "partial_step",
+        "3": "wrong_quantity"
+      },
+      "explanation": "Exterior angles total 360°: 70 + 80 + 60 + x + 2x = 360, so 3x = 150 and x = 50°.",
+      "feedback": {
+        "0": "110 uses 540°, an interior total, for exterior angles.",
+        "1": "150 is 3x; divide by 3.",
+        "3": "100 is 2x, the last angle, not x."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s03-mastery-diagonals",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "How many diagonals does a decagon (a 10-sided polygon) have?",
+      "choices": [
+        "70",
+        "45",
+        "7",
+        "35"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "formula_error",
+        "1": "formula_error",
+        "2": "partial_step"
+      },
+      "explanation": "Each of the 10 vertices connects to 10 - 3 = 7 others by a diagonal. That counts each diagonal twice, so 10 x 7 / 2 = 35.",
+      "feedback": {
+        "0": "70 counts each diagonal from both ends.",
+        "1": "45 counts every pair of vertices, including the 10 sides.",
+        "2": "7 is the number of diagonals from a single vertex."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s03-mastery-hexagon",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Two interior angles of a hexagon each measure 100°, and the other four interior angles are all equal. What is the measure of each of those four angles?",
+      "choices": [
+        "130°",
+        "40°",
+        "85°",
+        "520°"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_total",
+        "2": "wrong_total",
+        "3": "partial_step"
+      },
+      "explanation": "A hexagon's angles total (6 - 2) x 180 = 720°. The four equal angles share 720 - 200 = 520°, so each is 520 / 4 = 130°.",
+      "feedback": {
+        "1": "40 comes from using 360° as the total.",
+        "2": "85 comes from using 540°, the pentagon total.",
+        "3": "520 is the four angles together; divide by 4."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u04-s03-mastery-pentagon",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 75,
+      "prompt": "In regular pentagon ABCDE, diagonal AC is drawn. What is the measure, in degrees, of angle BAC?",
+      "explanation": "Each interior angle of a regular pentagon is 540 / 5 = 108°, so angle B = 108°. Triangle ABC has AB = BC, so its base angles are equal: (180 - 108) / 2 = 36°.",
+      "spr_answers": [
+        "36"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Interior angle sum of an n-gon",
+      "back": "(n - 2) x 180°"
+    },
+    {
+      "front": "Exterior angle sum",
+      "back": "360° for any convex polygon."
+    },
+    {
+      "front": "Each exterior angle of a regular n-gon",
+      "back": "360° / n"
+    },
+    {
+      "front": "Sides from an interior angle",
+      "back": "Exterior = 180 - interior; n = 360 / exterior."
+    },
+    {
+      "front": "Number of diagonals",
+      "back": "n(n - 3) / 2"
+    }
+  ]
+}
