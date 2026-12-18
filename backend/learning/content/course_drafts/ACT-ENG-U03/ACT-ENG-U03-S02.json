@@ -1,0 +1,636 @@
+{
+  "slug": "act-eng-redundancy",
+  "title": "Redundancy",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U03",
+  "skill_ids": [
+    "ACT-ENG-U03-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-essay-editor"
+  ],
+  "videos": [
+    "ACT-ENG-U03-S02-EXP-01",
+    "ACT-ENG-U03-S02-WALK-01",
+    "ACT-ENG-U03-S02-WALK-02",
+    "ACT-ENG-U03-S02-WALK-03"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Saying it twice isn't saying it louder.",
+      "code": "redundant",
+      "body": "Repeating an idea feels like emphasis, so the extra words don't sound wrong. On the ACT, words that add no new meaning are an error, even when the repeat is in new words or in the sentence before.",
+      "wrong": [
+        {
+          "m": "Our soccer team won the final game.",
+          "note": "the fact is given here"
+        },
+        {
+          "m": "The final game, which our team won, ended 2 to 1.",
+          "note": "repeats who won"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Our soccer team won the final game. It ended 2 to 1.",
+          "note": "each fact once"
+        }
+      ],
+      "fix": [
+        "Cross out the words you suspect.",
+        {
+          "t": "Reread",
+          "d": "if the meaning is exactly the same, those words were redundant"
+        },
+        "Check the sentence before, too.",
+        "DELETE is a real answer."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Say it once.",
+      "body": [
+        "Redundant words repeat an idea the sentence (or the passage just before it) already gives. They make the writing longer without adding meaning.",
+        "**The cross-out test:** cover the words you suspect and reread. If the sentence means exactly the same thing, those words were redundant, and the version without them is right.",
+        "Many repeats hide inside a single word's meaning: to merge is to combine, so \"together\" adds nothing. Others cross sentences: a detail from the sentence before, said again in new words, is still a repeat."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Redundant",
+            "Say it once"
+          ],
+          "rows": [
+            [
+              "past history",
+              "history"
+            ],
+            [
+              "free gift",
+              "gift"
+            ],
+            [
+              "first began",
+              "began"
+            ],
+            [
+              "combine together",
+              "combine"
+            ],
+            [
+              "advance planning",
+              "planning"
+            ]
+          ]
+        }
+      },
+      "aside": "**DELETE the underlined portion** is a real ACT choice, and on redundancy questions it's often right. Pick it, then reread the sentence to check the grammar and punctuation still work."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Redundancy",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U03-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Redundant words repeat an idea the sentence, or the one before, already gives.",
+        "Cross out the words you suspect and reread.",
+        "Same meaning without them? They were redundant.",
+        "DELETE the underlined portion is a real ACT choice and is often right on these questions.",
+        "A repeat is not emphasis on the ACT."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "One word already says it.",
+      "setup": {
+        "lines": [
+          "The two rivers [[join together]] just south of the old mill.",
+          "A. NO CHANGE",
+          "B. join together as one",
+          "C. join",
+          "D. come and join together"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the suspect words.",
+          "m": "\"together\""
+        },
+        {
+          "t": "Cross them out and reread.",
+          "m": "The two rivers join just south of the old mill."
+        },
+        {
+          "t": "Same meaning, so \"together\" was redundant.",
+          "m": "To join is to come together."
+        },
+        {
+          "t": "Check the choices.",
+          "m": "A, B and D all keep \"together.\" C says it once."
+        },
+        {
+          "t": "Answer",
+          "m": "C. join"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "The repeat is in the sentence before.",
+      "setup": {
+        "lines": [
+          "The library's oldest book was printed in 1642. The book[[, which is nearly four centuries old,]] is kept in a locked glass case.",
+          "A. NO CHANGE",
+          "B. , printed in 1642,",
+          "C. , dating from the 1600s,",
+          "D. DELETE the underlined portion."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Read the sentence before the underline.",
+          "m": "It already gives the year: 1642."
+        },
+        {
+          "t": "What does the underline say?",
+          "m": "\"Nearly four centuries old\" is the age that 1642 already tells us."
+        },
+        {
+          "t": "Check B and C.",
+          "m": "B repeats the year exactly. C repeats it in new words."
+        },
+        {
+          "t": "Try D and reread.",
+          "m": "The book is kept in a locked glass case."
+        },
+        {
+          "t": "Nothing is lost, and both commas went with the underline.",
+          "m": "Answer: D. DELETE the underlined portion."
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Redundancy: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U03-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Read the whole passage around the underline, not just its sentence.",
+        "List the facts the passage already gave.",
+        "Check each choice: an old fact in new words is still a repeat.",
+        "If every rewording repeats, pick DELETE.",
+        "Reread the sentence without the underline and check the punctuation."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Redundancy: worked problem 2",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U03-S02-WALK-02",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The clock tower, which is 150 feet tall, [[rises to a height of 150 feet]] above the town square.\"",
+        "The clause between the commas already gives the height.",
+        "Cross out \"to a height of 150 feet\" and reread: \"The clock tower, which is 150 feet tall, rises above the town square.\"",
+        "Same meaning, so the best choice is just \"rises.\""
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Redundancy: worked problem 3",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U03-S02-WALK-03",
+      "minutes": 3,
+      "steps": [
+        "Problem: \"The corner bakery sells bread every day. On Fridays, it also sells [[cinnamon rolls]].\"",
+        "Cross out the underline and reread: \"On Fridays, it also sells.\" The sentence breaks.",
+        "Cinnamon rolls are a new fact, not a repeat of \"bread.\"",
+        "Not every DELETE is right: keep words that add something new. NO CHANGE."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u03-s02-check-grandfather"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u03-s02-check-runners-tap"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u03-s02-check-tacos-highlight"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u03-s02-check-council-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Redundancy check",
+      "skills": [
+        "ACT-ENG-U03-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Redundancy",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Redundant",
+              "d": "words that repeat an idea already given"
+            },
+            {
+              "t": "Cross-out test",
+              "d": "cover the suspect words; same meaning means cut them",
+              "ex": "The rivers join (together)."
+            },
+            {
+              "t": "Look back",
+              "d": "a fact from the sentence before, said again, is still a repeat"
+            },
+            {
+              "t": "New words, same fact",
+              "d": "still redundant",
+              "ex": "solar-powered = powered by sunlight"
+            },
+            {
+              "t": "DELETE",
+              "d": "a real answer; reread to check grammar and commas"
+            },
+            {
+              "t": "Don't over-cut",
+              "d": "keep words that add a new fact or that the grammar needs"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s02-check-grandfather",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Every Saturday at lunch, my grandfather [[repeats again]] the story of how he met my grandmother at a roller rink.",
+      "choices": [
+        "NO CHANGE",
+        "tells",
+        "retells again",
+        "repeats once more"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "redundant",
+        "2": "redundant",
+        "3": "redundant"
+      },
+      "explanation": "\"Every Saturday\" already shows the story comes up again and again. \"Tells\" says it once. A, C and D each say \"again\" twice.",
+      "feedback": {
+        "0": "\"Repeats\" already means \"says again,\" so \"again\" says it twice.",
+        "2": "The \"re\" in \"retells\" already means \"again.\"",
+        "3": "\"Once more\" just repeats \"repeats\" in new words."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s02-check-runners-tap",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "One part of this sentence says the same thing twice. Tap it and pick the fix.",
+      "data": {
+        "segments": [
+          "At the end of the race, the ",
+          "exhausted",
+          " runners ",
+          "were tired and collapsed",
+          " onto the grass."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "exhausted",
+            "exhausting",
+            "exhaust"
+          ],
+          "3": [
+            "were tired and collapsed",
+            "collapsed",
+            "were collapsing tiredly"
+          ]
+        }
+      },
+      "key": {
+        "segment": 3,
+        "option": 1,
+        "trap": "redundant"
+      },
+      "explanation": "\"Exhausted\" already tells us the runners were tired, so \"were tired and\" repeats it. \"Collapsed\" says it once. \"Exhausted\" is the right form, so leave it."
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s02-check-tacos-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Tap the sentence that repeats a detail the paragraph already gave.",
+      "data": {
+        "prompt": "Tap the sentence that repeats a detail the paragraph already gave.",
+        "sentences": [
+          "Rosa's family opened a taco stand near the train station in 2010.",
+          "At first, they sold only three kinds of tacos.",
+          "Their menu, which started with just three tacos, now lists twelve.",
+          "On weekends, the line often wraps around the block."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "redundant"
+      },
+      "explanation": "Sentence 2 already says they started with three kinds of tacos. Sentence 3 repeats that in \"which started with just three tacos.\" The new fact in sentence 3 is that the menu now lists twelve."
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s02-check-council-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "A student worked this question. Find the step where the reasoning goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "The council voted to [[postpone the meeting until later]].",
+            "A. NO CHANGE",
+            "B. postpone the meeting until a later date",
+            "C. postpone the meeting",
+            "D. delay and postpone the meeting"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Cross out the words I suspect.",
+            "m": "until later"
+          },
+          {
+            "t": "Reread without them.",
+            "m": "The council voted to postpone the meeting."
+          },
+          {
+            "t": "The meaning didn't change, so those words were redundant.",
+            "m": "\"Postpone\" already means \"move to later.\""
+          },
+          {
+            "t": "Pick the longest choice, since it sounds the most precise.",
+            "m": "B. postpone the meeting until a later date"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 3,
+        "fix": "C. postpone the meeting: \"until a later date\" repeats \"postpone\" too.",
+        "trap": "redundant"
+      },
+      "explanation": "Steps 1 to 3 are right. Step 4 forgets the cross-out test: \"until a later date\" says the same thing as \"until later.\" C says it once."
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s02-mastery-volunteers",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "On the first Saturday of April, the volunteers [[gathered]] at the trailhead at dawn to clear fallen branches from the path.",
+      "choices": [
+        "NO CHANGE",
+        "gathered together",
+        "gathered together as a group",
+        "assembled and gathered"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "redundant",
+        "2": "redundant",
+        "3": "redundant"
+      },
+      "explanation": "\"Gathered\" already means \"came together.\" Every other choice adds words that repeat that meaning. NO CHANGE.",
+      "feedback": {
+        "1": "To gather is to come together, so \"together\" repeats it.",
+        "2": "\"Together\" and \"as a group\" both repeat what \"gathered\" already means.",
+        "3": "\"Assembled\" and \"gathered\" mean the same thing."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s02-mastery-trail",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Before we set out, the guide warned us that the trail [[was steep and had a sharp, steep incline]] near the summit.",
+      "choices": [
+        "NO CHANGE",
+        "was steep and had a steep incline",
+        "grew steep",
+        "DELETE the underlined portion."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "redundant",
+        "1": "redundant",
+        "3": "fragment"
+      },
+      "explanation": "The trail is steep, so say it once. \"Grew steep\" keeps the meaning and gives the clause its verb. A and B repeat \"steep\"; D leaves \"that the trail near the summit\" with no verb.",
+      "feedback": {
+        "0": "\"Steep\" and \"a sharp, steep incline\" say the same thing.",
+        "1": "\"Steep\" still appears twice.",
+        "3": "Without the underline, the clause reads \"the trail near the summit,\" which has no verb. The warning needs to say something about the trail."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s02-mastery-pump",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Engineer Priya Nand built her town's first solar-powered water pump in 2021. Today the pump supplies water to forty [[farms, running on energy from the sun.]]",
+      "choices": [
+        "NO CHANGE",
+        "farms, powered by sunlight.",
+        "farms, using solar power that it collects.",
+        "farms."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "redundant",
+        "1": "redundant",
+        "2": "redundant"
+      },
+      "explanation": "Check the sentence before: it already calls the pump solar-powered. A, B and C each restate that. D keeps only the new information and ends the sentence cleanly.",
+      "feedback": {
+        "0": "The first sentence already says the pump is solar-powered.",
+        "1": "\"Powered by sunlight\" is \"solar-powered\" in new words. Still a repeat.",
+        "2": "\"Using solar power\" repeats \"solar-powered\" from the first sentence."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s02-mastery-kites",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "The town of Halden held its first kite festival in 2015. That year, [[only about fifty people came,]] but last spring the crowd topped two thousand.",
+      "choices": [
+        "NO CHANGE",
+        "the first festival, held in 2015, drew only about fifty people,",
+        "the festival was new and drew only about fifty people,",
+        "DELETE the underlined portion."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "redundant",
+        "2": "redundant",
+        "3": "fragment"
+      },
+      "explanation": "The underlined words give a new fact (about fifty people) without repeating anything. B and C restate the year or that the festival was new. Deleting it breaks the sentence. NO CHANGE.",
+      "feedback": {
+        "1": "\"First\" and \"2015\" are both in the sentence before, and \"That year\" already points back to them.",
+        "2": "\"Was new\" repeats \"first\" from the sentence before.",
+        "3": "The fifty people is new information, and without it the sentence reads \"That year, but last spring...\", which doesn't work."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s02-mastery-lighthouse",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "Standing at the top of the stairs, the tour guide explained the [[past history]] of the lighthouse, which was built in 1871.",
+      "choices": [
+        "NO CHANGE",
+        "previous past history",
+        "history",
+        "historical past"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "redundant",
+        "1": "redundant",
+        "3": "redundant"
+      },
+      "explanation": "History is by definition the past. \"History\" says it once; the other choices pile on words that repeat it.",
+      "feedback": {
+        "0": "History is always about the past, so \"past\" repeats it.",
+        "1": "\"Previous\" and \"past\" both repeat what \"history\" already means.",
+        "3": "\"Historical\" and \"past\" say the same thing twice."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U03-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u03-s02-mastery-bees",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which choice works best for the underlined portion?",
+      "passage": "For two summers, the scientists [[collaborated together on]] a study of how bumblebees choose which flowers to visit.",
+      "choices": [
+        "NO CHANGE",
+        "worked together on",
+        "collaborated jointly on",
+        "jointly collaborated together on"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "redundant",
+        "2": "redundant",
+        "3": "redundant"
+      },
+      "explanation": "\"Collaborated\" already means \"worked together,\" so adding \"together\" or \"jointly\" repeats it. \"Worked together\" says it once.",
+      "feedback": {
+        "0": "To collaborate is to work together, so \"together\" repeats it.",
+        "2": "\"Jointly\" repeats \"collaborated\" the same way.",
+        "3": "This one repeats it twice: \"jointly\" and \"together.\""
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What makes words redundant?",
+      "back": "They repeat an idea the sentence or passage already gave",
+      "example": "repeats again"
+    },
+    {
+      "front": "What is the cross-out test?",
+      "back": "Cover the suspect words and reread. Same meaning? They were redundant."
+    },
+    {
+      "front": "Is \"DELETE the underlined portion\" ever right?",
+      "back": "Yes. It's a real choice and often right on redundancy questions. Reread to check the grammar."
+    },
+    {
+      "front": "Fix: \"collaborated together\"",
+      "back": "\"collaborated\" (or \"worked together\")"
+    },
+    {
+      "front": "When is a deletion wrong?",
+      "back": "When the words add a new fact or the sentence needs them to be complete",
+      "example": "\"the trail near the summit\" with no verb"
+    }
+  ]
+}

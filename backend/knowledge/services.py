@@ -24,6 +24,32 @@ MAX_GAME_UPDATES_PER_SKILL_PER_ROUND = 3  # more results on one skill are logged
 MAX_GAME_UPDATES_PER_SKILL_PER_DAY = 10  # across rounds, per local day
 MAX_EVENT_SECONDS = 600
 
+# How many options each game's items show (frontend/src/games and content/games.ts). The server decides
+# `choices` for known games: fewer options means a bigger guess and weaker evidence, so a client must not be able
+# to claim more options, or a typed answer, than the game has. None of today's games has typed answers.
+#   fixed count: the client's value is ignored; ("upto", n): items are built with up to n options (duplicates
+#   removed), so min(client value, n) is used.
+GAME_CHOICES = {
+    "a-or-b": 2, "comma-splice-sprint": 2, "transition-match": 3, "context-clues": 3, "kart-race": 3,
+    "beat-ace": 4, "speed-sprint": 4, "trap-hunter": 4, "tower-defense": 4, "boat-race": 4, "boss-level": 4,
+    "percent-blitz": ("upto", 4), "cancel-out": ("upto", 4),
+}
+TYPED_GAMES = frozenset()  # games whose answers are typed (choices 0); none yet
+UNKNOWN_GAME_CHOICES = 2  # a game missing above: the weakest multiple-choice evidence, whatever the client says
+
+
+def game_choices(game, claimed):
+    """The `choices` value to use for one result of `game`, given what the client sent (None if nothing)."""
+    if claimed == 0:
+        if game not in TYPED_GAMES:
+            raise RoundError("This game has no typed answers, so `choices` can't be 0.")
+        return 0
+    known = GAME_CHOICES.get(game)
+    if isinstance(known, int):
+        return known
+    cap = known[1] if known else UNKNOWN_GAME_CHOICES
+    return min(claimed if claimed is not None else cap, cap)
+
 # Answers saved inside a sitting before they are graded. Applied by apply_attempt, never from post_save.
 ATTEMPT_SOURCES = frozenset({"diagnostic", "full_length", "section"})
 
@@ -101,6 +127,15 @@ def belongs_to_attempt(answer):
     return bool(answer.attempt_id) or answer.source in ATTEMPT_SOURCES
 
 
+def _answered(answer):
+    """False for a row that holds no answer: a sitting's Desmos graph saved before (or without) a pick is an Answer
+    with choice None, no text and only {"desmos": ...} as its response. It must not count as a wrong answer."""
+    if answer.choice is not None or (answer.text or "").strip():
+        return True
+    response = answer.response if isinstance(answer.response, dict) else {}
+    return any(k != "desmos" for k in response)
+
+
 def apply_answers(answers):
     """Apply graded learning.Answers that aren't in the AppliedAnswer ledger yet, oldest first, and record them
     there. Answers on questions without a course-map skill are recorded too (nothing to apply).
@@ -117,6 +152,8 @@ def apply_answers(answers):
         AppliedAnswer.objects.bulk_create([AppliedAnswer(answer_id=a.pk) for a in fresh])
         by_user = {}
         for a in fresh:
+            if not _answered(a):  # ledgered anyway, so it's never looked at again
+                continue
             tags = content.question_tags(a.question)
             if tags is not None:
                 by_user.setdefault(a.user_id, (a.user, []))[1].extend(tag_observations(tags, a.correct))
@@ -156,7 +193,7 @@ class RoundError(ValueError):
     pass
 
 
-def _clean_result(r, allowed):
+def _clean_result(r, allowed, game):
     if not isinstance(r, dict):
         raise RoundError("Each result must be an object.")
     code = r.get("skill")
@@ -173,17 +210,19 @@ def _clean_result(r, allowed):
         if isinstance(seconds, bool) or not isinstance(seconds, (int, float)) or not math.isfinite(seconds) or seconds < 0:
             raise RoundError("`seconds` must be a finite, non-negative number.")
         seconds = min(int(seconds), MAX_EVENT_SECONDS)
-    choices = r.get("choices", 2)
-    if isinstance(choices, bool) or not isinstance(choices, int) or not (choices == 0 or 2 <= choices <= 6):
+    choices = r.get("choices")
+    if choices is not None and (isinstance(choices, bool) or not isinstance(choices, int)
+                                or not (choices == 0 or 2 <= choices <= 6)):
         raise RoundError("`choices` must be 0 (typed) or 2 to 6.")
-    return code, r["correct"], seconds, choices
+    return code, r["correct"], seconds, game_choices(game, choices)
 
 
 def record_round(user, game, round_id, results):
     """Write one game round's per-skill results as SkillEvents and update knowledge.
 
     `results`: [{"skill": course-map skill_id, "correct": bool, "seconds": number?, "choices": int?}].
-    `choices` defaults to 2 (A or B); 0 means a typed answer. Raises RoundError on bad input.
+    `choices` is decided on the server (GAME_CHOICES): fixed per game, or capped at the game's real option
+    count; 0 (typed) is refused for games without typed answers. Raises RoundError on bad input.
     Applied at GAME_WEIGHT, capped per skill per round and per day; results over a cap are logged applied=False.
     Returns (EventRound, created). A repeated round_id returns the existing round and changes nothing.
     """
@@ -200,7 +239,7 @@ def record_round(user, game, round_id, results):
     if len(results) > MAX_RESULTS_PER_ROUND:
         raise RoundError(f"At most {MAX_RESULTS_PER_ROUND} results per round.")
     allowed = content.game_skills(game)
-    cleaned = [_clean_result(r, allowed) for r in results]
+    cleaned = [_clean_result(r, allowed, game) for r in results]
 
     with transaction.atomic():
         try:

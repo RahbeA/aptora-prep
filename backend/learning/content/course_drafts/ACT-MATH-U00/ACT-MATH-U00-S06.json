@@ -1,0 +1,501 @@
+{
+  "slug": "act-math-checking-units",
+  "title": "Checking units",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U00",
+  "skill_ids": [
+    "ACT-MATH-U00-S06"
+  ],
+  "behaviors": [
+    "careless_errors",
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-strategy-picker"
+  ],
+  "videos": [
+    "ACT-MATH-U00-S06-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The right number in the wrong unit.",
+      "code": "partial_step",
+      "body": "An electrician charges $45 per hour and works for 150 minutes. What is the cost? A number from the middle of the work is often sitting in the choices, ready to be picked.",
+      "wrong": [
+        {
+          "m": "150 minutes ÷ 60 = 2.5 hours"
+        },
+        {
+          "m": "Answer: 2.5",
+          "note": "that's hours, not dollars"
+        }
+      ],
+      "right": [
+        {
+          "m": "150 minutes ÷ 60 = 2.5 hours"
+        },
+        {
+          "m": "2.5 hours x $45 per hour = $112.50",
+          "note": "dollars, as asked"
+        }
+      ],
+      "bad": 1,
+      "fix": [
+        "Circle the unit the question asks for before you start.",
+        {
+          "t": "Before you pick",
+          "d": "say the unit out loud: 2.5 what?"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Let the units do the checking.",
+      "body": [
+        "A **unit** says what a number measures: minutes, gallons, dollars. 75 by itself means nothing.",
+        "**Circle the unit the question asks for.** At the end, make sure your answer is in that unit.",
+        "A **rate** is a per quantity, like 8 gallons per minute. Per means divide. Write units next to every number; they **cancel like factors**.",
+        "If your units come out strange (gallons squared per minute), you multiplied when you should have divided. Convert before the last step, not after you pick."
+      ],
+      "example": {
+        "lines": [
+          "600 gallons ÷ (8 gallons / 1 minute) = 600 x (1 minute / 8 gallons) = 75 minutes"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Checking units",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U00-S06-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Circle the unit the question asks for.",
+        "Per means divide: 8 gallons per minute is 8 gallons / 1 minute.",
+        "Units cancel like factors.",
+        "Wrong choices are often the right number in the wrong unit."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Convert minutes to hours first.",
+      "setup": {
+        "lines": [
+          "A cyclist rides at 18 kilometers per hour for 40 minutes.",
+          "How many kilometers does she ride?",
+          "A. 0.45  B. 7.2  C. 12  D. 720"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Circle the unit asked for.",
+          "m": "kilometers"
+        },
+        {
+          "t": "The rate is per hour, so put the time in hours.",
+          "m": "40 minutes = 40/60 = 2/3 hour"
+        },
+        {
+          "t": "Multiply: hours cancel.",
+          "m": "18 km per hour x 2/3 hour = 12 km, choice C"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "720 = 18 x 40 mixes hours and minutes; 7.2 treats 40 minutes as 0.4 hour"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A chain of conversions.",
+      "setup": {
+        "lines": [
+          "A leaky faucet drips 4 milliliters every 10 seconds.",
+          "How many liters does it drip in one day? (1 liter = 1,000 milliliters)",
+          "A. 1.44  B. 34.56  C. 345.6  D. 34,560"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Circle the unit asked for.",
+          "m": "liters"
+        },
+        {
+          "t": "Make the rate per second.",
+          "m": "4 mL / 10 s = 0.4 mL per second"
+        },
+        {
+          "t": "Seconds in a day.",
+          "m": "24 x 60 x 60 = 86,400 seconds"
+        },
+        {
+          "t": "Milliliters in a day.",
+          "m": "0.4 x 86,400 = 34,560 mL"
+        },
+        {
+          "t": "Convert to liters.",
+          "m": "34,560 ÷ 1,000 = 34.56 liters, choice B"
+        },
+        {
+          "t": "Check the traps.",
+          "m": "34,560 is milliliters; 1.44 is liters per hour"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s06-check-convert-last"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s06-check-unit-results"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s06-check-tap-divide"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s06-check-pump"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Checking units check",
+      "skills": [
+        "ACT-MATH-U00-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Checking units",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "First",
+              "d": "circle the unit the question asks for"
+            },
+            {
+              "t": "Per means divide",
+              "d": "8 gallons per minute = 8 gallons / 1 minute"
+            },
+            {
+              "t": "Units cancel",
+              "d": "like factors in a fraction",
+              "ex": "240 miles ÷ 60 miles per hour = 4 hours"
+            },
+            {
+              "t": "Strange units?",
+              "d": "you multiplied where you should divide, or the other way around"
+            },
+            {
+              "t": "Last",
+              "d": "convert before you pick; say the unit of your answer"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s06-check-convert-last",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A question asks how many minutes a trip takes. Your work ends with 2.4 hours. Which answer should you pick?",
+      "choices": [
+        "0.04",
+        "2.4",
+        "144",
+        "240"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "1": "partial_step",
+        "0": "wrong_operation"
+      },
+      "explanation": "The question wants minutes. 2.4 hours x 60 minutes per hour = 144 minutes.",
+      "feedback": {
+        "0": "0.04 = 2.4 / 60 divides when it should multiply. Hours to minutes makes the number bigger.",
+        "1": "2.4 is the time in hours. The question asks for minutes.",
+        "3": "240 treats an hour as 100 minutes. An hour is 60 minutes."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s06-check-unit-results",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each calculation with the unit it gives.",
+      "data": {
+        "left": [
+          "miles ÷ (miles per hour)",
+          "(dollars per pound) x pounds",
+          "gallons ÷ minutes",
+          "(pages per minute) x minutes"
+        ],
+        "right": [
+          "dollars",
+          "hours",
+          "pages",
+          "miles squared per hour",
+          "gallons per minute"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "explanation": "Units cancel like factors. Miles divided by miles per hour leaves hours. Dollars per pound times pounds leaves dollars. Gallons divided by minutes is a rate, gallons per minute. Pages per minute times minutes leaves pages."
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s06-check-tap-divide",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Tap the part of this sentence that's wrong and fix it.",
+      "data": {
+        "segments": [
+          "To find how many hours a 600-mile trip takes at 50 miles per hour, ",
+          "multiply 600 by 50",
+          ", because miles divided by miles per hour leaves hours."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "multiply 600 by 50",
+            "divide 600 by 50",
+            "divide 50 by 600"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "wrong_operation"
+      },
+      "explanation": "Let the units decide: 600 miles ÷ 50 miles per hour = 12 hours. Multiplying gives miles squared per hour, which isn't a time."
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s06-check-pump",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A pump moves 15 gallons per minute. How many gallons does it move in 2 hours?",
+      "spr_answers": [
+        "1800"
+      ],
+      "explanation": "Convert first: 2 hours = 120 minutes. 15 gallons per minute x 120 minutes = 1,800 gallons."
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s06-mastery-runner",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A runner's pace is 8 minutes per mile. At this pace, how many miles does she run in 1.5 hours?",
+      "choices": [
+        "0.1875",
+        "11.25",
+        "12",
+        "720"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "2": "wrong_operation",
+        "3": "wrong_operation"
+      },
+      "explanation": "1.5 hours = 90 minutes. 90 minutes ÷ (8 minutes per mile) = 11.25 miles. The minutes cancel and miles are left.",
+      "feedback": {
+        "0": "1.5 / 8 mixes hours with minutes per mile. Convert hours to minutes first.",
+        "2": "1.5 x 8 multiplies hours by minutes per mile, which doesn't give miles.",
+        "3": "90 x 8 gives minutes squared per mile, not miles."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s06-mastery-fabric",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "Fabric costs $6 per yard. How much does 102 inches of fabric cost? (36 inches = 1 yard)",
+      "choices": [
+        "$2.83",
+        "$17.00",
+        "$51.00",
+        "$612.00"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "partial_step"
+      },
+      "explanation": "102 inches ÷ 36 inches per yard = 2 5/6 yards. 2 5/6 yards x $6 per yard = $17.00.",
+      "feedback": {
+        "0": "2.83 is the length in yards, not a cost in dollars.",
+        "2": "$51 uses 12 inches as the unit. That's a foot; the price is per yard.",
+        "3": "102 x 6 prices each inch as if it were a yard."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s06-mastery-recipe",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "A recipe uses 3/4 cup of sugar for every 12 cookies. How many cups of sugar are needed for 80 cookies?",
+      "choices": [
+        "5",
+        "6 2/3",
+        "16",
+        "60"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "partial_step",
+        "2": "wrong_quantity"
+      },
+      "explanation": "80 cookies ÷ 12 cookies per batch = 6 2/3 batches. 6 2/3 batches x 3/4 cup per batch = 5 cups.",
+      "feedback": {
+        "1": "6 2/3 is the number of batches, not cups of sugar.",
+        "2": "16 is how many cookies one cup of sugar makes (12 ÷ 3/4).",
+        "3": "60 uses 3/4 cup per cookie. It's 3/4 cup per 12 cookies."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s06-mastery-data-plan",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A phone plan charges $0.02 per megabyte of data. How many dollars does 3 gigabytes of data cost? (1 gigabyte = 1,000 megabytes)",
+      "spr_answers": [
+        "60"
+      ],
+      "explanation": "3 gigabytes = 3,000 megabytes. 3,000 megabytes x $0.02 per megabyte = $60."
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s06-mastery-bottles",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 90,
+      "prompt": "A machine fills 45 bottles per minute. Each bottle holds 0.5 liter. How many hours does it take the machine to fill bottles with a total of 8,100 liters?",
+      "choices": [
+        "3",
+        "6",
+        "180",
+        "360"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "3": "partial_step"
+      },
+      "explanation": "Liters to bottles: 8,100 ÷ 0.5 = 16,200 bottles. Bottles to minutes: 16,200 ÷ 45 = 360 minutes. Minutes to hours: 360 ÷ 60 = 6 hours.",
+      "feedback": {
+        "0": "3 hours treats each bottle as 1 liter. Each holds 0.5 liter, so you need twice as many bottles.",
+        "2": "180 treats each bottle as 1 liter and stops in minutes.",
+        "3": "360 is the time in minutes. The question asks for hours."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s06-mastery-highlight-units",
+      "kind": "highlight",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Units check.",
+      "data": {
+        "prompt": "Tap the first sentence where the units show a mistake.",
+        "sentences": [
+          "A tank holds 900 liters.",
+          "Water flows in at 15 liters per minute.",
+          "Time = 900 liters x 15 liters per minute = 13,500.",
+          "So the tank fills in 13,500 minutes."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ]
+      },
+      "explanation": "Liters times liters per minute gives liters squared per minute, which isn't a time. Divide: 900 liters ÷ 15 liters per minute = 60 minutes. The last sentence is wrong too, but only because of the one before it."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What should you do with the unit the question asks for?",
+      "back": "Circle it before you start, and check your answer is in it"
+    },
+    {
+      "front": "What does per mean?",
+      "back": "Divide",
+      "example": "45 dollars per hour = 45 dollars / 1 hour"
+    },
+    {
+      "front": "Gallons ÷ (gallons per minute) gives?",
+      "back": "Minutes"
+    },
+    {
+      "front": "Your answer's units come out as gallons squared per minute. What happened?",
+      "back": "You multiplied when you should have divided"
+    }
+  ]
+}

@@ -54,13 +54,13 @@ Why the others are wrong: A leaves the clause open, so "Iowa remembers" reads as
 ### Worked example 2 (test level)
 On screen: "Last summer, the town library <u>extends</u> [2] its hours so that students could study there until nine."
 - A. NO CHANGE
-- B. extended
+- B. is extending
 - C. will extend
-- D. is extending
+- D. extended
 
 Steps: the clue sits outside the underline at both ends. "Last summer" is past, and "could study" is a past form. The verb must be past: "extended."
-Answer: B.
-Why the others are wrong: A is present tense; C is future; D is present progressive. Each sounds fine alone, but none fits "Last summer" and "could."
+Answer: D.
+Why the others are wrong: A is present tense; B is present progressive; C is future. Each sounds fine alone, but none fits "Last summer" and "could."
 
 ## Traps to call out
 - `unbalanced_commas` at 0:00 and 1:20.
@@ -83,11 +83,11 @@ None
 ## Practice prompt
 "The list of supplies for the trip, which the scout leaders posted online last week, <u>include</u> tents, stoves, and maps."
 - A. NO CHANGE
-- B. includes
+- B. are including
 - C. have included
-- D. are including
+- D. includes
 
-Answer: B. The subject is "list," which is singular; "supplies" and the clause about the scout leaders sit between the subject and the verb. A, C and D are all plural verbs that match "supplies" or "leaders" instead of "list."
+Answer: D. The subject is "list," which is singular; "supplies" and the clause about the scout leaders sit between the subject and the verb. A, B and C are all plural verbs that match "supplies" or "leaders" instead of "list."
 
 ## Accuracy checklist
 - [x] Every number and answer checked by two independent solves

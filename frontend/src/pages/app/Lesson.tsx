@@ -142,7 +142,7 @@ function Player({ lesson }: { lesson: Lesson }) {
             {labels.map((_, i) => <span key={i} className={`h-[5px] rounded ${i < step ? "bg-blue-deep" : i === step ? "bg-[#93c5fd]" : "bg-line"}`} />)}
           </span>
         </div>
-        {lesson.course.slug.endsWith("math") && <DesmosCalculator storageKey={`aptora:desmos:lesson:${lesson.slug}`} />}
+        {lesson.math && <DesmosCalculator storageKey={`aptora:desmos:lesson:${lesson.slug}`} />}
         <button type="button" onClick={toggleBookmark} aria-label={bookmarked ? "Remove bookmark" : "Bookmark this lesson"} aria-pressed={bookmarked}
           className={`grid size-[38px] shrink-0 cursor-pointer place-items-center rounded-[10px] border border-line bg-white ${bookmarked ? "text-blue-deep" : "text-slate-600"}`}>
           <Bookmark className="size-[18px]" fill={bookmarked ? "currentColor" : "none"} aria-hidden="true" />

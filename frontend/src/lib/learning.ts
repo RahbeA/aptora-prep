@@ -205,11 +205,23 @@ export type ActTestResults = {
   form: string;
   status: string;
   composite: number | null;
-  sections: { key: ActTestSectionKey; name: string; raw: number; max_raw: number; scale: number; estimated: boolean; seconds: number | null }[];
+  sections: {
+    key: ActTestSectionKey; name: string; raw: number; max_raw: number; scale: number; estimated: boolean; seconds: number | null;
+    questions: number; answered: number; avg_seconds: number | null; pace_seconds: number | null;
+  }[];
   correct: number;
   total: number;
   timed_out: string[];
   submitted_at: string | null;
+  skills_missed: { slug: string; name: string; page: boolean; missed: number; blank: number; total: number; section: ActTestSectionKey }[];
+  review: ActTestReviewItem[];
+  passages: Record<string, ActDxPassage>;
+};
+export type ActTestReviewItem = {
+  section: ActTestSectionKey; id: number; num: number; stem: string; choices: string[]; letters: string[];
+  choice: number | null; answer: number; correct: boolean; guessed: boolean; flagged: boolean; time_ms: number | null;
+  explanation: string; trap: string | null; passage: string | null; table: Table;
+  skill: { slug: string; name: string; page: boolean };
 };
 
 let actDxStartInflight: Promise<ActDxResults & { resumed?: boolean; status?: string }> | null = null;
