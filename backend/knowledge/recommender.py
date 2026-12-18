@@ -100,7 +100,7 @@ def context(user, today=None):
 
     today = today or timezone.localdate()
     profile = StudyProfile.objects.filter(user=user).first()
-    exam = profile.primary_exam if profile else "sat"
+    exam = profile.primary_exam if profile else "act"  # same as a new profile (ACT-first)
     test_date = profile.test_date if profile else None
     seconds = DailyActivity.objects.filter(user=user, date=today).values_list("seconds", flat=True).first() or 0
     return Context(

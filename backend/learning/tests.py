@@ -24,7 +24,7 @@ def load_content():
     """Catalog plus the SAT diagnostic (SAT-DX1), which the SAT student flows need."""
     _load_content()
     _load_sat_dx()
-from learning.models import Answer, Attempt, DailyActivity, Domain, Exam, PracticeForm, Question, ScoreTable, Skill, SkillMastery
+from learning.models import Answer, Attempt, DailyActivity, Domain, Exam, PracticeForm, Question, ScoreTable, Skill, SkillMastery, StudyProfile
 
 
 def _sit_sat_dx(client, fill="right", stop_after=None):
@@ -110,13 +110,19 @@ def make_user(email, role="student"):
     return u
 
 
+def sat_student(u):
+    """New profiles default to the ACT (launch is ACT-first); tests of the SAT flow set the SAT explicitly."""
+    StudyProfile.objects.update_or_create(user=u, defaults={"exam": StudyProfile.Goal.SAT})
+    return u
+
+
 class DiagnosticFlowTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         load_content()
 
     def setUp(self):
-        self.user = make_user("jo@example.com")
+        self.user = sat_student(make_user("jo@example.com"))
         self.client.force_login(self.user)
 
     def post(self, url, **data):
@@ -269,7 +275,7 @@ class CourseAndLessonTests(TestCase):
         load_content()
 
     def setUp(self):
-        self.user = make_user("ana@example.com")
+        self.user = sat_student(make_user("ana@example.com"))
         self.client.force_login(self.user)
         from learning.services import get_profile
 
@@ -398,7 +404,7 @@ class PracticeReviewTutorTests(TestCase):
         load_content()
 
     def setUp(self):
-        self.user = make_user("lee@example.com")
+        self.user = sat_student(make_user("lee@example.com"))
         self.client.force_login(self.user)
         from learning.services import get_profile
 
@@ -521,7 +527,7 @@ class ProgressGoalsCardsGamesTests(TestCase):
         load_content()
 
     def setUp(self):
-        self.user = make_user("kim@example.com")
+        self.user = sat_student(make_user("kim@example.com"))
         self.client.force_login(self.user)
         from learning.services import get_profile
 
@@ -639,6 +645,24 @@ class ProgressGoalsCardsGamesTests(TestCase):
             n = int(hashlib.sha256(day.isoformat().encode()).hexdigest(), 16)
             with patch("django.utils.timezone.localdate", return_value=day):
                 self.assertEqual(daily_game(), old[n % len(old)], day)
+
+    def test_game_cards_show_each_games_own_skill_area(self):
+        import csv
+        from pathlib import Path
+
+        from learning.content.games import GAMES, SKILL_AREAS
+
+        self.assertEqual(set(SKILL_AREAS), {g[0] for g in GAMES}, "every game has a skill area")
+        cards = {g["slug"]: g["skill_name"] for g in self.client.get("/api/learning/games/").json()["games"]}
+        self.assertEqual(cards, SKILL_AREAS)
+        self.assertNotIn("Linear", cards["a-or-b"], "A or B is a punctuation game")
+        # The areas follow the sections of the skills interactives.csv maps each game to.
+        rows = {r["interactive_id"]: r["skill_ids"].split(";") for r in csv.DictReader(
+            (Path(__file__).resolve().parents[2] / "content/course-map/interactives.csv").read_text(encoding="utf-8").splitlines())}
+        for slug, area in SKILL_AREAS.items():
+            sections = {s.split("-")[1] for s in rows[slug]}
+            self.assertEqual(sections, {"MATH"} if any(w in area for w in ("equation", "Percent")) else {"ENG"} if "Words" not in area
+                             else {"READ"}, slug)
 
     def test_no_game_endpoint_sends_practice_answers(self):
         # Game answers live in the browser, so games never pull keyed questions from the practice bank.
@@ -1957,3 +1981,12 @@ class TutorGateTests(TestCase):
     @override_settings(FEATURE_TUTOR=True)
     def test_on_when_flag_set(self):
         self.assertEqual(self.client.get("/api/learning/tutor/").status_code, 200)
+
+
+class OnboardingDefaultTests(TestCase):
+    def test_a_new_profile_starts_on_the_act(self):
+        # Launch is ACT-first (Kentucky): onboarding step 1 pre-selects whatever the new profile says.
+        u = make_user("act-first@example.com")
+        self.client.force_login(u)
+        self.assertEqual(self.client.get("/api/learning/profile/").json()["profile"]["exam"], "act")
+        self.assertEqual(StudyProfile.objects.get(user=u).primary_exam, "act")
