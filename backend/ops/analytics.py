@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from datetime import date, datetime, time, timedelta
 
+from config.parsing import ascii_int
 from django.contrib.auth import get_user_model
 from django.db.models import Count, Q, Sum
 from django.utils import timezone
@@ -33,8 +34,10 @@ def window(params):
     today = timezone.localdate()
     try:
         end = date.fromisoformat(params.get("to")) if params.get("to") else today
-        start = date.fromisoformat(params.get("from")) if params.get("from") else end - timedelta(days=int(params.get("days", 30)) - 1)
-    except ValueError:
+        days = ascii_int(params.get("days"), signed=True)  # 0 and negatives clamp to 1; anything unreadable is 30
+        days = 30 if days is None else min(max(days, 1), 3660)  # at most ten years
+        start = date.fromisoformat(params.get("from")) if params.get("from") else end - timedelta(days=days - 1)
+    except (ValueError, OverflowError):
         end, start = today, today - timedelta(days=29)
     start = min(start, end)
     return start, end

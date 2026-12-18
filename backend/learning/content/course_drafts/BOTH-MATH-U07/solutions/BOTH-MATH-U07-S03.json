@@ -1,0 +1,228 @@
+{
+  "unit_id": "BOTH-MATH-U07",
+  "skill_id": "BOTH-MATH-U07-S03",
+  "lesson_slug": "both-math-unit-conversion",
+  "questions": [
+    {
+      "slug": "both-math-u07-s03-check-seconds",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "2.4 h x 3600 s/h = 8,640 s."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "2.4 hours x 3,600 seconds per hour = 8,640 seconds."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s03-check-convert",
+      "key": {
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "3.2 km = 3,200 m; 4,500 mL = 4.5 L; 1 m^2 = 10,000 cm^2, so 2.5 m^2 = 25,000 cm^2."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "3.2 km = 3,200 m. 4,500 mL = 4.5 L. 1 square meter = 100^2 = 10,000 square cm, so 2.5 square meters = 25,000 square cm."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s03-check-board-tap",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "wrong_operation"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "6 ft x 12 in/ft = 72 inches."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "6 feet x 12 inches per foot = 72 inches. 18 inches would be 6 x 3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s03-check-cubic-spot",
+      "key": {
+        "wrong_step": 0,
+        "fix": "1 cubic yard = 3 × 3 × 3 = 27 cubic feet, so 2 cubic yards = 54 cubic feet",
+        "trap": "formula_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 0,
+          "fix": "1 cubic yard = 3^3 = 27 cubic feet, so 2 cubic yards = 54 cubic feet."
+        },
+        "work": "The cubic factor must be cubed: 1 yd^3 = 27 ft^3. Step 0 uses 3, so everything after is wrong; answer 54 cubic feet."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 0,
+          "fix": "1 cubic yard = 3^3 = 27 cubic feet, so 2 cubic yards = 54 cubic feet."
+        },
+        "work": "Step 0 uses the linear factor 3 instead of cubing it. Correct answer: 2 x 27 = 54 cubic feet."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s03-mastery-fuel",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "14 km/L x 3.8 L/gal = 53.2 km/gal; 53.2 / 1.6 = 33.25 mi/gal, closest to 33."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "14 km/L x 3.8 L/gal = 53.2 km/gal; divide by 1.6 km/mile to get 33.25 mi/gal, about 33."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s03-mastery-mulch",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Area = 216 ft^2; 1 yd^2 = 9 ft^2, so 216/9 = 24 yd^2. (Or 6 yd x 4 yd = 24.)"
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Area = 18 x 12 = 216 square feet; 1 square yard = 9 square feet, so 216/9 = 24 square yards. (Equivalently 6 yd x 4 yd.)"
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s03-mastery-box",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "0.5 m x 0.4 m x 0.3 m = 0.06 m^3. (60,000 cm^3 / 1,000,000 = 0.06.)"
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "0.5 m x 0.4 m x 0.3 m = 0.06 cubic meters. 60,000 is the volume in cubic centimeters."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s03-mastery-printer",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "0.4 pages/s x 3600 s = 1,440 pages."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "0.4 pages/s x 3,600 s = 1,440 pages."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s03-mastery-dose",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "132 lb / 2.2 = 60 kg; 60 x 15 = 900 mg."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "132 / 2.2 = 60 kg. Dose = 15 x 60 = 900 mg."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s03-mastery-pace",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "5 min per km means 60/5 = 12 km per hour."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "5 minutes per km means 60/5 = 12 km in an hour."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u07-s03-mastery-sq-in-spr",
+      "key": [
+        "288"
+      ],
+      "solver_a": {
+        "answer": "288",
+        "work": "1 ft^2 = 144 in^2, so 2 ft^2 = 288 in^2."
+      },
+      "solver_b": {
+        "answer": "288",
+        "work": "1 square foot = 12^2 = 144 square inches, so 2 square feet = 288 square inches."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "unit_id": "BOTH-MATH-U11",
+  "skill_id": "BOTH-MATH-U11-S03",
+  "lesson_slug": "both-math-radians-degrees-and-the-unit-circle",
+  "questions": [
+    {
+      "slug": "both-math-u11-s03-check-convert",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "(3/5)(180) = 108 degrees."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "(3/5)(180) = 108 degrees."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s03-check-pairs",
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "200(pi/180) = 10pi/9; 75(pi/180) = 5pi/12; 36(pi/180) = pi/5."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "200(pi/180) = 10pi/9; 75 -> 5pi/12; 36 -> pi/5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s03-check-point-tap",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "sign_error"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "5pi/6 has reference angle pi/6 in quadrant II, so x is negative: (-sqrt3/2, 1/2)."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "5pi/6 has reference angle pi/6 in quadrant II: (-sqrt3/2, 1/2)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s03-check-sign-spot",
+      "key": {
+        "wrong_step": 2,
+        "fix": "Sine is negative in quadrant IV, so sin(-π/6) = -1/2",
+        "trap": "sign_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "In quadrant IV sine is negative, so sin(-pi/6) = -1/2."
+        },
+        "work": "Location and reference angle are right, but sine (y) is negative in quadrant IV."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "In quadrant IV sine is negative, so sin(-pi/6) = -1/2."
+        },
+        "work": "Location and reference angle are right; sine (y-coordinate) is negative in quadrant IV."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s03-mastery-rad",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "288(pi/180) = 8pi/5."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "288(pi/180) = 8pi/5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s03-mastery-negative",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Sine is odd: sin(-pi/3) = -sin(pi/3) = -sqrt3/2."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "sin is odd: sin(-pi/3) = -sin(pi/3) = -sqrt3/2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s03-mastery-coterminal",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "17pi/6 - 2pi = 17pi/6 - 12pi/6 = 5pi/6."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "17pi/6 - 2pi = 5pi/6."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s03-mastery-quadrant",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "pi < theta < 3pi/2 is quadrant III, where both x (cos) and y (sin) are negative."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Quadrant III: both sine and cosine are negative."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s03-mastery-point",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Both coordinates negative means quadrant III with reference angle pi/3: pi + pi/3 = 4pi/3."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Both coordinates negative, quadrant III, reference angle pi/3: theta = 4pi/3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s03-mastery-tan",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "3pi/4 is in quadrant II with reference pi/4; tan is negative there, so tan = -1."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "3pi/4 is in quadrant II with reference pi/4: tan = -1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u11-s03-mastery-spr",
+      "key": [
+        "140"
+      ],
+      "solver_a": {
+        "answer": "140",
+        "work": "(7/9)(180) = 140."
+      },
+      "solver_b": {
+        "answer": "140",
+        "work": "(7/9)(180) = 140."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

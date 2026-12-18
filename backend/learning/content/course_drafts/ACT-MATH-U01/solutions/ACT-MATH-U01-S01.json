@@ -1,0 +1,194 @@
+{
+  "unit_id": "ACT-MATH-U01",
+  "skill_id": "ACT-MATH-U01-S01",
+  "lesson_slug": "act-math-number-properties-factors-multiples-and-primes",
+  "questions": [
+    {
+      "slug": "act-math-u01-s01-check-remainder",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "n = 7k + 5, so 3n = 21k + 15 = 7(3k + 2) + 1. Remainder 1."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "n = 7k + 5, so 3n = 21k + 15 = 7(3k + 2) + 1. Remainder 1. 15 is not a valid remainder."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s01-check-lcm",
+      "key": [
+        "160"
+      ],
+      "solver_a": {
+        "answer": "160",
+        "work": "20 = 2^2 x 5, 32 = 2^5. LCM = 2^5 x 5 = 160."
+      },
+      "solver_b": {
+        "answer": "160",
+        "work": "20 = 2^2 x 5, 32 = 2^5. LCM = 2^5 x 5 = 160."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s01-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "work": "84 = 4 x 21 = 2^2 x 3 x 7. 90 = 2 x 9 x 5 = 2 x 3^2 x 5. 98 = 2 x 49 = 2 x 7^2."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "work": "84 = 4 x 21 = 2^2 x 3 x 7; 90 = 2 x 3^2 x 5; 98 = 2 x 49 = 2 x 7^2. 2^2 x 3^2 x 7 = 252 is a distractor."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s01-check-gcf",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "partial_step"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "GCF takes lowest powers: 2^3 x 3 = 24, not 12."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "GCF uses the smaller powers: 2^3 x 3 = 24. 144 is the LCM."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s01-m-parity",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "odd + even = odd. ab is even, 2a + b is even, b^2 + 2 is even."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "odd + even = odd. ab is even, 2a + b is even, b^2 + 2 is even."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s01-m-lcm4",
+      "key": [
+        "60"
+      ],
+      "solver_a": {
+        "answer": "60",
+        "work": "LCM of 4 = 2^2, 6 = 2x3, 10 = 2x5, 15 = 3x5 is 2^2 x 3 x 5 = 60."
+      },
+      "solver_b": {
+        "answer": "60",
+        "work": "LCM of 4 = 2^2, 6 = 2 x 3, 10 = 2 x 5, 15 = 3 x 5 is 2^2 x 3 x 5 = 60."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s01-m-primes",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Primes between 40 and 60: 41, 43, 47, 53, 59. That is 5."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Primes between 40 and 60: 41, 43, 47, 53, 59. That's 5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s01-m-factors",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Number of factors = (4+1)(2+1) = 15."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Number of factors = (4 + 1)(2 + 1) = 15."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s01-m-digit",
+      "key": [
+        "5"
+      ],
+      "solver_a": {
+        "answer": "5",
+        "work": "Digit sum 7 + d + 4 + 2 = 13 + d must be a multiple of 9, so d = 5 (sum 18)."
+      },
+      "solver_b": {
+        "answer": "5",
+        "work": "Digit sum 7 + d + 4 + 2 = 13 + d must be a multiple of 9, so d = 5 (sum 18)."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

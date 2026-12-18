@@ -1,0 +1,240 @@
+{
+  "unit_id": "BOTH-MATH-U09",
+  "skill_id": "BOTH-MATH-U09-S01",
+  "lesson_slug": "both-math-probability-of-a-single-event",
+  "questions": [
+    {
+      "slug": "both-math-u09-s01-check-die",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Outcomes 1 and 2: 2/6 = 1/3. (3/6 counts 1,2,3, which includes 3.)"
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Numbers less than 3 are 1 and 2: 2/6 = 1/3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s01-check-odds-tap",
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "wrong_total"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "Total students 13 + 11 = 24, so P(boy) = 11/24, not 11/13."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "Total students = 24, so P(boy) = 11/24. 11/13 compares boys to girls."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s01-check-table",
+      "key": {
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        "work": "P(bus) = 75/120; P(grade 9) = 60/120; P(walk | grade 9) = 18/60; P(grade 10 | walk) = 27/45."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        "work": "P(bus) = 75/120. P(grade 9) = 60/120. P(walk | grade 9) = 18/60. P(grade 10 | walker) = 27/45."
+      },
+      "agree": true,
+      "notes": "Fixed in #113: the question now carries the walk/bus table itself (it used to point to the table in the idea step). Key unchanged. Solver answers here are a fresh two-solver solve of the fixed question; both match."
+    },
+    {
+      "slug": "both-math-u09-s01-check-complement-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "1 - 0.35 = 0.65",
+        "trap": "arithmetic_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "1 - 0.35 = 0.65"
+        },
+        "work": "The complement rule in step 0 is right, but the subtraction is wrong: 1 - 0.35 = 0.65."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "1 - 0.35 = 0.65"
+        },
+        "work": "The complement rule in step 0 is right, but the subtraction is wrong: 1 - 0.35 = 0.65."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s01-mastery-letters",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "PARALLEL has 8 letters with three L's, so 3/8."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "PARALLEL has 8 letters with three L's: 3/8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s01-mastery-expected",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "0.025 × 1600 = 40."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "0.025(1600) = 40."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s01-mastery-total",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Apples are 5/7 of the fruit: 10 = (5/7)T, T = 14, so pears = 4."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Apples are 5/7 of the fruit: 10 = (5/7)T, T = 14, so pears = 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s01-mastery-table",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Coffee drinkers = 80 + 45 = 125; teenagers among them = 45; 45/125 = 9/25. 45/120 conditions on the wrong group."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Coffee drinkers = 80 + 45 = 125; teens among them = 45; 45/125 = 9/25. 45/120 conditions on teens instead."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s01-mastery-spinner",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Primes 2, 3, 5, 7: 4/10 = 2/5."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Primes from 1 to 10: 2, 3, 5, 7 gives 4/10 = 2/5."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s01-mastery-not",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "1 - (0.42 + 0.31) = 0.27, since silver and black are mutually exclusive."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "1 - (0.42 + 0.31) = 0.27."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u09-s01-mastery-count-spr",
+      "key": [
+        "8"
+      ],
+      "solver_a": {
+        "answer": "8",
+        "work": "6/T = 1/3 gives T = 18; black = 18 - 4 - 6 = 8."
+      },
+      "solver_b": {
+        "answer": "8",
+        "work": "6/T = 1/3 gives T = 18 socks; black = 18 - 4 - 6 = 8."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

@@ -2,14 +2,13 @@ import { Bookmark, Flag } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { Guard } from "../../components/app/AppShell";
-import { AnswerChoice } from "../../components/ds/controls";
 import { Dialog, ErrorState } from "../../components/ds/feedback";
+import { ChoiceList, HighlightablePassage, QuestionNavigator, ReviewList, TestTimer, useTestTools, type Range3 } from "../../components/learn/testTools";
 import { DataTable } from "../../components/ds/table";
 import { withRadicals } from "../../components/ds/prose";
 import { ApiError } from "../../lib/api";
 import { learning, type ActDxPassage, type ActDxQuestion, type ActDxState } from "../../lib/learning";
-
-const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+import { DesmosCalculator } from "../../components/learn/DesmosCalculator";
 
 export default function ActDiagnostic() {
   return <Guard role="student" allowUnboarded>{() => <ActDxLoader />}</Guard>;
@@ -151,7 +150,8 @@ export function PassageView({ passage, questions, current }: { passage: ActDxPas
       {paras.map((p, i) => (
         <p key={i} className="font-passage">
           {numbered && <span className="mr-2 inline-block w-5 text-right text-xs font-semibold text-slate-400">{i + 1}</span>}
-          {markedText(p, current)}
+          {/* data-para: the highlighter counts offsets within this element */}
+          <span data-para={i}>{markedText(p, current)}</span>
         </p>
       ))}
       {tables.map((t, i) => (
@@ -182,6 +182,7 @@ function SectionIntro({ state, message, busy, error, onStart }: { state: ActDxSt
         <p className="text-xs font-semibold uppercase tracking-wide text-slate">{sectionStep(module)}</p>
         <h1 className="text-[clamp(28px,4vw,36px)] font-extrabold">{module.section}</h1>
         <p className="font-semibold text-navy">{count} questions · {module.time_minutes} minutes</p>
+        {state.extended_time && <p className="text-sm text-slate" data-testid="extended-time">Time and a half, from your extended-time setting.</p>}
       </div>
       {module.directions && <p className="leading-relaxed text-slate-600">{module.directions}</p>}
       <p className="text-sm text-slate">The timer starts when you press Start. You can't come back to this section after you submit it.</p>
@@ -220,7 +221,10 @@ function ActDxRunner({
   const [busy, setBusy] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [startError, setStartError] = useState("");
+  const [toolError, setToolError] = useState("");
   const moduleCode = state.module!.code;
+  const send = useCallback((u: Parameters<typeof learning.actDxTools>[1]) => learning.actDxTools(state.id, u), [state.id]);
+  const { tools, update } = useTestTools(state.tools, send, setToolError);
   const started = Boolean(state.started);
   const questionRef = useRef<HTMLElement>(null);
   const passageRef = useRef<HTMLDivElement>(null);
@@ -341,58 +345,36 @@ function ActDxRunner({
     <div className="flex min-h-svh flex-col bg-canvas min-[800px]:h-svh">
       <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 border-b border-line bg-white px-4 py-3">
         <h1 className="font-display text-lg font-bold">ACT<span className="hidden sm:inline"> diagnostic</span> · {state.module!.section}</h1>
-        <span role="timer" aria-label={`${Math.ceil(timeLeft / 60)} minutes left`} className={`font-mono text-lg font-bold tabular-nums ${timeLeft < 60 ? "text-red-600" : ""}`} data-testid="timer">{mmss(timeLeft)}</span>
+        {/* The ACT allows a calculator on Math only. Graphs are kept per question for this tab's session. */}
+        {state.module!.key === "math" && <DesmosCalculator storageKey={`aptora:desmos:act-dx:${state.id}`} tag={String(q.id)} className="ml-auto" />}
+        <TestTimer timeLeft={timeLeft} />
       </header>
-      {note && <p className="bg-amber-50 px-4 py-2 text-sm text-amber-800" role="status">{note}</p>}
+      {(note || toolError) && <p className="bg-amber-50 px-4 py-2 text-sm text-amber-800" role="status">{toolError || note}</p>}
       <main
         id="main"
         className={`mx-auto grid w-full flex-1 gap-4 p-4 min-[800px]:min-h-0 min-[800px]:grid-rows-[minmax(0,1fr)] ${passage ? "max-w-[1100px] min-[800px]:grid-cols-2" : "max-w-[640px]"}`}
       >
         {passage && (
           <div ref={passageRef} className="min-w-0 rounded-2xl border border-line bg-white p-4 min-[800px]:overflow-y-auto">
-            <PassageView passage={passage} questions={qs} current={q.num} />
+            <HighlightablePassage passageRef={passage.ref} current={q.num} ranges={tools.highlights[passage.ref] || []}
+              onChange={(ranges: Range3[]) => update({ tool: "highlights", passage: passage.ref, ranges })}>
+              <PassageView passage={passage} questions={qs} current={q.num} />
+            </HighlightablePassage>
           </div>
         )}
         <section ref={questionRef} aria-label="Question" className="flex min-w-0 scroll-mt-20 flex-col gap-3 rounded-2xl border border-line bg-white p-4 min-[800px]:overflow-y-auto">
-          <nav className="flex flex-wrap gap-1.5" aria-label="Question navigator" data-testid="navigator">
-            {qs.map((item, idx) => {
-              const a = answers[item.id];
-              const cls = a?.flagged ? "border-amber-500 bg-amber-50" : a?.choice != null ? "border-blue-deep bg-sky" : "border-line bg-white";
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-current={idx === i ? "step" : undefined}
-                  aria-label={`Question ${idx + 1}${a?.choice != null ? ", answered" : ", blank"}${a?.flagged ? ", flagged" : ""}`}
-                  onClick={() => setI(idx)}
-                  className={`size-8 cursor-pointer rounded-lg border text-xs font-bold ${cls} ${idx === i ? "ring-2 ring-blue-deep" : ""}`}
-                >
-                  {idx + 1}
-                </button>
-              );
-            })}
-          </nav>
+          <QuestionNavigator current={i} onGo={setI}
+            items={qs.map((item, idx) => ({ key: item.id, label: idx + 1, answered: answers[item.id]?.choice != null, flagged: Boolean(answers[item.id]?.flagged) }))} />
           <p className="text-xs font-semibold text-slate">
             Question {i + 1} of {qs.length}
             {q.num !== i + 1 && <span className="font-normal"> · No. {q.num} overall</span>}
           </p>
           <div className="font-medium leading-relaxed">{markedText(q.stem || "")}</div>
           {q.table && <div className="overflow-x-auto"><DataTable table={q.table} /></div>}
-          <div className="flex flex-col gap-2" role="radiogroup" aria-label="Answer">
-            {q.choices.map((c, k) => (
-              <AnswerChoice
-                // Key by question too, so a choice button is never reused across questions
-                // (reuse made the old selection fade out visibly on the next question).
-                key={`${q.id}-${k}`}
-                letter={q.letters[k] || "ABCD"[k]}
-                state={live.choice === k ? "selected" : "default"}
-                radio
-                onClick={() => void save(q.id, { choice: k })}
-              >
-                {withRadicals(c)}
-              </AnswerChoice>
-            ))}
-          </div>
+          <ChoiceList qid={q.id} letters={q.letters} choices={q.choices} choice={live.choice} render={withRadicals}
+            eliminated={tools.eliminated[String(q.id)] || []}
+            onChoose={(k) => void save(q.id, { choice: k })}
+            onEliminate={(choices) => update({ tool: "eliminated", question: q.id, choices })} />
           <div className="flex flex-wrap gap-2">
             {/* Labels stay the same either way; the pressed state shows as a filled icon and tinted button. */}
             <button type="button" aria-pressed={live.guessed} onClick={() => void save(q.id, { guessed: !live.guessed })} className={`btn btn-secondary min-h-10 text-sm ${live.guessed ? "border-blue-deep! bg-sky! text-blue-deep!" : ""}`} data-testid="guessed">
@@ -428,8 +410,14 @@ function ActDxRunner({
           </>
         }
       >
-        You've answered {qs.length - blank} of {qs.length} questions{blank ? ` and left ${blank} blank` : ""}
-        {flagged ? `, with ${flagged} flagged for review` : ""}. You can't come back to this section after you submit.
+        <p>
+          You've answered {qs.length - blank} of {qs.length} questions{blank ? ` and left ${blank} blank` : ""}
+          {flagged ? `, with ${flagged} flagged for review` : ""}. You can't come back to this section after you submit.
+        </p>
+        <ReviewList label="Blank" items={qs.map((_, idx) => ({ num: idx + 1, idx })).filter(({ idx }) => answers[qs[idx].id]?.choice == null)}
+          onGo={(idx) => { setConfirming(false); setI(idx); }} />
+        <ReviewList label="Flagged" items={qs.map((_, idx) => ({ num: idx + 1, idx })).filter(({ idx }) => answers[qs[idx].id]?.flagged)}
+          onGo={(idx) => { setConfirming(false); setI(idx); }} />
       </Dialog>
     </div>
   );

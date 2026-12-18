@@ -1,0 +1,228 @@
+{
+  "unit_id": "BOTH-MATH-U03",
+  "skill_id": "BOTH-MATH-U03-S02",
+  "lesson_slug": "both-math-systems-with-no-solution-or-infinitely-many-solutions",
+  "questions": [
+    {
+      "slug": "both-math-u03-s02-check-count",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Doubling the first gives 10x - 4y = 6, which conflicts with 10x - 4y = 7: parallel lines, zero solutions."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Doubling the first gives 10x - 4y = 6, which contradicts 10x - 4y = 7: parallel lines, zero solutions."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s02-check-outcomes",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "work": "Same slope 3, different intercepts: no solution. 6x - 2y = -4 is y = 3x + 2, the same line: infinitely many. Slopes 3 and -3 differ: exactly one."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "work": "Same slope 3, different intercepts: no solution. 6x - 2y = -4 is y = 3x + 2, same line: infinitely many. Slopes 3 and -3: exactly one."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s02-check-same-line-tap",
+      "key": {
+        "segment": 1,
+        "option": 0,
+        "trap": "solution_count"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "6x + 21y = 9 is exactly 3 times 2x + 7y = 3, so the lines have the same slope and the same intercept (same line), giving infinitely many solutions."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 0
+        },
+        "work": "6x + 21y = 9 is 3 times 2x + 7y = 3, so the lines have the same slope and same intercept (the same line)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s02-check-conclude-spot",
+      "key": {
+        "wrong_step": 2,
+        "fix": "Both equations describe one line, and every point on it works: infinitely many solutions",
+        "trap": "solution_count"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "They are the same line, so there are infinitely many solutions."
+        },
+        "work": "Steps 0 and 1 are right: the equations are identical. Identical equations mean the same line, not parallel lines."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2,
+          "fix": "They are the same line, so there are infinitely many solutions."
+        },
+        "work": "Steps 0 and 1 are right; identical equations mean infinitely many solutions, not parallel lines."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s02-mastery-k-none",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "No solution needs 5/15 = k/12, so k = 4. Then 2/7 is not 1/3, so the lines are distinct parallels."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Second is 3 times first on x: need 3k = 12, k = 4; then constants 6 vs 7 differ, so no solution."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s02-mastery-c-infinite",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "The second equation is 4 times the first on the left, so c = 4(3) = 12."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "8x - 20y is 4 times 2x - 5y, so c = 4(3) = 12."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s02-mastery-pick-line",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "y = -(3/4)x + 5 is 3x + 4y = 20. A parallel distinct line is 3x + 4y = 8. Choice A is the same line; B and C have different slopes."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "The line is 3x + 4y = 20. 3x + 4y = 8 has the same slope with a different intercept: no solution."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s02-mastery-a-plus-b",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "3 times 3x + 2y = b is 9x + 6y = 3b, so a = 9 and 3b = 12, b = 4. a + b = 13."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "First must be 3 times second: a = 9, 6 = 3(2), 12 = 3b so b = 4. a + b = 13."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s02-mastery-graphs",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "No solution for two linear equations means parallel distinct lines that never meet."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "No solution means the lines never intersect: parallel and distinct."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s02-mastery-rentals",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "12 + 3h = 20 + 3h gives 12 = 20, never true, so no number of hours."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "12 + 3h = 20 + 3h gives 12 = 20, never true. None."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s02-mastery-k-spr",
+      "key": [
+        "10"
+      ],
+      "solver_a": {
+        "answer": "10",
+        "work": "No solution needs 6/k = 9/15, so k = 10. Then 4/1 is not 9/15, so the system is inconsistent."
+      },
+      "solver_b": {
+        "answer": "10",
+        "work": "Ratio of y-coefficients is 15/9 = 5/3, so k = 6(5/3) = 10; constants 4(5/3) = 20/3 != 1, so no solution."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

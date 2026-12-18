@@ -1,0 +1,220 @@
+{
+  "unit_id": "ACT-MATH-U06",
+  "skill_id": "ACT-MATH-U06-S03",
+  "lesson_slug": "act-math-interpreting-evaluating-and-improving-a-model",
+  "questions": [
+    {
+      "slug": "act-math-u06-s03-check-slope",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "40 is the coefficient of h, the charge per hour; 65 is the fixed charge."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "40 is the coefficient of h, the charge per hour; 65 is the fixed fee."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u06-s03-check-residual",
+      "key": [
+        "-0.4",
+        "-.4"
+      ],
+      "solver_a": {
+        "answer": "-0.4",
+        "work": "Model: 4 + 2.5(4) = 14; residual = 13.6 - 14 = -0.4."
+      },
+      "solver_b": {
+        "answer": "-0.4",
+        "work": "Predicted = 4 + 2.5(4) = 14; residual = 13.6 - 14 = -0.4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u06-s03-check-sign",
+      "key": {
+        "wrong_step": 1,
+        "fix": "Actual minus predicted is 47 - 52 = -5: the model predicted 5 customers too many.",
+        "trap": "sign_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "47 - 52 = -5"
+        },
+        "work": "Residual = actual - predicted = 47 - 52 = -5; the student subtracted in the wrong order."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "47 - 52 = -5"
+        },
+        "work": "The rule is actual - predicted, so substitute 47 - 52 = -5; the student subtracted in the wrong order. Step 2's interpretation is correct."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u06-s03-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "factor_vs_rate"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "12,000 is the initial value, 0.85 the yearly factor, t the years, 0.15 the fraction lost per year."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "12,000 is the initial value, 0.85 the yearly multiplier, t years, and 0.15 the fraction lost per year."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u06-s03-mastery-improve",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Each value is 1.1 times the previous (5500/5000 = 6050/5500 = 1.1), starting at 5,000."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Each value is 1.1 times the previous (5500/5000 = 6050/5500 = 6655/6050 = 1.1) starting at 5,000: P = 5,000(1.1)^t. Option D starts at 5,500, wrong."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u06-s03-mastery-drain",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "18 - 1.5t = 0 gives t = 12."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Set D = 0: 18 = 1.5t, t = 12."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u06-s03-mastery-under",
+      "key": [
+        "30"
+      ],
+      "solver_a": {
+        "answer": "30",
+        "work": "Model: 120 + 15(8) = 240; actual 270; underpredicted by 30."
+      },
+      "solver_b": {
+        "answer": "30",
+        "work": "Model gives 120 + 15(8) = 240; actual 270, so it underpredicted by 30."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u06-s03-mastery-rate",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "0.004 x 1,000 = 4 degrees per 1,000 feet."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "0.004 degrees per foot times 1,000 feet = 4 degrees."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u06-s03-mastery-domain",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Height hits 0 when 10 = 0.8t, t = 12.5, so 0 ≤ t ≤ 12.5."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Height must be nonnegative: 10 - 0.8t >= 0 gives t <= 12.5, and t >= 0."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u06-s03-mastery-fit",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Slope (9 - 7)/(2 - 1) = 2 and (13 - 9)/2 = 2; 7 = 2 + b gives b = 5. Check: 2(4) + 5 = 13."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Slope (9 - 7)/(2 - 1) = 2 and (13 - 9)/(4 - 2) = 2; 7 = 2 + b gives b = 5: y = 2x + 5."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

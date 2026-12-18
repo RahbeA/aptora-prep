@@ -1,0 +1,251 @@
+{
+  "unit_id": "BOTH-MATH-U06",
+  "skill_id": "BOTH-MATH-U06-S02",
+  "lesson_slug": "both-math-exponential-growth-and-decay",
+  "questions": [
+    {
+      "slug": "both-math-u06-s02-check-base",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Growth factor 1 + 0.035 = 1.035, so 2000(1.035)^t."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Growth factor 1 + 0.035 = 1.035, so 2000(1.035)^t."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s02-check-read",
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        "work": "1.4 = grows 40%; 0.6 = 1 - 0.4, decays 40%; 140(1.04)^t starts at 140 and grows 4%; 0.96 = decays 4%."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        "work": "b = 1.4 is +40%; b = 0.6 is -40%; 140 with b = 1.04 is +4%; b = 0.96 is -4%. Decaying 60% would need b = 0.4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s02-check-period-tap",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "wrong_operation"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Halving every 10 days means one halving per 10 days: exponent t/10."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Halving once every 10 days needs the exponent t/10 (one halving at t = 10)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s02-check-table-order",
+      "key": {
+        "order": [
+          1,
+          0,
+          3,
+          2
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            0,
+            3,
+            2
+          ]
+        },
+        "work": "First confirm equal x-steps, then check differences (constant means linear), if not constant check ratios, and a constant ratio means exponential with b equal to that ratio."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            0,
+            3,
+            2
+          ]
+        },
+        "work": "First confirm equal x-steps, then check differences (constant means linear), if not constant check ratios, and a constant ratio means exponential with b equal to it."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s02-mastery-decay-rate",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Factor 0.7 = 1 - 0.30, so it loses 30% each hour."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Factor 0.7 keeps 70% each hour, so it decreases by 30%."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s02-mastery-which-model",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Growth 2.5% gives factor 1.025: P = 40,000(1.025)^t. 1.25 would be 25%; the linear model fails after year 1."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "2.5% growth gives factor 1.025: P = 40,000(1.025)^t."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s02-mastery-table",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Ratios 48/64 = 36/48 = 27/36 = 0.75, so f(x) = 64(0.75)^x. The linear 64 - 16x gives 32 at x = 2, not 36."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Ratios 48/64 = 36/48 = 27/36 = 0.75, so f(x) = 64(0.75)^x. Differences are not constant, so not linear."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s02-mastery-after",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "5000(1.1)^2 = 5000(1.21) = 6050."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "5000(1.1)^2 = 5000(1.21) = 6050. $6,000 is simple interest."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s02-mastery-monthly",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "8 years = 96 months, so one tripling per 96 months: 150(3)^(m/96)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "8 years = 96 months, so the tripling count is m/96: 150(3)^(m/96)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s02-mastery-compare",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "A = 100 + 30w, B = 10(2^w). Week 4: A 220, B 160. Week 5: A 250, B 320, so week 5 is first."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "A = 100 + 30w, B = 10(2^w). w = 4: A = 220, B = 160. w = 5: A = 250, B = 320, so first at 5 weeks."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u06-s02-mastery-start-spr",
+      "key": [
+        "300"
+      ],
+      "solver_a": {
+        "answer": "300",
+        "work": "x(1.2)^2 = 432, x = 432/1.44 = 300."
+      },
+      "solver_b": {
+        "answer": "300",
+        "work": "x(1.2)^2 = 432, so x = 432/1.44 = 300."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

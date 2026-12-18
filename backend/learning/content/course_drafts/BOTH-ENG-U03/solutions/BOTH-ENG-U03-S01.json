@@ -1,0 +1,203 @@
+{
+  "unit_id": "BOTH-ENG-U03",
+  "skill_id": "BOTH-ENG-U03-S01",
+  "lesson_slug": "both-eng-commas-after-introductory-elements",
+  "questions": [
+    {
+      "slug": "both-eng-u03-s01-check-forecast",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "'If the forecast holds' is an introductory dependent clause, followed by the main clause 'the harvest festival will go ahead'. An opening clause is closed with a comma. A semicolon or period would cut the dependent clause off as a fragment."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "'If the forecast holds' is an introductory dependent clause, so it takes a comma before the main clause 'the harvest festival will go ahead.' A semicolon or period would leave the 'If...' clause as a fragment. No comma blurs the clause boundary ('holds the harvest')."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u03-s01-check-tide-tap",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "missing_comma"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "'When the tide turned' is an introductory dependent clause, and the main clause begins at 'the fishing boats slipped'. The comma goes where the opener ends, so 'turned' becomes 'turned,'. A comma after 'harbor' would split 'slipped out of the harbor' from 'before sunrise' with no job."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "'When the tide turned' is an introductory dependent clause, so a comma goes where it ends, before the main subject 'the fishing boats'. A comma after 'harbor' would split the verb phrase from 'before sunrise', and a semicolon after 'turned' would leave a fragment."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u03-s01-check-opener-order",
+      "key": {
+        "order": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "trap": "missing_comma"
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            2,
+            0,
+            3
+          ]
+        },
+        "work": "AMBIGUOUS: the final check could be done just before placing the comma or as a last verification; it reads most naturally as a closing check. First spot the opener, then find where it ends and the main subject and verb begin. Put one comma there, then confirm that no semicolon, colon or period wrongly separates the opener from the main clause."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            2,
+            0,
+            3
+          ]
+        },
+        "work": "First recognize that the sentence has an opener, then find where it ends and the main clause begins, then place the single comma there, and finally check that no stronger mark (semicolon, colon, period) cuts the opener off as a fragment."
+      },
+      "agree": true,
+      "notes": "Solver A noted that the check step could also come before placing the comma. Both solvers chose the key's order, which reads the check as a final step."
+    },
+    {
+      "slug": "both-eng-u03-s01-check-bakery-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "Trained by her grandfather in Lisbon, the owner can shape a loaf in seconds.",
+        "trap": "missing_comma"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Trained by her grandfather in Lisbon, the owner can shape a loaf in seconds."
+        },
+        "work": "Sentence 2 opens with the participial phrase 'Trained by her grandfather in Lisbon', and the main clause begins at 'the owner'. An opening phrase needs a comma where it ends, and sentence 2 has none. Sentences 1 and 3 already have commas after their openers, and sentence 4's 'because' clause comes at the end, so it needs none."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Trained by her grandfather in Lisbon, the owner can shape a loaf in seconds."
+        },
+        "work": "Sentence 2 opens with the participial phrase 'Trained by her grandfather in Lisbon', which needs a comma before the subject 'the owner'. Sentences 1 and 3 already have commas after their openers, and sentence 4 starts with its subject."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u03-s01-check-bridge",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "'Because the old bridge was too narrow for trucks' is an introductory dependent clause, and the main clause is 'the city built a new one'. A comma closes the opener. A semicolon or colon would leave the 'because' clause stranded as a fragment."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "'Because the old bridge was too narrow for trucks' is an introductory dependent clause, so a comma separates it from the main clause 'the city built a new one'. A semicolon or colon would need an independent clause before it, and no punctuation runs the clauses together."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u03-s01-mastery-bus-routes",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "'However' is an introductory transition word meaning 'in contrast', and it must be followed by a comma before the clause 'riders complained'. 'However, riders' is correct. A semicolon or colon after 'However' would cut a single word off from its clause."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "'However' at the start of a sentence is an introductory transition and is set off with a comma: 'However, riders'. A semicolon or colon there has no preceding clause to join, and no comma runs it into the subject."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u03-s01-mastery-orchids",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "'To keep its rare orchids alive' is an introductory infinitive phrase, and the main clause begins at 'the greenhouse staff runs'. A comma closes the opener. A semicolon or colon would leave the phrase as a fragment, and no mark at all runs the phrase into the subject."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "'To keep its rare orchids alive' is an introductory infinitive phrase, so a comma separates it from the main clause 'the greenhouse staff runs a fine mist'. A semicolon or colon would need an independent clause before it, and no punctuation blurs the phrase into the clause."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u03-s01-mastery-sailing",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "The opener is 'Although she had never sailed before', and the main clause is 'Imani signed up'. The comma goes after 'before', where the opener ends. NO CHANGE wrongly puts the comma between the subject 'Imani' and the verb 'signed', and the other choices put the comma inside the opener."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The introductory clause 'Although she had never sailed before' ends after 'before', so the comma goes there, before the subject 'Imani'. The original makes it read 'before Imani', and choice 3 puts a comma after 'Although'."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u03-s01-mastery-monarchs",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "'During the first week of the survey' is an introductory prepositional phrase, and the main clause begins at 'volunteers counted'. A comma closes the opener, especially since 'survey volunteers' could misread as a noun phrase. A semicolon or colon would make the phrase a fragment."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "\"During the first week of the survey\" is an introductory prepositional phrase, and a comma separates it from the main clause \"volunteers counted.\" A semicolon or colon would leave the phrase as a fragment. No comma is also allowed after some short openers, but this one is long, so the comma is the standard choice."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u03-s01-mastery-lights",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The opener 'As the theater lights dimmed' already ends with a comma, and 'the audience grew quiet' is the main subject and verb. No mark belongs between 'audience' and 'grew'. Each other choice splits the subject from its verb."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "'the audience grew quiet' is a normal subject-verb clause, so nothing goes between the subject and its verb. A comma, semicolon or colon after 'audience' would wrongly split the subject 'audience' from its verb 'grew.'"
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-eng-u03-s01-mastery-statue",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "'Carved from a single block of granite' is an introductory participial phrase describing the statue, and the main clause begins at 'the statue'. A comma closes the opener. A period or semicolon would leave the phrase as a fragment."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "'Carved from a single block of granite' is an introductory participial phrase, so a comma separates it from the main clause 'the statue... weighs'. A semicolon or period would leave the opening phrase as a fragment; no comma runs it into the subject."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

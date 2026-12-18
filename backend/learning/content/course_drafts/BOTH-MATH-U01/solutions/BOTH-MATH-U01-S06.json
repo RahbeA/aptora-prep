@@ -1,0 +1,228 @@
+{
+  "unit_id": "BOTH-MATH-U01",
+  "skill_id": "BOTH-MATH-U01-S06",
+  "lesson_slug": "both-math-absolute-value-equations-and-inequalities",
+  "questions": [
+    {
+      "slug": "both-math-u01-s06-check-none",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "|3x - 1| = -4 is impossible since absolute value is never negative."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "|3x - 1| = -4, and an absolute value cannot be negative, so no solutions."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s06-check-ranges",
+      "key": {
+        "pairs": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "|x|<4: -4<x<4; |x|>4: x<-4 or x>4; |x-2|<=5: -3<=x<=7."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "|x|<4: -4<x<4; |x|>4: x<-4 or x>4; |x-2|<=5: -3<=x<=7."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s06-check-distance-tap",
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "wrong_inequality"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "|x - 8| < 3 means distance from 8 is less than 3, giving 5 < x < 11."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "|x - 8| < 3 means distance from 8 is less than 3, which gives 5 < x < 11."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s06-check-case-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "2x + 1 = -7 gives 2x = -8, so x = -4",
+        "trap": "arithmetic_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "2x + 1 = -7, so 2x = -8 and x = -4"
+        },
+        "work": "Subtracting 1 from -7 gives -8, so x = -4; final answer should be x = 3 or x = -4."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "2x + 1 = -7, so 2x = -8 and x = -4"
+        },
+        "work": "Subtracting 1 from -7 gives -8, not -6, so case 2 gives x = -4; answer x = 3 or x = -4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s06-mastery-isolate",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "|x - 3| = 4, so x = 7 or x = -1."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "|x - 3| = 4, so x = 7 or x = -1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s06-mastery-between",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Center (−1+7)/2 = 3, radius 4: |x - 3| < 4."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Center (−1+7)/2 = 3, radius 4: |x - 3| < 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s06-mastery-outside",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "|x - 5| >= 8: x - 5 >= 8 or x - 5 <= -8, so x >= 13 or x <= -3."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "|x - 5| >= 8: x - 5 >= 8 or x - 5 <= -8, so x >= 13 or x <= -3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s06-mastery-tolerance",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Distance from 25 at most 0.4: |L - 25| <= 0.4."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Distance from 25 at most 0.4: |L - 25| <= 0.4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s06-mastery-integers",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "-5 < n + 2 < 5 gives -7 < n < 3: integers -6 through 2, which is 9."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "-5 < n + 2 < 5 gives -7 < n < 3: integers -6 through 2, which is 9."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s06-mastery-one",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Exactly one solution only when k = 0 (x = 5); k > 0 gives two, k < 0 none."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Exactly one solution only when k = 0 (x = 5); k > 0 gives two, k < 0 gives none."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s06-mastery-spr",
+      "key": [
+        "5"
+      ],
+      "solver_a": {
+        "answer": "5",
+        "work": "3x - 4 = 11 gives x = 5; 3x - 4 = -11 gives x = -7/3. Larger is 5."
+      },
+      "solver_b": {
+        "answer": "5",
+        "work": "3x - 4 = 11 gives x = 5; 3x - 4 = -11 gives x = -7/3. Larger is 5."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

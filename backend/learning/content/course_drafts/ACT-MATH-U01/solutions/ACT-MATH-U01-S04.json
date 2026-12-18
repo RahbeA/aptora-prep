@@ -1,0 +1,171 @@
+{
+  "unit_id": "ACT-MATH-U01",
+  "skill_id": "ACT-MATH-U01-S04",
+  "lesson_slug": "act-math-scientific-notation",
+  "questions": [
+    {
+      "slug": "act-math-u01-s04-check-convert",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Move the decimal 4 places right: 7.06 x 10^-4. 70.6 x 10^-5 is equal but not in scientific notation."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "0.000706 = 7.06 x 10^-4 (move the decimal 4 places right). 70.6 x 10^-5 has the same value but isn't scientific notation."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s04-check-multiply",
+      "key": [
+        "12"
+      ],
+      "solver_a": {
+        "answer": "12",
+        "work": "2.5 x 6 = 15 and 10^4 x 10^7 = 10^11, so 15 x 10^11 = 1.5 x 10^12."
+      },
+      "solver_b": {
+        "answer": "12",
+        "work": "2.5 x 6 = 15 and 10^4 x 10^7 = 10^11, so 15 x 10^11 = 1.5 x 10^12."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s04-check-order",
+      "key": {
+        "order": [
+          1,
+          0,
+          3,
+          2
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            0,
+            3,
+            2
+          ]
+        },
+        "work": "Values: 0.0032, 0.00099, 0.011, 0.004. Least to greatest: 0.00099, 0.0032, 0.004, 0.011."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            0,
+            3,
+            2
+          ]
+        },
+        "work": "Values: 0.0032, 0.00099, 0.011, 0.004. Order: 0.00099 < 0.0032 < 0.004 < 0.011."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s04-check-add",
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "sci_add_error"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "Exponents can't be added for a sum. 3,000,000 + 400,000 = 3,400,000 = 3.4 x 10^6."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 1
+        },
+        "work": "3 x 10^6 + 0.4 x 10^6 = 3.4 x 10^6. You can't add exponents when adding."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s04-m-square",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "3^2 = 9 and (10^-4)^2 = 10^-8, so 9 x 10^-8."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "(3 x 10^-4)^2 = 9 x 10^-8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s04-m-photos",
+      "key": [
+        "500000",
+        "500,000"
+      ],
+      "solver_a": {
+        "answer": "500000",
+        "work": "(2 x 10^12)/(4 x 10^6) = 0.5 x 10^6 = 500,000."
+      },
+      "solver_b": {
+        "answer": "500000",
+        "work": "(2 x 10^12)/(4 x 10^6) = 0.5 x 10^6 = 500,000 photos."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s04-m-ratio",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "(6 x 10^9)/(3 x 10^5) = 2 x 10^4."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "(6 x 10^9)/(3 x 10^5) = 2 x 10^4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s04-m-greatest",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Values: 450,000; 550,000; 600,000; 580,000. Greatest is 0.6 x 10^6."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Values: 450,000; 550,000; 600,000; 580,000. Greatest is 0.6 x 10^6."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u01-s04-m-solve-n",
+      "key": [
+        "7"
+      ],
+      "solver_a": {
+        "answer": "7",
+        "work": "1.2 x 5 = 6, so 10^(n-3) = 10^4, n = 7."
+      },
+      "solver_b": {
+        "answer": "7",
+        "work": "1.2 x 5 = 6, so 10^(-3 + n) = 10^4, n = 7."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

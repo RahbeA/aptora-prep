@@ -1,0 +1,174 @@
+{
+  "unit_id": "ACT-MATH-U02",
+  "skill_id": "ACT-MATH-U02-S04",
+  "lesson_slug": "act-math-logarithms-and-solving-exponential-equations",
+  "questions": [
+    {
+      "slug": "act-math-u02-s04-check-quotient",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "log_2(32) = 5 and log_2(4) = 2, so 5 - 2 = 3 (equivalently log_2(8))."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "log_2(32) - log_2(4) = 5 - 2 = 3 (or log_2(8) = 3)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s04-check-base",
+      "key": [
+        "4"
+      ],
+      "solver_a": {
+        "answer": "4",
+        "work": "x^3 = 64, so x = 4."
+      },
+      "solver_b": {
+        "answer": "4",
+        "work": "x^3 = 64, so x = 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s04-check-order",
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "Take logs, use the power rule to bring x down, divide by log 6, then evaluate: x ≈ 2.18."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "Take logs, use the power rule to bring x down, divide by log 6, then evaluate: x ≈ 2.18."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s04-check-condense",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "3 log a = log a^3; log a^3 - log b = log(a^3/b)."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "3 log a = log a^3; subtracting log b gives log(a^3/b)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s04-m-same-base",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "3^(2(x - 2)) = 3^(3(x - 4)), so 2x - 4 = 3x - 12, x = 8."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "3^(2x - 4) = 3^(3x - 12), so 2x - 4 = 3x - 12 and x = 8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s04-m-solve-log",
+      "key": [
+        "11"
+      ],
+      "solver_a": {
+        "answer": "11",
+        "work": "2x + 5 = 3^3 = 27, so x = 11."
+      },
+      "solver_b": {
+        "answer": "11",
+        "work": "2x + 5 = 3^3 = 27, so x = 11."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s04-m-expand",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "log_b(12) = log_b(2^2·3) = 2p + q."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "12 = 2^2 · 3, so log_b 12 = 2p + q."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s04-m-double",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Need 1.06^n > 2. 1.06^11 ≈ 1.898 (about $949), 1.06^12 ≈ 2.012 (about $1006), so 12 years."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Need 1.06^n > 2. 1.06^11 ≈ 1.898 and 1.06^12 ≈ 2.012, so 12 years."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s04-m-extraneous",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "log(x(x + 21)) = 2, so x^2 + 21x - 100 = 0, (x + 25)(x - 4) = 0. x = -25 is rejected because log of a negative is undefined, leaving {4}."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "x(x + 21) = 100 gives x^2 + 21x - 100 = 0, so (x + 25)(x - 4) = 0. x = -25 is rejected (log of a negative), so {4}."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "act-math-u02-s04-m-shift",
+      "key": [
+        "56"
+      ],
+      "solver_a": {
+        "answer": "56",
+        "work": "2^(x+3) = 2^x · 8 = 7 · 8 = 56."
+      },
+      "solver_b": {
+        "answer": "56",
+        "work": "2^(x + 3) = 2^x · 8 = 7(8) = 56."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

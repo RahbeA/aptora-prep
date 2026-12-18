@@ -1,0 +1,205 @@
+{
+  "unit_id": "BOTH-MATH-U03",
+  "skill_id": "BOTH-MATH-U03-S04",
+  "lesson_slug": "both-math-systems-of-linear-inequalities",
+  "questions": [
+    {
+      "slug": "both-math-u03-s04-check-point",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "(2,3): 3 > 1 and 3 <= 4, both true. (1,1) fails 1 > 2; (0,4) fails 4 <= 0; (3,0) fails 0 > 0."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "(2,3): 3 > 1 and 3 <= 4. (1,1) fails 1 > 2; (0,4) fails 4 <= 0; (3,0) fails 0 > 0."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s04-check-flip",
+      "key": [
+        "2"
+      ],
+      "solver_a": {
+        "answer": "2",
+        "work": "Divide by -3 and flip: y <= -2x + 4. So a = -2, b = 4, a + b = 2."
+      },
+      "solver_b": {
+        "answer": "2",
+        "work": "Divide by -3 and flip: y <= -2x + 4, so a = -2, b = 4, a + b = 2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s04-check-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "Dividing by -4 reverses the sign: y > 3x - 5, so shade above the dashed line.",
+        "trap": "inequality_flip"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Dividing by -4 flips the sign: y > 3x - 5 (dashed line, shaded above)."
+        },
+        "work": "Step 0 is correct. Dividing by a negative number reverses the inequality, so it should be y > 3x - 5."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Dividing by -4 flips the sign: y > 3x - 5"
+        },
+        "work": "Step 0 is right; dividing by a negative must reverse the inequality, so the graph should be dashed and shaded above."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s04-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "trap": "wrong_inequality"
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        "work": "Strict inequalities get dashed lines, inclusive get solid; > and >= shade above, < and <= shade below."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        "work": "Strict signs use dashed lines, inclusive signs solid; > and >= shade above, < and <= shade below."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s04-mastery-word",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Sales at least 600: 12a + 8c >= 600. Capacity at most 70: a + c <= 70."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Sales 12a + 8c at least 600, and people a + c at most 70."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s04-mastery-max",
+      "key": [
+        "15"
+      ],
+      "solver_a": {
+        "answer": "15",
+        "work": "Vertices: (0,0), (12,0), (0,6) and the intersection of x + y = 12 and x + 3y = 18, which is (9,3). x + 2y gives 0, 12, 12 and 15; maximum is 15."
+      },
+      "solver_b": {
+        "answer": "15",
+        "work": "Vertices: (0,0), (12,0), (9,3) from x + y = 12 and x + 3y = 18, and (0,6). x + 2y values: 0, 12, 15, 12. Max 15."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s04-mastery-none",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "y > x + 2 and y < x - 1 would need y above one parallel line and below a lower parallel line, impossible. Option 3 works for e.g. (-1, 0)."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "y > x + 2 and y < x - 1 would need x + 2 < y < x - 1, impossible since x + 2 > x - 1. The others overlap (e.g. (-1,0) works for D)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s04-mastery-graph",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Dashed with shading above: y > x + 1. Solid with shading below: y <= -2x + 4."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Dashed with shading above: y > x + 1. Solid with shading below: y <= -2x + 4."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u03-s04-mastery-k",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "At x = 2: k >= 3(2) - 1 = 5 and k <= -2 + 9 = 7. Only 6 is in [5, 7]."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "At x = 2: k >= 5 and k <= 7, so only 6 works."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

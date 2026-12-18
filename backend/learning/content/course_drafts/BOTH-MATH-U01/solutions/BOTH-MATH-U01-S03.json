@@ -1,0 +1,228 @@
+{
+  "unit_id": "BOTH-MATH-U01",
+  "skill_id": "BOTH-MATH-U01-S03",
+  "lesson_slug": "both-math-solving-linear-and-compound-inequalities",
+  "questions": [
+    {
+      "slug": "both-math-u01-s03-check-satisfies",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "4 - 2x <= -6 gives -2x <= -10, so x >= 5. Only 5 works."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "4 - 2x <= -6 gives -2x <= -10, x >= 5. Only 5 works."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s03-check-graphs",
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "work": "x > 3: open dot at 3, shaded right. x <= 3: closed dot at 3, shaded left. -1 < x <= 3: open at -1, closed at 3, shaded between."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "work": "x > 3: open dot at 3, right. x <= 3: closed dot at 3, left. -1 < x <= 3: open at -1, closed at 3, between."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s03-check-flip-tap",
+      "key": {
+        "segment": 1,
+        "option": 2,
+        "trap": "inequality_flip"
+      },
+      "solver_a": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "Dividing by a negative flips the sign: x > 30/(-5) = -6."
+      },
+      "solver_b": {
+        "answer": {
+          "segment": 1,
+          "option": 2
+        },
+        "work": "Dividing by a negative flips the sign: x > -6."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s03-check-compound-spot",
+      "key": {
+        "wrong_step": 1,
+        "fix": "Dividing by -2 flips both signs: 1 > x ≥ -3, so -3 ≤ x < 1",
+        "trap": "inequality_flip"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Dividing by -2 flips both signs: 1 > x >= -3, i.e. -3 <= x < 1."
+        },
+        "work": "Step 0 is right (-2 < -2x <= 6). Dividing by -2 must reverse the inequalities, giving -3 <= x < 1; 1 < x <= -3 is impossible."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 1,
+          "fix": "Dividing by -2 flips both signs: 1 > x >= -3, so -3 <= x < 1."
+        },
+        "work": "Step 0 is correct. When dividing by -2 the inequality signs must reverse, giving -3 <= x < 1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s03-mastery-distribute",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "7 - 3x - 6 > 2x - 9 gives 1 - 3x > 2x - 9, so 10 > 5x and x < 2."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "7 - 3x - 6 > 2x - 9 gives 1 - 3x > 2x - 9, 10 > 5x, x < 2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s03-mastery-count",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "-6 < 3n <= 15 gives -2 < n <= 5, so n = -1, 0, 1, 2, 3, 4, 5: 7 integers."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "-6 < 3n <= 15 gives -2 < n <= 5, so n = -1, 0, 1, 2, 3, 4, 5: 7 integers."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s03-mastery-texts",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "25 + 0.10t <= 40 gives 0.10t <= 15, t <= 150."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "25 + 0.10t <= 40 gives t <= 150."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s03-mastery-or",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Solutions: x < -2 or x >= 4. -3, 4 and 7 satisfy one part; 0 satisfies neither."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Solutions: x < -2 or x >= 4. 0 is neither; -3, 4, 7 all satisfy one part."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s03-mastery-greatest",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "3 - 2x decreases as x grows, so the max is at x = -2: 3 + 4 = 7."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "3 - 2x is decreasing, so its max is at x = -2: 3 + 4 = 7."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s03-mastery-fraction",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "-x/4 >= 2, multiply by -4 and flip: x <= -8."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "-x/4 >= 2, multiply by -4 and flip: x <= -8."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "both-math-u01-s03-mastery-least-spr",
+      "key": [
+        "6"
+      ],
+      "solver_a": {
+        "answer": "6",
+        "work": "-2x < -11 gives x > 5.5, so the least integer is 6."
+      },
+      "solver_b": {
+        "answer": "6",
+        "work": "-2x < -11 gives x > 5.5, so the least integer is 6."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
