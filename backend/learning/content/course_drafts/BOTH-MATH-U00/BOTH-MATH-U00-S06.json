@@ -1,0 +1,505 @@
+{
+  "slug": "both-math-sliders-for-what-value-of-k-and-solution-count-questions",
+  "title": "Sliders for 'what value of k' and solution-count questions",
+  "minutes": 30,
+  "status": "draft",
+  "unit_id": "BOTH-MATH-U00",
+  "skill_ids": [
+    "BOTH-MATH-U00-S06"
+  ],
+  "behaviors": [
+    "desmos_underused",
+    "trap_prone"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "BOTH-MATH-U00-S06-EXP-01",
+    "BOTH-MATH-U00-S06-DESMOS-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Equal slopes aren't the end of the check.",
+      "code": "partial_check",
+      "body": "Two lines with the same slope are either parallel and different (no solution) or the very same line (infinitely many). Students match the slopes, shout \"no solution\" and stop. Check the intercepts too, or look at the graph: one line or two?",
+      "wrong": [
+        {
+          "m": "3x - y = 4 and 6x - 2y = 8"
+        },
+        {
+          "m": "Both slopes are 3, so there is no solution",
+          "note": "didn't check the intercepts"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "2(3x - y) = 2(4) gives 6x - 2y = 8"
+        },
+        {
+          "m": "Same line: infinitely many solutions",
+          "note": "in Desmos, the lines sit exactly on top of each other"
+        }
+      ],
+      "fix": [
+        "Match the slopes first",
+        {
+          "t": "Then compare the intercepts",
+          "d": "different: no solution; same: infinitely many"
+        },
+        "In Desmos, count how many lines you can actually see"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Make k a slider and test the choices.",
+      "body": [
+        "A constant like k is a fixed number the question hasn't told you. Type the equation with k in it, and Desmos shows an \"add slider\" button. Click it to get a slider you can drag.",
+        "**Drag** to see the pattern: watch the lines turn or the parabola move up and down. **Type** each answer choice into the slider's number box to check it exactly.",
+        "Two lines: crossing means one solution, parallel and different means none, the same line means infinitely many.",
+        "A parabola and a line (or the x-axis): two crossings, one touching point, or none."
+      ],
+      "example": {
+        "lines": [
+          "y = -x + 4 and y = kx + 1",
+          "Slider for k: the second line turns around (0, 1)",
+          "k = -1: parallel, never meet, so no solution"
+        ]
+      },
+      "aside": "**Drag to explore, type to decide.**",
+      "after": [
+        "**On the SAT:** Desmos is built into Bluebook for the whole Math section, with a graphing and a scientific mode, and you may also bring an approved calculator. **On the ACT:** online testers have Desmos built in on the Math section only. Paper testers bring their own approved handheld, so the idea is the same but the keys are different: practice on the calculator you will bring."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Sliders for 'what value of k' and solution-count questions",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U00-S06-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Turn the unknown constant into a slider.",
+        "Drag to see when the graphs cross, touch or never meet.",
+        "Type each answer choice into the slider to check it exactly."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Desmos keystrokes: Sliders for 'what value of k'",
+      "provider": "mux",
+      "video_id": "BOTH-MATH-U00-S06-DESMOS-01",
+      "minutes": 3,
+      "steps": [
+        "Type the equation with k and click \"add slider\".",
+        "Drag k and watch the graph change.",
+        "Click the slider's number and type each choice to test it."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Parallel lines from a slider.",
+      "setup": {
+        "lines": [
+          "y = 2x + 1",
+          "y = kx - 3",
+          "In the system above, k is a constant. For what value of k does the system have no solution?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Type both lines and add a slider for k.",
+          "m": "y=2x+1    y=kx-3"
+        },
+        {
+          "t": "Drag k. The second line turns around (0, -3).",
+          "m": "it crosses the first line for most k"
+        },
+        {
+          "t": "Type k = 2. The lines are parallel and never meet.",
+          "m": "k = 2"
+        },
+        {
+          "t": "Check the intercepts: different lines.",
+          "m": "1 and -3, so no solution"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A line that just touches a parabola.",
+      "setup": {
+        "lines": [
+          "y = x^2 + 4",
+          "y = kx",
+          "In the system above, k is a positive constant. For what value of k does the system have exactly one solution?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Type both and add a slider for k.",
+          "m": "y=x^2 [right arrow] +4    y=kx"
+        },
+        {
+          "t": "Drag k up from 0: no crossings, then two crossings.",
+          "m": "in between, the line just touches"
+        },
+        {
+          "t": "Type k = 4. The line touches the parabola once.",
+          "m": "touching point (2, 8)"
+        },
+        {
+          "t": "Check by hand with the discriminant.",
+          "m": "x^2 - kx + 4 = 0 has one solution when k^2 - 16 = 0, so k = 4"
+        },
+        {
+          "t": "k must be positive, so -4 is out.",
+          "m": "k = 4"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Find k for no solution",
+      "prompt": "4x - 6y = 9 and kx + 3y = 2. In this system, k is a constant. Use a slider to find the value of k that gives no solution.",
+      "expressions": [
+        {
+          "latex": "4x-6y=9"
+        }
+      ],
+      "viewport": {
+        "xmin": -6,
+        "xmax": 6,
+        "ymin": -5,
+        "ymax": 5
+      },
+      "steps": [
+        "Line 1 is already there: 4x-6y=9.",
+        "Line 2: type kx+3y=2, then click \"add slider\" for k.",
+        "Drag k and watch line 2 turn around the point (0, 2/3).",
+        "Click the number next to k and type values until line 2 is parallel to line 1 and never meets it.",
+        "Check that the lines are different, not the same line."
+      ],
+      "check": {
+        "type": "value",
+        "answer": -2
+      },
+      "when_faster": "A slider beats hand work when you're testing four answer choices or the equation isn't a line; for two lines in slope-intercept form, matching the slopes by hand takes seconds."
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s06-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s06-check-exact"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s06-check-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "both-math-u00-s06-check-k"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Slider check",
+      "skills": [
+        "BOTH-MATH-U00-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Sliders for k",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Make a slider",
+              "d": "type the equation with k, click \"add slider\""
+            },
+            {
+              "t": "Explore",
+              "d": "drag k to see the pattern"
+            },
+            {
+              "t": "Decide",
+              "d": "type each answer choice into the slider's number box"
+            },
+            {
+              "t": "Two lines",
+              "d": "cross: 1 solution; parallel: 0; same line: infinitely many"
+            },
+            {
+              "t": "Equal slopes?",
+              "d": "compare intercepts before you answer"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "BOTH-MATH-U00-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u00-s06-check-match",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Match each picture of two lines to the number of solutions of the system.",
+      "explanation": "A solution is a point on both lines. Crossing lines share one point, parallel lines share none, and the same line shares every point. Two different lines can never share exactly two points.",
+      "data": {
+        "left": [
+          "The lines cross at one point",
+          "The lines are parallel and never touch",
+          "The lines lie exactly on top of each other"
+        ],
+        "right": [
+          "exactly one solution",
+          "no solution",
+          "infinitely many solutions",
+          "exactly two solutions"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u00-s06-check-exact",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "A question asks whether k = -3 makes a system have no solution. You have a slider for k in Desmos. What is the most reliable way to test k = -3?",
+      "explanation": "Typing the value sets k to exactly -3. Dragging can land on a nearby decimal, which can make parallel lines look like they cross, or crossing lines look parallel.",
+      "choices": [
+        "Drag the slider until the label reads about -3",
+        "Click the number next to k and type -3",
+        "Zoom out until the lines look parallel",
+        "Delete the slider and guess from the picture"
+      ],
+      "answer": 1,
+      "trap_codes": {},
+      "feedback": {
+        "0": "A dragged slider can stop at a decimal like -2.9. Type the exact value.",
+        "2": "Zooming changes the view, not k. Lines that nearly match can look parallel when they aren't.",
+        "3": "Testing the exact value takes a few seconds and removes the guess."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S06",
+      "test_format": "BOTH",
+      "desmos_able": false,
+      "slug": "both-math-u00-s06-check-order",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 45,
+      "prompt": "Put the steps for a \"for what value of k\" question in Desmos in order.",
+      "explanation": "Type the equation, make the slider, drag to see the pattern, test each choice exactly, then pick.",
+      "data": {
+        "items": [
+          "Drag k to see how the graph changes",
+          "Pick the choice that gives the number of solutions asked for",
+          "Type the equation with k in it",
+          "Type each answer choice into the slider's number box",
+          "Click \"add slider\" for k"
+        ]
+      },
+      "key": {
+        "order": [
+          2,
+          4,
+          0,
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S06",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s06-check-k",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "y = 3x + 5\ny = kx - 1\nIn the system above, k is a constant. For what value of k does the system have no solution?",
+      "explanation": "With a slider for k, the second line turns around (0, -1). At k = 3 it is parallel to the first line and never meets it. The intercepts are 5 and -1, so the lines are different: no solution.",
+      "spr_answers": [
+        "3"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S06",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s06-mastery-1",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "2x + ky = 6\n5x + 10y = 15\nIn the system above, k is a constant. For what value of k does the system have infinitely many solutions?",
+      "explanation": "Divide the second equation by 2.5: 2x + 4y = 6. That matches the first equation exactly when k = 4, so the lines are the same. In Desmos, typing 4 into the k slider puts the lines exactly on top of each other.",
+      "choices": [
+        "4",
+        "10",
+        "2",
+        "-4"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "3": "sign_error"
+      },
+      "feedback": {
+        "1": "That copies the y-coefficient from the second equation. The x-coefficients are 2 and 5, so the second equation is 2.5 times the first, and 10/2.5 = 4.",
+        "2": "With k = 2 the slopes differ (-1 and -1/2), so the lines cross once.",
+        "3": "Right size, wrong sign. With k = -4 the lines cross."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S06",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s06-mastery-2",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "In the equation x^2 - 10x + c = 0, c is a constant. Which value of c gives the equation no real solutions?",
+      "explanation": "Graph y = x^2 - 10x + c with a slider for c. The parabola leaves the x-axis completely once c is greater than 25. At c = 30 there are no x-intercepts. By hand: the discriminant 100 - 4c is negative when c > 25.",
+      "choices": [
+        "30",
+        "25",
+        "20",
+        "-30"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "partial_check"
+      },
+      "feedback": {
+        "1": "At c = 25 the vertex sits on the x-axis: exactly one solution, x = 5.",
+        "2": "At c = 20 the parabola still crosses the x-axis twice.",
+        "3": "At c = -30 the parabola crosses the x-axis twice."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S06",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s06-mastery-3",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 70,
+      "prompt": "The graphs of y = x^2 - 4x + 1 and y = 2x + k, where k is a constant, intersect at exactly one point. What is the value of k?",
+      "explanation": "Graph both with a slider for k and slide until the line just touches the parabola: k = -8, touching at (3, -2). By hand: x^2 - 4x + 1 = 2x + k gives x^2 - 6x + (1 - k) = 0, and one solution needs 36 - 4(1 - k) = 0, so k = -8.",
+      "spr_answers": [
+        "-8"
+      ]
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S06",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s06-mastery-4",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "kx - 4y = 7\n3x + 2y = 6\nIn the system above, k is a constant. For what value of k does the system have no solution?",
+      "explanation": "Type -6 into the k slider: the lines are parallel. By hand, the slopes are k/4 and -3/2, equal when k = -6. Then -6x - 4y = 7 and -2(3x + 2y = 6) is -6x - 4y = -12, so the lines are different: no solution.",
+      "choices": [
+        "-6",
+        "6",
+        "3",
+        "-3/2"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "sign_error",
+        "3": "wrong_quantity"
+      },
+      "feedback": {
+        "1": "Right size, wrong sign. At k = 6 the slopes are 3/2 and -3/2, so the lines cross.",
+        "2": "That copies the x-coefficient of the second equation. The slopes would be 3/4 and -3/2.",
+        "3": "-3/2 is the slope of the second line, not the value of k."
+      }
+    },
+    {
+      "skill_id": "BOTH-MATH-U00-S06",
+      "test_format": "BOTH",
+      "desmos_able": true,
+      "slug": "both-math-u00-s06-mastery-5",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "3x + 5y = k\n6x + 10y = 14\nIn the system above, k is a constant. How many solutions does the system have when k = 7?",
+      "explanation": "At k = 7, doubling the first equation gives 6x + 10y = 14, the second equation. The lines are the same, so every point on the line is a solution. In Desmos the two lines lie exactly on top of each other.",
+      "choices": [
+        "No solution",
+        "Exactly one solution",
+        "Exactly two solutions",
+        "Infinitely many solutions"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_check"
+      },
+      "feedback": {
+        "0": "The slopes match, but so do the lines: 2(3x + 5y) = 2(7) = 14.",
+        "1": "Lines with equal slopes never cross at just one point.",
+        "2": "Two lines can't share exactly two points."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "How do you make a slider for k in Desmos?",
+      "back": "Type an equation with k in it, then click \"add slider\"."
+    },
+    {
+      "front": "Drag or type to check an answer choice?",
+      "back": "Type it into the slider's number box. Dragging can land on decimals."
+    },
+    {
+      "front": "Two lines with equal slopes and different intercepts: how many solutions?",
+      "back": "None. They are parallel."
+    },
+    {
+      "front": "Two lines with equal slopes and equal intercepts: how many solutions?",
+      "back": "Infinitely many. They are the same line."
+    }
+  ]
+}

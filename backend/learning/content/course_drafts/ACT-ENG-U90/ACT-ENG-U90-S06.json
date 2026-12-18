@@ -1,0 +1,444 @@
+{
+  "slug": "act-eng-when-to-guess-and-how",
+  "title": "When to guess and how",
+  "minutes": 12,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U90",
+  "skill_ids": [
+    "ACT-ENG-U90-S06"
+  ],
+  "behaviors": [
+    "blanks_left",
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-pacing-drill"
+  ],
+  "videos": [
+    "ACT-ENG-U90-S06-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "Don't guess blind when you can guess smart.",
+      "body": [
+        "When students give up on a question they often pick any letter, without looking again.",
+        "A few seconds of ruling out can double your odds. Some choices are impossible, and some are just a middle step."
+      ],
+      "example": {
+        "lines": [
+          "A $60 shirt is 25% off. Choices: $15, $35, $45, $75",
+          "$75: more than $60, impossible",
+          "$15: that's the discount, a middle step",
+          "Left: $35 or $45, a 1 in 2 guess (it's $45)"
+        ]
+      },
+      "aside": "**Rule out first, then guess.**"
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Guess at the right time, the smart way.",
+      "body": [
+        "**When to guess:** you're stuck after a fair try (about your pace), the question is far over your pace, or time is almost up.",
+        "**How to guess:** rule out what can't be right, then pick from what's left. Fast rule-outs: an answer too big or too small to make sense, an answer that's only a middle step of the work, an answer that breaks a condition in the question.",
+        "**The last minute or two:** stop solving and fill every blank. For blind guesses, using one letter for all of them saves time and stops second-guessing. It doesn't change the odds: each is still 1 in 4."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Choices ruled out",
+            "Choices left",
+            "Chance"
+          ],
+          "rows": [
+            [
+              "0",
+              "4",
+              "1 in 4"
+            ],
+            [
+              "1",
+              "3",
+              "1 in 3"
+            ],
+            [
+              "2",
+              "2",
+              "1 in 2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "When to guess and how",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U90-S06-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Guess when stuck, far over pace, or nearly out of time.",
+        "Rule out impossible and middle-step answers first.",
+        "In the last minute or two, fill every blank."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Climb the odds ladder.",
+      "setup": {
+        "lines": [
+          "A 4-choice ACT question. You can rule out one choice."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Blind, all 4 choices.",
+          "m": "1 in 4"
+        },
+        {
+          "t": "Rule out one: 3 left.",
+          "m": "1 in 3"
+        },
+        {
+          "t": "Spot one more that can't work: 2 left.",
+          "m": "1 in 2"
+        },
+        {
+          "t": "Each choice you remove is worth it.",
+          "m": "the odds only go up"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Rule out, then solve.",
+      "setup": {
+        "lines": [
+          "A muffin recipe uses 2 cups of oats for 16 muffins. How many cups for 40 muffins?",
+          "A) 0.8   B) 5   C) 26   D) 80"
+        ]
+      },
+      "steps": [
+        {
+          "t": "D is far too big for a recipe.",
+          "m": "rule out 80"
+        },
+        {
+          "t": "C adds instead of scaling.",
+          "m": "40 - 16 + 2 = 26, rule it out"
+        },
+        {
+          "t": "More muffins need more than 2 cups.",
+          "m": "rule out 0.8"
+        },
+        {
+          "t": "Confirm the one left.",
+          "m": "2/16 = 1/8 cup per muffin; 40 x 1/8 = 5"
+        },
+        {
+          "t": "Answer.",
+          "m": "B) 5"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u90-s06-check-one-out"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u90-s06-check-rule-out"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u90-s06-check-situations"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u90-s06-check-expected-mix"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Guessing check",
+      "skills": [
+        "ACT-ENG-U90-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Smart guessing",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "When",
+              "d": "stuck after a fair try, far over pace, or time almost up"
+            },
+            {
+              "t": "Odds ladder",
+              "d": "1 in 4 blind, 1 in 3 with one out, 1 in 2 with two out"
+            },
+            {
+              "t": "Rule out",
+              "d": "too big or too small, a middle step, breaks a condition",
+              "ex": "a sale price above the original price"
+            },
+            {
+              "t": "One-letter rule",
+              "d": "for blind guesses at the end; saves time, same 1 in 4 odds"
+            },
+            {
+              "t": "Last 1 to 2 minutes",
+              "d": "stop solving, fill every blank"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U90-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s06-check-one-out",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "On a 4-choice ACT question, you rule out one choice and guess from the rest. What is your chance of being right?",
+      "choices": [
+        "1 in 4",
+        "1 in 3",
+        "1 in 2",
+        "3 in 4"
+      ],
+      "answer": 1,
+      "explanation": "One choice gone leaves 3, and one of them is right: 1 in 3.",
+      "feedback": {
+        "0": "1 in 4 is a blind guess with all 4 choices.",
+        "2": "1 in 2 needs two choices ruled out.",
+        "3": "3 choices are left, but only one is right."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s06-check-rule-out",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A $50 video game is 20% off. What is the sale price? Tap the choice you can rule out before doing any math.",
+      "data": {
+        "prompt": "A $50 video game is 20% off. What is the sale price? Tap the choice you can rule out before doing any math.",
+        "sentences": [
+          "$10",
+          "$30",
+          "$40",
+          "$60"
+        ]
+      },
+      "key": {
+        "sentences": [
+          3
+        ]
+      },
+      "explanation": "$60 is more than the original $50, and a discount can't raise a price, so it's out at a glance. (Ruling out $10 takes a step of math: it's 20% of $50, the discount itself.) The sale price is $40."
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s06-check-situations",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each situation to the best move.",
+      "data": {
+        "left": [
+          "You're stuck after about your pace, with two choices ruled out",
+          "One minute left, 4 questions you haven't read",
+          "A question you can solve in 20 seconds"
+        ],
+        "right": [
+          "Solve it now",
+          "Leave it blank",
+          "Pick from the two left, flag it, move on",
+          "Fill all 4 with one letter"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "explanation": "Smart guess and flag when stuck, fill every blank at the end, and just solve the quick ones. Leaving a blank is never the best move."
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s06-check-expected-mix",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "One minute left in ACT Reading. You haven't read 6 of your empty questions, and on the other 2 you've ruled out two choices each. If you guess on all 8, how many do you expect to get right on average? Enter a decimal or a fraction.",
+      "spr_answers": [
+        "2.5",
+        "5/2"
+      ],
+      "explanation": "6 blind guesses: 6 x 1/4 = 1.5. 2 guesses between two choices: 2 x 1/2 = 1. Total 2.5."
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s06-mastery-train",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A train travels 180 miles in 3 hours. At the same speed, how far will it travel in 5 hours? Rule out what you can first.",
+      "choices": [
+        "36 miles",
+        "60 miles",
+        "300 miles",
+        "900 miles"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "1": "partial_step"
+      },
+      "explanation": "60 miles is the speed per hour, only a middle step. 900 multiplies 180 by 5, as if 180 were one hour. 36 shrinks the distance even though the time grew. 180 / 3 = 60 miles per hour; 60 x 5 = 300 miles.",
+      "feedback": {
+        "0": "More hours means more miles, not fewer. 36 is 180 / 5.",
+        "1": "60 is the speed per hour. You need 5 hours' worth.",
+        "3": "180 miles took 3 hours, not 1. 180 x 5 is far too much."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s06-mastery-one-letter",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "At the end of a section you use one answer letter for all your blind guesses. What does that do?",
+      "choices": [
+        "It raises each blind guess above 1 in 4.",
+        "It saves time and stops second-guessing, but each guess is still 1 in 4.",
+        "It guarantees at least one right answer.",
+        "It works because the ACT puts most answers under one letter."
+      ],
+      "answer": 1,
+      "explanation": "The one-letter habit is about speed and calm. Each blind guess still has a 1 in 4 chance.",
+      "feedback": {
+        "0": "The odds don't change. Each blind guess is 1 in 4.",
+        "2": "Every one of those guesses could still be wrong.",
+        "3": "There's no rule like that to rely on."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s06-mastery-when-fill",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 40,
+      "prompt": "When should you stop solving and fill every empty answer?",
+      "choices": [
+        "With about 1 to 2 minutes left in the section",
+        "As soon as you hit a hard question",
+        "After time is called",
+        "Halfway through the section"
+      ],
+      "answer": 0,
+      "explanation": "With a minute or two left, stop working and fill every blank so nothing is left empty.",
+      "feedback": {
+        "1": "A hard question calls for a smart guess and a flag, not stopping the whole section.",
+        "2": "After time is called you can't enter answers.",
+        "3": "Halfway is too early. You still have time to solve questions."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s06-mastery-expected-5",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "Five ACT Math questions are left with no answer. On 2 you've ruled out two choices. On the other 3 you've ruled out one choice. If you guess on all 5, how many do you expect to get right on average?",
+      "spr_answers": [
+        "2"
+      ],
+      "explanation": "2 x 1/2 = 1 and 3 x 1/3 = 1. Total: 2."
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s06-mastery-70-seconds",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "You've spent 70 seconds on an ACT English question (pace: 42 seconds) and ruled out one choice. What's the best move?",
+      "choices": [
+        "Guess from the 3 left, flag it, and move on.",
+        "Keep working until you're sure.",
+        "Leave it blank and move on.",
+        "Ignore the choice you ruled out and guess blind."
+      ],
+      "answer": 0,
+      "explanation": "You've given it a fair try and you're well over pace. A smart guess from 3 is 1 in 3, and the flag lets you return.",
+      "feedback": {
+        "1": "Every extra second here comes out of later questions.",
+        "2": "A blank is a sure zero. Enter the guess.",
+        "3": "Throwing away what you ruled out drops your odds from 1 in 3 to 1 in 4."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Three times to guess",
+      "back": "Stuck after a fair try, far over pace, time almost up"
+    },
+    {
+      "front": "Chance after ruling out one of 4 choices",
+      "back": "1 in 3"
+    },
+    {
+      "front": "A middle-step answer",
+      "back": "A number from partway through the work, like the discount instead of the sale price"
+    },
+    {
+      "front": "Does using one letter for blind guesses raise the odds?",
+      "back": "No. It saves time; each guess is still 1 in 4."
+    }
+  ]
+}

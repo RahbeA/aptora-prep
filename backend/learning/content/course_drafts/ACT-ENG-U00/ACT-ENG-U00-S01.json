@@ -1,0 +1,469 @@
+{
+  "slug": "act-eng-english-section-format-and-pacing",
+  "title": "English section format and pacing",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U00",
+  "skill_ids": [
+    "ACT-ENG-U00-S01"
+  ],
+  "behaviors": [
+    "pacing_too_slow",
+    "pacing_too_fast",
+    "blanks_left"
+  ],
+  "interactives": [
+    "new-pacing-drill"
+  ],
+  "videos": [
+    "ACT-ENG-U00-STRAT-01",
+    "ACT-ENG-U00-S01-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "Pacing by feel runs out of road.",
+      "body": [
+        "Many students spend a full minute on the early questions because they feel easy to get right. Then the clock runs out and the last questions stay blank.",
+        "A quick check at a few fixed points catches this early, while there's still time to fix it."
+      ],
+      "example": {
+        "lines": [
+          "Just finished question 24. Clock shows 21:00 used.",
+          "On pace: 24 x 42 = 1,008 seconds = 16:48",
+          "21:00 - 16:48 = 4:12 behind"
+        ]
+      },
+      "aside": "**Check the clock at checkpoints,** not just when you feel rushed."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "ACT English strategy: how to work the section",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U00-STRAT-01",
+      "minutes": 12,
+      "steps": [
+        "50 questions in 35 minutes: about 42 seconds each, checked at checkpoints.",
+        "Read the whole sentence, and pick the shortest choice that is fully correct.",
+        "NO CHANGE is a real answer. Read the stem first on goal questions.",
+        "Add and delete: decide from the focus, then match the reason. Placement: follow the pointer words."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "50 questions, 35 minutes, 42 seconds each.",
+      "body": [
+        "ACT English has **50 questions in 35 minutes**, and every question has **4 answer choices**. The questions sit on short essays. Most ask about an underlined portion, where choice A is **NO CHANGE**. Some ask about a paragraph or the essay as a whole.",
+        "35 minutes is 2,100 seconds. 2,100 / 50 = **42 seconds per question**. Some questions take 15 seconds and some take a minute; 42 is the average to aim for.",
+        "There is **no penalty for a wrong answer**, so never leave a blank."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Finished question",
+            "On-pace time used"
+          ],
+          "rows": [
+            [
+              "10",
+              "7:00"
+            ],
+            [
+              "20",
+              "14:00"
+            ],
+            [
+              "30",
+              "21:00"
+            ],
+            [
+              "40",
+              "28:00"
+            ],
+            [
+              "50",
+              "35:00"
+            ]
+          ],
+          "caption": "Every 10 questions is about 7 minutes."
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "English section format and pacing",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U00-S01-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "50 questions in 35 minutes, 4 choices each.",
+        "2,100 seconds / 50 = 42 seconds per question.",
+        "Every 10 questions should take about 7 minutes.",
+        "No penalty for wrong answers: never leave a blank."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Where should the clock be?",
+      "setup": {
+        "lines": [
+          "Even pace: 42 seconds per question.",
+          "By what time used should you finish question 15?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Multiply the question number by 42 seconds.",
+          "m": "15 x 42 = 630 seconds"
+        },
+        {
+          "t": "Change seconds to minutes.",
+          "m": "630 / 60 = 10.5 minutes"
+        },
+        {
+          "t": "Write it as clock time.",
+          "m": "10:30 used"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Behind, and by how much?",
+      "setup": {
+        "lines": [
+          "Dev has just finished question 32.",
+          "The clock shows 25:00 used.",
+          "Is he ahead or behind, and what pace does he need now?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the on-pace time.",
+          "m": "32 x 42 = 1,344 seconds = 22:24"
+        },
+        {
+          "t": "Compare with the time used.",
+          "m": "25:00 - 22:24 = 2:36 behind"
+        },
+        {
+          "t": "Find the time left.",
+          "m": "35:00 - 25:00 = 10:00 = 600 seconds"
+        },
+        {
+          "t": "Share it over the questions left.",
+          "m": "50 - 32 = 18 questions, 600 / 18 = about 33 seconds each"
+        },
+        {
+          "t": "Plan the catch-up.",
+          "m": "Move quickly on short punctuation questions and don't reread the easy ones."
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s01-check-q40"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s01-check-at14"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s01-check-routine"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u00-s01-check-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "English pacing check",
+      "skills": [
+        "ACT-ENG-U00-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "ACT English: format and pacing",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "The section",
+              "d": "50 questions, 35 minutes, 4 choices each"
+            },
+            {
+              "t": "Pace",
+              "d": "42 seconds per question on average",
+              "ex": "Question 30 at 21:00 used"
+            },
+            {
+              "t": "Checkpoint math",
+              "d": "question number x 42 seconds = on-pace time"
+            },
+            {
+              "t": "Behind?",
+              "d": "time left / questions left = new pace per question"
+            },
+            {
+              "t": "No penalty",
+              "d": "fill every bubble before time runs out"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s01-check-q40",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "On ACT English, you want to stay on an even 42-second pace. How much time should you have used when you finish question 40?",
+      "explanation": "40 x 42 = 1,680 seconds, and 1,680 / 60 = 28 minutes. So 28:00 used.",
+      "choices": [
+        "24:00",
+        "26:40",
+        "28:00",
+        "30:00"
+      ],
+      "answer": 2,
+      "trap_codes": {},
+      "feedback": {
+        "0": "That's 36 seconds per question (40 x 36 = 1,440 seconds). Too fast for the real pace.",
+        "1": "That's 40 seconds per question. Use 42.",
+        "3": "That's 45 seconds per question, which would leave too little time for the last 10."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s01-check-at14",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "At an even pace of 42 seconds per question, how many English questions should you have finished when 14 minutes are used? Enter a whole number.",
+      "explanation": "14 minutes is 840 seconds. 840 / 42 = 20 questions.",
+      "spr_answers": [
+        "20"
+      ]
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s01-check-routine",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put the steps of a pace check in order.",
+      "explanation": "Find where you are, work out where you should be (question number x 42 seconds), compare, then adjust.",
+      "data": {
+        "items": [
+          "Compare that with the time you've actually used",
+          "Note the number of the question you just finished",
+          "If you're behind, pick up speed on quick questions and keep going",
+          "Multiply that number by 42 seconds to get the on-pace time"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s01-check-match",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 45,
+      "prompt": "Match each finished question to the on-pace time used (42 seconds per question).",
+      "explanation": "10 x 42 = 420 seconds = 7:00. 25 x 42 = 1,050 seconds = 17:30. 45 x 42 = 1,890 seconds = 31:30. 15:00 doesn't match any of them.",
+      "data": {
+        "left": [
+          "Question 10",
+          "Question 25",
+          "Question 45"
+        ],
+        "right": [
+          "7:00",
+          "17:30",
+          "31:30",
+          "15:00"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s01-mastery-behind",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Ana has just finished English question 18, and 15 minutes have gone by. Compared with an even 42-second pace, where is she?",
+      "explanation": "On pace, 18 questions take 18 x 42 = 756 seconds, which is 12:36. She has used 15:00, so she is 15:00 - 12:36 = 2:24 behind.",
+      "choices": [
+        "2 minutes 24 seconds ahead",
+        "Exactly on pace",
+        "2 minutes 24 seconds behind",
+        "4 minutes 48 seconds behind"
+      ],
+      "answer": 2,
+      "trap_codes": {},
+      "feedback": {
+        "0": "The gap is right but the direction is backward: she has used more time than the pace allows.",
+        "1": "On pace would be 12:36, not 15:00.",
+        "3": "That doubles the gap. 15:00 - 12:36 = 2:24."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s01-mastery-last8",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "8 minutes are left in the English section and you have 15 questions to go. What is the most time you can spend per question, on average, and still reach the end?",
+      "explanation": "8 minutes is 480 seconds. 480 / 15 = 32 seconds per question.",
+      "choices": [
+        "30 seconds",
+        "32 seconds",
+        "42 seconds",
+        "45 seconds"
+      ],
+      "answer": 1,
+      "trap_codes": {},
+      "feedback": {
+        "0": "15 x 30 = 450 seconds. That works but leaves time unused; the question asks for the most you can spend.",
+        "2": "42 seconds is the whole-section average. 15 x 42 = 630 seconds, more than the 480 you have.",
+        "3": "15 x 45 = 675 seconds, far more than 8 minutes."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s01-mastery-reserve",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "You finish English question 30 at exactly 21:00 used. You want 2 minutes left at the end to revisit marked questions. How many seconds per question can you spend on the last 20 questions? Enter a whole number.",
+      "explanation": "35:00 - 21:00 = 14 minutes left. Keep 2 for the end, so 12 minutes = 720 seconds for 20 questions. 720 / 20 = 36 seconds.",
+      "spr_answers": [
+        "36"
+      ]
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s01-mastery-lastmin",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Two minutes are left in the English section and you haven't read the last 6 questions. What is the best move?",
+      "explanation": "There is no penalty for a wrong answer, so a blank can only cost you. Fill every bubble first, then improve the guesses with the time left.",
+      "choices": [
+        "Leave them blank so a wrong answer can't lower your score",
+        "Read each one carefully and answer as many as you can",
+        "Fill in an answer for all 6 right away, then use the time left to work as many as you can",
+        "Spend the two minutes checking earlier answers"
+      ],
+      "answer": 2,
+      "trap_codes": {},
+      "feedback": {
+        "0": "A wrong answer costs nothing on the ACT. A blank is a guaranteed zero for that question.",
+        "1": "If time runs out mid-way, some questions stay blank. Fill them all first.",
+        "3": "Checking earlier work still leaves 6 blanks, and blanks can't earn points."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u00-s01-mastery-format",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 25,
+      "prompt": "Which describes the ACT English section?",
+      "explanation": "English is 50 questions in 35 minutes, and each question has 4 answer choices.",
+      "choices": [
+        "50 questions in 35 minutes, 4 choices each",
+        "45 questions in 50 minutes, 4 choices each",
+        "50 questions in 35 minutes, 5 choices each",
+        "40 questions in 40 minutes, 4 choices each"
+      ],
+      "answer": 0,
+      "trap_codes": {},
+      "feedback": {
+        "1": "That's the Math section.",
+        "2": "ACT English questions have 4 choices, not 5.",
+        "3": "That's the Science section."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "How many questions and minutes in ACT English?",
+      "back": "50 questions in 35 minutes, 4 choices each"
+    },
+    {
+      "front": "What's the average pace on ACT English?",
+      "back": "42 seconds per question",
+      "example": "2,100 seconds / 50"
+    },
+    {
+      "front": "On-pace time after 20 English questions?",
+      "back": "14:00 used",
+      "example": "20 x 42 = 840 seconds"
+    },
+    {
+      "front": "Two minutes left and questions unread?",
+      "back": "Fill in every bubble first, then work what you can",
+      "example": "No penalty for wrong answers"
+    }
+  ]
+}

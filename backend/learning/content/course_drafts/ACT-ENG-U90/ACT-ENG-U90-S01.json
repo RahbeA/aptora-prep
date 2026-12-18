@@ -1,0 +1,427 @@
+{
+  "slug": "act-eng-how-the-enhanced-act-is-scored",
+  "title": "How the Enhanced ACT is scored",
+  "minutes": 10,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U90",
+  "skill_ids": [
+    "ACT-ENG-U90-S01"
+  ],
+  "behaviors": [
+    "blanks_left"
+  ],
+  "interactives": [
+    "new-score-calculator"
+  ],
+  "videos": [
+    "ACT-ENG-U90-STRAT-01",
+    "ACT-ENG-U90-S01-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "Science doesn't count toward your Composite.",
+      "body": [
+        "Many students average all four section scores to get their Composite. On the Enhanced ACT that gives the wrong number.",
+        "The **Composite** is the average of **English, Math and Reading** only. Science is optional and is reported on its own and in the STEM score."
+      ],
+      "example": {
+        "lines": [
+          "English 25, Math 27, Reading 24, Science 30",
+          "Wrong: (25 + 27 + 24 + 30) / 4 = 26.5",
+          "Right: (25 + 27 + 24) / 3 = 25.33, so 25"
+        ]
+      },
+      "aside": "**Check what you're averaging.** Three sections, not four."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "The whole ACT in one plan",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U90-STRAT-01",
+      "minutes": 15,
+      "steps": [
+        "The Composite is the average of English, Math and Reading.",
+        "There is no penalty for a wrong answer, so never leave a blank.",
+        "Know the time for each section and check your pace as you go."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Four numbers you get, and how they're made.",
+      "body": [
+        "Every section score runs from **1 to 36**. Your score is based on the number of questions you get right.",
+        "**Composite** = the average of English, Math and Reading. A fraction under one half rounds down; one half or more rounds up.",
+        "**STEM score** = the average of Math and Science. **ELA score** = the average of English, Reading and Writing (if you take Writing)."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Score",
+            "Made from"
+          ],
+          "rows": [
+            [
+              "Composite",
+              "English, Math, Reading"
+            ],
+            [
+              "STEM",
+              "Math, Science"
+            ],
+            [
+              "ELA",
+              "English, Reading, Writing"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "How the Enhanced ACT is scored",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U90-S01-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Add English, Math and Reading.",
+        "Divide by 3.",
+        "Round: under one half goes down, one half or more goes up."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A Composite that divides evenly.",
+      "setup": {
+        "lines": [
+          "English 22, Math 26, Reading 24, Science 21"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Use only English, Math and Reading.",
+          "m": "22 + 26 + 24 = 72"
+        },
+        {
+          "t": "Divide by 3.",
+          "m": "72 / 3 = 24"
+        },
+        {
+          "t": "No rounding needed.",
+          "m": "Composite = 24"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A Composite that needs rounding.",
+      "setup": {
+        "lines": [
+          "English 29, Math 27, Reading 30, Science 33"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Use only English, Math and Reading.",
+          "m": "29 + 27 + 30 = 86"
+        },
+        {
+          "t": "Divide by 3.",
+          "m": "86 / 3 = 28.67"
+        },
+        {
+          "t": "0.67 is one half or more, so round up.",
+          "m": "Composite = 29"
+        },
+        {
+          "t": "Science counts toward STEM instead.",
+          "m": "STEM = (27 + 33) / 2 = 30"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-u90-s01-check-composite"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-u90-s01-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-u90-s01-check-steps"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Scoring check",
+      "skills": [
+        "ACT-ENG-U90-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "ACT scoring",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Section scores",
+              "d": "1 to 36, based on the number right"
+            },
+            {
+              "t": "Composite",
+              "d": "average of English, Math, Reading; half or more rounds up",
+              "ex": "(29 + 27 + 30) / 3 = 28.67, so 29"
+            },
+            {
+              "t": "STEM",
+              "d": "average of Math and Science"
+            },
+            {
+              "t": "No penalty",
+              "d": "a wrong answer costs nothing, so answer every question"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U90-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-u90-s01-check-composite",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A student scores English 21, Math 24, Reading 26 and Science 19. What is the Composite?",
+      "choices": [
+        "22",
+        "23",
+        "24",
+        "25"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "1": "rounded_wrong_way"
+      },
+      "explanation": "Use English, Math and Reading only: (21 + 24 + 26) / 3 = 71 / 3 = 23.67. A fraction of one half or more rounds up, so the Composite is 24.",
+      "feedback": {
+        "0": "Science isn't in the Composite, and 22 isn't the average of any three of these scores.",
+        "1": "23.67 rounds up, not down. (Averaging all four sections also gives about 23, but Science isn't in the Composite.)",
+        "3": "Check the sum: 21 + 24 + 26 = 71, and 71 / 3 is under 24."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-u90-s01-check-match",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Match each score to the sections it averages.",
+      "data": {
+        "left": [
+          "Composite",
+          "STEM score",
+          "ELA score"
+        ],
+        "right": [
+          "Math and Science",
+          "English, Reading and Writing",
+          "English, Math and Reading",
+          "All four sections"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "explanation": "The Composite averages English, Math and Reading. STEM averages Math and Science. ELA averages English, Reading and Writing (if taken). No score averages all four sections."
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-u90-s01-check-steps",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put the steps for finding a Composite in order.",
+      "data": {
+        "items": [
+          "Divide the sum by 3",
+          "Add the English, Math and Reading scores",
+          "Round: under one half down, one half or more up"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          0,
+          2
+        ]
+      },
+      "explanation": "Add the three section scores, divide by 3, then round."
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-u90-s01-mastery-1",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "English 30, Math 28, Reading 31. What is the Composite?",
+      "choices": [
+        "29",
+        "30",
+        "31",
+        "28"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "rounded_wrong_way"
+      },
+      "explanation": "(30 + 28 + 31) / 3 = 89 / 3 = 29.67, which rounds up to 30.",
+      "feedback": {
+        "0": "29.67 rounds up.",
+        "2": "31 is the highest score, not the average.",
+        "3": "28 is the lowest score, not the average."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-u90-s01-mastery-2",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "English 24, Math 25, Reading 24, Science 35. What is the Composite?",
+      "choices": [
+        "24",
+        "25",
+        "27",
+        "26"
+      ],
+      "answer": 0,
+      "explanation": "Science is not in the Composite: (24 + 25 + 24) / 3 = 73 / 3 = 24.33, which rounds down to 24.",
+      "feedback": {
+        "1": "24.33 rounds down.",
+        "2": "That averages all four sections (27). Science isn't in the Composite.",
+        "3": "Science isn't in the Composite."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-u90-s01-mastery-3",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Math 27 and Science 31. What is the STEM score?",
+      "choices": [
+        "28",
+        "29",
+        "30",
+        "31"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "3": "wrong_quantity"
+      },
+      "explanation": "STEM is the average of Math and Science: (27 + 31) / 2 = 58 / 2 = 29.",
+      "feedback": {
+        "0": "Check the sum: 27 + 31 = 58, and 58 / 2 = 29.",
+        "2": "Check the sum: 27 + 31 = 58, not 60.",
+        "3": "31 is the Science score alone. STEM averages Math and Science."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-u90-s01-mastery-4",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "English 18, Math 22, Reading 20. What is the Composite? Enter a whole number.",
+      "spr_answers": [
+        "20"
+      ],
+      "explanation": "(18 + 22 + 20) / 3 = 60 / 3 = 20."
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-u90-s01-mastery-5",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which change would raise this student's Composite? English 27, Math 27, Reading 27, Science 22.",
+      "choices": [
+        "Raising Science to 30",
+        "Raising Reading to 30",
+        "Leaving fewer blanks in Science",
+        "Taking the Writing test"
+      ],
+      "answer": 1,
+      "explanation": "Only English, Math and Reading make up the Composite. Reading 30 gives (27 + 27 + 30) / 3 = 28.",
+      "feedback": {
+        "0": "Science counts toward STEM, not the Composite.",
+        "2": "Science isn't in the Composite.",
+        "3": "Writing feeds the ELA score, not the Composite."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Which sections make the ACT Composite?",
+      "back": "English, Math and Reading",
+      "example": "Science is reported separately."
+    },
+    {
+      "front": "How is the Composite rounded?",
+      "back": "Under one half rounds down; one half or more rounds up",
+      "example": "28.67 becomes 29"
+    },
+    {
+      "front": "What is the STEM score?",
+      "back": "The average of Math and Science"
+    },
+    {
+      "front": "Is there a penalty for a wrong answer?",
+      "back": "No. Answer every question."
+    }
+  ]
+}

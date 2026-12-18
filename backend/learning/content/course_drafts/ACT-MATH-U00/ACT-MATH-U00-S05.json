@@ -1,0 +1,454 @@
+{
+  "slug": "act-math-drawing-the-figure",
+  "title": "Drawing the figure",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U00",
+  "skill_ids": [
+    "ACT-MATH-U00-S05"
+  ],
+  "behaviors": [
+    "careless_errors",
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-strategy-picker"
+  ],
+  "videos": [
+    "ACT-MATH-U00-S05-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "The picture in your head only shows one case.",
+      "body": [
+        "When a question describes a figure in words, the picture you imagine is just one way it could look.",
+        "Draw it, and you'll notice when the words allow more than one arrangement."
+      ],
+      "example": {
+        "lines": [
+          "P, Q and R lie on a line. PQ = 5 and QR = 3. What could PR be?",
+          "In your head: P--Q---R, so PR = 8",
+          "On paper, R could also sit between P and Q: PR = 5 - 3 = 2"
+        ]
+      },
+      "aside": "**If it's described, draw it.** Ten seconds of sketching beats a wrong picture."
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Described? Draw it. Label it.",
+      "body": [
+        "Many ACT questions describe a figure without showing one. Sketch it on scratch paper.",
+        "A good sketch has three things: the parts **in the order** the question gives, **every number** written on the part it belongs to, and a **question mark** on what you need.",
+        "A sketch isn't to scale. **Compute, don't measure.**",
+        "For coordinates, plot the points on a quick grid: a horizontal length is a difference of x-values, a vertical length a difference of y-values. Spot right triangles and use a^2 + b^2 = c^2 (know it by heart; don't count on a formula sheet)."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Drawing the figure",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U00-S05-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "If a figure is described in words, draw it.",
+        "Label every number, and put a question mark on what you need.",
+        "Compute from the labels; don't measure the sketch.",
+        "Look for right triangles: leg^2 + leg^2 = hypotenuse^2, then take the root."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "The path is a hypotenuse.",
+      "setup": {
+        "lines": [
+          "A rectangular garden is 9 meters by 12 meters. A straight path runs from one corner to the opposite corner.",
+          "How long is the path, in meters?",
+          "A. 15  B. 21  C. 108  D. √21"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Draw the rectangle and the path corner to corner.",
+          "m": "Sides 9 and 12, path = ?"
+        },
+        {
+          "t": "The path splits the rectangle into right triangles.",
+          "m": "9^2 + 12^2 = 81 + 144 = 225"
+        },
+        {
+          "t": "Take the square root.",
+          "m": "√225 = 15, choice A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Draw the radius as a triangle.",
+      "setup": {
+        "lines": [
+          "In the standard (x, y) coordinate plane, a circle has center (-2, 4) and passes through the point (4, 12).",
+          "What is the radius of the circle?",
+          "A. 10  B. 14  C. 100  D. √14"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Plot the center (-2, 4) and the point (4, 12).",
+          "m": "The radius joins them"
+        },
+        {
+          "t": "Draw the right triangle under the radius.",
+          "m": "Horizontal: 4 - (-2) = 6. Vertical: 12 - 4 = 8"
+        },
+        {
+          "t": "Use the Pythagorean theorem.",
+          "m": "6^2 + 8^2 = 36 + 64 = 100"
+        },
+        {
+          "t": "Take the root.",
+          "m": "radius = √100 = 10, choice A"
+        },
+        {
+          "t": "Why not the others?",
+          "m": "14 adds the legs, 100 forgets the root, √14 is √(6 + 8)"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s05-check-needs-sketch"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s05-check-distance"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s05-check-sketch-steps"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s05-check-spot-line"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Drawing the figure check",
+      "skills": [
+        "ACT-MATH-U00-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Drawing the figure",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Described in words?",
+              "d": "draw it before you solve"
+            },
+            {
+              "t": "Label",
+              "d": "order, every number, a question mark on the unknown"
+            },
+            {
+              "t": "Order not given?",
+              "d": "draw every possible case",
+              "ex": "AB = 9, BC = 4: AC is 13 or 5"
+            },
+            {
+              "t": "Coordinates",
+              "d": "lengths are differences of x-values or y-values"
+            },
+            {
+              "t": "Right triangle",
+              "d": "leg^2 + leg^2 = hypotenuse^2, then take the root",
+              "ex": "legs 6 and 8: √100 = 10"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s05-check-needs-sketch",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "Which question most needs a quick sketch before you solve it?",
+      "choices": [
+        "What is 15% of 240?",
+        "If 3x - 5 = 16, what is x?",
+        "Points F, G and H lie on a line, with G between F and H. FH = 21 and FG is twice GH. What is GH?",
+        "Which expression is equivalent to (x + 4)^2?"
+      ],
+      "answer": 2,
+      "explanation": "The points are described in words, not shown. A 10-second sketch of F, G, H with the lengths labeled makes the setup clear (GH + 2GH = 21, so GH = 7).",
+      "feedback": {
+        "0": "This is arithmetic. There's nothing to draw.",
+        "1": "This is a one-step equation. No figure involved.",
+        "3": "This is algebra. Expanding is faster than drawing."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s05-check-distance",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Sketch it. In the standard (x, y) coordinate plane, what is the distance between the points (-1, 3) and (5, 11)?",
+      "spr_answers": [
+        "10"
+      ],
+      "explanation": "Plot both points and draw the right triangle between them. Horizontal leg: 5 - (-1) = 6. Vertical leg: 11 - 3 = 8. Distance: √(36 + 64) = √100 = 10."
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s05-check-sketch-steps",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put the steps for drawing a figure from words in order.",
+      "data": {
+        "items": [
+          "Put a question mark on what you need to find",
+          "Compute the answer from the labels, not by measuring the sketch",
+          "Draw the points or shapes in the order the question gives",
+          "Write each given number on the part it belongs to"
+        ]
+      },
+      "key": {
+        "order": [
+          2,
+          3,
+          0,
+          1
+        ]
+      },
+      "explanation": "Draw it in order, label what you know, mark what you need, then compute. A sketch isn't to scale, so never measure it."
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s05-check-spot-line",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Find the step where this solution goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "Points A, B and C lie on a line, and B is between A and C.",
+            "AB = 7 and AC = 19. What is BC?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Draw A, B, C on a line with B in the middle.",
+            "m": "A----B--------C"
+          },
+          {
+            "t": "Label AB = 7 and the whole length AC = 19.",
+            "m": ""
+          },
+          {
+            "t": "The sketch shows the two parts make the whole.",
+            "m": "AB + BC = AC"
+          },
+          {
+            "t": "So BC = 19 + 7.",
+            "m": "BC = 26"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 3,
+        "fix": "BC = AC - AB = 19 - 7 = 12",
+        "trap": "wrong_operation"
+      },
+      "explanation": "AB + BC = AC means BC = AC - AB = 19 - 7 = 12. A part can't be longer than the whole, which the sketch makes obvious."
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s05-mastery-circle-square",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "A circle is drawn inside a square so that it touches all four sides. The square has side length 10. What is the area of the region inside the square but outside the circle?",
+      "choices": [
+        "100 - 25π",
+        "100 - 100π",
+        "100 - 10π",
+        "40 - 10π"
+      ],
+      "answer": 0,
+      "explanation": "Sketch it: the circle's diameter equals the side, 10, so the radius is 5. Square area 100, circle area 25π. Region: 100 - 25π.",
+      "feedback": {
+        "1": "That uses 10 as the radius. The sketch shows 10 is the diameter, so the radius is 5.",
+        "2": "10π is the circle's circumference, not its area.",
+        "3": "40 is the square's perimeter and 10π the circle's circumference. The question asks about area."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s05-mastery-triangle-area",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "In the standard (x, y) coordinate plane, a triangle has vertices (1, 2), (7, 2) and (4, 10). What is the area of the triangle?",
+      "choices": [
+        "12",
+        "30",
+        "24",
+        "48"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "3": "formula_error"
+      },
+      "explanation": "Plot the points. The base runs from (1, 2) to (7, 2): length 6. The height is the vertical distance from y = 2 up to y = 10: 8. Area = (1/2)(6)(8) = 24.",
+      "feedback": {
+        "0": "12 halves the area twice.",
+        "1": "30 uses 10 as the height. The base sits at y = 2, so the height is 10 - 2 = 8.",
+        "3": "48 forgets the one half in (1/2)(base)(height)."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s05-mastery-drone",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "A drone flies 9 kilometers east, then 8 kilometers north, then 3 kilometers west. How many kilometers is it from its starting point, in a straight line?",
+      "choices": [
+        "14",
+        "20",
+        "√145",
+        "10"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "forgot_square",
+        "1": "wrong_quantity"
+      },
+      "explanation": "Sketch the path. Net east: 9 - 3 = 6. North: 8. The straight line is the hypotenuse: √(36 + 64) = √100 = 10.",
+      "feedback": {
+        "0": "14 = 6 + 8 adds the legs. The straight-line distance is √(6^2 + 8^2).",
+        "1": "20 is the total distance flown, not the distance from the start.",
+        "2": "√145 uses 9 east and ignores the 3 km back west."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s05-mastery-overlap",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "Points P, Q, R and S lie on a line in that order. PR = 10, QS = 14 and PS = 18. What is the length of QR?",
+      "choices": [
+        "4",
+        "6",
+        "8",
+        "24"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_quantity",
+        "2": "wrong_quantity"
+      },
+      "explanation": "Draw P, Q, R, S in order and mark PR, QS and PS. PQ = PS - QS = 18 - 14 = 4, so QR = PR - PQ = 10 - 4 = 6. (Check: RS = 18 - 10 = 8, and QR + RS = 14.)",
+      "feedback": {
+        "0": "4 is PQ, not QR.",
+        "2": "8 is RS, not QR.",
+        "3": "24 = 10 + 14 adds the two overlapping lengths."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s05-mastery-two-cases",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "Points A, B and C lie on a line. AB = 9 and BC = 4. Which of the following could be the length of AC?",
+      "choices": [
+        "4",
+        "5",
+        "9",
+        "36"
+      ],
+      "answer": 1,
+      "explanation": "The order isn't given, so sketch both cases. C beyond B: AC = 9 + 4 = 13. C between A and B: AC = 9 - 4 = 5. Only 5 is a choice.",
+      "feedback": {
+        "0": "4 is BC, not AC.",
+        "2": "9 is AB, not AC.",
+        "3": "36 = 9 x 4. Lengths on a line add or subtract."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s05-mastery-ladder",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "A 25-foot ladder leans against a vertical wall. The bottom of the ladder is 7 feet from the wall on level ground. How many feet up the wall does the top of the ladder reach?",
+      "spr_answers": [
+        "24"
+      ],
+      "explanation": "Sketch the right triangle: the ladder is the hypotenuse (25), the ground leg is 7. Height: √(25^2 - 7^2) = √(625 - 49) = √576 = 24."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "A question describes a figure but doesn't show one. What do you do?",
+      "back": "Draw it and label every given number"
+    },
+    {
+      "front": "Can you measure lengths on your sketch?",
+      "back": "No. Sketches aren't to scale; compute from the labels."
+    },
+    {
+      "front": "Pythagorean theorem?",
+      "back": "leg^2 + leg^2 = hypotenuse^2",
+      "example": "legs 7 and 24: hypotenuse 25"
+    },
+    {
+      "front": "The order of points on a line isn't given. Now what?",
+      "back": "Sketch every possible order"
+    }
+  ]
+}

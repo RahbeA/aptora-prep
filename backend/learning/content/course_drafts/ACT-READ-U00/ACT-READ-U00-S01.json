@@ -1,0 +1,462 @@
+{
+  "slug": "act-read-reading-section-format-and-time-budget-per-passage",
+  "title": "Reading section format and time budget per passage",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "ACT-READ-U00",
+  "skill_ids": [
+    "ACT-READ-U00-S01"
+  ],
+  "behaviors": [
+    "passage_time_overrun",
+    "pacing_too_slow",
+    "blanks_left"
+  ],
+  "interactives": [
+    "new-pacing-drill"
+  ],
+  "videos": [
+    "ACT-READ-U00-STRAT-01",
+    "ACT-READ-U00-S01-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "One slow passage steals from the rest.",
+      "body": [
+        "Students get stuck on a hard passage, reread it, and lose track of time. Every extra minute there comes out of a later passage.",
+        "The fix is a budget you set before the clock starts, and a clock check at every passage break."
+      ],
+      "example": {
+        "lines": [
+          "On pace: 9 questions take 10 minutes.",
+          "Questions 1 to 9 took 14 minutes.",
+          "That's 4 minutes borrowed from later questions."
+        ]
+      },
+      "aside": "**Budget before you start.** Check the clock at each break."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "ACT Reading strategy: how to work the section",
+      "provider": "mux",
+      "video_id": "ACT-READ-U00-STRAT-01",
+      "minutes": 12,
+      "steps": [
+        "36 questions in 40 minutes: about 67 seconds each, and 9 questions take 10 minutes.",
+        "Budget per passage: 40 minutes divided by the passages on your form.",
+        "Read each passage once, with a few words of notes per paragraph.",
+        "Find the evidence before you pick. Paired passages: A, then B, then both. Pick your passage order before test day."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "36 questions, 40 minutes, a budget per passage.",
+      "body": [
+        "Reading is the third section, after English and Math. It has **36 questions in 40 minutes**, and every question has **4 answer choices**. The passages are shorter than on the older ACT.",
+        "40 minutes is 2,400 seconds. 2,400 / 36 = **about 67 seconds per question**. An easier way to think about it: **9 questions take 10 minutes**.",
+        "Your **per-passage budget** is 40 minutes divided by the number of passages on your form. Turn it into checkpoint times and check the clock at each break.",
+        "There is **no penalty for a wrong answer**, so never leave a blank."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Questions finished",
+            "On-pace time used"
+          ],
+          "rows": [
+            [
+              "9",
+              "10:00"
+            ],
+            [
+              "18",
+              "20:00"
+            ],
+            [
+              "27",
+              "30:00"
+            ],
+            [
+              "36",
+              "40:00"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Reading section format and time budget per passage",
+      "provider": "mux",
+      "video_id": "ACT-READ-U00-S01-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "36 questions in 40 minutes, 4 choices each.",
+        "About 67 seconds per question: 9 questions take 10 minutes.",
+        "Per-passage budget: 40 minutes divided by the passages on your form.",
+        "Check the clock at each passage break. Never leave a blank."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "How long should 18 questions take?",
+      "setup": {
+        "lines": [
+          "Even pace: 36 questions in 40 minutes.",
+          "How long should 18 questions take?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Use the easy unit.",
+          "m": "9 questions take 10 minutes."
+        },
+        {
+          "t": "Count the sets.",
+          "m": "18 / 9 = 2 sets"
+        },
+        {
+          "t": "Multiply.",
+          "m": "2 x 10 = 20 minutes"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Behind, and what pace now?",
+      "setup": {
+        "lines": [
+          "You've just finished question 27.",
+          "The clock shows 32:00 used.",
+          "How far behind are you, and what pace do you need now?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the on-pace time.",
+          "m": "27 / 9 = 3 sets, 3 x 10 = 30:00"
+        },
+        {
+          "t": "Compare.",
+          "m": "32:00 - 30:00 = 2 minutes behind"
+        },
+        {
+          "t": "Find what's left.",
+          "m": "40 - 32 = 8 minutes = 480 seconds for 36 - 27 = 9 questions"
+        },
+        {
+          "t": "Divide.",
+          "m": "480 / 9 = about 53 seconds per question"
+        },
+        {
+          "t": "Plan.",
+          "m": "Read the last passage once, answer, and don't reread whole paragraphs."
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u00-s01-check-ahead"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u00-s01-check-at30"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u00-s01-check-routine"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u00-s01-check-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Reading pacing check",
+      "skills": [
+        "ACT-READ-U00-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "ACT Reading: format and time budget",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "The section",
+              "d": "36 questions, 40 minutes, 4 choices each; third, after English and Math"
+            },
+            {
+              "t": "Pace",
+              "d": "about 67 seconds per question",
+              "ex": "9 questions take 10 minutes"
+            },
+            {
+              "t": "Per-passage budget",
+              "d": "40 minutes / number of passages on your form"
+            },
+            {
+              "t": "Checkpoints",
+              "d": "check the clock at every passage break"
+            },
+            {
+              "t": "No penalty",
+              "d": "fill every bubble before time runs out"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-READ-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s01-check-ahead",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "You've finished 18 Reading questions with 17 minutes used. Compared with an even pace (36 questions in 40 minutes), where are you?",
+      "explanation": "At an even pace, 9 questions take 10 minutes, so 18 questions take 20 minutes. You've used 17, so you're 3 minutes ahead.",
+      "choices": [
+        "3 minutes behind",
+        "Exactly on pace",
+        "3 minutes ahead",
+        "2 minutes ahead"
+      ],
+      "answer": 2,
+      "trap_codes": {},
+      "feedback": {
+        "0": "Right gap, wrong direction. You've used less time than the pace allows.",
+        "1": "On pace, 18 questions take 20 minutes, not 17.",
+        "3": "18 questions take 20 minutes on pace. 20 - 17 = 3, not 2."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s01-check-at30",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "At an even Reading pace, how many questions should you have finished when 30 minutes are used? Enter a whole number.",
+      "explanation": "36 questions in 40 minutes is 9 questions every 10 minutes. 30 minutes is three sets of 10, so 3 x 9 = 27 questions.",
+      "spr_answers": [
+        "27"
+      ]
+    },
+    {
+      "skill_id": "ACT-READ-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s01-check-routine",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put the steps of a Reading pace plan in order.",
+      "explanation": "Make the budget, turn it into checkpoints, check the clock at each break, and adjust when you're behind.",
+      "data": {
+        "items": [
+          "Write the checkpoint time for the end of each passage",
+          "Divide 40 minutes by the number of passages on your form",
+          "If you're behind, guess on the hardest question in front of you and move on",
+          "Check the clock at each passage break"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          0,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s01-check-match",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Match each number of questions to its on-pace time.",
+      "explanation": "Every 9 questions take 10 minutes on pace. 27 questions is three sets (30 minutes); 36 is four sets (40 minutes). 27 minutes would be one minute per question, which is the Science pace.",
+      "data": {
+        "left": [
+          "9 questions",
+          "27 questions",
+          "36 questions"
+        ],
+        "right": [
+          "10 minutes",
+          "30 minutes",
+          "40 minutes",
+          "27 minutes"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s01-mastery-10left",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "10 minutes are left in the Reading section and you have 12 questions to go. About how much time can you spend per question?",
+      "explanation": "10 minutes is 600 seconds. 600 / 12 = 50 seconds per question.",
+      "choices": [
+        "40 seconds",
+        "50 seconds",
+        "60 seconds",
+        "67 seconds"
+      ],
+      "answer": 1,
+      "trap_codes": {},
+      "feedback": {
+        "0": "12 x 40 = 480 seconds. That leaves 2 minutes unused; you have more time than that.",
+        "2": "12 x 60 = 720 seconds, which is 12 minutes. You only have 10.",
+        "3": "67 seconds is the whole-section average. 12 x 67 is over 13 minutes."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s01-mastery-reserve",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "You want to keep 4 minutes at the end of the Reading section to fill in any open answers. If you spread the rest of the time evenly over all 36 questions, how many seconds per question is that? Enter a whole number.",
+      "explanation": "40 - 4 = 36 minutes = 2,160 seconds. 2,160 / 36 = 60 seconds per question.",
+      "spr_answers": [
+        "60"
+      ]
+    },
+    {
+      "skill_id": "ACT-READ-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s01-mastery-behind",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "You've used 26 minutes and finished 21 Reading questions. Compared with an even pace, where are you?",
+      "explanation": "On pace, each question takes 10/9 of a minute. 21 x 10/9 = 23 1/3 minutes, which is 23:20. You've used 26:00, so you're 2:40 behind.",
+      "choices": [
+        "About 2 minutes 40 seconds behind",
+        "About 2 minutes 40 seconds ahead",
+        "About 5 minutes behind",
+        "Exactly on pace"
+      ],
+      "answer": 0,
+      "trap_codes": {},
+      "feedback": {
+        "1": "Right gap, wrong direction. You've used more time than the pace allows.",
+        "2": "That's using 1 minute per question (21:00) as the target. The Reading pace is a bit slower than that.",
+        "3": "On pace would be 23:20, not 26:00."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s01-mastery-lastmin",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "One minute is left in the Reading section and 5 questions are still unanswered. What is the best move?",
+      "explanation": "There's no penalty for a wrong answer, so a blank can only cost you. Fill every bubble first.",
+      "choices": [
+        "Fill in an answer for all 5 right away, then use what's left to check one or two",
+        "Answer them carefully one at a time, in order",
+        "Leave them blank, since a wrong answer counts against you",
+        "Go back and recheck an earlier passage"
+      ],
+      "answer": 0,
+      "trap_codes": {},
+      "feedback": {
+        "1": "One minute isn't enough to answer 5 carefully. Some would stay blank.",
+        "2": "A wrong answer doesn't count against you on the ACT. A blank is a sure zero.",
+        "3": "Rechecking leaves 5 blanks behind."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s01-mastery-format",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 25,
+      "prompt": "Which describes the ACT Reading section?",
+      "explanation": "Reading is 36 questions in 40 minutes, and each question has 4 answer choices.",
+      "choices": [
+        "36 questions in 40 minutes, 4 choices each",
+        "40 questions in 40 minutes, 4 choices each",
+        "36 questions in 40 minutes, 5 choices each",
+        "36 questions in 35 minutes, 4 choices each"
+      ],
+      "answer": 0,
+      "trap_codes": {},
+      "feedback": {
+        "1": "That's the Science section.",
+        "2": "ACT Reading questions have 4 choices, not 5.",
+        "3": "35 minutes is the English section's time."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "How many questions and minutes in ACT Reading?",
+      "back": "36 questions in 40 minutes, 4 choices each"
+    },
+    {
+      "front": "Easy way to remember the Reading pace?",
+      "back": "9 questions take 10 minutes"
+    },
+    {
+      "front": "How do you find your per-passage budget?",
+      "back": "40 minutes divided by the number of passages on your form"
+    },
+    {
+      "front": "Where does Reading come in the test order?",
+      "back": "Third: English, Math, then Reading"
+    }
+  ]
+}

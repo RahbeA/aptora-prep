@@ -1,0 +1,478 @@
+{
+  "slug": "act-sci-conflicting-viewpoints-passages",
+  "title": "Conflicting viewpoints passages",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U00",
+  "skill_ids": [
+    "ACT-SCI-U00-S04"
+  ],
+  "behaviors": [
+    "passage_time_overrun",
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-strategy-picker"
+  ],
+  "videos": [
+    "ACT-SCI-U00-S04-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "Mixing up who said what.",
+      "body": [
+        "Conflicting viewpoints passages give two or more explanations of the same thing. The wrong answers are often true for the **other** viewpoint.",
+        "If you read both viewpoints and then answer from memory, it's easy to pick the right idea from the wrong person."
+      ],
+      "example": {
+        "lines": [
+          "Question: \"Student 2 would most likely agree that...\"",
+          "Wrong pick: a choice that matches Student 1",
+          "Fix: check each choice against Student 2's label"
+        ]
+      },
+      "aside": "**Label each viewpoint in a few words** before you answer anything."
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Label, compare, then answer.",
+      "body": [
+        "Read the introduction to find the question everyone is answering.",
+        "For each viewpoint, write its claim in a few words: \"S1: temperature\", \"S2: day length\".",
+        "Note one thing they agree on and the main thing they disagree on.",
+        "Then answer: **would agree** questions are checked against one label; **strengthen or weaken** questions need a finding that pushes toward or against that claim."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Question type",
+            "What to do"
+          ],
+          "rows": [
+            [
+              "Scientist 1 would agree that...",
+              "Check the choice against Scientist 1's label"
+            ],
+            [
+              "Both would agree that...",
+              "Find an idea in both viewpoints"
+            ],
+            [
+              "Which finding weakens Scientist 2?",
+              "Pick a result that goes against Scientist 2's claim"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Conflicting viewpoints passages",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U00-S04-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Find the question everyone is answering.",
+        "Label each viewpoint's claim in a few words.",
+        "Note where they agree and where they differ.",
+        "Check every answer against the right viewpoint."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two students, one plant.",
+      "setup": {
+        "lines": [
+          "Why are the leaves of a classroom houseplant turning yellow?",
+          "Student 1: The plant is watered too often. Soggy soil keeps oxygen from the roots, so the leaves yellow.",
+          "Student 2: The plant sits in a dark corner. Without enough light, the leaves yellow.",
+          "Question: Which change would Student 2 expect to help most?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Label each claim.",
+          "m": "S1: too much water. S2: too little light."
+        },
+        {
+          "t": "The question asks about Student 2 only.",
+          "m": "Use the S2 label"
+        },
+        {
+          "t": "Student 2 blames the dark corner.",
+          "m": "More light should help"
+        },
+        {
+          "t": "Answer.",
+          "m": "Move the plant to a sunny window"
+        },
+        {
+          "t": "Trap to avoid: \"water it less\".",
+          "m": "That's Student 1's fix"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Three scientists and a finding.",
+      "setup": {
+        "lines": [
+          "Why did the fish population in Lake A fall?",
+          "Scientist 1: The lake's water got warmer.",
+          "Scientist 2: An invasive species ate the fish eggs.",
+          "Scientist 3: Both, but mostly the warmer water.",
+          "New finding: Lake B warmed by the same amount, has no invasive species,",
+          "and its fish population fell by the same share.",
+          "Question: This finding most weakens which scientist's view?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Label each claim.",
+          "m": "S1: warming. S2: invasive species. S3: both, mostly warming."
+        },
+        {
+          "t": "What does the finding show?",
+          "m": "The same drop happened with warming and no invasive species"
+        },
+        {
+          "t": "Scientist 1: warming alone explains it.",
+          "m": "Strengthened"
+        },
+        {
+          "t": "Scientist 3: mostly warming.",
+          "m": "Fits fairly well"
+        },
+        {
+          "t": "Scientist 2: the invasive species is the cause, but Lake B had none.",
+          "m": "Weakened most"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u00-s04-check-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u00-s04-check-apple"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u00-s04-check-types"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Conflicting viewpoints check",
+      "skills": [
+        "ACT-SCI-U00-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Conflicting viewpoints",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Intro",
+              "d": "find the question everyone is answering"
+            },
+            {
+              "t": "Label",
+              "d": "each viewpoint's claim in a few words",
+              "ex": "S1: temperature. S2: day length."
+            },
+            {
+              "t": "Compare",
+              "d": "one point they agree on, the main point they differ on"
+            },
+            {
+              "t": "Strengthen or weaken",
+              "d": "a finding that pushes toward or against that one claim"
+            },
+            {
+              "t": "Check",
+              "d": "every answer against the right viewpoint"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s04-check-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Put the steps for a conflicting viewpoints passage in order.",
+      "explanation": "Intro first, then label each viewpoint in turn, compare them, and only then answer.",
+      "data": {
+        "items": [
+          "Note one point they agree on and the main point they disagree on",
+          "Read the introduction to find the question they're answering",
+          "Answer each question, checking it against the right viewpoint",
+          "Read Viewpoint 1 and label its claim in a few words",
+          "Read Viewpoint 2 and label its claim in a few words"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          4,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s04-check-apple",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Which student's view does the finding support?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U03-S02"
+      ],
+      "passage": "Why does a cut apple slice turn brown?\n\nStudent 1: Oxygen in the air reacts with chemicals in the cut apple and turns the surface brown.\n\nStudent 2: Bacteria from the air land on the cut surface and grow, turning it brown.\n\nFinding: Slices sealed in a jar of pure nitrogen (no oxygen), with bacteria added, stayed white for 2 days. Slices left in open air browned within 1 hour.",
+      "explanation": "With bacteria present but no oxygen, the slices stayed white; with air, they browned. Oxygen matters and bacteria alone don't, which supports Student 1 only.",
+      "choices": [
+        "Student 1 only",
+        "Student 2 only",
+        "Both students equally",
+        "Neither student"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "opposite_effect"
+      },
+      "feedback": {
+        "1": "Bacteria were present in the jar, yet the slices stayed white. That goes against Student 2.",
+        "2": "The finding goes against Student 2, so it can't support both.",
+        "3": "Removing oxygen stopped the browning, which is exactly what Student 1 predicts."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s04-check-types",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each question type to the way to answer it.",
+      "secondary_skill_ids": [
+        "ACT-SCI-U03-S04"
+      ],
+      "explanation": "Agree questions check one label; both-agree questions need common ground; weaken questions need a finding against the claim. Your own belief never decides it.",
+      "data": {
+        "left": [
+          "Which viewpoint would most likely agree that...?",
+          "Both scientists would agree that...",
+          "Which finding would weaken Scientist 2's view?"
+        ],
+        "right": [
+          "Pick a finding that goes against Scientist 2's claim",
+          "Check the choice against that one viewpoint's claim",
+          "Find an idea stated or accepted in both viewpoints",
+          "Pick the choice you personally believe"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s04-mastery-1",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which finding would most strengthen Scientist 2's view?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U03-S02"
+      ],
+      "passage": "Each spring, frogs in a pond begin calling (making mating calls). Two scientists explain what sets the date of the first calls.\n\nScientist 1: Air temperature sets the date. Frogs start calling on the first night the air stays above 10°C. In a year with a warm March, calling starts in March.\n\nScientist 2: Day length sets the date. Frogs start calling once days are longer than 12 hours, whatever the temperature. Cold nights can make frogs call less often, but they do not change the start date.",
+      "explanation": "If the start date tracks day length no matter the temperature, day length is what sets it: Scientist 2's claim.",
+      "choices": [
+        "Calling began 3 weeks earlier in a warm year than in a cold year",
+        "Frogs called more often on warm nights than on cold nights",
+        "Over 5 years with very different spring temperatures, calling always began within 2 days of the date when days first passed 12 hours",
+        "Each year, calling began on the first night the air stayed above 10°C"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "opposite_effect",
+        "3": "opposite_effect"
+      },
+      "feedback": {
+        "0": "A start date that moves with temperature supports Scientist 1.",
+        "1": "Both scientists accept that cold nights mean fewer calls. It says nothing about the start date.",
+        "3": "That's Scientist 1's rule."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s04-mastery-2",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Both scientists would most likely agree that:",
+      "secondary_skill_ids": [
+        "ACT-SCI-U03-S04"
+      ],
+      "passage": "Each spring, frogs in a pond begin calling (making mating calls). Two scientists explain what sets the date of the first calls.\n\nScientist 1: Air temperature sets the date. Frogs start calling on the first night the air stays above 10°C. In a year with a warm March, calling starts in March.\n\nScientist 2: Day length sets the date. Frogs start calling once days are longer than 12 hours, whatever the temperature. Cold nights can make frogs call less often, but they do not change the start date.",
+      "explanation": "They disagree about which condition (air temperature or day length), but both say an environmental condition sets the start date.",
+      "choices": [
+        "temperature has no effect on frog calling.",
+        "a condition in the environment sets the date of the first calls.",
+        "day length sets the date of the first calls.",
+        "calling always starts in March."
+      ],
+      "answer": 1,
+      "feedback": {
+        "0": "Scientist 2 says cold nights make frogs call less often, so temperature has some effect.",
+        "2": "That's Scientist 2 only.",
+        "3": "Scientist 1 says calling starts in March only in a warm year."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s04-mastery-3",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "In one year, days first passed 12 hours on March 20, but the nights didn't stay above 10°C until April 9. Scientist 1 would predict the first calls around:",
+      "secondary_skill_ids": [
+        "ACT-SCI-U03-S05"
+      ],
+      "passage": "Each spring, frogs in a pond begin calling (making mating calls). Two scientists explain what sets the date of the first calls.\n\nScientist 1: Air temperature sets the date. Frogs start calling on the first night the air stays above 10°C. In a year with a warm March, calling starts in March.\n\nScientist 2: Day length sets the date. Frogs start calling once days are longer than 12 hours, whatever the temperature. Cold nights can make frogs call less often, but they do not change the start date.",
+      "explanation": "Scientist 1 uses air temperature: calling starts on the first night above 10°C, April 9.",
+      "choices": [
+        "March 20",
+        "March 30",
+        "April 9",
+        "no calls at all that spring"
+      ],
+      "answer": 2,
+      "feedback": {
+        "0": "That's Scientist 2's prediction, based on day length.",
+        "1": "Neither scientist splits the difference.",
+        "3": "Scientist 1 says calling starts once nights stay above 10°C, which happens on April 9."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s04-mastery-4",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "A question asks: \"Scientist 1 would most likely predict which outcome?\" What's the fastest reliable approach?",
+      "explanation": "Your few-word label of Scientist 1's claim is all you need to test each choice.",
+      "choices": [
+        "Reread the whole passage",
+        "Check each choice against Scientist 1's labeled claim",
+        "Pick the choice that sounds most scientific",
+        "Pick the choice both scientists would accept"
+      ],
+      "answer": 1,
+      "feedback": {
+        "0": "Your label already holds the claim. Rereading everything costs time.",
+        "2": "Sounding scientific isn't evidence. Match the claim.",
+        "3": "The question asks about Scientist 1 only."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s04-mastery-5",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which finding would most weaken Scientist 1's view?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U03-S02"
+      ],
+      "passage": "Each spring, frogs in a pond begin calling (making mating calls). Two scientists explain what sets the date of the first calls.\n\nScientist 1: Air temperature sets the date. Frogs start calling on the first night the air stays above 10°C. In a year with a warm March, calling starts in March.\n\nScientist 2: Day length sets the date. Frogs start calling once days are longer than 12 hours, whatever the temperature. Cold nights can make frogs call less often, but they do not change the start date.",
+      "explanation": "Scientist 1 predicts calling from March 5. It started weeks later, on the day length date, which goes against Scientist 1.",
+      "choices": [
+        "Calling began on the first night the air stayed above 10°C",
+        "Calling began earlier in warm years than in cold years",
+        "Frogs called less often on cold nights",
+        "In one year, nights stayed above 10°C from March 5, but calling didn't begin until March 22, the first day longer than 12 hours"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "opposite_effect",
+        "1": "opposite_effect"
+      },
+      "feedback": {
+        "0": "That's exactly what Scientist 1 predicts.",
+        "1": "A start date that moves with temperature supports Scientist 1.",
+        "2": "Both scientists accept this, so it doesn't weaken Scientist 1."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "First step on a conflicting viewpoints passage?",
+      "back": "Find the question everyone is answering in the intro"
+    },
+    {
+      "front": "How do you keep viewpoints straight?",
+      "back": "Label each claim in a few words",
+      "example": "S1: temperature. S2: day length."
+    },
+    {
+      "front": "What weakens a viewpoint?",
+      "back": "A finding that goes against its claim"
+    },
+    {
+      "front": "Most common wrong answer?",
+      "back": "A choice that's true for the other viewpoint"
+    }
+  ]
+}

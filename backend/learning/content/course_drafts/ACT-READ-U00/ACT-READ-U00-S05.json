@@ -1,0 +1,636 @@
+{
+  "slug": "act-read-which-passage-to-do-first",
+  "title": "Which passage to do first",
+  "minutes": 12,
+  "status": "draft",
+  "unit_id": "ACT-READ-U00",
+  "skill_ids": [
+    "ACT-READ-U00-S05"
+  ],
+  "behaviors": [
+    "passage_time_overrun",
+    "pacing_too_slow"
+  ],
+  "interactives": [
+    "new-pacing-drill"
+  ],
+  "videos": [
+    "ACT-READ-U00-S05-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "Printed order isn't your order.",
+      "body": [
+        "Many students work the passages in the order they're printed, even when their weakest kind comes first. They sink time into it and rush the passages they'd usually ace.",
+        "Others try to choose during the test, skimming every passage. That burns minutes before they answer anything."
+      ],
+      "aside": "**Decide your order before test day,** from your practice results."
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Strongest first, weakest last.",
+      "body": [
+        "Within the 40 minutes, you choose the order you work the passages in. (Check act.org for how your test format lets you move between them.) Passages come in different kinds, such as a story, a history or social studies article, an arts essay or a science article.",
+        "Keep a **practice log**: your accuracy and minutes for each kind.",
+        "**Order rule:** highest accuracy first, lowest last. If two tie on accuracy, the faster one goes first. Rank whichever kinds show up on your form.",
+        "Strongest first banks your likely points. If time runs short, the guesses land on your weakest passage. And there's no penalty for a wrong answer, so fill every bubble."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Kind",
+            "Accuracy",
+            "Minutes",
+            "Order"
+          ],
+          "rows": [
+            [
+              "Science article",
+              "85%",
+              "9",
+              "1"
+            ],
+            [
+              "History article",
+              "80%",
+              "8",
+              "2"
+            ],
+            [
+              "Story",
+              "70%",
+              "10",
+              "3"
+            ],
+            [
+              "Arts essay",
+              "60%",
+              "11",
+              "4"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Which passage to do first",
+      "provider": "mux",
+      "video_id": "ACT-READ-U00-S05-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Log your accuracy and time for each kind of passage.",
+        "Highest accuracy first, lowest last; a tie goes to the faster kind.",
+        "Decide before test day. Fill every bubble at the end."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Rank by accuracy.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Kind of passage",
+            "Accuracy",
+            "Minutes"
+          ],
+          "rows": [
+            [
+              "Story",
+              "70%",
+              "10"
+            ],
+            [
+              "Science article",
+              "85%",
+              "9"
+            ],
+            [
+              "Arts essay",
+              "60%",
+              "11"
+            ],
+            [
+              "History article",
+              "80%",
+              "8"
+            ]
+          ],
+          "caption": "Sam's practice log. Which kind should Sam do first?"
+        }
+      },
+      "steps": [
+        {
+          "t": "Rank by accuracy.",
+          "m": "Science 85%, History 80%, Story 70%, Arts 60%"
+        },
+        {
+          "t": "Highest goes first.",
+          "m": "Science article"
+        },
+        {
+          "t": "Full order.",
+          "m": "Science, History, Story, Arts"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Break a tie.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Kind of passage",
+            "Accuracy",
+            "Minutes"
+          ],
+          "rows": [
+            [
+              "Story",
+              "75%",
+              "8"
+            ],
+            [
+              "Science article",
+              "75%",
+              "10"
+            ],
+            [
+              "Arts essay",
+              "65%",
+              "9"
+            ],
+            [
+              "History article",
+              "85%",
+              "11"
+            ]
+          ],
+          "caption": "Jada's practice log. What is her full order?"
+        }
+      },
+      "steps": [
+        {
+          "t": "Rank by accuracy.",
+          "m": "History 85%, then Story and Science tied at 75%, then Arts 65%"
+        },
+        {
+          "t": "Break the tie by speed.",
+          "m": "Story 8 minutes beats Science 10 minutes"
+        },
+        {
+          "t": "Full order.",
+          "m": "History, Story, Science, Arts"
+        },
+        {
+          "t": "Note.",
+          "m": "History is her slowest kind, but accuracy comes first in the rule."
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u00-s05-check-last"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u00-s05-check-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u00-s05-check-when"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u00-s05-check-blanks"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Passage order check",
+      "skills": [
+        "ACT-READ-U00-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Which passage to do first",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Practice log",
+              "d": "accuracy and minutes for each kind of passage"
+            },
+            {
+              "t": "Order rule",
+              "d": "highest accuracy first, lowest last"
+            },
+            {
+              "t": "Tie",
+              "d": "the faster kind goes first"
+            },
+            {
+              "t": "When to decide",
+              "d": "before test day, not during the section"
+            },
+            {
+              "t": "End of section",
+              "d": "fill every bubble: no penalty for wrong answers"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-READ-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s05-check-last",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Lee's practice log is shown. Use the rule: highest accuracy first, lowest last; if two tie on accuracy, the faster one goes first. Which kind of passage should Lee do last?",
+      "explanation": "Rank by accuracy: Story 90%, Arts 80%, Science 70%, History 60%. Lowest goes last: History article.",
+      "table": {
+        "headers": [
+          "Kind of passage",
+          "Accuracy",
+          "Minutes"
+        ],
+        "rows": [
+          [
+            "Story",
+            "90%",
+            "9"
+          ],
+          [
+            "Science article",
+            "70%",
+            "8"
+          ],
+          [
+            "Arts essay",
+            "80%",
+            "10"
+          ],
+          [
+            "History article",
+            "60%",
+            "12"
+          ]
+        ]
+      },
+      "choices": [
+        "Story",
+        "Science article",
+        "Arts essay",
+        "History article"
+      ],
+      "answer": 3,
+      "trap_codes": {},
+      "feedback": {
+        "0": "Story has Lee's highest accuracy, so it goes first.",
+        "1": "Science is third by accuracy. Being fast doesn't move it to last.",
+        "2": "Arts is second by accuracy."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s05-check-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Kim's practice log is shown. Use the rule: highest accuracy first, lowest last; if two tie on accuracy, the faster one goes first. Put Kim's passages in order.",
+      "explanation": "Science 88% first. Story and Arts tie at 72%; Arts is faster (8 minutes vs 10), so Arts, then Story. History 64% last.",
+      "table": {
+        "headers": [
+          "Kind of passage",
+          "Accuracy",
+          "Minutes"
+        ],
+        "rows": [
+          [
+            "Story",
+            "72%",
+            "10"
+          ],
+          [
+            "Science article",
+            "88%",
+            "9"
+          ],
+          [
+            "Arts essay",
+            "72%",
+            "8"
+          ],
+          [
+            "History article",
+            "64%",
+            "11"
+          ]
+        ]
+      },
+      "data": {
+        "items": [
+          "Story",
+          "Science article",
+          "Arts essay",
+          "History article"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          2,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s05-check-when",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 25,
+      "prompt": "When should you decide the order you'll work the Reading passages?",
+      "explanation": "Choosing during the test costs time. Your practice log already tells you which kinds you do best.",
+      "choices": [
+        "Before test day, from your practice log",
+        "In the first minute of the section, by skimming every passage",
+        "Never: always go in printed order",
+        "After you finish the first passage"
+      ],
+      "answer": 0,
+      "trap_codes": {},
+      "feedback": {
+        "1": "Skimming every passage to choose burns a minute or more of a 40-minute section.",
+        "2": "Printed order ignores what you're good at, so your weakest passage might come first.",
+        "3": "By then you've already spent time on a passage you might not have chosen first."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s05-check-blanks",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Ray does his weakest kind of passage last. Time is almost up and 7 of its questions are still unanswered. How many of those 7 should he leave blank? Enter a whole number.",
+      "explanation": "There's no penalty for a wrong answer, so he should fill in all 7. Zero blanks.",
+      "spr_answers": [
+        "0"
+      ]
+    },
+    {
+      "skill_id": "ACT-READ-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s05-mastery-tie",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Tess's practice log is shown. Use the rule: highest accuracy first, lowest last; if two tie on accuracy, the faster one goes first. Which kind of passage should Tess do first?",
+      "explanation": "Story and Arts tie at 80%, the highest. The tie goes to the faster one: Arts takes 9 minutes, Story 11. Arts essay first.",
+      "table": {
+        "headers": [
+          "Kind of passage",
+          "Accuracy",
+          "Minutes"
+        ],
+        "rows": [
+          [
+            "Story",
+            "80%",
+            "11"
+          ],
+          [
+            "Science article",
+            "65%",
+            "9"
+          ],
+          [
+            "Arts essay",
+            "80%",
+            "9"
+          ],
+          [
+            "History article",
+            "70%",
+            "10"
+          ]
+        ]
+      },
+      "choices": [
+        "Story",
+        "Science article",
+        "Arts essay",
+        "History article"
+      ],
+      "answer": 2,
+      "trap_codes": {},
+      "feedback": {
+        "0": "Story ties for the highest accuracy, but it's slower, so it goes second.",
+        "1": "Science has Tess's lowest accuracy, so it goes last.",
+        "3": "History is third by accuracy."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s05-mastery-second",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Omar's practice log is shown. Use the rule: highest accuracy first, lowest last; if two tie on accuracy, the faster one goes first. Which kind of passage should Omar do second?",
+      "explanation": "Science and History tie at 85%. History is faster (9 vs 10 minutes), so History first, Science second. Then Arts (70%), then Story (55%).",
+      "table": {
+        "headers": [
+          "Kind of passage",
+          "Accuracy",
+          "Minutes"
+        ],
+        "rows": [
+          [
+            "Story",
+            "55%",
+            "12"
+          ],
+          [
+            "Science article",
+            "85%",
+            "10"
+          ],
+          [
+            "Arts essay",
+            "70%",
+            "8"
+          ],
+          [
+            "History article",
+            "85%",
+            "9"
+          ]
+        ]
+      },
+      "choices": [
+        "Story",
+        "Science article",
+        "Arts essay",
+        "History article"
+      ],
+      "answer": 1,
+      "trap_codes": {},
+      "feedback": {
+        "0": "Story has the lowest accuracy, so it goes last.",
+        "2": "Arts is third, after the two 85% kinds.",
+        "3": "History is first: it ties Science on accuracy and is faster."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s05-mastery-why",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Why does doing your strongest kind of passage first help?",
+      "explanation": "Strong passages first means your likely points are secured. If the clock runs out, you're guessing on questions you'd miss more often anyway.",
+      "choices": [
+        "It banks the points you're most likely to get, and if time runs short, the guesses land on your weakest passage",
+        "Your strongest passage always has the most questions",
+        "The first passage you finish counts more toward your score",
+        "It lets you skip your weakest passage without filling in answers"
+      ],
+      "answer": 0,
+      "trap_codes": {},
+      "feedback": {
+        "1": "Your strength has nothing to do with how many questions a passage has.",
+        "2": "Every question counts the same, whatever order you do them in.",
+        "3": "Never skip filling in answers. A wrong answer costs nothing."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s05-mastery-sixmin",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Beth has 6 minutes left and hasn't started her last passage, her weakest kind. What is the best move?",
+      "explanation": "Bubbles first means no blanks. Then every question she works in the time left is a chance to turn a guess into a sure answer.",
+      "choices": [
+        "Fill in an answer for every question on it, then work as many as she can in the time left",
+        "Leave the passage blank, since she's likely to miss them anyway",
+        "Read the whole passage carefully and answer only the questions she finishes",
+        "Go back and recheck her first passage instead"
+      ],
+      "answer": 0,
+      "trap_codes": {},
+      "feedback": {
+        "1": "A blank is a sure zero. A guess might be right, and a wrong answer costs nothing.",
+        "2": "Any questions she doesn't finish would stay blank.",
+        "3": "Rechecking leaves a whole passage of blanks."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s05-mastery-nia",
+      "kind": "order",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Nia's practice log is shown. Use the rule: highest accuracy first, lowest last; if two tie on accuracy, the faster one goes first. Put Nia's passages in order.",
+      "explanation": "History 90% first. Science and Arts tie at 78%; Science is faster (8 minutes vs 11), so Science, then Arts. Story 60% last.",
+      "table": {
+        "headers": [
+          "Kind of passage",
+          "Accuracy",
+          "Minutes"
+        ],
+        "rows": [
+          [
+            "Story",
+            "60%",
+            "10"
+          ],
+          [
+            "Science article",
+            "78%",
+            "8"
+          ],
+          [
+            "Arts essay",
+            "78%",
+            "11"
+          ],
+          [
+            "History article",
+            "90%",
+            "9"
+          ]
+        ]
+      },
+      "data": {
+        "items": [
+          "Story",
+          "Science article",
+          "Arts essay",
+          "History article"
+        ]
+      },
+      "key": {
+        "order": [
+          3,
+          1,
+          2,
+          0
+        ]
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Which passage goes first?",
+      "back": "Your highest-accuracy kind"
+    },
+    {
+      "front": "Two kinds tie on accuracy. Which goes first?",
+      "back": "The faster one"
+    },
+    {
+      "front": "When do you choose your passage order?",
+      "back": "Before test day, from your practice log"
+    },
+    {
+      "front": "Why do your weakest passage last?",
+      "back": "If time runs short, the guesses land where you'd miss most anyway"
+    }
+  ]
+}

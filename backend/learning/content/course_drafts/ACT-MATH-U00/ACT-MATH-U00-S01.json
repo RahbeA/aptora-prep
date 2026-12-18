@@ -1,0 +1,460 @@
+{
+  "slug": "act-math-math-section-format-and-pacing",
+  "title": "Math section format and pacing",
+  "minutes": 30,
+  "status": "draft",
+  "unit_id": "ACT-MATH-U00",
+  "skill_ids": [
+    "ACT-MATH-U00-S01"
+  ],
+  "behaviors": [
+    "pacing_too_slow",
+    "pacing_too_fast"
+  ],
+  "interactives": [
+    "new-pacing-drill"
+  ],
+  "videos": [
+    "ACT-MATH-U00-STRAT-01",
+    "ACT-MATH-U00-S01-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "One stubborn question can eat three.",
+      "body": [
+        "The most common pacing mistake isn't going too fast. It's getting stuck on one question early and refusing to let go.",
+        "Every ACT Math question is worth the same. Four minutes on one question is the time budget for more than three average questions."
+      ],
+      "example": {
+        "lines": [
+          "Question 4 takes 4 minutes = 240 seconds",
+          "Average pace: about 67 seconds per question",
+          "240 / 66.7 = 3.6, so one question used the time of 3.6"
+        ]
+      },
+      "aside": "**Stuck after about a minute?** Guess, mark it, move on. You can come back."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "ACT Math strategy: how to work the section",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U00-STRAT-01",
+      "minutes": 12,
+      "steps": [
+        "ACT Math: 45 questions, 50 minutes, 4 choices each. That's about 67 seconds per question.",
+        "There is no penalty for a wrong answer, so never leave a blank.",
+        "Work in passes: quick questions first, mark the slow ones, come back.",
+        "Pick the right tool: plug in the answers, pick numbers, draw it, check units, or use the calculator.",
+        "With about 5 minutes left, put an answer on every blank."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "45 questions, 50 minutes, 4 choices.",
+      "body": [
+        "ACT Math has **45 questions in 50 minutes**. Every question has **4 answer choices**, A to D. Calculators are allowed on this section only.",
+        "50 minutes is 3,000 seconds, and 3,000 / 45 is **about 67 seconds** per question. An easier way to carry it: **9 questions every 10 minutes**.",
+        "Pace is an average. Some questions take 20 seconds and some take 2 minutes. Checkpoints count questions **answered**, not the question number you're on."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Answered",
+            "Time at pace"
+          ],
+          "rows": [
+            [
+              "9",
+              "10:00"
+            ],
+            [
+              "15",
+              "16:40"
+            ],
+            [
+              "27",
+              "30:00"
+            ],
+            [
+              "30",
+              "33:20"
+            ],
+            [
+              "45",
+              "50:00"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Math section format and pacing",
+      "provider": "mux",
+      "video_id": "ACT-MATH-U00-S01-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "50 minutes = 3,000 seconds; 3,000 / 45 is about 67 seconds per question.",
+        "Checkpoints: 15 answered by 16:40, 30 answered by 33:20.",
+        "Budget = questions answered x 10/9 of a minute. More time used than that means you're behind.",
+        "New pace = seconds left / questions left."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Turn the format into a pace.",
+      "setup": {
+        "lines": [
+          "ACT Math: 45 questions in 50 minutes.",
+          "Turn that into a pace you can check in your head."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Change minutes to seconds.",
+          "m": "50 x 60 = 3,000 seconds"
+        },
+        {
+          "t": "Divide by the number of questions.",
+          "m": "3,000 / 45 = 66.7, about 67 seconds"
+        },
+        {
+          "t": "Make it easy to check mid-test.",
+          "m": "50 / 45 = 10/9 of a minute each, so 9 questions every 10 minutes"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Ahead or behind, and the new pace.",
+      "setup": {
+        "lines": [
+          "You've used 20:00 of ACT Math and answered 21 questions.",
+          "Are you ahead or behind, and what pace can you keep for the rest?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Budget for what you've answered.",
+          "m": "21 x 10/9 = 23 1/3 minutes = 23:20"
+        },
+        {
+          "t": "Compare with the clock.",
+          "m": "Used 20:00, budget 23:20, so you're ahead by 3:20"
+        },
+        {
+          "t": "Find what's left.",
+          "m": "45 - 21 = 24 questions; 50 - 20 = 30 minutes = 1,800 seconds"
+        },
+        {
+          "t": "New pace.",
+          "m": "1,800 / 24 = 75 seconds per question"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s01-check-format"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s01-check-budget-27"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s01-check-pace-steps"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-math-u00-s01-check-checkpoints"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Format and pacing check",
+      "skills": [
+        "ACT-MATH-U00-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "ACT Math format and pacing",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Format",
+              "d": "45 questions, 50 minutes, 4 choices (A to D)"
+            },
+            {
+              "t": "Average pace",
+              "d": "about 67 seconds per question",
+              "ex": "3,000 seconds / 45 = 66.7"
+            },
+            {
+              "t": "Quick rule",
+              "d": "9 questions every 10 minutes",
+              "ex": "27 answered by 30:00"
+            },
+            {
+              "t": "Checkpoints",
+              "d": "15 answered by 16:40, 30 by 33:20, 45 by 50:00"
+            },
+            {
+              "t": "Behind?",
+              "d": "new pace = seconds left / questions left",
+              "ex": "720 seconds / 16 questions = 45 seconds"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-MATH-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s01-check-format",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 20,
+      "prompt": "Which line describes the ACT Math section?",
+      "choices": [
+        "45 questions, 50 minutes, 4 answer choices each",
+        "45 questions, 50 minutes, 5 answer choices each",
+        "50 questions, 45 minutes, 4 answer choices each",
+        "50 questions, 35 minutes, 4 answer choices each"
+      ],
+      "answer": 0,
+      "explanation": "ACT Math is 45 questions in 50 minutes, and every question has 4 answer choices, A to D.",
+      "feedback": {
+        "1": "The Enhanced ACT cut Math to 4 choices per question.",
+        "2": "The numbers are swapped: 45 questions, 50 minutes.",
+        "3": "50 questions in 35 minutes is the English section."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s01-check-budget-27",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "At the average ACT Math pace (45 questions in 50 minutes), how many minutes should 27 questions take?",
+      "spr_answers": [
+        "30"
+      ],
+      "explanation": "Each question gets 50/45 = 10/9 of a minute. 27 x 10/9 = 30 minutes. (Shortcut: 9 questions every 10 minutes, so 27 questions take 30 minutes.)"
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s01-check-pace-steps",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put the steps for checking your pace in the middle of ACT Math in order.",
+      "data": {
+        "items": [
+          "Compare that budget with the time you've actually used",
+          "Count how many questions you've answered",
+          "If you're behind, divide the seconds left by the questions left to get your new pace",
+          "Multiply the count by 10/9 of a minute to get your time budget"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      },
+      "explanation": "Count what you've answered, turn it into a time budget, compare with the clock, then reset your pace if you're behind."
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s01-check-checkpoints",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each number of questions answered with the time it should take at the average ACT Math pace.",
+      "data": {
+        "left": [
+          "9 answered",
+          "15 answered",
+          "36 answered",
+          "45 answered"
+        ],
+        "right": [
+          "16:40",
+          "50:00",
+          "10:00",
+          "15:00",
+          "40:00"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "explanation": "The pace is 9 questions every 10 minutes (10/9 of a minute each). 9 take 10:00, 36 take 40:00, 45 take 50:00. 15 take 15 x 10/9 = 16 2/3 minutes, which is 16:40, not 15:00."
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s01-mastery-behind",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "On ACT Math, Jordan has used 35 minutes and has answered 27 questions. Which statement is true?",
+      "choices": [
+        "He is 5 minutes ahead of pace.",
+        "He is exactly on pace.",
+        "He is 5 minutes behind pace.",
+        "He is 8 minutes behind pace."
+      ],
+      "answer": 2,
+      "explanation": "The budget for 27 questions is 27 x 10/9 = 30 minutes. He has used 35, so he is 5 minutes behind.",
+      "feedback": {
+        "0": "He has used more time than the budget, so he is behind, not ahead.",
+        "1": "27 questions should take 30 minutes, not 35.",
+        "3": "8 = 35 - 27 treats each question as exactly 1 minute. The budget is 10/9 of a minute each."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s01-mastery-new-pace",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "With 12 minutes left on ACT Math, you have 16 questions to go. On average, how many seconds can you spend on each?",
+      "spr_answers": [
+        "45"
+      ],
+      "explanation": "12 minutes = 720 seconds. 720 / 16 = 45 seconds per question."
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s01-mastery-slow-start",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "On ACT Math (45 questions, 50 minutes), Tess spends 2 minutes on each of the first 10 questions. If she wants to finish exactly on time, about how many seconds can she spend on each remaining question?",
+      "choices": [
+        "About 51",
+        "About 60",
+        "About 67",
+        "About 86"
+      ],
+      "answer": 0,
+      "explanation": "The first 10 take 10 x 2 = 20 minutes. That leaves 30 minutes = 1,800 seconds for 35 questions: 1,800 / 35 = 51.4, about 51 seconds each.",
+      "feedback": {
+        "1": "60 = 1,800 / 30 uses 30 questions left. 45 - 10 = 35 are left.",
+        "2": "67 seconds is the starting average. She's behind, so she has to go faster now.",
+        "3": "86 = 3,000 / 35 spreads the full 50 minutes over the last 35, ignoring the 20 minutes already spent."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s01-mastery-on-pace",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 75,
+      "prompt": "Which student is on pace or ahead of pace on ACT Math?",
+      "choices": [
+        "15 answered with 18:00 used",
+        "20 answered with 24:00 used",
+        "30 answered with 32:00 used",
+        "40 answered with 46:00 used"
+      ],
+      "answer": 2,
+      "explanation": "Budgets at 10/9 of a minute each: 15 take 16:40, 20 take about 22:13, 30 take 33:20, 40 take about 44:27. Only 30 answered at 32:00 is under budget.",
+      "feedback": {
+        "0": "15 questions should take 16:40. 18:00 is behind.",
+        "1": "20 questions should take about 22:13. 24:00 is behind.",
+        "3": "40 questions should take about 44:27. 46:00 is behind."
+      }
+    },
+    {
+      "skill_id": "ACT-MATH-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-math-u00-s01-mastery-count-at-20",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A student is exactly on the average ACT Math pace when the clock shows 20 minutes used. How many questions has she answered?",
+      "spr_answers": [
+        "18"
+      ],
+      "explanation": "The pace is 9 questions every 10 minutes, so 20 minutes means 18 questions answered."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "How many questions and minutes are on ACT Math?",
+      "back": "45 questions in 50 minutes"
+    },
+    {
+      "front": "How many answer choices does an ACT Math question have?",
+      "back": "4 (A to D)"
+    },
+    {
+      "front": "Average time per ACT Math question?",
+      "back": "About 67 seconds",
+      "example": "3,000 seconds / 45 = 66.7"
+    },
+    {
+      "front": "Easy pace rule for ACT Math?",
+      "back": "9 questions every 10 minutes",
+      "example": "18 answered by 20:00"
+    },
+    {
+      "front": "How do you find your new pace if you're behind?",
+      "back": "Seconds left divided by questions left"
+    }
+  ]
+}

@@ -1,0 +1,477 @@
+{
+  "slug": "act-read-find-the-evidence-before-you-pick-an-answer",
+  "title": "Find the evidence before you pick an answer",
+  "minutes": 12,
+  "status": "draft",
+  "unit_id": "ACT-READ-U00",
+  "skill_ids": [
+    "ACT-READ-U00-S03"
+  ],
+  "behaviors": [
+    "trap_prone",
+    "careless_errors"
+  ],
+  "interactives": [
+    "passage_annotator"
+  ],
+  "videos": [
+    "ACT-READ-U00-S03-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "It sounds right, but where's the line?",
+      "code": "out_of_scope",
+      "body": "A choice can sound smart and still have nothing in the passage behind it. If you can't put your finger on the line, it isn't the answer.",
+      "wrong": [
+        {
+          "m": "Passage: The bakery closed after the owner retired."
+        },
+        {
+          "m": "Picked: It closed because sales fell.",
+          "note": "no line says this"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "It closed when the owner stopped working.",
+          "note": "same as the line, new words"
+        }
+      ],
+      "fix": [
+        "Predict before you read the choices.",
+        "Find the line and read around it.",
+        "Cross out any choice with no line behind it."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Every right answer has a line behind it.",
+      "body": [
+        "**Predict:** say what the answer should be before you look at the choices.",
+        "**Find the line:** go to the part of the passage the question points to, and read a sentence before and after.",
+        "**Match:** pick the choice that says the same thing as the line, in different words. Cross out choices with no line behind them, even if they sound reasonable."
+      ],
+      "aside": "**\"Suggests\" still needs evidence.** An inference is a small step from the lines, not a leap."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Find the evidence before you pick an answer",
+      "provider": "mux",
+      "video_id": "ACT-READ-U00-S03-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Predict the answer first.",
+        "Find the line and read around it.",
+        "Match the choice to the line; cross out choices with no line behind them."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A direct question.",
+      "setup": {
+        "quote": "The town pool opens on Memorial Day each year, but this year it stayed closed until July. A crack in the deep end had to be repaired, and the work took six weeks.\nWhy did the pool open late this year?\nA. It needed repairs to a crack.  B. There weren't enough lifeguards.  C. The weather was too cold.  D. The town voted to close it."
+      },
+      "steps": [
+        {
+          "t": "Predict.",
+          "m": "something went wrong with the pool"
+        },
+        {
+          "t": "Find the line.",
+          "m": "\"A crack in the deep end had to be repaired\""
+        },
+        {
+          "t": "Match.",
+          "m": "A says the same thing."
+        },
+        {
+          "t": "Cross out the rest.",
+          "m": "Lifeguards, weather and a vote have no line behind them."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "An inference with evidence.",
+      "setup": {
+        "quote": "Every morning, Mr. Abara unlocked the hardware store at seven, an hour before it officially opened. Contractors knew they could knock on the side door, and he would sell them nails and pipe fittings before their crews started work. When a chain store opened across the highway, many of the store's weekend customers left. The contractors did not.\nThe passage most strongly suggests that the contractors stayed with Mr. Abara's store because:\nA. he let them buy supplies before the official opening time.\nB. his prices were lower than the chain store's.\nC. the chain store was closed on weekends.\nD. they lived on the same street as the store."
+      },
+      "steps": [
+        {
+          "t": "Predict.",
+          "m": "something special he did for contractors"
+        },
+        {
+          "t": "Find the line.",
+          "m": "He opened early so contractors could buy supplies before work."
+        },
+        {
+          "t": "Match.",
+          "m": "A restates that line."
+        },
+        {
+          "t": "Cross out the rest.",
+          "m": "No line mentions prices (B), chain store hours (C) or where they lived (D)."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u00-s03-check-routine"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u00-s03-check-bus"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u00-s03-check-beetles"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-read-u00-s03-check-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Evidence-first check",
+      "skills": [
+        "ACT-READ-U00-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Find the evidence first",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Predict",
+              "d": "say the answer before reading the choices"
+            },
+            {
+              "t": "Find the line",
+              "d": "go to the spot; read a sentence before and after"
+            },
+            {
+              "t": "Match",
+              "d": "same meaning as the line, in different words"
+            },
+            {
+              "t": "Cross out",
+              "d": "any choice with no line behind it"
+            },
+            {
+              "t": "Inference",
+              "d": "a small step from the lines, not a leap"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-READ-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s03-check-routine",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 35,
+      "prompt": "Put the evidence-first routine in order.",
+      "explanation": "Read the question, go to the spot, read around it and predict, then match a choice to your prediction.",
+      "data": {
+        "items": [
+          "Go to the part of the passage the question points to",
+          "Read the question, but not the choices yet",
+          "Pick the choice that says the same thing as your prediction, in different words",
+          "Read a sentence before and after that spot, and predict the answer in your own words"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          0,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s03-check-bus",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Which sentence best supports the claim that the new bus route saved riders time?",
+      "explanation": "Sentence 3 shows the time saved directly: 40 minutes down to about 25. Skipping stops (Sentence 2) suggests a faster trip, but only Sentence 3 shows riders actually saving time.",
+      "data": {
+        "prompt": "Tap the sentence that is the best evidence.",
+        "sentences": [
+          "In March, the city added an express bus between the train station and the hospital.",
+          "The express skips eleven stops that the old route made.",
+          "Riders who once spent 40 minutes on the trip now arrive in about 25.",
+          "The buses are painted bright orange so riders can spot them."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s03-check-beetles",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "According to the passage, Ruiz's beetle counts dropped sharply:",
+      "explanation": "The line: \"Her counts rose each August and dropped sharply by October, when the first frosts arrived.\"",
+      "passage": "The scientist Ana Ruiz first noticed the beetles in 2019, when she found hundreds of them clustered on a single fallen log. Over the next two summers, she returned to the log every week and counted them. Her counts rose each August and dropped sharply by October, when the first frosts arrived.",
+      "choices": [
+        "by October, when the first frosts arrived.",
+        "every August.",
+        "in 2019, the year she found them.",
+        "after the log was moved."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "contradicts_text",
+        "2": "wrong_part",
+        "3": "not_in_passage"
+      },
+      "feedback": {
+        "1": "August is when the counts rose.",
+        "2": "2019 is when she found them. She counted over the next two summers.",
+        "3": "Nothing in the passage says the log was moved."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s03-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "explanation": "The student never went back to the passage. The line with \"so\" gives the reason: the washed-out footbridge. Nothing mentions weather.",
+      "data": {
+        "setup": {
+          "lines": [
+            "Passage: The team planned to hike to the falls on Saturday. When they reached the trailhead, a ranger told them the footbridge had washed out, so they hiked to the lookout instead.",
+            "Question: Why did the team change its plan?",
+            "A. The falls were too crowded.",
+            "B. A ranger said the footbridge had washed out.",
+            "C. The weather turned bad.",
+            "D. The lookout trail was shorter."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Read the question.",
+            "m": "Why did the plan change?"
+          },
+          {
+            "t": "Read the choices and pick the one that sounds most likely.",
+            "m": "C: bad weather often changes hiking plans"
+          },
+          {
+            "t": "Answer.",
+            "m": "C"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Find the line first: \"a ranger told them the footbridge had washed out, so...\" Pick B.",
+        "trap": "out_of_scope"
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s03-mastery-violin",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Based on the passage, Lin played in train stations mainly because he:",
+      "explanation": "The line: he said \"people who never chose to hear music can be surprised by it.\" A restates that.",
+      "passage": "The violinist Teodor Lin rarely played in concert halls. He preferred train stations, where, he said, \"people who never chose to hear music can be surprised by it.\" Critics called the habit a stunt, but Lin kept at it for thirty years.",
+      "choices": [
+        "wanted to reach listeners who had not planned to hear music.",
+        "could not get bookings in concert halls.",
+        "wanted to prove his critics wrong.",
+        "earned more money there than in halls."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "not_in_passage",
+        "2": "not_in_passage",
+        "3": "out_of_scope"
+      },
+      "feedback": {
+        "1": "\"Rarely played\" in halls and \"preferred\" stations show a choice, not a lack of bookings.",
+        "2": "The critics came after he started, and no line says he was proving them wrong.",
+        "3": "Money is never mentioned."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s03-mastery-frog",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "According to the passage, a sleeping glass frog becomes harder for predators to spot because it:",
+      "explanation": "The line: it \"hides most of its red blood cells in its liver, which makes its body even more see-through.\"",
+      "passage": "Glass frogs get their name from their skin. On the underside of the body, it is so clear that a viewer can see the frog's heart beating. Researchers have found that when a glass frog sleeps, it hides most of its red blood cells in its liver, which makes its body even more see-through and harder for predators to spot.",
+      "choices": [
+        "stores most of its red blood cells in its liver.",
+        "changes the color of its back.",
+        "hides under leaves while it sleeps.",
+        "stops its heartbeat completely."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "not_in_passage",
+        "2": "out_of_scope",
+        "3": "extreme"
+      },
+      "feedback": {
+        "1": "The passage never mentions a color change.",
+        "2": "Hiding under leaves isn't in the passage.",
+        "3": "The passage says nothing about the heart stopping. That would go far beyond the text."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s03-mastery-brushes",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "The passage most strongly suggests that the teacher was:",
+      "explanation": "Lines: Nell had been told twice, the brushes are \"stiff as sticks,\" and the teacher waits \"with her arms crossed.\" Together they point to displeasure.",
+      "passage": "Nell had been told twice to clean the paint brushes before leaving the studio. On Friday, she rushed out to catch her bus. On Monday morning, she found the brushes stiff as sticks, and her teacher was waiting by the sink with her arms crossed.",
+      "choices": [
+        "displeased that Nell had not cleaned the brushes.",
+        "planning to buy new brushes for the class.",
+        "waiting to help Nell with a painting.",
+        "unaware that the brushes were ruined."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "out_of_scope",
+        "2": "out_of_scope",
+        "3": "contradicts_text"
+      },
+      "feedback": {
+        "1": "No line mentions buying anything.",
+        "2": "Crossed arms by the ruined brushes don't suggest a painting lesson.",
+        "3": "She's waiting by the sink where the brushes are, so she knows."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s03-mastery-three",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "You read a question, and three of the choices sound reasonable. What should you do next?",
+      "explanation": "\"Sounds reasonable\" isn't evidence. The right answer has a line behind it.",
+      "choices": [
+        "Find the line the question points to and keep only the choice it backs up",
+        "Pick the one that sounds most like something you already know",
+        "Pick the longest one",
+        "Pick the one with the strongest wording"
+      ],
+      "answer": 0,
+      "trap_codes": {},
+      "feedback": {
+        "1": "What you already know isn't in the passage. The answer has to come from the text.",
+        "2": "Length doesn't make a choice supported.",
+        "3": "Strong wording often goes further than the passage does."
+      }
+    },
+    {
+      "skill_id": "ACT-READ-U00-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-read-u00-s03-mastery-library",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "Which sentence from the passage best supports the claim that many students used the library's late hours for schoolwork?",
+      "explanation": "The claim has two parts: many students, and schoolwork during the late hours. Only C gives both: 85 students after 7 p.m., most doing homework.",
+      "passage": "Last fall, the Linden library began staying open until 10 p.m. on weeknights. The change cost the city about $40,000 a year. Librarians counted an average of 85 students in the building after 7 p.m., most of them working on homework. At the end of the year, the high school reported its highest homework completion rate in a decade.",
+      "choices": [
+        "\"Last fall, the Linden library began staying open until 10 p.m. on weeknights.\"",
+        "\"The change cost the city about $40,000 a year.\"",
+        "\"Librarians counted an average of 85 students in the building after 7 p.m., most of them working on homework.\"",
+        "\"At the end of the year, the high school reported its highest homework completion rate in a decade.\""
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_support",
+        "3": "wrong_claim"
+      },
+      "feedback": {
+        "0": "This says the hours changed, not that students used them.",
+        "1": "Cost says nothing about who used the library.",
+        "3": "This is about homework rates for the whole school, not about who was in the library late."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What does every right Reading answer have?",
+      "back": "A line in the passage behind it"
+    },
+    {
+      "front": "First step before reading the choices?",
+      "back": "Predict the answer"
+    },
+    {
+      "front": "How much do you read around the line?",
+      "back": "A sentence before and a sentence after"
+    },
+    {
+      "front": "A choice sounds reasonable but has no line. Keep it?",
+      "back": "No. Cross it out"
+    }
+  ]
+}

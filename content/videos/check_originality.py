@@ -1,6 +1,7 @@
 """Flag spec text that copies the repo's existing question content (practice forms, diagnostics, banks).
 
-Two scans of every file under content/videos/specs/ (or the paths given) against backend/learning/content:
+Two scans of every file under content/videos/specs/ (or the paths given, such as draft lesson JSON) against
+backend/learning/content, leaving out Lane 5's own drafts in backend/learning/content/course_drafts:
   1. Equations: each math expression with "=" (spaces and minus signs normalized) that also appears in the corpus.
   2. 8-grams: each run of 8 words that also appears in the corpus, after skipping stock test wording
      (question stems like "which choice is best") that every test-prep item shares.
@@ -22,6 +23,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 CORPUS = REPO / "backend/learning/content"
 SPECS = REPO / "content/videos/specs"
+DRAFTS = CORPUS / "course_drafts"  # our own new lessons: scanned, never the corpus
 REVIEWED = Path(__file__).resolve().parent / "originality_reviewed.csv"
 N = 8
 # 8-grams made only of these stock words are test wording, not content
@@ -41,6 +43,8 @@ def corpus_text():
     """Every string in the content folder's JSON and Python files (unicode escapes decoded)."""
     parts = []
     for f in sorted(CORPUS.rglob("*")):
+        if DRAFTS in f.parents:
+            continue
         if f.suffix == ".json":
             try:
                 parts.append(json.dumps(json.loads(f.read_text(encoding="utf-8")), ensure_ascii=False))
@@ -83,6 +87,8 @@ def scan(paths):
     for p in paths:
         name = Path(p).name
         text = Path(p).read_text(encoding="utf-8")
+        if name.endswith(".json"):
+            text = json.dumps(json.loads(text), ensure_ascii=False)
         for e in sorted(equations(text)):
             if e in c_math:
                 hits.append((name, "equation", e))

@@ -1,0 +1,443 @@
+{
+  "slug": "act-sci-science-section-format-and-pacing",
+  "title": "Science section format and pacing",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U00",
+  "skill_ids": [
+    "ACT-SCI-U00-S01"
+  ],
+  "behaviors": [
+    "pacing_too_slow",
+    "blanks_left",
+    "passage_time_overrun"
+  ],
+  "interactives": [
+    "new-pacing-drill"
+  ],
+  "videos": [
+    "ACT-SCI-U00-STRAT-01",
+    "ACT-SCI-U00-S01-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "Spending 10 minutes on the first passage.",
+      "body": [
+        "ACT Science is 40 questions in 40 minutes: **1 minute per question**. Students who read every line of the first passage slowly fall behind and run out of time on the last one.",
+        "A passage's budget in minutes is simply its number of questions."
+      ],
+      "example": {
+        "lines": [
+          "Passage 1 has 6 questions: budget 6 minutes",
+          "Spent 10 minutes: now 4 minutes behind",
+          "4 minutes behind = about 4 questions rushed or guessed at the end"
+        ]
+      },
+      "aside": "**Check the clock at every passage.** Minutes used should match questions done."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "ACT Science strategy: how to work the section",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U00-STRAT-01",
+      "minutes": 12,
+      "steps": [
+        "40 questions in 40 minutes: 1 minute per question, and no calculator.",
+        "Look at the figures first; read the text only when a question needs it.",
+        "Name each trend in a few words, and check every row before predicting.",
+        "For conflicting viewpoints, label each claim before you answer.",
+        "A few questions need outside knowledge: spot them fast and don't dig for what isn't there."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "One minute a question, no calculator.",
+      "body": [
+        "**Pace:** 40 questions in 40 minutes. A passage gets as many minutes as it has questions. Checkpoints: question 10 at 10 minutes, 20 at 20, 30 at 30.",
+        "**No calculator** on Science. Round to easy numbers and estimate: 39.6 / 2.1 is about 40 / 2 = 20.",
+        "**Scoring:** Science is scored 1 to 36. It's optional, it isn't part of the Composite, and it counts in your STEM score (the average of Math and Science). There's no penalty for wrong answers, so never leave a blank."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Minutes in",
+            "You should have finished"
+          ],
+          "rows": [
+            [
+              "10",
+              "Question 10"
+            ],
+            [
+              "20",
+              "Question 20"
+            ],
+            [
+              "30",
+              "Question 30"
+            ],
+            [
+              "40",
+              "Question 40"
+            ]
+          ]
+        }
+      },
+      "aside": "Science is optional: on national dates you choose; on school-day testing your state or district decides."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Science section format and pacing",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U00-S01-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "40 questions, 40 minutes: 1 minute per question.",
+        "Budget each passage by its number of questions.",
+        "No calculator: round and estimate.",
+        "Fill every blank before time ends."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Budget one passage.",
+      "setup": {
+        "lines": [
+          "You reach a passage with 7 questions 12 minutes into Science.",
+          "By what minute should you finish it?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Budget = number of questions, in minutes.",
+          "m": "7 questions = 7 minutes"
+        },
+        {
+          "t": "Add it to where you started.",
+          "m": "12 + 7 = 19"
+        },
+        {
+          "t": "Glance at the clock when you finish.",
+          "m": "Done by minute 19 = on pace"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Catch up from behind.",
+      "setup": {
+        "lines": [
+          "22 minutes into Science, you've finished 18 questions.",
+          "How far behind are you, and what's the plan?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "On pace, 22 minutes means 22 questions done.",
+          "m": "22 - 18 = 4 questions behind"
+        },
+        {
+          "t": "What's left?",
+          "m": "40 - 18 = 22 questions in 40 - 22 = 18 minutes"
+        },
+        {
+          "t": "Answer the quick figure-lookup questions first in each passage.",
+          "m": "They take seconds"
+        },
+        {
+          "t": "On a slow question: guess, flag it, move on.",
+          "m": "Don't let one question cost three"
+        },
+        {
+          "t": "With a minute left, fill every remaining blank.",
+          "m": "No penalty for a wrong answer"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u00-s01-check-budget"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u00-s01-check-calculator"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u00-s01-check-facts"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Science format and pacing check",
+      "skills": [
+        "ACT-SCI-U00-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Science format and pacing",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Size",
+              "d": "40 questions, 40 minutes: 1 minute each"
+            },
+            {
+              "t": "Passage budget",
+              "d": "minutes = number of questions",
+              "ex": "7 questions starting at minute 12: done by 19"
+            },
+            {
+              "t": "Checkpoints",
+              "d": "Q10 at 10 min, Q20 at 20, Q30 at 30"
+            },
+            {
+              "t": "No calculator",
+              "d": "round and estimate",
+              "ex": "39.6 / 2.1 is about 40 / 2 = 20"
+            },
+            {
+              "t": "Scoring",
+              "d": "1 to 36; not in the Composite; STEM = average of Math and Science; no blanks"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s01-check-budget",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "A Science passage has 6 questions. You start it 17 minutes into the section. At 1 minute per question, by what minute should you finish it?",
+      "explanation": "6 questions = 6 minutes, and 17 + 6 = 23.",
+      "spr_answers": [
+        "23"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s01-check-calculator",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "What can you use to do arithmetic on the ACT Science section?",
+      "secondary_skill_ids": [
+        "ACT-ENG-U90-S08"
+      ],
+      "explanation": "There's no calculator on Science. Round to easy numbers and estimate.",
+      "choices": [
+        "The Desmos calculator, if you test online",
+        "Your own permitted handheld calculator",
+        "No calculator: round the numbers and estimate",
+        "A calculator, but only on the last passage"
+      ],
+      "answer": 2,
+      "feedback": {
+        "0": "Desmos is built in for the Math section only.",
+        "1": "Calculators are allowed on Math only.",
+        "3": "There's no calculator anywhere on Science."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s01-check-facts",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each item to the fact that goes with it.",
+      "secondary_skill_ids": [
+        "ACT-ENG-U90-S01"
+      ],
+      "explanation": "Science is 40 questions in 40 minutes. The Composite averages English, Math and Reading (no Science). STEM averages Math and Science. Reading is the one with 36 questions.",
+      "data": {
+        "left": [
+          "Science questions and time",
+          "Composite score",
+          "STEM score"
+        ],
+        "right": [
+          "Average of Math and Science",
+          "40 questions in 40 minutes",
+          "Average of all four sections",
+          "Average of English, Math and Reading",
+          "36 questions in 40 minutes"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s01-mastery-1",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "30 minutes into Science, you've finished 24 questions. Where are you against pace?",
+      "explanation": "At 1 minute per question, 30 minutes should mean 30 questions. 30 - 24 = 6 behind.",
+      "choices": [
+        "On pace",
+        "6 questions behind",
+        "6 questions ahead",
+        "4 questions behind"
+      ],
+      "answer": 1,
+      "feedback": {
+        "0": "On pace at 30 minutes is 30 questions done.",
+        "2": "You've done fewer than 30, so you're behind, not ahead.",
+        "3": "Check the subtraction: 30 - 24 = 6."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s01-mastery-2",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "In a trial, a sample's mass rose from 19.8 g to 60.3 g. Without a calculator, the final mass is about how many times the starting mass?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U01-S07"
+      ],
+      "explanation": "Round to easy numbers: 60.3 is about 60 and 19.8 is about 20, and 60 / 20 = 3.",
+      "choices": [
+        "About 2",
+        "About 3",
+        "About 4",
+        "About 40"
+      ],
+      "answer": 1,
+      "feedback": {
+        "0": "Round first: 60 / 20 = 3.",
+        "2": "4 x 20 = 80, which is too big.",
+        "3": "That's the difference (about 40 g), not how many times."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s01-mastery-3",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "4 minutes are left in Science, and 7 questions are untouched. What's the best plan?",
+      "secondary_skill_ids": [
+        "ACT-ENG-U90-S02"
+      ],
+      "explanation": "No penalty for wrong answers means every question gets an answer. Spend the real minutes where they'll earn the most.",
+      "choices": [
+        "Work one question carefully and leave the other 6 blank",
+        "Leave all 7 blank, since wrong answers cost points",
+        "Make sure all 7 get an answer before time is up, spending the minutes on the ones that look quickest",
+        "Use the time to recheck answers you already gave"
+      ],
+      "answer": 2,
+      "feedback": {
+        "0": "Six blanks earn nothing. A guess might earn a point.",
+        "1": "There's no penalty for a wrong answer on the ACT.",
+        "3": "Rechecking while 7 questions sit blank throws away free chances."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s01-mastery-4",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "A student scores English 30, Math 28, Reading 29 and Science 20. Which score does the low Science score pull down?",
+      "secondary_skill_ids": [
+        "ACT-ENG-U90-S01"
+      ],
+      "explanation": "STEM is the average of Math and Science: (28 + 20) / 2 = 24. Science isn't in the Composite.",
+      "choices": [
+        "The Composite",
+        "The STEM score",
+        "The ELA score",
+        "The Reading score"
+      ],
+      "answer": 1,
+      "feedback": {
+        "0": "The Composite averages English, Math and Reading only.",
+        "2": "ELA averages English, Reading and Writing.",
+        "3": "Reading is its own section score."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U00-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u00-s01-mastery-5",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "You reach a Science passage with 5 questions, and you're 2 minutes behind pace. To be back on pace when you finish this passage, how many minutes can you spend on it?",
+      "explanation": "Its budget is 5 minutes. To win back the 2 minutes you're behind, finish it in 5 - 2 = 3 minutes.",
+      "spr_answers": [
+        "3"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "ACT Science: how many questions, how long?",
+      "back": "40 questions in 40 minutes: 1 minute each"
+    },
+    {
+      "front": "How long should a passage take?",
+      "back": "As many minutes as it has questions"
+    },
+    {
+      "front": "Calculator on Science?",
+      "back": "No. Round and estimate.",
+      "example": "39.6 / 2.1 is about 40 / 2 = 20"
+    },
+    {
+      "front": "Is Science in the Composite?",
+      "back": "No. It counts in STEM (the average of Math and Science)."
+    }
+  ]
+}

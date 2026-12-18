@@ -1,0 +1,461 @@
+{
+  "slug": "act-eng-no-penalty-for-wrong-answers-never-leave-a-blank",
+  "title": "No penalty for wrong answers: never leave a blank",
+  "minutes": 10,
+  "status": "draft",
+  "unit_id": "ACT-ENG-U90",
+  "skill_ids": [
+    "ACT-ENG-U90-S02"
+  ],
+  "behaviors": [
+    "blanks_left"
+  ],
+  "interactives": [
+    "new-score-calculator"
+  ],
+  "videos": [
+    "ACT-ENG-U90-S02-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "A blank is not the safe choice.",
+      "body": [
+        "Lots of students leave a question blank when they aren't sure, so a wrong answer won't hurt them.",
+        "On the ACT a wrong answer doesn't hurt you. There is **no penalty**, so a blank throws away a free chance."
+      ],
+      "example": {
+        "lines": [
+          "10 questions, no time to read them",
+          "Leave all 10 blank: 0 points, guaranteed",
+          "Guess on all 10: 10 x 1/4 = 2.5 right on average"
+        ]
+      },
+      "aside": "**Never leave an answer empty.** A guess can only help."
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Count what's right. Nothing is subtracted.",
+      "body": [
+        "Your ACT score is based on the **number of questions you answer correctly**. A wrong answer adds zero, and so does a blank.",
+        "So a guess is a free shot. English, Math and Reading questions have **4 choices**: a blind guess is right 1 time in 4. Rule out one choice and it's 1 in 3; rule out two and it's 1 in 2.",
+        "To compare plans, multiply: **expected right = number of guesses x chance on each**."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "What you do",
+            "Chance it's right"
+          ],
+          "rows": [
+            [
+              "Leave it blank",
+              "0"
+            ],
+            [
+              "Blind guess",
+              "1 in 4"
+            ],
+            [
+              "Rule out 1, then guess",
+              "1 in 3"
+            ],
+            [
+              "Rule out 2, then guess",
+              "1 in 2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "No penalty: never leave a blank",
+      "provider": "mux",
+      "video_id": "ACT-ENG-U90-S02-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Scores count right answers. Wrong answers are not subtracted.",
+        "A blank is always zero. A guess sometimes scores.",
+        "Rule out choices first to raise your odds."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Four blanks or four guesses?",
+      "setup": {
+        "lines": [
+          "Leo has 4 ACT English questions with no answer and 20 seconds left."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Blanks are worth nothing.",
+          "m": "4 blanks x 0 = 0"
+        },
+        {
+          "t": "Each blind guess has 4 choices.",
+          "m": "chance = 1/4"
+        },
+        {
+          "t": "Multiply.",
+          "m": "4 x 1/4 = 1 right on average"
+        },
+        {
+          "t": "Guessing wins.",
+          "m": "1 beats 0, and it can't do worse than 0"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Mixing smart and blind guesses.",
+      "setup": {
+        "lines": [
+          "Rosa has 10 ACT English questions with no answer.",
+          "On 6 she can rule out one choice. The other 4 she hasn't read."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Ruled out one choice: 3 left.",
+          "m": "6 x 1/3 = 2"
+        },
+        {
+          "t": "Blind on the rest: 4 left.",
+          "m": "4 x 1/4 = 1"
+        },
+        {
+          "t": "Add them.",
+          "m": "2 + 1 = 3 right on average"
+        },
+        {
+          "t": "Compare with blanks.",
+          "m": "10 blanks = 0"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u90-s02-check-wrong-vs-blank"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u90-s02-check-blind-expected"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u90-s02-check-odds"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-eng-u90-s02-check-spot-plan"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "No-penalty check",
+      "skills": [
+        "ACT-ENG-U90-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Never leave a blank",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "No penalty",
+              "d": "scores count right answers; a wrong answer and a blank are both 0"
+            },
+            {
+              "t": "Blind guess",
+              "d": "1 in 4 with 4 choices"
+            },
+            {
+              "t": "Rule out first",
+              "d": "1 in 3 with one gone, 1 in 2 with two gone"
+            },
+            {
+              "t": "Expected right",
+              "d": "guesses x chance",
+              "ex": "8 blind guesses: 8 x 1/4 = 2"
+            },
+            {
+              "t": "The habit",
+              "d": "never leave a question without an answer entered"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-ENG-U90-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s02-check-wrong-vs-blank",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "Which statement about wrong answers on the ACT is true?",
+      "choices": [
+        "Each wrong answer takes away a quarter of a point.",
+        "A wrong answer counts the same as a blank: zero.",
+        "Wrong answers only cost points in Math.",
+        "Wrong answers lower your Composite but not your section scores."
+      ],
+      "answer": 1,
+      "explanation": "Your score is based on the number of questions you answer correctly. A wrong answer and a blank both add zero, so a guess can only help.",
+      "feedback": {
+        "0": "There is no penalty on the ACT. Nothing is subtracted for a wrong answer.",
+        "2": "No section has a penalty, Math included.",
+        "3": "The Composite is built from section scores, and no section subtracts for wrong answers."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s02-check-blind-expected",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Kai has 12 ACT Reading questions left with no answer and no time to read them. He guesses blind on all 12. On average, how many will he get right?",
+      "spr_answers": [
+        "3"
+      ],
+      "explanation": "Each blind guess on a 4-choice question is right 1 time in 4. 12 x 1/4 = 3 on average, compared with exactly 0 for 12 blanks."
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s02-check-odds",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each situation on a 4-choice ACT question to your chance of getting it right.",
+      "data": {
+        "left": [
+          "Blind guess",
+          "One choice ruled out, then guess",
+          "Two choices ruled out, then guess",
+          "Left blank"
+        ],
+        "right": [
+          "1 in 2",
+          "0",
+          "1 in 4",
+          "1 in 5",
+          "1 in 3"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "explanation": "With 4 choices a blind guess is 1 in 4. Ruling out one leaves 3 (1 in 3), ruling out two leaves 2 (1 in 2). A blank is always 0. 1 in 5 would need 5 choices."
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s02-check-spot-plan",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Find the step where this student's plan goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "5 minutes left in ACT Math. 9 questions have no answer."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Step 1",
+            "m": "Wrong answers don't subtract points on the ACT."
+          },
+          {
+            "t": "Step 2",
+            "m": "So a guess can only add points compared with a blank."
+          },
+          {
+            "t": "Step 3",
+            "m": "I'm not sure about these 9, so I'll leave them blank to be safe."
+          },
+          {
+            "t": "Step 4",
+            "m": "I'll use the 5 minutes to check answers I already have."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "Enter an answer on all 9, because a blank is a sure zero."
+      },
+      "explanation": "Steps 1 and 2 are right. Step 3 ignores them: with no penalty, a blank is never safer than a guess. Every question should get an answer."
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s02-mastery-plans",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "Plan A: guess blind on 8 questions. Plan B: on 4 of those questions rule out two choices and guess, and leave the other 4 blank. Which plan gives more correct answers on average?",
+      "choices": [
+        "Plan A",
+        "Plan B",
+        "They are equal on average",
+        "Neither, because guesses cost points"
+      ],
+      "answer": 2,
+      "explanation": "Plan A: 8 x 1/4 = 2. Plan B: 4 x 1/2 + 4 x 0 = 2. They tie on average. The best plan does both: rule out where you can and guess on the rest, which gives 4 x 1/2 + 4 x 1/4 = 3.",
+      "feedback": {
+        "0": "Work it out: Plan A gives 8 x 1/4 = 2, and Plan B also gives 2.",
+        "1": "Plan B's 4 blanks add 0, so it only reaches 4 x 1/2 = 2, the same as Plan A.",
+        "3": "The ACT has no penalty for wrong answers."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s02-mastery-expected-mix",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "Nia has 9 ACT Math questions with no answer. On 6 of them she can rule out one choice; the other 3 she guesses blind. On average, how many will she get right? Enter a decimal or a fraction.",
+      "spr_answers": [
+        "2.75",
+        "11/4"
+      ],
+      "explanation": "6 x 1/3 = 2 and 3 x 1/4 = 0.75, so 2 + 0.75 = 2.75 on average."
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s02-mastery-habit",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which habit fits the ACT's no-penalty rule best?",
+      "choices": [
+        "Answer only the questions you are at least half sure of.",
+        "Enter an answer for every question before time is called.",
+        "Leave the hardest questions blank so your score reflects what you know.",
+        "Guess only in the last section of the day."
+      ],
+      "answer": 1,
+      "explanation": "Scores count correct answers and nothing is subtracted for a wrong one, so every question should have an answer when time is called.",
+      "feedback": {
+        "0": "Any answer is worth at least as much as a blank, even one you're unsure of.",
+        "2": "A blank is a guaranteed zero. A guess has a chance.",
+        "3": "The rule is the same in every section."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s02-mastery-same-raw",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Two students take the same ACT English test and each gets 38 questions right. Student A left 12 questions blank. Student B answered all 50 and got 12 wrong. How do their English scores compare?",
+      "choices": [
+        "Student A scores higher",
+        "Student B scores higher",
+        "They get the same score",
+        "You can't tell without knowing which questions were wrong"
+      ],
+      "answer": 2,
+      "explanation": "Scores are based on the number of questions answered correctly. Both have 38 right, so the 12 wrong answers and the 12 blanks count the same: zero.",
+      "feedback": {
+        "0": "Blanks don't earn anything extra. 38 right is 38 right.",
+        "1": "Wrong answers don't earn anything either. Both students have 38 correct.",
+        "3": "Only the number correct matters here, and that number is the same."
+      }
+    },
+    {
+      "skill_id": "ACT-ENG-U90-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-eng-u90-s02-mastery-last-minute",
+      "kind": "order",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Put this last-two-minutes plan in order.",
+      "data": {
+        "items": [
+          "Enter an answer in every empty question",
+          "Notice that about 2 minutes are left",
+          "With any seconds left, rule out a choice on one question and update its guess",
+          "Stop working on the question in front of you"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      },
+      "explanation": "Spot the time, stop solving, fill every blank, and only then use spare seconds to improve a guess. Filling blanks comes before improving one answer."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Does a wrong answer cost points on the ACT?",
+      "back": "No. Scores count only correct answers."
+    },
+    {
+      "front": "Chance of a blind guess with 4 choices?",
+      "back": "1 in 4"
+    },
+    {
+      "front": "Chance after ruling out two choices?",
+      "back": "1 in 2"
+    },
+    {
+      "front": "Expected right answers from guessing",
+      "back": "Number of guesses x chance on each",
+      "example": "12 blind guesses: 12 x 1/4 = 3"
+    }
+  ]
+}
