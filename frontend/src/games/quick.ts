@@ -2,6 +2,7 @@
  * Starter content for the four quick games. Every answer, wrong line and fix was checked by hand.
  * Game answers live in the browser, so games never draw keyed questions from the practice bank.
  */
+import { GRAMMAR_PAIRS } from "./grammarBank.ts";
 import { linearSkill, SKILL } from "./skills.ts";
 import type { Question } from "./types";
 
@@ -27,7 +28,8 @@ const mc = (text: string, options: string[], answer: string, why: string): Quest
  * Two sentences, one punctuated correctly: pick it. The sentences are the in-house Comma Splice Sprint bank
  * (backend/learning/content/game_items.py SPLICES), copied word for word; skills.test.ts checks they still match.
  * Each pair puts one wrong sentence next to one right one, and reports the skill the wrong one breaks.
- * Pairs for the other grammar skills mapped to A or B come from Lane 5 (cross-lane request in BUILD_STATUS).
+ * The other grammar skills mapped to A or B come as ready-made pairs (the same sentence fixed and broken) in
+ * grammarBank.ts GRAMMAR_PAIRS.
  */
 export const GRAMMAR_WRONG: [text: string, skill: string, why: string][] = [
   ["The library closes at nine, I usually leave by eight.", SKILL.splices, "Two sentences joined by only a comma."], // cs-01
@@ -61,14 +63,21 @@ export const GRAMMAR_RIGHT: string[] = [
 /** Two options. `text` is the wrong sentence, so a miss lists it on the finish screen. */
 export type Pair = Question & { ask: string };
 
-/** A fresh deck: every wrong sentence once, each beside a right one, sides shuffled. */
+/** Punctuation skills ask about punctuation; usage skills (agreement, verbs, pronouns, modifiers) ask which is correct. */
+export const askFor = (skill: string) =>
+  /^BOTH-ENG-U0[23]-/.test(skill) ? "Which sentence is punctuated correctly?" : "Which sentence is written correctly?";
+
+const pair = (right: string, wrong: string, why: string, skill: string): Pair => {
+  const first = Math.random() < 0.5;
+  return { ask: askFor(skill), text: wrong, options: first ? [right, wrong] : [wrong, right], answer: first ? 0 : 1, why, skill };
+};
+
+/** A fresh deck: every wrong splice sentence beside a right one, plus every bank pair, shuffled, sides shuffled. */
 export function grammarPairs(): Pair[] {
   const rights = shuffle(GRAMMAR_RIGHT);
-  return shuffle(GRAMMAR_WRONG).map(([wrong, skill, why], i) => {
-    const right = rights[i % rights.length];
-    const first = Math.random() < 0.5;
-    return { ask: "Which sentence is punctuated correctly?", text: wrong, options: first ? [right, wrong] : [wrong, right], answer: first ? 0 : 1, why, skill };
-  });
+  const splices = GRAMMAR_WRONG.map(([wrong, skill, why], i) => pair(rights[i % rights.length], wrong, why, skill));
+  const bank = GRAMMAR_PAIRS.map(([, skill, right, wrong, why]) => pair(right, wrong, why, skill));
+  return shuffle([...splices, ...bank]);
 }
 
 // ---------- Speed sprint ----------
