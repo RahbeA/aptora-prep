@@ -167,6 +167,8 @@ class UserActionView(OpsView):
         if err:
             return err
         label = u.email
+        if action in ("resend_verification", "password_reset") and not u.is_active:
+            return Response({"detail": "This account is suspended or closed, so it isn't emailed."}, status=400)
         if action == "resend_verification":
             issue_code(u)
             record(request, "user.resend_verification", "user", u.id, label, reason)

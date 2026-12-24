@@ -138,8 +138,10 @@ def _tell(notices, canceled):
     from django.core.mail import send_mail
     from django.db import transaction
 
+    from accounts.mailing import can_email
+
     for sub_id, person, text in notices:
-        if sub_id not in canceled or not person or not person.email or not person.is_active:
+        if sub_id not in canceled or not can_email(person):
             continue  # nobody to tell, or an inactive (suspended or closed) account, which isn't emailed
         email, name = person.email, person.first_name or "there"
 
@@ -151,6 +153,14 @@ def _tell(notices, canceled):
                 log.exception("Could not send the subscription-canceled email")
 
         transaction.on_commit(send)
+
+
+def closed_at(user_id):
+    """When the account was closed for being under 13 (its latest report), or None."""
+    from ops.models import AuditEvent
+
+    return (AuditEvent.objects.filter(action="user.reported_under_13", target_type="user", target_id=str(user_id))
+            .order_by("-at").values_list("at", flat=True).first())
 
 
 def closed_for_good(user_id) -> bool:
@@ -214,11 +224,22 @@ def on_close(user, request=None):
         return _close(user, request)
     except Exception:
         log.exception("Billing cleanup failed while closing an account")
-        from ops.audit import record
-
-        record(request, "billing.cancel_failed", "user", user.pk, "", actor_type="system", actor_label="account closure",
-               risk=True)
+        _cancel_failed(user, request)
         return False
+
+
+def _cancel_failed(user, request):
+    """Audit a closure whose billing cleanup didn't finish, with every subscription on the account that has no
+    refund flag yet: ops checks each in Stripe, cancels it if it's still live, and refunds the current billing
+    period (an error may have come after a cancel went through on Stripe)."""
+    from ops.audit import record
+
+    from .webhooks import refund_flagged
+
+    subs = sorted(s for s in Subscription.objects.filter(user_id=user.pk).exclude(stripe_subscription_id="")
+                  .values_list("stripe_subscription_id", flat=True) if not refund_flagged(s))
+    record(request, "billing.cancel_failed", "user", user.pk, "", actor_type="system", actor_label="account closure",
+           after={"subscriptions": subs, "needs_refund": bool(subs)}, risk=True)
 
 
 def _close(user, request):
@@ -256,6 +277,5 @@ def _close(user, request):
                    actor_label="account closure", after=closed_refund(user.pk, own.get(sub_id), sub_id), risk=True)
     ok = expired and stopped and links != pay.UNREACHABLE
     if not ok:
-        record(request, "billing.cancel_failed", "user", user.pk, "", actor_type="system", actor_label="account closure",
-               risk=True)
+        _cancel_failed(user, request)
     return ok

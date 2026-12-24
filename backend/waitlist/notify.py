@@ -131,6 +131,10 @@ def _confirm(signup_id):
 
     try:
         signup = WaitlistSignup.objects.get(pk=signup_id)
+        from accounts.mailing import can_email_address
+
+        if not can_email_address(signup.email):
+            return  # an inactive (suspended or closed under-13) account owns this address
         subject, text, html = confirmation_message(signup)
         send_mail(subject, text, settings.DEFAULT_FROM_EMAIL, [signup.email], html_message=html)
     except Exception as exc:
