@@ -113,7 +113,7 @@ It checks:
   - Trap codes in "Traps to call out" exist in `traps.csv`.
   - The spec has no em dash, en dash, `--`, `&mdash;` or `&ndash;` (front matter fences and table rules excepted).
   - **Answer balance:** per section, once there are 8 or more keyed answers (`Answer: B` lines), no letter is the key for more than 40% or less than 10% of them. Reorder choices to fix it.
-  - `visual_style` follows the production rules: `blueprint-lab` for math, `paper-studio` for English and Reading, and `clean-white` for Science and strategy.
+  - `visual_style` follows the production rules: `blueprint-lab` for math, `paper-studio` for English and Reading, and `clean-white` for Science and strategy. The value is a label only: every video is made in the style in `style-guide.md`.
 - **Coverage**: exactly one `UNIT` per unit, one `EXP` per skill, one `STRAT` per strategy unit, and a `DESMOS` video for every Desmos Playbook technique. Retired rows don't count.
 
 ## Originality scan
