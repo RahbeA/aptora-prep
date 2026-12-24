@@ -1,0 +1,167 @@
+{
+ "unit_id": "ACT-SCI-U02",
+ "skill_id": "ACT-SCI-U02-S04",
+ "lesson_slug": "act-sci-comparing-experiments",
+ "questions": [
+  {
+   "slug": "act-sci-u02-s04-check-differ",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "Experiment 1 kept concrete and changed drop height (50, 100, 150 cm). Experiment 2 kept 100 cm and the rubber ball and changed the surface (concrete, wood, carpet)."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Experiment 2 kept the drop height at 100 cm and used concrete, wood and carpet, while Experiment 1 changed the height on concrete only."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s04-check-match",
+   "key": {
+    "pairs": [
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "trap": "control_confusion"
+   },
+   "solver_a": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    "work": "Experiment 1 dropped the rubber ball from 50, 100 and 150 cm onto concrete, so it changed drop height. Experiment 2 kept 100 cm and changed the surface (concrete, wood, carpet). Experiment 3 kept 100 cm on wood and changed the ball material (rubber, plastic, foam). Room temperature is a distractor that no experiment changed."
+   },
+   "solver_b": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    "work": "Experiment 1 changed drop height (50, 100, 150 cm). Experiment 2 changed surface (concrete, wood, carpet). Experiment 3 changed ball material (rubber, plastic, foam); room temperature is a distractor that no experiment changed."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s04-check-shared",
+   "key": [
+    "60"
+   ],
+   "solver_a": {
+    "answer": "60",
+    "work": "The rubber, 100 cm, wood row shows 60 cm in both Table 2 and Table 3."
+   },
+   "solver_b": {
+    "answer": "60",
+    "work": "Both Exp 2 and Exp 3 list the rubber ball on wood from 100 cm at 60 cm."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s04-mastery-surface",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Rubber on concrete (72 cm) and rubber on carpet (20 cm) both use the rubber ball from 100 cm, so only the surface differs. Choice 0 changes ball and surface, choice 2 changes only drop height, and choice 3 changes only ball material."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Rubber on concrete from 100 cm (72 cm) and rubber on carpet from 100 cm (20 cm) differ only in surface. Choice 0 changes ball and surface, choice 2 changes height, choice 3 changes ball material."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s04-mastery-bigger",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Concrete to carpet with the rubber ball from 100 cm lowers bounce from 72 to 20 cm, a drop of 52 cm. Rubber to foam on wood from 100 cm lowers it from 60 to 15 cm, a drop of 45 cm. 52 cm is the bigger decrease."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Rubber to foam on wood from 100 cm drops bounce from 60 to 15 cm, a 45 cm decrease. Concrete to carpet with rubber from 100 cm drops it from 72 to 20 cm, a 52 cm decrease, so the surface change lowered it more."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s04-mastery-height",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "Experiments 2 and 3 used 100 cm in every trial. Experiment 1 varied drop height from 50 to 150 cm."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "Drop height was 100 cm for every trial in Experiments 2 and 3, but varied (50 to 150 cm) in Experiment 1."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s04-mastery-wood150",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "On concrete, raising the drop from 100 to 150 cm raised the bounce from 72 to 108 cm, and wood gives less bounce than concrete (60 vs 72 cm at 100 cm). So on wood from 150 cm the bounce should be above 60 cm but below 108 cm (about 90 cm)."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "On concrete, bounce height is proportional to drop height (36, 72, 108). On wood, 100 cm gives 60 cm, so 150 cm gives about 90 cm, which is between 60 and 108 cm."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s04-mastery-flaw",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Plastic was tested on wood while that rubber trial was on concrete, so both ball and surface differ. The fair comparison is rubber on wood (60 cm) vs plastic on wood (44 cm)."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Both trials were from 100 cm, but plastic was on wood and rubber on concrete, so ball and surface both differed. Rubber on wood (60 cm) is the fair comparison."
+   },
+   "agree": true,
+   "notes": ""
+  }
+ ]
+}

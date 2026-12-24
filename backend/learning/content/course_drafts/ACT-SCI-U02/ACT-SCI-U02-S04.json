@@ -1,0 +1,1059 @@
+{
+  "slug": "act-sci-comparing-experiments",
+  "title": "Comparing experiments",
+  "minutes": 16,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U02",
+  "skill_ids": [
+    "ACT-SCI-U02-S04"
+  ],
+  "interactives": [
+    "new-experiment-designer"
+  ],
+  "videos": [
+    "ACT-SCI-U02-S04-EXP-01",
+    "ACT-SCI-U02-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A fair comparison changes one thing.",
+      "code": "confounded_comparison",
+      "body": "Two trials from different experiments can differ in more than one variable. Then you can't tell which one caused the difference.",
+      "wrong": [
+        {
+          "m": "Rubber on concrete: 72 cm. Foam on wood: 15 cm"
+        },
+        {
+          "m": "So the surface lowered the bounce",
+          "note": "the ball changed too"
+        }
+      ],
+      "right": [
+        {
+          "m": "Rubber on concrete: 72 cm. Rubber on carpet: 20 cm",
+          "note": "only the surface differs"
+        },
+        {
+          "m": "Now the difference is the surface's effect"
+        }
+      ],
+      "bad": 1,
+      "fix": [
+        "List the variables for each trial",
+        "Pick two trials that differ in just one",
+        "Read the effect of that one variable"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Line up the experiments side by side.",
+      "body": [
+        "For each experiment, write what changed and what stayed the same.",
+        "To test one variable, pick two trials that differ **only** in that variable. They can come from different experiments.",
+        "A trial that appears in two experiments should give the same result in both; that's a built-in check."
+      ],
+      "example": {
+        "lines": [
+          "Experiment 1 changes: drop height",
+          "Experiment 2 changes: surface",
+          "Experiment 3 changes: ball",
+          "Rubber, 100 cm, wood appears in 2 and 3: 60 cm both times"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Comparing experiments",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Write what each experiment changed and kept the same.",
+        "Compare trials that differ in only one variable.",
+        "A trial repeated across experiments should match."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "What did each experiment change?",
+      "setup": {
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how high balls bounce. Experiment 1: a rubber ball was dropped onto concrete from 50, 100 and 150 cm. Experiment 2: the rubber ball was dropped from 100 cm onto concrete, wood and carpet. Experiment 3: rubber, plastic and foam balls were dropped from 100 cm onto wood. Each table gives the average bounce height."
+      },
+      "steps": [
+        {
+          "t": "Experiment 1.",
+          "m": "Changes drop height; rubber ball, concrete"
+        },
+        {
+          "t": "Experiment 2.",
+          "m": "Changes surface; rubber ball, 100 cm"
+        },
+        {
+          "t": "Experiment 3.",
+          "m": "Changes the ball; 100 cm, wood"
+        },
+        {
+          "t": "So Experiment 2 differs from Experiment 1 in what was changed.",
+          "m": "Surface instead of drop height"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Find the shared trial.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Experiment",
+            "Ball",
+            "Drop height (cm)",
+            "Surface",
+            "Bounce height (cm)"
+          ],
+          "rows": [
+            [
+              "1",
+              "Rubber",
+              "50",
+              "Concrete",
+              "36"
+            ],
+            [
+              "1",
+              "Rubber",
+              "100",
+              "Concrete",
+              "72"
+            ],
+            [
+              "1",
+              "Rubber",
+              "150",
+              "Concrete",
+              "108"
+            ],
+            [
+              "2",
+              "Rubber",
+              "100",
+              "Concrete",
+              "72"
+            ],
+            [
+              "2",
+              "Rubber",
+              "100",
+              "Wood",
+              "60"
+            ],
+            [
+              "2",
+              "Rubber",
+              "100",
+              "Carpet",
+              "20"
+            ],
+            [
+              "3",
+              "Rubber",
+              "100",
+              "Wood",
+              "60"
+            ],
+            [
+              "3",
+              "Plastic",
+              "100",
+              "Wood",
+              "44"
+            ],
+            [
+              "3",
+              "Foam",
+              "100",
+              "Wood",
+              "15"
+            ]
+          ],
+          "caption": "Tables 1 to 3"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: which trial appears in two experiments, and does it match?",
+          "m": "Compare every variable"
+        },
+        {
+          "t": "Experiment 2: rubber, 100 cm, wood.",
+          "m": "60 cm"
+        },
+        {
+          "t": "Experiment 3: rubber, 100 cm, wood.",
+          "m": "60 cm"
+        },
+        {
+          "t": "Same ball, height and surface.",
+          "m": "The results match, a good sign the data is consistent"
+        },
+        {
+          "t": "Also: rubber, 100 cm, concrete is in Experiments 1 and 2.",
+          "m": "72 cm both times"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Comparing experiments: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Rubber, 100 cm, wood is in Experiments 2 and 3.",
+        "It bounced 60 cm both times.",
+        "Repeated trials that match show the experiments are consistent."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s04-check-differ"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s04-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s04-check-shared"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Comparing experiments check",
+      "skills": [
+        "ACT-SCI-U02-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Comparing experiments",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Each experiment",
+              "d": "what changed, what stayed the same"
+            },
+            {
+              "t": "Fair test",
+              "d": "two trials that differ in only one variable"
+            },
+            {
+              "t": "Across experiments",
+              "d": "trials from different experiments can be compared if only one variable differs"
+            },
+            {
+              "t": "Built-in check",
+              "d": "a trial repeated in two experiments should match",
+              "ex": "60 cm both times"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s04-check-differ",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "How did Experiment 2 differ from Experiment 1?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how high balls bounce. Experiment 1: a rubber ball was dropped onto concrete from 50, 100 and 150 cm. Experiment 2: the rubber ball was dropped from 100 cm onto concrete, wood and carpet. Experiment 3: rubber, plastic and foam balls were dropped from 100 cm onto wood. Each table gives the average bounce height.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Ball",
+          "Drop height (cm)",
+          "Surface",
+          "Bounce height (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Rubber",
+            "50",
+            "Concrete",
+            "36"
+          ],
+          [
+            "1",
+            "Rubber",
+            "100",
+            "Concrete",
+            "72"
+          ],
+          [
+            "1",
+            "Rubber",
+            "150",
+            "Concrete",
+            "108"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Concrete",
+            "72"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Wood",
+            "60"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Carpet",
+            "20"
+          ],
+          [
+            "3",
+            "Rubber",
+            "100",
+            "Wood",
+            "60"
+          ],
+          [
+            "3",
+            "Plastic",
+            "100",
+            "Wood",
+            "44"
+          ],
+          [
+            "3",
+            "Foam",
+            "100",
+            "Wood",
+            "15"
+          ]
+        ],
+        "caption": "Tables 1 to 3"
+      },
+      "explanation": "Experiment 1 changed the drop height on concrete. Experiment 2 kept 100 cm and changed the surface.",
+      "choices": [
+        "In Experiment 2 the drop height changed and the surface stayed the same.",
+        "In Experiment 2 the ball changed and the surface stayed the same.",
+        "In Experiment 2 the surface and the ball both changed.",
+        "In Experiment 2 the surface changed and the drop height stayed the same."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "control_confusion",
+        "1": "control_confusion",
+        "2": "confounded_comparison"
+      },
+      "feedback": {
+        "0": "That describes Experiment 1.",
+        "1": "That describes Experiment 3.",
+        "2": "Experiment 2 used only the rubber ball."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s04-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Match each experiment to the variable it changed.",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how high balls bounce. Experiment 1: a rubber ball was dropped onto concrete from 50, 100 and 150 cm. Experiment 2: the rubber ball was dropped from 100 cm onto concrete, wood and carpet. Experiment 3: rubber, plastic and foam balls were dropped from 100 cm onto wood. Each table gives the average bounce height.",
+      "explanation": "Experiment 1 changed the height, Experiment 2 the surface and Experiment 3 the kind of ball. No experiment changed the room temperature.",
+      "data": {
+        "left": [
+          "Experiment 1",
+          "Experiment 2",
+          "Experiment 3"
+        ],
+        "right": [
+          "Surface",
+          "Room temperature",
+          "Ball material",
+          "Drop height"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "trap": "control_confusion"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s04-check-shared",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "The rubber ball dropped from 100 cm onto wood was tested in both Experiments 2 and 3. What bounce height, in cm, did it give?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how high balls bounce. Experiment 1: a rubber ball was dropped onto concrete from 50, 100 and 150 cm. Experiment 2: the rubber ball was dropped from 100 cm onto concrete, wood and carpet. Experiment 3: rubber, plastic and foam balls were dropped from 100 cm onto wood. Each table gives the average bounce height.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Ball",
+          "Drop height (cm)",
+          "Surface",
+          "Bounce height (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Rubber",
+            "50",
+            "Concrete",
+            "36"
+          ],
+          [
+            "1",
+            "Rubber",
+            "100",
+            "Concrete",
+            "72"
+          ],
+          [
+            "1",
+            "Rubber",
+            "150",
+            "Concrete",
+            "108"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Concrete",
+            "72"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Wood",
+            "60"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Carpet",
+            "20"
+          ],
+          [
+            "3",
+            "Rubber",
+            "100",
+            "Wood",
+            "60"
+          ],
+          [
+            "3",
+            "Plastic",
+            "100",
+            "Wood",
+            "44"
+          ],
+          [
+            "3",
+            "Foam",
+            "100",
+            "Wood",
+            "15"
+          ]
+        ],
+        "caption": "Tables 1 to 3"
+      },
+      "explanation": "Both experiments list rubber, 100 cm, wood at 60 cm.",
+      "spr_answers": [
+        "60"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s04-mastery-surface",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which two trials, taken together, show the effect of the surface alone?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how high balls bounce. Experiment 1: a rubber ball was dropped onto concrete from 50, 100 and 150 cm. Experiment 2: the rubber ball was dropped from 100 cm onto concrete, wood and carpet. Experiment 3: rubber, plastic and foam balls were dropped from 100 cm onto wood. Each table gives the average bounce height.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Ball",
+          "Drop height (cm)",
+          "Surface",
+          "Bounce height (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Rubber",
+            "50",
+            "Concrete",
+            "36"
+          ],
+          [
+            "1",
+            "Rubber",
+            "100",
+            "Concrete",
+            "72"
+          ],
+          [
+            "1",
+            "Rubber",
+            "150",
+            "Concrete",
+            "108"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Concrete",
+            "72"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Wood",
+            "60"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Carpet",
+            "20"
+          ],
+          [
+            "3",
+            "Rubber",
+            "100",
+            "Wood",
+            "60"
+          ],
+          [
+            "3",
+            "Plastic",
+            "100",
+            "Wood",
+            "44"
+          ],
+          [
+            "3",
+            "Foam",
+            "100",
+            "Wood",
+            "15"
+          ]
+        ],
+        "caption": "Tables 1 to 3"
+      },
+      "explanation": "Rubber ball, 100 cm, with concrete versus carpet: the surface is the only difference.",
+      "choices": [
+        "Rubber on concrete from 100 cm and foam on wood from 100 cm",
+        "Rubber on concrete from 100 cm and rubber on carpet from 100 cm",
+        "Rubber on concrete from 50 cm and from 150 cm",
+        "Plastic on wood and foam on wood, both from 100 cm"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "confounded_comparison",
+        "2": "control_confusion",
+        "3": "control_confusion"
+      },
+      "feedback": {
+        "0": "The ball differs as well as the surface.",
+        "2": "Those differ only in drop height.",
+        "3": "Those differ only in the ball."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s04-mastery-bigger",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which change lowered the bounce height by more centimeters?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how high balls bounce. Experiment 1: a rubber ball was dropped onto concrete from 50, 100 and 150 cm. Experiment 2: the rubber ball was dropped from 100 cm onto concrete, wood and carpet. Experiment 3: rubber, plastic and foam balls were dropped from 100 cm onto wood. Each table gives the average bounce height.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Ball",
+          "Drop height (cm)",
+          "Surface",
+          "Bounce height (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Rubber",
+            "50",
+            "Concrete",
+            "36"
+          ],
+          [
+            "1",
+            "Rubber",
+            "100",
+            "Concrete",
+            "72"
+          ],
+          [
+            "1",
+            "Rubber",
+            "150",
+            "Concrete",
+            "108"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Concrete",
+            "72"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Wood",
+            "60"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Carpet",
+            "20"
+          ],
+          [
+            "3",
+            "Rubber",
+            "100",
+            "Wood",
+            "60"
+          ],
+          [
+            "3",
+            "Plastic",
+            "100",
+            "Wood",
+            "44"
+          ],
+          [
+            "3",
+            "Foam",
+            "100",
+            "Wood",
+            "15"
+          ]
+        ],
+        "caption": "Tables 1 to 3"
+      },
+      "explanation": "Concrete to carpet: 72 - 20 = 52 cm. Rubber to foam: 60 - 15 = 45 cm. The surface change lowered it more.",
+      "choices": [
+        "Changing the ball from rubber to foam, on wood from 100 cm",
+        "Both changes lowered it by the same amount",
+        "Changing the surface from concrete to carpet, with the rubber ball from 100 cm",
+        "Neither; both changes raised it"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "extreme_value",
+        "1": "partial_data",
+        "3": "misread_trend"
+      },
+      "feedback": {
+        "0": "Foam gave the lowest bounce, 15 cm, but the drop was 60 - 15 = 45 cm.",
+        "1": "The drops were 45 cm and 52 cm.",
+        "3": "Both bounce heights went down."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s04-mastery-height",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "In which experiments was the drop height held constant?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how high balls bounce. Experiment 1: a rubber ball was dropped onto concrete from 50, 100 and 150 cm. Experiment 2: the rubber ball was dropped from 100 cm onto concrete, wood and carpet. Experiment 3: rubber, plastic and foam balls were dropped from 100 cm onto wood. Each table gives the average bounce height.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Ball",
+          "Drop height (cm)",
+          "Surface",
+          "Bounce height (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Rubber",
+            "50",
+            "Concrete",
+            "36"
+          ],
+          [
+            "1",
+            "Rubber",
+            "100",
+            "Concrete",
+            "72"
+          ],
+          [
+            "1",
+            "Rubber",
+            "150",
+            "Concrete",
+            "108"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Concrete",
+            "72"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Wood",
+            "60"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Carpet",
+            "20"
+          ],
+          [
+            "3",
+            "Rubber",
+            "100",
+            "Wood",
+            "60"
+          ],
+          [
+            "3",
+            "Plastic",
+            "100",
+            "Wood",
+            "44"
+          ],
+          [
+            "3",
+            "Foam",
+            "100",
+            "Wood",
+            "15"
+          ]
+        ],
+        "caption": "Tables 1 to 3"
+      },
+      "explanation": "Experiments 2 and 3 used 100 cm for every trial. Experiment 1 used 50, 100 and 150 cm.",
+      "choices": [
+        "2 and 3 only",
+        "1 and 2 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "control_confusion",
+        "2": "control_confusion",
+        "3": "control_confusion"
+      },
+      "feedback": {
+        "1": "Experiment 1 changed the drop height.",
+        "2": "Experiment 1 changed the drop height.",
+        "3": "Experiment 1 changed the drop height."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s04-mastery-wood150",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "If the rubber ball were dropped onto wood from 150 cm, its bounce height would most likely be:",
+      "secondary_skill_ids": [
+        "ACT-SCI-U02-S05"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how high balls bounce. Experiment 1: a rubber ball was dropped onto concrete from 50, 100 and 150 cm. Experiment 2: the rubber ball was dropped from 100 cm onto concrete, wood and carpet. Experiment 3: rubber, plastic and foam balls were dropped from 100 cm onto wood. Each table gives the average bounce height.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Ball",
+          "Drop height (cm)",
+          "Surface",
+          "Bounce height (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Rubber",
+            "50",
+            "Concrete",
+            "36"
+          ],
+          [
+            "1",
+            "Rubber",
+            "100",
+            "Concrete",
+            "72"
+          ],
+          [
+            "1",
+            "Rubber",
+            "150",
+            "Concrete",
+            "108"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Concrete",
+            "72"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Wood",
+            "60"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Carpet",
+            "20"
+          ],
+          [
+            "3",
+            "Rubber",
+            "100",
+            "Wood",
+            "60"
+          ],
+          [
+            "3",
+            "Plastic",
+            "100",
+            "Wood",
+            "44"
+          ],
+          [
+            "3",
+            "Foam",
+            "100",
+            "Wood",
+            "15"
+          ]
+        ],
+        "caption": "Tables 1 to 3"
+      },
+      "explanation": "From 150 cm it should beat wood's 60 cm at 100 cm (Experiment 1: higher drops bounce higher), but stay under concrete's 108 cm (Experiment 2: wood is lower than concrete).",
+      "choices": [
+        "less than 60 cm",
+        "exactly 108 cm",
+        "between 60 cm and 108 cm",
+        "more than 108 cm"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "misread_trend",
+        "1": "partial_data",
+        "3": "misread_trend"
+      },
+      "feedback": {
+        "0": "A higher drop gives a higher bounce, and from 100 cm it was already 60 cm.",
+        "1": "108 cm was on concrete. Wood bounced lower than concrete.",
+        "3": "Wood bounces lower than concrete, so it should be below 108 cm."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s04-mastery-flaw",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A student compared the plastic ball on wood (44 cm) with the rubber ball on concrete (72 cm) and concluded that plastic bounces lower than rubber. Why is this comparison flawed?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how high balls bounce. Experiment 1: a rubber ball was dropped onto concrete from 50, 100 and 150 cm. Experiment 2: the rubber ball was dropped from 100 cm onto concrete, wood and carpet. Experiment 3: rubber, plastic and foam balls were dropped from 100 cm onto wood. Each table gives the average bounce height.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Ball",
+          "Drop height (cm)",
+          "Surface",
+          "Bounce height (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Rubber",
+            "50",
+            "Concrete",
+            "36"
+          ],
+          [
+            "1",
+            "Rubber",
+            "100",
+            "Concrete",
+            "72"
+          ],
+          [
+            "1",
+            "Rubber",
+            "150",
+            "Concrete",
+            "108"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Concrete",
+            "72"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Wood",
+            "60"
+          ],
+          [
+            "2",
+            "Rubber",
+            "100",
+            "Carpet",
+            "20"
+          ],
+          [
+            "3",
+            "Rubber",
+            "100",
+            "Wood",
+            "60"
+          ],
+          [
+            "3",
+            "Plastic",
+            "100",
+            "Wood",
+            "44"
+          ],
+          [
+            "3",
+            "Foam",
+            "100",
+            "Wood",
+            "15"
+          ]
+        ],
+        "caption": "Tables 1 to 3"
+      },
+      "explanation": "Both the ball and the surface differ, so the gap can't be pinned on the ball. Compare plastic and rubber on wood instead: 44 and 60 cm.",
+      "choices": [
+        "The drop height differed.",
+        "The plastic ball bounced higher.",
+        "The surface differed as well as the ball.",
+        "The rubber ball was tested only once."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "control_confusion",
+        "1": "misread_trend",
+        "3": "partial_data"
+      },
+      "feedback": {
+        "0": "Both trials were from 100 cm.",
+        "1": "44 cm is lower than 72 cm.",
+        "3": "The rubber ball was tested in all three experiments."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "A fair comparison",
+      "back": "Two trials that differ in only one variable"
+    },
+    {
+      "front": "Two trials differ in two variables",
+      "back": "You can't tell which one caused the difference"
+    },
+    {
+      "front": "Can you compare trials from different experiments?",
+      "back": "Yes, if they differ in only one variable"
+    }
+  ]
+}

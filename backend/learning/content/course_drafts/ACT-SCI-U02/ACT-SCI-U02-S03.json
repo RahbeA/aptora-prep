@@ -1,0 +1,640 @@
+{
+  "slug": "act-sci-controls-and-control-groups",
+  "title": "Controls and control groups",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U02",
+  "skill_ids": [
+    "ACT-SCI-U02-S03"
+  ],
+  "interactives": [
+    "new-experiment-designer"
+  ],
+  "videos": [
+    "ACT-SCI-U02-S03-EXP-01",
+    "ACT-SCI-U02-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The control is the baseline, not the best result.",
+      "code": "control_group_mixup",
+      "body": "The control group gets no treatment (or the usual condition). Students often pick the group with the most treatment or the most extreme result.",
+      "wrong": [
+        {
+          "m": "Control: the 3% salt group",
+          "note": "the most salt, the fewest sprouts"
+        }
+      ],
+      "right": [
+        {
+          "m": "Control: the 0% group (plain water)",
+          "note": "no salt at all"
+        },
+        {
+          "m": "Every other group is compared with it"
+        }
+      ],
+      "bad": 0,
+      "fix": [
+        "Find the group that gets none of the tested treatment",
+        "Check it matches the others in every other way",
+        "Compare each test group with it"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "A control shows what happens without the treatment.",
+      "body": [
+        "The **control group** is treated exactly like the others except it doesn't get the tested treatment (or gets the usual condition).",
+        "It's the **baseline**: the treatment's effect is the difference between a test group and the control.",
+        "A good control differs from the test groups in **only** the tested variable. If it also differs in something else, the comparison doesn't work."
+      ],
+      "example": {
+        "lines": [
+          "Plant food group: 12 cm",
+          "Control (no plant food): 9 cm",
+          "Effect of plant food: 12 - 9 = 3 cm"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Controls and control groups",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "The control gets everything the other groups get except the tested treatment.",
+        "The treatment's effect is the test group minus the control.",
+        "A control that differs in a second way spoils the comparison."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Find the control.",
+      "setup": {
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student soaked 4 groups of 20 radish seeds in salt water for 1 hour. The solutions were 0% (plain water), 1%, 2% and 3% salt. She planted every group in the same soil at 22°C and counted how many seeds sprouted after 5 days."
+      },
+      "steps": [
+        {
+          "t": "Question: which group is the control?",
+          "m": "Look for no treatment"
+        },
+        {
+          "t": "The treatment is salt.",
+          "m": "0%, 1%, 2%, 3%"
+        },
+        {
+          "t": "The 0% group got plain water.",
+          "m": "No salt"
+        },
+        {
+          "t": "Answer.",
+          "m": "The 0% group is the control"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Use the control to measure the effect.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Group",
+            "Plant food",
+            "Growth in 4 weeks (cm)"
+          ],
+          "rows": [
+            [
+              "1",
+              "Yes",
+              "12"
+            ],
+            [
+              "2 (control)",
+              "No",
+              "9"
+            ]
+          ],
+          "caption": "Table 1"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: how much growth did the plant food cause?",
+          "m": "Not just 12 cm"
+        },
+        {
+          "t": "Plants grow without plant food too.",
+          "m": "Control: 9 cm"
+        },
+        {
+          "t": "The effect is the difference.",
+          "m": "12 - 9"
+        },
+        {
+          "t": "Answer.",
+          "m": "About 3 cm"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Controls and control groups: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "The plants with plant food grew 12 cm, but the control grew 9 cm.",
+        "The plant food's effect is the difference: 3 cm.",
+        "Without the control, you'd wrongly credit plant food with all 12 cm."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s03-check-seeds"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s03-check-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s03-check-dark"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Controls check",
+      "skills": [
+        "ACT-SCI-U02-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Controls",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Control group",
+              "d": "gets no treatment, or the usual condition",
+              "ex": "0% salt"
+            },
+            {
+              "t": "Baseline",
+              "d": "effect = test group - control",
+              "ex": "12 - 9 = 3 cm"
+            },
+            {
+              "t": "One difference",
+              "d": "the control differs only in the tested variable"
+            },
+            {
+              "t": "Not the best result",
+              "d": "the control isn't the group with the most extreme result"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U02-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s03-check-seeds",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Which group was the control?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student soaked 4 groups of 20 radish seeds in salt water for 1 hour. The solutions were 0% (plain water), 1%, 2% and 3% salt. She planted every group in the same soil at 22°C and counted how many seeds sprouted after 5 days.",
+      "table": {
+        "headers": [
+          "Salt solution (%)",
+          "Seeds sprouted (out of 20)"
+        ],
+        "rows": [
+          [
+            "0",
+            "18"
+          ],
+          [
+            "1",
+            "15"
+          ],
+          [
+            "2",
+            "9"
+          ],
+          [
+            "3",
+            "4"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Salt is the treatment. The 0% group was soaked in plain water, so it's the baseline the others are compared with.",
+      "choices": [
+        "The 3% group",
+        "The 1% group",
+        "The 0% group",
+        "None of the groups"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "control_group_mixup",
+        "1": "control_group_mixup",
+        "3": "control_group_mixup"
+      },
+      "feedback": {
+        "0": "The 3% group got the most salt. The control gets none.",
+        "1": "The 1% group still got salt.",
+        "3": "The 0% group, soaked in plain water, got no salt, so it's the control."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s03-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A student worked out the effect of the plant food. Which step has the mistake?",
+      "secondary_skill_ids": [],
+      "explanation": "The control grew 9 cm with no plant food, so the plant food's effect is only the extra 3 cm.",
+      "data": {
+        "setup": {
+          "table": {
+            "headers": [
+              "Group",
+              "Plant food",
+              "Growth in 4 weeks (cm)"
+            ],
+            "rows": [
+              [
+                "1",
+                "Yes",
+                "12"
+              ],
+              [
+                "2 (control)",
+                "No",
+                "9"
+              ]
+            ],
+            "caption": "Table 1"
+          }
+        },
+        "steps": [
+          {
+            "t": "Read the plant food group.",
+            "m": "12 cm in 4 weeks"
+          },
+          {
+            "t": "Read the control group.",
+            "m": "9 cm in 4 weeks"
+          },
+          {
+            "t": "Find the effect.",
+            "m": "The plant food caused all 12 cm of growth"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "The plant food added about 12 - 9 = 3 cm",
+        "trap": "partial_data"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s03-check-dark",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "In a plant food test, the control plants were kept in a darker room than the plants given plant food. Why is this a problem?",
+      "secondary_skill_ids": [],
+      "explanation": "Now the groups differ in light as well as plant food, so a difference in growth can't be pinned on the plant food.",
+      "choices": [
+        "The control plants would get plant food.",
+        "Light and plant food would both differ between the groups.",
+        "The control group would no longer be needed.",
+        "Plant food has no effect in the dark."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "control_group_mixup",
+        "2": "control_group_mixup",
+        "3": "assumes_trend"
+      },
+      "feedback": {
+        "0": "Moving the control to a darker room doesn't give it plant food.",
+        "2": "A control is still needed. It just has to match the other groups.",
+        "3": "Nothing in the setup tells you that."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s03-mastery-control",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Which slices were the control?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested coatings to keep cut apple slices from browning. She cut one apple into 8 slices. She dipped 2 slices in lemon juice, 2 in salt water, 2 in honey water and 2 in plain water. All slices sat at 22°C, and after 2 hours she scored each slice's browning from 0 (none) to 10 (fully brown).",
+      "table": {
+        "headers": [
+          "Dip",
+          "Average browning score"
+        ],
+        "rows": [
+          [
+            "Lemon juice",
+            "1"
+          ],
+          [
+            "Salt water",
+            "3"
+          ],
+          [
+            "Honey water",
+            "4"
+          ],
+          [
+            "Plain water",
+            "8"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Plain water has no coating in it, so those slices are the baseline for comparing each coating.",
+      "choices": [
+        "The plain water slices",
+        "The lemon juice slices",
+        "The honey water slices",
+        "The salt water slices"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "control_group_mixup",
+        "2": "control_group_mixup",
+        "3": "control_group_mixup"
+      },
+      "feedback": {
+        "1": "Lemon juice had the best result, but it's one of the coatings being tested.",
+        "2": "Honey water is one of the coatings being tested.",
+        "3": "Salt water is one of the coatings being tested."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s03-mastery-one-apple",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Why did the student cut all 8 slices from one apple?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested coatings to keep cut apple slices from browning. She cut one apple into 8 slices. She dipped 2 slices in lemon juice, 2 in salt water, 2 in honey water and 2 in plain water. All slices sat at 22°C, and after 2 hours she scored each slice's browning from 0 (none) to 10 (fully brown).",
+      "table": {
+        "headers": [
+          "Dip",
+          "Average browning score"
+        ],
+        "rows": [
+          [
+            "Lemon juice",
+            "1"
+          ],
+          [
+            "Salt water",
+            "3"
+          ],
+          [
+            "Honey water",
+            "4"
+          ],
+          [
+            "Plain water",
+            "8"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Using one apple keeps the kind and ripeness of the apple controlled, so only the dip differs.",
+      "choices": [
+        "To give the lemon juice slices the most browning",
+        "To make the plain water slices brown faster",
+        "So the apple slices wouldn't need a control",
+        "So the kind and ripeness of the apple would be the same for every slice"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "control_confusion",
+        "1": "control_confusion",
+        "2": "control_group_mixup"
+      },
+      "feedback": {
+        "0": "Using one apple doesn't favor any coating.",
+        "1": "Using one apple doesn't change how fast any slice browns.",
+        "2": "The plain water slices are still the control."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s03-mastery-effect",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Compared with the control, by how many points did lemon juice lower the browning score?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested coatings to keep cut apple slices from browning. She cut one apple into 8 slices. She dipped 2 slices in lemon juice, 2 in salt water, 2 in honey water and 2 in plain water. All slices sat at 22°C, and after 2 hours she scored each slice's browning from 0 (none) to 10 (fully brown).",
+      "table": {
+        "headers": [
+          "Dip",
+          "Average browning score"
+        ],
+        "rows": [
+          [
+            "Lemon juice",
+            "1"
+          ],
+          [
+            "Salt water",
+            "3"
+          ],
+          [
+            "Honey water",
+            "4"
+          ],
+          [
+            "Plain water",
+            "8"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Control (plain water): 8. Lemon juice: 1. 8 - 1 = 7 points.",
+      "spr_answers": [
+        "7"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s03-mastery-warm",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Suppose the plain water slices had sat at 30°C while the other slices sat at 22°C. Why would the comparison be poor?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U02-S04"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested coatings to keep cut apple slices from browning. She cut one apple into 8 slices. She dipped 2 slices in lemon juice, 2 in salt water, 2 in honey water and 2 in plain water. All slices sat at 22°C, and after 2 hours she scored each slice's browning from 0 (none) to 10 (fully brown).",
+      "table": {
+        "headers": [
+          "Dip",
+          "Average browning score"
+        ],
+        "rows": [
+          [
+            "Lemon juice",
+            "1"
+          ],
+          [
+            "Salt water",
+            "3"
+          ],
+          [
+            "Honey water",
+            "4"
+          ],
+          [
+            "Plain water",
+            "8"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "A control should differ only in the tested variable. Here it would differ in temperature too.",
+      "choices": [
+        "The plain water slices would differ from the others in both the dip and the temperature.",
+        "The plain water slices would stop being the control because they got water.",
+        "Temperature can't affect browning.",
+        "The lemon juice slices would no longer brown."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "control_group_mixup",
+        "2": "control_confusion",
+        "3": "assumes_trend"
+      },
+      "feedback": {
+        "1": "Plain water is still the no-coating baseline. The problem is the second difference.",
+        "2": "Nothing says that, and if it could, the comparison would be spoiled.",
+        "3": "Nothing in the change affects the lemon juice slices."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s03-mastery-no-dip",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which added group would best show whether dipping a slice in any liquid at all changes browning?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U02-S06"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested coatings to keep cut apple slices from browning. She cut one apple into 8 slices. She dipped 2 slices in lemon juice, 2 in salt water, 2 in honey water and 2 in plain water. All slices sat at 22°C, and after 2 hours she scored each slice's browning from 0 (none) to 10 (fully brown).",
+      "table": {
+        "headers": [
+          "Dip",
+          "Average browning score"
+        ],
+        "rows": [
+          [
+            "Lemon juice",
+            "1"
+          ],
+          [
+            "Salt water",
+            "3"
+          ],
+          [
+            "Honey water",
+            "4"
+          ],
+          [
+            "Plain water",
+            "8"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Slices that aren't dipped at all are a baseline for the plain water slices: compare them to see what dipping alone does.",
+      "choices": [
+        "2 slices dipped in lemon juice for twice as long",
+        "2 slices not dipped in anything",
+        "2 slices from a different apple dipped in plain water",
+        "2 slices dipped in a mix of lemon juice and honey water"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "control_group_mixup",
+        "2": "confounded_comparison",
+        "3": "control_group_mixup"
+      },
+      "feedback": {
+        "0": "That tests dipping time for lemon juice, not dipping at all.",
+        "2": "A different apple changes the apple as well as the dip.",
+        "3": "That's another coating to test, not a no-dip baseline."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Control group",
+      "back": "Treated like the others but without the tested treatment"
+    },
+    {
+      "front": "How to find the treatment's effect",
+      "back": "Subtract the control's result from the test group's",
+      "example": "12 - 9 = 3 cm"
+    },
+    {
+      "front": "A good control differs in...",
+      "back": "Only the tested variable"
+    },
+    {
+      "front": "Is the control the group with the best result?",
+      "back": "No. It's the group with no treatment"
+    }
+  ]
+}

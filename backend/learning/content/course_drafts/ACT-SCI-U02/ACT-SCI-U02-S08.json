@@ -1,0 +1,798 @@
+{
+  "slug": "act-sci-engineering-and-design-goals-constraints-and-tradeoffs",
+  "title": "Engineering and design: goals, constraints and tradeoffs",
+  "minutes": 16,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U02",
+  "skill_ids": [
+    "ACT-SCI-U02-S08"
+  ],
+  "interactives": [
+    "new-experiment-designer"
+  ],
+  "videos": [
+    "ACT-SCI-U02-S08-EXP-01",
+    "ACT-SCI-U02-S08-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The best result has to fit every limit.",
+      "code": "ignores_constraint",
+      "body": "The design with the best result on the goal can break a constraint. Check every limit before you pick it.",
+      "wrong": [
+        {
+          "m": "Design C melted the least ice, 70 g"
+        },
+        {
+          "m": "So pick C",
+          "note": "C weighs 2.4 kg; the limit is under 2.0 kg"
+        }
+      ],
+      "right": [
+        {
+          "m": "Cross out C (too heavy)"
+        },
+        {
+          "m": "Of A, B and D, B melted the least: 95 g"
+        }
+      ],
+      "bad": 1,
+      "fix": [
+        "List each constraint",
+        "Cross out every design that breaks one",
+        "Of what's left, pick the best on the goal"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Goal, constraints, tradeoffs.",
+      "body": [
+        "The **goal** (or criterion) is what the design should do as well as possible: melt the least ice, clear the most mud.",
+        "**Constraints** are limits that can't be broken: mass, cost, size, time.",
+        "A **tradeoff** is when improving one thing makes another worse, like a thicker wall that keeps ice longer but weighs more.",
+        "To choose: cross out designs that break a constraint, then pick the best on the goal."
+      ],
+      "example": {
+        "lines": [
+          "Goal: least ice melted",
+          "Constraints: under 2.0 kg, $30 or less",
+          "Tradeoff: foil cuts melting, adds cost"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Engineering and design: goals, constraints and tradeoffs",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S08-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Name the goal and list every constraint.",
+        "Cross out designs that break a constraint.",
+        "Pick the best of the rest, and notice the tradeoffs."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Goal or constraint?",
+      "setup": {
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A team designed a cooler for a 2-hour bus trip. Goal: melt as little ice as possible. Constraints: the empty cooler must weigh less than 2.0 kg and cost no more than $30. They tested each design with 500 g of ice for 2 hours."
+      },
+      "steps": [
+        {
+          "t": "'Melt as little ice as possible.'",
+          "m": "Goal: do it as well as you can"
+        },
+        {
+          "t": "'Weigh less than 2.0 kg.'",
+          "m": "Constraint: a limit"
+        },
+        {
+          "t": "'Cost no more than $30.'",
+          "m": "Constraint: a limit"
+        },
+        {
+          "t": "A design can be good on the goal and still fail.",
+          "m": "If it breaks a limit"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Choose a design.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Design",
+            "Walls",
+            "Mass (kg)",
+            "Cost ($)",
+            "Ice melted in 2 h (g)"
+          ],
+          "rows": [
+            [
+              "A",
+              "Foam",
+              "1.2",
+              "18",
+              "140"
+            ],
+            [
+              "B",
+              "Foam and foil",
+              "1.4",
+              "26",
+              "95"
+            ],
+            [
+              "C",
+              "Wood and foam",
+              "2.4",
+              "28",
+              "70"
+            ],
+            [
+              "D",
+              "Plastic",
+              "1.0",
+              "12",
+              "210"
+            ]
+          ],
+          "caption": "Table 1"
+        }
+      },
+      "steps": [
+        {
+          "t": "Check mass (under 2.0 kg).",
+          "m": "C is 2.4 kg: out"
+        },
+        {
+          "t": "Check cost ($30 or less).",
+          "m": "A, B, D all pass"
+        },
+        {
+          "t": "Of A, B and D, least ice melted.",
+          "m": "B: 95 g"
+        },
+        {
+          "t": "Answer.",
+          "m": "Design B"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Engineering goals and tradeoffs: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S08-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Design C melts the least ice but weighs 2.4 kg, over the limit.",
+        "A, B and D meet both constraints.",
+        "Of those, B melts the least ice: 95 g."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s08-check-cooler"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s08-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s08-check-melt"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Engineering design check",
+      "skills": [
+        "ACT-SCI-U02-S08"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Goals, constraints and tradeoffs",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Goal",
+              "d": "what the design should do as well as possible"
+            },
+            {
+              "t": "Constraint",
+              "d": "a limit that can't be broken",
+              "ex": "under 2.0 kg"
+            },
+            {
+              "t": "Tradeoff",
+              "d": "better on one thing, worse on another",
+              "ex": "foil: less melting, more cost"
+            },
+            {
+              "t": "Choosing",
+              "d": "cross out what breaks a constraint, then pick the best on the goal"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U02-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s08-check-cooler",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which design best meets the goal while meeting both constraints?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A team designed a cooler for a 2-hour bus trip. Goal: melt as little ice as possible. Constraints: the empty cooler must weigh less than 2.0 kg and cost no more than $30. They tested each design with 500 g of ice for 2 hours.",
+      "table": {
+        "headers": [
+          "Design",
+          "Walls",
+          "Mass (kg)",
+          "Cost ($)",
+          "Ice melted in 2 h (g)"
+        ],
+        "rows": [
+          [
+            "A",
+            "Foam",
+            "1.2",
+            "18",
+            "140"
+          ],
+          [
+            "B",
+            "Foam and foil",
+            "1.4",
+            "26",
+            "95"
+          ],
+          [
+            "C",
+            "Wood and foam",
+            "2.4",
+            "28",
+            "70"
+          ],
+          [
+            "D",
+            "Plastic",
+            "1.0",
+            "12",
+            "210"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "C is too heavy. Of A, B and D, B melted the least ice (95 g).",
+      "choices": [
+        "Design A",
+        "Design B",
+        "Design C",
+        "Design D"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_row",
+        "2": "ignores_constraint",
+        "3": "extreme_value"
+      },
+      "feedback": {
+        "0": "A meets the constraints but melted 140 g, more than B.",
+        "2": "C melted the least, but at 2.4 kg it's over the mass limit.",
+        "3": "D is the lightest and cheapest, but it melted the most ice."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s08-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Match each statement about the cooler to what it is.",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A team designed a cooler for a 2-hour bus trip. Goal: melt as little ice as possible. Constraints: the empty cooler must weigh less than 2.0 kg and cost no more than $30. They tested each design with 500 g of ice for 2 hours.",
+      "explanation": "Melting less is what the design should do well (goal). $30 is a limit (constraint). Foil helps one thing and hurts others (tradeoff).",
+      "data": {
+        "left": [
+          "Melt as little ice as possible",
+          "Cost no more than $30",
+          "Adding foil cuts melting but adds mass and cost"
+        ],
+        "right": [
+          "Control group",
+          "Tradeoff",
+          "Goal",
+          "Constraint"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "trap": "ignores_constraint"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s08-check-melt",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "How many more grams of ice did Design A melt than Design B?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A team designed a cooler for a 2-hour bus trip. Goal: melt as little ice as possible. Constraints: the empty cooler must weigh less than 2.0 kg and cost no more than $30. They tested each design with 500 g of ice for 2 hours.",
+      "table": {
+        "headers": [
+          "Design",
+          "Walls",
+          "Mass (kg)",
+          "Cost ($)",
+          "Ice melted in 2 h (g)"
+        ],
+        "rows": [
+          [
+            "A",
+            "Foam",
+            "1.2",
+            "18",
+            "140"
+          ],
+          [
+            "B",
+            "Foam and foil",
+            "1.4",
+            "26",
+            "95"
+          ],
+          [
+            "C",
+            "Wood and foam",
+            "2.4",
+            "28",
+            "70"
+          ],
+          [
+            "D",
+            "Plastic",
+            "1.0",
+            "12",
+            "210"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "A melted 140 g and B melted 95 g. 140 - 95 = 45 g.",
+      "spr_answers": [
+        "45"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s08-mastery-best",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which filter best meets the goal while meeting both constraints?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students built water filters to clear muddy water. Goal: the lowest cloudiness score. Constraints: water must flow through at 50 mL per minute or faster, and the materials must cost no more than $5.",
+      "table": {
+        "headers": [
+          "Filter",
+          "Layers",
+          "Cloudiness score",
+          "Flow (mL/min)",
+          "Cost ($)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Sand",
+            "12",
+            "80",
+            "2"
+          ],
+          [
+            "2",
+            "Sand, charcoal",
+            "6",
+            "60",
+            "4"
+          ],
+          [
+            "3",
+            "Sand, charcoal, cloth",
+            "3",
+            "35",
+            "5"
+          ],
+          [
+            "4",
+            "Gravel",
+            "30",
+            "150",
+            "1"
+          ],
+          [
+            "5",
+            "Charcoal, cloth",
+            "5",
+            "55",
+            "6"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Filters 3 (too slow) and 5 (too costly) are out. Of 1, 2 and 4, Filter 2 has the lowest score, 6.",
+      "choices": [
+        "Filter 3",
+        "Filter 5",
+        "Filter 4",
+        "Filter 2"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "ignores_constraint",
+        "1": "ignores_constraint",
+        "2": "extreme_value"
+      },
+      "feedback": {
+        "0": "Filter 3 is the clearest, but 35 mL/min is under the 50 mL/min limit.",
+        "1": "Filter 5 costs $6, over the $5 limit.",
+        "2": "Filter 4 is the fastest, but its water is the cloudiest."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s08-mastery-flow",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which filter failed only the flow constraint?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students built water filters to clear muddy water. Goal: the lowest cloudiness score. Constraints: water must flow through at 50 mL per minute or faster, and the materials must cost no more than $5.",
+      "table": {
+        "headers": [
+          "Filter",
+          "Layers",
+          "Cloudiness score",
+          "Flow (mL/min)",
+          "Cost ($)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Sand",
+            "12",
+            "80",
+            "2"
+          ],
+          [
+            "2",
+            "Sand, charcoal",
+            "6",
+            "60",
+            "4"
+          ],
+          [
+            "3",
+            "Sand, charcoal, cloth",
+            "3",
+            "35",
+            "5"
+          ],
+          [
+            "4",
+            "Gravel",
+            "30",
+            "150",
+            "1"
+          ],
+          [
+            "5",
+            "Charcoal, cloth",
+            "5",
+            "55",
+            "6"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Filter 3 flows at 35 mL/min, under 50, and costs exactly $5, which is allowed.",
+      "choices": [
+        "Filter 1",
+        "Filter 3",
+        "Filter 4",
+        "Filter 5"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_row",
+        "2": "wrong_row",
+        "3": "wrong_row"
+      },
+      "feedback": {
+        "0": "Filter 1 flows at 80 mL/min and costs $2: it meets both.",
+        "2": "Filter 4 flows at 150 mL/min and costs $1: it meets both.",
+        "3": "Filter 5 flows fast enough (55 mL/min); it fails on cost."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s08-mastery-tradeoff",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Based on Filters 1, 2 and 3, adding layers to the sand filter:",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students built water filters to clear muddy water. Goal: the lowest cloudiness score. Constraints: water must flow through at 50 mL per minute or faster, and the materials must cost no more than $5.",
+      "table": {
+        "headers": [
+          "Filter",
+          "Layers",
+          "Cloudiness score",
+          "Flow (mL/min)",
+          "Cost ($)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Sand",
+            "12",
+            "80",
+            "2"
+          ],
+          [
+            "2",
+            "Sand, charcoal",
+            "6",
+            "60",
+            "4"
+          ],
+          [
+            "3",
+            "Sand, charcoal, cloth",
+            "3",
+            "35",
+            "5"
+          ],
+          [
+            "4",
+            "Gravel",
+            "30",
+            "150",
+            "1"
+          ],
+          [
+            "5",
+            "Charcoal, cloth",
+            "5",
+            "55",
+            "6"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Scores 12, 6, 3 (clearer) but flow 80, 60, 35 mL/min (slower): a tradeoff.",
+      "choices": [
+        "lowered the cloudiness score and raised the flow",
+        "lowered the cloudiness score but also lowered the flow",
+        "raised the cloudiness score and lowered the flow",
+        "lowered the cost"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "misread_trend",
+        "2": "misread_trend",
+        "3": "misread_trend"
+      },
+      "feedback": {
+        "0": "The flow fell: 80, 60, 35 mL/min.",
+        "2": "The score fell: 12, 6, 3.",
+        "3": "The cost rose: $2, $4, $5."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s08-mastery-relax",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "If the flow constraint were changed to 30 mL per minute or faster, which filter would then best meet the goal?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students built water filters to clear muddy water. Goal: the lowest cloudiness score. Constraints: water must flow through at 50 mL per minute or faster, and the materials must cost no more than $5.",
+      "table": {
+        "headers": [
+          "Filter",
+          "Layers",
+          "Cloudiness score",
+          "Flow (mL/min)",
+          "Cost ($)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Sand",
+            "12",
+            "80",
+            "2"
+          ],
+          [
+            "2",
+            "Sand, charcoal",
+            "6",
+            "60",
+            "4"
+          ],
+          [
+            "3",
+            "Sand, charcoal, cloth",
+            "3",
+            "35",
+            "5"
+          ],
+          [
+            "4",
+            "Gravel",
+            "30",
+            "150",
+            "1"
+          ],
+          [
+            "5",
+            "Charcoal, cloth",
+            "5",
+            "55",
+            "6"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "At 35 mL/min, Filter 3 now passes, and it costs $5. Its score of 3 is the lowest of the filters that pass.",
+      "choices": [
+        "Filter 1",
+        "Filter 2",
+        "Filter 5",
+        "Filter 3"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_row",
+        "1": "partial_data",
+        "2": "ignores_constraint"
+      },
+      "feedback": {
+        "0": "Filter 1 has a score of 12, cloudier than several others.",
+        "1": "Filter 2 was best under the old limit, but now Filter 3 qualifies too.",
+        "2": "Filter 5 still costs $6, over the $5 limit."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S08",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s08-mastery-count",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "How many of the five filters met both constraints?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students built water filters to clear muddy water. Goal: the lowest cloudiness score. Constraints: water must flow through at 50 mL per minute or faster, and the materials must cost no more than $5.",
+      "table": {
+        "headers": [
+          "Filter",
+          "Layers",
+          "Cloudiness score",
+          "Flow (mL/min)",
+          "Cost ($)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Sand",
+            "12",
+            "80",
+            "2"
+          ],
+          [
+            "2",
+            "Sand, charcoal",
+            "6",
+            "60",
+            "4"
+          ],
+          [
+            "3",
+            "Sand, charcoal, cloth",
+            "3",
+            "35",
+            "5"
+          ],
+          [
+            "4",
+            "Gravel",
+            "30",
+            "150",
+            "1"
+          ],
+          [
+            "5",
+            "Charcoal, cloth",
+            "5",
+            "55",
+            "6"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Filter 1 (80 mL/min, $2), Filter 2 (60, $4) and Filter 4 (150, $1) pass. Filter 3 is too slow and Filter 5 costs too much.",
+      "spr_answers": [
+        "3"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Goal (criterion)",
+      "back": "What the design should do as well as possible"
+    },
+    {
+      "front": "Constraint",
+      "back": "A limit the design can't break, like mass or cost"
+    },
+    {
+      "front": "Tradeoff",
+      "back": "Improving one thing makes another worse"
+    },
+    {
+      "front": "How to choose a design",
+      "back": "Cross out every design that breaks a constraint, then pick the best on the goal"
+    }
+  ]
+}

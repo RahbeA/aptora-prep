@@ -1,0 +1,599 @@
+{
+  "slug": "act-sci-understanding-an-experiments-design-and-procedure",
+  "title": "Understanding an experiment's design and procedure",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U02",
+  "skill_ids": [
+    "ACT-SCI-U02-S01"
+  ],
+  "interactives": [
+    "new-experiment-designer"
+  ],
+  "videos": [
+    "ACT-SCI-U02-S01-EXP-01",
+    "ACT-SCI-U02-S01-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The changed variable is the one that differs between trials.",
+      "code": "control_confusion",
+      "body": "A procedure mentions many quantities. Only one of them changes on purpose from trial to trial; the rest are kept the same.",
+      "wrong": [
+        {
+          "m": "Changed variable: volume of water",
+          "note": "it's mentioned, but every beaker held 200 mL"
+        }
+      ],
+      "right": [
+        {
+          "m": "Changed variable: water temperature",
+          "note": "10°C, 25°C, 40°C, 55°C"
+        },
+        {
+          "m": "Measured: time to dissolve"
+        }
+      ],
+      "bad": 0,
+      "fix": [
+        "List each quantity in the procedure",
+        "Mark which ones differ between trials",
+        "The one changed on purpose is what's being tested"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Read a procedure for four things.",
+      "body": [
+        "**Purpose:** the question the experiment answers, usually how X affects Y.",
+        "**Changed:** what the experimenter sets differently on purpose. **Measured:** what's recorded as the result.",
+        "**Kept the same:** everything else, so it can't explain the result. **Repeated:** trials are done more than once and averaged to make results more reliable."
+      ],
+      "example": {
+        "lines": [
+          "Purpose: how temperature affects dissolving time",
+          "Changed: water temperature",
+          "Measured: time to dissolve",
+          "Same: 200 mL water, 1 tablet",
+          "Repeated: 3 trials, averaged"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Understanding an experiment's design and procedure",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Find the purpose: how does the changed variable affect the measured one?",
+        "Mark what changes between trials and what stays the same.",
+        "Note how many trials were run and whether they were averaged."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Purpose and measurement.",
+      "setup": {
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student studied how water temperature affects how fast an antacid tablet dissolves. She filled 4 beakers with 200 mL of water at 10°C, 25°C, 40°C and 55°C. She dropped 1 tablet into each beaker and timed how long it took to dissolve completely. She did 3 trials at each temperature and averaged the times."
+      },
+      "steps": [
+        {
+          "t": "Question: what was the purpose, and what was measured?",
+          "m": "Read the first sentence"
+        },
+        {
+          "t": "What changed between beakers?",
+          "m": "Water temperature"
+        },
+        {
+          "t": "What was recorded?",
+          "m": "Time for the tablet to dissolve"
+        },
+        {
+          "t": "Purpose.",
+          "m": "To find how water temperature affects dissolving time"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Why repeat the trials?",
+      "setup": {
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student studied how water temperature affects how fast an antacid tablet dissolves. She filled 4 beakers with 200 mL of water at 10°C, 25°C, 40°C and 55°C. She dropped 1 tablet into each beaker and timed how long it took to dissolve completely. She did 3 trials at each temperature and averaged the times."
+      },
+      "steps": [
+        {
+          "t": "Question: why did she do 3 trials at each temperature and average them?",
+          "m": "Think about one trial alone"
+        },
+        {
+          "t": "One trial can be off by chance.",
+          "m": "A slow start of the timer, a bubble on the tablet"
+        },
+        {
+          "t": "Averaging 3 trials evens out those chance errors.",
+          "m": "The average is more reliable"
+        },
+        {
+          "t": "Answer.",
+          "m": "To make the results more reliable, not to change any variable"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Experimental design and procedure: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Every beaker held 200 mL and got 1 tablet; only the temperature differed.",
+        "The time to dissolve was measured 3 times at each temperature.",
+        "Averaging the trials makes the result less affected by one bad trial."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s01-check-purpose"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s01-check-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s01-check-highlight"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Experiment design check",
+      "skills": [
+        "ACT-SCI-U02-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Reading a procedure",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Purpose",
+              "d": "how does the changed variable affect the measured one?"
+            },
+            {
+              "t": "Changed",
+              "d": "what differs between trials on purpose",
+              "ex": "ramp angle"
+            },
+            {
+              "t": "Measured",
+              "d": "the result recorded each trial",
+              "ex": "distance rolled"
+            },
+            {
+              "t": "Kept the same",
+              "d": "everything else",
+              "ex": "same marble, same release point"
+            },
+            {
+              "t": "Trials",
+              "d": "repeated and averaged for reliability"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s01-check-purpose",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "What was the main purpose of the experiment?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student studied how water temperature affects how fast an antacid tablet dissolves. She filled 4 beakers with 200 mL of water at 10°C, 25°C, 40°C and 55°C. She dropped 1 tablet into each beaker and timed how long it took to dissolve completely. She did 3 trials at each temperature and averaged the times.",
+      "table": {
+        "headers": [
+          "Water temperature (°C)",
+          "Average time to dissolve (s)"
+        ],
+        "rows": [
+          [
+            "10",
+            "92"
+          ],
+          [
+            "25",
+            "61"
+          ],
+          [
+            "40",
+            "38"
+          ],
+          [
+            "55",
+            "24"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Only water temperature changed between beakers, and the time to dissolve was measured.",
+      "choices": [
+        "To find how the volume of water affects the time a tablet takes to dissolve",
+        "To find how water temperature affects the time a tablet takes to dissolve",
+        "To find how the number of tablets affects water temperature",
+        "To find which brand of tablet dissolves fastest"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "control_confusion",
+        "2": "control_confusion",
+        "3": "control_confusion"
+      },
+      "feedback": {
+        "0": "Every beaker held 200 mL. Volume didn't change.",
+        "2": "Each beaker got 1 tablet, and temperature was set, not measured.",
+        "3": "Only one kind of tablet was used."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s01-check-order",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put the steps of one trial in the order the student did them.",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student studied how water temperature affects how fast an antacid tablet dissolves. She filled 4 beakers with 200 mL of water at 10°C, 25°C, 40°C and 55°C. She dropped 1 tablet into each beaker and timed how long it took to dissolve completely. She did 3 trials at each temperature and averaged the times.",
+      "explanation": "The water at the right temperature goes in first. Then the tablet is dropped and the timer started, the timer stops when the tablet is gone, and after 3 trials the times are averaged.",
+      "data": {
+        "items": [
+          "Stop the timer when the tablet is completely gone",
+          "Average the 3 times for that temperature",
+          "Pour 200 mL of water at the trial's temperature into a beaker",
+          "Drop 1 tablet into the beaker and start the timer"
+        ]
+      },
+      "key": {
+        "order": [
+          2,
+          3,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s01-check-highlight",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Tap the sentence that tells how the result was measured.",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)",
+      "explanation": "The measured variable is the time to dissolve, and sentence 3 says she timed how long each tablet took. Sentence 2 sets up the changed variable.",
+      "data": {
+        "prompt": "Which sentence describes how the measured variable was found?",
+        "sentences": [
+          "A student studied how water temperature affects how fast an antacid tablet dissolves.",
+          "She filled 4 beakers with 200 mL of water at 10°C, 25°C, 40°C and 55°C.",
+          "She dropped 1 tablet into each beaker and timed how long it took to dissolve completely.",
+          "She did 3 trials at each temperature and averaged the times."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "control_confusion"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s01-mastery-measured",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "In each trial, the students measured:",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the angle of a ramp affects how far a marble rolls across the floor after leaving the ramp. They used a 1 m ramp set to 10°, 20°, 30° and 40°. At each angle they released the same 20 g marble from the top of the ramp and measured the distance from the end of the ramp to where the marble stopped. They did 5 trials at each angle and recorded the average.",
+      "table": {
+        "headers": [
+          "Ramp angle (°)",
+          "Average distance rolled (cm)"
+        ],
+        "rows": [
+          [
+            "10",
+            "85"
+          ],
+          [
+            "20",
+            "160"
+          ],
+          [
+            "30",
+            "220"
+          ],
+          [
+            "40",
+            "255"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "The angle was set, the marble and ramp stayed the same, and the result recorded was the distance rolled.",
+      "choices": [
+        "the angle of the ramp",
+        "the mass of the marble",
+        "the length of the ramp",
+        "the distance the marble rolled after leaving the ramp"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "control_confusion",
+        "1": "control_confusion",
+        "2": "control_confusion"
+      },
+      "feedback": {
+        "0": "The angle was set by the students; it's the changed variable.",
+        "1": "The marble was the same 20 g marble every time.",
+        "2": "The ramp was always 1 m long."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s01-mastery-release",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Why did the students release the marble from the top of the ramp in every trial?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the angle of a ramp affects how far a marble rolls across the floor after leaving the ramp. They used a 1 m ramp set to 10°, 20°, 30° and 40°. At each angle they released the same 20 g marble from the top of the ramp and measured the distance from the end of the ramp to where the marble stopped. They did 5 trials at each angle and recorded the average.",
+      "table": {
+        "headers": [
+          "Ramp angle (°)",
+          "Average distance rolled (cm)"
+        ],
+        "rows": [
+          [
+            "10",
+            "85"
+          ],
+          [
+            "20",
+            "160"
+          ],
+          [
+            "30",
+            "220"
+          ],
+          [
+            "40",
+            "255"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Starting from the same spot keeps the starting point from explaining any difference in distance.",
+      "choices": [
+        "So that the ramp angle would change between trials",
+        "So that the starting point wouldn't differ between trials",
+        "So that the marble's mass would increase",
+        "So that the distance rolled would be the same in every trial"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "control_confusion",
+        "2": "control_confusion",
+        "3": "control_confusion"
+      },
+      "feedback": {
+        "0": "The angle was changed on purpose by setting the ramp, not by where the marble started.",
+        "2": "Where the marble starts doesn't change its mass.",
+        "3": "The distance is the result; it's supposed to change with the angle."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s01-mastery-trials",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "How many trials did the students do in all?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the angle of a ramp affects how far a marble rolls across the floor after leaving the ramp. They used a 1 m ramp set to 10°, 20°, 30° and 40°. At each angle they released the same 20 g marble from the top of the ramp and measured the distance from the end of the ramp to where the marble stopped. They did 5 trials at each angle and recorded the average.",
+      "table": {
+        "headers": [
+          "Ramp angle (°)",
+          "Average distance rolled (cm)"
+        ],
+        "rows": [
+          [
+            "10",
+            "85"
+          ],
+          [
+            "20",
+            "160"
+          ],
+          [
+            "30",
+            "220"
+          ],
+          [
+            "40",
+            "255"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "4 angles × 5 trials at each angle = 20 trials.",
+      "spr_answers": [
+        "20"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s01-mastery-question",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "The experiment was designed to answer which question?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the angle of a ramp affects how far a marble rolls across the floor after leaving the ramp. They used a 1 m ramp set to 10°, 20°, 30° and 40°. At each angle they released the same 20 g marble from the top of the ramp and measured the distance from the end of the ramp to where the marble stopped. They did 5 trials at each angle and recorded the average.",
+      "table": {
+        "headers": [
+          "Ramp angle (°)",
+          "Average distance rolled (cm)"
+        ],
+        "rows": [
+          [
+            "10",
+            "85"
+          ],
+          [
+            "20",
+            "160"
+          ],
+          [
+            "30",
+            "220"
+          ],
+          [
+            "40",
+            "255"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "The angle was changed and the distance was measured, so the question is how angle affects distance.",
+      "choices": [
+        "How does the angle of a ramp affect how far a marble rolls after leaving it?",
+        "How does a marble's mass affect how far it rolls?",
+        "How does the distance a marble rolls affect the angle of the ramp?",
+        "How does the floor surface affect how far a marble rolls?"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "control_confusion",
+        "2": "wrong_axis",
+        "3": "control_confusion"
+      },
+      "feedback": {
+        "1": "The same 20 g marble was used every time.",
+        "2": "That's backward: the angle was changed, and the distance was the result.",
+        "3": "The floor was the same in every trial."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s01-mastery-fair",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Suppose the students compared a 40 g marble at 40° with the 20 g marble at 10°. Why would this be a poor test of the angle's effect?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U02-S04"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the angle of a ramp affects how far a marble rolls across the floor after leaving the ramp. They used a 1 m ramp set to 10°, 20°, 30° and 40°. At each angle they released the same 20 g marble from the top of the ramp and measured the distance from the end of the ramp to where the marble stopped. They did 5 trials at each angle and recorded the average.",
+      "table": {
+        "headers": [
+          "Ramp angle (°)",
+          "Average distance rolled (cm)"
+        ],
+        "rows": [
+          [
+            "10",
+            "85"
+          ],
+          [
+            "20",
+            "160"
+          ],
+          [
+            "30",
+            "220"
+          ],
+          [
+            "40",
+            "255"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "With both the angle and the mass changed, a difference in distance can't be pinned on the angle alone.",
+      "choices": [
+        "The ramp angle would be the same in both trials.",
+        "Only the marble's mass would differ.",
+        "Both the ramp angle and the marble's mass would differ.",
+        "The 40° trial was done only 5 times."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "control_confusion",
+        "1": "control_confusion",
+        "3": "partial_data"
+      },
+      "feedback": {
+        "0": "The angles are different: 40° and 10°.",
+        "1": "The angle differs too.",
+        "3": "Every angle had 5 trials, so the trial count is the same."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "The purpose of an experiment",
+      "back": "To find how the changed variable affects the measured one"
+    },
+    {
+      "front": "Why keep other things the same?",
+      "back": "So they can't explain the result"
+    },
+    {
+      "front": "Why repeat trials and average?",
+      "back": "To make results more reliable by evening out chance errors"
+    },
+    {
+      "front": "Counting trials",
+      "back": "Number of settings × trials at each setting",
+      "example": "4 angles × 5 trials = 20"
+    }
+  ]
+}

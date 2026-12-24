@@ -1,0 +1,903 @@
+{
+  "slug": "act-sci-predicting-results-of-new-trials",
+  "title": "Predicting results of new trials",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U02",
+  "skill_ids": [
+    "ACT-SCI-U02-S05"
+  ],
+  "interactives": [
+    "new-experiment-designer"
+  ],
+  "videos": [
+    "ACT-SCI-U02-S05-EXP-01",
+    "ACT-SCI-U02-S05-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "A new trial between tested settings lands between their results.",
+      "code": "interpolation_error",
+      "body": "When a new trial's setting falls between two tested settings, its result should fall between their results.",
+      "wrong": [
+        {
+          "m": "35°C, fan off: between 30°C and 40°C"
+        },
+        {
+          "m": "Prediction: 18 mL",
+          "note": "past the 40°C result"
+        }
+      ],
+      "right": [
+        {
+          "m": "30°C: 10 mL, 40°C: 15 mL"
+        },
+        {
+          "m": "Prediction: about 12 mL"
+        }
+      ],
+      "bad": 1,
+      "fix": [
+        "Find the experiment that varied this setting",
+        "Find the tested settings on either side",
+        "Predict between their results, or extend the trend if it's beyond them"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Place the new trial among the old ones.",
+      "body": [
+        "First find **which experiment** tested the variable the new trial changes.",
+        "**Between** tested settings: the result is between their results. **Beyond** them: extend the trend.",
+        "If the new trial changes **two** variables, use each experiment's trend to decide which way each change pushes the result."
+      ],
+      "example": {
+        "lines": [
+          "New: 45°C, fan off (Experiment 1)",
+          "Between 40°C (15 mL) and 50°C (21 mL)",
+          "Prediction: about 18 mL"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Predicting results of new trials",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Find the experiment that varied the setting the new trial changes.",
+        "Between tested settings, predict between their results.",
+        "Beyond them, extend the trend; with two changes, combine both trends."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A new setting between two tested ones.",
+      "setup": {
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) Students left dishes of 100 mL of water out for 24 hours and measured how much evaporated. In Experiment 1, the fan was off and the room temperature was 20°C, 30°C, 40°C or 50°C. In Experiment 2, the room was 30°C and the fan was set to speed 0 (off), 1, 2 or 3."
+      },
+      "steps": [
+        {
+          "t": "Question: predict the water evaporated at 45°C with the fan off.",
+          "m": "Experiment 1 varies temperature"
+        },
+        {
+          "t": "Neighbors.",
+          "m": "40°C: 15 mL, 50°C: 21 mL"
+        },
+        {
+          "t": "The result lands between them.",
+          "m": "15 to 21 mL"
+        },
+        {
+          "t": "Halfway.",
+          "m": "About 18 mL"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A new trial that changes two things.",
+      "setup": {
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) Students left dishes of 100 mL of water out for 24 hours and measured how much evaporated. In Experiment 1, the fan was off and the room temperature was 20°C, 30°C, 40°C or 50°C. In Experiment 2, the room was 30°C and the fan was set to speed 0 (off), 1, 2 or 3."
+      },
+      "steps": [
+        {
+          "t": "Question: predict 40°C with fan speed 2.",
+          "m": "Neither experiment tested this"
+        },
+        {
+          "t": "Experiment 2: at 30°C, speed 2 gives 22 mL.",
+          "m": "Start there"
+        },
+        {
+          "t": "Experiment 1: warmer rooms evaporate more.",
+          "m": "40°C beats 30°C"
+        },
+        {
+          "t": "So the new trial should beat 22 mL.",
+          "m": "Prediction: more than 22 mL"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Predicting results of new trials: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Start from the closest tested trial: 30°C, speed 2, 22 mL.",
+        "Experiment 1 shows warmer rooms evaporate more water.",
+        "So 40°C with speed 2 should evaporate more than 22 mL."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s05-check-35"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s05-check-speed4"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s05-check-fix"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Predicting new trials check",
+      "skills": [
+        "ACT-SCI-U02-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Predicting new trials",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Which experiment",
+              "d": "the one that varied the setting you're changing"
+            },
+            {
+              "t": "Between",
+              "d": "result between the neighbors' results",
+              "ex": "45°C: 15 to 21 mL"
+            },
+            {
+              "t": "Beyond",
+              "d": "extend the trend"
+            },
+            {
+              "t": "Two changes",
+              "d": "combine both trends",
+              "ex": "40°C, speed 2: more than 22 mL"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s05-check-35",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "A new trial at 35°C with the fan off would most likely evaporate about:",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students left dishes of 100 mL of water out for 24 hours and measured how much evaporated. In Experiment 1, the fan was off and the room temperature was 20°C, 30°C, 40°C or 50°C. In Experiment 2, the room was 30°C and the fan was set to speed 0 (off), 1, 2 or 3.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Room temperature (°C)",
+          "Fan speed",
+          "Water evaporated in 24 h (mL)"
+        ],
+        "rows": [
+          [
+            "1",
+            "20",
+            "0",
+            "6"
+          ],
+          [
+            "1",
+            "30",
+            "0",
+            "10"
+          ],
+          [
+            "1",
+            "40",
+            "0",
+            "15"
+          ],
+          [
+            "1",
+            "50",
+            "0",
+            "21"
+          ],
+          [
+            "2",
+            "30",
+            "0",
+            "10"
+          ],
+          [
+            "2",
+            "30",
+            "1",
+            "16"
+          ],
+          [
+            "2",
+            "30",
+            "2",
+            "22"
+          ],
+          [
+            "2",
+            "30",
+            "3",
+            "28"
+          ]
+        ],
+        "caption": "Tables 1 and 2"
+      },
+      "explanation": "35°C is between 30°C (10 mL) and 40°C (15 mL), so about 12 mL.",
+      "choices": [
+        "9 mL",
+        "12 mL",
+        "16 mL",
+        "22 mL"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "interpolation_error",
+        "2": "wrong_row",
+        "3": "wrong_row"
+      },
+      "feedback": {
+        "0": "9 mL is below the 30°C result, 10 mL. 35°C is warmer.",
+        "2": "16 mL is the fan speed 1 result in Experiment 2.",
+        "3": "22 mL is the fan speed 2 result in Experiment 2."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s05-check-speed4",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "If the pattern in Experiment 2 continues, how many mL would evaporate at 30°C with the fan at speed 4?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students left dishes of 100 mL of water out for 24 hours and measured how much evaporated. In Experiment 1, the fan was off and the room temperature was 20°C, 30°C, 40°C or 50°C. In Experiment 2, the room was 30°C and the fan was set to speed 0 (off), 1, 2 or 3.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Room temperature (°C)",
+          "Fan speed",
+          "Water evaporated in 24 h (mL)"
+        ],
+        "rows": [
+          [
+            "1",
+            "20",
+            "0",
+            "6"
+          ],
+          [
+            "1",
+            "30",
+            "0",
+            "10"
+          ],
+          [
+            "1",
+            "40",
+            "0",
+            "15"
+          ],
+          [
+            "1",
+            "50",
+            "0",
+            "21"
+          ],
+          [
+            "2",
+            "30",
+            "0",
+            "10"
+          ],
+          [
+            "2",
+            "30",
+            "1",
+            "16"
+          ],
+          [
+            "2",
+            "30",
+            "2",
+            "22"
+          ],
+          [
+            "2",
+            "30",
+            "3",
+            "28"
+          ]
+        ],
+        "caption": "Tables 1 and 2"
+      },
+      "explanation": "Each fan step adds 6 mL: 10, 16, 22, 28. Speed 4: 28 + 6 = 34 mL.",
+      "spr_answers": [
+        "34"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s05-check-fix",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Tap the part that's wrong and fix it.",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students left dishes of 100 mL of water out for 24 hours and measured how much evaporated. In Experiment 1, the fan was off and the room temperature was 20°C, 30°C, 40°C or 50°C. In Experiment 2, the room was 30°C and the fan was set to speed 0 (off), 1, 2 or 3.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Room temperature (°C)",
+          "Fan speed",
+          "Water evaporated in 24 h (mL)"
+        ],
+        "rows": [
+          [
+            "1",
+            "20",
+            "0",
+            "6"
+          ],
+          [
+            "1",
+            "30",
+            "0",
+            "10"
+          ],
+          [
+            "1",
+            "40",
+            "0",
+            "15"
+          ],
+          [
+            "1",
+            "50",
+            "0",
+            "21"
+          ],
+          [
+            "2",
+            "30",
+            "0",
+            "10"
+          ],
+          [
+            "2",
+            "30",
+            "1",
+            "16"
+          ],
+          [
+            "2",
+            "30",
+            "2",
+            "22"
+          ],
+          [
+            "2",
+            "30",
+            "3",
+            "28"
+          ]
+        ],
+        "caption": "Tables 1 and 2"
+      },
+      "explanation": "45°C is between 40°C (15 mL) and 50°C (21 mL), so the result is between 15 and 21 mL.",
+      "data": {
+        "segments": [
+          "A new trial at 45°C with the fan off would most likely evaporate ",
+          "between 10 and 15 mL",
+          "."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "between 10 and 15 mL",
+            "between 15 and 21 mL",
+            "more than 21 mL"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "interpolation_error"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s05-mastery-60",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A new trial at 60°C with the fan off would most likely evaporate:",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students left dishes of 100 mL of water out for 24 hours and measured how much evaporated. In Experiment 1, the fan was off and the room temperature was 20°C, 30°C, 40°C or 50°C. In Experiment 2, the room was 30°C and the fan was set to speed 0 (off), 1, 2 or 3.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Room temperature (°C)",
+          "Fan speed",
+          "Water evaporated in 24 h (mL)"
+        ],
+        "rows": [
+          [
+            "1",
+            "20",
+            "0",
+            "6"
+          ],
+          [
+            "1",
+            "30",
+            "0",
+            "10"
+          ],
+          [
+            "1",
+            "40",
+            "0",
+            "15"
+          ],
+          [
+            "1",
+            "50",
+            "0",
+            "21"
+          ],
+          [
+            "2",
+            "30",
+            "0",
+            "10"
+          ],
+          [
+            "2",
+            "30",
+            "1",
+            "16"
+          ],
+          [
+            "2",
+            "30",
+            "2",
+            "22"
+          ],
+          [
+            "2",
+            "30",
+            "3",
+            "28"
+          ]
+        ],
+        "caption": "Tables 1 and 2"
+      },
+      "explanation": "The results rise 4, 5, then 6 mL per 10°C. Beyond 50°C the trend keeps rising, so more than 21 mL.",
+      "choices": [
+        "less than 15 mL",
+        "between 15 mL and 21 mL",
+        "about 21 mL",
+        "more than 21 mL"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "misread_trend",
+        "1": "interpolation_error",
+        "2": "wrong_row"
+      },
+      "feedback": {
+        "0": "Warmer rooms evaporate more, and 50°C already gave 21 mL.",
+        "1": "That's the range between 40°C and 50°C. 60°C is beyond 50°C.",
+        "2": "21 mL is the 50°C result. The trend is still rising."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s05-mastery-20fan",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "A new trial at 20°C with the fan at speed 2 would most likely evaporate:",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students left dishes of 100 mL of water out for 24 hours and measured how much evaporated. In Experiment 1, the fan was off and the room temperature was 20°C, 30°C, 40°C or 50°C. In Experiment 2, the room was 30°C and the fan was set to speed 0 (off), 1, 2 or 3.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Room temperature (°C)",
+          "Fan speed",
+          "Water evaporated in 24 h (mL)"
+        ],
+        "rows": [
+          [
+            "1",
+            "20",
+            "0",
+            "6"
+          ],
+          [
+            "1",
+            "30",
+            "0",
+            "10"
+          ],
+          [
+            "1",
+            "40",
+            "0",
+            "15"
+          ],
+          [
+            "1",
+            "50",
+            "0",
+            "21"
+          ],
+          [
+            "2",
+            "30",
+            "0",
+            "10"
+          ],
+          [
+            "2",
+            "30",
+            "1",
+            "16"
+          ],
+          [
+            "2",
+            "30",
+            "2",
+            "22"
+          ],
+          [
+            "2",
+            "30",
+            "3",
+            "28"
+          ]
+        ],
+        "caption": "Tables 1 and 2"
+      },
+      "explanation": "Compared with 30°C at speed 2 (22 mL), the cooler room lowers it. Compared with 20°C fan off (6 mL), the fan raises it.",
+      "choices": [
+        "less than 22 mL, but more than 6 mL",
+        "exactly 22 mL",
+        "more than 22 mL",
+        "6 mL"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "control_confusion",
+        "2": "misread_trend",
+        "3": "partial_data"
+      },
+      "feedback": {
+        "1": "22 mL was at 30°C. A cooler room changes the result.",
+        "2": "Experiment 1 shows cooler rooms evaporate less, not more.",
+        "3": "6 mL was at 20°C with the fan off. The fan adds evaporation."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s05-mastery-most",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which new trial would most likely evaporate the most water?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students left dishes of 100 mL of water out for 24 hours and measured how much evaporated. In Experiment 1, the fan was off and the room temperature was 20°C, 30°C, 40°C or 50°C. In Experiment 2, the room was 30°C and the fan was set to speed 0 (off), 1, 2 or 3.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Room temperature (°C)",
+          "Fan speed",
+          "Water evaporated in 24 h (mL)"
+        ],
+        "rows": [
+          [
+            "1",
+            "20",
+            "0",
+            "6"
+          ],
+          [
+            "1",
+            "30",
+            "0",
+            "10"
+          ],
+          [
+            "1",
+            "40",
+            "0",
+            "15"
+          ],
+          [
+            "1",
+            "50",
+            "0",
+            "21"
+          ],
+          [
+            "2",
+            "30",
+            "0",
+            "10"
+          ],
+          [
+            "2",
+            "30",
+            "1",
+            "16"
+          ],
+          [
+            "2",
+            "30",
+            "2",
+            "22"
+          ],
+          [
+            "2",
+            "30",
+            "3",
+            "28"
+          ]
+        ],
+        "caption": "Tables 1 and 2"
+      },
+      "explanation": "30°C at speed 3 already gave 28 mL, the most tested. A warmer room at the same speed should give even more.",
+      "choices": [
+        "20°C, fan off",
+        "50°C, fan off",
+        "30°C, fan speed 2",
+        "40°C, fan speed 3"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "misread_trend",
+        "1": "extreme_value",
+        "2": "wrong_row"
+      },
+      "feedback": {
+        "0": "20°C with the fan off evaporated the least of all.",
+        "1": "50°C is the hottest setting, but fan off gave only 21 mL.",
+        "2": "30°C at speed 2 gave 22 mL, less than speed 3."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s05-mastery-13",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "With the fan off, about what room temperature would evaporate 13 mL in 24 hours?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students left dishes of 100 mL of water out for 24 hours and measured how much evaporated. In Experiment 1, the fan was off and the room temperature was 20°C, 30°C, 40°C or 50°C. In Experiment 2, the room was 30°C and the fan was set to speed 0 (off), 1, 2 or 3.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Room temperature (°C)",
+          "Fan speed",
+          "Water evaporated in 24 h (mL)"
+        ],
+        "rows": [
+          [
+            "1",
+            "20",
+            "0",
+            "6"
+          ],
+          [
+            "1",
+            "30",
+            "0",
+            "10"
+          ],
+          [
+            "1",
+            "40",
+            "0",
+            "15"
+          ],
+          [
+            "1",
+            "50",
+            "0",
+            "21"
+          ],
+          [
+            "2",
+            "30",
+            "0",
+            "10"
+          ],
+          [
+            "2",
+            "30",
+            "1",
+            "16"
+          ],
+          [
+            "2",
+            "30",
+            "2",
+            "22"
+          ],
+          [
+            "2",
+            "30",
+            "3",
+            "28"
+          ]
+        ],
+        "caption": "Tables 1 and 2"
+      },
+      "explanation": "13 mL is between 10 mL (30°C) and 15 mL (40°C), so about 35°C.",
+      "choices": [
+        "25°C",
+        "35°C",
+        "45°C",
+        "55°C"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "interpolation_error",
+        "2": "interpolation_error",
+        "3": "interpolation_error"
+      },
+      "feedback": {
+        "0": "At 25°C the result would be between 6 and 10 mL.",
+        "2": "At 45°C the result would be between 15 and 21 mL.",
+        "3": "At 55°C the result would be above 21 mL."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s05-mastery-half",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "At 30°C, about how many mL would evaporate with the fan at speed 1.5 (halfway between speeds 1 and 2)?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students left dishes of 100 mL of water out for 24 hours and measured how much evaporated. In Experiment 1, the fan was off and the room temperature was 20°C, 30°C, 40°C or 50°C. In Experiment 2, the room was 30°C and the fan was set to speed 0 (off), 1, 2 or 3.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Room temperature (°C)",
+          "Fan speed",
+          "Water evaporated in 24 h (mL)"
+        ],
+        "rows": [
+          [
+            "1",
+            "20",
+            "0",
+            "6"
+          ],
+          [
+            "1",
+            "30",
+            "0",
+            "10"
+          ],
+          [
+            "1",
+            "40",
+            "0",
+            "15"
+          ],
+          [
+            "1",
+            "50",
+            "0",
+            "21"
+          ],
+          [
+            "2",
+            "30",
+            "0",
+            "10"
+          ],
+          [
+            "2",
+            "30",
+            "1",
+            "16"
+          ],
+          [
+            "2",
+            "30",
+            "2",
+            "22"
+          ],
+          [
+            "2",
+            "30",
+            "3",
+            "28"
+          ]
+        ],
+        "caption": "Tables 1 and 2"
+      },
+      "explanation": "Speed 1: 16 mL. Speed 2: 22 mL. Halfway: 19 mL.",
+      "spr_answers": [
+        "19"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "First step for any new trial",
+      "back": "Find the experiment that varied the setting it changes"
+    },
+    {
+      "front": "A setting between two tested ones",
+      "back": "Its result is between their results"
+    },
+    {
+      "front": "A new trial changes two variables",
+      "back": "Use each experiment's trend to see which way each change pushes it"
+    }
+  ]
+}

@@ -1,0 +1,718 @@
+{
+  "slug": "act-sci-independent-dependent-and-controlled-variables",
+  "title": "Independent, dependent and controlled variables",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U02",
+  "skill_ids": [
+    "ACT-SCI-U02-S02"
+  ],
+  "interactives": [
+    "new-experiment-designer"
+  ],
+  "videos": [
+    "ACT-SCI-U02-S02-EXP-01",
+    "ACT-SCI-U02-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Which variable actually changed?",
+      "code": "control_confusion",
+      "body": "A controlled variable shows up in every trial with the same value. Students often name it as the independent variable because it's mentioned so often.",
+      "wrong": [
+        {
+          "m": "Independent variable: water (250 mL a day)",
+          "note": "the same for every plant"
+        }
+      ],
+      "right": [
+        {
+          "m": "Independent: fertilizer, 0, 10, 20 mL"
+        },
+        {
+          "m": "Dependent: height after 3 weeks"
+        },
+        {
+          "m": "Controlled: water, pot size"
+        }
+      ],
+      "bad": 0,
+      "fix": [
+        "Independent: different on purpose between trials",
+        "Dependent: measured as the result",
+        "Controlled: the same in every trial"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Three jobs a variable can have.",
+      "body": [
+        "**Independent variable:** the one set differently in each trial, on purpose. It's usually the first column of a table and the x-axis of a graph.",
+        "**Dependent variable:** what's measured as the result. It responds to the independent variable.",
+        "**Controlled variables:** kept the same in every trial, so they can't explain the result.",
+        "In a study with two experiments, a variable can be controlled in one and independent in the other."
+      ],
+      "example": {
+        "lines": [
+          "Changed: fertilizer (independent)",
+          "Measured: height (dependent)",
+          "Same: water, pot (controlled)"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Independent, dependent and controlled variables",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "The independent variable is changed on purpose.",
+        "The dependent variable is measured as the result.",
+        "Controlled variables are kept the same in every trial."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Name each variable.",
+      "setup": {
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student grew bean plants with 0, 10 and 20 mL of liquid fertilizer per week. Every plant got 250 mL of water a day and grew in the same size pot. She measured each plant's height after 3 weeks."
+      },
+      "steps": [
+        {
+          "t": "What differs between plants on purpose?",
+          "m": "Fertilizer: 0, 10, 20 mL"
+        },
+        {
+          "t": "So the independent variable is fertilizer.",
+          "m": "Changed on purpose"
+        },
+        {
+          "t": "What's measured?",
+          "m": "Height after 3 weeks: dependent"
+        },
+        {
+          "t": "What stays the same?",
+          "m": "Water and pot size: controlled"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two experiments, two jobs.",
+      "setup": {
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) Experiment 1: Students poured 150 mL of 80°C water into identical glass cups and left them in rooms at 10°C, 20°C and 30°C. They measured the water temperature after 20 minutes. Experiment 2: In a room at 20°C, they poured 150 mL of 80°C water into cups made of foam, glass and metal and measured the water temperature after 20 minutes."
+      },
+      "steps": [
+        {
+          "t": "Question: what is the independent variable in Experiment 2?",
+          "m": "Look at what differs in Experiment 2"
+        },
+        {
+          "t": "Experiment 2 changes the cup.",
+          "m": "Foam, glass, metal"
+        },
+        {
+          "t": "Room temperature is 20°C for every cup.",
+          "m": "Controlled in Experiment 2"
+        },
+        {
+          "t": "But in Experiment 1, room temperature changed.",
+          "m": "Independent in Experiment 1"
+        },
+        {
+          "t": "Answer.",
+          "m": "Cup material is independent in Experiment 2 and controlled (all glass) in Experiment 1"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Independent and dependent variables: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "In Experiment 2 the cups differ and the room is 20°C for all.",
+        "So cup material is the independent variable there.",
+        "In Experiment 1, every cup was glass, so cup material was controlled."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s02-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s02-check-sugar"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s02-check-fix"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Variables check",
+      "skills": [
+        "ACT-SCI-U02-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Variables",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Independent",
+              "d": "changed on purpose; first column, x-axis",
+              "ex": "fertilizer amount"
+            },
+            {
+              "t": "Dependent",
+              "d": "measured as the result; y-axis",
+              "ex": "plant height"
+            },
+            {
+              "t": "Controlled",
+              "d": "the same in every trial",
+              "ex": "250 mL water a day"
+            },
+            {
+              "t": "Two experiments",
+              "d": "a variable can be controlled in one and independent in the other"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s02-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Match each part of the bean plant experiment to its role.",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student grew bean plants with 0, 10 and 20 mL of liquid fertilizer per week. Every plant got 250 mL of water a day and grew in the same size pot. She measured each plant's height after 3 weeks.",
+      "explanation": "Fertilizer is changed on purpose (independent), height is measured (dependent) and water is the same for every plant (controlled).",
+      "data": {
+        "left": [
+          "Fertilizer: 0, 10 or 20 mL per week",
+          "Plant height after 3 weeks",
+          "Water: 250 mL a day for every plant"
+        ],
+        "right": [
+          "Dependent variable",
+          "Controlled variable",
+          "Independent variable"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "trap": "control_confusion"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s02-check-sugar",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "In this experiment, the independent variable was the:",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students put 5 g of yeast and 100 mL of 35°C water into each of 4 bottles. They added 0, 5, 10 or 15 g of sugar to the bottles, stretched a balloon over each, and measured the balloon's circumference after 30 minutes.",
+      "explanation": "The sugar was 0, 5, 10 or 15 g, different on purpose in each bottle.",
+      "choices": [
+        "mass of yeast",
+        "temperature of the water",
+        "mass of sugar",
+        "balloon's circumference"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "control_confusion",
+        "1": "control_confusion",
+        "3": "control_confusion"
+      },
+      "feedback": {
+        "0": "Every bottle got 5 g of yeast, so yeast was controlled.",
+        "1": "Every bottle got 35°C water, so temperature was controlled.",
+        "3": "The circumference was measured, so it's the dependent variable."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s02-check-fix",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Tap the word that's wrong and fix it.",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students put 5 g of yeast and 100 mL of 35°C water into each of 4 bottles. They added 0, 5, 10 or 15 g of sugar to the bottles, stretched a balloon over each, and measured the balloon's circumference after 30 minutes.",
+      "explanation": "The circumference was measured as the result, so it's the dependent variable.",
+      "data": {
+        "segments": [
+          "In the yeast experiment, the balloon's circumference was the ",
+          "independent",
+          " variable."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            "independent",
+            "dependent",
+            "controlled"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "control_confusion"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s02-mastery-exp1",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "In Experiment 1, the independent variable was the:",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Experiment 1: Students poured 150 mL of 80°C water into identical glass cups and left them in rooms at 10°C, 20°C and 30°C. They measured the water temperature after 20 minutes. Experiment 2: In a room at 20°C, they poured 150 mL of 80°C water into cups made of foam, glass and metal and measured the water temperature after 20 minutes.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Room temperature (°C)",
+          "Cup",
+          "Water temperature after 20 min (°C)"
+        ],
+        "rows": [
+          [
+            "1",
+            "10",
+            "Glass",
+            "41"
+          ],
+          [
+            "1",
+            "20",
+            "Glass",
+            "47"
+          ],
+          [
+            "1",
+            "30",
+            "Glass",
+            "54"
+          ],
+          [
+            "2",
+            "20",
+            "Foam",
+            "66"
+          ],
+          [
+            "2",
+            "20",
+            "Glass",
+            "47"
+          ],
+          [
+            "2",
+            "20",
+            "Metal",
+            "39"
+          ]
+        ],
+        "caption": "Tables 1 and 2"
+      },
+      "explanation": "Experiment 1 put the cups in rooms at 10°C, 20°C and 30°C, so room temperature was changed on purpose.",
+      "choices": [
+        "cup material",
+        "starting water temperature",
+        "water temperature after 20 minutes",
+        "room temperature"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "control_confusion",
+        "1": "control_confusion",
+        "2": "control_confusion"
+      },
+      "feedback": {
+        "0": "Every cup in Experiment 1 was glass.",
+        "1": "The water always started at 80°C.",
+        "2": "That was measured, so it's the dependent variable."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s02-mastery-switch",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which variable was the independent variable in Experiment 2 but a controlled variable in Experiment 1?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Experiment 1: Students poured 150 mL of 80°C water into identical glass cups and left them in rooms at 10°C, 20°C and 30°C. They measured the water temperature after 20 minutes. Experiment 2: In a room at 20°C, they poured 150 mL of 80°C water into cups made of foam, glass and metal and measured the water temperature after 20 minutes.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Room temperature (°C)",
+          "Cup",
+          "Water temperature after 20 min (°C)"
+        ],
+        "rows": [
+          [
+            "1",
+            "10",
+            "Glass",
+            "41"
+          ],
+          [
+            "1",
+            "20",
+            "Glass",
+            "47"
+          ],
+          [
+            "1",
+            "30",
+            "Glass",
+            "54"
+          ],
+          [
+            "2",
+            "20",
+            "Foam",
+            "66"
+          ],
+          [
+            "2",
+            "20",
+            "Glass",
+            "47"
+          ],
+          [
+            "2",
+            "20",
+            "Metal",
+            "39"
+          ]
+        ],
+        "caption": "Tables 1 and 2"
+      },
+      "explanation": "Experiment 2 used foam, glass and metal cups. Experiment 1 used only glass cups, so cup material was controlled there.",
+      "choices": [
+        "Room temperature",
+        "Cup material",
+        "Starting water temperature",
+        "Water temperature after 20 minutes"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "control_confusion",
+        "2": "control_confusion",
+        "3": "control_confusion"
+      },
+      "feedback": {
+        "0": "That's the reverse: room temperature changed in Experiment 1 and was 20°C in Experiment 2.",
+        "2": "The water started at 80°C in both experiments, so it was controlled in both.",
+        "3": "That was measured in both experiments."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s02-mastery-both",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which variable was controlled in both experiments?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Experiment 1: Students poured 150 mL of 80°C water into identical glass cups and left them in rooms at 10°C, 20°C and 30°C. They measured the water temperature after 20 minutes. Experiment 2: In a room at 20°C, they poured 150 mL of 80°C water into cups made of foam, glass and metal and measured the water temperature after 20 minutes.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Room temperature (°C)",
+          "Cup",
+          "Water temperature after 20 min (°C)"
+        ],
+        "rows": [
+          [
+            "1",
+            "10",
+            "Glass",
+            "41"
+          ],
+          [
+            "1",
+            "20",
+            "Glass",
+            "47"
+          ],
+          [
+            "1",
+            "30",
+            "Glass",
+            "54"
+          ],
+          [
+            "2",
+            "20",
+            "Foam",
+            "66"
+          ],
+          [
+            "2",
+            "20",
+            "Glass",
+            "47"
+          ],
+          [
+            "2",
+            "20",
+            "Metal",
+            "39"
+          ]
+        ],
+        "caption": "Tables 1 and 2"
+      },
+      "explanation": "Every cup started with 80°C water in both experiments.",
+      "choices": [
+        "Room temperature",
+        "Cup material",
+        "Starting water temperature",
+        "Water temperature after 20 minutes"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "control_confusion",
+        "1": "control_confusion",
+        "3": "control_confusion"
+      },
+      "feedback": {
+        "0": "Room temperature changed in Experiment 1.",
+        "1": "Cup material changed in Experiment 2.",
+        "3": "That was the result in both experiments."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s02-mastery-dependent",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "In both experiments, the dependent variable was the:",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Experiment 1: Students poured 150 mL of 80°C water into identical glass cups and left them in rooms at 10°C, 20°C and 30°C. They measured the water temperature after 20 minutes. Experiment 2: In a room at 20°C, they poured 150 mL of 80°C water into cups made of foam, glass and metal and measured the water temperature after 20 minutes.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Room temperature (°C)",
+          "Cup",
+          "Water temperature after 20 min (°C)"
+        ],
+        "rows": [
+          [
+            "1",
+            "10",
+            "Glass",
+            "41"
+          ],
+          [
+            "1",
+            "20",
+            "Glass",
+            "47"
+          ],
+          [
+            "1",
+            "30",
+            "Glass",
+            "54"
+          ],
+          [
+            "2",
+            "20",
+            "Foam",
+            "66"
+          ],
+          [
+            "2",
+            "20",
+            "Glass",
+            "47"
+          ],
+          [
+            "2",
+            "20",
+            "Metal",
+            "39"
+          ]
+        ],
+        "caption": "Tables 1 and 2"
+      },
+      "explanation": "The result recorded in both experiments was the water temperature after 20 minutes.",
+      "choices": [
+        "water temperature after 20 minutes",
+        "room temperature",
+        "cup material",
+        "volume of water"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "control_confusion",
+        "2": "control_confusion",
+        "3": "control_confusion"
+      },
+      "feedback": {
+        "1": "Room temperature was set, not measured.",
+        "2": "Cup material was set, not measured.",
+        "3": "Every cup held 150 mL."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s02-mastery-volume",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Suppose that in Experiment 2 the metal cup had held 300 mL of water instead of 150 mL. Why couldn't the students then say the metal cup alone caused its result?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U02-S04"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Experiment 1: Students poured 150 mL of 80°C water into identical glass cups and left them in rooms at 10°C, 20°C and 30°C. They measured the water temperature after 20 minutes. Experiment 2: In a room at 20°C, they poured 150 mL of 80°C water into cups made of foam, glass and metal and measured the water temperature after 20 minutes.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Room temperature (°C)",
+          "Cup",
+          "Water temperature after 20 min (°C)"
+        ],
+        "rows": [
+          [
+            "1",
+            "10",
+            "Glass",
+            "41"
+          ],
+          [
+            "1",
+            "20",
+            "Glass",
+            "47"
+          ],
+          [
+            "1",
+            "30",
+            "Glass",
+            "54"
+          ],
+          [
+            "2",
+            "20",
+            "Foam",
+            "66"
+          ],
+          [
+            "2",
+            "20",
+            "Glass",
+            "47"
+          ],
+          [
+            "2",
+            "20",
+            "Metal",
+            "39"
+          ]
+        ],
+        "caption": "Tables 1 and 2"
+      },
+      "explanation": "Volume was a controlled variable. If it changed for the metal cup only, the volume could explain part of the result.",
+      "choices": [
+        "The cup material would no longer change.",
+        "The room temperature would no longer be controlled.",
+        "The water temperature after 20 minutes wouldn't be measured.",
+        "The volume of water would no longer be the same in every cup."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "control_confusion",
+        "1": "control_confusion",
+        "2": "control_confusion"
+      },
+      "feedback": {
+        "0": "The cups would still be foam, glass and metal.",
+        "1": "The room would still be 20°C.",
+        "2": "The result would still be measured."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Independent variable",
+      "back": "The one the experimenter sets differently in each trial"
+    },
+    {
+      "front": "Dependent variable",
+      "back": "What's measured as the result"
+    },
+    {
+      "front": "Controlled variable",
+      "back": "Kept the same in every trial so it can't explain the result"
+    },
+    {
+      "front": "Where's the independent variable on a graph?",
+      "back": "Usually the x-axis"
+    }
+  ]
+}
