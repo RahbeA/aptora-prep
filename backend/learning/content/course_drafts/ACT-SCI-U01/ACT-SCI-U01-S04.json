@@ -1,0 +1,692 @@
+{
+  "slug": "act-sci-interpolation",
+  "title": "Interpolation",
+  "minutes": 14,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U01",
+  "skill_ids": [
+    "ACT-SCI-U01-S04"
+  ],
+  "interactives": [
+    "new-figure-reader"
+  ],
+  "videos": [
+    "ACT-SCI-U01-S04-EXP-01",
+    "ACT-SCI-U01-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Pick the two rows that surround the value.",
+      "code": "interpolation_error",
+      "body": "To estimate between tested values, use the two neighbors on either side. Using the wrong pair puts the answer outside the right interval.",
+      "wrong": [
+        {
+          "m": "35 kg is between 30 kg and 40 kg"
+        },
+        {
+          "m": "So about 30 N",
+          "note": "that's past the 40 kg value, 26 N"
+        }
+      ],
+      "right": [
+        {
+          "m": "30 kg: 18 N, 40 kg: 26 N"
+        },
+        {
+          "m": "So about 22 N, between 18 and 26"
+        }
+      ],
+      "bad": 1,
+      "fix": [
+        "Find the two tested values on either side",
+        "Read their results",
+        "Your answer must land between them"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Between two rows means between their results.",
+      "body": [
+        "Interpolating is estimating a value **between** tested points.",
+        "Find the two neighbors that surround the new condition. The answer is between their results.",
+        "If the new condition is halfway between and the pattern is steady, the answer is about halfway too. If the pattern curves, it's still between the neighbors, just not exactly halfway."
+      ],
+      "example": {
+        "lines": [
+          "25 g is halfway between 20 g and 30 g",
+          "Depth: halfway between 3.0 and 4.5 cm",
+          "About 3.75 cm"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Interpolation",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U01-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Find the two tested values that surround the new one.",
+        "The answer is between their results.",
+        "Halfway in a steady pattern means about halfway in the results."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A steady pattern.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Sand in a toy boat (g)",
+            "Depth the boat sits in water (cm)"
+          ],
+          "rows": [
+            [
+              "10",
+              "1.5"
+            ],
+            [
+              "20",
+              "3.0"
+            ],
+            [
+              "30",
+              "4.5"
+            ],
+            [
+              "40",
+              "6.0"
+            ]
+          ],
+          "caption": "Table 1"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: estimate how deep the boat sits with 25 g of sand.",
+          "m": "25 g isn't in the table"
+        },
+        {
+          "t": "Neighbors.",
+          "m": "20 g (3.0 cm) and 30 g (4.5 cm)"
+        },
+        {
+          "t": "The pattern is steady.",
+          "m": "Each 10 g adds 1.5 cm"
+        },
+        {
+          "t": "25 g is halfway, so the depth is halfway.",
+          "m": "About 3.75 cm"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A curving pattern.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Time (min)",
+            "Height of foam on a drink (mm)"
+          ],
+          "rows": [
+            [
+              "0",
+              "90"
+            ],
+            [
+              "4",
+              "66"
+            ],
+            [
+              "8",
+              "50"
+            ],
+            [
+              "12",
+              "40"
+            ]
+          ],
+          "caption": "Table 1"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: the foam height at 6 min was most likely: 45 mm, 57 mm, 70 mm or 85 mm?",
+          "m": "6 min isn't in the table"
+        },
+        {
+          "t": "Neighbors.",
+          "m": "4 min (66 mm) and 8 min (50 mm)"
+        },
+        {
+          "t": "The answer must be between 50 mm and 66 mm.",
+          "m": "45, 70 and 85 mm are out"
+        },
+        {
+          "t": "Only one choice is left inside that range.",
+          "m": "57 mm"
+        },
+        {
+          "t": "Check the shape: the drops shrink (24, 16, 10 mm), so the curve bends.",
+          "m": "Close to halfway, a little below 58 mm"
+        },
+        {
+          "t": "Answer.",
+          "m": "57 mm"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Interpolation: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U01-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "6 min sits between the 4 min and 8 min rows.",
+        "So the foam height is between 66 mm and 50 mm.",
+        "57 mm is the only choice inside that range."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s04-check-solubility"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s04-check-current"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s04-check-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Interpolation check",
+      "skills": [
+        "ACT-SCI-U01-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Interpolation",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Neighbors",
+              "d": "the two tested values on either side of the new one"
+            },
+            {
+              "t": "Between",
+              "d": "the answer lands between their results",
+              "ex": "35°C: between 18 and 26 mL"
+            },
+            {
+              "t": "Halfway",
+              "d": "in a steady pattern, halfway in x is about halfway in y"
+            },
+            {
+              "t": "Curves",
+              "d": "still between the neighbors, maybe not halfway"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s04-check-solubility",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Based on Table 1, the solubility at 50°C was most likely:",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Temperature (°C)",
+          "Solubility (g per 100 g of water)"
+        ],
+        "rows": [
+          [
+            "20",
+            "32"
+          ],
+          [
+            "40",
+            "64"
+          ],
+          [
+            "60",
+            "110"
+          ],
+          [
+            "80",
+            "169"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "50°C is between 40°C and 60°C, so the solubility is between 64 g and 110 g.",
+      "choices": [
+        "less than 32 g",
+        "between 32 g and 64 g",
+        "between 64 g and 110 g",
+        "between 110 g and 169 g"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "interpolation_error",
+        "1": "interpolation_error",
+        "3": "interpolation_error"
+      },
+      "feedback": {
+        "0": "Solubility rises with temperature, so 50°C is above the 20°C value.",
+        "1": "Those are the 20°C and 40°C values. 50°C is past 40°C.",
+        "3": "Those are the 60°C and 80°C values. 50°C comes before 60°C."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s04-check-current",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Based on Table 1, what would the current be, in mA, at 5 V?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Voltage (V)",
+          "Current (mA)"
+        ],
+        "rows": [
+          [
+            "2",
+            "10"
+          ],
+          [
+            "4",
+            "20"
+          ],
+          [
+            "6",
+            "30"
+          ],
+          [
+            "8",
+            "40"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "5 V is halfway between 4 V (20 mA) and 6 V (30 mA). The pattern is steady, so the current is 25 mA.",
+      "spr_answers": [
+        "25"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s04-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A student estimated the pulling force needed for a 35 kg load. Which step has the mistake?",
+      "secondary_skill_ids": [],
+      "explanation": "The first three steps are right. 30 N is above 26 N, so it's outside the interval. About 22 N fits.",
+      "data": {
+        "setup": {
+          "table": {
+            "headers": [
+              "Load on a sled (kg)",
+              "Pulling force needed (N)"
+            ],
+            "rows": [
+              [
+                "20",
+                "12"
+              ],
+              [
+                "30",
+                "18"
+              ],
+              [
+                "40",
+                "26"
+              ],
+              [
+                "50",
+                "36"
+              ]
+            ],
+            "caption": "Table 1"
+          }
+        },
+        "steps": [
+          {
+            "t": "Find the neighbors of 35 kg.",
+            "m": "30 kg and 40 kg"
+          },
+          {
+            "t": "Read their results.",
+            "m": "18 N and 26 N"
+          },
+          {
+            "t": "The answer must be between them.",
+            "m": "Between 18 and 26 N"
+          },
+          {
+            "t": "Estimate.",
+            "m": "About 30 N"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 3,
+        "fix": "About 22 N, between 18 and 26 N",
+        "trap": "interpolation_error"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s04-mastery-pressure",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Based on Table 1, the pressure at a depth of 125 m is closest to:",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Depth (m)",
+          "Pressure (atm)"
+        ],
+        "rows": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "50",
+            "6"
+          ],
+          [
+            "100",
+            "11"
+          ],
+          [
+            "150",
+            "16"
+          ],
+          [
+            "200",
+            "21"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "125 m is halfway between 100 m (11 atm) and 150 m (16 atm). The pattern is steady, so about 13.5 atm.",
+      "choices": [
+        "11.0 atm",
+        "12.5 atm",
+        "13.5 atm",
+        "16.0 atm"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_row",
+        "1": "interpolation_error",
+        "3": "wrong_row"
+      },
+      "feedback": {
+        "0": "11.0 atm is the value at 100 m.",
+        "1": "Halfway between 11 and 16 is 13.5, not 12.5.",
+        "3": "16.0 atm is the value at 150 m."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s04-mastery-planting",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Based on Figure 1, the number of seedlings that came up from a planting depth of 4 cm was most likely:",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Planting depth (cm)",
+          "Seedlings that came up (out of 50)"
+        ],
+        "rows": [
+          [
+            "1",
+            "5"
+          ],
+          [
+            "3",
+            "20"
+          ],
+          [
+            "5",
+            "40"
+          ],
+          [
+            "7",
+            "22"
+          ]
+        ],
+        "caption": "Figure 1 (plotted points)"
+      },
+      "explanation": "4 cm is between 3 cm (20 seedlings) and 5 cm (40 seedlings). Only 30 is in that range.",
+      "choices": [
+        "12",
+        "30",
+        "45",
+        "50"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "interpolation_error",
+        "2": "interpolation_error",
+        "3": "interpolation_error"
+      },
+      "feedback": {
+        "0": "12 is between the 1 cm and 3 cm values. 4 cm is past 3 cm.",
+        "2": "45 is above the 5 cm value, 40. 4 cm is between 3 cm and 5 cm.",
+        "3": "50 is every seed, above every plotted value."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s04-mastery-pad",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Based on Table 1, a pad that keeps an egg safe from drops of up to 72 cm was most likely between:",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Foam pad thickness (cm)",
+          "Highest safe drop for an egg (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "46"
+          ],
+          [
+            "2",
+            "60"
+          ],
+          [
+            "3",
+            "84"
+          ],
+          [
+            "4",
+            "120"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "72 cm is between 60 cm (2 cm pad) and 84 cm (3 cm pad), so the pad was between 2 cm and 3 cm thick.",
+      "choices": [
+        "1 cm and 2 cm thick",
+        "2 cm and 3 cm thick",
+        "3 cm and 4 cm thick",
+        "4 cm and 5 cm thick"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "interpolation_error",
+        "2": "interpolation_error",
+        "3": "interpolation_error"
+      },
+      "feedback": {
+        "0": "Pads from 1 cm to 2 cm thick protect up to 46 to 60 cm. 72 cm is higher than that.",
+        "2": "Pads from 3 cm to 4 cm thick protect up to 84 to 120 cm. 72 cm is lower than that.",
+        "3": "Pads past 4 cm would protect above 120 cm."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s04-mastery-fog",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Based on Table 1, the number of foggy mornings per month 100 km inland was most likely closest to:",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Distance inland from the coast (km)",
+          "Foggy mornings per month"
+        ],
+        "rows": [
+          [
+            "0",
+            "15"
+          ],
+          [
+            "50",
+            "12"
+          ],
+          [
+            "150",
+            "6"
+          ],
+          [
+            "300",
+            "0"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "The rows skip: 50 km then 150 km. 100 km is halfway between them, so the count is about halfway between 12 and 6: 9.",
+      "choices": [
+        "3",
+        "9",
+        "12",
+        "13.5"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "interpolation_error",
+        "2": "wrong_row",
+        "3": "interpolation_error"
+      },
+      "feedback": {
+        "0": "3 is below the 150 km value, 6.",
+        "2": "12 is the value at 50 km.",
+        "3": "13.5 is between the 0 km and 50 km values. 100 km is past 50 km."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s04-mastery-absorbance",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Based on Table 1, what dye concentration, in %, would give an absorbance of 0.25?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Dye concentration (%)",
+          "Absorbance"
+        ],
+        "rows": [
+          [
+            "2",
+            "0.10"
+          ],
+          [
+            "4",
+            "0.20"
+          ],
+          [
+            "6",
+            "0.30"
+          ],
+          [
+            "8",
+            "0.40"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "0.25 is halfway between 0.20 (4%) and 0.30 (6%). The pattern is steady, so 5%.",
+      "spr_answers": [
+        "5"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Interpolation",
+      "back": "Estimating a value between tested points"
+    },
+    {
+      "front": "First step",
+      "back": "Find the two tested values on either side of the new one"
+    },
+    {
+      "front": "Quick check on any estimate",
+      "back": "It must land between the two neighbors' results"
+    },
+    {
+      "front": "Steady pattern, halfway point",
+      "back": "The result is about halfway too",
+      "example": "25 g of sand: halfway between 3.0 and 4.5 cm"
+    }
+  ]
+}
