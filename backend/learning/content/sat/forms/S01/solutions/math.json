@@ -1,0 +1,967 @@
+{
+  "form": "S01",
+  "section": "math",
+  "questions": [
+    {
+      "id": "S01-M1-01",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Multiply both sides by 3: x + 7 = 33, so x = 26."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Test 26: (26+7)/3 = 33/3 = 11. Check."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M1-02",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "2 hours is 8 fifteen-minute intervals, and 8 x 36 = 288."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "2 hours is 8 fifteen-minute periods, so 8 x 36 = 288 bagels."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M1-03",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "A(3) = 640(0.125) = 80."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "A(3) = 640(0.5)^3 = 640/8 = 80."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M1-04",
+      "key": [
+        "80"
+      ],
+      "solver_a": {
+        "answer": "80",
+        "work": "Intercepts are (20, 0) and (0, 8), so the area is (1/2)(20)(8) = 80."
+      },
+      "solver_b": {
+        "answer": "80",
+        "work": "Plugging in y = 0 gives x = 20 and plugging in x = 0 gives y = 8, so the triangle has legs 20 and 8. Half of 20 times 8 is 80. As a check, the point (20, 0) works since 2 times 20 is 40."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M1-05",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "6a - 8b - 5a + 10b = a + 2b. Choice a - 18b comes from mishandling the sign on -5(-2b)."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "6a - 8b - 5a + 10b = a + 2b. Choice a - 18b comes from forgetting that -5 times -2b is +10b."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M1-06",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Base area is 24 x 15 = 360 sq in, and 1,800/360 = 5 inches."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Base area is 24 x 15 = 360 square inches, so the rise is 1800/360 = 5 inches."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M1-07",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "150x + 90(5) = 1,800 gives 150x = 1,350, so x = 9."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Raisins give 90*5 = 450 calories, leaving 1,350, and 1,350/150 = 9 ounces of peanuts. Check: 150*9 + 450 = 1,800."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M1-08",
+      "key": [
+        "23"
+      ],
+      "solver_a": {
+        "answer": "23",
+        "work": "Square both sides: (x + 1/x)^2 = x^2 + 2 + 1/x^2 = 25, so x^2 + 1/x^2 = 23."
+      },
+      "solver_b": {
+        "answer": "23",
+        "work": "Squaring gives x^2 + 2 + 1/x^2 = 25, so x^2 + 1/x^2 = 23. Numeric check with x = (5+sqrt21)/2 gives about 23."
+      },
+      "agree": true,
+      "notes": "Rewritten after the first full solve because it overlapped another form; both answers here come from two fresh blind solvers of the new version. Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M1-09",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "15 - 0.4t = 3.8 gives 0.4t = 11.2, so t = 28."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Test 28: 15 - 0.4(28) = 15 - 11.2 = 3.8. Check."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M1-10",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "A = B + 40 and A + 15 = 3(B - 15). Then B + 55 = 3B - 45, so B = 50 and A = 90. Choice 50 is tank B, not tank A."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "A = B + 40 and A + 15 = 3(B - 15), so B + 55 = 3B - 45, B = 50 and A = 90. Check: 105 = 3(35). Choice 105 is tank A after the move."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M1-11",
+      "key": [
+        "7"
+      ],
+      "solver_a": {
+        "answer": "7",
+        "work": "Sorted, the $20 values occupy positions 5 through 11, and there are 14 + n students. With n = 7, the total is 21 and the median is the 11th value, $20. With n = 8, the total is 22 and the median averages the 11th ($20) and 12th ($30) values, giving $25. So the greatest n is 7."
+      },
+      "solver_b": {
+        "answer": "7",
+        "work": "There are 14 + n students; the $20 values fill positions 5 through 11. With n = 7 there are 21 students and the median is the 11th value, $20. With n = 8 there are 22 and the median averages the 11th and 12th values, (20 + 30)/2 = 25."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M1-12",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "The equation factors as (x^2 - 4)(x^2 - 9) = 0, so x = +/-2 or +/-3, and the greatest is 3. Choice 9 is x^2, not x."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Factor as (x^2 - 9)(x^2 - 4) = 0, so x = ±3 or ±2; the greatest is 3. Choice 9 is the value of x^2, not x."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M1-13",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The panel is the hypotenuse (1.7) and the adjacent side is 1.5, so the opposite side is 0.8. Then sin(theta) = 0.8/1.7 = 8/17. Choice 15/17 is cos(theta)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "The panel is the hypotenuse (1.7) and the roof distance is the adjacent side (1.5), so the opposite side is sqrt(1.7^2 - 1.5^2) = 0.8, and sin θ = 0.8/1.7 = 8/17. 15/17 is cos θ."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M1-14",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Hikers who bought a map: 0.45 x 120 = 54. Non-hikers who bought one: 0.25 x 80 = 20. So P = 20/74 = 10/37. Choice 1/4 is the share of non-hikers who bought a map, which is the reverse conditional."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Map buyers: 0.45(120) = 54 hikers and 0.25(80) = 20 non-hikers, 74 total. P = 20/74 = 10/37. 27/37 is the probability for hikers."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M1-15",
+      "key": [
+        "24"
+      ],
+      "solver_a": {
+        "answer": "24",
+        "work": "To be sure, use the worst case of 380 kWh per panel: 9,000/380 = 23.7, which rounds up to 24."
+      },
+      "solver_b": {
+        "answer": "24",
+        "work": "To be sure, use the worst case of 380 kWh each: 9000/380 ≈ 23.7, so 24 panels. Using 450 would give 20, which is not guaranteed."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M1-16",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Photos leave 65% unused: 0.65 x 128 = 83.2 GB. Apps use 40% of that: 33.28 GB. Choice 51.2 is 40% of the full 128 GB."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Photos leave 65% of 128 = 83.2 GB; apps use 40% of that, 0.4(83.2) = 33.28 GB. 51.2 is 40% of all storage."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M1-17",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "C/8 - C/12 = C/24 = 15, so C = 360 and each of 12 hikers pays $30. Choice $360 is the total cost."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "C/8 - C/12 = 15 gives C/24 = 15, so C = 360 and each of 12 pays 360/12 = $30."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M1-18",
+      "key": [
+        "60"
+      ],
+      "solver_a": {
+        "answer": "60",
+        "work": "Sector area = (1/2)(r)(arc length) = (1/2)(12)(10pi) = 60pi, so k = 60."
+      },
+      "solver_b": {
+        "answer": "60",
+        "work": "Sector area = (1/2)(r)(arc length) = (1/2)(12)(10pi) = 60pi. Equivalently the arc is 10pi/24pi = 5/12 of the circle, and 5/12 of 144pi is 60pi."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M1-19",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "The numerator is 4(x + 1) - 3(x - 2) = x + 10, and the denominator is (x - 2)(x + 1) = x^2 - x - 2. Choice (x + 10)/(x^2 - 2) multiplies the denominators wrong."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Numerator 4(x + 1) - 3(x - 2) = x + 10, denominator (x - 2)(x + 1) = x^2 - x - 2. Choice 7x + 10 comes from adding instead of subtracting 3x."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M1-20",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Adding the two equations gives 8p + 8c = 152, so p + c = 19. Choices 12 and 7 are the separate prices."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Adding the equations gives 8p + 8c = 152, so p + c = 19."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M1-21",
+      "key": [
+        "320"
+      ],
+      "solver_a": {
+        "answer": "320",
+        "work": "f(4)/f(1) = b^3 = 1/8, so b = 1/2 and a = 80. Then f(-2) = 80(2^2) = 320."
+      },
+      "solver_b": {
+        "answer": "320",
+        "work": "f(4)/f(1) = b^3 = 1/8, so b = 1/2 and a = 80. Then f(-2) = 80*4 = 320; check: halving from 320 gives 160, 80, 40 = f(1)."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M1-22",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Multiplying by x(x - 3) gives x^2 = 9, so x = +/-3. But x = 3 makes the denominators zero, so it is extraneous and only -3 works."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Since x^2 - 3x = x(x - 3), multiplying through gives x^2 = 9, so x = ±3; x = 3 makes the denominators zero, leaving -3 only."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2E-01",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "12r = 81 - 9 = 72, so r = 6."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Test 6: 12*6 + 9 = 81. The non-integer choices can't be numbers of full rows."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2E-02",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Excess is 1380 - 1200 = 180, and 180/1200 = 0.15 = 15%. 115% is the collected amount as a percent of the goal, not the excess."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Excess is 180 pounds; 180/1200 = 0.15 = 15%. 115% is the ratio of collected to goal, not the excess."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2E-03",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "x(x + 4) + 3x = x^2 + 4x + 3x = x^2 + 7x."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "x(x+4) + 3x = x^2 + 7x. Check at x = 1: 5 + 3 = 8 = 1 + 7."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2E-04",
+      "key": [
+        "75"
+      ],
+      "solver_a": {
+        "answer": "75",
+        "work": "Angle R = 110 - 20 = 90. Angles of a quadrilateral sum to 360, so S = 360 - 85 - 110 - 90 = 75."
+      },
+      "solver_b": {
+        "answer": "75",
+        "work": "Angle R = 90, and the angles sum to 360, so S = 360 - 85 - 110 - 90 = 75."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2E-05",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "120 - 8d = 40 gives 8d = 80, so d = 10."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "The barrel must lose 80 gallons at 8 per day, so 10 days. Check: 120 - 80 = 40."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2E-06",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "h(4) = 0.5(16) + 12 = 8 + 12 = 20."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "h(4) = 0.5(16) + 12 = 20. Choice C (16) would come from 0.5*4*2 + 12, a mistake in squaring."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2E-07",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Radius 3, so V = pi(9)(1.2) = 10.8pi, about 33.93, which rounds to 34. Using diameter as radius would give 136."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Radius 3, so V = π(3²)(1.2) = 10.8π ≈ 33.9, which rounds to 34. 136 uses the diameter as the radius."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2E-08",
+      "key": [
+        "22"
+      ],
+      "solver_a": {
+        "answer": "22",
+        "work": "c + d = 36 and c + 6 = 2d. Substituting d = 36 - c gives c + 6 = 72 - 2c, so c = 22 (dogs 14; 28 = 2 x 14 checks)."
+      },
+      "solver_b": {
+        "answer": "22",
+        "work": "c + d = 36 and c + 6 = 2d. Substituting c = 36 - d gives 42 - d = 2d, so d = 14 and c = 22."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2E-09",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "New side is sqrt(196) = 14, so the old side is 14 - 3 = 11."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "New side = √196 = 14, so the old side is 14 - 3 = 11. 14 is the new side, not the old."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2E-10",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Changing the largest value 33 to 61 keeps it the largest, so the median (26) is unchanged, while the sum rises by 28, so the mean increases."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Changing the largest value from 33 to 61 raises the sum, so the mean increases; the middle (4th) value is still 26, so the median stays the same."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2E-11",
+      "key": [
+        "48"
+      ],
+      "solver_a": {
+        "answer": "48",
+        "work": "(x^2 + 12x + 36) - (x^2 - 4x + 4) = 16x + 32, so a + b = 16 + 32 = 48."
+      },
+      "solver_b": {
+        "answer": "48",
+        "work": "Difference of squares: [(x+6)-(x-2)][(x+6)+(x-2)] = 8(2x+4) = 16x + 32, so a + b = 16 + 32 = 48."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2E-12",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "25d + 80 < 35d gives 80 < 10d, so d > 8."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "25d + 80 < 35d gives 80 < 10d, so d > 8. d < 8 reverses the inequality."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2E-13",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "400b^2 = 625 gives b^2 = 1.5625, b = 1.25, so F(t) = 400(1.25)^t. 1.5625 is the two-month factor, not the monthly one."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Two months multiply by 625/400 = 1.5625, so the monthly factor is sqrt(1.5625) = 1.25 and the start is 400. Check: 400*1.25^2 = 625. B uses the two-month factor per month."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2E-14",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Length = sqrt(7^2 + 9^2) = sqrt(130). 130 forgets the square root."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Length = √(7² + 9²) = √(49 + 81) = √130."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2E-15",
+      "key": [
+        "2.5",
+        "5/2"
+      ],
+      "solver_a": {
+        "answer": "5/2",
+        "work": "Combined rate is 25 + 35 = 60 pages per minute, so 9,000 / 60 = 150 minutes, which is 150 / 60 = 2.5 hours (5/2)."
+      },
+      "solver_b": {
+        "answer": "2.5",
+        "work": "Together they print 60 pages per minute, which is 3,600 per hour, so 9,000/3,600 = 2.5 hours (150 minutes)."
+      },
+      "agree": true,
+      "notes": "Rewritten after the first full solve for originality; both answers here come from two fresh blind solvers of the new version. Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2E-16",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "(2x + 5)(3x - 4) = 6x^2 - 8x + 15x - 20 = 6x^2 + 7x - 20, so the length is 3x - 4. 3x + 4 would give -7x in the middle term."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Multiply back: (2x+5)(3x-4) = 6x^2 - 8x + 15x - 20 = 6x^2 + 7x - 20. A (3x+4) gives +23x and +20, so it fails."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2E-17",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "5g + 3(g + 18) = 294 gives 8g + 54 = 294, so g = 30."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Test 30: 5(30) + 3(48) = 150 + 144 = 294. Check."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2E-18",
+      "key": [
+        "9"
+      ],
+      "solver_a": {
+        "answer": "9",
+        "work": "w(w + 5) = 126 gives w^2 + 5w - 126 = 0 = (w + 14)(w - 9), so w = 9 (9 x 14 = 126)."
+      },
+      "solver_b": {
+        "answer": "9",
+        "work": "Factor pairs of 126 differing by 5: 9 and 14. So width 9, length 14."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2E-19",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Edge means (x - 4)^2 + (y + 2)^2 = 25. For (7, 2): 9 + 16 = 25. (9, 3) gives 25 + 25 = 50, outside."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Edge means equality: (7 - 4)² + (2 + 2)² = 9 + 16 = 25. The other points give 89, 625 and 50."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2E-20",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "From the table, slope of l is (5 - 9)/(3 - 0) = -4/3, so k has slope -4/3. Through (-3, 6): y - 6 = -(4/3)(x + 3), giving y = -(4/3)x + 2. Choice A has the right slope but l's intercept, and (-3, 6) does not satisfy it (4 + 9 = 13)."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Slope of line l is (5 - 9)/(3 - 0) = -4/3, so line k also has slope -4/3. Using (-3, 6): 6 = (-4/3)(-3) + b = 4 + b, so b = 2, giving y = -(4/3)x + 2. Choice A has the right slope but is line l itself (intercept 9)."
+      },
+      "agree": true,
+      "notes": "Rewritten after the first full solve for originality; both answers here come from two fresh blind solvers of the new version."
+    },
+    {
+      "id": "S01-M2E-21",
+      "key": [
+        "-13"
+      ],
+      "solver_a": {
+        "answer": "-13",
+        "work": "f(x) = a(x + 3)(x - 11); f(0) = -33a = -33 so a = 1. f(10) = (13)(-1) = -13."
+      },
+      "solver_b": {
+        "answer": "-13",
+        "work": "Writing f(x) = a(x + 3)(x - 11), at x = 0 this gives -33a, and that must equal -33, so a = 1. Then f(10) = 13 times -1 = -13. That makes sense because 10 lies between the roots, where this upward-opening parabola is below the x-axis."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2E-22",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Sorted equals half: N/3 + 80 = N/2, so N/6 = 80 and N = 480. Check: 160 + 80 = 240 = half of 480."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Sorted = N/3 + 80 = N/2 (half unsorted), so 80 = N/6 and N = 480. 240 is the number sorted, not collected."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2H-01",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Rate is (82-55)/(30-12) = 1.5% per minute. From 82% at 12 min, dropping 72 more points takes 48 min, so 12+48 = 60. Choice 48 is the time after the 12-minute mark, not after takeoff."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "The charge drops 27 points in 18 minutes, 1.5 per minute. From 82% at 12 min, losing 72 more points takes 48 minutes, so t = 60. Choice B (48) is the elapsed time after minute 12, not time after takeoff."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2H-02",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "(4x²-9)/(2x+3) = 2x-3, and (2x-3)-(x-5) = x+2. Choice x-8 comes from not distributing the minus sign."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "(4x^2-9)/(2x+3) = 2x - 3, and 2x - 3 - x + 5 = x + 2. Check at x = 0: -9/3 + 5 = 2."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2H-03",
+      "key": [
+        "53"
+      ],
+      "solver_a": {
+        "answer": "53",
+        "work": "6n-10-n-4 = 3n+6 gives 5n-14 = 3n+6, so n = 10 and 6n-7 = 53."
+      },
+      "solver_b": {
+        "answer": "53",
+        "work": "6n-10-n-4 = 5n-14 = 3n+6, so 2n = 20 and n = 10. Then 6n-7 = 53."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2H-04",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Slope of line l is (1-7)/(6+2) = -3/4, so line l is 3x+4y = 22, or 6x+8y = 44. For no solution, ax+8y = 20 must be parallel with a different constant, so a = 6. Choice -6 gets the slope sign wrong."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Line l has slope (1-7)/(6+2) = -3/4, i.e. 6x+8y = 44. For no solution, ax+8y=20 must be parallel: -a/8 = -3/4, so a = 6, and 20 ≠ 44 so the lines are distinct."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2H-05",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "The predicted time was 139+4 = 143, so 182-0.5x = 143 and x = 78. Choice 86 comes from using 135 as the predicted time."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Predicted time is 139+4 = 143, so 182-0.5x = 143 gives x = 78. Choice 86 uses 135 (subtracting 4 instead of adding)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2H-06",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Over 2 hours the factor is 1280/2000 = 0.64, so the hourly factor is 0.8. The initial volume is 2000/0.8 = 2500, which gives V = 2500(0.8)^t. Choice 2000(0.8)^t gives 2000 at t=0, not at t=1."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Over 2 hours the volume is multiplied by 0.64, so 0.8 per hour, and V(0) = 2,000/0.8 = 2,500. Check D: 2,500(0.8) = 2,000 and 2,500(0.512) = 1,280. B fits t = 0, not t = 1."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2H-07",
+      "key": [
+        "384"
+      ],
+      "solver_a": {
+        "answer": "384",
+        "work": "Surface area = 2(x*2x + x*3x + 2x*3x) = 2(11x^2) = 22x^2 = 352, so x^2 = 16 and x = 4. Volume = x*2x*3x = 6x^3 = 6*64 = 384."
+      },
+      "solver_b": {
+        "answer": "384",
+        "work": "Surface area 2(2x^2 + 3x^2 + 6x^2) = 22x^2 = 352, so x = 4; volume = 4*8*12 = 384."
+      },
+      "agree": true,
+      "notes": "Rewritten after the first full solve because it overlapped another form; both answers here come from two fresh blind solvers of the new version. Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2H-08",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Let u = x²: 2u²-7u-4 = (2u+1)(u-4) = 0, so u = 4 (u = -1/2 is impossible), and x = 2. Choice 4 is u, not x."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Test 2: 2(16) - 7(4) - 4 = 0. Check. Choice C (4) is the value of x^2, not x."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2H-09",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Guides were assigned by day of the week, not at random, so the day is a confounding variable. The study shows an association but cannot separate the effect of the guide from the effect of the day."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Guides were assigned by day of visit, not randomly, so day is confounded with the guide; the study only shows an association. Choice A claims causation, which needs random assignment."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2H-10",
+      "key": [
+        "9"
+      ],
+      "solver_a": {
+        "answer": "9",
+        "work": "3-2x ≤ 11 gives x ≥ -4, and 5x-4 < 21 gives x < 5. The integers -4 through 4 make 9 values."
+      },
+      "solver_b": {
+        "answer": "9",
+        "work": "First gives x >= -4, second gives x < 5, so integers -4 through 4: nine of them."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2H-11",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "The random sample came from the north cliffs only: 30/120 = 25%, and 25% of 900 ≈ 225. The estimate can't be extended to the whole island (choice 600), and it is an estimate, not an exact count."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "The random sample came only from north-cliff nests, so 30/120 = 25% generalizes only to the 900 north-cliff nests: about 225. 'Exactly' is unjustified, and the result can't extend to the whole island."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2H-12",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Cube root of 27a^5 is 3a^(5/3); square root of a^(-2) is a^(-1) for a > 0. Product is 3a^(5/3 - 1) = 3a^(2/3). Choice C comes from adding exponents wrongly (5/3 + 1), and B/D mishandle the cube root of 27."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Cube root of 27a^5 is 3a^(5/3), and sqrt(a^-2) = a^-1 for a > 0. Multiplying gives 3a^(5/3 - 1) = 3a^(2/3). Choice C comes from adding exponents instead of subtracting (5/3 + 1)."
+      },
+      "agree": true,
+      "notes": "Rewritten after the first full solve for originality; both answers here come from two fresh blind solvers of the new version."
+    },
+    {
+      "id": "S01-M2H-13",
+      "key": [
+        "-4"
+      ],
+      "solver_a": {
+        "answer": "-4",
+        "work": "4x - 6y = 5 gives y = (2/3)x - 5/6, so slope 2/3; a perpendicular line has slope -3/2. From x = -3 to x = 5 is a run of 8, so the rise is -3/2 * 8 = -12, and k = 8 - 12 = -4."
+      },
+      "solver_b": {
+        "answer": "-4",
+        "work": "The given line has slope 2/3, so line l has slope -3/2. Moving 8 right drops 12: k = 8 - 12 = -4."
+      },
+      "agree": true,
+      "notes": "Rewritten after the first full solve because it overlapped another form; both answers here come from two fresh blind solvers of the new version. Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2H-14",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Doubling the first equation gives 6A+4B = 82. Subtracting 5A+4B = 73 gives A = 9, then B = 7, so A+B = 16. Choices 9 and 7 are the single values."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "3A+2B = 41 and 5A+4B = 73; doubling the first and subtracting gives A = 9, then B = 7, so A+B = 16. Choices 9 and 7 are the individual bottle amounts."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2H-15",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "AD = √(400-144) = 16 and CD² = AD·DB, so DB = 144/16 = 9 and AB = 25. Then BC = √(625-400) = 15. Choice 9 is DB."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "In right triangle ACD, AD = √(400-144) = 16, so tan A = 12/16 = 3/4. In triangle ABC, BC = AC·tan A = 20(3/4) = 15. Choice 16 is AD, not BC."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2H-16",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "√(x+13) = 1+√x, and squaring gives x+13 = 1+2√x+x, so √x = 6 and x = 36. Check: 7-6 = 1. Choice 6 is √x."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Test 36: sqrt(49) - sqrt(36) = 7 - 6 = 1. Check. Choice A (6) is sqrt x."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2H-17",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The slope is -10/4 = -2.5, so h(10) = 7 + 10(-2.5) = -18."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Slope is -10/4 = -2.5, so h(10) = 7 + 10(-2.5) = -18. Choice -3 uses h(10) = 7 - 10."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2H-18",
+      "key": [
+        "-26"
+      ],
+      "solver_a": {
+        "answer": "-26",
+        "work": "a+b+c+d is the value of the expression at x = 1: (3-2+5)(1-4) - 2³ = -18 - 8 = -26."
+      },
+      "solver_b": {
+        "answer": "-26",
+        "work": "The sum of the coefficients a + b + c + d is just the value of the expression at x = 1, so there's no need to expand. At x = 1 the first part is 6 times -3 = -18, and (1 + 1) cubed is 8, so the total is -18 - 8 = -26."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2H-19",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Completing the square gives (x-5)²+(y+2)² = k+29. Tangency to the y-axis means r = 5, so k+29 = 25 and k = -4. Choice 25 is r², not k."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Completing squares: (x-5)^2 + (y+2)^2 = k + 29. Tangent to the y-axis means radius 5, so k + 29 = 25 and k = -4."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2H-20",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "The vertex of g is at x = 3, and g(3) = 3(4)(-4) = -48. The horizontal shift doesn't change the minimum, so k's minimum is -48+10 = -38. Choice -48 forgets the +10."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "g has vertex at x = 3 with g(3) = 3(4)(-4) = -48. Shifting right 2 doesn't change the minimum, and +10 raises it to -38. Choice -48 is g's minimum."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "id": "S01-M2H-21",
+      "key": [
+        "11"
+      ],
+      "solver_a": {
+        "answer": "11",
+        "work": "At x = 2 the line gives y = 5, so 4+2b+7 = 5 and b = -3. Then x²-3x+7 = 3x-1 becomes x²-6x+8 = 0, so x = 2 or 4, and at x = 4, y = 11."
+      },
+      "solver_b": {
+        "answer": "11",
+        "work": "On the line, x = 2 gives y = 5, so the parabola also passes through (2, 5). That means 4 + 2b + 7 = 5, so b = -3. Setting x^2 - 3x + 7 equal to 3x - 1 gives x^2 - 6x + 8 = 0, with roots 2 and 4. The other point is x = 4, and the line gives y = 11; the parabola agrees, since 16 - 12 + 7 = 11."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    },
+    {
+      "id": "S01-M2H-22",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "The legs are KL = 12 and JK = 35, so JL = 37. In right triangle JMK, angle JKM = 90° - J, so cos(JKM) = sin J = 12/37. Choice 35/37 is cos J."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Use a 12-35-37 triangle with KL = 12, JK = 35. In right triangle JKM, angle JKM = 90 - J, so cos(JKM) = sin J = 12/37. B (35/37) is cos J."
+      },
+      "agree": true,
+      "notes": "Solver B here is a fresh blind solver who checked the answer by a second route, because the first solver B's work was too close in wording to solver A's."
+    }
+  ]
+}
