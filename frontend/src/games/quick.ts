@@ -63,6 +63,9 @@ export const GRAMMAR_RIGHT: string[] = [
 /** Two options. `text` is the wrong sentence, so a miss lists it on the finish screen. */
 export type Pair = Question & { ask: string };
 
+/** Every correct sentence A or B can show: the splice fixes plus the bank's right versions (e2e bots pick by these). */
+export const GRAMMAR_ANSWERS: string[] = [...GRAMMAR_RIGHT, ...GRAMMAR_PAIRS.map(([, , right]) => right)];
+
 /** The words of a sentence, ignoring punctuation and case: two versions that differ only in punctuation match. */
 const words = (s: string) => s.toLowerCase().replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean).join(" ");
 /** Punctuation skills (BOTH-ENG-U02 and U03) other than fragments (U02-S01) and subordination (U02-S07). */

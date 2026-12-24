@@ -5,7 +5,7 @@ import { GAME_DEFS } from "../content/games.ts";
 import { bossPool, bossUnit, bossUnits, MIN_POOL } from "./bossUnits.ts";
 import { BOAT_QUESTIONS, BOSS_FINAL, BOSS_QUESTIONS, KART_QUESTIONS, KART_SHORTCUTS, TOWER_QUESTIONS } from "./content.ts";
 import { GRAMMAR_PAIRS } from "./grammarBank.ts";
-import { askFor, BEAT_ACE, GRAMMAR_RIGHT, GRAMMAR_WRONG, grammarPairs, SPRINT, TRAP_HUNT } from "./quick.ts";
+import { askFor, BEAT_ACE, GRAMMAR_ANSWERS, GRAMMAR_RIGHT, GRAMMAR_WRONG, grammarPairs, SPRINT, TRAP_HUNT } from "./quick.ts";
 import { bankSkill, linearSkill, MAX_RESULTS, SKILL, SKILL_UNIT, SkillLog } from "./skills.ts";
 
 const repo = (path: string) => readFileSync(new URL(`../../../${path}`, import.meta.url), "utf8");
@@ -111,6 +111,13 @@ test("A or B asks about punctuation only when the two sentences differ in punctu
   assert.equal(askFor("BOTH-ENG-U02-S07", "Because it rained, we stayed in.", "It rained, so we stayed in."), W, "subordination");
   assert.equal(askFor("BOTH-ENG-U04-S01", "The box sits here.", "The box sit here."), W);
   for (const [id, skill, r, w] of GRAMMAR_PAIRS) if (/^BOTH-ENG-U02-S0[17]$/.test(skill)) assert.equal(askFor(skill, r, w), W, id);
+});
+
+test("each A or B option matches exactly one known right sentence, so e2e bots can't pick the wrong side", () => {
+  for (const p of grammarPairs()) {
+    const hits = p.options.map((o) => GRAMMAR_ANSWERS.some((r) => o.includes(r)));
+    assert.deepEqual(hits, p.options.map((_, i) => i === p.answer), p.options.join(" | "));
+  }
 });
 
 test("A or B has at least 8 items for every grammar skill it is mapped to", () => {
