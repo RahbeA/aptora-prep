@@ -69,9 +69,10 @@ def stop_billing(user) -> bool:
     return _stop(user)[0]
 
 
-def _stop(user):
+def _stop(user, seen=None):
     """stop_billing, also returning the subscription ids that are canceled now (so people are told about those
-    even when another cancel failed)."""
+    even when another cancel failed). `seen`, if given, gets every live subscription id found (on the rows and
+    on the customer in Stripe) before any cancel, so a caller still has them if something fails later."""
     from django.db.models import Q
 
     rows = list(Subscription.objects.filter(Q(user_id=user.pk) | Q(payer_id=user.pk)))  # B2: and the ones they pay for
@@ -87,6 +88,8 @@ def _stop(user):
             ids |= {s["id"] for s in listed.get("data") or [] if s.get("id") and s.get("status") not in GONE and _concerns(s, user)}
         except stripe_api.StripeError:
             ok = False
+    if seen is not None:
+        seen.update(ids)
     ended = set(EndedSubscription.objects.filter(stripe_subscription_id__in=ids).values_list("stripe_subscription_id", flat=True))
     done |= ended
     for sub_id in sorted(ids - ended):
@@ -220,29 +223,42 @@ def on_close(user, request=None):
     """For a closure that must happen anyway (the under-13 answer): stop any open Checkout and every
     subscription. Never blocks and never raises: the account is already inactive when this runs, so any
     failure, an unexpected error included, goes to the ops audit log (billing.cancel_failed) to finish by hand."""
+    seen = set()
     try:
-        return _close(user, request)
+        return _close(user, request, seen)
     except Exception:
         log.exception("Billing cleanup failed while closing an account")
-        _cancel_failed(user, request)
+        _cancel_failed(user, request, seen)
         return False
 
 
-def _cancel_failed(user, request):
-    """Audit a closure whose billing cleanup didn't finish, with every subscription on the account that has no
-    refund flag yet: ops checks each in Stripe, cancels it if it's still live, and refunds the current billing
-    period (an error may have come after a cancel went through on Stripe)."""
+CANCEL_FAILED_NOTE = ("A later billing.closed_account_canceled for the same subscription supersedes this row: that "
+                      "one is the refund to make.")
+
+
+def _cancel_failed(user, request, seen=()):
+    """Audit a closure whose billing cleanup didn't finish, listing the subscriptions that may still need ops:
+    the live ones on the account's rows and every one `_stop` found on the customer in Stripe (`seen`), minus
+    any that had already ended before the closure and any with a refund flag. Ops checks each in Stripe, cancels
+    it if it's still live, and refunds the current billing period (an error may have come after a cancel went
+    through on Stripe; the closure's own records of it were rolled back)."""
     from ops.audit import record
 
     from .webhooks import refund_flagged
 
-    subs = sorted(s for s in Subscription.objects.filter(user_id=user.pk).exclude(stripe_subscription_id="")
-                  .values_list("stripe_subscription_id", flat=True) if not refund_flagged(s))
+    live = set(Subscription.objects.filter(user_id=user.pk).exclude(stripe_subscription_id="").exclude(status__in=GONE)
+               .values_list("stripe_subscription_id", flat=True))
+    candidates = live | set(seen)
+    ended = set(EndedSubscription.objects.filter(stripe_subscription_id__in=candidates)
+                .values_list("stripe_subscription_id", flat=True))  # ended before the closure (its own ends rolled back)
+    theirs = set(Subscription.objects.filter(payer_id=user.pk).exclude(user_id=user.pk)
+                 .values_list("stripe_subscription_id", flat=True))  # paid for someone else: not refunded
+    subs = sorted(s for s in candidates - ended - theirs if not refund_flagged(s))
     record(request, "billing.cancel_failed", "user", user.pk, "", actor_type="system", actor_label="account closure",
-           after={"subscriptions": subs, "needs_refund": bool(subs)}, risk=True)
+           after={"subscriptions": subs, "needs_refund": bool(subs), "note": CANCEL_FAILED_NOTE}, risk=True)
 
 
-def _close(user, request):
+def _close(user, request, seen=None):
     from django.db import transaction
 
     from ops.audit import record
@@ -266,7 +282,7 @@ def _close(user, request):
                .exclude(stripe_subscription_id="")}
         already = set(EndedSubscription.objects.filter(stripe_subscription_id__in=own).values_list("stripe_subscription_id", flat=True))
         notices = [n for n in _other_side(user, "closed") if n[0] not in own]
-        stopped, canceled = _stop(user)
+        stopped, canceled = _stop(user, seen)
         _tell(notices, canceled)
         theirs = set(Subscription.objects.filter(payer_id=user.pk).exclude(user_id=user.pk)
                      .values_list("stripe_subscription_id", flat=True))  # ones this user pays for someone else
@@ -277,5 +293,5 @@ def _close(user, request):
                    actor_label="account closure", after=closed_refund(user.pk, own.get(sub_id), sub_id), risk=True)
     ok = expired and stopped and links != pay.UNREACHABLE
     if not ok:
-        _cancel_failed(user, request)
+        _cancel_failed(user, request, seen or ())
     return ok
