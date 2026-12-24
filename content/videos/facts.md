@@ -72,14 +72,13 @@ Checked 2026-12-24 against these College Board pages and PDFs:
 
 ## SAT Math format (added 2026-12-24 for SAT-MATH-U00)
 
-Rows here add to the SAT table above; they don't repeat it. Checked 2026-12-24 against the **Bluebook directions**, **Spec overview** and **Framework** listed above, plus:
-- **SPR:** the Student-Produced Responses page, https://satsuite.collegeboard.org/sat/whats-on-the-test/math/student-produced
+Rows here add to the SAT table above; they don't repeat it. Checked 2026-12-24 against the **Bluebook directions**, **Spec overview**, **Framework** and **SPR** sources listed above, plus:
 - **Scoring:** "How SAT scores are calculated", https://satsuite.collegeboard.org/sat/scores/understanding-scores/how-scores-are-calculated
 
 | Fact | Source and wording |
 |---|---|
 | Average pace: 35 minutes = 2,100 seconds; 2,100 / 22 is about 95 seconds per Math question | Arithmetic on the module facts above |
-| Each module includes a small number of unscored pretest questions that look like the others (2 per Math module); they don't affect the score | **Spec overview**: "A small number of indistinguishable, unscored items are included in each section"; Table 1 ("20 operational questions and 2 pretest questions"). **Scoring**: "Student responses to these pretest questions don't affect their scores." |
+| Pretest questions look like the others and don't affect the score (the count per module is in the SAT table above) | **Spec overview**: "A small number of indistinguishable, unscored items are included in each section". **Scoring**: "Student responses to these pretest questions don't affect their scores." |
 | Math questions in each module are arranged from easiest to hardest | **Spec overview**: "Across each module, questions are arranged from easiest to hardest" |
 | Math multiple-choice questions have 4 choices and one correct answer; about 75% of Math questions are multiple choice and the rest are SPR | **SPR**: "Approximately 75% of questions in the Math section use the same 4-option multiple-choice format"; **Bluebook directions**: "Each multiple-choice question has a single correct answer." |
 | Unless a question says otherwise: all variables and expressions are real numbers, figures are drawn to scale, and figures lie in a plane | **Bluebook directions**, Math Module Directions list |

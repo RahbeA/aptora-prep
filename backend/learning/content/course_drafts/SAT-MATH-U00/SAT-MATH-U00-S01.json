@@ -62,7 +62,7 @@
         "35 minutes is 2,100 seconds, so the even pace is **about 95 seconds** a question. A simple checkpoint: **11 questions answered by 17:30**, the halfway mark.",
         "Questions in each module go **from easiest to hardest**. Aim to be ahead of even pace early, because the last questions need more time.",
         "Inside a module you can move back and forth, **mark questions for review** and change answers. A timer counts down and alerts you when **5 minutes** are left. When it reaches zero, you move on and **can't return** to that module.",
-        "For most students, College Board says, it's better to guess than leave a question blank. Each module also includes a few unscored pretest questions that look just like the others, so treat every question as if it counts."
+        "For most students, College Board says, it's better to guess than leave a question blank. Each module also includes 2 unscored pretest questions that look just like the others, so treat every question as if it counts."
       ],
       "example": {
         "table": {
@@ -406,11 +406,6 @@
         "Jump to the last question, since it will be quicker"
       ],
       "answer": 1,
-      "trap_codes": {
-        "0": "pacing_stall",
-        "2": "left_blank",
-        "3": "pacing_stall"
-      },
       "explanation": "Guess, mark and move on. You keep the time for questions you can do, you never leave a blank, and you can come back if time is left.",
       "feedback": {
         "0": "Three minutes is nearly two questions' worth of time, and the hardest questions are still ahead.",
@@ -434,9 +429,6 @@
         "You can go back to any question in the module until its time runs out."
       ],
       "answer": 3,
-      "trap_codes": {
-        "2": "left_blank"
-      },
       "explanation": "Inside a module you can move back and forth, mark questions and change answers until the timer reaches zero. Then you move on and can't return.",
       "feedback": {
         "0": "Once you move on from a module, you can't return to it.",
@@ -474,11 +466,6 @@
         "Use the time to recheck questions you've already answered"
       ],
       "answer": 0,
-      "trap_codes": {
-        "1": "left_blank",
-        "2": "pacing_stall",
-        "3": "left_blank"
-      },
       "explanation": "Fill every blank first, so nothing is left empty if time runs out. Then work the 4 in the time that's left and change any answer you can improve.",
       "feedback": {
         "1": "Guessing beats a blank; a blank can't earn anything.",
