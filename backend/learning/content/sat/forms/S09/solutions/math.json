@@ -237,15 +237,15 @@
     {
       "id": "S09-M1-17",
       "key": [
-        "5"
+        "4"
       ],
       "solver_a": {
-        "answer": "5",
-        "work": "Factor as (x^2 minus 4)(x^2 minus 9) = 0; positive solutions 2 and 3 sum to 5."
+        "answer": "4",
+        "work": "Let u = x² − 2x, so u² − 11u + 24 = 0 factors as (u − 3)(u − 8) = 0, giving u = 3 or u = 8. Then x² − 2x − 3 = 0 gives x = 3 or −1, and x² − 2x − 8 = 0 gives x = 4 or −2, all real and distinct. Their sum is 3 + (−1) + 4 + (−2) = 4."
       },
       "solver_b": {
-        "answer": "5",
-        "work": "Treated it as a quadratic in x squared, which factors with roots 4 and 9, so the positive solutions are 2 and 3, summing to 5. Check: 81 minus 117 + 36 = 0 for x = 3."
+        "answer": "4",
+        "work": "Let u = x² − 2x, so u² − 11u + 24 = 0 factors as (u − 3)(u − 8) = 0, giving u = 3 or u = 8. Then x² − 2x − 3 = 0 gives x = 3 or −1, and x² − 2x − 8 = 0 gives x = 4 or −2; all four are real and distinct, so the sum is 3 − 1 + 4 − 2 = 4."
       },
       "agree": true,
       "notes": ""
@@ -860,15 +860,15 @@
     {
       "id": "S09-M2H-16",
       "key": [
-        "-15"
+        "10"
       ],
       "solver_a": {
-        "answer": "-15",
-        "work": "(x - 5)^2 + (y + 3)^2 = 34 - c = 49, so c = -15."
+        "answer": "10",
+        "work": "The radius satisfies r^2 = 12^2 + 5^2 = 169. For CD, half the chord is sqrt(169 - 144) = 5, so CD = 10."
       },
       "solver_b": {
-        "answer": "-15",
-        "work": "Completing squares gives center (5, -3) and r^2 = 25 + 9 - c, so 34 - c = 49 and c = -15. Check: the point (12, -3) gives 144 + 9 - 120 - 18 - 15 = 0."
+        "answer": "10",
+        "work": "The radius to an endpoint of AB makes a right triangle with legs 12 and 5, so the radius is 13. For CD, half the chord is the square root of 169 minus 144, which is 5, so CD is 10."
       },
       "agree": true,
       "notes": ""

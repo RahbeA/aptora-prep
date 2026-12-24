@@ -499,10 +499,10 @@
           "id": "S09-M1-17",
           "num": 17,
           "type": "spr",
-          "stem": "What is the sum of all positive solutions to the equation x⁴ − 13x² + 36 = 0?",
+          "stem": "What is the sum of all solutions to the equation (x² − 2x)² − 11(x² − 2x) + 24 = 0?",
           "choices": null,
           "answer": null,
-          "explanation": "The equation factors as (x² − 4)(x² − 9) = 0, so x² = 4 or x² = 9 and the positive solutions are 2 and 3, with sum 5. Adding the values of x², 4 + 9, gives 13, and stopping at one solution gives 2 or 3.",
+          "explanation": "Let u = x² − 2x. Then u² − 11u + 24 = 0 factors as (u − 3)(u − 8) = 0, so x² − 2x = 3 or x² − 2x = 8. The first gives x = 3 or x = −1 and the second gives x = 4 or x = −2, so the sum of all four solutions is 4. Adding the values of u, 3 + 8, gives 11, and using only one of the two quadratics gives 2.",
           "skill": "adv.nonlinear_equations",
           "skill_id": "BOTH-MATH-U05-S01",
           "secondary_skill_ids": [
@@ -514,11 +514,11 @@
           "est_seconds": 120,
           "test_format": "SAT",
           "spr_answers": [
-            "5"
+            "4"
           ],
           "common_wrong": {
-            "13": "forgot_root",
-            "3": "missed_root"
+            "11": "wrong_quantity",
+            "2": "missed_root"
           }
         },
         {
@@ -1711,26 +1711,26 @@
           "id": "S09-M2H-16",
           "num": 16,
           "type": "spr",
-          "stem": "In the xy-plane, the graph of x² + y² − 10x + 6y + c = 0, where c is a constant, is a circle with radius 7. What is the value of c ?",
+          "stem": "In a circle with center O, chord AB has length 24 and is 5 units from O. Chord CD of the same circle is 12 units from O. What is the length of chord CD ?",
           "choices": null,
           "answer": null,
-          "explanation": "Complete the square: (x − 5)² + (y + 3)² = 25 + 9 − c = 34 − c. The radius is 7, so 34 − c = 49 and c = −15. Setting 34 − c equal to 7 instead of 7² gives 27.",
+          "explanation": "The perpendicular from the center to a chord bisects it, so half of AB (12), the distance 5, and the radius form a right triangle: r² = 12² + 5² = 169, so r = 13. For CD, half the chord is √(13² − 12²) = √25 = 5, so CD = 10 (check: 5² + 12² = 13²). Stopping at half the chord gives 5, and 13 is the radius.",
           "skill": "geom.circles",
-          "skill_id": "BOTH-MATH-U11-S04",
+          "skill_id": "BOTH-MATH-U11-S05",
           "secondary_skill_ids": [
-            "BOTH-MATH-U05-S03"
+            "BOTH-MATH-U10-S03"
           ],
           "difficulty": 4,
           "trap_codes": {},
-          "desmos_able": true,
-          "est_seconds": 110,
+          "desmos_able": false,
+          "est_seconds": 120,
           "test_format": "SAT",
           "spr_answers": [
-            "-15"
+            "10"
           ],
           "common_wrong": {
-            "27": "forgot_square",
-            "15": "sign_error"
+            "5": "forgot_double",
+            "13": "wrong_quantity"
           }
         },
         {
