@@ -1,0 +1,500 @@
+{
+  "slug": "act-sci-cells-and-living-systems",
+  "title": "Cells and living systems",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U04",
+  "skill_ids": [
+    "ACT-SCI-U04-S02"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-science-sprint"
+  ],
+  "videos": [
+    "ACT-SCI-U04-S02-EXP-01",
+    "ACT-SCI-U04-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Mixing up the cell parts.",
+      "code": "term_mixup",
+      "body": "Cell parts with related jobs get swapped: the cell membrane and the cell wall, or chloroplasts and mitochondria. A choice can sound right and name the wrong part.",
+      "wrong": [
+        {
+          "m": "Q: Which part releases energy from glucose in an animal cell?"
+        },
+        {
+          "m": "The chloroplast",
+          "note": "animal cells don't have chloroplasts"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Releasing energy from glucose is cellular respiration."
+        },
+        {
+          "m": "It happens in the mitochondria."
+        }
+      ],
+      "fix": [
+        "Chloroplast: captures light energy (photosynthesis), in plants and algae",
+        "Mitochondrion: releases energy from glucose (respiration), in plants and animals",
+        {
+          "t": "Wall vs membrane",
+          "d": "every cell has a membrane; plants, fungi and most bacteria also have a wall"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Parts, processes and moving water.",
+      "body": [
+        "A few Science questions expect basic science you already know, which the passage doesn't give. Here is the cell biology to know.",
+        "**Cell parts:** the **cell membrane** controls what enters and leaves; the **nucleus** holds the DNA; **ribosomes** make proteins; **mitochondria** release energy from food; **chloroplasts** capture light energy. Plant cells also have a rigid **cell wall** and a large **central vacuole**. Animal cells have no cell wall and no chloroplasts.",
+        "**Two kinds of cells:** prokaryotes (bacteria) have no nucleus. Eukaryotes (plants, animals, fungi) have a nucleus.",
+        "**Photosynthesis** (in chloroplasts): carbon dioxide + water + light energy → glucose + oxygen.",
+        "**Cellular respiration** (in mitochondria, in plants **and** animals): glucose + oxygen → carbon dioxide + water + energy.",
+        "**Diffusion:** particles spread from higher to lower concentration. **Osmosis** is the movement of water across a membrane, toward the side with **more dissolved solute**.",
+        "**Enzymes** are proteins that speed up reactions. Each works best at a certain temperature and pH. Too much heat changes an enzyme's shape (it denatures), and it stops working.",
+        "**Levels of organization:** cell → tissue → organ → organ system → organism."
+      ],
+      "aside": "**Plants do both:** photosynthesis in chloroplasts and respiration in mitochondria."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Cells and living systems",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U04-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Membrane: controls what enters and leaves. Nucleus: holds DNA. Ribosomes: make proteins.",
+        "Mitochondria release energy from glucose; chloroplasts capture light.",
+        "Plant cells add a cell wall, chloroplasts and a large vacuole. Bacteria have no nucleus.",
+        "Osmosis moves water toward the side with more dissolved solute.",
+        "Enzymes are proteins with a best temperature and pH; too much heat changes their shape."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Name that cell.",
+      "setup": {
+        "lines": [
+          "A cell has a cell wall, chloroplasts and a nucleus. What kind of cell is it?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Chloroplasts.",
+          "m": "Plants and algae have them; animals don't"
+        },
+        {
+          "t": "A nucleus.",
+          "m": "So it isn't a bacterium"
+        },
+        {
+          "t": "Answer.",
+          "m": "A plant cell (an algae cell would fit too)"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Potatoes in salt water.",
+      "setup": {
+        "lines": [
+          "(This passage describes a made-up study written for practice. The people and results are invented.)",
+          "A student soaked potato slices in 3 liquids for 1 hour and measured the change in mass.",
+          "Pure water: gained 8%    2% salt water: gained 1%    10% salt water: lost 12%",
+          "Question: Why did the slices in 10% salt water lose mass?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Mass changes here come mostly from water moving.",
+          "m": "Osmosis"
+        },
+        {
+          "t": "Water moves toward the side with more dissolved solute.",
+          "m": "The 10% salt water has more solute than the potato cells"
+        },
+        {
+          "t": "So water moved out of the cells.",
+          "m": "The slices lost mass"
+        },
+        {
+          "t": "In pure water, the cells had more solute.",
+          "m": "Water moved in, and the slices gained mass"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Cells and living systems: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U04-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: an enzyme's reaction rate is measured from 10°C to 60°C.",
+        "The rate rises up to 37°C, then drops sharply.",
+        "Outside knowledge: too much heat changes an enzyme's shape, so it stops working.",
+        "So the drop above 37°C comes from the enzyme losing its shape."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s02-check-parts-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s02-check-both-cells"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s02-check-true-tap"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Cells and living systems check",
+      "skills": [
+        "ACT-SCI-U04-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Cells and living systems",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Membrane",
+              "d": "controls what enters and leaves"
+            },
+            {
+              "t": "Nucleus",
+              "d": "holds DNA; bacteria have none"
+            },
+            {
+              "t": "Mitochondria",
+              "d": "respiration, in plants and animals"
+            },
+            {
+              "t": "Chloroplasts",
+              "d": "photosynthesis, plants and algae only"
+            },
+            {
+              "t": "Osmosis",
+              "d": "water moves toward more solute",
+              "ex": "Salty water outside: the cell shrinks"
+            },
+            {
+              "t": "Enzymes",
+              "d": "proteins; too much heat changes their shape"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s02-check-parts-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each job to the cell part that does it.",
+      "explanation": "The membrane controls traffic in and out, the nucleus holds the DNA, and chloroplasts capture light. Mitochondria release energy from glucose.",
+      "data": {
+        "left": [
+          "Controls what enters and leaves the cell",
+          "Holds the cell's DNA",
+          "Captures light energy to make glucose"
+        ],
+        "right": [
+          "Cell membrane",
+          "Nucleus",
+          "Chloroplast",
+          "Mitochondrion"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "trap": "term_mixup"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s02-check-both-cells",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which process happens in both plant cells and animal cells?",
+      "explanation": "Both plant and animal cells release energy from glucose by cellular respiration in their mitochondria.",
+      "choices": [
+        "Photosynthesis",
+        "Cellular respiration",
+        "Building a cell wall",
+        "Capturing light in chloroplasts"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "science_misconception",
+        "2": "term_mixup",
+        "3": "term_mixup"
+      },
+      "feedback": {
+        "0": "Animal cells can't do photosynthesis.",
+        "2": "Animal cells have no cell wall.",
+        "3": "Animal cells have no chloroplasts."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s02-check-true-tap",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Tap the statement that is true.",
+      "explanation": "Plant cells have mitochondria and do respiration. Animal cells have no wall, bacteria have no nucleus, and osmosis moves water toward more solute.",
+      "data": {
+        "prompt": "Tap the statement that is true.",
+        "sentences": [
+          "Animal cells have both a cell wall and a cell membrane.",
+          "Bacteria keep their DNA inside a nucleus.",
+          "Plant cells release energy from glucose using mitochondria.",
+          "In osmosis, water moves toward the side with less dissolved solute."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ],
+        "trap": "term_mixup"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s02-mastery-blood-cell",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A red blood cell is placed in very salty water. What happens?",
+      "explanation": "The water outside has more dissolved solute, so water moves out of the cell by osmosis and the cell shrinks.",
+      "choices": [
+        "Water enters the cell, and the cell swells.",
+        "Nothing, because a cell membrane lets no water through.",
+        "Water leaves the cell, and the cell shrinks.",
+        "Salt leaves the cell, and the cell swells."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "opposite_effect",
+        "1": "science_misconception",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "0": "Water moves toward the saltier side, which is outside the cell.",
+        "1": "Water crosses cell membranes easily.",
+        "3": "Osmosis is about water moving, and losing water shrinks the cell."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s02-mastery-bubbles",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "In bright light, a water plant in a sealed jar gives off bubbles. Which gas is mainly in the bubbles?",
+      "explanation": "In bright light the plant does photosynthesis, which gives off oxygen.",
+      "choices": [
+        "Carbon dioxide",
+        "Hydrogen",
+        "Nitrogen",
+        "Oxygen"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "science_misconception",
+        "1": "term_mixup",
+        "2": "science_misconception"
+      },
+      "feedback": {
+        "0": "In photosynthesis, plants take in carbon dioxide; they don't give it off as the main product.",
+        "1": "Photosynthesis doesn't release hydrogen gas.",
+        "2": "Nitrogen isn't made by photosynthesis."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s02-mastery-enzyme",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which statement best explains the low rate at 95°C?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nAn enzyme from a bacterium that lives in hot springs was tested at four temperatures.",
+      "table": {
+        "headers": [
+          "Temperature (°C)",
+          "Reaction rate (relative units)"
+        ],
+        "rows": [
+          [
+            "40",
+            "20"
+          ],
+          [
+            "60",
+            "55"
+          ],
+          [
+            "80",
+            "90"
+          ],
+          [
+            "95",
+            "15"
+          ]
+        ]
+      },
+      "explanation": "The rate rose to 80°C, then fell sharply. Too much heat changes an enzyme's shape (denatures it), so it stops working.",
+      "choices": [
+        "The heat changed the enzyme's shape, so it stopped working well.",
+        "Enzymes always work faster as the temperature rises.",
+        "The enzyme is a sugar, and sugars break apart when heated.",
+        "At 95°C, there was too little heat for the reaction."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "assumes_trend",
+        "2": "term_mixup",
+        "3": "opposite_effect"
+      },
+      "feedback": {
+        "1": "The rate fell at 95°C, so faster isn't always true.",
+        "2": "Enzymes are proteins, not sugars.",
+        "3": "95°C is the hottest temperature tested; the problem is too much heat."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s02-mastery-no-nucleus",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A newly found single-celled organism has DNA, ribosomes, a cell membrane and a cell wall, but no nucleus. It is most likely:",
+      "explanation": "A cell with no nucleus is a prokaryote, such as a bacterium.",
+      "choices": [
+        "a plant cell.",
+        "a bacterium.",
+        "an animal cell.",
+        "a virus."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "term_mixup",
+        "2": "term_mixup",
+        "3": "term_mixup"
+      },
+      "feedback": {
+        "0": "Plant cells have a nucleus.",
+        "2": "Animal cells have a nucleus and no cell wall.",
+        "3": "A virus isn't a cell and has no ribosomes or membrane of its own."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s02-mastery-levels",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which list goes from the smallest level of organization to the largest?",
+      "explanation": "Cells form tissues, tissues form organs, and organs work together in organ systems.",
+      "choices": [
+        "tissue, cell, organ, organ system",
+        "cell, organ, tissue, organ system",
+        "cell, tissue, organ, organ system",
+        "organ system, organ, tissue, cell"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "term_mixup",
+        "1": "term_mixup",
+        "3": "term_mixup"
+      },
+      "feedback": {
+        "0": "Tissues are made of cells, so cells come first.",
+        "1": "Organs are made of tissues.",
+        "3": "That's largest to smallest."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Photosynthesis makes...",
+      "back": "Glucose and oxygen"
+    },
+    {
+      "front": "Respiration makes...",
+      "back": "Carbon dioxide, water and energy"
+    },
+    {
+      "front": "Do plant cells have mitochondria?",
+      "back": "Yes"
+    },
+    {
+      "front": "Which cells have no nucleus?",
+      "back": "Prokaryotes, such as bacteria"
+    },
+    {
+      "front": "Osmosis moves water which way?",
+      "back": "Toward the side with more dissolved solute"
+    }
+  ]
+}

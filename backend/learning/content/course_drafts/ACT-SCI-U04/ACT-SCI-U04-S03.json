@@ -1,0 +1,485 @@
+{
+  "slug": "act-sci-genetics-and-heredity",
+  "title": "Genetics and heredity",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U04",
+  "skill_ids": [
+    "ACT-SCI-U04-S03"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-science-sprint"
+  ],
+  "videos": [
+    "ACT-SCI-U04-S03-EXP-01",
+    "ACT-SCI-U04-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Using 3 to 1 for every cross.",
+      "code": "punnett_slip",
+      "body": "Many students memorize \"3 to 1\" and use it everywhere. That ratio is only for two heterozygous parents (Aa × Aa). Other crosses give other ratios, so draw the square.",
+      "wrong": [
+        {
+          "m": "Cross: Aa × aa. Chance of the recessive trait?"
+        },
+        {
+          "m": "1 in 4 (25%)",
+          "note": "that's the Aa × Aa answer"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Square: Aa, Aa, aa, aa"
+        },
+        {
+          "m": "2 of 4 boxes are aa: 50%"
+        }
+      ],
+      "fix": [
+        "Write each parent's two alleles",
+        "Fill the 2 by 2 square with one allele from each parent per box",
+        {
+          "t": "Count boxes",
+          "d": "each box is a 1 in 4 (25%) chance"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Alleles, crosses and cell division.",
+      "body": [
+        "A few Science questions expect basic science you already know, which the passage doesn't give. Here is the genetics to know.",
+        "**DNA** carries genetic information. A **gene** is a section of DNA for a trait. **Alleles** are different versions of a gene. You get one allele of each gene from each parent.",
+        "**Dominant** alleles (capital, A) show whenever present. **Recessive** alleles (lowercase, a) show only with two copies (aa).",
+        "**Genotype** is the allele pair (AA, Aa or aa). **Phenotype** is the trait you can see. AA and Aa have the same phenotype.",
+        "**Homozygous** means two matching alleles (AA or aa). **Heterozygous** means two different alleles (Aa).",
+        "**Punnett squares:** Aa × Aa gives 1 AA : 2 Aa : 1 aa, so 3 dominant to 1 recessive. Aa × aa gives 1 Aa : 1 aa. AA × aa gives all Aa.",
+        "**Incomplete dominance:** the heterozygote is in between, as when red and white flowers give pink offspring.",
+        "**Cell division:** mitosis makes 2 identical body cells. Meiosis makes sex cells (sperm or eggs) with half the chromosomes. Human body cells have 46 chromosomes (23 pairs); human sex cells have 23.",
+        "**Mutations** are changes in DNA. In animals, only mutations in sex cells can be passed to offspring. Traits gained during life, like a scar, aren't inherited."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "",
+            "A",
+            "a"
+          ],
+          "rows": [
+            [
+              "A",
+              "AA",
+              "Aa"
+            ],
+            [
+              "a",
+              "Aa",
+              "aa"
+            ]
+          ],
+          "caption": "Aa × Aa: 1 AA, 2 Aa, 1 aa"
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Genetics and heredity",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U04-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Alleles are versions of a gene; you get one from each parent.",
+        "Dominant shows with one copy; recessive needs two.",
+        "Genotype is the allele pair; phenotype is the trait you see.",
+        "Aa × Aa gives 3 to 1; Aa × aa gives 1 to 1; draw the square every time.",
+        "Mitosis: 2 identical body cells. Meiosis: sex cells with half the chromosomes."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A classic cross.",
+      "setup": {
+        "lines": [
+          "In pea plants, tall (T) is dominant over short (t).",
+          "Two Tt plants are crossed. What fraction of the offspring are expected to be short?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Fill the square.",
+          "m": "TT, Tt, Tt, tt"
+        },
+        {
+          "t": "Short needs tt.",
+          "m": "1 of 4 boxes"
+        },
+        {
+          "t": "Answer.",
+          "m": "1/4, or 25%"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Pink flowers.",
+      "setup": {
+        "lines": [
+          "In a flower, red (R) and white (r) show incomplete dominance: Rr flowers are pink.",
+          "A pink flower is crossed with a white flower.",
+          "Question: What percent of the offspring are expected to be pink?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Genotypes.",
+          "m": "Pink is Rr; white is rr"
+        },
+        {
+          "t": "Fill the square.",
+          "m": "Rr, Rr, rr, rr"
+        },
+        {
+          "t": "Rr is pink.",
+          "m": "2 of 4 boxes"
+        },
+        {
+          "t": "Answer.",
+          "m": "50% pink, 50% white, and no red"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Genetics and heredity: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U04-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: two black guinea pigs have a white pup. Black (B) is dominant over white (b).",
+        "A white pup must be bb, so it got a b from each parent.",
+        "Each black parent must be Bb.",
+        "Bb × Bb: the chance that their next pup is white is 1 in 4."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s03-check-mice"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s03-check-terms-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s03-check-meiosis"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Genetics and heredity check",
+      "skills": [
+        "ACT-SCI-U04-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Genetics",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Alleles",
+              "d": "one from each parent"
+            },
+            {
+              "t": "Dominant vs recessive",
+              "d": "recessive shows only as aa"
+            },
+            {
+              "t": "Genotype vs phenotype",
+              "d": "allele pair vs visible trait"
+            },
+            {
+              "t": "Crosses",
+              "d": "Aa × Aa: 3 to 1; Aa × aa: 1 to 1; AA × aa: all Aa",
+              "ex": "Draw the square every time"
+            },
+            {
+              "t": "Mitosis",
+              "d": "2 identical body cells, 46 chromosomes in humans"
+            },
+            {
+              "t": "Meiosis",
+              "d": "sex cells with half: 23 in humans"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s03-check-mice",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "In mice, black fur (B) is dominant over brown fur (b). Two Bb mice are crossed. What percent of the offspring are expected to have brown fur? (Enter a number.)",
+      "explanation": "The square gives BB, Bb, Bb, bb. Only bb is brown: 1 of 4 boxes, or 25%.",
+      "spr_answers": [
+        "25"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s03-check-terms-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each term or example to what it describes.",
+      "explanation": "Aa has two different alleles, so it's heterozygous. The visible trait is the phenotype. Two matching alleles are homozygous.",
+      "data": {
+        "left": [
+          "Aa",
+          "The trait you can see",
+          "Two matching alleles, such as aa"
+        ],
+        "right": [
+          "Heterozygous genotype",
+          "Phenotype",
+          "Homozygous",
+          "Mutation"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "trap": "term_mixup"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s03-check-meiosis",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Which process makes sex cells with half the usual number of chromosomes?",
+      "explanation": "Meiosis makes sex cells (sperm and eggs) with half the chromosomes.",
+      "choices": [
+        "Mitosis",
+        "Meiosis",
+        "Osmosis",
+        "Photosynthesis"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "term_mixup",
+        "2": "term_mixup",
+        "3": "term_mixup"
+      },
+      "feedback": {
+        "0": "Mitosis makes identical body cells with the full number.",
+        "2": "Osmosis is water moving across a membrane.",
+        "3": "Photosynthesis makes glucose in plants."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s03-mastery-purple",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "In a plant, purple flowers (P) are dominant over white flowers (p). A purple plant is crossed with a white plant, and about half the offspring are white. The purple parent's genotype is:",
+      "explanation": "The white parent is pp. Pp × pp gives Pp, Pp, pp, pp: half white, as observed.",
+      "choices": [
+        "pp",
+        "PP",
+        "It can't be told from these results.",
+        "Pp"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "term_mixup",
+        "1": "punnett_slip",
+        "2": "punnett_slip"
+      },
+      "feedback": {
+        "0": "A pp plant would have white flowers, not purple.",
+        "1": "PP × pp gives only Pp offspring, which are all purple.",
+        "2": "White offspring show the purple parent carries p, so it's Pp."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s03-mastery-mitosis",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "A human skin cell divides by mitosis. How many chromosomes does each new cell have?",
+      "explanation": "Mitosis makes 2 identical cells, each with the full 46 chromosomes.",
+      "choices": [
+        "4",
+        "23",
+        "46",
+        "92"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "term_mixup",
+        "1": "term_mixup",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "0": "Meiosis makes 4 cells, but that's a cell count, not chromosomes.",
+        "1": "23 is the number in a sex cell, made by meiosis.",
+        "3": "The chromosomes are copied before division, then split evenly between the 2 cells."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s03-mastery-rabbits",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Two rabbits with black fur have some babies with white fur. Black (B) is dominant over white (b). What can you conclude?",
+      "explanation": "A white baby is bb, so each parent gave a b. Each black parent must be Bb.",
+      "choices": [
+        "Both parents are Bb.",
+        "Both parents are BB.",
+        "One parent is BB and one is bb.",
+        "White fur is dominant over black fur."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "punnett_slip",
+        "2": "science_misconception",
+        "3": "term_mixup"
+      },
+      "feedback": {
+        "1": "BB × BB can only give BB, so every baby would be black.",
+        "2": "A bb rabbit would have white fur, but both parents are black.",
+        "3": "The question says black is dominant."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s03-mastery-ratio",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "For the cross Aa × Aa, what is the expected ratio of genotypes AA : Aa : aa?",
+      "explanation": "The square gives AA, Aa, Aa, aa: 1 : 2 : 1.",
+      "choices": [
+        "3 : 0 : 1",
+        "1 : 1 : 1",
+        "1 : 2 : 1",
+        "2 : 1 : 1"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "punnett_slip",
+        "1": "punnett_slip",
+        "3": "punnett_slip"
+      },
+      "feedback": {
+        "0": "3 to 1 is the phenotype ratio, not the genotype ratio.",
+        "1": "Aa fills 2 of the 4 boxes, not 1.",
+        "3": "AA fills only 1 box; Aa fills 2."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s03-mastery-tail",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A mouse loses part of its tail in an accident. Its offspring will most likely have:",
+      "explanation": "Only DNA in sex cells passes to offspring. Losing part of a tail doesn't change that DNA.",
+      "choices": [
+        "short tails, because the parent's short tail is passed on.",
+        "normal tails, because the injury didn't change the DNA in the mouse's sex cells.",
+        "short tails half the time, because the injury acts like a recessive allele.",
+        "no tails, because the change grows stronger each generation."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "science_misconception",
+        "2": "term_mixup",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "0": "A trait gained during life isn't inherited.",
+        "2": "An injury isn't an allele; it doesn't change DNA.",
+        "3": "Injuries don't pass to offspring at all."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Aa × aa: chance of aa?",
+      "back": "50%"
+    },
+    {
+      "front": "Aa × Aa genotype ratio?",
+      "back": "1 AA : 2 Aa : 1 aa"
+    },
+    {
+      "front": "Heterozygous?",
+      "back": "Two different alleles, like Aa"
+    },
+    {
+      "front": "Mitosis or meiosis makes sex cells?",
+      "back": "Meiosis"
+    },
+    {
+      "front": "Are traits gained during life inherited?",
+      "back": "No"
+    }
+  ]
+}
