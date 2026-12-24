@@ -69,7 +69,7 @@ SPR_ANSWER = re.compile(r"^-?(?:\d+(?:\.\d+)?|\.\d+|\d+/\d+)$")
 # facts.md (Bluebook directions): up to 5 characters for a positive answer, 6 for a negative one (with the sign).
 SPR_MAX_POSITIVE, SPR_MAX_NEGATIVE = 5, 6
 # Solver A and B work this alike (after case, spacing and punctuation) is one solver's work twice.
-SOLVER_MAX_SIMILARITY = 0.85
+SOLVER_MAX_SIMILARITY = 0.8
 # Em dashes may appear in the text a student reads as test content (a punctuation question needs them),
 # never in explanations or directions; en dashes and the other dash forms never.
 TEST_TEXT = {"paragraphs", "parts", "stem", "choices", "notes"}
