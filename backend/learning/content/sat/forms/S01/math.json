@@ -1134,15 +1134,15 @@
           "id": "S01-M2E-19",
           "num": 19,
           "type": "mcq",
-          "stem": "On a coordinate map of a garden, the region watered by a sprinkler is the set of all points (x, y) for which (x − 4)² + (y + 2)² ≤ 25. Which point lies on the edge of the watered region?",
+          "stem": "On a coordinate map of a garden, the region watered by a sprinkler is the set of all points (x, y) for which (x − 6)² + (y + 5)² ≤ 25. Which point lies on the edge of the watered region?",
           "choices": [
-            "(−1, 6)",
-            "(4, 23)",
-            "(7, 2)",
-            "(9, 3)"
+            "(−3, 9)",
+            "(6, 20)",
+            "(9, −1)",
+            "(11, 0)"
           ],
           "answer": 2,
-          "explanation": "The edge is the circle (x − 4)² + (y + 2)² = 25, with center (4, −2) and radius 5. For (7, 2): (7 − 4)² + (2 + 2)² = 9 + 16 = 25, so it is on the edge. The point (−1, 6) is 5 units from (−4, 2), which comes from flipping the signs of the center. The point (4, 23) is 25 units from the center, using 25 as the radius instead of 5. The point (9, 3) moves 5 units in both x and y, so its distance is √50, not 5.",
+          "explanation": "The edge is the circle (x − 6)² + (y + 5)² = 25, with center (6, −5) and radius 5. For (9, −1): (9 − 6)² + (−1 + 5)² = 9 + 16 = 25, so it is on the edge. The point (−3, 9) is 5 units from (−6, 5), which comes from flipping the signs of the center. The point (6, 20) is 25 units from the center, using 25 as the radius instead of 5. The point (11, 0) moves 5 units in both x and y, so its distance is √50, not 5.",
           "skill": "geom.circles",
           "skill_id": "BOTH-MATH-U11-S04",
           "secondary_skill_ids": [
@@ -1820,18 +1820,18 @@
           "id": "S01-M2H-21",
           "num": 21,
           "type": "spr",
-          "stem": "In the xy-plane, the graphs of y = x² + bx + 7, where b is a constant, and y = 3x − 1 intersect at two points. One of the points has an x-coordinate of 2. What is the y-coordinate of the other point?",
+          "stem": "In the xy-plane, the graph of y = x² + bx + 9, where b is a constant, and the line y = 4x − 1 have exactly two points in common. One of these points has an x-coordinate of 2. What is the y-coordinate of the other point?",
           "choices": null,
           "answer": null,
           "spr_answers": [
-            "11"
+            "19"
           ],
           "common_wrong": {
-            "4": "wrong_quantity",
-            "5": "partial_check",
+            "5": "wrong_quantity",
+            "7": "partial_check",
             "-3": "wrong_quantity"
           },
-          "explanation": "The point with x = 2 is on the line, so its y-coordinate is 3(2) − 1 = 5. It is also on the parabola: 5 = 4 + 2b + 7, so b = −3. Set the expressions equal: x² − 3x + 7 = 3x − 1, so x² − 6x + 8 = 0 and (x − 2)(x − 4) = 0. The other point has x = 4 and y = 3(4) − 1 = 11. Check on the parabola: 16 − 12 + 7 = 11. Entering 4 gives the x-coordinate, entering 5 gives the y-coordinate of the known point, and entering −3 gives b.",
+          "explanation": "The point with x = 2 is on the line, so its y-coordinate is 4(2) − 1 = 7. It is also on the parabola: 7 = 4 + 2b + 9, so b = −3. Set the expressions equal: x² − 3x + 9 = 4x − 1, so x² − 7x + 10 = 0 and (x − 2)(x − 5) = 0. The other point has x = 5 and y = 4(5) − 1 = 19. Check on the parabola: 25 − 15 + 9 = 19. Entering 5 gives the x-coordinate, entering 7 gives the y-coordinate of the known point, and entering −3 gives b.",
           "skill": "adv.nonlinear_equations",
           "skill_id": "BOTH-MATH-U03-S05",
           "secondary_skill_ids": [
