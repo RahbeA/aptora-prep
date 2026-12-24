@@ -341,6 +341,8 @@ class ContentTests(Base):
         from learning import publishing
 
         _les, q = self._used()
+        publishing.SKIPPED_ARCHIVES.append("left-over-from-another-run")
+        publishing.reset_skipped_archives()  # what each load command does first
         publishing.archivable(Question.all_objects.filter(pk=q.pk))
         err = io.StringIO()
         publishing.skipped_archives_summary(err)

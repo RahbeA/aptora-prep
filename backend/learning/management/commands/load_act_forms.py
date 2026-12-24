@@ -12,6 +12,9 @@ class Command(BaseCommand):
         parser.add_argument("--force", action="store_true", help="Reload even when the content hash matches.")
 
     def handle(self, *args, **options):
+        from learning.publishing import reset_skipped_archives
+
+        reset_skipped_archives()
         result = import_forms(
             form=options.get("form"), dry_run=options["dry_run"], force=options["force"], stdout=self.stdout
         )

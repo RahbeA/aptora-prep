@@ -11,6 +11,9 @@ class Command(BaseCommand):
         parser.add_argument("--force", action="store_true", help="Reload even if the content is unchanged.")
 
     def handle(self, *args, **options):
+        from learning.publishing import reset_skipped_archives
+
+        reset_skipped_archives()
         result = import_diagnostic(dry_run=options["dry_run"], force=options["force"], stdout=self.stdout)
         if result["errors"]:
             for err in result["errors"]:

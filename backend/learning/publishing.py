@@ -68,7 +68,12 @@ def lessons_using(slugs, lock=False):
     return out
 
 
-SKIPPED_ARCHIVES = []  # stale questions loaders left live this process; the load commands summarize them at the end
+SKIPPED_ARCHIVES = []  # stale questions left live in this load run; each load command resets it first and summarizes it at the end
+
+
+def reset_skipped_archives():
+    """Start a load command's run with an empty list, so the summary only covers this run."""
+    SKIPPED_ARCHIVES.clear()
 
 
 def skipped_archives_summary(stderr):

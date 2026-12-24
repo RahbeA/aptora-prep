@@ -32,6 +32,7 @@ def load_content():
     Content removed from the catalog is left in the database (so student progress against it is kept);
     delete it in the admin if it should go.
     """
+    SKIPPED_LESSONS.clear()  # the summary covers this run only
     skills = {}
     with transaction.atomic():
         for s_order, (exam, s_slug, s_name, spq, title, icon, desc, domains) in enumerate(SECTIONS):
@@ -117,9 +118,11 @@ def load_content():
             live = Lesson.all_objects.filter(slug=lesson["slug"]).first()
             archived = list(Question.all_objects.filter(slug__in=question_refs(lesson["steps"]), archived=True)
                             .values_list("slug", flat=True))
-            if live is not None and live.status == Lesson.Status.PUBLISHED and archived and not live.console_edited:
-                # Same blocker as ops validate: a published lesson must never name an archived question.
-                SKIPPED_LESSONS.append(f"{lesson['slug']} (archived: {', '.join(archived)})")
+            # Same blocker as ops validate: a published lesson must never name an archived question. A new lesson
+            # would be created published, so it's skipped too; a draft (or console-edited) one is left to ops.
+            if archived and (live is None or (live.status == Lesson.Status.PUBLISHED and not live.console_edited)):
+                SKIPPED_LESSONS.append(f"{lesson['slug']} ({'new, not created' if live is None else 'left unchanged'}; "
+                                       f"archived: {', '.join(archived)})")
                 continue
             obj, changed = upsert(
                 Lesson, slug=lesson["slug"],
@@ -171,9 +174,9 @@ class Command(BaseCommand):
         n_skills, n_questions, n_lessons = load_content()
         self.stdout.write(f"Content loaded: {n_skills} skills, {n_questions} questions, {n_lessons} lessons.")
         if SKIPPED_LESSONS:
-            self.stderr.write(f"WARNING: {len(SKIPPED_LESSONS)} published lesson(s) were left unchanged because the file "
-                              f"names an archived question: {'; '.join(SKIPPED_LESSONS)}. Restore the question or change "
-                              "the lesson file, then load again.")
+            self.stderr.write(f"WARNING: {len(SKIPPED_LESSONS)} lesson(s) were skipped because the file names an archived "
+                              f"question: {'; '.join(SKIPPED_LESSONS)}. Restore the question or change the lesson file, "
+                              "then load again.")
             SKIPPED_LESSONS.clear()
         if not options["skip_drafts"]:
             report_drafts(self)
