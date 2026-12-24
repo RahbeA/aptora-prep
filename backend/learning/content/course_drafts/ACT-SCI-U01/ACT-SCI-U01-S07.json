@@ -23,19 +23,19 @@
       "body": "If the result has a starting value, doubling the time doesn't double the result. Check the pattern before you multiply.",
       "wrong": [
         {
-          "m": "1 min: 25°C"
+          "m": "1 min: 25 cm"
         },
         {
-          "m": "So 2 min: 50°C",
-          "note": "assumed doubling time doubles temperature"
+          "m": "So 2 min: 50 cm",
+          "note": "assumed doubling time doubles the depth"
         }
       ],
       "right": [
         {
-          "m": "Each minute adds 5°C, starting from 20°C"
+          "m": "Each minute adds 5 cm, starting from 20 cm"
         },
         {
-          "m": "2 min: 30°C"
+          "m": "2 min: 30 cm"
         }
       ],
       "bad": 1,
@@ -83,8 +83,8 @@
       "setup": {
         "table": {
           "headers": [
-            "Volume (mL)",
-            "Mass (g)"
+            "Identical washers",
+            "Total mass (g)"
           ],
           "rows": [
             [
@@ -109,7 +109,7 @@
       },
       "steps": [
         {
-          "t": "Question: what is the mass of 5 mL?",
+          "t": "Question: what is the total mass of 5 washers?",
           "m": "Find the rule first"
         },
         {
@@ -118,11 +118,11 @@
         },
         {
           "t": "The ratio is the same in every row.",
-          "m": "Mass = 2 × volume"
+          "m": "Mass = 2 g × washers"
         },
         {
           "t": "Use it.",
-          "m": "5 mL × 2 = 10 g"
+          "m": "5 × 2 = 10 g"
         }
       ]
     },
@@ -224,7 +224,7 @@
             {
               "t": "Proportional",
               "d": "y ÷ x is constant; double x, double y",
-              "ex": "mass = 2 × volume"
+              "ex": "mass = 2 g × washers"
             },
             {
               "t": "Linear with a start",
@@ -284,7 +284,7 @@
       ],
       "answer": 0,
       "trap_codes": {
-        "1": "wrong_axis",
+        "1": "inverted_ratio",
         "2": "partial_data",
         "3": "partial_data"
       },
@@ -520,7 +520,7 @@
       ],
       "answer": 1,
       "trap_codes": {
-        "0": "wrong_axis",
+        "0": "inverted_ratio",
         "2": "misread_trend",
         "3": "wrong_row"
       },
@@ -633,7 +633,7 @@
     {
       "front": "Linear with a starting value",
       "back": "Doubling x doesn't double y",
-      "example": "20, 25, 30: 2 min is 30°C, not 50°C"
+      "example": "20, 25, 30: 2 min is 30 cm, not 50 cm"
     }
   ]
 }

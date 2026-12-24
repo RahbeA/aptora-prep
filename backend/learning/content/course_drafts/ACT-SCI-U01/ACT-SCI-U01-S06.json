@@ -131,28 +131,28 @@
       "label": "Worked example",
       "title": "Graph to table.",
       "setup": {
-        "text": "Figure 1 is a line graph of water temperature (°C, y-axis) against time (min, x-axis). The line falls steadily from 30°C at 0 min to 10°C at 20 min, then stays flat at 10°C until 40 min."
+        "text": "Figure 1 is a line graph of the water level in a draining tank (cm, y-axis) against time (min, x-axis). The line falls steadily from 30 cm at 0 min to 10 cm at 20 min, then stays flat at 10 cm until 40 min."
       },
       "steps": [
         {
-          "t": "Question: which row belongs in a table of Figure 1: 10 min, 20°C or 30 min, 20°C?",
+          "t": "Question: which row belongs in a table of Figure 1: 10 min, 20 cm or 30 min, 20 cm?",
           "m": "Read the points"
         },
         {
           "t": "The falling part goes from (0, 30) to (20, 10).",
-          "m": "Down 1°C each minute"
+          "m": "Down 1 cm each minute"
         },
         {
           "t": "At 10 min.",
-          "m": "30 - 10 = 20°C"
+          "m": "30 - 10 = 20 cm"
         },
         {
           "t": "At 30 min, the line is flat.",
-          "m": "10°C, not 20°C"
+          "m": "10 cm, not 20 cm"
         },
         {
           "t": "Answer.",
-          "m": "10 min, 20°C"
+          "m": "10 min, 20 cm"
         }
       ]
     },
@@ -164,9 +164,9 @@
       "video_id": "ACT-SCI-U01-S06-WALK-01",
       "minutes": 3,
       "steps": [
-        "The falling part drops 20°C in 20 min: 1°C per minute.",
-        "At 10 min that gives 20°C.",
-        "After 20 min the line is flat at 10°C, so 30 min is 10°C."
+        "The falling part drops 20 cm in 20 min: 1 cm per minute.",
+        "At 10 min that gives 20 cm.",
+        "After 20 min the line is flat at 10 cm, so 30 min is 10 cm."
       ]
     },
     {
@@ -232,39 +232,39 @@
       "kind": "mcq",
       "difficulty": 2,
       "est_seconds": 35,
-      "prompt": "Which description best matches a graph of Table 1, with light on the x-axis?",
+      "prompt": "Which description best matches a graph of Table 1, with charging time on the x-axis?",
       "secondary_skill_ids": [],
       "table": {
         "headers": [
-          "Light (lux)",
-          "Bubbles per minute"
+          "Charging time (h)",
+          "Battery charge (%)"
         ],
         "rows": [
           [
             "0",
-            "2"
-          ],
-          [
-            "200",
             "10"
           ],
           [
-            "400",
-            "18"
+            "1",
+            "30"
           ],
           [
-            "600",
-            "26"
+            "2",
+            "50"
+          ],
+          [
+            "3",
+            "70"
           ]
         ],
         "caption": "Table 1"
       },
-      "explanation": "The points are (0, 2), (200, 10), (400, 18), (600, 26). Each step adds 8, so it's a straight rising line that starts at 2.",
+      "explanation": "The points are (0, 10), (1, 30), (2, 50), (3, 70). Each hour adds 20%, so it's a straight rising line that starts at 10%.",
       "choices": [
-        "A straight line that rises, starting at 2 bubbles per minute at 0 lux",
-        "A straight line that falls, starting at 26 bubbles per minute at 0 lux",
+        "A straight line that rises, starting at 10% at 0 h",
+        "A straight line that falls, starting at 70% at 0 h",
         "A curve that rises, then falls",
-        "A flat line at 26 bubbles per minute"
+        "A flat line at 70%"
       ],
       "answer": 0,
       "trap_codes": {
@@ -273,9 +273,9 @@
         "3": "misread_trend"
       },
       "feedback": {
-        "1": "At 0 lux the rate is 2, not 26. Reading the table backward flips the line.",
-        "2": "The rate never falls: 2, 10, 18, 26.",
-        "3": "26 is only the last value. The rate changes from 2 to 26."
+        "1": "At 0 h the charge is 10%, not 70%. Reading the table backward flips the line.",
+        "2": "The charge never falls: 10, 30, 50, 70.",
+        "3": "70% is only the last value. The charge changes from 10% to 70%."
       }
     },
     {
@@ -444,12 +444,12 @@
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 40,
-      "prompt": "Which description best matches a graph of Table 1, with temperature on the x-axis?",
+      "prompt": "Which description best matches a graph of Table 1, with wind speed on the x-axis?",
       "secondary_skill_ids": [],
       "table": {
         "headers": [
-          "Temperature (°C)",
-          "Enzyme activity (units)"
+          "Wind speed (km/h)",
+          "Kite height (m)"
         ],
         "rows": [
           [
@@ -475,12 +475,12 @@
         ],
         "caption": "Table 1"
       },
-      "explanation": "Activity: 5, 20, 35, 20, 5. The graph is a hill with its top at (20, 35).",
+      "explanation": "Kite height: 5, 20, 35, 20, 5 m. The graph is a hill with its top at (20, 35).",
       "choices": [
-        "It rises to a highest point at 20°C, then falls.",
-        "It rises to a highest point at 35°C, then falls.",
-        "It falls to a lowest point at 20°C, then rises.",
-        "It rises steadily from 5 to 35 units."
+        "It rises to a highest point at 20 km/h, then falls.",
+        "It rises to a highest point at 35 km/h, then falls.",
+        "It falls to a lowest point at 20 km/h, then rises.",
+        "It rises steadily from 5 m to 35 m."
       ],
       "answer": 0,
       "trap_codes": {
@@ -489,9 +489,9 @@
         "3": "partial_data"
       },
       "feedback": {
-        "1": "35 is the highest activity, not a temperature. The peak is at 20°C.",
-        "2": "That's upside down. Activity goes up, then down.",
-        "3": "That's only the first three rows. Activity falls after 20°C."
+        "1": "35 is the greatest kite height, in m, not a wind speed. The peak is at 20 km/h.",
+        "2": "That's upside down. The height goes up, then down.",
+        "3": "That's only the first three rows. The height falls after 20 km/h."
       }
     },
     {
@@ -502,12 +502,12 @@
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 35,
-      "prompt": "If Table 1 were graphed with volume on the x-axis, which point would be on the graph?",
+      "prompt": "If Table 1 were graphed with wire length on the x-axis, which point would be on the graph?",
       "secondary_skill_ids": [],
       "table": {
         "headers": [
-          "Volume (mL)",
-          "Mass (g)"
+          "Wire length (cm)",
+          "Resistance (ohms)"
         ],
         "rows": [
           [
@@ -529,7 +529,7 @@
         ],
         "caption": "Table 1"
       },
-      "explanation": "Each row is (volume, mass): (10, 13), (20, 26), (30, 39), (40, 52). Only (20, 26) is one of them.",
+      "explanation": "Each row is (length, resistance): (10, 13), (20, 26), (30, 39), (40, 52). Only (20, 26) is one of them.",
       "choices": [
         "(13, 10)",
         "(20, 26)",
@@ -543,9 +543,9 @@
         "3": "wrong_row"
       },
       "feedback": {
-        "0": "That swaps the axes. Volume comes first: (10, 13).",
-        "2": "26 g goes with 20 mL, not 30 mL.",
-        "3": "39 g goes with 30 mL, not 40 mL."
+        "0": "That swaps the axes. Length comes first: (10, 13).",
+        "2": "26 ohms goes with 20 cm, not 30 cm.",
+        "3": "39 ohms goes with 30 cm, not 40 cm."
       }
     },
     {
@@ -556,14 +556,14 @@
       "kind": "mcq",
       "difficulty": 4,
       "est_seconds": 45,
-      "prompt": "Figure 1 is a straight line through (0, 20) and (10, 50), with heating time (min) on the x-axis and water temperature (°C) on the y-axis. In a table of Figure 1, what temperature goes with 4 min?",
+      "prompt": "Figure 1 is a straight line through (0, 20) and (10, 50), with filling time (min) on the x-axis and the water level in a tub (cm) on the y-axis. In a table of Figure 1, what water level goes with 4 min?",
       "secondary_skill_ids": [],
-      "explanation": "The line rises 30°C in 10 min, so 3°C per minute. At 4 min: 20 + 4 × 3 = 32°C.",
+      "explanation": "The line rises 30 cm in 10 min, so 3 cm per minute. At 4 min: 20 + 4 × 3 = 32 cm.",
       "choices": [
-        "12°C",
-        "24°C",
-        "32°C",
-        "35°C"
+        "12 cm",
+        "24 cm",
+        "32 cm",
+        "35 cm"
       ],
       "answer": 2,
       "trap_codes": {
@@ -572,9 +572,9 @@
         "3": "interpolation_error"
       },
       "feedback": {
-        "0": "That's only the rise, 4 × 3 = 12. Add it to the starting 20°C.",
-        "1": "The line rises 3°C per minute, not 1°C.",
-        "3": "35°C is halfway, which goes with 5 min, not 4 min."
+        "0": "That's only the rise, 4 × 3 = 12. Add it to the starting 20 cm.",
+        "1": "The line rises 3 cm per minute, not 1 cm.",
+        "3": "35 cm is halfway, which goes with 5 min, not 4 min."
       }
     },
     {

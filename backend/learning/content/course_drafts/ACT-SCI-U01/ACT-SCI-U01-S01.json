@@ -20,20 +20,20 @@
       "label": "Trap spotlight",
       "title": "Check which axis the curve belongs to.",
       "code": "wrong_axis",
-      "body": "Figure 1 has two curves and two y-axes. The question asks for oxygen at 20 m, but many students read the temperature curve and its left axis instead.",
+      "body": "Figure 1 has two curves and two y-axes. The question asks for salinity at 20 m, but many students read the temperature curve and its left axis instead.",
       "wrong": [
         {
-          "m": "Oxygen at 20 m: 12",
+          "m": "Salinity at 20 m: 12",
           "note": "that's the temperature curve, read on the left axis"
         }
       ],
       "right": [
         {
-          "m": "Oxygen curve, right axis",
-          "note": "the oxygen axis is in mg/L"
+          "m": "Salinity curve, right axis",
+          "note": "the salinity axis is in g/kg"
         },
         {
-          "m": "Oxygen at 20 m: 6.0 mg/L"
+          "m": "Salinity at 20 m: 34.5 g/kg"
         }
       ],
       "bad": 0,
@@ -54,10 +54,10 @@
       ],
       "example": {
         "lines": [
-          "Question: days to sprout at 20°C",
-          "Column: Days to sprout",
-          "Row: 20°C",
-          "Value: 6 days"
+          "Question: motor temperature with 2 batteries",
+          "Column: Motor temperature (°C)",
+          "Row: 2 batteries",
+          "Value: 29°C"
         ]
       }
     },
@@ -81,35 +81,35 @@
       "setup": {
         "table": {
           "headers": [
-            "Temperature (°C)",
-            "Seeds germinated (%)",
-            "Days to sprout"
+            "Batteries",
+            "Motor speed (rpm)",
+            "Motor temperature (°C)"
           ],
           "rows": [
             [
-              "15",
-              "22",
-              "9"
+              "1",
+              "1,200",
+              "24"
             ],
             [
-              "20",
-              "48",
-              "6"
+              "2",
+              "2,300",
+              "29"
             ],
             [
-              "25",
-              "81",
-              "4"
+              "3",
+              "3,500",
+              "35"
             ],
             [
-              "30",
-              "74",
-              "4"
+              "4",
+              "4,600",
+              "42"
             ],
             [
-              "35",
-              "30",
-              "7"
+              "5",
+              "5,800",
+              "50"
             ]
           ],
           "caption": "Table 1"
@@ -117,20 +117,20 @@
       },
       "steps": [
         {
-          "t": "Question: what percent of seeds germinated at 25°C?",
-          "m": "Quantity: seeds germinated (%)"
+          "t": "Question: what was the motor speed with 3 batteries?",
+          "m": "Quantity: motor speed (rpm)"
         },
         {
           "t": "Find the column.",
-          "m": "Seeds germinated (%)"
+          "m": "Motor speed (rpm)"
         },
         {
           "t": "Find the row.",
-          "m": "25°C"
+          "m": "3 batteries"
         },
         {
           "t": "Read where they meet.",
-          "m": "81%"
+          "m": "3,500 rpm"
         }
       ]
     },
@@ -143,33 +143,33 @@
           "headers": [
             "Depth (m)",
             "Water temperature (°C), left axis",
-            "Dissolved oxygen (mg/L), right axis"
+            "Salinity (g/kg), right axis"
           ],
           "rows": [
             [
               "0",
               "22",
-              "9.0"
+              "33.0"
             ],
             [
               "10",
               "18",
-              "8.2"
+              "33.8"
             ],
             [
               "20",
               "12",
-              "6.0"
+              "34.5"
             ],
             [
               "30",
               "8",
-              "4.4"
+              "34.9"
             ],
             [
               "40",
               "6",
-              "3.8"
+              "35.1"
             ]
           ],
           "caption": "Figure 1 (plotted points)"
@@ -177,24 +177,24 @@
       },
       "steps": [
         {
-          "t": "Question: according to Figure 1, what was the dissolved oxygen at 10 m?",
-          "m": "Quantity: dissolved oxygen"
+          "t": "Question: according to Figure 1, what was the salinity at 10 m?",
+          "m": "Quantity: salinity"
         },
         {
-          "t": "The oxygen curve uses the right axis.",
-          "m": "Units: mg/L"
+          "t": "The salinity curve uses the right axis.",
+          "m": "Units: g/kg"
         },
         {
-          "t": "Find 10 m on the x-axis and go up to the oxygen curve.",
+          "t": "Find 10 m on the x-axis and go up to the salinity curve.",
           "m": "Row: 10 m"
         },
         {
           "t": "Read across to the right axis.",
-          "m": "8.2 mg/L"
+          "m": "33.8 g/kg"
         },
         {
           "t": "Check: 18 is on the same row, but it's temperature in °C.",
-          "m": "Answer: 8.2 mg/L"
+          "m": "Answer: 33.8 g/kg"
         }
       ]
     },
@@ -206,15 +206,15 @@
       "video_id": "ACT-SCI-U01-S01-WALK-01",
       "minutes": 3,
       "steps": [
-        "The question asks for dissolved oxygen at 10 m.",
-        "The oxygen curve is read on the right axis, in mg/L.",
-        "At 10 m the oxygen value is 8.2 mg/L. The 18 on that row is temperature."
+        "The question asks for salinity at 10 m.",
+        "The salinity curve is read on the right axis, in g/kg.",
+        "At 10 m the salinity is 33.8 g/kg. The 18 on that row is temperature."
       ]
     },
     {
       "kind": "check",
       "label": "Knowledge check",
-      "question": "act-sci-u01-s01-check-germination"
+      "question": "act-sci-u01-s01-check-motor-temp"
     },
     {
       "kind": "check",
@@ -246,7 +246,7 @@
             {
               "t": "Table",
               "d": "column for the quantity, row for the condition",
-              "ex": "Days to sprout at 20°C: 6"
+              "ex": "Motor temperature with 2 batteries: 29°C"
             },
             {
               "t": "Graph",
@@ -270,64 +270,64 @@
       "skill_id": "ACT-SCI-U01-S01",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u01-s01-check-germination",
+      "slug": "act-sci-u01-s01-check-motor-temp",
       "kind": "mcq",
       "difficulty": 2,
       "est_seconds": 30,
-      "prompt": "According to Table 1, what percent of seeds germinated at 30°C?",
+      "prompt": "According to Table 1, what was the motor temperature, in °C, with 4 batteries?",
       "secondary_skill_ids": [],
       "table": {
         "headers": [
-          "Temperature (°C)",
-          "Seeds germinated (%)",
-          "Days to sprout"
+          "Batteries",
+          "Motor speed (rpm)",
+          "Motor temperature (°C)"
         ],
         "rows": [
           [
-            "15",
-            "22",
-            "9"
+            "1",
+            "1,200",
+            "24"
           ],
           [
-            "20",
-            "48",
-            "6"
+            "2",
+            "2,300",
+            "29"
           ],
           [
-            "25",
-            "81",
-            "4"
+            "3",
+            "3,500",
+            "35"
           ],
           [
-            "30",
-            "74",
-            "4"
+            "4",
+            "4,600",
+            "42"
           ],
           [
-            "35",
-            "30",
-            "7"
+            "5",
+            "5,800",
+            "50"
           ]
         ],
         "caption": "Table 1"
       },
-      "explanation": "Find the seeds germinated column and the 30°C row: 74%.",
+      "explanation": "Find the motor temperature column and the 4 batteries row: 42°C.",
       "choices": [
-        "4%",
-        "30%",
-        "74%",
-        "81%"
+        "35",
+        "42",
+        "50",
+        "4,600"
       ],
-      "answer": 2,
+      "answer": 1,
       "trap_codes": {
-        "0": "wrong_axis",
-        "1": "wrong_row",
-        "3": "wrong_row"
+        "0": "wrong_row",
+        "2": "wrong_row",
+        "3": "wrong_variable"
       },
       "feedback": {
-        "0": "4 is in the days to sprout column, not the percent column.",
-        "1": "30% is the value for 35°C. Read the 30°C row.",
-        "3": "81% is the value for 25°C, one row up."
+        "0": "35°C is the value for 3 batteries, one row up.",
+        "2": "50°C is the value for 5 batteries, one row down.",
+        "3": "4,600 is in the motor speed column, in rpm, not the temperature column."
       }
     },
     {
@@ -342,51 +342,51 @@
       "secondary_skill_ids": [],
       "table": {
         "headers": [
-          "Temperature (°C)",
-          "Seeds germinated (%)",
-          "Days to sprout"
+          "Batteries",
+          "Motor speed (rpm)",
+          "Motor temperature (°C)"
         ],
         "rows": [
           [
-            "15",
-            "22",
-            "9"
+            "1",
+            "1,200",
+            "24"
           ],
           [
-            "20",
-            "48",
-            "6"
+            "2",
+            "2,300",
+            "29"
           ],
           [
-            "25",
-            "81",
-            "4"
+            "3",
+            "3,500",
+            "35"
           ],
           [
-            "30",
-            "74",
-            "4"
+            "4",
+            "4,600",
+            "42"
           ],
           [
-            "35",
-            "30",
-            "7"
+            "5",
+            "5,800",
+            "50"
           ]
         ],
         "caption": "Table 1"
       },
-      "explanation": "20°C row: 48% germinated. 35°C row: 7 days to sprout and 30% germinated. 6 days is the 20°C value.",
+      "explanation": "2 batteries row: 2,300 rpm. 5 batteries row: 50°C and 5,800 rpm. 29°C is the temperature with 2 batteries.",
       "data": {
         "left": [
-          "Seeds germinated at 20°C",
-          "Days to sprout at 35°C",
-          "Seeds germinated at 35°C"
+          "Motor speed with 2 batteries",
+          "Motor temperature with 5 batteries",
+          "Motor speed with 5 batteries"
         ],
         "right": [
-          "30%",
-          "48%",
-          "6 days",
-          "7 days"
+          "5,800 rpm",
+          "2,300 rpm",
+          "50°C",
+          "29°C"
         ]
       },
       "key": {
@@ -397,7 +397,7 @@
           ],
           [
             1,
-            3
+            2
           ],
           [
             2,
@@ -415,100 +415,100 @@
       "kind": "spr",
       "difficulty": 2,
       "est_seconds": 30,
-      "prompt": "According to Table 1, at what temperature, in °C, did the seeds take 6 days to sprout?",
+      "prompt": "According to Table 1, with how many batteries did the motor reach a temperature of 35°C?",
       "secondary_skill_ids": [],
       "table": {
         "headers": [
-          "Temperature (°C)",
-          "Seeds germinated (%)",
-          "Days to sprout"
+          "Batteries",
+          "Motor speed (rpm)",
+          "Motor temperature (°C)"
         ],
         "rows": [
           [
-            "15",
-            "22",
-            "9"
+            "1",
+            "1,200",
+            "24"
           ],
           [
-            "20",
-            "48",
-            "6"
+            "2",
+            "2,300",
+            "29"
           ],
           [
-            "25",
-            "81",
-            "4"
+            "3",
+            "3,500",
+            "35"
           ],
           [
-            "30",
-            "74",
-            "4"
+            "4",
+            "4,600",
+            "42"
           ],
           [
-            "35",
-            "30",
-            "7"
+            "5",
+            "5,800",
+            "50"
           ]
         ],
         "caption": "Table 1"
       },
-      "explanation": "Find 6 in the days to sprout column. It's on the 20°C row.",
+      "explanation": "Find 35 in the motor temperature column. It's on the 3 batteries row.",
       "spr_answers": [
-        "20"
+        "3"
       ]
     },
     {
       "skill_id": "ACT-SCI-U01-S01",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u01-s01-mastery-oxygen",
+      "slug": "act-sci-u01-s01-mastery-salinity",
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 35,
-      "prompt": "According to Figure 1, the dissolved oxygen at a depth of 30 m was:",
+      "prompt": "According to Figure 1, the salinity at a depth of 30 m was:",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Figure 1 is a line graph from a lake survey. The x-axis is depth. It has two y-axes: water temperature on the left and dissolved oxygen on the right, one curve for each. The table lists the plotted points.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Figure 1 is a line graph from an ocean survey. The x-axis is depth. It has two y-axes: water temperature on the left and salinity (grams of salt per kilogram of seawater) on the right, one curve for each. The table lists the plotted points.",
       "table": {
         "headers": [
           "Depth (m)",
           "Water temperature (°C), left axis",
-          "Dissolved oxygen (mg/L), right axis"
+          "Salinity (g/kg), right axis"
         ],
         "rows": [
           [
             "0",
             "22",
-            "9.0"
+            "33.0"
           ],
           [
             "10",
             "18",
-            "8.2"
+            "33.8"
           ],
           [
             "20",
             "12",
-            "6.0"
+            "34.5"
           ],
           [
             "30",
             "8",
-            "4.4"
+            "34.9"
           ],
           [
             "40",
             "6",
-            "3.8"
+            "35.1"
           ]
         ],
         "caption": "Figure 1 (plotted points)"
       },
-      "explanation": "Go to 30 m, up to the oxygen curve, and across to the right axis: 4.4 mg/L.",
+      "explanation": "Go to 30 m, up to the salinity curve, and across to the right axis: 34.9 g/kg.",
       "choices": [
-        "4.4 mg/L",
-        "6.0 mg/L",
-        "8 mg/L",
-        "8.2 mg/L"
+        "34.9 g/kg",
+        "34.5 g/kg",
+        "8 g/kg",
+        "33.8 g/kg"
       ],
       "answer": 0,
       "trap_codes": {
@@ -517,9 +517,9 @@
         "3": "wrong_row"
       },
       "feedback": {
-        "1": "6.0 mg/L is the oxygen at 20 m.",
+        "1": "34.5 g/kg is the salinity at 20 m.",
         "2": "8 is the temperature at 30 m, read on the left axis in °C.",
-        "3": "8.2 mg/L is the oxygen at 10 m."
+        "3": "33.8 g/kg is the salinity at 10 m."
       }
     },
     {
@@ -532,38 +532,38 @@
       "est_seconds": 35,
       "prompt": "According to Figure 1, at what depth was the water temperature 12°C?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Figure 1 is a line graph from a lake survey. The x-axis is depth. It has two y-axes: water temperature on the left and dissolved oxygen on the right, one curve for each. The table lists the plotted points.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Figure 1 is a line graph from an ocean survey. The x-axis is depth. It has two y-axes: water temperature on the left and salinity (grams of salt per kilogram of seawater) on the right, one curve for each. The table lists the plotted points.",
       "table": {
         "headers": [
           "Depth (m)",
           "Water temperature (°C), left axis",
-          "Dissolved oxygen (mg/L), right axis"
+          "Salinity (g/kg), right axis"
         ],
         "rows": [
           [
             "0",
             "22",
-            "9.0"
+            "33.0"
           ],
           [
             "10",
             "18",
-            "8.2"
+            "33.8"
           ],
           [
             "20",
             "12",
-            "6.0"
+            "34.5"
           ],
           [
             "30",
             "8",
-            "4.4"
+            "34.9"
           ],
           [
             "40",
             "6",
-            "3.8"
+            "35.1"
           ]
         ],
         "caption": "Figure 1 (plotted points)"
@@ -642,8 +642,8 @@
       "answer": 2,
       "trap_codes": {
         "0": "wrong_row",
-        "1": "wrong_axis",
-        "3": "wrong_axis"
+        "1": "wrong_variable",
+        "3": "wrong_variable"
       },
       "feedback": {
         "0": "1.26 s is the average for 40°.",
@@ -655,64 +655,64 @@
       "skill_id": "ACT-SCI-U01-S01",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u01-s01-mastery-boiling",
+      "slug": "act-sci-u01-s01-mastery-humidity",
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 35,
-      "prompt": "According to Table 3, at what altitude did water boil at 93°C?",
+      "prompt": "According to Table 3, how many hours after sunset was the relative humidity 63%?",
       "secondary_skill_ids": [],
       "table": {
         "headers": [
-          "Altitude (km)",
-          "Air pressure (kPa)",
-          "Boiling point of water (°C)"
+          "Time after sunset (h)",
+          "Air temperature (°C)",
+          "Relative humidity (%)"
         ],
         "rows": [
           [
             "0",
-            "101",
-            "100"
+            "24",
+            "52"
           ],
           [
             "1",
-            "90",
-            "97"
+            "21",
+            "58"
           ],
           [
             "2",
-            "79",
-            "93"
+            "19",
+            "63"
           ],
           [
             "3",
-            "70",
-            "90"
+            "17",
+            "69"
           ],
           [
             "4",
-            "62",
-            "87"
+            "16",
+            "74"
           ]
         ],
         "caption": "Table 3"
       },
-      "explanation": "Find 93°C in the boiling point column and read across: 2 km.",
+      "explanation": "Find 63% in the relative humidity column and read across: 2 h after sunset.",
       "choices": [
-        "1 km",
-        "2 km",
-        "3 km",
-        "79 km"
+        "1 h",
+        "2 h",
+        "3 h",
+        "19 h"
       ],
       "answer": 1,
       "trap_codes": {
         "0": "wrong_row",
         "2": "wrong_row",
-        "3": "wrong_axis"
+        "3": "wrong_variable"
       },
       "feedback": {
-        "0": "At 1 km water boiled at 97°C.",
-        "2": "At 3 km water boiled at 90°C.",
-        "3": "79 is the air pressure in kPa at that altitude, not an altitude."
+        "0": "At 1 h the humidity was 58%.",
+        "2": "At 3 h the humidity was 69%.",
+        "3": "19 is the air temperature in °C on that row, not a time."
       }
     },
     {
@@ -765,7 +765,7 @@
     {
       "front": "A graph with two y-axes",
       "back": "Read each curve on its own axis",
-      "example": "Oxygen curve on the right axis, in mg/L"
+      "example": "Salinity curve on the right axis, in g/kg"
     },
     {
       "front": "Why say the units?",
@@ -774,7 +774,7 @@
     {
       "front": "Working backward",
       "back": "Find the value in its column, then read across to the condition",
-      "example": "6 days to sprout: 20°C"
+      "example": "35°C: 3 batteries"
     }
   ]
 }

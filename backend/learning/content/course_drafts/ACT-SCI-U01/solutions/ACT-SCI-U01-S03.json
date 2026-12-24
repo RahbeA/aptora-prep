@@ -4,15 +4,15 @@
  "lesson_slug": "act-sci-comparing-and-combining-data-from-several-figures",
  "questions": [
   {
-   "slug": "act-sci-u01-s03-check-streamx",
+   "slug": "act-sci-u01-s03-check-gardenx",
    "key": 1,
    "solver_a": {
     "answer": 1,
-    "work": "Table 1 gives Stream X a temperature of 16°C. Table 2 gives 9.9 mg/L at 16°C."
+    "work": "Garden X has 30% shade, and Table 2 gives 19 C for 30% shade."
    },
    "solver_b": {
     "answer": 1,
-    "work": "Stream X is at 16 C (Table 1), and Table 2 gives 9.9 mg/L at 16 C."
+    "work": "Garden X has 30% shade, and Table 2 gives 19 C for 30% shade."
    },
    "agree": true,
    "notes": ""
@@ -20,15 +20,15 @@
   {
    "slug": "act-sci-u01-s03-check-difference",
    "key": [
-    "1.7"
+    "7"
    ],
    "solver_a": {
-    "answer": "1.7",
-    "work": "Stream W is 12°C, so 10.8 mg/L; Stream Y is 20°C, so 9.1 mg/L. 10.8 minus 9.1 is 1.7 mg/L."
+    "answer": "7",
+    "work": "W has 60% shade, so 15 C. Y has 10% shade, so 22 C. 22 - 15 = 7."
    },
    "solver_b": {
-    "answer": "1.7",
-    "work": "W at 12 C has 10.8 mg/L and Y at 20 C has 9.1 mg/L. 10.8 minus 9.1 is 1.7."
+    "answer": "7",
+    "work": "W has 60% shade, which gives 15 C. Y has 10% shade, which gives 22 C. 22 - 15 = 7."
    },
    "agree": true,
    "notes": ""
@@ -53,7 +53,7 @@
       0
      ]
     },
-    "work": "First find Stream Z in Table 1 and read its temperature, 14°C. Then find 14°C in Table 2 and read the dissolved oxygen there (10.3 mg/L)."
+    "work": "Find Garden Z in Table 1, read its shade (50%), find 50% shade in Table 2, then read the temperature."
    },
    "solver_b": {
     "answer": {
@@ -64,35 +64,35 @@
       0
      ]
     },
-    "work": "Find Z in Table 1, read its temperature (14 C), find 14 C in Table 2, then read the oxygen value there."
+    "work": "Find Z in Table 1, read its shade (50%), find 50% in Table 2, then read the temperature."
    },
    "agree": true,
    "notes": ""
   },
   {
-   "slug": "act-sci-u01-s03-mastery-flow",
+   "slug": "act-sci-u01-s03-mastery-water",
    "key": 2,
    "solver_a": {
     "answer": 2,
-    "work": "The most larvae, 42, were in Stream W. Stream W's flow speed is 0.8 m/s."
+    "work": "W has the most snails (42), and it was given 8 L per day."
    },
    "solver_b": {
     "answer": 2,
-    "work": "W has the most larvae (42), and its flow speed is 0.8 m/s."
+    "work": "W has the most snails (42) and was given 8 L per day."
    },
    "agree": true,
    "notes": ""
   },
   {
-   "slug": "act-sci-u01-s03-mastery-oxygen-larvae",
-   "key": 0,
+   "slug": "act-sci-u01-s03-mastery-temp-snails",
+   "key": 1,
    "solver_a": {
-    "answer": 0,
-    "work": "From the temperatures and Table 2, oxygen is Y 9.1, X 9.9, Z 10.3, W 10.8 mg/L. In that order the larvae are 9, 25, 37, 42, so they increased."
+    "answer": 1,
+    "work": "Temperatures from the shade values: W 15, Z 16, X 19, Y 22. The snail counts in that order are 42, 37, 25, 9, so they decrease."
    },
    "solver_b": {
-    "answer": 0,
-    "work": "Oxygen by temperature: Y 9.1, X 9.9, Z 10.3, W 10.8 mg/L. Larvae in that order: 9, 25, 37, 42, so they increased."
+    "answer": 1,
+    "work": "Sorted by temperature: W 15 C has 42 snails, Z 16 C has 37, X 19 C has 25, Y 22 C has 9. Snails decreased as temperature increased."
    },
    "agree": true,
    "notes": ""
@@ -102,41 +102,41 @@
    "key": 3,
    "solver_a": {
     "answer": 3,
-    "work": "Z has the fastest flow (1.1 m/s) but 37 larvae, fewer than W's 42 at 0.8 m/s. So 'always' is not supported."
+    "work": "Z got the most water (11 L) but had 37 snails, fewer than W (8 L, 42 snails), so the claim fails. Choice 2 is false because Y had the fewest snails."
    },
    "solver_b": {
     "answer": 3,
-    "work": "Z is fastest (1.1 m/s) but has 37 larvae, fewer than W (42) at 0.8 m/s, so the claim fails."
+    "work": "Z got the most water (11 L) but had 37 snails, fewer than W's 42 on 8 L, so the claim fails. Choice 2 is wrong because Y had the fewest snails, not the most."
    },
    "agree": true,
    "notes": ""
   },
   {
-   "slug": "act-sci-u01-s03-mastery-zinc",
+   "slug": "act-sci-u01-s03-mastery-rocket",
    "key": 2,
    "solver_a": {
     "answer": 2,
-    "work": "Across both experiments the largest gas volume is 150 mL. That is the trial with 1.0 g of zinc at 40°C."
+    "work": "The longest flight is 30 m, from 10 pump strokes with the 10 g rocket. 15 strokes with 20 g reached only 24 m."
    },
    "solver_b": {
     "answer": 2,
-    "work": "The largest gas volume is 150 mL, from 1.0 g of zinc at 40 C."
+    "work": "The longest distance is 30 m, from 10 pump strokes with the 10 g rocket."
    },
    "agree": true,
    "notes": ""
   },
   {
-   "slug": "act-sci-u01-s03-mastery-zinc-diff",
+   "slug": "act-sci-u01-s03-mastery-rocket-diff",
    "key": [
-    "70"
+    "14"
    ],
    "solver_a": {
-    "answer": "70",
-    "work": "With 1.0 g of zinc, Experiment 2 gives 150 mL at 40°C and 80 mL at 20°C. 150 minus 80 is 70 mL."
+    "answer": "14",
+    "work": "At 10 strokes the 10 g rocket flew 30 m and the 20 g rocket flew 16 m. 30 - 16 = 14."
    },
    "solver_b": {
-    "answer": "70",
-    "work": "1.0 g at 40 C gave 150 mL and at 20 C gave 80 mL. 150 minus 80 is 70."
+    "answer": "14",
+    "work": "With 10 strokes, the 10 g rocket flew 30 m and the 20 g rocket flew 16 m. 30 - 16 = 14."
    },
    "agree": true,
    "notes": ""

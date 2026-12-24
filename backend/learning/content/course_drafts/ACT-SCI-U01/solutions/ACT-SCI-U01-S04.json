@@ -37,20 +37,20 @@
    "slug": "act-sci-u01-s04-check-spot",
    "key": {
     "wrong_step": 3,
-    "fix": "About 22 mL, between 18 and 26 mL",
+    "fix": "About 22 N, between 18 and 26 N",
     "trap": "interpolation_error"
    },
    "solver_a": {
     "answer": {
      "wrong_step": 3
     },
-    "work": "The neighbors 30°C and 40°C give 18 and 26 mL, so the estimate must fall between them. Step 3's 30 mL is outside that range; about 22 mL would be reasonable."
+    "work": "Step 2 says the answer is between 18 and 26 N, but step 3 estimates 30 N, which is outside that range. A good estimate is about 22 N."
    },
    "solver_b": {
     "answer": {
      "wrong_step": 3
     },
-    "work": "Step 2 says the value is between 18 and 26 mL, but the estimate of about 30 mL is outside that range. A fair estimate is about 22 mL."
+    "work": "Step 3 says the answer must be between 18 and 26 N, but the estimate of 30 N is outside that range. It should be about 22 N."
    },
    "agree": true,
    "notes": ""
@@ -70,43 +70,43 @@
    "notes": ""
   },
   {
-   "slug": "act-sci-u01-s04-mastery-ph",
+   "slug": "act-sci-u01-s04-mastery-planting",
    "key": 1,
    "solver_a": {
     "answer": 1,
-    "work": "pH 6 is between pH 5 (20 units) and pH 7 (40 units). The midpoint is about 30 units, the only choice between 20 and 40."
+    "work": "4 cm is between 3 cm (20 seedlings) and 5 cm (40 seedlings). Only 30 falls between 20 and 40."
    },
    "solver_b": {
     "answer": 1,
-    "work": "pH 6 lies between pH 5 (20 units) and pH 7 (40 units), so about 30 units is the only choice in range."
+    "work": "4 cm lies between 3 cm (20 seedlings) and 5 cm (40 seedlings), so about 30. That is the only choice between 20 and 40."
    },
    "agree": true,
    "notes": ""
   },
   {
-   "slug": "act-sci-u01-s04-mastery-dissolve",
+   "slug": "act-sci-u01-s04-mastery-pad",
    "key": 1,
    "solver_a": {
     "answer": 1,
-    "work": "72 s falls between 84 s at 20°C and 60 s at 30°C. So the temperature was between 20°C and 30°C."
+    "work": "72 cm falls between 60 cm (2 cm pad) and 84 cm (3 cm pad)."
    },
    "solver_b": {
     "answer": 1,
-    "work": "72 s is between 84 s (20 C) and 60 s (30 C), so the temperature was between 20 and 30 C."
+    "work": "72 cm lies between 60 cm (a 2 cm pad) and 84 cm (a 3 cm pad)."
    },
    "agree": true,
    "notes": ""
   },
   {
-   "slug": "act-sci-u01-s04-mastery-mountain",
+   "slug": "act-sci-u01-s04-mastery-fog",
    "key": 1,
    "solver_a": {
     "answer": 1,
-    "work": "1,000 m is halfway between 500 m (12°C) and 1,500 m (6°C). The halfway value is 9°C."
+    "work": "100 km is halfway between 50 km (12 mornings) and 150 km (6 mornings). Interpolating straight across gives 9."
    },
    "solver_b": {
     "answer": 1,
-    "work": "1,000 m is halfway between 500 m (12 C) and 1,500 m (6 C), so the temperature is about 9 C."
+    "work": "100 km is halfway between 50 km (12 mornings) and 150 km (6 mornings), so about 9."
    },
    "agree": true,
    "notes": ""

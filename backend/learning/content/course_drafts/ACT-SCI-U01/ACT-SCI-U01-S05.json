@@ -23,21 +23,21 @@
       "body": "Before you predict past the data, check that the pattern holds all the way. If it turns, the old direction no longer applies.",
       "wrong": [
         {
-          "m": "10°C: 8, 20°C: 15, 30°C: 21",
+          "m": "10%: 8, 20%: 15, 30%: 21 earthworms",
           "note": "rising so far"
         },
         {
-          "m": "So at 50°C the rate is above 21",
+          "m": "So at 50% moisture the count is above 21",
           "note": "assumed it keeps rising"
         }
       ],
       "right": [
         {
-          "m": "40°C: 12",
+          "m": "40%: 12",
           "note": "the last row falls"
         },
         {
-          "m": "At 50°C, most likely below 12"
+          "m": "At 50%, most likely below 12"
         }
       ],
       "bad": 1,
@@ -58,8 +58,8 @@
       ],
       "example": {
         "lines": [
-          "4, 7, 10, 13: +3 each week",
-          "Week 5: 16, week 6: 19"
+          "4, 7, 10, 13: +3 each day",
+          "Day 5: 16, day 6: 19"
         ]
       }
     },
@@ -83,8 +83,8 @@
       "setup": {
         "table": {
           "headers": [
-            "Week",
-            "Plant height (cm)"
+            "Day",
+            "Crystal length (mm)"
           ],
           "rows": [
             [
@@ -109,20 +109,20 @@
       },
       "steps": [
         {
-          "t": "Question: predict the plant height at week 6.",
+          "t": "Question: predict the crystal's length on day 6.",
           "m": "Past the last row"
         },
         {
           "t": "Find the step.",
-          "m": "+3 cm each week"
+          "m": "+3 mm each day"
         },
         {
-          "t": "Week 5.",
-          "m": "13 + 3 = 16 cm"
+          "t": "Day 5.",
+          "m": "13 + 3 = 16 mm"
         },
         {
-          "t": "Week 6.",
-          "m": "16 + 3 = 19 cm"
+          "t": "Day 6.",
+          "m": "16 + 3 = 19 mm"
         }
       ]
     },
@@ -134,7 +134,7 @@
         "table": {
           "headers": [
             "Time (min)",
-            "Water temperature (°C)"
+            "Width of an ink spot on paper (mm)"
           ],
           "rows": [
             [
@@ -163,7 +163,7 @@
       },
       "steps": [
         {
-          "t": "Question: the temperature at 50 min will most likely be: 55°C, 63°C, 71°C or 81°C?",
+          "t": "Question: the ink spot's width at 50 min will most likely be: 55 mm, 63 mm, 71 mm or 81 mm?",
           "m": "Past the last row"
         },
         {
@@ -176,11 +176,11 @@
         },
         {
           "t": "Next step is smaller than 3.",
-          "m": "A bit above 61°C"
+          "m": "A bit above 61 mm"
         },
         {
           "t": "Pick it.",
-          "m": "63°C"
+          "m": "63 mm"
         }
       ]
     },
@@ -192,9 +192,9 @@
       "video_id": "ACT-SCI-U01-S05-WALK-01",
       "minutes": 3,
       "steps": [
-        "The steps are 20, 12, 6 and 3 degrees: they shrink.",
-        "The next rise will be smaller than 3 degrees.",
-        "So the temperature at 50 min is a little above 61°C: 63°C."
+        "The steps are 20, 12, 6 and 3 mm: they shrink.",
+        "The next rise will be smaller than 3 mm.",
+        "So the width at 50 min is a little above 61 mm: 63 mm."
       ]
     },
     {
@@ -232,7 +232,7 @@
             {
               "t": "Step",
               "d": "how much the result changes per step in the condition",
-              "ex": "+3 cm per week"
+              "ex": "+3 mm per day"
             },
             {
               "t": "Steady",
@@ -354,15 +354,15 @@
       "kind": "spot_mistake",
       "difficulty": 2,
       "est_seconds": 40,
-      "prompt": "A student predicted the enzyme rate at 50°C. Which step has the mistake?",
+      "prompt": "A student predicted the earthworm count at 50% soil moisture. In which step does the reasoning first go wrong?",
       "secondary_skill_ids": [],
-      "explanation": "The rate falls from 21 to 12 after 30°C, so the pattern doesn't keep rising. At 50°C it's most likely below 12.",
+      "explanation": "The count falls from 21 to 12 after 30%, so the pattern doesn't keep rising. At 50% it's most likely below 12.",
       "data": {
         "setup": {
           "table": {
             "headers": [
-              "Temperature (°C)",
-              "Enzyme rate (units)"
+              "Soil moisture (%)",
+              "Earthworms per sample"
             ],
             "rows": [
               [
@@ -387,22 +387,22 @@
         },
         "steps": [
           {
-            "t": "Read the rates in order.",
+            "t": "Read the counts in order.",
             "m": "8, 15, 21, 12"
           },
           {
             "t": "Name the pattern.",
-            "m": "The rate keeps rising as temperature rises"
+            "m": "The count keeps rising as moisture rises"
           },
           {
             "t": "Predict.",
-            "m": "At 50°C the rate is above 21"
+            "m": "At 50% the count is above 21"
           }
         ]
       },
       "key": {
         "wrong_step": 1,
-        "fix": "The rate rises to 21 at 30°C, then falls to 12 at 40°C",
+        "fix": "The count rises to 21 at 30%, then falls to 12 at 40%",
         "trap": "assumes_trend"
       }
     },
@@ -452,7 +452,7 @@
       "trap_codes": {
         "0": "wrong_row",
         "1": "misread_trend",
-        "3": "misread_trend"
+        "3": "proportional_assumed"
       },
       "feedback": {
         "0": "14 thousand is the day 15 value.",
@@ -464,47 +464,47 @@
       "skill_id": "ACT-SCI-U01-S05",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u01-s05-mastery-fertilizer",
+      "slug": "act-sci-u01-s05-mastery-tomatoes",
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 40,
-      "prompt": "Based on Table 1, the yield with 25 g of fertilizer would most likely be:",
+      "prompt": "If the pattern in Table 1 continues, the number of tomatoes per plant with 500 mL of water per day would most likely be:",
       "secondary_skill_ids": [],
       "table": {
         "headers": [
-          "Fertilizer (g)",
-          "Yield (kg)"
+          "Water per day (mL)",
+          "Tomatoes per plant"
         ],
         "rows": [
           [
             "0",
-            "30"
+            "3"
           ],
           [
-            "5",
-            "45"
+            "100",
+            "9"
           ],
           [
-            "10",
-            "52"
+            "200",
+            "14"
           ],
           [
-            "15",
-            "48"
+            "300",
+            "12"
           ],
           [
-            "20",
-            "40"
+            "400",
+            "7"
           ]
         ],
         "caption": "Table 1"
       },
-      "explanation": "Yield rises to 52 kg at 10 g, then falls: 48, 40. Extending the fall, 25 g gives less than 40 kg.",
+      "explanation": "Tomatoes rise to 14 at 200 mL, then fall: 12, 7. Extending the fall, 500 mL gives fewer than 7.",
       "choices": [
-        "greater than 52 kg",
-        "between 48 kg and 52 kg",
-        "between 40 kg and 48 kg",
-        "less than 40 kg"
+        "more than 14",
+        "between 12 and 14",
+        "between 7 and 12",
+        "fewer than 7"
       ],
       "answer": 3,
       "trap_codes": {
@@ -513,9 +513,9 @@
         "2": "interpolation_error"
       },
       "feedback": {
-        "0": "Yield peaked at 10 g. After that it falls.",
-        "1": "Those are the 10 g and 15 g values. The yield keeps falling after 15 g.",
-        "2": "Those are the 15 g and 20 g values. 25 g is past 20 g, and yield is still falling."
+        "0": "The count peaked at 200 mL. After that it falls.",
+        "1": "Those are the 200 mL and 300 mL values. The count keeps falling after 300 mL.",
+        "2": "Those are the 300 mL and 400 mL values. 500 mL is past 400 mL, and the count is still falling."
       }
     },
     {
@@ -634,16 +634,16 @@
       "skill_id": "ACT-SCI-U01-S05",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u01-s05-mastery-ramp",
+      "slug": "act-sci-u01-s05-mastery-windup",
       "kind": "spr",
       "difficulty": 3,
       "est_seconds": 35,
-      "prompt": "If the pattern in Table 1 continues, how far, in cm, would the car roll from a 60 cm ramp?",
+      "prompt": "If the pattern in Table 1 continues, how far, in cm, would the toy travel after 60 turns of the key?",
       "secondary_skill_ids": [],
       "table": {
         "headers": [
-          "Ramp height (cm)",
-          "Distance rolled (cm)"
+          "Turns of the wind-up key",
+          "Distance the toy traveled (cm)"
         ],
         "rows": [
           [
@@ -665,7 +665,7 @@
         ],
         "caption": "Table 1"
       },
-      "explanation": "Each 10 cm of height adds 45 cm of distance. From 40 cm (180 cm) to 60 cm is 2 more steps: 180 + 90 = 270 cm.",
+      "explanation": "Each 10 turns adds 45 cm of distance. From 40 turns (180 cm) to 60 turns is 2 more steps: 180 + 90 = 270 cm.",
       "spr_answers": [
         "270"
       ]

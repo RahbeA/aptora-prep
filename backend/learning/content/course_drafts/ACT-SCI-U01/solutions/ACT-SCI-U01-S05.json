@@ -37,20 +37,20 @@
    "slug": "act-sci-u01-s05-check-spot",
    "key": {
     "wrong_step": 1,
-    "fix": "The rate rises to 21 at 30°C, then falls to 12 at 40°C",
+    "fix": "The count rises to 21 at 30%, then falls to 12 at 40%",
     "trap": "assumes_trend"
    },
    "solver_a": {
     "answer": {
      "wrong_step": 1
     },
-    "work": "The rates read 8, 15, 21, 12, so the rate rises to 21 and then drops to 12 at 40°C. Step 1 wrongly says it keeps rising, which leads to the wrong prediction in step 2."
+    "work": "The counts rise to 21 and then fall to 12, so 'keeps rising' is the wrong pattern. The prediction in step 2 follows from that mistake. The count at 50% should be below 12."
    },
    "solver_b": {
     "answer": {
      "wrong_step": 1
     },
-    "work": "Rates 8, 15, 21, 12 rise and then fall at 40 C, so the rate does not keep rising. Step 1 names the wrong pattern, and that makes the prediction wrong too."
+    "work": "The counts rise to 21 and then drop to 12, so 'keeps rising' is the wrong pattern. The prediction then follows from that error."
    },
    "agree": true,
    "notes": ""
@@ -70,15 +70,15 @@
    "notes": ""
   },
   {
-   "slug": "act-sci-u01-s05-mastery-fertilizer",
+   "slug": "act-sci-u01-s05-mastery-tomatoes",
    "key": 3,
    "solver_a": {
     "answer": 3,
-    "work": "Yield peaks at 52 kg at 10 g, then falls to 48 kg at 15 g and 40 kg at 20 g. If that drop continues, 25 g gives less than 40 kg."
+    "work": "After 200 mL the count falls: 14, 12, 7. Continuing that trend puts 500 mL below 7."
    },
    "solver_b": {
     "answer": 3,
-    "work": "Yield peaks at 52 kg (10 g) and then falls to 48 and 40 kg, so at 25 g it is most likely below 40 kg."
+    "work": "The count peaks at 200 mL and then falls (14, 12, 7). Continuing the trend, 500 mL gives fewer than 7."
    },
    "agree": true,
    "notes": ""
@@ -112,17 +112,17 @@
    "notes": ""
   },
   {
-   "slug": "act-sci-u01-s05-mastery-ramp",
+   "slug": "act-sci-u01-s05-mastery-windup",
    "key": [
     "270"
    ],
    "solver_a": {
     "answer": "270",
-    "work": "Distance is 4.5 times the ramp height (45 for 10 cm, 90 for 20 cm). 60 x 4.5 = 270 cm."
+    "work": "The toy goes 4.5 cm per turn (45 per 10 turns), so 60 turns gives 60 x 4.5 = 270 cm."
    },
    "solver_b": {
     "answer": "270",
-    "work": "Distance is 4.5 times the ramp height (45 per 10 cm), so a 60 cm ramp gives 270 cm."
+    "work": "The distance is 4.5 cm per turn (45 per 10 turns), so 60 turns gives 4.5 x 60 = 270 cm."
    },
    "agree": true,
    "notes": ""

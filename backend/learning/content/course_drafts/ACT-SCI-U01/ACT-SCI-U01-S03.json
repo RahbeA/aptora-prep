@@ -23,21 +23,21 @@
       "body": "Two tables can tell different stories. A conclusion from the first one alone can be wrong.",
       "wrong": [
         {
-          "m": "Week 2: Plant food A 8 cm, Plant food B 6 cm",
+          "m": "Hour 2: battery A 95% charge left, battery B 90%",
           "note": "Table 1 only"
         },
         {
-          "m": "So plant food A grows taller plants",
+          "m": "So battery A lasts longer",
           "note": "ignored Table 2"
         }
       ],
       "right": [
         {
-          "m": "Week 6: Plant food A 15 cm, Plant food B 19 cm",
+          "m": "Hour 8: battery A 20%, battery B 45%",
           "note": "Table 2"
         },
         {
-          "m": "B starts slower but ends taller"
+          "m": "A starts ahead, but B lasts longer"
         }
       ],
       "bad": 1,
@@ -58,9 +58,9 @@
       ],
       "example": {
         "lines": [
-          "Stream X: 16°C (Table 1)",
-          "16°C: 9.9 mg/L oxygen (Table 2)",
-          "So Stream X: about 9.9 mg/L"
+          "Garden X: 30% shade (Table 1)",
+          "30% shade: 19°C (Table 2)",
+          "So Garden X: about 19°C"
         ]
       }
     },
@@ -82,28 +82,32 @@
       "label": "Worked example",
       "title": "Carry a value from one table to the next.",
       "setup": {
-        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student sampled four streams, W, X, Y and Z. Table 1 gives each stream's water temperature and flow speed. Table 2 gives the dissolved oxygen in water at each temperature. Table 3 gives the number of mayfly larvae found in one sample from each stream. Table 2: dissolved oxygen at 10°C, 11.1 mg/L; 12°C, 10.8 mg/L; 14°C, 10.3 mg/L; 16°C, 9.9 mg/L; 18°C, 9.5 mg/L; 20°C, 9.1 mg/L."
+        "lines": [
+          "Table 1: W 60% shade, 8 L per day; X 30%, 5 L; Y 10%, 3 L; Z 50%, 11 L",
+          "Table 2: shade 10%, 22°C; 20%, 21°C; 30%, 19°C; 40%, 18°C; 50%, 16°C; 60%, 15°C (midday soil temperature)",
+          "Table 3: snails per square meter W 42; X 25; Y 9; Z 37"
+        ]
       },
       "steps": [
         {
-          "t": "Question: what was the dissolved oxygen in Stream W?",
-          "m": "Table 2 doesn't list streams"
+          "t": "Question: what was the midday soil temperature in Garden W?",
+          "m": "Table 2 doesn't list gardens"
         },
         {
-          "t": "Shared variable: water temperature.",
+          "t": "Shared variable: shade.",
           "m": "It's in Tables 1 and 2"
         },
         {
-          "t": "Table 1: Stream W's temperature.",
-          "m": "12°C"
+          "t": "Table 1: Garden W's shade.",
+          "m": "60%"
         },
         {
-          "t": "Table 2: oxygen at 12°C.",
-          "m": "10.8 mg/L"
+          "t": "Table 2: soil temperature at 60% shade.",
+          "m": "15°C"
         },
         {
           "t": "Answer.",
-          "m": "Stream W: 10.8 mg/L"
+          "m": "Garden W: about 15°C"
         }
       ]
     },
@@ -112,28 +116,32 @@
       "label": "Worked example",
       "title": "Combine three tables.",
       "setup": {
-        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student sampled four streams, W, X, Y and Z. Table 1 gives each stream's water temperature and flow speed. Table 2 gives the dissolved oxygen in water at each temperature. Table 3 gives the number of mayfly larvae found in one sample from each stream. Table 2: dissolved oxygen at 10°C, 11.1 mg/L; 12°C, 10.8 mg/L; 14°C, 10.3 mg/L; 16°C, 9.9 mg/L; 18°C, 9.5 mg/L; 20°C, 9.1 mg/L."
+        "lines": [
+          "Table 1: W 60% shade, 8 L per day; X 30%, 5 L; Y 10%, 3 L; Z 50%, 11 L",
+          "Table 2: shade 10%, 22°C; 20%, 21°C; 30%, 19°C; 40%, 18°C; 50%, 16°C; 60%, 15°C (midday soil temperature)",
+          "Table 3: snails per square meter W 42; X 25; Y 9; Z 37"
+        ]
       },
       "steps": [
         {
-          "t": "Question: did the stream with the least oxygen also have the fewest larvae?",
+          "t": "Question: did the warmest garden also have the fewest snails?",
           "m": "Needs all three tables"
         },
         {
-          "t": "Table 1: the warmest stream.",
-          "m": "Y, at 20°C"
+          "t": "Table 1: the garden with the least shade.",
+          "m": "Y, at 10%"
         },
         {
-          "t": "Table 2: oxygen falls as temperature rises.",
-          "m": "So Y has the least oxygen, 9.1 mg/L"
+          "t": "Table 2: less shade means warmer soil.",
+          "m": "So Y is warmest, about 22°C"
         },
         {
-          "t": "Table 3: larvae in Y.",
+          "t": "Table 3: snails in Y.",
           "m": "9, the fewest"
         },
         {
           "t": "Answer.",
-          "m": "Yes: Y had the least oxygen and the fewest larvae"
+          "m": "Yes: Y was the warmest and had the fewest snails"
         }
       ]
     },
@@ -145,15 +153,15 @@
       "video_id": "ACT-SCI-U01-S03-WALK-01",
       "minutes": 3,
       "steps": [
-        "The question links oxygen and larvae, which are in different tables.",
-        "Table 1 shows Y is warmest; Table 2 shows the warmest water has the least oxygen.",
-        "Table 3 shows Y also has the fewest larvae."
+        "The question links soil temperature and snails, which are in different tables.",
+        "Table 1 shows Y has the least shade; Table 2 shows less shade means warmer soil.",
+        "Table 3 shows Y also has the fewest snails."
       ]
     },
     {
       "kind": "check",
       "label": "Knowledge check",
-      "question": "act-sci-u01-s03-check-streamx"
+      "question": "act-sci-u01-s03-check-gardenx"
     },
     {
       "kind": "check",
@@ -185,7 +193,7 @@
             {
               "t": "Shared variable",
               "d": "the same quantity and units in both figures",
-              "ex": "water temperature"
+              "ex": "shade"
             },
             {
               "t": "Carry it across",
@@ -209,49 +217,49 @@
       "skill_id": "ACT-SCI-U01-S03",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u01-s03-check-streamx",
+      "slug": "act-sci-u01-s03-check-gardenx",
       "kind": "mcq",
       "difficulty": 2,
       "est_seconds": 40,
-      "prompt": "Based on Tables 1 and 2, the dissolved oxygen in Stream X was most likely:",
+      "prompt": "Based on Tables 1 and 2, the midday soil temperature in Garden X was most likely:",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student sampled four streams, W, X, Y and Z. Table 1 gives each stream's water temperature and flow speed. Table 2 gives the dissolved oxygen in water at each temperature. Table 2: dissolved oxygen at 10°C, 11.1 mg/L; 12°C, 10.8 mg/L; 14°C, 10.3 mg/L; 16°C, 9.9 mg/L; 18°C, 9.5 mg/L; 20°C, 9.1 mg/L.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student surveyed four gardens, W, X, Y and Z. Table 1 gives the share of each garden shaded by trees and the water it was given each day. Table 2 gives the midday soil temperature in test plots with different amounts of shade. Table 2: midday soil temperature with 10% shade, 22°C; 20%, 21°C; 30%, 19°C; 40%, 18°C; 50%, 16°C; 60%, 15°C.",
       "table": {
         "headers": [
-          "Stream",
-          "Water temperature (°C)",
-          "Flow speed (m/s)"
+          "Garden",
+          "Shade from trees (%)",
+          "Water given per day (L)"
         ],
         "rows": [
           [
             "W",
-            "12",
-            "0.8"
+            "60",
+            "8"
           ],
           [
             "X",
-            "16",
-            "0.5"
+            "30",
+            "5"
           ],
           [
             "Y",
-            "20",
-            "0.3"
+            "10",
+            "3"
           ],
           [
             "Z",
-            "14",
-            "1.1"
+            "50",
+            "11"
           ]
         ],
         "caption": "Table 1"
       },
-      "explanation": "Table 1: Stream X is at 16°C. Table 2: water at 16°C has 9.9 mg/L of oxygen.",
+      "explanation": "Table 1: Garden X has 30% shade. Table 2: 30% shade goes with 19°C.",
       "choices": [
-        "9.1 mg/L",
-        "9.9 mg/L",
-        "10.3 mg/L",
-        "10.8 mg/L"
+        "22°C",
+        "19°C",
+        "16°C",
+        "15°C"
       ],
       "answer": 1,
       "trap_codes": {
@@ -260,9 +268,9 @@
         "3": "wrong_row"
       },
       "feedback": {
-        "0": "9.1 mg/L goes with 20°C, which is Stream Y.",
-        "2": "10.3 mg/L goes with 14°C, which is Stream Z.",
-        "3": "10.8 mg/L goes with 12°C, which is Stream W."
+        "0": "22°C goes with 10% shade, which is Garden Y.",
+        "2": "16°C goes with 50% shade, which is Garden Z.",
+        "3": "15°C goes with 60% shade, which is Garden W."
       }
     },
     {
@@ -273,42 +281,42 @@
       "kind": "spr",
       "difficulty": 3,
       "est_seconds": 45,
-      "prompt": "Based on Tables 1 and 2, how much higher, in mg/L, was the dissolved oxygen in Stream W than in Stream Y?",
+      "prompt": "Based on Tables 1 and 2, how many degrees Celsius cooler was the soil in Garden W than in Garden Y at midday?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student sampled four streams, W, X, Y and Z. Table 1 gives each stream's water temperature and flow speed. Table 2 gives the dissolved oxygen in water at each temperature. Table 2: dissolved oxygen at 10°C, 11.1 mg/L; 12°C, 10.8 mg/L; 14°C, 10.3 mg/L; 16°C, 9.9 mg/L; 18°C, 9.5 mg/L; 20°C, 9.1 mg/L.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student surveyed four gardens, W, X, Y and Z. Table 1 gives the share of each garden shaded by trees and the water it was given each day. Table 2 gives the midday soil temperature in test plots with different amounts of shade. Table 2: midday soil temperature with 10% shade, 22°C; 20%, 21°C; 30%, 19°C; 40%, 18°C; 50%, 16°C; 60%, 15°C.",
       "table": {
         "headers": [
-          "Stream",
-          "Water temperature (°C)",
-          "Flow speed (m/s)"
+          "Garden",
+          "Shade from trees (%)",
+          "Water given per day (L)"
         ],
         "rows": [
           [
             "W",
-            "12",
-            "0.8"
+            "60",
+            "8"
           ],
           [
             "X",
-            "16",
-            "0.5"
+            "30",
+            "5"
           ],
           [
             "Y",
-            "20",
-            "0.3"
+            "10",
+            "3"
           ],
           [
             "Z",
-            "14",
-            "1.1"
+            "50",
+            "11"
           ]
         ],
         "caption": "Table 1"
       },
-      "explanation": "W is at 12°C (10.8 mg/L) and Y is at 20°C (9.1 mg/L). 10.8 - 9.1 = 1.7.",
+      "explanation": "W has 60% shade (15°C) and Y has 10% shade (22°C). 22 - 15 = 7.",
       "spr_answers": [
-        "1.7"
+        "7"
       ]
     },
     {
@@ -319,15 +327,15 @@
       "kind": "order",
       "difficulty": 1,
       "est_seconds": 40,
-      "prompt": "Put the steps for finding Stream Z's dissolved oxygen in order.",
+      "prompt": "Put the steps for finding Garden Z's midday soil temperature in order.",
       "secondary_skill_ids": [],
-      "explanation": "Start with the stream in Table 1, read its temperature, carry 14°C to Table 2, then read the oxygen there (10.3 mg/L).",
+      "explanation": "Start with the garden in Table 1, read its shade, carry 50% to Table 2, then read the temperature there (16°C).",
       "data": {
         "items": [
-          "Read the dissolved oxygen at 14°C in Table 2",
-          "Find Stream Z in Table 1",
-          "Find 14°C in Table 2",
-          "Read Stream Z's water temperature: 14°C"
+          "Read the soil temperature for 50% shade in Table 2",
+          "Find Garden Z in Table 1",
+          "Find 50% shade in Table 2",
+          "Read Garden Z's shade: 50%"
         ]
       },
       "key": {
@@ -344,54 +352,54 @@
       "skill_id": "ACT-SCI-U01-S03",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u01-s03-mastery-flow",
+      "slug": "act-sci-u01-s03-mastery-water",
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 40,
-      "prompt": "Based on Tables 1 and 3, the stream with the most mayfly larvae had a flow speed of:",
+      "prompt": "Based on Tables 1 and 3, the garden with the most snails was given how much water per day?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student sampled four streams, W, X, Y and Z. Table 1 gives each stream's water temperature and flow speed. Table 2 gives the dissolved oxygen in water at each temperature. Table 3 gives the number of mayfly larvae found in one sample from each stream.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student surveyed four gardens, W, X, Y and Z. Table 1 gives the share of each garden shaded by trees and the water it was given each day. Table 2 gives the midday soil temperature in test plots with different amounts of shade. Table 3 gives the number of snails counted per square meter in each garden.",
       "table": {
         "headers": [
-          "Stream",
-          "Water temperature (°C)",
-          "Flow speed (m/s)",
-          "Mayfly larvae per sample"
+          "Garden",
+          "Shade from trees (%)",
+          "Water given per day (L)",
+          "Snails per square meter"
         ],
         "rows": [
           [
             "W",
-            "12",
-            "0.8",
+            "60",
+            "8",
             "42"
           ],
           [
             "X",
-            "16",
-            "0.5",
+            "30",
+            "5",
             "25"
           ],
           [
             "Y",
-            "20",
-            "0.3",
+            "10",
+            "3",
             "9"
           ],
           [
             "Z",
-            "14",
-            "1.1",
+            "50",
+            "11",
             "37"
           ]
         ],
         "caption": "Tables 1 and 3"
       },
-      "explanation": "Table 3: Stream W had the most larvae, 42. Table 1: Stream W's flow speed was 0.8 m/s.",
+      "explanation": "Table 3: Garden W had the most snails, 42. Table 1: Garden W was given 8 L per day.",
       "choices": [
-        "0.3 m/s",
-        "0.5 m/s",
-        "0.8 m/s",
-        "1.1 m/s"
+        "3 L",
+        "5 L",
+        "8 L",
+        "11 L"
       ],
       "answer": 2,
       "trap_codes": {
@@ -400,74 +408,74 @@
         "3": "extreme_value"
       },
       "feedback": {
-        "0": "0.3 m/s is Stream Y, which had the fewest larvae.",
-        "1": "0.5 m/s is Stream X, with 25 larvae.",
-        "3": "1.1 m/s is the fastest stream, Z, but it had 37 larvae, fewer than W."
+        "0": "3 L is Garden Y, which had the fewest snails.",
+        "1": "5 L is Garden X, with 25 snails per square meter.",
+        "3": "11 L is the most water, given to Garden Z, but Z had 37 snails, fewer than W."
       }
     },
     {
       "skill_id": "ACT-SCI-U01-S03",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u01-s03-mastery-oxygen-larvae",
+      "slug": "act-sci-u01-s03-mastery-temp-snails",
       "kind": "mcq",
       "difficulty": 4,
       "est_seconds": 55,
-      "prompt": "Based on Tables 1, 2 and 3, as the dissolved oxygen in the four streams increased, the number of mayfly larvae:",
+      "prompt": "Based on Tables 1, 2 and 3, as the midday soil temperature in the four gardens increased, the number of snails:",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student sampled four streams, W, X, Y and Z. Table 1 gives each stream's water temperature and flow speed. Table 2 gives the dissolved oxygen in water at each temperature. Table 3 gives the number of mayfly larvae found in one sample from each stream. Table 2: dissolved oxygen at 10°C, 11.1 mg/L; 12°C, 10.8 mg/L; 14°C, 10.3 mg/L; 16°C, 9.9 mg/L; 18°C, 9.5 mg/L; 20°C, 9.1 mg/L.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student surveyed four gardens, W, X, Y and Z. Table 1 gives the share of each garden shaded by trees and the water it was given each day. Table 2 gives the midday soil temperature in test plots with different amounts of shade. Table 3 gives the number of snails counted per square meter in each garden. Table 2: midday soil temperature with 10% shade, 22°C; 20%, 21°C; 30%, 19°C; 40%, 18°C; 50%, 16°C; 60%, 15°C.",
       "table": {
         "headers": [
-          "Stream",
-          "Water temperature (°C)",
-          "Flow speed (m/s)",
-          "Mayfly larvae per sample"
+          "Garden",
+          "Shade from trees (%)",
+          "Water given per day (L)",
+          "Snails per square meter"
         ],
         "rows": [
           [
             "W",
-            "12",
-            "0.8",
+            "60",
+            "8",
             "42"
           ],
           [
             "X",
-            "16",
-            "0.5",
+            "30",
+            "5",
             "25"
           ],
           [
             "Y",
-            "20",
-            "0.3",
+            "10",
+            "3",
             "9"
           ],
           [
             "Z",
-            "14",
-            "1.1",
+            "50",
+            "11",
             "37"
           ]
         ],
         "caption": "Tables 1 and 3"
       },
-      "explanation": "Oxygen by stream: Y 9.1, X 9.9, Z 10.3, W 10.8 mg/L. In that order, larvae are 9, 25, 37, 42, so they increased.",
+      "explanation": "Temperatures: W 15°C, Z 16°C, X 19°C, Y 22°C. In that order, snails are 42, 37, 25, 9, so they decreased.",
       "choices": [
         "increased",
         "decreased",
         "increased, then decreased",
         "stayed about the same"
       ],
-      "answer": 0,
+      "answer": 1,
       "trap_codes": {
-        "1": "misread_trend",
+        "0": "misread_trend",
         "2": "misread_trend",
         "3": "misread_trend"
       },
       "feedback": {
-        "1": "Order the streams by oxygen first: Y, X, Z, W. Larvae go 9, 25, 37, 42.",
-        "2": "Larvae never fall when the streams are in order of oxygen.",
-        "3": "Larvae range from 9 to 42."
+        "0": "Order the gardens by temperature first: W, Z, X, Y. Snails go 42, 37, 25, 9.",
+        "2": "The snail count never rises when the gardens are in order of temperature.",
+        "3": "The counts range from 42 to 9."
       }
     },
     {
@@ -478,50 +486,50 @@
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 50,
-      "prompt": "A student claims that faster streams always had more mayfly larvae. Do Tables 1 and 3 support this claim?",
+      "prompt": "A student claims that gardens given more water always had more snails. Do Tables 1 and 3 support this claim?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student sampled four streams, W, X, Y and Z. Table 1 gives each stream's water temperature and flow speed. Table 2 gives the dissolved oxygen in water at each temperature. Table 3 gives the number of mayfly larvae found in one sample from each stream.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student surveyed four gardens, W, X, Y and Z. Table 1 gives the share of each garden shaded by trees and the water it was given each day. Table 2 gives the midday soil temperature in test plots with different amounts of shade. Table 3 gives the number of snails counted per square meter in each garden.",
       "table": {
         "headers": [
-          "Stream",
-          "Water temperature (°C)",
-          "Flow speed (m/s)",
-          "Mayfly larvae per sample"
+          "Garden",
+          "Shade from trees (%)",
+          "Water given per day (L)",
+          "Snails per square meter"
         ],
         "rows": [
           [
             "W",
-            "12",
-            "0.8",
+            "60",
+            "8",
             "42"
           ],
           [
             "X",
-            "16",
-            "0.5",
+            "30",
+            "5",
             "25"
           ],
           [
             "Y",
-            "20",
-            "0.3",
+            "10",
+            "3",
             "9"
           ],
           [
             "Z",
-            "14",
-            "1.1",
+            "50",
+            "11",
             "37"
           ]
         ],
         "caption": "Tables 1 and 3"
       },
-      "explanation": "By flow speed: Y 0.3 (9), X 0.5 (25), W 0.8 (42), Z 1.1 (37). The fastest stream, Z, had fewer larvae than W, so 'always' fails.",
+      "explanation": "By water: Y 3 L (9), X 5 L (25), W 8 L (42), Z 11 L (37). Z got the most water but had fewer snails than W, so 'always' fails.",
       "choices": [
-        "Yes, because Z had both the fastest flow and the most larvae.",
-        "Yes, because larvae rose from Y to X to W.",
-        "No, because Y had the slowest flow and the most larvae.",
-        "No, because Z had the fastest flow but fewer larvae than W."
+        "Yes, because Z was given the most water and had the most snails.",
+        "Yes, because snails rose from Y to X to W.",
+        "No, because Y was given the least water and had the most snails.",
+        "No, because Z was given the most water but had fewer snails than W."
       ],
       "answer": 3,
       "trap_codes": {
@@ -530,75 +538,75 @@
         "2": "wrong_row"
       },
       "feedback": {
-        "0": "Z was fastest, but W had more larvae (42 to 37).",
-        "1": "That's true for Y, X and W, but it leaves out Z, the fastest stream.",
-        "2": "Y was slowest, but it had the fewest larvae, 9."
+        "0": "Z got the most water, but W had more snails (42 to 37).",
+        "1": "That's true for Y, X and W, but it leaves out Z, the garden given the most water.",
+        "2": "Y got the least water, but it had the fewest snails, 9."
       }
     },
     {
       "skill_id": "ACT-SCI-U01-S03",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u01-s03-mastery-zinc",
+      "slug": "act-sci-u01-s03-mastery-rocket",
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 45,
-      "prompt": "Based on Experiments 1 and 2, which trial made the most gas in 1 minute?",
+      "prompt": "Based on Experiments 1 and 2, which launch sent a rocket the farthest?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) In Experiment 1, students added different masses of zinc to acid at 20°C. In Experiment 2, they added 1.0 g of zinc to acid at different temperatures. Both measured the gas made in 1 minute.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students launched foam rockets with a hand air pump. In Experiment 1, they launched a 20 g rocket after different numbers of pump strokes. In Experiment 2, they used 10 pump strokes and rockets of different masses. Both measured how far each rocket flew.",
       "table": {
         "headers": [
           "Experiment",
-          "Zinc (g)",
-          "Acid temperature (°C)",
-          "Gas in 1 minute (mL)"
+          "Pump strokes",
+          "Rocket mass (g)",
+          "Distance flown (m)"
         ],
         "rows": [
           [
             "1",
-            "0.5",
+            "5",
             "20",
-            "40"
+            "8"
           ],
           [
             "1",
-            "1.0",
+            "10",
             "20",
-            "80"
+            "16"
           ],
           [
             "1",
-            "1.5",
+            "15",
             "20",
-            "120"
+            "24"
           ],
           [
             "2",
-            "1.0",
+            "10",
             "20",
-            "80"
+            "16"
           ],
           [
             "2",
-            "1.0",
-            "30",
-            "110"
+            "10",
+            "15",
+            "22"
           ],
           [
             "2",
-            "1.0",
-            "40",
-            "150"
+            "10",
+            "10",
+            "30"
           ]
         ],
-        "caption": "Tables 4 and 5"
+        "caption": "Results of Experiments 1 and 2"
       },
-      "explanation": "Check both experiments: the largest value is 150 mL, from 1.0 g of zinc at 40°C.",
+      "explanation": "Check both experiments: the longest flight is 30 m, from the 10 g rocket with 10 pump strokes.",
       "choices": [
-        "1.5 g of zinc at 20°C",
-        "1.0 g of zinc at 30°C",
-        "1.0 g of zinc at 40°C",
-        "0.5 g of zinc at 20°C"
+        "15 pump strokes, 20 g rocket",
+        "10 pump strokes, 15 g rocket",
+        "10 pump strokes, 10 g rocket",
+        "5 pump strokes, 20 g rocket"
       ],
       "answer": 2,
       "trap_codes": {
@@ -607,72 +615,72 @@
         "3": "wrong_row"
       },
       "feedback": {
-        "0": "1.5 g at 20°C made 120 mL, the most in Experiment 1, but Experiment 2 has a bigger value.",
-        "1": "1.0 g at 30°C made 110 mL.",
-        "3": "0.5 g at 20°C made only 40 mL."
+        "0": "15 strokes with the 20 g rocket flew 24 m, the farthest in Experiment 1, but Experiment 2 has a longer flight.",
+        "1": "10 strokes with the 15 g rocket flew 22 m.",
+        "3": "5 strokes with the 20 g rocket flew only 8 m."
       }
     },
     {
       "skill_id": "ACT-SCI-U01-S03",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u01-s03-mastery-zinc-diff",
+      "slug": "act-sci-u01-s03-mastery-rocket-diff",
       "kind": "spr",
       "difficulty": 3,
       "est_seconds": 40,
-      "prompt": "Based on Experiments 1 and 2, how many more mL of gas did 1.0 g of zinc make at 40°C than at 20°C?",
+      "prompt": "Based on Experiments 1 and 2, with 10 pump strokes, how many more meters did the 10 g rocket fly than the 20 g rocket?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) In Experiment 1, students added different masses of zinc to acid at 20°C. In Experiment 2, they added 1.0 g of zinc to acid at different temperatures. Both measured the gas made in 1 minute.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students launched foam rockets with a hand air pump. In Experiment 1, they launched a 20 g rocket after different numbers of pump strokes. In Experiment 2, they used 10 pump strokes and rockets of different masses. Both measured how far each rocket flew.",
       "table": {
         "headers": [
           "Experiment",
-          "Zinc (g)",
-          "Acid temperature (°C)",
-          "Gas in 1 minute (mL)"
+          "Pump strokes",
+          "Rocket mass (g)",
+          "Distance flown (m)"
         ],
         "rows": [
           [
             "1",
-            "0.5",
+            "5",
             "20",
-            "40"
+            "8"
           ],
           [
             "1",
-            "1.0",
+            "10",
             "20",
-            "80"
+            "16"
           ],
           [
             "1",
-            "1.5",
+            "15",
             "20",
-            "120"
+            "24"
           ],
           [
             "2",
-            "1.0",
+            "10",
             "20",
-            "80"
+            "16"
           ],
           [
             "2",
-            "1.0",
-            "30",
-            "110"
+            "10",
+            "15",
+            "22"
           ],
           [
             "2",
-            "1.0",
-            "40",
-            "150"
+            "10",
+            "10",
+            "30"
           ]
         ],
-        "caption": "Tables 4 and 5"
+        "caption": "Results of Experiments 1 and 2"
       },
-      "explanation": "1.0 g at 40°C: 150 mL. 1.0 g at 20°C: 80 mL (the same in both experiments). 150 - 80 = 70.",
+      "explanation": "10 strokes, 10 g rocket: 30 m. 10 strokes, 20 g rocket: 16 m (the same in both experiments). 30 - 16 = 14.",
       "spr_answers": [
-        "70"
+        "14"
       ]
     }
   ],
@@ -684,7 +692,7 @@
     {
       "front": "Carrying a value",
       "back": "Read it in Figure 1, then find that value in Figure 2",
-      "example": "16°C in Table 1, then 16°C in Table 2"
+      "example": "30% shade in Table 1, then 30% in Table 2"
     },
     {
       "front": "Before you conclude",
