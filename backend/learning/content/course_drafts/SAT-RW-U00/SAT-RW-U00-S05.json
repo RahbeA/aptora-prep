@@ -1,0 +1,558 @@
+{
+  "slug": "sat-rw-transitions-read-the-sentence-before",
+  "title": "Transitions: read the sentence before",
+  "minutes": 12,
+  "status": "draft",
+  "unit_id": "SAT-RW-U00",
+  "skill_ids": [
+    "SAT-RW-U00-S05"
+  ],
+  "behaviors": [
+    "trap_prone",
+    "careless_errors"
+  ],
+  "interactives": [
+    "new-strategy-picker"
+  ],
+  "videos": [
+    "SAT-RW-U00-S05-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The sentence with the blank can't decide it alone.",
+      "code": "wrong_transition",
+      "body": "Every transition reads smoothly at the start of a sentence, so the sentence with the blank can't tell you which one fits. The relationship comes from the sentence before it. Students who read only the sentence with the blank pick the word that sounds right there.",
+      "wrong": [
+        {
+          "m": "Sentence before: Heavy rain flooded the lower trail overnight."
+        },
+        {
+          "m": "Picked: However, the trail was closed for the rest of the day.",
+          "note": "contrast, but the closing is a result of the flood"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Heavy rain flooded the lower trail overnight. As a result, the trail was closed for the rest of the day.",
+          "note": "result"
+        }
+      ],
+      "fix": [
+        "Cover the choices.",
+        "Read the sentence before the blank, then the sentence with it.",
+        {
+          "t": "Name the relationship in one word",
+          "d": "addition, contrast, result, example, sequence or restatement"
+        },
+        "Keep only the choice from that family."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "The sentence before sets the logic.",
+      "body": [
+        "A transition shows how a sentence connects to the one **before** it. So the clue is never only in the sentence with the blank: read the sentence before, then the sentence with the blank.",
+        "**Routine:** cover the choices. Read the two sentences. Name the relationship in one word. Then pick the choice from that family.",
+        "If two choices mean the same thing and only one answer can be right, both are probably wrong.",
+        "If the sentence before doesn't settle it, read one more sentence back."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Relationship",
+            "The second sentence...",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "Addition",
+              "adds another point that leans the same way",
+              "also, in addition, moreover"
+            ],
+            [
+              "Contrast",
+              "goes against the first",
+              "however, even so, by contrast, nevertheless"
+            ],
+            [
+              "Result",
+              "follows from the first",
+              "therefore, as a result, consequently"
+            ],
+            [
+              "Example",
+              "gives a case of the first",
+              "for example, for instance"
+            ],
+            [
+              "Sequence",
+              "comes next in time",
+              "first, next, then, finally"
+            ],
+            [
+              "Restatement",
+              "says the first again, more clearly",
+              "in other words, that is"
+            ]
+          ]
+        }
+      },
+      "aside": "**Read before, then after.** The transition is the bridge between the two."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Transitions: read the sentence before",
+      "provider": "mux",
+      "video_id": "SAT-RW-U00-S05-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "The transition links a sentence to the one before it.",
+        "Cover the choices and read both sentences.",
+        "Name the relationship in one word, then pick from that family.",
+        "Two choices that mean the same thing are both out."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "An example.",
+      "setup": {
+        "quote": "Sea otters are among the few mammals that use tools to get food. ______ an otter floating on its back may crack open a clam by striking it against a rock balanced on its chest.\nWhich transition fits best here?\nA. For example,  B. However,  C. Therefore,  D. Finally,"
+      },
+      "steps": [
+        {
+          "t": "Read the sentence before.",
+          "m": "Otters use tools to get food."
+        },
+        {
+          "t": "Read the sentence with the blank.",
+          "m": "One otter uses a rock to open a clam."
+        },
+        {
+          "t": "Name the relationship.",
+          "m": "The second is a case of the first: example."
+        },
+        {
+          "t": "Answer.",
+          "m": "A. For example,"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A drawback after a benefit.",
+      "setup": {
+        "quote": "Early bicycles had a huge front wheel, which let riders travel farther with each turn of the pedals. ______ the rider sat so high above the ground that falls were common and dangerous, and the design faded once bicycles with two equal wheels and a chain appeared.\nWhich transition fits best here?\nA. In addition,  B. For instance,  C. However,  D. Similarly,"
+      },
+      "steps": [
+        {
+          "t": "Read the sentence before.",
+          "m": "A benefit: more distance per pedal turn."
+        },
+        {
+          "t": "Read the sentence with the blank.",
+          "m": "A drawback: dangerous falls."
+        },
+        {
+          "t": "Name the relationship.",
+          "m": "benefit, then drawback: contrast"
+        },
+        {
+          "t": "Rule out the rest.",
+          "m": "Addition and similarity keep the same direction. A fall isn't an instance of a benefit."
+        },
+        {
+          "t": "Answer.",
+          "m": "C. However,"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u00-s05-check-families"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u00-s05-check-library"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u00-s05-check-bakery"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u00-s05-check-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Transitions check",
+      "skills": [
+        "SAT-RW-U00-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Transitions: read the sentence before",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Cover the choices",
+              "d": "decide the logic first"
+            },
+            {
+              "t": "Read two sentences",
+              "d": "the one before the blank, then the one with it"
+            },
+            {
+              "t": "Name the relationship",
+              "d": "addition, contrast, result, example, sequence, restatement"
+            },
+            {
+              "t": "Same family twice?",
+              "d": "both are out"
+            },
+            {
+              "t": "Still unsure?",
+              "d": "read one more sentence back"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "SAT-RW-U00-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s05-check-families",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Match each transition to its relationship. One relationship is left over.",
+      "explanation": "\"Moreover\" adds a point. \"By contrast\" goes against what came before. \"Consequently\" gives a result. \"For instance\" gives a case. Sequence words like \"next\" aren't in the list.",
+      "data": {
+        "left": [
+          "Moreover,",
+          "By contrast,",
+          "Consequently,",
+          "For instance,"
+        ],
+        "right": [
+          "Addition",
+          "Contrast",
+          "Result",
+          "Example",
+          "Sequence"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "wrong_transition"
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s05-check-library",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Which transition fits best here?",
+      "explanation": "Before: the library now stays open until 9 p.m. After: students who work after school can still study there. The late hours make that possible, so the relationship is result.",
+      "passage": "This fall, the town library began staying open until 9 p.m. on weeknights instead of closing at 6. ______ students who work part-time jobs after school can still find a quiet table there to study in the evening.",
+      "choices": [
+        "However,",
+        "For example,",
+        "In contrast,",
+        "As a result,"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_transition",
+        "1": "wrong_transition",
+        "2": "wrong_transition"
+      },
+      "feedback": {
+        "0": "Nothing goes against the late hours. Students using them is a result.",
+        "1": "Working students studying there isn't an example of the hours; it follows from them.",
+        "2": "\"In contrast\" signals a difference. The second sentence follows from the first."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s05-check-bakery",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "One transition doesn't fit the logic. Tap it and pick the fix.",
+      "explanation": "Selling out by noon is why the owner baked more: that's a result, so \"Therefore\" fits. Hiring a helper is one more step in the same plan, so \"In addition\" is already right.",
+      "data": {
+        "segments": [
+          "The bakery sold out of bread by noon last Saturday. ",
+          "However,",
+          " the owner decided to bake twice as many loaves the next weekend. ",
+          "In addition,",
+          " she hired a helper for Saturday mornings."
+        ],
+        "fixable": [
+          1,
+          3
+        ],
+        "options": {
+          "1": [
+            "However,",
+            "Therefore,",
+            "For instance,"
+          ],
+          "3": [
+            "In addition,",
+            "In contrast,",
+            "For example,"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "wrong_transition"
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s05-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "explanation": "The student never read the sentence before the blank. The city expected empty lanes, but more people biked. That's contrast, so B.",
+      "data": {
+        "setup": {
+          "lines": [
+            "Text: City planners expected the new bike lanes to sit nearly empty during the cold months. ______ more people biked to work in January than in any month of the year before.",
+            "A. Therefore,  B. Nevertheless,  C. For example,  D. In other words,"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Read only the sentence with the blank.",
+            "m": "More people biked to work in January."
+          },
+          {
+            "t": "Name the relationship from that sentence.",
+            "m": "It sounds like a good outcome, so result."
+          },
+          {
+            "t": "Answer.",
+            "m": "A. Therefore,"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 0,
+        "fix": "Read the sentence before too: planners expected empty lanes, but more people biked. That's contrast, so B. Nevertheless,",
+        "trap": "wrong_transition"
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s05-mastery-bees",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "Which transition fits best here?",
+      "explanation": "Before: bees can see ultraviolet light. After: flowers that look plain to us show patterns to bees. The second follows from the first, so the relationship is result.",
+      "passage": "Honeybees can see ultraviolet light, which human eyes cannot detect. ______ many flowers that look plain and evenly colored to people show bright patterns to a bee, often pointing toward the center of the flower.",
+      "choices": [
+        "For this reason,",
+        "Nevertheless,",
+        "Similarly,",
+        "In contrast,"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_transition",
+        "2": "wrong_transition",
+        "3": "wrong_transition"
+      },
+      "feedback": {
+        "1": "Nothing goes against the first sentence. The patterns follow from bees' vision.",
+        "2": "The second sentence isn't a similar, separate fact; it follows from the first.",
+        "3": "The contrast between bees and people is already inside the sentences. The link between them is cause and result."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s05-mastery-clay",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which transition fits best here?",
+      "explanation": "Before: first, she shaped the clay. After: she let the pot dry before firing it. The second step comes after the first, so the relationship is sequence.",
+      "passage": "To make the pot, the student first shaped the wet clay on a spinning wheel, pressing it into a tall bowl. ______ she set the pot on a shelf to dry for two days before firing it in the school's kiln.",
+      "choices": [
+        "For example,",
+        "However,",
+        "Next,",
+        "In other words,"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_transition",
+        "1": "wrong_transition",
+        "3": "wrong_transition"
+      },
+      "feedback": {
+        "0": "Drying the pot isn't an example of shaping it. It's the next step.",
+        "1": "Nothing goes against the first step.",
+        "3": "Drying isn't a restatement of shaping."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s05-mastery-buses",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "Which transition fits best here?",
+      "explanation": "Before: the new buses are quieter. After: they also give off no exhaust. Both are benefits of the same buses, so the relationship is addition.",
+      "passage": "The school district's new buses run on electricity, so they are much quieter than the old diesel buses. ______ they give off no exhaust, which keeps the air cleaner at bus stops where students wait each morning.",
+      "choices": [
+        "However,",
+        "In addition,",
+        "For example,",
+        "Even so,"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_transition",
+        "2": "wrong_transition",
+        "3": "wrong_transition"
+      },
+      "feedback": {
+        "0": "No exhaust isn't a drawback. It's another benefit.",
+        "2": "No exhaust isn't an example of being quiet. It's a second, separate benefit.",
+        "3": "\"Even so\" signals contrast, like \"However.\" Two same-family choices are both out."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s05-mastery-desert",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 65,
+      "prompt": "Which transition fits best here?",
+      "explanation": "Before: most desert plants store water. After: some desert wildflowers store almost none and survive as seeds. That goes against the first sentence, so the relationship is contrast.",
+      "passage": "Most desert plants survive dry months by storing water in thick stems or leaves. ______ some desert wildflowers store almost no water at all. Their seeds wait in the soil, sometimes for years, until a heavy rain lets them sprout, bloom and drop new seeds within a few weeks.",
+      "choices": [
+        "For example,",
+        "Therefore,",
+        "Likewise,",
+        "By contrast,"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_transition",
+        "1": "wrong_transition",
+        "2": "wrong_transition"
+      },
+      "feedback": {
+        "0": "These wildflowers don't store water, so they can't be an example of plants that do.",
+        "1": "Storing almost no water doesn't follow from other plants storing it.",
+        "2": "\"Likewise\" means the same way. These flowers work the opposite way."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s05-mastery-before",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 25,
+      "prompt": "A transition question's blank starts the second sentence of a text. Before you look at the choices, what should you read?",
+      "explanation": "The transition connects the second sentence to the first, so read the sentence before the blank and the sentence with it.",
+      "choices": [
+        "The sentence before the blank and the sentence with the blank",
+        "Only the sentence with the blank",
+        "Only the answer choices",
+        "Only the last sentence of the text"
+      ],
+      "answer": 0,
+      "trap_codes": {},
+      "feedback": {
+        "1": "That sentence alone can't show how it connects to what came before.",
+        "2": "Reading the choices first lets the one that sounds smoothest pull you in.",
+        "3": "The blank links the first two sentences, so start there."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "On a transition question, what do you read first?",
+      "back": "The sentence before the blank, then the sentence with it"
+    },
+    {
+      "front": "What do you name before looking at the choices?",
+      "back": "The relationship, in one word",
+      "example": "addition, contrast, result, example, sequence, restatement"
+    },
+    {
+      "front": "Two choices mean the same thing. What then?",
+      "back": "Both are out"
+    },
+    {
+      "front": "\"By contrast\" is in which family?",
+      "back": "Contrast"
+    },
+    {
+      "front": "\"Consequently\" is in which family?",
+      "back": "Result"
+    }
+  ]
+}

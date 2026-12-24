@@ -1,0 +1,502 @@
+{
+  "slug": "sat-rw-one-short-passage-one-question",
+  "title": "One short passage, one question",
+  "minutes": 12,
+  "status": "draft",
+  "unit_id": "SAT-RW-U00",
+  "skill_ids": [
+    "SAT-RW-U00-S03"
+  ],
+  "behaviors": [
+    "passage_time_overrun",
+    "careless_errors",
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-strategy-picker"
+  ],
+  "videos": [
+    "SAT-RW-U00-S03-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "It sounds smart, but the text never said it.",
+      "code": "out_of_scope",
+      "body": "Each text is short, so a choice that adds a reason, a cause or a plan the text never gives stands out once you look for it. Students who skim pick the choice that sounds most reasonable, not the one the text backs up.",
+      "wrong": [
+        {
+          "m": "Text: The library added evening hours, and visits after 6 p.m. doubled."
+        },
+        {
+          "m": "Picked: The library added evening hours because students asked for them.",
+          "note": "no words in the text say why"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "More people visited in the evening after the change.",
+          "note": "says only what the text says"
+        }
+      ],
+      "fix": [
+        "Read the whole text. It's short.",
+        "Say the answer in your own words before you read the choices.",
+        "Cross out any choice the text doesn't back up."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Short text, one question, a fresh start.",
+      "body": [
+        "Each Reading and Writing question has its **own passage**, 25 to 150 words long, followed by **a single multiple-choice question** with 4 choices.",
+        "Because every text is short and gets only one question, read **all of it** carefully. There's no long passage to skim and no later question to save details for.",
+        "**Routine:** read the question so you know what to look for. Read the whole text. Predict the answer in your own words. Then cross out choices the text doesn't back up. In Bluebook, the Option Eliminator crosses out choices (you can undo it), and Annotate lets you highlight text and leave yourself a note.",
+        "When you move on, start fresh: a new text and a new question."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Step",
+            "What you do"
+          ],
+          "rows": [
+            [
+              "Question",
+              "know what you're looking for"
+            ],
+            [
+              "Whole text",
+              "25 to 150 words: read all of it"
+            ],
+            [
+              "Predict",
+              "say the answer in your own words"
+            ],
+            [
+              "Eliminate",
+              "cross out choices with nothing behind them"
+            ]
+          ]
+        }
+      },
+      "aside": "**The answer is in the text.** If you can't point to the words that back a choice, cross it out."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "One short passage, one question",
+      "provider": "mux",
+      "video_id": "SAT-RW-U00-S03-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Every question has its own 25 to 150 word text and one question.",
+        "Read the question, then the whole text.",
+        "Predict, then cross out choices the text doesn't back up.",
+        "Each new question is a fresh start."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A main idea question.",
+      "setup": {
+        "quote": "Many cities plant trees along busy streets. The leaves give shade, which keeps sidewalks cooler on summer afternoons, and the roots soak up some of the rain that would otherwise rush into storm drains.\nWhat is the main point of this text?\nA. Street trees help cities in more than one way.  B. Storm drains in most cities are too small.  C. Summer afternoons are getting hotter.  D. Trees grow faster along busy streets."
+      },
+      "steps": [
+        {
+          "t": "Read the question.",
+          "m": "Looking for: the main point"
+        },
+        {
+          "t": "Read the whole text and predict.",
+          "m": "Street trees help with heat and with rain."
+        },
+        {
+          "t": "Match.",
+          "m": "A says that in general words."
+        },
+        {
+          "t": "Cross out the rest.",
+          "m": "Drain size (B), hotter summers (C) and growth speed (D) aren't in the text."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Finishing the thought.",
+      "setup": {
+        "quote": "A bakery owner noticed that bread baked early in the morning sold out by noon, while loaves baked in the afternoon were often left over at closing time. She began baking most of each day's bread before dawn. As a result, ______\nWhich choice most logically completes the text?\nA. the bakery started opening later in the day.  B. customers stopped buying bread in the morning.  C. fewer loaves were left over at the end of the day.  D. she baked more bread in the afternoon than before."
+      },
+      "steps": [
+        {
+          "t": "Read the question.",
+          "m": "Looking for: what follows logically"
+        },
+        {
+          "t": "Read the whole text and predict.",
+          "m": "Morning bread sells; afternoon bread is left over. She moved baking to the morning, so less is wasted."
+        },
+        {
+          "t": "Match.",
+          "m": "C"
+        },
+        {
+          "t": "Cross out the rest.",
+          "m": "A has no support. B contradicts the text. D is the opposite of her change."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u00-s03-check-length"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u00-s03-check-routine"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u00-s03-check-garden"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u00-s03-check-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "One passage, one question check",
+      "skills": [
+        "SAT-RW-U00-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "One short passage, one question",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "The format",
+              "d": "each question has its own 25 to 150 word text"
+            },
+            {
+              "t": "Read it all",
+              "d": "it's short, and it holds the answer"
+            },
+            {
+              "t": "Predict",
+              "d": "say the answer before reading the choices"
+            },
+            {
+              "t": "Eliminate",
+              "d": "cross out any choice the text doesn't back up",
+              "ex": "Option Eliminator in Bluebook"
+            },
+            {
+              "t": "Fresh start",
+              "d": "a new text for every question"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "SAT-RW-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s03-check-length",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 25,
+      "prompt": "How long are the texts in the SAT Reading and Writing section, and how many questions follow each one?",
+      "explanation": "Reading and Writing texts range from 25 to 150 words, and each is followed by a single multiple-choice question.",
+      "choices": [
+        "About 500 words, with several questions each",
+        "25 to 150 words, with one question each",
+        "25 to 150 words, with two questions each",
+        "One long text per module, with 27 questions"
+      ],
+      "answer": 1,
+      "trap_codes": {},
+      "feedback": {
+        "0": "That's a long-passage format. Here each text is short and gets one question.",
+        "2": "The length is right, but each text gets a single question.",
+        "3": "Every question has its own short text."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s03-check-routine",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 35,
+      "prompt": "Put the routine for one Reading and Writing question in order.",
+      "explanation": "Know what you're looking for, read the whole text, predict, then eliminate and pick.",
+      "data": {
+        "items": [
+          "Predict the answer in your own words",
+          "Read the question so you know what to look for",
+          "Cross out choices the text doesn't back up, then pick",
+          "Read the whole text"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s03-check-garden",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 60,
+      "prompt": "Based on the text, why did the club change how it waters its plants?",
+      "explanation": "The text says base-watered plants grew more fruit, and then the club switched every plant to base watering. The right choice says exactly that.",
+      "passage": "A school garden club tested two ways of watering its tomato plants. Plants watered at the base each morning grew more fruit than plants sprayed from above each evening. After seeing the results, the club now waters every plant at the base each morning.",
+      "choices": [
+        "Watering in the evening used too much water.",
+        "The plants had grown too tall to spray from above.",
+        "Spraying water from above always harms plants.",
+        "Watering at the base each morning produced more fruit."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "out_of_scope",
+        "1": "out_of_scope",
+        "2": "extreme"
+      },
+      "feedback": {
+        "0": "The text never mentions how much water either method used.",
+        "1": "Plant height never comes up in the text.",
+        "2": "\"Always harms\" goes far beyond the text, which only compares fruit from two groups."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s03-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A student worked this question. Which step has the mistake?",
+      "explanation": "The student skipped most of a two-sentence text. The second sentence gives the reason: higher songs are easier to hear over traffic. The answer is A.",
+      "data": {
+        "setup": {
+          "lines": [
+            "Text: Some birds that live in cities sing at a higher pitch than birds of the same kind in the countryside. Researchers think the higher songs are easier to hear over the low rumble of traffic.",
+            "Question: According to the text, why might city birds sing at a higher pitch?",
+            "A. To be heard over traffic noise",
+            "B. Because city birds are smaller",
+            "C. To attract mates in the spring",
+            "D. Because countryside birds sing less"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Read the question.",
+            "m": "Looking for: why city birds sing higher"
+          },
+          {
+            "t": "Read only the first sentence, to save time.",
+            "m": "City birds sing at a higher pitch."
+          },
+          {
+            "t": "Pick a reason that sounds likely.",
+            "m": "C"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 1,
+        "fix": "Read the whole text: it's short. The second sentence says higher songs are easier to hear over traffic, so the answer is A.",
+        "trap": "out_of_scope"
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s03-mastery-read",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "A Reading and Writing text is 140 words long and is followed by one question. What's the best way to read it?",
+      "explanation": "The text is short and holds the answer, so read all of it carefully, with the question in mind.",
+      "choices": [
+        "Read the whole text carefully, with the question in mind",
+        "Read only the first and last sentences",
+        "Skim it, then rely on what you already know about the topic",
+        "Skip the text and choose from the answers alone"
+      ],
+      "answer": 0,
+      "trap_codes": {},
+      "feedback": {
+        "1": "The detail you need can be anywhere in a short text.",
+        "2": "The answer has to come from the text, not outside knowledge.",
+        "3": "Without the text, you can't tell which choice it backs up."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s03-mastery-waggle",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "According to the text, what does the length of the waggle show?",
+      "explanation": "The text says the length of the waggle \"shows how far away the flowers are.\"",
+      "passage": "When a honeybee finds a good patch of flowers, it returns to the hive and performs a movement called a waggle dance. The direction of the dance tells the other bees which way to fly, and the length of the waggle shows how far away the flowers are.",
+      "choices": [
+        "Which way to fly",
+        "How many flowers are in the patch",
+        "How far away the flowers are",
+        "Which bee found the flowers first"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_part",
+        "1": "out_of_scope",
+        "3": "out_of_scope"
+      },
+      "feedback": {
+        "0": "That's what the direction of the dance shows, not the length.",
+        "1": "The text never mentions the number of flowers.",
+        "3": "Nothing in the text is about which bee was first."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s03-mastery-library",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "Which choice is best supported by the text?",
+      "explanation": "More than half the tools were borrowed in the first month, and residents asked for more. That shows interest in the tool collection.",
+      "passage": "A town library began lending tools such as drills, ladders and garden shears. In the first month, more than half of the tools were checked out at least once, and several residents asked whether the library could add a pressure washer to the collection.",
+      "choices": [
+        "Every resident of the town has borrowed at least one tool.",
+        "Residents showed interest in the library's tool collection.",
+        "The library plans to stop lending books.",
+        "Most of the tools were never borrowed."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "extreme",
+        "2": "out_of_scope",
+        "3": "contradicts_text"
+      },
+      "feedback": {
+        "0": "\"Every resident\" goes far beyond the text.",
+        "2": "The text says nothing about books.",
+        "3": "The text says more than half were borrowed at least once."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s03-mastery-pick",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Two choices are left. One says what the text says, in new words. The other says something reasonable that the text never mentions. Which should you pick?",
+      "explanation": "The right answer has words in the text behind it. A reasonable idea the text never mentions is out of scope.",
+      "choices": [
+        "The one that sounds more interesting",
+        "The longer one",
+        "The one that matches what you already know",
+        "The one the text backs up"
+      ],
+      "answer": 3,
+      "trap_codes": {},
+      "feedback": {
+        "0": "Interesting isn't evidence. The text has to back the choice.",
+        "1": "Length doesn't decide these. The text does.",
+        "2": "Outside knowledge isn't the test. The text is."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s03-mastery-octopus",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 70,
+      "prompt": "Which choice most logically completes the text?",
+      "explanation": "Swimming stops the heart that serves the body and wears the octopus out, so it makes sense that octopuses often crawl instead.",
+      "passage": "An octopus has three hearts. Two of them pump blood through the gills, and the third pumps it to the rest of the body. When an octopus swims, the heart that serves the body stops beating, so swimming wears the animal out quickly. This may explain why ______",
+      "choices": [
+        "octopuses often crawl along the seafloor instead of swimming.",
+        "octopuses have more hearts than most animals.",
+        "the gills need two hearts to work.",
+        "octopuses can swim for hours without resting."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "out_of_scope",
+        "2": "out_of_scope",
+        "3": "contradicts_text"
+      },
+      "feedback": {
+        "1": "That may be true, but it doesn't follow from the point about swimming.",
+        "2": "The text gives no reason the gills need two hearts; it's off the swimming point.",
+        "3": "The text says swimming wears them out quickly."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "How long is each Reading and Writing text?",
+      "back": "25 to 150 words"
+    },
+    {
+      "front": "How many questions follow each text?",
+      "back": "One"
+    },
+    {
+      "front": "Skim or read it all?",
+      "back": "Read it all. It's short and holds the answer"
+    },
+    {
+      "front": "A choice sounds reasonable but the text never says it. Keep it?",
+      "back": "No. Cross it out"
+    }
+  ]
+}
