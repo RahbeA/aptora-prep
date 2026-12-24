@@ -149,6 +149,92 @@ class Plants(unittest.TestCase):
             co.main(["/no/such/folder"])
 
 
+class SatForms(unittest.TestCase):
+    """The SAT forms are our own content: never the corpus, and scanned by --deep."""
+
+    def test_forms_are_not_the_corpus(self):
+        fixture = co.SAT_FORMS / "fixtures/S99/math.json"
+        stem = json.loads(fixture.read_text(encoding="utf-8"))["modules"][0]["items"][1]["stem"]
+        self.assertNotIn(stem, co.corpus_text())
+
+    def test_deep_scans_the_forms(self):
+        seen = []
+        real = co.scan
+        co.scan = lambda paths, deep=False: seen.extend(paths) or []
+        try:
+            co.main(["--deep"])
+            self.assertTrue(any(str(co.SAT_FORMS) in p and p.endswith("math.json") for p in seen))
+            seen.clear()
+            co.main([])
+            self.assertFalse(any(str(co.SAT_FORMS) in p for p in seen))
+        finally:
+            co.scan = real
+
+    DX1 = co.CORPUS / "sat/diagnostic/sat_diagnostic_dx1.json"
+
+    def dx1(self):
+        return json.loads(self.DX1.read_text(encoding="utf-8"))
+
+    def scan_form(self, form, name="reading_writing.json", sub=""):
+        with tempfile.TemporaryDirectory(dir=co.SAT_FORMS) as d:
+            f = Path(d) / sub / name
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(json.dumps(form), encoding="utf-8")
+            return co.scan([str(f)], deep=True)
+
+    @staticmethod
+    def form(paragraph="Fresh text about a new topic.", stem="What does the text say?", choices=("one", "two", "three", "four"),
+             explanation="", source="", directions=""):
+        return {"modules": [{"directions": directions,
+                             "passages": [{"source": source, "paragraphs": [paragraph]}],
+                             "items": [{"stem": stem, "choices": list(choices), "explanation": explanation,
+                                        "passage": "S01-RW1-P01"}]}]}
+
+    def test_a_copied_passage_stem_or_choice_still_fails(self):
+        dx = self.dx1()["modules"][0]
+        para = dx["passages"][0]["paragraphs"][0]
+        self.assertEqual(self.scan_form(self.form()), [])
+        self.assertTrue(self.scan_form(self.form(paragraph=para)))
+        long_stem = next(it["stem"] for m in self.dx1()["modules"] for it in m["items"]
+                         if max(map(len, co.form_segments(it["stem"]))) > 12)  # its own content, not stock wording
+        self.assertTrue(self.scan_form(self.form(stem=long_stem)), long_stem)
+        self.assertTrue(self.scan_form(self.form(choices=(para, "two", "three", "four"))))
+
+    def test_boilerplate_explanations_and_solutions_are_not_compared(self):
+        para = self.dx1()["modules"][0]["passages"][0]["paragraphs"][0]
+        self.assertEqual(self.scan_form(self.form(explanation=para, source=para, directions=para)), [])
+        self.assertEqual(self.scan_form({"questions": [{"solver_a": {"work": para}}]}, "math.json", "solutions"), [])
+
+    def test_stock_sat_stems_are_ignored_but_their_content_is_not(self):
+        for stem in ("Which choice completes the text with the most logical and precise word or phrase?",
+                     "Which choice best describes the function of the second sentence in the overall structure of the text?",
+                     "Which choice most effectively uses data from the table to support Okafor's conclusion?",
+                     "While researching a topic, a student has taken the following notes. The student wants to explain "
+                     "how tide mills work. Which choice most effectively uses relevant information from the notes to "
+                     "accomplish this goal?",
+                     "Which finding, if true, would most directly support Halvorsen's hypothesis?",
+                     "Which quotation from the poem most effectively illustrates the claim?"):
+            self.assertEqual(self.scan_form(self.form(stem=stem)), [], stem)
+        para = self.dx1()["modules"][0]["passages"][0]["paragraphs"][0]
+        stem = "Which choice best states the main idea of the text? " + para
+        self.assertTrue(self.scan_form(self.form(stem=stem)))
+
+    def test_short_math_is_skipped_in_forms_only(self):
+        stem = "The function f is defined by f(x) = 3x + 4. What is f(2)?"  # f(x)=3x+4 is in the ACT forms
+        self.assertEqual([h for h in self.scan_form(self.form(stem=stem), "math.json") if "math" in h[1] or "deep" in h[1]], [])
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "spec.md"
+            f.write_text(stem, encoding="utf-8")
+            self.assertIn(("spec.md", "math", "f(x)=3x+4"), co.scan([str(f)]))
+
+    def test_stock_stems_still_count_outside_the_forms(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "spec.md"
+            f.write_text("Which choice best describes the function of the second sentence in the overall structure "
+                         "of the text?", encoding="utf-8")
+            self.assertTrue(co.scan([str(f)]))
+
+
 class CourseIds(unittest.TestCase):
     """Lesson IDs and question cross-references aren't content, but a real copied sentence next to them is."""
 
