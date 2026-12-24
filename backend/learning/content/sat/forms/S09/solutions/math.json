@@ -11,7 +11,7 @@
       },
       "solver_b": {
         "answer": 3,
-        "work": "x/4 = 5 so x = 20. Check: 20/4 + 3 = 8."
+        "work": "Tested choices: 20/4 = 5 and 5 + 3 = 8, so 20 works. Choice 5 fails because it is only the value of x/4, not x."
       },
       "agree": true,
       "notes": ""
@@ -25,7 +25,7 @@
       },
       "solver_b": {
         "answer": 0,
-        "work": "0.35 times 240 = 84."
+        "work": "Estimated a third of 240 (80) and nudged up slightly; 10% is 24, so 35% is 3.5 times 24 = 84. Rejected 156, which is the 65% of trips on regular bikes."
       },
       "agree": true,
       "notes": ""
@@ -39,7 +39,7 @@
       },
       "solver_b": {
         "answer": 1,
-        "work": "2x^2 + 8x minus 3x^2 + 6x = -x^2 + 14x. Verified by symbolic expansion."
+        "work": "Substituted x = 1: original gives 2(5) minus 3(1 minus 2) = 10 + 3 = 13, and only negative x squared plus 14x gives 13. Rejected negative x squared plus 2x, which comes from mishandling the sign on the minus 6x term."
       },
       "agree": true,
       "notes": ""
@@ -53,7 +53,7 @@
       },
       "solver_b": {
         "answer": 1,
-        "work": "25 + 4m = 625 gives 4m = 600, m = 150."
+        "work": "Plugged in 150: 25 + 4(150) = 625, which matches. Rejected 156.25, which comes from dividing 625 by 4 without first removing the starting 25 degrees."
       },
       "agree": true,
       "notes": ""
@@ -69,7 +69,7 @@
       },
       "solver_b": {
         "answer": "26",
-        "work": "2x + 3x + 10 + 40 = 180 so 5x = 130, x = 26. Check: 52 + 88 + 40 = 180."
+        "work": "The unknown angles A and B together must be 140 degrees, so 5x + 10 = 140 and x = 26. Check: 52 + 88 + 40 = 180."
       },
       "agree": true,
       "notes": ""
@@ -83,7 +83,7 @@
       },
       "solver_b": {
         "answer": 2,
-        "work": "2x^2 = 8 gives x = 2 or x = -2, so crossings at (2, 0) and (-2, 0)."
+        "work": "Checked each point by substitution: f(2) = 8 minus 8 = 0 and f(minus 2) = 0, so both cross. Rejected (4, 0) and (minus 4, 0) since f(4) = 24, and (0, minus 8) is the y intercept, not an x intercept."
       },
       "agree": true,
       "notes": ""
@@ -99,7 +99,7 @@
       },
       "solver_b": {
         "answer": "18",
-        "work": "3(16) + 4p = 120 so 4p = 72, p = 18."
+        "work": "Tomatoes bring in 48 dollars, leaving 72 dollars from peppers at 4 dollars each, so 18 seedlings. Check: 16(3) + 18(4) = 48 + 72 = 120."
       },
       "agree": true,
       "notes": ""
@@ -113,7 +113,7 @@
       },
       "solver_b": {
         "answer": 3,
-        "work": "Sorted, positions 1 to 9 are 0 and positions 10 to 15 are 2; median is the mean of the 10th and 11th values, both 2, so 2."
+        "work": "Counted positions: days 1 through 9 are 0 mm and days 10 through 15 are 2 mm, so the 10th and 11th values are both 2 and the median is 2. Rejected 2.1, which is the mean (42/20), not the median."
       },
       "agree": true,
       "notes": ""
@@ -127,7 +127,7 @@
       },
       "solver_b": {
         "answer": 2,
-        "work": "Factor (2x + 3)(x - 4) = 0, so x = 4 and x = -3/2. Confirmed with a solver."
+        "work": "Substituted 4: 32 minus 20 minus 12 = 0, and minus 3/2: 4.5 + 7.5 minus 12 = 0, so both are roots. Rejected x = 4 and x = minus 3, since 18 + 15 minus 12 is not 0."
       },
       "agree": true,
       "notes": ""
@@ -143,7 +143,7 @@
       },
       "solver_b": {
         "answer": "40",
-        "work": "0.40o + 0.25(60 - o) = 21 gives 0.15o = 6, o = 40. Check: 16 + 5 = 21."
+        "work": "Using distances from the target average, 0.35 is 0.05 from olive and 0.10 from coconut, so olive to coconut is 2 to 1, giving 40 ounces olive. Check: 40(0.40) + 20(0.25) = 16 + 5 = 21 = 60(0.35)."
       },
       "agree": true,
       "notes": ""
@@ -157,7 +157,7 @@
       },
       "solver_b": {
         "answer": 3,
-        "work": "A growth factor of 0.8 means each hour the temperature is 80% of the previous hour's value."
+        "work": "Compared T(1) = 960 to T(0) = 1,200: the ratio is 0.8, so each hour keeps 80% of the prior temperature. Rejected the 80% decrease choice, since the actual decrease is 20% per hour."
       },
       "agree": true,
       "notes": ""
@@ -171,7 +171,7 @@
       },
       "solver_b": {
         "answer": 1,
-        "work": "Need 2.50n > 56, so n > 22.4; the least integer is 23 (22 rides cost 55, less than 56)."
+        "work": "Tested choices: 22 rides cost 55 dollars, still cheaper than the pass, while 23 rides cost 57.50 dollars, more than 56. Rejected 22 because the pass does not yet save money there."
       },
       "agree": true,
       "notes": ""
@@ -185,7 +185,7 @@
       },
       "solver_b": {
         "answer": 2,
-        "work": "Each leg is 10/sqrt(2), so area = (1/2)(100/2) = 25."
+        "work": "Used the shortcut that the altitude to the hypotenuse of an isosceles right triangle is half the hypotenuse, 5, so area is half of 10 times 5, which is 25. Rejected 50, which forgets the one half."
       },
       "agree": true,
       "notes": ""
@@ -201,7 +201,7 @@
       },
       "solver_b": {
         "answer": "12",
-        "work": "Difference of squares: (2x)(6) = 12x, so k = 12. Verified by expansion."
+        "work": "Factored as a difference of squares: the sum of the bases is 2x and their difference is 6, so the result is 12x. Check with x = 1: 16 minus 4 = 12."
       },
       "agree": true,
       "notes": ""
@@ -215,7 +215,7 @@
       },
       "solver_b": {
         "answer": 2,
-        "work": "Slope = (13 - 31)/(50 - 20) = -0.6; 31 = b - 0.6(20) gives b = 43, so d(t) = 43 - 0.6t. Check t = 50: 43 - 30 = 13."
+        "work": "Checked both data points in each option: 43 minus 0.6(20) = 31 and 43 minus 0.6(50) = 13, so it fits. Rejected d(t) = 31 minus 0.6t, which treats the 20 minute reading as the starting distance."
       },
       "agree": true,
       "notes": ""
@@ -229,7 +229,7 @@
       },
       "solver_b": {
         "answer": 0,
-        "work": "North vegetable plots over all vegetable plots: 18/48 = 3/8."
+        "work": "Restricted to the vegetable column of 48 plots, of which 18 are north, so 18/48 reduces to 3/8. Rejected 9/40, which wrongly divides by all 80 plots."
       },
       "agree": true,
       "notes": ""
@@ -245,7 +245,7 @@
       },
       "solver_b": {
         "answer": "5",
-        "work": "(x^2 - 4)(x^2 - 9) = 0 gives x = 2, 3, -2, -3; positive solutions sum to 5."
+        "work": "Treated it as a quadratic in x squared, which factors with roots 4 and 9, so the positive solutions are 2 and 3, summing to 5. Check: 81 minus 117 + 36 = 0 for x = 3."
       },
       "agree": true,
       "notes": ""
@@ -259,7 +259,7 @@
       },
       "solver_b": {
         "answer": 1,
-        "work": "0.4t = 0.6t - 9 gives t = 45 (8:45 a.m.) and d = 0.4(45) = 18 km."
+        "work": "Equal distances need 0.2t = 9, so t = 45 minutes, and the ferry has gone 0.4(45) = 18 km. Rejected 45 km, which confuses the time value with the distance, and 8:18 is wrong since the catch up is at 8:45."
       },
       "agree": true,
       "notes": ""
@@ -273,7 +273,7 @@
       },
       "solver_b": {
         "answer": 0,
-        "work": "-0.5(h - 14)^2 + 72 >= 64 gives (h - 14)^2 <= 16, so 10 <= h <= 18, which is 8 hours inside the domain."
+        "work": "The drop from the peak of 72 to 64 is 8, so 0.5 times the squared offset is at most 8, giving an offset up to 4 hours either side of 14, from h = 10 to 18. That is 8 hours inside the domain; rejected 4, which counts only one side of the peak."
       },
       "agree": true,
       "notes": ""
@@ -287,7 +287,7 @@
       },
       "solver_b": {
         "answer": 0,
-        "work": "OP is perpendicular to the tangent, so OP = sqrt(169 - 144) = 5 and circumference = 10pi."
+        "work": "The radius OP is perpendicular to the tangent, so OPQ is a 5 12 13 right triangle and the radius is 5, giving circumference 10 pi. Rejected 25 pi, which is the area, and 26 pi, which uses 13 as the radius."
       },
       "agree": true,
       "notes": ""
@@ -304,7 +304,7 @@
       },
       "solver_b": {
         "answer": "9/2",
-        "work": "Line l crosses the x-axis at (6, 0) and has slope 4/3, so k has slope -3/4: y = -3/4(x - 6), y-intercept 9/2 (4.5)."
+        "work": "Line l meets the x axis at (6, 0) and has slope 4/3, so k has slope minus 3/4; rising 3/4 per unit moving left over 6 units gives a y intercept of 4.5. Check: the point (0, 4.5) to (6, 0) has slope minus 4.5/6 = minus 3/4."
       },
       "agree": true,
       "notes": ""
@@ -318,7 +318,7 @@
       },
       "solver_b": {
         "answer": 3,
-        "work": "f(x) = a(x - 3)(x + 5); f(1) = -12a = -24 gives a = 2. Vertex at x = -1: f(-1) = 2(-4)(4) = -32."
+        "work": "In factored form f(1) = a(minus 2)(6) = minus 24, so a = 2, and the vertex sits midway between the intercepts at x = minus 1. Then f(minus 1) = 2(minus 4)(4) = minus 32; rejected minus 16, which uses a = 1."
       },
       "agree": true,
       "notes": ""
@@ -332,7 +332,7 @@
       },
       "solver_b": {
         "answer": 2,
-        "work": "3n minus 8 equals 13 gives n = 7; check 21 minus 8 = 13."
+        "work": "Tested choices: 3(7) minus 8 is 13, so 7 works. Rejected 21, which is 13 plus 8 without dividing by 3."
       },
       "agree": true,
       "notes": ""
@@ -346,7 +346,7 @@
       },
       "solver_b": {
         "answer": 0,
-        "work": "150 g times 40 = 6,000 g = 6 kg."
+        "work": "Estimate: 40 cakes at 0.15 kg each is 6 kg. Rejected 6,000 because that is the gram total left unconverted."
       },
       "agree": true,
       "notes": ""
@@ -360,7 +360,7 @@
       },
       "solver_b": {
         "answer": 1,
-        "work": "Combine like terms: 7a^2 minus 3a^2 = 4a^2 and 2a + 5a = 7a."
+        "work": "Plugged in a = 1: original gives 7 + 2 minus 3 + 5 = 11, and 4 + 7 = 11 matches. Rejected 10a² + 7a, which adds the 3a² instead of subtracting it."
       },
       "agree": true,
       "notes": ""
@@ -376,7 +376,7 @@
       },
       "solver_b": {
         "answer": "500",
-        "work": "Volume = 25 x 10 x 2 = 500 cubic meters."
+        "work": "Base area 250 square meters times depth 2 gives 500 cubic meters. Check: 500 divided by (25 times 2) returns the width 10."
       },
       "agree": true,
       "notes": ""
@@ -390,7 +390,7 @@
       },
       "solver_b": {
         "answer": 2,
-        "work": "5x minus 8 = 17 so 5x = 25, x = 5; check f(5) = 17."
+        "work": "Substituting each choice, f(5) = 25 minus 8 = 17. Rejected 25, which is the value of 5x rather than x."
       },
       "agree": true,
       "notes": ""
@@ -404,7 +404,7 @@
       },
       "solver_b": {
         "answer": 0,
-        "work": "b = h(0) = (5)(negative 2) = negative 10."
+        "work": "The y intercept is the product of the constant terms, 5 times negative 2, so b is negative 10. Rejected 3, which is the sum of 5 and negative 2."
       },
       "agree": true,
       "notes": ""
@@ -420,7 +420,7 @@
       },
       "solver_b": {
         "answer": "250",
-        "work": "80 = 0.32T so T = 250; check 0.32 x 250 = 80."
+        "work": "80 is 32 per 100, so the whole is 80 times 100 over 32 = 250. Check: 32% of 250 is 80."
       },
       "agree": true,
       "notes": ""
@@ -434,7 +434,7 @@
       },
       "solver_b": {
         "answer": 3,
-        "work": "Starts at 1,200 and adds 300 per hour: e = 300h + 1,200."
+        "work": "At h = 0 elevation must be 1,200 and at h = 1 it must be 1,500; only 300h + 1,200 gives both. Rejected 1,200h + 300, which swaps the rate and the start."
       },
       "agree": true,
       "notes": ""
@@ -448,7 +448,7 @@
       },
       "solver_b": {
         "answer": 2,
-        "work": "Zero product property gives x = 3 or x = negative 7."
+        "work": "Substituting 3 makes the first factor zero and substituting negative 7 makes the second zero. Rejected the choice with negative 3 and 7, which has the signs flipped."
       },
       "agree": true,
       "notes": ""
@@ -462,7 +462,7 @@
       },
       "solver_b": {
         "answer": 3,
-        "work": "Remaining budget 180; 180/15 = 12 sensors, total exactly 300."
+        "work": "Remaining money is 180, and 12 sensors cost exactly 180 while 13 would cost 195. Rejected 20, which ignores the 120 already spent."
       },
       "agree": true,
       "notes": ""
@@ -476,7 +476,7 @@
       },
       "solver_b": {
         "answer": 0,
-        "work": "180 minus 48 minus 67 = 65 degrees."
+        "work": "The two angles total 115, leaving 65 to reach 180. Rejected 115, which is the sum of A and B, not C."
       },
       "agree": true,
       "notes": ""
@@ -490,7 +490,7 @@
       },
       "solver_b": {
         "answer": 1,
-        "work": "Sum = 2 + 16 + 30 + 48 + 40 = 136; 136/20 = 6.8."
+        "work": "Weighted sum 2 + 16 + 30 + 48 + 40 = 136 over 20 values gives 6.8. Rejected 6, the unweighted mean of the listed values."
       },
       "agree": true,
       "notes": ""
@@ -506,7 +506,7 @@
       },
       "solver_b": {
         "answer": "20",
-        "work": "x + (x + 9) = 31 gives x = 11, y = 20; check 11 + 20 = 31."
+        "work": "Two numbers 9 apart summing to 31 are centered at 15.5, so y = 15.5 + 4.5 = 20. Check: x = 11 and 11 + 20 = 31."
       },
       "agree": true,
       "notes": ""
@@ -520,7 +520,7 @@
       },
       "solver_b": {
         "answer": 1,
-        "work": "2x^2 minus 18 = 2(x^2 minus 9) = 2(x minus 3)(x + 3)."
+        "work": "Expanding 2(x minus 3)(x + 3) gives 2(x² minus 9) = 2x² minus 18. Rejected 2(x minus 3)², which expands with a middle term of negative 12x."
       },
       "agree": true,
       "notes": ""
@@ -534,7 +534,7 @@
       },
       "solver_b": {
         "answer": 0,
-        "work": "Slope (370 minus 190)/(50 minus 20) = 6; fee 190 minus 120 = 70; check 6(50) + 70 = 370."
+        "work": "Tested 6n + 70: n = 20 gives 190 and n = 50 gives 370, both correct. Rejected 9.5n, which fits 20 books but gives 475 for 50."
       },
       "agree": true,
       "notes": ""
@@ -548,7 +548,7 @@
       },
       "solver_b": {
         "answer": 1,
-        "work": "g(x) = (x minus 4)^2 + 1, so g(6) = 4 + 1 = 5."
+        "work": "g(6) equals f(6 minus 4) = f(2) = 5. Rejected 37, which is f(6) with no shift applied."
       },
       "agree": true,
       "notes": ""
@@ -562,7 +562,7 @@
       },
       "solver_b": {
         "answer": 3,
-        "work": "1.5 is the slope: predicted length increases 1.5 cm per additional week."
+        "work": "1.5 is the slope, the predicted change in length per added week. Rejected the choice saying every salmon grows exactly 1.5 cm, since a best fit line only predicts."
       },
       "agree": true,
       "notes": ""
@@ -578,7 +578,7 @@
       },
       "solver_b": {
         "answer": "30",
-        "work": "Multiply by 6: 2x + 24 = 3x minus 6, so x = 30; check 10 + 4 = 14 = 28/2."
+        "work": "Clearing denominators by 6 gives 2x + 24 = 3x minus 6, so x = 30. Check: left side 10 + 4 = 14 and right side 28 over 2 = 14."
       },
       "agree": true,
       "notes": ""
@@ -592,7 +592,7 @@
       },
       "solver_b": {
         "answer": 2,
-        "work": "Square: 2x + 9 = 25 so x = 8; check sqrt(25) = 5."
+        "work": "Tested 8: 2(8) + 9 = 25 and its root is 5. Rejected 16, which is 25 minus 9 without halving."
       },
       "agree": true,
       "notes": ""
@@ -606,7 +606,7 @@
       },
       "solver_b": {
         "answer": 0,
-        "work": "sin A = opposite/hypotenuse = BC/AB = 15/17."
+        "work": "The side opposite A is BC = 15 and the hypotenuse is 17, so sin A is 15/17. Rejected 8/17, which is cos A."
       },
       "agree": true,
       "notes": ""
@@ -620,7 +620,7 @@
       },
       "solver_b": {
         "answer": 3,
-        "work": "Substituting y gives 6x minus 6x + 8 = 8, always true; the equations describe the same line."
+        "work": "Rewriting 6x minus 4y = 8 in slope intercept form gives y = 1.5x minus 2, the same line. Rejected zero, which would need equal slopes but different intercepts."
       },
       "agree": true,
       "notes": ""
@@ -636,7 +636,7 @@
       },
       "solver_b": {
         "answer": "200",
-        "work": "b^2 = 108/12 = 9 so b = 3; f triples each step, a 200% increase."
+        "work": "From x = 1 to 3 the value grows by a factor of 9, so each step multiplies by 3, a 200% increase. Check: 12, 36, 108 matches the table."
       },
       "agree": true,
       "notes": ""
@@ -650,7 +650,7 @@
       },
       "solver_b": {
         "answer": 2,
-        "work": "Substitute (2, -3): 6 - 3k = 12 so k = -2. Check: 3(2) + (-2)(-3) = 12."
+        "work": "Tested the choices by plugging (2, -3): with k = -2 the left side is 6 + 6 = 12, which works. Choice 6 gives 6 - 18 = -12, so it fails on sign."
       },
       "agree": true,
       "notes": ""
@@ -664,7 +664,7 @@
       },
       "solver_b": {
         "answer": 1,
-        "work": "Acid is 0.18(300) = 54 mL. 54/(300 + w) = 0.12 gives 300 + w = 450, so w = 150."
+        "work": "Tracked the fixed acid amount, 54 mL, and asked what total makes it 12%: 54/0.12 = 450 mL total, so 150 mL of water is added. Choice 450 is the final volume, not the water added."
       },
       "agree": true,
       "notes": ""
@@ -678,7 +678,7 @@
       },
       "solver_b": {
         "answer": 0,
-        "work": "(x + 3)(4x - 5) = 4x^2 + 7x - 15, so k = 7."
+        "work": "Multiplied back (x + 3)(4x - 5) to get 4x^2 + 7x - 15, so k = 7. As a check, x = 1 gives (4 + 7 - 15)/4 = -1, matching 4 - 5. Choice 17 would not cancel the factor."
       },
       "agree": true,
       "notes": ""
@@ -694,7 +694,7 @@
       },
       "solver_b": {
         "answer": "5",
-        "work": "At x = 4: 7 - 12 + 3k > 9 so 3k > 14, k > 14/3. Least integer is 5 (k = 4 fails, k = 5 works)."
+        "work": "With x = 4 the inequality becomes 3k - 5 > 9, so k > 14/3, about 4.67. Check: k = 5 gives 7 + 3 = 10 > 9 true, while k = 4 gives 7 + 0 = 7 > 9 false, so 5 is least."
       },
       "agree": true,
       "notes": ""
@@ -708,7 +708,7 @@
       },
       "solver_b": {
         "answer": 3,
-        "work": "pi(r/2)^2 H = 3 pi r^2 h gives H/4 = 3h, so H = 12h."
+        "work": "Halving the radius cuts the base area to one fourth, so the height must grow by 4 just to match A, and by 12 to triple it. Choice 6h forgets that the radius is squared."
       },
       "agree": true,
       "notes": ""
@@ -722,7 +722,7 @@
       },
       "solver_b": {
         "answer": 3,
-        "work": "Vertex at x = 3: f(3) = 9 - 18 + c = c - 9 = 5, so c = 14."
+        "work": "The vertex is at x = 3, and f(3) = c - 9, so c - 9 = 5 gives c = 14. Testing choice 5 gives a minimum of -4, so it is the tempting wrong one."
       },
       "agree": true,
       "notes": ""
@@ -736,7 +736,7 @@
       },
       "solver_b": {
         "answer": 1,
-        "work": "y = 5 on y = 2x - 3 gives x = 4. Then 5 = -4 + c so c = 9."
+        "work": "On the first line y = 5 forces x = 4, and then 5 = -4 + c gives c = 9. Choice 13 comes from using x = -4 or adding wrongly; plugging c = 13 gives intersection y = 23/3, not 5."
       },
       "agree": true,
       "notes": ""
@@ -750,7 +750,7 @@
       },
       "solver_b": {
         "answer": 0,
-        "work": "Interval 57% to 67% applied to 180,000 adults gives 102,600 to 120,600, a plausible range for the city population sampled."
+        "work": "Scaling the interval 57% to 67% to the 180,000 adults gives 102,600 to 120,600, which is a plausible range for the population. Choice D misreads the interval, since the sample value is exactly 62%, and B wrongly claims an exact count."
       },
       "agree": true,
       "notes": ""
@@ -766,7 +766,7 @@
       },
       "solver_b": {
         "answer": "-6",
-        "work": "Clearing denominators: x(x + 1) + 3(x - 2) = 6 gives x^2 + 4x - 12 = 0, x = -6 or 2; x = 2 is excluded. Check x = -6: both sides equal 0.15."
+        "work": "Clearing denominators gives x^2 + 4x - 12 = 0 with roots -6 and 2, and 2 is excluded because it zeroes a denominator. Check at x = -6: 0.75 - 0.6 = 0.15 and 6/40 = 0.15."
       },
       "agree": true,
       "notes": ""
@@ -780,7 +780,7 @@
       },
       "solver_b": {
         "answer": 2,
-        "work": "Slope (6500 - 2900)/6 = 600 per month. E(15) = 2900 + 11(600) = 9500."
+        "work": "The rate is 3,600 over 6 months, 600 per month, so 5 more months past month 10 adds 3,000 for 9,500. Choice 9,000 would mean a rate of 500 per month, which does not fit the two given points."
       },
       "agree": true,
       "notes": ""
@@ -794,7 +794,7 @@
       },
       "solver_b": {
         "answer": 3,
-        "work": "cos(90 - theta) = sin(theta) = 5/13 = 60/L, so L = 156 m."
+        "work": "cos(90 - theta) equals sin theta, so 60 over the cable is 5/13 and the cable is 156. Choice 65 would make the tower side 25, not 60, and 144 is the deck leg rather than the cable."
       },
       "agree": true,
       "notes": ""
@@ -808,7 +808,7 @@
       },
       "solver_b": {
         "answer": 0,
-        "work": "1.0404 = 1.02^2, so B(t) = 3000(1.02)^(2t) with factor 1.02 per 6 months."
+        "work": "Since 1.02 squared is 1.0404, writing the base as 1.02 with exponent 2t keeps B(t) the same and shows the half year factor. Choice B with 1.0202 squared gives about 1.0408, not 1.0404."
       },
       "agree": true,
       "notes": ""
@@ -824,7 +824,7 @@
       },
       "solver_b": {
         "answer": "11",
-        "work": "y = (24 - 2k)/5 > 0 needs k < 12; x = (24 + 3k)/5 > 0 needs k > -8. Greatest integer k is 11 (x = 11.4, y = 0.4)."
+        "work": "Solving gives y = (24 - 2k)/5 and x = (24 + 3k)/5, so positivity needs -8 < k < 12. Check k = 11: y = 0.4 and x = 11.4, both positive, and k = 12 makes y = 0."
       },
       "agree": true,
       "notes": ""
@@ -838,7 +838,7 @@
       },
       "solver_b": {
         "answer": 0,
-        "work": "a^2 = 9 so a = 3; 2ab = -30 gives b = -5; k = b^2 = 25. k + b = 20."
+        "work": "Matching to (3x - 5)^2 gives a = 3, b = -5, k = 25, so k + b = 20. Choice 30 uses b = +5, which would make the middle term +30x."
       },
       "agree": true,
       "notes": ""
@@ -852,7 +852,7 @@
       },
       "solver_b": {
         "answer": 2,
-        "work": "Random assignment supports a causal effect, and random sampling from the north slope rows allows generalizing to the north slope only."
+        "work": "Random assignment supports a causal claim and random sampling from the north slope lets it extend to that slope only. Choice A overreaches to other slopes that were never sampled."
       },
       "agree": true,
       "notes": ""
@@ -868,7 +868,7 @@
       },
       "solver_b": {
         "answer": "-15",
-        "work": "Complete squares: (x - 5)^2 + (y + 3)^2 = 34 - c = 49, so c = -15."
+        "work": "Completing squares gives center (5, -3) and r^2 = 25 + 9 - c, so 34 - c = 49 and c = -15. Check: the point (12, -3) gives 144 + 9 - 120 - 18 - 15 = 0."
       },
       "agree": true,
       "notes": ""
@@ -882,7 +882,7 @@
       },
       "solver_b": {
         "answer": 1,
-        "work": "2x - 5 = x + 1 gives 6; 2x - 5 = -(x + 1) gives 4/3. Both satisfy x + 1 >= 0 and check: |7| = 7, |-7/3| = 7/3."
+        "work": "Substituted each candidate: x = 6 gives 7 = 7 and x = 4/3 gives 7/3 = 7/3, while x = -4/3 gives 23/3 versus -1/3, which fails. So choice C and choice A are both wrong."
       },
       "agree": true,
       "notes": ""
@@ -896,7 +896,7 @@
       },
       "solver_b": {
         "answer": 1,
-        "work": "96 - 1.6x - 0.8y = 32 gives 1.6x + 0.8y = 64, divide by 0.8: 2x + y = 80."
+        "work": "The drone uses 64 points total, so 1.6x + 0.8y = 64, and dividing by 0.8 gives 2x + y = 80. Choice 2x + y = 40 divides 64 by 1.6 on only part of the equation."
       },
       "agree": true,
       "notes": ""
@@ -910,7 +910,7 @@
       },
       "solver_b": {
         "answer": 2,
-        "work": "Axis x = 5 means zeros 3 and 7, so k = 7. f(0) = 21a = -42 gives a = -2. Max f(5) = -2(2)(-2) = 8."
+        "work": "Symmetry about x = 5 puts the other root at 7, and f(0) = 21a = -42 gives a = -2. The max is f(5) = -2(2)(-2) = 8; choice 21 is just the product 3 times 7."
       },
       "agree": true,
       "notes": ""
@@ -926,7 +926,7 @@
       },
       "solver_b": {
         "answer": "39",
-        "work": "Altitude to hypotenuse: CD^2 = AD*DB = 36 so CD = 6; AB = 13. Area = 13(6)/2 = 39."
+        "work": "The altitude to the hypotenuse is the geometric mean of the pieces, sqrt(36) = 6, and AB = 13, so the area is 13 times 6 over 2 = 39. Check: legs sqrt(52) and sqrt(117) multiply to 78, half is 39."
       },
       "agree": true,
       "notes": ""
@@ -940,7 +940,7 @@
       },
       "solver_b": {
         "answer": 3,
-        "work": "With y = -x: 3x - 2x = 18 so x = 18, y = -18. k = 18 - (-18) = 36. Check 3(18) + 2(-18) = 18."
+        "work": "Substituting y = -x into the first equation gives x = 18 and y = -18, so k = 18 - (-18) = 36. Choice 0 would require x = y, contradicting y = -x unless both are 0."
       },
       "agree": true,
       "notes": ""
@@ -956,7 +956,7 @@
       },
       "solver_b": {
         "answer": "-3",
-        "work": "2x^2 + (b - 5)x + 8 = 0 needs discriminant (b - 5)^2 - 64 = 0, so b = 13 or -3; b < 0 gives -3."
+        "work": "Setting the expressions equal gives 2x^2 + (b - 5)x + 8 = 0, and a zero discriminant needs (b - 5)^2 = 64, so b = 13 or -3, and b < 0 picks -3. Check: 2x^2 - 8x + 8 = 2(x - 2)^2 has one root."
       },
       "agree": true,
       "notes": ""
