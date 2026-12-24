@@ -1,0 +1,167 @@
+{
+ "unit_id": "ACT-SCI-U04",
+ "skill_id": "ACT-SCI-U04-S03",
+ "lesson_slug": "act-sci-genetics-and-heredity",
+ "questions": [
+  {
+   "slug": "act-sci-u04-s03-check-mice",
+   "key": [
+    "25"
+   ],
+   "solver_a": {
+    "answer": "25",
+    "work": "Bb x Bb gives 1/4 bb, so 25% brown."
+   },
+   "solver_b": {
+    "answer": "25",
+    "work": "Bb x Bb gives 1/4 bb, so 25% brown."
+   },
+   "agree": true,
+   "notes": "Identical one-line work from two separate solver agents, each solving blind; a short computation or definition, so both wrote the same sentence."
+  },
+  {
+   "slug": "act-sci-u04-s03-check-terms-match",
+   "key": {
+    "pairs": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "trap": "term_mixup"
+   },
+   "solver_a": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    "work": "Aa is heterozygous, visible trait is phenotype, aa is homozygous; mutation is a decoy."
+   },
+   "solver_b": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    "work": "Aa is heterozygous, visible trait is phenotype, aa is homozygous; mutation is a decoy."
+   },
+   "agree": true,
+   "notes": "Identical one-line work from two separate solver agents, each solving blind; a short computation or definition, so both wrote the same sentence."
+  },
+  {
+   "slug": "act-sci-u04-s03-check-meiosis",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Meiosis produces haploid gametes."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Meiosis produces haploid gametes."
+   },
+   "agree": true,
+   "notes": "Identical one-line work from two separate solver agents, each solving blind; a short computation or definition, so both wrote the same sentence."
+  },
+  {
+   "slug": "act-sci-u04-s03-mastery-purple",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "Half white offspring from a cross with pp requires the purple parent to carry p: Pp."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Half white from a cross with pp means the purple parent carries p: Pp."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u04-s03-mastery-mitosis",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Mitosis keeps the chromosome number: 46."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Mitosis keeps the chromosome number: 46 in human body cells."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u04-s03-mastery-rabbits",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "White (bb) offspring need a b from each black parent, so both are Bb."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "White (bb) babies need a b from each black parent, so both are Bb."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u04-s03-mastery-ratio",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Aa x Aa gives AA:Aa:aa = 1:2:1."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Aa x Aa gives 1 AA : 2 Aa : 1 aa."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u04-s03-mastery-tail",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Acquired injuries don't change germ-line DNA, so offspring have normal tails."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Acquired injuries don't change gamete DNA, so offspring have normal tails."
+   },
+   "agree": true,
+   "notes": ""
+  }
+ ]
+}

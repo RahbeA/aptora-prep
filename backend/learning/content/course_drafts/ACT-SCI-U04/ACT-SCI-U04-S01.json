@@ -1,0 +1,466 @@
+{
+  "slug": "act-sci-lab-basics-terms-units-and-measurement",
+  "title": "Lab basics: terms, units and measurement",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U04",
+  "skill_ids": [
+    "ACT-SCI-U04-S01"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-science-sprint"
+  ],
+  "videos": [
+    "ACT-SCI-U04-S01-EXP-01",
+    "ACT-SCI-U04-S01-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Moving the decimal the wrong way.",
+      "code": "unit_slip",
+      "body": "Metric units differ by powers of 10, so a slip moves the decimal the wrong way or the wrong number of places. Going to a smaller unit gives a bigger number.",
+      "wrong": [
+        {
+          "m": "2.5 kg = ? g"
+        },
+        {
+          "m": "2.5 ÷ 1,000 = 0.0025 g",
+          "note": "divided instead of multiplied"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "1 kg = 1,000 g, and a gram is the smaller unit"
+        },
+        {
+          "m": "2.5 × 1,000 = 2,500 g"
+        }
+      ],
+      "fix": [
+        "Know the prefixes: kilo = 1,000; centi = 1/100; milli = 1/1,000; micro = 1/1,000,000",
+        "Smaller unit, bigger number",
+        {
+          "t": "Sense check",
+          "d": "2.5 big kilograms should be lots of small grams"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "The lab facts the test expects.",
+      "body": [
+        "A few Science questions expect basic science you already know, which the passage doesn't give. These are the lab basics to know.",
+        "**Metric prefixes:** kilo (k) = 1,000; centi (c) = 0.01; milli (m) = 0.001; micro (µ) = 0.000001. So 1 km = 1,000 m, 1 m = 100 cm, and 1 L = 1,000 mL.",
+        "**What each unit measures:** mass in grams (g) or kilograms (kg); volume in liters (L) or milliliters (mL), where 1 mL = 1 cm³; length in meters (m); time in seconds (s); temperature in degrees Celsius (°C) or kelvins (K).",
+        "**Temperature:** at sea level, water freezes at 0°C and boils at 100°C. K = °C + 273 (273.15 exactly), so 0°C is 273 K. Nothing can be colder than 0 K, so kelvin temperatures are never negative.",
+        "**Tools:** a balance measures mass; a graduated cylinder measures the volume of a liquid (read the bottom of the curved surface, the meniscus, at eye level); a thermometer measures temperature.",
+        "**pH** runs from 0 to 14. Below 7 is acidic, 7 is neutral (pure water), and above 7 is basic. Each step of 1 is a 10 times change, so pH 3 is 10 times as acidic as pH 4."
+      ],
+      "aside": "**Smaller unit, bigger number.** Check every conversion that way."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Lab basics: terms, units and measurement",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U04-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Metric prefixes: kilo is 1,000, centi is 1/100, milli is 1/1,000, micro is 1/1,000,000.",
+        "Going to a smaller unit gives a bigger number.",
+        "K = °C + 273, and kelvins are never negative.",
+        "A balance measures mass; a graduated cylinder measures liquid volume; read the bottom of the meniscus.",
+        "pH below 7 is acidic; each step of 1 is a 10 times change."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Milliliters to liters.",
+      "setup": {
+        "lines": [
+          "Convert 350 mL to liters."
+        ]
+      },
+      "steps": [
+        {
+          "t": "1 L = 1,000 mL.",
+          "m": "Liters are bigger, so the number gets smaller"
+        },
+        {
+          "t": "Divide by 1,000.",
+          "m": "350 ÷ 1,000 = 0.35"
+        },
+        {
+          "t": "Answer.",
+          "m": "0.35 L"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Kelvins and pH.",
+      "setup": {
+        "lines": [
+          "Solution 1 is at 25°C and has a pH of 3. Solution 2 has a pH of 5.",
+          "Question 1: What is 25°C in kelvins?",
+          "Question 2: Solution 1 is how many times as acidic as Solution 2?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "K = °C + 273.",
+          "m": "25 + 273 = 298 K"
+        },
+        {
+          "t": "pH 3 and pH 5 are 2 steps apart.",
+          "m": "Each step is a 10 times change"
+        },
+        {
+          "t": "Multiply.",
+          "m": "10 × 10 = 100 times as acidic"
+        },
+        {
+          "t": "Trap to skip.",
+          "m": "\"2 times\" treats pH like an ordinary number line"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Lab basics: terms, units and measurement: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U04-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: water in a graduated cylinder curves down in the middle, and the bottom of the curve is at 42 mL.",
+        "Read the bottom of the meniscus at eye level.",
+        "The volume is 42 mL.",
+        "Reading the edges, where the water climbs the glass, gives a number that's too high."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s01-check-cm"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s01-check-tools-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s01-check-ph"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Lab basics: terms, units and measurement check",
+      "skills": [
+        "ACT-SCI-U04-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Lab basics",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Prefixes",
+              "d": "kilo 1,000; centi 0.01; milli 0.001; micro 0.000001"
+            },
+            {
+              "t": "Conversions",
+              "d": "smaller unit, bigger number",
+              "ex": "2.5 kg = 2,500 g"
+            },
+            {
+              "t": "Volume",
+              "d": "1 mL = 1 cm³"
+            },
+            {
+              "t": "Kelvin",
+              "d": "K = °C + 273; never negative"
+            },
+            {
+              "t": "Tools",
+              "d": "balance: mass; graduated cylinder: liquid volume; thermometer: temperature"
+            },
+            {
+              "t": "pH",
+              "d": "below 7 acidic, 7 neutral, above 7 basic; each step is 10 times"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s01-check-cm",
+      "kind": "spr",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "How many centimeters are in 2.4 meters?",
+      "explanation": "1 m = 100 cm, so 2.4 × 100 = 240 cm.",
+      "spr_answers": [
+        "240"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s01-check-tools-match",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Match each quantity to the tool that measures it.",
+      "explanation": "A balance measures mass, a graduated cylinder measures liquid volume, and a thermometer measures temperature. A ruler measures length.",
+      "data": {
+        "left": [
+          "Mass",
+          "Volume of a liquid",
+          "Temperature"
+        ],
+        "right": [
+          "Balance",
+          "Graduated cylinder",
+          "Thermometer",
+          "Ruler"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "trap": "term_mixup"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s01-check-ph",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Which pH is the most acidic?",
+      "explanation": "The lower the pH, the more acidic. pH 2 is the lowest.",
+      "choices": [
+        "pH 12",
+        "pH 7",
+        "pH 6",
+        "pH 2"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "science_misconception",
+        "1": "term_mixup",
+        "2": "science_misconception"
+      },
+      "feedback": {
+        "0": "pH 12 is strongly basic. Higher pH means less acidic.",
+        "1": "pH 7 is neutral.",
+        "2": "pH 6 is only slightly acidic."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s01-mastery-mg",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A sample has a mass of 0.75 g. What is its mass in milligrams?",
+      "explanation": "1 g = 1,000 mg, so 0.75 × 1,000 = 750 mg.",
+      "choices": [
+        "750 mg",
+        "75 mg",
+        "7.5 mg",
+        "0.00075 mg"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "unit_slip",
+        "2": "unit_slip",
+        "3": "unit_slip"
+      },
+      "feedback": {
+        "1": "That multiplies by 100. 1 g = 1,000 mg.",
+        "2": "That multiplies by 10. 1 g = 1,000 mg.",
+        "3": "That divides by 1,000. A milligram is smaller, so the number should get bigger."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s01-mastery-kelvin",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A gas is at minus 73°C. What is its temperature in kelvins?",
+      "explanation": "K = °C + 273, so minus 73 + 273 = 200 K.",
+      "choices": [
+        "minus 346 K",
+        "minus 73 K",
+        "200 K",
+        "346 K"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "unit_slip",
+        "1": "science_misconception",
+        "3": "unit_slip"
+      },
+      "feedback": {
+        "0": "Kelvin temperatures are never negative. Add 273 to minus 73.",
+        "1": "Kelvins and degrees Celsius aren't the same number. Add 273.",
+        "3": "That adds 273 to 73 and drops the minus sign."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s01-mastery-ph-times",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Solution X has a pH of 2 and solution Y has a pH of 5. Solution X is how many times as acidic as solution Y?",
+      "explanation": "pH 2 and pH 5 are 3 steps apart, and each step is 10 times: 10 × 10 × 10 = 1,000.",
+      "choices": [
+        "3",
+        "30",
+        "300",
+        "1,000"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "science_misconception",
+        "1": "science_misconception",
+        "2": "science_misconception"
+      },
+      "feedback": {
+        "0": "pH isn't an ordinary number line. Each step is a 10 times change.",
+        "1": "That treats only one step as 10 times.",
+        "2": "Three steps of 10 times multiply: 10 × 10 × 10."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s01-mastery-stone",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A graduated cylinder holds 45.0 mL of water. A stone is dropped in, and the water rises to 62.0 mL. What is the stone's volume?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U04-S05"
+      ],
+      "explanation": "The stone pushes aside its own volume of water: 62.0 minus 45.0 = 17.0 mL, and 1 mL = 1 cm³.",
+      "choices": [
+        "0.017 cm³",
+        "17.0 cm³",
+        "62.0 cm³",
+        "107 cm³"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "unit_slip",
+        "2": "misread_data",
+        "3": "misread_data"
+      },
+      "feedback": {
+        "0": "1 mL = 1 cm³, so there's no conversion to make.",
+        "2": "That's the new water level, not the change.",
+        "3": "That adds the readings instead of subtracting."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s01-mastery-density-tools",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A student wants to find the density of a small rock. Which pair of tools does she need?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U04-S05"
+      ],
+      "explanation": "Density = mass ÷ volume. A balance gives the mass; a graduated cylinder (water displacement) gives the volume.",
+      "choices": [
+        "A thermometer and a balance",
+        "A pH meter and a graduated cylinder",
+        "A balance and a graduated cylinder",
+        "A ruler and a thermometer"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "term_mixup",
+        "1": "term_mixup",
+        "3": "term_mixup"
+      },
+      "feedback": {
+        "0": "A thermometer measures temperature, which density doesn't need.",
+        "1": "A pH meter measures acidity, not mass.",
+        "3": "Neither tool measures mass."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "1 kg = ? g",
+      "back": "1,000 g"
+    },
+    {
+      "front": "1 mL = ? cm³",
+      "back": "1 cm³"
+    },
+    {
+      "front": "0°C in kelvins?",
+      "back": "273 K"
+    },
+    {
+      "front": "Where do you read a graduated cylinder?",
+      "back": "At the bottom of the meniscus, at eye level"
+    },
+    {
+      "front": "pH 3 vs pH 4?",
+      "back": "pH 3 is 10 times as acidic"
+    }
+  ]
+}

@@ -1,0 +1,496 @@
+{
+  "slug": "act-sci-matter-density-and-solutions",
+  "title": "Matter, density and solutions",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U04",
+  "skill_ids": [
+    "ACT-SCI-U04-S05"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-science-sprint"
+  ],
+  "videos": [
+    "ACT-SCI-U04-S05-EXP-01",
+    "ACT-SCI-U04-S05-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Heavy things don't always sink.",
+      "code": "science_misconception",
+      "body": "Whether something floats depends on its density, not its mass. A huge log floats and a tiny pebble sinks. The trap is answering from size or weight.",
+      "wrong": [
+        {
+          "m": "A 5 kg block of wood and a 5 g steel nail go into water."
+        },
+        {
+          "m": "The heavy block sinks, and the light nail floats.",
+          "note": "judged by mass"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Wood is less dense than water, so it floats."
+        },
+        {
+          "m": "Steel is denser than water, so it sinks."
+        }
+      ],
+      "fix": [
+        "Density = mass ÷ volume",
+        "Water is about 1 g/mL (1 g/cm³)",
+        {
+          "t": "Compare",
+          "d": "denser than the liquid sinks; less dense floats"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Density, phases and solutions.",
+      "body": [
+        "A few Science questions expect basic science you already know, which the passage doesn't give. Here is the chemistry of matter to know.",
+        "**Density = mass ÷ volume**, often in g/mL or g/cm³. Water's density is about 1.0 g/mL. An object denser than a liquid sinks in it; one less dense floats.",
+        "Cutting an object in half halves its mass **and** its volume, so its density doesn't change.",
+        "**Phase changes:** melting (solid to liquid), freezing (liquid to solid), evaporation or boiling (liquid to gas), condensation (gas to liquid), sublimation (solid straight to gas). While a pure substance melts or boils, its temperature stays the same until the change is done.",
+        "**Solutions:** the **solute** dissolves in the **solvent**. In salt water, salt is the solute and water is the solvent. **Concentration** is the amount of solute in a given amount of solution.",
+        "**Solubility:** most solids dissolve better in hotter water. Gases do the opposite: they dissolve better in colder water. A **saturated** solution holds all the solute it can at that temperature.",
+        "**Physical vs chemical change:** a physical change (melting, dissolving, cutting) keeps the same substances. A chemical change makes new substances (rusting, burning, a reaction that gives off a gas).",
+        "Learn these formulas. Don't count on a formula sheet (check act.org for your test). If a question gives you a formula, use the one it gives."
+      ],
+      "aside": "**Float or sink? Compare densities, never masses.**"
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Matter, density and solutions",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U04-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Density = mass ÷ volume; water is about 1 g/mL.",
+        "Denser than the liquid sinks; less dense floats. Cutting an object doesn't change its density.",
+        "Name the phase changes; temperature stays flat while a substance melts or boils.",
+        "Solute dissolves in solvent; concentration is solute per amount of solution.",
+        "Solids dissolve better when hot; gases dissolve better when cold."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Will it sink?",
+      "setup": {
+        "lines": [
+          "A rock has a mass of 60 g and a volume of 20 mL. Will it sink in water?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Density = mass ÷ volume.",
+          "m": "60 ÷ 20 = 3 g/mL"
+        },
+        {
+          "t": "Compare with water.",
+          "m": "3 g/mL is more than 1 g/mL"
+        },
+        {
+          "t": "Answer.",
+          "m": "It sinks"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Reading a heating curve.",
+      "setup": {
+        "lines": [
+          "(This passage describes a made-up study written for practice. The people and results are invented.)",
+          "A student heated ice from minus 20°C and recorded the temperature every minute.",
+          "Minutes 0 to 2: rose from minus 20°C to 0°C",
+          "Minutes 2 to 8: stayed at 0°C",
+          "Minutes 8 to 18: rose from 0°C to 100°C",
+          "Minutes 18 to 30: stayed at 100°C",
+          "Question: What was happening from minute 2 to 8, and from minute 18 to 30?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Flat parts of a heating curve are phase changes.",
+          "m": "The heat goes into changing state, not raising the temperature"
+        },
+        {
+          "t": "0°C is water's melting point.",
+          "m": "Minutes 2 to 8: the ice was melting"
+        },
+        {
+          "t": "100°C is water's boiling point at sea level.",
+          "m": "Minutes 18 to 30: the water was boiling"
+        },
+        {
+          "t": "Trap to skip.",
+          "m": "The heater didn't turn off; the flat parts are phase changes"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Matter, density and solutions: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U04-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: syrup (1.4 g/mL), water (1.0 g/mL) and oil (0.9 g/mL) are poured into one tube.",
+        "The densest liquid sinks to the bottom.",
+        "From bottom to top: syrup, water, oil.",
+        "A plastic bead with a density of 1.1 g/mL settles between the syrup and the water."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s05-check-density"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s05-check-phase-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s05-check-solute"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Matter, density and solutions check",
+      "skills": [
+        "ACT-SCI-U04-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Matter and solutions",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Density",
+              "d": "mass ÷ volume; water is about 1 g/mL"
+            },
+            {
+              "t": "Float or sink",
+              "d": "compare densities, not masses",
+              "ex": "60 g in 20 mL = 3 g/mL: sinks"
+            },
+            {
+              "t": "Phase changes",
+              "d": "melting, freezing, evaporation, condensation, sublimation"
+            },
+            {
+              "t": "Heating curve",
+              "d": "flat parts are phase changes"
+            },
+            {
+              "t": "Solutions",
+              "d": "solute dissolves in solvent; concentration = solute per amount"
+            },
+            {
+              "t": "Solubility",
+              "d": "solids: more when hot; gases: more when cold"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U04-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s05-check-density",
+      "kind": "spr",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "A 12 g object has a volume of 4 cm³. What is its density in g/cm³?",
+      "explanation": "Density = mass ÷ volume = 12 ÷ 4 = 3 g/cm³.",
+      "spr_answers": [
+        "3"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s05-check-phase-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Match each change to its name.",
+      "explanation": "Liquid to gas is evaporation, gas to liquid is condensation, and solid straight to gas is sublimation. Melting is solid to liquid.",
+      "data": {
+        "left": [
+          "Liquid to gas",
+          "Gas to liquid",
+          "Solid straight to gas"
+        ],
+        "right": [
+          "Evaporation",
+          "Condensation",
+          "Sublimation",
+          "Melting"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "trap": "term_mixup"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s05-check-solute",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 25,
+      "prompt": "In a glass of sugar water, the sugar is the:",
+      "explanation": "The substance that dissolves is the solute. The sugar dissolves in the water.",
+      "choices": [
+        "solvent.",
+        "solution.",
+        "solute.",
+        "precipitate."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "term_mixup",
+        "1": "term_mixup",
+        "3": "term_mixup"
+      },
+      "feedback": {
+        "0": "The water is the solvent; it does the dissolving.",
+        "1": "The solution is the whole mixture.",
+        "3": "A precipitate is a solid that comes out of a solution; dissolved sugar isn't one."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s05-mastery-wax",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A block of wax has a density of 0.9 g/cm³. It is cut into two pieces, one twice the size of the other. In water, the pieces will:",
+      "explanation": "Both pieces keep a density of 0.9 g/cm³, less than water's 1.0 g/cm³, so both float.",
+      "choices": [
+        "both float.",
+        "both sink.",
+        "the larger piece sinks and the smaller floats.",
+        "the smaller piece sinks and the larger floats."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "science_misconception",
+        "2": "science_misconception",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "1": "0.9 g/cm³ is less than water's 1.0 g/cm³.",
+        "2": "Cutting doesn't change density, so size doesn't matter.",
+        "3": "Both pieces have the same density, 0.9 g/cm³."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s05-mastery-samples",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "Which samples will float in water?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nA student measured the mass and volume of four solid samples.",
+      "table": {
+        "headers": [
+          "Sample",
+          "Mass (g)",
+          "Volume (cm³)"
+        ],
+        "rows": [
+          [
+            "W",
+            "60",
+            "80"
+          ],
+          [
+            "X",
+            "27",
+            "10"
+          ],
+          [
+            "Y",
+            "24",
+            "30"
+          ],
+          [
+            "Z",
+            "16",
+            "8"
+          ]
+        ]
+      },
+      "explanation": "Densities: W 60 ÷ 80 = 0.75, X 27 ÷ 10 = 2.7, Y 24 ÷ 30 = 0.8, Z 16 ÷ 8 = 2.0 g/cm³. Only W and Y are less dense than water.",
+      "choices": [
+        "W only",
+        "Y and Z",
+        "W and Y",
+        "X and Z"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_data",
+        "1": "science_misconception",
+        "3": "opposite_effect"
+      },
+      "feedback": {
+        "0": "Y's density is 24 ÷ 30 = 0.8 g/cm³, so Y floats too.",
+        "1": "Y and Z have the smallest masses, but Z's density is 2.0 g/cm³.",
+        "3": "X (2.7) and Z (2.0) are the densest samples; they sink."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s05-mastery-oxygen",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "The water in a fish tank warms from 18°C to 28°C. What most likely happens to the amount of oxygen gas the water can hold?",
+      "explanation": "Gases dissolve better in colder water, so warmer water holds less oxygen.",
+      "choices": [
+        "It increases, because warm water dissolves more of everything.",
+        "It stays the same, because temperature doesn't affect how much gas dissolves.",
+        "It decreases.",
+        "It increases, because warmer water has faster-moving particles."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "science_misconception",
+        "1": "science_misconception",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "0": "That's true for most solids, but gases do the opposite.",
+        "1": "Temperature does affect gas solubility.",
+        "3": "Faster particles let gas escape more easily, so less stays dissolved."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s05-mastery-chemical",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Which of these is a chemical change?",
+      "explanation": "Rusting makes a new substance (iron oxide), so it's a chemical change.",
+      "choices": [
+        "Ice melting into water",
+        "Salt dissolving in water",
+        "A board being sawed in half",
+        "An iron nail rusting"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "term_mixup",
+        "1": "term_mixup",
+        "2": "term_mixup"
+      },
+      "feedback": {
+        "0": "Melting is a phase change; it's still water.",
+        "1": "Dissolving is a physical change; the salt is still salt.",
+        "2": "Sawing changes the shape, not the substance."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s05-mastery-concentration",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Solution 1 has 20 g of salt in 100 mL of solution. Solution 2 has 30 g of salt in 200 mL of solution. Which is more concentrated?",
+      "explanation": "Solution 1: 20 ÷ 100 = 0.20 g/mL. Solution 2: 30 ÷ 200 = 0.15 g/mL. Solution 1 is more concentrated.",
+      "choices": [
+        "Solution 1, at 0.20 g/mL",
+        "Solution 2, because it has more salt",
+        "Solution 2, at 0.15 g/mL",
+        "They are equally concentrated."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "science_misconception",
+        "2": "misread_data",
+        "3": "misread_data"
+      },
+      "feedback": {
+        "1": "Concentration is salt per mL, not total salt.",
+        "2": "0.15 g/mL is less than 0.20 g/mL.",
+        "3": "0.20 g/mL and 0.15 g/mL aren't equal."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Density formula?",
+      "back": "Density = mass ÷ volume"
+    },
+    {
+      "front": "Cut an object in half. Its density?",
+      "back": "Unchanged"
+    },
+    {
+      "front": "Gas to liquid?",
+      "back": "Condensation"
+    },
+    {
+      "front": "Warmer water holds more or less dissolved gas?",
+      "back": "Less"
+    },
+    {
+      "front": "Rusting: physical or chemical change?",
+      "back": "Chemical"
+    }
+  ]
+}
