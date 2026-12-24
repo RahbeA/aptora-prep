@@ -1,0 +1,149 @@
+{
+  "unit_id": "SAT-RW-U99",
+  "skill_id": "SAT-RW-U99-S04",
+  "lesson_slug": "sat-rw-sleep-and-logistics",
+  "questions": [
+    {
+      "slug": "sat-u99-s04-check-wake",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "8:00 - 25 - 15 - 40 = 6:40."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "25 + 15 + 40 = 80 min before 8:00 = 6:40. 7:05 omits the buffer and ready time error."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u99-s04-check-mistake",
+      "key": {
+        "wrong_step": 2,
+        "fix": "7:15 - 10 min = 7:05, so wake at 6:15 and go to bed at 9:15 p.m."
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2
+        },
+        "work": "7:15 - 10 min = 7:05, not 6:55."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2
+        },
+        "work": "7:15 - 10 min = 7:05, not 6:55. Steps 0-1 correct."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u99-s04-check-backplan",
+      "key": {
+        "order": [
+          2,
+          3,
+          0,
+          1
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            2,
+            3,
+            0,
+            1
+          ]
+        },
+        "work": "Back-plan: arrival -> leave time (travel+buffer) -> wake-up (getting ready) -> bedtime (sleep)."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            2,
+            3,
+            0,
+            1
+          ]
+        },
+        "work": "Arrival time, minus travel+buffer to leave time, minus ready time to wake-up, minus sleep to bedtime."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u99-s04-mastery-1",
+      "key": [
+        "70"
+      ],
+      "solver_a": {
+        "answer": "70",
+        "work": "20 + 15 + 35 = 70 minutes."
+      },
+      "solver_b": {
+        "answer": "70",
+        "work": "20 + 15 + 35 = 70 minutes."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u99-s04-mastery-2",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "6:10 a.m. - 9 h = 9:10 p.m."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "6:10 a.m. - 9 h = 9:10 p.m."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u99-s04-mastery-3",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Shift the wake time gradually in advance; a sudden 75-minute shift on test day is worse."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Shift wake time gradually over several days; a sudden change or lost sleep hurts."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u99-s04-mastery-4",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Must arrive with a device that already has Bluebook installed and exam setup done."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Exam setup must be done before test day (admission ticket depends on it). Breakfast etc. are morning tasks."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u99-s04-mastery-5",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Location and arrival time are official logistics; arrival times aren't in the facts, so check officially."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Test location and arrival time are official logistics (arrival times are not something to assume). Drive/sleep are personal plans."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+{
+  "slug": "sat-rw-sleep-and-logistics",
+  "title": "Sleep and logistics",
+  "minutes": 14,
+  "status": "draft",
+  "unit_id": "SAT-RW-U99",
+  "skill_ids": [
+    "SAT-RW-U99-S04"
+  ],
+  "behaviors": [
+    "careless_errors",
+    "pacing_too_slow"
+  ],
+  "interactives": [
+    "new-test-day-checklist"
+  ],
+  "videos": [
+    "SAT-RW-U99-S04-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "Forgetting the buffer.",
+      "body": [
+        "It's tempting to work out a wake-up time by subtracting the travel time and getting ready, and stop. That plan works only if nothing goes wrong.",
+        "A **buffer** is spare minutes you plan for things going wrong: traffic, a late bus, a device that needs a restart."
+      ],
+      "example": {
+        "lines": [
+          "Arrive 7:45. Drive 20 min. Get ready 40 min.",
+          "No buffer: wake 6:45, and one slow light makes you late",
+          "15-minute buffer: wake 6:30"
+        ]
+      },
+      "aside": "**Work backward, and pad it.** Arrival, travel, buffer, getting ready."
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Protect the week, then back-plan the morning.",
+      "body": [
+        "**Sleep all week.** One good night can't undo a week of late nights. Health guidelines for teens recommend 8 to 10 hours a night.",
+        "**Shift early.** If test day needs an earlier wake-up than usual, start waking at that time a few days before so the morning feels normal.",
+        "**Back-plan.** Start at the time you must arrive and subtract travel, then your buffer, then time to get ready: that's your latest wake-up time. Subtract your sleep target to get a bedtime.",
+        "**Device logistics, done early:** Bluebook installed and exam setup done on the device you'll bring; admission ticket printed (it's available after exam setup, starting 5 days before the test); your College Board username and password ready. Where to go and when to arrive come from College Board or your school. Check them; don't guess."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "SAT: Sleep and logistics",
+      "provider": "mux",
+      "video_id": "SAT-RW-U99-S04-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Protect sleep all week: health guidelines for teens recommend 8 to 10 hours.",
+        "Shift your wake-up time earlier a few days before the test.",
+        "Back-plan: arrival time minus travel, buffer and getting ready gives your wake-up time.",
+        "Finish Bluebook exam setup early, print your admission ticket, and check where and when with College Board or your school."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A short drive.",
+      "setup": {
+        "lines": [
+          "Arrive by 7:45 a.m. Drive 15 minutes.",
+          "Buffer 10 minutes. Get ready 45 minutes.",
+          "What's the latest wake-up time?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Start at the arrival time and subtract the drive.",
+          "m": "7:45 - 15 min = 7:30"
+        },
+        {
+          "t": "Subtract the buffer: that's when you leave home.",
+          "m": "7:30 - 10 min = 7:20"
+        },
+        {
+          "t": "Subtract getting ready: that's your wake-up time.",
+          "m": "7:20 - 45 min = 6:35"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A bus, a walk and a bedtime.",
+      "setup": {
+        "lines": [
+          "Arrive by 7:50 a.m. The bus ride is 30 minutes,",
+          "and the walk to the bus stop is 10 minutes.",
+          "Buffer 15 minutes. Get ready 35 minutes.",
+          "You want 9 hours 15 minutes of sleep."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Subtract the bus ride.",
+          "m": "7:50 - 30 min = 7:20"
+        },
+        {
+          "t": "Subtract the walk to the stop.",
+          "m": "7:20 - 10 min = 7:10"
+        },
+        {
+          "t": "Subtract the buffer: leave home.",
+          "m": "7:10 - 15 min = 6:55"
+        },
+        {
+          "t": "Subtract getting ready: wake up.",
+          "m": "6:55 - 35 min = 6:20 a.m."
+        },
+        {
+          "t": "Subtract your sleep: bedtime.",
+          "m": "6:20 a.m. - 9 h 15 min = 9:05 p.m."
+        },
+        {
+          "t": "Shift early: wake at 6:20 for the last few days of the week.",
+          "m": "Test morning feels normal"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u99-s04-check-wake"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u99-s04-check-mistake"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u99-s04-check-backplan"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Sleep and logistics check",
+      "skills": [
+        "SAT-RW-U99-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Sleep and logistics",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Sleep",
+              "d": "the whole week counts; health guidelines for teens recommend 8 to 10 hours"
+            },
+            {
+              "t": "Back-plan",
+              "d": "arrival - travel - buffer - getting ready = wake-up; wake-up - sleep = bedtime",
+              "ex": "7:45 - 15 - 10 - 45 = 6:35"
+            },
+            {
+              "t": "Shift early",
+              "d": "wake at test-day time for the last few days"
+            },
+            {
+              "t": "Device",
+              "d": "Bluebook installed, exam setup done, admission ticket printed (available from 5 days out)"
+            },
+            {
+              "t": "Official info",
+              "d": "where to go and when to arrive: College Board or your school"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "SAT-RW-U99-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u99-s04-check-wake",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "You must arrive by 8:00 a.m. The drive is 25 minutes, you want a 15-minute buffer, and you need 40 minutes to get ready. What is the latest time you can wake up?",
+      "explanation": "8:00 - 25 min = 7:35; minus the 15-minute buffer = 7:20; minus 40 minutes to get ready = 6:40.",
+      "choices": [
+        "6:55 a.m.",
+        "7:05 a.m.",
+        "6:40 a.m.",
+        "7:20 a.m."
+      ],
+      "answer": 2,
+      "feedback": {
+        "0": "That leaves out the 15-minute buffer.",
+        "1": "That leaves out the 25-minute drive.",
+        "3": "That leaves out the 40 minutes to get ready."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U99-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u99-s04-check-mistake",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "This back-plan has one wrong step. Which step is it?",
+      "explanation": "Step 3 subtracts 20 minutes instead of 10. 7:15 - 10 min = 7:05. Then 7:05 - 50 min = 6:15 a.m., and 6:15 a.m. - 9 h = 9:15 p.m.",
+      "data": {
+        "setup": {
+          "lines": [
+            "Arrive by 7:40 a.m. Drive 25 minutes. Buffer 10 minutes.",
+            "Get ready 50 minutes. Sleep target 9 hours."
+          ]
+        },
+        "steps": [
+          {
+            "t": "Start at the arrival time.",
+            "m": "7:40"
+          },
+          {
+            "t": "Subtract the drive.",
+            "m": "7:40 - 25 min = 7:15"
+          },
+          {
+            "t": "Subtract the buffer.",
+            "m": "7:15 - 10 min = 6:55"
+          },
+          {
+            "t": "Subtract getting ready: wake-up time.",
+            "m": "6:55 - 50 min = 6:05"
+          },
+          {
+            "t": "Subtract 9 hours: bedtime.",
+            "m": "6:05 a.m. - 9 h = 9:05 p.m."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "7:15 - 10 min = 7:05, so wake at 6:15 and go to bed at 9:15 p.m."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U99-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u99-s04-check-backplan",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Put the back-planning steps in order.",
+      "explanation": "Each step uses the time from the one before: arrival, then leave-home time, then wake-up time, then bedtime.",
+      "data": {
+        "items": [
+          "Subtract time to get ready to get your wake-up time",
+          "Subtract your sleep target from the wake-up time to get a bedtime",
+          "Write down the time you must arrive",
+          "Subtract travel time and your buffer to get the time you leave home"
+        ]
+      },
+      "key": {
+        "order": [
+          2,
+          3,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U99-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u99-s04-mastery-1",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "You must arrive by 7:55 a.m. The walk is 20 minutes, you want a 15-minute buffer, and you need 35 minutes to get ready. How many minutes before the arrival time is your latest wake-up time?",
+      "explanation": "20 + 15 + 35 = 70 minutes. (7:55 - 70 minutes = 6:45 a.m.)",
+      "spr_answers": [
+        "70"
+      ]
+    },
+    {
+      "skill_id": "SAT-RW-U99-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u99-s04-mastery-2",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Your test-day wake-up time is 6:10 a.m. You want 9 hours of sleep. When should you go to bed?",
+      "explanation": "6:10 a.m. - 9 hours = 9:10 p.m.",
+      "choices": [
+        "8:10 p.m.",
+        "10:10 p.m.",
+        "8:25 p.m.",
+        "9:10 p.m."
+      ],
+      "answer": 3,
+      "feedback": {
+        "0": "That gives 10 hours.",
+        "1": "That gives only 8 hours.",
+        "2": "That's 9 hours 45 minutes before 6:10."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U99-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u99-s04-mastery-3",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Test day needs a 6:15 a.m. wake-up. You usually wake at 7:30. What's the best plan?",
+      "explanation": "Shifting your wake-up time a few days early makes test morning feel normal.",
+      "choices": [
+        "Start waking near 6:15 a few days before the test",
+        "Wake at 7:30 all week, then 6:15 on test day",
+        "Stay up late the night before so you fall asleep fast",
+        "Skip sleep the night before and rest on the way"
+      ],
+      "answer": 0,
+      "feedback": {
+        "1": "A sudden jump of more than an hour makes test morning feel like a shock.",
+        "2": "Staying up late cuts the sleep you need most.",
+        "3": "Skipping sleep hurts focus and pace."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U99-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u99-s04-mastery-4",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which of these should be done before test day, not on the morning of the test?",
+      "secondary_skill_ids": [
+        "SAT-RW-U90-S06"
+      ],
+      "explanation": "The device you bring needs Bluebook installed and exam setup done, and the admission ticket is available after exam setup. Leaving setup for test morning risks both.",
+      "choices": [
+        "Eating breakfast",
+        "Installing Bluebook and completing exam setup on your device",
+        "Leaving home with your buffer",
+        "Reading your game plan card"
+      ],
+      "answer": 1,
+      "feedback": {
+        "0": "Breakfast belongs on test morning.",
+        "2": "That happens on test morning, by design.",
+        "3": "A quick look at your card fits test morning."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U99-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u99-s04-mastery-5",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which detail must you check with College Board or your school, not from a friend's memory?",
+      "explanation": "Where to go and when to arrive are official details for your test, so check them with College Board or your school.",
+      "choices": [
+        "How long your drive takes",
+        "What time you plan to go to bed",
+        "How many hours of sleep you want",
+        "Where to go and what time to arrive"
+      ],
+      "answer": 3,
+      "feedback": {
+        "0": "A map or a test drive tells you this.",
+        "1": "That's your choice, from your back-plan.",
+        "2": "That's your choice; health guidelines for teens suggest 8 to 10 hours."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Back-plan order?",
+      "back": "Arrival, minus travel, minus buffer, minus getting ready = wake-up time"
+    },
+    {
+      "front": "What is a buffer?",
+      "back": "Spare minutes you plan for things going wrong"
+    },
+    {
+      "front": "How much sleep do health guidelines recommend for teens?",
+      "back": "8 to 10 hours a night, all week"
+    },
+    {
+      "front": "What device setup comes before test day?",
+      "back": "Bluebook installed and exam setup done; then print your admission ticket"
+    },
+    {
+      "front": "Where do arrival details come from?",
+      "back": "College Board or your school. Check; don't guess."
+    }
+  ]
+}
