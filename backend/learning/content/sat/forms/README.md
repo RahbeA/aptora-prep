@@ -125,4 +125,4 @@ The two-solver work, in the same shape as `course_drafts/*/solutions/`:
 - `key` is the question's current key: `answer` for `mcq`, `spr_answers` for `spr`.
 - `agree: true` only when both solvers' answers match the key. `spr` answers compare as numbers, so `12.0` matches `12`.
 - A disagreement has `agree: false` and notes, and may carry `resolved: {"by": ..., "note": ...}` once a reviewer settles it.
-- The two solvers work independently: solver A's and solver B's `work` may not be the same or nearly the same text. Each shows its own method (for example, solve directly, then check by substituting).
+- The two solvers work independently, and each writes up their own `work`: solver A's and solver B's `work` may not be identical (compared after normalising whitespace, as `solutions_check.py` does for lessons). Similar write-ups are fine.
