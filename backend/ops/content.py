@@ -160,6 +160,9 @@ def validate(kind, data, key=None, new=False):
                                                        ).values_list("slug", "skill__slug"):
             if published or skill not in own:
                 errs.append(f"Question {slug} is a draft; publish its lesson first.")
+        # Same blocker as learning.publishing.unpublishable: an archived question's step would 500 for students.
+        for slug in Question.all_objects.filter(slug__in=question_refs(steps), archived=True).values_list("slug", flat=True):
+            errs.append(f"Question {slug} is archived; remove it from the lesson or restore it.")
         errs += validate_steps(steps, BlockContext(
             lambda slug: Question.all_objects.filter(slug=slug).exists(),
             trap_exists=lambda c: TrapCode.objects.filter(code=c).exists(),
@@ -468,6 +471,8 @@ class ItemActionView(OpsView):
             if not draft:
                 return Response({"detail": "There are no changes to publish."}, status=400)
             new = obj is None
+            if kind == "lesson" and obj is not None:  # lock first, so an archive can't slip in between validate and apply
+                list(Lesson.all_objects.select_for_update().filter(pk=obj.pk).order_by().values_list("pk", flat=True))
             errs = validate(kind, draft.data, key, new=new)
             if errs:
                 return Response({"detail": "Fix these before publishing.", "errors": errs}, status=400)
@@ -507,6 +512,21 @@ class ItemActionView(OpsView):
             reason, err = need_reason(request)
             if err:
                 return err
+            if action == "archive" and kind == "question":
+                from learning.publishing import archive_refusal, lessons_using
+
+                used = lessons_using([obj.slug], lock=True)
+                if used:
+                    return Response({"detail": archive_refusal(used), "blocking": sorted(used)}, status=409)
+            if action == "unarchive" and kind == "lesson" and obj.status == Lesson.Status.PUBLISHED:
+                from learning.publishing import archived_refs
+
+                list(Lesson.all_objects.select_for_update().filter(pk=obj.pk).order_by().values_list("pk", flat=True))
+                obj.refresh_from_db()  # re-read under the lock
+                bad = archived_refs(obj, lock=True)
+                if bad:  # the same blocker as unpublishable: the live lesson would point at archived questions
+                    return Response({"detail": " ".join(f"Question {s} is archived; remove it from the lesson or restore it."
+                                                        for s in bad), "blocking": bad}, status=409)
             obj.archived, obj.console_edited = action == "archive", True
             obj.save(update_fields=["archived", "console_edited"])
             record(request, f"content.{action}", kind, key, label(kind, key, obj), reason)
@@ -557,6 +577,12 @@ class BulkView(OpsView):
             changes = {"skill": Skill.objects.get(slug=value, code__isnull=True)}
         elif action in ("archive", "unarchive"):
             changes = {"archived": action == "archive"}
+            if action == "archive":  # the whole batch is refused if any question is in a published lesson
+                from learning.publishing import archive_refusal, lessons_using
+
+                used = lessons_using(qs.values_list("slug", flat=True), lock=True)
+                if used:
+                    return Response({"detail": archive_refusal(used), "blocking": sorted(used)}, status=409)
         else:
             return Response({"detail": "Pick an action and a value."}, status=400)
         n = 0
