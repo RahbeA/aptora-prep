@@ -50,6 +50,10 @@ class AdminsView(OpsView):
 
 
 def send_invite(request, inv, token):
+    from accounts.mailing import can_email_address
+
+    if not can_email_address(inv.email):
+        return
     link = f"{settings.SITE_URL}/ops/accept?token={token}"
     send_mail("You're invited to the Aptora admin console", (
         f"{request.user.first_name or request.user.email} invited you to the Aptora admin console as {inv.get_role_display()}.\n\n"

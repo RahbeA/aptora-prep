@@ -175,10 +175,12 @@ def _tell_payer(user_id, subject=REFUND_SUBJECT, body=REFUND_BODY) -> bool:
     from django.conf import settings
     from django.core.mail import send_mail
 
+    from accounts.mailing import can_email
+
     if not user_id:
         return False
-    user = get_user_model().objects.filter(pk=user_id, is_active=True).first()
-    if not user or not user.email:
+    user = get_user_model().objects.filter(pk=user_id).first()
+    if not can_email(user):
         return False
 
     def send():
@@ -218,8 +220,20 @@ def handle(event) -> str:
 
 SELF_PAID_NOTICE = ("none: paid by the closed under-13 account itself. Refund it to the paying card in Stripe "
                     "without contacting the account.")
-PARENT_NOT_EMAILED_NOTICE = ("not emailed: the parent who paid is inactive (suspended or closed) or has no email. "
-                             "Refund the paying card in Stripe and tell them another way (the Stripe customer's email).")
+PARENT_NOT_EMAILED_NOTICE = ("not emailed: the payer's account is suspended or has no email. Refund the paying card in "
+                             "Stripe and contact the payer outside the app (for example the Stripe customer's email).")
+CLOSED_PAYER_NOTICE = ("not emailed: the payer's account was closed because its owner is under 13. Refund the paying "
+                       "card in Stripe and don't contact them.")
+
+
+def payer_notice(payer_id, sent, emailed="payer emailed"):
+    """The audit's `notice` for a refund: whether the payer was emailed, and if not, what ops does instead.
+    A closed under-13 account is never contacted."""
+    if sent:
+        return emailed
+    if payer_id and closed_for_good(payer_id):
+        return CLOSED_PAYER_NOTICE
+    return PARENT_NOT_EMAILED_NOTICE
 
 
 def closed_refund(student_id, payer_id, sub_id) -> dict:
@@ -228,10 +242,32 @@ def closed_refund(student_id, payer_id, sub_id) -> dict:
     address isn't contacted again, and ops refunds the paying card with no notice."""
     after = {"subscription": sub_id, "needs_refund": True}
     if payer_id and int(payer_id) != int(student_id):
-        after["notice"] = "parent emailed" if _tell_payer(payer_id, ORPHAN_SUBJECT, CLOSED_BODY) else PARENT_NOT_EMAILED_NOTICE
+        after["notice"] = payer_notice(payer_id, _tell_payer(payer_id, ORPHAN_SUBJECT, CLOSED_BODY), "parent emailed")
     else:
         after["notice"] = SELF_PAID_NOTICE
     return after
+
+
+def _orphan_canceled(obj, sub_id):
+    """A payment for a student account that no longer exists: flagged for a refund, the paying parent told."""
+    payer = _meta_id(obj, "payer_id")
+    sent = _tell_payer(payer, ORPHAN_SUBJECT, ORPHAN_BODY)
+    _audit("billing.orphan_canceled", _user_id(obj), {"subscription": sub_id, "needs_refund": True,
+                                                      "notice": payer_notice(payer, sent)})
+
+
+def _ended_after_closure(obj, user_id) -> bool:
+    """The subscription ended at or after the account's under-13 closure (Stripe's `ended_at`/`canceled_at`,
+    with five minutes' slack for clock differences). No timestamp: assume it did, so a refund isn't missed."""
+    from datetime import datetime, timedelta
+    from datetime import timezone as tz
+
+    from .cancel import closed_at
+
+    when, closed = obj.get("ended_at") or obj.get("canceled_at"), closed_at(user_id)
+    if not isinstance(when, int) or isinstance(when, bool) or closed is None:
+        return True
+    return datetime.fromtimestamp(when, tz=tz.utc) >= closed - timedelta(minutes=5)
 
 
 def refund_flagged(sub_id) -> bool:
@@ -266,8 +302,7 @@ def _checkout(kind, obj):
     if row is None:
         if why == "orphan" and kind == "checkout.session.completed" and sub_id:
             _cancel_or_retry(sub_id)
-            _audit("billing.orphan_canceled", _user_id(obj), {"subscription": sub_id, "needs_refund": True})
-            _tell_payer(_meta_id(obj, "payer_id"), ORPHAN_SUBJECT, ORPHAN_BODY)  # a parent who paid for a deleted student
+            _orphan_canceled(obj, sub_id)
             return "canceled"
         log.warning("Stripe %s for an unknown user or customer", kind)
         return "ignored"
@@ -307,19 +342,26 @@ def _subscription(kind, obj, created_at):
         # Ours (it carries our marker) and names our user, but someone else's customer: a second payment for
         # the same student. Cancel it; the refund is made by hand. (No customer at all: nobody paid; ignored.)
         _cancel_or_retry(sub_id)
-        _audit("billing.duplicate_canceled", _user_id(obj), {"canceled": sub_id, "why": "other customer", "needs_refund": True})
-        _tell_payer(_meta_id(obj, "payer_id") or _user_id(obj))
+        payer = _meta_id(obj, "payer_id") or _user_id(obj)
+        _audit("billing.duplicate_canceled", _user_id(obj), {"canceled": sub_id, "why": "other customer", "needs_refund": True,
+                                                             "notice": payer_notice(payer, _tell_payer(payer))})
         return "canceled"
     if row is None:
         if why == "orphan" and sub_id and status not in GONE:
             _cancel_or_retry(sub_id)
-            _audit("billing.orphan_canceled", _user_id(obj), {"subscription": sub_id, "needs_refund": True})
-            _tell_payer(_meta_id(obj, "payer_id"), ORPHAN_SUBJECT, ORPHAN_BODY)  # a parent who paid for a deleted student
+            _orphan_canceled(obj, sub_id)
             return "canceled"
         log.warning("Stripe %s for an unknown user or customer (%s)", kind, why or "no owner")
         return "ignored"
     if sub_id and status not in GONE and closed_for_good(row.user_id):
         return _cancel_closed(row, sub_id, obj)
+    if kind == "customer.subscription.deleted" and sub_id and closed_for_good(row.user_id) and not refund_flagged(sub_id) \
+            and _ended_after_closure(obj, row.user_id):
+        # The closure canceled it on Stripe, but its refund flag was lost (an error after the cancel rolled the
+        # closure's records back). Flag it now, from Stripe's own word that it ended.
+        payer = _meta_id(obj, "payer_id") or (row.payer_id if sub_id == row.stripe_subscription_id else None)
+        _audit("billing.closed_account_canceled", row.user_id,
+               {**closed_refund(row.user_id, payer, sub_id), "from": "customer.subscription.deleted"})
     if obj.get("customer") and not row.stripe_customer_id and not _meta_id(obj, "payer_id"):
         row.stripe_customer_id = str(obj["customer"])[:64]
     current = row.stripe_subscription_id
@@ -327,8 +369,8 @@ def _subscription(kind, obj, created_at):
             and not EndedSubscription.objects.filter(stripe_subscription_id=current).exists():
         # A second live subscription for someone who already has one (two Checkouts). Keep the first.
         _cancel_or_retry(sub_id)
-        _audit("billing.duplicate_canceled", row.user_id, {"kept": current, "canceled": sub_id, "needs_refund": True})
-        _tell_payer(row.user_id)
+        _audit("billing.duplicate_canceled", row.user_id, {"kept": current, "canceled": sub_id, "needs_refund": True,
+                                                           "notice": payer_notice(row.user_id, _tell_payer(row.user_id))})
         row.save()
         return "canceled"
     if sub_id and current and sub_id != current and status in GONE:
