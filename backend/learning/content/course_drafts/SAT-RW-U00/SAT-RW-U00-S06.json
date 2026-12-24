@@ -1,0 +1,550 @@
+{
+  "slug": "sat-rw-boundaries-find-the-clauses",
+  "title": "Boundaries: find the clauses",
+  "minutes": 12,
+  "status": "draft",
+  "unit_id": "SAT-RW-U00",
+  "skill_ids": [
+    "SAT-RW-U00-S06"
+  ],
+  "behaviors": [
+    "careless_errors",
+    "trap_prone"
+  ],
+  "interactives": [
+    "sentence_builder"
+  ],
+  "videos": [
+    "SAT-RW-U00-S06-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Connected ideas still need a real boundary.",
+      "code": "comma_splice",
+      "body": "When both sides of the blank are full sentences, a comma looks like enough because the ideas feel connected. It isn't. Find the clauses first: if each side has its own subject and verb and could stand alone, a comma by itself makes a comma splice.",
+      "wrong": [
+        {
+          "m": "The power came back at ______ the store reopened."
+        },
+        {
+          "m": "Picked: noon, the",
+          "note": "two full sentences joined by only a comma"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "noon; the",
+          "note": "a semicolon can join two full sentences"
+        },
+        {
+          "m": "noon, and the",
+          "note": "so can a comma plus and"
+        }
+      ],
+      "fix": [
+        "Find each subject and its verb.",
+        "Decide whether each clause could stand alone.",
+        "Pick the mark that fits that pair of clauses."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Find the clauses, then pick the mark.",
+      "body": [
+        "A **clause** is a subject plus its verb. An **independent clause** can stand alone as a sentence. A **dependent clause** starts with a word like *because, when, although* or *which* and can't stand alone.",
+        "**Routine:** find each subject and verb. Mark each clause independent or dependent. Then look at where the blank sits between them.",
+        "**Two independent clauses** can be split by a period or a semicolon, or joined by a comma with *and, but, or, so, for, nor* or *yet*. A colon also works when the first is a complete sentence and the second explains it.",
+        "**A dependent clause first, then an independent one:** use a comma between them, never a semicolon or a period.",
+        "**No mark between a subject and its verb**, even when the subject is long."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Sentence",
+            "Verdict"
+          ],
+          "rows": [
+            [
+              "The rain stopped we went outside.",
+              "run-on"
+            ],
+            [
+              "The rain stopped, we went outside.",
+              "comma splice"
+            ],
+            [
+              "The rain stopped, so we went outside.",
+              "correct"
+            ],
+            [
+              "The rain stopped; we went outside.",
+              "correct"
+            ],
+            [
+              "When the rain stopped, we went outside.",
+              "correct"
+            ],
+            [
+              "When the rain stopped; we went outside.",
+              "wrong: one side can't stand alone"
+            ]
+          ]
+        }
+      },
+      "aside": "**Period test:** imagine a period at the blank. If both sides stand alone, you need period strength or a comma plus a joining word."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Boundaries: find the clauses",
+      "provider": "mux",
+      "video_id": "SAT-RW-U00-S06-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Find each subject and verb.",
+        "Mark each clause independent or dependent.",
+        "Two independent clauses: period, semicolon, or comma plus a joining word.",
+        "Dependent then independent: a comma. No mark between a subject and its verb."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two full sentences.",
+      "setup": {
+        "quote": "The tide went out in the late ______ children explored the rock pools it had left behind along the beach.\nWhich choice correctly completes the text?\nA. afternoon, the  B. afternoon the  C. afternoon; the  D. afternoon, then the"
+      },
+      "steps": [
+        {
+          "t": "Find the first clause.",
+          "m": "The tide went out: independent"
+        },
+        {
+          "t": "Find the second clause.",
+          "m": "the children explored the rock pools: independent"
+        },
+        {
+          "t": "Two independent clauses need period strength or a comma plus a joining word.",
+          "m": "A semicolon works."
+        },
+        {
+          "t": "Rule out the rest.",
+          "m": "A and D are comma splices (then isn't a joining word). B is a run-on."
+        },
+        {
+          "t": "Answer.",
+          "m": "C"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A long subject.",
+      "setup": {
+        "quote": "The volunteers who cleaned up the riverbank last ______ more than two hundred bags of trash in a single weekend.\nWhich choice correctly completes the text?\nA. spring collected  B. spring, collected  C. spring; collected  D. spring: collected"
+      },
+      "steps": [
+        {
+          "t": "Find the main subject and verb.",
+          "m": "volunteers ... collected"
+        },
+        {
+          "t": "Name the middle part.",
+          "m": "who cleaned up the riverbank last spring: a dependent clause describing the volunteers"
+        },
+        {
+          "t": "No mark between a subject and its verb.",
+          "m": "spring collected"
+        },
+        {
+          "t": "Rule out the rest.",
+          "m": "B splits subject from verb. C and D need a complete sentence before them."
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u00-s06-check-splice"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u00-s06-check-tulips"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u00-s06-check-spider"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-rw-u00-s06-check-routine"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Boundaries check",
+      "skills": [
+        "SAT-RW-U00-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Boundaries: find the clauses",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Clause",
+              "d": "a subject plus its verb"
+            },
+            {
+              "t": "Two independent clauses",
+              "d": "period, semicolon, or comma plus and, but, or, so, for, nor, yet"
+            },
+            {
+              "t": "Colon",
+              "d": "after a complete sentence, when what follows explains it",
+              "ex": "three things: flour, water and salt"
+            },
+            {
+              "t": "Dependent, then independent",
+              "d": "a comma between them",
+              "ex": "When the bell rang, we left."
+            },
+            {
+              "t": "Subject and verb",
+              "d": "no mark between them, however long the subject"
+            },
+            {
+              "t": "Period test",
+              "d": "both sides stand alone? you need period strength"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "SAT-RW-U00-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s06-check-splice",
+      "kind": "highlight",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "Tap the comma splice.",
+      "explanation": "Sentence 2 joins two full sentences (\"The train was crowded\" and \"we stood the whole way\") with only a comma. Sentence 1 adds \"so,\" sentence 3 makes the first part depend on \"Because,\" and sentence 4 uses a semicolon.",
+      "data": {
+        "prompt": "Tap the comma splice.",
+        "sentences": [
+          "The train was crowded, so we stood the whole way.",
+          "The train was crowded, we stood the whole way.",
+          "Because the train was crowded, we stood the whole way.",
+          "The train was crowded; we stood the whole way."
+        ]
+      },
+      "key": {
+        "sentences": [
+          1
+        ],
+        "trap": "comma_splice"
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s06-check-tulips",
+      "kind": "tap_fix",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "This sentence has a boundary error. Tap the mark that needs to change and pick the fix.",
+      "explanation": "\"Although the bulbs went in late\" is a dependent clause, so it can't stand alone before a semicolon. A dependent clause followed by an independent one takes a comma.",
+      "data": {
+        "segments": [
+          "Although the bulbs went in late",
+          ";",
+          " the first tulips opened in April."
+        ],
+        "fixable": [
+          1
+        ],
+        "options": {
+          "1": [
+            ";",
+            ",",
+            ":"
+          ]
+        }
+      },
+      "key": {
+        "segment": 1,
+        "option": 1,
+        "trap": "semicolon_misuse"
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s06-check-spider",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Which choice correctly completes the text?",
+      "explanation": "\"A spider's silk starts out as a liquid stored inside its body\" and \"It turns into a solid thread...\" are both independent clauses. A period separates them correctly.",
+      "passage": "A spider's silk starts out as a liquid stored inside its ______ turns into a solid thread as the spider pulls it out, and the finished strand is both light and remarkably strong.",
+      "choices": [
+        "body, it",
+        "body. It",
+        "body it",
+        "body, then it"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "comma_splice",
+        "2": "run_on",
+        "3": "comma_splice"
+      },
+      "feedback": {
+        "0": "Both sides are full sentences, so a comma alone makes a comma splice.",
+        "2": "Nothing separates the two full sentences, so they run together.",
+        "3": "\"Then\" isn't a joining word like \"and\" or \"but,\" so this is still a comma splice."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s06-check-routine",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 35,
+      "prompt": "Put the boundary routine in order.",
+      "explanation": "Find the clauses, sort them, see where the blank falls, then choose the mark.",
+      "data": {
+        "items": [
+          "Mark each clause as independent or dependent",
+          "Find each subject and its verb",
+          "Pick the punctuation that fits that pair of clauses",
+          "Now look at the blank: which two of your sorted clauses does it sit between?"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          0,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s06-mastery-fish",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "Which choice correctly completes the text?",
+      "explanation": "\"Many deep-sea fish make their own light\" and \"this glow can lure prey...\" are both independent clauses. A semicolon joins them.",
+      "passage": "In the deep ocean, where sunlight never reaches, many kinds of fish make their own ______ glow can lure prey closer or help a fish find a mate in the dark.",
+      "choices": [
+        "light, this",
+        "light this",
+        "light; this",
+        "light, and, this"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "comma_splice",
+        "1": "run_on",
+        "3": "unneeded_comma"
+      },
+      "feedback": {
+        "0": "Both sides are full sentences, so a comma alone is a comma splice.",
+        "1": "With no mark, the two full sentences run together.",
+        "3": "Put the comma ahead of \"and\" instead of after it."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s06-mastery-whistle",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "Which choice correctly completes the text?",
+      "explanation": "\"When the referee finally blew the last ______\" is a dependent clause, and \"players on both teams walked to midfield and shook hands\" is independent. Dependent first, then independent: a comma between them.",
+      "passage": "The game had been tied for most of the second half. When the referee finally blew the last ______ players on both teams walked to midfield and shook hands.",
+      "choices": [
+        "whistle, the",
+        "whistle; the",
+        "whistle. The",
+        "whistle the"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "semicolon_misuse",
+        "2": "fragment",
+        "3": "missing_comma"
+      },
+      "feedback": {
+        "1": "A semicolon needs a full sentence on both sides. The first part can't stand alone.",
+        "2": "That leaves \"When the referee finally blew the last whistle.\" as a fragment.",
+        "3": "The opening clause needs a comma to close it off."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s06-mastery-recipe",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which choice correctly completes the text?",
+      "explanation": "\"The recipe calls for only three ingredients\" is a complete sentence, and the list explains it. A colon introduces the list.",
+      "passage": "The bread at the corner bakery tastes rich, but the baker says the recipe calls for only three ______ water and salt. The flavor, she explains, comes from letting the dough rise slowly overnight.",
+      "choices": [
+        "ingredients; flour,",
+        "ingredients, such as: flour,",
+        "ingredients. Flour,",
+        "ingredients: flour,"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "semicolon_misuse",
+        "1": "colon_misuse",
+        "2": "fragment"
+      },
+      "feedback": {
+        "0": "Only a full sentence can follow a semicolon. \"Flour, water and salt\" is a list.",
+        "1": "A colon after \"such as\" breaks the sentence. Use a colon only after a complete sentence.",
+        "2": "\"Flour, water and salt.\" can't stand alone as a sentence; it's a fragment."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s06-mastery-snow",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "Which choice correctly completes the text?",
+      "explanation": "Both sides are independent clauses. A comma before \"but\" joins them correctly.",
+      "passage": "Last year the first heavy snow of the winter fell in early ______ town's new plows were not delivered until the middle of December, so crews cleared the roads with borrowed trucks.",
+      "choices": [
+        "November, the",
+        "November but, the",
+        "November, but the",
+        "November however the"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "comma_splice",
+        "1": "unneeded_comma",
+        "3": "run_on"
+      },
+      "feedback": {
+        "0": "Both sides are full sentences, so a comma alone is a comma splice.",
+        "1": "Put the comma ahead of \"but\" instead of after it.",
+        "3": "\"However\" can't join two full sentences, and with no punctuation they run together."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-rw-u00-s06-mastery-join",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 25,
+      "prompt": "Both sides of a blank are full sentences. Which of these can NOT join them correctly?",
+      "explanation": "Two full sentences can be split by a period or semicolon, or joined by a comma with a word like \"but.\" A comma alone makes a comma splice.",
+      "choices": [
+        "A semicolon",
+        "A comma alone",
+        "A period",
+        "A comma plus \"but\""
+      ],
+      "answer": 1,
+      "trap_codes": {},
+      "feedback": {
+        "0": "A semicolon can join two full sentences.",
+        "2": "A period can separate two full sentences.",
+        "3": "A comma plus a joining word like \"but\" can join them."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "trap_codes": {
+        "1": "comma_splice",
+        "2": "semicolon_misuse",
+        "3": "run_on"
+      },
+      "slug": "sat-rw-u00-s06-mastery-strategy",
+      "prompt": "A question's four choices differ only in the punctuation after one word. Which strategy fits?",
+      "choices": [
+        "Find the subject and verb on each side of the blank, decide whether each side can stand alone, then pick the mark.",
+        "Read the sentence in your head and put a comma wherever you'd pause.",
+        "Pick the choice with a semicolon, since it's the most formal mark.",
+        "Pick the choice with no punctuation, since fewer marks means fewer mistakes."
+      ],
+      "answer": 0,
+      "explanation": "Boundary choices are decided by the clauses: find each subject and verb, check whether each side is independent or dependent, then choose the punctuation that joins that pair correctly.",
+      "feedback": {
+        "1": "Pauses aren't a rule. A pause can tempt you into a comma splice.",
+        "2": "A semicolon needs a full sentence on both sides; formality doesn't decide it.",
+        "3": "Some sentences need a mark. Leaving it out can make a run-on."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What is a clause?",
+      "back": "A subject plus its verb"
+    },
+    {
+      "front": "Two independent clauses: what can join them?",
+      "back": "Split them with a period or semicolon, or join them with a comma and a word like and, but or so"
+    },
+    {
+      "front": "Dependent clause first, then independent?",
+      "back": "A comma between them",
+      "example": "When the bell rang, we left."
+    },
+    {
+      "front": "Mark between a long subject and its verb?",
+      "back": "None"
+    },
+    {
+      "front": "The period test?",
+      "back": "If both sides stand alone, a comma alone won't do"
+    }
+  ]
+}
