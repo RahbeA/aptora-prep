@@ -173,7 +173,7 @@
       },
       "solver_b": {
         "answer": "3/10",
-        "work": "The sample space is the 40 advanced students, of whom 12 play brass, so the probability is 12/40 = 3/10 = 0.3. Using 12/100 or 30/100 would wrongly use the whole school as the sample space."
+        "work": "Instead of reading the brass cell directly, I used the complement: advanced students who are not brass are 22 strings plus 6 percussion, which is 28 of the 40 advanced students. So the brass probability is 1 minus 28/40, which is 12/40 or 3/10. Check: the brass advanced cell is 12, and 12/40 = 0.3, matching."
       },
       "agree": true,
       "notes": ""
@@ -377,7 +377,7 @@
       },
       "solver_b": {
         "answer": "5",
-        "work": "Notebooks cost 7 times 3 = 21 dollars, leaving 10 dollars for pens at 2 dollars each, so 5 pens. Check: 21 + 5(2) = 31."
+        "work": "I worked by guess and check on the pen count rather than subtracting first: 4 pens gives 21 + 8 = 29, too low, and 6 pens gives 21 + 12 = 33, too high, so the only value giving exactly 31 is 5 pens. Substitution check: 3(7) + 2(5) = 21 + 10 = 31."
       },
       "agree": true,
       "notes": ""
@@ -427,9 +427,7 @@
     {
       "id": "S05-M2E-08",
       "key": [
-        "15.3",
-        "15.30",
-        "153/10"
+        "15.3"
       ],
       "solver_a": {
         "answer": "15.3",
@@ -465,7 +463,7 @@
       },
       "solver_b": {
         "answer": 3,
-        "work": "Comparing 2^x and x^2: x=1 gives 2 > 1, x=2 gives 4 = 4, x=3 gives 8 < 9, x=4 gives 16 = 16, x=5 gives 32 > 25. Only x = 1 and 5 work, so 2; choice 4 would wrongly count the ties as greater."
+        "work": "I tabulated both functions for x = 1 to 5: (2 vs 1), (4 vs 4), (8 vs 9), (16 vs 16), (32 vs 25), so g is strictly greater only at x = 1 and x = 5, giving 2. Choice 4 fails because it counts the ties at x = 2 and x = 4 as wins (and still misses that 8 is less than 9); choice 5 counts every value; choice 1 counts only x = 5 and misses x = 1."
       },
       "agree": true,
       "notes": ""
@@ -757,7 +755,7 @@
       },
       "solver_b": {
         "answer": "3",
-        "work": "From the second equation x = −5y/2; substituting gives −13y = 26, so y = −2 and x = 5. Check: 20 + 6 = 26 and 10 − 10 = 0. x + y = 3."
+        "work": "Rather than solving for x and y separately, I looked for multipliers a and b so that a times the first equation plus b times the second gives x + y: 4a + 2b = 1 and -3a + 5b = 1 give a = 3/26 and b = 7/26, so x + y = 26a + 0b = 3. Check by solving outright: y = -2 and x = 5 satisfy 4(5) - 3(-2) = 26 and 2(5) + 5(-2) = 0, and 5 + (-2) = 3."
       },
       "agree": true,
       "notes": ""
@@ -807,11 +805,7 @@
     {
       "id": "S05-M2H-12",
       "key": [
-        "13/6",
-        "2.166",
-        "2.167",
-        "2.1666",
-        "2.1667"
+        "13/6"
       ],
       "solver_a": {
         "answer": "13/6",
@@ -891,7 +885,7 @@
       },
       "solver_b": {
         "answer": 0,
-        "work": "At x = 0, h = 22,500a + 12 = 102, so a = 0.004. h(60) = 0.004(8,100) + 12 = 44.4. 32.4 omits the +12, and 26.4 or 48.72 come from other arithmetic slips."
+        "work": "I used symmetry and scaling instead of solving for a: the vertex is at the midpoint 150 m, the cable rises 90 m over a horizontal distance of 150 m, and the point 60 m from the left tower is 90 m from the center, so its rise is 90 times (90/150)^2 = 32.4 m, giving 12 + 32.4 = 44.4. Check with a = 90/22500 = 0.004: 0.004(8100) + 12 = 44.4. The closest wrong choice, 32.4, is only the rise above the low point and forgets the 12 m vertex height; 26.4 and 48.72 do not come from the correct distance from the center."
       },
       "agree": true,
       "notes": ""
@@ -921,7 +915,7 @@
       },
       "solver_b": {
         "answer": "10",
-        "work": "Using (r − s)² = (sum)² − 4(product): (k + 3)² − 16k = 9 gives k² − 10k = 0, so k = 10 since k > 0. Check: x² − 13x + 40 = 0 has roots 5 and 8, which differ by 3."
+        "work": "I used the root difference identity instead of factoring: (r - s)^2 = (r + s)^2 - 4rs = (k + 3)^2 - 16k, and setting this to 9 gives k^2 - 10k = 0, so k = 0 or k = 10, and only k = 10 is positive. Substitution check: k = 10 gives x^2 - 13x + 40 = (x - 5)(x - 8), whose roots 5 and 8 differ by 3."
       },
       "agree": true,
       "notes": ""
@@ -937,7 +931,7 @@
       },
       "solver_b": {
         "answer": "1665",
-        "work": "With t weeks after Leila starts, 2,400 − 35t = 900 + 45(t − 4), so 80t = 1,680 and t = 21. Leila: 2,400 − 735 = 1,665; Marco after 17 weeks: 900 + 765 = 1,665."
+        "work": "I used a closing-gap approach rather than setting up two full equations: at week 4 Leila has 2400 - 140 = 2260 and Marco starts at 900, a gap of 1360 that shrinks by 35 + 45 = 80 per week, so it closes after 17 more weeks. Then Leila has 2260 - 35(17) = 1665 and Marco has 900 + 45(17) = 1665, which match, so the common balance is $1,665."
       },
       "agree": true,
       "notes": ""
