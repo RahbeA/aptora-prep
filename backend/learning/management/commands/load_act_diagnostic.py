@@ -10,6 +10,9 @@ class Command(BaseCommand):
         parser.add_argument("--dry-run", action="store_true", help="Validate without writing.")
 
     def handle(self, *args, **options):
+        from learning.publishing import reset_skipped_archives
+
+        reset_skipped_archives()
         result = import_diagnostic(dry_run=options["dry_run"], stdout=self.stdout)
         if result["errors"]:
             for code, errs in result["errors"].items():
@@ -21,3 +24,6 @@ class Command(BaseCommand):
         mode = "dry-run" if options["dry_run"] else "load"
         state = "skipped" if result["skipped"] else ("ok" if result["loaded"] else "nothing")
         self.stdout.write(f"{mode} {state}.")
+        from learning.publishing import skipped_archives_summary
+
+        skipped_archives_summary(self.stderr)

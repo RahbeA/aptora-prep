@@ -9,6 +9,9 @@ from learning.content.practice import PRACTICE
 from learning.models import Chapter, Domain, FlashCard, FlashDeck, GameItem, Lesson, Question, Section, Skill, TrapCode
 
 
+SKIPPED_LESSONS = []  # published lessons left unchanged because the file names an archived question
+
+
 def upsert(model, defaults, **lookup):
     """update_or_create that leaves alone anything edited in the admin console (and finds archived rows)."""
     manager = getattr(model, "all_objects", model.objects)
@@ -29,6 +32,7 @@ def load_content():
     Content removed from the catalog is left in the database (so student progress against it is kept);
     delete it in the admin if it should go.
     """
+    SKIPPED_LESSONS.clear()  # the summary covers this run only
     skills = {}
     with transaction.atomic():
         for s_order, (exam, s_slug, s_name, spq, title, icon, desc, domains) in enumerate(SECTIONS):
@@ -106,9 +110,20 @@ def load_content():
             )
 
         orders = {}
+        from learning.blocks import question_refs
+
         for lesson in file_lessons:  # already checked by course_files.load_all
             chapter = Chapter.objects.get(slug=f"ch-{lesson['chapter']}")
             orders[chapter.id] = orders.get(chapter.id, -1) + 1
+            live = Lesson.all_objects.filter(slug=lesson["slug"]).first()
+            archived = list(Question.all_objects.filter(slug__in=question_refs(lesson["steps"]), archived=True)
+                            .values_list("slug", flat=True))
+            # Same blocker as ops validate: a published lesson must never name an archived question. A new lesson
+            # would be created published, so it's skipped too; a draft (or console-edited) one is left to ops.
+            if archived and (live is None or (live.status == Lesson.Status.PUBLISHED and not live.console_edited)):
+                SKIPPED_LESSONS.append(f"{lesson['slug']} ({'new, not created' if live is None else 'left unchanged'}; "
+                                       f"archived: {', '.join(archived)})")
+                continue
             obj, changed = upsert(
                 Lesson, slug=lesson["slug"],
                 defaults={"chapter": chapter, "title": lesson["title"], "minutes": lesson["minutes"],
@@ -158,5 +173,10 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         n_skills, n_questions, n_lessons = load_content()
         self.stdout.write(f"Content loaded: {n_skills} skills, {n_questions} questions, {n_lessons} lessons.")
+        if SKIPPED_LESSONS:
+            self.stderr.write(f"WARNING: {len(SKIPPED_LESSONS)} lesson(s) were skipped because the file names an archived "
+                              f"question: {'; '.join(SKIPPED_LESSONS)}. Restore the question or change the lesson file, "
+                              "then load again.")
+            SKIPPED_LESSONS.clear()
         if not options["skip_drafts"]:
             report_drafts(self)
