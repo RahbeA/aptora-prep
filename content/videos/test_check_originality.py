@@ -149,6 +149,42 @@ class Plants(unittest.TestCase):
             co.main(["/no/such/folder"])
 
 
+class SatForms(unittest.TestCase):
+    """The SAT forms are our own content: never the corpus, and scanned by --deep."""
+
+    def test_forms_are_not_the_corpus(self):
+        fixture = co.SAT_FORMS / "fixtures/S99/math.json"
+        stem = json.loads(fixture.read_text(encoding="utf-8"))["modules"][0]["items"][1]["stem"]
+        self.assertNotIn(stem, co.corpus_text())
+
+    def test_deep_scans_the_forms(self):
+        seen = []
+        real = co.scan
+        co.scan = lambda paths, deep=False: seen.extend(paths) or []
+        try:
+            co.main(["--deep"])
+            self.assertTrue(any(str(co.SAT_FORMS) in p and p.endswith("math.json") for p in seen))
+            seen.clear()
+            co.main([])
+            self.assertFalse(any(str(co.SAT_FORMS) in p for p in seen))
+        finally:
+            co.scan = real
+
+    def test_form_boilerplate_is_skipped_but_items_are_not(self):
+        dx1 = co.CORPUS / "sat/diagnostic/sat_diagnostic_dx1.json"
+        stem = next(s for s in co.json_strings(json.loads(dx1.read_text(encoding="utf-8")))
+                    if len(s.split()) > 12)
+        form = {"modules": [{"directions": stem, "passages": [{"source": stem, "paragraphs": ["Fresh text."]}],
+                             "items": [{"stem": "Fresh text again.", "passage": "S01-RW1-P01"}]}]}
+        with tempfile.TemporaryDirectory(dir=co.SAT_FORMS) as d:
+            f = Path(d) / "reading_writing.json"
+            f.write_text(json.dumps(form), encoding="utf-8")
+            self.assertEqual(co.scan([str(f)]), [])
+            form["modules"][0]["items"][0]["stem"] = stem
+            f.write_text(json.dumps(form), encoding="utf-8")
+            self.assertTrue(co.scan([str(f)]))
+
+
 class CourseIds(unittest.TestCase):
     """Lesson IDs and question cross-references aren't content, but a real copied sentence next to them is."""
 
