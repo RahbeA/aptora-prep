@@ -23,19 +23,19 @@
       "body": "A controlled variable shows up in every trial with the same value. Students often name it as the independent variable because it's mentioned so often.",
       "wrong": [
         {
-          "m": "Independent variable: water (250 mL a day)",
-          "note": "the same for every plant"
+          "m": "Independent variable: water (500 mL in every mix)",
+          "note": "the same for every mix"
         }
       ],
       "right": [
         {
-          "m": "Independent: fertilizer, 0, 10, 20 mL"
+          "m": "Independent: dish soap, 10, 20, 30 mL"
         },
         {
-          "m": "Dependent: height after 3 weeks"
+          "m": "Dependent: how long the bubbles lasted"
         },
         {
-          "m": "Controlled: water, pot size"
+          "m": "Controlled: water, wand"
         }
       ],
       "bad": 0,
@@ -57,9 +57,9 @@
       ],
       "example": {
         "lines": [
-          "Changed: fertilizer (independent)",
-          "Measured: height (dependent)",
-          "Same: water, pot (controlled)"
+          "Changed: dish soap (independent)",
+          "Measured: bubble time (dependent)",
+          "Same: water, wand (controlled)"
         ]
       }
     },
@@ -81,24 +81,24 @@
       "label": "Worked example",
       "title": "Name each variable.",
       "setup": {
-        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student grew bean plants with 0, 10 and 20 mL of liquid fertilizer per week. Every plant got 250 mL of water a day and grew in the same size pot. She measured each plant's height after 3 weeks."
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student mixed 10, 20 or 30 mL of dish soap into 500 mL of tap water to make 3 bubble mixes. She used the same wand for every mix, blew 10 bubbles from each, and timed how long each bubble lasted before it popped."
       },
       "steps": [
         {
-          "t": "What differs between plants on purpose?",
-          "m": "Fertilizer: 0, 10, 20 mL"
+          "t": "What differs between mixes on purpose?",
+          "m": "Dish soap: 10, 20, 30 mL"
         },
         {
-          "t": "So the independent variable is fertilizer.",
+          "t": "So the independent variable is dish soap.",
           "m": "Changed on purpose"
         },
         {
           "t": "What's measured?",
-          "m": "Height after 3 weeks: dependent"
+          "m": "How long each bubble lasted: dependent"
         },
         {
           "t": "What stays the same?",
-          "m": "Water and pot size: controlled"
+          "m": "Water and wand: controlled"
         }
       ]
     },
@@ -153,7 +153,7 @@
     {
       "kind": "check",
       "label": "Knowledge check",
-      "question": "act-sci-u02-s02-check-sugar"
+      "question": "act-sci-u02-s02-check-pennies"
     },
     {
       "kind": "check",
@@ -180,17 +180,17 @@
             {
               "t": "Independent",
               "d": "changed on purpose; first column, x-axis",
-              "ex": "fertilizer amount"
+              "ex": "amount of dish soap"
             },
             {
               "t": "Dependent",
               "d": "measured as the result; y-axis",
-              "ex": "plant height"
+              "ex": "how long a bubble lasts"
             },
             {
               "t": "Controlled",
               "d": "the same in every trial",
-              "ex": "250 mL water a day"
+              "ex": "500 mL of water in every mix"
             },
             {
               "t": "Two experiments",
@@ -210,15 +210,15 @@
       "kind": "match",
       "difficulty": 2,
       "est_seconds": 40,
-      "prompt": "Match each part of the bean plant experiment to its role.",
+      "prompt": "Match each part of the bubble experiment to its role.",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student grew bean plants with 0, 10 and 20 mL of liquid fertilizer per week. Every plant got 250 mL of water a day and grew in the same size pot. She measured each plant's height after 3 weeks.",
-      "explanation": "Fertilizer is changed on purpose (independent), height is measured (dependent) and water is the same for every plant (controlled).",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student mixed 10, 20 or 30 mL of dish soap into 500 mL of tap water to make 3 bubble mixes. She used the same wand for every mix, blew 10 bubbles from each, and timed how long each bubble lasted before it popped.",
+      "explanation": "Dish soap is changed on purpose (independent), bubble time is measured (dependent) and water is the same for every mix (controlled).",
       "data": {
         "left": [
-          "Fertilizer: 0, 10 or 20 mL per week",
-          "Plant height after 3 weeks",
-          "Water: 250 mL a day for every plant"
+          "Dish soap: 10, 20 or 30 mL",
+          "How long each bubble lasted",
+          "Water: 500 mL in every mix"
         ],
         "right": [
           "Dependent variable",
@@ -248,19 +248,19 @@
       "skill_id": "ACT-SCI-U02-S02",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u02-s02-check-sugar",
+      "slug": "act-sci-u02-s02-check-pennies",
       "kind": "mcq",
       "difficulty": 2,
       "est_seconds": 30,
       "prompt": "In this experiment, the independent variable was the:",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students put 5 g of yeast and 100 mL of 35°C water into each of 4 bottles. They added 0, 5, 10 or 15 g of sugar to the bottles, stretched a balloon over each, and measured the balloon's circumference after 30 minutes.",
-      "explanation": "The sugar was 0, 5, 10 or 15 g, different on purpose in each bottle.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students taped 0, 2, 4 or 6 pennies to the nose of 4 identical paper airplanes. They launched every airplane from the same rubber-band launcher in the same hallway and measured how far each one flew.",
+      "explanation": "The airplanes carried 0, 2, 4 or 6 pennies, different on purpose for each one.",
       "choices": [
-        "mass of yeast",
-        "temperature of the water",
-        "mass of sugar",
-        "balloon's circumference"
+        "launcher used",
+        "design of the airplane",
+        "number of pennies",
+        "distance flown"
       ],
       "answer": 2,
       "trap_codes": {
@@ -269,9 +269,9 @@
         "3": "control_confusion"
       },
       "feedback": {
-        "0": "Every bottle got 5 g of yeast, so yeast was controlled.",
-        "1": "Every bottle got 35°C water, so temperature was controlled.",
-        "3": "The circumference was measured, so it's the dependent variable."
+        "0": "Every airplane was launched from the same launcher, so the launcher was controlled.",
+        "1": "The airplanes were identical, so the design was controlled.",
+        "3": "The distance was measured, so it's the dependent variable."
       }
     },
     {
@@ -284,11 +284,11 @@
       "est_seconds": 30,
       "prompt": "Tap the word that's wrong and fix it.",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students put 5 g of yeast and 100 mL of 35°C water into each of 4 bottles. They added 0, 5, 10 or 15 g of sugar to the bottles, stretched a balloon over each, and measured the balloon's circumference after 30 minutes.",
-      "explanation": "The circumference was measured as the result, so it's the dependent variable.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students taped 0, 2, 4 or 6 pennies to the nose of 4 identical paper airplanes. They launched every airplane from the same rubber-band launcher in the same hallway and measured how far each one flew.",
+      "explanation": "The distance was measured as the result, so it's the dependent variable.",
       "data": {
         "segments": [
-          "In the yeast experiment, the balloon's circumference was the ",
+          "In the paper airplane experiment, the distance flown was the ",
           "independent",
           " variable."
         ],

@@ -23,14 +23,14 @@
       "body": "The control group gets no treatment (or the usual condition). Students often pick the group with the most treatment or the most extreme result.",
       "wrong": [
         {
-          "m": "Control: the 3% salt group",
-          "note": "the most salt, the fewest sprouts"
+          "m": "Control: the 20% vinegar group",
+          "note": "the most vinegar, the fewest mold spots"
         }
       ],
       "right": [
         {
           "m": "Control: the 0% group (plain water)",
-          "note": "no salt at all"
+          "note": "no vinegar at all"
         },
         {
           "m": "Every other group is compared with it"
@@ -54,9 +54,9 @@
       ],
       "example": {
         "lines": [
-          "Plant food group: 12 cm",
-          "Control (no plant food): 9 cm",
-          "Effect of plant food: 12 - 9 = 3 cm"
+          "New food group: 12 g",
+          "Control (usual food): 9 g",
+          "Effect of the new food: 12 - 9 = 3 g"
         ]
       }
     },
@@ -78,7 +78,7 @@
       "label": "Worked example",
       "title": "Find the control.",
       "setup": {
-        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student soaked 4 groups of 20 radish seeds in salt water for 1 hour. The solutions were 0% (plain water), 1%, 2% and 3% salt. She planted every group in the same soil at 22°C and counted how many seeds sprouted after 5 days."
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student sprayed 4 groups of 5 bread slices with 10 mL of liquid each. The liquids were plain water (0% vinegar), 5%, 10% and 20% vinegar. She sealed every slice in its own bag at 22°C and counted the mold spots on each slice after 7 days."
       },
       "steps": [
         {
@@ -86,12 +86,12 @@
           "m": "Look for no treatment"
         },
         {
-          "t": "The treatment is salt.",
-          "m": "0%, 1%, 2%, 3%"
+          "t": "The treatment is vinegar.",
+          "m": "0%, 5%, 10%, 20%"
         },
         {
           "t": "The 0% group got plain water.",
-          "m": "No salt"
+          "m": "No vinegar"
         },
         {
           "t": "Answer.",
@@ -107,18 +107,18 @@
         "table": {
           "headers": [
             "Group",
-            "Plant food",
-            "Growth in 4 weeks (cm)"
+            "Food",
+            "Weight gained in 4 weeks (g)"
           ],
           "rows": [
             [
               "1",
-              "Yes",
+              "New fish food",
               "12"
             ],
             [
               "2 (control)",
-              "No",
+              "Usual fish food",
               "9"
             ]
           ],
@@ -127,12 +127,12 @@
       },
       "steps": [
         {
-          "t": "Question: how much growth did the plant food cause?",
-          "m": "Not just 12 cm"
+          "t": "Question: how much extra weight did the new food cause?",
+          "m": "Not just 12 g"
         },
         {
-          "t": "Plants grow without plant food too.",
-          "m": "Control: 9 cm"
+          "t": "Fish gain weight on the usual food too.",
+          "m": "Control: 9 g"
         },
         {
           "t": "The effect is the difference.",
@@ -140,7 +140,7 @@
         },
         {
           "t": "Answer.",
-          "m": "About 3 cm"
+          "m": "About 3 g"
         }
       ]
     },
@@ -152,15 +152,15 @@
       "video_id": "ACT-SCI-U02-S03-WALK-01",
       "minutes": 3,
       "steps": [
-        "The plants with plant food grew 12 cm, but the control grew 9 cm.",
-        "The plant food's effect is the difference: 3 cm.",
-        "Without the control, you'd wrongly credit plant food with all 12 cm."
+        "The fish on the new food gained 12 g, but the control fish gained 9 g.",
+        "The new food's effect is the difference: 3 g.",
+        "Without the control, you'd wrongly credit the new food with all 12 g."
       ]
     },
     {
       "kind": "check",
       "label": "Knowledge check",
-      "question": "act-sci-u02-s03-check-seeds"
+      "question": "act-sci-u02-s03-check-bread"
     },
     {
       "kind": "check",
@@ -170,7 +170,7 @@
     {
       "kind": "check",
       "label": "Knowledge check",
-      "question": "act-sci-u02-s03-check-dark"
+      "question": "act-sci-u02-s03-check-cold"
     },
     {
       "kind": "mastery",
@@ -192,12 +192,12 @@
             {
               "t": "Control group",
               "d": "gets no treatment, or the usual condition",
-              "ex": "0% salt"
+              "ex": "0% vinegar"
             },
             {
               "t": "Baseline",
-              "d": "effect = test group - control",
-              "ex": "12 - 9 = 3 cm"
+              "d": "effect = test group minus control",
+              "ex": "12 - 9 = 3 g"
             },
             {
               "t": "One difference",
@@ -217,42 +217,42 @@
       "skill_id": "ACT-SCI-U02-S03",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u02-s03-check-seeds",
+      "slug": "act-sci-u02-s03-check-bread",
       "kind": "mcq",
       "difficulty": 2,
       "est_seconds": 30,
       "prompt": "Which group was the control?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student soaked 4 groups of 20 radish seeds in salt water for 1 hour. The solutions were 0% (plain water), 1%, 2% and 3% salt. She planted every group in the same soil at 22°C and counted how many seeds sprouted after 5 days.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student sprayed 4 groups of 5 bread slices with 10 mL of liquid each. The liquids were plain water (0% vinegar), 5%, 10% and 20% vinegar. She sealed every slice in its own bag at 22°C and counted the mold spots on each slice after 7 days.",
       "table": {
         "headers": [
-          "Salt solution (%)",
-          "Seeds sprouted (out of 20)"
+          "Vinegar in the spray (%)",
+          "Average mold spots per slice"
         ],
         "rows": [
           [
             "0",
-            "18"
+            "24"
           ],
           [
-            "1",
-            "15"
+            "5",
+            "17"
           ],
           [
-            "2",
+            "10",
             "9"
           ],
           [
-            "3",
-            "4"
+            "20",
+            "3"
           ]
         ],
         "caption": "Table 1"
       },
-      "explanation": "Salt is the treatment. The 0% group was soaked in plain water, so it's the baseline the others are compared with.",
+      "explanation": "Vinegar is the treatment. The 0% group was sprayed with plain water, so it's the baseline the others are compared with.",
       "choices": [
-        "The 3% group",
-        "The 1% group",
+        "The 20% group",
+        "The 5% group",
         "The 0% group",
         "None of the groups"
       ],
@@ -263,9 +263,9 @@
         "3": "control_group_mixup"
       },
       "feedback": {
-        "0": "The 3% group got the most salt. The control gets none.",
-        "1": "The 1% group still got salt.",
-        "3": "The 0% group, soaked in plain water, got no salt, so it's the control."
+        "0": "The 20% group got the most vinegar. The control gets none.",
+        "1": "The 5% group still got vinegar.",
+        "3": "The 0% group, sprayed with plain water, got no vinegar, so it's the control."
       }
     },
     {
@@ -276,26 +276,26 @@
       "kind": "spot_mistake",
       "difficulty": 2,
       "est_seconds": 40,
-      "prompt": "A student worked out the effect of the plant food. Which step has the mistake?",
+      "prompt": "A student worked out the effect of the new fish food. Which step has the mistake?",
       "secondary_skill_ids": [],
-      "explanation": "The control grew 9 cm with no plant food, so the plant food's effect is only the extra 3 cm.",
+      "explanation": "The control fish gained 9 g on the usual food, so the new food's effect is only the extra 3 g.",
       "data": {
         "setup": {
           "table": {
             "headers": [
               "Group",
-              "Plant food",
-              "Growth in 4 weeks (cm)"
+              "Food",
+              "Weight gained in 4 weeks (g)"
             ],
             "rows": [
               [
                 "1",
-                "Yes",
+                "New fish food",
                 "12"
               ],
               [
                 "2 (control)",
-                "No",
+                "Usual fish food",
                 "9"
               ]
             ],
@@ -304,22 +304,22 @@
         },
         "steps": [
           {
-            "t": "Read the plant food group.",
-            "m": "12 cm in 4 weeks"
+            "t": "Read the new food group.",
+            "m": "12 g in 4 weeks"
           },
           {
             "t": "Read the control group.",
-            "m": "9 cm in 4 weeks"
+            "m": "9 g in 4 weeks"
           },
           {
             "t": "Find the effect.",
-            "m": "The plant food caused all 12 cm of growth"
+            "m": "The new food caused all 12 g of weight gain"
           }
         ]
       },
       "key": {
         "wrong_step": 2,
-        "fix": "The plant food added about 12 - 9 = 3 cm",
+        "fix": "The new food added about 12 - 9 = 3 g",
         "trap": "partial_data"
       }
     },
@@ -327,29 +327,29 @@
       "skill_id": "ACT-SCI-U02-S03",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u02-s03-check-dark",
+      "slug": "act-sci-u02-s03-check-cold",
       "kind": "mcq",
       "difficulty": 2,
       "est_seconds": 35,
-      "prompt": "In a plant food test, the control plants were kept in a darker room than the plants given plant food. Why is this a problem?",
+      "prompt": "In a fish food test, the control fish were kept in colder water than the fish given the new food. Why is this a problem?",
       "secondary_skill_ids": [],
-      "explanation": "Now the groups differ in light as well as plant food, so a difference in growth can't be pinned on the plant food.",
+      "explanation": "Now the groups differ in water temperature as well as food, so a difference in weight gain can't be pinned on the food.",
       "choices": [
-        "The control plants would get plant food.",
-        "Light and plant food would both differ between the groups.",
+        "The control fish would get the new food.",
+        "Water temperature and food would both differ between the groups.",
         "The control group would no longer be needed.",
-        "Plant food has no effect in the dark."
+        "Water temperature would become the dependent variable."
       ],
       "answer": 1,
       "trap_codes": {
         "0": "control_group_mixup",
         "2": "control_group_mixup",
-        "3": "assumes_trend"
+        "3": "control_confusion"
       },
       "feedback": {
-        "0": "Moving the control to a darker room doesn't give it plant food.",
-        "2": "A control is still needed. It just has to match the other groups.",
-        "3": "Nothing in the setup tells you that."
+        "0": "Moving the control fish to colder water doesn't give them the new food.",
+        "2": "A control is still needed. It just has to match the other group.",
+        "3": "Weight gain is still the measured result. Water temperature would be a second difference between the groups."
       }
     },
     {
@@ -360,25 +360,25 @@
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 30,
-      "prompt": "Which slices were the control?",
+      "prompt": "Which squares were the control?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested coatings to keep cut apple slices from browning. She cut one apple into 8 slices. She dipped 2 slices in lemon juice, 2 in salt water, 2 in honey water and 2 in plain water. All slices sat at 22°C, and after 2 hours she scored each slice's browning from 0 (none) to 10 (fully brown).",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested wipes to keep a bathroom mirror from fogging up. She marked one mirror into 8 equal squares. She wiped 2 squares with shaving cream, 2 with dish soap, 2 with vinegar and 2 with plain water. Then she ran a hot shower for 5 minutes and scored each square's fog from 0 (clear) to 10 (fully fogged).",
       "table": {
         "headers": [
-          "Dip",
-          "Average browning score"
+          "Wipe",
+          "Average fog score"
         ],
         "rows": [
           [
-            "Lemon juice",
+            "Shaving cream",
             "1"
           ],
           [
-            "Salt water",
+            "Dish soap",
             "3"
           ],
           [
-            "Honey water",
+            "Vinegar",
             "4"
           ],
           [
@@ -388,12 +388,12 @@
         ],
         "caption": "Table 1"
       },
-      "explanation": "Plain water has no coating in it, so those slices are the baseline for comparing each coating.",
+      "explanation": "Plain water has no tested wipe in it, so those squares are the baseline for comparing each wipe.",
       "choices": [
-        "The plain water slices",
-        "The lemon juice slices",
-        "The honey water slices",
-        "The salt water slices"
+        "The plain water squares",
+        "The shaving cream squares",
+        "The vinegar squares",
+        "The dish soap squares"
       ],
       "answer": 0,
       "trap_codes": {
@@ -402,38 +402,38 @@
         "3": "control_group_mixup"
       },
       "feedback": {
-        "1": "Lemon juice had the best result, but it's one of the coatings being tested.",
-        "2": "Honey water is one of the coatings being tested.",
-        "3": "Salt water is one of the coatings being tested."
+        "1": "Shaving cream had the best result, but it's one of the wipes being tested.",
+        "2": "Vinegar is one of the wipes being tested.",
+        "3": "Dish soap is one of the wipes being tested."
       }
     },
     {
       "skill_id": "ACT-SCI-U02-S03",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u02-s03-mastery-one-apple",
+      "slug": "act-sci-u02-s03-mastery-one-mirror",
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 40,
-      "prompt": "Why did the student cut all 8 slices from one apple?",
+      "prompt": "Why did the student put all 8 squares on one mirror?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested coatings to keep cut apple slices from browning. She cut one apple into 8 slices. She dipped 2 slices in lemon juice, 2 in salt water, 2 in honey water and 2 in plain water. All slices sat at 22°C, and after 2 hours she scored each slice's browning from 0 (none) to 10 (fully brown).",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested wipes to keep a bathroom mirror from fogging up. She marked one mirror into 8 equal squares. She wiped 2 squares with shaving cream, 2 with dish soap, 2 with vinegar and 2 with plain water. Then she ran a hot shower for 5 minutes and scored each square's fog from 0 (clear) to 10 (fully fogged).",
       "table": {
         "headers": [
-          "Dip",
-          "Average browning score"
+          "Wipe",
+          "Average fog score"
         ],
         "rows": [
           [
-            "Lemon juice",
+            "Shaving cream",
             "1"
           ],
           [
-            "Salt water",
+            "Dish soap",
             "3"
           ],
           [
-            "Honey water",
+            "Vinegar",
             "4"
           ],
           [
@@ -443,12 +443,12 @@
         ],
         "caption": "Table 1"
       },
-      "explanation": "Using one apple keeps the kind and ripeness of the apple controlled, so only the dip differs.",
+      "explanation": "Using one mirror keeps the glass and the steam it gets controlled, so only the wipe differs.",
       "choices": [
-        "To give the lemon juice slices the most browning",
-        "To make the plain water slices brown faster",
-        "So the apple slices wouldn't need a control",
-        "So the kind and ripeness of the apple would be the same for every slice"
+        "To give the shaving cream squares the least fog",
+        "To make the plain water squares fog faster",
+        "So the mirror wouldn't need a control",
+        "So the glass and the steam from the shower would be the same for every square"
       ],
       "answer": 3,
       "trap_codes": {
@@ -457,9 +457,9 @@
         "2": "control_group_mixup"
       },
       "feedback": {
-        "0": "Using one apple doesn't favor any coating.",
-        "1": "Using one apple doesn't change how fast any slice browns.",
-        "2": "The plain water slices are still the control."
+        "0": "Using one mirror doesn't favor any wipe.",
+        "1": "Using one mirror doesn't change how fast any square fogs.",
+        "2": "The plain water squares are still the control."
       }
     },
     {
@@ -470,25 +470,25 @@
       "kind": "spr",
       "difficulty": 3,
       "est_seconds": 30,
-      "prompt": "Compared with the control, by how many points did lemon juice lower the browning score?",
+      "prompt": "Compared with the control, by how many points did shaving cream lower the fog score?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested coatings to keep cut apple slices from browning. She cut one apple into 8 slices. She dipped 2 slices in lemon juice, 2 in salt water, 2 in honey water and 2 in plain water. All slices sat at 22°C, and after 2 hours she scored each slice's browning from 0 (none) to 10 (fully brown).",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested wipes to keep a bathroom mirror from fogging up. She marked one mirror into 8 equal squares. She wiped 2 squares with shaving cream, 2 with dish soap, 2 with vinegar and 2 with plain water. Then she ran a hot shower for 5 minutes and scored each square's fog from 0 (clear) to 10 (fully fogged).",
       "table": {
         "headers": [
-          "Dip",
-          "Average browning score"
+          "Wipe",
+          "Average fog score"
         ],
         "rows": [
           [
-            "Lemon juice",
+            "Shaving cream",
             "1"
           ],
           [
-            "Salt water",
+            "Dish soap",
             "3"
           ],
           [
-            "Honey water",
+            "Vinegar",
             "4"
           ],
           [
@@ -498,7 +498,7 @@
         ],
         "caption": "Table 1"
       },
-      "explanation": "Control (plain water): 8. Lemon juice: 1. 8 - 1 = 7 points.",
+      "explanation": "Control (plain water): 8. Shaving cream: 1. 8 - 1 = 7 points.",
       "spr_answers": [
         "7"
       ]
@@ -507,31 +507,31 @@
       "skill_id": "ACT-SCI-U02-S03",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u02-s03-mastery-warm",
+      "slug": "act-sci-u02-s03-mastery-closer",
       "kind": "mcq",
       "difficulty": 4,
       "est_seconds": 45,
-      "prompt": "Suppose the plain water slices had sat at 30°C while the other slices sat at 22°C. Why would the comparison be poor?",
+      "prompt": "Suppose the plain water squares had been on a second mirror closer to the shower, while the other squares stayed on the first mirror. Why would the comparison be poor?",
       "secondary_skill_ids": [
         "ACT-SCI-U02-S04"
       ],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested coatings to keep cut apple slices from browning. She cut one apple into 8 slices. She dipped 2 slices in lemon juice, 2 in salt water, 2 in honey water and 2 in plain water. All slices sat at 22°C, and after 2 hours she scored each slice's browning from 0 (none) to 10 (fully brown).",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested wipes to keep a bathroom mirror from fogging up. She marked one mirror into 8 equal squares. She wiped 2 squares with shaving cream, 2 with dish soap, 2 with vinegar and 2 with plain water. Then she ran a hot shower for 5 minutes and scored each square's fog from 0 (clear) to 10 (fully fogged).",
       "table": {
         "headers": [
-          "Dip",
-          "Average browning score"
+          "Wipe",
+          "Average fog score"
         ],
         "rows": [
           [
-            "Lemon juice",
+            "Shaving cream",
             "1"
           ],
           [
-            "Salt water",
+            "Dish soap",
             "3"
           ],
           [
-            "Honey water",
+            "Vinegar",
             "4"
           ],
           [
@@ -541,54 +541,54 @@
         ],
         "caption": "Table 1"
       },
-      "explanation": "A control should differ only in the tested variable. Here it would differ in temperature too.",
+      "explanation": "A control should differ only in the tested variable. Here it would also differ in the mirror and its distance from the shower.",
       "choices": [
-        "The plain water slices would differ from the others in both the dip and the temperature.",
-        "The plain water slices would stop being the control because they got water.",
-        "Temperature can't affect browning.",
-        "The lemon juice slices would no longer brown."
+        "The plain water squares would differ from the others in both the wipe and their place near the shower.",
+        "The plain water squares would stop being the control because they were wiped.",
+        "The distance from the shower would become the dependent variable.",
+        "Only the shaving cream squares would be affected by the change."
       ],
       "answer": 0,
       "trap_codes": {
         "1": "control_group_mixup",
         "2": "control_confusion",
-        "3": "assumes_trend"
+        "3": "control_group_mixup"
       },
       "feedback": {
-        "1": "Plain water is still the no-coating baseline. The problem is the second difference.",
-        "2": "Nothing says that, and if it could, the comparison would be spoiled.",
-        "3": "Nothing in the change affects the lemon juice slices."
+        "1": "Plain water is still the no-treatment baseline. The problem is the second difference.",
+        "2": "The fog score is still the measured result. Distance would be a second difference between the groups.",
+        "3": "Moving the control changes the baseline that every wipe is compared with, not just shaving cream."
       }
     },
     {
       "skill_id": "ACT-SCI-U02-S03",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u02-s03-mastery-no-dip",
+      "slug": "act-sci-u02-s03-mastery-no-wipe",
       "kind": "mcq",
       "difficulty": 4,
       "est_seconds": 45,
-      "prompt": "Which added group would best show whether dipping a slice in any liquid at all changes browning?",
+      "prompt": "Which added group would best show whether wiping the glass with any liquid at all changes fogging?",
       "secondary_skill_ids": [
         "ACT-SCI-U02-S06"
       ],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested coatings to keep cut apple slices from browning. She cut one apple into 8 slices. She dipped 2 slices in lemon juice, 2 in salt water, 2 in honey water and 2 in plain water. All slices sat at 22°C, and after 2 hours she scored each slice's browning from 0 (none) to 10 (fully brown).",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested wipes to keep a bathroom mirror from fogging up. She marked one mirror into 8 equal squares. She wiped 2 squares with shaving cream, 2 with dish soap, 2 with vinegar and 2 with plain water. Then she ran a hot shower for 5 minutes and scored each square's fog from 0 (clear) to 10 (fully fogged).",
       "table": {
         "headers": [
-          "Dip",
-          "Average browning score"
+          "Wipe",
+          "Average fog score"
         ],
         "rows": [
           [
-            "Lemon juice",
+            "Shaving cream",
             "1"
           ],
           [
-            "Salt water",
+            "Dish soap",
             "3"
           ],
           [
-            "Honey water",
+            "Vinegar",
             "4"
           ],
           [
@@ -598,12 +598,12 @@
         ],
         "caption": "Table 1"
       },
-      "explanation": "Slices that aren't dipped at all are a baseline for the plain water slices: compare them to see what dipping alone does.",
+      "explanation": "Squares that aren't wiped at all are a baseline for the plain water squares: compare them to see what wiping alone does.",
       "choices": [
-        "2 slices dipped in lemon juice for twice as long",
-        "2 slices not dipped in anything",
-        "2 slices from a different apple dipped in plain water",
-        "2 slices dipped in a mix of lemon juice and honey water"
+        "2 squares wiped with shaving cream twice",
+        "2 squares not wiped with anything",
+        "2 squares on a different mirror wiped with plain water",
+        "2 squares wiped with a mix of dish soap and vinegar"
       ],
       "answer": 1,
       "trap_codes": {
@@ -612,9 +612,9 @@
         "3": "control_group_mixup"
       },
       "feedback": {
-        "0": "That tests dipping time for lemon juice, not dipping at all.",
-        "2": "A different apple changes the apple as well as the dip.",
-        "3": "That's another coating to test, not a no-dip baseline."
+        "0": "That tests wiping twice with shaving cream, not wiping at all.",
+        "2": "A different mirror changes the glass as well as the wipe.",
+        "3": "That's another wipe to test, not a no-wipe baseline."
       }
     }
   ],
@@ -626,7 +626,7 @@
     {
       "front": "How to find the treatment's effect",
       "back": "Subtract the control's result from the test group's",
-      "example": "12 - 9 = 3 cm"
+      "example": "12 - 9 = 3 g"
     },
     {
       "front": "A good control differs in...",

@@ -23,16 +23,16 @@
       "body": "Two trials from different experiments can differ in more than one variable. Then you can't tell which one caused the difference.",
       "wrong": [
         {
-          "m": "Rubber on concrete: 72 cm. Foam on wood: 15 cm"
+          "m": "Rubber on tile: 72 cm. Foam on wood: 15 cm"
         },
         {
-          "m": "So the surface lowered the bounce",
-          "note": "the ball changed too"
+          "m": "So the surface shortened the slide",
+          "note": "the puck changed too"
         }
       ],
       "right": [
         {
-          "m": "Rubber on concrete: 72 cm. Rubber on carpet: 20 cm",
+          "m": "Rubber on tile: 72 cm. Rubber on carpet: 20 cm",
           "note": "only the surface differs"
         },
         {
@@ -57,10 +57,10 @@
       ],
       "example": {
         "lines": [
-          "Experiment 1 changes: drop height",
+          "Experiment 1 changes: spring pull",
           "Experiment 2 changes: surface",
-          "Experiment 3 changes: ball",
-          "Rubber, 100 cm, wood appears in 2 and 3: 60 cm both times"
+          "Experiment 3 changes: puck",
+          "Rubber, 10 cm pull, wood appears in 2 and 3: 60 cm both times"
         ]
       }
     },
@@ -82,24 +82,24 @@
       "label": "Worked example",
       "title": "What did each experiment change?",
       "setup": {
-        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how high balls bounce. Experiment 1: a rubber ball was dropped onto concrete from 50, 100 and 150 cm. Experiment 2: the rubber ball was dropped from 100 cm onto concrete, wood and carpet. Experiment 3: rubber, plastic and foam balls were dropped from 100 cm onto wood. Each table gives the average bounce height."
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how far a puck slides after a spring launcher pushes it. Experiment 1: a rubber puck was launched across tile with the spring pulled back 5, 10 and 15 cm. Experiment 2: the rubber puck was launched with a 10 cm pull across tile, wood and carpet. Experiment 3: rubber, plastic and foam pucks were launched with a 10 cm pull across wood. Each table gives the average slide distance."
       },
       "steps": [
         {
           "t": "Experiment 1.",
-          "m": "Changes drop height; rubber ball, concrete"
+          "m": "Changes spring pull; rubber puck, tile"
         },
         {
           "t": "Experiment 2.",
-          "m": "Changes surface; rubber ball, 100 cm"
+          "m": "Changes surface; rubber puck, 10 cm pull"
         },
         {
           "t": "Experiment 3.",
-          "m": "Changes the ball; 100 cm, wood"
+          "m": "Changes the puck; 10 cm pull, wood"
         },
         {
           "t": "So Experiment 2 differs from Experiment 1 in what was changed.",
-          "m": "Surface instead of drop height"
+          "m": "Surface instead of spring pull"
         }
       ]
     },
@@ -111,72 +111,72 @@
         "table": {
           "headers": [
             "Experiment",
-            "Ball",
-            "Drop height (cm)",
+            "Puck",
+            "Spring pull (cm)",
             "Surface",
-            "Bounce height (cm)"
+            "Slide distance (cm)"
           ],
           "rows": [
             [
               "1",
               "Rubber",
-              "50",
-              "Concrete",
+              "5",
+              "Tile",
               "36"
             ],
             [
               "1",
               "Rubber",
-              "100",
-              "Concrete",
+              "10",
+              "Tile",
               "72"
             ],
             [
               "1",
               "Rubber",
-              "150",
-              "Concrete",
+              "15",
+              "Tile",
               "108"
             ],
             [
               "2",
               "Rubber",
-              "100",
-              "Concrete",
+              "10",
+              "Tile",
               "72"
             ],
             [
               "2",
               "Rubber",
-              "100",
+              "10",
               "Wood",
               "60"
             ],
             [
               "2",
               "Rubber",
-              "100",
+              "10",
               "Carpet",
               "20"
             ],
             [
               "3",
               "Rubber",
-              "100",
+              "10",
               "Wood",
               "60"
             ],
             [
               "3",
               "Plastic",
-              "100",
+              "10",
               "Wood",
               "44"
             ],
             [
               "3",
               "Foam",
-              "100",
+              "10",
               "Wood",
               "15"
             ]
@@ -190,19 +190,19 @@
           "m": "Compare every variable"
         },
         {
-          "t": "Experiment 2: rubber, 100 cm, wood.",
+          "t": "Experiment 2: rubber, 10 cm pull, wood.",
           "m": "60 cm"
         },
         {
-          "t": "Experiment 3: rubber, 100 cm, wood.",
+          "t": "Experiment 3: rubber, 10 cm pull, wood.",
           "m": "60 cm"
         },
         {
-          "t": "Same ball, height and surface.",
+          "t": "Same puck, pull and surface.",
           "m": "The results match, a good sign the data is consistent"
         },
         {
-          "t": "Also: rubber, 100 cm, concrete is in Experiments 1 and 2.",
+          "t": "Also: rubber, 10 cm pull, tile is in Experiments 1 and 2.",
           "m": "72 cm both times"
         }
       ]
@@ -215,8 +215,8 @@
       "video_id": "ACT-SCI-U02-S04-WALK-01",
       "minutes": 3,
       "steps": [
-        "Rubber, 100 cm, wood is in Experiments 2 and 3.",
-        "It bounced 60 cm both times.",
+        "Rubber, 10 cm pull, wood is in Experiments 2 and 3.",
+        "It slid 60 cm both times.",
         "Repeated trials that match show the experiments are consistent."
       ]
     },
@@ -285,88 +285,88 @@
       "est_seconds": 30,
       "prompt": "How did Experiment 2 differ from Experiment 1?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how high balls bounce. Experiment 1: a rubber ball was dropped onto concrete from 50, 100 and 150 cm. Experiment 2: the rubber ball was dropped from 100 cm onto concrete, wood and carpet. Experiment 3: rubber, plastic and foam balls were dropped from 100 cm onto wood. Each table gives the average bounce height.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how far a puck slides after a spring launcher pushes it. Experiment 1: a rubber puck was launched across tile with the spring pulled back 5, 10 and 15 cm. Experiment 2: the rubber puck was launched with a 10 cm pull across tile, wood and carpet. Experiment 3: rubber, plastic and foam pucks were launched with a 10 cm pull across wood. Each table gives the average slide distance.",
       "table": {
         "headers": [
           "Experiment",
-          "Ball",
-          "Drop height (cm)",
+          "Puck",
+          "Spring pull (cm)",
           "Surface",
-          "Bounce height (cm)"
+          "Slide distance (cm)"
         ],
         "rows": [
           [
             "1",
             "Rubber",
-            "50",
-            "Concrete",
+            "5",
+            "Tile",
             "36"
           ],
           [
             "1",
             "Rubber",
-            "100",
-            "Concrete",
+            "10",
+            "Tile",
             "72"
           ],
           [
             "1",
             "Rubber",
-            "150",
-            "Concrete",
+            "15",
+            "Tile",
             "108"
           ],
           [
             "2",
             "Rubber",
-            "100",
-            "Concrete",
+            "10",
+            "Tile",
             "72"
           ],
           [
             "2",
             "Rubber",
-            "100",
+            "10",
             "Wood",
             "60"
           ],
           [
             "2",
             "Rubber",
-            "100",
+            "10",
             "Carpet",
             "20"
           ],
           [
             "3",
             "Rubber",
-            "100",
+            "10",
             "Wood",
             "60"
           ],
           [
             "3",
             "Plastic",
-            "100",
+            "10",
             "Wood",
             "44"
           ],
           [
             "3",
             "Foam",
-            "100",
+            "10",
             "Wood",
             "15"
           ]
         ],
         "caption": "Tables 1 to 3"
       },
-      "explanation": "Experiment 1 changed the drop height on concrete. Experiment 2 kept 100 cm and changed the surface.",
+      "explanation": "Experiment 1 changed the spring pull on tile. Experiment 2 kept a 10 cm pull and changed the surface.",
       "choices": [
-        "In Experiment 2 the drop height changed and the surface stayed the same.",
-        "In Experiment 2 the ball changed and the surface stayed the same.",
-        "In Experiment 2 the surface and the ball both changed.",
-        "In Experiment 2 the surface changed and the drop height stayed the same."
+        "In Experiment 2 the spring pull changed and the surface stayed the same.",
+        "In Experiment 2 the puck changed and the surface stayed the same.",
+        "In Experiment 2 the surface and the puck both changed.",
+        "In Experiment 2 the surface changed and the spring pull stayed the same."
       ],
       "answer": 3,
       "trap_codes": {
@@ -377,7 +377,7 @@
       "feedback": {
         "0": "That describes Experiment 1.",
         "1": "That describes Experiment 3.",
-        "2": "Experiment 2 used only the rubber ball."
+        "2": "Experiment 2 used only the rubber puck."
       }
     },
     {
@@ -390,8 +390,8 @@
       "est_seconds": 35,
       "prompt": "Match each experiment to the variable it changed.",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how high balls bounce. Experiment 1: a rubber ball was dropped onto concrete from 50, 100 and 150 cm. Experiment 2: the rubber ball was dropped from 100 cm onto concrete, wood and carpet. Experiment 3: rubber, plastic and foam balls were dropped from 100 cm onto wood. Each table gives the average bounce height.",
-      "explanation": "Experiment 1 changed the height, Experiment 2 the surface and Experiment 3 the kind of ball. No experiment changed the room temperature.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how far a puck slides after a spring launcher pushes it. Experiment 1: a rubber puck was launched across tile with the spring pulled back 5, 10 and 15 cm. Experiment 2: the rubber puck was launched with a 10 cm pull across tile, wood and carpet. Experiment 3: rubber, plastic and foam pucks were launched with a 10 cm pull across wood. Each table gives the average slide distance.",
+      "explanation": "Experiment 1 changed the spring pull, Experiment 2 the surface and Experiment 3 the kind of puck. No experiment changed the room temperature.",
       "data": {
         "left": [
           "Experiment 1",
@@ -401,8 +401,8 @@
         "right": [
           "Surface",
           "Room temperature",
-          "Ball material",
-          "Drop height"
+          "Puck material",
+          "Spring pull"
         ]
       },
       "key": {
@@ -431,85 +431,85 @@
       "kind": "spr",
       "difficulty": 2,
       "est_seconds": 30,
-      "prompt": "The rubber ball dropped from 100 cm onto wood was tested in both Experiments 2 and 3. What bounce height, in cm, did it give?",
+      "prompt": "The rubber puck launched with a 10 cm pull across wood was tested in both Experiments 2 and 3. What slide distance, in cm, did it give?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how high balls bounce. Experiment 1: a rubber ball was dropped onto concrete from 50, 100 and 150 cm. Experiment 2: the rubber ball was dropped from 100 cm onto concrete, wood and carpet. Experiment 3: rubber, plastic and foam balls were dropped from 100 cm onto wood. Each table gives the average bounce height.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how far a puck slides after a spring launcher pushes it. Experiment 1: a rubber puck was launched across tile with the spring pulled back 5, 10 and 15 cm. Experiment 2: the rubber puck was launched with a 10 cm pull across tile, wood and carpet. Experiment 3: rubber, plastic and foam pucks were launched with a 10 cm pull across wood. Each table gives the average slide distance.",
       "table": {
         "headers": [
           "Experiment",
-          "Ball",
-          "Drop height (cm)",
+          "Puck",
+          "Spring pull (cm)",
           "Surface",
-          "Bounce height (cm)"
+          "Slide distance (cm)"
         ],
         "rows": [
           [
             "1",
             "Rubber",
-            "50",
-            "Concrete",
+            "5",
+            "Tile",
             "36"
           ],
           [
             "1",
             "Rubber",
-            "100",
-            "Concrete",
+            "10",
+            "Tile",
             "72"
           ],
           [
             "1",
             "Rubber",
-            "150",
-            "Concrete",
+            "15",
+            "Tile",
             "108"
           ],
           [
             "2",
             "Rubber",
-            "100",
-            "Concrete",
+            "10",
+            "Tile",
             "72"
           ],
           [
             "2",
             "Rubber",
-            "100",
+            "10",
             "Wood",
             "60"
           ],
           [
             "2",
             "Rubber",
-            "100",
+            "10",
             "Carpet",
             "20"
           ],
           [
             "3",
             "Rubber",
-            "100",
+            "10",
             "Wood",
             "60"
           ],
           [
             "3",
             "Plastic",
-            "100",
+            "10",
             "Wood",
             "44"
           ],
           [
             "3",
             "Foam",
-            "100",
+            "10",
             "Wood",
             "15"
           ]
         ],
         "caption": "Tables 1 to 3"
       },
-      "explanation": "Both experiments list rubber, 100 cm, wood at 60 cm.",
+      "explanation": "Both experiments list rubber, 10 cm pull, wood at 60 cm.",
       "spr_answers": [
         "60"
       ]
@@ -524,88 +524,88 @@
       "est_seconds": 40,
       "prompt": "Which two trials, taken together, show the effect of the surface alone?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how high balls bounce. Experiment 1: a rubber ball was dropped onto concrete from 50, 100 and 150 cm. Experiment 2: the rubber ball was dropped from 100 cm onto concrete, wood and carpet. Experiment 3: rubber, plastic and foam balls were dropped from 100 cm onto wood. Each table gives the average bounce height.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how far a puck slides after a spring launcher pushes it. Experiment 1: a rubber puck was launched across tile with the spring pulled back 5, 10 and 15 cm. Experiment 2: the rubber puck was launched with a 10 cm pull across tile, wood and carpet. Experiment 3: rubber, plastic and foam pucks were launched with a 10 cm pull across wood. Each table gives the average slide distance.",
       "table": {
         "headers": [
           "Experiment",
-          "Ball",
-          "Drop height (cm)",
+          "Puck",
+          "Spring pull (cm)",
           "Surface",
-          "Bounce height (cm)"
+          "Slide distance (cm)"
         ],
         "rows": [
           [
             "1",
             "Rubber",
-            "50",
-            "Concrete",
+            "5",
+            "Tile",
             "36"
           ],
           [
             "1",
             "Rubber",
-            "100",
-            "Concrete",
+            "10",
+            "Tile",
             "72"
           ],
           [
             "1",
             "Rubber",
-            "150",
-            "Concrete",
+            "15",
+            "Tile",
             "108"
           ],
           [
             "2",
             "Rubber",
-            "100",
-            "Concrete",
+            "10",
+            "Tile",
             "72"
           ],
           [
             "2",
             "Rubber",
-            "100",
+            "10",
             "Wood",
             "60"
           ],
           [
             "2",
             "Rubber",
-            "100",
+            "10",
             "Carpet",
             "20"
           ],
           [
             "3",
             "Rubber",
-            "100",
+            "10",
             "Wood",
             "60"
           ],
           [
             "3",
             "Plastic",
-            "100",
+            "10",
             "Wood",
             "44"
           ],
           [
             "3",
             "Foam",
-            "100",
+            "10",
             "Wood",
             "15"
           ]
         ],
         "caption": "Tables 1 to 3"
       },
-      "explanation": "Rubber ball, 100 cm, with concrete versus carpet: the surface is the only difference.",
+      "explanation": "Rubber puck, 10 cm pull, with tile versus carpet: the surface is the only difference.",
       "choices": [
-        "Rubber on concrete from 100 cm and foam on wood from 100 cm",
-        "Rubber on concrete from 100 cm and rubber on carpet from 100 cm",
-        "Rubber on concrete from 50 cm and from 150 cm",
-        "Plastic on wood and foam on wood, both from 100 cm"
+        "Rubber on tile with a 10 cm pull and foam on wood with a 10 cm pull",
+        "Rubber on tile with a 10 cm pull and rubber on carpet with a 10 cm pull",
+        "Rubber on tile with a 5 cm pull and with a 15 cm pull",
+        "Plastic on wood and foam on wood, both with a 10 cm pull"
       ],
       "answer": 1,
       "trap_codes": {
@@ -614,9 +614,9 @@
         "3": "control_confusion"
       },
       "feedback": {
-        "0": "The ball differs as well as the surface.",
-        "2": "Those differ only in drop height.",
-        "3": "Those differ only in the ball."
+        "0": "The puck differs as well as the surface.",
+        "2": "Those differ only in spring pull.",
+        "3": "Those differ only in the puck."
       }
     },
     {
@@ -627,89 +627,89 @@
       "kind": "mcq",
       "difficulty": 4,
       "est_seconds": 50,
-      "prompt": "Which change lowered the bounce height by more centimeters?",
+      "prompt": "Which change shortened the slide distance by more centimeters?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how high balls bounce. Experiment 1: a rubber ball was dropped onto concrete from 50, 100 and 150 cm. Experiment 2: the rubber ball was dropped from 100 cm onto concrete, wood and carpet. Experiment 3: rubber, plastic and foam balls were dropped from 100 cm onto wood. Each table gives the average bounce height.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how far a puck slides after a spring launcher pushes it. Experiment 1: a rubber puck was launched across tile with the spring pulled back 5, 10 and 15 cm. Experiment 2: the rubber puck was launched with a 10 cm pull across tile, wood and carpet. Experiment 3: rubber, plastic and foam pucks were launched with a 10 cm pull across wood. Each table gives the average slide distance.",
       "table": {
         "headers": [
           "Experiment",
-          "Ball",
-          "Drop height (cm)",
+          "Puck",
+          "Spring pull (cm)",
           "Surface",
-          "Bounce height (cm)"
+          "Slide distance (cm)"
         ],
         "rows": [
           [
             "1",
             "Rubber",
-            "50",
-            "Concrete",
+            "5",
+            "Tile",
             "36"
           ],
           [
             "1",
             "Rubber",
-            "100",
-            "Concrete",
+            "10",
+            "Tile",
             "72"
           ],
           [
             "1",
             "Rubber",
-            "150",
-            "Concrete",
+            "15",
+            "Tile",
             "108"
           ],
           [
             "2",
             "Rubber",
-            "100",
-            "Concrete",
+            "10",
+            "Tile",
             "72"
           ],
           [
             "2",
             "Rubber",
-            "100",
+            "10",
             "Wood",
             "60"
           ],
           [
             "2",
             "Rubber",
-            "100",
+            "10",
             "Carpet",
             "20"
           ],
           [
             "3",
             "Rubber",
-            "100",
+            "10",
             "Wood",
             "60"
           ],
           [
             "3",
             "Plastic",
-            "100",
+            "10",
             "Wood",
             "44"
           ],
           [
             "3",
             "Foam",
-            "100",
+            "10",
             "Wood",
             "15"
           ]
         ],
         "caption": "Tables 1 to 3"
       },
-      "explanation": "Concrete to carpet: 72 - 20 = 52 cm. Rubber to foam: 60 - 15 = 45 cm. The surface change lowered it more.",
+      "explanation": "Tile to carpet: 72 - 20 = 52 cm. Rubber to foam: 60 - 15 = 45 cm. The surface change shortened it more.",
       "choices": [
-        "Changing the ball from rubber to foam, on wood from 100 cm",
-        "Both changes lowered it by the same amount",
-        "Changing the surface from concrete to carpet, with the rubber ball from 100 cm",
+        "Changing the puck from rubber to foam, on wood with a 10 cm pull",
+        "Both changes shortened it by the same amount",
+        "Changing the surface from tile to carpet, for the rubber puck with a 10 cm pull",
         "Neither; both changes raised it"
       ],
       "answer": 2,
@@ -719,98 +719,98 @@
         "3": "misread_trend"
       },
       "feedback": {
-        "0": "Foam gave the lowest bounce, 15 cm, but the drop was 60 - 15 = 45 cm.",
-        "1": "The drops were 45 cm and 52 cm.",
-        "3": "Both bounce heights went down."
+        "0": "Foam gave the shortest slide, 15 cm, but the change was 60 - 15 = 45 cm.",
+        "1": "The changes were 45 cm and 52 cm.",
+        "3": "Both slide distances went down."
       }
     },
     {
       "skill_id": "ACT-SCI-U02-S04",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u02-s04-mastery-height",
+      "slug": "act-sci-u02-s04-mastery-pull",
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 35,
-      "prompt": "In which experiments was the drop height held constant?",
+      "prompt": "In which experiments was the spring pull held constant?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how high balls bounce. Experiment 1: a rubber ball was dropped onto concrete from 50, 100 and 150 cm. Experiment 2: the rubber ball was dropped from 100 cm onto concrete, wood and carpet. Experiment 3: rubber, plastic and foam balls were dropped from 100 cm onto wood. Each table gives the average bounce height.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how far a puck slides after a spring launcher pushes it. Experiment 1: a rubber puck was launched across tile with the spring pulled back 5, 10 and 15 cm. Experiment 2: the rubber puck was launched with a 10 cm pull across tile, wood and carpet. Experiment 3: rubber, plastic and foam pucks were launched with a 10 cm pull across wood. Each table gives the average slide distance.",
       "table": {
         "headers": [
           "Experiment",
-          "Ball",
-          "Drop height (cm)",
+          "Puck",
+          "Spring pull (cm)",
           "Surface",
-          "Bounce height (cm)"
+          "Slide distance (cm)"
         ],
         "rows": [
           [
             "1",
             "Rubber",
-            "50",
-            "Concrete",
+            "5",
+            "Tile",
             "36"
           ],
           [
             "1",
             "Rubber",
-            "100",
-            "Concrete",
+            "10",
+            "Tile",
             "72"
           ],
           [
             "1",
             "Rubber",
-            "150",
-            "Concrete",
+            "15",
+            "Tile",
             "108"
           ],
           [
             "2",
             "Rubber",
-            "100",
-            "Concrete",
+            "10",
+            "Tile",
             "72"
           ],
           [
             "2",
             "Rubber",
-            "100",
+            "10",
             "Wood",
             "60"
           ],
           [
             "2",
             "Rubber",
-            "100",
+            "10",
             "Carpet",
             "20"
           ],
           [
             "3",
             "Rubber",
-            "100",
+            "10",
             "Wood",
             "60"
           ],
           [
             "3",
             "Plastic",
-            "100",
+            "10",
             "Wood",
             "44"
           ],
           [
             "3",
             "Foam",
-            "100",
+            "10",
             "Wood",
             "15"
           ]
         ],
         "caption": "Tables 1 to 3"
       },
-      "explanation": "Experiments 2 and 3 used 100 cm for every trial. Experiment 1 used 50, 100 and 150 cm.",
+      "explanation": "Experiments 2 and 3 used a 10 cm pull for every trial. Experiment 1 used 5, 10 and 15 cm pulls.",
       "choices": [
         "2 and 3 only",
         "1 and 2 only",
@@ -824,9 +824,9 @@
         "3": "control_confusion"
       },
       "feedback": {
-        "1": "Experiment 1 changed the drop height.",
-        "2": "Experiment 1 changed the drop height.",
-        "3": "Experiment 1 changed the drop height."
+        "1": "Experiment 1 changed the spring pull.",
+        "2": "Experiment 1 changed the spring pull.",
+        "3": "Experiment 1 changed the spring pull."
       }
     },
     {
@@ -837,87 +837,87 @@
       "kind": "mcq",
       "difficulty": 4,
       "est_seconds": 50,
-      "prompt": "If the rubber ball were dropped onto wood from 150 cm, its bounce height would most likely be:",
+      "prompt": "If the rubber puck were launched across wood with a 15 cm pull, its slide distance would most likely be:",
       "secondary_skill_ids": [
         "ACT-SCI-U02-S05"
       ],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how high balls bounce. Experiment 1: a rubber ball was dropped onto concrete from 50, 100 and 150 cm. Experiment 2: the rubber ball was dropped from 100 cm onto concrete, wood and carpet. Experiment 3: rubber, plastic and foam balls were dropped from 100 cm onto wood. Each table gives the average bounce height.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how far a puck slides after a spring launcher pushes it. Experiment 1: a rubber puck was launched across tile with the spring pulled back 5, 10 and 15 cm. Experiment 2: the rubber puck was launched with a 10 cm pull across tile, wood and carpet. Experiment 3: rubber, plastic and foam pucks were launched with a 10 cm pull across wood. Each table gives the average slide distance.",
       "table": {
         "headers": [
           "Experiment",
-          "Ball",
-          "Drop height (cm)",
+          "Puck",
+          "Spring pull (cm)",
           "Surface",
-          "Bounce height (cm)"
+          "Slide distance (cm)"
         ],
         "rows": [
           [
             "1",
             "Rubber",
-            "50",
-            "Concrete",
+            "5",
+            "Tile",
             "36"
           ],
           [
             "1",
             "Rubber",
-            "100",
-            "Concrete",
+            "10",
+            "Tile",
             "72"
           ],
           [
             "1",
             "Rubber",
-            "150",
-            "Concrete",
+            "15",
+            "Tile",
             "108"
           ],
           [
             "2",
             "Rubber",
-            "100",
-            "Concrete",
+            "10",
+            "Tile",
             "72"
           ],
           [
             "2",
             "Rubber",
-            "100",
+            "10",
             "Wood",
             "60"
           ],
           [
             "2",
             "Rubber",
-            "100",
+            "10",
             "Carpet",
             "20"
           ],
           [
             "3",
             "Rubber",
-            "100",
+            "10",
             "Wood",
             "60"
           ],
           [
             "3",
             "Plastic",
-            "100",
+            "10",
             "Wood",
             "44"
           ],
           [
             "3",
             "Foam",
-            "100",
+            "10",
             "Wood",
             "15"
           ]
         ],
         "caption": "Tables 1 to 3"
       },
-      "explanation": "From 150 cm it should beat wood's 60 cm at 100 cm (Experiment 1: higher drops bounce higher), but stay under concrete's 108 cm (Experiment 2: wood is lower than concrete).",
+      "explanation": "With a 15 cm pull it should beat wood's 60 cm with a 10 cm pull (Experiment 1: longer pulls slide farther), but stay under tile's 108 cm (Experiment 2: pucks slide less on wood than on tile).",
       "choices": [
         "less than 60 cm",
         "exactly 108 cm",
@@ -931,9 +931,9 @@
         "3": "misread_trend"
       },
       "feedback": {
-        "0": "A higher drop gives a higher bounce, and from 100 cm it was already 60 cm.",
-        "1": "108 cm was on concrete. Wood bounced lower than concrete.",
-        "3": "Wood bounces lower than concrete, so it should be below 108 cm."
+        "0": "A longer pull gives a longer slide, and with a 10 cm pull it was already 60 cm.",
+        "1": "108 cm was on tile. Wood slid less than tile.",
+        "3": "Wood slides less than tile, so it should be below 108 cm."
       }
     },
     {
@@ -944,90 +944,90 @@
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 40,
-      "prompt": "A student compared the plastic ball on wood (44 cm) with the rubber ball on concrete (72 cm) and concluded that plastic bounces lower than rubber. Why is this comparison flawed?",
+      "prompt": "A student compared the plastic puck on wood (44 cm) with the rubber puck on tile (72 cm) and concluded that plastic slides less than rubber. Why is this comparison flawed?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how high balls bounce. Experiment 1: a rubber ball was dropped onto concrete from 50, 100 and 150 cm. Experiment 2: the rubber ball was dropped from 100 cm onto concrete, wood and carpet. Experiment 3: rubber, plastic and foam balls were dropped from 100 cm onto wood. Each table gives the average bounce height.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students studied how far a puck slides after a spring launcher pushes it. Experiment 1: a rubber puck was launched across tile with the spring pulled back 5, 10 and 15 cm. Experiment 2: the rubber puck was launched with a 10 cm pull across tile, wood and carpet. Experiment 3: rubber, plastic and foam pucks were launched with a 10 cm pull across wood. Each table gives the average slide distance.",
       "table": {
         "headers": [
           "Experiment",
-          "Ball",
-          "Drop height (cm)",
+          "Puck",
+          "Spring pull (cm)",
           "Surface",
-          "Bounce height (cm)"
+          "Slide distance (cm)"
         ],
         "rows": [
           [
             "1",
             "Rubber",
-            "50",
-            "Concrete",
+            "5",
+            "Tile",
             "36"
           ],
           [
             "1",
             "Rubber",
-            "100",
-            "Concrete",
+            "10",
+            "Tile",
             "72"
           ],
           [
             "1",
             "Rubber",
-            "150",
-            "Concrete",
+            "15",
+            "Tile",
             "108"
           ],
           [
             "2",
             "Rubber",
-            "100",
-            "Concrete",
+            "10",
+            "Tile",
             "72"
           ],
           [
             "2",
             "Rubber",
-            "100",
+            "10",
             "Wood",
             "60"
           ],
           [
             "2",
             "Rubber",
-            "100",
+            "10",
             "Carpet",
             "20"
           ],
           [
             "3",
             "Rubber",
-            "100",
+            "10",
             "Wood",
             "60"
           ],
           [
             "3",
             "Plastic",
-            "100",
+            "10",
             "Wood",
             "44"
           ],
           [
             "3",
             "Foam",
-            "100",
+            "10",
             "Wood",
             "15"
           ]
         ],
         "caption": "Tables 1 to 3"
       },
-      "explanation": "Both the ball and the surface differ, so the gap can't be pinned on the ball. Compare plastic and rubber on wood instead: 44 and 60 cm.",
+      "explanation": "Both the puck and the surface differ, so the gap can't be pinned on the puck. Compare plastic and rubber on wood instead: 44 and 60 cm.",
       "choices": [
-        "The drop height differed.",
-        "The plastic ball bounced higher.",
-        "The surface differed as well as the ball.",
-        "The rubber ball was tested only once."
+        "The spring pull differed.",
+        "The plastic puck slid farther.",
+        "The surface differed as well as the puck.",
+        "The rubber puck was tested only once."
       ],
       "answer": 2,
       "trap_codes": {
@@ -1036,9 +1036,9 @@
         "3": "partial_data"
       },
       "feedback": {
-        "0": "Both trials were from 100 cm.",
-        "1": "44 cm is lower than 72 cm.",
-        "3": "The rubber ball was tested in all three experiments."
+        "0": "Both trials were with a 10 cm pull.",
+        "1": "44 cm is shorter than 72 cm.",
+        "3": "The rubber puck was tested in all three experiments."
       }
     }
   ],

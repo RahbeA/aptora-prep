@@ -24,16 +24,16 @@
       "wrong": [
         {
           "m": "Changed variable: volume of water",
-          "note": "it's mentioned, but every beaker held 200 mL"
+          "note": "it's mentioned, but every cup got 200 mL"
         }
       ],
       "right": [
         {
-          "m": "Changed variable: water temperature",
-          "note": "10°C, 25°C, 40°C, 55°C"
+          "m": "Changed variable: number of holes",
+          "note": "1, 2, 3, 4"
         },
         {
-          "m": "Measured: time to dissolve"
+          "m": "Measured: time to drain"
         }
       ],
       "bad": 0,
@@ -54,10 +54,10 @@
       ],
       "example": {
         "lines": [
-          "Purpose: how temperature affects dissolving time",
-          "Changed: water temperature",
-          "Measured: time to dissolve",
-          "Same: 200 mL water, 1 tablet",
+          "Purpose: how the number of holes affects draining time",
+          "Changed: number of holes",
+          "Measured: time to drain",
+          "Same: 200 mL water, identical cups, same pin",
           "Repeated: 3 trials, averaged"
         ]
       }
@@ -80,7 +80,7 @@
       "label": "Worked example",
       "title": "Purpose and measurement.",
       "setup": {
-        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student studied how water temperature affects how fast an antacid tablet dissolves. She filled 4 beakers with 200 mL of water at 10°C, 25°C, 40°C and 55°C. She dropped 1 tablet into each beaker and timed how long it took to dissolve completely. She did 3 trials at each temperature and averaged the times."
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student studied how the number of holes in a cup's bottom affects how fast the cup drains. She used 4 identical paper cups and poked 1, 2, 3 or 4 holes in the bottom of each with the same pin. She poured 200 mL of water into each cup and timed how long it took to drain completely. She did 3 trials with each cup and averaged the times."
       },
       "steps": [
         {
@@ -88,16 +88,16 @@
           "m": "Read the first sentence"
         },
         {
-          "t": "What changed between beakers?",
-          "m": "Water temperature"
+          "t": "What changed between cups?",
+          "m": "The number of holes"
         },
         {
           "t": "What was recorded?",
-          "m": "Time for the tablet to dissolve"
+          "m": "Time for the cup to drain"
         },
         {
           "t": "Purpose.",
-          "m": "To find how water temperature affects dissolving time"
+          "m": "To find how the number of holes affects draining time"
         }
       ]
     },
@@ -106,16 +106,16 @@
       "label": "Worked example",
       "title": "Why repeat the trials?",
       "setup": {
-        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student studied how water temperature affects how fast an antacid tablet dissolves. She filled 4 beakers with 200 mL of water at 10°C, 25°C, 40°C and 55°C. She dropped 1 tablet into each beaker and timed how long it took to dissolve completely. She did 3 trials at each temperature and averaged the times."
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student studied how the number of holes in a cup's bottom affects how fast the cup drains. She used 4 identical paper cups and poked 1, 2, 3 or 4 holes in the bottom of each with the same pin. She poured 200 mL of water into each cup and timed how long it took to drain completely. She did 3 trials with each cup and averaged the times."
       },
       "steps": [
         {
-          "t": "Question: why did she do 3 trials at each temperature and average them?",
+          "t": "Question: why did she do 3 trials with each cup and average them?",
           "m": "Think about one trial alone"
         },
         {
           "t": "One trial can be off by chance.",
-          "m": "A slow start of the timer, a bubble on the tablet"
+          "m": "A slow start of the timer, a spill while pouring"
         },
         {
           "t": "Averaging 3 trials evens out those chance errors.",
@@ -135,8 +135,8 @@
       "video_id": "ACT-SCI-U02-S01-WALK-01",
       "minutes": 3,
       "steps": [
-        "Every beaker held 200 mL and got 1 tablet; only the temperature differed.",
-        "The time to dissolve was measured 3 times at each temperature.",
+        "Every cup got 200 mL of water and holes from the same pin; only the number of holes differed.",
+        "The time to drain was measured 3 times for each cup.",
         "Averaging the trials makes the result less affected by one bad trial."
       ]
     },
@@ -179,17 +179,17 @@
             {
               "t": "Changed",
               "d": "what differs between trials on purpose",
-              "ex": "ramp angle"
+              "ex": "straw length"
             },
             {
               "t": "Measured",
               "d": "the result recorded each trial",
-              "ex": "distance rolled"
+              "ex": "pitch"
             },
             {
               "t": "Kept the same",
               "d": "everything else",
-              "ex": "same marble, same release point"
+              "ex": "identical straws, blown the same way"
             },
             {
               "t": "Trials",
@@ -211,38 +211,38 @@
       "est_seconds": 30,
       "prompt": "What was the main purpose of the experiment?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student studied how water temperature affects how fast an antacid tablet dissolves. She filled 4 beakers with 200 mL of water at 10°C, 25°C, 40°C and 55°C. She dropped 1 tablet into each beaker and timed how long it took to dissolve completely. She did 3 trials at each temperature and averaged the times.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student studied how the number of holes in a cup's bottom affects how fast the cup drains. She used 4 identical paper cups and poked 1, 2, 3 or 4 holes in the bottom of each with the same pin. She poured 200 mL of water into each cup and timed how long it took to drain completely. She did 3 trials with each cup and averaged the times.",
       "table": {
         "headers": [
-          "Water temperature (°C)",
-          "Average time to dissolve (s)"
+          "Holes in the cup",
+          "Average time to drain (s)"
         ],
         "rows": [
           [
-            "10",
+            "1",
             "92"
           ],
           [
-            "25",
-            "61"
+            "2",
+            "47"
           ],
           [
-            "40",
-            "38"
+            "3",
+            "31"
           ],
           [
-            "55",
+            "4",
             "24"
           ]
         ],
         "caption": "Table 1"
       },
-      "explanation": "Only water temperature changed between beakers, and the time to dissolve was measured.",
+      "explanation": "Only the number of holes changed between cups, and the time to drain was measured.",
       "choices": [
-        "To find how the volume of water affects the time a tablet takes to dissolve",
-        "To find how water temperature affects the time a tablet takes to dissolve",
-        "To find how the number of tablets affects water temperature",
-        "To find which brand of tablet dissolves fastest"
+        "To find how the volume of water affects the time a cup takes to drain",
+        "To find how the number of holes in a cup affects the time it takes to drain",
+        "To find how the size of the pin affects the volume of water",
+        "To find which brand of cup drains fastest"
       ],
       "answer": 1,
       "trap_codes": {
@@ -251,9 +251,9 @@
         "3": "control_confusion"
       },
       "feedback": {
-        "0": "Every beaker held 200 mL. Volume didn't change.",
-        "2": "Each beaker got 1 tablet, and temperature was set, not measured.",
-        "3": "Only one kind of tablet was used."
+        "0": "Every cup got 200 mL. Volume didn't change.",
+        "2": "The same pin made every hole, and the volume was set at 200 mL, not measured.",
+        "3": "The cups were identical, so only one kind of cup was used."
       }
     },
     {
@@ -264,16 +264,16 @@
       "kind": "order",
       "difficulty": 1,
       "est_seconds": 40,
-      "prompt": "Put the steps of one trial in the order the student did them.",
+      "prompt": "Put the student's steps for one cup in the order she did them.",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student studied how water temperature affects how fast an antacid tablet dissolves. She filled 4 beakers with 200 mL of water at 10°C, 25°C, 40°C and 55°C. She dropped 1 tablet into each beaker and timed how long it took to dissolve completely. She did 3 trials at each temperature and averaged the times.",
-      "explanation": "The water at the right temperature goes in first. Then the tablet is dropped and the timer started, the timer stops when the tablet is gone, and after 3 trials the times are averaged.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student studied how the number of holes in a cup's bottom affects how fast the cup drains. She used 4 identical paper cups and poked 1, 2, 3 or 4 holes in the bottom of each with the same pin. She poured 200 mL of water into each cup and timed how long it took to drain completely. She did 3 trials with each cup and averaged the times.",
+      "explanation": "The holes are made first. Then the water is poured in and the timer started, the timer stops when the cup is empty, and after 3 trials the times are averaged.",
       "data": {
         "items": [
-          "Stop the timer when the tablet is completely gone",
-          "Average the 3 times for that temperature",
-          "Pour 200 mL of water at the trial's temperature into a beaker",
-          "Drop 1 tablet into the beaker and start the timer"
+          "Stop the timer when the cup is empty",
+          "Average the 3 times for that cup",
+          "Poke the cup's holes in its bottom with the pin",
+          "Pour 200 mL of water into the cup and start the timer for a trial"
         ]
       },
       "key": {
@@ -296,14 +296,14 @@
       "prompt": "Tap the sentence that tells how the result was measured.",
       "secondary_skill_ids": [],
       "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)",
-      "explanation": "The measured variable is the time to dissolve, and sentence 3 says she timed how long each tablet took. Sentence 2 sets up the changed variable.",
+      "explanation": "The measured variable is the time to drain, and sentence 3 says she timed how long each cup took. Sentence 2 sets up the changed variable.",
       "data": {
         "prompt": "Which sentence describes how the measured variable was found?",
         "sentences": [
-          "A student studied how water temperature affects how fast an antacid tablet dissolves.",
-          "She filled 4 beakers with 200 mL of water at 10°C, 25°C, 40°C and 55°C.",
-          "She dropped 1 tablet into each beaker and timed how long it took to dissolve completely.",
-          "She did 3 trials at each temperature and averaged the times."
+          "A student studied how the number of holes in a cup's bottom affects how fast the cup drains.",
+          "She used 4 identical paper cups and poked 1, 2, 3 or 4 holes in the bottom of each with the same pin.",
+          "She poured 200 mL of water into each cup and timed how long it took to drain completely.",
+          "She did 3 trials with each cup and averaged the times."
         ]
       },
       "key": {
@@ -323,38 +323,38 @@
       "est_seconds": 35,
       "prompt": "In each trial, the students measured:",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the angle of a ramp affects how far a marble rolls across the floor after leaving the ramp. They used a 1 m ramp set to 10°, 20°, 30° and 40°. At each angle they released the same 20 g marble from the top of the ramp and measured the distance from the end of the ramp to where the marble stopped. They did 5 trials at each angle and recorded the average.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the length of a drinking straw affects the pitch of the sound made by blowing across its open end. They cut identical straws to 5, 10, 15 and 20 cm and plugged the bottom of each one. One student blew across every straw in the same way, and a phone app measured the pitch in hertz (Hz). They did 5 trials with each straw and recorded the average.",
       "table": {
         "headers": [
-          "Ramp angle (°)",
-          "Average distance rolled (cm)"
+          "Straw length (cm)",
+          "Average pitch (Hz)"
         ],
         "rows": [
           [
+            "5",
+            "1,720"
+          ],
+          [
             "10",
-            "85"
+            "860"
+          ],
+          [
+            "15",
+            "575"
           ],
           [
             "20",
-            "160"
-          ],
-          [
-            "30",
-            "220"
-          ],
-          [
-            "40",
-            "255"
+            "430"
           ]
         ],
         "caption": "Table 1"
       },
-      "explanation": "The angle was set, the marble and ramp stayed the same, and the result recorded was the distance rolled.",
+      "explanation": "The length was set, the straws and blowing stayed the same, and the result recorded was the pitch.",
       "choices": [
-        "the angle of the ramp",
-        "the mass of the marble",
-        "the length of the ramp",
-        "the distance the marble rolled after leaving the ramp"
+        "the length of the straw",
+        "the width of the straw",
+        "the way the straw was blown",
+        "the pitch of the sound"
       ],
       "answer": 3,
       "trap_codes": {
@@ -363,9 +363,9 @@
         "2": "control_confusion"
       },
       "feedback": {
-        "0": "The angle was set by the students; it's the changed variable.",
-        "1": "The marble was the same 20 g marble every time.",
-        "2": "The ramp was always 1 m long."
+        "0": "The length was set by the students; it's the changed variable.",
+        "1": "The straws were identical, so the width was the same every time.",
+        "2": "Every straw was blown across in the same way."
       }
     },
     {
@@ -376,40 +376,40 @@
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 40,
-      "prompt": "Why did the students release the marble from the top of the ramp in every trial?",
+      "prompt": "Why did one student blow across every straw in the same way?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the angle of a ramp affects how far a marble rolls across the floor after leaving the ramp. They used a 1 m ramp set to 10°, 20°, 30° and 40°. At each angle they released the same 20 g marble from the top of the ramp and measured the distance from the end of the ramp to where the marble stopped. They did 5 trials at each angle and recorded the average.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the length of a drinking straw affects the pitch of the sound made by blowing across its open end. They cut identical straws to 5, 10, 15 and 20 cm and plugged the bottom of each one. One student blew across every straw in the same way, and a phone app measured the pitch in hertz (Hz). They did 5 trials with each straw and recorded the average.",
       "table": {
         "headers": [
-          "Ramp angle (°)",
-          "Average distance rolled (cm)"
+          "Straw length (cm)",
+          "Average pitch (Hz)"
         ],
         "rows": [
           [
+            "5",
+            "1,720"
+          ],
+          [
             "10",
-            "85"
+            "860"
+          ],
+          [
+            "15",
+            "575"
           ],
           [
             "20",
-            "160"
-          ],
-          [
-            "30",
-            "220"
-          ],
-          [
-            "40",
-            "255"
+            "430"
           ]
         ],
         "caption": "Table 1"
       },
-      "explanation": "Starting from the same spot keeps the starting point from explaining any difference in distance.",
+      "explanation": "Blowing the same way keeps the way the sound was made from explaining any difference in pitch.",
       "choices": [
-        "So that the ramp angle would change between trials",
-        "So that the starting point wouldn't differ between trials",
-        "So that the marble's mass would increase",
-        "So that the distance rolled would be the same in every trial"
+        "So that the straw length would change between trials",
+        "So that the way the sound was made wouldn't differ between trials",
+        "So that the straws would get longer",
+        "So that the pitch would be the same in every trial"
       ],
       "answer": 1,
       "trap_codes": {
@@ -418,9 +418,9 @@
         "3": "control_confusion"
       },
       "feedback": {
-        "0": "The angle was changed on purpose by setting the ramp, not by where the marble started.",
-        "2": "Where the marble starts doesn't change its mass.",
-        "3": "The distance is the result; it's supposed to change with the angle."
+        "0": "The length was changed on purpose by cutting the straws, not by how they were blown.",
+        "2": "How a straw is blown doesn't change its length.",
+        "3": "The pitch is the result; it's supposed to change with the length."
       }
     },
     {
@@ -433,33 +433,33 @@
       "est_seconds": 30,
       "prompt": "How many trials did the students do in all?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the angle of a ramp affects how far a marble rolls across the floor after leaving the ramp. They used a 1 m ramp set to 10°, 20°, 30° and 40°. At each angle they released the same 20 g marble from the top of the ramp and measured the distance from the end of the ramp to where the marble stopped. They did 5 trials at each angle and recorded the average.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the length of a drinking straw affects the pitch of the sound made by blowing across its open end. They cut identical straws to 5, 10, 15 and 20 cm and plugged the bottom of each one. One student blew across every straw in the same way, and a phone app measured the pitch in hertz (Hz). They did 5 trials with each straw and recorded the average.",
       "table": {
         "headers": [
-          "Ramp angle (°)",
-          "Average distance rolled (cm)"
+          "Straw length (cm)",
+          "Average pitch (Hz)"
         ],
         "rows": [
           [
+            "5",
+            "1,720"
+          ],
+          [
             "10",
-            "85"
+            "860"
+          ],
+          [
+            "15",
+            "575"
           ],
           [
             "20",
-            "160"
-          ],
-          [
-            "30",
-            "220"
-          ],
-          [
-            "40",
-            "255"
+            "430"
           ]
         ],
         "caption": "Table 1"
       },
-      "explanation": "4 angles × 5 trials at each angle = 20 trials.",
+      "explanation": "4 straw lengths × 5 trials with each straw = 20 trials.",
       "spr_answers": [
         "20"
       ]
@@ -474,38 +474,38 @@
       "est_seconds": 35,
       "prompt": "The experiment was designed to answer which question?",
       "secondary_skill_ids": [],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the angle of a ramp affects how far a marble rolls across the floor after leaving the ramp. They used a 1 m ramp set to 10°, 20°, 30° and 40°. At each angle they released the same 20 g marble from the top of the ramp and measured the distance from the end of the ramp to where the marble stopped. They did 5 trials at each angle and recorded the average.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the length of a drinking straw affects the pitch of the sound made by blowing across its open end. They cut identical straws to 5, 10, 15 and 20 cm and plugged the bottom of each one. One student blew across every straw in the same way, and a phone app measured the pitch in hertz (Hz). They did 5 trials with each straw and recorded the average.",
       "table": {
         "headers": [
-          "Ramp angle (°)",
-          "Average distance rolled (cm)"
+          "Straw length (cm)",
+          "Average pitch (Hz)"
         ],
         "rows": [
           [
+            "5",
+            "1,720"
+          ],
+          [
             "10",
-            "85"
+            "860"
+          ],
+          [
+            "15",
+            "575"
           ],
           [
             "20",
-            "160"
-          ],
-          [
-            "30",
-            "220"
-          ],
-          [
-            "40",
-            "255"
+            "430"
           ]
         ],
         "caption": "Table 1"
       },
-      "explanation": "The angle was changed and the distance was measured, so the question is how angle affects distance.",
+      "explanation": "The length was changed and the pitch was measured, so the question is how length affects pitch.",
       "choices": [
-        "How does the angle of a ramp affect how far a marble rolls after leaving it?",
-        "How does a marble's mass affect how far it rolls?",
-        "How does the distance a marble rolls affect the angle of the ramp?",
-        "How does the floor surface affect how far a marble rolls?"
+        "How does the length of a straw affect the pitch made by blowing across it?",
+        "How does the width of a straw affect the pitch it makes?",
+        "How does the pitch of a sound affect the length of a straw?",
+        "How does blowing harder affect the pitch a straw makes?"
       ],
       "answer": 0,
       "trap_codes": {
@@ -514,9 +514,9 @@
         "3": "control_confusion"
       },
       "feedback": {
-        "1": "The same 20 g marble was used every time.",
-        "2": "That's backward: the angle was changed, and the distance was the result.",
-        "3": "The floor was the same in every trial."
+        "1": "The straws were identical, so the width never changed.",
+        "2": "That's backward: the length was changed, and the pitch was the result.",
+        "3": "Every straw was blown in the same way."
       }
     },
     {
@@ -527,42 +527,42 @@
       "kind": "mcq",
       "difficulty": 4,
       "est_seconds": 45,
-      "prompt": "Suppose the students compared a 40 g marble at 40° with the 20 g marble at 10°. Why would this be a poor test of the angle's effect?",
+      "prompt": "Suppose the students compared a wide 20 cm straw with one of the original 5 cm straws. Why would this be a poor test of the length's effect?",
       "secondary_skill_ids": [
         "ACT-SCI-U02-S04"
       ],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the angle of a ramp affects how far a marble rolls across the floor after leaving the ramp. They used a 1 m ramp set to 10°, 20°, 30° and 40°. At each angle they released the same 20 g marble from the top of the ramp and measured the distance from the end of the ramp to where the marble stopped. They did 5 trials at each angle and recorded the average.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Students tested how the length of a drinking straw affects the pitch of the sound made by blowing across its open end. They cut identical straws to 5, 10, 15 and 20 cm and plugged the bottom of each one. One student blew across every straw in the same way, and a phone app measured the pitch in hertz (Hz). They did 5 trials with each straw and recorded the average.",
       "table": {
         "headers": [
-          "Ramp angle (°)",
-          "Average distance rolled (cm)"
+          "Straw length (cm)",
+          "Average pitch (Hz)"
         ],
         "rows": [
           [
+            "5",
+            "1,720"
+          ],
+          [
             "10",
-            "85"
+            "860"
+          ],
+          [
+            "15",
+            "575"
           ],
           [
             "20",
-            "160"
-          ],
-          [
-            "30",
-            "220"
-          ],
-          [
-            "40",
-            "255"
+            "430"
           ]
         ],
         "caption": "Table 1"
       },
-      "explanation": "With both the angle and the mass changed, a difference in distance can't be pinned on the angle alone.",
+      "explanation": "With both the length and the width changed, a difference in pitch can't be pinned on the length alone.",
       "choices": [
-        "The ramp angle would be the same in both trials.",
-        "Only the marble's mass would differ.",
-        "Both the ramp angle and the marble's mass would differ.",
-        "The 40° trial was done only 5 times."
+        "The straw length would be the same in both trials.",
+        "Only the straw width would differ.",
+        "Both the straw length and the straw width would differ.",
+        "The 20 cm straw was tested only 5 times."
       ],
       "answer": 2,
       "trap_codes": {
@@ -571,9 +571,9 @@
         "3": "partial_data"
       },
       "feedback": {
-        "0": "The angles are different: 40° and 10°.",
-        "1": "The angle differs too.",
-        "3": "Every angle had 5 trials, so the trial count is the same."
+        "0": "The lengths are different: 20 cm and 5 cm.",
+        "1": "The length differs too.",
+        "3": "Every straw had 5 trials, so the trial count is the same."
       }
     }
   ],
@@ -593,7 +593,7 @@
     {
       "front": "Counting trials",
       "back": "Number of settings × trials at each setting",
-      "example": "4 angles × 5 trials = 20"
+      "example": "4 lengths × 5 trials = 20"
     }
   ]
 }
