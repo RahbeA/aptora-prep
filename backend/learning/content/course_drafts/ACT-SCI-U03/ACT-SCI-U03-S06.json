@@ -22,8 +22,8 @@
       "kind": "trap",
       "label": "Trap spotlight",
       "title": "The best number isn't always the best design.",
-      "code": "fails_constraint",
-      "body": "Engineering questions give a goal and some limits (constraints). The trap is picking the design with the most impressive result and missing that it breaks a limit.",
+      "code": "ignores_constraint",
+      "body": "An engineering question may give a goal and some limits (constraints). The trap is picking the design with the most impressive result and missing that it breaks a limit.",
       "wrong": [
         {
           "m": "Goal: keep milk cold. Limit: cost under $10."
@@ -305,8 +305,8 @@
       "answer": 3,
       "trap_codes": {
         "0": "misread_data",
-        "1": "fails_constraint",
-        "2": "fails_constraint"
+        "1": "ignores_constraint",
+        "2": "ignores_constraint"
       },
       "feedback": {
         "0": "J meets both limits, but M removes more sediment (91% vs 88%).",
@@ -378,8 +378,7 @@
             2,
             2
           ]
-        ],
-        "trap": "fails_constraint"
+        ]
       }
     },
     {
@@ -454,8 +453,8 @@
       "answer": 1,
       "trap_codes": {
         "0": "misread_data",
-        "2": "fails_constraint",
-        "3": "fails_constraint"
+        "2": "ignores_constraint",
+        "3": "ignores_constraint"
       },
       "feedback": {
         "0": "Box 1 meets both limits, but Box 2 is colder (10°C vs 14°C).",
@@ -700,7 +699,7 @@
       "answer": 2,
       "trap_codes": {
         "0": "partial_data",
-        "1": "fails_constraint",
+        "1": "ignores_constraint",
         "3": "misread_data"
       },
       "feedback": {
@@ -783,9 +782,9 @@
       ],
       "answer": 3,
       "trap_codes": {
-        "0": "control_confusion",
-        "1": "control_confusion",
-        "2": "control_confusion"
+        "0": "confounded_comparison",
+        "1": "confounded_comparison",
+        "2": "confounded_comparison"
       },
       "feedback": {
         "0": "Box 3's walls are 3 cm, so thickness changes too.",
@@ -808,7 +807,7 @@
       "back": "Improving one feature makes another worse"
     },
     {
-      "front": "Most common slip?",
+      "front": "A common slip?",
       "back": "Picking the best result even though it breaks a limit"
     }
   ]

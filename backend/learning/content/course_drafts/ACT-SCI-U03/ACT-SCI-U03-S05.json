@@ -257,7 +257,7 @@
       ],
       "answer": 3,
       "trap_codes": {
-        "0": "claim_beyond_data",
+        "0": "misread_data",
         "1": "wrong_viewpoint",
         "2": "misread_data"
       },
@@ -304,7 +304,7 @@
       "difficulty": 3,
       "est_seconds": 45,
       "prompt": "Seeds are kept at 2°C in darkness for 45 days, then moved to a warm, dark room. Which hypothesis predicts that they will sprout?",
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nSeeds of the bog star, a wildflower, sprout only after certain conditions are met. Two hypotheses are proposed.\n\nHypothesis 1: The seeds sprout only after being kept below 5°C for at least 30 days in a row (a cold period). Light has no effect.\n\nHypothesis 2: The seeds sprout only after receiving at least 12 hours of light in total. Cold has no effect.",
+      "passage": "(This passage describes a made-up study written for practice. The people, the species and the results are invented.)\n\nSeeds of the veltry, a wildflower, sprout only after certain conditions are met. Two hypotheses are proposed.\n\nHypothesis 1: The seeds sprout only after being kept below 5°C for at least 30 days in a row (a cold period). Light has no effect.\n\nHypothesis 2: The seeds sprout only after receiving at least 12 hours of light in total. Cold has no effect.",
       "explanation": "45 days at 2°C meets the cold period (below 5°C for 30 days or more), so Hypothesis 1 predicts sprouting. With no light, Hypothesis 2 doesn't.",
       "choices": [
         "Hypothesis 1 only",
@@ -336,7 +336,7 @@
       "secondary_skill_ids": [
         "ACT-SCI-U03-S04"
       ],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nSeeds of the bog star, a wildflower, sprout only after certain conditions are met. Two hypotheses are proposed.\n\nHypothesis 1: The seeds sprout only after being kept below 5°C for at least 30 days in a row (a cold period). Light has no effect.\n\nHypothesis 2: The seeds sprout only after receiving at least 12 hours of light in total. Cold has no effect.",
+      "passage": "(This passage describes a made-up study written for practice. The people, the species and the results are invented.)\n\nSeeds of the veltry, a wildflower, sprout only after certain conditions are met. Two hypotheses are proposed.\n\nHypothesis 1: The seeds sprout only after being kept below 5°C for at least 30 days in a row (a cold period). Light has no effect.\n\nHypothesis 2: The seeds sprout only after receiving at least 12 hours of light in total. Cold has no effect.",
       "explanation": "35 cold days meets Hypothesis 1 (at least 30), and 15 hours of light meets Hypothesis 2 (at least 12).",
       "choices": [
         "40 days at 3°C in darkness",
@@ -368,8 +368,8 @@
       "secondary_skill_ids": [
         "ACT-SCI-U02-S06"
       ],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nSeeds of the bog star, a wildflower, sprout only after certain conditions are met. Two hypotheses are proposed.\n\nHypothesis 1: The seeds sprout only after being kept below 5°C for at least 30 days in a row (a cold period). Light has no effect.\n\nHypothesis 2: The seeds sprout only after receiving at least 12 hours of light in total. Cold has no effect.",
-      "explanation": "In choice D the hypotheses predict opposite results for each group, so whichever group sprouts shows which hypothesis fits.",
+      "passage": "(This passage describes a made-up study written for practice. The people, the species and the results are invented.)\n\nSeeds of the veltry, a wildflower, sprout only after certain conditions are met. Two hypotheses are proposed.\n\nHypothesis 1: The seeds sprout only after being kept below 5°C for at least 30 days in a row (a cold period). Light has no effect.\n\nHypothesis 2: The seeds sprout only after receiving at least 12 hours of light in total. Cold has no effect.",
+      "explanation": "In the two-group experiment the hypotheses predict opposite results for each group, so whichever group sprouts shows which hypothesis fits.",
       "choices": [
         "Give all seeds 40 cold days and then 20 hours of light.",
         "Keep all seeds at 3°C in darkness for 10 days.",
@@ -378,9 +378,9 @@
       ],
       "answer": 3,
       "trap_codes": {
-        "0": "irrelevant_finding",
-        "1": "irrelevant_finding",
-        "2": "irrelevant_finding"
+        "0": "same_prediction_test",
+        "1": "same_prediction_test",
+        "2": "same_prediction_test"
       },
       "feedback": {
         "0": "Both hypotheses predict sprouting, so the result can't tell them apart.",
@@ -397,7 +397,7 @@
       "difficulty": 3,
       "est_seconds": 45,
       "prompt": "Seeds given 20 hours of light at 22°C, with no cold period, sprouted. This result is consistent with:",
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nSeeds of the bog star, a wildflower, sprout only after certain conditions are met. Two hypotheses are proposed.\n\nHypothesis 1: The seeds sprout only after being kept below 5°C for at least 30 days in a row (a cold period). Light has no effect.\n\nHypothesis 2: The seeds sprout only after receiving at least 12 hours of light in total. Cold has no effect.",
+      "passage": "(This passage describes a made-up study written for practice. The people, the species and the results are invented.)\n\nSeeds of the veltry, a wildflower, sprout only after certain conditions are met. Two hypotheses are proposed.\n\nHypothesis 1: The seeds sprout only after being kept below 5°C for at least 30 days in a row (a cold period). Light has no effect.\n\nHypothesis 2: The seeds sprout only after receiving at least 12 hours of light in total. Cold has no effect.",
       "explanation": "20 hours of light meets Hypothesis 2. With no cold period, Hypothesis 1 predicted no sprouting, so the result fits Hypothesis 2 only.",
       "choices": [
         "Hypothesis 1 only",
@@ -426,7 +426,7 @@
       "difficulty": 4,
       "est_seconds": 50,
       "prompt": "Seeds get 3 hours of light each day. According to Hypothesis 2, after how many days of this treatment can they first sprout?",
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nSeeds of the bog star, a wildflower, sprout only after certain conditions are met. Two hypotheses are proposed.\n\nHypothesis 1: The seeds sprout only after being kept below 5°C for at least 30 days in a row (a cold period). Light has no effect.\n\nHypothesis 2: The seeds sprout only after receiving at least 12 hours of light in total. Cold has no effect.",
+      "passage": "(This passage describes a made-up study written for practice. The people, the species and the results are invented.)\n\nSeeds of the veltry, a wildflower, sprout only after certain conditions are met. Two hypotheses are proposed.\n\nHypothesis 1: The seeds sprout only after being kept below 5°C for at least 30 days in a row (a cold period). Light has no effect.\n\nHypothesis 2: The seeds sprout only after receiving at least 12 hours of light in total. Cold has no effect.",
       "explanation": "Hypothesis 2 needs 12 hours of light in total. At 3 hours a day, 12 ÷ 3 = 4 days.",
       "choices": [
         "3 days",
