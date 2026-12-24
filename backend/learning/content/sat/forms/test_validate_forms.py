@@ -1,6 +1,6 @@
 """Tests for validate_forms.py: the S99 fixture, copied out to full module length, passes; each rule catches a
 broken copy; and the checked-in forms pass (this runs inside the Django suite, so CI covers it).
-python3 -I -m unittest backend/learning/content/sat/forms/test_validate_forms.py"""
+python3 -I backend/learning/content/sat/forms/test_validate_forms.py"""
 import contextlib
 import copy
 import io
@@ -83,7 +83,7 @@ class FormCase(unittest.TestCase):
             (self.tmp / F / "solutions" / f"{name}.json").write_text(json.dumps(solutions_for(data)), encoding="utf-8")
 
     def errors(self):
-        f = vf.Forms(self.tmp)
+        f = vf.Forms(self.tmp, fixture=True)
         f.run()
         return f.errors
 
@@ -104,12 +104,20 @@ class Fixture(FormCase):
 
     def test_cli(self):
         with contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(vf.main(["--root", str(self.tmp)]), 0)
+            self.assertEqual(vf.main(["--root", str(self.tmp), "--fixture"]), 0)
+            self.assertEqual(vf.main(["--root", str(self.tmp)]), 1)  # S99 is not a real form code
             self.save("math", self.fixture("math"))
-            self.assertEqual(vf.main(["--root", str(self.tmp)]), 1)
+            self.assertEqual(vf.main(["--root", str(self.tmp), "--fixture"]), 1)
 
     def test_fixture_is_not_a_real_form(self):
         self.assertNotIn(F, vf.Forms().forms())
+
+    def test_form_codes(self):
+        shutil.copytree(self.tmp / F, self.tmp / "S21")
+        f = vf.Forms(self.tmp)
+        f.run()
+        self.assertIn("S21: form codes are S01 to S20", f.errors)
+        self.assertIn("S99: form codes are S01 to S20", f.errors)
 
 
 class Rules(FormCase):
@@ -133,7 +141,14 @@ class Rules(FormCase):
 
     def test_routing(self):
         self.mutate("math", lambda d: d["routing"].update(hard_if_score_at_least=23))
-        self.assertCaught("hard_if_score_at_least must be a number of right answers, 1 to 22")
+        self.assertCaught("hard_if_score_at_least must be 9 to 17 right answers")
+        for n, ok in ((8, False), (9, True), (17, True), (18, False)):
+            self.mutate("math", lambda d: d["routing"].update(hard_if_score_at_least=n))
+            self.assertEqual(not any("math.json: routing.hard" in e for e in self.errors()), ok, n)
+        for n, ok in ((10, False), (11, True), (21, True), (22, False)):
+            self.mutate("reading_writing", lambda d: d["routing"].update(hard_if_score_at_least=n))
+            self.assertEqual(not any("reading_writing.json: routing.hard" in e for e in self.errors()), ok, n)
+        self.mutate("math", lambda d: d["routing"].update(hard_if_score_at_least=12))
         self.mutate("math", lambda d: d["routing"].update(hard_if_score_at_least=12, easy="M2H"))
         self.assertCaught("routing must go after M1 to M2E")
 
@@ -192,6 +207,85 @@ class Rules(FormCase):
         self.assertCaught(f"{F}-M1-02", "spr_answers must list")
         self.assertCaught(f"{F}-M1-02", "common_wrong '5'", "unknown trap code")
         self.assertCaught(f"{F}-M1-02", "choices: null and answer: null")
+
+    def spr(self, d, module=0):
+        return next(it for it in d["modules"][module]["items"] if it["type"] == "spr")
+
+    def spr_errors(self, answers, common_wrong=None):
+        """Errors on the first SPR question of M1 with these accepted answers."""
+        def set_answers(d):
+            it = self.spr(d)
+            it["spr_answers"] = answers
+            it["common_wrong"] = common_wrong or {}
+        self.mutate("math", set_answers)
+        sid = self.spr(self.load("math"))["id"]
+        return [e for e in self.errors() if sid in e]
+
+    def test_spr_answer_box(self):
+        # Bluebook: 5 characters for a positive answer, 6 for a negative one (the sign counts).
+        for ok in (["15"], ["12345"], ["-12345"], ["35/2", "17.5"], [".5"], ["-3/4"], ["100/3"], ["0.125"]):
+            self.assertEqual(self.spr_errors(ok), [], ok)
+        for bad in (["123456"], ["-123456"], ["1/1024"], ["0.6667"], ["-1/1024"]):
+            self.assertTrue(any("doesn't fit the answer box" in e for e in self.spr_errors(bad)), bad)
+
+    def test_spr_zero_denominator(self):
+        self.assertTrue(any("divides by zero" in e for e in self.spr_errors(["3/0"])))
+        self.assertTrue(any("divides by zero" in e for e in self.spr_errors(["3/00"])))
+
+    def test_spr_exact_value_only(self):
+        errs = self.spr_errors(["2/3", ".6667"])
+        self.assertTrue(any("'.6667' is '2/3' cut short" in e for e in errs), errs)
+        self.assertTrue(any("'0.666' is '2/3' cut short" in e for e in self.spr_errors(["2/3", "0.666"])))
+        self.assertEqual(self.spr_errors(["2/3"]), [])
+        self.assertEqual(self.spr_errors(["5/4", "1.25"]), [])
+
+    def test_common_wrong_is_not_a_right_answer(self):
+        for wrong in ("15", "15.0", "30/2"):
+            errs = self.spr_errors(["15"], {wrong: "wrong_quantity"})
+            self.assertTrue(any(f"common_wrong {wrong!r} is an accepted answer" in e for e in errs), (wrong, errs))
+        errs = self.spr_errors(["2/3"], {".6667": "partial_step"})
+        self.assertTrue(any("common_wrong '.6667' is an accepted answer" in e for e in errs), errs)
+        self.assertEqual(self.spr_errors(["2/3"], {".67": "wrong_quantity"}), [])
+
+    def test_box_decimals(self):
+        from fractions import Fraction
+        self.assertEqual(vf.box_decimals(Fraction(2, 3)), {".6666", ".6667", "0.666", "0.667"})
+        self.assertEqual(vf.box_decimals(Fraction(-2, 3)), {"-.6666", "-.6667", "-0.666", "-0.667"})
+        self.assertEqual(vf.box_decimals(Fraction(35, 3)), {"11.66", "11.67"})
+        self.assertEqual(vf.box_decimals(Fraction(35, 2)), set())
+
+    def test_skill_matches_section(self):
+        def broken(d):
+            d["modules"][0]["items"][0]["skill"] = "lin.one_var"
+        self.mutate("reading_writing", broken)
+        self.assertCaught(f"{F}-RW1-01", "skill 'lin.one_var' belongs to the other section")
+        self.mutate("math", lambda d: d["modules"][0]["items"][0].update(skill="craft.words_in_context"))
+        self.assertCaught(f"{F}-M1-01", "skill 'craft.words_in_context' belongs to the other section")
+
+    def test_secondary_skills_are_sat_or_both(self):
+        self.mutate("math", lambda d: d["modules"][0]["items"][0].update(secondary_skill_ids=["ACT-MATH-U01-S01"]))
+        self.assertCaught(f"{F}-M1-01", "must be SAT or BOTH skills, not ACT only")
+
+    def test_duplicate_choices(self):
+        def broken(d):
+            ch = d["modules"][0]["items"][0]["choices"]
+            ch[1] = " " + ch[0].upper() + " "
+        self.mutate("math", broken)
+        self.assertCaught(f"{F}-M1-01", "two choices are the same")
+
+    def test_passage_must_be_a_string(self):
+        self.mutate("reading_writing", lambda d: d["modules"][0]["items"][0].update(passage=[f"{F}-RW1-P01"]))
+        self.assertCaught(f"{F}-RW1-01", "passage must be one passage ID")
+        self.mutate("math", lambda d: d["modules"][0]["items"][0].update(passage=["x"]))
+        self.assertCaught(f"{F}-M1-01", "passage must be one passage ID")
+
+    def test_passage_source(self):
+        self.mutate("reading_writing", lambda d: d["modules"][0]["passages"][0].update(source="  "))
+        self.assertCaught("RW1 passage 1", "passage source is empty")
+
+    def test_section_notes_have_no_dashes(self):
+        self.mutate("math", lambda d: d.update(notes="Draft—checked once."))
+        self.assertCaught(f"{F}/math.json", "an em dash outside test text")
 
     def test_spr_is_math_only(self):
         def broken(d):
@@ -260,6 +354,21 @@ class Scoring(FormCase):
         self.mutate(broken)
         self.assertCaught("math", "harder tier never scores below the easier tier")
 
+    def test_easier_tier_tops_out_below_800(self):
+        self.mutate(lambda d: d["sections"]["math"]["raw_to_scale"]["easier"].__setitem__(-1, 800))
+        self.assertCaught("math", "easier tier's top score must be below 800")
+
+    def test_tiers_differ(self):
+        def same(d):
+            t = d["sections"]["reading_writing"]["raw_to_scale"]
+            t["easier"] = list(t["harder"])
+        self.mutate(same)
+        self.assertCaught("reading_writing", "easier and harder tables are the same")
+
+    def test_method_has_no_dashes(self):
+        self.mutate(lambda d: d.update(method="A base curve—shifted per form."))
+        self.assertCaught("scoring.json", "an em dash in method")
+
     def test_perfect_harder_is_800(self):
         self.mutate(lambda d: d["sections"]["reading_writing"]["raw_to_scale"]["harder"].__setitem__(-1, 790))
         self.assertCaught("perfect raw score on the harder tier must score 800")
@@ -281,11 +390,11 @@ class Solutions(FormCase):
         self.assertCaught(f"{F}-RW1-01", "is not the question's current key")
 
     def test_agree_needs_matching_answers(self):
-        self.mutate("math", lambda d: d["questions"][1]["solver_b"].update(answer="13"))
+        self.mutate("math", lambda d: d["questions"][1]["solver_b"].update(answer="16"))
         self.assertCaught(f"{F}-M1-02", "agree is true but")
 
     def test_spr_answers_compare_as_numbers(self):
-        self.mutate("math", lambda d: d["questions"][1]["solver_b"].update(answer="12.0"))
+        self.mutate("math", lambda d: d["questions"][1]["solver_b"].update(answer="15.0"))
         self.assertEqual(self.errors(), [])
 
     def test_disagreement_needs_notes_and_resolved_shape(self):
@@ -296,6 +405,22 @@ class Solutions(FormCase):
         self.mutate("reading_writing", broken)
         self.assertCaught(f"{F}-RW1-01", "a disagreement needs notes")
         self.assertCaught(f"{F}-RW1-01", "resolved must be {by, note}")
+
+    def test_solver_work_is_independent(self):
+        def copied(d):
+            d["questions"][0]["solver_b"]["work"] = "Same work, word for word."
+            d["questions"][0]["solver_a"]["work"] = "same work word for word"
+            d["questions"][1]["solver_a"]["work"] = "Distribute to get 3x minus 6 = 2x + 5, so x = 11."
+            d["questions"][1]["solver_b"]["work"] = "Distribute to get 3x minus 6 = 2x + 5 so x is 11."
+            d["questions"][2]["solver_a"]["work"] = "Rate first: 14 labels a minute."
+            d["questions"][2]["solver_b"]["work"] = "A proportion: 6/84 = m/210."
+        self.mutate("math", copied)
+        errs = [e for e in self.errors() if "solve independently" in e]
+        self.assertEqual(len(errs), 2, errs)
+
+    def test_solutions_have_no_dashes(self):
+        self.mutate("math", lambda d: d["questions"][0]["solver_a"].update(work="Distribute—then solve."))
+        self.assertCaught("solutions/math.json", "an em dash in solver work")
 
     def test_missing_file(self):
         (self.tmp / F / "solutions" / "math.json").unlink()
