@@ -34,8 +34,8 @@
   {
    "id": "ab-ACT-ENG-U04-S01-02",
    "skill_id": "ACT-ENG-U04-S01",
-   "right": "Our tour guide was patient, funny, and very knowledgeable.",
-   "wrong": "Our tour guide was patient, funny, and had a lot of knowledge.",
+   "right": "The new snow shovel is light, sturdy, and easy to store.",
+   "wrong": "The new snow shovel is light, sturdy, and it stores easily.",
    "key": "right",
    "solver_a": {
     "shown_as": {
@@ -43,9 +43,8 @@
      "B": "wrong"
     },
     "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
+    "why": "A lists three adjectives in parallel; B breaks the pattern by ending with a clause, 'it stores easily'.",
+    "flag": ""
    },
    "solver_b": {
     "shown_as": {
@@ -53,12 +52,11 @@
      "B": "wrong"
     },
     "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
+    "why": "All three items in the list are adjectives (light, sturdy, easy to store); B breaks the pattern with the clause 'it stores easily'.",
+    "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup with a course_drafts question); two fresh blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S01-03",
@@ -282,31 +280,29 @@
   {
    "id": "ab-ACT-ENG-U04-S02-03",
    "skill_id": "ACT-ENG-U04-S02",
-   "right": "On rainy Mondays, I always wish it were Saturday instead.",
-   "wrong": "On rainy Mondays, I always wish it was Saturday instead.",
+   "right": "Dev wishes his school were closer to the beach.",
+   "wrong": "Dev wishes his school was closer to the beach.",
    "key": "right",
    "solver_a": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
+    "picked": "B",
+    "why": "A wish about something untrue takes the subjunctive 'were', not 'was'.",
+    "flag": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
+    "picked": "B",
+    "why": "A wish contrary to fact takes the subjunctive 'were', not 'was'.",
+    "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup with a course_drafts question); two fresh blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S02-04",
@@ -848,60 +844,56 @@
   {
    "id": "ab-ACT-ENG-U04-S04-13",
    "skill_id": "ACT-ENG-U04-S04",
-   "right": "Priya wrote the poem, and she read it aloud at the assembly.",
-   "wrong": "Priya wrote the poem, and it was read aloud by her at the assembly.",
+   "right": "If one skips breakfast, one may feel tired by noon.",
+   "wrong": "If one skips breakfast, you may feel tired by noon.",
    "key": "right",
    "solver_a": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
+    "picked": "A",
+    "why": "The sentence starts with 'one', so it must keep 'one' instead of shifting to 'you'.",
+    "flag": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
+    "picked": "A",
+    "why": "The sentence starts with the third-person 'one', so it must keep 'one' rather than shifting to second-person 'you'.",
+    "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: new pair; two blind solvers."
+   "notes": "Round 3: new scene and a person shift in place of the voice shift (round 2 review: voice choice was style only); two fresh blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S04-14",
    "skill_id": "ACT-ENG-U04-S04",
-   "right": "Leo washed the dishes and dried them before bed.",
-   "wrong": "Leo washed the dishes, and they were dried by him before bed.",
+   "right": "Night nurses often sleep during the day, since they work until sunrise.",
+   "wrong": "Night nurses often sleep during the day, since you work until sunrise.",
    "key": "right",
    "solver_a": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
+    "picked": "B",
+    "why": "The subject is 'night nurses', so the third-person 'they' fits and the shift to 'you' does not.",
+    "flag": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
+    "picked": "B",
+    "why": "The pronoun must match the third-person plural antecedent 'night nurses', so 'they' is right and 'you' is a person shift.",
+    "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: new pair; two blind solvers."
+   "notes": "Round 3: new scene and a person shift in place of the voice shift (round 2 review: voice choice was style only); two fresh blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S05-01",
@@ -987,31 +979,29 @@
   {
    "id": "ab-ACT-ENG-U04-S05-04",
    "skill_id": "ACT-ENG-U04-S05",
-   "right": "Of all the runners in our club, Jun is the fastest at the mile.",
-   "wrong": "Of all the runners in our club, Jun is the faster at the mile.",
+   "right": "Of all the paint colors in the store, this blue is the brightest.",
+   "wrong": "Of all the paint colors in the store, this blue is the brighter.",
    "key": "right",
    "solver_a": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
+    "picked": "B",
+    "why": "With 'of all' the comparison covers more than two items, so it needs the superlative 'brightest'.",
+    "flag": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
+    "picked": "B",
+    "why": "'Of all the paint colors' compares more than two things, so it needs the superlative 'brightest'.",
+    "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup with a course_drafts question); two fresh blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S05-05",
@@ -1131,31 +1121,29 @@
   {
    "id": "ab-ACT-ENG-U04-S06-01",
    "skill_id": "ACT-ENG-U04-S06",
-   "right": "The kitten crept quietly across the floor toward the toy mouse.",
-   "wrong": "The kitten crept quiet across the floor toward the toy mouse.",
+   "right": "The waiter greeted each table warmly as the dinner rush began.",
+   "wrong": "The waiter greeted each table warm as the dinner rush began.",
    "key": "right",
    "solver_a": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
+    "picked": "A",
+    "why": "The adverb 'warmly' is needed to describe the verb 'greeted'; the adjective 'warm' is wrong there.",
+    "flag": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
+    "picked": "A",
+    "why": "The word modifies the verb 'greeted', so it needs the adverb 'warmly', not the adjective 'warm'.",
+    "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup with a course_drafts question); two fresh blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S06-02",
@@ -1930,7 +1918,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: For \"the boys,\" the reflexive is \"themselves,\" built like \"ourselves,\" never \"theirselves.\""
+    "work": "Writer: \"Themselves\" is the standard reflexive for \"the boys.\" \"Theirselves\" is not standard English."
    },
    "solver_b": {
     "shown_as": {
@@ -1943,7 +1931,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand. Round 3: why reworded; sentences unchanged.",
    "right": "The boys built the treehouse by themselves last spring.",
    "wrong": "The boys built the treehouse by theirselves last spring."
   },
@@ -2198,8 +2186,8 @@
   {
    "id": "ab-ACT-ENG-U04-S10-09",
    "skill_id": "ACT-ENG-U04-S10",
-   "right": "Leo argued with his brother until his brother finally walked away.",
-   "wrong": "Leo argued with his brother until he finally walked away.",
+   "right": "Nadia texted her sister while her sister was boarding the train.",
+   "wrong": "Nadia texted her sister while she was boarding the train.",
    "key": "right",
    "solver_a": {
     "shown_as": {
@@ -2207,9 +2195,8 @@
      "B": "wrong"
     },
     "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
+    "why": "In B, 'she' could mean Nadia or her sister; A names the sister, so the meaning is clear.",
+    "flag": ""
    },
    "solver_b": {
     "shown_as": {
@@ -2217,12 +2204,11 @@
      "B": "wrong"
     },
     "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
+    "why": "In B, 'she' could mean Nadia or her sister; A repeats the noun, so the reference is clear.",
+    "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup with a course_drafts question); two fresh blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S11-01",
@@ -3173,14 +3159,8 @@
    "wrong": "The pizza arrived an hour late but, it was still hot.",
    "key": "right",
    "solver_a": {
-    "shown_as": {
-     "A": "wrong",
-     "B": "right"
-    },
-    "picked": "B",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
+    "answer": "right",
+    "work": "Writer: Two full sentences joined by \"but\" take a comma in front of the \"but.\" A comma right after it splits \"but\" from its clause."
    },
    "solver_b": {
     "shown_as": {
@@ -3193,7 +3173,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten for originality (or new); two new blind solvers. First rewrite omitted the comma before a short 'but' clause (style-guide dependent); changed to a comma after 'but' and re-solved by two more blind solvers."
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers. First rewrite omitted the comma before a short 'but' clause (style-guide dependent); changed to a comma after 'but' and re-solved by two more blind solvers. Round 3: why reworded; sentences unchanged."
   },
   {
    "id": "ab-BOTH-ENG-U02-S05-04",
@@ -6402,31 +6382,29 @@
   {
    "id": "ab-BOTH-ENG-U06-S02-08",
    "skill_id": "BOTH-ENG-U06-S02",
-   "right": "The men's choir sang three songs at the spring concert.",
-   "wrong": "The mens' choir sang three songs at the spring concert.",
+   "right": "The oxen's heavy yokes hung on the barn wall.",
+   "wrong": "The oxens' heavy yokes hung on the barn wall.",
    "key": "right",
    "solver_a": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
+    "picked": "B",
+    "why": "'Oxen' is already plural and does not end in s, so its possessive is 'oxen's'; 'oxens' is not a word.",
+    "flag": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
+    "picked": "B",
+    "why": "'Oxen' is an irregular plural that doesn't end in s, so its possessive is 'oxen's'; 'oxens'' is not a word.",
+    "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup with a course_drafts question); two fresh blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U06-S02-09",
