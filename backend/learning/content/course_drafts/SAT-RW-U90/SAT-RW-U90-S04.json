@@ -1,0 +1,522 @@
+{
+  "slug": "sat-rw-bluebook-tools",
+  "title": "Bluebook tools",
+  "minutes": 12,
+  "status": "draft",
+  "unit_id": "SAT-RW-U90",
+  "skill_ids": [
+    "SAT-RW-U90-S04"
+  ],
+  "behaviors": [
+    "careless_errors",
+    "blanks_left",
+    "desmos_underused"
+  ],
+  "interactives": [
+    "new-test-day-checklist"
+  ],
+  "videos": [
+    "SAT-RW-U90-S04-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "A flag isn't an answer.",
+      "body": [
+        "**Mark for Review** flags a question so you can find it again. It doesn't answer it.",
+        "If you flag a question without choosing an answer and the timer reaches zero, Bluebook moves you on and that question stays blank."
+      ],
+      "example": {
+        "lines": [
+          "Flag, no answer: blank if time runs out",
+          "Best answer, then flag: answered, and you can still come back"
+        ]
+      },
+      "aside": "**Answer first, then flag.** Change it later if you have time."
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Know every tool before test day.",
+      "body": [
+        "Bluebook is the app you take the digital SAT in. These tools are built in.",
+        "A calculator is allowed on the whole Math section, and not on Reading and Writing. You can use Bluebook's Desmos calculator or your own approved handheld calculator.",
+        "Try every tool in Bluebook's Test Preview or a full-length practice test before test day, so nothing is new on the day."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Tool",
+            "What it does"
+          ],
+          "rows": [
+            [
+              "Timer",
+              "counts down the module; you can hide it, and you get an alert when 5 minutes remain"
+            ],
+            [
+              "Mark for Review",
+              "flags a question you want to come back to"
+            ],
+            [
+              "Question Menu",
+              "shows which questions you skipped or marked for review"
+            ],
+            [
+              "Option Eliminator",
+              "crosses out choices you think are wrong; you can undo it"
+            ],
+            [
+              "Annotate",
+              "highlights text in a question and lets you leave a note"
+            ],
+            [
+              "Desmos calculator",
+              "graphing and scientific modes, for the whole Math section"
+            ],
+            [
+              "Reference sheet",
+              "a list of common formulas, in the Math section"
+            ],
+            [
+              "Zoom and line reader",
+              "help you read the screen"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "SAT: Bluebook tools",
+      "provider": "mux",
+      "video_id": "SAT-RW-U90-S04-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Mark for Review flags a question; it doesn't answer it.",
+        "The Question Menu shows what you skipped or marked.",
+        "Option Eliminator crosses out choices, and you can undo it.",
+        "Annotate highlights text and holds a note.",
+        "Math: Desmos and the reference sheet. Reading and Writing: no calculator."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Pick the tool.",
+      "setup": {
+        "lines": [
+          "Which Bluebook tool fits each moment?",
+          "1. You're sure one choice is wrong.",
+          "2. You want to come back to question 14.",
+          "3. You can't remember a common geometry formula.",
+          "4. You want to see which questions you skipped."
+        ]
+      },
+      "steps": [
+        {
+          "t": "1. Rule it out.",
+          "m": "Option Eliminator"
+        },
+        {
+          "t": "2. Flag it, after choosing an answer.",
+          "m": "Mark for Review"
+        },
+        {
+          "t": "3. Look it up (Math only).",
+          "m": "Reference sheet"
+        },
+        {
+          "t": "4. See skipped and marked questions.",
+          "m": "Question Menu"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A slow question in module 1.",
+      "setup": {
+        "lines": [
+          "Reading and Writing module 1. Question 9 is eating your time, and 20 minutes remain."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Cross out what you can.",
+          "m": "Option Eliminator on choices you've ruled out"
+        },
+        {
+          "t": "Choose your best answer now.",
+          "m": "Never leave it blank"
+        },
+        {
+          "t": "Flag it.",
+          "m": "Mark for Review"
+        },
+        {
+          "t": "Keep going at your pace.",
+          "m": "Reach every question in the module"
+        },
+        {
+          "t": "At the end, open the Question Menu.",
+          "m": "Jump back to every marked question"
+        },
+        {
+          "t": "When the 5-minute alert comes, check for blanks.",
+          "m": "Every question needs an answer before zero"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s04-check-tool-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s04-check-calculator"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s04-check-slow-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s04-check-undo"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Bluebook tools check",
+      "skills": [
+        "SAT-RW-U90-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Bluebook tools",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Mark for Review",
+              "d": "flags a question; answer it first"
+            },
+            {
+              "t": "Question Menu",
+              "d": "shows skipped and marked questions"
+            },
+            {
+              "t": "Option Eliminator",
+              "d": "crosses out choices; you can undo it"
+            },
+            {
+              "t": "Annotate",
+              "d": "highlight text and leave a note"
+            },
+            {
+              "t": "Timer",
+              "d": "can be hidden; alert at 5 minutes left in the module"
+            },
+            {
+              "t": "Math only",
+              "d": "Desmos (graphing and scientific) and the reference sheet",
+              "ex": "or your own approved handheld calculator"
+            },
+            {
+              "t": "Practice",
+              "d": "Test Preview or a full-length practice test in Bluebook"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "SAT-RW-U90-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s04-check-tool-match",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 50,
+      "prompt": "Match each Bluebook tool to what it does.",
+      "data": {
+        "left": [
+          "Mark for Review",
+          "Option Eliminator",
+          "Question Menu",
+          "Annotate"
+        ],
+        "right": [
+          "Cross out choices you think are wrong",
+          "Highlight text and leave a note",
+          "Flag a question to come back to",
+          "See which questions you skipped or marked",
+          "Show the right answer"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "explanation": "Mark for Review flags a question, Option Eliminator crosses out choices, the Question Menu shows skipped and marked questions, and Annotate highlights text and holds a note. No tool shows the right answer."
+    },
+    {
+      "skill_id": "SAT-RW-U90-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s04-check-calculator",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "When can you use a calculator on the SAT?",
+      "choices": [
+        "Only on Reading and Writing",
+        "Throughout the Math section",
+        "Only in Math module 2",
+        "On both sections"
+      ],
+      "answer": 1,
+      "explanation": "A calculator is allowed on the whole Math section, either Bluebook's Desmos or your own approved handheld. It isn't allowed on Reading and Writing.",
+      "feedback": {
+        "0": "It's the reverse: no calculator on Reading and Writing.",
+        "2": "Desmos is there for the whole Math section, both modules.",
+        "3": "You may not use a calculator on the Reading and Writing section."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s04-check-slow-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Put the plan for a question that's taking too long in order.",
+      "data": {
+        "items": [
+          "Mark it for review, then move on to the next question",
+          "Cross out the choices you've ruled out",
+          "Choose your best answer from the choices that are left",
+          "Come back to it from the Question Menu at the end"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          2,
+          0,
+          3
+        ]
+      },
+      "explanation": "Rule out what you can, choose an answer so it's never blank, flag it, and come back from the Question Menu if time allows."
+    },
+    {
+      "skill_id": "SAT-RW-U90-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s04-check-undo",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "You crossed out a choice with the Option Eliminator, then realized it's the right answer. What can you do?",
+      "choices": [
+        "Undo the cross-out and choose it.",
+        "Nothing. Cross-outs are final.",
+        "Mark the question for review; Bluebook will fix it.",
+        "Raise your hand so the proctor can fix it."
+      ],
+      "answer": 0,
+      "explanation": "The Option Eliminator lets you cross out choices you think are wrong, and you can undo it.",
+      "feedback": {
+        "1": "You can undo a cross-out.",
+        "2": "A mark is only a reminder. You have to change the answer yourself.",
+        "3": "You can undo it yourself in Bluebook."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s04-mastery-math-only",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which pair of tools is for the Math section only?",
+      "choices": [
+        "Mark for Review and the Question Menu",
+        "Annotate and the Option Eliminator",
+        "The timer and zoom",
+        "The Desmos calculator and the reference sheet"
+      ],
+      "answer": 3,
+      "explanation": "The Desmos calculator and the reference sheet are for Math. No calculator is allowed on Reading and Writing.",
+      "feedback": {
+        "0": "These help you in any module, not just Math.",
+        "1": "These help on Reading and Writing questions too.",
+        "2": "Every module is timed, in both sections."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s04-mastery-hidden-timer",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "You hide the timer so it doesn't stress you out. What still warns you that time is short?",
+      "choices": [
+        "Nothing. A hidden timer gives no warning.",
+        "The Question Menu turns red.",
+        "An alert when 5 minutes remain in the module",
+        "Bluebook pauses until you show the timer again."
+      ],
+      "answer": 2,
+      "explanation": "You can hide the timer, and Bluebook still alerts you when 5 minutes remain in the module.",
+      "feedback": {
+        "0": "You still get an alert when 5 minutes remain.",
+        "1": "The Question Menu shows skipped and marked questions, not time.",
+        "3": "The clock keeps running whether you can see it or not."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s04-mastery-rw-no-calc",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "You're in Reading and Writing module 2. Which of these is NOT available?",
+      "choices": [
+        "Mark for Review",
+        "A calculator",
+        "The Option Eliminator",
+        "The Question Menu"
+      ],
+      "answer": 1,
+      "explanation": "You may not use a calculator on the Reading and Writing section. The other tools are there.",
+      "feedback": {
+        "0": "You can flag questions in any module.",
+        "2": "You can cross out choices on Reading and Writing questions.",
+        "3": "It shows skipped and marked questions in any module."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s04-mastery-graph-tool",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "On a Math question you want to graph two equations and see where they cross. Which tool fits?",
+      "choices": [
+        "The Desmos calculator",
+        "Annotate",
+        "The Option Eliminator",
+        "The line reader"
+      ],
+      "answer": 0,
+      "explanation": "Bluebook's Desmos calculator has a graphing mode and is available throughout the Math section.",
+      "feedback": {
+        "1": "Annotate highlights text and holds notes. It doesn't graph.",
+        "2": "That crosses out choices. It won't show where graphs cross.",
+        "3": "That helps you read text on the screen."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s04-mastery-spot-plan",
+      "kind": "spot_mistake",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Find the step where this Math module 1 plan goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "A student's plan for Math module 1"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Step 1",
+            "m": "Use Desmos when graphing is faster than working by hand."
+          },
+          {
+            "t": "Step 2",
+            "m": "On a question I'm stuck on, cross out wrong choices and pick my best answer."
+          },
+          {
+            "t": "Step 3",
+            "m": "Mark it for review and move on."
+          },
+          {
+            "t": "Step 4",
+            "m": "When the 5-minute alert comes, start module 2 early so I can come back to module 1 later."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 3,
+        "fix": "you can't return to a module once you leave it; use the last 5 minutes on marked questions"
+      },
+      "explanation": "Once you move on from a module, you can't return to it. Use the last minutes on your marked questions and make sure nothing is blank."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What does Mark for Review do?",
+      "back": "Flags a question to come back to. It doesn't answer it.",
+      "example": "Answer first, then flag"
+    },
+    {
+      "front": "What does the Question Menu show?",
+      "back": "Which questions you skipped or marked for review"
+    },
+    {
+      "front": "Can you undo the Option Eliminator?",
+      "back": "Yes"
+    },
+    {
+      "front": "When does the timer alert you?",
+      "back": "When 5 minutes remain in the module",
+      "example": "Even if the timer is hidden"
+    },
+    {
+      "front": "Where can you use a calculator?",
+      "back": "The whole Math section, not Reading and Writing",
+      "example": "Desmos or your own approved handheld"
+    }
+  ]
+}

@@ -1,0 +1,512 @@
+{
+  "slug": "sat-rw-what-to-review-in-the-last-week",
+  "title": "What to review in the last week",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "SAT-RW-U99",
+  "skill_ids": [
+    "SAT-RW-U99-S03"
+  ],
+  "behaviors": [
+    "careless_errors",
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-test-day-checklist"
+  ],
+  "videos": [
+    "SAT-RW-U99-S03-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "Starting at page 1 of unit 1.",
+      "body": [
+        "With five days left, many students open their notes at the very beginning and work forward. They run out of days before they reach the skills that actually cost them questions.",
+        "Your practice test already told you where your misses are. Review those first."
+      ],
+      "example": {
+        "lines": [
+          "Wrong: review every unit in order, starting from the first",
+          "Right: review your own misses, the skill you missed most first"
+        ]
+      },
+      "aside": "**Your mistakes are the syllabus.** Rank them, then work down the list."
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Log it, rank it, fix it by reason.",
+      "body": [
+        "An **error log** lists every question you missed, its module, the skill it tested, and why you missed it: didn't know it, knew it but slipped, or ran out of time.",
+        "**Rank by misses.** A skill you missed 6 times outranks one you missed once, so it goes first.",
+        "**Fix by reason.** Didn't know: lesson plus a short practice set. Slipped: a checking habit. Ran out of time: checkpoints, plus mark and return.",
+        "**Always on the list:** your pace (32 minutes / 27 questions is about 71 seconds a question in Reading and Writing; 35 minutes / 22 questions is about 95 seconds in Math) and the Bluebook tools you'll use: Mark for Review, Option Eliminator, Annotate, and on Math the reference sheet and Desmos. **Skip:** big topics you've never studied."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Question",
+            "Skill",
+            "Reason"
+          ],
+          "rows": [
+            [
+              "RW module 1, Q24",
+              "Boundaries",
+              "Didn't know it"
+            ],
+            [
+              "Math module 1, Q9",
+              "Percent change",
+              "Knew it but slipped"
+            ],
+            [
+              "Math module 2, Q22",
+              "Never reached",
+              "Ran out of time"
+            ]
+          ],
+          "caption": "A few rows from an error log"
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "SAT: What to review in the last week",
+      "provider": "mux",
+      "video_id": "SAT-RW-U99-S03-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Make an error log: question, module, skill, reason.",
+        "Rank skills by how many you missed and start at the top.",
+        "Match the fix to the reason: lesson, checking habit, or pacing.",
+        "Keep your module pace and your Bluebook tools on the list. Skip big brand-new topics."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Rank one student's misses.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Skill",
+            "Questions missed"
+          ],
+          "rows": [
+            [
+              "Boundaries",
+              "5"
+            ],
+            [
+              "Linear equations",
+              "4"
+            ],
+            [
+              "Inferences",
+              "3"
+            ],
+            [
+              "Transitions",
+              "2"
+            ],
+            [
+              "One-off miss",
+              "1"
+            ]
+          ],
+          "caption": "Priya missed 15 questions. Which three skills does she review first?"
+        }
+      },
+      "steps": [
+        {
+          "t": "Check the total.",
+          "m": "5 + 4 + 3 + 2 + 1 = 15"
+        },
+        {
+          "t": "Rank by questions missed.",
+          "m": "Boundaries 5, linear equations 4, inferences 3"
+        },
+        {
+          "t": "Give each top skill a day.",
+          "m": "Monday boundaries, Tuesday linear equations, Wednesday inferences"
+        },
+        {
+          "t": "Skip the one-off miss unless it shares a skill with others.",
+          "m": "One question, no pattern"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Same rank, different fixes.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Skill",
+            "Missed",
+            "Main reason"
+          ],
+          "rows": [
+            [
+              "Notes questions",
+              "6",
+              "Slipped (5 of the 6)"
+            ],
+            [
+              "Math module 2: last questions",
+              "5",
+              "Ran out of time"
+            ],
+            [
+              "Circles",
+              "4",
+              "Didn't know it"
+            ],
+            [
+              "Exponents",
+              "1",
+              "Didn't know it"
+            ]
+          ],
+          "caption": "Jordan's error log. Rank the skills and pick a fix for each."
+        }
+      },
+      "steps": [
+        {
+          "t": "Rank by misses.",
+          "m": "Notes questions 6, Math module 2 pacing 5, circles 4"
+        },
+        {
+          "t": "Notes questions: mostly slips, so build a checking habit.",
+          "m": "Reread the goal in the question, then check your choice does that"
+        },
+        {
+          "t": "Math module 2: ran out of time, so practice pace.",
+          "m": "A timed 35-minute Math module with checkpoints"
+        },
+        {
+          "t": "Circles: didn't know them, so learn them.",
+          "m": "Lesson plus 10 practice questions; find the circle facts on the reference sheet"
+        },
+        {
+          "t": "Exponents: one miss. Don't start a whole unit.",
+          "m": "Two or three quick practice questions at most"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u99-s03-check-first"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u99-s03-check-reason"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u99-s03-check-weakest"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Last-week review check",
+      "skills": [
+        "SAT-RW-U99-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "What to review in the last week",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Error log",
+              "d": "question, module, skill, reason for every miss"
+            },
+            {
+              "t": "Rank",
+              "d": "the skill you missed most goes first"
+            },
+            {
+              "t": "Fix by reason",
+              "d": "didn't know: lesson + practice; slipped: checking habit; ran out of time: checkpoints, mark and return"
+            },
+            {
+              "t": "Always review",
+              "d": "module pace and Bluebook tools",
+              "ex": "RW about 71 s a question, Math about 95 s"
+            },
+            {
+              "t": "Skip",
+              "d": "big topics you've never studied"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "SAT-RW-U99-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u99-s03-check-first",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Here are your practice test misses. You rank your review list by how many questions you missed. Which skill goes first?",
+      "explanation": "Rank by misses: systems of equations (6) cost you the most, so it goes first.",
+      "table": {
+        "headers": [
+          "Skill",
+          "Questions missed"
+        ],
+        "rows": [
+          [
+            "Transitions",
+            "3"
+          ],
+          [
+            "Words in context",
+            "5"
+          ],
+          [
+            "Main idea",
+            "2"
+          ],
+          [
+            "Systems of equations",
+            "6"
+          ]
+        ]
+      },
+      "choices": [
+        "Transitions",
+        "Words in context",
+        "Main idea",
+        "Systems of equations"
+      ],
+      "answer": 3,
+      "feedback": {
+        "0": "Transitions is first in the table, not first in misses.",
+        "1": "Words in context cost 5 misses. Systems of equations cost 6.",
+        "2": "Main idea cost the fewest misses."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U99-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u99-s03-check-reason",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each miss to the reason it goes under in your error log.",
+      "explanation": "Not knowing a rule is didn't know it. Picking the wrong choice after solving correctly is a slip. Guessing with no time left is running out of time. Every miss is worth logging.",
+      "data": {
+        "left": [
+          "Didn't know when a semicolon can join two clauses",
+          "Solved it right but picked choice B instead of C",
+          "Guessed on the last 4 Math questions as the timer ran out"
+        ],
+        "right": [
+          "Ran out of time",
+          "Didn't know it",
+          "Knew it but slipped",
+          "Not worth reviewing"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U99-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u99-s03-check-weakest",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Tap the weakest use of review time in the last week.",
+      "explanation": "A big brand-new topic is unlikely to pay off in a few days. The other three target your tools, your own misses and your pace.",
+      "data": {
+        "prompt": "Tap the weakest use of review time in the last week.",
+        "sentences": [
+          "Practice finding formulas on the Math reference sheet.",
+          "Redo the 6 boundaries questions I missed.",
+          "Start learning a topic I've never studied, from scratch.",
+          "Take one timed 32-minute Reading and Writing module using my checkpoints."
+        ]
+      },
+      "key": {
+        "sentences": [
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U99-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u99-s03-mastery-1",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "You have 4 days left. Which item should you cut from your review list?",
+      "explanation": "A big new topic takes more than a few days to learn. The time goes further on skills you nearly have.",
+      "choices": [
+        "Your module pacing checkpoints",
+        "The 5 transitions questions you missed",
+        "A full unit on a topic you've never studied",
+        "Practice with Mark for Review and the Option Eliminator"
+      ],
+      "answer": 2,
+      "feedback": {
+        "0": "Keep it: pace protects questions in every module.",
+        "1": "Keep it: these are your own misses.",
+        "3": "Keep it: knowing your tools saves time on test day."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U99-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u99-s03-mastery-2",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Why should you practice with the Math reference sheet in your last-week review?",
+      "secondary_skill_ids": [
+        "SAT-MATH-U00-S03"
+      ],
+      "explanation": "On the Math section you can open a reference sheet of common formulas, so knowing where things are on it saves time.",
+      "choices": [
+        "It can also be opened on Reading and Writing",
+        "The Math section gives you a reference sheet of common formulas, so knowing it saves time",
+        "It replaces the calculator on Math",
+        "It lists the answers to the hardest questions"
+      ],
+      "answer": 1,
+      "feedback": {
+        "0": "The reference sheet is a Math section tool.",
+        "2": "You have both: the reference sheet and a calculator are available on Math.",
+        "3": "It's a list of common formulas, not answers."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U99-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u99-s03-mastery-3",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Ana missed 5 Math questions. In every one, she knew the method but made an arithmetic slip. Which fix fits best?",
+      "secondary_skill_ids": [
+        "SAT-MATH-U00-S04"
+      ],
+      "explanation": "Slips need a checking habit, not a lesson. A quick reread and a check (by hand or in Desmos) catches arithmetic errors.",
+      "choices": [
+        "Rewatch the lessons on all 5 topics",
+        "Skip Math this week and review Reading and Writing instead",
+        "Add a quick check: reread the question and check the answer, by hand or in Desmos",
+        "Work faster so she has more time at the end"
+      ],
+      "answer": 2,
+      "feedback": {
+        "0": "She already knows the methods, so relearning them won't stop slips.",
+        "1": "Those 5 questions are easy to win back with a checking habit.",
+        "3": "Rushing causes more slips, not fewer."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U99-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u99-s03-mastery-4",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Leo's error log: boundaries 7, quadratics 4, inferences 5, transitions 3, other 2. How many of his misses do his top three skills account for?",
+      "explanation": "His top three are boundaries (7), inferences (5) and quadratics (4): 7 + 5 + 4 = 16.",
+      "spr_answers": [
+        "16"
+      ]
+    },
+    {
+      "skill_id": "SAT-RW-U99-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u99-s03-mastery-5",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Which pace belongs on your strategy card for a Reading and Writing module?",
+      "secondary_skill_ids": [
+        "SAT-RW-U00-S01"
+      ],
+      "explanation": "A Reading and Writing module is 27 questions in 32 minutes: 32 x 60 = 1,920 seconds, and 1,920 / 27 is about 71 seconds a question.",
+      "choices": [
+        "About 95 seconds a question",
+        "About 71 seconds a question",
+        "32 seconds a question",
+        "27 seconds a question"
+      ],
+      "answer": 1,
+      "feedback": {
+        "0": "That's the Math pace: 35 minutes for 22 questions.",
+        "2": "32 is the module's minutes, not seconds per question.",
+        "3": "27 is the number of questions, not seconds per question."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What goes in an error log?",
+      "back": "Each missed question, its module, the skill it tested, and why you missed it"
+    },
+    {
+      "front": "How do you rank what to review?",
+      "back": "By misses: the skill you missed most goes first"
+    },
+    {
+      "front": "Fix for a slip?",
+      "back": "A checking habit, not a new lesson",
+      "example": "Reread the question; check the answer."
+    },
+    {
+      "front": "Pace per question?",
+      "back": "RW about 71 seconds (32 min / 27); Math about 95 seconds (35 min / 22)"
+    },
+    {
+      "front": "What should you skip in the last week?",
+      "back": "Big topics you've never studied"
+    }
+  ]
+}

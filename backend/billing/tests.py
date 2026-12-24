@@ -432,7 +432,7 @@ class DuplicateSubscriptionTests(Base):
         row = Subscription.objects.get(user=self.user)
         self.assertEqual((row.stripe_subscription_id, row.status), ("sub_1", "active"))
         ev = AuditEvent.objects.get(action="billing.duplicate_canceled")
-        self.assertEqual(ev.after, {"kept": "sub_1", "canceled": "sub_2", "needs_refund": True})
+        self.assertEqual(ev.after, {"kept": "sub_1", "canceled": "sub_2", "needs_refund": True, "notice": "payer emailed"})
         # Its own "deleted" event later is recorded and changes nothing for the kept one.
         gone = self.second(eid="evt_3", status="canceled")
         gone["type"] = "customer.subscription.deleted"
