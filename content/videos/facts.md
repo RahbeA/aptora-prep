@@ -32,6 +32,8 @@ Checked 2026-12-18 against the College Board calculator policy, https://satsuite
 
 Structure and score ranges checked 2026-12-24 against the **Structure** page, "Overall Test Structure", https://satsuite.collegeboard.org/sat/whats-on-the-test/structure, and the **Score report** page, https://satsuite.collegeboard.org/scores/what-scores-mean
 
+Domain shares checked 2026-12-24 against the **RW specs** page, "Reading and Writing Specifications", https://satsuite.collegeboard.org/k12-educators/about/alignment/reading, the **Math specs** page, https://satsuite.collegeboard.org/k12-educators/about/alignment/math, and the **RW section** page, https://satsuite.collegeboard.org/sat/whats-on-the-test/reading-writing
+
 | Fact | Source and wording |
 |---|---|
 | Desmos is built into Bluebook, with graphing and scientific modes | College Board: Bluebook has "an embedded Desmos calculator with 2 options" (graphing and scientific; paraphrased around the quote) |
@@ -44,6 +46,9 @@ Structure and score ranges checked 2026-12-24 against the **Structure** page, "O
 | 134 minutes and 98 questions in all, with a 10-minute break between the sections | **Structure**: "134" minutes, "98" questions; "there is a 10-minute break between the Reading and Writing section and the Math section" |
 | Adaptive: module 1 mixes easy, medium and hard questions, and module 2 is more or less difficult depending on module 1 | **Structure**: "The first module of each section contains a broad mix of easy, medium, and hard questions"; "the second module of questions will either be more difficult or less difficult" |
 | Total score 400 to 1600; section scores 200 to 800 | **Score report**: "Total Score" "400–1600"; "Section Scores" "200–800" |
+| Reading and Writing domains: about 26% Information and Ideas, 28% Craft and Structure, 20% Expression of Ideas, 26% Standard English Conventions | **RW specs**: "Information and Ideas" "≈26%", "Craft and Structure" "≈28%", "Expression of Ideas" "≈20%", "Standard English Conventions" "≈26%" (percentages only; the page gives no per-domain question counts) |
+| Math domains: about 35% Algebra, 35% Advanced Math, 15% Problem-Solving and Data Analysis, 15% Geometry and Trigonometry | **Math specs**: "Algebra" "≈35%", "Advanced Math" "≈35%", "Problem-Solving and Data Analysis" "≈15%", "Geometry and Trigonometry" "≈15%"; the Math section has "multiple-choice and student-produced response (SPR) questions" (the page gives no SPR share, so don't state one) |
+| In Reading and Writing, questions on similar skills are grouped and run from easiest to hardest | **RW section**: "questions that test similar skills and knowledge are grouped together and arranged from easiest to hardest" |
 
 **Not confirmed, so don't state as fact:**
 - Whether a formula sheet is given. Write "don't count on a formula sheet (check act.org for your test)".
