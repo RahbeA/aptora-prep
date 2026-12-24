@@ -39,7 +39,7 @@
       "label": "The idea",
       "title": "Device ready, ticket printed, ID in hand.",
       "body": [
-        "College Board's what-to-bring list has six must-haves (table). Do the device steps days ahead, not on the morning.",
+        "Here are the must-haves on College Board's SAT Weekend what-to-bring list (table). Do the device steps days ahead, not on the morning.",
         "Nice to have: a watch without an audible alarm, a charging cable or portable charger, a bag, a drink or snacks for the break, and a backup device.",
         "In the room: scratch paper is handed out (on School Day, 1 sheet that's collected after the test; raise your hand for more). Phones, smartwatches and other prohibited devices are turned off and put away.",
         "Bluebook times each student individually, and an unscheduled break costs you testing time.",
@@ -58,7 +58,7 @@
             ],
             [
               "Your admission ticket",
-              "printed is preferred; available after exam setup, starting 5 days before the test"
+              "printed is preferred; SAT Weekend: exam setup opens 5 days before test day; your ticket is available once you finish it"
             ],
             [
               "An acceptable photo ID",
@@ -89,7 +89,7 @@
       "minutes": 4,
       "steps": [
         "Install Bluebook and finish exam setup days ahead.",
-        "Your admission ticket is available after exam setup, starting 5 days before; print it.",
+        "SAT Weekend: exam setup opens 5 days before test day; your ticket is available once you finish it. Print it.",
         "Bring a physical photo ID, not a picture of one.",
         "Charge your device, and pack pencils, your sign-in details and a calculator if you want one."
       ]
@@ -100,16 +100,16 @@
       "title": "Five days out.",
       "setup": {
         "lines": [
-          "Your SAT is on a Saturday. When can your admission ticket be available, and what comes first?"
+          "Your SAT Weekend test is on a Saturday. Exam setup opens 5 days before test day. When can you print your admission ticket, and what comes first?"
         ]
       },
       "steps": [
         {
           "t": "Count back 5 days from Saturday.",
-          "m": "Fri, Thu, Wed, Tue, Mon: Monday"
+          "m": "Fri, Thu, Wed, Tue, Mon: exam setup opens Monday"
         },
         {
-          "t": "The ticket comes after exam setup.",
+          "t": "Your ticket is available once you finish exam setup.",
           "m": "Finish exam setup in Bluebook first"
         },
         {
@@ -200,7 +200,7 @@
             },
             {
               "t": "Admission ticket",
-              "d": "after exam setup, from 5 days before; print it",
+              "d": "SAT Weekend: setup opens 5 days before test day; ticket once you finish it; print it",
               "ex": "Saturday test: Monday"
             },
             {
@@ -237,19 +237,19 @@
       "kind": "mcq",
       "difficulty": 2,
       "est_seconds": 35,
-      "prompt": "When can you get your SAT admission ticket?",
+      "prompt": "For SAT Weekend, when can you get your admission ticket?",
       "choices": [
         "Only at the test site, on the day",
         "As soon as you register",
         "The night before, sent by text",
-        "After you finish exam setup, starting 5 days before the test"
+        "Once you finish exam setup, which opens 5 days before test day"
       ],
       "answer": 3,
-      "explanation": "Your admission ticket is available after you complete exam setup, starting 5 days before the test. Print it if you can.",
+      "explanation": "SAT Weekend: exam setup opens 5 days before test day; your ticket is available once you finish it. Print it if you can.",
       "feedback": {
-        "0": "It's available ahead of time, and printed is preferred.",
-        "1": "It comes after exam setup, starting 5 days before the test.",
-        "2": "It's available after exam setup, starting 5 days before the test."
+        "0": "You print it ahead of time. Exam setup opens 5 days before test day, and the ticket is available once you finish it.",
+        "1": "Registering isn't enough. The ticket is available once you finish exam setup, which opens 5 days before test day.",
+        "2": "It isn't sent by text. You get it once you finish exam setup, which opens 5 days before test day."
       }
     },
     {
@@ -373,22 +373,22 @@
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 45,
-      "prompt": "Your SAT is on a Friday. What's the earliest day your admission ticket can be available?",
+      "prompt": "Exam setup opens 5 days before test day, and your admission ticket is available as soon as you finish it. Your SAT Weekend test is on Saturday the 13th. What's the earliest date you could print your ticket?",
       "choices": [
-        "Sunday",
-        "Monday",
-        "Thursday",
-        "Wednesday"
+        "The 8th",
+        "The 9th",
+        "The 12th",
+        "The 11th"
       ],
       "answer": 0,
       "trap_codes": {
         "1": "off_by_one"
       },
-      "explanation": "Count back 5 days from Friday: Thursday (1), Wednesday (2), Tuesday (3), Monday (4), Sunday (5). It's available after exam setup, starting then.",
+      "explanation": "13 - 5 = 8. Exam setup opens on the 8th, and if you finish it that day, your ticket is available to print on the 8th.",
       "feedback": {
-        "1": "Monday is 4 days before Friday. Count back 5: Thursday, Wednesday, Tuesday, Monday, Sunday.",
-        "2": "That's 1 day before. The ticket is available starting 5 days before.",
-        "3": "That's 2 days before. Count back 5 days."
+        "1": "The 9th is only 4 days before the 13th. 13 - 5 = 8.",
+        "2": "The 12th is the day before the test. Setup opens 5 days before: the 8th.",
+        "3": "The 11th is 2 days before the test. Setup opens 5 days before: the 8th."
       }
     },
     {
@@ -440,9 +440,9 @@
   ],
   "flashcards": [
     {
-      "front": "When is the SAT admission ticket available?",
-      "back": "After exam setup, starting 5 days before the test",
-      "example": "Saturday test: from Monday"
+      "front": "When is the SAT Weekend admission ticket available?",
+      "back": "Exam setup opens 5 days before test day; your ticket is available once you finish it",
+      "example": "Saturday test: setup opens Monday"
     },
     {
       "front": "What kind of photo ID?",
