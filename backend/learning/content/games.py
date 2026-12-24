@@ -6,8 +6,8 @@ GAMES = [(slug, name, category, description, skill slug, difficulty 1-3, lucide 
 
 # Display order: the three launch games (LAUNCH_PLAN §1.6) first, the rest as before.
 GAMES = [
-    ("a-or-b", "A or B", "Quick", "Two answers, one is right. Get as many as you can in 60 seconds.",
-     "sat-linear-equations", 1, "split"),
+    ("a-or-b", "A or B", "Quick", "Two sentences, one is written correctly. Get as many as you can in 60 seconds.",
+     "sat-boundaries", 1, "split"),
     ("beat-ace", "Beat Ace", "Quick", "Ace shows his work and gets it wrong. Find the answer, then name his mistake.",
      "sat-linear-equations", 2, "swords"),
     ("kart-race", "Kart Race", "Arcade", "Every answer is a lane. Pick the right gate to take the lead.",
@@ -38,7 +38,7 @@ GAMES = [
 # so the label comes from the course-map skills each game covers instead: content/course-map/interactives.csv
 # skill_ids, and frontend/src/games/skills.ts for what a round reports. Keep them in step when a game changes.
 SKILL_AREAS = {
-    "a-or-b": "Sentence boundaries and punctuation",  # comma splices and their fixes (games/quick.ts GRAMMAR_*)
+    "a-or-b": "Grammar and punctuation",  # 31 grammar skills (games/quick.ts GRAMMAR_*, games/grammarBank.ts)
     "beat-ace": "Linear equation traps",  # BOTH-MATH-U01-S01, U04-S01: name Ace's mistake
     "kart-race": "Linear equations",  # BOTH-MATH-U01-S01, U04-S01
     "comma-splice-sprint": "Sentence boundaries",  # BOTH-ENG-U02, U03-S03

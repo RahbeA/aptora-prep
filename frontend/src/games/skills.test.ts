@@ -4,7 +4,8 @@ import { test } from "node:test";
 import { GAME_DEFS } from "../content/games.ts";
 import { bossPool, bossUnit, bossUnits, MIN_POOL } from "./bossUnits.ts";
 import { BOAT_QUESTIONS, BOSS_FINAL, BOSS_QUESTIONS, KART_QUESTIONS, KART_SHORTCUTS, TOWER_QUESTIONS } from "./content.ts";
-import { BEAT_ACE, GRAMMAR_RIGHT, GRAMMAR_WRONG, grammarPairs, SPRINT, TRAP_HUNT } from "./quick.ts";
+import { GRAMMAR_PAIRS } from "./grammarBank.ts";
+import { askFor, BEAT_ACE, GRAMMAR_ANSWERS, GRAMMAR_RIGHT, GRAMMAR_WRONG, grammarPairs, SPRINT, TRAP_HUNT } from "./quick.ts";
 import { bankSkill, linearSkill, MAX_RESULTS, SKILL, SKILL_UNIT, SkillLog } from "./skills.ts";
 
 const repo = (path: string) => readFileSync(new URL(`../../../${path}`, import.meta.url), "utf8");
@@ -79,17 +80,59 @@ test("percent change and the other percent items get their own skills", () => {
   assert.deepEqual([...skills].sort(), [SKILL.percents, SKILL.percentChange].sort());
 });
 
-test("A or B is grammar: one correct and one incorrect sentence, copied word for word from the in-house bank", () => {
+test("A or B is grammar: one correct and one incorrect sentence, copied word for word from the in-house banks", () => {
   assert.ok(SPLICES.length >= 24, "couldn't read SPLICES from game_items.py");
   const right = new Set(SPLICES.filter((s) => s.ok).map((s) => s.text));
   const wrong = new Map(SPLICES.filter((s) => !s.ok).map((s) => [s.text, s.why]));
   for (const r of GRAMMAR_RIGHT) assert.ok(right.has(r), `not a correct sentence in SPLICES: ${r}`);
   for (const [text, , why] of GRAMMAR_WRONG) assert.equal(wrong.get(text), why, `not an incorrect sentence in SPLICES: ${text}`);
+  for (const [, skill, r, w, why] of GRAMMAR_PAIRS) {
+    right.add(r);
+    wrong.set(w, why);
+    assert.notEqual(r, w, skill);
+  }
+  const deck = grammarPairs();
+  assert.equal(deck.length, GRAMMAR_WRONG.length + GRAMMAR_PAIRS.length, "every pair is in the deck once");
   for (const p of many(20, grammarPairs).flat()) {
     assert.equal(p.options.length, 2);
     assert.ok(right.has(p.options[p.answer]), "the answer is the correct sentence");
     assert.ok(wrong.has(p.options[1 - p.answer]), "the other one is incorrect");
     assert.equal(p.text, p.options[1 - p.answer], "a miss lists the incorrect sentence");
+    assert.equal(p.why, wrong.get(p.text));
+    assert.equal(p.ask, askFor(p.skill!, p.options[p.answer], p.text));
+  }
+});
+
+test("A or B asks about punctuation only when the two sentences differ in punctuation alone", () => {
+  const P = "Which sentence is punctuated correctly?", W = "Which sentence is written correctly?";
+  assert.equal(askFor("BOTH-ENG-U02-S03", "I ran; she walked.", "I ran, she walked."), P);
+  assert.equal(askFor("BOTH-ENG-U02-S03", "The soup was hot; we let it cool.", "The soup was hot; letting it cool."), W);
+  assert.equal(askFor("BOTH-ENG-U02-S01", "We left after the game ended.", "We left. After the game ended."), W, "fragments");
+  assert.equal(askFor("BOTH-ENG-U02-S07", "Because it rained, we stayed in.", "It rained, so we stayed in."), W, "subordination");
+  assert.equal(askFor("BOTH-ENG-U04-S01", "The box sits here.", "The box sit here."), W);
+  for (const [id, skill, r, w] of GRAMMAR_PAIRS) if (/^BOTH-ENG-U02-S0[17]$/.test(skill)) assert.equal(askFor(skill, r, w), W, id);
+});
+
+test("each A or B option matches exactly one known right sentence, so e2e bots can't pick the wrong side", () => {
+  for (const p of grammarPairs()) {
+    const hits = p.options.map((o) => GRAMMAR_ANSWERS.some((r) => o.includes(r)));
+    assert.deepEqual(hits, p.options.map((_, i) => i === p.answer), p.options.join(" | "));
+  }
+});
+
+test("A or B has at least 8 items for every grammar skill it is mapped to", () => {
+  const count = new Map<string, number>();
+  for (const p of grammarPairs()) count.set(p.skill!, (count.get(p.skill!) ?? 0) + 1);
+  for (const skill of MAPPED.get("a-or-b")!) assert.ok((count.get(skill) ?? 0) >= 8, `${skill} has ${count.get(skill) ?? 0} pairs`);
+  const ids = GRAMMAR_PAIRS.map(([id]) => id);
+  assert.equal(new Set(ids).size, ids.length, "pair ids are unique");
+  for (const [id, skill] of GRAMMAR_PAIRS) assert.ok(id.startsWith(`ab-${skill}-`), id);
+  const sentences = GRAMMAR_PAIRS.flatMap(([, , r, w]) => [r, w]);
+  assert.equal(new Set(sentences).size, sentences.length, "no sentence is used twice");
+  // No dashes in on-screen text, except in the dashes-and-parentheses skill, where the dash is what is tested.
+  for (const [id, skill, r, w, why] of GRAMMAR_PAIRS) {
+    assert.doesNotMatch(why, /[\u2013\u2014]/, id);
+    if (skill !== "BOTH-ENG-U03-S06") assert.doesNotMatch(r + w, /[\u2013\u2014]/, id);
   }
 });
 

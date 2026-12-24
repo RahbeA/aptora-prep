@@ -1,10 +1,11 @@
 import { expect, test, type Request } from "@playwright/test";
-import { GRAMMAR_RIGHT, GRAMMAR_WRONG } from "../src/games/quick.ts";
+import { GRAMMAR_ANSWERS, GRAMMAR_WRONG } from "../src/games/quick.ts";
+import { GRAMMAR_PAIRS } from "../src/games/grammarBank.ts";
 import { login } from "./helpers";
 
 // C5: a finished game round sends per-skill results to the knowledge model (Lane 6). Needs Django with
 // seed_demo_students. Checks the browser's request and the server's answer.
-const WRONG_SKILLS = new Set(GRAMMAR_WRONG.map(([, skill]) => skill));
+const WRONG_SKILLS = new Set([...GRAMMAR_WRONG.map(([, skill]) => skill), ...GRAMMAR_PAIRS.map(([, skill]) => skill)]);
 
 test("A or B sends one grammar result per answer when the round ends", async ({ page }) => {
   test.setTimeout(120_000);
@@ -19,7 +20,7 @@ test("A or B sends one grammar result per answer when the round ends", async ({ 
     await expect(options).toHaveCount(2);
     await expect(options.first()).not.toHaveAttribute("aria-disabled", "true");
     const texts = await options.allInnerTexts();
-    const right = texts.findIndex((t) => GRAMMAR_RIGHT.some((r) => t.includes(r)));
+    const right = texts.findIndex((t) => GRAMMAR_ANSWERS.some((r) => t.includes(r)));
     expect(right, `one option is a correct sentence: ${texts.join(" | ")}`).toBeGreaterThanOrEqual(0);
     const pickRight = i !== 2; // miss the third one on purpose
     await options.nth(pickRight ? right : 1 - right).click();
