@@ -38,7 +38,7 @@
       "label": "The idea",
       "title": "Must bring, then nice to have.",
       "body": [
-        "**Must bring** (College Board's \"What to bring\" list): a fully charged device with Bluebook installed and exam setup done; your admission ticket (printed is preferred; it's available after exam setup, starting 5 days before the test); an acceptable physical photo ID (not electronic); pencils or pens for scratch work; your College Board username and password; an acceptable calculator.",
+        "**Must bring** (College Board's SAT Weekend \"What to bring\" list): a fully charged device with Bluebook installed and exam setup done; your admission ticket (printed is preferred; SAT Weekend: exam setup opens 5 days before test day; your ticket is available once you finish it); an acceptable physical photo ID (not electronic); pencils or pens for scratch work; your College Board username and password; an acceptable calculator.",
         "**Nice to have:** a watch without an audible alarm, a charging cable or portable charger, a bag, a drink or snacks for the break, and a backup device.",
         "**Calculator:** Desmos is built into Bluebook for the whole Math section, and you may use your own approved handheld instead. No calculator is allowed on Reading and Writing.",
         "**Phones and smartwatches:** turn them off and put them away when you're told to. They're prohibited devices during the test."
@@ -152,7 +152,7 @@
         },
         {
           "t": "Admission ticket: print it and put it in the bag.",
-          "m": "Available after exam setup, starting 5 days out"
+          "m": "SAT Weekend: setup opens 5 days out; ticket once you finish it"
         },
         {
           "t": "ID: physical photo ID in the bag.",
@@ -270,7 +270,7 @@
       "difficulty": 2,
       "est_seconds": 50,
       "prompt": "Match each item to where it goes on College Board's list.",
-      "explanation": "The device and pencils are must-bring items. A portable charger and snacks for the break are nice to have. A watch is on the list only if it has no audible alarm.",
+      "explanation": "The device and pencils are must-bring items. A portable charger and snacks for the break are nice to have. A watch that beeps doesn't fit any of the four items; the list's watch is one without an audible alarm.",
       "data": {
         "left": [
           "Fully charged device with exam setup done",
@@ -281,7 +281,7 @@
         "right": [
           "Nice to have: fuel for the break",
           "Must bring: for scratch work",
-          "Must bring: a watch with an hourly alarm",
+          "Leave at home: a watch that beeps every hour",
           "Must bring: the test runs on it",
           "Nice to have: keeps your device going"
         ]
@@ -413,11 +413,11 @@
       "difficulty": 3,
       "est_seconds": 30,
       "prompt": "When should you have your admission ticket printed?",
-      "explanation": "The admission ticket is available after exam setup, starting 5 days before the test, so you can print it days ahead. Printed is preferred.",
+      "explanation": "SAT Weekend: exam setup opens 5 days before test day; your ticket is available once you finish it, so you can print it days ahead. Printed is preferred.",
       "choices": [
         "Only at the test site",
         "There's no admission ticket for the SAT",
-        "Any time after exam setup, from 5 days before the test, so it's in your bag early",
+        "Once you finish exam setup (for SAT Weekend it opens 5 days before test day), so it's in your bag early",
         "The morning of the test, if there's time"
       ],
       "answer": 2,
@@ -462,7 +462,7 @@
     },
     {
       "front": "Admission ticket?",
-      "back": "Printed preferred; available after exam setup, starting 5 days before the test"
+      "back": "Printed preferred; SAT Weekend: exam setup opens 5 days before test day; your ticket is available once you finish it"
     },
     {
       "front": "Calculator on the SAT?",
