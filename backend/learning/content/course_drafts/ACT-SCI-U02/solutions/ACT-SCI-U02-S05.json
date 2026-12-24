@@ -1,0 +1,133 @@
+{
+ "unit_id": "ACT-SCI-U02",
+ "skill_id": "ACT-SCI-U02-S05",
+ "lesson_slug": "act-sci-predicting-results-of-new-trials",
+ "questions": [
+  {
+   "slug": "act-sci-u02-s05-check-35",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "With the fan off, 30 C gave 10 mL and 40 C gave 15 mL. 35 C is halfway, so about 12 to 13 mL, closest to 12 mL."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "With the fan off, 30 C gave 10 mL and 40 C gave 15 mL, so 35 C gives about 12.5 mL, closest to 12 mL."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s05-check-speed4",
+   "key": [
+    "34"
+   ],
+   "solver_a": {
+    "answer": "34",
+    "work": "In Experiment 2 each fan speed step adds 6 mL (10, 16, 22, 28). Speed 4 gives 28 + 6 = 34 mL."
+   },
+   "solver_b": {
+    "answer": "34",
+    "work": "At 30 C each fan step adds 6 mL (10, 16, 22, 28), so speed 4 gives 28 + 6 = 34 mL."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s05-check-fix",
+   "key": {
+    "segment": 1,
+    "option": 1,
+    "trap": "interpolation_error"
+   },
+   "solver_a": {
+    "answer": {
+     "segment": 1,
+     "option": 1
+    },
+    "work": "With the fan off, 40 C gave 15 mL and 50 C gave 21 mL. 45 C lies between them, so the amount should be between 15 and 21 mL."
+   },
+   "solver_b": {
+    "answer": {
+     "segment": 1,
+     "option": 1
+    },
+    "work": "With the fan off, 40 C gave 15 mL and 50 C gave 21 mL, so 45 C falls between 15 and 21 mL."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s05-mastery-60",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "Evaporation rose with every temperature step (6, 10, 15, 21 mL from 20 to 50 C). Continuing the trend, 60 C should give more than 21 mL."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Fan-off evaporation rises with temperature (6, 10, 15, 21 mL) and the increments grow (4, 5, 6), so 60 C should give more than 21 mL (about 28)."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s05-mastery-20fan",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "At 30 C, fan speed 2 gave 22 mL, and a cooler room lowers evaporation, so 20 C should give less than 22 mL. The fan still adds to the 6 mL seen at 20 C with the fan off, so it should be more than 6 mL."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "At 30 C with fan speed 2 the result was 22 mL, and a cooler 20 C room should give less. The fan should still push it above the 6 mL fan-off value at 20 C."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s05-mastery-most",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "Both higher temperature and higher fan speed increase evaporation. 40 C with fan speed 3 beats 30 C with fan speed 3 (28 mL), which already exceeds the other choices (6, 21 and 22 mL)."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Both higher temperature and higher fan speed increase evaporation. 30 C with fan 3 already gave 28 mL, so 40 C with fan 3 should exceed that, beating 21 mL (50 C off) and 22 mL (30 C, fan 2)."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s05-mastery-13",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "With the fan off, 30 C gave 10 mL and 40 C gave 15 mL. 13 mL falls between them, so about 35 C."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "With the fan off, 10 mL at 30 C and 15 mL at 40 C. 13 mL is about 60 percent of the way, around 36 C, so about 35 C."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s05-mastery-half",
+   "key": [
+    "19"
+   ],
+   "solver_a": {
+    "answer": "19",
+    "work": "At 30 C, speed 1 gave 16 mL and speed 2 gave 22 mL. Halfway is (16 + 22) / 2 = 19 mL."
+   },
+   "solver_b": {
+    "answer": "19",
+    "work": "At 30 C, speed 1 gave 16 mL and speed 2 gave 22 mL, so speed 1.5 gives about (16 + 22)/2 = 19 mL."
+   },
+   "agree": true,
+   "notes": ""
+  }
+ ]
+}

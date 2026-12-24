@@ -1,0 +1,169 @@
+{
+ "unit_id": "ACT-SCI-U01",
+ "skill_id": "ACT-SCI-U01-S07",
+ "lesson_slug": "act-sci-using-math-relationships-in-data",
+ "questions": [
+  {
+   "slug": "act-sci-u01-s07-check-equation",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "I = V / 6 gives 3/6 = 0.5, 6/6 = 1.0 and 9/6 = 1.5, which matches every row. The other equations fail: for example, V/3 - 0.5 gives 1.5 at 6 V, not 1.0."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "I = V/6 gives 3/6 = 0.5, 6/6 = 1.0 and 9/6 = 1.5. The others fail, for example V/3 - 0.5 gives 1.5 at 6 V."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s07-check-inverse",
+   "key": [
+    "16"
+   ],
+   "solver_a": {
+    "answer": "16",
+    "work": "Pressure times volume is always 800 (100 x 8, 200 x 4, 400 x 2). At 50 kPa the volume is 800 / 50 = 16 L."
+   },
+   "solver_b": {
+    "answer": "16",
+    "work": "Pressure times volume is always 800 (100x8, 200x4, 400x2), so at 50 kPa V = 800/50 = 16 L."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s07-check-match",
+   "key": {
+    "pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "trap": "proportional_assumed"
+   },
+   "solver_a": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "work": "For 3, 6, 12, y doubles when x doubles. For 8, 4, 2, y halves. For 2, 8, 32, y becomes 4 times as large; 'y adds 1' is unused."
+   },
+   "solver_b": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "work": "3, 6, 12 doubles when x doubles. 8, 4, 2 halves. 2, 8, 32 becomes 4 times as large."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s07-mastery-height",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Height rises 3 cm every 2 min (5, 8, 11, 14). At 8 min it is 14 + 3 = 17 cm."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Height rises 3 cm every 2 min (5, 8, 11, 14), so at 8 min it is 17 cm."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s07-mastery-pendulum",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "The length is 25 times the swing time squared (25 x 1, 25 x 4, 25 x 9). For 4.0 s, the length is 25 x 16 = 400 cm."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Length is 25 times the swing time squared (25, 100, 225 for 1, 2, 3 s), so 4.0 s needs 25 x 16 = 400 cm."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s07-mastery-rate",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Gas rises 12 mL every 5 s (0, 12, 24, 36). 12 / 5 = 2.4 mL/s."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Gas rises 12 mL every 5 s, so the rate is 12/5 = 2.4 mL/s."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s07-mastery-wave",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "Frequency times wavelength is always 340 (200 x 1.7, 400 x 0.85, 800 x 0.425). At 100 Hz the wavelength is 340 / 100 = 3.4 m."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Frequency times wavelength is 340 (200x1.7, 400x0.85), so at 100 Hz the wavelength is 340/100 = 3.4 m."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s07-mastery-copper",
+   "key": [
+    "195"
+   ],
+   "solver_a": {
+    "answer": "195",
+    "work": "Heat is 3.9 J per gram (39 J for 10 g, 78 J for 20 g). For 50 g, 3.9 x 50 = 195 J."
+   },
+   "solver_b": {
+    "answer": "195",
+    "work": "Heat is 3.9 J per gram (39 J for 10 g, 78 J for 20 g), so 50 g needs 195 J."
+   },
+   "agree": true,
+   "notes": ""
+  }
+ ]
+}
