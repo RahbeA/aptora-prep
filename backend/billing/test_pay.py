@@ -12,6 +12,8 @@ from . import pay, stripe_api
 from .models import PayRequest, Subscription
 from .tests import Base, make_user, meta, sub_event
 
+REAL_STRIPE_CALL = stripe_api.call  # before any test patches it
+
 
 def paid_event(student, parent, req, kind="customer.subscription.created", eid="evt_p1", customer="cus_parent", status="active",
                created=None, sub_id="sub_1"):
@@ -894,3 +896,89 @@ class PayFollowupTests(Base):
         self.assertEqual(res.status_code, 200)
         self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
         self.assertEqual(mail.outbox, [])
+
+
+@override_settings(SITE_URL="https://example.test")
+class StripeErrorAfterCancelTests(Base):
+    """An unexpected error after a cancel went through on Stripe must not lose the refund."""
+
+    customer_on_row = False
+    close_under_13 = PayRound4Tests.close_under_13
+
+    def setUp(self):
+        super().setUp()
+        self.parent = make_user("dana@example.com", "parent")
+        Subscription.objects.update_or_create(user=self.parent, defaults={"stripe_customer_id": "cus_parent"})
+        Subscription.objects.update_or_create(user=self.user, defaults={
+            "payer": self.parent, "stripe_subscription_id": "sub_1", "status": "active",
+            "current_period_end": timezone.now() + timedelta(days=12)})
+
+    def test_stripe_api_turns_dropped_connections_into_stripe_errors(self):
+        import http.client
+
+        for exc in (ConnectionResetError("reset"), http.client.RemoteDisconnected("gone"),
+                    http.client.IncompleteRead(b"")):
+            # The real stripe_api.call (test keys set), with urlopen failing underneath.
+            with self.subTest(exc=type(exc).__name__), mock.patch("urllib.request.urlopen", side_effect=exc) as url:
+                with self.assertRaises(stripe_api.StripeError) as caught:
+                    REAL_STRIPE_CALL("GET", "subscriptions/sub_1")
+                self.assertTrue(url.called)  # it got as far as the request
+                self.assertEqual(str(caught.exception), type(exc).__name__)
+
+    def test_an_error_after_the_cancel_audits_the_subscriptions_and_the_refund(self):
+        from ops.models import AuditEvent
+
+        from . import cancel
+
+        real = cancel._stop
+
+        def stop(user):
+            real(user)  # canceled on Stripe ...
+            raise RuntimeError("then something unexpected")  # ... and the closure's records roll back
+
+        with mock.patch.object(cancel, "_stop", stop):
+            self.close_under_13()
+        self.assertEqual(len(self.stripe.made("DELETE", "subscriptions/sub_1")), 1)
+        failed = AuditEvent.objects.get(action="billing.cancel_failed")
+        self.assertEqual((failed.after["subscriptions"], failed.after["needs_refund"]), (["sub_1"], True))
+        self.assertFalse(AuditEvent.objects.filter(action="billing.closed_account_canceled").exists())
+
+        # Stripe then reports the cancel: the deleted event flags the refund, and the parent is told once.
+        mail.outbox.clear()
+        ev = sub_event(self.user, kind="customer.subscription.deleted", eid="evt_del", customer="cus_parent")
+        ev["data"]["object"]["metadata"]["payer_id"] = str(self.parent.pk)
+        ev["data"]["object"]["ended_at"] = int(time.time())
+        with self.captureOnCommitCallbacks(execute=True):
+            self.hook(ev)
+            self.hook({**ev, "id": "evt_del_again"})  # a second copy doesn't flag it twice
+        flags = AuditEvent.objects.filter(action="billing.closed_account_canceled", after__needs_refund=True)
+        self.assertEqual([(f.after["subscription"], f.after["notice"]) for f in flags], [("sub_1", "parent emailed")])
+        self.assertEqual([m.to for m in mail.outbox], [[self.parent.email]])
+
+    def test_a_deleted_event_from_before_the_closure_is_not_flagged(self):
+        from ops.models import AuditEvent
+
+        self.close_under_13()
+        AuditEvent.objects.filter(action="billing.closed_account_canceled").delete()  # as if never flagged
+        ev = sub_event(self.user, kind="customer.subscription.deleted", eid="evt_old", customer="cus_parent")
+        ev["data"]["object"]["metadata"]["payer_id"] = str(self.parent.pk)
+        ev["data"]["object"]["ended_at"] = int(time.time()) - 86400  # ended a day before the closure
+        self.hook(ev)
+        self.assertFalse(AuditEvent.objects.filter(action="billing.closed_account_canceled").exists())
+
+    def test_orphan_and_duplicate_audits_say_whether_the_payer_was_emailed(self):
+        from ops.models import AuditEvent
+
+        from .webhooks import CLOSED_PAYER_NOTICE, PARENT_NOT_EMAILED_NOTICE, payer_notice
+
+        type(self.parent).objects.filter(pk=self.parent.pk).update(is_active=False)  # suspended
+        ev = paid_event(self.user, self.parent, PayRequest(pk=0), customer="cus_other", sub_id="sub_dup")
+        ev["data"]["object"]["metadata"]["payer_id"] = str(self.parent.pk)
+        self.hook(ev)
+        dup = AuditEvent.objects.get(action="billing.duplicate_canceled")
+        self.assertEqual(dup.after["notice"], PARENT_NOT_EMAILED_NOTICE)
+        self.assertIn("outside the app", PARENT_NOT_EMAILED_NOTICE)
+        self.assertEqual(payer_notice(self.parent.pk, True), "payer emailed")
+        self.close_under_13()
+        self.assertEqual(payer_notice(self.user.pk, False), CLOSED_PAYER_NOTICE)  # a closed child is never contacted
+        self.assertNotIn("contact the payer", CLOSED_PAYER_NOTICE)
