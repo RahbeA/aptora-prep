@@ -63,13 +63,21 @@ export const GRAMMAR_RIGHT: string[] = [
 /** Two options. `text` is the wrong sentence, so a miss lists it on the finish screen. */
 export type Pair = Question & { ask: string };
 
-/** Punctuation skills ask about punctuation; usage skills (agreement, verbs, pronouns, modifiers) ask which is correct. */
-export const askFor = (skill: string) =>
-  /^BOTH-ENG-U0[23]-/.test(skill) ? "Which sentence is punctuated correctly?" : "Which sentence is written correctly?";
+/** The words of a sentence, ignoring punctuation and case: two versions that differ only in punctuation match. */
+const words = (s: string) => s.toLowerCase().replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean).join(" ");
+/** Punctuation skills (BOTH-ENG-U02 and U03) other than fragments (U02-S01) and subordination (U02-S07). */
+const PUNCTUATION = /^BOTH-ENG-U0(2-S0[2-6]|3-S\d\d)$/;
+
+/**
+ * "Punctuated correctly" only when the pair tests punctuation and the two sentences have the same words. Usage
+ * skills, fragments, subordination and any pair whose versions differ in wording ask "written correctly".
+ */
+export const askFor = (skill: string, right: string, wrong: string) =>
+  PUNCTUATION.test(skill) && words(right) === words(wrong) ? "Which sentence is punctuated correctly?" : "Which sentence is written correctly?";
 
 const pair = (right: string, wrong: string, why: string, skill: string): Pair => {
   const first = Math.random() < 0.5;
-  return { ask: askFor(skill), text: wrong, options: first ? [right, wrong] : [wrong, right], answer: first ? 0 : 1, why, skill };
+  return { ask: askFor(skill, right, wrong), text: wrong, options: first ? [right, wrong] : [wrong, right], answer: first ? 0 : 1, why, skill };
 };
 
 /** A fresh deck: every wrong splice sentence beside a right one, plus every bank pair, shuffled, sides shuffled. */

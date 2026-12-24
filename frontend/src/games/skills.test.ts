@@ -99,8 +99,18 @@ test("A or B is grammar: one correct and one incorrect sentence, copied word for
     assert.ok(wrong.has(p.options[1 - p.answer]), "the other one is incorrect");
     assert.equal(p.text, p.options[1 - p.answer], "a miss lists the incorrect sentence");
     assert.equal(p.why, wrong.get(p.text));
-    assert.equal(p.ask, askFor(p.skill!));
+    assert.equal(p.ask, askFor(p.skill!, p.options[p.answer], p.text));
   }
+});
+
+test("A or B asks about punctuation only when the two sentences differ in punctuation alone", () => {
+  const P = "Which sentence is punctuated correctly?", W = "Which sentence is written correctly?";
+  assert.equal(askFor("BOTH-ENG-U02-S03", "I ran; she walked.", "I ran, she walked."), P);
+  assert.equal(askFor("BOTH-ENG-U02-S03", "The soup was hot; we let it cool.", "The soup was hot; letting it cool."), W);
+  assert.equal(askFor("BOTH-ENG-U02-S01", "We left after the game ended.", "We left. After the game ended."), W, "fragments");
+  assert.equal(askFor("BOTH-ENG-U02-S07", "Because it rained, we stayed in.", "It rained, so we stayed in."), W, "subordination");
+  assert.equal(askFor("BOTH-ENG-U04-S01", "The box sits here.", "The box sit here."), W);
+  for (const [id, skill, r, w] of GRAMMAR_PAIRS) if (/^BOTH-ENG-U02-S0[17]$/.test(skill)) assert.equal(askFor(skill, r, w), W, id);
 });
 
 test("A or B has at least 8 items for every grammar skill it is mapped to", () => {

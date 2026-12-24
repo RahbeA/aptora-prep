@@ -1,14 +1,22 @@
 {
  "game": "a-or-b",
- "note": "Writer (solver A) wrote each pair with its correct sentence; solver B saw the two sentences in random order without the key, picked the correct one and judged the other. Dropped pairs are listed with the reason.",
+ "note": "Writer (solver A) wrote each pair with its correct sentence; solver B saw the two sentences in random order without the key, picked the correct one and judged the other. Dropped pairs are listed with the reason. Round 2 (review fixes): pairs rewritten or added after an originality review against practice.py, act forms, sat diagnostic, course/ and course_drafts were solved by two new blind solvers (solver_a and solver_b).",
  "pairs": [
   {
    "id": "ab-ACT-ENG-U04-S01-01",
    "skill_id": "ACT-ENG-U04-S01",
+   "right": "Theo's plan for the day was to rake the leaves, wash the car, and walk the dog.",
+   "wrong": "Theo's plan for the day was to rake the leaves, wash the car, and walking the dog.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: Every item in the list should match: hiking, swimming, and reading."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -21,28 +29,36 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S01-02",
    "skill_id": "ACT-ENG-U04-S01",
+   "right": "Our tour guide was patient, funny, and very knowledgeable.",
+   "wrong": "Our tour guide was patient, funny, and had a lot of knowledge.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: The list follows \"to\": stretch, drink, and get all need the same plain verb form."
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S01-03",
@@ -63,7 +79,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Leo would rather walk to school than ride the crowded bus.",
+   "wrong": "Leo would rather walk to school than riding the crowded bus."
   },
   {
    "id": "ab-ACT-ENG-U04-S01-04",
@@ -84,7 +102,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The new library is bright, quiet, and easy to find.",
+   "wrong": "The new library is bright, quiet, and it is easy to find."
   },
   {
    "id": "ab-ACT-ENG-U04-S01-05",
@@ -105,7 +125,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Priya not only finished her essay but also helped her brother with his.",
+   "wrong": "Priya not only finished her essay but also she helped her brother with his."
   },
   {
    "id": "ab-ACT-ENG-U04-S01-06",
@@ -126,7 +148,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Sam enjoys cooking for friends more than eating at restaurants.",
+   "wrong": "Sam enjoys cooking for friends more than to eat at restaurants."
   },
   {
    "id": "ab-ACT-ENG-U04-S01-07",
@@ -147,7 +171,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Our teacher graded the tests quickly, carefully, and fairly.",
+   "wrong": "Our teacher graded the tests quickly, carefully, and in a fair way."
   },
   {
    "id": "ab-ACT-ENG-U04-S01-08",
@@ -168,7 +194,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Ana wants either to join the band or to start a new club.",
+   "wrong": "Ana wants either to join the band or starting a new club."
   },
   {
    "id": "ab-ACT-ENG-U04-S01-09",
@@ -189,99 +217,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The trip was long, the weather was cold, and the food was bland.",
+   "wrong": "The trip was long, the weather was cold, and bland food."
   },
   {
    "id": "ab-ACT-ENG-U04-S02-01",
    "skill_id": "ACT-ENG-U04-S02",
+   "right": "If the lake were warmer, we would swim in it every day.",
+   "wrong": "If the lake was warmer, we would swim in it every day.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: For an untrue \"if\" situation, use \"were\": \"If I were taller.\""
-   },
-   "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-ACT-ENG-U04-S02-02",
-   "skill_id": "ACT-ENG-U04-S02",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: The \"if\" half takes \"had left.\" Save \"would have\" for the result half."
-   },
-   "solver_b": {
-    "shown_as": {
-     "A": "wrong",
-     "B": "right"
-    },
-    "picked": "B",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-ACT-ENG-U04-S02-03",
-   "skill_id": "ACT-ENG-U04-S02",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: A wish about something untrue takes \"were\": \"he wishes he were.\""
-   },
-   "solver_b": {
-    "shown_as": {
-     "A": "wrong",
-     "B": "right"
-    },
-    "picked": "B",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-ACT-ENG-U04-S02-04",
-   "skill_id": "ACT-ENG-U04-S02",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: In an \"if\" clause about the future, use the present tense: \"If it rains.\""
-   },
-   "solver_b": {
-    "shown_as": {
-     "A": "wrong",
-     "B": "right"
-    },
-    "picked": "B",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-ACT-ENG-U04-S02-05",
-   "skill_id": "ACT-ENG-U04-S02",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"If Leo had studied\" is about the past, so the result is \"would have found.\""
    },
    "solver_b": {
     "shown_as": {
@@ -294,7 +248,123 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-ACT-ENG-U04-S02-02",
+   "skill_id": "ACT-ENG-U04-S02",
+   "right": "If Rosa had packed a snack, she would not have been so hungry on the hike.",
+   "wrong": "If Rosa would have packed a snack, she would not have been so hungry on the hike.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-ACT-ENG-U04-S02-03",
+   "skill_id": "ACT-ENG-U04-S02",
+   "right": "On rainy Mondays, I always wish it were Saturday instead.",
+   "wrong": "On rainy Mondays, I always wish it was Saturday instead.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-ACT-ENG-U04-S02-04",
+   "skill_id": "ACT-ENG-U04-S02",
+   "right": "If the bus is late again, Ana will walk to school.",
+   "wrong": "If the bus will be late again, Ana will walk to school.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-ACT-ENG-U04-S02-05",
+   "skill_id": "ACT-ENG-U04-S02",
+   "right": "If Ana had set an alarm, she would have woken up in time for practice.",
+   "wrong": "If Ana had set an alarm, she will have woken up in time for practice.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S02-06",
@@ -302,7 +372,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: Do not put \"would\" in the \"if\" half. Use the past tense: \"If Maya saved.\""
+    "work": "Writer: Keep \"would\" out of the \"if\" part. An imagined plan uses the past form: \"If Maya saved.\""
    },
    "solver_b": {
     "shown_as": {
@@ -315,36 +385,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "If Maya saved ten dollars a week, she could buy the bike by summer.",
+   "wrong": "If Maya would save ten dollars a week, she could buy the bike by summer."
   },
   {
    "id": "ab-ACT-ENG-U04-S02-07",
    "skill_id": "ACT-ENG-U04-S02",
+   "right": "If you mix blue and yellow paint, you get green.",
+   "wrong": "If you mix blue and yellow paint, you would get green.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: The \"if\" half takes \"had known,\" not \"would have known.\""
-   },
-   "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-ACT-ENG-U04-S02-08",
-   "skill_id": "ACT-ENG-U04-S02",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: The store is not open late, so this untrue \"if\" clause takes \"were.\""
    },
    "solver_b": {
     "shown_as": {
@@ -357,7 +416,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S02-09",
@@ -365,7 +424,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: \"If Theo practiced\" is an imagined case, so the result takes \"would play.\""
+    "work": "Writer: \"If Theo practiced\" imagines something not true now, so the other half needs \"would play.\""
    },
    "solver_b": {
     "shown_as": {
@@ -378,15 +437,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "If Theo practiced more often, he would play the song perfectly.",
+   "wrong": "If Theo practiced more often, he will play the song perfectly."
   },
   {
    "id": "ab-ACT-ENG-U04-S03-01",
    "skill_id": "ACT-ENG-U04-S03",
+   "right": "Before the storm began, the birds had flown into the trees.",
+   "wrong": "Before the storm began, the birds had flew into the trees.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: After \"had,\" use the past participle \"gone,\" not \"went.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -399,7 +468,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S03-02",
@@ -407,7 +476,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: The phrase is \"should have.\" \"Should of\" is a mishearing of \"should've.\""
+    "work": "Writer: Write \"should have.\" It only sounds like \"should of\" when people say \"should've.\""
    },
    "solver_b": {
     "shown_as": {
@@ -420,15 +489,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Sam should have brought an umbrella to the game.",
+   "wrong": "Sam should of brought an umbrella to the game."
   },
   {
    "id": "ab-ACT-ENG-U04-S03-03",
    "skill_id": "ACT-ENG-U04-S03",
+   "right": "Our old garden hose has sprung a leak near the handle.",
+   "wrong": "Our old garden hose has sprang a leak near the handle.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: After \"had,\" use \"frozen,\" not \"froze.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -441,7 +520,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S03-04",
@@ -462,7 +541,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Rosa has written three letters to her pen pal this month.",
+   "wrong": "Rosa has wrote three letters to her pen pal this month."
   },
   {
    "id": "ab-ACT-ENG-U04-S03-05",
@@ -483,7 +564,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The bell rang just as Priya reached the classroom door.",
+   "wrong": "The bell rung just as Priya reached the classroom door."
   },
   {
    "id": "ab-ACT-ENG-U04-S03-06",
@@ -491,7 +574,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: The simple past of \"drink\" is \"drank.\" \"Drunk\" needs a helper like \"had.\""
+    "work": "Writer: Nothing helps the verb here, so \"drink\" takes its past form \"drank,\" not \"drunk.\""
    },
    "solver_b": {
     "shown_as": {
@@ -504,15 +587,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "The kids drank all the lemonade before the party even started.",
+   "wrong": "The kids drunk all the lemonade before the party even started."
   },
   {
    "id": "ab-ACT-ENG-U04-S03-07",
    "skill_id": "ACT-ENG-U04-S03",
+   "right": "Theo has ridden his bike to school every day this week.",
+   "wrong": "Theo has rode his bike to school every day this week.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: After \"could have,\" use the past participle \"taken.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -525,15 +618,23 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S03-08",
    "skill_id": "ACT-ENG-U04-S03",
+   "right": "The concert had already begun when our car pulled into the lot.",
+   "wrong": "The concert had already began when our car pulled into the lot.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: After \"had,\" use \"sung,\" not \"sang.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -546,7 +647,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S03-09",
@@ -554,7 +655,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: The phrase is \"would have,\" never \"would of.\""
+    "work": "Writer: The helper verb is \"have,\" so the right form is \"would have liked,\" not \"would of.\""
    },
    "solver_b": {
     "shown_as": {
@@ -567,7 +668,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Jun would have liked the concert if he had gone with us.",
+   "wrong": "Jun would of liked the concert if he had gone with us."
   },
   {
    "id": "ab-ACT-ENG-U04-S04-01",
@@ -588,15 +691,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "If you want to join the club, you should sign up by Friday.",
+   "wrong": "If you want to join the club, one should sign up by Friday."
   },
   {
    "id": "ab-ACT-ENG-U04-S04-02",
    "skill_id": "ACT-ENG-U04-S04",
+   "right": "When drivers reach the bridge, they must slow down to twenty miles per hour.",
+   "wrong": "When drivers reach the bridge, you must slow down to twenty miles per hour.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: The sentence is about \"students,\" so the pronoun should be \"they,\" not \"you.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -609,36 +722,23 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-ACT-ENG-U04-S04-05",
-   "skill_id": "ACT-ENG-U04-S04",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: The sentence starts with \"we,\" so it should keep \"we.\""
-   },
-   "solver_b": {
-    "shown_as": {
-     "A": "wrong",
-     "B": "right"
-    },
-    "picked": "B",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
-   },
-   "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S04-06",
    "skill_id": "ACT-ENG-U04-S04",
+   "right": "Lifeguards scan the water constantly so that they can spot trouble fast.",
+   "wrong": "Lifeguards scan the water constantly so that you can spot trouble fast.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Hikers\" is the subject, so the pronoun should be \"they.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -651,7 +751,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S04-08",
@@ -672,7 +772,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "I love this park because I can always find a quiet bench.",
+   "wrong": "I love this park because you can always find a quiet bench."
   },
   {
    "id": "ab-ACT-ENG-U04-S04-10",
@@ -680,7 +782,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: The sentence is about \"students,\" so use \"their,\" not \"your.\""
+    "work": "Writer: The calculators are the students' own, so the pronoun is \"their,\" not \"your.\""
    },
    "solver_b": {
     "shown_as": {
@@ -693,7 +795,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Before the test, students should check that their calculators work.",
+   "wrong": "Before the test, students should check that your calculators work."
   },
   {
    "id": "ab-ACT-ENG-U04-S04-11",
@@ -714,7 +818,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "When my sister and I visit our grandmother, we always bring her flowers.",
+   "wrong": "When my sister and I visit our grandmother, you always bring her flowers."
   },
   {
    "id": "ab-ACT-ENG-U04-S04-12",
@@ -735,36 +841,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Once runners pass the third mile, they reach the steepest hill.",
+   "wrong": "Once runners pass the third mile, you reach the steepest hill."
   },
   {
-   "id": "ab-ACT-ENG-U04-S05-01",
-   "skill_id": "ACT-ENG-U04-S05",
+   "id": "ab-ACT-ENG-U04-S04-13",
+   "skill_id": "ACT-ENG-U04-S04",
+   "right": "Priya wrote the poem, and she read it aloud at the assembly.",
+   "wrong": "Priya wrote the poem, and it was read aloud by her at the assembly.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: With only two things, use the comparative: \"calmer.\""
-   },
-   "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-ACT-ENG-U04-S05-02",
-   "skill_id": "ACT-ENG-U04-S05",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: Use \"steeper\" or \"more steep,\" never both together."
    },
    "solver_b": {
     "shown_as": {
@@ -777,7 +872,94 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: new pair; two blind solvers."
+  },
+  {
+   "id": "ab-ACT-ENG-U04-S04-14",
+   "skill_id": "ACT-ENG-U04-S04",
+   "right": "Leo washed the dishes and dried them before bed.",
+   "wrong": "Leo washed the dishes, and they were dried by him before bed.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: new pair; two blind solvers."
+  },
+  {
+   "id": "ab-ACT-ENG-U04-S05-01",
+   "skill_id": "ACT-ENG-U04-S05",
+   "right": "Of the two pies at the bake sale, the cherry one is the sweeter.",
+   "wrong": "Of the two pies at the bake sale, the cherry one is the sweetest.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-ACT-ENG-U04-S05-02",
+   "skill_id": "ACT-ENG-U04-S05",
+   "right": "My new backpack is lighter than the one I carried last year.",
+   "wrong": "My new backpack is more lighter than the one I carried last year.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S05-03",
@@ -798,15 +980,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Of all the songs on the album, this one is the catchiest.",
+   "wrong": "Of all the songs on the album, this one is the most catchiest."
   },
   {
    "id": "ab-ACT-ENG-U04-S05-04",
    "skill_id": "ACT-ENG-U04-S05",
+   "right": "Of all the runners in our club, Jun is the fastest at the mile.",
+   "wrong": "Of all the runners in our club, Jun is the faster at the mile.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: With three or more people, use the superlative: \"tallest.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -819,7 +1011,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S05-05",
@@ -840,7 +1032,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Today's storm was worse than the one we had on Monday.",
+   "wrong": "Today's storm was worser than the one we had on Monday."
   },
   {
    "id": "ab-ACT-ENG-U04-S05-06",
@@ -861,7 +1055,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Between the bus and the train, the train is the faster way downtown.",
+   "wrong": "Between the bus and the train, the train is the fastest way downtown."
   },
   {
    "id": "ab-ACT-ENG-U04-S05-07",
@@ -882,7 +1078,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "This is the most interesting book I have read all year.",
+   "wrong": "This is the more interesting book I have read all year."
   },
   {
    "id": "ab-ACT-ENG-U04-S05-08",
@@ -903,7 +1101,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The library is farther from my house than the park is.",
+   "wrong": "The library is more far from my house than the park is."
   },
   {
    "id": "ab-ACT-ENG-U04-S05-09",
@@ -924,49 +1124,67 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Ana's garden gets more sunlight than her neighbor's garden does.",
+   "wrong": "Ana's garden gets most sunlight than her neighbor's garden does."
   },
   {
    "id": "ab-ACT-ENG-U04-S06-01",
    "skill_id": "ACT-ENG-U04-S06",
+   "right": "The kitten crept quietly across the floor toward the toy mouse.",
+   "wrong": "The kitten crept quiet across the floor toward the toy mouse.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Beautifully\" describes how the choir sang, so it must be an adverb."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S06-02",
    "skill_id": "ACT-ENG-U04-S06",
+   "right": "The milk tasted sour, so we poured it down the sink.",
+   "wrong": "The milk tasted sourly, so we poured it down the sink.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Smelled\" links the bread to a description, so use the adjective \"delicious.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S06-03",
@@ -987,7 +1205,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Leo did well on his driving test after weeks of practice.",
+   "wrong": "Leo did good on his driving test after weeks of practice."
   },
   {
    "id": "ab-ACT-ENG-U04-S06-04",
@@ -1008,28 +1228,38 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Maya carefully wrapped the glass vase in old newspaper.",
+   "wrong": "Maya careful wrapped the glass vase in old newspaper."
   },
   {
    "id": "ab-ACT-ENG-U04-S06-05",
    "skill_id": "ACT-ENG-U04-S06",
+   "right": "Leo felt nervous before his first piano recital.",
+   "wrong": "Leo felt nervously before his first piano recital.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Seemed\" is a linking verb, so it takes the adjective \"clear.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S06-06",
@@ -1050,7 +1280,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The test was really hard, but most of us passed it.",
+   "wrong": "The test was real hard, but most of us passed it."
   },
   {
    "id": "ab-ACT-ENG-U04-S06-07",
@@ -1071,7 +1303,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Our puppy behaves surprisingly well when guests come over.",
+   "wrong": "Our puppy behaves surprising well when guests come over."
   },
   {
    "id": "ab-ACT-ENG-U04-S06-08",
@@ -1092,7 +1326,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The movie ended so abruptly that the audience laughed.",
+   "wrong": "The movie ended so abrupt that the audience laughed."
   },
   {
    "id": "ab-ACT-ENG-U04-S06-09",
@@ -1113,15 +1349,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Rosa spoke gently so that she would not wake the sleeping baby.",
+   "wrong": "Rosa spoke gentle so that she would not wake the sleeping baby."
   },
   {
    "id": "ab-ACT-ENG-U04-S07-01",
    "skill_id": "ACT-ENG-U04-S07",
+   "right": "Jun is accustomed to waking up early for swim practice.",
+   "wrong": "Jun is accustomed with waking up early for swim practice.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: The fixed phrase is \"capable of\" plus an -ing word."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -1134,7 +1380,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S07-02",
@@ -1155,7 +1401,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Maya is interested in learning how to bake bread.",
+   "wrong": "Maya is interested on learning how to bake bread."
   },
   {
    "id": "ab-ACT-ENG-U04-S07-03",
@@ -1176,28 +1424,38 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Jun insisted on paying for everyone's lunch after the game.",
+   "wrong": "Jun insisted to pay for everyone's lunch after the game."
   },
   {
    "id": "ab-ACT-ENG-U04-S07-04",
    "skill_id": "ACT-ENG-U04-S07",
+   "right": "Rosa is in charge of watering the plants in our classroom.",
+   "wrong": "Rosa is in charge for watering the plants in our classroom.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: We say \"responsible for,\" not \"responsible of.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S07-05",
@@ -1218,7 +1476,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Sam apologized for being late to the morning meeting.",
+   "wrong": "Sam apologized of being late to the morning meeting."
   },
   {
    "id": "ab-ACT-ENG-U04-S07-06",
@@ -1239,7 +1499,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The town is famous for its huge pumpkin festival each fall.",
+   "wrong": "The town is famous of its huge pumpkin festival each fall."
   },
   {
    "id": "ab-ACT-ENG-U04-S07-07",
@@ -1260,7 +1522,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Leo is afraid of riding the tall roller coaster at the fair.",
+   "wrong": "Leo is afraid from riding the tall roller coaster at the fair."
   },
   {
    "id": "ab-ACT-ENG-U04-S07-08",
@@ -1281,7 +1545,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Ana always comes up with the best ideas for our group projects.",
+   "wrong": "Ana always comes up to the best ideas for our group projects."
   },
   {
    "id": "ab-ACT-ENG-U04-S07-09",
@@ -1302,7 +1568,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The coach prohibited the players from using their phones at practice.",
+   "wrong": "The coach prohibited the players to use their phones at practice."
   },
   {
    "id": "ab-ACT-ENG-U04-S08-01",
@@ -1323,28 +1591,38 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "This year's phone is much lighter than last year's model.",
+   "wrong": "This year's phone is much lighter then last year's model."
   },
   {
    "id": "ab-ACT-ENG-U04-S08-02",
    "skill_id": "ACT-ENG-U04-S08",
+   "right": "Loud noise can affect how well a puppy sleeps at night.",
+   "wrong": "Loud noise can effect how well a puppy sleeps at night.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: Here you need the noun \"effect.\" \"Affect\" is usually a verb."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S08-03",
@@ -1365,7 +1643,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The dog wagged its tail when the mail carrier arrived.",
+   "wrong": "The dog wagged it's tail when the mail carrier arrived."
   },
   {
    "id": "ab-ACT-ENG-U04-S08-04",
@@ -1386,7 +1666,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Their house is the one with the blue door and the big oak tree.",
+   "wrong": "There house is the one with the blue door and the big oak tree."
   },
   {
    "id": "ab-ACT-ENG-U04-S08-05",
@@ -1407,7 +1689,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "You're going to love the new playground at the park.",
+   "wrong": "Your going to love the new playground at the park."
   },
   {
    "id": "ab-ACT-ENG-U04-S08-06",
@@ -1428,28 +1712,38 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Please be quiet during the movie so everyone can hear.",
+   "wrong": "Please be quite during the movie so everyone can hear."
   },
   {
    "id": "ab-ACT-ENG-U04-S08-07",
    "skill_id": "ACT-ENG-U04-S08",
+   "right": "Except for a few clouds, the sky stayed clear all afternoon.",
+   "wrong": "Accept for a few clouds, the sky stayed clear all afternoon.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Except\" means \"other than.\" \"Accept\" means to take or agree to."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S08-08",
@@ -1470,99 +1764,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Leo was too tired to finish the puzzle last night.",
+   "wrong": "Leo was to tired to finish the puzzle last night."
   },
   {
    "id": "ab-ACT-ENG-U04-S08-09",
    "skill_id": "ACT-ENG-U04-S08",
+   "right": "Tie your shoes tightly so you don't lose one on the trail.",
+   "wrong": "Tie your shoes tightly so you don't loose one on the trail.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Whose\" shows ownership. \"Who's\" means \"who is.\""
-   },
-   "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-ACT-ENG-U04-S09-01",
-   "skill_id": "ACT-ENG-U04-S09",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: After a preposition like \"between,\" use the object pronoun \"me.\""
-   },
-   "solver_b": {
-    "shown_as": {
-     "A": "right",
-     "B": "wrong"
-    },
-    "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-ACT-ENG-U04-S09-02",
-   "skill_id": "ACT-ENG-U04-S09",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Myself\" needs an earlier \"I\" in the sentence. Here, use \"me.\""
-   },
-   "solver_b": {
-    "shown_as": {
-     "A": "right",
-     "B": "wrong"
-    },
-    "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-ACT-ENG-U04-S09-03",
-   "skill_id": "ACT-ENG-U04-S09",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: The pronoun is part of the subject, so use \"I.\" Test it: \"I painted.\""
-   },
-   "solver_b": {
-    "shown_as": {
-     "A": "right",
-     "B": "wrong"
-    },
-    "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-ACT-ENG-U04-S09-04",
-   "skill_id": "ACT-ENG-U04-S09",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: The pronoun is an object of \"asked,\" so use \"me.\" Test it: \"asked me.\""
    },
    "solver_b": {
     "shown_as": {
@@ -1575,7 +1795,111 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-ACT-ENG-U04-S09-01",
+   "skill_id": "ACT-ENG-U04-S09",
+   "right": "Mom saved the last two slices of pizza for my sister and me.",
+   "wrong": "Mom saved the last two slices of pizza for my sister and I.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-ACT-ENG-U04-S09-02",
+   "skill_id": "ACT-ENG-U04-S09",
+   "right": "Grandpa mailed birthday cards to my cousins and me last week.",
+   "wrong": "Grandpa mailed birthday cards to my cousins and myself last week.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-ACT-ENG-U04-S09-03",
+   "skill_id": "ACT-ENG-U04-S09",
+   "key": "right",
+   "solver_a": {
+    "answer": "right",
+    "work": "Writer: \"Maya and I\" is doing the painting. Drop \"Maya and\" to check: \"I painted,\" not \"me painted.\""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Maya and I painted the fence behind the garage.",
+   "wrong": "Maya and me painted the fence behind the garage."
+  },
+  {
+   "id": "ab-ACT-ENG-U04-S09-04",
+   "skill_id": "ACT-ENG-U04-S09",
+   "key": "right",
+   "solver_a": {
+    "answer": "right",
+    "work": "Writer: Leo and the speaker are the ones being asked, so use \"me.\" Try it alone: \"asked me.\""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "The teacher asked Leo and me to hand out the papers.",
+   "wrong": "The teacher asked Leo and I to hand out the papers."
   },
   {
    "id": "ab-ACT-ENG-U04-S09-05",
@@ -1596,7 +1920,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "My brother runs faster than I do on the track.",
+   "wrong": "My brother runs faster than me do on the track."
   },
   {
    "id": "ab-ACT-ENG-U04-S09-06",
@@ -1604,7 +1930,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: The reflexive form is \"themselves.\" \"Theirselves\" is not a word."
+    "work": "Writer: For \"the boys,\" the reflexive is \"themselves,\" built like \"ourselves,\" never \"theirselves.\""
    },
    "solver_b": {
     "shown_as": {
@@ -1617,7 +1943,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "The boys built the treehouse by themselves last spring.",
+   "wrong": "The boys built the treehouse by theirselves last spring."
   },
   {
    "id": "ab-ACT-ENG-U04-S09-07",
@@ -1638,7 +1966,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "We students voted to keep the library open later.",
+   "wrong": "Us students voted to keep the library open later."
   },
   {
    "id": "ab-ACT-ENG-U04-S09-08",
@@ -1659,7 +1989,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The prize was shared by Priya and him after the tie.",
+   "wrong": "The prize was shared by Priya and he after the tie."
   },
   {
    "id": "ab-ACT-ENG-U04-S09-09",
@@ -1680,7 +2012,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Jun and I made sandwiches before the long drive home.",
+   "wrong": "Jun and myself made sandwiches before the long drive home."
   },
   {
    "id": "ab-ACT-ENG-U04-S10-01",
@@ -1701,7 +2035,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "After Ana met Rosa at the library, Rosa lent her a book.",
+   "wrong": "After Ana met Rosa at the library, she lent her a book."
   },
   {
    "id": "ab-ACT-ENG-U04-S10-02",
@@ -1722,15 +2058,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Leo set the glass on the stone table, and the glass cracked.",
+   "wrong": "Leo set the glass on the stone table, and it cracked."
   },
   {
    "id": "ab-ACT-ENG-U04-S10-03",
    "skill_id": "ACT-ENG-U04-S10",
+   "right": "At the bike shop, the mechanic fixed my squeaky brakes in ten minutes.",
+   "wrong": "At the bike shop, they fixed my squeaky brakes in ten minutes.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"They\" has no noun to point to. Say who explained the rules."
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -1743,7 +2089,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S10-04",
@@ -1764,36 +2110,54 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Sam's dad flies planes, and Sam wants to become a pilot too.",
+   "wrong": "Sam's dad flies planes, and Sam wants to become one too."
   },
   {
    "id": "ab-ACT-ENG-U04-S10-05",
    "skill_id": "ACT-ENG-U04-S10",
+   "right": "When the truck backed into the van, the van got a dent.",
+   "wrong": "When the truck backed into the van, it got a dent.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"It\" could be the puppy or the cat, so name the one that hid."
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S10-06",
    "skill_id": "ACT-ENG-U04-S10",
+   "right": "Maya called Priya after Priya's flight landed safely.",
+   "wrong": "Maya called Priya after her flight landed safely.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Her\" could mean Rosa or Ana, so make clear whose essay won."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -1806,7 +2170,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S10-07",
@@ -1827,15 +2191,54 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The newspaper article says the bridge will close in May.",
+   "wrong": "In the newspaper, it says the bridge will close in May."
   },
   {
    "id": "ab-ACT-ENG-U04-S10-09",
    "skill_id": "ACT-ENG-U04-S10",
+   "right": "Leo argued with his brother until his brother finally walked away.",
+   "wrong": "Leo argued with his brother until he finally walked away.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"He\" could be the coach or the referee, so name who left."
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-ACT-ENG-U04-S11-01",
+   "skill_id": "ACT-ENG-U04-S11",
+   "right": "The pilot who landed the plane thanked everyone for flying.",
+   "wrong": "The pilot which landed the plane thanked everyone for flying.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -1848,49 +2251,36 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-ACT-ENG-U04-S11-01",
-   "skill_id": "ACT-ENG-U04-S11",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: Use \"who\" for a person. \"Which\" is for things."
-   },
-   "solver_b": {
-    "shown_as": {
-     "A": "right",
-     "B": "wrong"
-    },
-    "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
-   },
-   "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S11-03",
    "skill_id": "ACT-ENG-U04-S11",
+   "right": "My grandfather's watch, which still ticks loudly, sits on his desk.",
+   "wrong": "My grandfather's watch, that still ticks loudly, sits on his desk.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: A clause set off by commas starts with \"which,\" not \"that.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S11-04",
@@ -1898,7 +2288,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: The pronoun is the subject of \"won,\" so use \"who.\""
+    "work": "Writer: \"Who\" does the winning here, and the one doing the action takes \"who,\" not \"whom.\""
    },
    "solver_b": {
     "shown_as": {
@@ -1911,49 +2301,67 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "The student who won the spelling bee practiced every night.",
+   "wrong": "The student whom won the spelling bee practiced every night."
   },
   {
    "id": "ab-ACT-ENG-U04-S11-05",
    "skill_id": "ACT-ENG-U04-S11",
+   "right": "Our mail carrier, who knows every dog on the street, always waves.",
+   "wrong": "Our mail carrier, which knows every dog on the street, always waves.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: A neighbor is a person, so use \"who.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S11-06",
    "skill_id": "ACT-ENG-U04-S11",
+   "right": "The tent, which we set up in the rain, stayed dry all night.",
+   "wrong": "The tent, whom we set up in the rain, stayed dry all night.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: A bike is a thing, so use \"which,\" not \"whom.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-ACT-ENG-U04-S11-07",
@@ -1974,7 +2382,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Rosa is the friend with whom I share my lunch every day.",
+   "wrong": "Rosa is the friend with who I share my lunch every day."
   },
   {
    "id": "ab-ACT-ENG-U04-S11-08",
@@ -1995,7 +2405,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "My favorite cafe, which sits on the corner, serves warm bagels.",
+   "wrong": "My favorite cafe, that sits on the corner, serves warm bagels."
   },
   {
    "id": "ab-ACT-ENG-U04-S11-09",
@@ -2016,28 +2428,38 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The coach thanked the parents who drove the team to the game.",
+   "wrong": "The coach thanked the parents which drove the team to the game."
   },
   {
    "id": "ab-BOTH-ENG-U02-S01-01",
    "skill_id": "BOTH-ENG-U02-S01",
+   "right": "The robot in the science lab sorts the blocks by color.",
+   "wrong": "The robot in the science lab sorting the blocks by color.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Selling\" can't be the main verb by itself. \"Sells\" makes it a complete sentence."
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U02-S01-02",
@@ -2045,7 +2467,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: \"Because\" makes the clause depend on another one. Without it, the sentence stands alone."
+    "work": "Writer: With \"because,\" the words can't stand on their own. Remove it and the sentence is complete."
    },
    "solver_b": {
     "shown_as": {
@@ -2058,7 +2480,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "The gym floor was wet after the storm last night.",
+   "wrong": "Because the gym floor was wet after the storm last night."
   },
   {
    "id": "ab-BOTH-ENG-U02-S01-03",
@@ -2066,7 +2490,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: \"Who found...\" turns the whole thing into a description of Priya with no main verb."
+    "work": "Writer: With \"who,\" everything after \"Priya\" just describes her. Take out \"who\" to give her a verb."
    },
    "solver_b": {
     "shown_as": {
@@ -2079,7 +2503,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Priya found the old map that her grandfather drew by hand.",
+   "wrong": "Priya, who found the old map that her grandfather drew by hand."
   },
   {
    "id": "ab-BOTH-ENG-U02-S01-04",
@@ -2100,36 +2526,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "After finishing his homework, Jun went outside to play catch.",
+   "wrong": "After finishing his homework and going outside to play catch."
   },
   {
    "id": "ab-BOTH-ENG-U02-S01-05",
    "skill_id": "BOTH-ENG-U02-S01",
+   "right": "Even though the hill was steep, Leo pedaled all the way up.",
+   "wrong": "Even though the hill was steep and Leo pedaled all the way up.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: An \"although\" clause needs a main clause after it. \"And\" leaves both ideas hanging."
-   },
-   "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U02-S01-06",
-   "skill_id": "BOTH-ENG-U02-S01",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"A pilot who...\" only describes the aunt. The sentence needs a main verb like \"is.\""
    },
    "solver_b": {
     "shown_as": {
@@ -2142,15 +2557,23 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
-   "id": "ab-BOTH-ENG-U02-S01-07",
+   "id": "ab-BOTH-ENG-U02-S01-06",
    "skill_id": "BOTH-ENG-U02-S01",
+   "right": "The man at the front desk is a nurse who works nights at the hospital.",
+   "wrong": "The man at the front desk, a nurse who works nights at the hospital.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: The subject \"garden\" needs a verb. \"Is full of tomatoes\" completes it."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -2163,7 +2586,36 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-BOTH-ENG-U02-S01-07",
+   "skill_id": "BOTH-ENG-U02-S01",
+   "right": "The bridge, which the town painted last summer, looks bright green.",
+   "wrong": "The bridge, which the town painted last summer, bright green.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U02-S01-08",
@@ -2171,7 +2623,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: \"Going\" alone isn't a main verb. \"Will go\" gives \"team\" a real verb."
+    "work": "Writer: Without \"will,\" the word \"going\" can't serve as the team's verb. \"Will go\" fixes it."
    },
    "solver_b": {
     "shown_as": {
@@ -2184,7 +2636,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "The team that wins this game will go to the finals.",
+   "wrong": "The team that wins this game going to the finals."
   },
   {
    "id": "ab-BOTH-ENG-U02-S01-09",
@@ -2205,15 +2659,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Healthy snacks such as apples and carrots are good for long trips.",
+   "wrong": "Healthy snacks such as apples and carrots for long trips."
   },
   {
    "id": "ab-BOTH-ENG-U02-S03-01",
    "skill_id": "BOTH-ENG-U02-S03",
+   "right": "The paint was still wet; we waited an hour before hanging the picture.",
+   "wrong": "The paint was still wet; waiting an hour before hanging the picture.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: A semicolon needs a full sentence on both sides. \"Letting it cool...\" can't stand alone."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -2226,7 +2690,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U02-S03-02",
@@ -2234,7 +2698,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: Two full sentences can't be joined by a comma alone. A semicolon works."
+    "work": "Writer: Two complete sentences can't be linked by a comma alone. A semicolon after \"swim\" fixes it."
    },
    "solver_b": {
     "shown_as": {
@@ -2247,36 +2711,54 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Maya loves to swim; her brother prefers to run.",
+   "wrong": "Maya loves to swim, her brother prefers to run."
   },
   {
    "id": "ab-BOTH-ENG-U02-S03-03",
    "skill_id": "BOTH-ENG-U02-S03",
+   "right": "Once the rain let up, we biked to the library.",
+   "wrong": "Once the rain let up; we biked to the library.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Because the trail was icy\" can't stand alone, so it takes a comma, not a semicolon."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U02-S03-04",
    "skill_id": "BOTH-ENG-U02-S03",
+   "right": "The pool was closed; a pipe had burst in the locker room.",
+   "wrong": "The pool was closed; after a pipe had burst in the locker room.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Because the driver...\" isn't a full sentence, so it can't follow a semicolon."
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -2289,7 +2771,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U02-S03-05",
@@ -2310,28 +2792,38 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The dog barked at the mail carrier; the cat slept through it.",
+   "wrong": "The dog barked at the mail carrier the cat slept through it."
   },
   {
    "id": "ab-BOTH-ENG-U02-S03-07",
    "skill_id": "BOTH-ENG-U02-S03",
+   "right": "Leo wanted to play tennis; the courts were all taken.",
+   "wrong": "Leo wanted to play tennis; all the courts taken by other players.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"No eggs in the kitchen\" has no verb, so it can't stand after a semicolon."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U02-S03-08",
@@ -2352,15 +2844,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Rosa practiced the song all week; by Friday, she knew every word.",
+   "wrong": "Rosa practiced the song all week, by Friday, she knew every word."
   },
   {
    "id": "ab-BOTH-ENG-U02-S03-09",
    "skill_id": "BOTH-ENG-U02-S03",
+   "right": "Ana brought a few games for the bus ride, such as cards and checkers.",
+   "wrong": "Ana brought a few games for the bus ride; such as cards and checkers.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Such as grapes and crackers\" is just a phrase, so it takes a comma, not a semicolon."
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -2373,28 +2875,36 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U02-S04-01",
    "skill_id": "BOTH-ENG-U02-S04",
+   "right": "My little brother is scared of two things: thunder and spiders.",
+   "wrong": "My little brother is scared of: thunder and spiders.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: A colon needs a full sentence before it. \"The kit has\" isn't one."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U02-S04-02",
@@ -2402,7 +2912,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: No colon between a verb and its list. \"We need\" leads right into the items."
+    "work": "Writer: \"Need\" flows straight into what we need, so no mark goes after it."
    },
    "solver_b": {
     "shown_as": {
@@ -2415,15 +2925,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "We need eggs, flour, and milk for the pancakes.",
+   "wrong": "We need: eggs, flour, and milk for the pancakes."
   },
   {
    "id": "ab-BOTH-ENG-U02-S04-03",
    "skill_id": "BOTH-ENG-U02-S04",
+   "right": "The camp offers many sports, including soccer and tennis.",
+   "wrong": "The camp offers many sports, including: soccer and tennis.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: Don't put a colon right after \"was.\" The words before a colon must be a full sentence."
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -2436,7 +2956,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U02-S04-04",
@@ -2457,57 +2977,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The coach told us to keep our eyes on the ball.",
+   "wrong": "The coach told us to: keep our eyes on the ball."
   },
   {
    "id": "ab-BOTH-ENG-U02-S04-05",
    "skill_id": "BOTH-ENG-U02-S04",
+   "right": "The shop sells only two flavors: vanilla and mint.",
+   "wrong": "The shop sells only two flavors; vanilla and mint.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: A semicolon needs a full sentence after it. To introduce a list, use a colon."
-   },
-   "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U02-S04-06",
-   "skill_id": "BOTH-ENG-U02-S04",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: No colon after \"because.\" A colon must follow a complete sentence."
-   },
-   "solver_b": {
-    "shown_as": {
-     "A": "wrong",
-     "B": "right"
-    },
-    "picked": "B",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U02-S04-07",
-   "skill_id": "BOTH-ENG-U02-S04",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: No colon after a preposition like \"of.\" The list finishes the sentence."
    },
    "solver_b": {
     "shown_as": {
@@ -2520,15 +3008,23 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
-   "id": "ab-BOTH-ENG-U02-S04-08",
+   "id": "ab-BOTH-ENG-U02-S04-06",
    "skill_id": "BOTH-ENG-U02-S04",
+   "right": "The three colors on our school flag are red, white, and gold.",
+   "wrong": "The three colors on our school flag: are red, white, and gold.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: No colon after \"such as.\" The words before a colon must be a full sentence."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -2541,7 +3037,65 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-BOTH-ENG-U02-S04-07",
+   "skill_id": "BOTH-ENG-U02-S04",
+   "right": "The winners of the art contest are Maya, Jun, and Theo.",
+   "wrong": "The winners of the art contest are: Maya, Jun, and Theo.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-BOTH-ENG-U02-S04-08",
+   "skill_id": "BOTH-ENG-U02-S04",
+   "right": "The game was delayed because the field lights went out.",
+   "wrong": "The game was delayed because: the field lights went out.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U02-S04-09",
@@ -2549,7 +3103,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: \"It was\" needs its ending, so no colon there. A colon must follow a full sentence."
+    "work": "Writer: Only a full sentence can come before a colon, and \"it was\" is left hanging. Use \"one rule: no running.\""
    },
    "solver_b": {
     "shown_as": {
@@ -2562,7 +3116,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "The sign by the pool had one rule: no running.",
+   "wrong": "The sign by the pool had one rule, and it was: no running."
   },
   {
    "id": "ab-BOTH-ENG-U02-S05-01",
@@ -2570,7 +3126,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: Two full sentences joined by \"so\" need a comma before \"so.\""
+    "work": "Writer: Each half could be its own sentence. Joining them with \"so\" needs a comma first."
    },
    "solver_b": {
     "shown_as": {
@@ -2583,7 +3139,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "I finished all of my chores early, so I went to the park with Leo.",
+   "wrong": "I finished all of my chores early so I went to the park with Leo."
   },
   {
    "id": "ab-BOTH-ENG-U02-S05-02",
@@ -2604,15 +3162,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Maya opened the window and let the cool breeze into the room.",
+   "wrong": "Maya opened the window, and let the cool breeze into the room."
   },
   {
    "id": "ab-BOTH-ENG-U02-S05-03",
    "skill_id": "BOTH-ENG-U02-S05",
+   "right": "The pizza arrived an hour late, but it was still hot.",
+   "wrong": "The pizza arrived an hour late but, it was still hot.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: Two full sentences joined by \"but\" need a comma before \"but.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -2625,28 +3193,36 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers. First rewrite omitted the comma before a short 'but' clause (style-guide dependent); changed to a comma after 'but' and re-solved by two more blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U02-S05-04",
    "skill_id": "BOTH-ENG-U02-S05",
+   "right": "Ana searched the whole house, yet her keys were nowhere to be found.",
+   "wrong": "Ana searched the whole house yet, her keys were nowhere to be found.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: The comma goes before the joining word, not after it."
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U02-S05-05",
@@ -2654,7 +3230,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: Two full sentences joined by \"or\" need a comma before \"or.\""
+    "work": "Writer: \"We can ride our bikes there\" could stand alone, so put a comma ahead of \"or.\""
    },
    "solver_b": {
     "shown_as": {
@@ -2667,36 +3243,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U02-S05-06",
-   "skill_id": "BOTH-ENG-U02-S05",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: Both verbs belong to \"Ana,\" so there's no second sentence and no comma before \"and.\""
-   },
-   "solver_b": {
-    "shown_as": {
-     "A": "wrong",
-     "B": "right"
-    },
-    "picked": "B",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
-   },
-   "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "We can take the train downtown, or we can ride our bikes there.",
+   "wrong": "We can take the train downtown or we can ride our bikes there."
   },
   {
    "id": "ab-BOTH-ENG-U02-S05-07",
    "skill_id": "BOTH-ENG-U02-S05",
+   "right": "The beach was windy, so we flew kites instead of swimming.",
+   "wrong": "The beach was windy, we flew kites instead of swimming.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: A comma alone can't join two sentences. Add a joining word like \"yet.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -2709,7 +3274,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U02-S05-08",
@@ -2717,7 +3282,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: When \"for\" joins two sentences, it needs a comma before it."
+    "work": "Writer: \"For\" works like \"because\" here, linking two complete thoughts. That calls for a comma in front."
    },
    "solver_b": {
     "shown_as": {
@@ -2730,7 +3295,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Sam brought an umbrella to school, for the sky looked very dark.",
+   "wrong": "Sam brought an umbrella to school for the sky looked very dark."
   },
   {
    "id": "ab-BOTH-ENG-U02-S05-09",
@@ -2738,7 +3305,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: Two full sentences joined by \"nor\" need a comma before \"nor.\""
+    "work": "Writer: He disliked the movie and the music: two full ideas. Put a comma ahead of \"nor\" to join them."
    },
    "solver_b": {
     "shown_as": {
@@ -2751,7 +3318,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Jun did not like the movie, nor did he enjoy the loud music in it.",
+   "wrong": "Jun did not like the movie nor did he enjoy the loud music in it."
   },
   {
    "id": "ab-BOTH-ENG-U02-S06-01",
@@ -2759,7 +3328,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: \"However\" isn't a joining word. Put a semicolon before it to join two sentences."
+    "work": "Writer: A comma is too weak to link two full sentences, even with \"however.\" A semicolon goes before it."
    },
    "solver_b": {
     "shown_as": {
@@ -2772,7 +3341,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "The printer jammed twice; however, the report was done by noon.",
+   "wrong": "The printer jammed twice, however, the report was done by noon."
   },
   {
    "id": "ab-BOTH-ENG-U02-S06-02",
@@ -2780,7 +3351,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: \"Therefore\" can't join sentences with commas. Use a semicolon before it."
+    "work": "Writer: Commas alone can't link two sentences around \"therefore.\" A semicolon goes in front of it."
    },
    "solver_b": {
     "shown_as": {
@@ -2793,7 +3364,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Leo practiced every day; therefore, his free throws improved a lot.",
+   "wrong": "Leo practiced every day, therefore, his free throws improved a lot."
   },
   {
    "id": "ab-BOTH-ENG-U02-S06-03",
@@ -2801,7 +3374,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: The semicolon goes before \"instead\" and the comma after it."
+    "work": "Writer: The semicolon marks the break between the two sentences, so it goes before \"instead.\" A comma follows."
    },
    "solver_b": {
     "shown_as": {
@@ -2814,15 +3387,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "The trail was closed; instead, we hiked along the beach.",
+   "wrong": "The trail was closed, instead; we hiked along the beach."
   },
   {
    "id": "ab-BOTH-ENG-U02-S06-04",
    "skill_id": "BOTH-ENG-U02-S06",
+   "right": "The second quiz, however, was much easier than the first one.",
+   "wrong": "The second quiz; however, was much easier than the first one.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: Here \"however\" just interrupts one sentence, so it gets a comma on each side."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -2835,78 +3418,23 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U02-S06-05",
    "skill_id": "BOTH-ENG-U02-S06",
+   "right": "The kids built a snowman; meanwhile, their parents shoveled the driveway.",
+   "wrong": "The kids built a snowman, meanwhile, their parents shoveled the driveway.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Meanwhile\" isn't a joining word, so the two sentences need a semicolon."
-   },
-   "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U02-S06-06",
-   "skill_id": "BOTH-ENG-U02-S06",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Otherwise\" can't join two sentences with just commas. Use a semicolon before it."
-   },
-   "solver_b": {
-    "shown_as": {
-     "A": "wrong",
-     "B": "right"
-    },
-    "picked": "B",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U02-S06-07",
-   "skill_id": "BOTH-ENG-U02-S06",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Consequently\" isn't a joining word like \"so,\" so a comma before it makes a splice."
-   },
-   "solver_b": {
-    "shown_as": {
-     "A": "wrong",
-     "B": "right"
-    },
-    "picked": "B",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U02-S06-08",
-   "skill_id": "BOTH-ENG-U02-S06",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"As a result\" can't join two sentences with commas. Use a semicolon before it."
    },
    "solver_b": {
     "shown_as": {
@@ -2919,7 +3447,88 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-BOTH-ENG-U02-S06-06",
+   "skill_id": "BOTH-ENG-U02-S06",
+   "right": "Water the seeds every day; otherwise, they may never sprout.",
+   "wrong": "Water the seeds every day, otherwise, they may never sprout.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-BOTH-ENG-U02-S06-07",
+   "skill_id": "BOTH-ENG-U02-S06",
+   "key": "right",
+   "solver_a": {
+    "answer": "right",
+    "work": "Writer: Swap in \"so\": a comma plus \"consequently\" can't link two full sentences."
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "The road flooded, so the school bus took a longer route.",
+   "wrong": "The road flooded, consequently the school bus took a longer route."
+  },
+  {
+   "id": "ab-BOTH-ENG-U02-S06-08",
+   "skill_id": "BOTH-ENG-U02-S06",
+   "right": "The hike was long and steep; still, everyone made it to the top.",
+   "wrong": "The hike was long and steep, still, everyone made it to the top.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U02-S06-09",
@@ -2940,7 +3549,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Rosa loves winter; her sister, however, prefers the beach.",
+   "wrong": "Rosa loves winter, her sister, however, prefers the beach."
   },
   {
    "id": "ab-BOTH-ENG-U02-S07-01",
@@ -2948,7 +3559,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: \"Although\" already links the ideas. Adding \"yet\" uses two connecting words."
+    "work": "Writer: Use one connector per link. \"Although\" already shows the contrast, so drop \"yet.\""
    },
    "solver_b": {
     "shown_as": {
@@ -2961,15 +3572,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Although the soup was spicy, Theo ate every bite.",
+   "wrong": "Although the soup was spicy, yet Theo ate every bite."
   },
   {
    "id": "ab-BOTH-ENG-U02-S07-02",
    "skill_id": "BOTH-ENG-U02-S07",
+   "right": "Because the oven was too hot, the cookies burned on the bottom.",
+   "wrong": "Although the oven was too hot, the cookies burned on the bottom.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: Rain is the reason for moving inside, so use \"because,\" not \"although.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -2982,7 +3603,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U02-S07-03",
@@ -3003,7 +3624,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Maya stayed home from the party because she had a bad cold.",
+   "wrong": "Maya stayed home from the party, so she had a bad cold."
   },
   {
    "id": "ab-BOTH-ENG-U02-S07-04",
@@ -3011,7 +3634,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: \"Since\" already links the ideas. Adding \"so\" uses two connecting words."
+    "work": "Writer: Pick one link word. \"Since\" already ties the clauses, so the extra \"so\" must go."
    },
    "solver_b": {
     "shown_as": {
@@ -3024,7 +3647,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Since the store was closed, we bought bread at the market.",
+   "wrong": "Since the store was closed, so we bought bread at the market."
   },
   {
    "id": "ab-BOTH-ENG-U02-S07-05",
@@ -3045,7 +3670,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The library was quiet, so Priya finished her essay quickly.",
+   "wrong": "The library was quiet, but Priya finished her essay quickly."
   },
   {
    "id": "ab-BOTH-ENG-U02-S07-06",
@@ -3066,36 +3693,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Unless you water the plant, it will dry out by Friday.",
+   "wrong": "If you water the plant, it will dry out by Friday."
   },
   {
    "id": "ab-BOTH-ENG-U02-S07-07",
    "skill_id": "BOTH-ENG-U02-S07",
+   "right": "Jun forgot his lunch, so he bought a sandwich at the cafe.",
+   "wrong": "Jun forgot his lunch, yet he bought a sandwich at the cafe.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: Practice follows from wanting to join, so use \"so,\" not \"yet.\""
-   },
-   "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U02-S07-08",
-   "skill_id": "BOTH-ENG-U02-S07",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Whenever\" already links the ideas. Adding \"and\" leaves no main clause."
    },
    "solver_b": {
     "shown_as": {
@@ -3108,7 +3724,30 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-BOTH-ENG-U02-S07-08",
+   "skill_id": "BOTH-ENG-U02-S07",
+   "key": "right",
+   "solver_a": {
+    "answer": "right",
+    "work": "Writer: \"Whenever\" needs a main clause to attach to. The extra \"and\" takes that clause away."
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Whenever the bell rings, the students line up by the door.",
+   "wrong": "Whenever the bell rings, and the students line up by the door."
   },
   {
    "id": "ab-BOTH-ENG-U02-S07-09",
@@ -3129,7 +3768,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The bakery was out of muffins, so Rosa bought a bagel.",
+   "wrong": "The bakery was out of muffins, although Rosa bought a bagel."
   },
   {
    "id": "ab-BOTH-ENG-U03-S01-01",
@@ -3150,7 +3791,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "While Maya was cooking, the dog waited patiently by the stove.",
+   "wrong": "While Maya was cooking the dog waited patiently by the stove."
   },
   {
    "id": "ab-BOTH-ENG-U03-S01-02",
@@ -3158,7 +3801,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: An opening \"-ing\" phrase needs a comma before the subject, \"Leo.\""
+    "work": "Writer: Set off the opening \"-ing\" phrase with a comma so the reader knows where \"Leo\" begins."
    },
    "solver_b": {
     "shown_as": {
@@ -3171,7 +3814,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Smiling at the crowd, Leo walked onto the stage.",
+   "wrong": "Smiling at the crowd Leo walked onto the stage."
   },
   {
    "id": "ab-BOTH-ENG-U03-S01-03",
@@ -3192,7 +3837,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "As the class was leaving, the teacher handed out the homework.",
+   "wrong": "As the class was leaving the teacher handed out the homework."
   },
   {
    "id": "ab-BOTH-ENG-U03-S01-04",
@@ -3213,7 +3860,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Before eating, Priya always washes her hands at the sink.",
+   "wrong": "Before eating Priya always washes her hands at the sink."
   },
   {
    "id": "ab-BOTH-ENG-U03-S01-05",
@@ -3221,7 +3870,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: An opening word like \"yes\" is set off with a comma."
+    "work": "Writer: Put a comma after an opening \"yes\" or \"no.\""
    },
    "solver_b": {
     "shown_as": {
@@ -3234,7 +3883,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Yes, the library is open until eight on weekdays.",
+   "wrong": "Yes the library is open until eight on weekdays."
   },
   {
    "id": "ab-BOTH-ENG-U03-S01-06",
@@ -3255,7 +3906,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "To get a good seat, Sam arrived at the theater an hour early.",
+   "wrong": "To get a good seat Sam, arrived at the theater an hour early."
   },
   {
    "id": "ab-BOTH-ENG-U03-S01-07",
@@ -3263,7 +3916,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: An opening describing phrase needs a comma before the subject, \"Rosa.\""
+    "work": "Writer: Put a comma after an opening phrase like \"Exhausted from the long trip\" to reach \"Rosa.\""
    },
    "solver_b": {
     "shown_as": {
@@ -3276,7 +3929,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Exhausted from the long trip, Rosa fell asleep on the couch.",
+   "wrong": "Exhausted from the long trip Rosa fell asleep on the couch."
   },
   {
    "id": "ab-BOTH-ENG-U03-S01-08",
@@ -3297,49 +3952,67 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Inside, the room was warm and bright after the snowstorm.",
+   "wrong": "Inside the room was warm and bright after the snowstorm."
   },
   {
    "id": "ab-BOTH-ENG-U03-S02-01",
    "skill_id": "BOTH-ENG-U03-S02",
+   "right": "For the trip, we brought soft, warm blankets; cold, sweet drinks; and snacks.",
+   "wrong": "For the trip, we brought soft, warm blankets, cold, sweet drinks, and snacks.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: The items already have commas, so semicolons must separate them."
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U03-S02-02",
    "skill_id": "BOTH-ENG-U03-S02",
+   "right": "The art room has paint, clay, and colored paper for every student.",
+   "wrong": "The art room has paint clay, and colored paper for every student.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: Each item in a list needs a comma after it. One is missing after \"apples.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U03-S02-03",
@@ -3360,7 +4033,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The team needs a coach, a bus driver, and two more players.",
+   "wrong": "The team needs a coach; a bus driver; and two more players."
   },
   {
    "id": "ab-BOTH-ENG-U03-S02-04",
@@ -3381,7 +4056,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Leo likes to swim, bike, and run on summer mornings.",
+   "wrong": "Leo likes to swim, bike, and, run on summer mornings."
   },
   {
    "id": "ab-BOTH-ENG-U03-S02-05",
@@ -3402,7 +4079,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The club met on Monday, March 3; Friday, March 7; and Tuesday, March 11.",
+   "wrong": "The club met on Monday, March 3, Friday, March 7; and Tuesday, March 11."
   },
   {
    "id": "ab-BOTH-ENG-U03-S02-06",
@@ -3423,15 +4102,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The guests were Rosa, my aunt; Jun, her son; and Ana, our neighbor.",
+   "wrong": "The guests were Rosa, my aunt, Jun, her son, and Ana, our neighbor."
   },
   {
    "id": "ab-BOTH-ENG-U03-S02-07",
    "skill_id": "BOTH-ENG-U03-S02",
+   "right": "At the market, Leo bought peaches, plums, and a bag of cherries.",
+   "wrong": "At the market, Leo bought, peaches, plums, and a bag of cherries.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: Don't put a comma between a verb and the start of its list."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -3444,15 +4133,23 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U03-S02-08",
    "skill_id": "BOTH-ENG-U03-S02",
+   "right": "The prize basket held two books, a puzzle, and a box of crayons.",
+   "wrong": "The prize basket held; two books, a puzzle, and a box of crayons.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: No semicolon before a list. \"Comes with\" leads straight into the items."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -3465,7 +4162,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U03-S02-09",
@@ -3486,7 +4183,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The helpers were Leo, who drove; Maya, who cooked; and Sam, who cleaned.",
+   "wrong": "The helpers were Leo, who drove; Maya, who cooked, and Sam, who cleaned."
   },
   {
    "id": "ab-BOTH-ENG-U03-S03-01",
@@ -3494,7 +4193,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: Extra information gets a comma on both sides. Add one after \"chef.\""
+    "work": "Writer: \"A retired chef\" is extra, so it is boxed in by commas. One is missing after \"chef.\""
    },
    "solver_b": {
     "shown_as": {
@@ -3507,99 +4206,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "My neighbor, a retired chef, bakes bread for the whole street.",
+   "wrong": "My neighbor, a retired chef bakes bread for the whole street."
   },
   {
    "id": "ab-BOTH-ENG-U03-S03-02",
    "skill_id": "BOTH-ENG-U03-S03",
+   "right": "My bike helmet, which I got for my birthday, has a small crack.",
+   "wrong": "My bike helmet which I got for my birthday, has a small crack.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: A pair of commas sets off the \"which\" part. The first one is missing."
-   },
-   "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U03-S03-03",
-   "skill_id": "BOTH-ENG-U03-S03",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: Leo has one mother, so \"who lives nearby\" is extra and needs a comma on both sides."
-   },
-   "solver_b": {
-    "shown_as": {
-     "A": "right",
-     "B": "wrong"
-    },
-    "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U03-S03-04",
-   "skill_id": "BOTH-ENG-U03-S03",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Of course\" interrupts the sentence, so it needs a comma on each side."
-   },
-   "solver_b": {
-    "shown_as": {
-     "A": "right",
-     "B": "wrong"
-    },
-    "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U03-S03-05",
-   "skill_id": "BOTH-ENG-U03-S03",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"My favorite food\" renames \"pizza,\" so it needs a comma before it too."
-   },
-   "solver_b": {
-    "shown_as": {
-     "A": "right",
-     "B": "wrong"
-    },
-    "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U03-S03-06",
-   "skill_id": "BOTH-ENG-U03-S03",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: The describing phrase needs a closing comma after \"practice.\""
    },
    "solver_b": {
     "shown_as": {
@@ -3612,15 +4237,15 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
-   "id": "ab-BOTH-ENG-U03-S03-07",
+   "id": "ab-BOTH-ENG-U03-S03-03",
    "skill_id": "BOTH-ENG-U03-S03",
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: The opening comma goes before \"which,\" not after it."
+    "work": "Writer: Leo has one mother, so \"who lives nearby\" is extra. It needs commas before and after."
    },
    "solver_b": {
     "shown_as": {
@@ -3633,7 +4258,107 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Leo's mother, who lives nearby, visits every Sunday.",
+   "wrong": "Leo's mother who lives nearby, visits every Sunday."
+  },
+  {
+   "id": "ab-BOTH-ENG-U03-S03-04",
+   "skill_id": "BOTH-ENG-U03-S03",
+   "key": "right",
+   "solver_a": {
+    "answer": "right",
+    "work": "Writer: \"Of course\" breaks into the sentence, so commas go before and after it."
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "The final exam, of course, will cover every chapter.",
+   "wrong": "The final exam, of course will cover every chapter."
+  },
+  {
+   "id": "ab-BOTH-ENG-U03-S03-05",
+   "skill_id": "BOTH-ENG-U03-S03",
+   "key": "right",
+   "solver_a": {
+    "answer": "right",
+    "work": "Writer: \"My favorite food\" renames \"pizza,\" so it is boxed in by commas: one before, one after."
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Pizza, my favorite food, is on the menu every Friday.",
+   "wrong": "Pizza my favorite food, is on the menu every Friday."
+  },
+  {
+   "id": "ab-BOTH-ENG-U03-S03-06",
+   "skill_id": "BOTH-ENG-U03-S03",
+   "key": "right",
+   "solver_a": {
+    "answer": "right",
+    "work": "Writer: Commas come in pairs around an extra phrase. Add the second one after \"practice.\""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Rosa, tired after a long practice, went straight to bed.",
+   "wrong": "Rosa, tired after a long practice went straight to bed."
+  },
+  {
+   "id": "ab-BOTH-ENG-U03-S03-07",
+   "skill_id": "BOTH-ENG-U03-S03",
+   "right": "The ice cream truck, which comes by every Friday, plays a loud song.",
+   "wrong": "The ice cream truck which, comes by every Friday, plays a loud song.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U03-S03-08",
@@ -3654,7 +4379,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "We finally met the new coach, a former college runner.",
+   "wrong": "We finally met the new coach a former college runner."
   },
   {
    "id": "ab-BOTH-ENG-U03-S03-09",
@@ -3662,7 +4389,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: Extra information opened with a comma must close with a comma, not a semicolon."
+    "work": "Writer: Match the marks around the extra phrase. It starts with a comma, so a semicolon can't end it."
    },
    "solver_b": {
     "shown_as": {
@@ -3675,28 +4402,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U03-S04-01",
-   "skill_id": "BOTH-ENG-U03-S04",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Who finish early\" tells which students, so it's needed and takes no commas."
-   },
-   "solver_b": {
-    "shown_as": {
-     "A": "wrong",
-     "B": "right"
-    },
-    "picked": "B",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
-   },
-   "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Mars, the fourth planet from the sun, looks red in the night sky.",
+   "wrong": "Mars, the fourth planet from the sun; looks red in the night sky."
   },
   {
    "id": "ab-BOTH-ENG-U03-S04-02",
@@ -3717,7 +4425,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The book that I borrowed from Ana has a torn cover.",
+   "wrong": "The book, that I borrowed from Ana, has a torn cover."
   },
   {
    "id": "ab-BOTH-ENG-U03-S04-03",
@@ -3738,15 +4448,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The movie we saw last night was about a lost dog.",
+   "wrong": "The movie, we saw last night, was about a lost dog."
   },
   {
    "id": "ab-BOTH-ENG-U03-S04-04",
    "skill_id": "BOTH-ENG-U03-S04",
+   "right": "The car parked in front of our house belongs to my uncle.",
+   "wrong": "The car parked in front of our house, belongs to my uncle.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: Don't put a comma between the subject and its verb, \"should sign.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -3759,15 +4479,23 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
-   "id": "ab-BOTH-ENG-U03-S04-06",
+   "id": "ab-BOTH-ENG-U03-S04-07",
    "skill_id": "BOTH-ENG-U03-S04",
+   "right": "People who live near the river should watch for flooding.",
+   "wrong": "People, who live near the river, should watch for flooding.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: Only the cars on the grass will be towed. Needed details take no commas."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -3780,28 +4508,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U03-S04-07",
-   "skill_id": "BOTH-ENG-U03-S04",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Cat\" tells which word, so it's needed and takes no commas."
-   },
-   "solver_b": {
-    "shown_as": {
-     "A": "right",
-     "B": "wrong"
-    },
-    "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
-   },
-   "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U03-S04-08",
@@ -3809,7 +4516,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: \"Who solved the puzzle\" tells which student, so leave out the commas."
+    "work": "Writer: Without \"who solved the puzzle,\" we wouldn't know which student. Needed parts get no commas."
    },
    "solver_b": {
     "shown_as": {
@@ -3822,7 +4529,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "The only student who solved the puzzle was Priya.",
+   "wrong": "The only student, who solved the puzzle, was Priya."
   },
   {
    "id": "ab-BOTH-ENG-U03-S04-09",
@@ -3830,7 +4539,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: Don't put a comma between the subject and its verb, \"should be thrown.\""
+    "work": "Writer: Everything before \"should\" is one long subject, and a subject never gets cut off from its verb."
    },
    "solver_b": {
     "shown_as": {
@@ -3843,15 +4552,54 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Food left out on the counter overnight should be thrown away.",
+   "wrong": "Food left out on the counter overnight, should be thrown away."
   },
   {
-   "id": "ab-BOTH-ENG-U03-S05-01",
-   "skill_id": "BOTH-ENG-U03-S05",
+   "id": "ab-BOTH-ENG-U03-S04-10",
+   "skill_id": "BOTH-ENG-U03-S04",
+   "right": "Anyone who wants a ticket should line up by the door.",
+   "wrong": "Anyone, who wants a ticket, should line up by the door.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: Never put a comma between a subject and its verb."
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: new pair; two blind solvers."
+  },
+  {
+   "id": "ab-BOTH-ENG-U03-S04-11",
+   "skill_id": "BOTH-ENG-U03-S04",
+   "right": "Any student who loses a library book must pay for it.",
+   "wrong": "Any student, who loses a library book, must pay for it.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -3864,7 +4612,65 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: new pair; two blind solvers."
+  },
+  {
+   "id": "ab-BOTH-ENG-U03-S04-12",
+   "skill_id": "BOTH-ENG-U03-S04",
+   "right": "The word \"gigantic\" has three syllables.",
+   "wrong": "The word, \"gigantic,\" has three syllables.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: new pair; two blind solvers."
+  },
+  {
+   "id": "ab-BOTH-ENG-U03-S05-01",
+   "skill_id": "BOTH-ENG-U03-S05",
+   "right": "The tall boy in the red jacket plays drums in the school band.",
+   "wrong": "The tall boy in the red jacket, plays drums in the school band.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U03-S05-02",
@@ -3885,7 +4691,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Maya bought a notebook and a pen at the corner store.",
+   "wrong": "Maya bought a notebook, and a pen at the corner store."
   },
   {
    "id": "ab-BOTH-ENG-U03-S05-03",
@@ -3906,15 +4714,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The coach said that practice would start at noon on Saturday.",
+   "wrong": "The coach said, that practice would start at noon on Saturday."
   },
   {
    "id": "ab-BOTH-ENG-U03-S05-04",
    "skill_id": "BOTH-ENG-U03-S05",
+   "right": "Jun quickly folded the clean towels and put them away.",
+   "wrong": "Jun quickly folded, the clean towels and put them away.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: Never put a comma between a verb and its object."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -3927,36 +4745,23 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U03-S05-05",
    "skill_id": "BOTH-ENG-U03-S05",
+   "right": "Leo left his house keys on the kitchen table this morning.",
+   "wrong": "Leo left his house keys, on the kitchen table this morning.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: A colon can't come between a verb and its object."
-   },
-   "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U03-S05-06",
-   "skill_id": "BOTH-ENG-U03-S05",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: A semicolon must join two complete sentences, and \"because the rain...\" isn't one."
    },
    "solver_b": {
     "shown_as": {
@@ -3969,7 +4774,30 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-BOTH-ENG-U03-S05-06",
+   "skill_id": "BOTH-ENG-U03-S05",
+   "key": "right",
+   "solver_a": {
+    "answer": "right",
+    "work": "Writer: The \"because\" part depends on \"Sam stayed inside,\" so it attaches with no mark at all."
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Sam stayed inside because the rain would not stop.",
+   "wrong": "Sam stayed inside; because the rain would not stop."
   },
   {
    "id": "ab-BOTH-ENG-U03-S05-07",
@@ -3990,7 +4818,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "We sat on a soft, comfortable couch in the hotel lobby.",
+   "wrong": "We sat on a soft, comfortable, couch in the hotel lobby."
   },
   {
    "id": "ab-BOTH-ENG-U03-S05-08",
@@ -4011,7 +4841,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Ana enjoys outdoor sports such as hiking and kayaking.",
+   "wrong": "Ana enjoys outdoor sports such as, hiking and kayaking."
   },
   {
    "id": "ab-BOTH-ENG-U03-S06-01",
@@ -4019,7 +4851,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: An extra phrase opened with a dash must close with a dash too."
+    "work": "Writer: This extra phrase starts with a dash, so it needs a second dash after \"mint,\" not a comma."
    },
    "solver_b": {
     "shown_as": {
@@ -4032,36 +4864,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "My aunt's garden—full of roses and mint—smells wonderful in June.",
+   "wrong": "My aunt's garden—full of roses and mint, smells wonderful in June."
   },
   {
    "id": "ab-BOTH-ENG-U03-S06-02",
    "skill_id": "BOTH-ENG-U03-S06",
+   "right": "The old clock (a gift from my uncle) still keeps perfect time.",
+   "wrong": "The old clock (a gift from my uncle still keeps perfect time.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: Every opening parenthesis needs a closing one."
-   },
-   "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U03-S06-03",
-   "skill_id": "BOTH-ENG-U03-S06",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: Match the marks: two dashes or two commas around \"my lab partner,\" not one of each."
    },
    "solver_b": {
     "shown_as": {
@@ -4074,28 +4895,65 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
-   "id": "ab-BOTH-ENG-U03-S06-04",
+   "id": "ab-BOTH-ENG-U03-S06-03",
    "skill_id": "BOTH-ENG-U03-S06",
+   "right": "Our neighbor—the best cook on the street—makes soup every Sunday.",
+   "wrong": "Our neighbor, the best cook on the street—makes soup every Sunday.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: Parentheses wrap only the extra detail, so \"ends\" stays outside."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-BOTH-ENG-U03-S06-04",
+   "skill_id": "BOTH-ENG-U03-S06",
+   "right": "The parade (it lasted almost two hours) ended at the town square.",
+   "wrong": "The parade (it lasted almost two hours ended) at the town square.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U03-S06-05",
@@ -4103,7 +4961,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: A closing parenthesis needs an opening one before \"open.\""
+    "work": "Writer: The parentheses need an opening mark before \"open\" to match the one after \"Fridays.\""
    },
    "solver_b": {
     "shown_as": {
@@ -4116,28 +4974,38 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "The museum (open late on Fridays) has a new dinosaur hall.",
+   "wrong": "The museum open late on Fridays) has a new dinosaur hall."
   },
   {
    "id": "ab-BOTH-ENG-U03-S06-06",
    "skill_id": "BOTH-ENG-U03-S06",
+   "right": "My cousin (the one who lives in Ohio) is visiting next week.",
+   "wrong": "My cousin (the one who lives in Ohio—is visiting next week.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: A phrase opened with a parenthesis must close with a parenthesis, not a dash."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U03-S06-07",
@@ -4145,7 +5013,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: A phrase opened with a dash must close with a dash, not a parenthesis."
+    "work": "Writer: A parenthesis can't close what a dash opened. Use a second dash after \"sprinter.\""
    },
    "solver_b": {
     "shown_as": {
@@ -4158,7 +5026,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Our coach—a former sprinter—times every lap we run.",
+   "wrong": "Our coach—a former sprinter) times every lap we run."
   },
   {
    "id": "ab-BOTH-ENG-U03-S06-08",
@@ -4179,7 +5049,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "After the game (which we won), the team got pizza.",
+   "wrong": "After the game, (which we won) the team got pizza."
   },
   {
    "id": "ab-BOTH-ENG-U03-S06-09",
@@ -4200,15 +5072,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The festival—held every spring—draws visitors from nearby towns.",
+   "wrong": "The festival—held every spring draws—visitors from nearby towns."
   },
   {
    "id": "ab-BOTH-ENG-U04-S01-01",
    "skill_id": "BOTH-ENG-U04-S01",
+   "right": "The jar of colored pencils on the art table is almost empty.",
+   "wrong": "The jar of colored pencils on the art table are almost empty.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: The subject is \"box,\" not \"photos,\" so the verb is \"sits.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -4221,7 +5103,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U04-S01-02",
@@ -4229,7 +5111,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: \"Each\" is singular, so the verb is \"brings.\""
+    "work": "Writer: \"Each\" means one at a time, so it takes \"brings.\""
    },
    "solver_b": {
     "shown_as": {
@@ -4242,15 +5124,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Each of the players brings a water bottle to practice.",
+   "wrong": "Each of the players bring a water bottle to practice."
   },
   {
    "id": "ab-BOTH-ENG-U04-S01-03",
    "skill_id": "BOTH-ENG-U04-S01",
+   "right": "Here are the keys you left in the car last night.",
+   "wrong": "Here is the keys you left in the car last night.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: The subject comes after the verb here: \"students\" is plural, so use \"are.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -4263,36 +5155,23 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U04-S01-04",
    "skill_id": "BOTH-ENG-U04-S01",
+   "right": "Either my uncle or my cousins are picking us up after school.",
+   "wrong": "Either my uncle or my cousins is picking us up after school.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: With \"neither...nor,\" the verb matches the nearer subject, \"students,\" so use \"were.\""
-   },
-   "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U04-S01-05",
-   "skill_id": "BOTH-ENG-U04-S01",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: The subject is \"list,\" so the verb is \"grows.\""
    },
    "solver_b": {
     "shown_as": {
@@ -4305,7 +5184,36 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-BOTH-ENG-U04-S01-05",
+   "skill_id": "BOTH-ENG-U04-S01",
+   "right": "Everyone on both teams wants the game to start on time.",
+   "wrong": "Everyone on both teams want the game to start on time.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U04-S01-06",
@@ -4326,49 +5234,67 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Running in the hallways is not allowed at our school.",
+   "wrong": "Running in the hallways are not allowed at our school."
   },
   {
    "id": "ab-BOTH-ENG-U04-S01-07",
    "skill_id": "BOTH-ENG-U04-S01",
+   "right": "Rosa and her cousin share a room at their grandmother's house.",
+   "wrong": "Rosa and her cousin shares a room at their grandmother's house.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: Two subjects joined by \"and\" are plural, so use \"walk.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U04-S01-08",
    "skill_id": "BOTH-ENG-U04-S01",
+   "right": "Every one of the windows in the old barn is cracked.",
+   "wrong": "Every one of the windows in the old barn are cracked.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: The subject is \"one,\" so the verb is \"has.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U04-S01-09",
@@ -4376,7 +5302,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: The subject \"families\" comes after the verb and is plural, so use \"live.\""
+    "work": "Writer: The verb comes before its subject here. \"Families\" means more than one, so use \"live.\""
    },
    "solver_b": {
     "shown_as": {
@@ -4389,99 +5315,83 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Under the old porch live two families of rabbits.",
+   "wrong": "Under the old porch lives two families of rabbits."
   },
   {
    "id": "ab-BOTH-ENG-U04-S02-01",
    "skill_id": "BOTH-ENG-U04-S02",
+   "right": "The new phones come with their chargers in the box.",
+   "wrong": "The new phones come with its chargers in the box.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Museums\" is plural, so the pronoun is \"their.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U04-S02-02",
    "skill_id": "BOTH-ENG-U04-S02",
+   "right": "The kite lost its tail in the strong wind.",
+   "wrong": "The kite lost their tail in the strong wind.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Tree\" is singular, so the pronoun is \"its.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U04-S02-03",
    "skill_id": "BOTH-ENG-U04-S02",
+   "right": "The geese spread their wings and flew south over the lake.",
+   "wrong": "The geese spread its wings and flew south over the lake.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Puppies\" is plural, so the pronoun is \"their.\""
-   },
-   "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U04-S02-04",
-   "skill_id": "BOTH-ENG-U04-S02",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Cookies\" is plural, so the pronoun is \"them.\""
-   },
-   "solver_b": {
-    "shown_as": {
-     "A": "right",
-     "B": "wrong"
-    },
-    "picked": "A",
-    "other_clearly_wrong": true,
-    "fits_skill": true,
-    "note": ""
-   },
-   "agree": true,
-   "notes": ""
-  },
-  {
-   "id": "ab-BOTH-ENG-U04-S02-05",
-   "skill_id": "BOTH-ENG-U04-S02",
-   "key": "right",
-   "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Bike\" is singular, so the pronoun is \"its.\""
    },
    "solver_b": {
     "shown_as": {
@@ -4494,15 +5404,23 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
-   "id": "ab-BOTH-ENG-U04-S02-06",
+   "id": "ab-BOTH-ENG-U04-S02-04",
    "skill_id": "BOTH-ENG-U04-S02",
+   "right": "After the pencils were sharpened, Maya put them back in the cup.",
+   "wrong": "After the pencils were sharpened, Maya put it back in the cup.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Lamps\" is plural, so the pronoun is \"them.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -4515,7 +5433,65 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-BOTH-ENG-U04-S02-05",
+   "skill_id": "BOTH-ENG-U04-S02",
+   "right": "The old laptop still works, but its battery dies fast.",
+   "wrong": "The old laptop still works, but their battery dies fast.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
+  },
+  {
+   "id": "ab-BOTH-ENG-U04-S02-06",
+   "skill_id": "BOTH-ENG-U04-S02",
+   "right": "Leo picked two pears from the tree and washed them in the sink.",
+   "wrong": "Leo picked two pears from the tree and washed it in the sink.",
+   "key": "right",
+   "solver_a": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "solver_b": {
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
+   },
+   "agree": true,
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U04-S02-07",
@@ -4523,7 +5499,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: \"Flowers\" is plural, so the pronoun is \"their.\""
+    "work": "Writer: The petals belong to \"the flowers,\" more than one, so use \"their.\""
    },
    "solver_b": {
     "shown_as": {
@@ -4536,15 +5512,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "The flowers in the garden open their petals in the sun.",
+   "wrong": "The flowers in the garden open its petals in the sun."
   },
   {
    "id": "ab-BOTH-ENG-U04-S02-08",
    "skill_id": "BOTH-ENG-U04-S02",
+   "right": "Once the shirts are dry, please fold them neatly.",
+   "wrong": "Once the shirts are dry, please fold it neatly.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Tomatoes\" is plural, so the pronoun is \"them.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -4557,15 +5543,23 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U04-S02-09",
    "skill_id": "BOTH-ENG-U04-S02",
+   "right": "The river slowly changed its course over hundreds of years.",
+   "wrong": "The river slowly changed their course over hundreds of years.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Bridge\" is singular, so the pronoun is \"its.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -4578,28 +5572,36 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U05-S01-01",
    "skill_id": "BOTH-ENG-U05-S01",
+   "right": "When Rosa got home, her brother had already eaten dinner.",
+   "wrong": "When Rosa got home, her brother has already eaten dinner.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: An action finished before another past action takes \"had,\" not \"has.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U05-S01-02",
@@ -4620,15 +5622,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Yesterday, Leo walked his dog around the lake twice.",
+   "wrong": "Yesterday, Leo walks his dog around the lake twice."
   },
   {
    "id": "ab-BOTH-ENG-U05-S01-03",
    "skill_id": "BOTH-ENG-U05-S01",
+   "right": "Our family has owned this old piano for twenty years.",
+   "wrong": "Our family owns this old piano for twenty years.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Since she was five\" needs the present perfect: \"has lived.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -4641,7 +5653,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U05-S01-04",
@@ -4662,28 +5674,38 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Next summer, my cousin will visit us for two weeks.",
+   "wrong": "Next summer, my cousin visited us for two weeks."
   },
   {
    "id": "ab-BOTH-ENG-U05-S01-05",
    "skill_id": "BOTH-ENG-U05-S01",
+   "right": "Theo was mowing the lawn when the storm suddenly began.",
+   "wrong": "Theo is mowing the lawn when the storm suddenly began.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: The power went out in the past, so the ongoing action is \"was reading.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U05-S01-06",
@@ -4704,7 +5726,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Sam finished his homework and then watched a show.",
+   "wrong": "Sam finished his homework and then watches a show."
   },
   {
    "id": "ab-BOTH-ENG-U05-S01-07",
@@ -4725,7 +5749,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Ana had never seen snow before she moved north last year.",
+   "wrong": "Ana has never seen snow before she moved north last year."
   },
   {
    "id": "ab-BOTH-ENG-U05-S01-08",
@@ -4733,7 +5759,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: \"Since last spring\" runs up to now, so use \"has grown.\""
+    "work": "Writer: The growing started last spring and is still true today, so use \"has grown.\""
    },
    "solver_b": {
     "shown_as": {
@@ -4746,15 +5772,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "Since last spring, Rosa has grown three inches.",
+   "wrong": "Since last spring, Rosa grew three inches."
   },
   {
    "id": "ab-BOTH-ENG-U05-S01-09",
    "skill_id": "BOTH-ENG-U05-S01",
+   "right": "This time next week, we will be flying home from our trip.",
+   "wrong": "This time next week, we were flying home from our trip.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Tomorrow\" is in the future, so use \"will be practicing.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -4767,7 +5803,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U05-S02-01",
@@ -4788,15 +5824,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "My brother, who loves trains, visits the station every week.",
+   "wrong": "My brother, who loves trains, visiting the station every week."
   },
   {
    "id": "ab-BOTH-ENG-U05-S02-02",
    "skill_id": "BOTH-ENG-U05-S02",
+   "right": "Jun promised to call his grandmother every Sunday.",
+   "wrong": "Jun promised calling his grandmother every Sunday.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Decided\" is followed by an infinitive: \"to join.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -4809,36 +5855,52 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U05-S02-03",
    "skill_id": "BOTH-ENG-U05-S02",
+   "right": "Rosa finished reading the book just before her flight landed.",
+   "wrong": "Rosa finished to read the book just before her flight landed.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Enjoys\" is followed by a gerund: \"cooking.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U05-S02-04",
    "skill_id": "BOTH-ENG-U05-S02",
+   "right": "The twins plan to open a lemonade stand this weekend.",
+   "wrong": "The twins plan opening a lemonade stand this weekend.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Hope\" is followed by an infinitive: \"to finish.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -4851,7 +5913,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U05-S02-05",
@@ -4872,7 +5934,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The bus that stops near our house runs every twenty minutes.",
+   "wrong": "The bus that stops near our house running every twenty minutes."
   },
   {
    "id": "ab-BOTH-ENG-U05-S02-06",
@@ -4893,7 +5957,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Swimming in the lake is the best part of summer camp.",
+   "wrong": "Swim in the lake is the best part of summer camp."
   },
   {
    "id": "ab-BOTH-ENG-U05-S02-07",
@@ -4914,7 +5980,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Priya stopped at the store to buy milk for breakfast.",
+   "wrong": "Priya stopped at the store to buying milk for breakfast."
   },
   {
    "id": "ab-BOTH-ENG-U05-S02-08",
@@ -4935,7 +6003,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The old map, faded from years in the sun, hangs in the hall.",
+   "wrong": "The old map, faded from years in the sun, hanging in the hall."
   },
   {
    "id": "ab-BOTH-ENG-U05-S02-09",
@@ -4956,7 +6026,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Sam avoided talking during the movie so he would not miss anything.",
+   "wrong": "Sam avoided to talk during the movie so he would not miss anything."
   },
   {
    "id": "ab-BOTH-ENG-U06-S01-01",
@@ -4977,15 +6049,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Walking to school, Ana saw a rainbow over the hills.",
+   "wrong": "Walking to school, a rainbow appeared over the hills."
   },
   {
    "id": "ab-BOTH-ENG-U06-S01-02",
    "skill_id": "BOTH-ENG-U06-S01",
+   "right": "Having practiced all week, Jun played the song without a mistake.",
+   "wrong": "Having practiced all week, the song was played by Jun without a mistake.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: Leo finished the test, not his paper, so \"Leo\" must follow the comma."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -4998,7 +6080,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U06-S01-03",
@@ -5019,15 +6101,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Maya found a wallet with a red zipper on the bus.",
+   "wrong": "Maya found a wallet on the bus with a red zipper."
   },
   {
    "id": "ab-BOTH-ENG-U06-S01-04",
    "skill_id": "BOTH-ENG-U06-S01",
+   "right": "Buried under the snow, the car looked like a giant white lump.",
+   "wrong": "Buried under the snow, we could barely see the car.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: The dog was covered in mud, so \"the dog\" must follow the comma."
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -5040,7 +6132,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U06-S01-05",
@@ -5061,15 +6153,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Theo bought a bike with a broken chain from his neighbor.",
+   "wrong": "Theo bought a bike from his neighbor with a broken chain."
   },
   {
    "id": "ab-BOTH-ENG-U06-S01-06",
    "skill_id": "BOTH-ENG-U06-S01",
+   "right": "Eager to see the baby goats, Theo ran ahead to the barn.",
+   "wrong": "Eager to see the baby goats, the barn was Theo's first stop.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: Priya lost her keys, not the call, so \"Priya\" must follow the comma."
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -5082,7 +6184,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U06-S01-08",
@@ -5103,7 +6205,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "While I was reading in bed, the cat curled up at my feet.",
+   "wrong": "While reading in bed, the cat curled up at my feet."
   },
   {
    "id": "ab-BOTH-ENG-U06-S01-09",
@@ -5124,7 +6228,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "The coach gave a medal shaped like a star to each runner.",
+   "wrong": "The coach gave a medal to each runner shaped like a star."
   },
   {
    "id": "ab-BOTH-ENG-U06-S02-01",
@@ -5132,7 +6238,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: \"Dogs\" is just plural here, with nothing owned, so it needs no apostrophe."
+    "work": "Writer: Nothing here is owned by the dogs. Just add s to show more than one dog."
    },
    "solver_b": {
     "shown_as": {
@@ -5145,7 +6251,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "The two dogs barked at the mail truck all morning.",
+   "wrong": "The two dog's barked at the mail truck all morning."
   },
   {
    "id": "ab-BOTH-ENG-U06-S02-02",
@@ -5166,7 +6274,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "My sister's room is always neater than mine.",
+   "wrong": "My sisters room is always neater than mine."
   },
   {
    "id": "ab-BOTH-ENG-U06-S02-03",
@@ -5174,7 +6284,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: \"Children\" is already plural, so add 's: \"children's.\""
+    "work": "Writer: For a plural with no s, like \"children,\" just add 's: \"children's.\""
    },
    "solver_b": {
     "shown_as": {
@@ -5187,7 +6297,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "The children's toys were scattered across the living room.",
+   "wrong": "The childrens' toys were scattered across the living room."
   },
   {
    "id": "ab-BOTH-ENG-U06-S02-04",
@@ -5195,7 +6307,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: \"Baskets\" is a plain plural, so it takes no apostrophe."
+    "work": "Writer: \"Baskets\" just counts them; they don't own anything. No apostrophe is needed."
    },
    "solver_b": {
     "shown_as": {
@@ -5208,7 +6320,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "We picked three baskets of apples at the farm on Saturday.",
+   "wrong": "We picked three basket's of apples at the farm on Saturday."
   },
   {
    "id": "ab-BOTH-ENG-U06-S02-05",
@@ -5216,7 +6330,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: The essays belong to the students, so use the plural possessive \"students'.\""
+    "work": "Writer: Many students wrote the essays, so the possessive is \"students',\" with the apostrophe after s."
    },
    "solver_b": {
     "shown_as": {
@@ -5229,7 +6343,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "The teacher graded all of the students' essays over the weekend.",
+   "wrong": "The teacher graded all of the students essays over the weekend."
   },
   {
    "id": "ab-BOTH-ENG-U06-S02-06",
@@ -5250,49 +6366,67 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Leo borrowed his brother's jacket for the school dance.",
+   "wrong": "Leo borrowed his brothers jacket for the school dance."
   },
   {
    "id": "ab-BOTH-ENG-U06-S02-07",
    "skill_id": "BOTH-ENG-U06-S02",
+   "right": "Our street has three new houses with red roofs.",
+   "wrong": "Our street has three new house's with red roofs.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Muffins\" is a plain plural, so it takes no apostrophe."
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U06-S02-08",
    "skill_id": "BOTH-ENG-U06-S02",
+   "right": "The men's choir sang three songs at the spring concert.",
+   "wrong": "The mens' choir sang three songs at the spring concert.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Women\" is already plural, so add 's: \"women's.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "wrong",
-     "B": "right"
+     "A": "right",
+     "B": "wrong"
     },
-    "picked": "B",
+    "picked": "A",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U06-S02-09",
@@ -5300,7 +6434,7 @@
    "key": "right",
    "solver_a": {
     "answer": "right",
-    "work": "Writer: \"Boxes\" is a plain plural, so it takes no apostrophe."
+    "work": "Writer: More than one box makes \"boxes.\" An apostrophe would wrongly show ownership."
    },
    "solver_b": {
     "shown_as": {
@@ -5313,28 +6447,38 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: why line rephrased (it echoed a corpus explanation); sentences unchanged, so the solves stand.",
+   "right": "All of the boxes in the garage are full of old books.",
+   "wrong": "All of the box's in the garage are full of old books."
   },
   {
    "id": "ab-BOTH-ENG-U06-S03-01",
    "skill_id": "BOTH-ENG-U06-S03",
+   "right": "The company changed its logo to a bright orange circle.",
+   "wrong": "The company changed it's logo to a bright orange circle.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"It's\" means \"it is.\" For ownership, use \"its.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U06-S03-02",
@@ -5355,28 +6499,38 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "It's going to rain this afternoon, so bring an umbrella.",
+   "wrong": "Its going to rain this afternoon, so bring an umbrella."
   },
   {
    "id": "ab-BOTH-ENG-U06-S03-03",
    "skill_id": "BOTH-ENG-U06-S03",
+   "right": "My neighbors painted their porch a cheerful yellow.",
+   "wrong": "My neighbors painted they're porch a cheerful yellow.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"They're\" means \"they are.\" For ownership, use \"their.\""
+    "shown_as": {
+     "A": "wrong",
+     "B": "right"
+    },
+    "picked": "B",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
-     "A": "right",
-     "B": "wrong"
+     "A": "wrong",
+     "B": "right"
     },
-    "picked": "A",
+    "picked": "B",
     "other_clearly_wrong": true,
     "fits_skill": true,
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U06-S03-04",
@@ -5397,15 +6551,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "They're planning a surprise party for their teacher.",
+   "wrong": "Their planning a surprise party for their teacher."
   },
   {
    "id": "ab-BOTH-ENG-U06-S03-05",
    "skill_id": "BOTH-ENG-U06-S03",
+   "right": "Whose lunch box is sitting on the kitchen counter?",
+   "wrong": "Who's lunch box is sitting on the kitchen counter?",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: \"Who's\" means \"who is.\" To ask about ownership, use \"Whose.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -5418,7 +6582,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U06-S03-06",
@@ -5439,15 +6603,25 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Who's coming to the game with us on Friday night?",
+   "wrong": "Whose coming to the game with us on Friday night?"
   },
   {
    "id": "ab-BOTH-ENG-U06-S03-07",
    "skill_id": "BOTH-ENG-U06-S03",
+   "right": "Let me know when you're ready to leave for the game.",
+   "wrong": "Let me know when your ready to leave for the game.",
    "key": "right",
    "solver_a": {
-    "answer": "right",
-    "work": "Writer: This means \"you are going,\" so use \"You're.\""
+    "shown_as": {
+     "A": "right",
+     "B": "wrong"
+    },
+    "picked": "A",
+    "other_clearly_wrong": true,
+    "fits_skill": true,
+    "note": ""
    },
    "solver_b": {
     "shown_as": {
@@ -5460,7 +6634,7 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 2: rewritten for originality (or new); two new blind solvers."
   },
   {
    "id": "ab-BOTH-ENG-U06-S03-08",
@@ -5481,7 +6655,9 @@
     "note": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "",
+   "right": "Please put your shoes by the front door when you come in.",
+   "wrong": "Please put you're shoes by the front door when you come in."
   }
  ],
  "dropped": [
@@ -5556,6 +6732,26 @@
    "right": "Leave the books over there on the table by the window.",
    "wrong": "Leave the books over their on the table by the window.",
    "reason": "their vs. there: 'there' is an adverb, not a contraction, so this is a homophone or word-choice error rather than a possessive-versus-contraction contrast. Borderline fit."
+  },
+  {
+   "id": "ab-BOTH-ENG-U03-S04-01",
+   "reason": "Review: 'Students, who finish early, ...' reads fine as a nonessential clause."
+  },
+  {
+   "id": "ab-BOTH-ENG-U03-S04-06",
+   "reason": "Review: 'Cars, parked on the grass, ...' reads fine as nonessential in context."
+  },
+  {
+   "id": "ab-BOTH-ENG-U02-S05-06",
+   "reason": "Review: the comma before 'and then' is arguable."
+  },
+  {
+   "id": "ab-ACT-ENG-U04-S02-08",
+   "reason": "Review: weak, and its why asserted facts the sentence doesn't state."
+  },
+  {
+   "id": "ab-ACT-ENG-U04-S04-05",
+   "reason": "Round 2 solver B: 'you' can be read as another person, so the shift isn't clearly an error."
   }
  ]
 }
