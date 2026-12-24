@@ -12,7 +12,6 @@ from __future__ import annotations
 import argparse
 import ast
 import csv
-import difflib
 import json
 import math
 import re
@@ -68,8 +67,6 @@ STRATEGY_UNIT = re.compile(r"-U(00|90|99)$")
 SPR_ANSWER = re.compile(r"^-?(?:\d+(?:\.\d+)?|\.\d+|\d+/\d+)$")
 # facts.md (Bluebook directions): up to 5 characters for a positive answer, 6 for a negative one (with the sign).
 SPR_MAX_POSITIVE, SPR_MAX_NEGATIVE = 5, 6
-# Solver A and B work this alike (after case, spacing and punctuation) is one solver's work twice.
-SOLVER_MAX_SIMILARITY = 0.8
 # Em dashes may appear in the text a student reads as test content (a punctuation question needs them),
 # never in explanations or directions; en dashes and the other dash forms never.
 TEST_TEXT = {"paragraphs", "parts", "stem", "choices", "notes"}
@@ -161,9 +158,8 @@ def box_decimals(value):
 
 
 def _same_work(a, b):
-    norm = lambda t: " ".join(re.sub(r"[^\w\s]", " ", t.lower()).split())  # noqa: E731
-    a, b = norm(a), norm(b)
-    return a == b or difflib.SequenceMatcher(None, a, b).ratio() >= SOLVER_MAX_SIMILARITY
+    """Solver A's and B's work word for word the same once whitespace is normalised (solutions_check's rule)."""
+    return " ".join(a.split()) == " ".join(b.split())
 
 
 class Forms:
@@ -534,8 +530,7 @@ class Forms:
                     self.err(qw, f"{s} has no work")
             if all(isinstance(sq[s], dict) and isinstance(sq[s].get("work"), str) for s in ("solver_a", "solver_b")):
                 if _same_work(sq["solver_a"]["work"], sq["solver_b"]["work"]):
-                    self.err(qw, "solver_a and solver_b work is the same or nearly so; the two solvers must "
-                                 "solve independently")
+                    self.err(qw, "solver_a and solver_b work is identical; each solver writes up their own work")
             if not isinstance(sq["agree"], bool) or not isinstance(sq["notes"], str):
                 self.err(qw, "agree must be true or false and notes a string")
                 continue
