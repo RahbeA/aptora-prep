@@ -41,12 +41,14 @@ from learning.models import (
     ScoreTable,
     TrapCode,
 )
+from learning.graders import SPR_BOX_NEGATIVE, SPR_BOX_POSITIVE
 from learning.practice import is_correct
 
 SECTION_KEY = {"sat-rw": "reading_writing", "sat-math": "math"}
 SECTION_NAME = {"reading_writing": "Reading and Writing", "math": "Math"}
 SECTION_ORDER = ("sat-rw", "sat-math")
-SPR_MAX_CHARS = 6  # the answer box, as in SAT-DX1 (validate_forms holds accepted answers to it)
+# Bluebook's answer box (facts.md): 5 characters for a positive answer, 6 for a negative one (with the sign).
+SPR_MAX_POSITIVE, SPR_MAX_NEGATIVE = SPR_BOX_POSITIVE, SPR_BOX_NEGATIVE
 SPR_TEXT = re.compile(r"^[0-9./-]*$")
 
 
@@ -365,8 +367,10 @@ def save_answer(attempt, question_id, choice=None, text="", guessed=False, flagg
     if q.is_spr:
         if choice is not None:
             raise ValidationError("Type your answer for this question.")
-        if len(text) > SPR_MAX_CHARS or not SPR_TEXT.match(text):
-            raise ValidationError(f"Answers are up to {SPR_MAX_CHARS} characters: digits, a decimal point, a fraction bar or a minus sign.")
+        limit = SPR_MAX_NEGATIVE if text.startswith("-") else SPR_MAX_POSITIVE
+        if len(text) > limit or not SPR_TEXT.match(text):
+            raise ValidationError(f"Answers are up to {SPR_MAX_POSITIVE} characters ({SPR_MAX_NEGATIVE} with a minus sign): "
+                                  "digits, a decimal point, a fraction bar or a minus sign.")
     else:
         if text:
             raise ValidationError("Choose an answer for this question.")

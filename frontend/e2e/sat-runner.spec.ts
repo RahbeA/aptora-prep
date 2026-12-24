@@ -47,7 +47,10 @@ test("SAT runner: a Math section, module 1 to module 2 to the score report", asy
   await page.getByTestId("flag").click();
   await page.getByTestId("next-q").click();
   await expect(page.getByTestId("question-number")).toContainText("Question 2 of 22");
-  await page.getByTestId("spr-input").fill("12");
+  // The box takes 5 characters (6 with a minus sign): a sixth positive character is dropped.
+  await page.getByTestId("spr-input").fill("150000");
+  await expect(page.getByTestId("spr-input")).toHaveValue("15000");
+  await page.getByTestId("spr-input").fill("15");
   await page.getByTestId("next-q").click();
   await expect(page.getByTestId("navigator").getByRole("button", { name: /, answered/ })).toHaveCount(2);
   await expect(page.getByTestId("navigator").getByRole("button", { name: /flagged/ })).toHaveCount(1);

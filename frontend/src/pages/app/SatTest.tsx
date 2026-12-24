@@ -124,6 +124,11 @@ function SatPassageView({ passage }: { passage: SatPassage }) {
 
 type Live = { choice: number | null; text: string; guessed: boolean; flagged: boolean; started: number };
 const answered = (a?: Live) => Boolean(a && (a.choice != null || a.text));
+// Bluebook's answer box: 5 characters, or 6 when the answer starts with a minus sign.
+const sprEntry = (raw: string) => {
+  const v = raw.replace(/[^0-9./-]/g, "");
+  return v.slice(0, v.startsWith("-") ? 6 : 5);
+};
 
 function Runner({ state, note, onState }: { state: SatTestState; note: string; onState: (s: SatTestState, e?: Extra) => void }) {
   const qs = state.questions!;
@@ -278,12 +283,12 @@ function Runner({ state, note, onState }: { state: SatTestState; note: string; o
               <label htmlFor={`spr-${q.id}`} className="text-sm font-semibold text-navy">Your answer</label>
               <input id={`spr-${q.id}`} key={q.id} type="text" inputMode="text" autoComplete="off" spellCheck={false} maxLength={6}
                 value={live.text} data-testid="spr-input"
-                onChange={(e) => save(q.id, { text: e.target.value.replace(/[^0-9./-]/g, "") }, 600)}
+                onChange={(e) => save(q.id, { text: sprEntry(e.target.value) }, 600)}
                 onBlur={() => typing.current[q.id] && save(q.id, {})}
                 aria-describedby={`spr-help-${q.id}`}
                 className="h-12 w-40 rounded-[10px] border border-navy px-3 font-display text-lg tabular-nums text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-deep" />
               <p id={`spr-help-${q.id}`} className="text-[13px] text-slate-600">
-                Type a number. Use a slash for fractions (7/3) and a period for decimals. No mixed numbers or units.
+                Type a number: up to 5 characters, or 6 with a minus sign. Use a slash for fractions (7/3) and a period for decimals. No mixed numbers or units.
               </p>
             </div>
           ) : (

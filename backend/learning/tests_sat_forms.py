@@ -32,7 +32,7 @@ BASE = "/api/learning/sat-tests/"
 def load_s99(status="published", force=False):
     with tempfile.TemporaryDirectory() as tmp:
         sample.write(tmp, status=status)
-        return sat_forms.import_forms(form="S99", root=tmp, force=force)
+        return sat_forms.import_forms(form="S99", root=tmp, force=force, fixture=True)
 
 
 class LoaderTests(TestCase):
@@ -59,7 +59,7 @@ class LoaderTests(TestCase):
         self.assertEqual(set(table.raw_to_scale), {"easier", "harder"})
         self.assertEqual((len(table.raw_to_scale["harder"]), table.raw_to_scale["harder"][-1], table.is_estimated), (45, 800, True))
         spr = Question.objects.get(source_id="s99-m1-02")
-        self.assertEqual((spr.kind, spr.spr_answers, spr.choices, spr.distractors["9"]), ("spr", ["12"], [], "additive_reasoning"))
+        self.assertEqual((spr.kind, spr.spr_answers, spr.choices, spr.distractors["14"]), ("spr", ["15"], [], "wrong_quantity"))
         self.assertEqual((spr.test_format, spr.desmos_able, spr.est_seconds, spr.subskill_code), ("SAT", False, 60, "data.ratios_rates"))
         mcq = Question.objects.get(source_id="s99-rw1-01")
         self.assertEqual((mcq.form_passage.ref, mcq.num, mcq.form_module.code), ("RW1-P01", 1, "RW1"))
@@ -68,6 +68,34 @@ class LoaderTests(TestCase):
         self.assertTrue(notes.body["notes"] and notes.body["intro"])
         paired = Question.objects.get(source_id="s99-rw2h-01").form_passage
         self.assertEqual([p["label"] for p in paired.body["parts"]], ["Text 1", "Text 2"])
+
+    def test_trap_codes_and_difficulty_map_from_the_files(self):
+        """trap_codes (wrong choice index to code) become Question.distractors; an SPR's common_wrong does; the
+        1 to 5 difficulty maps to easy (1, 2), medium (3) or hard (4, 5) as for course drafts."""
+        load_s99()
+        want = {}
+        for section in ("reading_writing", "math"):
+            data = sample.expand(json.loads((sample.FIXTURE / f"{section}.json").read_text(encoding="utf-8")))
+            for m in data["modules"]:
+                for it in m["items"]:
+                    want[sat_forms.source_id("S99", m["id"], it["num"])] = it
+        bands = {1: "easy", 2: "easy", 3: "medium", 4: "hard", 5: "hard"}
+        for q in Question.objects.filter(form_section__form__code="S99"):
+            it = want[q.source_id]
+            traps = (it.get("common_wrong") or {}) if it["type"] == "spr" else it["trap_codes"]
+            self.assertEqual(q.distractors, traps, q.source_id)
+            self.assertEqual(q.difficulty, bands[it["difficulty"]], q.source_id)
+            if it["type"] == "mcq":
+                self.assertEqual((q.answer, q.choices), (it["answer"], it["choices"]), q.source_id)
+                self.assertNotIn(str(q.answer), q.distractors)  # a trap sits on a wrong choice only
+        self.assertEqual(len(want), Question.objects.filter(form_section__form__code="S99").count())
+
+    def test_fixture_code_needs_the_fixture_flag(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            sample.write(tmp, status="published")
+            r = sat_forms.import_forms(form="S99", root=tmp)
+        self.assertIn("S99: form codes are S01 to S20", r["errors"]["S99"])
+        self.assertFalse(PracticeForm.objects.filter(code="S99").exists())
 
     def test_idempotent(self):
         load_s99()
@@ -112,12 +140,12 @@ class LoaderTests(TestCase):
             scoring = json.loads((folder / "scoring.json").read_text())
             scoring["sections"]["math"]["raw_to_scale"]["easier"][1] = 220
             (folder / "scoring.json").write_text(json.dumps(scoring))
-            self.assertEqual(sat_forms.import_forms(form="S99", root=tmp)["loaded"], ["S99"])
+            self.assertEqual(sat_forms.import_forms(form="S99", root=tmp, fixture=True)["loaded"], ["S99"])
         tables = ScoreTable.objects.filter(form_section__form__code="S99", form_section__section__slug="sat-math")
         self.assertEqual(sorted(tables.values_list("version", "is_active")), [(1, False), (2, True)])
 
     def test_an_invalid_form_loads_nothing(self):
-        r = sat_forms.import_forms(root=Path(sample.FIXTURE).parent)  # the two-question fixture
+        r = sat_forms.import_forms(root=Path(sample.FIXTURE).parent, fixture=True)  # the two-question fixture
         self.assertTrue(r["errors"]["S99"])
         self.assertIn("a module has 27", "\n".join(r["errors"]["S99"]))
         self.assertFalse(PracticeForm.objects.filter(code="S99").exists())
@@ -268,12 +296,13 @@ class RunnerTests(TestCase):
     def test_student_produced_responses(self):
         s = self.start("math")
         qs = s.begin()["questions"]
-        spr = next(q for q in qs if q["spr"] and Question.objects.get(pk=q["id"]).spr_answers == ["12"])
+        spr = next(q for q in qs if q["spr"] and Question.objects.get(pk=q["id"]).spr_answers == ["15"])
         self.assertEqual((spr["choices"], spr["letters"]), ([], list("ABCD")))
-        self.assertEqual(s.answer(spr, "24/2").status_code, 200)  # compared as a number
-        self.assertEqual(s.state()["questions"][qs.index(spr)]["text"], "24/2")
-        self.assertEqual(s.answer(spr, "17.5x").status_code, 400)
-        self.assertEqual(s.answer(spr, "1234567").status_code, 400)
+        # Bluebook's box: 5 characters, or 6 with a minus sign.
+        for ok, code in (("12345", 200), ("-12345", 200), ("123456", 400), ("-123456", 400), ("17.5x", 400)):
+            self.assertEqual(s.answer(spr, ok).status_code, code, ok)
+        self.assertEqual(s.answer(spr, "30/2").status_code, 200)  # compared as a number
+        self.assertEqual(s.state()["questions"][qs.index(spr)]["text"], "30/2")
         r = self.client.put(f"{BASE}{s.pk}/answer/", {"question": spr["id"], "choice": 1}, content_type="application/json")
         self.assertEqual(r.status_code, 400)
         mcq = next(q for q in qs if not q["spr"])
@@ -286,7 +315,7 @@ class RunnerTests(TestCase):
         s.begin()
         s.submit()
         review = {m["id"]: m for m in s.results().json()["review"]}
-        self.assertEqual((review[spr["id"]]["text"], review[spr["id"]]["spr_answers"], review[spr["id"]]["correct"]), ("24/2", ["12"], True))
+        self.assertEqual((review[spr["id"]]["text"], review[spr["id"]]["spr_answers"], review[spr["id"]]["correct"]), ("30/2", ["15"], True))
         self.assertEqual(review[wrong["id"]]["trap"] is not None, Question.objects.get(pk=wrong["id"]).distractors.get("9") is not None)
 
     def test_resume_keeps_the_clock(self):

@@ -78,9 +78,9 @@ def source_id(form, module, num):
     return f"{form}-{module}-{num:02d}".lower()
 
 
-def check(root, codes):
+def check(root, codes, fixture=False):
     """Contract errors from validate_forms, plus what only the database knows: the catalog skills exist."""
-    v = validate_forms.Forms(root)
+    v = validate_forms.Forms(root, fixture=fixture)
     v.run(codes)
     errors = {}
     for e in v.errors:
@@ -189,7 +189,7 @@ def apply_form(folder, digest, stdout=None):
     return warnings
 
 
-def import_forms(form=None, dry_run=False, force=False, root=FORMS_DIR, stdout=None):
+def import_forms(form=None, dry_run=False, force=False, root=FORMS_DIR, stdout=None, fixture=False):
     """Validate, then load. Returns {"errors": {code: [...]}, "loaded": [...], "skipped": [...], "warnings": [...]}."""
     root = Path(root)
     codes = form_codes(root)
@@ -197,7 +197,7 @@ def import_forms(form=None, dry_run=False, force=False, root=FORMS_DIR, stdout=N
         if form not in codes:
             return {"errors": {form: [f"no form folder at {root / form}"]}, "loaded": [], "skipped": [], "warnings": []}
         codes = [form]
-    result = {"errors": check(root, codes) if codes else {}, "loaded": [], "skipped": [], "warnings": []}
+    result = {"errors": check(root, codes, fixture) if codes else {}, "loaded": [], "skipped": [], "warnings": []}
     if result["errors"]:
         return result
     if dry_run:
@@ -220,4 +220,4 @@ def load_sample(stdout=None, force=False):
     """The full-length S99 sample (the test fixture copied out), published, for local development and e2e runs."""
     with tempfile.TemporaryDirectory() as tmp:
         sample.write(tmp, status="published")
-        return import_forms(form="S99", force=force, root=tmp, stdout=stdout)
+        return import_forms(form="S99", force=force, root=tmp, stdout=stdout, fixture=True)
