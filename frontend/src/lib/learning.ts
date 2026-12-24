@@ -237,6 +237,69 @@ export type ActTestReviewItem = {
   skill: { slug: string; name: string; page: boolean };
 };
 
+export type SatSectionKey = "reading_writing" | "math";
+export type SatTestForm = {
+  code: string;
+  sections: { key: SatSectionKey; slug: string; name: string; minutes: number; questions: number; modules: number }[];
+  open: { id: number; kind: "full_length" | "section"; section: string | null }[];
+  done: { id: number; kind: "full_length" | "section"; section: string | null; total: number | null; date: string | null }[];
+};
+export type SatPassage = {
+  ref: string; genre: string; source: string; paragraphs: string[]; parts: { label: string; paragraphs: string[] }[];
+  intro: string; notes: string[]; table: Table | null;
+};
+export type SatQuestion = {
+  id: number; num: number; letters: string[]; stem: string; choices: string[]; spr: boolean; table: Table | null;
+  passage_ref: string | null; choice: number | null; text: string; guessed: boolean; flagged: boolean; time_ms: number | null; graph?: unknown;
+};
+export type SatTestState = {
+  id: number;
+  exam: "sat";
+  kind: "full_length" | "section";
+  form: string;
+  status: string;
+  phase: "module" | "done";
+  section?: { key: SatSectionKey; slug: string; name: string; index: number; count: number };
+  module?: { code: string; stage: number; title: string; directions: string; minutes: number };
+  steps?: { section: SatSectionKey; name: string; module: number; done: boolean; current: boolean }[];
+  after_break?: boolean;
+  extended_time?: boolean;
+  calculator?: boolean;
+  tools?: TestTools;
+  started?: boolean;
+  question_count?: number;
+  remaining_seconds?: number;
+  current?: number;
+  passages?: SatPassage[];
+  questions?: SatQuestion[];
+};
+export type SatReviewItem = {
+  section: SatSectionKey; module: number; id: number; num: number; stem: string; choices: string[]; letters: string[]; spr: boolean;
+  choice: number | null; text: string; answer: number | null; spr_answers: string[]; correct: boolean; blank: boolean;
+  guessed: boolean; flagged: boolean; time_ms: number | null; explanation: string; trap: string | null; passage: string | null; table: Table;
+  skill: { slug: string; name: string; page: boolean };
+};
+export type SatTestResults = {
+  id: number;
+  exam: "sat";
+  kind: "full_length" | "section";
+  form: string;
+  status: string;
+  total_score: number | null;
+  estimated: boolean;
+  sections: {
+    key: SatSectionKey; name: string; raw: number; max_raw: number; scale: number; tier: string; estimated: boolean; seconds: number | null;
+    questions: number; answered: number; avg_seconds: number | null; pace_seconds: number | null;
+  }[];
+  correct: number;
+  total: number;
+  timed_out: string[];
+  submitted_at: string | null;
+  skills_missed: { slug: string; name: string; page: boolean; missed: number; blank: number; total: number; section: SatSectionKey }[];
+  review: SatReviewItem[];
+  passages: Record<string, SatPassage>;
+};
+
 let actDxStartInflight: Promise<ActDxResults & { resumed?: boolean; status?: string }> | null = null;
 
 export const learning = {
@@ -270,6 +333,19 @@ export const learning = {
   actTestTools: (id: number, update: ToolUpdate, signal?: AbortSignal) => api<{ tools: TestTools }>(`learning/act-tests/${id}/tools/`, update, "PUT", signal),
   actTestSubmitSection: (id: number, section: string) => api<ActTestState>(`learning/act-tests/${id}/submit-section/`, { section }),
   actTestResults: (id: number | string) => api<ActTestResults>(`learning/act-tests/${id}/results/`),
+  satTests: () => api<{ forms: SatTestForm[]; access: ActTestAccess }>("learning/sat-tests/"),
+  satTestStart: (form: string, section?: SatSectionKey) =>
+    api<{ id: number; resumed: boolean }>("learning/sat-tests/start/", section ? { form, section } : { form }),
+  satTestState: (id: number | string) => api<SatTestState>(`learning/sat-tests/${id}/`),
+  satTestBegin: (id: number) => api<SatTestState>(`learning/sat-tests/${id}/begin/`, {}),
+  satTestAnswer: (id: number, data: { question: number; choice: number | null; text: string; guessed: boolean; flagged: boolean; time_ms: number | null; current: number }) =>
+    api<{ ok: true }>(`learning/sat-tests/${id}/answer/`, data, "PUT"),
+  satTestPosition: (id: number, current: number) => api<{ ok: true }>(`learning/sat-tests/${id}/position/`, { current }, "PUT"),
+  satTestGraph: (id: number, question: number, graph: unknown, order?: { tab: string; seq: number }) =>
+    api<{ ok: true }>(`learning/sat-tests/${id}/graph/`, { question, graph, ...order }, "PUT"),
+  satTestTools: (id: number, update: ToolUpdate, signal?: AbortSignal) => api<{ tools: TestTools }>(`learning/sat-tests/${id}/tools/`, update, "PUT", signal),
+  satTestSubmitModule: (id: number, module: string) => api<SatTestState>(`learning/sat-tests/${id}/submit-module/`, { module }),
+  satTestResults: (id: number | string) => api<SatTestResults>(`learning/sat-tests/${id}/results/`),
   attempt: (id: number | string) => api<Runner>(`learning/attempts/${id}/`),
   save: (id: number, data: { answers?: Record<string, number | string>; marked?: number[]; current?: number; time_left?: number; elapsed?: number; begin?: boolean }) =>
     api<{ ok: true; time_left: number }>(`learning/attempts/${id}/save/`, data),

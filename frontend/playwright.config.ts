@@ -6,7 +6,7 @@ import { defineConfig, devices } from "@playwright/test";
 // The app specs (act-dx, course-ui) expect a backend with content loaded and DEBUG on; run them
 // against your own dev servers, e.g. `npx playwright test --project=chromium`.
 const actillion = /actillion\.spec\.ts/;
-const chromebook = /(act-dx|act-runner|chromebook)\.spec\.ts/;
+const chromebook = /(act-dx|act-runner|sat-runner|chromebook)\.spec\.ts/;
 // chromebook.spec.ts checks a 1366x768 screen, so it runs only in the chromebook projects.
 const chromebookOnly = /chromebook\.spec\.ts/;
 

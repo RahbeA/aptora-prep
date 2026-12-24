@@ -2,7 +2,6 @@
 broken copy; and the checked-in forms pass (this runs inside the Django suite, so CI covers it).
 python3 -I -m unittest backend/learning/content/sat/forms/test_validate_forms.py"""
 import contextlib
-import copy
 import io
 import json
 import shutil
@@ -13,50 +12,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import sample  # noqa: E402
 import validate_forms as vf  # noqa: E402
 
 FIXTURE = HERE / "fixtures" / "S99"
 F = "S99"
 
 
-def _rotate(it, k):
-    """A copy of a multiple-choice item whose key sits at choice k (choices and trap codes move with it)."""
-    it = copy.deepcopy(it)
-    if it["type"] != "mcq":
-        return it
-    shift = (k - it["answer"]) % 4
-    it["choices"] = [it["choices"][(i - shift) % 4] for i in range(4)]
-    it["trap_codes"] = {str((int(c) + shift) % 4): code for c, code in it["trap_codes"].items()}
-    it["answer"] = k
-    return it
-
-
-def expand(data):
-    """The fixture's two questions a module copied out to the module length in facts.md."""
-    data = copy.deepcopy(data)
-    n_want = vf.COUNT[data["section"]]
-    for m in data["modules"]:
-        base = m["items"]
-        items, mcq = [], 0
-        for n in range(1, n_want + 1):
-            src = base[(n - 1) % len(base)]
-            it = _rotate(src, mcq % 4)
-            mcq += src["type"] == "mcq"
-            it["id"], it["num"] = vf.item_id(F, m["id"], n), n
-            items.append(it)
-        m["items"] = items
-    return data
-
-
-def solutions_for(data):
-    qs = []
-    for m in data["modules"]:
-        for it in m["items"]:
-            key = it["spr_answers"] if it["type"] == "spr" else it["answer"]
-            ans = key[0] if it["type"] == "spr" else key
-            qs.append({"id": it["id"], "key": key, "solver_a": {"answer": ans, "work": "a"},
-                       "solver_b": {"answer": ans, "work": "b"}, "agree": True, "notes": ""})
-    return {"form": F, "section": data["section"], "questions": qs}
+_rotate, expand, solutions_for = sample.rotate, sample.expand, sample.solutions_for
 
 
 class FormCase(unittest.TestCase):
@@ -192,6 +155,12 @@ class Rules(FormCase):
         self.assertCaught(f"{F}-M1-02", "spr_answers must list")
         self.assertCaught(f"{F}-M1-02", "common_wrong '5'", "unknown trap code")
         self.assertCaught(f"{F}-M1-02", "choices: null and answer: null")
+
+    def test_spr_answer_fits_the_box(self):
+        def broken(d):
+            next(it for it in d["modules"][0]["items"] if it["type"] == "spr")["spr_answers"] = ["1234.56"]
+        self.mutate("math", broken)
+        self.assertCaught(f"{F}-M1-02", "6-character answer box")
 
     def test_spr_is_math_only(self):
         def broken(d):

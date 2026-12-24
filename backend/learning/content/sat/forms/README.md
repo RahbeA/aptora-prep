@@ -2,7 +2,7 @@
 
 Full-length, adaptive SAT practice tests, one folder per form. The format follows SAT-DX1 (`../diagnostic/sat_diagnostic_dx1.json`): modules with a stage, routing to an easier or harder module 2, short passages, and student-produced responses in Math. Every question also carries the CONTENT_PLAN section 8 tags.
 
-Check the forms with `python3 -I backend/learning/content/sat/forms/validate_forms.py` (stdlib only, no database). Pass form codes to check only those: `validate_forms.py S01 S02`. The tests are in `test_validate_forms.py`, and they run in the Django suite, so CI fails on a broken form. `load_sat_forms` loads the forms (Lane 2 adds it in the runner PR).
+Check the forms with `python3 -I backend/learning/content/sat/forms/validate_forms.py` (stdlib only, no database). Pass form codes to check only those: `validate_forms.py S01 S02`. The tests are in `test_validate_forms.py`, and they run in the Django suite, so CI fails on a broken form. `manage.py load_sat_forms` loads every form that passes (`--form S01`, `--dry-run`, `--force`); deploy/start.sh runs it. A form is offered to students only once both section files say `status: published`; a draft form loads but stays hidden. For local development, `load_sat_forms --sample` (DEBUG only) loads S99, the fixture copied out to full length, as a published form.
 
 Everything here is original. Never use official College Board questions or passages, or close paraphrases. Questions in these forms must not repeat SAT-DX1's.
 
@@ -67,7 +67,7 @@ Passage IDs are `<form>-<module>-P<nn>` in module order, for example `S01-RW1-P0
 | `table` | Optional, on Math questions: `{"headers", "rows"}` |
 | `stem` | The question |
 | `choices`, `answer` | `mcq`: exactly 4 choices and the right choice's index, 0 to 3. `spr`: both `null` |
-| `spr_answers` | `spr` only: every accepted answer as a string, such as `["17.5", "35/2"]` (integers, decimals, fractions, optional minus) |
+| `spr_answers` | `spr` only: every accepted answer as a string, such as `["17.5", "35/2"]` (integers, decimals, fractions, optional minus), each at most 6 characters, the size of the answer box |
 | `common_wrong` | `spr` only, optional: `{"<wrong answer>": "<trap code>"}` |
 | `explanation` | Why the key is right and why the tempting wrong answers are wrong |
 | `skill` | The SAT category code SAT-DX1 uses (`craft.words_in_context`, `lin.systems`, ...; the list is `SKILL_MAP` in `learning/content/sat_diagnostic.py`). The score report groups by it |

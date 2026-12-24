@@ -56,6 +56,7 @@ SOL_OPTIONAL = {"resolved"}
 STRATEGY_UNIT = re.compile(r"-U(00|90|99)$")
 # A student-produced response: an integer, decimal or fraction, optionally negative ("540.8", "-3/4", ".5").
 SPR_ANSWER = re.compile(r"^-?(?:\d+(?:\.\d+)?|\.\d+|\d+/\d+)$")
+SPR_MAX_CHARS = 6  # the runner's typed-answer box, as in SAT-DX1
 # Em dashes may appear in the text a student reads as test content (a punctuation question needs them),
 # never in explanations or directions; en dashes and the other dash forms never.
 TEST_TEXT = {"paragraphs", "parts", "stem", "choices", "notes"}
@@ -214,6 +215,8 @@ class Forms:
             sa = it.get("spr_answers")
             if not isinstance(sa, list) or not sa or not all(isinstance(a, str) and SPR_ANSWER.match(a) for a in sa):
                 self.err(where, "spr_answers must list the accepted answers as strings like \"540.8\" or \"-3/4\"")
+            elif any(len(a) > SPR_MAX_CHARS for a in sa):
+                self.err(where, f"spr_answers must fit the {SPR_MAX_CHARS}-character answer box")
             if tc:
                 self.err(where, "trap_codes is {} on a student-produced response; use common_wrong")
             cw = it.get("common_wrong", {})
