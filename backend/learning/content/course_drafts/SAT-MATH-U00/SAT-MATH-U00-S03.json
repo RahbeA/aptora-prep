@@ -335,6 +335,11 @@
         "180"
       ],
       "answer": 0,
+      "trap_codes": {
+        "1": "forgot_double",
+        "2": "wrong_total",
+        "3": "wrong_total"
+      },
       "explanation": "The sheet says a circle has 360 degrees of arc and 2π radians of arc.",
       "feedback": {
         "1": "π radians is half a circle.",
@@ -401,6 +406,7 @@
       ],
       "answer": 3,
       "trap_codes": {
+        "0": "hypotenuse_as_leg",
         "1": "special_ratio_mixup",
         "2": "special_ratio_mixup"
       },
@@ -428,8 +434,9 @@
       ],
       "answer": 0,
       "trap_codes": {
+        "1": "partial_step",
         "2": "arithmetic_error",
-        "3": "formula_error"
+        "3": "wrong_total"
       },
       "explanation": "The sheet says a triangle's angles add to 180°. 180 - (39 + 74) = 180 - 113 = 67.",
       "feedback": {
@@ -469,6 +476,7 @@
       ],
       "answer": 2,
       "trap_codes": {
+        "0": "partial_step",
         "1": "formula_error",
         "3": "formula_error"
       },

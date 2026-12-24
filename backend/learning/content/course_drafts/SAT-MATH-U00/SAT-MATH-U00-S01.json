@@ -26,7 +26,7 @@
       "title": "Stuck early costs you late.",
       "body": [
         "The common pacing mistake is spending minutes on one early question. In each SAT Math module, questions go from easiest to hardest, so the time you lose early is time you need at the end.",
-        "Every question counts. Four minutes on question 6 is the even-pace time for about two and a half questions."
+        "Four minutes on question 6 is the even-pace time for about two and a half questions."
       ],
       "example": {
         "lines": [
@@ -62,7 +62,7 @@
         "35 minutes is 2,100 seconds, so the even pace is **about 95 seconds** a question. A simple checkpoint: **11 questions answered by 17:30**, the halfway mark.",
         "Questions in each module go **from easiest to hardest**. Aim to be ahead of even pace early, because the last questions need more time.",
         "Inside a module you can move back and forth, **mark questions for review** and change answers. A timer counts down and alerts you when **5 minutes** are left. When it reaches zero, you move on and **can't return** to that module.",
-        "College Board says it's better to guess than leave a question blank. Each module also includes 2 pretest questions that don't count, mixed in with the rest, so treat every question as if it counts."
+        "For most students, College Board says, it's better to guess than leave a question blank. Each module also includes a few unscored pretest questions that look just like the others, so treat every question as if it counts."
       ],
       "example": {
         "table": {
@@ -252,6 +252,11 @@
         "45 questions in 50 minutes"
       ],
       "answer": 0,
+      "trap_codes": {
+        "1": "wrong_test_format",
+        "2": "wrong_quantity",
+        "3": "wrong_test_format"
+      },
       "explanation": "Each SAT Math module has 22 questions and 35 minutes. Two modules make the 44-question, 70-minute section.",
       "feedback": {
         "1": "That's a Reading and Writing module.",
@@ -361,6 +366,9 @@
         "Behind by about 12 minutes"
       ],
       "answer": 2,
+      "trap_codes": {
+        "3": "wrong_operation"
+      },
       "explanation": "Budget for 12 questions: 12 x 95.45 = 1,145 seconds, about 19:05. You've used 24:00, so you're about 5 minutes behind.",
       "feedback": {
         "0": "Twelve questions at even pace take about 19 minutes. You've used 24, which is more, not less.",
@@ -398,6 +406,11 @@
         "Jump to the last question, since it will be quicker"
       ],
       "answer": 1,
+      "trap_codes": {
+        "0": "pacing_stall",
+        "2": "left_blank",
+        "3": "pacing_stall"
+      },
       "explanation": "Guess, mark and move on. You keep the time for questions you can do, you never leave a blank, and you can come back if time is left.",
       "feedback": {
         "0": "Three minutes is nearly two questions' worth of time, and the hardest questions are still ahead.",
@@ -421,11 +434,14 @@
         "You can go back to any question in the module until its time runs out."
       ],
       "answer": 3,
+      "trap_codes": {
+        "2": "left_blank"
+      },
       "explanation": "Inside a module you can move back and forth, mark questions and change answers until the timer reaches zero. Then you move on and can't return.",
       "feedback": {
         "0": "Once you move on from a module, you can't return to it.",
         "1": "You can review and change answers anywhere in the module until its time runs out.",
-        "2": "College Board says it's better to guess than to leave a question blank."
+        "2": "For most students, College Board says, guessing beats leaving a question blank."
       }
     },
     {
@@ -458,6 +474,11 @@
         "Use the time to recheck questions you've already answered"
       ],
       "answer": 0,
+      "trap_codes": {
+        "1": "left_blank",
+        "2": "pacing_stall",
+        "3": "left_blank"
+      },
       "explanation": "Fill every blank first, so nothing is left empty if time runs out. Then work the 4 in the time that's left and change any answer you can improve.",
       "feedback": {
         "1": "Guessing beats a blank; a blank can't earn anything.",

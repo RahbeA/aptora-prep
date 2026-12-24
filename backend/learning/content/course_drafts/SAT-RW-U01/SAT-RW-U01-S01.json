@@ -57,7 +57,7 @@
       "title": "Predict the result, then find it.",
       "body": [
         "These questions give a short passage that ends with a claim, a hypothesis or a conclusion. They ask which finding, **\"if true,\"** would most directly **support** it, or which would most directly **weaken** it.",
-        "**1. Find the claim.** Look for words like \"hypothesizes,\" \"argues\" or \"concluded.\" It is usually near the end.",
+        "**1. Find the claim.** Look for words like \"hypothesizes,\" \"argues\" or \"concluded.\"",
         "**2. Shrink it to its parts:** what causes what (or goes with what), and for whom. Note every part; a claim that says \"both\" has two.",
         "**3. Predict.** A supporter is a result you'd expect only if the claim were true. A weakener shows the cause is missing, the result points the other way, or something else explains it.",
         "**4. Match every part.** The answer covers the whole claim, in the right direction, about the right group."
@@ -101,7 +101,7 @@
       "video_id": "SAT-RW-U01-S01-EXP-01",
       "minutes": 5,
       "steps": [
-        "Find the claim near the end of the passage and break it into its parts.",
+        "Find the claim (look for \"hypothesizes,\" \"argues\" or \"concluded\") and break it into its parts.",
         "Predict what a supporting or weakening result would look like before reading the choices.",
         "Cross out choices that are off topic, cover half the claim, or point the wrong way.",
         "Pick the finding that matches every part of the claim in the right direction."
@@ -228,7 +228,7 @@
           "items": [
             {
               "t": "Find",
-              "d": "the claim, hypothesis or conclusion, usually near the end"
+              "d": "the claim, hypothesis or conclusion: look for \"hypothesizes,\" \"argues,\" \"concluded\""
             },
             {
               "t": "Shrink",
@@ -270,7 +270,7 @@
       "choices": [
         "Hummingbirds in Quiroga's garden visited the red feeders more often in the morning than in the afternoon.",
         "In a region where blue flowers hold more nectar than red flowers, hummingbirds visited blue feeders more often than red ones.",
-        "Red flowers in Quiroga's region hold more nectar, on average, than blue flowers do.",
+        "Hummingbirds in Quiroga's region also visit red flowers more often than blue flowers.",
         "In a region where red flowers hold more nectar than blue flowers, hummingbirds visited blue feeders more often than red ones."
       ],
       "answer": 1,
@@ -282,7 +282,7 @@
       "explanation": "The hypothesis says the birds learned to link a color with nectar. If birds in a place where blue flowers hold more nectar prefer blue, the preference follows the nectar, just as the hypothesis predicts.",
       "feedback": {
         "0": "Time of day isn't part of the hypothesis. It says nothing about why the birds prefer red.",
-        "2": "This only repeats a fact the hypothesis starts from. It doesn't show that the birds' color choice follows the nectar.",
+        "2": "This shows the birds like red, which Quiroga already saw. It doesn't test her reason: that the preference follows the nectar.",
         "3": "Right topic, wrong direction. If birds in a red-nectar region chose blue, the color link would look wrong."
       }
     },
@@ -345,7 +345,7 @@
       "data": {
         "items": [
           "Predict what a supporting (or weakening) result would look like",
-          "Find the claim, usually near the end of the passage",
+          "Find the claim: look for a word like \"hypothesizes\" or \"concluded\"",
           "Pick the choice that matches every part, in the right direction",
           "Shrink the claim to its parts: what causes or goes with what",
           "Cross out choices that are off topic or point the wrong way"
@@ -375,7 +375,7 @@
       "choices": [
         "People in the survey who owned a dog also reported sleeping slightly longer than people who did not.",
         "Survey participants who adopted a dog during the study walked more after the adoption than before it.",
-        "In a follow-up study, people who already walked a lot before getting a dog walked no more after adopting one than they had before.",
+        "In a follow-up study, adults who adopted a dog walked no more in the year after the adoption than in the year before it.",
         "Dog owners in the survey walked more on weekends than on weekdays."
       ],
       "answer": 2,
@@ -384,7 +384,7 @@
         "1": "opposite_effect",
         "3": "out_of_scope"
       },
-      "explanation": "Whitcomb says getting a dog causes more walking. If active people simply tend to get dogs, and walk no more once they have one, the dog isn't the cause. That weakens the argument.",
+      "explanation": "Whitcomb says getting a dog causes more walking. If people walk no more after they get a dog than before, the dog isn't causing the extra walking; dog owners may simply have walked more to begin with.",
       "feedback": {
         "0": "Sleep isn't part of the argument, which is about walking.",
         "1": "This backs the argument: walking went up after getting a dog. The question asks for a weakener.",
@@ -572,8 +572,8 @@
       "back": "Accept the finding as fact and ask what it would prove."
     },
     {
-      "front": "Where is the claim usually?",
-      "back": "Near the end of the passage: \"hypothesizes,\" \"argues,\" \"concluded.\""
+      "front": "How do you spot the claim?",
+      "back": "Look for words like \"hypothesizes,\" \"argues\" or \"concluded.\""
     },
     {
       "front": "What does a weakener do?",

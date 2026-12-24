@@ -232,6 +232,11 @@
         "3.2"
       ],
       "answer": 1,
+      "trap_codes": {
+        "0": "spr_entry_format",
+        "2": "spr_entry_format",
+        "3": "spr_entry_format"
+      },
       "explanation": "Enter a mixed number as an improper fraction or a decimal: 3 1/4 = 13/4 = 3.25.",
       "feedback": {
         "0": "Bluebook reads this as thirty-one fourths, which is 7.75.",
@@ -350,6 +355,11 @@
         "0.29"
       ],
       "answer": 3,
+      "trap_codes": {
+        "0": "spr_entry_format",
+        "1": "spr_entry_format",
+        "2": "spr_entry_format"
+      },
       "explanation": "2/7 = 0.285714... A decimal must fill the space: .2857 and 0.286 do. 0.29 is too short, so it doesn't get credit.",
       "feedback": {
         "0": "The fraction fits, so it's fine.",
@@ -373,6 +383,11 @@
         "-21/3"
       ],
       "answer": 2,
+      "trap_codes": {
+        "0": "spr_entry_format",
+        "1": "spr_entry_format",
+        "3": "spr_entry_format"
+      },
       "explanation": "-7/3 is 4 characters, well inside the 6 allowed for a negative answer. As a decimal it would need to be -2.333.",
       "feedback": {
         "0": "Mixed numbers aren't accepted.",
@@ -396,6 +411,11 @@
         "$35.00"
       ],
       "answer": 0,
+      "trap_codes": {
+        "1": "spr_entry_format",
+        "2": "spr_entry_format",
+        "3": "spr_entry_format"
+      },
       "explanation": "The sale price is 70% of the original: 24.50 / 0.70 = 35. Enter it with no symbols: 35.",
       "feedback": {
         "1": "No dollar signs. Enter the number only.",
@@ -419,6 +439,11 @@
         "Nothing, since the question has no single answer"
       ],
       "answer": 1,
+      "trap_codes": {
+        "0": "spr_entry_format",
+        "2": "spr_entry_format",
+        "3": "left_blank"
+      },
       "explanation": "When more than one answer is correct, enter only one. Either 3 or -5 gets credit.",
       "feedback": {
         "0": "Only one answer goes in, and commas aren't allowed.",
@@ -457,6 +482,11 @@
         "6.25%"
       ],
       "answer": 1,
+      "trap_codes": {
+        "0": "spr_entry_format",
+        "2": "spr_entry_format",
+        "3": "spr_entry_format"
+      },
       "explanation": "1/16 fits as it is (4 characters). As a decimal it's .0625. Writing 0.0625 takes 6 characters, one more than a positive answer allows.",
       "feedback": {
         "0": "That's 6 characters. A positive answer can use only 5, so use .0625 or the fraction.",

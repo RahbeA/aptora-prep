@@ -255,7 +255,9 @@
       ],
       "answer": 3,
       "trap_codes": {
-        "0": "partial_check"
+        "0": "partial_check",
+        "1": "partial_check",
+        "2": "partial_check"
       },
       "explanation": "Graph each side as its own line. The x-value where they cross solves the equation: (6, 21), so x = 6 checks out.",
       "feedback": {
@@ -478,6 +480,11 @@
         "-.33"
       ],
       "answer": 1,
+      "trap_codes": {
+        "0": "spr_entry_format",
+        "2": "spr_entry_format",
+        "3": "spr_entry_format"
+      },
       "explanation": "Desmos shows a rounded decimal. The exact answer is -1/3, which fits. A decimal would have to be -.3333 or -0.333.",
       "feedback": {
         "0": "Too short. A negative answer can use 6 characters, so the decimal must be -.3333 or -0.333.",

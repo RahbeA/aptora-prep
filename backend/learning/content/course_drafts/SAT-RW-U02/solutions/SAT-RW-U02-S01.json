@@ -109,7 +109,7 @@
             0
           ]
         },
-        "work": "Read the goal first, name the sentence's job and topic, predict what the sentence must include, then check each choice against the goal."
+        "work": "First read the goal in the question before the notes (1), then name the job the sentence must do and its topic (3), then predict what the right sentence must include (2), and last check each choice against the goal (0)."
       },
       "solver_b": {
         "answer": {
@@ -120,7 +120,7 @@
             0
           ]
         },
-        "work": "Read the goal first, name the sentence's job and topic, predict what it must contain, then check each choice against the goal."
+        "work": "Start with the goal stated in the question, since it decides which notes matter (item 1). Then name the job the sentence must do and its subject (item 3). With that, predict what the right sentence must contain (item 2). Finally test each choice against the goal rather than just checking that it matches the notes (item 0), because every choice usually repeats accurate notes."
       },
       "agree": true,
       "notes": ""
@@ -158,11 +158,11 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "It states Park's conclusion directly. Choice 2 gives the finding the conclusion rests on, not the conclusion itself."
+        "work": "The goal is Park's conclusion, which is the fourth note; choice 3 states it directly. Choice 0 is the method, choice 2 is the result (evidence, not the conclusion), and choice 1 is an irrelevant detail."
       },
       "solver_b": {
         "answer": 3,
-        "work": "Only choice 3 states Park's conclusion. Choice 2 gives the evidence, not the conclusion."
+        "work": "The goal is Park's conclusion, and the notes state it outright: farmers markets bring extra business to nearby shops. Choice 3 states exactly that and attributes it to Park. The most tempting wrong choice is 2 (the 12% earnings result): it is the evidence behind the conclusion, not the conclusion itself. Choice 0 describes the study method and choice 1 is an irrelevant detail about Saturdays."
       },
       "agree": true,
       "notes": ""
@@ -172,11 +172,11 @@
       "key": 0,
       "solver_a": {
         "answer": 0,
-        "work": "It names Millbrook and explains what a seed library does, which an unfamiliar audience needs. Choice 2 explains seed libraries but never introduces Millbrook."
+        "work": "An unfamiliar audience needs both the specific library and an explanation of what a seed library does; choice 0 names Millbrook and explains the lend-grow-save-return cycle. Choices 1 and 3 give no explanation of what a seed library is, and choice 2 explains seed libraries but never introduces Millbrook."
       },
       "solver_b": {
         "answer": 0,
-        "work": "Choice 0 names Millbrook and explains what a seed library is and how it works, for an unfamiliar audience. Choice 2 explains seed libraries but never introduces Millbrook; choice 1 assumes the concept is known."
+        "work": "An audience unfamiliar with seed libraries needs two things: the specific library named and an explanation of what a seed library is and how it works. Choice 0 names Millbrook and explains the lend-grow-save-return cycle. The most tempting wrong choice is 2: it explains seed libraries but never mentions the Millbrook Seed Library, so it doesn't introduce it. Choices 1 and 3 name Millbrook but give only its opening date or membership, which would leave a newcomer not knowing what it does."
       },
       "agree": true,
       "notes": ""
