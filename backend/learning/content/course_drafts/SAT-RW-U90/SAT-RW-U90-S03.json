@@ -1,0 +1,453 @@
+{
+  "slug": "sat-rw-no-penalty-for-wrong-answers",
+  "title": "No penalty for wrong answers",
+  "minutes": 10,
+  "status": "draft",
+  "unit_id": "SAT-RW-U90",
+  "skill_ids": [
+    "SAT-RW-U90-S03"
+  ],
+  "behaviors": [
+    "blanks_left"
+  ],
+  "interactives": [
+    "new-score-calculator"
+  ],
+  "videos": [
+    "SAT-RW-U90-S03-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "Old advice: \"Don't guess.\"",
+      "body": [
+        "SAT tests before 2015-16 had a guessing penalty, so some older advice still says to skip questions you aren't sure of. Today's SAT doesn't work that way.",
+        "College Board says its current scoring model is **not** a guessing penalty, and it advises answering **every** question as well as you can."
+      ],
+      "example": {
+        "lines": [
+          "Blank: no chance of credit",
+          "Best answer after ruling out choices: a real chance of credit",
+          "Wrong answer: no guessing penalty"
+        ]
+      },
+      "aside": "**Never leave a blank.**"
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Answer everything. Rule out choices, then pick.",
+      "body": [
+        "There's no guessing penalty, so a blank can only cost you a chance at credit.",
+        "When you're unsure, **eliminate one or two choices** you know are wrong, then pick from what's left. College Board says that improves your odds.",
+        "Random answers (like all A's) are unlikely to help. Answer each question as well as you can.",
+        "Every Reading and Writing question has 4 choices. The odds below are plain math for one guess."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Choices left",
+            "Chance one guess is right"
+          ],
+          "rows": [
+            [
+              "4",
+              "1 in 4 (25%)"
+            ],
+            [
+              "3",
+              "1 in 3 (about 33%)"
+            ],
+            [
+              "2",
+              "1 in 2 (50%)"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "SAT: No penalty for wrong answers",
+      "provider": "mux",
+      "video_id": "SAT-RW-U90-S03-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "There's no guessing penalty on today's SAT.",
+        "Answer every question; a blank can't earn credit.",
+        "Unsure? Eliminate one or two choices, then pick.",
+        "Random patterns like all A's are unlikely to help."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Blank or best answer?",
+      "setup": {
+        "lines": [
+          "A Reading and Writing question has 4 choices, and you're stuck."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Leave it blank.",
+          "m": "Chance of credit: 0"
+        },
+        {
+          "t": "Rule out one choice you know is wrong.",
+          "m": "Pick from 3: 1 in 3, about 33%"
+        },
+        {
+          "t": "Rule out two.",
+          "m": "Pick from 2: 1 in 2, 50%"
+        },
+        {
+          "t": "Choose, and flag it if you want to come back.",
+          "m": "Answered either way"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Six questions, two minutes.",
+      "setup": {
+        "lines": [
+          "Reading and Writing module, 2 minutes left, 6 questions unanswered.",
+          "On each one you can rule out 2 choices in a few seconds."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Time per question.",
+          "m": "120 seconds / 6 = 20 seconds each"
+        },
+        {
+          "t": "Rule out 2, pick from the last 2.",
+          "m": "Each pick: 1 in 2"
+        },
+        {
+          "t": "Expected right answers.",
+          "m": "6 x 1/2 = 3"
+        },
+        {
+          "t": "Leaving all 6 blank.",
+          "m": "0 right answers"
+        },
+        {
+          "t": "Finish before the timer reaches zero.",
+          "m": "Bluebook moves you on automatically at zero"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s03-check-advice"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s03-check-odds-one-out"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s03-check-odds-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s03-check-spot-plan"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Guessing check",
+      "skills": [
+        "SAT-RW-U90-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Guessing on the SAT",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Guessing penalty",
+              "d": "none on today's SAT",
+              "ex": "SAT tests before 2015-16 had one"
+            },
+            {
+              "t": "Blanks",
+              "d": "never; a blank can't earn credit"
+            },
+            {
+              "t": "Unsure",
+              "d": "eliminate one or two choices, then pick"
+            },
+            {
+              "t": "Odds with 4 choices",
+              "d": "1 in 4; 1 in 3 after one is out; 1 in 2 after two",
+              "ex": "25%, about 33%, 50%"
+            },
+            {
+              "t": "Random patterns",
+              "d": "all A's is unlikely to help"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "SAT-RW-U90-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s03-check-advice",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "What does College Board advise for a question you're unsure of?",
+      "choices": [
+        "Leave it blank to avoid a penalty.",
+        "Eliminate one or two choices you know are wrong, then answer.",
+        "Answer A on every question you're unsure of.",
+        "Skip it and hope there's time at the end."
+      ],
+      "answer": 1,
+      "explanation": "College Board advises answering every question as well as you can and eliminating one or two choices when you're unsure.",
+      "feedback": {
+        "0": "There's no guessing penalty on today's SAT. A blank can't earn credit.",
+        "2": "Random patterns like all A's are unlikely to help.",
+        "3": "Skipping is fine only if you come back. Put an answer down first."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s03-check-odds-one-out",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A Reading and Writing question has 4 choices. You eliminate 1 of them and guess from the rest. What is the chance your guess is right? Enter a fraction.",
+      "spr_answers": [
+        "1/3"
+      ],
+      "explanation": "3 choices are left and one is right, so the chance is 1/3, about 33%."
+    },
+    {
+      "skill_id": "SAT-RW-U90-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s03-check-odds-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each situation on a 4-choice question to the chance that one guess is right.",
+      "data": {
+        "left": [
+          "Pure guess, no choices ruled out",
+          "1 choice eliminated",
+          "2 choices eliminated"
+        ],
+        "right": [
+          "1 in 2",
+          "1 in 4",
+          "1 in 3",
+          "1 in 5"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "explanation": "With 4 choices a guess is 1 in 4. Removing one leaves 3 (1 in 3); removing two leaves 2 (1 in 2)."
+    },
+    {
+      "skill_id": "SAT-RW-U90-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s03-check-spot-plan",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Find the step where this plan for unsure questions goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "A student's plan for any question they aren't sure of"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Step 1",
+            "m": "Read the question and every choice."
+          },
+          {
+            "t": "Step 2",
+            "m": "Cross out choices I know are wrong."
+          },
+          {
+            "t": "Step 3",
+            "m": "If I'm still unsure, leave it blank to be safe."
+          },
+          {
+            "t": "Step 4",
+            "m": "Move on and keep my pace."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "pick one of the choices that are left; there's no guessing penalty"
+      },
+      "explanation": "Leaving it blank throws away the chance of credit. With no guessing penalty, pick from the choices that are left."
+    },
+    {
+      "skill_id": "SAT-RW-U90-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s03-mastery-history",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which statement about guessing on the SAT is true?",
+      "choices": [
+        "Today's SAT has no guessing penalty; SAT tests before 2015-16 had one.",
+        "The SAT has never had a guessing penalty.",
+        "Today's SAT takes points off for each wrong answer.",
+        "Only the Math section has a guessing penalty."
+      ],
+      "answer": 0,
+      "explanation": "College Board says today's scoring model isn't a guessing penalty like the one on SAT tests before 2015-16.",
+      "feedback": {
+        "1": "SAT tests before 2015-16 had one. Today's doesn't.",
+        "2": "Today's scoring model isn't a guessing penalty.",
+        "3": "Neither section has a guessing penalty."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s03-mastery-30-seconds",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "You have 30 seconds left in a module and 3 unanswered questions. What's the best move?",
+      "choices": [
+        "Leave all three blank.",
+        "Spend the 30 seconds on one and leave two blank.",
+        "Mark all three for review.",
+        "Put an answer on all three, ruling out a choice on each if you can."
+      ],
+      "answer": 3,
+      "explanation": "With no guessing penalty, every question should have an answer before the timer reaches zero. Rule out what you can, then pick.",
+      "feedback": {
+        "0": "A blank can't earn credit, and there's no guessing penalty.",
+        "1": "Two blanks are two lost chances. Answer all three.",
+        "2": "A mark isn't an answer. When the timer hits zero you move on, and they stay blank."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s03-mastery-all-a",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Why is answering A on every question you're unsure of a weak plan?",
+      "choices": [
+        "A is never the right answer.",
+        "There's a penalty for answering A.",
+        "Random guessing is unlikely to help; ruling out choices first improves your odds.",
+        "Bluebook won't accept the same letter twice in a row."
+      ],
+      "answer": 2,
+      "explanation": "College Board says random guessing, like all A's, is unlikely to help, and that eliminating one or two choices improves the odds.",
+      "feedback": {
+        "0": "Any letter can be right. The problem is guessing without thinking.",
+        "1": "There's no guessing penalty for any letter.",
+        "3": "Nothing stops you picking the same letter. It just isn't a good plan."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s03-mastery-odds-two-out",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "On a Reading and Writing question you eliminate 2 of the 4 choices. As a percent, what is the chance your guess from the rest is right? Enter the number only, with no percent sign.",
+      "spr_answers": [
+        "50"
+      ],
+      "explanation": "2 choices are left, so the chance is 1 in 2, which is 50%."
+    },
+    {
+      "skill_id": "SAT-RW-U90-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s03-mastery-marked-blank",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "A student marks 4 questions for review but never chooses an answer for them. Then the module's timer reaches zero. What happens to those 4 questions?",
+      "choices": [
+        "They get credit because they were marked.",
+        "Bluebook picks an answer for them.",
+        "They're left without an answer, so they can't earn credit.",
+        "They carry over into module 2."
+      ],
+      "answer": 2,
+      "explanation": "When the timer reaches zero, Bluebook moves you on and you can't return. Questions without an answer stay blank. Pick an answer before you flag.",
+      "feedback": {
+        "0": "A mark is a reminder for you, not an answer.",
+        "1": "Bluebook doesn't answer for you. They stay blank.",
+        "3": "When the timer reaches zero you move on, and you can't return to that module."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Is there a guessing penalty on today's SAT?",
+      "back": "No. Answer every question."
+    },
+    {
+      "front": "What should you do when you're unsure?",
+      "back": "Eliminate one or two choices, then pick",
+      "example": "College Board's own advice"
+    },
+    {
+      "front": "Chance of a right guess with 2 of 4 choices left",
+      "back": "1 in 2, which is 50%"
+    },
+    {
+      "front": "Does answering all A's help?",
+      "back": "Random guessing is unlikely to help"
+    }
+  ]
+}

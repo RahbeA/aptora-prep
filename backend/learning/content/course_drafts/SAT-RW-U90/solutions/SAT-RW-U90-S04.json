@@ -1,0 +1,218 @@
+{
+  "unit_id": "SAT-RW-U90",
+  "skill_id": "SAT-RW-U90-S04",
+  "lesson_slug": "sat-rw-bluebook-tools",
+  "questions": [
+    {
+      "slug": "sat-u90-s04-check-tool-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "work": "Per Bluebook blog descriptions; no tool shows the right answer."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "work": "Bluebook blog definitions; 'Show the right answer' left over."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s04-check-calculator",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Calculator allowed throughout Math, not RW."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Calculator allowed throughout Math, not on RW. D includes RW, which is banned."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s04-check-slow-order",
+      "key": {
+        "order": [
+          1,
+          2,
+          0,
+          3
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            2,
+            0,
+            3
+          ]
+        },
+        "work": "Cross out first, then choose from the choices that are left (that wording needs the cross-outs done), then mark and move on (moving on has to come after answering), then return via the Question Menu."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            2,
+            0,
+            3
+          ]
+        },
+        "work": "Cross out first, because \"choose from the choices that are left\" needs the cross-outs done. Mark next, because \"then move on\" ends your work on the question. Return from the Question Menu at the end. Marking first would mean moving on before you choose."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s04-check-undo",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Option Eliminator cross-outs can be undone."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Option Eliminator: cross-outs can be undone."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s04-mastery-math-only",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Desmos and reference sheet are Math-only."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Desmos and the reference sheet are Math-only; other pairs are available on both sections."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s04-mastery-hidden-timer",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Spec: alert when 5 minutes remain, even with timer hidden."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Spec overview: timer can be hidden and students get an alert when 5 minutes remain."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s04-mastery-rw-no-calc",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "No calculator on RW; the other tools are general Bluebook tools."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Calculator not allowed on RW; Mark for Review, Option Eliminator, Question Menu are general Bluebook tools."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s04-mastery-graph-tool",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Graphing intersections is the Desmos graphing calculator."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Desmos graphs equations to find intersections; other tools are for text/choices."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s04-mastery-spot-plan",
+      "key": {
+        "wrong_step": 3,
+        "fix": "you can't return to a module once you leave it; use the last 5 minutes on marked questions"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 3
+        },
+        "work": "Once you leave a module you can't return to it."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 3
+        },
+        "work": "Once you leave a module you can't return, so starting module 2 early forfeits module 1."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
