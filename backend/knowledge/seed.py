@@ -193,7 +193,16 @@ def _stored(dx, refresh=False):
             form, _ = predictor.reference_form()
             record.update(form=form.code, sections=solve(want, form.code), tested=sorted(tested_skills(dx)))
         except predictor.NoReferenceForm:
-            return {}, set()  # not stored: a form loaded later should still seed
+            # Not stored, so a form loaded later still seeds. In a rebuild, drop a record from before (it was solved
+            # on a form that's gone), so live reads match the rebuild: no seed until a form is back.
+            if refresh and "knowledge_seed" in results:
+                with transaction.atomic():
+                    row = Attempt.objects.select_for_update().filter(pk=dx.pk).only("id", "results").first()
+                    if row is not None:
+                        row.results = {k: v for k, v in (row.results or {}).items() if k != "knowledge_seed"}
+                        row.save(update_fields=["results"])
+                        dx.results = row.results
+            return {}, set()
         except Exception:  # never let seeding break a page; retried after RETRY_AFTER, not on every request
             log.exception("knowledge: diagnostic seed failed for attempt %s", dx.pk)
             record = {"version": SEED_VERSION, "failed": True, "failed_at": timezone.now().isoformat(),

@@ -36,9 +36,12 @@ def foreign_drafts(lesson):
                   .values_list("slug", flat=True))
 
 
-def archived_refs(lesson):
-    """Questions the lesson's steps name that are archived: students would get an error on that step."""
+def archived_refs(lesson, lock=False):
+    """Questions the lesson's steps name that are archived: students would get an error on that step. With `lock`
+    (inside a transaction), the named question rows are locked first, so an archive can't land after this check."""
     refs = set(question_refs(lesson.steps or []))
+    if lock:
+        list(Question.all_objects.select_for_update().filter(slug__in=refs).order_by("pk").values_list("pk", flat=True))
     return sorted(Question.all_objects.filter(slug__in=refs, archived=True).values_list("slug", flat=True))
 
 
@@ -49,6 +52,59 @@ def unpublishable(lesson):
     return [f"The app can't show {k} steps yet." for k in kinds] + [
         f"Question {s} is a draft; publish its lesson first." for s in foreign_drafts(lesson)] + [
         f"Question {s} is archived; remove it from the lesson or restore it." for s in archived_refs(lesson)]
+
+
+def lessons_using(slugs, lock=False):
+    """{question slug: [published lesson slugs]} for the questions among `slugs` that a published, live lesson's
+    steps name: archiving one would break that step (a 500 for students). With `lock`, every live lesson row is
+    locked first (in pk order), the same rows set_lesson_status locks, so an archive and a publish can't race."""
+    slugs = set(slugs)
+    if lock:
+        list(Lesson.all_objects.select_for_update().filter(archived=False).order_by("pk").values_list("pk", flat=True))
+    out = {}
+    for les in Lesson.objects.filter(archived=False).only("slug", "steps").order_by("slug"):
+        for s in slugs & set(question_refs(les.steps or [])):
+            out.setdefault(s, []).append(les.slug)
+    return out
+
+
+SKIPPED_ARCHIVES = []  # stale questions left live in this load run; each load command resets it first and summarizes it at the end
+
+
+def reset_skipped_archives():
+    """Start a load command's run with an empty list, so the summary only covers this run."""
+    SKIPPED_ARCHIVES.clear()
+
+
+def skipped_archives_summary(stderr):
+    """Print, then clear, the loaders' skipped archives: they stay live in their form or diagnostic."""
+    if SKIPPED_ARCHIVES:
+        stderr.write(f"WARNING: {len(SKIPPED_ARCHIVES)} stale question(s) were NOT archived because a published lesson "
+                     f"uses them, so they stay live in their form or diagnostic: {', '.join(SKIPPED_ARCHIVES)}. "
+                     "Remove them from the lesson (ops console), then run this load again.")
+    SKIPPED_ARCHIVES.clear()
+
+
+def archivable(questions, stdout=None, verb="archived"):
+    """For content loaders: the queryset without questions a published lesson uses, each skipped with a warning
+    (they stay live until the lesson stops using them). `verb` names what was skipped ("archived", "deleted")."""
+    used = lessons_using(questions.values_list("slug", flat=True))
+    SKIPPED_ARCHIVES.extend(sorted(used))
+    for q, ls in sorted(used.items()):
+        msg = f"  WARNING: {q} not {verb}: published lesson {', '.join(ls)} uses it"
+        if stdout:
+            stdout.write(msg)
+        else:
+            import logging
+
+            logging.getLogger(__name__).warning(msg.strip())
+    return questions.exclude(slug__in=used)
+
+
+def archive_refusal(used):
+    """The message for questions that can't be archived (`used` from lessons_using)."""
+    return "; ".join(f"Question {q} is used by published lesson {', '.join(ls)}" for q, ls in sorted(used.items())) + \
+        ". Remove it from the lesson, or unpublish the lesson, before archiving it."
 
 
 @transaction.atomic

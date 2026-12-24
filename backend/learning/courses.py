@@ -2,6 +2,9 @@
 
 In the app a Section is a course, a Domain is a unit, and chapters hold skills and lessons.
 """
+import logging
+import time
+
 from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
@@ -9,6 +12,28 @@ from django.utils import timezone
 from . import mastery
 from .mastery import LEVEL_NAMES, Learner
 from .models import Answer, Attempt, Chapter, Exam, Lesson, LessonProgress, Question, Section, Skill
+
+logger = logging.getLogger(__name__)
+
+UNAVAILABLE_TEXT = "This question isn't available right now. Carry on with the lesson."
+UNAVAILABLE_LOG_EVERY = 3600  # seconds
+_LOGGED = {}  # (lesson slug, step indexes) -> when it was last logged
+
+
+def unavailable_checks(lesson):
+    """Indexes of check steps whose question students can't see (archived or missing). Every publish path refuses
+    these; this is the last line, so one slip can't break the lesson: the step shows a short note, isn't graded and
+    doesn't gate completion. Logged as an error so ops sees it."""
+    refs = {i: s.get("question") for i, s in enumerate(lesson.steps or [])
+            if isinstance(s, dict) and s.get("kind") == "check"}
+    live = set(Question.objects.filter(slug__in=[r for r in refs.values() if r]).values_list("slug", flat=True))
+    bad = {i for i, slug in refs.items() if slug not in live}
+    key = (lesson.slug, tuple(sorted(bad)))
+    if bad and time.monotonic() - _LOGGED.get(key, -UNAVAILABLE_LOG_EVERY) >= UNAVAILABLE_LOG_EVERY:
+        _LOGGED[key] = time.monotonic()  # once per lesson (and set of steps) per hour per process, not per request
+        logger.error("Lesson %s: check step(s) %s name a question students can't see (%s). Fix the lesson in ops.",
+                     lesson.slug, sorted(bad), ", ".join(str(refs[i]) for i in sorted(bad)))
+    return bad
 
 LESSON_XP = 20
 MAX_NOTES = 5000
@@ -454,9 +479,12 @@ def lesson_payload(user, lesson):
     learner = Learner(user)
     ch = lesson.chapter
     domain, section = ch.domain, ch.domain.section
-    checks = {q.slug: q for q in Question.objects.filter(slug__in=[s["question"] for s in lesson.steps if s["kind"] == "check"]).select_related("skill__domain__section")}
+    checks = {q.slug: q for q in Question.objects.filter(slug__in=[s.get("question") for s in lesson.steps if s["kind"] == "check" and s.get("question")]).select_related("skill__domain__section")}
     p = learner.progress.get(lesson.id)
-    steps = [_step_payload(user, lesson, i, s, checks, p) for i, s in enumerate(lesson.steps)]
+    bad = unavailable_checks(lesson)
+    steps = [{"kind": "idea", "label": s.get("label") or "Knowledge check", "title": "Check unavailable",
+              "body": [UNAVAILABLE_TEXT], "unavailable": True} if i in bad
+             else _step_payload(user, lesson, i, s, checks, p) for i, s in enumerate(lesson.steps)]
     outline = [{"slug": l.slug, "title": l.title, "status": learner.lesson_state(l)} for l in ch.lessons.all()]
     # A course-map unit has no legacy section yet: its lessons run within the unit.
     scope = {"chapter__domain__section": section} if section is not None else {"chapter__domain": domain}
@@ -517,7 +545,10 @@ def check_answer(user, lesson, step_index, choice=None, response=None, confidenc
             return None
         q = minis[item]
     elif step["kind"] == "check":
-        q = Question.objects.select_related("skill__domain__section").get(slug=step["question"])
+        q = Question.objects.select_related("skill__domain__section").filter(slug=step.get("question")).first()
+        if q is None:  # archived or missing: not gradable (logged by unavailable_checks)
+            unavailable_checks(lesson)
+            return None
     else:
         return None
     resp = response_of(q, choice, "", response)
@@ -546,7 +577,7 @@ def complete_lesson(user, lesson):
 
     from .blocks import gating_steps
 
-    needed = set(gating_steps(lesson.steps))
+    needed = set(gating_steps(lesson.steps)) - unavailable_checks(lesson)  # an unavailable check can't block it
     with transaction.atomic():
         p, _ = LessonProgress.objects.select_for_update().get_or_create(user=user, lesson=lesson)
         if not needed <= set(_passed(p)):
