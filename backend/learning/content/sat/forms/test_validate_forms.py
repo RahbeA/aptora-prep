@@ -406,17 +406,19 @@ class Solutions(FormCase):
         self.assertCaught(f"{F}-RW1-01", "a disagreement needs notes")
         self.assertCaught(f"{F}-RW1-01", "resolved must be {by, note}")
 
-    def test_solver_work_is_independent(self):
+    def test_identical_solver_work(self):
         def copied(d):
-            d["questions"][0]["solver_b"]["work"] = "Same work, word for word."
-            d["questions"][0]["solver_a"]["work"] = "same work word for word"
-            d["questions"][1]["solver_a"]["work"] = "Distribute to get 3x minus 6 = 2x + 5, so x = 11."
-            d["questions"][1]["solver_b"]["work"] = "Distribute to get 3x minus 6 = 2x + 5 so x is 11."
-            d["questions"][2]["solver_a"]["work"] = "Rate first: 14 labels a minute."
-            d["questions"][2]["solver_b"]["work"] = "A proportion: 6/84 = m/210."
+            d["questions"][0]["solver_a"]["work"] = "Distribute, then  solve:\nx = 11."
+            d["questions"][0]["solver_b"]["work"] = " Distribute, then solve: x = 11. "
+            # Near-identical write-ups from two blind solvers are fine: only an exact copy fails.
+            d["questions"][1]["solver_a"]["work"] = "Rate: 84 / 6 = 14 a minute, so 210 / 14 = 15."
+            d["questions"][1]["solver_b"]["work"] = "Rate: 84 / 6 = 14 a minute, and 210 / 14 = 15."
+            d["questions"][2]["solver_a"]["work"] = "Same text."
+            d["questions"][2]["solver_b"]["work"] = "same text."
         self.mutate("math", copied)
-        errs = [e for e in self.errors() if "solve independently" in e]
-        self.assertEqual(len(errs), 2, errs)
+        errs = [e for e in self.errors() if "work is identical" in e]
+        self.assertEqual(len(errs), 1, errs)
+        self.assertIn(f"{F}-M1-01", errs[0])
 
     def test_solutions_have_no_dashes(self):
         self.mutate("math", lambda d: d["questions"][0]["solver_a"].update(work="Distribute—then solve."))

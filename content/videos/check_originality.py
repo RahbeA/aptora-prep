@@ -2,7 +2,9 @@
 
 Two scans of every file under content/videos/specs/ (or the paths given, such as draft lesson JSON) against
 backend/learning/content, leaving out our own new content: Lane 5's drafts in backend/learning/content/course_drafts
-and the SAT practice forms in backend/learning/content/sat/forms (--deep also scans the forms themselves):
+and the SAT practice forms in backend/learning/content/sat/forms. --deep also scans the forms themselves, on their
+passages, stems and choices only, with stock SAT question wording (FORM_STOCK_STEMS) cut out and equations under
+FORM_MATH_MIN characters skipped; lessons and specs are scanned as before:
   1. Math: each equation, inequality or expression (and each side of one) that also appears in the corpus,
      after normalizing spaces, minus signs, superscripts (x² = x^2) and sqrt. Words in a sentence split the math
      runs, so "Solve 3(x - 4) = 2x + 5." still yields 3(x-4)=2x+5.
@@ -99,10 +101,42 @@ def norm_math(s):
 ID_KEYS = frozenset("""trap_codes trap code kind test_format status slug lesson_slug question id item chapter
 diagnostic template engine skill skills skill_id skill_ids secondary_skill_ids unit_id video_id videos
 interactives behaviors""".split())
-# In the SAT forms, module titles and directions and passage genres and sources are the same boilerplate on
-# every form (as in SAT-DX1), not question content; they are left out of the scan. `passage` is always an ID.
-FORM_BOILERPLATE = frozenset("title directions genre source".split())
-FORM_SKIP = ID_KEYS | {"passage"}
+# The SAT forms are scanned on what a student reads as content: passages (paragraphs, paired texts, notes,
+# tables), stems, choices and question tables. Titles, directions, sources, explanations, solver work and the
+# score tables are the same boilerplate or worked reasoning on every form and are not compared.
+FORM_PASSAGE_TEXT = ("paragraphs", "notes")
+# Stock SAT question wording that every form shares (lowercased words, as WORD splits them). A match is cut out
+# of the string before the 8-gram scan, so the rest of the stem (its own content) is still compared.
+_WHO = r"[a-z0-9']+(?: [a-z0-9']+){0,2}"  # a name or short noun group: okafor's, the researchers'
+_NTH = r"(?:first|second|third|fourth|fifth|sixth|last|final|underlined|[a-z0-9']+(?: [a-z0-9']+){0,6})"
+FORM_STOCK_STEMS = tuple(re.compile(p) for p in (
+    r"which choice completes the text with the most logical and precise word or phrase",
+    r"which choice completes the text with the most (?:logical|precise) (?:word|transition)(?: or phrase)?",
+    r"which choice completes the text so that it conforms to the conventions of standard english",
+    r"which choice most logically completes the text",
+    r"which choice best states the main (?:idea|purpose) of the text",
+    r"which choice best describes the (?:main purpose|overall structure|function) of the text",
+    rf"which choice best describes the function of the {_NTH} sentence(?: in the overall structure of the text| in the text as a whole)?",
+    r"which choice best describes the overall structure of the text",
+    rf"which choice most effectively uses data from the (?:table|graph|chart) to (?:complete the (?:text|example|statement)|support {_WHO} (?:claim|conclusion|hypothesis|argument|suggestion))",
+    r"which choice most effectively uses relevant information from the notes to accomplish (?:this goal|these goals)",
+    r"while researching a topic a student has taken the (?:following )?notes(?: above)?",
+    r"a student researching this topic took the notes above",
+    r"the student wants to",
+    rf"which finding if true would most directly (?:support|weaken|undermine) {_WHO} (?:claim|hypothesis|conclusion|argument)",
+    r"which quotation from the (?:poem|text|story|play|novel|essay) most effectively illustrates (?:the|this) claim",
+    r"based on the texts? how would",
+    r"which choice most logically follows from the text",
+    r"which conclusion is best supported by the (?:study|data|table|results)",
+    r"the function [a-z] is defined by",
+    r"in the xy plane the graph of",
+    r"where [a-z](?: and [a-z])? (?:is a|are) (?:positive |nonzero )?constants?",
+    r"(?:if|when) one of the [a-z ]{1,40} is (?:chosen|selected) at random what is the probability that",
+    r"is (?:chosen|selected) at random what is the probability that",
+    r"what is the value of",
+    r"for what value of [a-z] does",
+))
+FORM_MATH_MIN = 12  # shorter equations and expressions (y=3x-1, f(x)=x^2+1, abs(2x-5)) are too common to mean a copy
 CHOICE = re.compile(r"\d+")
 TOKEN = re.compile(r"[\w.:-]{1,80}")  # one ID, slug or code: no spaces
 
@@ -122,13 +156,45 @@ def _is_ids(v):
     return _is_token(v)
 
 
-def drop_keys(o, keys):
-    """A copy of parsed JSON without the given keys, at any depth."""
-    if isinstance(o, dict):
-        return {k: drop_keys(v, keys) for k, v in o.items() if k not in keys}
-    if isinstance(o, list):
-        return [drop_keys(v, keys) for v in o]
-    return o
+def _table_text(t):
+    if not isinstance(t, dict):
+        return []
+    cells = [*(t.get("headers") or []), *(c for r in t.get("rows") or [] if isinstance(r, list) for c in r)]
+    return [" ".join(str(c) for c in cells), *([t["caption"]] if isinstance(t.get("caption"), str) else [])]
+
+
+def form_texts(path, data):
+    """The strings a student reads as content in an SAT form file, one per passage paragraph, note, table,
+    stem and choice. Solutions and scoring files give none."""
+    if Path(path).parent.name == "solutions" or not isinstance(data, dict) or not isinstance(data.get("modules"), list):
+        return []
+    out = []
+    for m in data["modules"]:
+        if not isinstance(m, dict):
+            continue
+        for p in m.get("passages") or []:
+            if not isinstance(p, dict):
+                continue
+            for k in FORM_PASSAGE_TEXT:
+                out += [x for x in p.get(k) or [] if isinstance(x, str)]
+            for part in p.get("parts") or []:
+                if isinstance(part, dict):
+                    out += [x for x in part.get("paragraphs") or [] if isinstance(x, str)]
+            out += _table_text(p.get("table"))
+        for it in m.get("items") or []:
+            if not isinstance(it, dict):
+                continue
+            out += [x for x in (it.get("stem"), *(it.get("choices") or [])) if isinstance(x, str)]
+            out += _table_text(it.get("table"))
+    return out
+
+
+def form_segments(text):
+    """A form string's words with stock SAT wording cut out: the runs of words left, each scanned on its own."""
+    words = " ".join(WORD.findall(norm_math_words(text)))
+    for pat in FORM_STOCK_STEMS:
+        words = pat.sub(" | ", words)
+    return [seg.split() for seg in words.split("|")]
 
 
 def json_strings(o, skip=ID_KEYS):
@@ -399,9 +465,9 @@ def scan(paths, deep=False):
         if name.endswith(".json"):
             data = json.loads(text)
             if SAT_FORMS in Path(p).resolve().parents:
-                text = "\n".join(json_strings(drop_keys(data, FORM_BOILERPLATE), FORM_SKIP))
-            else:
-                text = "\n".join(json_strings(data))
+                hits += scan_form(name, form_texts(p, data), c_math, c_canon, c_grams, deep)
+                continue
+            text = "\n".join(json_strings(data))
         exact = {e for e in equations(text) if in_corpus(e, c_math)}
         hits += [(name, "math", e) for e in sorted(exact)]
         if deep:
@@ -412,6 +478,20 @@ def scan(paths, deep=False):
             if not set(g.split()) <= STOCK:
                 hits.append((name, "8-gram", g))
     return hits
+
+
+def scan_form(name, texts, c_math, c_canon, c_grams, deep):
+    """scan() for one SAT form file: each content string on its own, stock wording cut out, short math skipped."""
+    hits = set()
+    for t in texts:
+        exact = {e for e in equations(t) if len(e) >= FORM_MATH_MIN and in_corpus(e, c_math)}
+        hits |= {(name, "math", e) for e in exact}
+        if deep:
+            hits |= {(name, f"deep (corpus: {c_canon[canon(e)]})", e) for e in deep_terms(t) - exact
+                     if len(e) >= FORM_MATH_MIN and canon(e) in c_canon}
+        for seg in form_segments(t):
+            hits |= {(name, "8-gram", g) for g in grams(seg) & c_grams if not set(g.split()) <= STOCK}
+    return sorted(hits)
 
 
 def norm_math_words(s):

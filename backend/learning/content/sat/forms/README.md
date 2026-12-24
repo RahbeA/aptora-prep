@@ -4,7 +4,7 @@ Full-length, adaptive SAT practice tests, one folder per form. The format follow
 
 Check the forms with `python3 -I backend/learning/content/sat/forms/validate_forms.py` (stdlib only, no database). Pass form codes to check only those: `validate_forms.py S01 S02`. The tests are in `test_validate_forms.py`, and they run in the Django suite, so CI fails on a broken form. `load_sat_forms` loads the forms (Lane 2 adds it in the runner PR).
 
-Everything here is original. Never use official College Board questions or passages, or close paraphrases. Questions in these forms must not repeat SAT-DX1's, the ACT forms', `practice.py`'s, the course drafts' or another form's. `python3 -I content/videos/check_originality.py --deep` scans every form here against the rest of `backend/learning/content` (the forms themselves are left out of what it compares against).
+Everything here is original. Never use official College Board questions or passages, or close paraphrases. Questions in these forms must not repeat SAT-DX1's, the ACT forms', `practice.py`'s, the course drafts' or another form's. `python3 -I content/videos/check_originality.py --deep` scans every form's passages, stems and choices against the rest of `backend/learning/content` (the forms themselves are left out of what it compares against). Stock SAT question wording ("Which choice best states the main idea of the text?", the notes stem and the like) and equations under 12 characters don't count; the rest of a stem, every passage and every choice do.
 
 ## Files
 ```
@@ -125,4 +125,4 @@ The two-solver work, in the same shape as `course_drafts/*/solutions/`:
 - `key` is the question's current key: `answer` for `mcq`, `spr_answers` for `spr`.
 - `agree: true` only when both solvers' answers match the key. `spr` answers compare as numbers, so `12.0` matches `12`.
 - A disagreement has `agree: false` and notes, and may carry `resolved: {"by": ..., "note": ...}` once a reviewer settles it.
-- The two solvers work independently: solver A's and solver B's `work` may not be the same or nearly the same text. Each shows its own method (for example, solve directly, then check by substituting).
+- The two solvers work independently, and each writes up their own `work`: solver A's and solver B's `work` may not be identical (compared after normalising whitespace, as `solutions_check.py` does for lessons). Similar write-ups are fine.
