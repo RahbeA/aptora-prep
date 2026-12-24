@@ -23,7 +23,7 @@
       "label": "Trap spotlight",
       "title": "Right idea, wrong scientist.",
       "code": "wrong_viewpoint",
-      "body": "In a conflicting viewpoints passage, many wrong answers are real claims from the passage. They just belong to a different viewpoint than the one the question names.",
+      "body": "In a conflicting viewpoints passage, a wrong answer may be a real claim from the passage. It just belongs to a different viewpoint than the one the question names.",
       "wrong": [
         {
           "m": "Q: According to Botanist 2, why do the leaves fold?"
@@ -139,7 +139,7 @@
       "title": "Run each model on a new case.",
       "setup": {
         "lines": [
-          "(This passage describes a made-up study written for practice. The people and results are invented.)",
+          "(This passage describes a made-up study written for practice. The people, the species and the results are invented.)",
           "Sandmint leaves fold at midday.",
           "Botanist 1: folding cuts water loss in hot, dry air.",
           "Botanist 2: folding blocks strong light. Shaded plants shouldn't fold.",
@@ -252,7 +252,7 @@
       "difficulty": 2,
       "est_seconds": 50,
       "prompt": "Match each statement to the botanist who makes it.",
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
+      "passage": "(This passage describes a made-up study written for practice. The people, the species and the results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
       "explanation": "Edge-on to the Sun is Botanist 2 (light). Room to land is Botanist 3 (beetles). Less surface open to dry air is Botanist 1 (water loss).",
       "data": {
         "left": [
@@ -294,7 +294,7 @@
       "difficulty": 2,
       "est_seconds": 40,
       "prompt": "According to Botanist 1, sandmint growing beside a stream should:",
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
+      "passage": "(This passage describes a made-up study written for practice. The people, the species and the results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
       "explanation": "Botanist 1 says folding saves water, so plants with plenty of water beside a stream should fold less.",
       "choices": [
         "fold more than sandmint in dry ground.",
@@ -323,7 +323,7 @@
       "difficulty": 2,
       "est_seconds": 35,
       "prompt": "Tap the sentence that states Botanist 3's main claim.",
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
+      "passage": "(This passage describes a made-up study written for practice. The people, the species and the results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
       "explanation": "The first sentence is the claim. The next two are the evidence and reasoning, and the last is a prediction.",
       "data": {
         "prompt": "Tap the sentence that states Botanist 3's main claim.",
@@ -337,8 +337,7 @@
       "key": {
         "sentences": [
           0
-        ],
-        "trap": "wrong_viewpoint"
+        ]
       }
     },
     {
@@ -350,7 +349,7 @@
       "difficulty": 3,
       "est_seconds": 45,
       "prompt": "According to Botanist 2, midday sunlight can:",
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
+      "passage": "(This passage describes a made-up study written for practice. The people, the species and the results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
       "explanation": "Botanist 2 says midday sunlight can damage the light-capturing parts of the leaf.",
       "choices": [
         "make water evaporate faster from the leaf's pores.",
@@ -379,7 +378,7 @@
       "difficulty": 3,
       "est_seconds": 45,
       "prompt": "Which observation does Botanist 3 use to support the beetle explanation?",
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
+      "passage": "(This passage describes a made-up study written for practice. The people, the species and the results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
       "explanation": "Botanist 3 points out that the beetles feed most at midday, when the leaves fold.",
       "choices": [
         "Water evaporates from pores on the underside of each leaf.",
@@ -408,7 +407,7 @@
       "difficulty": 4,
       "est_seconds": 50,
       "prompt": "Botanist 1's explanation assumes that:",
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
+      "passage": "(This passage describes a made-up study written for practice. The people, the species and the results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
       "explanation": "If folding didn't reduce water loss, Botanist 1's explanation would fall apart. So the explanation needs that idea.",
       "choices": [
         "a folded leaf loses less water than an open leaf in the same conditions.",
@@ -440,7 +439,7 @@
       "secondary_skill_ids": [
         "ACT-SCI-U03-S02"
       ],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
+      "passage": "(This passage describes a made-up study written for practice. The people, the species and the results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
       "explanation": "Botanist 3 predicted less folding where there are no beetles. Equal folding goes against that prediction only.",
       "choices": [
         "Botanist 1 only.",
@@ -452,7 +451,7 @@
       "trap_codes": {
         "0": "wrong_viewpoint",
         "1": "wrong_viewpoint",
-        "3": "claim_beyond_data"
+        "3": "wrong_viewpoint"
       },
       "feedback": {
         "0": "Botanist 1's water loss idea says nothing about beetles.",
@@ -468,11 +467,11 @@
       "kind": "mcq",
       "difficulty": 4,
       "est_seconds": 50,
-      "prompt": "Which statement is consistent with all three botanists' explanations?",
+      "prompt": "Which statement would all three botanists most likely agree with?",
       "secondary_skill_ids": [
         "ACT-SCI-U03-S04"
       ],
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
+      "passage": "(This passage describes a made-up study written for practice. The people, the species and the results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
       "explanation": "Each botanist gives a different benefit (saving water, blocking light, stopping beetles), but all three say folding helps the plant.",
       "choices": [
         "Folding is caused by beetles landing on the leaves.",
@@ -484,7 +483,7 @@
       "trap_codes": {
         "0": "wrong_viewpoint",
         "1": "wrong_viewpoint",
-        "3": "claim_beyond_data"
+        "3": "opposite_effect"
       },
       "feedback": {
         "0": "That's Botanist 3 only.",
@@ -507,7 +506,7 @@
       "back": "An idea the viewpoint needs, even if it isn't stated"
     },
     {
-      "front": "Most common wrong answer?",
+      "front": "A common wrong answer?",
       "back": "A real idea from a different viewpoint"
     }
   ]

@@ -1,0 +1,478 @@
+{
+  "slug": "sat-rw-how-the-adaptive-sat-works",
+  "title": "How the adaptive SAT works",
+  "minutes": 12,
+  "status": "draft",
+  "unit_id": "SAT-RW-U90",
+  "skill_ids": [
+    "SAT-RW-U90-S01"
+  ],
+  "behaviors": [
+    "pacing_too_fast",
+    "careless_errors"
+  ],
+  "interactives": [
+    "new-score-calculator"
+  ],
+  "videos": [
+    "SAT-RW-U90-STRAT-01",
+    "SAT-RW-U90-S01-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "Module 1 isn't a warm-up.",
+      "body": [
+        "Some students cruise through the first module and plan to try hard once the test \"gets real.\" On the digital SAT that gets it backward.",
+        "Each section has two modules. **Based on how you perform on module 1, module 2 is either more difficult or less difficult.** Careless slips in module 1 change what you see next."
+      ],
+      "example": {
+        "lines": [
+          "Module 1: a broad mix of easy, medium and hard questions",
+          "Bluebook looks at how you performed on module 1",
+          "Module 2: more difficult or less difficult"
+        ]
+      },
+      "aside": "**Give module 1 your full effort.** It sets up module 2."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "SAT strategy: your plan for the whole test",
+      "provider": "mux",
+      "video_id": "SAT-RW-U90-STRAT-01",
+      "minutes": 15,
+      "steps": [
+        "The SAT has two sections, and each one is split into two modules.",
+        "Module 2 is more or less difficult, based on how you perform on module 1.",
+        "Scores run from 400 to 1600, and there's no guessing penalty, so answer every question.",
+        "Know your pace for each module and use Bluebook's tools.",
+        "Get your device, ticket and ID ready before test day."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Two sections, four modules, one adaptive step per section.",
+      "body": [
+        "The SAT has two sections: **Reading and Writing** (54 questions, 64 minutes) and **Math** (44 questions, 70 minutes). That's 2 hours 14 minutes of testing, with a **10-minute break** between the two sections.",
+        "Each section is split into **two modules**. Module 1 is a broad mix of easy, medium and hard questions. Based on how you perform on module 1, module 2 is either more difficult or less difficult.",
+        "Inside a module you can move freely: skip, look ahead, mark questions and come back. **Once you move on from a module, you can't return to it**, and when the timer reaches zero Bluebook moves you on automatically.",
+        "Each module also includes 2 pretest questions, and we can't tell you which ones, so treat every question as one that counts."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Section",
+            "Modules",
+            "Each module"
+          ],
+          "rows": [
+            [
+              "Reading and Writing",
+              "2",
+              "27 questions in 32 minutes"
+            ],
+            [
+              "Math",
+              "2",
+              "22 questions in 35 minutes"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "SAT: How the adaptive SAT works",
+      "provider": "mux",
+      "video_id": "SAT-RW-U90-S01-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Each section has module 1 and module 2.",
+        "Module 1 is a broad mix of easy, medium and hard questions.",
+        "Module 2 is more or less difficult, based on how you did on module 1.",
+        "Finish a module's work before you leave it: you can't go back."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Count the test.",
+      "setup": {
+        "lines": [
+          "How many modules, questions and minutes are on the SAT?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Two sections, two modules each.",
+          "m": "2 x 2 = 4 modules"
+        },
+        {
+          "t": "Reading and Writing: 27 questions per module.",
+          "m": "27 x 2 = 54 questions"
+        },
+        {
+          "t": "Math: 22 questions per module.",
+          "m": "22 x 2 = 44 questions"
+        },
+        {
+          "t": "Add the questions.",
+          "m": "54 + 44 = 98 questions"
+        },
+        {
+          "t": "Add the section times.",
+          "m": "64 + 70 = 134 minutes = 2 hours 14 minutes"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Leaving a module early.",
+      "setup": {
+        "lines": [
+          "You're in Reading and Writing module 1 with 4 minutes left.",
+          "You skipped questions 8 and 19, and you want to start module 2 now to \"get ahead.\""
+        ]
+      },
+      "steps": [
+        {
+          "t": "Moving on is final.",
+          "m": "Once you leave a module, you can't return to it"
+        },
+        {
+          "t": "So questions 8 and 19 would stay blank.",
+          "m": "A blank has no chance of earning credit"
+        },
+        {
+          "t": "Module 2's difficulty is based on module 1.",
+          "m": "How you perform on module 1 is what counts"
+        },
+        {
+          "t": "Best move: spend the 4 minutes on 8 and 19.",
+          "m": "Answer both, then move on"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s01-check-module-2"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s01-check-module-sizes"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s01-check-section-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s01-check-no-return"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Adaptive SAT check",
+      "skills": [
+        "SAT-RW-U90-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "How the SAT adapts",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Sections",
+              "d": "Reading and Writing (54 questions, 64 minutes), Math (44 questions, 70 minutes)",
+              "ex": "10-minute break between them"
+            },
+            {
+              "t": "Modules",
+              "d": "two per section",
+              "ex": "RW: 27 in 32 minutes. Math: 22 in 35 minutes"
+            },
+            {
+              "t": "Module 1",
+              "d": "a broad mix of easy, medium and hard questions"
+            },
+            {
+              "t": "Module 2",
+              "d": "more or less difficult, based on how you perform on module 1"
+            },
+            {
+              "t": "Moving",
+              "d": "free inside a module; once you leave it, you can't return"
+            },
+            {
+              "t": "Timer at zero",
+              "d": "Bluebook moves you on automatically"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "SAT-RW-U90-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s01-check-module-2",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "On the digital SAT, what is module 2 of a section based on?",
+      "choices": [
+        "How many questions you marked for review in module 1",
+        "How you performed on module 1 of that section",
+        "Which device you test on",
+        "The order you answered module 1's questions in"
+      ],
+      "answer": 1,
+      "explanation": "Each section's module 1 is a broad mix of easy, medium and hard questions. Based on how you perform on it, module 2 is either more difficult or less difficult.",
+      "feedback": {
+        "0": "Marking questions is a tool for you. Module 2 is based on how you performed on module 1.",
+        "2": "The device doesn't change the questions. Module 2 is based on module 1 performance.",
+        "3": "You can answer in any order inside a module. What matters is how you performed."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s01-check-module-sizes",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 45,
+      "prompt": "Match each part of the SAT to its size.",
+      "data": {
+        "left": [
+          "One Reading and Writing module",
+          "One Math module",
+          "The whole Reading and Writing section"
+        ],
+        "right": [
+          "22 questions in 35 minutes",
+          "54 questions in 64 minutes",
+          "27 questions in 32 minutes",
+          "44 questions in 70 minutes"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "explanation": "A Reading and Writing module is 27 questions in 32 minutes, and the section is two of them: 54 questions in 64 minutes. A Math module is 22 questions in 35 minutes; the Math section is 44 in 70."
+    },
+    {
+      "skill_id": "SAT-RW-U90-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s01-check-section-order",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 45,
+      "prompt": "Put the steps of one SAT section in order.",
+      "data": {
+        "items": [
+          "Module 2 begins, more or less difficult than module 1",
+          "Module 1 begins with a broad mix of easy, medium and hard questions",
+          "You move on from module 1, or its timer reaches zero",
+          "You answer, skip and return to questions inside module 1"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      "explanation": "Module 1 starts with a broad mix. You can move freely inside it until you move on or the timer hits zero. Then module 2 begins, more or less difficult based on how you did."
+    },
+    {
+      "skill_id": "SAT-RW-U90-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s01-check-no-return",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "You finish module 1 with time to spare and move on. Can you go back to module 1 later?",
+      "choices": [
+        "Yes, during the 10-minute break",
+        "Yes, from the Question Menu",
+        "No. Once you move on from a module, you can't return to it.",
+        "Only for questions you marked for review"
+      ],
+      "answer": 2,
+      "explanation": "Inside a module you can move freely, but once you move on from a module, you can't return to it. Finish everything first.",
+      "feedback": {
+        "0": "The break comes between the two sections, and leaving a module is final either way.",
+        "1": "The Question Menu works inside the module you're in. Once you leave a module, you can't return.",
+        "3": "Marks help you inside a module. They don't let you back into one you've left."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s01-mastery-hard-module-2",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A student says, \"Module 2 feels much harder than module 1, so I must have done badly.\" What's wrong with this thinking?",
+      "choices": [
+        "Nothing. Harder questions always mean a lower score.",
+        "Module 2 is always easier than module 1.",
+        "Module 2 is chosen at random.",
+        "Module 2 is more or less difficult based on how you did on module 1, so a harder module 2 is no sign you did badly."
+      ],
+      "answer": 3,
+      "explanation": "Based on how you perform on module 1, module 2 is either more difficult or less difficult. A harder module 2 is no reason to give up; keep working at your pace.",
+      "feedback": {
+        "0": "Harder questions in module 2 follow from how you performed on module 1. They're no reason to panic.",
+        "1": "Module 2 can be more difficult or less difficult. It depends on module 1.",
+        "2": "It isn't random: it's based on how you performed on module 1."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s01-mastery-module-1-mix",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which statement about module 1 of each section is true?",
+      "choices": [
+        "It has a broad mix of easy, medium and hard questions.",
+        "It has only easy questions, as a warm-up.",
+        "It has only hard questions.",
+        "It's the same for everyone, so it doesn't affect module 2."
+      ],
+      "answer": 0,
+      "explanation": "The first module of each section has a broad mix of easy, medium and hard questions, and how you perform on it decides whether module 2 is more or less difficult.",
+      "feedback": {
+        "1": "Module 1 is a broad mix of easy, medium and hard questions, not a warm-up.",
+        "2": "Module 1 mixes easy, medium and hard questions.",
+        "3": "Module 2 is based on how you perform on module 1, so module 1 matters."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s01-mastery-total-questions",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Reading and Writing modules have 27 questions each and Math modules have 22 each. How many questions are on the whole SAT (both sections, all four modules)?",
+      "spr_answers": [
+        "98"
+      ],
+      "explanation": "Reading and Writing: 2 x 27 = 54. Math: 2 x 22 = 44. Total: 54 + 44 = 98."
+    },
+    {
+      "skill_id": "SAT-RW-U90-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s01-mastery-skipped-math",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "You're in Math module 1 with 3 minutes left and two skipped questions. What should you do?",
+      "choices": [
+        "Move on to module 2 now to start it early.",
+        "Leave them blank so they don't count against you.",
+        "Wait for the break and come back to them then.",
+        "Go back and answer both skipped questions, with your best guess if needed."
+      ],
+      "answer": 3,
+      "explanation": "You can't return to module 1 after you leave it. Use the 3 minutes to answer both skipped questions.",
+      "feedback": {
+        "0": "Once you move on, you can't return, and the two skipped questions stay blank.",
+        "1": "There's no guessing penalty. A blank can't earn credit; an answer can.",
+        "2": "You can't return to a module after you leave it, break or not."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s01-mastery-how-it-adapts",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which statement about how the digital SAT adapts is true?",
+      "choices": [
+        "It changes difficulty after every question.",
+        "Math module 2 is based on your Reading and Writing score.",
+        "Each section adapts by module: module 2 is more or less difficult based on that section's module 1.",
+        "Only the Math section adapts."
+      ],
+      "answer": 2,
+      "explanation": "The test is adaptive by module. In each section, module 1 is a broad mix, and module 2 is more or less difficult based on how you did on that module 1.",
+      "feedback": {
+        "0": "It adapts by module, not question by question.",
+        "1": "Each section has its own module 1. Math module 2 is based on Math module 1.",
+        "3": "Both sections have a module 1 and a module 2, and both adapt."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "How many modules does each SAT section have?",
+      "back": "Two",
+      "example": "Module 1, then module 2"
+    },
+    {
+      "front": "What is module 1 like?",
+      "back": "A broad mix of easy, medium and hard questions"
+    },
+    {
+      "front": "What decides how hard module 2 is?",
+      "back": "How you perform on module 1 of that section",
+      "example": "Module 2 is more or less difficult"
+    },
+    {
+      "front": "Can you return to a module after you leave it?",
+      "back": "No. Finish its questions first."
+    },
+    {
+      "front": "Reading and Writing module size",
+      "back": "27 questions in 32 minutes"
+    },
+    {
+      "front": "Math module size",
+      "back": "22 questions in 35 minutes"
+    }
+  ]
+}
