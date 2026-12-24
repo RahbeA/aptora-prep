@@ -12,7 +12,8 @@ def test_completed(attempt):
 
     student = attempt.user
     r = attempt.results or {}
-    for link in ParentLink.objects.filter(student=student, status=ParentLink.Status.ACTIVE).select_related("parent"):
+    for link in ParentLink.objects.filter(student=student, status=ParentLink.Status.ACTIVE,
+                                          parent__is_active=True).select_related("parent"):
         if not link.shares("tests"):
             continue
         name = student.first_name or "Your student"

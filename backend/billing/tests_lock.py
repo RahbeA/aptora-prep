@@ -32,7 +32,7 @@ class LockContentionTests(TransactionTestCase):
         self.user = make_user()
         self.parent = make_user("dana@example.com", "parent")
         Subscription.objects.create(user=self.parent, stripe_customer_id="cus_parent")
-        self.errors, self.results, self.done = [], [], {}
+        self.errors, self.results, self.done, self.waited = [], [], {}, []
 
     def hook(self, event):
         body = json.dumps(event).encode()
@@ -50,7 +50,7 @@ class LockContentionTests(TransactionTestCase):
                 close_old_connections()
                 connection.close()
 
-        return threading.Thread(target=run)
+        return threading.Thread(target=run, daemon=True)  # a stuck thread can't hang the test run
 
     def run_both(self, a, b):
         ta, tb = self.thread("a", a), self.thread("b", b)
@@ -58,7 +58,9 @@ class LockContentionTests(TransactionTestCase):
         tb.start()
         ta.join(20)
         tb.join(20)
+        self.assertFalse(ta.is_alive() or tb.is_alive(), "a thread is still running (stuck on a lock?)")
         self.assertEqual(self.errors, [])
+        self.assertTrue(self.waited and all(self.waited), f"a hand-off timed out: {self.waited}")
 
     def test_a_subscription_event_waits_for_the_closure_and_is_not_doubled(self):
         """The closure holds the student's lock across _stop; the webhook blocks on it, then sees the
@@ -75,7 +77,7 @@ class LockContentionTests(TransactionTestCase):
 
         def stop(user):
             in_stop.set()
-            webhook_sent.wait(5)
+            self.waited.append(webhook_sent.wait(5))
             time.sleep(0.7)  # the webhook is now waiting on the student's row lock
             return real_stop(user)
 
@@ -84,7 +86,7 @@ class LockContentionTests(TransactionTestCase):
                 cancel.on_close(type(self.user).objects.get(pk=self.user.pk))
 
         def webhook():
-            in_stop.wait(5)
+            self.waited.append(in_stop.wait(5))
             webhook_sent.set()
             self.results.append(self.hook(paid_event(self.user, self.parent, req)).json().get("result"))
 
@@ -108,7 +110,7 @@ class LockContentionTests(TransactionTestCase):
         def lock_student(student):
             row = real_lock(student)
             locked.set()
-            webhook_sent.wait(5)
+            self.waited.append(webhook_sent.wait(5))
             time.sleep(0.7)  # the webhook is now inside its transaction, waiting on a lock
             return row
 
@@ -123,7 +125,7 @@ class LockContentionTests(TransactionTestCase):
                                                                                pay_request=str(req.pk))}}}
 
         def webhook():
-            locked.wait(5)
+            self.waited.append(locked.wait(5))
             webhook_sent.set()
             res = self.hook(event)
             self.results.append((res.status_code, res.json().get("result")))
