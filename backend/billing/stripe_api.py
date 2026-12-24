@@ -111,7 +111,7 @@ def call(method, path, params=None, idempotency_key=None):
         try:
             err = json.loads(e.read().decode()).get("error") or {}
             code = str(err.get("code") or "")[:64]
-        except (ValueError, AttributeError, OSError):
+        except (ValueError, AttributeError, OSError, http.client.HTTPException):  # e.g. a cut-off error body
             pass
         log.error("Stripe %s %s failed: HTTP %s %s", method, path.split("/")[0], e.code, code)
         raise StripeError(f"HTTP {e.code}", status=e.code, code=code) from None
