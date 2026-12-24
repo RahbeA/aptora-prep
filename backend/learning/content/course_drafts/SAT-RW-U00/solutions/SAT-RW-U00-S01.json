@@ -8,11 +8,11 @@
       "key": 2,
       "solver_a": {
         "answer": 2,
-        "work": "9 * 71.1 s = 640 s = 10:40."
+        "work": "Nine questions at 32/27 min each is 96/9 min, about 10.67 min or 10:40, and 32:00 - 10:40 = 21:20. 24:00 would mean only 8 min used, which is too fast a pace."
       },
       "solver_b": {
         "answer": 2,
-        "work": "32/27 x 9 = 10.67 min = 10:40."
+        "work": "1920 s / 27 = 71.1 s per question; 9 questions = 640 s = 10:40, so 32:00 - 10:40 = 21:20. 24:00 would mean only 8 minutes used."
       },
       "agree": true,
       "notes": ""
@@ -52,7 +52,7 @@
             2
           ]
         },
-        "work": "Note question number, compute on-pace time, compare, act if behind."
+        "work": "First note where you are. Then work out the on-pace time for that question, compare it with the timer, and act only if you're behind. You can't compute the target or compare before you know the question number."
       },
       "solver_b": {
         "answer": {
@@ -63,7 +63,7 @@
             2
           ]
         },
-        "work": "Note question finished, compute on-pace time, compare, act if behind."
+        "work": "You need the question number first, then compute the on-pace time for it (21:20 at Q9, 10:40 at Q18), then compare it to the timer, then act if behind. Comparing can't precede knowing the target."
       },
       "agree": true,
       "notes": ""
@@ -144,11 +144,11 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "On pace Q18 = 18*(32/27) min = 21:20; 24:00 used is 2:40 behind. 'Ahead' reverses the sign."
+        "work": "Each RW question gets 1920/27, about 71.1 s, so 18 questions take 1280 s (21:20) and should leave 10:40. Having 8:00 left is 2:40 less than that, which means you're behind. 'Ahead' has the right size but the wrong direction."
       },
       "solver_b": {
         "answer": 3,
-        "work": "On pace for 18 is 21:20; 24:00 used is 2:40 behind."
+        "work": "On pace at Q18: 18 x 71.1 s = 21:20 used, so 10:40 should be left. 8:00 left is 2:40 less, so you're 2:40 behind (not ahead: less time left means slower)."
       },
       "agree": true,
       "notes": ""

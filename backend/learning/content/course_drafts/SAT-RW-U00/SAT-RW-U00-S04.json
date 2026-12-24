@@ -508,6 +508,34 @@
         "2": "That's the opposite of the goal.",
         "3": "The goal decides what's needed, not the number of details."
       }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "trap_codes": {
+        "0": "misses_goal",
+        "1": "misses_goal",
+        "3": "misses_goal"
+      },
+      "slug": "sat-rw-u00-s04-mastery-strategy",
+      "prompt": "A notes question's stem says the student wants to emphasize a difference between two bridges. Which strategy fits?",
+      "choices": [
+        "Pick the choice that uses the most notes",
+        "Pick any choice that is accurate to the notes",
+        "Pick the choice that names both bridges and says how they differ",
+        "Pick the longest choice, since it says the most"
+      ],
+      "answer": 2,
+      "explanation": "Start from the goal in the stem: a difference between two bridges. The answer must name both and state how they differ. A choice can be true to the notes and still miss the goal.",
+      "feedback": {
+        "0": "Using more notes doesn't help if the sentence misses the goal.",
+        "1": "Every choice may be accurate. Only one meets the goal.",
+        "3": "Length isn't the test. The goal is."
+      }
     }
   ],
   "flashcards": [

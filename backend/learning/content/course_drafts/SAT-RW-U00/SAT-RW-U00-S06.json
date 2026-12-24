@@ -393,7 +393,7 @@
       "difficulty": 3,
       "est_seconds": 55,
       "prompt": "Which choice correctly completes the text?",
-      "explanation": "\"When the referee blew the final whistle\" is a dependent clause, and \"the players... shook hands\" is independent. Dependent first, then independent: a comma between them.",
+      "explanation": "\"When the referee finally blew the last ______\" is a dependent clause, and \"players on both teams walked to midfield and shook hands\" is independent. Dependent first, then independent: a comma between them.",
       "passage": "The game had been tied for most of the second half. When the referee finally blew the last ______ players on both teams walked to midfield and shook hands.",
       "choices": [
         "whistle, the",
@@ -409,7 +409,7 @@
       },
       "feedback": {
         "1": "A semicolon needs a full sentence on both sides. The first part can't stand alone.",
-        "2": "That leaves \"When the referee blew the final whistle.\" as a fragment.",
+        "2": "That leaves \"When the referee finally blew the last whistle.\" as a fragment.",
         "3": "The opening clause needs a comma to close it off."
       }
     },
@@ -493,6 +493,34 @@
         "0": "A semicolon can join two full sentences.",
         "2": "A period can separate two full sentences.",
         "3": "A comma plus a joining word like \"but\" can join them."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U00-S06",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "trap_codes": {
+        "1": "comma_splice",
+        "2": "semicolon_misuse",
+        "3": "run_on"
+      },
+      "slug": "sat-rw-u00-s06-mastery-strategy",
+      "prompt": "A question's four choices differ only in the punctuation after one word. Which strategy fits?",
+      "choices": [
+        "Find the subject and verb on each side of the blank, decide whether each side can stand alone, then pick the mark.",
+        "Read the sentence in your head and put a comma wherever you'd pause.",
+        "Pick the choice with a semicolon, since it's the most formal mark.",
+        "Pick the choice with no punctuation, since fewer marks means fewer mistakes."
+      ],
+      "answer": 0,
+      "explanation": "Boundary choices are decided by the clauses: find each subject and verb, check whether each side is independent or dependent, then choose the punctuation that joins that pair correctly.",
+      "feedback": {
+        "1": "Pauses aren't a rule. A pause can tempt you into a comma splice.",
+        "2": "A semicolon needs a full sentence on both sides; formality doesn't decide it.",
+        "3": "Some sentences need a mark. Leaving it out can make a run-on."
       }
     }
   ],

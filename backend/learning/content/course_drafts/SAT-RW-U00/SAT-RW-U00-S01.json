@@ -30,9 +30,9 @@
       ],
       "example": {
         "lines": [
-          "Just finished question 9. Time used: 14:00.",
-          "On pace: 9 questions are one third of 27, so one third of 32:00 = 10:40",
-          "14:00 - 10:40 = 3:20 behind"
+          "Just finished question 9. The timer shows 18:00 left.",
+          "On pace: 9 questions are one third of 27, so they take one third of 32:00 (10:40), leaving 21:20",
+          "21:20 - 18:00 = 3:20 behind"
         ]
       },
       "aside": "**Check the clock at checkpoints,** not just when you feel rushed."
@@ -57,7 +57,7 @@
       "title": "27 questions, 32 minutes, about 71 seconds each.",
       "body": [
         "The Reading and Writing section has **54 questions in 64 minutes**, split into **two modules**. Each module has **27 questions in 32 minutes**, and every question is multiple choice with **4 answer choices**. No calculator is allowed in this section.",
-        "32 minutes is 1,920 seconds. 1,920 / 27 = about **71 seconds per question**. An easy checkpoint: 9 questions are one third of the module, so they get one third of the time, 640 seconds, or **10:40**.",
+        "32 minutes is 1,920 seconds. 1,920 / 27 = about **71 seconds per question**. An easy checkpoint: 9 questions are one third of the module, so they get one third of the time, 640 seconds, or 10:40. Bluebook's timer counts down, so set checkpoints as **time left**: question 9 at **21:20 left**, question 18 at **10:40 left**.",
         "Inside a module you can move freely, skip ahead and mark questions to come back to. When the timer reaches zero, you move on automatically, and **once you leave a module you can't return to it**. Bluebook alerts you when 5 minutes remain in the module.",
         "Module 2 is more or less difficult depending on how you do in module 1. There's **no guessing penalty**, so answer every question before the module ends."
       ],
@@ -65,27 +65,23 @@
         "table": {
           "headers": [
             "Finished question",
-            "On-pace time used",
-            "Time left"
+            "On-pace time left"
           ],
           "rows": [
             [
               "9",
-              "10:40",
               "21:20"
             ],
             [
               "18",
-              "21:20",
               "10:40"
             ],
             [
               "27",
-              "32:00",
               "0:00"
             ]
           ],
-          "caption": "Every 9 questions is about 10 minutes 40 seconds."
+          "caption": "Every 9 questions takes about 10 minutes 40 seconds off the timer."
         }
       }
     },
@@ -99,7 +95,7 @@
       "steps": [
         "Two modules, each 27 questions in 32 minutes, 4 choices each.",
         "1,920 seconds / 27 = about 71 seconds per question.",
-        "Checkpoints: question 9 at 10:40 used, question 18 at 21:20 used.",
+        "Checkpoints: question 9 at 21:20 left, question 18 at 10:40 left.",
         "Mark and move on, and answer every question before the module ends."
       ]
     },
@@ -110,7 +106,7 @@
       "setup": {
         "lines": [
           "Even pace: 32 minutes for 27 questions.",
-          "How much time should you have used when you finish question 18?"
+          "How much time should be left on the timer when you finish question 18?"
         ]
       },
       "steps": [
@@ -120,11 +116,11 @@
         },
         {
           "t": "Take that share of the time in seconds.",
-          "m": "2/3 x 1,920 = 1,280 seconds"
+          "m": "2/3 x 1,920 = 1,280 seconds = 21:20 used"
         },
         {
-          "t": "Write it as clock time.",
-          "m": "1,280 / 60 = 21 minutes 20 seconds, so 21:20 used"
+          "t": "Subtract from the full module.",
+          "m": "32:00 - 21:20 = 10:40 left"
         }
       ]
     },
@@ -135,22 +131,22 @@
       "setup": {
         "lines": [
           "A student has just finished question 18 of a module.",
-          "The time used is 24:00.",
+          "The timer shows 8:00 left.",
           "How far behind is she, and what pace does she need now?"
         ]
       },
       "steps": [
         {
-          "t": "Find the on-pace time.",
-          "m": "question 18 on pace = 21:20"
+          "t": "Find the on-pace time left.",
+          "m": "question 18 on pace = 10:40 left"
         },
         {
-          "t": "Compare with the time used.",
-          "m": "24:00 - 21:20 = 2:40 behind"
+          "t": "Compare with the timer.",
+          "m": "10:40 - 8:00 = 2:40 behind"
         },
         {
-          "t": "Find the time left.",
-          "m": "32:00 - 24:00 = 8:00 = 480 seconds"
+          "t": "Put the time left in seconds.",
+          "m": "8:00 = 480 seconds"
         },
         {
           "t": "Share it over the questions left.",
@@ -210,7 +206,7 @@
             },
             {
               "t": "Checkpoints",
-              "d": "question 9 at 10:40 used, question 18 at 21:20 used"
+              "d": "question 9 at 21:20 left, question 18 at 10:40 left"
             },
             {
               "t": "Behind?",
@@ -238,20 +234,20 @@
       "kind": "mcq",
       "difficulty": 2,
       "est_seconds": 35,
-      "prompt": "In a Reading and Writing module (27 questions, 32 minutes), how much time should you have used when you finish question 9, at an even pace?",
-      "explanation": "9 is one third of 27, so it gets one third of 32 minutes: 1,920 / 3 = 640 seconds, which is 10:40.",
+      "prompt": "In a Reading and Writing module (27 questions, 32 minutes), how much time should be left on the timer when you finish question 9, at an even pace?",
+      "explanation": "9 is one third of 27, so it gets one third of 32 minutes: 1,920 / 3 = 640 seconds, or 10:40. 32:00 - 10:40 = 21:20 left.",
       "choices": [
-        "8:00",
-        "9:00",
-        "10:40",
-        "12:00"
+        "24:00",
+        "23:00",
+        "21:20",
+        "20:00"
       ],
       "answer": 2,
       "trap_codes": {},
       "feedback": {
-        "0": "That's about 53 seconds per question (480 / 9). Too fast for an even pace.",
-        "1": "That's 60 seconds per question. The even pace is about 71.",
-        "3": "That's 80 seconds per question, which would leave too little time for the end."
+        "0": "That's 8:00 used, about 53 seconds per question. Too fast for an even pace.",
+        "1": "That's 9:00 used, 60 seconds per question. The even pace is about 71.",
+        "3": "That's 12:00 used, 80 seconds per question, which would leave too little time for the end."
       }
     },
     {
@@ -280,10 +276,10 @@
       "explanation": "Find where you are, work out where you should be, compare, then adjust.",
       "data": {
         "items": [
-          "Compare that with the time you've actually used",
+          "Compare that with the time left on the timer",
           "Note the number of the question you just finished",
           "If you're behind, mark any question that's eating time and move on",
-          "Work out the on-pace time: about 10:40 for every 9 questions"
+          "Work out the on-pace time left: 21:20 at question 9, 10:40 at question 18"
         ]
       },
       "key": {
@@ -349,8 +345,8 @@
       "kind": "mcq",
       "difficulty": 3,
       "est_seconds": 50,
-      "prompt": "You've just finished question 18 of a Reading and Writing module, and 24 minutes have gone by. Compared with an even pace, where are you?",
-      "explanation": "On pace, question 18 comes at 21:20 used (two thirds of 32 minutes). You've used 24:00, so you're 24:00 - 21:20 = 2:40 behind.",
+      "prompt": "You've just finished question 18 of a Reading and Writing module, and the timer shows 8:00 left. Compared with an even pace, where are you?",
+      "explanation": "On pace, question 18 comes at 10:40 left (two thirds of 32 minutes used). You have 8:00 left, so you're 10:40 - 8:00 = 2:40 behind.",
       "choices": [
         "2 minutes 40 seconds ahead",
         "Exactly on pace",
@@ -360,9 +356,9 @@
       "answer": 3,
       "trap_codes": {},
       "feedback": {
-        "0": "The gap is right, but you've used more time than the pace allows, so you're behind.",
-        "1": "On pace would be 21:20 used, not 24:00.",
-        "2": "That doubles the gap. 24:00 - 21:20 = 2:40."
+        "0": "The gap is right, but you have less time left than the pace allows, so you're behind.",
+        "1": "On pace would be 10:40 left, not 8:00.",
+        "2": "That doubles the gap. 10:40 - 8:00 = 2:40."
       }
     },
     {
@@ -458,7 +454,7 @@
       "feedback": {
         "0": "Module 2 can be more or less difficult. It depends on module 1.",
         "1": "Each module includes questions from all four content domains.",
-        "3": "Module 2 depends on how you did in module 1, so it isn't the same for everyone."
+        "3": "Module 2 depends on how you did in module 1."
       }
     }
   ],
@@ -473,9 +469,9 @@
       "example": "1,920 seconds / 27"
     },
     {
-      "front": "On-pace time used after question 9?",
-      "back": "10:40",
-      "example": "one third of 32 minutes"
+      "front": "On-pace time left after question 9?",
+      "back": "21:20",
+      "example": "32:00 minus one third of 32 minutes"
     },
     {
       "front": "Can you go back to module 1 once module 2 starts?",
