@@ -42,3 +42,32 @@ Checked 2026-12-18 against the College Board calculator policy, https://satsuite
 - Break lengths, retake limits, ID and admission rules, arrival times.
 - Online review and flagging tools.
 - The number of Reading or Science passages.
+
+## SAT Math format (added 2026-12-24 for SAT-MATH-U00)
+
+Checked 2026-12-24 against these College Board sources:
+- **BB directions:** *Fall 2026 SAT School Day Bluebook Test Directions* (a translation of the directions and reference sheet shown in Bluebook), https://satsuite.collegeboard.org/media/pdf/english-sat-test-directions-bb.pdf. The PDF text was extracted locally with a stdlib script; the quotes below are from that text.
+- **Structure:** "SAT structure", https://satsuite.collegeboard.org/sat/whats-on-the-test/structure
+- **SPR:** the Student-Produced Responses page above (https://satsuite.collegeboard.org/sat/whats-on-the-test/math/student-produced)
+- **Spec:** SAT2 in `content/course-map/sources.md`, *Digital SAT Test Specifications Overview*, https://satsuite.collegeboard.org/media/pdf/digital-sat-test-spec-overview.pdf
+- **Scoring:** "How SAT scores are calculated", https://satsuite.collegeboard.org/sat/scores/understanding-scores/how-scores-are-calculated
+
+| Fact | Source and wording |
+|---|---|
+| Math has 2 modules of 22 questions each (44 in all); each Math module is 35 minutes (70 in all) | **BB directions**: "There are two modules in the Math section. Each module has 22 questions." **Structure**: "70 (two 35-minute modules)", "44" |
+| Reading and Writing has 2 modules of 27 questions, 32 minutes each | **BB directions**: "Each module has 27 questions." **Structure**: "64 (two 32-minute modules)" |
+| Reading and Writing questions: each has one or more passages (a passage may include a table or graph); all are multiple choice with four choices and a single best answer | **BB directions**: "Each question includes one or more passages, which may include a table or graph." "All questions in this section are multiple-choice with four answer choices. Each question has a single best answer." |
+| Average pace: 35 minutes = 2,100 seconds; 2,100 / 22 is about 95 seconds per Math question | Arithmetic on the facts above |
+| Each module has 2 pretest questions that don't count toward the score (20 scored + 2 pretest in each Math module); students can't tell which they are | **Spec** Table 1 ("20 operational questions and 2 pretest questions"); **Scoring**: "Student responses to these pretest questions don't affect their scores." (The "can't tell which" part is not stated; say only that they are mixed in and don't count.) |
+| Modules are timed separately; you can review your answers inside a module if time permits; when the timer reaches zero you move on automatically; once you leave a module you can't go back to it | **BB directions**: "If time permits, you can review your answers in a given module. When the timer reaches zero, you will automatically move on. Once you move on from any module, you cannot return to it." |
+| Bluebook tools: mark for review (flag a question and come back within the module); a countdown timer you can hide, with an alert when 5 minutes remain | **Spec**: "Mark for review: Students can flag and return to any question within a given test module"; "Testing timer: ... they get an alert when 5 minutes remain in the module." |
+| Math questions in each module are arranged from easiest to hardest | **Spec**: "Across each module, questions are arranged from easiest to hardest" |
+| Math multiple-choice questions have 4 choices and one correct answer; about 75% of Math questions are multiple choice and the rest are SPR | **SPR**: "Approximately 75% of questions in the Math section use the same 4-option multiple-choice format"; **BB directions**: "Each multiple-choice question has a single correct answer." |
+| A calculator is allowed on every Math question; the reference sheet, calculator and directions can be opened throughout the test | **BB directions**: "Use of a calculator is permitted for all questions. A reference sheet, calculator, and these directions can be accessed throughout the test." |
+| Unless a question says otherwise: all variables and expressions are real numbers, figures are drawn to scale, and figures lie in a plane | **BB directions**, Math directions list |
+| SPR entry rules: if you find more than one correct answer, enter only one; up to 5 characters for a positive answer and up to 6 (including the negative sign) for a negative answer; a fraction that doesn't fit is entered as its decimal; a decimal that doesn't fit is truncated or rounded at the fourth digit; a mixed number such as 3 1/2 is entered as 7/2 or 3.5; no symbols such as a percent sign, comma or dollar sign | **BB directions**, the student-produced response bullets. **SPR**: "you'll supply only one answer" |
+| SPR examples from the directions: 3.5 can be entered as 3.5, 3.50 or 7/2 (not 31/2 or 3 1/2); 2/3 as 2/3, .6666, .6667, 0.666 or 0.667 (not 0.66, .66, 0.67 or .67); -1/3 as -1/3, -.3333 or -0.333 (not -.33 or -0.33) | **BB directions**, examples table. Don't copy the table layout; restate the rule with our own numbers where possible |
+| Reference sheet contents: A = pi r^2 and C = 2 pi r (circle); A = lw (rectangle); A = (1/2)bh (triangle); c^2 = a^2 + b^2; the 30-60-90 (x, x root 3, 2x) and 45-45-90 (s, s, s root 2) special right triangles; V = lwh (box); V = pi r^2 h (cylinder); V = (4/3) pi r^3 (sphere); V = (1/3) pi r^2 h (cone); V = (1/3) lwh (pyramid); a circle has 360 degrees and 2 pi radians of arc; a triangle's angles add to 180 degrees | **BB directions**, "Reference Sheet" page |
+| Guessing beats a blank | **Scoring**: "it's better to guess than leave a question blank" |
+
+**Still not confirmed for the SAT, so don't state:** the length of the break between sections in Bluebook for every administration, what the timer looks like when hidden, and any per-question time limit (there isn't one stated).

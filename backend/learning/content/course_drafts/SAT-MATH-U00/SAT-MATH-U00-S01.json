@@ -1,0 +1,491 @@
+{
+  "slug": "sat-math-math-module-format-and-pacing",
+  "title": "Math module format and pacing",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "SAT-MATH-U00",
+  "skill_ids": [
+    "SAT-MATH-U00-S01"
+  ],
+  "behaviors": [
+    "pacing_too_slow",
+    "pacing_too_fast",
+    "blanks_left"
+  ],
+  "interactives": [
+    "new-pacing-drill"
+  ],
+  "videos": [
+    "SAT-MATH-U00-STRAT-01",
+    "SAT-MATH-U00-S01-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "Stuck early costs you late.",
+      "body": [
+        "The common pacing mistake is spending minutes on one early question. In each SAT Math module, questions go from easiest to hardest, so the time you lose early is time you need at the end.",
+        "Every question counts. Four minutes on question 6 is the even-pace time for about two and a half questions."
+      ],
+      "example": {
+        "lines": [
+          "One module: 35 minutes = 2,100 seconds for 22 questions",
+          "Even pace: 2,100 / 22 = about 95 seconds",
+          "4 minutes on one question = 240 seconds, about 2.5 questions' worth"
+        ]
+      },
+      "aside": "**Stalled for a couple of minutes?** Guess, mark it for review, move on. You can come back."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "SAT Math strategy: how to work a module",
+      "provider": "mux",
+      "video_id": "SAT-MATH-U00-STRAT-01",
+      "minutes": 12,
+      "steps": [
+        "SAT Math: 2 modules, each 22 questions in 35 minutes. That's about 95 seconds per question.",
+        "Questions in each module go from easiest to hardest, so move quickly early and bank time.",
+        "About 75% are multiple choice with 4 choices; the rest are student-produced responses you type in.",
+        "Mark for review, move on, and come back. You can't return to a module once it ends.",
+        "The reference sheet and Desmos are open for the whole section. Use them to check, not to stall.",
+        "Guessing beats a blank, so every question gets an answer before time runs out."
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "22 questions, 35 minutes, easiest first.",
+      "body": [
+        "SAT Math has **two modules**. Each one has **22 questions in 35 minutes** and is timed on its own. About 75% of the questions are multiple choice with **4 choices**; the rest are student-produced responses, where you type your own answer.",
+        "35 minutes is 2,100 seconds, so the even pace is **about 95 seconds** a question. A simple checkpoint: **11 questions answered by 17:30**, the halfway mark.",
+        "Questions in each module go **from easiest to hardest**. Aim to be ahead of even pace early, because the last questions need more time.",
+        "Inside a module you can move back and forth, **mark questions for review** and change answers. A timer counts down and alerts you when **5 minutes** are left. When it reaches zero, you move on and **can't return** to that module.",
+        "College Board says it's better to guess than leave a question blank. Each module also includes 2 pretest questions that don't count, mixed in with the rest, so treat every question as if it counts."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Answered",
+            "Time at even pace"
+          ],
+          "rows": [
+            [
+              "6",
+              "about 9:30"
+            ],
+            [
+              "11",
+              "17:30"
+            ],
+            [
+              "16",
+              "about 25:30"
+            ],
+            [
+              "22",
+              "35:00"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Math module format and pacing",
+      "provider": "mux",
+      "video_id": "SAT-MATH-U00-S01-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Each module: 22 questions, 35 minutes, about 95 seconds each.",
+        "Easiest questions come first, so bank time early.",
+        "Checkpoint: 11 answered by 17:30.",
+        "Behind? New pace = seconds left / questions left."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Turn the format into a pace.",
+      "setup": {
+        "lines": [
+          "One SAT Math module: 22 questions in 35 minutes.",
+          "What is the even pace, and the halfway checkpoint?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Change minutes to seconds.",
+          "m": "35 x 60 = 2,100 seconds"
+        },
+        {
+          "t": "Divide by the number of questions.",
+          "m": "2,100 / 22 = 95.45, about 95 seconds"
+        },
+        {
+          "t": "Find the halfway mark.",
+          "m": "11 questions by 17:30"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Behind, and the new pace.",
+      "setup": {
+        "lines": [
+          "You've used 20:00 of a module and answered 10 questions.",
+          "Are you ahead or behind, and what pace can you keep for the rest?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Budget for what you've answered.",
+          "m": "10 x 95.45 = 955 seconds, about 15:55"
+        },
+        {
+          "t": "Compare with the clock.",
+          "m": "Used 20:00, budget about 15:55: about 4 minutes behind"
+        },
+        {
+          "t": "Find what's left.",
+          "m": "22 - 10 = 12 questions; 35 - 20 = 15 minutes = 900 seconds"
+        },
+        {
+          "t": "New pace.",
+          "m": "900 / 12 = 75 seconds each, and the hardest questions are still ahead"
+        },
+        {
+          "t": "Plan.",
+          "m": "Guess and mark anything that stalls you, so every question gets an answer"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-math-u00-s01-check-format"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-math-u00-s01-check-pace"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-math-u00-s01-check-module-plan"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-math-u00-s01-check-checkpoints"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Module pacing check",
+      "skills": [
+        "SAT-MATH-U00-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "SAT Math module format and pacing",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Format",
+              "d": "2 modules, each 22 questions in 35 minutes"
+            },
+            {
+              "t": "Even pace",
+              "d": "about 95 seconds a question",
+              "ex": "2,100 seconds / 22 = 95.45"
+            },
+            {
+              "t": "Checkpoint",
+              "d": "11 answered by 17:30"
+            },
+            {
+              "t": "Order",
+              "d": "easiest to hardest in each module, so bank time early"
+            },
+            {
+              "t": "Stuck?",
+              "d": "guess, mark for review, move on"
+            },
+            {
+              "t": "5-minute alert",
+              "d": "put an answer on every blank"
+            },
+            {
+              "t": "Behind?",
+              "d": "new pace = seconds left / questions left",
+              "ex": "420 seconds / 7 questions = 60 seconds"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "SAT-MATH-U00-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s01-check-format",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 25,
+      "prompt": "Which describes one SAT Math module?",
+      "choices": [
+        "22 questions in 35 minutes",
+        "27 questions in 32 minutes",
+        "44 questions in 70 minutes",
+        "45 questions in 50 minutes"
+      ],
+      "answer": 0,
+      "explanation": "Each SAT Math module has 22 questions and 35 minutes. Two modules make the 44-question, 70-minute section.",
+      "feedback": {
+        "1": "That's a Reading and Writing module.",
+        "2": "That's the whole Math section: two modules together.",
+        "3": "That's ACT Math, not the SAT."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s01-check-pace",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "At an even pace, about how many seconds do you have for each question in one SAT Math module? Round to the nearest whole number.",
+      "explanation": "35 minutes is 35 x 60 = 2,100 seconds. 2,100 / 22 = 95.45, so about 95 seconds, a little over a minute and a half.",
+      "spr_answers": [
+        "95"
+      ]
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s01-check-module-plan",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put this plan for one Math module in order.",
+      "explanation": "Move fast early, mark and skip what stalls you, return with the banked time, and make sure nothing is blank before the timer reaches zero.",
+      "data": {
+        "items": [
+          "Come back to your marked questions with the time you saved",
+          "Work the first questions quickly; each module starts with its easiest questions",
+          "Before the timer reaches zero, make sure every question has an answer",
+          "Mark any question that stalls you and move on"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s01-check-checkpoints",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Split 35 minutes evenly over 22 questions. Match each number of questions answered to the time used at that even pace.",
+      "explanation": "Multiply by 95.45 seconds: 6 is about 573 seconds (9:33), 11 is 1,050 seconds (17:30, exactly half), 16 is about 1,527 seconds (25:27), and 22 is 2,100 seconds (35:00).",
+      "data": {
+        "left": [
+          "6 questions answered",
+          "11 questions answered",
+          "16 questions answered",
+          "22 questions answered"
+        ],
+        "right": [
+          "about 9:30",
+          "17:30",
+          "about 25:30",
+          "35:00"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s01-mastery-behind",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "You've used 24:00 of a Math module and answered 12 questions. At an even pace of about 95 seconds a question, where do you stand?",
+      "choices": [
+        "Ahead by about 5 minutes",
+        "Right on pace",
+        "Behind by about 5 minutes",
+        "Behind by about 12 minutes"
+      ],
+      "answer": 2,
+      "explanation": "Budget for 12 questions: 12 x 95.45 = 1,145 seconds, about 19:05. You've used 24:00, so you're about 5 minutes behind.",
+      "feedback": {
+        "0": "Twelve questions at even pace take about 19 minutes. You've used 24, which is more, not less.",
+        "1": "Twelve questions at even pace take about 19 minutes, not 24.",
+        "3": "That compares 24 minutes with 12 questions as if each took one minute."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s01-mastery-new-pace",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "You've used 28:00 of a Math module and answered 15 of the 22 questions. If you split the time left evenly, how many seconds can you spend on each remaining question?",
+      "explanation": "Time left: 35:00 - 28:00 = 7 minutes = 420 seconds. Questions left: 22 - 15 = 7. 420 / 7 = 60 seconds each.",
+      "spr_answers": [
+        "60"
+      ]
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s01-mastery-stuck-early",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "You're on question 4 of a Math module and have spent 3 minutes on it without a plan that works. What is the best move?",
+      "choices": [
+        "Keep working until you solve it, since early questions must be right",
+        "Pick your best guess, mark it for review and move on",
+        "Leave it blank and hope to come back to it",
+        "Jump to the last question, since it will be quicker"
+      ],
+      "answer": 1,
+      "explanation": "Guess, mark and move on. You keep the time for questions you can do, you never leave a blank, and you can come back if time is left.",
+      "feedback": {
+        "0": "Three minutes is nearly two questions' worth of time, and the hardest questions are still ahead.",
+        "2": "A guess beats a blank. Answer it now; you can still change it later.",
+        "3": "Each module goes from easiest to hardest, so the last question is likely the slowest."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s01-mastery-true-about-module",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which statement about an SAT Math module is true?",
+      "choices": [
+        "Once the module ends, you can go back to it during the next module.",
+        "Once you answer a question, you can't change your answer.",
+        "Wrong answers cost you more than blank ones.",
+        "You can go back to any question in the module until its time runs out."
+      ],
+      "answer": 3,
+      "explanation": "Inside a module you can move back and forth, mark questions and change answers until the timer reaches zero. Then you move on and can't return.",
+      "feedback": {
+        "0": "Once you move on from a module, you can't return to it.",
+        "1": "You can review and change answers anywhere in the module until its time runs out.",
+        "2": "College Board says it's better to guess than to leave a question blank."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s01-mastery-banked-time",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "You finish the first 11 questions of a Math module in 14 minutes. If you split the rest of the 35 minutes evenly over the other 11 questions, how many seconds is that per question? Round to the nearest whole number.",
+      "explanation": "Time left: 35 - 14 = 21 minutes = 1,260 seconds. 1,260 / 11 = 114.5, about 115 seconds each, 20 more than the even pace. That extra time is for the harder questions at the end.",
+      "spr_answers": [
+        "115"
+      ]
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S01",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s01-mastery-five-minutes",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "The 5-minute alert appears, and you have 4 questions you haven't read yet. What is the best plan?",
+      "choices": [
+        "Put an answer on all 4 right away, then use the time left to work on them",
+        "Leave them blank, since a guess could lower your score",
+        "Spend all 5 minutes trying to solve one of them",
+        "Use the time to recheck questions you've already answered"
+      ],
+      "answer": 0,
+      "explanation": "Fill every blank first, so nothing is left empty if time runs out. Then work the 4 in the time that's left and change any answer you can improve.",
+      "feedback": {
+        "1": "Guessing beats a blank; a blank can't earn anything.",
+        "2": "Then the other 3 stay blank, or get no thought at all.",
+        "3": "Checking is fine later, but blanks come first."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "One SAT Math module?",
+      "back": "22 questions in 35 minutes"
+    },
+    {
+      "front": "Even pace on SAT Math?",
+      "back": "About 95 seconds a question"
+    },
+    {
+      "front": "Halfway checkpoint?",
+      "back": "11 questions answered by 17:30"
+    },
+    {
+      "front": "Which questions come first in a module?",
+      "back": "The easiest. They get harder as you go."
+    },
+    {
+      "front": "Can you go back to a module after it ends?",
+      "back": "No. Inside a module you can; after it ends you can't."
+    }
+  ]
+}
