@@ -23,20 +23,20 @@
   {
    "id": "boss-ACT-ENG-U01-02",
    "skill_id": "ACT-ENG-U01-S01",
-   "text": "A paragraph explains how new recycling bins cut litter downtown. Should the writer add \"Glass was first made thousands of years ago\"? Which choice is best?",
+   "text": "A paragraph explains how rooftop gardens on city schools now supply fresh vegetables for school lunches. Should the writer add \"My own favorite vegetable is the carrot\"? Which choice is best?",
    "key": "B",
    "solver_a": {
     "answer": "B",
-    "work": "The paragraph is about recycling bins cutting downtown litter; the ancient history of glass has nothing to do with that point, so the sentence should not be added because it drifts off topic.",
+    "work": "The paragraph is about rooftop gardens supplying school lunches; the writer's favorite vegetable is irrelevant to that point.",
     "flag": ""
    },
    "solver_b": {
     "answer": "B",
-    "work": "The paragraph is about recycling bins reducing downtown litter, so a fact about the ancient origins of glass is off-topic and should not be added. D is wrong because nothing says the point was made earlier.",
+    "work": "The paragraph is about rooftop gardens supplying school lunches; the writer's personal favorite vegetable is irrelevant to that point.",
     "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten after originality review (copy: why paraphrases course_drafts/ACT-ENG-U01/ACT-ENG-U01-S01.json ('a sentence earns its spot only if it helps this paragraph's focus'); new context); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup); two fresh blind solvers. A second check against the corpus after merging course-ui found the first round 3 scene in a lesson or form, so it was replaced again and solved by two more blind solvers."
   },
   {
    "id": "boss-ACT-ENG-U01-03",
@@ -77,20 +77,20 @@
   {
    "id": "boss-ACT-ENG-U01-05",
    "skill_id": "ACT-ENG-U01-S03",
-   "text": "(1) The trail is steep. (2) Even so, Priya reached the top in under an hour. What is the main purpose of \"Even so\" in Sentence 2?",
+   "text": "(1) The library's elevator was out of order all week. (2) Nevertheless, Grandpa climbed to the third floor every day. What is the main purpose of \"Nevertheless\" in Sentence 2?",
    "key": "B",
    "solver_a": {
     "answer": "B",
-    "work": "'Even so' signals she succeeded despite the steep trail: contrast.",
+    "work": "Climbing every day despite the broken elevator is a contrast; 'Nevertheless' signals that contrast.",
     "flag": ""
    },
    "solver_b": {
     "answer": "B",
-    "work": "'Even so' signals that reaching the top quickly contrasts with the steep trail.",
+    "work": "'Nevertheless' signals that Grandpa climbed despite the broken elevator, a contrast with Sentence 1.",
     "flag": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup); two fresh blind solvers."
   },
   {
    "id": "boss-ACT-ENG-U01-06",
@@ -203,20 +203,20 @@
   {
    "id": "boss-ACT-ENG-U02-02",
    "skill_id": "ACT-ENG-U02-S01",
-   "text": "(1) Theo planted melon seeds in April. (2) By July, the vines were taller than he was. (3) In August, he picked his first melon. Where should \"In May, small sprouts appeared.\" go?",
+   "text": "(1) Ines started learning the ukulele in January. (2) By March, she could play five songs from memory. (3) In April, she played at the school talent show. Where should \"In February, she switched chords without stopping for the first time.\" go?",
    "key": "B",
    "solver_a": {
     "answer": "B",
-    "work": "May falls between April planting and July vines.",
+    "work": "The sentences are in chronological order (January, March, April), so the February event belongs after Sentence 1.",
     "flag": ""
    },
    "solver_b": {
     "answer": "B",
-    "work": "May falls between April and July.",
+    "work": "The sentences run in chronological order (January, March, April), so the February event belongs between Sentence 1 and Sentence 2.",
     "flag": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup); two fresh blind solvers. A second check against the corpus after merging course-ui found the first round 3 scene in a lesson or form, so it was replaced again and solved by two more blind solvers."
   },
   {
    "id": "boss-ACT-ENG-U02-03",
@@ -293,20 +293,20 @@
   {
    "id": "boss-ACT-ENG-U02-07",
    "skill_id": "ACT-ENG-U02-S04",
-   "text": "(1) Jun picked apples all morning. (2) He filled four baskets by noon. (3) That afternoon, he and his aunt baked pies. (4) They sold every pie at the market. Where is the best place to start a new paragraph?",
+   "text": "(1) Music is one big reason the town's apple festival keeps growing. (2) Local bands play on three stages all weekend. (3) Food is the festival's other big draw. (4) Stands sell cider doughnuts and caramel apples until dark. Where is the best place to start a new paragraph?",
    "key": "B",
    "solver_a": {
     "answer": "B",
-    "work": "Sentences 1-2 cover the morning apple picking, and Sentence 3 opens with 'That afternoon' and a new activity (baking and selling pies), so the break goes before Sentence 3.",
+    "work": "Sentences 1-2 are about music (the first draw and the bands). Sentence 3 brings in a new topic, food as the other big draw, and Sentence 4 supports it. The topic changes at Sentence 3, so the new paragraph goes there.",
     "flag": ""
    },
    "solver_b": {
     "answer": "B",
-    "work": "Sentences 1 and 2 cover the morning apple picking, and 3 and 4 shift to the afternoon baking and selling. The time shift marked by 'That afternoon' is the natural break.",
+    "work": "Sentences 1-2 are about music (claim plus band detail). Sentence 3 turns to a new topic, food, the 'other big draw', and Sentence 4 supports it. The topic shift is at Sentence 3, so the new paragraph starts there.",
     "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten after originality review (copy: shares clause 'a storm knocked out the power' with act/A16/english.json and course/act/act-english/act-conventions/act-comma-splices.json); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup); two fresh blind solvers. The first round 3 version (one storm, no break) was judged arguable by both solvers; replaced with a clear topic shift and solved again."
   },
   {
    "id": "boss-ACT-ENG-U02-08",
@@ -599,20 +599,20 @@
   {
    "id": "boss-ACT-ENG-U04-04",
    "skill_id": "ACT-ENG-U04-S03",
-   "text": "By the time we found our seats, the movie had already ___. Which choice fills the blank correctly?",
+   "text": "By the time we got home, the pond had already ___ solid. Which choice fills the blank correctly?",
    "key": "D",
    "solver_a": {
     "answer": "D",
-    "work": "The past perfect 'had' needs the past participle of 'begin,' which is 'begun,' not the simple past 'began.'",
+    "work": "Past perfect 'had ... frozen' needs the past participle 'frozen'.",
     "flag": ""
    },
    "solver_b": {
     "answer": "D",
-    "work": "'Had' needs the past participle, and the past participle of 'begin' is 'begun'. 'Began' is the simple past, and B and C are the wrong forms.",
+    "work": "Past perfect 'had' takes the past participle 'frozen'.",
     "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten after originality review (near-duplicate of grammarBank.ts ab-ACT-ENG-U04-S03-03 ('The pond had frozen solid')); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup); two fresh blind solvers."
   },
   {
    "id": "boss-ACT-ENG-U04-05",
@@ -671,20 +671,20 @@
   {
    "id": "boss-ACT-ENG-U04-08",
    "skill_id": "ACT-ENG-U04-S07",
-   "text": "Rosa insisted ___ paying for the movie tickets. Which choice fills the blank correctly?",
+   "text": "After weeks of drills, Omar succeeded ___ solving the puzzle cube in under a minute. Which choice fills the blank correctly?",
    "key": "D",
    "solver_a": {
     "answer": "D",
-    "work": "The idiom is 'insist on' + gerund, so 'insisted on paying' is correct.",
+    "work": "The idiom is 'succeed in' doing something.",
     "flag": ""
    },
    "solver_b": {
     "answer": "D",
-    "work": "The idiom is 'insist on' plus a gerund: 'insisted on paying'. The other prepositions are not idiomatic with 'insist'.",
+    "work": "The idiom is 'succeed in' + gerund: succeeded in solving.",
     "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten after originality review (copy: 'capable of' is the lead example in course_drafts/ACT-ENG-U04/ACT-ENG-U04-S07.json); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup); two fresh blind solvers."
   },
   {
    "id": "boss-ACT-ENG-U04-09",
@@ -725,20 +725,20 @@
   {
    "id": "boss-ACT-ENG-U04-11",
    "skill_id": "ACT-ENG-U04-S10",
-   "text": "\"When the vase hit the shelf, it cracked.\" Which revision makes it clear what cracked?",
+   "text": "\"When Ana handed Mia the trophy, she smiled.\" Which revision makes it clear who smiled?",
    "key": "D",
    "solver_a": {
     "answer": "D",
-    "work": "D names the vase as the subject of 'cracked,' so 'it' can only mean the vase; A, B and C keep an 'it' that could mean the vase or the shelf.",
+    "work": "Only D names the person who smiled (Mia), removing the ambiguous 'she'.",
     "flag": ""
    },
    "solver_b": {
     "answer": "D",
-    "work": "D names the vase as the subject of 'cracked', and 'it' can only mean the vase. A and B keep the ambiguous 'it', and in C 'it' comes before either noun and is still unclear.",
+    "work": "Only D names Mia as the one who smiled; the others keep the ambiguous 'she'.",
     "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten after originality review (copy: 'Nora told Ivy that she needed a new bike' frame from course_drafts/ACT-ENG-U04/ACT-ENG-U04-S10.json); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup); two fresh blind solvers."
   },
   {
    "id": "boss-ACT-ENG-U04-12",
@@ -1625,20 +1625,20 @@
   {
    "id": "boss-ACT-MATH-U05-10",
    "skill_id": "ACT-MATH-U05-S05",
-   "text": "Heights of 200 plants are normal with mean 30 cm and SD 3 cm. About how many plants are between 27 and 33 cm tall?",
+   "text": "Weights of 400 watermelons at a farm stand are normal with mean 22 pounds and SD 3 pounds. About how many watermelons weigh between 19 and 25 pounds?",
    "key": "B",
    "solver_a": {
     "answer": "B",
-    "work": "27 to 33 is within 1 SD of the mean, about 68%, and 0.68 × 200 = 136 plants.",
+    "work": "19 to 25 is within one SD of the mean (22 +/- 3), about 68% of 400 = 272.",
     "flag": ""
    },
    "solver_b": {
     "answer": "B",
-    "work": "27 to 33 cm is ±1 SD, which covers about 68% of the plants, and 0.68 × 200 = 136. A gives the percent, not the count.",
+    "work": "19 to 25 is within one SD of the mean, about 68% of the data: 0.68 x 400 = 272.",
     "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten after originality review (copy: z-score of a value from mean and SD, same frame as course_drafts/ACT-MATH-U05/ACT-MATH-U05-S05.json); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup); two fresh blind solvers. A second check against the corpus after merging course-ui found the first round 3 scene in a lesson or form, so it was replaced again and solved by two more blind solvers."
   },
   {
    "id": "boss-ACT-MATH-U06-01",
@@ -1679,20 +1679,20 @@
   {
    "id": "boss-ACT-MATH-U06-03",
    "skill_id": "ACT-MATH-U06-S01",
-   "text": "Pipe A fills a tank in 3 hours and pipe B fills it in 6 hours. Together, how long do they take?",
-   "key": "C",
+   "text": "One scanner can copy a library's archive in 10 days, and a second scanner takes 15 days. Working together, how long do they take?",
+   "key": "B",
    "solver_a": {
-    "answer": "C",
-    "work": "1/3+1/6=1/2 tank/hr, so 2 hours.",
+    "answer": "B",
+    "work": "Combined rate 1/10 + 1/15 = 1/6 archive per day, so 6 days.",
     "flag": ""
    },
    "solver_b": {
-    "answer": "C",
-    "work": "1/3+1/6=1/2 per hour, 2 hours.",
+    "answer": "B",
+    "work": "Combined rate 1/10 + 1/15 = 1/6 archive per day, so 6 days.",
     "flag": ""
    },
    "agree": true,
-   "notes": ""
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup); two fresh blind solvers."
   },
   {
    "id": "boss-ACT-MATH-U06-04",
@@ -2687,20 +2687,20 @@
   {
    "id": "boss-BOTH-ENG-U02-01",
    "skill_id": "BOTH-ENG-U02-S01",
-   "text": "The mural that the art club painted last ___ the whole hallway. Which choice is correct for the blank?",
+   "text": "The snow fort that the twins built this ___ the whole afternoon sun. Which choice is correct for the blank?",
    "key": "B",
    "solver_a": {
     "answer": "B",
-    "work": "The subject 'The mural' needs a main verb, and only 'brightens' supplies one. 'brightening', 'to brighten' and the 'which' clause all leave the sentence a fragment.",
+    "work": "The subject 'The snow fort' (with the clause 'that the twins built this morning') needs a main verb: 'survived'. The other choices leave the sentence without a main verb.",
     "flag": ""
    },
    "solver_b": {
     "answer": "B",
-    "work": "The subject 'The mural' needs a main verb, and 'brightens' supplies it: 'The mural ... brightens the whole hallway.' A ('brightening'), C ('to brighten') and D ('which brightens') leave the sentence without a main verb, so each one is a fragment.",
+    "work": "The subject 'snow fort' needs a main verb; 'survived' supplies it. The other choices leave the sentence without a main verb, so it is a fragment.",
     "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten after originality review (garden, which was planted in..., is full of tomatoes: grammarBank ab-BOTH-ENG-U02-S01-07); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup); two fresh blind solvers. A second check against the corpus after merging course-ui found the first round 3 scene in a lesson or form, so it was replaced again and solved by two more blind solvers."
   },
   {
    "id": "boss-BOTH-ENG-U02-02",
@@ -2975,20 +2975,20 @@
   {
    "id": "boss-BOTH-ENG-U03-07",
    "skill_id": "BOTH-ENG-U03-S04",
-   "text": "Any ___ forgets a permission slip will have to stay behind. Which choice fills the blank correctly?",
-   "key": "D",
+   "text": "The ___ hangs between the two posts is the comfiest spot in the yard. Which choice fills the blank correctly?",
+   "key": "B",
    "solver_a": {
-    "answer": "D",
-    "work": "'who forgets a permission slip' says which students will stay behind, so it is essential and takes no commas.",
+    "answer": "B",
+    "work": "\"that hangs between the two posts\" is a restrictive clause identifying which hammock; it needs no commas, and a semicolon would leave a fragment. 'that' clauses are never set off with commas.",
     "flag": ""
    },
    "solver_b": {
-    "answer": "D",
-    "work": "'Who forgets a permission slip' says which students must stay behind, so it is essential and takes no commas: 'Any student who forgets...'",
+    "answer": "B",
+    "work": "'that hangs between the two posts' is a restrictive clause identifying which hammock; restrictive 'that' clauses take no commas, and a semicolon would cut the subject off from its verb 'is'.",
     "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten after originality review (students who finish(ed) early: grammarBank ab-BOTH-ENG-U03-S05-01); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup); two fresh blind solvers. A second check against the corpus after merging course-ui found the first round 3 scene in a lesson or form, so it was replaced again and solved by two more blind solvers. Third version: the second one shared a scene with an A or B pair, so it was replaced and solved by two more blind solvers."
   },
   {
    "id": "boss-BOTH-ENG-U03-08",
@@ -3479,20 +3479,20 @@
   {
    "id": "boss-BOTH-ENG-U06-07",
    "skill_id": "BOTH-ENG-U06-S03",
-   "text": "The old clock still runs, but ___ glass cover is cracked. Which option best fills the blank?",
+   "text": "The planetarium repainted ___ old wooden doors last summer. Which option best fills the blank?",
    "key": "A",
    "solver_a": {
     "answer": "A",
-    "work": "The glass cover belongs to the clock, so the possessive 'its' is needed. 'it's' means 'it is', 'its'' is not a word, and 'their' is plural.",
+    "work": "'The planetarium' is singular, so it takes the singular possessive 'its'. 'it's' = it is, 'its'' is not a word, and 'their' is plural.",
     "flag": ""
    },
    "solver_b": {
     "answer": "A",
-    "work": "The glass cover belongs to the clock, so the possessive 'its' fits. 'It's' means 'it is', 'its'' doesn't exist, and 'their' doesn't match the singular 'clock'.",
+    "work": "The antecedent 'planetarium' is singular, so it takes the singular possessive 'its'. 'It's' means 'it is', 'its'' does not exist, and 'their' is plural.",
     "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten after originality review (bird ... its frame (grammarBank ab-BOTH-ENG-U06-S03-01); why from sat/diagnostic/sat_diagnostic_dx1.json); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup); two fresh blind solvers. A second check against the corpus after merging course-ui found the first round 3 scene in a lesson or form, so it was replaced again and solved by two more blind solvers. Third version: the second one shared a scene with an A or B pair, so it was replaced and solved by two more blind solvers."
   },
   {
    "id": "boss-BOTH-ENG-U06-08",
@@ -3929,20 +3929,20 @@
   {
    "id": "boss-BOTH-MATH-U03-11",
    "skill_id": "BOTH-MATH-U03-S05",
-   "text": "Water from a fountain follows h = −x² + 6x, where x is feet from the nozzle. At what distances is the water 8 feet high?",
+   "text": "A club's weekly profit, in dollars, is P = −x² + 12x, where x is the number of hours its snack table is open. For how many hours is the profit 20 dollars?",
    "key": "D",
    "solver_a": {
     "answer": "D",
-    "work": "Setting −x² + 6x = 8 gives x² − 6x + 8 = 0, which factors as (x − 2)(x − 4) = 0, so x = 2 and x = 4. Both check: −4 + 12 = 8 and −16 + 24 = 8.",
+    "work": "-x^2 + 12x = 20 gives x^2 - 12x + 20 = 0 = (x - 2)(x - 10), so x = 2 or 10.",
     "flag": ""
    },
    "solver_b": {
     "answer": "D",
-    "work": "−x² + 6x = 8 becomes x² − 6x + 8 = 0, which factors as (x − 2)(x − 4) = 0, so x = 2 and x = 4. Both check: −4 + 12 = 8 and −16 + 24 = 8.",
+    "work": "-x^2 + 12x = 20 gives x^2 - 12x + 20 = 0, (x - 2)(x - 10) = 0, so x = 2 or 10.",
     "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten after originality review ('If y = ... and y = ..., what is the value' frame: course_drafts/BOTH-MATH-U03/BOTH-MATH-U03-S01.json; moved to a context); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup); two fresh blind solvers."
   },
   {
    "id": "boss-BOTH-MATH-U04-01",
@@ -5297,38 +5297,38 @@
   {
    "id": "boss-BOTH-MATH-U10-04",
    "skill_id": "BOTH-MATH-U10-S04",
-   "text": "A 12-foot ramp makes a 30° angle with the ground. How high does the top of the ramp rise?",
-   "key": "D",
+   "text": "A water slide is 14 meters long and slopes down at 30° from the horizontal. How high above the ground is the top of the slide?",
+   "key": "C",
    "solver_a": {
-    "answer": "D",
-    "work": "The ramp is the hypotenuse of a 30-60-90 triangle, and the side opposite 30 degrees is half of it: 12/2 = 6 ft.",
+    "answer": "C",
+    "work": "Height = 14 sin 30 = 14(1/2) = 7 m.",
     "flag": ""
    },
    "solver_b": {
-    "answer": "D",
-    "work": "The ramp is the hypotenuse. In a 30-60-90 triangle the side opposite 30 degrees is half the hypotenuse, so the rise is 6 ft.",
+    "answer": "C",
+    "work": "Height = 14 sin 30 degrees = 14(1/2) = 7 m.",
     "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten after originality review (same frame as BOTH-MATH-U10-S04 draft 30-60-90 items (given one side, find another)); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup); two fresh blind solvers."
   },
   {
    "id": "boss-BOTH-MATH-U10-05",
    "skill_id": "BOTH-MATH-U10-S05",
-   "text": "In right triangle PQR, the right angle is at Q, PQ = 5 and QR = 12. What is cos R?",
+   "text": "In right triangle GHK, the right angle is at H, GH = 12 and HK = 35. What is sin G?",
    "key": "A",
    "solver_a": {
     "answer": "A",
-    "work": "Hypotenuse PR = 13; the leg adjacent to R is QR = 12, so cos R = 12/13.",
+    "work": "Hypotenuse GK = sqrt(12^2 + 35^2) = 37; sin G = opposite/hypotenuse = HK/GK = 35/37.",
     "flag": ""
    },
    "solver_b": {
     "answer": "A",
-    "work": "The hypotenuse PR is 13. The leg next to R is QR = 12, so cos R = 12/13.",
+    "work": "Hypotenuse GK = sqrt(12^2 + 35^2) = 37; side opposite G is HK = 35, so sin G = 35/37.",
     "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten after originality review (same frame as BOTH-MATH-U10-S05 draft 'legs 9 and 40 and hypotenuse 41... tan θ'); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup); two fresh blind solvers."
   },
   {
    "id": "boss-BOTH-MATH-U10-06",
@@ -5693,20 +5693,20 @@
   {
    "id": "boss-BOTH-READ-U01-04",
    "skill_id": "BOTH-READ-U01-S01",
-   "text": "\"Snow is more than a winter nuisance for farmers. A thick layer keeps the soil from freezing deep down, and as it melts in spring it slowly waters the fields.\" What is the central idea of the excerpt?",
-   "key": "D",
+   "text": "\"Mangrove trees do more than line tropical coasts. Their tangled roots slow storm waves before they reach the shore, and young fish hide among those roots until they grow.\" What is the central idea of the excerpt?",
+   "key": "B",
    "solver_a": {
-    "answer": "D",
-    "work": "Both details (insulating the soil and slowly watering fields) show how snow helps farm fields, and the excerpt says it is more than a nuisance.",
+    "answer": "B",
+    "work": "The excerpt says mangrove roots slow storm waves before they reach shore and shelter young fish, so mangroves protect shorelines and young fish.",
     "flag": ""
    },
    "solver_b": {
-    "answer": "D",
-    "work": "Both details (insulating the soil and slowly watering the fields) show that snow benefits farm fields. A and C contradict the excerpt.",
+    "answer": "B",
+    "work": "The excerpt says mangrove roots slow storm waves before they reach the shore and shelter young fish, so they protect both shorelines and young fish.",
     "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten after originality review (street trees cooling and soaking rain match BOTH-READ-U03-S01 draft Text 1); two new blind solvers."
+   "notes": "Round 3: new scene (round 2 review flagged a shared setup); two fresh blind solvers. A second check against the corpus after merging course-ui found the first round 3 scene in a lesson or form, so it was replaced again and solved by two more blind solvers."
   },
   {
    "id": "boss-BOTH-READ-U01-05",
@@ -6089,7 +6089,7 @@
   {
    "id": "boss-BOTH-READ-U03-06",
    "skill_id": "BOTH-READ-U03-S02",
-   "text": "\"A made-up bake sale tally: 30 cookies, 18 muffins and 22 brownies were sold.\" Which claim does the tally support?",
+   "text": "\"Bake sale tally: 30 cookies, 18 muffins and 22 brownies were sold.\" Which claim does the tally support?",
    "key": "D",
    "solver_a": {
     "answer": "D",
@@ -6102,12 +6102,12 @@
     "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten after originality review ('12 students walk to school' shared with BOTH-MATH-U07-S04 draft); two new blind solvers."
+   "notes": "Round 2: rewritten after originality review ('12 students walk to school' shared with BOTH-MATH-U07-S04 draft); two new blind solvers. Round 3: dropped the \"A made-up\" opener; question unchanged."
   },
   {
    "id": "boss-BOTH-READ-U03-07",
    "skill_id": "BOTH-READ-U03-S02",
-   "text": "\"A made-up reading log: in Week 1, Sam read 40 pages with the TV on; in Week 2, he read 95 pages with the TV off. Sam claims he reads more with the TV off.\" Which detail best supports his claim?",
+   "text": "\"Reading log: in Week 1, Sam read 40 pages with the TV on; in Week 2, he read 95 pages with the TV off. Sam claims he reads more with the TV off.\" Which detail best supports his claim?",
    "key": "B",
    "solver_a": {
     "answer": "B",
@@ -6120,7 +6120,7 @@
     "flag": ""
    },
    "agree": true,
-   "notes": "Round 2: rewritten after originality review (third tomato and sun item in our banks (own R2-07, bossBank line 2); new context for variety); two new blind solvers."
+   "notes": "Round 2: rewritten after originality review (third tomato and sun item in our banks (own R2-07, bossBank line 2); new context for variety); two new blind solvers. Round 3: dropped the \"A made-up\" opener; question unchanged."
   },
   {
    "id": "boss-BOTH-READ-U03-08",

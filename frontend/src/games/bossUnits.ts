@@ -63,7 +63,9 @@ const endFor = (title: string) => ({
 /** The Sign Snatcher's lines. Minus-sign taunts fit the linear equations fight; other unit reviews get neutral ones. */
 const SIGN_TAUNTS = { last: "“One sign left. You’ll never find it.”", miss: "“I’ll take that minus, thanks.”", idle: "“Every sign you drop is mine.”" };
 const REVIEW_TAUNTS = { last: "“One question left. You’ll never get it.”", miss: "“I’ll take that point, thanks.”", idle: "“Every slip you make is mine.”" };
-export const tauntsFor = (unit?: string) => (!unit || unit === "BOTH-MATH-U01" ? SIGN_TAUNTS : REVIEW_TAUNTS);
+/** The default fight and the linear equations review are about minus signs; other unit reviews aren't. */
+export const signFight = (unit?: string) => !unit || unit === "BOTH-MATH-U01";
+export const tauntsFor = (unit?: string) => (signFight(unit) ? SIGN_TAUNTS : REVIEW_TAUNTS);
 
 /** Fewer distinct questions than this and the six hits would mostly be repeats. */
 export const MIN_POOL = 6;

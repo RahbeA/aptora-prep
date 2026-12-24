@@ -3,12 +3,11 @@ import { useRef, useState } from "react";
 import { Ace } from "../components/Ace";
 import { BOSS_FINAL, BOSS_QUESTIONS } from "./content";
 import { Answers, BIG, Header, ROOT, Tally, Tiles, useNarrow } from "./lib";
-import { tauntsFor } from "./bossUnits";
+import { signFight, tauntsFor } from "./bossUnits";
 import { Sprite, type BossPose } from "./sprites";
 import type { GameProps, Question } from "./types";
 
 export const TUNE = { hearts: 3, hits: 6 };
-
 
 /** No timer. Three hearts, six hits, and the last hit is one harder question. */
 /** With `unit`, it's a unit review: the questions come from that unit's skills (bossUnits.ts). */
@@ -27,7 +26,6 @@ export function BossLevel({ questions = BOSS_QUESTIONS, final = BOSS_FINAL, unit
   const right = done && picked === q.answer;
   const quiet = last && !done;
   const taunt = tauntsFor(unit);
-  // Unit reviews for reading and English carry a sentence or a short excerpt, so long questions get a smaller heading.
 
   const pick = (i: number) => {
     const ok = i === q.answer;
@@ -57,7 +55,7 @@ export function BossLevel({ questions = BOSS_QUESTIONS, final = BOSS_FINAL, unit
       {!over ? (
         <main className={`flex flex-1 ${phone ? "flex-col" : "flex-row"}`}>
           <section className={`flex items-center justify-center bg-[#1d1746] text-white ${phone ? "gap-4 p-4" : "w-[42%] shrink-0 flex-col gap-[18px] p-8"} ${quiet ? "bg-[radial-gradient(circle_at_50%_45%,rgba(167,139,250,0.34),rgba(29,23,70,0)_58%)]" : "bg-[radial-gradient(rgba(196,181,253,0.16)_1.5px,transparent_1.5px)] bg-size-[22px_22px]"}`}>
-            <Sprite name="sign-snatcher" pose={pose} label="The Sign Snatcher, a purple block creature clutching minus signs" className={`shrink-0 ${phone ? "w-28" : "w-[260px]"}`} />
+            <Sprite name="sign-snatcher" pose={pose} label={signFight(unit) ? "The Sign Snatcher, a purple block creature clutching minus signs" : "The Sign Snatcher, a purple block creature"} className={`shrink-0 ${phone ? "w-28" : "w-[260px]"}`} />
             <div className={`flex min-w-0 flex-col gap-2 ${phone ? "items-start" : "w-full items-center text-center"}`}>
               <span className={`font-display font-extrabold leading-tight ${phone ? "text-xl" : "text-[28px]"}`}>The Sign Snatcher</span>
               <span className="text-sm text-violet-200">{last ? taunt.last : done && !right ? taunt.miss : taunt.idle}</span>
