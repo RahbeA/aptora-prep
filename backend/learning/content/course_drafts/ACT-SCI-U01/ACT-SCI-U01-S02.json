@@ -1,0 +1,744 @@
+{
+  "slug": "act-sci-identifying-trends-and-relationships-between-variables",
+  "title": "Identifying trends and relationships between variables",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U01",
+  "skill_ids": [
+    "ACT-SCI-U01-S02"
+  ],
+  "interactives": [
+    "data_explorer"
+  ],
+  "videos": [
+    "ACT-SCI-U01-S02-EXP-01",
+    "ACT-SCI-U01-S02-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Read the trend in the right direction.",
+      "code": "misread_trend",
+      "body": "A table can be read top to bottom or bottom to top. Read it backward and every trend flips.",
+      "wrong": [
+        {
+          "m": "Altitude: 3, 2, 1, 0 km. Pressure: 70, 79, 90, 101",
+          "note": "read from the bottom up"
+        },
+        {
+          "m": "So pressure rises as altitude rises",
+          "note": "the trend is flipped"
+        }
+      ],
+      "right": [
+        {
+          "m": "Altitude: 0, 1, 2, 3 km. Pressure: 101, 90, 79, 70"
+        },
+        {
+          "m": "As altitude rises, pressure falls"
+        }
+      ],
+      "bad": 1,
+      "fix": [
+        "Start where the changed variable is smallest",
+        "Read the other column in the same order",
+        "Say it as: as X goes up, Y goes ___"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Say how one variable moves with another.",
+      "body": [
+        "**Direct:** both go up together. **Inverse:** one goes up while the other goes down.",
+        "**Peak or dip:** it goes up, then down (or the reverse). **No relationship:** it stays about the same.",
+        "Also notice **how fast** it changes: by the same amount each step, or by bigger or smaller amounts.",
+        "Negative numbers count too: going from -0.6 to -1.2 is going down."
+      ],
+      "example": {
+        "lines": [
+          "20, 32, 40, 44, 46: up, by smaller amounts each time",
+          "240, 120, 80, 60: down",
+          "5, 20, 35, 20, 5: up, then down"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Identifying trends and relationships between variables",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U01-S02-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Start at the smallest value of the changed variable.",
+        "Name the relationship: direct, inverse, peak or dip, or none.",
+        "Check how fast it changes: same steps, growing steps or shrinking steps."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A falling freezing point.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Salt dissolved (g/L)",
+            "Freezing point (°C)"
+          ],
+          "rows": [
+            [
+              "0",
+              "0.0"
+            ],
+            [
+              "10",
+              "-0.6"
+            ],
+            [
+              "20",
+              "-1.2"
+            ],
+            [
+              "30",
+              "-1.8"
+            ],
+            [
+              "40",
+              "-2.4"
+            ]
+          ],
+          "caption": "Table 1"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: how does freezing point change as salt increases?",
+          "m": "Start at 0 g/L"
+        },
+        {
+          "t": "Read down the freezing point column.",
+          "m": "0.0, -0.6, -1.2, -1.8, -2.4"
+        },
+        {
+          "t": "Each value is lower than the one before.",
+          "m": "-1.2 is colder than -0.6"
+        },
+        {
+          "t": "Check the size of each step.",
+          "m": "Down 0.6°C every 10 g/L"
+        },
+        {
+          "t": "Name it.",
+          "m": "As salt increases, freezing point decreases steadily"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two measured variables.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Exercise time (min)",
+            "Heart rate (beats/min)",
+            "Body temperature (°C)"
+          ],
+          "rows": [
+            [
+              "0",
+              "70",
+              "36.8"
+            ],
+            [
+              "5",
+              "98",
+              "37.0"
+            ],
+            [
+              "10",
+              "115",
+              "37.3"
+            ],
+            [
+              "15",
+              "124",
+              "37.5"
+            ],
+            [
+              "20",
+              "128",
+              "37.6"
+            ]
+          ],
+          "caption": "Table 1"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: as heart rate increased, how did body temperature change?",
+          "m": "Both columns are results"
+        },
+        {
+          "t": "Order the rows by heart rate.",
+          "m": "70, 98, 115, 124, 128: already in order"
+        },
+        {
+          "t": "Read body temperature in the same order.",
+          "m": "36.8, 37.0, 37.3, 37.5, 37.6"
+        },
+        {
+          "t": "Name it.",
+          "m": "As heart rate increased, body temperature increased"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Trends between variables: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U01-S02-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Heart rate and body temperature are both measured results.",
+        "Put the rows in order of heart rate, then read body temperature in that order.",
+        "Both rise together, so the relationship is direct."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s02-check-lamp"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s02-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s02-check-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Trends and relationships check",
+      "skills": [
+        "ACT-SCI-U01-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Trends and relationships",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Say it",
+              "d": "as X goes up, Y goes up, down, up then down, or stays the same"
+            },
+            {
+              "t": "Direct",
+              "d": "both rise together",
+              "ex": "heart rate and body temperature"
+            },
+            {
+              "t": "Inverse",
+              "d": "one rises while the other falls",
+              "ex": "distance from lamp and light"
+            },
+            {
+              "t": "How fast",
+              "d": "same steps, growing steps or shrinking steps",
+              "ex": "20, 32, 40, 44, 46: shrinking steps"
+            },
+            {
+              "t": "Negatives",
+              "d": "-1.2 is lower than -0.6"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s02-check-lamp",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "According to Table 1, as the distance from the lamp increased, the light meter reading:",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Distance from lamp (cm)",
+          "Light meter reading (lux)"
+        ],
+        "rows": [
+          [
+            "10",
+            "800"
+          ],
+          [
+            "20",
+            "200"
+          ],
+          [
+            "30",
+            "89"
+          ],
+          [
+            "40",
+            "50"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Read from 10 cm to 40 cm: 800, 200, 89, 50. Each reading is lower, so the reading decreased.",
+      "choices": [
+        "increased",
+        "decreased",
+        "increased, then decreased",
+        "stayed about the same"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "misread_trend",
+        "2": "misread_trend",
+        "3": "misread_trend"
+      },
+      "feedback": {
+        "0": "Start at 10 cm: 800, 200, 89, 50. The reading falls.",
+        "2": "It never rises. Every reading is lower than the one before.",
+        "3": "It drops from 800 lux to 50 lux, a big change."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s02-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Each pair of lists shows a changed variable (x) and a result (y). Match each to its relationship.",
+      "secondary_skill_ids": [],
+      "explanation": "-0.6 and -1.2 are below 0.0, so the freezing point decreases. The cells rise every hour. The height rises to 21 cm, then falls to 17 cm.",
+      "data": {
+        "left": [
+          "x: 0, 10, 20 g/L of salt. y: 0.0, -0.6, -1.2°C",
+          "x: 0, 1, 2 hours. y: 100, 400, 1,600 cells",
+          "x: 0, 5, 10, 15 g of fertilizer. y: 12, 18, 21, 17 cm"
+        ],
+        "right": [
+          "Y increases, then decreases",
+          "Y decreases",
+          "Y stays the same",
+          "Y increases"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "misread_trend"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s02-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A student described the trend in Table 1. Which step has the mistake?",
+      "secondary_skill_ids": [],
+      "explanation": "Steps 1 to 3 are right: each drying time is smaller than the one before. So drying time decreases as fan speed increases. Step 4 flips it.",
+      "data": {
+        "setup": {
+          "table": {
+            "headers": [
+              "Fan speed setting",
+              "Drying time (min)"
+            ],
+            "rows": [
+              [
+                "1",
+                "30"
+              ],
+              [
+                "2",
+                "24"
+              ],
+              [
+                "3",
+                "19"
+              ],
+              [
+                "4",
+                "15"
+              ]
+            ],
+            "caption": "Table 1"
+          }
+        },
+        "steps": [
+          {
+            "t": "Read the fan speed column.",
+            "m": "1, 2, 3, 4"
+          },
+          {
+            "t": "Read the drying time column in the same order.",
+            "m": "30, 24, 19, 15"
+          },
+          {
+            "t": "Compare each value with the one before.",
+            "m": "Each drying time is smaller"
+          },
+          {
+            "t": "Name the trend.",
+            "m": "As fan speed increases, drying time increases"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 3,
+        "fix": "As fan speed increases, drying time decreases",
+        "trap": "misread_trend"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s02-mastery-oxygen",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which statement best describes the relationship shown in Table 1?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Water temperature (°C)",
+          "Dissolved oxygen (mg/L)"
+        ],
+        "rows": [
+          [
+            "10",
+            "11.0"
+          ],
+          [
+            "20",
+            "9.0"
+          ],
+          [
+            "30",
+            "7.5"
+          ],
+          [
+            "40",
+            "6.3"
+          ],
+          [
+            "50",
+            "5.5"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "From 10°C to 50°C, oxygen goes 11.0, 9.0, 7.5, 6.3, 5.5. It decreases as temperature increases.",
+      "choices": [
+        "As water temperature increases, dissolved oxygen increases.",
+        "As water temperature increases, dissolved oxygen increases, then decreases.",
+        "Water temperature has no effect on dissolved oxygen.",
+        "As water temperature increases, dissolved oxygen decreases."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "misread_trend",
+        "1": "misread_trend",
+        "2": "misread_trend"
+      },
+      "feedback": {
+        "0": "Start at 10°C: 11.0, 9.0, 7.5, 6.3, 5.5. Oxygen falls.",
+        "1": "Oxygen never rises. Each value is lower than the one before.",
+        "2": "Oxygen drops from 11.0 mg/L to 5.5 mg/L as temperature rises."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s02-mastery-leaves",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "According to Table 1, as the number of leaves per plant increased, stem height:",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Light (hours per day)",
+          "Leaves per plant",
+          "Stem height (cm)"
+        ],
+        "rows": [
+          [
+            "4",
+            "6",
+            "10"
+          ],
+          [
+            "8",
+            "9",
+            "15"
+          ],
+          [
+            "12",
+            "13",
+            "22"
+          ],
+          [
+            "16",
+            "14",
+            "24"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "In order of leaves (6, 9, 13, 14), stem height is 10, 15, 22, 24 cm. Both rise together.",
+      "choices": [
+        "rose throughout",
+        "fell throughout",
+        "rose, then fell",
+        "did not change"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "misread_trend",
+        "2": "misread_trend",
+        "3": "misread_trend"
+      },
+      "feedback": {
+        "1": "Read in order of leaves: 6, 9, 13, 14. Height goes 10, 15, 22, 24, which rises.",
+        "2": "Height never falls. 24 cm at 14 leaves is the tallest.",
+        "3": "Height changes from 10 cm to 24 cm."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s02-mastery-populations",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which statement about Table 1 is correct?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Day",
+          "Population A (cells)",
+          "Population B (cells)"
+        ],
+        "rows": [
+          [
+            "0",
+            "50",
+            "50"
+          ],
+          [
+            "2",
+            "90",
+            "70"
+          ],
+          [
+            "4",
+            "160",
+            "80"
+          ],
+          [
+            "6",
+            "240",
+            "75"
+          ],
+          [
+            "8",
+            "250",
+            "60"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "A: 50, 90, 160, 240, 250, rising every time. B: 50, 70, 80, then 75, 60, so it rose, then fell.",
+      "choices": [
+        "Both populations increased throughout the 8 days.",
+        "Population A increased throughout, and Population B increased, then decreased.",
+        "Population A increased, then decreased, and Population B increased throughout.",
+        "Both populations increased, then decreased."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "assumes_trend",
+        "2": "misread_trend",
+        "3": "misread_trend"
+      },
+      "feedback": {
+        "0": "Population B fell after day 4: 80, 75, 60.",
+        "2": "That's backward. A rose every time (to 250), and B fell after day 4.",
+        "3": "Population A never fell. It went from 240 to 250 on the last step."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s02-mastery-fastest",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "According to Table 1, over which interval did the temperature increase the most?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Time (min)",
+          "Temperature (°C)"
+        ],
+        "rows": [
+          [
+            "0",
+            "20"
+          ],
+          [
+            "2",
+            "32"
+          ],
+          [
+            "4",
+            "40"
+          ],
+          [
+            "6",
+            "44"
+          ],
+          [
+            "8",
+            "46"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Changes: 12, 8, 4 and 2°C. The biggest rise was from 0 to 2 min.",
+      "choices": [
+        "0 min to 2 min",
+        "2 min to 4 min",
+        "4 min to 6 min",
+        "6 min to 8 min"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "misread_trend",
+        "2": "misread_trend",
+        "3": "extreme_value"
+      },
+      "feedback": {
+        "1": "From 2 to 4 min it rose 8°C (32 to 40). From 0 to 2 min it rose 12°C.",
+        "2": "From 4 to 6 min it rose only 4°C (40 to 44).",
+        "3": "The temperature is highest at 8 min, but it rose only 2°C in that interval (44 to 46)."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S02",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s02-mastery-gas",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "According to Table 1, as pressure increased from 50 kPa to 200 kPa, the gas volume:",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Pressure (kPa)",
+          "Gas volume (mL)"
+        ],
+        "rows": [
+          [
+            "50",
+            "240"
+          ],
+          [
+            "100",
+            "120"
+          ],
+          [
+            "150",
+            "80"
+          ],
+          [
+            "200",
+            "60"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Volume: 240, 120, 80, 60 mL. The drops are 120, 40 and 20 mL, so it decreased by smaller amounts each time.",
+      "choices": [
+        "increased by smaller amounts each time",
+        "decreased by the same amount each time",
+        "decreased by larger amounts each time",
+        "decreased by smaller amounts each time"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "misread_trend",
+        "1": "misread_trend",
+        "2": "misread_trend"
+      },
+      "feedback": {
+        "0": "The volume fell: 240, 120, 80, 60.",
+        "1": "The drops were 120, 40 and 20 mL, not the same.",
+        "2": "The drops got smaller: 120, then 40, then 20 mL."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Direct relationship",
+      "back": "Both variables go up together"
+    },
+    {
+      "front": "Inverse relationship",
+      "back": "One variable goes up while the other goes down"
+    },
+    {
+      "front": "Where to start reading",
+      "back": "At the smallest value of the changed variable"
+    },
+    {
+      "front": "Is -1.8 higher or lower than -1.2?",
+      "back": "Lower, so a change from -1.2 to -1.8 is a decrease"
+    }
+  ]
+}

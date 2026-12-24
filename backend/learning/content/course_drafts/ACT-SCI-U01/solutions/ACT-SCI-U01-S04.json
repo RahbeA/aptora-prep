@@ -1,0 +1,131 @@
+{
+ "unit_id": "ACT-SCI-U01",
+ "skill_id": "ACT-SCI-U01-S04",
+ "lesson_slug": "act-sci-interpolation",
+ "questions": [
+  {
+   "slug": "act-sci-u01-s04-check-solubility",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "50°C falls between 40°C (64 g) and 60°C (110 g), and solubility rises with temperature. So it is between 64 g and 110 g."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "50 C lies between 40 C (64 g) and 60 C (110 g), and solubility rises steadily, so it is between 64 and 110 g."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s04-check-current",
+   "key": [
+    "25"
+   ],
+   "solver_a": {
+    "answer": "25",
+    "work": "Current is 5 mA per volt (10 mA at 2 V, 20 mA at 4 V). 5 V is halfway between 4 V and 6 V, so 20 to 30 mA gives 25 mA."
+   },
+   "solver_b": {
+    "answer": "25",
+    "work": "Current is 5 mA per volt (10 at 2 V, 20 at 4 V), so 5 V gives 25 mA, halfway between 20 and 30."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s04-check-spot",
+   "key": {
+    "wrong_step": 3,
+    "fix": "About 22 mL, between 18 and 26 mL",
+    "trap": "interpolation_error"
+   },
+   "solver_a": {
+    "answer": {
+     "wrong_step": 3
+    },
+    "work": "The neighbors 30°C and 40°C give 18 and 26 mL, so the estimate must fall between them. Step 3's 30 mL is outside that range; about 22 mL would be reasonable."
+   },
+   "solver_b": {
+    "answer": {
+     "wrong_step": 3
+    },
+    "work": "Step 2 says the value is between 18 and 26 mL, but the estimate of about 30 mL is outside that range. A fair estimate is about 22 mL."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s04-mastery-pressure",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Pressure rises 5 atm every 50 m: 11 atm at 100 m and 16 atm at 150 m. 125 m is halfway, so about 13.5 atm."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Pressure rises 5 atm per 50 m (1 atm per 10 m), so 125 m is halfway between 11 and 16 atm, which is 13.5 atm."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s04-mastery-ph",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "pH 6 is between pH 5 (20 units) and pH 7 (40 units). The midpoint is about 30 units, the only choice between 20 and 40."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "pH 6 lies between pH 5 (20 units) and pH 7 (40 units), so about 30 units is the only choice in range."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s04-mastery-dissolve",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "72 s falls between 84 s at 20°C and 60 s at 30°C. So the temperature was between 20°C and 30°C."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "72 s is between 84 s (20 C) and 60 s (30 C), so the temperature was between 20 and 30 C."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s04-mastery-mountain",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "1,000 m is halfway between 500 m (12°C) and 1,500 m (6°C). The halfway value is 9°C."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "1,000 m is halfway between 500 m (12 C) and 1,500 m (6 C), so the temperature is about 9 C."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s04-mastery-absorbance",
+   "key": [
+    "5"
+   ],
+   "solver_a": {
+    "answer": "5",
+    "work": "Absorbance is 0.05 per 1% of dye (0.20 at 4%, 0.30 at 6%). 0.25 is halfway between, so the concentration is 5%."
+   },
+   "solver_b": {
+    "answer": "5",
+    "work": "Absorbance is 0.05 per 1% (0.10 at 2%, 0.20 at 4%), so 0.25 matches 5%."
+   },
+   "agree": true,
+   "notes": ""
+  }
+ ]
+}

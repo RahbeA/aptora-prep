@@ -1,0 +1,615 @@
+{
+  "slug": "act-sci-translating-data-between-tables-and-graphs",
+  "title": "Translating data between tables and graphs",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U01",
+  "skill_ids": [
+    "ACT-SCI-U01-S06"
+  ],
+  "interactives": [
+    "new-figure-reader"
+  ],
+  "videos": [
+    "ACT-SCI-U01-S06-EXP-01",
+    "ACT-SCI-U01-S06-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The changed variable goes on the x-axis.",
+      "code": "wrong_axis",
+      "body": "When a table becomes a graph, each row becomes one point (x, y). Swap the columns and every point lands in the wrong place.",
+      "wrong": [
+        {
+          "m": "Row: 10 days, 4 cm"
+        },
+        {
+          "m": "Point: (4, 10)",
+          "note": "height put on the x-axis"
+        }
+      ],
+      "right": [
+        {
+          "m": "Time is the changed variable: x-axis"
+        },
+        {
+          "m": "Point: (10, 4)"
+        }
+      ],
+      "bad": 1,
+      "fix": [
+        "The changed (independent) variable goes on the x-axis",
+        "The measured (dependent) variable goes on the y-axis",
+        "Each row becomes one point (x, y)"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Each row is one point.",
+      "body": [
+        "A table row like **10 days, 4 cm** becomes the point **(10, 4)**: changed variable first, measured variable second.",
+        "**Steady steps** in the table make a straight line. **Growing or shrinking steps** make a curve. **Up, then down** makes a hill.",
+        "Going the other way, read each point off the graph and write it as a row."
+      ],
+      "example": {
+        "lines": [
+          "0 s, 0 m/s → (0, 0)",
+          "1 s, 4 m/s → (1, 4)",
+          "2 s, 8 m/s → (2, 8)",
+          "Steady +4: a straight line"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Translating data between tables and graphs",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U01-S06-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "The changed variable goes on the x-axis; the measured one on the y-axis.",
+        "Each row becomes one point (x, y).",
+        "Steady steps make a straight line; changing steps make a curve."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Table to graph.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Time (s)",
+            "Speed (m/s)"
+          ],
+          "rows": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "4"
+            ],
+            [
+              "2",
+              "8"
+            ],
+            [
+              "3",
+              "12"
+            ]
+          ],
+          "caption": "Table 1"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: describe the graph of Table 1, with time on the x-axis.",
+          "m": "Each row is a point"
+        },
+        {
+          "t": "Write the points.",
+          "m": "(0, 0), (1, 4), (2, 8), (3, 12)"
+        },
+        {
+          "t": "Check the steps.",
+          "m": "+4 m/s every second: steady"
+        },
+        {
+          "t": "Describe it.",
+          "m": "A straight line rising from (0, 0), up 4 for every 1 across"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Graph to table.",
+      "setup": {
+        "text": "Figure 1 is a line graph of water temperature (°C, y-axis) against time (min, x-axis). The line falls steadily from 30°C at 0 min to 10°C at 20 min, then stays flat at 10°C until 40 min."
+      },
+      "steps": [
+        {
+          "t": "Question: which row belongs in a table of Figure 1: 10 min, 20°C or 30 min, 20°C?",
+          "m": "Read the points"
+        },
+        {
+          "t": "The falling part goes from (0, 30) to (20, 10).",
+          "m": "Down 1°C each minute"
+        },
+        {
+          "t": "At 10 min.",
+          "m": "30 - 10 = 20°C"
+        },
+        {
+          "t": "At 30 min, the line is flat.",
+          "m": "10°C, not 20°C"
+        },
+        {
+          "t": "Answer.",
+          "m": "10 min, 20°C"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Translating data between tables and graphs: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U01-S06-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "The falling part drops 20°C in 20 min: 1°C per minute.",
+        "At 10 min that gives 20°C.",
+        "After 20 min the line is flat at 10°C, so 30 min is 10°C."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s06-check-shape"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s06-check-pick"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s06-check-points"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Tables and graphs check",
+      "skills": [
+        "ACT-SCI-U01-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Tables and graphs",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "x-axis",
+              "d": "the changed (independent) variable"
+            },
+            {
+              "t": "y-axis",
+              "d": "the measured (dependent) variable"
+            },
+            {
+              "t": "Row to point",
+              "d": "changed value first, measured value second",
+              "ex": "10 days, 4 cm → (10, 4)"
+            },
+            {
+              "t": "Shape",
+              "d": "steady steps: straight line; changing steps: curve; up then down: hill"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U01-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s06-check-shape",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which description best matches a graph of Table 1, with light on the x-axis?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Light (lux)",
+          "Bubbles per minute"
+        ],
+        "rows": [
+          [
+            "0",
+            "2"
+          ],
+          [
+            "200",
+            "10"
+          ],
+          [
+            "400",
+            "18"
+          ],
+          [
+            "600",
+            "26"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "The points are (0, 2), (200, 10), (400, 18), (600, 26). Each step adds 8, so it's a straight rising line that starts at 2.",
+      "choices": [
+        "A straight line that rises, starting at 2 bubbles per minute at 0 lux",
+        "A straight line that falls, starting at 26 bubbles per minute at 0 lux",
+        "A curve that rises, then falls",
+        "A flat line at 26 bubbles per minute"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_axis",
+        "2": "misread_trend",
+        "3": "misread_trend"
+      },
+      "feedback": {
+        "1": "At 0 lux the rate is 2, not 26. Reading the table backward flips the line.",
+        "2": "The rate never falls: 2, 10, 18, 26.",
+        "3": "26 is only the last value. The rate changes from 2 to 26."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s06-check-pick",
+      "kind": "graph",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Which graph shows the data in Table 1, with time on the x-axis?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Time (s)",
+          "Distance (m)"
+        ],
+        "rows": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "3"
+          ],
+          [
+            "2",
+            "5"
+          ],
+          [
+            "3",
+            "7"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "The points are (0, 1), (1, 3), (2, 5), (3, 7). Each second adds 2 m, starting at 1 m, so the line is y = 2x + 1.",
+      "data": {
+        "mode": "pick_graph",
+        "grid": {
+          "xmin": 0,
+          "xmax": 4,
+          "ymin": 0,
+          "ymax": 10,
+          "step": 1
+        },
+        "prompt": "Pick the graph that passes through every point in Table 1.",
+        "graphs": [
+          {
+            "fn": "x+1"
+          },
+          {
+            "fn": "2*x+1"
+          },
+          {
+            "fn": "7-2*x"
+          },
+          {
+            "fn": "2*x"
+          }
+        ]
+      },
+      "key": {
+        "choice": 1
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s06-check-points",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Match each row of Table 1 to its point on a graph with time on the x-axis.",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Time (days)",
+          "Height (cm)"
+        ],
+        "rows": [
+          [
+            "10",
+            "4"
+          ],
+          [
+            "20",
+            "9"
+          ],
+          [
+            "30",
+            "13"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Time goes first because it's on the x-axis: (10, 4), (20, 9), (30, 13). (4, 10) and (9, 20) swap the axes.",
+      "data": {
+        "left": [
+          "10 days, 4 cm",
+          "20 days, 9 cm",
+          "30 days, 13 cm"
+        ],
+        "right": [
+          "(4, 10)",
+          "(20, 9)",
+          "(30, 13)",
+          "(9, 20)",
+          "(10, 4)"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "trap": "wrong_axis"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s06-mastery-ice",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Figure 1 is a line graph of the mass of a melting ice block (g, y-axis) against time (min, x-axis). It is a straight line from (0, 500) to (40, 100). Which table matches Figure 1?",
+      "secondary_skill_ids": [],
+      "explanation": "A straight line from 500 g to 100 g over 40 min drops 200 g every 20 min: 500, 300, 100.",
+      "choices": [
+        "0 min, 100 g; 20 min, 300 g; 40 min, 500 g",
+        "0 min, 500 g; 20 min, 400 g; 40 min, 100 g",
+        "500 min, 0 g; 300 min, 20 g; 100 min, 40 g",
+        "0 min, 500 g; 20 min, 300 g; 40 min, 100 g"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_axis",
+        "1": "misread_trend",
+        "2": "wrong_axis"
+      },
+      "feedback": {
+        "0": "That runs the line backward: at 0 min the mass is 500 g.",
+        "1": "A straight line drops by the same amount each 20 min. 500 to 400 to 100 isn't steady.",
+        "2": "That swaps the axes. Time is on the x-axis."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s06-mastery-hill",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which description best matches a graph of Table 1, with temperature on the x-axis?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Temperature (°C)",
+          "Enzyme activity (units)"
+        ],
+        "rows": [
+          [
+            "0",
+            "5"
+          ],
+          [
+            "10",
+            "20"
+          ],
+          [
+            "20",
+            "35"
+          ],
+          [
+            "30",
+            "20"
+          ],
+          [
+            "40",
+            "5"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Activity: 5, 20, 35, 20, 5. The graph is a hill with its top at (20, 35).",
+      "choices": [
+        "It rises to a highest point at 20°C, then falls.",
+        "It rises to a highest point at 35°C, then falls.",
+        "It falls to a lowest point at 20°C, then rises.",
+        "It rises steadily from 5 to 35 units."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_axis",
+        "2": "misread_trend",
+        "3": "partial_data"
+      },
+      "feedback": {
+        "1": "35 is the highest activity, not a temperature. The peak is at 20°C.",
+        "2": "That's upside down. Activity goes up, then down.",
+        "3": "That's only the first three rows. Activity falls after 20°C."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s06-mastery-point",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "If Table 1 were graphed with volume on the x-axis, which point would be on the graph?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Volume (mL)",
+          "Mass (g)"
+        ],
+        "rows": [
+          [
+            "10",
+            "13"
+          ],
+          [
+            "20",
+            "26"
+          ],
+          [
+            "30",
+            "39"
+          ],
+          [
+            "40",
+            "52"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Each row is (volume, mass): (10, 13), (20, 26), (30, 39), (40, 52). Only (20, 26) is one of them.",
+      "choices": [
+        "(13, 10)",
+        "(20, 26)",
+        "(26, 30)",
+        "(40, 39)"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_axis",
+        "2": "wrong_row",
+        "3": "wrong_row"
+      },
+      "feedback": {
+        "0": "That swaps the axes. Volume comes first: (10, 13).",
+        "2": "26 g goes with 20 mL, not 30 mL.",
+        "3": "39 g goes with 30 mL, not 40 mL."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s06-mastery-line",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Figure 1 is a straight line through (0, 20) and (10, 50), with heating time (min) on the x-axis and water temperature (°C) on the y-axis. In a table of Figure 1, what temperature goes with 4 min?",
+      "secondary_skill_ids": [],
+      "explanation": "The line rises 30°C in 10 min, so 3°C per minute. At 4 min: 20 + 4 × 3 = 32°C.",
+      "choices": [
+        "12°C",
+        "24°C",
+        "32°C",
+        "35°C"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "misread_trend",
+        "1": "misread_trend",
+        "3": "interpolation_error"
+      },
+      "feedback": {
+        "0": "That's only the rise, 4 × 3 = 12. Add it to the starting 20°C.",
+        "1": "The line rises 3°C per minute, not 1°C.",
+        "3": "35°C is halfway, which goes with 5 min, not 4 min."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s06-mastery-distance",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Figure 2 is a straight line from (0, 0) to (5, 40), with time (s) on the x-axis and distance (cm) on the y-axis. In a table of Figure 2, what distance, in cm, goes with 3 s?",
+      "secondary_skill_ids": [],
+      "explanation": "The line rises 40 cm in 5 s, so 8 cm each second. At 3 s: 3 × 8 = 24 cm.",
+      "spr_answers": [
+        "24"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Which variable goes on the x-axis?",
+      "back": "The changed (independent) variable"
+    },
+    {
+      "front": "Turning a row into a point",
+      "back": "(changed value, measured value)",
+      "example": "10 days, 4 cm → (10, 4)"
+    },
+    {
+      "front": "Steady steps in a table make...",
+      "back": "A straight line"
+    },
+    {
+      "front": "Up, then down in a table makes...",
+      "back": "A hill-shaped curve with its top at the peak row"
+    }
+  ]
+}

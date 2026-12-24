@@ -1,0 +1,173 @@
+{
+ "unit_id": "ACT-SCI-U01",
+ "skill_id": "ACT-SCI-U01-S06",
+ "lesson_slug": "act-sci-translating-data-between-tables-and-graphs",
+ "questions": [
+  {
+   "slug": "act-sci-u01-s06-check-shape",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "Bubbles go 2, 10, 18, 26, rising by 8 for every 200 lux. That is a straight rising line that starts at 2 bubbles per minute at 0 lux."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "Bubbles go 2, 10, 18, 26, a steady rise of 8 per 200 lux starting at 2, so the graph is a rising straight line."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s06-check-pick",
+   "key": {
+    "choice": 1
+   },
+   "solver_a": {
+    "answer": {
+     "choice": 1
+    },
+    "work": "The points are (0, 1), (1, 3), (2, 5), (3, 7), so y rises by 2 per second starting at 1. Only y = 2x + 1 passes through all four."
+   },
+   "solver_b": {
+    "answer": {
+     "choice": 1
+    },
+    "work": "Points (0,1), (1,3), (2,5), (3,7) rise by 2 per second from 1, which fits y = 2x + 1."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s06-check-points",
+   "key": {
+    "pairs": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "trap": "wrong_axis"
+   },
+   "solver_a": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    "work": "With time on the x-axis, each point is (days, cm). So the rows give (10, 4), (20, 9) and (30, 13); (4, 10) and (9, 20) have the axes swapped."
+   },
+   "solver_b": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    "work": "With time on x, the points are (10, 4), (20, 9) and (30, 13). The choices (4, 10) and (9, 20) have the axes swapped."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s06-mastery-ice",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "The line drops 400 g over 40 min, which is 10 g per minute. At 20 min the mass is 500 - 200 = 300 g, so the table is 500, 300, 100 g at 0, 20, 40 min."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "The line falls 10 g per min from 500 g, so 20 min gives 300 g. That table is 0, 500; 20, 300; 40, 100."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s06-mastery-hill",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "Activity goes 5, 20, 35, 20, 5 as temperature goes 0 to 40°C. The highest point is at 20°C (35 units), and after that it falls."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "Activity goes 5, 20, 35, 20, 5, peaking at 20 C (35 units is the y value, not the temperature)."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s06-mastery-point",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "With volume on x, the points are (10, 13), (20, 26), (30, 39) and (40, 52). Only (20, 26) is among the choices."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "With volume on x, the points are (volume, mass). (20, 26) is a table row."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s06-mastery-line",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "The slope is (50 - 20) / 10 = 3°C per minute. At 4 min the temperature is 20 + 3 x 4 = 32°C."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "The slope is (50 - 20)/10 = 3 C per min, so at 4 min T = 20 + 12 = 32 C."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s06-mastery-distance",
+   "key": [
+    "24"
+   ],
+   "solver_a": {
+    "answer": "24",
+    "work": "The slope is 40 / 5 = 8 cm per second from (0, 0). At 3 s the distance is 8 x 3 = 24 cm."
+   },
+   "solver_b": {
+    "answer": "24",
+    "work": "The slope is 40/5 = 8 cm per s, so at 3 s the distance is 24 cm."
+   },
+   "agree": true,
+   "notes": ""
+  }
+ ]
+}

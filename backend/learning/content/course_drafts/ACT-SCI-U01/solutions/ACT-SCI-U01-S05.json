@@ -1,0 +1,131 @@
+{
+ "unit_id": "ACT-SCI-U01",
+ "skill_id": "ACT-SCI-U01-S05",
+ "lesson_slug": "act-sci-extrapolation-and-predictions-from-trends",
+ "questions": [
+  {
+   "slug": "act-sci-u01-s05-check-coils",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Paper clips rise by 4 for every 10 coils (4, 8, 12, 16). At 50 coils that gives 16 + 4 = 20."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Clips are 0.4 per coil (4 per 10 coils), so 50 coils pick up 20 clips."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s05-check-cart",
+   "key": [
+    "18"
+   ],
+   "solver_a": {
+    "answer": "18",
+    "work": "The cart covers 3 m every second (3, 6, 9, 12 m). At 6 s it has gone 3 x 6 = 18 m."
+   },
+   "solver_b": {
+    "answer": "18",
+    "work": "Distance is 3 m per second (3, 6, 9, 12), so at 6 s it is 18 m."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s05-check-spot",
+   "key": {
+    "wrong_step": 1,
+    "fix": "The rate rises to 21 at 30°C, then falls to 12 at 40°C",
+    "trap": "assumes_trend"
+   },
+   "solver_a": {
+    "answer": {
+     "wrong_step": 1
+    },
+    "work": "The rates read 8, 15, 21, 12, so the rate rises to 21 and then drops to 12 at 40°C. Step 1 wrongly says it keeps rising, which leads to the wrong prediction in step 2."
+   },
+   "solver_b": {
+    "answer": {
+     "wrong_step": 1
+    },
+    "work": "Rates 8, 15, 21, 12 rise and then fall at 40 C, so the rate does not keep rising. Step 1 names the wrong pattern, and that makes the prediction wrong too."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s05-mastery-algae",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Algae increase by 4 thousand every 5 days (2, 6, 10, 14). Day 20 gives 14 + 4 = 18 thousand."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Algae rise by 4 thousand every 5 days (2, 6, 10, 14), so day 20 is 18 thousand."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s05-mastery-fertilizer",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "Yield peaks at 52 kg at 10 g, then falls to 48 kg at 15 g and 40 kg at 20 g. If that drop continues, 25 g gives less than 40 kg."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Yield peaks at 52 kg (10 g) and then falls to 48 and 40 kg, so at 25 g it is most likely below 40 kg."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s05-mastery-bacteria",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Growth slows down: +3, +5, +2, then only +0.5 from 6 h (11) to 8 h (11.5). The count is leveling off, so about 12 million at 10 h."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Growth levels off (9, 11, 11.5 million, with gains of 2 and then 0.5), so at 10 h it is about 12 million."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s05-mastery-cart",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Mass times acceleration is always 12 (1 x 12, 2 x 6, 3 x 4, 4 x 3). At 6 kg the acceleration is 12 / 6 = 2.0 m/s²."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Mass times acceleration is always 12 (1x12, 2x6, 3x4, 4x3), so 6 kg gives 12/6 = 2.0 m/s2."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s05-mastery-ramp",
+   "key": [
+    "270"
+   ],
+   "solver_a": {
+    "answer": "270",
+    "work": "Distance is 4.5 times the ramp height (45 for 10 cm, 90 for 20 cm). 60 x 4.5 = 270 cm."
+   },
+   "solver_b": {
+    "answer": "270",
+    "work": "Distance is 4.5 times the ramp height (45 per 10 cm), so a 60 cm ramp gives 270 cm."
+   },
+   "agree": true,
+   "notes": ""
+  }
+ ]
+}

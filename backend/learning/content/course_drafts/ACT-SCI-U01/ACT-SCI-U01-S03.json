@@ -1,0 +1,694 @@
+{
+  "slug": "act-sci-comparing-and-combining-data-from-several-figures",
+  "title": "Comparing and combining data from several figures",
+  "minutes": 16,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U01",
+  "skill_ids": [
+    "ACT-SCI-U01-S03"
+  ],
+  "interactives": [
+    "new-figure-reader"
+  ],
+  "videos": [
+    "ACT-SCI-U01-S03-EXP-01",
+    "ACT-SCI-U01-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Check every figure before you conclude.",
+      "code": "partial_data",
+      "body": "Two tables can tell different stories. A conclusion from the first one alone can be wrong.",
+      "wrong": [
+        {
+          "m": "Week 2: Plant food A 8 cm, Plant food B 6 cm",
+          "note": "Table 1 only"
+        },
+        {
+          "m": "So plant food A grows taller plants",
+          "note": "ignored Table 2"
+        }
+      ],
+      "right": [
+        {
+          "m": "Week 6: Plant food A 15 cm, Plant food B 19 cm",
+          "note": "Table 2"
+        },
+        {
+          "m": "B starts slower but ends taller"
+        }
+      ],
+      "bad": 1,
+      "fix": [
+        "List every figure the question names",
+        "Find the variable they share",
+        "Check the claim against all of them"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Find the shared variable, then carry the value across.",
+      "body": [
+        "Two figures connect through a **shared variable**: the same quantity (with the same units) shows up in both.",
+        "Read the value in the first figure, then **carry it** to the second and read the answer there.",
+        "To compare across figures, line up the same condition in each one before you decide."
+      ],
+      "example": {
+        "lines": [
+          "Stream X: 16°C (Table 1)",
+          "16°C: 9.9 mg/L oxygen (Table 2)",
+          "So Stream X: about 9.9 mg/L"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Comparing and combining data from several figures",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U01-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Find the variable two figures share, with the same units.",
+        "Read a value in the first figure, then carry it to the second.",
+        "Before concluding, check the claim against every figure."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Carry a value from one table to the next.",
+      "setup": {
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student sampled four streams, W, X, Y and Z. Table 1 gives each stream's water temperature and flow speed. Table 2 gives the dissolved oxygen in water at each temperature. Table 3 gives the number of mayfly larvae found in one sample from each stream. Table 2: dissolved oxygen at 10°C, 11.1 mg/L; 12°C, 10.8 mg/L; 14°C, 10.3 mg/L; 16°C, 9.9 mg/L; 18°C, 9.5 mg/L; 20°C, 9.1 mg/L."
+      },
+      "steps": [
+        {
+          "t": "Question: what was the dissolved oxygen in Stream W?",
+          "m": "Table 2 doesn't list streams"
+        },
+        {
+          "t": "Shared variable: water temperature.",
+          "m": "It's in Tables 1 and 2"
+        },
+        {
+          "t": "Table 1: Stream W's temperature.",
+          "m": "12°C"
+        },
+        {
+          "t": "Table 2: oxygen at 12°C.",
+          "m": "10.8 mg/L"
+        },
+        {
+          "t": "Answer.",
+          "m": "Stream W: 10.8 mg/L"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Combine three tables.",
+      "setup": {
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student sampled four streams, W, X, Y and Z. Table 1 gives each stream's water temperature and flow speed. Table 2 gives the dissolved oxygen in water at each temperature. Table 3 gives the number of mayfly larvae found in one sample from each stream. Table 2: dissolved oxygen at 10°C, 11.1 mg/L; 12°C, 10.8 mg/L; 14°C, 10.3 mg/L; 16°C, 9.9 mg/L; 18°C, 9.5 mg/L; 20°C, 9.1 mg/L."
+      },
+      "steps": [
+        {
+          "t": "Question: did the stream with the least oxygen also have the fewest larvae?",
+          "m": "Needs all three tables"
+        },
+        {
+          "t": "Table 1: the warmest stream.",
+          "m": "Y, at 20°C"
+        },
+        {
+          "t": "Table 2: oxygen falls as temperature rises.",
+          "m": "So Y has the least oxygen, 9.1 mg/L"
+        },
+        {
+          "t": "Table 3: larvae in Y.",
+          "m": "9, the fewest"
+        },
+        {
+          "t": "Answer.",
+          "m": "Yes: Y had the least oxygen and the fewest larvae"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Combining data from several figures: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U01-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "The question links oxygen and larvae, which are in different tables.",
+        "Table 1 shows Y is warmest; Table 2 shows the warmest water has the least oxygen.",
+        "Table 3 shows Y also has the fewest larvae."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s03-check-streamx"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s03-check-difference"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s03-check-order"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Combining figures check",
+      "skills": [
+        "ACT-SCI-U01-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Combining several figures",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Shared variable",
+              "d": "the same quantity and units in both figures",
+              "ex": "water temperature"
+            },
+            {
+              "t": "Carry it across",
+              "d": "read it in one figure, look it up in the next"
+            },
+            {
+              "t": "Same condition",
+              "d": "compare like with like before you decide"
+            },
+            {
+              "t": "All the data",
+              "d": "a claim must fit every figure the question names"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s03-check-streamx",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Based on Tables 1 and 2, the dissolved oxygen in Stream X was most likely:",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student sampled four streams, W, X, Y and Z. Table 1 gives each stream's water temperature and flow speed. Table 2 gives the dissolved oxygen in water at each temperature. Table 2: dissolved oxygen at 10°C, 11.1 mg/L; 12°C, 10.8 mg/L; 14°C, 10.3 mg/L; 16°C, 9.9 mg/L; 18°C, 9.5 mg/L; 20°C, 9.1 mg/L.",
+      "table": {
+        "headers": [
+          "Stream",
+          "Water temperature (°C)",
+          "Flow speed (m/s)"
+        ],
+        "rows": [
+          [
+            "W",
+            "12",
+            "0.8"
+          ],
+          [
+            "X",
+            "16",
+            "0.5"
+          ],
+          [
+            "Y",
+            "20",
+            "0.3"
+          ],
+          [
+            "Z",
+            "14",
+            "1.1"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Table 1: Stream X is at 16°C. Table 2: water at 16°C has 9.9 mg/L of oxygen.",
+      "choices": [
+        "9.1 mg/L",
+        "9.9 mg/L",
+        "10.3 mg/L",
+        "10.8 mg/L"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_row",
+        "2": "wrong_row",
+        "3": "wrong_row"
+      },
+      "feedback": {
+        "0": "9.1 mg/L goes with 20°C, which is Stream Y.",
+        "2": "10.3 mg/L goes with 14°C, which is Stream Z.",
+        "3": "10.8 mg/L goes with 12°C, which is Stream W."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s03-check-difference",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Based on Tables 1 and 2, how much higher, in mg/L, was the dissolved oxygen in Stream W than in Stream Y?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student sampled four streams, W, X, Y and Z. Table 1 gives each stream's water temperature and flow speed. Table 2 gives the dissolved oxygen in water at each temperature. Table 2: dissolved oxygen at 10°C, 11.1 mg/L; 12°C, 10.8 mg/L; 14°C, 10.3 mg/L; 16°C, 9.9 mg/L; 18°C, 9.5 mg/L; 20°C, 9.1 mg/L.",
+      "table": {
+        "headers": [
+          "Stream",
+          "Water temperature (°C)",
+          "Flow speed (m/s)"
+        ],
+        "rows": [
+          [
+            "W",
+            "12",
+            "0.8"
+          ],
+          [
+            "X",
+            "16",
+            "0.5"
+          ],
+          [
+            "Y",
+            "20",
+            "0.3"
+          ],
+          [
+            "Z",
+            "14",
+            "1.1"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "W is at 12°C (10.8 mg/L) and Y is at 20°C (9.1 mg/L). 10.8 - 9.1 = 1.7.",
+      "spr_answers": [
+        "1.7"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s03-check-order",
+      "kind": "order",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Put the steps for finding Stream Z's dissolved oxygen in order.",
+      "secondary_skill_ids": [],
+      "explanation": "Start with the stream in Table 1, read its temperature, carry 14°C to Table 2, then read the oxygen there (10.3 mg/L).",
+      "data": {
+        "items": [
+          "Read the dissolved oxygen at 14°C in Table 2",
+          "Find Stream Z in Table 1",
+          "Find 14°C in Table 2",
+          "Read Stream Z's water temperature: 14°C"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "trap": "partial_data"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s03-mastery-flow",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Based on Tables 1 and 3, the stream with the most mayfly larvae had a flow speed of:",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student sampled four streams, W, X, Y and Z. Table 1 gives each stream's water temperature and flow speed. Table 2 gives the dissolved oxygen in water at each temperature. Table 3 gives the number of mayfly larvae found in one sample from each stream.",
+      "table": {
+        "headers": [
+          "Stream",
+          "Water temperature (°C)",
+          "Flow speed (m/s)",
+          "Mayfly larvae per sample"
+        ],
+        "rows": [
+          [
+            "W",
+            "12",
+            "0.8",
+            "42"
+          ],
+          [
+            "X",
+            "16",
+            "0.5",
+            "25"
+          ],
+          [
+            "Y",
+            "20",
+            "0.3",
+            "9"
+          ],
+          [
+            "Z",
+            "14",
+            "1.1",
+            "37"
+          ]
+        ],
+        "caption": "Tables 1 and 3"
+      },
+      "explanation": "Table 3: Stream W had the most larvae, 42. Table 1: Stream W's flow speed was 0.8 m/s.",
+      "choices": [
+        "0.3 m/s",
+        "0.5 m/s",
+        "0.8 m/s",
+        "1.1 m/s"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_row",
+        "1": "wrong_row",
+        "3": "extreme_value"
+      },
+      "feedback": {
+        "0": "0.3 m/s is Stream Y, which had the fewest larvae.",
+        "1": "0.5 m/s is Stream X, with 25 larvae.",
+        "3": "1.1 m/s is the fastest stream, Z, but it had 37 larvae, fewer than W."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s03-mastery-oxygen-larvae",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "Based on Tables 1, 2 and 3, as the dissolved oxygen in the four streams increased, the number of mayfly larvae:",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student sampled four streams, W, X, Y and Z. Table 1 gives each stream's water temperature and flow speed. Table 2 gives the dissolved oxygen in water at each temperature. Table 3 gives the number of mayfly larvae found in one sample from each stream. Table 2: dissolved oxygen at 10°C, 11.1 mg/L; 12°C, 10.8 mg/L; 14°C, 10.3 mg/L; 16°C, 9.9 mg/L; 18°C, 9.5 mg/L; 20°C, 9.1 mg/L.",
+      "table": {
+        "headers": [
+          "Stream",
+          "Water temperature (°C)",
+          "Flow speed (m/s)",
+          "Mayfly larvae per sample"
+        ],
+        "rows": [
+          [
+            "W",
+            "12",
+            "0.8",
+            "42"
+          ],
+          [
+            "X",
+            "16",
+            "0.5",
+            "25"
+          ],
+          [
+            "Y",
+            "20",
+            "0.3",
+            "9"
+          ],
+          [
+            "Z",
+            "14",
+            "1.1",
+            "37"
+          ]
+        ],
+        "caption": "Tables 1 and 3"
+      },
+      "explanation": "Oxygen by stream: Y 9.1, X 9.9, Z 10.3, W 10.8 mg/L. In that order, larvae are 9, 25, 37, 42, so they increased.",
+      "choices": [
+        "increased",
+        "decreased",
+        "increased, then decreased",
+        "stayed about the same"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "misread_trend",
+        "2": "misread_trend",
+        "3": "misread_trend"
+      },
+      "feedback": {
+        "1": "Order the streams by oxygen first: Y, X, Z, W. Larvae go 9, 25, 37, 42.",
+        "2": "Larvae never fall when the streams are in order of oxygen.",
+        "3": "Larvae range from 9 to 42."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s03-mastery-claim",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A student claims that faster streams always had more mayfly larvae. Do Tables 1 and 3 support this claim?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student sampled four streams, W, X, Y and Z. Table 1 gives each stream's water temperature and flow speed. Table 2 gives the dissolved oxygen in water at each temperature. Table 3 gives the number of mayfly larvae found in one sample from each stream.",
+      "table": {
+        "headers": [
+          "Stream",
+          "Water temperature (°C)",
+          "Flow speed (m/s)",
+          "Mayfly larvae per sample"
+        ],
+        "rows": [
+          [
+            "W",
+            "12",
+            "0.8",
+            "42"
+          ],
+          [
+            "X",
+            "16",
+            "0.5",
+            "25"
+          ],
+          [
+            "Y",
+            "20",
+            "0.3",
+            "9"
+          ],
+          [
+            "Z",
+            "14",
+            "1.1",
+            "37"
+          ]
+        ],
+        "caption": "Tables 1 and 3"
+      },
+      "explanation": "By flow speed: Y 0.3 (9), X 0.5 (25), W 0.8 (42), Z 1.1 (37). The fastest stream, Z, had fewer larvae than W, so 'always' fails.",
+      "choices": [
+        "Yes, because Z had both the fastest flow and the most larvae.",
+        "Yes, because larvae rose from Y to X to W.",
+        "No, because Y had the slowest flow and the most larvae.",
+        "No, because Z had the fastest flow but fewer larvae than W."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "extreme_value",
+        "1": "partial_data",
+        "2": "wrong_row"
+      },
+      "feedback": {
+        "0": "Z was fastest, but W had more larvae (42 to 37).",
+        "1": "That's true for Y, X and W, but it leaves out Z, the fastest stream.",
+        "2": "Y was slowest, but it had the fewest larvae, 9."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s03-mastery-zinc",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Based on Experiments 1 and 2, which trial made the most gas in 1 minute?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) In Experiment 1, students added different masses of zinc to acid at 20°C. In Experiment 2, they added 1.0 g of zinc to acid at different temperatures. Both measured the gas made in 1 minute.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Zinc (g)",
+          "Acid temperature (°C)",
+          "Gas in 1 minute (mL)"
+        ],
+        "rows": [
+          [
+            "1",
+            "0.5",
+            "20",
+            "40"
+          ],
+          [
+            "1",
+            "1.0",
+            "20",
+            "80"
+          ],
+          [
+            "1",
+            "1.5",
+            "20",
+            "120"
+          ],
+          [
+            "2",
+            "1.0",
+            "20",
+            "80"
+          ],
+          [
+            "2",
+            "1.0",
+            "30",
+            "110"
+          ],
+          [
+            "2",
+            "1.0",
+            "40",
+            "150"
+          ]
+        ],
+        "caption": "Tables 4 and 5"
+      },
+      "explanation": "Check both experiments: the largest value is 150 mL, from 1.0 g of zinc at 40°C.",
+      "choices": [
+        "1.5 g of zinc at 20°C",
+        "1.0 g of zinc at 30°C",
+        "1.0 g of zinc at 40°C",
+        "0.5 g of zinc at 20°C"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_data",
+        "1": "wrong_row",
+        "3": "wrong_row"
+      },
+      "feedback": {
+        "0": "1.5 g at 20°C made 120 mL, the most in Experiment 1, but Experiment 2 has a bigger value.",
+        "1": "1.0 g at 30°C made 110 mL.",
+        "3": "0.5 g at 20°C made only 40 mL."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s03-mastery-zinc-diff",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Based on Experiments 1 and 2, how many more mL of gas did 1.0 g of zinc make at 40°C than at 20°C?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) In Experiment 1, students added different masses of zinc to acid at 20°C. In Experiment 2, they added 1.0 g of zinc to acid at different temperatures. Both measured the gas made in 1 minute.",
+      "table": {
+        "headers": [
+          "Experiment",
+          "Zinc (g)",
+          "Acid temperature (°C)",
+          "Gas in 1 minute (mL)"
+        ],
+        "rows": [
+          [
+            "1",
+            "0.5",
+            "20",
+            "40"
+          ],
+          [
+            "1",
+            "1.0",
+            "20",
+            "80"
+          ],
+          [
+            "1",
+            "1.5",
+            "20",
+            "120"
+          ],
+          [
+            "2",
+            "1.0",
+            "20",
+            "80"
+          ],
+          [
+            "2",
+            "1.0",
+            "30",
+            "110"
+          ],
+          [
+            "2",
+            "1.0",
+            "40",
+            "150"
+          ]
+        ],
+        "caption": "Tables 4 and 5"
+      },
+      "explanation": "1.0 g at 40°C: 150 mL. 1.0 g at 20°C: 80 mL (the same in both experiments). 150 - 80 = 70.",
+      "spr_answers": [
+        "70"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What links two figures?",
+      "back": "A shared variable with the same units"
+    },
+    {
+      "front": "Carrying a value",
+      "back": "Read it in Figure 1, then find that value in Figure 2",
+      "example": "16°C in Table 1, then 16°C in Table 2"
+    },
+    {
+      "front": "Before you conclude",
+      "back": "Check the claim against every figure, not just the first"
+    }
+  ]
+}

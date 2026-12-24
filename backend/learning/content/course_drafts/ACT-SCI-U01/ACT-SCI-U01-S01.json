@@ -1,0 +1,780 @@
+{
+  "slug": "act-sci-reading-values-from-tables-and-graphs",
+  "title": "Reading values from tables and graphs",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U01",
+  "skill_ids": [
+    "ACT-SCI-U01-S01"
+  ],
+  "interactives": [
+    "new-figure-reader"
+  ],
+  "videos": [
+    "ACT-SCI-U01-S01-EXP-01",
+    "ACT-SCI-U01-S01-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Check which axis the curve belongs to.",
+      "code": "wrong_axis",
+      "body": "Figure 1 has two curves and two y-axes. The question asks for oxygen at 20 m, but many students read the temperature curve and its left axis instead.",
+      "wrong": [
+        {
+          "m": "Oxygen at 20 m: 12",
+          "note": "that's the temperature curve, read on the left axis"
+        }
+      ],
+      "right": [
+        {
+          "m": "Oxygen curve, right axis",
+          "note": "the oxygen axis is in mg/L"
+        },
+        {
+          "m": "Oxygen at 20 m: 6.0 mg/L"
+        }
+      ],
+      "bad": 0,
+      "fix": [
+        "Name the quantity the question asks for",
+        "Find the curve or column with that label",
+        "Read its value on its own axis, with its units"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Label, row, value, units.",
+      "body": [
+        "**In a table:** find the column with the quantity you want, find the row for the condition, and read where they meet.",
+        "**On a graph:** find the condition on the x-axis, go up to the right curve, then across to that curve's axis.",
+        "**Every time:** say the units out loud. If a choice has the right number with the wrong units, it's wrong."
+      ],
+      "example": {
+        "lines": [
+          "Question: days to sprout at 20°C",
+          "Column: Days to sprout",
+          "Row: 20°C",
+          "Value: 6 days"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Reading values from tables and graphs",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U01-S01-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Find the column or curve that matches the quantity asked for.",
+        "Find the row or x value that matches the condition.",
+        "Read the value on the right axis, with its units."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Read one cell.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Temperature (°C)",
+            "Seeds germinated (%)",
+            "Days to sprout"
+          ],
+          "rows": [
+            [
+              "15",
+              "22",
+              "9"
+            ],
+            [
+              "20",
+              "48",
+              "6"
+            ],
+            [
+              "25",
+              "81",
+              "4"
+            ],
+            [
+              "30",
+              "74",
+              "4"
+            ],
+            [
+              "35",
+              "30",
+              "7"
+            ]
+          ],
+          "caption": "Table 1"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: what percent of seeds germinated at 25°C?",
+          "m": "Quantity: seeds germinated (%)"
+        },
+        {
+          "t": "Find the column.",
+          "m": "Seeds germinated (%)"
+        },
+        {
+          "t": "Find the row.",
+          "m": "25°C"
+        },
+        {
+          "t": "Read where they meet.",
+          "m": "81%"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two curves, two axes.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Depth (m)",
+            "Water temperature (°C), left axis",
+            "Dissolved oxygen (mg/L), right axis"
+          ],
+          "rows": [
+            [
+              "0",
+              "22",
+              "9.0"
+            ],
+            [
+              "10",
+              "18",
+              "8.2"
+            ],
+            [
+              "20",
+              "12",
+              "6.0"
+            ],
+            [
+              "30",
+              "8",
+              "4.4"
+            ],
+            [
+              "40",
+              "6",
+              "3.8"
+            ]
+          ],
+          "caption": "Figure 1 (plotted points)"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: according to Figure 1, what was the dissolved oxygen at 10 m?",
+          "m": "Quantity: dissolved oxygen"
+        },
+        {
+          "t": "The oxygen curve uses the right axis.",
+          "m": "Units: mg/L"
+        },
+        {
+          "t": "Find 10 m on the x-axis and go up to the oxygen curve.",
+          "m": "Row: 10 m"
+        },
+        {
+          "t": "Read across to the right axis.",
+          "m": "8.2 mg/L"
+        },
+        {
+          "t": "Check: 18 is on the same row, but it's temperature in °C.",
+          "m": "Answer: 8.2 mg/L"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Reading values from tables and graphs: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U01-S01-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "The question asks for dissolved oxygen at 10 m.",
+        "The oxygen curve is read on the right axis, in mg/L.",
+        "At 10 m the oxygen value is 8.2 mg/L. The 18 on that row is temperature."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s01-check-germination"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s01-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s01-check-reverse"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Reading values check",
+      "skills": [
+        "ACT-SCI-U01-S01"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Reading values from tables and graphs",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Table",
+              "d": "column for the quantity, row for the condition",
+              "ex": "Days to sprout at 20°C: 6"
+            },
+            {
+              "t": "Graph",
+              "d": "x value, up to the right curve, across to its axis"
+            },
+            {
+              "t": "Two y-axes",
+              "d": "each curve has its own axis and units"
+            },
+            {
+              "t": "Units",
+              "d": "the right number with the wrong units is a wrong answer"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s01-check-germination",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "According to Table 1, what percent of seeds germinated at 30°C?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Temperature (°C)",
+          "Seeds germinated (%)",
+          "Days to sprout"
+        ],
+        "rows": [
+          [
+            "15",
+            "22",
+            "9"
+          ],
+          [
+            "20",
+            "48",
+            "6"
+          ],
+          [
+            "25",
+            "81",
+            "4"
+          ],
+          [
+            "30",
+            "74",
+            "4"
+          ],
+          [
+            "35",
+            "30",
+            "7"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Find the seeds germinated column and the 30°C row: 74%.",
+      "choices": [
+        "4%",
+        "30%",
+        "74%",
+        "81%"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_axis",
+        "1": "wrong_row",
+        "3": "wrong_row"
+      },
+      "feedback": {
+        "0": "4 is in the days to sprout column, not the percent column.",
+        "1": "30% is the value for 35°C. Read the 30°C row.",
+        "3": "81% is the value for 25°C, one row up."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s01-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Match each quantity from Table 1 to its value.",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Temperature (°C)",
+          "Seeds germinated (%)",
+          "Days to sprout"
+        ],
+        "rows": [
+          [
+            "15",
+            "22",
+            "9"
+          ],
+          [
+            "20",
+            "48",
+            "6"
+          ],
+          [
+            "25",
+            "81",
+            "4"
+          ],
+          [
+            "30",
+            "74",
+            "4"
+          ],
+          [
+            "35",
+            "30",
+            "7"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "20°C row: 48% germinated. 35°C row: 7 days to sprout and 30% germinated. 6 days is the 20°C value.",
+      "data": {
+        "left": [
+          "Seeds germinated at 20°C",
+          "Days to sprout at 35°C",
+          "Seeds germinated at 35°C"
+        ],
+        "right": [
+          "30%",
+          "48%",
+          "6 days",
+          "7 days"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "wrong_row"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s01-check-reverse",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "According to Table 1, at what temperature, in °C, did the seeds take 6 days to sprout?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Temperature (°C)",
+          "Seeds germinated (%)",
+          "Days to sprout"
+        ],
+        "rows": [
+          [
+            "15",
+            "22",
+            "9"
+          ],
+          [
+            "20",
+            "48",
+            "6"
+          ],
+          [
+            "25",
+            "81",
+            "4"
+          ],
+          [
+            "30",
+            "74",
+            "4"
+          ],
+          [
+            "35",
+            "30",
+            "7"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Find 6 in the days to sprout column. It's on the 20°C row.",
+      "spr_answers": [
+        "20"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s01-mastery-oxygen",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "According to Figure 1, the dissolved oxygen at a depth of 30 m was:",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Figure 1 is a line graph from a lake survey. The x-axis is depth. It has two y-axes: water temperature on the left and dissolved oxygen on the right, one curve for each. The table lists the plotted points.",
+      "table": {
+        "headers": [
+          "Depth (m)",
+          "Water temperature (°C), left axis",
+          "Dissolved oxygen (mg/L), right axis"
+        ],
+        "rows": [
+          [
+            "0",
+            "22",
+            "9.0"
+          ],
+          [
+            "10",
+            "18",
+            "8.2"
+          ],
+          [
+            "20",
+            "12",
+            "6.0"
+          ],
+          [
+            "30",
+            "8",
+            "4.4"
+          ],
+          [
+            "40",
+            "6",
+            "3.8"
+          ]
+        ],
+        "caption": "Figure 1 (plotted points)"
+      },
+      "explanation": "Go to 30 m, up to the oxygen curve, and across to the right axis: 4.4 mg/L.",
+      "choices": [
+        "4.4 mg/L",
+        "6.0 mg/L",
+        "8 mg/L",
+        "8.2 mg/L"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_row",
+        "2": "wrong_axis",
+        "3": "wrong_row"
+      },
+      "feedback": {
+        "1": "6.0 mg/L is the oxygen at 20 m.",
+        "2": "8 is the temperature at 30 m, read on the left axis in °C.",
+        "3": "8.2 mg/L is the oxygen at 10 m."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s01-mastery-depth",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "According to Figure 1, at what depth was the water temperature 12°C?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Figure 1 is a line graph from a lake survey. The x-axis is depth. It has two y-axes: water temperature on the left and dissolved oxygen on the right, one curve for each. The table lists the plotted points.",
+      "table": {
+        "headers": [
+          "Depth (m)",
+          "Water temperature (°C), left axis",
+          "Dissolved oxygen (mg/L), right axis"
+        ],
+        "rows": [
+          [
+            "0",
+            "22",
+            "9.0"
+          ],
+          [
+            "10",
+            "18",
+            "8.2"
+          ],
+          [
+            "20",
+            "12",
+            "6.0"
+          ],
+          [
+            "30",
+            "8",
+            "4.4"
+          ],
+          [
+            "40",
+            "6",
+            "3.8"
+          ]
+        ],
+        "caption": "Figure 1 (plotted points)"
+      },
+      "explanation": "Find 12°C on the temperature curve and read down to the depth axis: 20 m.",
+      "choices": [
+        "10 m",
+        "12 m",
+        "20 m",
+        "30 m"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_row",
+        "1": "wrong_axis",
+        "3": "wrong_row"
+      },
+      "feedback": {
+        "0": "At 10 m the temperature was 18°C.",
+        "1": "12 is the temperature value, not a depth. Read across to the depth axis.",
+        "3": "At 30 m the temperature was 8°C."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s01-mastery-average",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "According to Table 2, what was the average time for the ramp set at 30°?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Ramp angle (°)",
+          "Trial 1 time (s)",
+          "Trial 2 time (s)",
+          "Average time (s)"
+        ],
+        "rows": [
+          [
+            "10",
+            "2.40",
+            "2.36",
+            "2.38"
+          ],
+          [
+            "20",
+            "1.71",
+            "1.75",
+            "1.73"
+          ],
+          [
+            "30",
+            "1.42",
+            "1.40",
+            "1.41"
+          ],
+          [
+            "40",
+            "1.25",
+            "1.27",
+            "1.26"
+          ]
+        ],
+        "caption": "Table 2"
+      },
+      "explanation": "Use the average time column on the 30° row: 1.41 s.",
+      "choices": [
+        "1.26 s",
+        "1.40 s",
+        "1.41 s",
+        "1.42 s"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_row",
+        "1": "wrong_axis",
+        "3": "wrong_axis"
+      },
+      "feedback": {
+        "0": "1.26 s is the average for 40°.",
+        "1": "1.40 s is Trial 2 alone. The question asks for the average column.",
+        "3": "1.42 s is Trial 1 alone. The question asks for the average column."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s01-mastery-boiling",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "According to Table 3, at what altitude did water boil at 93°C?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Altitude (km)",
+          "Air pressure (kPa)",
+          "Boiling point of water (°C)"
+        ],
+        "rows": [
+          [
+            "0",
+            "101",
+            "100"
+          ],
+          [
+            "1",
+            "90",
+            "97"
+          ],
+          [
+            "2",
+            "79",
+            "93"
+          ],
+          [
+            "3",
+            "70",
+            "90"
+          ],
+          [
+            "4",
+            "62",
+            "87"
+          ]
+        ],
+        "caption": "Table 3"
+      },
+      "explanation": "Find 93°C in the boiling point column and read across: 2 km.",
+      "choices": [
+        "1 km",
+        "2 km",
+        "3 km",
+        "79 km"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_row",
+        "2": "wrong_row",
+        "3": "wrong_axis"
+      },
+      "feedback": {
+        "0": "At 1 km water boiled at 97°C.",
+        "2": "At 3 km water boiled at 90°C.",
+        "3": "79 is the air pressure in kPa at that altitude, not an altitude."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S01",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s01-mastery-flies",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "According to Figure 2, how many more flies hatched on grape than on apple?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Figure 2 is a bar graph with one bar for each food a group of fruit fly eggs was placed on. The table lists each bar's height.",
+      "table": {
+        "headers": [
+          "Food",
+          "Flies hatched (out of 60 eggs)"
+        ],
+        "rows": [
+          [
+            "Banana",
+            "46"
+          ],
+          [
+            "Apple",
+            "38"
+          ],
+          [
+            "Grape",
+            "52"
+          ],
+          [
+            "Potato",
+            "17"
+          ]
+        ],
+        "caption": "Figure 2 (bar heights)"
+      },
+      "explanation": "Grape: 52 flies. Apple: 38 flies. 52 - 38 = 14.",
+      "spr_answers": [
+        "14"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Reading a table value",
+      "back": "Column for the quantity, row for the condition, read where they meet"
+    },
+    {
+      "front": "A graph with two y-axes",
+      "back": "Read each curve on its own axis",
+      "example": "Oxygen curve on the right axis, in mg/L"
+    },
+    {
+      "front": "Why say the units?",
+      "back": "A choice can have the right number with the wrong units"
+    },
+    {
+      "front": "Working backward",
+      "back": "Find the value in its column, then read across to the condition",
+      "example": "6 days to sprout: 20°C"
+    }
+  ]
+}

@@ -1,0 +1,639 @@
+{
+  "slug": "act-sci-using-math-relationships-in-data",
+  "title": "Using math relationships in data",
+  "minutes": 16,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U01",
+  "skill_ids": [
+    "ACT-SCI-U01-S07"
+  ],
+  "interactives": [
+    "new-figure-reader"
+  ],
+  "videos": [
+    "ACT-SCI-U01-S07-EXP-01",
+    "ACT-SCI-U01-S07-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Doubling one variable doesn't always double the other.",
+      "code": "proportional_assumed",
+      "body": "If the result has a starting value, doubling the time doesn't double the result. Check the pattern before you multiply.",
+      "wrong": [
+        {
+          "m": "1 min: 25°C"
+        },
+        {
+          "m": "So 2 min: 50°C",
+          "note": "assumed doubling time doubles temperature"
+        }
+      ],
+      "right": [
+        {
+          "m": "Each minute adds 5°C, starting from 20°C"
+        },
+        {
+          "m": "2 min: 30°C"
+        }
+      ],
+      "bad": 1,
+      "fix": [
+        "Check y ÷ x in a few rows: the same every time means proportional",
+        "If not, find the step and the starting value",
+        "Also test x × y (inverse) and y ÷ x² (squared)"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Find the rule that fits every row.",
+      "body": [
+        "**Proportional:** y ÷ x is the same in every row. Double x and y doubles.",
+        "**Linear with a start:** y goes up by the same step, but doesn't start at 0. Double x and y doesn't double.",
+        "**Inverse:** x × y is the same in every row. Double x and y halves.",
+        "**Squared:** double x and y becomes 4 times as large."
+      ],
+      "example": {
+        "lines": [
+          "1, 2, 3 → 2, 4, 6: y ÷ x = 2 (proportional)",
+          "100, 200, 400 → 8, 4, 2: x × y = 800 (inverse)",
+          "2, 4, 6 → 1, 4, 9: double x, y × 4 (squared)"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Using math relationships in data",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U01-S07-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Test y ÷ x: if it's the same in every row, the data is proportional.",
+        "Test x × y: if it's the same in every row, the data is inverse.",
+        "If doubling x makes y 4 times as large, y depends on x squared."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A proportional table.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Volume (mL)",
+            "Mass (g)"
+          ],
+          "rows": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "4"
+            ],
+            [
+              "3",
+              "6"
+            ],
+            [
+              "4",
+              "8"
+            ]
+          ],
+          "caption": "Table 1"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: what is the mass of 5 mL?",
+          "m": "Find the rule first"
+        },
+        {
+          "t": "Test y ÷ x.",
+          "m": "2 ÷ 1 = 2, 4 ÷ 2 = 2, 8 ÷ 4 = 2"
+        },
+        {
+          "t": "The ratio is the same in every row.",
+          "m": "Mass = 2 × volume"
+        },
+        {
+          "t": "Use it.",
+          "m": "5 mL × 2 = 10 g"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A squared relationship.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Speed (m/s)",
+            "Stopping distance (m)"
+          ],
+          "rows": [
+            [
+              "2",
+              "1"
+            ],
+            [
+              "4",
+              "4"
+            ],
+            [
+              "6",
+              "9"
+            ]
+          ],
+          "caption": "Table 1"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: predict the stopping distance at 8 m/s.",
+          "m": "Find the rule first"
+        },
+        {
+          "t": "Test y ÷ x.",
+          "m": "0.5, 1, 1.5: not the same"
+        },
+        {
+          "t": "Doubling speed from 2 to 4 m/s.",
+          "m": "Distance goes 1 to 4: 4 times as large"
+        },
+        {
+          "t": "So distance depends on speed squared.",
+          "m": "Distance = (speed ÷ 2)²"
+        },
+        {
+          "t": "At 8 m/s.",
+          "m": "(8 ÷ 2)² = 16 m"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Using math relationships in data: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U01-S07-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "y ÷ x isn't constant, so it's not proportional.",
+        "Doubling speed makes the distance 4 times as large, a squared relationship.",
+        "8 m/s is double 4 m/s, so the distance is 4 × 4 = 16 m."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s07-check-equation"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s07-check-inverse"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s07-check-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Math relationships check",
+      "skills": [
+        "ACT-SCI-U01-S07"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Math relationships in data",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Proportional",
+              "d": "y ÷ x is constant; double x, double y",
+              "ex": "mass = 2 × volume"
+            },
+            {
+              "t": "Linear with a start",
+              "d": "same step, but not from 0; doubling x doesn't double y"
+            },
+            {
+              "t": "Inverse",
+              "d": "x × y is constant; double x, halve y"
+            },
+            {
+              "t": "Squared",
+              "d": "double x, y × 4"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U01-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s07-check-equation",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Which equation fits every row of Table 1? (V is voltage and I is current.)",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Voltage (V)",
+          "Current (A)"
+        ],
+        "rows": [
+          [
+            "3",
+            "0.5"
+          ],
+          [
+            "6",
+            "1.0"
+          ],
+          [
+            "9",
+            "1.5"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "I ÷ V is 0.5 ÷ 3, 1.0 ÷ 6 and 1.5 ÷ 9: always 1/6. So I = V ÷ 6 fits every row.",
+      "choices": [
+        "I = V ÷ 6",
+        "I = 6V",
+        "I = V - 2.5",
+        "I = V ÷ 3 - 0.5"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_axis",
+        "2": "partial_data",
+        "3": "partial_data"
+      },
+      "feedback": {
+        "1": "That flips the ratio: 6 × 3 = 18, not 0.5.",
+        "2": "That fits 3 V (0.5 A) but gives 3.5 A at 6 V.",
+        "3": "That fits 3 V but gives 1.5 A at 6 V instead of 1.0 A."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s07-check-inverse",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "If the relationship in Table 1 holds, what would the gas volume be, in L, at 50 kPa?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Pressure (kPa)",
+          "Gas volume (L)"
+        ],
+        "rows": [
+          [
+            "100",
+            "8"
+          ],
+          [
+            "200",
+            "4"
+          ],
+          [
+            "400",
+            "2"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Pressure × volume is 800 in every row (100 × 8, 200 × 4, 400 × 2). At 50 kPa: 800 ÷ 50 = 16 L.",
+      "spr_answers": [
+        "16"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s07-check-match",
+      "kind": "match",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Match each data set to the rule it follows.",
+      "secondary_skill_ids": [],
+      "explanation": "3, 6, 12 doubles each time x doubles. 8, 4, 2 halves. 2, 8, 32 is 4 times as large each time.",
+      "data": {
+        "left": [
+          "x: 1, 2, 4. y: 3, 6, 12",
+          "x: 1, 2, 4. y: 8, 4, 2",
+          "x: 1, 2, 4. y: 2, 8, 32"
+        ],
+        "right": [
+          "Double x, y becomes 4 times as large",
+          "Double x, y doubles",
+          "Double x, y adds 1",
+          "Double x, y halves"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "proportional_assumed"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s07-mastery-height",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "If the pattern in Table 1 continues, what would the height be at 8 min?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Time (min)",
+          "Height of liquid in tube (cm)"
+        ],
+        "rows": [
+          [
+            "0",
+            "5"
+          ],
+          [
+            "2",
+            "8"
+          ],
+          [
+            "4",
+            "11"
+          ],
+          [
+            "6",
+            "14"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Each 2 min adds 3 cm. At 6 min it's 14 cm, so at 8 min it's 17 cm.",
+      "choices": [
+        "14 cm",
+        "17 cm",
+        "20 cm",
+        "22 cm"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_row",
+        "2": "misread_trend",
+        "3": "proportional_assumed"
+      },
+      "feedback": {
+        "0": "14 cm is the 6 min value.",
+        "2": "Each 2 min adds 3 cm, not 6 cm.",
+        "3": "Doubling 4 min (11 cm) doesn't double the height, because the height starts at 5 cm, not 0."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s07-mastery-pendulum",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "If the relationship in Table 1 continues, what string length would give a swing time of 4.0 s?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "String length (cm)",
+          "Time for one swing (s)"
+        ],
+        "rows": [
+          [
+            "25",
+            "1.0"
+          ],
+          [
+            "100",
+            "2.0"
+          ],
+          [
+            "225",
+            "3.0"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Doubling the swing time (1.0 to 2.0 s) makes the length 4 times as large (25 to 100 cm), so length = 25 × time². At 4.0 s: 25 × 16 = 400 cm.",
+      "choices": [
+        "100 cm",
+        "300 cm",
+        "325 cm",
+        "400 cm"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "proportional_assumed",
+        "1": "assumes_trend",
+        "2": "misread_trend"
+      },
+      "feedback": {
+        "0": "That assumes length is proportional to swing time. 100 cm gives 2.0 s, not 4.0 s.",
+        "1": "The length steps aren't steady (75, then 125 cm), so adding 75 doesn't work.",
+        "2": "Adding 100 cm doesn't match the pattern. Double the swing time needs 4 times the length."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s07-mastery-rate",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Based on Table 1, at what rate was gas made?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Time (s)",
+          "Gas made (mL)"
+        ],
+        "rows": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "5",
+            "12"
+          ],
+          [
+            "10",
+            "24"
+          ],
+          [
+            "15",
+            "36"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Gas ÷ time is 12 ÷ 5, 24 ÷ 10 and 36 ÷ 15: always 2.4 mL/s.",
+      "choices": [
+        "0.42 mL/s",
+        "2.4 mL/s",
+        "12 mL/s",
+        "36 mL/s"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_axis",
+        "2": "misread_trend",
+        "3": "wrong_row"
+      },
+      "feedback": {
+        "0": "That's seconds per mL (5 ÷ 12). The rate is mL per second.",
+        "2": "12 mL is made every 5 s, not every second.",
+        "3": "36 mL is the total at 15 s, not a rate."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s07-mastery-wave",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "If the relationship in Table 1 holds, what would the wavelength be at 100 Hz?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Frequency (Hz)",
+          "Wavelength (m)"
+        ],
+        "rows": [
+          [
+            "200",
+            "1.7"
+          ],
+          [
+            "400",
+            "0.85"
+          ],
+          [
+            "800",
+            "0.425"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Frequency × wavelength is 340 in every row. At 100 Hz: 340 ÷ 100 = 3.4 m.",
+      "choices": [
+        "0.85 m",
+        "1.7 m",
+        "2.55 m",
+        "3.4 m"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "proportional_assumed",
+        "1": "wrong_row",
+        "2": "misread_trend"
+      },
+      "feedback": {
+        "0": "That assumes halving the frequency halves the wavelength. They're inverse: halving one doubles the other.",
+        "1": "1.7 m is the value at 200 Hz.",
+        "2": "Adding 0.85 m doesn't fit. Frequency × wavelength is the same in every row."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s07-mastery-copper",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "If the relationship in Table 1 holds, how much heat, in J, would warm 50 g of copper by 10°C?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Mass of copper (g)",
+          "Heat to warm it 10°C (J)"
+        ],
+        "rows": [
+          [
+            "10",
+            "39"
+          ],
+          [
+            "20",
+            "78"
+          ],
+          [
+            "30",
+            "117"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Heat ÷ mass is 3.9 J per gram in every row. 50 × 3.9 = 195 J.",
+      "spr_answers": [
+        "195"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Test for proportional data",
+      "back": "y ÷ x is the same in every row"
+    },
+    {
+      "front": "Test for inverse data",
+      "back": "x × y is the same in every row"
+    },
+    {
+      "front": "Double x and y becomes 4 times as large",
+      "back": "y depends on x squared"
+    },
+    {
+      "front": "Linear with a starting value",
+      "back": "Doubling x doesn't double y",
+      "example": "20, 25, 30: 2 min is 30°C, not 50°C"
+    }
+  ]
+}

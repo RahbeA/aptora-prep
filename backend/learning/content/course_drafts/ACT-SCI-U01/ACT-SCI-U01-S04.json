@@ -1,0 +1,688 @@
+{
+  "slug": "act-sci-interpolation",
+  "title": "Interpolation",
+  "minutes": 14,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U01",
+  "skill_ids": [
+    "ACT-SCI-U01-S04"
+  ],
+  "interactives": [
+    "new-figure-reader"
+  ],
+  "videos": [
+    "ACT-SCI-U01-S04-EXP-01",
+    "ACT-SCI-U01-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Pick the two rows that surround the value.",
+      "code": "interpolation_error",
+      "body": "To estimate between tested values, use the two neighbors on either side. Using the wrong pair puts the answer outside the right interval.",
+      "wrong": [
+        {
+          "m": "35°C is between 30°C and 40°C"
+        },
+        {
+          "m": "So about 30 mL",
+          "note": "that's past the 40°C value, 26 mL"
+        }
+      ],
+      "right": [
+        {
+          "m": "30°C: 18 mL, 40°C: 26 mL"
+        },
+        {
+          "m": "So about 22 mL, between 18 and 26"
+        }
+      ],
+      "bad": 1,
+      "fix": [
+        "Find the two tested values on either side",
+        "Read their results",
+        "Your answer must land between them"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Between two rows means between their results.",
+      "body": [
+        "Interpolating is estimating a value **between** tested points.",
+        "Find the two neighbors that surround the new condition. The answer is between their results.",
+        "If the new condition is halfway between and the pattern is steady, the answer is about halfway too. If the pattern curves, it's still between the neighbors, just not exactly halfway."
+      ],
+      "example": {
+        "lines": [
+          "25 g is halfway between 20 g and 30 g",
+          "Stretch: halfway between 3.0 and 4.5 cm",
+          "About 3.75 cm"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Interpolation",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U01-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Find the two tested values that surround the new one.",
+        "The answer is between their results.",
+        "Halfway in a steady pattern means about halfway in the results."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A steady pattern.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Mass (g)",
+            "Stretch (cm)"
+          ],
+          "rows": [
+            [
+              "10",
+              "1.5"
+            ],
+            [
+              "20",
+              "3.0"
+            ],
+            [
+              "30",
+              "4.5"
+            ],
+            [
+              "40",
+              "6.0"
+            ]
+          ],
+          "caption": "Table 1"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: estimate the stretch for a 25 g mass.",
+          "m": "25 g isn't in the table"
+        },
+        {
+          "t": "Neighbors.",
+          "m": "20 g (3.0 cm) and 30 g (4.5 cm)"
+        },
+        {
+          "t": "The pattern is steady.",
+          "m": "Each 10 g adds 1.5 cm"
+        },
+        {
+          "t": "25 g is halfway, so the stretch is halfway.",
+          "m": "About 3.75 cm"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A curving pattern.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Time (min)",
+            "Temperature (°C)"
+          ],
+          "rows": [
+            [
+              "0",
+              "90"
+            ],
+            [
+              "4",
+              "66"
+            ],
+            [
+              "8",
+              "50"
+            ],
+            [
+              "12",
+              "40"
+            ]
+          ],
+          "caption": "Table 1"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: the temperature at 6 min was most likely: 45°C, 58°C, 62°C or 70°C?",
+          "m": "6 min isn't in the table"
+        },
+        {
+          "t": "Neighbors.",
+          "m": "4 min (66°C) and 8 min (50°C)"
+        },
+        {
+          "t": "The answer must be between 50°C and 66°C.",
+          "m": "45°C and 70°C are out"
+        },
+        {
+          "t": "The cooling slows over time, so 6 min is near the middle of that range.",
+          "m": "Halfway is 58°C"
+        },
+        {
+          "t": "Pick the choice inside the interval nearest the middle.",
+          "m": "58°C"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Interpolation: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U01-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "6 min sits between the 4 min and 8 min rows.",
+        "So the temperature is between 66°C and 50°C.",
+        "58°C is the choice inside that range."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s04-check-solubility"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s04-check-current"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u01-s04-check-spot"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Interpolation check",
+      "skills": [
+        "ACT-SCI-U01-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Interpolation",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Neighbors",
+              "d": "the two tested values on either side of the new one"
+            },
+            {
+              "t": "Between",
+              "d": "the answer lands between their results",
+              "ex": "35°C: between 18 and 26 mL"
+            },
+            {
+              "t": "Halfway",
+              "d": "in a steady pattern, halfway in x is about halfway in y"
+            },
+            {
+              "t": "Curves",
+              "d": "still between the neighbors, maybe not halfway"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s04-check-solubility",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Based on Table 1, the solubility at 50°C was most likely:",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Temperature (°C)",
+          "Solubility (g per 100 g of water)"
+        ],
+        "rows": [
+          [
+            "20",
+            "32"
+          ],
+          [
+            "40",
+            "64"
+          ],
+          [
+            "60",
+            "110"
+          ],
+          [
+            "80",
+            "169"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "50°C is between 40°C and 60°C, so the solubility is between 64 g and 110 g.",
+      "choices": [
+        "less than 32 g",
+        "between 32 g and 64 g",
+        "between 64 g and 110 g",
+        "between 110 g and 169 g"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "interpolation_error",
+        "1": "interpolation_error",
+        "3": "interpolation_error"
+      },
+      "feedback": {
+        "0": "Solubility rises with temperature, so 50°C is above the 20°C value.",
+        "1": "Those are the 20°C and 40°C values. 50°C is past 40°C.",
+        "3": "Those are the 60°C and 80°C values. 50°C comes before 60°C."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s04-check-current",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Based on Table 1, what would the current be, in mA, at 5 V?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Voltage (V)",
+          "Current (mA)"
+        ],
+        "rows": [
+          [
+            "2",
+            "10"
+          ],
+          [
+            "4",
+            "20"
+          ],
+          [
+            "6",
+            "30"
+          ],
+          [
+            "8",
+            "40"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "5 V is halfway between 4 V (20 mA) and 6 V (30 mA). The pattern is steady, so the current is 25 mA.",
+      "spr_answers": [
+        "25"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s04-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A student estimated the gas collected at 35°C. Which step has the mistake?",
+      "secondary_skill_ids": [],
+      "explanation": "The first three steps are right. 30 mL is above 26 mL, so it's outside the interval. About 22 mL fits.",
+      "data": {
+        "setup": {
+          "table": {
+            "headers": [
+              "Temperature (°C)",
+              "Gas collected (mL)"
+            ],
+            "rows": [
+              [
+                "20",
+                "12"
+              ],
+              [
+                "30",
+                "18"
+              ],
+              [
+                "40",
+                "26"
+              ],
+              [
+                "50",
+                "36"
+              ]
+            ],
+            "caption": "Table 1"
+          }
+        },
+        "steps": [
+          {
+            "t": "Find the neighbors of 35°C.",
+            "m": "30°C and 40°C"
+          },
+          {
+            "t": "Read their results.",
+            "m": "18 mL and 26 mL"
+          },
+          {
+            "t": "The answer must be between them.",
+            "m": "Between 18 and 26 mL"
+          },
+          {
+            "t": "Estimate.",
+            "m": "About 30 mL"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 3,
+        "fix": "About 22 mL, between 18 and 26 mL",
+        "trap": "interpolation_error"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s04-mastery-pressure",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Based on Table 1, the pressure at a depth of 125 m is closest to:",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Depth (m)",
+          "Pressure (atm)"
+        ],
+        "rows": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "50",
+            "6"
+          ],
+          [
+            "100",
+            "11"
+          ],
+          [
+            "150",
+            "16"
+          ],
+          [
+            "200",
+            "21"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "125 m is halfway between 100 m (11 atm) and 150 m (16 atm). The pattern is steady, so about 13.5 atm.",
+      "choices": [
+        "11.0 atm",
+        "12.5 atm",
+        "13.5 atm",
+        "16.0 atm"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_row",
+        "1": "interpolation_error",
+        "3": "wrong_row"
+      },
+      "feedback": {
+        "0": "11.0 atm is the value at 100 m.",
+        "1": "Halfway between 11 and 16 is 13.5, not 12.5.",
+        "3": "16.0 atm is the value at 150 m."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s04-mastery-ph",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Based on Figure 1, the reaction rate at pH 6 was most likely:",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "pH",
+          "Reaction rate (units)"
+        ],
+        "rows": [
+          [
+            "3",
+            "5"
+          ],
+          [
+            "5",
+            "20"
+          ],
+          [
+            "7",
+            "40"
+          ],
+          [
+            "9",
+            "22"
+          ]
+        ],
+        "caption": "Figure 1 (plotted points)"
+      },
+      "explanation": "pH 6 is between pH 5 (20 units) and pH 7 (40 units). Only 30 units is in that range.",
+      "choices": [
+        "12 units",
+        "30 units",
+        "45 units",
+        "50 units"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "interpolation_error",
+        "2": "interpolation_error",
+        "3": "interpolation_error"
+      },
+      "feedback": {
+        "0": "12 is between the pH 3 and pH 5 values. pH 6 is past pH 5.",
+        "2": "45 is above the pH 7 value, 40. pH 6 is between pH 5 and pH 7.",
+        "3": "50 is above every plotted value."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s04-mastery-dissolve",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Based on Table 1, if a sugar cube took 72 s to dissolve, the water temperature was most likely between:",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Water temperature (°C)",
+          "Time to dissolve (s)"
+        ],
+        "rows": [
+          [
+            "10",
+            "120"
+          ],
+          [
+            "20",
+            "84"
+          ],
+          [
+            "30",
+            "60"
+          ],
+          [
+            "40",
+            "46"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "72 s is between 84 s (20°C) and 60 s (30°C), so the temperature was between 20°C and 30°C.",
+      "choices": [
+        "10°C and 20°C",
+        "20°C and 30°C",
+        "30°C and 40°C",
+        "40°C and 50°C"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "interpolation_error",
+        "2": "interpolation_error",
+        "3": "interpolation_error"
+      },
+      "feedback": {
+        "0": "Between 10°C and 20°C the times are 120 s to 84 s. 72 s is faster than that.",
+        "2": "Between 30°C and 40°C the times are 60 s to 46 s. 72 s is slower than that.",
+        "3": "Above 40°C the times would be under 46 s."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s04-mastery-mountain",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Based on Table 1, the air temperature at 1,000 m was most likely closest to:",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Altitude (m)",
+          "Air temperature (°C)"
+        ],
+        "rows": [
+          [
+            "0",
+            "15"
+          ],
+          [
+            "500",
+            "12"
+          ],
+          [
+            "1500",
+            "6"
+          ],
+          [
+            "3000",
+            "0"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "The rows skip: 500 m then 1,500 m. 1,000 m is halfway between them, so the temperature is halfway between 12°C and 6°C: 9°C.",
+      "choices": [
+        "3°C",
+        "9°C",
+        "12°C",
+        "13.5°C"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "interpolation_error",
+        "2": "wrong_row",
+        "3": "interpolation_error"
+      },
+      "feedback": {
+        "0": "3°C is below the 1,500 m value, 6°C.",
+        "2": "12°C is the value at 500 m.",
+        "3": "13.5°C is between the 0 m and 500 m values. 1,000 m is past 500 m."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U01-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u01-s04-mastery-absorbance",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Based on Table 1, what dye concentration, in %, would give an absorbance of 0.25?",
+      "secondary_skill_ids": [],
+      "table": {
+        "headers": [
+          "Dye concentration (%)",
+          "Absorbance"
+        ],
+        "rows": [
+          [
+            "2",
+            "0.10"
+          ],
+          [
+            "4",
+            "0.20"
+          ],
+          [
+            "6",
+            "0.30"
+          ],
+          [
+            "8",
+            "0.40"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "0.25 is halfway between 0.20 (4%) and 0.30 (6%). The pattern is steady, so 5%.",
+      "spr_answers": [
+        "5"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Interpolation",
+      "back": "Estimating a value between tested points"
+    },
+    {
+      "front": "First step",
+      "back": "Find the two tested values on either side of the new one"
+    },
+    {
+      "front": "Quick check on any estimate",
+      "back": "It must land between the two neighbors' results"
+    },
+    {
+      "front": "Steady pattern, halfway point",
+      "back": "The result is about halfway too",
+      "example": "25 g: halfway between 3.0 and 4.5 cm"
+    }
+  ]
+}

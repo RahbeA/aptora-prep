@@ -1,0 +1,173 @@
+{
+ "unit_id": "ACT-SCI-U01",
+ "skill_id": "ACT-SCI-U01-S02",
+ "lesson_slug": "act-sci-identifying-trends-and-relationships-between-variables",
+ "questions": [
+  {
+   "slug": "act-sci-u01-s02-check-lamp",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "As distance went 10, 20, 30, 40 cm, the reading went 800, 200, 89, 50 lux. Every value is lower than the one before, so it decreased."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Readings go 800, 200, 89, 50 lux as distance rises from 10 to 40 cm, so the reading decreased."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s02-check-match",
+   "key": {
+    "pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "trap": "misread_trend"
+   },
+   "solver_a": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "work": "Salt: y goes 0.0, -0.6, -1.2, so y decreases. Cells: 100, 400, 1,600, so y increases. Fertilizer: 12, 18, 21, 17, so y increases, then decreases; 'stays the same' is unused."
+   },
+   "solver_b": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "work": "Salt: 0.0, -0.6, -1.2 falls. Cells: 100, 400, 1,600 rises. Fertilizer: 12, 18, 21, 17 rises then falls."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s02-check-spot",
+   "key": {
+    "wrong_step": 3,
+    "fix": "As fan speed increases, drying time decreases",
+    "trap": "misread_trend"
+   },
+   "solver_a": {
+    "answer": {
+     "wrong_step": 3
+    },
+    "work": "Steps 0 to 2 are right: drying time goes 30, 24, 19, 15 and each value is smaller. Step 3 says drying time increases, but it decreases as fan speed increases."
+   },
+   "solver_b": {
+    "answer": {
+     "wrong_step": 3
+    },
+    "work": "Drying times 30, 24, 19, 15 get smaller as fan speed rises, so the trend should be that drying time decreases. Step 3 says it increases."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s02-mastery-oxygen",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "As temperature goes 10 to 50°C, dissolved oxygen goes 11.0, 9.0, 7.5, 6.3, 5.5 mg/L. It falls every step, so oxygen decreases as temperature increases."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Dissolved oxygen falls from 11.0 to 5.5 mg/L as temperature goes from 10 to 50 C."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s02-mastery-leaves",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "Leaves per plant go 6, 9, 13, 14 and stem height goes 10, 15, 22, 24 cm. Height rises every time, so it rose throughout."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "Leaves 6, 9, 13, 14 pair with heights 10, 15, 22, 24 cm, which only increase."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s02-mastery-populations",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Population A goes 50, 90, 160, 240, 250, rising throughout. Population B goes 50, 70, 80, 75, 60, rising to day 4 and then falling."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "A goes 50, 90, 160, 240, 250, always rising. B goes 50, 70, 80, then 75, 60, so it rises then falls."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s02-mastery-fastest",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "The increases are 32-20 = 12, 40-32 = 8, 44-40 = 4 and 46-44 = 2. The biggest increase, 12°C, is from 0 min to 2 min."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "Increases are 12, 8, 4, 2 C per interval, so the largest is 0 to 2 min (20 to 32 C)."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u01-s02-mastery-gas",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "Volume goes 240, 120, 80, 60 mL, so it drops by 120, then 40, then 20 mL. It decreased by smaller amounts each time."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Volume goes 240, 120, 80, 60 mL, drops of 120, 40, 20, so it decreased by smaller amounts each time."
+   },
+   "agree": true,
+   "notes": ""
+  }
+ ]
+}
