@@ -287,6 +287,17 @@ class SeedTests(TestCase):
         finally:
             content.end_request()
 
+    def test_a_rebuild_without_a_reference_form_clears_the_stored_seed(self):
+        u = user("seednoform@example.com")
+        dx = diagnostic(u, 30, 30, 30)
+        services.p_known_map(u)  # stores the seed
+        with patch.object(predictor, "reference_form", side_effect=predictor.NoReferenceForm("gone")):
+            services.rebuild_user(u)
+            dx.refresh_from_db()
+            self.assertNotIn("knowledge_seed", dx.results)
+            seed.forget(u)
+            self.assertEqual(set(services.p_known_map(u).values()), {bkt.P_INIT})  # live matches the rebuild
+
     def test_the_seed_is_looked_up_once_per_user_object(self):
         u = user("seedcache@example.com")
         diagnostic(u, 20, 20, 20)
