@@ -1,0 +1,640 @@
+{
+  "slug": "act-sci-controls-and-control-groups",
+  "title": "Controls and control groups",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U02",
+  "skill_ids": [
+    "ACT-SCI-U02-S03"
+  ],
+  "interactives": [
+    "new-experiment-designer"
+  ],
+  "videos": [
+    "ACT-SCI-U02-S03-EXP-01",
+    "ACT-SCI-U02-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The control is the baseline, not the best result.",
+      "code": "control_group_mixup",
+      "body": "The control group gets no treatment (or the usual condition). Students often pick the group with the most treatment or the most extreme result.",
+      "wrong": [
+        {
+          "m": "Control: the 20% vinegar group",
+          "note": "the most vinegar, the fewest mold spots"
+        }
+      ],
+      "right": [
+        {
+          "m": "Control: the 0% group (plain water)",
+          "note": "no vinegar at all"
+        },
+        {
+          "m": "Every other group is compared with it"
+        }
+      ],
+      "bad": 0,
+      "fix": [
+        "Find the group that gets none of the tested treatment",
+        "Check it matches the others in every other way",
+        "Compare each test group with it"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "A control shows what happens without the treatment.",
+      "body": [
+        "The **control group** is treated exactly like the others except it doesn't get the tested treatment (or gets the usual condition).",
+        "It's the **baseline**: the treatment's effect is the difference between a test group and the control.",
+        "A good control differs from the test groups in **only** the tested variable. If it also differs in something else, the comparison doesn't work."
+      ],
+      "example": {
+        "lines": [
+          "New food group: 12 g",
+          "Control (usual food): 9 g",
+          "Effect of the new food: 12 - 9 = 3 g"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Controls and control groups",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "The control gets everything the other groups get except the tested treatment.",
+        "The treatment's effect is the test group minus the control.",
+        "A control that differs in a second way spoils the comparison."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Find the control.",
+      "setup": {
+        "text": "(This passage describes a made-up study written for practice. The people and results are invented.) A student sprayed 4 groups of 5 bread slices with 10 mL of liquid each. The liquids were plain water (0% vinegar), 5%, 10% and 20% vinegar. She sealed every slice in its own bag at 22°C and counted the mold spots on each slice after 7 days."
+      },
+      "steps": [
+        {
+          "t": "Question: which group is the control?",
+          "m": "Look for no treatment"
+        },
+        {
+          "t": "The treatment is vinegar.",
+          "m": "0%, 5%, 10%, 20%"
+        },
+        {
+          "t": "The 0% group got plain water.",
+          "m": "No vinegar"
+        },
+        {
+          "t": "Answer.",
+          "m": "The 0% group is the control"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Use the control to measure the effect.",
+      "setup": {
+        "table": {
+          "headers": [
+            "Group",
+            "Food",
+            "Weight gained in 4 weeks (g)"
+          ],
+          "rows": [
+            [
+              "1",
+              "New fish food",
+              "12"
+            ],
+            [
+              "2 (control)",
+              "Usual fish food",
+              "9"
+            ]
+          ],
+          "caption": "Table 1"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: how much extra weight did the new food cause?",
+          "m": "Not just 12 g"
+        },
+        {
+          "t": "Fish gain weight on the usual food too.",
+          "m": "Control: 9 g"
+        },
+        {
+          "t": "The effect is the difference.",
+          "m": "12 - 9"
+        },
+        {
+          "t": "Answer.",
+          "m": "About 3 g"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Controls and control groups: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "The fish on the new food gained 12 g, but the control fish gained 9 g.",
+        "The new food's effect is the difference: 3 g.",
+        "Without the control, you'd wrongly credit the new food with all 12 g."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s03-check-bread"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s03-check-spot"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s03-check-cold"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Controls check",
+      "skills": [
+        "ACT-SCI-U02-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Controls",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Control group",
+              "d": "gets no treatment, or the usual condition",
+              "ex": "0% vinegar"
+            },
+            {
+              "t": "Baseline",
+              "d": "effect = test group minus control",
+              "ex": "12 - 9 = 3 g"
+            },
+            {
+              "t": "One difference",
+              "d": "the control differs only in the tested variable"
+            },
+            {
+              "t": "Not the best result",
+              "d": "the control isn't the group with the most extreme result"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U02-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s03-check-bread",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Which group was the control?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student sprayed 4 groups of 5 bread slices with 10 mL of liquid each. The liquids were plain water (0% vinegar), 5%, 10% and 20% vinegar. She sealed every slice in its own bag at 22°C and counted the mold spots on each slice after 7 days.",
+      "table": {
+        "headers": [
+          "Vinegar in the spray (%)",
+          "Average mold spots per slice"
+        ],
+        "rows": [
+          [
+            "0",
+            "24"
+          ],
+          [
+            "5",
+            "17"
+          ],
+          [
+            "10",
+            "9"
+          ],
+          [
+            "20",
+            "3"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Vinegar is the treatment. The 0% group was sprayed with plain water, so it's the baseline the others are compared with.",
+      "choices": [
+        "The 20% group",
+        "The 5% group",
+        "The 0% group",
+        "None of the groups"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "control_group_mixup",
+        "1": "control_group_mixup",
+        "3": "control_group_mixup"
+      },
+      "feedback": {
+        "0": "The 20% group got the most vinegar. The control gets none.",
+        "1": "The 5% group still got vinegar.",
+        "3": "The 0% group, sprayed with plain water, got no vinegar, so it's the control."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s03-check-spot",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "A student worked out the effect of the new fish food. Which step has the mistake?",
+      "secondary_skill_ids": [],
+      "explanation": "The control fish gained 9 g on the usual food, so the new food's effect is only the extra 3 g.",
+      "data": {
+        "setup": {
+          "table": {
+            "headers": [
+              "Group",
+              "Food",
+              "Weight gained in 4 weeks (g)"
+            ],
+            "rows": [
+              [
+                "1",
+                "New fish food",
+                "12"
+              ],
+              [
+                "2 (control)",
+                "Usual fish food",
+                "9"
+              ]
+            ],
+            "caption": "Table 1"
+          }
+        },
+        "steps": [
+          {
+            "t": "Read the new food group.",
+            "m": "12 g in 4 weeks"
+          },
+          {
+            "t": "Read the control group.",
+            "m": "9 g in 4 weeks"
+          },
+          {
+            "t": "Find the effect.",
+            "m": "The new food caused all 12 g of weight gain"
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "The new food added about 12 - 9 = 3 g",
+        "trap": "partial_data"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s03-check-cold",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "In a fish food test, the control fish were kept in colder water than the fish given the new food. Why is this a problem?",
+      "secondary_skill_ids": [],
+      "explanation": "Now the groups differ in water temperature as well as food, so a difference in weight gain can't be pinned on the food.",
+      "choices": [
+        "The control fish would get the new food.",
+        "Water temperature and food would both differ between the groups.",
+        "The control group would no longer be needed.",
+        "Water temperature would become the dependent variable."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "control_group_mixup",
+        "2": "control_group_mixup",
+        "3": "control_confusion"
+      },
+      "feedback": {
+        "0": "Moving the control fish to colder water doesn't give them the new food.",
+        "2": "A control is still needed. It just has to match the other group.",
+        "3": "Weight gain is still the measured result. Water temperature would be a second difference between the groups."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s03-mastery-control",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Which squares were the control?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested wipes to keep a bathroom mirror from fogging up. She marked one mirror into 8 equal squares. She wiped 2 squares with shaving cream, 2 with dish soap, 2 with vinegar and 2 with plain water. Then she ran a hot shower for 5 minutes and scored each square's fog from 0 (clear) to 10 (fully fogged).",
+      "table": {
+        "headers": [
+          "Wipe",
+          "Average fog score"
+        ],
+        "rows": [
+          [
+            "Shaving cream",
+            "1"
+          ],
+          [
+            "Dish soap",
+            "3"
+          ],
+          [
+            "Vinegar",
+            "4"
+          ],
+          [
+            "Plain water",
+            "8"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Plain water has no tested wipe in it, so those squares are the baseline for comparing each wipe.",
+      "choices": [
+        "The plain water squares",
+        "The shaving cream squares",
+        "The vinegar squares",
+        "The dish soap squares"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "control_group_mixup",
+        "2": "control_group_mixup",
+        "3": "control_group_mixup"
+      },
+      "feedback": {
+        "1": "Shaving cream had the best result, but it's one of the wipes being tested.",
+        "2": "Vinegar is one of the wipes being tested.",
+        "3": "Dish soap is one of the wipes being tested."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s03-mastery-one-mirror",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Why did the student put all 8 squares on one mirror?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested wipes to keep a bathroom mirror from fogging up. She marked one mirror into 8 equal squares. She wiped 2 squares with shaving cream, 2 with dish soap, 2 with vinegar and 2 with plain water. Then she ran a hot shower for 5 minutes and scored each square's fog from 0 (clear) to 10 (fully fogged).",
+      "table": {
+        "headers": [
+          "Wipe",
+          "Average fog score"
+        ],
+        "rows": [
+          [
+            "Shaving cream",
+            "1"
+          ],
+          [
+            "Dish soap",
+            "3"
+          ],
+          [
+            "Vinegar",
+            "4"
+          ],
+          [
+            "Plain water",
+            "8"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Using one mirror keeps the glass and the steam it gets controlled, so only the wipe differs.",
+      "choices": [
+        "To give the shaving cream squares the least fog",
+        "To make the plain water squares fog faster",
+        "So the mirror wouldn't need a control",
+        "So the glass and the steam from the shower would be the same for every square"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "control_confusion",
+        "1": "control_confusion",
+        "2": "control_group_mixup"
+      },
+      "feedback": {
+        "0": "Using one mirror doesn't favor any wipe.",
+        "1": "Using one mirror doesn't change how fast any square fogs.",
+        "2": "The plain water squares are still the control."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s03-mastery-effect",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "Compared with the control, by how many points did shaving cream lower the fog score?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested wipes to keep a bathroom mirror from fogging up. She marked one mirror into 8 equal squares. She wiped 2 squares with shaving cream, 2 with dish soap, 2 with vinegar and 2 with plain water. Then she ran a hot shower for 5 minutes and scored each square's fog from 0 (clear) to 10 (fully fogged).",
+      "table": {
+        "headers": [
+          "Wipe",
+          "Average fog score"
+        ],
+        "rows": [
+          [
+            "Shaving cream",
+            "1"
+          ],
+          [
+            "Dish soap",
+            "3"
+          ],
+          [
+            "Vinegar",
+            "4"
+          ],
+          [
+            "Plain water",
+            "8"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Control (plain water): 8. Shaving cream: 1. 8 - 1 = 7 points.",
+      "spr_answers": [
+        "7"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s03-mastery-closer",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Suppose the plain water squares had been on a second mirror closer to the shower, while the other squares stayed on the first mirror. Why would the comparison be poor?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U02-S04"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested wipes to keep a bathroom mirror from fogging up. She marked one mirror into 8 equal squares. She wiped 2 squares with shaving cream, 2 with dish soap, 2 with vinegar and 2 with plain water. Then she ran a hot shower for 5 minutes and scored each square's fog from 0 (clear) to 10 (fully fogged).",
+      "table": {
+        "headers": [
+          "Wipe",
+          "Average fog score"
+        ],
+        "rows": [
+          [
+            "Shaving cream",
+            "1"
+          ],
+          [
+            "Dish soap",
+            "3"
+          ],
+          [
+            "Vinegar",
+            "4"
+          ],
+          [
+            "Plain water",
+            "8"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "A control should differ only in the tested variable. Here it would also differ in the mirror and its distance from the shower.",
+      "choices": [
+        "The plain water squares would differ from the others in both the wipe and their place near the shower.",
+        "The plain water squares would stop being the control because they were wiped.",
+        "The distance from the shower would become the dependent variable.",
+        "Only the shaving cream squares would be affected by the change."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "control_group_mixup",
+        "2": "control_confusion",
+        "3": "control_group_mixup"
+      },
+      "feedback": {
+        "1": "Plain water is still the no-treatment baseline. The problem is the second difference.",
+        "2": "The fog score is still the measured result. Distance would be a second difference between the groups.",
+        "3": "Moving the control changes the baseline that every wipe is compared with, not just shaving cream."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s03-mastery-no-wipe",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which added group would best show whether wiping the glass with any liquid at all changes fogging?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U02-S06"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) A student tested wipes to keep a bathroom mirror from fogging up. She marked one mirror into 8 equal squares. She wiped 2 squares with shaving cream, 2 with dish soap, 2 with vinegar and 2 with plain water. Then she ran a hot shower for 5 minutes and scored each square's fog from 0 (clear) to 10 (fully fogged).",
+      "table": {
+        "headers": [
+          "Wipe",
+          "Average fog score"
+        ],
+        "rows": [
+          [
+            "Shaving cream",
+            "1"
+          ],
+          [
+            "Dish soap",
+            "3"
+          ],
+          [
+            "Vinegar",
+            "4"
+          ],
+          [
+            "Plain water",
+            "8"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Squares that aren't wiped at all are a baseline for the plain water squares: compare them to see what wiping alone does.",
+      "choices": [
+        "2 squares wiped with shaving cream twice",
+        "2 squares not wiped with anything",
+        "2 squares on a different mirror wiped with plain water",
+        "2 squares wiped with a mix of dish soap and vinegar"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "control_group_mixup",
+        "2": "confounded_comparison",
+        "3": "control_group_mixup"
+      },
+      "feedback": {
+        "0": "That tests wiping twice with shaving cream, not wiping at all.",
+        "2": "A different mirror changes the glass as well as the wipe.",
+        "3": "That's another wipe to test, not a no-wipe baseline."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Control group",
+      "back": "Treated like the others but without the tested treatment"
+    },
+    {
+      "front": "How to find the treatment's effect",
+      "back": "Subtract the control's result from the test group's",
+      "example": "12 - 9 = 3 g"
+    },
+    {
+      "front": "A good control differs in...",
+      "back": "Only the tested variable"
+    },
+    {
+      "front": "Is the control the group with the best result?",
+      "back": "No. It's the group with no treatment"
+    }
+  ]
+}

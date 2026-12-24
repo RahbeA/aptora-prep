@@ -1,0 +1,177 @@
+{
+ "unit_id": "ACT-SCI-U02",
+ "skill_id": "ACT-SCI-U02-S06",
+ "lesson_slug": "act-sci-extending-and-improving-an-experiment",
+ "questions": [
+  {
+   "slug": "act-sci-u02-s06-check-wings",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "To test wing length she must change only wing length (6, 8, 10 cm) and keep the clip count the same (1 clip each). The other options change clips, drop height, or nothing about the wings."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Only wing length should vary. Wings of 6, 8 and 10 cm with the same 1 clip each changes wing length alone."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s06-check-match",
+   "key": {
+    "pairs": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "trap": "control_confusion"
+   },
+   "solver_a": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "work": "Repeating each drop 5 times and averaging improves reliability, since each helicopter was dropped only once. Adding 4 and 5 clip helicopters extends the mass range beyond 0 to 3 clips, and dropping the 1-clip helicopter from 1, 2 and 3 m tests drop height."
+   },
+   "solver_b": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "work": "Repeating each drop 5 times and averaging improves reliability. Adding 4 and 5 clips widens the mass range. Dropping the 1-clip helicopter from 1, 2 and 3 m tests drop height. Using different paper is the unused distractor."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s06-check-fix",
+   "key": {
+    "segment": 1,
+    "option": 1,
+    "trap": "confounded_comparison"
+   },
+   "solver_a": {
+    "answer": {
+     "segment": 1,
+     "option": 1
+    },
+    "work": "When testing wing length, every other variable, including the number of paper clips, must be held constant. So the clip count should be the same, not different."
+   },
+   "solver_b": {
+    "answer": {
+     "segment": 1,
+     "option": 1
+    },
+    "work": "To test wing length, everything else, including the number of clips, must be kept the same."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s06-mastery-beyond",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "To see if gas keeps rising past 3 g, test larger amounts (4 g and 5 g) while keeping 50 mL of vinegar at 20 C as in the original trials. Changing the volume or temperature too would mix in other variables."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Extending to 4 g and 5 g while keeping 50 mL of vinegar at 20 C tests what happens past 3 g without changing anything else."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s06-mastery-temp",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Testing temperature means changing only the vinegar temperature (10, 20, 30 C) while keeping 2 g of baking soda and 50 mL of vinegar fixed. Option A changes the baking soda too, and the others do not vary temperature."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Keep baking soda (2 g) and vinegar volume (50 mL) the same and vary only temperature (10, 20, 30 C)."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s06-mastery-reliable",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "Each amount was run only once. Repeating each amount 3 times and averaging reduces the effect of random error and makes the results more reliable."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "Each amount was run once. Repeating each 3 times and averaging reduces the effect of random variation."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s06-mastery-cause",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "If vinegar ran out, giving 3 g more vinegar (100 mL vs 50 mL) at the same 20 C should make more gas than 520 mL. This changes only the vinegar volume, so it directly checks the idea."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "To test whether vinegar ran out, keep 3 g and 20 C and change only the vinegar volume (100 mL vs 50 mL). Much more gas with 100 mL would support the idea."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u02-s06-mastery-average",
+   "key": [
+    "480"
+   ],
+   "solver_a": {
+    "answer": "480",
+    "work": "The three 2 g trials were 480, 470 and 490 mL. (480 + 470 + 490) / 3 = 1440 / 3 = 480 mL."
+   },
+   "solver_b": {
+    "answer": "480",
+    "work": "(480 + 470 + 490) / 3 = 1440 / 3 = 480 mL."
+   },
+   "agree": true,
+   "notes": ""
+  }
+ ]
+}

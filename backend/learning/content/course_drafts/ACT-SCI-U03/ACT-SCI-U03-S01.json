@@ -60,7 +60,7 @@
         "**Step 1:** Name the variables in the claim and the direction it predicts (goes up, goes down, stays the same, is bigger than).",
         "**Step 2:** Find those variables in the figures. Check **every** row or trial the claim covers, not just one.",
         "**Step 3:** Check the range. Data can't confirm a claim about conditions nobody tested.",
-        "Many answer choices read \"Yes, because...\" or \"No, because...\". Decide yes or no first, then pick the reason that is true **and** answers the question."
+        "If the choices read \"Yes, because...\" or \"No, because...\", decide yes or no first, then pick the reason that is true **and** answers the question."
       ],
       "example": {
         "table": {
@@ -537,7 +537,7 @@
       "trap_codes": {
         "1": "wrong_row",
         "2": "irrelevant_finding",
-        "3": "claim_beyond_data"
+        "3": "misread_data"
       },
       "feedback": {
         "1": "At 50 g/L it was 41% at 28°C and 30% at 20°C, so 28°C was higher.",
@@ -664,7 +664,7 @@
       ],
       "answer": 1,
       "trap_codes": {
-        "0": "claim_beyond_data",
+        "0": "misread_data",
         "2": "claim_beyond_data",
         "3": "wrong_row"
       },
@@ -756,7 +756,7 @@
       "back": "The verdict and the reason"
     },
     {
-      "front": "Most common slip?",
+      "front": "A common slip?",
       "back": "Checking one row or one figure and stopping"
     }
   ]

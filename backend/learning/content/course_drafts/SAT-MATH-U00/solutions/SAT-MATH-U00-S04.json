@@ -1,0 +1,211 @@
+{
+  "unit_id": "SAT-MATH-U00",
+  "skill_id": "SAT-MATH-U00-S04",
+  "lesson_slug": "sat-math-checking-answers-with-desmos-in-bluebook",
+  "questions": [
+    {
+      "slug": "sat-math-u00-s04-check-best-check",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Graph both sides as lines; they cross at x = 6, where y = 4(6) - 3 = 21 = 2(6) + 9. That confirms x = 6."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Graphing both sides and finding the intersection checks x = 6 (both equal 21)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-math-u00-s04-check-move-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "A system is the intersection of its graphs. The zeros are the x-intercepts. Two expressions are equivalent if their graphs overlap. 15% of 240 = 0.15 x 240 = 36 is just arithmetic."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "System -> intersection; zeros -> x-intercepts; equivalence -> matching graphs; 15% of 240 = 36, just compute."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-math-u00-s04-check-by-hand",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "3x = 21 gives x = 21/3 = 7 in one step. The other choices take a graph or more algebra."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "3x = 21 gives x = 7 instantly; the others need factoring/graphing/discriminant."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-math-u00-s04-check-intercept",
+      "key": [
+        "7"
+      ],
+      "solver_a": {
+        "answer": "7",
+        "work": "x^2 - 2x - 35 = (x - 7)(x + 5), so the intercepts are x = 7 and x = -5. The positive one is 7."
+      },
+      "solver_b": {
+        "answer": "7",
+        "work": "x^2 - 2x - 35 = (x-7)(x+5), so intercepts are 7 and -5; positive one is 7."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-math-u00-s04-mastery-system",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "3x - 4 = -x + 8 gives 4x = 12, so x = 3. Then y = 3(3) - 4 = 5, and the pair is (3, 5)."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "3x - 4 = -x + 8 gives x = 3, y = 5: (3, 5)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-math-u00-s04-mastery-both-sides",
+      "key": [
+        "6.5",
+        "13/2"
+      ],
+      "solver_a": {
+        "answer": "6.5",
+        "work": "5x - 3x = 11 + 2 gives 2x = 13, so x = 6.5 = 13/2."
+      },
+      "solver_b": {
+        "answer": "13/2",
+        "work": "2x = 13, x = 6.5 = 13/2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-math-u00-s04-mastery-equivalent",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "FOIL: 2x*x = 2x^2, 2x*4 = 8x, -1*x = -x, -1*4 = -4, so 2x^2 + 7x - 4. Choice 1 gets the middle term wrong (9x), choice 2 gets the constant's sign wrong, and choice 0 drops the middle term."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Distribute: 2x*x = 2x^2, 2x*4 = 8x, -1*x = -x, -1*4 = -4. Combine 8x - x = 7x, so the product is 2x^2 + 7x - 4. Most tempting wrong choice is 2x^2 + 9x - 4, which comes from adding 8x + x instead of 8x - x (dropping the minus on the -1). 2x^2 - 4 multiplies only the firsts and lasts and skips the middle terms; 2x^2 + 7x + 4 gets the middle right but loses the sign of (-1)(4)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-math-u00-s04-mastery-solution-count",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Discriminant = (-6)^2 - 4(1)(10) = 36 - 40 = -4 < 0, so there are 0 real solutions (the parabola's vertex is at (3, 1), above the x-axis)."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Discriminant 36 - 40 = -4 < 0, so 0 real solutions."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-math-u00-s04-mastery-curve-line",
+      "key": [
+        "6"
+      ],
+      "solver_a": {
+        "answer": "6",
+        "work": "x^2 = 2x + 24 gives x^2 - 2x - 24 = 0, which factors as (x - 6)(x + 4) = 0, so x = 6 or -4. The greater is 6."
+      },
+      "solver_b": {
+        "answer": "6",
+        "work": "x^2 = 2x + 24 -> (x-6)(x+4) = 0; greater x is 6."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-math-u00-s04-mastery-desmos-decimal",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "x = -1/3. You can enter -1/3, -.3333 or -0.333. -0.33, -.33 and -0.3 are too short, so of the choices only -1/3 gets credit."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "x = -1/3 exactly; -0.33, -.33, -0.3 are too short; -1/3 is credited (as would -.3333 or -0.333)."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
