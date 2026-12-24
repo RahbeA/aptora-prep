@@ -85,24 +85,24 @@
     {
       "kind": "worked",
       "label": "Worked example",
-      "title": "Will it sink?",
+      "title": "Float or sink?",
       "setup": {
         "lines": [
-          "A rock has a mass of 60 g and a volume of 20 mL. Will it sink in water?"
+          "A block has a mass of 90 g and a volume of 120 cm³. Will it float in water?"
         ]
       },
       "steps": [
         {
           "t": "Density = mass ÷ volume.",
-          "m": "60 ÷ 20 = 3 g/mL"
+          "m": "90 ÷ 120 = 0.75 g/cm³"
         },
         {
           "t": "Compare with water.",
-          "m": "3 g/mL is more than 1 g/mL"
+          "m": "0.75 g/cm³ is less than 1 g/cm³"
         },
         {
           "t": "Answer.",
-          "m": "It sinks"
+          "m": "It floats"
         }
       ]
     },
@@ -113,12 +113,11 @@
       "setup": {
         "lines": [
           "(This passage describes a made-up study written for practice. The people and results are invented.)",
-          "A student heated ice from minus 20°C and recorded the temperature every minute.",
-          "Minutes 0 to 2: rose from minus 20°C to 0°C",
-          "Minutes 2 to 8: stayed at 0°C",
-          "Minutes 8 to 18: rose from 0°C to 100°C",
-          "Minutes 18 to 30: stayed at 100°C",
-          "Question: What was happening from minute 2 to 8, and from minute 18 to 30?"
+          "A student slowly heated a pure solid and recorded its temperature every minute.",
+          "Minutes 0 to 3: rose from 20°C to 54°C",
+          "Minutes 3 to 9: stayed at 54°C",
+          "Minutes 9 to 14: rose from 54°C to 80°C",
+          "Question: What is the substance's melting point, and what was happening from minute 3 to minute 9?"
         ]
       },
       "steps": [
@@ -127,16 +126,16 @@
           "m": "The heat goes into changing state, not raising the temperature"
         },
         {
-          "t": "0°C is water's melting point.",
-          "m": "Minutes 2 to 8: the ice was melting"
+          "t": "The first flat part comes right after the solid warms up.",
+          "m": "The solid is melting"
         },
         {
-          "t": "100°C is water's boiling point at sea level.",
-          "m": "Minutes 18 to 30: the water was boiling"
+          "t": "A pure substance melts at one temperature.",
+          "m": "The flat part sits at the melting point"
         },
         {
-          "t": "Trap to skip.",
-          "m": "The heater didn't turn off; the flat parts are phase changes"
+          "t": "Answer.",
+          "m": "Melting point 54°C; from minute 3 to 9 the solid was melting"
         }
       ]
     },
@@ -157,7 +156,7 @@
     {
       "kind": "check",
       "label": "Knowledge check",
-      "question": "act-sci-u04-s05-check-density"
+      "question": "act-sci-u04-s05-check-liquid-mass"
     },
     {
       "kind": "check",
@@ -193,7 +192,7 @@
             {
               "t": "Float or sink",
               "d": "compare densities, not masses",
-              "ex": "60 g in 20 mL = 3 g/mL: sinks"
+              "ex": "90 g in 120 cm³ = 0.75 g/cm³: floats"
             },
             {
               "t": "Phase changes",
@@ -221,14 +220,14 @@
       "skill_id": "ACT-SCI-U04-S05",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u04-s05-check-density",
+      "slug": "act-sci-u04-s05-check-liquid-mass",
       "kind": "spr",
-      "difficulty": 1,
-      "est_seconds": 30,
-      "prompt": "A 12 g object has a volume of 4 cm³. What is its density in g/cm³?",
-      "explanation": "Density = mass ÷ volume = 12 ÷ 4 = 3 g/cm³.",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "A liquid has a density of 0.8 g/mL. What is the mass, in grams, of 250 mL of this liquid?",
+      "explanation": "Density = mass ÷ volume, so mass = density × volume = 0.8 × 250 = 200 g.",
       "spr_answers": [
-        "3"
+        "200"
       ]
     },
     {
@@ -332,58 +331,58 @@
       "skill_id": "ACT-SCI-U04-S05",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u04-s05-mastery-samples",
+      "slug": "act-sci-u04-s05-mastery-pellets",
       "kind": "mcq",
       "difficulty": 4,
       "est_seconds": 55,
-      "prompt": "Which samples will float in water?",
-      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nA student measured the mass and volume of four solid samples.",
+      "prompt": "A recycling lab sorts plastic pellets by dropping them into water. Which pellets will float?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nA technician measured the total mass and volume of a sample of each of four kinds of plastic pellet.",
       "table": {
         "headers": [
-          "Sample",
+          "Pellet",
           "Mass (g)",
           "Volume (cm³)"
         ],
         "rows": [
           [
-            "W",
-            "60",
-            "80"
+            "1",
+            "23",
+            "25"
           ],
           [
-            "X",
-            "27",
+            "2",
+            "13.8",
             "10"
           ],
           [
-            "Y",
-            "24",
-            "30"
+            "3",
+            "57",
+            "60"
           ],
           [
-            "Z",
-            "16",
-            "8"
+            "4",
+            "10.5",
+            "10"
           ]
         ]
       },
-      "explanation": "Densities: W 60 ÷ 80 = 0.75, X 27 ÷ 10 = 2.7, Y 24 ÷ 30 = 0.8, Z 16 ÷ 8 = 2.0 g/cm³. Only W and Y are less dense than water.",
+      "explanation": "Densities: Pellet 1 is 23 ÷ 25 = 0.92, Pellet 2 is 13.8 ÷ 10 = 1.38, Pellet 3 is 57 ÷ 60 = 0.95, Pellet 4 is 10.5 ÷ 10 = 1.05 g/cm³. Only Pellets 1 and 3 are less dense than water, even though they have the largest masses.",
       "choices": [
-        "W only",
-        "Y and Z",
-        "W and Y",
-        "X and Z"
+        "Pellet 1 only",
+        "Pellets 2 and 4",
+        "Pellets 1 and 3",
+        "Pellets 3 and 4"
       ],
       "answer": 2,
       "trap_codes": {
         "0": "partial_data",
         "1": "science_misconception",
-        "3": "opposite_effect"
+        "3": "misread_data"
       },
       "feedback": {
-        "0": "Y's density is 24 ÷ 30 = 0.8 g/cm³, so Y floats too.",
-        "1": "Y and Z have the smallest masses, but Z's density is 2.0 g/cm³.",
-        "3": "X (2.7) and Z (2.0) are the densest samples; they sink."
+        "0": "Pellet 3's density is 57 ÷ 60 = 0.95 g/cm³, so it floats too.",
+        "1": "Pellets 2 and 4 have the smallest masses, but their densities (1.38 and 1.05 g/cm³) are above water's.",
+        "3": "Pellet 4's density is 10.5 ÷ 10 = 1.05 g/cm³, a little more than water's, so it sinks."
       }
     },
     {

@@ -4,20 +4,20 @@
  "lesson_slug": "act-sci-matter-density-and-solutions",
  "questions": [
   {
-   "slug": "act-sci-u04-s05-check-density",
+   "slug": "act-sci-u04-s05-check-liquid-mass",
    "key": [
-    "3"
+    "200"
    ],
    "solver_a": {
-    "answer": "3",
-    "work": "Density = 12 g / 4 cm³ = 3 g/cm³."
+    "answer": "200",
+    "work": "Mass equals density times volume, so 0.8 g/mL x 250 mL = 200 g. Dividing instead (250 / 0.8 = 312.5) would give more mass than milliliters, which can't be right for a liquid less dense than 1 g/mL."
    },
    "solver_b": {
-    "answer": "3",
-    "work": "12 g / 4 cm^3 = 3 g/cm^3."
+    "answer": "200",
+    "work": "mass = density x volume = 0.8 g/mL x 250 mL = 200 g."
    },
    "agree": true,
-   "notes": ""
+   "notes": "New or reworded after review; solved blind by two fresh solvers (C and D)."
   },
   {
    "slug": "act-sci-u04-s05-check-phase-match",
@@ -88,10 +88,10 @@
    },
    "solver_b": {
     "answer": 2,
-    "work": "The dissolved substance (sugar) is the solute; water is the solvent."
+    "work": "The substance that gets dissolved is the solute, and in sugar water that is the sugar. The water does the dissolving, so it is the solvent (choice 0), and the whole mixture is the solution (choice 1)."
    },
    "agree": true,
-   "notes": "Identical one-line work from two separate solver agents, each solving blind; a short computation or definition, so both wrote the same sentence."
+   "notes": "Re-solved after review by a fresh independent solver, because the earlier second solve matched solver A word for word."
   },
   {
    "slug": "act-sci-u04-s05-mastery-wax",
@@ -108,18 +108,18 @@
    "notes": ""
   },
   {
-   "slug": "act-sci-u04-s05-mastery-samples",
+   "slug": "act-sci-u04-s05-mastery-pellets",
    "key": 2,
    "solver_a": {
     "answer": 2,
-    "work": "Densities: W 0.75, X 2.7, Y 0.8, Z 2.0; only W and Y are below 1 g/cm³."
+    "work": "Density is mass divided by volume: pellet 1 is 0.92, pellet 2 is 1.38, pellet 3 is 0.95 and pellet 4 is 1.05 g/cm3, and only those under water's 1.0 g/cm3 float, so pellets 1 and 3. Choice 1 picks the two pellets with the most mass per volume, which are the ones that sink, and choice 3 wrongly includes pellet 4, which is just over 1.0."
    },
    "solver_b": {
     "answer": 2,
-    "work": "Densities W 0.75, X 2.7, Y 0.8, Z 2.0 g/cm^3; W and Y are below 1 and float."
+    "work": "Densities: pellet 1 = 23/25 = 0.92, pellet 2 = 13.8/10 = 1.38, pellet 3 = 57/60 = 0.95, pellet 4 = 10.5/10 = 1.05 g/cm^3. Only pellets 1 and 3 are less dense than water (1.00 g/cm^3), so they float."
    },
    "agree": true,
-   "notes": ""
+   "notes": "New or reworded after review; solved blind by two fresh solvers (C and D)."
   },
   {
    "slug": "act-sci-u04-s05-mastery-oxygen",
@@ -130,10 +130,10 @@
    },
    "solver_b": {
     "answer": 2,
-    "work": "Gas solubility in water decreases as temperature rises."
+    "work": "Gases dissolve less in warmer water, because faster-moving gas molecules escape the liquid more easily, so the oxygen the tank can hold goes down. Choice 0 wrongly applies the rule for most solids (like sugar) to gases, and choice 3 gets the effect of faster particles backward."
    },
    "agree": true,
-   "notes": "Identical one-line work from two separate solver agents, each solving blind; a short computation or definition, so both wrote the same sentence."
+   "notes": "Re-solved after review by a fresh independent solver, because the earlier second solve matched solver A word for word."
   },
   {
    "slug": "act-sci-u04-s05-mastery-chemical",
