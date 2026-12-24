@@ -780,10 +780,10 @@ class PayRound7Tests(Base):
         self.hook(self.checkout_event(req))  # just paid: the row has sub_1, status still empty
         real = cancel._stop
 
-        def stop(user):
+        def stop(user, seen=None):
             # customer.subscription.created lands mid-_stop (the account is already closed).
             self.assertEqual(self.hook(paid_event(self.user, self.parent, req)).json()["result"], "canceled")
-            return real(user)
+            return real(user, seen)
 
         mail.outbox.clear()
         with self.captureOnCommitCallbacks(execute=True), mock.patch.object(cancel, "_stop", stop):
@@ -833,8 +833,8 @@ class PayRound7Tests(Base):
         self.hook(self.checkout_event(req))
         real = cancel._stop
 
-        def stop(user):
-            out = real(user)  # canceled on Stripe; the event for it lands before the closure flags it
+        def stop(user, seen=None):
+            out = real(user, seen)  # canceled on Stripe; the event for it lands before the closure flags it
             self.assertEqual(self.hook(paid_event(self.user, self.parent, req)).json()["result"], "ignored")
             return out
 
@@ -932,8 +932,8 @@ class StripeErrorAfterCancelTests(Base):
 
         real = cancel._stop
 
-        def stop(user):
-            real(user)  # canceled on Stripe ...
+        def stop(user, seen=None):
+            real(user, seen)  # canceled on Stripe ...
             raise RuntimeError("then something unexpected")  # ... and the closure's records roll back
 
         with mock.patch.object(cancel, "_stop", stop):
@@ -982,3 +982,70 @@ class StripeErrorAfterCancelTests(Base):
         self.close_under_13()
         self.assertEqual(payer_notice(self.user.pk, False), CLOSED_PAYER_NOTICE)  # a closed child is never contacted
         self.assertNotIn("contact the payer", CLOSED_PAYER_NOTICE)
+
+
+@override_settings(SITE_URL="https://example.test")
+class RefundNoticeFollowupTests(Base):
+    """After #147: no-payer orphans of a closed child, a cut-off error body, and what cancel_failed lists."""
+
+    customer_on_row = False
+    close_under_13 = PayRound4Tests.close_under_13
+
+    def test_a_cut_off_error_body_is_still_a_stripe_error_with_its_status(self):
+        import http.client
+        import io
+        import urllib.error
+
+        class Body(io.RawIOBase):
+            def read(self, *a):
+                raise http.client.IncompleteRead(b"{")
+
+        err = urllib.error.HTTPError("https://api.stripe.com/v1/x", 500, "Server Error", {}, Body())
+        with mock.patch("urllib.request.urlopen", side_effect=err):
+            with self.assertRaises(stripe_api.StripeError) as caught:
+                REAL_STRIPE_CALL("GET", "subscriptions/sub_1")
+        self.assertEqual((caught.exception.status, caught.exception.code), (500, ""))
+
+    def test_a_no_payer_orphan_of_a_closed_child_says_dont_contact(self):
+        from ops.models import AuditEvent
+
+        from .webhooks import CLOSED_PAYER_NOTICE
+
+        Subscription.objects.update_or_create(user=self.user, defaults={"stripe_customer_id": "cus_1"})
+        self.close_under_13()
+        ev = sub_event(self.user, kind="customer.subscription.created", eid="evt_orphan", customer="cus_1")
+        type(self.user).objects.filter(pk=self.user.pk).delete()  # then deleted (the purge): its report stays
+        mail.outbox.clear()
+        with self.captureOnCommitCallbacks(execute=True):
+            self.assertEqual(self.hook(ev).json()["result"], "canceled")
+        orphan = AuditEvent.objects.get(action="billing.orphan_canceled")
+        self.assertEqual((orphan.after["needs_refund"], orphan.after["notice"]), (True, CLOSED_PAYER_NOTICE))
+        self.assertIn("deleted", CLOSED_PAYER_NOTICE)
+        self.assertEqual(mail.outbox, [])
+
+    def test_cancel_failed_lists_what_stripe_showed_and_leaves_out_what_had_already_ended(self):
+        from ops.models import AuditEvent
+
+        from . import cancel
+        from .cancel import CANCEL_FAILED_NOTE
+        from .models import EndedSubscription
+
+        Subscription.objects.update_or_create(user=self.user, defaults={
+            "stripe_customer_id": "cus_s", "stripe_subscription_id": "sub_1", "status": "active",
+            "current_period_end": timezone.now() + timedelta(days=12)})
+        # Stripe lists one more live subscription on the customer, and one that ended before the closure.
+        self.stripe.subs = {"sub_c": "active", "sub_old": "active"}
+        EndedSubscription.objects.create(stripe_subscription_id="sub_old")
+        real = cancel._stop
+
+        def stop(user, seen=None):
+            real(user, seen)
+            raise RuntimeError("after the cancels")
+
+        with mock.patch.object(cancel, "_stop", stop):
+            self.close_under_13()
+        failed = AuditEvent.objects.get(action="billing.cancel_failed")
+        self.assertEqual(failed.after["subscriptions"], ["sub_1", "sub_c"])
+        self.assertTrue(failed.after["needs_refund"])
+        self.assertEqual(failed.after["note"], CANCEL_FAILED_NOTE)
+        self.assertIn("supersedes", CANCEL_FAILED_NOTE)
