@@ -1,7 +1,8 @@
 """Flag spec text that copies the repo's existing question content (practice forms, diagnostics, banks).
 
 Two scans of every file under content/videos/specs/ (or the paths given, such as draft lesson JSON) against
-backend/learning/content, leaving out Lane 5's own drafts in backend/learning/content/course_drafts:
+backend/learning/content, leaving out our own new content: Lane 5's drafts in backend/learning/content/course_drafts
+and the SAT practice forms in backend/learning/content/sat/forms (--deep also scans the forms themselves):
   1. Math: each equation, inequality or expression (and each side of one) that also appears in the corpus,
      after normalizing spaces, minus signs, superscripts (x² = x^2) and sqrt. Words in a sentence split the math
      runs, so "Solve 3(x - 4) = 2x + 5." still yields 3(x-4)=2x+5.
@@ -27,6 +28,8 @@ REPO = Path(__file__).resolve().parents[2]
 CORPUS = REPO / "backend/learning/content"
 SPECS = REPO / "content/videos/specs"
 DRAFTS = CORPUS / "course_drafts"  # our own new lessons: scanned, never the corpus
+SAT_FORMS = CORPUS / "sat/forms"  # our own SAT practice forms: scanned with --deep, never the corpus
+OWN = (DRAFTS, SAT_FORMS)
 REVIEWED = Path(__file__).resolve().parent / "originality_reviewed.csv"
 N = 8
 # 8-grams made only of these stock words are test wording, not content
@@ -96,6 +99,10 @@ def norm_math(s):
 ID_KEYS = frozenset("""trap_codes trap code kind test_format status slug lesson_slug question id item chapter
 diagnostic template engine skill skills skill_id skill_ids secondary_skill_ids unit_id video_id videos
 interactives behaviors""".split())
+# In the SAT forms, module titles and directions and passage genres and sources are the same boilerplate on
+# every form (as in SAT-DX1), not question content; they are left out of the scan. `passage` is always an ID.
+FORM_BOILERPLATE = frozenset("title directions genre source".split())
+FORM_SKIP = ID_KEYS | {"passage"}
 CHOICE = re.compile(r"\d+")
 TOKEN = re.compile(r"[\w.:-]{1,80}")  # one ID, slug or code: no spaces
 
@@ -115,6 +122,15 @@ def _is_ids(v):
     return _is_token(v)
 
 
+def drop_keys(o, keys):
+    """A copy of parsed JSON without the given keys, at any depth."""
+    if isinstance(o, dict):
+        return {k: drop_keys(v, keys) for k, v in o.items() if k not in keys}
+    if isinstance(o, list):
+        return [drop_keys(v, keys) for v in o]
+    return o
+
+
 def json_strings(o, skip=ID_KEYS):
     """The text a reader sees in a JSON file: string values only, no field names, IDs or trap-code maps."""
     if isinstance(o, dict):
@@ -132,7 +148,7 @@ def corpus_text():
     """Every string in the content folder's JSON and Python files, one per line."""
     parts = []
     for f in sorted(CORPUS.rglob("*")):
-        if DRAFTS in f.parents:
+        if any(d in f.parents for d in OWN):
             continue
         if f.suffix == ".json":
             try:
@@ -381,7 +397,11 @@ def scan(paths, deep=False):
         name = Path(p).name
         text = Path(p).read_text(encoding="utf-8")
         if name.endswith(".json"):
-            text = "\n".join(json_strings(json.loads(text)))
+            data = json.loads(text)
+            if SAT_FORMS in Path(p).resolve().parents:
+                text = "\n".join(json_strings(drop_keys(data, FORM_BOILERPLATE), FORM_SKIP))
+            else:
+                text = "\n".join(json_strings(data))
         exact = {e for e in equations(text) if in_corpus(e, c_math)}
         hits += [(name, "math", e) for e in sorted(exact)]
         if deep:
@@ -408,7 +428,7 @@ def main(argv=None):
                     help="also match equations with reordered terms, swapped sides or renamed variables")
     a = ap.parse_args(argv)
     paths = []
-    for p in a.paths or [str(SPECS)]:
+    for p in a.paths or [str(SPECS), *([str(SAT_FORMS)] if a.deep else [])]:
         q = Path(p)
         if q.is_dir():
             paths += sorted(str(f) for f in q.rglob("*") if f.suffix in (".md", ".json") and f.is_file() and f.name != "README.md")
