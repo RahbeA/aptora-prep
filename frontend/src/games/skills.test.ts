@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { GAME_DEFS } from "../content/games.ts";
+import { BOSS_UNIT_QUESTIONS } from "./bossBank.ts";
 import { bossPool, bossUnit, bossUnits, MIN_POOL } from "./bossUnits.ts";
 import { BOAT_QUESTIONS, BOSS_FINAL, BOSS_QUESTIONS, KART_QUESTIONS, KART_SHORTCUTS, TOWER_QUESTIONS } from "./content.ts";
 import { BEAT_ACE, GRAMMAR_RIGHT, GRAMMAR_WRONG, grammarPairs, SPRINT, TRAP_HUNT } from "./quick.ts";
@@ -94,7 +95,7 @@ test("A or B is grammar: one correct and one incorrect sentence, copied word for
 });
 
 test("Boss Level unit review only uses that unit's skills", () => {
-  assert.deepEqual(bossUnits(), ["BOTH-MATH-U01", "BOTH-MATH-U04"]);
+  assert.ok(bossUnits().includes("BOTH-MATH-U01") && bossUnits().includes("BOTH-MATH-U04"));
   const u = bossUnit("BOTH-MATH-U01")!;
   assert.ok(u.questions.length + 1 >= MIN_POOL);
   for (const q of [...u.questions, u.final]) assert.equal(SKILL_UNIT(q.skill!), "BOTH-MATH-U01", q.text);
@@ -106,7 +107,40 @@ test("Boss Level unit review only uses that unit's skills", () => {
   // With the Unicode minus counted, the banks have enough distribution questions for a U04 review.
   assert.ok(bossPool().filter((q) => SKILL_UNIT(q.skill!) === "BOTH-MATH-U04").length >= MIN_POOL);
   const u4 = bossUnit("BOTH-MATH-U04")!;
-  for (const q of [...u4.questions, u4.final]) assert.equal(q.skill, SKILL.distribute, q.text);
+  for (const q of [...u4.questions, u4.final]) assert.equal(SKILL_UNIT(q.skill!), "BOTH-MATH-U04", q.text);
+});
+
+/** ACT and BOTH English, Math and Reading content units: everything but strategy (U00), test strategy (U90), test week (U99) and Science. */
+const REVIEW_UNITS = [...new Set(csv(repo("content/course-map/course-map.csv"))
+  .filter((r) => (r.test === "ACT" || r.test === "BOTH") && ["ENG", "MATH", "READ"].includes(r.section) && !/-U(00|90|99)$/.test(r.unit_id))
+  .map((r) => r.unit_id))];
+
+test("every ACT and BOTH content unit has a Boss Level review with at least 8 distinct questions", () => {
+  assert.equal(REVIEW_UNITS.length, 34);
+  assert.deepEqual(bossUnits(), REVIEW_UNITS, "in course-map order, and nothing else");
+  for (const unit of REVIEW_UNITS) {
+    const b = bossUnit(unit)!;
+    assert.ok(b, unit);
+    const all = [...b.questions, b.final];
+    assert.ok(all.length >= 8, `${unit} has ${all.length}`);
+    assert.equal(new Set(all.map((q) => q.text)).size, all.length, `${unit} repeats a question`);
+    for (const q of all) assert.equal(SKILL_UNIT(q.skill!), unit, q.text);
+    if (unit !== "BOTH-MATH-U01") assert.ok(b.end && !/minus/i.test(b.end.won + b.end.lost), `${unit} needs its own end lines`);
+  }
+});
+
+test("Boss Level bank items are well formed", () => {
+  const texts = new Set<string>();
+  for (const q of BOSS_UNIT_QUESTIONS) {
+    assert.ok(q.text.endsWith("?"), q.text);
+    assert.ok(!texts.has(q.text), `repeated: ${q.text}`);
+    texts.add(q.text);
+    assert.equal(q.options.length, 4, q.text);
+    assert.equal(new Set(q.options).size, 4, q.text);
+    assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4, q.text);
+    assert.ok(q.why.length > 0, q.text);
+    if (!q.skill!.startsWith("BOTH-ENG-U03-S06")) assert.doesNotMatch(q.text + q.options.join("") + q.why, /[\u2013\u2014]/, q.text);
+  }
 });
 
 test("the same equation gets the same skill in every game", () => {

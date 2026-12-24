@@ -48,7 +48,7 @@ SKILL_AREAS = {
     "cancel-out": "Systems of equations",  # BOTH-MATH-U03-S01
     "tower-defense": "Linear equations",
     "boat-race": "Linear equations",
-    "boss-level": "Linear equations",  # also no-solution equations (U01-S02)
+    "boss-level": "Unit reviews",  # one review per English, Math and Reading unit (games/bossUnits.ts, bossBank.ts)
     "speed-sprint": "Linear equations",
     "trap-hunter": "Linear equation traps",
 }
