@@ -1,0 +1,514 @@
+{
+  "slug": "act-sci-conflicting-viewpoints-understanding-each-model",
+  "title": "Conflicting viewpoints: understanding each model",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U03",
+  "skill_ids": [
+    "ACT-SCI-U03-S03"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-viewpoints-compare"
+  ],
+  "videos": [
+    "ACT-SCI-U03-S03-EXP-01",
+    "ACT-SCI-U03-S03-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Right idea, wrong scientist.",
+      "code": "wrong_viewpoint",
+      "body": "In a conflicting viewpoints passage, many wrong answers are real claims from the passage. They just belong to a different viewpoint than the one the question names.",
+      "wrong": [
+        {
+          "m": "Q: According to Botanist 2, why do the leaves fold?"
+        },
+        {
+          "m": "Pick: to cut water loss",
+          "note": "that's Botanist 1's reason"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Go to Botanist 2's paragraph and its label."
+        },
+        {
+          "m": "Botanist 2: to block strong light"
+        }
+      ],
+      "fix": [
+        "Circle the viewpoint the question names",
+        "Check each choice against that paragraph only",
+        {
+          "t": "Label each view first",
+          "d": "a few words each, before the questions"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Know each model on its own terms.",
+      "body": [
+        "Each viewpoint (a hypothesis, model, scientist or student) is a full explanation. To understand one, find three things:",
+        "**The claim:** what it says causes or explains the event.",
+        "**The evidence:** the facts or observations it uses.",
+        "**The predictions:** what it says should happen in a new case.",
+        "Questions like \"According to Hypothesis 2...\" or \"Scientist 1 would most likely say...\" are answered from that viewpoint alone, even if you think it's wrong."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "The question asks",
+            "Where to look"
+          ],
+          "rows": [
+            [
+              "According to Scientist 1...",
+              "Scientist 1's paragraph only"
+            ],
+            [
+              "Which scientist says X?",
+              "each label; find the one with X"
+            ],
+            [
+              "Scientist 2 assumes that...",
+              "an idea Scientist 2 needs, even if it isn't said outright"
+            ]
+          ]
+        }
+      },
+      "aside": "**Answer inside the model.** Your own opinion of who is right never decides the answer."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Conflicting viewpoints: understanding each model",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U03-S03-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Each viewpoint is a full explanation: a claim, its evidence, and its predictions.",
+        "Label each viewpoint's claim in a few words.",
+        "Answer \"according to\" questions from that viewpoint alone.",
+        "An assumption is an idea the viewpoint needs, even if it isn't stated.",
+        "Your own opinion never decides the answer."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Who said what?",
+      "setup": {
+        "lines": [
+          "(This passage describes a made-up study written for practice. The people and results are invented.)",
+          "Why do some songbirds in cities sing at night?",
+          "Student 1: Daytime traffic noise drowns out their songs, so they sing when it's quiet.",
+          "Student 2: Streetlights make the birds act as if it's still daytime.",
+          "Question: According to Student 2, what causes the night singing?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Label each view.",
+          "m": "S1: noise. S2: light."
+        },
+        {
+          "t": "Which view does the question name?",
+          "m": "Student 2"
+        },
+        {
+          "t": "Student 2's cause.",
+          "m": "Light from streetlights"
+        },
+        {
+          "t": "Trap to skip.",
+          "m": "\"Traffic noise\" is Student 1's cause"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Run each model on a new case.",
+      "setup": {
+        "lines": [
+          "(This passage describes a made-up study written for practice. The people and results are invented.)",
+          "Sandmint leaves fold at midday.",
+          "Botanist 1: folding cuts water loss in hot, dry air.",
+          "Botanist 2: folding blocks strong light. Shaded plants shouldn't fold.",
+          "Botanist 3: folding keeps leaf-eating beetles from landing.",
+          "Question: Which botanist would expect sandmint under a shade cloth, in hot, dry air with beetles nearby, to keep its leaves open?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the new conditions.",
+          "m": "Shade, but still hot, dry, and with beetles"
+        },
+        {
+          "t": "Botanist 1: hot, dry air causes folding.",
+          "m": "Still folds"
+        },
+        {
+          "t": "Botanist 3: beetles cause folding, and they're still there.",
+          "m": "Still folds"
+        },
+        {
+          "t": "Botanist 2: strong light causes folding, and the shade removes it.",
+          "m": "Leaves stay open"
+        },
+        {
+          "t": "Answer.",
+          "m": "Botanist 2"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Understanding each viewpoint: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U03-S03-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: two students explain why a pond's frogs call louder on some nights.",
+        "Label each claim in a few words before reading the questions.",
+        "For an \"according to Student 1\" question, check only Student 1's paragraph.",
+        "Cross out choices that are true for the other student."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u03-s03-check-who-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u03-s03-check-stream"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u03-s03-check-claim-tap"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Conflicting viewpoints: understanding each model check",
+      "skills": [
+        "ACT-SCI-U03-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Understanding each viewpoint",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Claim",
+              "d": "what the viewpoint says causes the event"
+            },
+            {
+              "t": "Evidence",
+              "d": "the facts it uses"
+            },
+            {
+              "t": "Prediction",
+              "d": "what it says happens in a new case"
+            },
+            {
+              "t": "Assumption",
+              "d": "an idea it needs, stated or not"
+            },
+            {
+              "t": "\"According to...\"",
+              "d": "answer from that viewpoint only",
+              "ex": "Botanist 2: light, so shade stops folding"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s03-check-who-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each statement to the botanist who makes it.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
+      "explanation": "Edge-on to the Sun is Botanist 2 (light). Room to land is Botanist 3 (beetles). Less surface open to dry air is Botanist 1 (water loss).",
+      "data": {
+        "left": [
+          "Folding turns the leaf edge-on to the Sun.",
+          "Folding leaves less room for beetles to land.",
+          "Folding reduces the leaf surface open to dry air."
+        ],
+        "right": [
+          "Botanist 1",
+          "Botanist 2",
+          "Botanist 3",
+          "All three botanists"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "trap": "wrong_viewpoint"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s03-check-stream",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "According to Botanist 1, sandmint growing beside a stream should:",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
+      "explanation": "Botanist 1 says folding saves water, so plants with plenty of water beside a stream should fold less.",
+      "choices": [
+        "fold more than sandmint in dry ground.",
+        "stop folding when shaded by a cloth.",
+        "fold less than sandmint in dry ground.",
+        "fold less only where there are no beetles."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "opposite_effect",
+        "1": "wrong_viewpoint",
+        "3": "wrong_viewpoint"
+      },
+      "feedback": {
+        "0": "Botanist 1 says plentiful water means less need to fold, not more.",
+        "1": "That's Botanist 2's prediction.",
+        "3": "Beetles are Botanist 3's explanation."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s03-check-claim-tap",
+      "kind": "highlight",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Tap the sentence that states Botanist 3's main claim.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
+      "explanation": "The first sentence is the claim. The next two are the evidence and reasoning, and the last is a prediction.",
+      "data": {
+        "prompt": "Tap the sentence that states Botanist 3's main claim.",
+        "sentences": [
+          "Folding is a defense against leaf-eating beetles.",
+          "The beetles land on flat, open leaves, and they feed most at midday.",
+          "A folded leaf gives them less room to land.",
+          "Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland."
+        ]
+      },
+      "key": {
+        "sentences": [
+          0
+        ],
+        "trap": "wrong_viewpoint"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s03-mastery-light",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "According to Botanist 2, midday sunlight can:",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
+      "explanation": "Botanist 2 says midday sunlight can damage the light-capturing parts of the leaf.",
+      "choices": [
+        "make water evaporate faster from the leaf's pores.",
+        "damage the parts of a leaf that capture light.",
+        "draw leaf-eating beetles to open leaves.",
+        "make the leaves grow larger."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_viewpoint",
+        "2": "wrong_viewpoint",
+        "3": "claim_beyond_data"
+      },
+      "feedback": {
+        "0": "Water loss is Botanist 1's idea.",
+        "2": "Beetles are Botanist 3's idea.",
+        "3": "No botanist says sunlight makes leaves grow larger."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s03-mastery-evidence",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Which observation does Botanist 3 use to support the beetle explanation?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
+      "explanation": "Botanist 3 points out that the beetles feed most at midday, when the leaves fold.",
+      "choices": [
+        "Water evaporates from pores on the underside of each leaf.",
+        "A folded leaf turns edge-on to the Sun.",
+        "Sandmint beside a stream folds less.",
+        "The beetles feed most at midday."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_viewpoint",
+        "1": "wrong_viewpoint",
+        "2": "wrong_viewpoint"
+      },
+      "feedback": {
+        "0": "That's Botanist 1's evidence.",
+        "1": "That's Botanist 2's reasoning.",
+        "2": "That's Botanist 1's prediction."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s03-mastery-assume",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Botanist 1's explanation assumes that:",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
+      "explanation": "If folding didn't reduce water loss, Botanist 1's explanation would fall apart. So the explanation needs that idea.",
+      "choices": [
+        "a folded leaf loses less water than an open leaf in the same conditions.",
+        "sunlight harms the parts of a leaf that capture light.",
+        "no beetle can land on a folded leaf.",
+        "sandmint beside a stream folds more than sandmint in dry ground."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_viewpoint",
+        "2": "claim_beyond_data",
+        "3": "opposite_effect"
+      },
+      "feedback": {
+        "1": "That's Botanist 2's idea.",
+        "2": "Even Botanist 3 says only that folding leaves less room to land.",
+        "3": "Botanist 1 predicts the opposite: less folding beside a stream."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s03-mastery-island",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Sandmint from an island with no leaf-eating beetles folds just as much as sandmint from the mainland. This finding weakens the explanation of:",
+      "secondary_skill_ids": [
+        "ACT-SCI-U03-S02"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
+      "explanation": "Botanist 3 predicted less folding where there are no beetles. Equal folding goes against that prediction only.",
+      "choices": [
+        "Botanist 1 only.",
+        "Botanist 2 only.",
+        "Botanist 3 only.",
+        "all three botanists."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_viewpoint",
+        "1": "wrong_viewpoint",
+        "3": "claim_beyond_data"
+      },
+      "feedback": {
+        "0": "Botanist 1's water loss idea says nothing about beetles.",
+        "1": "Botanist 2's light idea says nothing about beetles.",
+        "3": "Only one explanation depends on beetles."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S03",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s03-mastery-common",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which statement is consistent with all three botanists' explanations?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U03-S04"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe leaves of the sandmint, a desert shrub, fold along their middle vein around midday and open again in the late afternoon. Three botanists explain why.\n\nBotanist 1: Folding cuts water loss. Water evaporates from tiny pores on the underside of each leaf. A folded leaf has less surface exposed to hot, dry air, so the plant loses less water. Sandmint growing beside a stream, where water is plentiful, should fold less.\n\nBotanist 2: Folding protects the leaf from strong light. Midday sunlight can damage the parts of a leaf that capture light. A folded leaf turns its surface edge-on to the Sun. Shading a plant with a cloth should stop the folding, even in hot, dry air.\n\nBotanist 3: Folding is a defense against leaf-eating beetles. The beetles land on flat, open leaves, and they feed most at midday. A folded leaf gives them less room to land. Sandmint from an island with no leaf-eating beetles should fold less than sandmint from the mainland.",
+      "explanation": "Each botanist gives a different benefit (saving water, blocking light, stopping beetles), but all three say folding helps the plant.",
+      "choices": [
+        "Folding is caused by beetles landing on the leaves.",
+        "Folding protects the leaf from strong light.",
+        "Folding helps the sandmint plant in some way.",
+        "Folding has no effect on how much water a leaf loses."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_viewpoint",
+        "1": "wrong_viewpoint",
+        "3": "claim_beyond_data"
+      },
+      "feedback": {
+        "0": "That's Botanist 3 only.",
+        "1": "That's Botanist 2 only.",
+        "3": "Botanist 1 says folding cuts water loss, so this goes against Botanist 1."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Three parts of a viewpoint?",
+      "back": "Claim, evidence and predictions"
+    },
+    {
+      "front": "How do you answer \"According to Scientist 2\"?",
+      "back": "From Scientist 2's paragraph only"
+    },
+    {
+      "front": "What is an assumption?",
+      "back": "An idea the viewpoint needs, even if it isn't stated"
+    },
+    {
+      "front": "Most common wrong answer?",
+      "back": "A real idea from a different viewpoint"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+ "unit_id": "ACT-SCI-U03",
+ "skill_id": "ACT-SCI-U03-S05",
+ "lesson_slug": "act-sci-predictions-and-hypotheses-from-models",
+ "questions": [
+  {
+   "slug": "act-sci-u03-s05-check-model-a",
+   "key": [
+    "150"
+   ],
+   "solver_a": {
+    "answer": "150",
+    "work": "0.6 x 250 = 150 cm."
+   },
+   "solver_b": {
+    "answer": "150",
+    "work": "0.6 x 250 = 150 cm."
+   },
+   "agree": true,
+   "notes": "Identical one-line work from two separate solver agents, each solving blind; a short computation or definition, so both wrote the same sentence."
+  },
+  {
+   "slug": "act-sci-u03-s05-check-test-result",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "61 cm is close to Model A's 60 cm and far from Model B's 80 cm."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "61 is close to Model A's 60 and far from Model B's 80."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s05-check-test-order",
+   "key": {
+    "order": [
+     1,
+     0,
+     3,
+     2
+    ]
+   },
+   "solver_a": {
+    "answer": {
+     "order": [
+      1,
+      0,
+      3,
+      2
+     ]
+    },
+    "work": "Write the equations, pick a height where they differ, drop and measure, then compare."
+   },
+   "solver_b": {
+    "answer": {
+     "order": [
+      1,
+      0,
+      3,
+      2
+     ]
+    },
+    "work": "Write equations, choose a discriminating height, drop and measure, compare."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s05-mastery-cold-dark",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "A 45-day cold period satisfies Hypothesis 1; no light means Hypothesis 2 predicts no sprouting."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "45 cold days meets H1; zero light fails H2."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s05-mastery-both-predict",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "35 cold days meets Hypothesis 1 and 15 hours of light meets Hypothesis 2."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "35 cold days meets H1 and 15 h light meets H2."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s05-mastery-best-test",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "Separating the cold-only and light-only treatments makes the two hypotheses predict different outcomes for each group."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Each group satisfies only one hypothesis, so results discriminate."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s05-mastery-light-result",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Sprouting with light and no cold fits Hypothesis 2 and contradicts Hypothesis 1."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "No cold period fails H1; 20 h light meets H2."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s05-mastery-days",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "3 hours x 4 days = 12 hours."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "12 h / 3 h per day = 4 days."
+   },
+   "agree": true,
+   "notes": ""
+  }
+ ]
+}

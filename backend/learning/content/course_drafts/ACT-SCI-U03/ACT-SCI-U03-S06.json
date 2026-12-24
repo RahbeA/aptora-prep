@@ -1,0 +1,815 @@
+{
+  "slug": "act-sci-evaluating-engineering-solutions-with-evidence",
+  "title": "Evaluating engineering solutions with evidence",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U03",
+  "skill_ids": [
+    "ACT-SCI-U03-S06"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-viewpoints-compare"
+  ],
+  "videos": [
+    "ACT-SCI-U03-S06-EXP-01",
+    "ACT-SCI-U03-S06-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The best number isn't always the best design.",
+      "code": "fails_constraint",
+      "body": "Engineering questions give a goal and some limits (constraints). The trap is picking the design with the most impressive result and missing that it breaks a limit.",
+      "wrong": [
+        {
+          "m": "Goal: keep milk cold. Limit: cost under $10."
+        },
+        {
+          "m": "Pick the cooler that stays coldest",
+          "note": "it costs $14"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Cross out every design that breaks a limit."
+        },
+        {
+          "m": "Then pick the best result among the rest."
+        }
+      ],
+      "fix": [
+        "List the constraints: cost, mass, size, time, safety",
+        "Cross out designs that fail any one",
+        {
+          "t": "Then rank",
+          "d": "the designs left by the goal the question names"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Constraints first, then the goal.",
+      "body": [
+        "An engineering problem has a **goal** (what the design should do well) and **constraints** (limits it must stay within, like cost, mass or size).",
+        "**Step 1:** Cross out any design that breaks a constraint.",
+        "**Step 2:** Among the designs left, pick the one that does best on the goal the question names.",
+        "**Tradeoffs:** improving one feature often makes another worse. A thicker wall may insulate better but weigh more. The question tells you which feature matters most.",
+        "Evidence decides. A design is better only if the test data show it."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Filter",
+            "Cost",
+            "Water cleaned (%)",
+            "Under $5?"
+          ],
+          "rows": [
+            [
+              "P",
+              "$3",
+              "82",
+              "Yes"
+            ],
+            [
+              "Q",
+              "$4",
+              "91",
+              "Yes"
+            ],
+            [
+              "R",
+              "$8",
+              "98",
+              "No"
+            ]
+          ],
+          "caption": "Goal: clean the most water. Constraint: cost under $5. Best choice: Q"
+        }
+      },
+      "aside": "**Cross out first, rank second.**"
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Evaluating engineering solutions with evidence",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U03-S06-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Find the goal and the constraints in the question.",
+        "Cross out every design that breaks a constraint.",
+        "Rank the designs left by the goal.",
+        "Watch for tradeoffs: a gain in one feature can cost another.",
+        "Let the test data decide."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Strong, but too heavy.",
+      "setup": {
+        "lines": [
+          "(This passage describes a made-up study written for practice. The people and results are invented.)",
+          "Goal: a phone stand that holds the most weight. Constraint: mass under 50 g.",
+          "Stand 1: 40 g, holds 900 g",
+          "Stand 2: 65 g, holds 1,500 g",
+          "Stand 3: 45 g, holds 1,100 g",
+          "Which stand is the best choice?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Check the constraint.",
+          "m": "Stand 2 is 65 g: crossed out"
+        },
+        {
+          "t": "Compare the rest on the goal.",
+          "m": "Stand 3 holds 1,100 g; Stand 1 holds 900 g"
+        },
+        {
+          "t": "Answer.",
+          "m": "Stand 3"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two requirements, one goal.",
+      "setup": {
+        "lines": [
+          "(This passage describes a made-up study written for practice. The people and results are invented.)",
+          "Students built model towers and tested them on a shake table.",
+          "Requirements: at least 60 cm tall and cost at most $12. Goal: the least sway.",
+          "Tower W: 70 cm, $10, sway 4.0 cm",
+          "Tower X: 55 cm, $8, sway 1.5 cm",
+          "Tower Y: 65 cm, $11, sway 2.5 cm",
+          "Tower Z: 80 cm, $15, sway 2.0 cm",
+          "Which tower best meets the goal within the requirements?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "At least 60 cm tall.",
+          "m": "X is 55 cm: crossed out"
+        },
+        {
+          "t": "Cost at most $12.",
+          "m": "Z is $15: crossed out"
+        },
+        {
+          "t": "Left: W and Y. Which sways less?",
+          "m": "Y, at 2.5 cm (W sways 4.0 cm)"
+        },
+        {
+          "t": "Answer.",
+          "m": "Tower Y. X and Z sway less, but each breaks a requirement."
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Evaluating engineering solutions with evidence: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U03-S06-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: three bike helmet designs are tested for impact force and mass.",
+        "Constraint: mass under 400 g. Goal: the lowest impact force.",
+        "Cross out the helmet over 400 g, even though it tested best.",
+        "Of the two left, pick the one with the lower impact force."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u03-s06-check-filter"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u03-s06-check-design-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u03-s06-check-terms-match"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Evaluating engineering solutions with evidence check",
+      "skills": [
+        "ACT-SCI-U03-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Evaluating designs",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Goal",
+              "d": "what the design should do as well as possible"
+            },
+            {
+              "t": "Constraint",
+              "d": "a limit it must stay within",
+              "ex": "cost at most $9"
+            },
+            {
+              "t": "Step 1",
+              "d": "cross out designs that break any constraint"
+            },
+            {
+              "t": "Step 2",
+              "d": "rank the rest by the goal"
+            },
+            {
+              "t": "Tradeoff",
+              "d": "a gain in one feature costs another"
+            },
+            {
+              "t": "Fair comparison",
+              "d": "change one feature, keep the rest the same"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U03-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s06-check-filter",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Which filter is the best choice?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nStudents tested water filters. A filter must cost less than $6 and clean at least 2 liters of water per minute. The goal is to remove the most sediment.",
+      "table": {
+        "headers": [
+          "Filter",
+          "Cost ($)",
+          "Flow (L/min)",
+          "Sediment removed (%)"
+        ],
+        "rows": [
+          [
+            "J",
+            "4",
+            "2.5",
+            "88"
+          ],
+          [
+            "K",
+            "5",
+            "1.5",
+            "97"
+          ],
+          [
+            "L",
+            "7",
+            "3.0",
+            "95"
+          ],
+          [
+            "M",
+            "5",
+            "2.2",
+            "91"
+          ]
+        ]
+      },
+      "explanation": "K fails the flow limit and L fails the cost limit. Of J and M, M removes more sediment.",
+      "choices": [
+        "Filter J",
+        "Filter K",
+        "Filter L",
+        "Filter M"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "misread_data",
+        "1": "fails_constraint",
+        "2": "fails_constraint"
+      },
+      "feedback": {
+        "0": "J meets both limits, but M removes more sediment (91% vs 88%).",
+        "1": "K's flow is 1.5 L/min, below the 2 L/min minimum.",
+        "2": "L costs $7, more than the $6 limit."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s06-check-design-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Put the steps for choosing a design in order.",
+      "explanation": "Find the limits, cross out designs that break them, rank the rest by the goal, and confirm with the data.",
+      "data": {
+        "items": [
+          "Pick the design left that does best on the goal",
+          "List the constraints given in the question",
+          "Cross out designs that break any constraint",
+          "Check that the test data back up the choice"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          2,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s06-check-terms-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Match each statement to the engineering idea it describes.",
+      "explanation": "A limit the design must stay within is a constraint. What it should do as well as possible is the goal. A gain in one feature that costs another is a tradeoff.",
+      "data": {
+        "left": [
+          "The design must cost less than $20.",
+          "The design should keep food as cold as possible.",
+          "Thicker walls insulate better but add mass."
+        ],
+        "right": [
+          "Constraint",
+          "Goal",
+          "Tradeoff",
+          "Control group"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "trap": "fails_constraint"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s06-mastery-best-box",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 55,
+      "prompt": "Which box best meets the goal within the requirements?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nAn engineering class designed lunch boxes to keep food cold. Each box held the same ice pack and sat in a 30°C room. The temperature inside was measured after 4 hours.\n\nRequirements: an empty mass of at most 600 g, and a cost of at most $9.\nGoal: the lowest inside temperature after 4 hours.",
+      "table": {
+        "headers": [
+          "Box",
+          "Wall material",
+          "Wall thickness (cm)",
+          "Mass (g)",
+          "Cost ($)",
+          "Temperature after 4 h (°C)"
+        ],
+        "rows": [
+          [
+            "1",
+            "foam",
+            "1",
+            "350",
+            "6",
+            "14"
+          ],
+          [
+            "2",
+            "foam",
+            "2",
+            "450",
+            "8",
+            "10"
+          ],
+          [
+            "3",
+            "foam",
+            "3",
+            "620",
+            "9",
+            "7"
+          ],
+          [
+            "4",
+            "cork",
+            "2",
+            "520",
+            "11",
+            "9"
+          ],
+          [
+            "5",
+            "cloth",
+            "2",
+            "300",
+            "4",
+            "21"
+          ]
+        ]
+      },
+      "explanation": "Box 3 fails the mass limit and Box 4 fails the cost limit. Of the boxes left (1, 2 and 5), Box 2 is coldest at 10°C.",
+      "choices": [
+        "Box 1",
+        "Box 2",
+        "Box 3",
+        "Box 4"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "misread_data",
+        "2": "fails_constraint",
+        "3": "fails_constraint"
+      },
+      "feedback": {
+        "0": "Box 1 meets both limits, but Box 2 is colder (10°C vs 14°C).",
+        "2": "Box 3 is the coldest, but at 620 g it's over the 600 g limit.",
+        "3": "Box 4 costs $11, over the $9 limit."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s06-mastery-thickness",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "For the foam boxes, as wall thickness increased, the inside temperature after 4 hours:",
+      "secondary_skill_ids": [
+        "ACT-SCI-U01-S02"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nAn engineering class designed lunch boxes to keep food cold. Each box held the same ice pack and sat in a 30°C room. The temperature inside was measured after 4 hours.\n\nRequirements: an empty mass of at most 600 g, and a cost of at most $9.\nGoal: the lowest inside temperature after 4 hours.",
+      "table": {
+        "headers": [
+          "Box",
+          "Wall material",
+          "Wall thickness (cm)",
+          "Mass (g)",
+          "Cost ($)",
+          "Temperature after 4 h (°C)"
+        ],
+        "rows": [
+          [
+            "1",
+            "foam",
+            "1",
+            "350",
+            "6",
+            "14"
+          ],
+          [
+            "2",
+            "foam",
+            "2",
+            "450",
+            "8",
+            "10"
+          ],
+          [
+            "3",
+            "foam",
+            "3",
+            "620",
+            "9",
+            "7"
+          ],
+          [
+            "4",
+            "cork",
+            "2",
+            "520",
+            "11",
+            "9"
+          ],
+          [
+            "5",
+            "cloth",
+            "2",
+            "300",
+            "4",
+            "21"
+          ]
+        ]
+      },
+      "explanation": "Foam boxes at 1, 2 and 3 cm reached 14, 10 and 7°C: thicker walls, colder inside.",
+      "choices": [
+        "increased only.",
+        "stayed the same.",
+        "decreased only.",
+        "decreased, then increased."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "misread_trend",
+        "1": "misread_data",
+        "3": "misread_trend"
+      },
+      "feedback": {
+        "0": "14, 10, 7: the numbers go down.",
+        "1": "The temperatures differ: 14, 10 and 7°C.",
+        "3": "It never goes back up."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s06-mastery-tradeoff",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "The data for the foam boxes show which tradeoff?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nAn engineering class designed lunch boxes to keep food cold. Each box held the same ice pack and sat in a 30°C room. The temperature inside was measured after 4 hours.\n\nRequirements: an empty mass of at most 600 g, and a cost of at most $9.\nGoal: the lowest inside temperature after 4 hours.",
+      "table": {
+        "headers": [
+          "Box",
+          "Wall material",
+          "Wall thickness (cm)",
+          "Mass (g)",
+          "Cost ($)",
+          "Temperature after 4 h (°C)"
+        ],
+        "rows": [
+          [
+            "1",
+            "foam",
+            "1",
+            "350",
+            "6",
+            "14"
+          ],
+          [
+            "2",
+            "foam",
+            "2",
+            "450",
+            "8",
+            "10"
+          ],
+          [
+            "3",
+            "foam",
+            "3",
+            "620",
+            "9",
+            "7"
+          ],
+          [
+            "4",
+            "cork",
+            "2",
+            "520",
+            "11",
+            "9"
+          ],
+          [
+            "5",
+            "cloth",
+            "2",
+            "300",
+            "4",
+            "21"
+          ]
+        ]
+      },
+      "explanation": "From 1 to 3 cm of foam, the temperature fell (14 to 7°C) while mass (350 to 620 g) and cost ($6 to $9) rose.",
+      "choices": [
+        "Thicker walls kept food colder but made the box heavier and more costly.",
+        "Thicker walls kept food colder and made the box lighter.",
+        "Thicker walls made the inside warmer but the box cheaper.",
+        "Wall thickness had no effect on the box's mass."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "misread_data",
+        "2": "misread_trend",
+        "3": "misread_data"
+      },
+      "feedback": {
+        "1": "Mass rose with thickness: 350, 450, 620 g.",
+        "2": "The inside got colder, and cost went up.",
+        "3": "Mass rose from 350 g to 620 g."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s06-mastery-new-limit",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "If the cost limit were raised to $12, with the mass limit unchanged, which box would best meet the goal?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nAn engineering class designed lunch boxes to keep food cold. Each box held the same ice pack and sat in a 30°C room. The temperature inside was measured after 4 hours.\n\nRequirements: an empty mass of at most 600 g, and a cost of at most $9.\nGoal: the lowest inside temperature after 4 hours.",
+      "table": {
+        "headers": [
+          "Box",
+          "Wall material",
+          "Wall thickness (cm)",
+          "Mass (g)",
+          "Cost ($)",
+          "Temperature after 4 h (°C)"
+        ],
+        "rows": [
+          [
+            "1",
+            "foam",
+            "1",
+            "350",
+            "6",
+            "14"
+          ],
+          [
+            "2",
+            "foam",
+            "2",
+            "450",
+            "8",
+            "10"
+          ],
+          [
+            "3",
+            "foam",
+            "3",
+            "620",
+            "9",
+            "7"
+          ],
+          [
+            "4",
+            "cork",
+            "2",
+            "520",
+            "11",
+            "9"
+          ],
+          [
+            "5",
+            "cloth",
+            "2",
+            "300",
+            "4",
+            "21"
+          ]
+        ]
+      },
+      "explanation": "Now Box 4 fits both limits (520 g, $11). It reached 9°C, colder than any other allowed box.",
+      "choices": [
+        "Box 2",
+        "Box 3",
+        "Box 4",
+        "Box 5"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_data",
+        "1": "fails_constraint",
+        "3": "misread_data"
+      },
+      "feedback": {
+        "0": "With the new limit, Box 4 ($11, 520 g) is allowed and is colder than Box 2.",
+        "1": "Box 3 still breaks the 600 g mass limit.",
+        "3": "Box 5 is the warmest box at 21°C."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s06-mastery-cork",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "A student claims cork insulates better than foam. Which comparison gives the best evidence about this claim?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U02-S02"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nAn engineering class designed lunch boxes to keep food cold. Each box held the same ice pack and sat in a 30°C room. The temperature inside was measured after 4 hours.\n\nRequirements: an empty mass of at most 600 g, and a cost of at most $9.\nGoal: the lowest inside temperature after 4 hours.",
+      "table": {
+        "headers": [
+          "Box",
+          "Wall material",
+          "Wall thickness (cm)",
+          "Mass (g)",
+          "Cost ($)",
+          "Temperature after 4 h (°C)"
+        ],
+        "rows": [
+          [
+            "1",
+            "foam",
+            "1",
+            "350",
+            "6",
+            "14"
+          ],
+          [
+            "2",
+            "foam",
+            "2",
+            "450",
+            "8",
+            "10"
+          ],
+          [
+            "3",
+            "foam",
+            "3",
+            "620",
+            "9",
+            "7"
+          ],
+          [
+            "4",
+            "cork",
+            "2",
+            "520",
+            "11",
+            "9"
+          ],
+          [
+            "5",
+            "cloth",
+            "2",
+            "300",
+            "4",
+            "21"
+          ]
+        ]
+      },
+      "explanation": "Boxes 2 and 4 have the same wall thickness and differ in material, so they isolate cork vs foam. Cork (9°C) did slightly better than foam (10°C).",
+      "choices": [
+        "Box 4 with Box 3, because Box 3 was the coldest foam box",
+        "Box 4 with Box 5, because Box 5 was the warmest box",
+        "Box 4 with Box 1, because both weigh less than 600 g",
+        "Box 4 with Box 2, because both have 2 cm walls"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "control_confusion",
+        "1": "control_confusion",
+        "2": "control_confusion"
+      },
+      "feedback": {
+        "0": "Box 3's walls are 3 cm, so thickness changes too.",
+        "1": "Box 5 is cloth, not foam.",
+        "2": "Box 1's walls are 1 cm, so thickness changes too."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "First step when choosing a design?",
+      "back": "Cross out designs that break a constraint"
+    },
+    {
+      "front": "Goal vs constraint?",
+      "back": "Goal: do as well as possible. Constraint: a limit to stay within."
+    },
+    {
+      "front": "What's a tradeoff?",
+      "back": "Improving one feature makes another worse"
+    },
+    {
+      "front": "Most common slip?",
+      "back": "Picking the best result even though it breaks a limit"
+    }
+  ]
+}

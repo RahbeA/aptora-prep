@@ -1,0 +1,524 @@
+{
+  "slug": "act-sci-conflicting-viewpoints-comparing-models",
+  "title": "Conflicting viewpoints: comparing models",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U03",
+  "skill_ids": [
+    "ACT-SCI-U03-S04"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-viewpoints-compare"
+  ],
+  "videos": [
+    "ACT-SCI-U03-S04-EXP-01",
+    "ACT-SCI-U03-S04-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "One view's idea isn't common ground.",
+      "code": "wrong_viewpoint",
+      "body": "When a question asks what both (or all) viewpoints agree on, the tempting choice is an idea stated clearly by just one of them.",
+      "wrong": [
+        {
+          "m": "Q: Scientists 1 and 2 would both agree that..."
+        },
+        {
+          "m": "Pick: the claw was used for digging",
+          "note": "only Scientist 1 says that"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Look for an idea in both paragraphs."
+        },
+        {
+          "m": "Both say the claw helped the bird get its food: digging roots or climbing to reach fruit."
+        }
+      ],
+      "fix": [
+        "Build a quick grid: one row per viewpoint",
+        "For \"both agree\", the idea must be in every row",
+        {
+          "t": "For \"differ\"",
+          "d": "find the column where the rows split"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Line the views up side by side.",
+      "body": [
+        "Comparing questions ask how viewpoints relate: where they **agree**, where they **differ**, and what a finding does to **each** one.",
+        "Make a quick grid: one row per viewpoint, with columns for the main claim and any side claims (food, timing, cause).",
+        "**Both or all agree:** the idea must be in, or accepted by, every viewpoint.",
+        "**Differ:** find the point where their claims split.",
+        "**A finding supports one but weakens another:** it must fit the first viewpoint's claim and clash with the second's."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "",
+            "Claw used for",
+            "Main food"
+          ],
+          "rows": [
+            [
+              "Scientist 1",
+              "digging",
+              "roots"
+            ],
+            [
+              "Scientist 2",
+              "climbing",
+              "fruit"
+            ],
+            [
+              "Scientist 3",
+              "fighting",
+              "roots"
+            ]
+          ],
+          "caption": "A grid for the tarrow bird passage below"
+        }
+      },
+      "aside": "**Build the grid once, then answer every question from it.**"
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Conflicting viewpoints: comparing models",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U03-S04-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Build a grid: one row per viewpoint, one column per claim.",
+        "Both agree: the idea must appear in every viewpoint.",
+        "Differ: find the column where the viewpoints split.",
+        "A finding that supports one view must fit its claim; to weaken another, it must clash with that view's claim."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Where do they agree?",
+      "setup": {
+        "lines": [
+          "(This passage describes a made-up study written for practice. The people and results are invented.)",
+          "Why did a town's well water turn salty?",
+          "Hydrologist 1: Seawater seeped into the ground because too much fresh water was pumped out.",
+          "Hydrologist 2: Road salt from nearby streets soaked into the ground.",
+          "Question: Both hydrologists would agree that:"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Label each view.",
+          "m": "H1: seawater, from overpumping. H2: road salt."
+        },
+        {
+          "t": "Where do they differ?",
+          "m": "The source of the salt"
+        },
+        {
+          "t": "What do both say?",
+          "m": "Salt got into the groundwater that feeds the well"
+        },
+        {
+          "t": "Answer.",
+          "m": "Salt reached the well water through the ground"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Support one, weaken another.",
+      "setup": {
+        "lines": [
+          "(This passage describes a made-up study written for practice. The people and results are invented.)",
+          "Tarrow bird grid: S1, claw for digging, ate roots. S2, claw for climbing, ate fruit. S3, claw for fighting, ate roots dug up with its beak.",
+          "Which finding would support Scientist 1 but weaken Scientist 3?",
+          "A. Tarrow beaks show no wear from digging.",
+          "B. Fossil fruit seeds are found in tarrow stomachs.",
+          "C. Some tarrow fossils have healed wounds.",
+          "D. Only adult tarrow fossils have long claws."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Scientist 1 needs:",
+          "m": "the claws, not the beak, did the digging"
+        },
+        {
+          "t": "A: the beak wasn't used to dig.",
+          "m": "Fits S1, clashes with S3 (who says the beak dug)"
+        },
+        {
+          "t": "B.",
+          "m": "Supports S2, the fruit eater"
+        },
+        {
+          "t": "C and D.",
+          "m": "Both support S3"
+        },
+        {
+          "t": "Answer.",
+          "m": "A"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Conflicting viewpoints: comparing models: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U03-S04-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: three students explain why a pond freezes from the top down.",
+        "Build a grid with each student's cause and any side claims.",
+        "Find the idea all three accept: ice floats on water.",
+        "Find the point where they split, then answer each question from the grid."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u03-s04-check-grid-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u03-s04-check-differ"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u03-s04-check-both"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Conflicting viewpoints: comparing models check",
+      "skills": [
+        "ACT-SCI-U03-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Comparing viewpoints",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Grid",
+              "d": "one row per viewpoint, one column per claim"
+            },
+            {
+              "t": "Both agree",
+              "d": "the idea is in every row"
+            },
+            {
+              "t": "Differ",
+              "d": "the column where the rows split"
+            },
+            {
+              "t": "Supports A, weakens B",
+              "d": "fits A's claim and clashes with B's"
+            },
+            {
+              "t": "Side claims",
+              "d": "views can agree on one point and differ on another",
+              "ex": "S1 and S3: same food, different claw use"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U03-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s04-check-grid-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each idea to the scientists who hold it.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe tarrow bird is an extinct, flightless bird known only from fossils found on one island. Each foot had one very long, curved claw. Three scientists explain what the claw was used for.\n\nScientist 1: The claw was for digging up roots. Tarrow fossils are found in soft, sandy soil, and the claws show scratches like those made by sand. Roots were the bird's main food.\n\nScientist 2: The claw was for climbing trees. The claw curves like the claws of tree-climbing birds alive today, and tarrow fossils are found near fossil trees. The bird climbed to eat fruit.\n\nScientist 3: The claw was for fighting other tarrow birds. Only adult fossils have long claws; young birds' claws were short. Several fossils have healed wounds that match the claw's shape. The bird ate mainly roots, which it dug up with its beak, not its claws.",
+      "explanation": "Scientists 1 and 3 both say roots were the main food. Only Scientist 2 says climbing, and only Scientist 3 says fighting.",
+      "data": {
+        "left": [
+          "The tarrow bird ate mainly roots",
+          "The claw was used for climbing",
+          "The claw was used on other tarrow birds"
+        ],
+        "right": [
+          "Scientists 1 and 3",
+          "Scientist 2 only",
+          "Scientist 3 only",
+          "All three scientists"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "trap": "wrong_viewpoint"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s04-check-differ",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Scientists 1 and 3 disagree mainly about:",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe tarrow bird is an extinct, flightless bird known only from fossils found on one island. Each foot had one very long, curved claw. Three scientists explain what the claw was used for.\n\nScientist 1: The claw was for digging up roots. Tarrow fossils are found in soft, sandy soil, and the claws show scratches like those made by sand. Roots were the bird's main food.\n\nScientist 2: The claw was for climbing trees. The claw curves like the claws of tree-climbing birds alive today, and tarrow fossils are found near fossil trees. The bird climbed to eat fruit.\n\nScientist 3: The claw was for fighting other tarrow birds. Only adult fossils have long claws; young birds' claws were short. Several fossils have healed wounds that match the claw's shape. The bird ate mainly roots, which it dug up with its beak, not its claws.",
+      "explanation": "Scientist 1 says the claw dug for roots; Scientist 3 says it was for fighting and the beak did the digging.",
+      "choices": [
+        "what the tarrow bird mainly ate.",
+        "what the claw was used for.",
+        "whether the tarrow bird could fly.",
+        "where tarrow fossils are found."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_viewpoint",
+        "2": "misread_data",
+        "3": "claim_beyond_data"
+      },
+      "feedback": {
+        "0": "Both say roots were the main food. That's where they agree.",
+        "2": "The passage says the bird was flightless; neither scientist disputes it.",
+        "3": "Scientist 3 never discusses where the fossils are found."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s04-check-both",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Scientists 2 and 3 would most likely agree that:",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nThe tarrow bird is an extinct, flightless bird known only from fossils found on one island. Each foot had one very long, curved claw. Three scientists explain what the claw was used for.\n\nScientist 1: The claw was for digging up roots. Tarrow fossils are found in soft, sandy soil, and the claws show scratches like those made by sand. Roots were the bird's main food.\n\nScientist 2: The claw was for climbing trees. The claw curves like the claws of tree-climbing birds alive today, and tarrow fossils are found near fossil trees. The bird climbed to eat fruit.\n\nScientist 3: The claw was for fighting other tarrow birds. Only adult fossils have long claws; young birds' claws were short. Several fossils have healed wounds that match the claw's shape. The bird ate mainly roots, which it dug up with its beak, not its claws.",
+      "explanation": "Scientist 2 says climbing and Scientist 3 says fighting. Neither says the claw was for digging.",
+      "choices": [
+        "the bird ate mainly fruit.",
+        "the bird ate mainly roots.",
+        "the long claw was not used mainly for digging.",
+        "young tarrow birds had long claws."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_viewpoint",
+        "1": "wrong_viewpoint",
+        "3": "misread_data"
+      },
+      "feedback": {
+        "0": "Only Scientist 2 says fruit.",
+        "1": "Only Scientists 1 and 3 say roots.",
+        "3": "Scientist 3 says young birds' claws were short."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s04-mastery-all-agree",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "All three scientists would most likely agree that:",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nEach spring, the skin of the fen lizard changes from brown to bright green over about 3 weeks. Three scientists explain what triggers the change.\n\nScientist 1: Warmer temperatures trigger the change. When the ground warms above 18°C, the lizard's skin starts making green pigment. Lizards kept warm all winter should turn green early.\n\nScientist 2: Diet triggers the change. In spring the lizards start eating green leaf beetles, and pigment from the beetles collects in their skin. Lizards fed no beetles should stay brown.\n\nScientist 3: Longer days trigger the change. Once days are longer than 13 hours, the lizard's body releases a hormone that makes the skin produce green pigment. Temperature can speed the change up or slow it down, but it can't start it.",
+      "explanation": "Scientist 1 says the skin makes the pigment, Scientist 2 says beetle pigment collects in the skin, and Scientist 3 says the skin produces it. All three put green pigment in the skin.",
+      "choices": [
+        "temperature has no effect on the color change.",
+        "the color change is caused by a hormone.",
+        "the lizards eat leaf beetles only in spring.",
+        "the green color comes from pigment in the lizard's skin."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "wrong_viewpoint",
+        "1": "wrong_viewpoint",
+        "2": "claim_beyond_data"
+      },
+      "feedback": {
+        "0": "Scientist 1 says temperature starts it, and Scientist 3 says it changes the speed.",
+        "1": "Only Scientist 3 mentions a hormone.",
+        "2": "Scientist 2 says they start eating beetles in spring, not that they eat them only then; the others never mention it."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s04-mastery-temp",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Scientists 1 and 3 differ about whether temperature:",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nEach spring, the skin of the fen lizard changes from brown to bright green over about 3 weeks. Three scientists explain what triggers the change.\n\nScientist 1: Warmer temperatures trigger the change. When the ground warms above 18°C, the lizard's skin starts making green pigment. Lizards kept warm all winter should turn green early.\n\nScientist 2: Diet triggers the change. In spring the lizards start eating green leaf beetles, and pigment from the beetles collects in their skin. Lizards fed no beetles should stay brown.\n\nScientist 3: Longer days trigger the change. Once days are longer than 13 hours, the lizard's body releases a hormone that makes the skin produce green pigment. Temperature can speed the change up or slow it down, but it can't start it.",
+      "explanation": "Scientist 1 says warming starts the change. Scientist 3 says temperature can speed it up or slow it down but can't start it.",
+      "choices": [
+        "affects the color change at all.",
+        "can start the color change.",
+        "affects what the lizards eat.",
+        "is higher in spring than in winter."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_viewpoint",
+        "2": "claim_beyond_data",
+        "3": "claim_beyond_data"
+      },
+      "feedback": {
+        "0": "Both say temperature has some effect; Scientist 3 says it changes the speed.",
+        "2": "Neither scientist links temperature to diet.",
+        "3": "Neither scientist discusses this."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s04-mastery-winter",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "Lizards kept at 25°C all winter, under short winter days and fed crickets but no beetles, turned green in January. This result supports the view of:",
+      "secondary_skill_ids": [
+        "ACT-SCI-U03-S02"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nEach spring, the skin of the fen lizard changes from brown to bright green over about 3 weeks. Three scientists explain what triggers the change.\n\nScientist 1: Warmer temperatures trigger the change. When the ground warms above 18°C, the lizard's skin starts making green pigment. Lizards kept warm all winter should turn green early.\n\nScientist 2: Diet triggers the change. In spring the lizards start eating green leaf beetles, and pigment from the beetles collects in their skin. Lizards fed no beetles should stay brown.\n\nScientist 3: Longer days trigger the change. Once days are longer than 13 hours, the lizard's body releases a hormone that makes the skin produce green pigment. Temperature can speed the change up or slow it down, but it can't start it.",
+      "explanation": "Warmth was the only trigger present. Scientist 1 predicts an early change with warmth; Scientists 2 and 3 predict no change without beetles or long days.",
+      "choices": [
+        "Scientist 1 only.",
+        "Scientist 3 only.",
+        "Scientists 1 and 3 only.",
+        "Scientists 2 and 3 only."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_viewpoint",
+        "2": "wrong_viewpoint",
+        "3": "wrong_viewpoint"
+      },
+      "feedback": {
+        "1": "Scientist 3 says short days can't start the change.",
+        "2": "Scientist 3 predicts no change under short days.",
+        "3": "Scientist 2 predicts lizards with no beetles stay brown."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s04-mastery-pen",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "In spring, lizards in an outdoor pen were fed crickets but no beetles. They turned green on schedule. This result weakens the view of:",
+      "secondary_skill_ids": [
+        "ACT-SCI-U03-S02"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nEach spring, the skin of the fen lizard changes from brown to bright green over about 3 weeks. Three scientists explain what triggers the change.\n\nScientist 1: Warmer temperatures trigger the change. When the ground warms above 18°C, the lizard's skin starts making green pigment. Lizards kept warm all winter should turn green early.\n\nScientist 2: Diet triggers the change. In spring the lizards start eating green leaf beetles, and pigment from the beetles collects in their skin. Lizards fed no beetles should stay brown.\n\nScientist 3: Longer days trigger the change. Once days are longer than 13 hours, the lizard's body releases a hormone that makes the skin produce green pigment. Temperature can speed the change up or slow it down, but it can't start it.",
+      "explanation": "Scientist 2 says lizards fed no beetles should stay brown. These lizards turned green anyway.",
+      "choices": [
+        "Scientist 1 only.",
+        "Scientists 1 and 3 only.",
+        "Scientist 2 only.",
+        "Scientist 3 only."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_viewpoint",
+        "1": "opposite_effect",
+        "3": "wrong_viewpoint"
+      },
+      "feedback": {
+        "0": "Spring warmth was present, so Scientist 1 predicts the change.",
+        "1": "Both predict a spring change with no beetles needed. The result fits them.",
+        "3": "Spring days were long, so Scientist 3 predicts the change."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S04",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s04-mastery-cool-room",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Scientist 3 would most likely predict that lizards kept under 14 hour days in a cool 12°C room, and fed no beetles, would:",
+      "secondary_skill_ids": [
+        "ACT-SCI-U03-S05"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nEach spring, the skin of the fen lizard changes from brown to bright green over about 3 weeks. Three scientists explain what triggers the change.\n\nScientist 1: Warmer temperatures trigger the change. When the ground warms above 18°C, the lizard's skin starts making green pigment. Lizards kept warm all winter should turn green early.\n\nScientist 2: Diet triggers the change. In spring the lizards start eating green leaf beetles, and pigment from the beetles collects in their skin. Lizards fed no beetles should stay brown.\n\nScientist 3: Longer days trigger the change. Once days are longer than 13 hours, the lizard's body releases a hormone that makes the skin produce green pigment. Temperature can speed the change up or slow it down, but it can't start it.",
+      "explanation": "For Scientist 3, days over 13 hours start the change, and temperature only changes its speed. 14 hour days start it; the cool room may slow it.",
+      "choices": [
+        "stay brown, because the room is below 18°C.",
+        "stay brown, because they ate no beetles.",
+        "turn green, though possibly more slowly than warmer lizards.",
+        "turn green faster than lizards in a warm room."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_viewpoint",
+        "1": "wrong_viewpoint",
+        "3": "opposite_effect"
+      },
+      "feedback": {
+        "0": "That's Scientist 1's rule.",
+        "1": "That's Scientist 2's rule.",
+        "3": "Cool temperatures would slow the change, if anything, not speed it up."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Fastest tool for comparing viewpoints?",
+      "back": "A grid: one row per viewpoint"
+    },
+    {
+      "front": "\"Both agree\" needs what?",
+      "back": "The idea in every viewpoint"
+    },
+    {
+      "front": "Can two viewpoints agree on one point and differ on another?",
+      "back": "Yes: check each claim separately"
+    },
+    {
+      "front": "Most common wrong answer?",
+      "back": "An idea only one viewpoint holds"
+    }
+  ]
+}

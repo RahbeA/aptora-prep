@@ -1,0 +1,468 @@
+{
+  "slug": "act-sci-predictions-and-hypotheses-from-models",
+  "title": "Predictions and hypotheses from models",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U03",
+  "skill_ids": [
+    "ACT-SCI-U03-S05"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-viewpoints-compare"
+  ],
+  "videos": [
+    "ACT-SCI-U03-S05-EXP-01",
+    "ACT-SCI-U03-S05-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Running the wrong model's rule.",
+      "code": "wrong_viewpoint",
+      "body": "When two models are side by side, it's easy to make a prediction with the wrong one, or to blend them. The question names one model: use only its rule.",
+      "wrong": [
+        {
+          "m": "Q: What does Model B predict for a 150 cm drop?"
+        },
+        {
+          "m": "0.6 × 150 = 90 cm",
+          "note": "that's Model A's rule"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "Model B: bounce = drop height minus 20 cm"
+        },
+        {
+          "m": "150 minus 20 = 130 cm"
+        }
+      ],
+      "fix": [
+        "Find the model the question names",
+        "Write its rule as a short equation or if-then line",
+        {
+          "t": "Plug in the new case",
+          "d": "even if you think that model is wrong"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Run the model's rule on the new case.",
+      "body": [
+        "A model is a rule that turns a situation into a prediction. To predict with it, put the new case into **that model's** rule.",
+        "**Number models:** write the rule as a short equation and substitute.",
+        "**Word models:** find the condition that triggers the effect, then ask whether the new case meets it.",
+        "**When do two models agree?** Set their predictions equal, or find a case that meets both conditions.",
+        "**Testing models:** the best test is a case where the models predict **different** results. A case where they agree can't tell them apart.",
+        "A model that predicts something impossible (like a negative height) has broken down for that case."
+      ],
+      "example": {
+        "lines": [
+          "Model A: bounce = 0.6 × drop",
+          "Model B: bounce = drop minus 20 cm",
+          "Drop 100 cm: A says 60 cm, B says 80 cm",
+          "Drop 50 cm: both say 30 cm (can't tell them apart)"
+        ]
+      },
+      "aside": "**Pick tests where the models disagree.**"
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Predictions and hypotheses from models",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U03-S05-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Write each model's rule as an equation or an if-then line.",
+        "Put the new case into the rule the question names.",
+        "Two models agree where their predictions are equal.",
+        "The best test is a case where the models predict different results.",
+        "A model that predicts something impossible has broken down for that case."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Two bounce models.",
+      "setup": {
+        "lines": [
+          "(This passage describes a made-up study written for practice. The people and results are invented.)",
+          "Two students model how high a rubber ball bounces.",
+          "Model A: bounce height = 0.6 × drop height.",
+          "Model B: bounce height = drop height minus 20 cm.",
+          "Question: For a drop from 150 cm, what does each model predict?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Model A.",
+          "m": "0.6 × 150 = 90 cm"
+        },
+        {
+          "t": "Model B.",
+          "m": "150 minus 20 = 130 cm"
+        },
+        {
+          "t": "Answer.",
+          "m": "A predicts 90 cm; B predicts 130 cm"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Where do they agree, and how do you test them?",
+      "setup": {
+        "lines": [
+          "(This passage describes a made-up study written for practice. The people and results are invented.)",
+          "Model A: bounce = 0.6 × drop.   Model B: bounce = drop minus 20 cm.",
+          "Question: At what drop height do the models predict the same bounce, and is that a good height for testing them?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Set the predictions equal.",
+          "m": "0.6h = h minus 20"
+        },
+        {
+          "t": "Solve.",
+          "m": "20 = 0.4h, so h = 50 cm"
+        },
+        {
+          "t": "Check.",
+          "m": "At 50 cm, both predict a 30 cm bounce"
+        },
+        {
+          "t": "Is 50 cm a good test?",
+          "m": "No: both models give the same answer there"
+        },
+        {
+          "t": "Better test.",
+          "m": "A high drop, like 200 cm: A says 120 cm, B says 180 cm"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Predictions and hypotheses from models: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U03-S05-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: what does Model B predict for a drop from 10 cm?",
+        "10 minus 20 gives minus 10 cm, a bounce below the floor.",
+        "A model that predicts something impossible has broken down for that case.",
+        "Model A gives 6 cm, which is possible."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u03-s05-check-model-a"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u03-s05-check-test-result"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u03-s05-check-test-order"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Predictions and hypotheses from models check",
+      "skills": [
+        "ACT-SCI-U03-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Predicting from models",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Number model",
+              "d": "write the rule as an equation and substitute",
+              "ex": "Model A: 0.6 × 150 = 90 cm"
+            },
+            {
+              "t": "Word model",
+              "d": "does the new case meet the trigger condition?"
+            },
+            {
+              "t": "Where models agree",
+              "d": "set their predictions equal"
+            },
+            {
+              "t": "Best test",
+              "d": "a case where the models disagree"
+            },
+            {
+              "t": "Impossible prediction",
+              "d": "the model has broken down for that case"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U03-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s05-check-model-a",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "According to Model A, a drop from 250 cm gives a bounce of how many centimeters?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nTwo students model how high a rubber ball bounces when it is dropped onto a hard floor.\n\nModel A: The ball always bounces to 0.6 times the height it was dropped from.\n\nModel B: The ball always bounces to 20 cm less than the height it was dropped from.",
+      "explanation": "Model A: 0.6 × 250 = 150 cm.",
+      "spr_answers": [
+        "150"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s05-check-test-result",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A ball dropped from 100 cm bounces to 61 cm. This result:",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nTwo students model how high a rubber ball bounces when it is dropped onto a hard floor.\n\nModel A: The ball always bounces to 0.6 times the height it was dropped from.\n\nModel B: The ball always bounces to 20 cm less than the height it was dropped from.",
+      "explanation": "Model A predicts 0.6 × 100 = 60 cm and Model B predicts 100 minus 20 = 80 cm. The measured 61 cm fits Model A.",
+      "choices": [
+        "supports both models equally.",
+        "supports Model B, which predicts 80 cm.",
+        "supports neither model, because it isn't exactly 60 cm.",
+        "supports Model A, which predicts 60 cm."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "claim_beyond_data",
+        "1": "wrong_viewpoint",
+        "2": "misread_data"
+      },
+      "feedback": {
+        "0": "The models predict 60 cm and 80 cm; 61 cm is close to only one.",
+        "1": "61 cm is far from 80 cm.",
+        "2": "Real measurements are rarely exact. 61 cm is very close to 60 cm."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s05-check-test-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "Put the steps for testing which model is better in order.",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nTwo students model how high a rubber ball bounces when it is dropped onto a hard floor.\n\nModel A: The ball always bounces to 0.6 times the height it was dropped from.\n\nModel B: The ball always bounces to 20 cm less than the height it was dropped from.",
+      "explanation": "Write the rules, find a height where they disagree, run the drop, then compare the result with each prediction.",
+      "data": {
+        "items": [
+          "Pick a drop height where the models predict very different bounces",
+          "Write each model's rule as an equation",
+          "Compare the measured bounce with each prediction",
+          "Drop the ball from that height and measure the bounce"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          0,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s05-mastery-cold-dark",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Seeds are kept at 2°C in darkness for 45 days, then moved to a warm, dark room. Which hypothesis predicts that they will sprout?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nSeeds of the bog star, a wildflower, sprout only after certain conditions are met. Two hypotheses are proposed.\n\nHypothesis 1: The seeds sprout only after being kept below 5°C for at least 30 days in a row (a cold period). Light has no effect.\n\nHypothesis 2: The seeds sprout only after receiving at least 12 hours of light in total. Cold has no effect.",
+      "explanation": "45 days at 2°C meets the cold period (below 5°C for 30 days or more), so Hypothesis 1 predicts sprouting. With no light, Hypothesis 2 doesn't.",
+      "choices": [
+        "Hypothesis 1 only",
+        "Hypothesis 2 only",
+        "Both hypotheses",
+        "Neither hypothesis"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "wrong_viewpoint",
+        "2": "wrong_viewpoint",
+        "3": "wrong_viewpoint"
+      },
+      "feedback": {
+        "1": "The seeds got no light, so Hypothesis 2 predicts no sprouting.",
+        "2": "Hypothesis 2 needs 12 hours of light, and these seeds got none.",
+        "3": "45 days below 5°C meets Hypothesis 1's condition."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s05-mastery-both-predict",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Which treatment would both hypotheses predict leads to sprouting?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U03-S04"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nSeeds of the bog star, a wildflower, sprout only after certain conditions are met. Two hypotheses are proposed.\n\nHypothesis 1: The seeds sprout only after being kept below 5°C for at least 30 days in a row (a cold period). Light has no effect.\n\nHypothesis 2: The seeds sprout only after receiving at least 12 hours of light in total. Cold has no effect.",
+      "explanation": "35 cold days meets Hypothesis 1 (at least 30), and 15 hours of light meets Hypothesis 2 (at least 12).",
+      "choices": [
+        "40 days at 3°C in darkness",
+        "20 hours of light at 20°C, with no cold period",
+        "35 days at 3°C, followed by 15 hours of light",
+        "20 days at 3°C, followed by 8 hours of light"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "wrong_viewpoint",
+        "1": "wrong_viewpoint",
+        "3": "misread_data"
+      },
+      "feedback": {
+        "0": "Only Hypothesis 1 is met; there's no light.",
+        "1": "Only Hypothesis 2 is met; there's no cold period.",
+        "3": "20 days is too short for Hypothesis 1, and 8 hours is too little for Hypothesis 2."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s05-mastery-best-test",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "Which experiment would best show which hypothesis is right?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U02-S06"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nSeeds of the bog star, a wildflower, sprout only after certain conditions are met. Two hypotheses are proposed.\n\nHypothesis 1: The seeds sprout only after being kept below 5°C for at least 30 days in a row (a cold period). Light has no effect.\n\nHypothesis 2: The seeds sprout only after receiving at least 12 hours of light in total. Cold has no effect.",
+      "explanation": "In choice D the hypotheses predict opposite results for each group, so whichever group sprouts shows which hypothesis fits.",
+      "choices": [
+        "Give all seeds 40 cold days and then 20 hours of light.",
+        "Keep all seeds at 3°C in darkness for 10 days.",
+        "Keep all seeds warm, in darkness, for 40 days.",
+        "Give one group 40 cold days in darkness and another group 20 hours of light with no cold period."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "irrelevant_finding",
+        "1": "irrelevant_finding",
+        "2": "irrelevant_finding"
+      },
+      "feedback": {
+        "0": "Both hypotheses predict sprouting, so the result can't tell them apart.",
+        "1": "Both hypotheses predict no sprouting.",
+        "2": "Both hypotheses predict no sprouting."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s05-mastery-light-result",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Seeds given 20 hours of light at 22°C, with no cold period, sprouted. This result is consistent with:",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nSeeds of the bog star, a wildflower, sprout only after certain conditions are met. Two hypotheses are proposed.\n\nHypothesis 1: The seeds sprout only after being kept below 5°C for at least 30 days in a row (a cold period). Light has no effect.\n\nHypothesis 2: The seeds sprout only after receiving at least 12 hours of light in total. Cold has no effect.",
+      "explanation": "20 hours of light meets Hypothesis 2. With no cold period, Hypothesis 1 predicted no sprouting, so the result fits Hypothesis 2 only.",
+      "choices": [
+        "Hypothesis 1 only",
+        "Hypothesis 2 only",
+        "both hypotheses",
+        "neither hypothesis"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "wrong_viewpoint",
+        "2": "wrong_viewpoint",
+        "3": "wrong_viewpoint"
+      },
+      "feedback": {
+        "0": "Hypothesis 1 says no sprouting without a cold period.",
+        "2": "Hypothesis 1 predicted no sprouting here.",
+        "3": "Hypothesis 2 predicted sprouting after 12 or more hours of light."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U03-S05",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u03-s05-mastery-days",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 50,
+      "prompt": "Seeds get 3 hours of light each day. According to Hypothesis 2, after how many days of this treatment can they first sprout?",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nSeeds of the bog star, a wildflower, sprout only after certain conditions are met. Two hypotheses are proposed.\n\nHypothesis 1: The seeds sprout only after being kept below 5°C for at least 30 days in a row (a cold period). Light has no effect.\n\nHypothesis 2: The seeds sprout only after receiving at least 12 hours of light in total. Cold has no effect.",
+      "explanation": "Hypothesis 2 needs 12 hours of light in total. At 3 hours a day, 12 ÷ 3 = 4 days.",
+      "choices": [
+        "3 days",
+        "4 days",
+        "12 days",
+        "36 days"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "misread_data",
+        "2": "unit_slip",
+        "3": "misread_data"
+      },
+      "feedback": {
+        "0": "3 is the hours per day, not the number of days.",
+        "2": "12 is the number of hours needed, not days.",
+        "3": "That multiplies 12 by 3 instead of dividing."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "How do you predict with a model?",
+      "back": "Put the new case into that model's rule"
+    },
+    {
+      "front": "Where do two number models agree?",
+      "back": "Where their predictions are equal"
+    },
+    {
+      "front": "Best experiment to test two models?",
+      "back": "One where they predict different results"
+    },
+    {
+      "front": "A model predicts a negative height. What does that mean?",
+      "back": "It has broken down for that case"
+    }
+  ]
+}
