@@ -292,3 +292,27 @@ class CourseDraftTests(TestCase):
         n, nq, problems = load_drafts(self.root)
         self.assertEqual((n, nq), (0, 0))
         self.assertIn("import_course_map", " ".join(problems["course map"]))
+
+    def test_the_draft_loader_never_points_a_published_lesson_at_an_archived_question(self):
+        """Round-3 probe."""
+        data = lesson(self.slug)
+        data["steps"] = [s for s in data["steps"] if s["kind"] != "desmos"]
+        self.write(data)
+        load_drafts(self.root)
+        from learning.publishing import set_lesson_status
+
+        set_lesson_status(Lesson.all_objects.get(slug=self.slug), "published")
+        q6 = f"{self.slug}-q6"
+        Question.all_objects.filter(slug=q6).update(archived=True, console_edited=True)
+        data["steps"] = [dict(s, question=q6) if s["kind"] == "check" else s for s in data["steps"]]
+        self.write(data)
+        _n, _nq, problems = load_drafts(self.root)
+        self.assertTrue([p for ps in problems.values() for p in ps if f"question {q6} is archived" in p], problems)
+        from learning.publishing import archived_refs
+
+        les = Lesson.objects.get(slug=self.slug)
+        self.assertEqual(archived_refs(les), [])
+        user = make_user("probe144r3@example.com")
+        StudyProfile.objects.get_or_create(user=user)
+        self.client.force_login(user)
+        self.assertEqual(self.client.get(f"/api/learning/lessons/{self.slug}/").status_code, 200)

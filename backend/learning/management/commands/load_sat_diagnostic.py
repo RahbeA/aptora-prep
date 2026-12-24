@@ -11,6 +11,9 @@ class Command(BaseCommand):
         parser.add_argument("--force", action="store_true", help="Reload even if the content is unchanged.")
 
     def handle(self, *args, **options):
+        from learning.publishing import reset_skipped_archives
+
+        reset_skipped_archives()
         result = import_diagnostic(dry_run=options["dry_run"], force=options["force"], stdout=self.stdout)
         if result["errors"]:
             for err in result["errors"]:
@@ -19,3 +22,6 @@ class Command(BaseCommand):
         mode = "dry-run" if options["dry_run"] else "load"
         state = "skipped (unchanged)" if result["skipped"] else "ok"
         self.stdout.write(f"SAT-DX1 {mode} {state}.")
+        from learning.publishing import skipped_archives_summary
+
+        skipped_archives_summary(self.stderr)
