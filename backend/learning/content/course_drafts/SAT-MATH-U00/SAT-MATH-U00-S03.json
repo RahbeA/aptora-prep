@@ -1,0 +1,513 @@
+{
+  "slug": "sat-math-using-the-reference-sheet",
+  "title": "Using the reference sheet",
+  "minutes": 20,
+  "status": "draft",
+  "unit_id": "SAT-MATH-U00",
+  "skill_ids": [
+    "SAT-MATH-U00-S03"
+  ],
+  "behaviors": [
+    "careless_errors",
+    "pacing_too_slow"
+  ],
+  "interactives": [
+    "new-test-day-checklist"
+  ],
+  "videos": [
+    "SAT-MATH-U00-S03-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "The right formula, the wrong number in it.",
+      "code": "formula_error",
+      "body": "The reference sheet gives you the cone formula, V = (1/3)πr^2h. It doesn't stop you from putting the wrong number in. A cone has a base diameter of 8 and a height of 6. What is its volume?",
+      "wrong": [
+        {
+          "m": "r = 8",
+          "note": "8 is the diameter"
+        },
+        {
+          "m": "V = (1/3)π(64)(6) = 128π",
+          "note": "four times too big"
+        }
+      ],
+      "bad": 0,
+      "right": [
+        {
+          "m": "r = 8 / 2 = 4",
+          "note": "radius is half the diameter"
+        },
+        {
+          "m": "V = (1/3)π(16)(6) = 32π"
+        }
+      ],
+      "fix": [
+        {
+          "t": "Label every number first",
+          "d": "radius or diameter, height or slant"
+        },
+        "Copy the formula from the sheet, then substitute",
+        {
+          "t": "Check the size",
+          "d": "a wrong radius is off by a factor of 4 in a squared term"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Know what's on the sheet, and what isn't.",
+      "body": [
+        "In Bluebook, the **reference sheet** can be opened throughout the Math section, along with the calculator and the directions.",
+        "**On the sheet:** circle area and circumference (A = πr^2, C = 2πr); rectangle and triangle area (A = lw, A = (1/2)bh); the Pythagorean theorem; the two special right triangles; the volumes of a box, cylinder, sphere, cone and pyramid; and three facts: a circle has 360 degrees and 2π radians of arc, and a triangle's angles add to 180 degrees.",
+        "**Not on the sheet:** slope, the quadratic formula, the circle equation, arc length and sector area, percent change and exponential growth. Learn these.",
+        "**Use it to check, not to learn.** Opening the sheet costs time. Know the common formulas by heart and open it for the ones you mix up, like the sphere and cone volumes.",
+        "Unless a question says otherwise, figures are drawn to scale. A figure can help you check whether an answer is reasonable."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Solid",
+            "Volume"
+          ],
+          "rows": [
+            [
+              "box",
+              "lwh"
+            ],
+            [
+              "cylinder",
+              "πr^2h"
+            ],
+            [
+              "sphere",
+              "(4/3)πr^3"
+            ],
+            [
+              "cone",
+              "(1/3)πr^2h"
+            ],
+            [
+              "pyramid",
+              "(1/3)lwh"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Using the reference sheet",
+      "provider": "mux",
+      "video_id": "SAT-MATH-U00-S03-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "The reference sheet is open for the whole Math section.",
+        "It has area, volume, the Pythagorean theorem and the special right triangles.",
+        "It doesn't have slope, the quadratic formula or the circle equation.",
+        "Label radius and diameter before you substitute."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Copy, then substitute.",
+      "setup": {
+        "lines": [
+          "A cylinder has a radius of 3 and a height of 10. What is its volume?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the formula on the sheet.",
+          "m": "V = πr^2h"
+        },
+        {
+          "t": "Label the numbers.",
+          "m": "r = 3, h = 10"
+        },
+        {
+          "t": "Substitute.",
+          "m": "V = π(9)(10) = 90π"
+        },
+        {
+          "t": "Decimal, if the choices need it.",
+          "m": "about 282.7"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "A diameter in disguise.",
+      "setup": {
+        "lines": [
+          "A paper cup shaped like a cone is 12 centimeters across the top and 7 centimeters tall.",
+          "Find how much it holds, in cubic centimeters."
+        ]
+      },
+      "steps": [
+        {
+          "t": "\"Across\" means the diameter.",
+          "m": "d = 12, so r = 6"
+        },
+        {
+          "t": "Cone formula from the sheet.",
+          "m": "V = (1/3)πr^2h"
+        },
+        {
+          "t": "Substitute.",
+          "m": "V = (1/3)π(36)(7) = 84π"
+        },
+        {
+          "t": "Answer.",
+          "m": "84π, about 263.9 cubic centimeters"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-math-u00-s03-check-volume-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-math-u00-s03-check-not-on-sheet"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-math-u00-s03-check-30-60-90"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-math-u00-s03-check-radians"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Reference sheet check",
+      "skills": [
+        "SAT-MATH-U00-S03"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "The SAT reference sheet",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Circle",
+              "d": "A = πr^2, C = 2πr"
+            },
+            {
+              "t": "Triangles",
+              "d": "A = (1/2)bh; c^2 = a^2 + b^2; angles add to 180°"
+            },
+            {
+              "t": "Special right triangles",
+              "d": "30-60-90: x, x√3, 2x; 45-45-90: s, s, s√2"
+            },
+            {
+              "t": "Volume",
+              "d": "box lwh; cylinder πr^2h; sphere (4/3)πr^3; cone (1/3)πr^2h; pyramid (1/3)lwh"
+            },
+            {
+              "t": "Arc",
+              "d": "a circle has 360° and 2π radians"
+            },
+            {
+              "t": "Learn these yourself",
+              "d": "slope, quadratic formula, circle equation, arc length, percent change"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "SAT-MATH-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s03-check-volume-match",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Match each solid to its volume formula from the reference sheet.",
+      "explanation": "Cones and pyramids carry the 1/3. A sphere is (4/3)πr^3. A cylinder is the base area times the height, πr^2h.",
+      "data": {
+        "left": [
+          "sphere",
+          "cone",
+          "rectangular pyramid",
+          "cylinder"
+        ],
+        "right": [
+          "V = (4/3)πr^3",
+          "V = (1/3)πr^2h",
+          "V = (1/3)lwh",
+          "V = πr^2h"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "trap": "formula_error"
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s03-check-not-on-sheet",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Which of these is NOT on the SAT Math reference sheet?",
+      "choices": [
+        "The Pythagorean theorem, c^2 = a^2 + b^2",
+        "The volume of a sphere",
+        "The quadratic formula",
+        "The 45-45-90 special right triangle"
+      ],
+      "answer": 2,
+      "explanation": "The sheet lists area, volume and triangle facts. The quadratic formula, slope and the circle equation aren't on it, so learn those.",
+      "feedback": {
+        "0": "It's on the sheet.",
+        "1": "It's on the sheet: V = (4/3)πr^3.",
+        "3": "Both special right triangles are on the sheet."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s03-check-30-60-90",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "In a 30-60-90 triangle, the shortest side is 5. Using the reference sheet's pattern (x, x√3, 2x), what is the length of the hypotenuse?",
+      "explanation": "The shortest side is x = 5. The hypotenuse is 2x = 10.",
+      "spr_answers": [
+        "10"
+      ]
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s03-check-radians",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 25,
+      "prompt": "According to the reference sheet, how many radians of arc are in a full circle?",
+      "choices": [
+        "2π",
+        "π",
+        "360",
+        "180"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "forgot_double",
+        "2": "wrong_total",
+        "3": "wrong_total"
+      },
+      "explanation": "The sheet says a circle has 360 degrees of arc and 2π radians of arc.",
+      "feedback": {
+        "1": "π radians is half a circle.",
+        "2": "A circle has 360 degrees of arc, not 360 radians.",
+        "3": "180 is the degrees in a triangle, or in half a circle."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s03-mastery-sphere",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A sphere has a radius of 3. What is its volume?",
+      "choices": [
+        "12π",
+        "36π",
+        "108π",
+        "27π"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "formula_error",
+        "2": "formula_error",
+        "3": "formula_error"
+      },
+      "explanation": "V = (4/3)πr^3 = (4/3)π(27) = 36π.",
+      "feedback": {
+        "0": "That squares the radius. The sphere formula cubes it: (4/3)π(27).",
+        "2": "That drops the 3 from 4/3: 4π(27) = 108π.",
+        "3": "That leaves out the 4/3."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s03-mastery-cone",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "A cone has a base diameter of 10 and a height of 9. Its volume is kπ. What is the value of k?",
+      "explanation": "The radius is half the diameter: r = 5. V = (1/3)π(5^2)(9) = (1/3)(225)π = 75π, so k = 75.",
+      "spr_answers": [
+        "75"
+      ]
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s03-mastery-45-45-90",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A 45-45-90 triangle has legs of length 9. What is the length of its hypotenuse?",
+      "choices": [
+        "9",
+        "18",
+        "9√3",
+        "9√2"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "hypotenuse_as_leg",
+        "1": "special_ratio_mixup",
+        "2": "special_ratio_mixup"
+      },
+      "explanation": "The sheet's 45-45-90 pattern is s, s, s√2. With s = 9, the hypotenuse is 9√2.",
+      "feedback": {
+        "0": "The hypotenuse is the longest side, so it can't equal a leg.",
+        "1": "Doubling a side is the 30-60-90 pattern for the hypotenuse, not the 45-45-90 one.",
+        "2": "√3 belongs to the 30-60-90 triangle."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s03-mastery-triangle-angles",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "In a triangle, one angle is 39° and another is 74°. Find the size of the remaining angle.",
+      "choices": [
+        "67°",
+        "113°",
+        "77°",
+        "247°"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "partial_step",
+        "2": "arithmetic_error",
+        "3": "wrong_total"
+      },
+      "explanation": "The sheet says a triangle's angles add to 180°. 180 - (39 + 74) = 180 - 113 = 67.",
+      "feedback": {
+        "1": "That's the sum of the two given angles, not the third angle.",
+        "2": "Check the subtraction: 180 - 113 = 67.",
+        "3": "That uses 360°, the degrees in a circle. A triangle's angles add to 180°."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s03-mastery-hypotenuse",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A right triangle has legs of length 9 and 12. What is the length of the hypotenuse?",
+      "explanation": "c^2 = 9^2 + 12^2 = 81 + 144 = 225, so c = 15.",
+      "spr_answers": [
+        "15"
+      ]
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S03",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s03-mastery-pyramid",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "A pyramid has a rectangular base that is 6 by 4 and a height of 9. What is its volume?",
+      "choices": [
+        "24",
+        "108",
+        "72",
+        "216"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "partial_step",
+        "1": "formula_error",
+        "3": "formula_error"
+      },
+      "explanation": "V = (1/3)lwh = (1/3)(6)(4)(9) = (1/3)(216) = 72.",
+      "feedback": {
+        "0": "That's the area of the base only.",
+        "1": "That uses 1/2 instead of 1/3.",
+        "3": "That's a box's volume. A pyramid takes 1/3 of it."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Is the quadratic formula on the SAT reference sheet?",
+      "back": "No. Learn it."
+    },
+    {
+      "front": "Volume of a cone?",
+      "back": "(1/3)πr^2h, and r is half the diameter"
+    },
+    {
+      "front": "45-45-90 sides?",
+      "back": "s, s, s√2"
+    },
+    {
+      "front": "30-60-90 sides?",
+      "back": "x, x√3, 2x"
+    },
+    {
+      "front": "Radians in a circle?",
+      "back": "2π"
+    }
+  ]
+}

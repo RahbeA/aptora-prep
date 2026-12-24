@@ -1,0 +1,518 @@
+{
+  "slug": "sat-math-checking-answers-with-desmos-in-bluebook",
+  "title": "Checking answers with Desmos in Bluebook",
+  "minutes": 25,
+  "status": "draft",
+  "unit_id": "SAT-MATH-U00",
+  "skill_ids": [
+    "SAT-MATH-U00-S04"
+  ],
+  "behaviors": [
+    "desmos_underused",
+    "desmos_overused",
+    "careless_errors"
+  ],
+  "interactives": [
+    "desmos-block"
+  ],
+  "videos": [
+    "SAT-MATH-U00-S04-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Checking one equation isn't checking.",
+      "code": "partial_check",
+      "body": "Desmos makes checking fast, but only if you check everything. Which pair satisfies y = 2x + 1 and x + y = 7? A student tests (3, 7) in the first equation, sees it works, and stops.",
+      "wrong": [
+        {
+          "m": "(3, 7): 2(3) + 1 = 7",
+          "note": "the first equation works"
+        },
+        {
+          "m": "Pick (3, 7)",
+          "note": "never checked x + y = 7"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "(3, 7): 3 + 7 = 10, not 7",
+          "note": "fails"
+        },
+        {
+          "m": "Graph both lines; they cross at (2, 5)",
+          "note": "2(2) + 1 = 5 and 2 + 5 = 7"
+        }
+      ],
+      "fix": [
+        "Graph every equation in the question",
+        {
+          "t": "Read the intersection",
+          "d": "click it; Desmos shows the exact point"
+        },
+        {
+          "t": "Check the answer to the question asked",
+          "d": "x, y, or something built from them"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Desmos as your checker.",
+      "body": [
+        "In Bluebook, a **Desmos calculator** is built in for the whole Math section, with **graphing and scientific** modes. You may bring your own approved handheld calculator instead.",
+        "**Check a solution:** graph each side of the equation as y = left side and y = right side. They cross at the solution's x-value.",
+        "**Check a system:** graph both equations and click the intersection.",
+        "**Check equivalent expressions:** graph the original and a choice. If the graphs match exactly, they're equivalent.",
+        "**Count solutions:** look at how many times a graph crosses the x-axis (or the other graph).",
+        "**Don't graph what's faster by hand.** 3x = 21 takes two seconds in your head. And Desmos shows rounded decimals, so on a student-produced response, enter the exact fraction when you can."
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Checking answers with Desmos in Bluebook",
+      "provider": "mux",
+      "video_id": "SAT-MATH-U00-S04-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Desmos is built into Bluebook for the whole Math section.",
+        "Graph both sides of an equation; the crossing is the solution.",
+        "Graph a system; click the intersection.",
+        "Skip Desmos when the hand work is faster, and enter exact answers."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Check a solution by graphing both sides.",
+      "setup": {
+        "lines": [
+          "You solved 3x + 4 = 7x - 12 and got x = 4. Check it in Desmos."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Type the left side as a line.",
+          "m": "y = 3x + 4"
+        },
+        {
+          "t": "Type the right side as a line.",
+          "m": "y = 7x - 12"
+        },
+        {
+          "t": "Click where they cross.",
+          "m": "(4, 16)"
+        },
+        {
+          "t": "Read the x-value.",
+          "m": "x = 4. Your answer checks out."
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Check an equivalent expression.",
+      "setup": {
+        "lines": [
+          "Which expression is equivalent to (x + 2)^2 - 9?",
+          "A. x^2 - 5  B. x^2 + 4x - 5  C. x^2 + 4x + 13  D. x^2 + 2x - 5"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Graph the original.",
+          "m": "y = (x + 2)^2 - 9"
+        },
+        {
+          "t": "Graph a choice on top of it.",
+          "m": "y = x^2 + 4x - 5 lands exactly on it"
+        },
+        {
+          "t": "Confirm by hand.",
+          "m": "x^2 + 4x + 4 - 9 = x^2 + 4x - 5"
+        },
+        {
+          "t": "Answer.",
+          "m": "B"
+        }
+      ]
+    },
+    {
+      "kind": "desmos",
+      "label": "Desmos",
+      "title": "Check a solution in a live calculator",
+      "prompt": "You solved 3(x - 2) + 5 = x + 9 and got x = 5. Graph both sides and click the point where they cross.",
+      "expressions": [],
+      "viewport": {
+        "xmin": -5,
+        "xmax": 10,
+        "ymin": -5,
+        "ymax": 20
+      },
+      "steps": [
+        "Type y = 3(x - 2) + 5.",
+        "Type y = x + 9 on the next line.",
+        "Click the point where the two lines cross.",
+        "Check that its x-value is 5."
+      ],
+      "check": {
+        "type": "point",
+        "answer": [
+          5,
+          14
+        ]
+      },
+      "when_faster": "Graphing both sides is a fast check when the algebra is messy or you want to confirm an answer; for a one-step equation, doing it in your head is faster."
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-math-u00-s04-check-best-check"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-math-u00-s04-check-move-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-math-u00-s04-check-by-hand"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-math-u00-s04-check-intercept"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Desmos checking check",
+      "skills": [
+        "SAT-MATH-U00-S04"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Checking with Desmos",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Equation",
+              "d": "graph each side; the crossing's x-value is the solution",
+              "ex": "y = 3x + 4 and y = 7x - 12 cross at x = 4"
+            },
+            {
+              "t": "System",
+              "d": "graph both; click the intersection"
+            },
+            {
+              "t": "Equivalent?",
+              "d": "graph both; they must match exactly"
+            },
+            {
+              "t": "How many solutions?",
+              "d": "count the crossings"
+            },
+            {
+              "t": "By hand",
+              "d": "when it's one quick step"
+            },
+            {
+              "t": "Exact answers",
+              "d": "Desmos rounds; enter the fraction when it fits",
+              "ex": "-0.333 on screen: enter -1/3"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "SAT-MATH-U00-S04",
+      "test_format": "SAT",
+      "desmos_able": true,
+      "slug": "sat-math-u00-s04-check-best-check",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "You solved 4x - 3 = 2x + 9 and got x = 6. Which Desmos move checks it best?",
+      "choices": [
+        "Graph y = 4x - 3 only and look at the line",
+        "Graph x = 6",
+        "Type 6 and press Enter",
+        "Graph y = 4x - 3 and y = 2x + 9 and click where they cross"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "partial_check",
+        "1": "partial_check",
+        "2": "partial_check"
+      },
+      "explanation": "Graph each side as its own line. The x-value where they cross solves the equation: (6, 21), so x = 6 checks out.",
+      "feedback": {
+        "0": "One side alone can't show where the two sides are equal.",
+        "1": "That's a vertical line. It doesn't test the equation.",
+        "2": "That just shows 6; it doesn't test anything."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S04",
+      "test_format": "SAT",
+      "desmos_able": true,
+      "slug": "sat-math-u00-s04-check-move-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Match each task to the Desmos move that fits it.",
+      "explanation": "Intersections solve systems, x-intercepts are zeros, matching graphs mean equivalent expressions, and plain arithmetic doesn't need a graph.",
+      "data": {
+        "left": [
+          "Solve a system of two equations",
+          "Find the zeros of a quadratic",
+          "Check whether two expressions are equivalent",
+          "Find 15% of 240"
+        ],
+        "right": [
+          "Graph both and click the intersection",
+          "Graph it and click where it meets the x-axis",
+          "Graph both and see whether the graphs match",
+          "Just compute it, no graph needed"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S04",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-math-u00-s04-check-by-hand",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Which question is fastest to do in your head, without graphing?",
+      "choices": [
+        "Where does y = x^2 - 4x + 1 cross the x-axis?",
+        "If 3x = 21, what is the value of x?",
+        "For what x-value do y = 2x + 5 and y = -3x + 20 meet?",
+        "How many real solutions does x^2 - 6x + 10 = 0 have?"
+      ],
+      "answer": 1,
+      "explanation": "Divide 21 by 3 and you're done: x = 7. Opening Desmos would take longer than the problem.",
+      "feedback": {
+        "0": "The roots aren't whole numbers. Graphing finds them quickly.",
+        "2": "This is quick by hand too, but graphing the two lines is a fair check.",
+        "3": "A graph shows at a glance whether the parabola touches the x-axis."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S04",
+      "test_format": "SAT",
+      "desmos_able": true,
+      "slug": "sat-math-u00-s04-check-intercept",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Graph y = x^2 - 2x - 35 in Desmos. What is the positive x-intercept?",
+      "explanation": "The graph crosses the x-axis at (-5, 0) and (7, 0). By hand, the factors are x - 7 and x + 5, so the positive intercept is 7.",
+      "spr_answers": [
+        "7"
+      ]
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S04",
+      "test_format": "SAT",
+      "desmos_able": true,
+      "slug": "sat-math-u00-s04-mastery-system",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "Which ordered pair (x, y) satisfies both y = 3x - 4 and y = -x + 8?",
+      "choices": [
+        "(3, 5)",
+        "(2, 2)",
+        "(4, 4)",
+        "(5, 3)"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "partial_check",
+        "2": "partial_check",
+        "3": "partial_check"
+      },
+      "explanation": "Graph both lines; they cross at (3, 5). Check: 3(3) - 4 = 5 and -3 + 8 = 5.",
+      "feedback": {
+        "1": "It fits y = 3x - 4, but -2 + 8 = 6, not 2.",
+        "2": "It fits y = -x + 8, but 3(4) - 4 = 8, not 4.",
+        "3": "It fits y = -x + 8, but 3(5) - 4 = 11, not 3."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S04",
+      "test_format": "SAT",
+      "desmos_able": true,
+      "slug": "sat-math-u00-s04-mastery-both-sides",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "If 5x - 2 = 3x + 11, what is the value of x?",
+      "explanation": "Graph y = 5x - 2 and y = 3x + 11; they cross at x = 6.5. By hand: 2x = 13, so x = 13/2 = 6.5.",
+      "spr_answers": [
+        "6.5",
+        "13/2"
+      ]
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S04",
+      "test_format": "SAT",
+      "desmos_able": true,
+      "slug": "sat-math-u00-s04-mastery-equivalent",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "Which expression is equivalent to (2x - 1)(x + 4)?",
+      "choices": [
+        "2x^2 - 4",
+        "2x^2 + 9x - 4",
+        "2x^2 + 7x + 4",
+        "2x^2 + 7x - 4"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "dropped_term",
+        "1": "sign_error",
+        "2": "sign_error"
+      },
+      "explanation": "Expand: 2x^2 + 8x - x - 4 = 2x^2 + 7x - 4. In Desmos, graph y = (2x - 1)(x + 4) and each choice; only this one lands on the same curve.",
+      "feedback": {
+        "0": "This leaves out the middle terms: 8x and -x.",
+        "1": "The middle terms are 8x and -x, which make 7x, not 9x.",
+        "2": "The constant is (-1)(4) = -4, not +4."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S04",
+      "test_format": "SAT",
+      "desmos_able": true,
+      "slug": "sat-math-u00-s04-mastery-solution-count",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "How many real solutions does x^2 - 6x + 10 = 0 have?",
+      "choices": [
+        "1",
+        "2",
+        "0",
+        "Infinitely many"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "solution_count",
+        "1": "solution_count",
+        "3": "solution_count"
+      },
+      "explanation": "Graph y = x^2 - 6x + 10. Its vertex is (3, 1), above the x-axis, and it opens up, so it never crosses: 0 real solutions. (Check: (-6)^2 - 4(1)(10) = -4, which is negative.)",
+      "feedback": {
+        "0": "One solution would mean the vertex sits on the x-axis. Its lowest point is at y = 1.",
+        "1": "The parabola never reaches the x-axis, so it has no crossings.",
+        "3": "That happens only when both sides are the same expression."
+      }
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S04",
+      "test_format": "SAT",
+      "desmos_able": true,
+      "slug": "sat-math-u00-s04-mastery-curve-line",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 60,
+      "prompt": "The graphs of y = x^2 and y = 2x + 24 meet at two points. What is the greater x-coordinate of the two?",
+      "explanation": "Graph both and click the intersections: (-4, 16) and (6, 36). By hand, setting x^2 equal to 2x + 24 leaves a quadratic whose factors are x - 6 and x + 4. The greater x-coordinate is 6.",
+      "spr_answers": [
+        "6"
+      ]
+    },
+    {
+      "skill_id": "SAT-MATH-U00-S04",
+      "test_format": "SAT",
+      "desmos_able": true,
+      "slug": "sat-math-u00-s04-mastery-desmos-decimal",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "secondary_skill_ids": [
+        "SAT-MATH-U00-S02"
+      ],
+      "prompt": "On a student-produced response question, Desmos shows that 3x + 1 = 0 when x = -0.333. Which entry gets credit?",
+      "choices": [
+        "-0.33",
+        "-1/3",
+        "-0.3",
+        "-.33"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "spr_entry_format",
+        "2": "spr_entry_format",
+        "3": "spr_entry_format"
+      },
+      "explanation": "Desmos shows a rounded decimal. The exact answer is -1/3, which fits. A decimal would have to be -.3333 or -0.333.",
+      "feedback": {
+        "0": "Too short. A negative answer can use 6 characters, so the decimal must be -.3333 or -0.333.",
+        "2": "Too short, and a different value.",
+        "3": "Too short. Fill the space or enter the fraction."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "How do you check a solution to an equation in Desmos?",
+      "back": "Graph each side as y = ...; the crossing's x-value is the solution."
+    },
+    {
+      "front": "How do you check that two expressions are equivalent?",
+      "back": "Graph both. Equivalent expressions give the same graph."
+    },
+    {
+      "front": "Is Desmos available on all of SAT Math?",
+      "back": "Yes, built into Bluebook, with graphing and scientific modes."
+    },
+    {
+      "front": "When is hand work faster?",
+      "back": "One quick step, like 3x = 21."
+    },
+    {
+      "front": "Desmos shows -0.333. What do you enter on an SPR?",
+      "back": "-1/3 (or -.3333 or -0.333)"
+    }
+  ]
+}

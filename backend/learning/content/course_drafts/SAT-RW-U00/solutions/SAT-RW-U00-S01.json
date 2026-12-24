@@ -1,0 +1,213 @@
+{
+  "unit_id": "SAT-RW-U00",
+  "skill_id": "SAT-RW-U00-S01",
+  "lesson_slug": "sat-rw-rw-module-format-and-pacing",
+  "questions": [
+    {
+      "slug": "sat-rw-u00-s01-check-q9",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Nine questions at 32/27 min each is 96/9 min, about 10.67 min or 10:40, and 32:00 - 10:40 = 21:20. 24:00 would mean only 8 min used, which is too fast a pace."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "1920 s / 27 = 71.1 s per question; 9 questions = 640 s = 10:40, so 32:00 - 10:40 = 21:20. 24:00 would mean only 8 minutes used."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-rw-u00-s01-check-perq",
+      "key": [
+        "71"
+      ],
+      "solver_a": {
+        "answer": "71",
+        "work": "1920 s / 27 = 71.1 -> 71."
+      },
+      "solver_b": {
+        "answer": "71",
+        "work": "1920 s / 27 = 71.1, rounds to 71."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-rw-u00-s01-check-routine",
+      "key": {
+        "order": [
+          1,
+          3,
+          0,
+          2
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "First note where you are. Then work out the on-pace time for that question, compare it with the timer, and act only if you're behind. You can't compute the target or compare before you know the question number."
+      },
+      "solver_b": {
+        "answer": {
+          "order": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "work": "You need the question number first, then compute the on-pace time for it (21:20 at Q9, 10:40 at Q18), then compare it to the timer, then act if behind. Comparing can't precede knowing the target."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-rw-u00-s01-check-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "27 questions, 32 minutes, 4 choices, 2 modules; 22 is Math."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "work": "RW: 27 questions, 32 minutes per module, 4 choices, 2 modules; 22 is Math."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-rw-u00-s01-mastery-behind",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Each RW question gets 1920/27, about 71.1 s, so 18 questions take 1280 s (21:20) and should leave 10:40. Having 8:00 left is 2:40 less than that, which means you're behind. 'Ahead' has the right size but the wrong direction."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "On pace at Q18: 18 x 71.1 s = 21:20 used, so 10:40 should be left. 8:00 left is 2:40 less, so you're 2:40 behind (not ahead: less time left means slower)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-rw-u00-s01-mastery-lastfive",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "No guessing penalty and no return after the module, so answer all 6 first, then refine."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "No guessing penalty: put an answer on all 6, then refine with time left. D risks blanks."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-rw-u00-s01-mastery-leaving",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Use remaining time in-module; can't return later."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Use remaining time on marked questions; no returning after you leave."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-rw-u00-s01-mastery-format",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "27 q, 32 min, 4 choices."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "27 questions, 32 minutes, 4 choices. A is a Math module; C is the section."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-rw-u00-s01-mastery-module2",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Module 2 adapts to module 1 performance."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Module 2 is more or less difficult based on module 1."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
