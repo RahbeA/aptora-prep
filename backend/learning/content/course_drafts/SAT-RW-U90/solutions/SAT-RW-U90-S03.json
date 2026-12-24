@@ -1,0 +1,190 @@
+{
+  "unit_id": "SAT-RW-U90",
+  "skill_id": "SAT-RW-U90-S03",
+  "lesson_slug": "sat-rw-no-penalty-for-wrong-answers",
+  "questions": [
+    {
+      "slug": "sat-u90-s03-check-advice",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Framework: eliminate one or two options, then answer."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Framework: eliminate one or two options, then answer."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s03-check-odds-one-out",
+      "key": [
+        "1/3"
+      ],
+      "solver_a": {
+        "answer": "1/3",
+        "work": "3 choices remain, 1 right."
+      },
+      "solver_b": {
+        "answer": "1/3",
+        "work": "3 choices remain, one is correct: 1/3."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s03-check-odds-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "4 left = 1/4, 3 left = 1/3, 2 left = 1/2; 1 in 5 is a distractor."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "work": "4 choices: 1/4; eliminate 1 -> 1/3; eliminate 2 -> 1/2."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s03-check-spot-plan",
+      "key": {
+        "wrong_step": 2,
+        "fix": "pick one of the choices that are left; there's no guessing penalty"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2
+        },
+        "work": "Blanks earn nothing and there's no penalty; answer after eliminating."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2
+        },
+        "work": "Leaving it blank is wrong: no guessing penalty, so answer after eliminating."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s03-mastery-history",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Framework: no guessing penalty now; pre-2015-16 SAT had one."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Framework: the scoring check is not a guessing penalty like SAT tests before 2015-16 had."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s03-mastery-30-seconds",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "No guessing penalty; blanks can't earn credit, so answer all three."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "No guessing penalty and module can't be revisited, so answer all three, eliminating where possible."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s03-mastery-all-a",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Framework: random guessing unlikely to help; eliminate first."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Framework: random guessing (like all A's) unlikely to help; eliminate choices first. No guessing penalty, so B is false."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s03-mastery-odds-two-out",
+      "key": [
+        "50",
+        "50%"
+      ],
+      "solver_a": {
+        "answer": "50",
+        "work": "1 right of 2 remaining = 1/2 = 50%."
+      },
+      "solver_b": {
+        "answer": "50",
+        "work": "2 choices remain: 1/2 = 50%."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s03-mastery-marked-blank",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Marking isn't answering; when the timer hits zero you move on with them blank."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Marking doesn't answer; at zero you move on and blanks earn nothing."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

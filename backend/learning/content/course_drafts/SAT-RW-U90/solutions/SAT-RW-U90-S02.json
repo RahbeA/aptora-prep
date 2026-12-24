@@ -1,0 +1,174 @@
+{
+  "unit_id": "SAT-RW-U90",
+  "skill_id": "SAT-RW-U90-S02",
+  "lesson_slug": "sat-rw-scoring-from-400-to-1600",
+  "questions": [
+    {
+      "slug": "sat-u90-s02-check-possible-total",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Total 400-1600 in 10s: 1290 fits; 1605 over max and ends in 5, 1375 ends in 5, 380 under 400."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "1290 is in 400-1600 and a multiple of 10. 1375 ends in 5; 1605/380 out of range."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s02-check-scales",
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "Total 400-1600, section 200-800, 10-point intervals."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "work": "Total 400-1600, section 200-800, 10-point intervals."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s02-check-spot-count",
+      "key": {
+        "wrong_step": 3,
+        "fix": "count both ends: 60 + 1 = 61 possible scores",
+        "trap": "off_by_one"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 3
+        },
+        "work": "60 steps means 61 scores (fence post: include both 200 and 800)."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 3
+        },
+        "work": "60 steps between 200 and 800 gives 61 scores counting both ends; step 3 is the fencepost error."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s02-mastery-impossible-section",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "785 isn't a 10-point step."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "Section scores 200-800 in 10-point steps; 785 is not a multiple of 10. 200, 800, 430 are valid."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s02-mastery-math-section",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Section scores 200-800 in 10s; 520 fits, 1020/810/190 don't."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Section score 200-800 in 10s: 520. 1020 is a total-range number; 810/190 out of range."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s02-mastery-count-range",
+      "key": [
+        "11"
+      ],
+      "solver_a": {
+        "answer": "11",
+        "work": "600, 610, ..., 700 = 10 steps + 1 = 11."
+      },
+      "solver_b": {
+        "answer": "11",
+        "work": "600, 610, ..., 700: (700-600)/10 + 1 = 11."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s02-mastery-ten-points",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "Facts: scale is in 10-point intervals; per-question point value is not stated, so 'exactly 10' is unsupported."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "10-point intervals describe the scale; per-question value isn't stated."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s02-mastery-true-statement",
+      "key": 0,
+      "solver_a": {
+        "answer": 0,
+        "work": "Section max 800; total min 400; 10-point steps; scales differ."
+      },
+      "solver_b": {
+        "answer": 0,
+        "work": "Section max is 800. Total min is 400, steps are 10 (no 5), total scale 400-1600 differs from section 200-800."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}

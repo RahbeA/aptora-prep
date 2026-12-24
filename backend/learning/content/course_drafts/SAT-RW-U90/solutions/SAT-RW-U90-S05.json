@@ -1,0 +1,191 @@
+{
+  "unit_id": "SAT-RW-U90",
+  "skill_id": "SAT-RW-U90-S05",
+  "lesson_slug": "sat-rw-pacing-per-module",
+  "questions": [
+    {
+      "slug": "sat-u90-s05-check-pace-match",
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "solver_a": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "work": "RW 1920/27 = 71 s; Math 2100/22 = 95 s; Q9 RW = 9*71.1 s = 640 s = 10:40."
+      },
+      "solver_b": {
+        "answer": {
+          "pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "work": "RW 1920/27 = 71 s; Math 2100/22 = 95 s; 9 RW questions = 10:40."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s05-check-rw-16",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "Half of 32 min -> half of 27 = 13.5."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "16/32 of 27 = 13.5, so about 13 or 14. 16 confuses minutes with questions."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s05-check-math-q11",
+      "key": [
+        "17.5",
+        "35/2"
+      ],
+      "solver_a": {
+        "answer": "17.5",
+        "work": "11 is half of 22, so half of 35 = 17.5 (35/2)."
+      },
+      "solver_b": {
+        "answer": "17.5",
+        "work": "35/22 min per question x 11 = 17.5 (half the module)."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s05-check-spot-rw",
+      "key": {
+        "wrong_step": 2,
+        "fix": "half of 27 is 13.5, so you're about 1 or 2 questions behind",
+        "trap": "arithmetic_error"
+      },
+      "solver_a": {
+        "answer": {
+          "wrong_step": 2
+        },
+        "work": "Half of 27 is 13.5, not about 11; on Q12 you are slightly behind, not ahead."
+      },
+      "solver_b": {
+        "answer": {
+          "wrong_step": 2
+        },
+        "work": "Half of 27 is 13.5, not 'about 11', so on pace is ~13-14 and question 12 is behind. Steps 0-1 are correct."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s05-mastery-math-alert",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "30 of 35 min used: 30/35*22 = 18.9, about 19."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "Alert at 30 of 35 min: 22 x 30/35 = 18.9, about 19."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s05-mastery-rw-10-40",
+      "key": 3,
+      "solver_a": {
+        "answer": 3,
+        "work": "10:40 left = 21:20 used = 1280 s / 71.1 s = 18."
+      },
+      "solver_b": {
+        "answer": 3,
+        "work": "21:20 used = 2 x 10:40 -> 18 questions."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s05-mastery-rw-behind",
+      "key": [
+        "2"
+      ],
+      "solver_a": {
+        "answer": "2",
+        "work": "On-pace Q9 = 10:40 used = 21:20 left; 19:20 left means 12:40 used, 2 min behind."
+      },
+      "solver_b": {
+        "answer": "2",
+        "work": "19:20 left = 12:40 used; on pace for 9 is 10:40, so 2 minutes behind."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s05-mastery-ahead",
+      "key": 2,
+      "solver_a": {
+        "answer": 2,
+        "work": "Ahead is fine; keep pace and use spare time on marked questions; don't leave early."
+      },
+      "solver_b": {
+        "answer": 2,
+        "work": "Spare time is best banked for marked questions at the end; slowing down or speeding up wastes it, and leaving early forfeits module 1."
+      },
+      "agree": true,
+      "notes": ""
+    },
+    {
+      "slug": "sat-u90-s05-mastery-alert-q21",
+      "key": 1,
+      "solver_a": {
+        "answer": 1,
+        "work": "27 min used, on pace you'd be past Q22; 7 left in 5 min, so speed up, answer all, flag slow ones."
+      },
+      "solver_b": {
+        "answer": 1,
+        "work": "On pace you'd be past ~22.8 at 27 min; at q21 with 7 left you're behind, so speed up, answer everything, flag slow ones."
+      },
+      "agree": true,
+      "notes": ""
+    }
+  ]
+}
