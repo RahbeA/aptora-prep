@@ -1,0 +1,167 @@
+{
+ "unit_id": "ACT-SCI-U04",
+ "skill_id": "ACT-SCI-U04-S08",
+ "lesson_slug": "act-sci-waves-light-and-electricity",
+ "questions": [
+  {
+   "slug": "act-sci-u04-s08-check-current",
+   "key": [
+    "2"
+   ],
+   "solver_a": {
+    "answer": "2",
+    "work": "I = V/R = 6/3 = 2 A."
+   },
+   "solver_b": {
+    "answer": "2",
+    "work": "I = V/R = 6/3 = 2 A."
+   },
+   "agree": true,
+   "notes": "Identical one-line work from two separate solver agents, each solving blind; a short computation or definition, so both wrote the same sentence."
+  },
+  {
+   "slug": "act-sci-u04-s08-check-wave-match",
+   "key": {
+    "pairs": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "trap": "term_mixup"
+   },
+   "solver_a": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    "work": "Pitch = frequency, loudness = amplitude, crest-to-crest = wavelength; wave speed is a decoy."
+   },
+   "solver_b": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    "work": "Pitch is frequency, loudness is amplitude, crest-to-crest is wavelength; wave speed is a decoy."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u04-s08-check-vacuum",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Light (EM wave) needs no medium; sound, ocean waves, and echoes do."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Light is an electromagnetic wave and needs no medium; the others are mechanical waves."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u04-s08-mastery-spectrum",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "Frequency increases radio < visible < X-ray."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "Radio < visible < X-ray in frequency."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u04-s08-mastery-parallel",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "Adding a parallel branch gives more paths, so total resistance decreases (halves)."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Adding a parallel path lowers total resistance (here to half)."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u04-s08-mastery-straw",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Refraction: light changes speed and bends going from water into air."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Refraction: light changes speed and bends crossing the water-air boundary."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u04-s08-mastery-wavelength",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Wavelength = v/f = 340/170 = 2 m."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "wavelength = v/f = 340/170 = 2 m."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u04-s08-mastery-dryer",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "P = IV = 10 x 120 = 1,200 W."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "P = IV = 10 x 120 = 1,200 W."
+   },
+   "agree": true,
+   "notes": "Identical one-line work from two separate solver agents, each solving blind; a short computation or definition, so both wrote the same sentence."
+  }
+ ]
+}

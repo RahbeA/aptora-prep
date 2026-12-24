@@ -1,0 +1,466 @@
+{
+  "slug": "act-sci-chemical-reactions-and-the-periodic-table",
+  "title": "Chemical reactions and the periodic table",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U04",
+  "skill_ids": [
+    "ACT-SCI-U04-S06"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-science-sprint"
+  ],
+  "videos": [
+    "ACT-SCI-U04-S06-EXP-01",
+    "ACT-SCI-U04-S06-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Mass doesn't disappear in a reaction.",
+      "code": "science_misconception",
+      "body": "When wood burns or a fizzing tablet dissolves, it looks like matter vanishes. It doesn't: atoms are rearranged, never created or destroyed. If a gas escapes, an open container gets lighter, but the total mass of everything stays the same.",
+      "wrong": [
+        {
+          "m": "10 g of baking soda and 50 g of vinegar react in an open cup."
+        },
+        {
+          "m": "The cup now holds 57 g, so 3 g of matter was destroyed.",
+          "note": "the gas left the cup"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "3 g of carbon dioxide gas escaped into the air."
+        },
+        {
+          "m": "The total is still 60 g: 57 g plus 3 g of gas."
+        }
+      ],
+      "fix": [
+        "Atoms are rearranged, not made or destroyed",
+        "In a sealed container, the total mass stays the same",
+        {
+          "t": "Mass seems to drop?",
+          "d": "a gas escaped. Mass seems to rise? something from the air joined in, like oxygen when iron rusts"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Atoms, the table and reactions.",
+      "body": [
+        "A few Science questions expect basic science you already know, which the passage doesn't give. Here is the chemistry to know.",
+        "**Atoms:** protons (positive) and neutrons (no charge) sit in the nucleus; electrons (negative) move around it. The **atomic number** is the number of protons, and it decides the element. **Mass number** = protons + neutrons. A neutral atom has as many electrons as protons.",
+        "**Isotopes** are atoms of the same element with different numbers of neutrons. **Ions** have gained or lost electrons, so they carry a charge.",
+        "**Periodic table:** rows are **periods**; columns are **groups**. Elements in the same main group (Groups 1, 2 and 13 to 18) have the same number of outer (valence) electrons, so they react in similar ways. Metals are on the left and in the middle; nonmetals are on the upper right (hydrogen is a nonmetal too). Group 18, the noble gases (helium, neon, argon), rarely react.",
+        "**Conservation of mass:** a balanced equation has the same number of each kind of atom on both sides. 2H₂ + O₂ → 2H₂O has 4 H and 2 O on each side.",
+        "**Energy:** exothermic reactions release heat, so the surroundings warm up. Endothermic reactions absorb heat, so the surroundings cool down.",
+        "**Reaction rate** goes up with higher temperature, higher concentration, more surface area (smaller pieces) or a **catalyst**, which speeds up a reaction without being used up."
+      ],
+      "aside": "**Same group, same behavior.** Count atoms on both sides to check balance."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Chemical reactions and the periodic table",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U04-S06-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Protons and neutrons in the nucleus, electrons outside; atomic number = protons.",
+        "Mass number = protons + neutrons; isotopes differ in neutrons.",
+        "Same group, similar reactions; noble gases rarely react.",
+        "Balanced equations have the same atoms on both sides: mass is conserved.",
+        "Exothermic releases heat; endothermic absorbs it; heat, concentration, surface area and catalysts speed reactions."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Counting particles.",
+      "setup": {
+        "lines": [
+          "Carbon has atomic number 6. A neutral carbon atom has a mass number of 14.",
+          "How many protons, neutrons and electrons does it have?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Atomic number = protons.",
+          "m": "6 protons"
+        },
+        {
+          "t": "Neutrons = mass number minus protons.",
+          "m": "14 minus 6 = 8 neutrons"
+        },
+        {
+          "t": "Neutral: electrons = protons.",
+          "m": "6 electrons"
+        },
+        {
+          "t": "Answer.",
+          "m": "6 protons, 8 neutrons, 6 electrons"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Balancing an equation.",
+      "setup": {
+        "lines": [
+          "N₂ + 3H₂ → __NH₃",
+          "What number goes in the blank to balance the equation?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Nitrogen: 2 atoms on the left.",
+          "m": "Each NH₃ has 1 N, so we need 2NH₃"
+        },
+        {
+          "t": "Hydrogen on the left.",
+          "m": "3H₂ has 6 H"
+        },
+        {
+          "t": "Hydrogen on the right.",
+          "m": "2NH₃ has 2 × 3 = 6 H"
+        },
+        {
+          "t": "Answer.",
+          "m": "2"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Chemical reactions and the periodic table: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U04-S06-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a fizzing tablet takes 90 s to dissolve in 10°C water, 45 s at 30°C and 20 s at 50°C.",
+        "Outside knowledge: warmer particles have more energy, so they bump into each other more often and harder.",
+        "So the reaction runs faster in warmer water.",
+        "A crushed tablet would react faster too, because it has more surface area."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s06-check-particles-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s06-check-mass-number"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s06-check-group"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Chemical reactions and the periodic table check",
+      "skills": [
+        "ACT-SCI-U04-S06"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Reactions and the periodic table",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Atomic number",
+              "d": "number of protons; decides the element"
+            },
+            {
+              "t": "Mass number",
+              "d": "protons + neutrons",
+              "ex": "17 p + 18 n = 35"
+            },
+            {
+              "t": "Isotopes",
+              "d": "same protons, different neutrons"
+            },
+            {
+              "t": "Groups",
+              "d": "same column, similar reactions; Group 18 rarely reacts"
+            },
+            {
+              "t": "Balanced equation",
+              "d": "same atoms on both sides"
+            },
+            {
+              "t": "Exo vs endo",
+              "d": "exothermic warms the surroundings; endothermic cools them"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U04-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s06-check-particles-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Match each particle to its description.",
+      "explanation": "Protons are positive and neutrons have no charge; both are in the nucleus. Electrons are negative and move outside it.",
+      "data": {
+        "left": [
+          "Proton",
+          "Neutron",
+          "Electron"
+        ],
+        "right": [
+          "Positive charge, in the nucleus",
+          "No charge, in the nucleus",
+          "Negative charge, outside the nucleus",
+          "Positive charge, outside the nucleus"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "trap": "term_mixup"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s06-check-mass-number",
+      "kind": "spr",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "An atom has 17 protons and 18 neutrons. What is its mass number?",
+      "explanation": "Mass number = protons + neutrons = 17 + 18 = 35.",
+      "spr_answers": [
+        "35"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s06-check-group",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Sodium (Na) is in Group 1. Which element would react most like sodium?",
+      "explanation": "Elements in the same group have the same number of valence electrons, so potassium reacts much like sodium.",
+      "choices": [
+        "Magnesium (Mg), next to sodium in the same row",
+        "Chlorine (Cl), in the same row",
+        "Potassium (K), also in Group 1",
+        "Neon (Ne), a noble gas"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "term_mixup",
+        "1": "term_mixup",
+        "3": "term_mixup"
+      },
+      "feedback": {
+        "0": "Elements in the same row (period) don't react alike; groups do.",
+        "1": "Chlorine is a nonmetal in Group 17.",
+        "3": "Noble gases rarely react at all."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s06-mastery-sealed",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "Steel wool is burned inside a sealed jar of air. Before burning, the jar and everything in it has a mass of 250.0 g. After burning, the mass is:",
+      "explanation": "In a sealed jar, the same atoms are there before and after. The total mass stays 250.0 g.",
+      "choices": [
+        "less than 250.0 g, because burning destroys some matter.",
+        "more than 250.0 g, because the steel combined with oxygen.",
+        "250.0 g, because no atoms entered or left the jar.",
+        "less than 250.0 g, because the heat that escaped had mass."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "science_misconception",
+        "1": "science_misconception",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "0": "Atoms are rearranged, not destroyed.",
+        "1": "The steel wool gains mass, but the oxygen came from the air already in the jar, so the total stays the same.",
+        "3": "Heat is energy, not matter; losing it doesn't change the measured mass."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s06-mastery-isotope",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Carbon-12 and carbon-14 atoms differ in their number of:",
+      "explanation": "Isotopes have the same number of protons (6 for carbon) and different numbers of neutrons: 6 and 8.",
+      "choices": [
+        "protons.",
+        "electrons in a neutral atom.",
+        "positive charges in the nucleus.",
+        "neutrons."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "term_mixup",
+        "1": "term_mixup",
+        "2": "term_mixup"
+      },
+      "feedback": {
+        "0": "Both are carbon, so both have 6 protons.",
+        "1": "Neutral atoms of the same element have the same number of electrons.",
+        "2": "Positive charges are protons, which are the same."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s06-mastery-balanced",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "Which equation is balanced?",
+      "explanation": "CH₄ + 2O₂ → CO₂ + 2H₂O: the left has 1 C, 4 H, 4 O; right has 1 C, 4 H (2 × 2) and 4 O (2 + 2). Every atom matches.",
+      "choices": [
+        "CH₄ + O₂ → CO₂ + H₂O",
+        "CH₄ + 2O₂ → CO₂ + 2H₂O",
+        "CH₄ + 2O₂ → CO₂ + H₂O",
+        "2CH₄ + O₂ → CO₂ + 2H₂O"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "atom_count_slip",
+        "2": "atom_count_slip",
+        "3": "atom_count_slip"
+      },
+      "feedback": {
+        "0": "Left: 4 H, 2 O. Right: 2 H, 3 O.",
+        "2": "Left: 4 H, 4 O. Right: 2 H, 3 O.",
+        "3": "Left: 2 C. Right: 1 C."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s06-mastery-cold-pack",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "The reaction is best described as:",
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nA student mixes two powders into a beaker of water. The temperature of the water drops from 22°C to 9°C.",
+      "explanation": "The water got colder because the reaction absorbed heat from it. That's endothermic.",
+      "choices": [
+        "endothermic, because it absorbed heat from the water.",
+        "exothermic, because it released cold.",
+        "exothermic, because the temperature changed.",
+        "neither, because no heat was involved."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "science_misconception",
+        "2": "term_mixup",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "1": "Cold isn't released; heat is taken in.",
+        "2": "Exothermic reactions make the surroundings warmer, not colder.",
+        "3": "A temperature drop means heat moved into the reaction."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S06",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s06-mastery-catalyst",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 30,
+      "prompt": "A catalyst is added to a reaction. Which statement is true?",
+      "explanation": "A catalyst speeds up a reaction without being used up.",
+      "choices": [
+        "It speeds up the reaction and is used up.",
+        "It speeds up the reaction and is not used up.",
+        "It slows down the reaction.",
+        "It increases the total mass of the products."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "term_mixup",
+        "2": "term_mixup",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "0": "A catalyst is left over at the end.",
+        "2": "A catalyst speeds a reaction up.",
+        "3": "A catalyst changes the rate, not the mass of the products."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Atomic number = ?",
+      "back": "Number of protons"
+    },
+    {
+      "front": "Isotopes differ in?",
+      "back": "Neutrons"
+    },
+    {
+      "front": "Elements that react alike sit in the same...",
+      "back": "Group (column)"
+    },
+    {
+      "front": "Sealed jar: mass after a reaction?",
+      "back": "The same as before"
+    },
+    {
+      "front": "Does a catalyst get used up?",
+      "back": "No"
+    }
+  ]
+}
