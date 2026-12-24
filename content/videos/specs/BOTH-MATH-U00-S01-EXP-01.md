@@ -17,7 +17,7 @@ The student can type fractions, exponents and functions into Desmos so the types
 ## Concepts
 Desmos computes exactly what you type, not what you meant.
 A slash starts a fraction and puts the cursor in the denominator; the right arrow leaves it.
-To put a whole sum on top, wrap it in parentheses before the slash.
+Everything typed after the slash stays in the denominator until you press the right arrow.
 A caret starts an exponent; the right arrow brings the cursor back down.
 Define a function once as f(x)=..., then type f(a number) on a new line to read its value.
 Before you trust a number, compare the typeset line with the printed one.
@@ -26,17 +26,17 @@ Before you trust a number, compare the typeset line with the printed one.
 None. BOTH-MATH-U00-STRAT-01 gives the big picture of when to use Desmos.
 
 ## Outline
-- 0:00 Hook: worked example 1 on screen; Ace types x+14/4 and gets 9.5, which is a choice
-- 0:20 Why it happened: the slash only grabbed the 14
+- 0:00 Hook: worked example 1 on screen; Ace types 30/x+1-x with no arrow and gets 30, which is a choice
+- 0:20 Why it happened: the -x went into the denominator
 - 0:45 Concept: three keys cause most typing slips (slash, caret, right arrow)
-- 1:10 Worked example 1 (easy): fix the line with parentheses, read p(6) = 5
+- 1:10 Worked example 1 (easy): fix the line with the right arrow, read r(4) = 2
 - 1:50 Concept: define once, evaluate on a new line; Desmos keeps a negative input's sign
 - 2:15 Worked example 2 (test level): k(-2) with an exponent and a negative input
 - 3:30 Recap: type it, then look at it; practice prompt
 
 ## Script notes
 - Typeset line: the neat math Desmos draws as you type. It is the proof of what Desmos understood. If the line on screen does not look like the line in the question, the number at the right is for a different problem.
-- Fraction key: typing / turns what came just before it into the numerator and moves the cursor into the denominator. "Just before it" means one term: in x+14/4, only the 14 goes on top. Typing (x+14)/4 puts the whole group on top.
+- Fraction key: typing / turns what came just before it into the numerator and moves the cursor into the denominator. Everything you type next goes into the denominator. In 30/x+1-x typed with no arrow, the denominator is x + 1 - x, which is just 1, so the whole line is the number 30.
 - Leaving a denominator or an exponent: press the right arrow. Anything typed before you press it stays down in the denominator or up in the exponent.
 - Function notation: f(x)=... on line 1 defines the rule. Typing f(-2) on line 2 plugs in -2 with its sign, so Desmos never makes the hand mistake of reading -2^4 as -(2^4).
 - By hand, a negative input always goes in parentheses: (-2)^4 = 16, but -2^4 = -16.
@@ -45,23 +45,24 @@ None. BOTH-MATH-U00-STRAT-01 gives the big picture of when to use Desmos.
 ## Worked examples
 ### Worked example 1 (easy)
 On screen:
-The function p is defined by p(x) = (x + 14)/4. What is the value of p(6)?
-A) 9.5
-B) 5
-C) 20
-D) 15.5
+The function r is defined by r(x) = 30/(x + 1) - x. What is the value of r(4)?
+A) 30
+B) 2
+C) 6
+D) 4.5
 
 Steps:
-1. Line 1: type p(x)=(x+14)/4. The typeset line shows x + 14 all above the fraction bar.
-2. Line 2: type p(6). Desmos shows = 5.
-3. By hand: (6 + 14)/4 = 20/4 = 5.
+1. Line 1: type r(x)=30/, then x+1, then press the right arrow to leave the denominator, then type -x.
+2. Check the typeset line: x + 1 alone under the fraction bar, and -x outside it.
+3. Line 2: type r(4). Desmos shows = 2.
+4. By hand: 30/(4 + 1) - 4 = 6 - 4 = 2.
 
-Answer: B) 5.
+Answer: B) 2.
 
 Why the wrong choices are wrong:
-- A) 9.5: what the line x+14/4 gives. Only the 14 is divided by 4: 6 + 3.5 = 9.5.
-- C) 20: the numerator 6 + 14, never divided by 4.
-- D) 15.5: what x/4 then right arrow then +14 gives. Only the x is on top: 6/4 + 14 = 1.5 + 14 = 15.5.
+- A) 30: what the line gives with no right arrow. The -x lands in the denominator, so the bottom is x + 1 - x = 1 and the value is 30 for every x.
+- C) 6: 30/(4 + 1), forgetting the -x term.
+- D) 4.5: what 30/x, right arrow, +1-x gives. Only the x is in the denominator: 30/4 + 1 - 4 = 7.5 - 3 = 4.5.
 
 ### Worked example 2 (test level)
 On screen:
@@ -86,33 +87,33 @@ Why the wrong choices are wrong:
 
 ## Traps to call out
 - `substitution_error` at 2:15: choice B in worked example 2 substitutes -2 without parentheses, so -2^4 becomes -16; choice D adds a second sign slip on -3(-2). (This code is mapped to other skills in traps.csv; its meaning fits exactly.)
-- In words (no code), at 0:00 and 1:10: a mistyped fraction gives a confident wrong number. Choice A in worked example 1 is the value of the mistyped line x+14/4, and choice D is the value of x/4+14.
+- In words (no code), at 0:00 and 1:10: a mistyped fraction gives a confident wrong number. Choice A in worked example 1 is the value of the line typed with no right arrow, and choice D is the value of 30/x + 1 - x.
 
 ## Visuals
 - Blueprint grid background with a Desmos expression list panel on the left half of the screen.
-- 0:00 Question card for worked example 1. Ace (official rig) types x+14/4, sees 9.5, finds 9.5 among the choices and nods, nonverbal.
-- 0:20 Zoom on the typeset line: a small fraction 14 over 4 sits after "x +". Callout: "The slash grabbed only the 14."
+- 0:00 Question card for worked example 1. Ace (official rig) types 30/x+1-x with no arrow, sees 30, finds 30 among the choices and nods, nonverbal.
+- 0:20 Zoom on the typeset line: 30 over a long denominator x + 1 - x. Callout: "The -x fell into the denominator."
 - 0:45 Key card with three keys: "/  starts a fraction", "^  starts an exponent", "right arrow  leaves it".
-- 1:10 Side by side typeset lines: x + 14/4 (red, = 9.5) and (x + 14)/4 (green, = 5). Ace erases his 9.5.
+- 1:10 Side by side typeset lines: 30/(x + 1 - x) (red, = 30) and 30/(x + 1) - x (green, r(4) = 2). Ace erases his 30.
 - 1:50 Line 1 k(x) = x^4/8 - 3x, line 2 k(-2) = 8. A highlight shows the -2 dropping into the x slot inside parentheses.
 - 2:15 By-hand panel: "(-2)^4 = 16" in green next to "-2^4 = -16" in red.
 - 3:30 Recap card: "Type it. Look at it. Then trust it." Ace gives one thumbs up (the only celebration). Practice prompt card.
 
 ## Desmos segment
-1. Line 1: `p(x)=(x+14)/4`. Students see one fraction with x + 14 on top.
-2. Line 2: `p(6)`. The value 5 appears at the right of the line.
-3. Line 3 (for contrast): `x+14/4` evaluated by typing `6+14/4`. Students see 9.5.
+1. Line 1: `r(x)=30/x+1`, right arrow, `-x`. Students see x + 1 under the fraction bar and -x outside it.
+2. Line 2: `r(4)`. The value 2 appears at the right of the line.
+3. Line 3 (for contrast): `30/4+1-4` with no arrow. Students see the whole 4 + 1 - 4 in the denominator and the value 30.
 4. Line 4: `k(x)=x^4`, right arrow, `/8`, right arrow, `-3x`. Students see x^4 over 8, then -3x outside the fraction.
 5. Line 5: `k(-2)`. The value 8 appears at the right.
 
 ## Practice prompt
-The function g is defined by g(x) = (2x - 1)/3 + x^2. What is the value of g(-4)?
-A) -19
-B) 13
-C) 7
-D) -9/19
+The function q is defined by q(x) = 2^x + 5x. What is the value of q(4)?
+A) 28
+B) 36
+C) 16,777,216
+D) 21
 
-Answer: B) 13. Type g(x)=(2x-1)/3, right arrow, +x^2, then g(-4) on a new line. By hand: (2(-4) - 1)/3 = -9/3 = -3, and (-4)^2 = 16, so -3 + 16 = 13. A) -19 squares without parentheses: -3 - 16. C) 7 forgets to divide by 3: -9 + 16. D) -9/19 never leaves the denominator, so x^2 ends up under the fraction bar: -9/(3 + 16).
+Answer: B) 36. Type q(x)=2^x, press the right arrow to come down from the exponent, then +5x. On a new line, q(4) shows 36. By hand: 2^4 = 16 and 5(4) = 20, so 16 + 20 = 36. A) 28 reads 2^x as 2 times x: 8 + 20. C) 16,777,216 never leaves the exponent, so Desmos computes 2^(x + 5x) = 2^24. D) 21 drops the x after the 5: 16 + 5.
 
 ## Accuracy checklist
 - [ ] Every number and answer checked by two independent solves

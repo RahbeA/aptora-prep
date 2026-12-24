@@ -107,13 +107,13 @@ Why the wrong choices are wrong:
 5. Optional: + menu, table; x_1 values 3 and -1; click the second header and type `h(x_1)`. The column shows 5.5 and -1.5.
 
 ## Practice prompt
-Let g(x) = 4x - x^2. Find g(1) + g(2) + g(3).
-A) 4
-B) 3
-C) 10
-D) 24
+Let w(x) = 2^x and v(x) = 7x - 12. For how many of the inputs x = 1, 2, 3, 4 and 5 is w(x) less than v(x)?
+A) 1
+B) 2
+C) 4
+D) 3
 
-Answer: C) 10. Define g(x)=4x-x^2, then make a table with x_1 values 1, 2, 3 and header g(x_1): it shows 3, 4, 3. Or type g(1)+g(2)+g(3) on one line: 10. By hand: g(1) = 4 - 1 = 3, g(2) = 8 - 4 = 4, g(3) = 12 - 9 = 3, and 3 + 4 + 3 = 10. A) 4 is only g(2), the largest single value. B) 3 is only g(1). D) 24 is 4(1 + 2 + 3), which drops the -x^2 term.
+Answer: A) 1. Define both functions, then make a table with x_1 values 1, 2, 3, 4, 5 and two more columns headed w(x_1) and v(x_1). The w column shows 2, 4, 8, 16, 32 and the v column shows -5, 2, 9, 16, 23. w is less than v only at x = 3 (8 < 9). At x = 4 they are equal (16 and 16), and at x = 1, 2 and 5 w is larger. B) 2 also counts x = 4, where the two are equal, not less. C) 4 reverses the comparison and counts the inputs where w(x) is at least v(x). D) 3 types 2x instead of 2^x: then w gives 2, 4, 6, 8, 10, which is less than v at x = 3, 4 and 5.
 
 ## Accuracy checklist
 - [ ] Every number and answer checked by two independent solves

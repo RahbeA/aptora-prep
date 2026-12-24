@@ -40,7 +40,8 @@ ACT-ENG-U02-S06-EXP-01
 ## Worked examples
 ### Worked problem (test level)
 On screen:
-"[1] When Ms. Patel's students decided to enter the state robotics contest, they had two big challenges to solve.
+"(This essay is made up for practice. The people and events are invented.)
+[1] When Ms. Patel's students decided to enter the state robotics contest, they had two big challenges to solve.
 [2] The second challenge was money. The entry fee and the parts for the robot would cost about $900, and the club had $40.
 [3] The first challenge was time. The contest was only ten weeks away, so the team met every day after school and on Saturday mornings to design and build.
 [4] To raise the rest, the students held a car wash and sold popcorn at basketball games. By the contest date, they had paid for every part."
@@ -73,13 +74,13 @@ Why the others are wrong: A keeps "The second challenge" before the first challe
 None
 
 ## Practice prompt
-On screen: "Paragraph 1: Every summer, the shallow end of our town pool was packed, while the lap lanes sat nearly empty. Paragraph 2: Within a week, the shallow end had room to splash again. Paragraph 3: To fix this, the lifeguards made a new rule: from noon to two, half of the lap lanes would be open for free play. Paragraph 4: The rule worked so well that the pool kept it the next summer." Question: "For the essay to be logical, Paragraph 3 should be placed:"
+On screen: "Paragraph 1: My grandparents' farm had two barns. Paragraph 2: The other barn, a small red one down by the creek, held nothing but old tools and a family of barn owls. Paragraph 3: The big gray barn beside the road was where my grandfather kept his tractor and the winter hay. Paragraph 4: Every summer, my cousins and I spent hours in the red barn, sitting very still and waiting for the owls to wake up." Question: "For the essay to be logical, Paragraph 2 should be placed:"
 - A. where it is now.
 - B. before Paragraph 1.
-- C. before Paragraph 2.
+- C. after Paragraph 3.
 - D. after Paragraph 4.
 
-Answer: C. "To fix this" points back to the crowded shallow end in Paragraph 1, and "Within a week" in Paragraph 2 needs the new rule before it. The order is 1, 3, 2, 4, and "The rule worked" in Paragraph 4 still follows the result. A leaves "Within a week" with no rule before it. B puts "To fix this" before any problem. D puts the rule after "The rule worked," so Paragraph 4 points at a rule that hasn't been made yet.
+Answer: C. "The other barn" needs the first barn already described, and Paragraph 3 describes the big gray barn. The order is 1, 3, 2, 4, and "the red barn" in Paragraph 4 now follows the paragraph that introduces it. A puts "The other barn" before any barn has been described. B opens the essay with "The other barn" before the farm is even introduced. D leaves "the red barn" in Paragraph 4 pointing at a barn that hasn't been introduced yet.
 
 ## Accuracy checklist
 - [ ] Every number and answer checked by two independent solves

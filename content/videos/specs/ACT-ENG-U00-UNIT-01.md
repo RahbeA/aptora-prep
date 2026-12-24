@@ -28,7 +28,7 @@ After watching, the student can run the whole ACT English strategy: keep a 42 se
 ACT-ENG-U00-STRAT-01, ACT-ENG-U00-S01-EXP-01, ACT-ENG-U00-S02-EXP-01, ACT-ENG-U00-S03-EXP-01, ACT-ENG-U00-S04-EXP-01, ACT-ENG-U00-S05-EXP-01, ACT-ENG-U00-S06-EXP-01, ACT-ENG-U00-S07-EXP-01 (helpful; this video reviews them).
 
 ## Outline
-- 0:00 Hook: a stopwatch at 24:30 next to question 30. "Ahead or behind?" Ace guesses "ahead" and starts to relax.
+- 0:00 Hook: a stopwatch at 17:00 next to question 20, and a plan card: "35 seconds a question from here." "Will she finish?" Ace shakes his head: no way.
 - 0:25 Skill 1, pacing (recap of ACT-ENG-U00-S01-EXP-01): 42 seconds, checkpoints every 10 questions, no blanks.
 - 1:40 Skill 2, read the whole sentence (ACT-ENG-U00-S02-EXP-01): partner punctuation, time words, the true subject.
 - 2:50 Skill 3, the shortest correct answer (ACT-ENG-U00-S03-EXP-01): correct first, same meaning second, then shortest.
@@ -39,9 +39,9 @@ ACT-ENG-U00-STRAT-01, ACT-ENG-U00-S01-EXP-01, ACT-ENG-U00-S02-EXP-01, ACT-ENG-U0
 - 8:00 The shared habit card, then the problem set.
 - 8:15 Problem 1 (pacing): the hook, solved.
 - 9:30 Problem 2 (whole sentence): the trail map.
-- 10:50 Problem 3 (shortest correct): the field trip.
+- 10:50 Problem 3 (shortest correct): the icy roads.
 - 12:00 Problem 4 (NO CHANGE): the coach and the players.
-- 13:10 Problem 5 (goal stem): the crowded market.
+- 13:10 Problem 5 (goal stem): the bats.
 - 14:20 Problem 6 (add and delete): the rain garden.
 - 15:40 Problem 7 (placement): the lost and found table.
 - 16:50 On the ACT card.
@@ -60,17 +60,17 @@ ACT-ENG-U00-STRAT-01, ACT-ENG-U00-S01-EXP-01, ACT-ENG-U00-S02-EXP-01, ACT-ENG-U0
 
 ## Worked examples
 ### Problem 1 (pacing)
-On screen: "You've used 24:30 of the ACT English section and just finished question 30. Compared with an even pace of 42 seconds per question, where are you?"
-- A. 3 minutes 30 seconds behind
-- B. 3 minutes 30 seconds ahead
-- C. 5 minutes 30 seconds ahead
-- D. 2 minutes behind
+On screen: "Jo has just finished question 20 of ACT English, and 17:00 of the 35 minutes are used. If she works the last 30 questions at 35 seconds each, how will she finish?"
+- A. with 30 seconds to spare
+- B. 30 seconds over time
+- C. with 17 minutes 30 seconds to spare
+- D. 3 minutes over time
 Steps:
-1. On-pace time at question 30: 30 x 42 = 1,260 seconds = 21:00 (also the question 30 checkpoint).
-2. Time used is 24:30, which is more than 21:00, so you are behind.
-3. 24:30 - 21:00 = 3:30.
+1. Time for the rest: 30 x 35 = 1,050 seconds = 17:30.
+2. Finish time: 17:00 + 17:30 = 34:30.
+3. 35:00 - 34:30 = 0:30 left.
 Answer: A.
-Why the others are wrong: B has the right gap in the wrong direction (more time used than on pace means behind). C uses 1 minute per question: 30:00 on pace, so 5:30 "ahead." D uses 45 seconds per question: 30 x 45 = 1,350 seconds = 22:30, so 2:00 behind.
+Why the others are wrong: B has the right gap in the wrong direction (34:30 is before 35:00). C forgets the 17:00 already used: 35:00 - 17:30 = 17:30. D keeps the 42 second pace instead of speeding up: 30 x 42 = 1,260 seconds = 21:00, and 17:00 + 21:00 = 38:00, 3 minutes over.
 
 ### Problem 2 (read the whole sentence)
 On screen: "The trail map, which the park rangers updated after the spring <u>floods show</u> three new footbridges across the creek."
@@ -86,17 +86,17 @@ Answer: B.
 Why the others are wrong: A has no closing comma and a plural verb. C closes the phrase but matches the verb to "floods" (or "rangers") instead of "map." D uses a semicolon, which needs a complete sentence on each side; "The trail map, which ... floods" isn't one.
 
 ### Problem 3 (shortest correct)
-On screen: "Our class had so much fun at the science museum that we voted to <u>repeat the field trip again</u> next spring."
+On screen: "<u>Because of the fact that</u> the roads were icy, the school opened two hours late."
 - A. NO CHANGE
-- B. DELETE the underlined portion.
-- C. take the field trip again, repeating it
-- D. repeat the field trip
+- B. DELETE the underlined portion (and begin the sentence with "The").
+- C. Due to the fact that it was so that
+- D. Because
 Steps:
-1. Sort by length: B (nothing), D (3 words), A (4 words), C (6 words).
-2. Test B: "we voted to next spring." The verb is missing, so B is out.
-3. Test D: "we voted to repeat the field trip next spring." Correct, and the meaning is the same: "repeat" already means "do again."
+1. Sort by length: B (no words), D (1 word), A (5 words), C (9 words).
+2. Test B: "The roads were icy, the school opened two hours late." Each side of the comma could stand alone as a sentence, and a comma by itself can't join them: a comma splice. B is out.
+3. Test D: "Because the roads were icy, the school opened two hours late." Correct, and it means the same as A.
 Answer: D.
-Why the others are wrong: A says "again" after "repeat," which says the same thing twice. B is the shortest but breaks the sentence. C repeats the idea a third way ("again, repeating it").
+Why the others are wrong: A means the same as D but pads it with "of the fact that." B is the shortest but makes a comma splice. C is even longer and garbles the sentence ("it was so that the roads were icy").
 
 ### Problem 4 (NO CHANGE)
 On screen: "Neither the coach nor the players <u>were</u> ready for the long rain delay before the championship game."
@@ -112,16 +112,16 @@ Answer: A.
 Why the others are wrong: B ("was") matches "coach," the farther subject. C ("has been") is singular and changes the time. D ("is") is singular and present, but the delay is in the past.
 
 ### Problem 5 (goal stem)
-On screen: "On Saturday morning, <u>the market had some shoppers</u>." Stem: "The writer wants to emphasize how crowded the market was. Which choice best accomplishes this goal?"
+On screen: "[1] Many people think of bats as pests, but farmers have good reason to welcome them. [2] A single little brown bat can eat hundreds of insects in an hour. [3] Many of those insects are moths whose caterpillars chew through corn and cotton. [4] <u>Bats also sleep hanging upside down.</u>" Stem: "Which choice most effectively concludes the paragraph by returning to its main point?"
 - A. NO CHANGE
-- B. the market sold fresh peaches and sweet corn
-- C. shoppers stood shoulder to shoulder in front of every stall
-- D. the market opened at eight o'clock
+- B. Some bats can live for more than thirty years.
+- C. By eating these crop pests, bats help farmers protect their harvests.
+- D. Moths are drawn to bright lights at night.
 Steps:
-1. Read the stem first. Goal: show the market was crowded.
-2. Test each choice against the goal. Only C shows a crowd: "shoulder to shoulder in front of every stall."
+1. Read the stem first. Goal: end by returning to the main point, why farmers welcome bats.
+2. Test each choice against the goal. Only C ties the insects back to farmers: "help farmers protect their harvests."
 Answer: C.
-Why the others are wrong: A mentions shoppers but "some" doesn't show a crowd. B and D are correct English and add true-sounding details, but neither one is about how crowded it was.
+Why the others are wrong: A, B and D are correct English and may be true, but none returns to why farmers welcome bats. A and B add new facts about bats; D is about moths.
 
 ### Problem 6 (add and delete)
 On screen: "[1] A rain garden is a shallow dip in a yard, planted with grasses and flowers that can handle soggy soil. [2] When a storm hits, water from roofs and driveways flows into the dip instead of rushing into the street. [3] The plants' roots soak up the water and trap dirt and oil. [4] My cousin planted purple flowers in her rain garden because purple is her favorite color. [5] As a result, less dirty water reaches nearby streams." Question: "The writer is considering deleting Sentence 4. Should it be kept or deleted?"
@@ -151,18 +151,19 @@ Why the others are wrong: A and B put "this table" before any table is mentioned
 
 ## Traps to call out
 These codes are mapped to other skills in traps.csv; their meanings fit exactly. No traps.csv code is mapped to the ACT-ENG-U00 skills.
-- Not using the checkpoints (no code) at 0:00 and 8:15: Ace's "ahead" in the hook is choice B in Problem 1.
+- Skipping the clock math (no code) at 0:00 and 8:15: Ace's "no way" in the hook matches choice D in Problem 1, which keeps the old 42 second pace instead of the new one.
 - `agreement_intervening` at 9:30: choice C in Problem 2 matches the verb to "floods," a noun inside the phrase, instead of "map."
 - `unbalanced_commas` at 9:30: choice A in Problem 2 opens the phrase with a comma and never closes it.
-- `redundant` at 10:50: choice A in Problem 3 says "repeat" and "again," the same idea twice.
+- `wordy` at 10:50: choice A in Problem 3 pads "Because" with "of the fact that."
+- `comma_splice` at 10:50: choice B in Problem 3 is the shortest, but deleting "Because of the fact that" leaves two full sentences held together by nothing but a comma.
 - Avoiding NO CHANGE (no code) at 12:00: choices B and D in Problem 4 "fix" a sentence that was already right.
-- `misses_goal` at 13:10: choices B and D in Problem 5 are correct English but don't show a crowd.
+- `misses_goal` at 13:10: choices B and D in Problem 5 are correct English but don't return to why farmers welcome bats.
 - `wrong_reason` at 14:20: choice C in Problem 6 has the right decision (Deleted) with a reason the passage doesn't support.
 - `misplaced_sentence` at 15:40: choices A and B in Problem 7 put "this table" before any table is mentioned.
 
 ## Visuals
 - Clean white background, one card per beat, with the skill's ID tag in the corner.
-- 0:00 A stopwatch reading 24:30 next to a question counter at 30. Ace (official rig) leans back with his hands behind his head: he thinks he's ahead.
+- 0:00 A stopwatch reading 17:00 next to a question counter at 20, and a sticky note "35 s each." Ace (official rig) shakes his head and crosses his arms: he doesn't think the plan works.
 - 0:25 Checkpoint timeline: Q10 7:00, Q20 14:00, Q30 21:00, Q40 28:00, Q50 35:00. Card: "2,100 seconds / 50 = 42 seconds." Small card: "No penalty: fill every bubble."
 - 1:40 A sentence strip with a short underline; three clue icons light up outside it: a comma pair, a clock, a subject arrow.
 - 2:50 Choices stacked by length like bars; the test arrow starts at the shortest and moves up. Stamp: "Correct first. Same meaning second. Then shortest."
@@ -171,11 +172,11 @@ These codes are mapped to other skills in traps.csv; their meanings fit exactly.
 - 5:55 Four choice cards in a 2 by 2 grid: Kept and Deleted down the side, two reasons each. One column fades after the decision.
 - 7:00 A pointer hand on "this" with a string back to the noun it needs.
 - 8:00 Habit card: "Find the clue. Test each choice in the full passage."
-- 8:15 Problem 1: the Q30 checkpoint flag at 21:00, the stopwatch at 24:30, the 3:30 gap shaded red. Ace sits up straight and starts moving faster.
+- 8:15 Problem 1: a timeline from 0:00 to 35:00. A block of 17:00 fills from the left, then a block of 17:30 for the last 30 questions, stopping at 34:30. The last 0:30 glows green. Ace uncrosses his arms and nods.
 - 9:30 Problem 2: the phrase "which the park rangers updated after the spring floods" lifts out of the sentence on a little bracket; the leftover reads "The trail map shows three new footbridges."
-- 10:50 Problem 3: length bars for B, D, A, C; B cracks when tested; D lights up.
+- 10:50 Problem 3: length bars for B, D, A, C; B cracks when tested (a "comma splice" tag); D lights up.
 - 12:00 Problem 4: "nor" with an arrow to the nearer subject, "players," and the verb "were" in green.
-- 13:10 Problem 5: goal sticky note "crowded"; a small sketch of a packed market appears only for choice C.
+- 13:10 Problem 5: goal sticky note "why farmers welcome bats"; a small sketch of a bat over a cornfield lights up only for choice C.
 - 14:20 Problem 6: the five sentences as a chain of links; Sentence 4 is a loose purple link between "trap dirt and oil" and "As a result."
 - 15:40 Problem 7: the new sentence on a card with "this table" circled, dropping into the gap after Sentence 2; a string ties it to "a long table in the front hall."
 - 16:50 On the ACT card: "English: 50 questions in 35 minutes | No penalty for wrong answers | Scores are based on the number right."
@@ -185,13 +186,13 @@ These codes are mapped to other skills in traps.csv; their meanings fit exactly.
 None
 
 ## Practice prompt
-On screen: "By the time the bus finally pulled up to the school, the students <u>waited</u> in the cold for almost an hour."
+On screen: "After a three-hour climb, the hikers finally reached the summit <u>at the top of the mountain</u> just as the sun came up."
 - A. NO CHANGE
-- B. had waited
-- C. will wait
-- D. are waiting
+- B. DELETE the underlined portion.
+- C. at the mountain's highest top
+- D. on the highest point at the very top
 
-Answer: B. The clue is outside the underline: "By the time the bus finally pulled up" sets a past moment, and the waiting happened before it, so the sentence needs "had waited." A is simple past and loses the "before that moment" meaning that "By the time" calls for. C and D shift to the future and the present in a sentence about the past.
+Answer: B. A summit is the top of a mountain, so the underlined words repeat "summit." Deleting them leaves a correct sentence with the same meaning: "the hikers finally reached the summit just as the sun came up." A, C and D all say the same thing twice, and C and D add even more repeated words.
 
 ## Accuracy checklist
 - [ ] Every number and answer checked by two independent solves

@@ -24,7 +24,7 @@ ACT-ENG-U04-S07-EXP-01
 
 ## Outline
 - 0:00 The sentence and the choices; read once.
-- 0:20 The problem: "All visitors must comply to the safety rules."
+- 0:20 The problem: "All visitors must comply to the safety rules posted at the entrance to the climbing gym."
 - 0:40 Ace's pick (A, NO CHANGE): "to the rules" sounds like following them, so it seems logical.
 - 1:05 Say the pair alone: comply with.
 - 1:35 "Comply to" isn't standard; test B and C the same way.
@@ -35,7 +35,7 @@ ACT-ENG-U04-S07-EXP-01
 - The key word is "comply," which means to follow a rule or a request. Its fixed partner is "with": you comply with a rule.
 - Ace's choice, "comply to," feels logical because "to" can point at a target. But this is a fixed phrase, so logic can't decide it. Say just the pair: "comply with" sounds right; "comply to" doesn't.
 - "Comply by" mixes in a different phrase ("abide by"). "Comply for" isn't a phrase at all.
-- Read the fixed sentence once in full to make sure it says what the writer means: "All visitors must comply with the safety rules posted at the entrance."
+- Read the fixed sentence once in full to make sure it says what the writer means: "All visitors must comply with the safety rules posted at the entrance to the climbing gym."
 
 ## Worked examples
 ### Worked problem (test level)
@@ -56,11 +56,11 @@ Why the others are wrong: A ("comply to") sounds logical but isn't the fixed phr
 - `wrong_preposition` at 0:40: choice A in the worked problem ("comply to") seems logical but isn't the standard pair.
 
 ## Visuals
-- 0:00 A paper sign on a climbing gym wall: "All visitors must comply to the safety rules posted at the entrance." The word "to" is underlined.
+- 0:00 A paper sign on a climbing gym wall: "All visitors must comply to the safety rules posted at the entrance to the climbing gym." The word "to" is underlined.
 - 0:40 Ace (official rig) reads the sign and gives an approving nod. A small thought bubble shows an arrow pointing "to" a rulebook.
 - 1:05 The sign folds so only "comply ___" shows. A puzzle piece "with" clicks into the gap.
 - 1:35 Pieces "to," "by" and "for" try the same gap and bounce off. A tiny side card: "abide by / comply with."
-- 2:05 The sign reprints: "All visitors must comply with the safety rules posted at the entrance." Ace re-reads it and changes his nod to a thumbs up (the only celebration).
+- 2:05 The sign reprints: "All visitors must comply with the safety rules posted at the entrance to the climbing gym." Ace re-reads it and changes his nod to a thumbs up (the only celebration).
 - 2:30 Recap card: "Say the pair alone." Practice prompt.
 
 ## Desmos segment

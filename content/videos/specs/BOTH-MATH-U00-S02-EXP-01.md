@@ -25,11 +25,11 @@ The number of crossings is the number of real solutions, so zoom out before you 
 BOTH-MATH-U00-S01 (video BOTH-MATH-U00-S01-EXP-01).
 
 ## Outline
-- 0:00 Hook: worked example 1 on screen; Ace clicks the crossing and circles 11
+- 0:00 Hook: worked example 1 on screen; Ace clicks the crossing and circles 16
 - 0:20 Concept: two sides, two graphs; a crossing is where the sides match
-- 0:50 Worked example 1 (easy): a linear equation, read x = 4, not 11
-- 1:45 Concept: count crossings; zoom out so none hide off screen
-- 2:05 Worked example 2 (test level): a quadratic against a line, one crossing above the first window
+- 0:50 Worked example 1 (easy): a linear equation whose crossing sits above the first window; zoom out, read x = 5, not 16
+- 1:45 Concept: count crossings; two crossings can sit close together
+- 2:05 Worked example 2 (test level): an exponential curve against a line, two crossings close together
 - 3:25 Recap and practice prompt
 
 ## Script notes
@@ -37,78 +37,82 @@ BOTH-MATH-U00-S01 (video BOTH-MATH-U00-S01-EXP-01).
 - Every crossing point has two numbers. The x-coordinate is the solution. The y-coordinate is the shared value of the two sides, which the question did not ask for.
 - Desmos marks crossings with gray dots when you click a graph. Clicking a dot shows its coordinates.
 - Zoom out before counting. A crossing can sit outside the first window, and a missed crossing means a missed solution.
+- Two crossings can sit so close together that they look like one. Click the graph and count the gray dots, or zoom in, before you decide.
 - On the SAT, Desmos is built into Bluebook for the whole Math section. On the ACT it is built in for online testers; paper testers bring a permitted calculator and can use its graphing tools if it has them.
 
 ## Worked examples
 ### Worked example 1 (easy)
 On screen:
-What value of x satisfies the equation 4x - 5 = 2x + 3?
-A) 11
+What value of x satisfies the equation 5x - 9 = 2x + 6?
+A) 16
 B) -1
-C) 4
-D) 8
+C) 5
+D) 15
 
 Steps:
-1. Line 1: y = 4x - 5. Line 2: y = 2x + 3.
-2. Click either line; a gray dot appears at the crossing. Click it: (4, 11).
-3. The solution is the x-coordinate: x = 4.
-4. By hand: subtract 2x from both sides: 2x - 5 = 3. Add 5: 2x = 8. Divide by 2: x = 4. Check: 4(4) - 5 = 11 and 2(4) + 3 = 11.
+1. Line 1: y = 5x - 9. Line 2: y = 2x + 6.
+2. In the first window the two lines head up and off the top of the screen before they meet. Zoom out (scroll, or press the minus button) until the crossing shows.
+3. Click either line; a gray dot appears at the crossing. Click it: (5, 16).
+4. The solution is the x-coordinate: x = 5.
+5. By hand: subtract 2x from both sides: 3x - 9 = 6. Add 9: 3x = 15. Divide by 3: x = 5. Check: 5(5) - 9 = 16 and 2(5) + 6 = 16.
 
-Answer: C) 4.
+Answer: C) 5.
 
 Why the wrong choices are wrong:
-- A) 11: the y-coordinate of the crossing, the value both sides share.
-- B) -1: moves the constants with the wrong signs, writing 2x = 3 - 5 = -2.
-- D) 8: stops at 2x = 8 and forgets to divide by 2.
+- A) 16: the y-coordinate of the crossing, the value both sides share.
+- B) -1: moves the constants with the wrong signs, writing 3x = 6 - 9 = -3.
+- D) 15: stops at 3x = 15 and forgets to divide by 3.
 
 ### Worked example 2 (test level)
 On screen:
-The equation x^2 - 5 = 3x + 13 has exactly one positive solution. What is it?
-A) 31
-B) 6
-C) 3
-D) 18
+Which of the following lists all the real solutions to the equation 3^x = 2x + 1?
+A) 1 only
+B) 0 and 1
+C) 0 only
+D) 1 and 3
 
 Steps:
-1. Line 1: y = x^2 - 5 (right arrow after the exponent). Line 2: y = 3x + 13.
-2. In the first window only one crossing shows, at (-3, 4). Zoom out: a second crossing appears at (6, 31).
-3. Two crossings, so two real solutions: x = -3 and x = 6. The positive one is x = 6.
-4. By hand: subtract 3x + 13 from both sides to get x^2 - 3x - 18 = 0, which factors as (x - 6)(x + 3) = 0, giving x = 6 or x = -3. Check x = 6: 36 - 5 = 31 and 3(6) + 13 = 31.
+1. Line 1: y = 3^x (right arrow after the exponent). Line 2: y = 2x + 1.
+2. Click a graph: two gray dots, (0, 1) and (1, 3). They are close together, so zoom in to see that the curve really dips below the line between them and comes back up.
+3. Zoom out both ways: to the left the curve flattens toward 0 while the line keeps falling, and to the right the curve climbs faster than the line. No other crossings.
+4. Two crossings, so two real solutions: x = 0 and x = 1.
+5. Check: 3^0 = 1 and 2(0) + 1 = 1; 3^1 = 3 and 2(1) + 1 = 3.
 
-Answer: B) 6.
+Answer: B) 0 and 1.
 
 Why the wrong choices are wrong:
-- A) 31: the y-coordinate of the crossing at (6, 31).
-- C) 3: flips the sign of the negative solution, -3. Check: 3^2 - 5 = 4, but 3(3) + 13 = 22.
-- D) 18: the constant from x^2 - 3x - 18 = 0, not a solution. Check: 18^2 - 5 = 319, but 3(18) + 13 = 67.
+- A) 1 only: misses the crossing on the y-axis at (0, 1).
+- C) 0 only: misses the crossing at (1, 3).
+- D) 1 and 3: lists the x-coordinate 1 and the y-coordinate 3 of the same crossing, and misses x = 0.
 
 ## Traps to call out
-- `wrong_quantity` at 0:50: choice A in worked example 1 is the y-coordinate 11 instead of the x-coordinate 4.
-- `wrong_quantity` at 2:05: choice A in worked example 2 is the y-coordinate 31 of the crossing at (6, 31).
-- In words (no code), at 2:05: counting only the crossings in the first window; the crossing at (6, 31) is easy to miss until you zoom out.
+- `wrong_quantity` at 0:50: choice A in worked example 1 is the y-coordinate 16 instead of the x-coordinate 5.
+- `wrong_quantity` at 2:05: choice D in worked example 2 puts the y-coordinate 3 of the crossing at (1, 3) into the solution list.
+- In words (no code), at 0:50: reading nothing because the crossing is off screen; zoom out until the gray dot at (5, 16) shows.
 
 ## Visuals
 - Blueprint grid background; Desmos graph panel on the right, expression list on the left.
-- 0:00 Question card. Ace (official rig) clicks the crossing, sees (4, 11) and circles the 11, nonverbal.
+- 0:00 Question card. Ace (official rig) zooms out, clicks the crossing, sees (5, 16) and circles the 16, nonverbal.
 - 0:20 Two lines drawn in two colors; a vertical dashed guide drops from the crossing to the x-axis, labeled "x = the solution". A horizontal guide to the y-axis is labeled "y = the shared value".
-- 0:50 Window x from -2 to 8, y from -6 to 14. Gray dot at (4, 11). Callout: "Answer with x. 11 is just the height." Ace erases his circle around 11 and circles 4.
-- 1:45 Card: "Number of crossings = number of real solutions. Zoom out first."
-- 2:05 First window x from -10 to 10, y from -7 to 7 shows the parabola y = x^2 - 5 and the line y = 3x + 13 crossing once at (-3, 4). Zoom out to x from -6 to 9, y from -8 to 36: second gray dot at (6, 31).
+- 0:50 First window x from -10 to 10, y from -7 to 7: both lines run off the top with no crossing in view. Callout: "No dot? Zoom out." Zoom out to x from -2 to 8, y from -10 to 20. Gray dot at (5, 16). Callout: "Answer with x. 16 is just the height." Ace erases his circle around 16 and circles 5.
+- 1:45 Card: "Number of crossings = number of real solutions. Count every gray dot."
+- 2:05 Window x from -3 to 4, y from -2 to 8. The curve y = 3^x and the line y = 2x + 1. Gray dots at (0, 1) and (1, 3). A zoomed inset shows the curve dipping just below the line between x = 0 and x = 1. Arrows down to the x-axis label "x = 0" and "x = 1".
 - 3:25 Recap card: "Each side gets its own y =. Read x at every crossing." Ace gives one thumbs up (the only celebration). Practice prompt card.
 
 ## Desmos segment
-1. Line 1: `y=4x-5`. Line 2: `y=2x+3`. Click a line, then the gray dot: (4, 11).
-2. Clear both lines. Line 1: `y=x^2`, right arrow, `-5`. Line 2: `y=3x+13`.
-3. Click a graph: a gray dot at (-3, 4). Scroll out or press the minus button until a second gray dot shows at (6, 31).
+1. Line 1: `y=5x-9`. Line 2: `y=2x+6`. No crossing shows at first.
+2. Scroll out or press the minus button until the crossing shows. Click a line, then the gray dot: (5, 16).
+3. Clear both lines. Line 1: `y=3^x`. Line 2: `y=2x+1`.
+4. Click a graph: gray dots at (0, 1) and (1, 3). Zoom in between them to see the curve pass under the line.
 
 ## Practice prompt
-Which of the following is a solution to the equation |x - 3| = 0.5x + 1?
-A) 5
-B) -2
-C) 2
-D) 8
+How many real solutions does the equation |x^2 - 4| = 3 have?
+A) 2
+B) 0
+C) 3
+D) 4
 
-Answer: D) 8. Graph y = |x - 3| (type abs( or the | key) and y = 0.5x + 1. They cross at (4/3, 5/3) and (8, 5). Check x = 8: |8 - 3| = 5 and 0.5(8) + 1 = 5. A) 5 is the y-coordinate of the crossing at (8, 5). B) -2 is not a crossing: |-2 - 3| = 5, but 0.5(-2) + 1 = 0. C) 2 is not a crossing: |2 - 3| = 1, but 0.5(2) + 1 = 2.
+Answer: D) 4. Graph y = |x^2 - 4| (type abs( or the | key) and y = 3. The absolute value flips the bottom of the parabola up, making a W shape, and the flat line crosses it four times: at x = -sqrt(7), -1, 1 and sqrt(7) (about -2.65, -1, 1 and 2.65). By hand: x^2 - 4 = 3 gives x^2 = 7, and x^2 - 4 = -3 gives x^2 = 1. A) 2 solves only x^2 - 4 = 3. B) 0 would mean the W never reaches height 3, but it does, four times. C) 3 is the height of the line, not a count.
 
 ## Accuracy checklist
 - [ ] Every number and answer checked by two independent solves

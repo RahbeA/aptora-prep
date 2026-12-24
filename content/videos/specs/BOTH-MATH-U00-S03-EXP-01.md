@@ -17,27 +17,28 @@ The student can solve a system of two equations by graphing both, reading the cr
 ## Concepts
 A system is two equations that must both be true at the same time.
 Each graph is every point that makes one equation true, so a point on both graphs solves the system.
-Type each equation exactly as printed; Desmos graphs forms like 3x + 2y = 4 without solving for y.
+Type each equation exactly as printed; Desmos graphs forms like x + 2y = 11 without solving for y.
 The crossing gives x and y; the question may ask for x, y, or something built from them.
 Count the crossings: one crossing is one solution, parallel lines give none, the same line gives infinitely many.
+When a graph is not a line, there can be more than one crossing; pick the one the question describes.
 
 ## Prerequisites
 BOTH-MATH-U00-S01 (video BOTH-MATH-U00-S01-EXP-01); BOTH-MATH-U03-S01 (helpful).
 
 ## Outline
-- 0:00 Hook: worked example 2 on screen; Ace clicks the crossing (4, -4) and reaches for choice C, 0
+- 0:00 Hook: worked example 2 on screen; Ace clicks the first gray dot he sees, (3, 4), and reaches for choice C
 - 0:20 Concept: a point on both graphs makes both equations true
 - 0:45 Worked example 1 (easy): two lines in y = form; the question asks for y
-- 1:35 Concept: type standard form as printed; then finish the question
-- 1:55 Worked example 2 (test level): standard form, and the question asks for y - x
-- 3:10 Concept: one, none or infinitely many crossings
+- 1:35 Concept: type each equation as printed; then finish the question
+- 1:55 Worked example 2 (test level): a V-shaped graph and a line in standard form cross twice; the question picks one crossing
+- 3:10 Concept: one, none or infinitely many crossings for two lines; more for curves
 - 3:30 Recap and practice prompt
 
 ## Script notes
 - A solution to a system is an ordered pair (x, y) that makes both equations true. A graph of an equation is the set of all points that make it true. So the point where the two graphs cross is the one point that is on both lists.
-- Desmos accepts equations in any form. Typing 3x+2y=4 draws the line directly; solving for y first only adds chances to slip.
+- Desmos accepts equations in any form. Typing x+2y=11 draws the line directly; solving for y first only adds chances to slip. Absolute value is typed with abs( or the | key.
 - Click either graph to show gray dots where it meets the other graph; click the dot to read (x, y).
-- After reading the dot, reread the question. If it asks for y - x, subtract in that order. If it asks for x + y, add. The coordinates are a step, not always the answer.
+- After reading the dot, reread the question. If it asks for one coordinate, give that one. If the system has two crossings, use the condition in the question (such as x < 0) to choose the right one. The coordinates are a step, not always the answer.
 - Lines with the same slope never cross unless they are the same line. Different intercepts: no solution. Same intercept: infinitely many.
 - On the SAT, Desmos is built into Bluebook for the whole Math section. On the ACT it is built in for online testers; paper testers bring a permitted calculator.
 
@@ -67,56 +68,57 @@ Why the wrong choices are wrong:
 
 ### Worked example 2 (test level)
 On screen:
-3x + 2y = 4
-x - 4y = 20
-If (x, y) is the solution to the system of equations above, what is the value of y - x?
-A) -8
-B) 8
-C) 0
-D) -16
+y = |x| + 1
+x + 2y = 11
+The system of equations above has two solutions. What is the y-coordinate of the solution with x < 0?
+A) 10
+B) -9
+C) 4
+D) 1
 
 Steps:
-1. Line 1: 3x+2y=4. Line 2: x-4y=20. Both lines appear without solving for y.
-2. Click a line, then the gray dot: (4, -4).
-3. The question asks for y - x: -4 - 4 = -8.
-4. By hand: from the second equation, x = 20 + 4y. Then 3(20 + 4y) + 2y = 4, so 60 + 14y = 4, so y = -4 and x = 4.
-5. Check: 3(4) + 2(-4) = 4 and 4 - 4(-4) = 20.
+1. Line 1: y=|x|+1 (type abs( or the | key). Line 2: x+2y=11. The V shape and the line appear without solving for y.
+2. Zoom out until both crossings show. Click a graph: gray dots at (-9, 10) and (3, 4).
+3. The question wants the solution with x < 0: that is (-9, 10). It asks for the y-coordinate: 10.
+4. By hand, for x < 0, |x| = -x, so y = -x + 1. Then x + 2(-x + 1) = 11 gives -x + 2 = 11, so x = -9 and y = 10.
+5. Check: |-9| + 1 = 10 and -9 + 2(10) = 11.
 
-Answer: A) -8.
+Answer: A) 10.
 
 Why the wrong choices are wrong:
-- B) 8: x - y, the subtraction in the wrong order.
-- C) 0: x + y, adding instead of subtracting.
-- D) -16: xy, the product of the coordinates.
+- B) -9: the x-coordinate of the right crossing; the question asks for y.
+- C) 4: the y-coordinate of the other solution, (3, 4), which has x > 0.
+- D) 1: the bottom of the V at (0, 1), which is not on the line: 0 + 2(1) = 2, not 11.
 
 ## Traps to call out
 - `wrong_quantity` at 0:45: choice A in worked example 1 gives x when the question asks for y.
-- `wrong_quantity` at 1:55: choices B, C and D in worked example 2 build the wrong combination from (4, -4): x - y, x + y and xy.
+- `wrong_quantity` at 1:55: choice B in worked example 2 gives the x-coordinate -9 when the question asks for y.
+- `partial_check` at 0:00 and 1:55: choice C in worked example 2 comes from a real solution, (3, 4), but skips the condition x < 0.
 
 ## Visuals
 - Blueprint grid background; Desmos expression list on the left, graph on the right.
-- 0:00 Question card for worked example 2. Ace (official rig) clicks the gray dot (4, -4), adds 4 and -4 in his head, and points at choice C, nonverbal.
+- 0:00 Question card for worked example 2. Ace (official rig) clicks the first gray dot he sees, (3, 4), and points at choice C, nonverbal.
 - 0:20 Two lines in two colors; the crossing point pulses. Two checkmarks pop beside it, one per equation.
 - 0:45 Window x from -2 to 12, y from -8 to 12. Gray dot (6, 5). The y-coordinate is highlighted in green, the x in gray. Callout: "Asked for y."
-- 1:55 Window x from -2 to 10, y from -8 to 4. Gray dot (4, -4). A finishing card below the graph: "y - x = -4 - 4 = -8". Ace looks at the card, then moves his pointer from C to A.
-- 3:10 Three mini graphs labeled "cross once: 1", "parallel: 0", "same line: infinitely many".
+- 1:55 Window x from -12 to 6, y from -2 to 12. The V shape y = |x| + 1 and the line x + 2y = 11. Gray dots at (-9, 10) and (3, 4). The region x < 0 is lightly shaded, so only the left dot sits in it. Ace looks at the shading, then moves his pointer from C to A.
+- 3:10 Three mini graphs labeled "cross once: 1", "parallel: 0", "same line: infinitely many", plus a fourth with two curves crossing twice, labeled "curves: count the dots".
 - 3:30 Recap card: "Type as printed. Click the crossing. Answer what was asked." Ace gives one nod of approval (the only celebration). Practice prompt card.
 
 ## Desmos segment
 1. Line 1: `y=2x-7`. Line 2: `y=-x+11`. Click a line, then the gray dot: (6, 5).
-2. Clear both lines. Line 1: `3x+2y=4`. Line 2: `x-4y=20`. Students see two lines drawn straight from standard form.
-3. Click a line, then the gray dot: (4, -4).
+2. Clear both lines. Line 1: `y=abs(x)+1`. Line 2: `x+2y=11`. Students see a V shape and a line drawn straight from standard form.
+3. Zoom out until both crossings show. Click a graph: gray dots at (-9, 10) and (3, 4).
 
 ## Practice prompt
-y = 3x + 2
-6x - 2y = 5
+y = 2^x
+y = 1 - x
 How many solutions does the system of equations above have?
-A) Exactly one
+A) None
 B) Exactly two
 C) Infinitely many
-D) None
+D) Exactly one
 
-Answer: D) None. Graph both: the lines never cross. By hand, the second equation is y = 3x - 2.5. Both slopes are 3 and the intercepts are 2 and -2.5, so the lines are parallel and different. A) Exactly one would need different slopes. B) Two lines can't cross exactly twice. C) Infinitely many would need the same intercept too.
+Answer: D) Exactly one. Graph both and click either graph: one gray dot, at (0, 1). Check: 2^0 = 1 and 1 - 0 = 1. The curve rises everywhere and the line falls everywhere, so once they cross they can never meet again. A) None misses the dot on the y-axis. B) Exactly two would need the graphs to turn back toward each other. C) Infinitely many would need the same graph twice.
 
 ## Accuracy checklist
 - [ ] Every number and answer checked by two independent solves

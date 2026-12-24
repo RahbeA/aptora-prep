@@ -61,7 +61,8 @@ Why the others are wrong: A leaves "These sketches" in Paragraph 2 pointing at s
 
 ### Worked example 2 (test level)
 On screen:
-"[1] For decades, the streetlights in the town of Alder Falls glowed orange. The old sodium bulbs were cheap to buy, but they used a great deal of electricity.
+"(This essay is made up for practice. The town and events are invented.)
+[1] For decades, the streetlights in the town of Alder Falls glowed orange. The old sodium bulbs were cheap to buy, but they used a great deal of electricity.
 [2] However, not everyone welcomed the brighter streets. Some residents complained that the white glare shone into their bedrooms, and a group of amateur astronomers noted that they could no longer see faint stars from the town park.
 [3] In 2019, the town council voted to replace every sodium bulb with an LED fixture. The new lights cut the town's electric bill nearly in half, and their crisp white light made sidewalks easier to see at night.
 [4] To answer these complaints, the council added shields that aim each light down at the street. Two years later, the astronomers say the stars over the park are back."
@@ -96,13 +97,13 @@ Why the others are wrong: A puts the complaints about brighter streets before th
 None
 
 ## Practice prompt
-On screen: "Paragraph 1: In 1998, Maria Ortiz opened a one-room bike repair shop with a single used workbench. Paragraph 2: Today, Ortiz Cycles has three stores and runs a free repair class for kids every Saturday. Paragraph 3: Within five years, word of her careful work had spread, and she moved the shop into a building four times the size. Paragraph 4: When she moved, she promised herself that the bigger shop would still fix any bike, no matter how old." Question: "For the essay to be logical, Paragraph 2 should be placed:"
+On screen: "Paragraph 1: At first, our plan seemed simple: we would paint one wall each evening after dinner. Paragraph 2: That plan fell apart on the very first night, when the old paint flaked off under our rollers. Paragraph 3: When my sister and I moved into our new apartment, the walls of our shared bedroom were a dull, peeling gray. Paragraph 4: It took two weeks of scraping, but the room is now a bright sunflower yellow." Question: "For the essay to be logical, Paragraph 3 should be placed:"
 - A. where it is now.
 - B. before Paragraph 1.
-- C. after Paragraph 3.
+- C. after Paragraph 1.
 - D. after Paragraph 4.
 
-Answer: D. "Today" marks the present, so it belongs at the end, after the 1998 opening, the move "within five years," and the promise made "when she moved." The order is 1, 3, 4, 2. A puts the present day before the events that led to it. B opens the essay with "Today" and leaves "Within five years" with no starting date before it. C puts Paragraph 4's promise "when she moved" after the jump to the present, which breaks time order.
+Answer: B. Paragraph 3 sets up the situation (a gray, peeling bedroom), and "our plan" in Paragraph 1 needs that situation before it. The order is 3, 1, 2, 4: the room, the plan, the plan failing ("That plan" points back to Paragraph 1), then the finished room. A puts the description of the room after the plan has already failed. C still opens the essay with "our plan" before anyone knows what needs painting. D ends the essay by moving into the apartment, after the room is already finished.
 
 ## Accuracy checklist
 - [ ] Every number and answer checked by two independent solves

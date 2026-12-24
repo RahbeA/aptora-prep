@@ -18,18 +18,18 @@ The student can graph a function in Desmos, click the curve, and read the right 
 Clicking a curve shows gray dots at its x-intercepts, its y-intercept and any turning point.
 A zero is an input that makes the function equal 0: a dot on the x-axis, answered with its x.
 The y-intercept is the output at x = 0.
-A parabola's vertex is its turning point: a minimum if it opens up, a maximum if it opens down.
+A turning point is a spot where a curve changes from falling to rising (a minimum) or from rising to falling (a maximum); a parabola's turning point is its vertex.
 A maximum or minimum value is the y-coordinate; where or when it happens is the x-coordinate.
 
 ## Prerequisites
 BOTH-MATH-U00-S01 (video BOTH-MATH-U00-S01-EXP-01); BOTH-MATH-U05-S04 (helpful).
 
 ## Outline
-- 0:00 Hook: worked example 2 on screen; Ace clicks the top of the curve and circles 10
+- 0:00 Hook: worked example 2 on screen; Ace clicks the top of the curve and circles 15
 - 0:20 Concept: one click shows every feature; name the feature before you click
-- 0:50 Worked example 1 (easy): the positive zero of a parabola
+- 0:50 Worked example 1 (easy): the zero of an exponential function
 - 1:45 Concept: value means y, when or where means x; zoom out to see the turning point
-- 2:05 Worked example 2 (test level): maximum profit
+- 2:05 Worked example 2 (test level): the largest area a fence can enclose
 - 3:20 Recap and practice prompt
 
 ## Script notes
@@ -37,81 +37,81 @@ BOTH-MATH-U00-S01 (video BOTH-MATH-U00-S01-EXP-01); BOTH-MATH-U05-S04 (helpful).
 - The y-intercept is where the graph meets the y-axis, the output when x = 0. In a word problem it is the starting value.
 - The vertex of a parabola is the point where it turns. If the parabola opens up, the vertex is the lowest point (the minimum). If it opens down, it is the highest point (the maximum).
 - "What is the maximum value" asks for the y-coordinate of the vertex. "At what x" or "how many units" or "when" asks for the x-coordinate.
-- Desmos graphs y in terms of x. A function written with another letter, like P(n), is retyped with x.
+- Desmos graphs y in terms of x. A function written with another letter, like A(w), is retyped with x.
 - Say the feature out loud before clicking, because the gray dots appear all at once.
 - On the SAT, Desmos is built into Bluebook for the whole Math section. On the ACT it is built in for online testers; paper testers bring a permitted calculator.
 
 ## Worked examples
 ### Worked example 1 (easy)
 On screen:
-Let f(x) = x^2 - 6x - 27. What is the positive zero of f?
-A) 9
-B) -36
-C) -27
-D) 3
+Let f(x) = 2^x - 8. What is the zero of f?
+A) 3
+B) -7
+C) 8
+D) 4
 
 Steps:
-1. Type y=x^2, right arrow, -6x-27. Click the curve.
-2. Gray dots: (-3, 0), (0, -27), (3, -36), (9, 0).
-3. Zeros are the dots on the x-axis: x = -3 and x = 9. The positive zero is 9.
-4. By hand: the factors of -27 that add to -6 are -9 and 3, so the zeros are 9 and -3.
+1. Type y=2^x, right arrow, -8. Click the curve.
+2. Gray dots: (0, -7) and (3, 0). This curve has no turning point.
+3. A zero is a dot on the x-axis: x = 3.
+4. By hand: 2^x - 8 = 0 means 2^x = 8, and 2^3 = 8, so x = 3.
 
-Answer: A) 9.
+Answer: A) 3.
 
 Why the wrong choices are wrong:
-- B) -36: the minimum value, the y-coordinate of the vertex (3, -36).
-- C) -27: the y-intercept, f(0).
-- D) 3: the x-coordinate of the vertex, where the minimum happens.
+- B) -7: the y-intercept, f(0) = 1 - 8.
+- C) 8: the number subtracted in the rule, not a zero. f(8) = 256 - 8 = 248.
+- D) 4: reads 2^x as 2 times x, which gives 2x = 8. But f(4) = 16 - 8 = 8, not 0.
 
 ### Worked example 2 (test level)
 On screen:
-The daily profit P, in dollars, from selling x units of a product is given by P(x) = -2x^2 + 40x - 72. What is the maximum daily profit, in dollars?
-A) 10
-B) 18
-C) 128
-D) -72
+A rectangular pen is built with 60 feet of fencing. If one side of the pen is w feet long, the area of the pen, in square feet, is A(w) = w(30 - w). What is the greatest possible area of the pen, in square feet?
+A) 15
+B) 30
+C) 225
+D) 60
 
 Steps:
-1. Retype with x: y=-2x^2, right arrow, +40x-72.
-2. The first window shows only part of the curve. Zoom out until the top shows: x from -2 to 22, y from -80 to 150.
-3. Click the curve. Gray dots: (0, -72), (2, 0), (10, 128), (18, 0).
-4. The parabola opens down, so the top dot (10, 128) is the maximum. The question asks for the profit, the y-coordinate: 128.
-5. By hand: x = -40/(2(-2)) = 10, and P(10) = -200 + 400 - 72 = 128.
+1. Retype with x: y=x(30-x).
+2. The first window shows only the part of the curve near (0, 0). Zoom out until the top shows: x from -2 to 32, y from -20 to 250.
+3. Click the curve. Gray dots: (0, 0), (15, 225), (30, 0).
+4. The parabola opens down, so the top dot (15, 225) is the maximum. The question asks for the area, the y-coordinate: 225.
+5. By hand: the zeros are 0 and 30, and the vertex is halfway between them, at w = 15. A(15) = 15(15) = 225.
 
-Answer: C) 128.
+Answer: C) 225.
 
 Why the wrong choices are wrong:
-- A) 10: the number of units that gives the maximum, the x-coordinate of the vertex.
-- B) 18: the larger zero, where the profit drops back to 0.
-- D) -72: the y-intercept, the profit at 0 units.
+- A) 15: the side length that gives the greatest area, the x-coordinate of the vertex.
+- B) 30: the larger zero, where the area drops back to 0.
+- D) 60: the total fencing, a number from the question, not a feature of the graph.
 
 ## Traps to call out
-- `wrong_quantity` at 0:50: choice B in worked example 1 is the vertex's y-coordinate, not a zero, and choice D is the vertex's x-coordinate.
-- `wrong_quantity` at 2:05: choice A in worked example 2 is the x-coordinate 10 when the question asks for the maximum value, 128.
-- In words (no code), at 2:05: grabbing a different dot, such as the zero 18 (choice B) or the y-intercept -72 (choice D).
+- `wrong_quantity` at 0:50: choice B in worked example 1 is the y-intercept, a different dot from the zero.
+- `wrong_quantity` at 2:05: choice A in worked example 2 is the x-coordinate 15 when the question asks for the greatest area, 225.
+- In words (no code), at 2:05: grabbing a different dot, such as the zero 30 (choice B).
 
 ## Visuals
 - Blueprint grid background; Desmos expression list on the left, graph on the right.
-- 0:00 Question card for worked example 2. Ace (official rig) clicks the top gray dot, reads (10, 128) and circles the 10, nonverbal.
+- 0:00 Question card for worked example 2. Ace (official rig) clicks the top gray dot, reads (15, 225) and circles the 15, nonverbal.
 - 0:20 One parabola with four labeled dots: "zero", "y-intercept", "vertex", "zero". A card: "Name the feature first."
-- 0:50 Window x from -6 to 12, y from -40 to 8. The two dots on the x-axis glow; (9, 0) gets a green check.
+- 0:50 Window x from -4 to 6, y from -10 to 10. The curve y = 2^x - 8 with two gray dots; (3, 0) gets a green check and (0, -7) is labeled "y-intercept".
 - 1:45 Table card: "maximum or minimum value: y of the turning point | when or where: x of the turning point | zero: x on the x-axis | starting value: y at x = 0".
-- 2:05 Zoom out to x from -2 to 22, y from -80 to 150. Gray dots at (0, -72), (2, 0), (10, 128), (18, 0). The 128 is highlighted. Ace looks at the table card and moves his circle from 10 to 128.
+- 2:05 A small rectangle sketch labeled w and 30 - w beside the graph. Zoom out to x from -2 to 32, y from -20 to 250. Gray dots at (0, 0), (15, 225), (30, 0). The 225 is highlighted. Ace looks at the table card and moves his circle from 15 to 225.
 - 3:20 Recap card: "Value: read y. When: read x." Ace gives one thumbs up (the only celebration). Practice prompt card.
 
 ## Desmos segment
-1. Line 1: `y=x^2`, right arrow, `-6x-27`. Click the curve; four gray dots appear. Click (9, 0).
-2. Replace line 1 with `y=-2x^2`, right arrow, `+40x-72`.
-3. Zoom out until the top of the curve shows, then click the curve. Click the top dot: (10, 128).
+1. Line 1: `y=2^x`, right arrow, `-8`. Click the curve; two gray dots appear. Click (3, 0).
+2. Replace line 1 with `y=x(30-x)`.
+3. Zoom out until the top of the curve shows, then click the curve. Click the top dot: (15, 225).
 
 ## Practice prompt
-The function g is defined by g(x) = x^2 + 8x + 7. For what value of x does g reach its minimum?
-A) -9
-B) -7
-C) 7
-D) -4
+Let f(x) = x^4 - 8x^2. What is the minimum value of f?
+A) 2
+B) 0
+C) -8
+D) -16
 
-Answer: D) -4. Graph y = x^2 + 8x + 7 and click the curve: the vertex is (-4, -9). The question asks where the minimum happens, so read x: -4. By hand: x = -8/(2(1)) = -4. A) -9 is the minimum value, the y-coordinate. B) -7 is a zero: (-7)^2 + 8(-7) + 7 = 0. C) 7 is the y-intercept.
+Answer: D) -16. Graph y = x^4 - 8x^2 (right arrow after each exponent) and zoom out until the bottoms show. Click the curve: two low turning points, (-2, -16) and (2, -16), and a high turning point at (0, 0). The minimum value is the y-coordinate of the low points: -16. By hand: f(2) = 16 - 32 = -16. A) 2 is where a minimum happens, an x-coordinate. B) 0 is the high turning point between the two low ones (and the y-intercept). C) -8 is a coefficient in the rule, not a value of f.
 
 ## Accuracy checklist
 - [ ] Every number and answer checked by two independent solves

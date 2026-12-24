@@ -26,11 +26,11 @@ Toggle graphs on and off with the colored circle at the left of each line to tes
 BOTH-MATH-U00-S01 (typing in Desmos, video BOTH-MATH-U00-S01-EXP-01). Distributing and combining like terms.
 
 ## Outline
-- 0:00 Hook: worked example 2 on screen; Ace plugs in x = 0, sees two choices give the same number as the original, and freezes
+- 0:00 Hook: worked example 2 on screen; Ace plugs in x = 0, sees three choices give the same number as the original, and freezes
 - 0:20 What equivalent means: same output for every x, so the same graph
 - 0:45 Worked example 1 (easy): a linear expression, four lines, one match
 - 1:40 Why one plug-in is not proof: two different graphs can cross
-- 2:00 Worked example 2 (test level): a rational expression and a choice that matches only at x = 0
+- 2:00 Worked example 2 (test level): a rational expression and two choices that match only at x = 0
 - 3:20 Recap and practice prompt
 
 ## Script notes
@@ -72,9 +72,9 @@ C) 3x - 3
 D) x - 3
 
 Steps:
-1. Plug in x = 0: the original gives -9/3 + 0 = -3. Choice B gives -3 and choice C gives -3. One plug-in can't decide.
+1. Plug in x = 0: the original gives -9/3 + 0 = -3. Choices B, C and D all give -3 as well. One plug-in can't decide.
 2. Line 1: y=(x^2-9)/(x+3)+2x. Desmos draws a straight line (with a missing point at x = -3 that is too small to see).
-3. Show each choice. C lands exactly on line 1. B is a parabola that meets the line only at x = 0, where it just touches it. A and D are separate lines.
+3. Show each choice. C lands exactly on line 1. B is a parabola that meets the line only at x = 0, where it just touches it. D is a less steep line that crosses the original at (0, -3) and then separates. A is a line parallel to the original, 6 units above it.
 4. By hand: x^2 - 9 = (x + 3)(x - 3), so the fraction is x - 3, and x - 3 + 2x = 3x - 3.
 
 Answer: C) 3x - 3.
@@ -82,20 +82,20 @@ Answer: C) 3x - 3.
 Why the wrong choices are wrong:
 - A) 3x + 3: factors x^2 - 9 as (x + 3)(x + 3), so the fraction becomes x + 3.
 - B) x^2 + 3x - 3: it matches the original at x = 0 only; at x = 1 the original gives 0 and B gives 1.
-- D) x - 3: simplifies the fraction and then drops the 2x.
+- D) x - 3: simplifies the fraction and then drops the 2x. It also matches the original at x = 0, and only there.
 
 ## Traps to call out
-- `partial_check` at 0:00 and 2:00: choice B in worked example 2 matches the original at x = 0 and nowhere else.
+- `partial_check` at 0:00 and 2:00: choices B and D in worked example 2 match the original at x = 0 and nowhere else.
 - `sign_error` at 0:45: choice A in worked example 1 keeps -4 after subtracting (x - 4). (This code is mapped to other skills in traps.csv; its meaning fits exactly.)
 - `distribution_error` at 0:45: choice D in worked example 1 multiplies only the x by 2. (This code is mapped to other skills in traps.csv; its meaning fits exactly.)
 
 ## Visuals
 - Blueprint grid background; Desmos screens shown full frame.
-- 0:00 Question card for worked example 2. Ace writes "x = 0" on a notepad, gets -3 for the original, -3 for B and -3 for C, and freezes with his pencil between B and C.
+- 0:00 Question card for worked example 2. Ace writes "x = 0" on a notepad, gets -3 for the original and -3 for each of B, C and D, and freezes with his pencil hovering over all three.
 - 0:20 Two identical graphs sliding into each other. Callout: "Same output for every x = same graph."
 - 0:45 Worked example 1. Window x from -10 to 10, y from -10 to 15. The original in black; choices toggled on one at a time in color. When x + 10 turns on, it vanishes into the black line; a green check appears.
 - 1:40 Two different graphs crossing at one point, the crossing circled. Callout: "They agree here. Only here."
-- 2:00 Worked example 2. Window x from -6 to 6, y from -15 to 15. B's parabola touches the line at (0, -3) and curves away; C disappears into the original. Ace looks at the parabola peeling away, crosses out B on his notepad, and circles C.
+- 2:00 Worked example 2. Window x from -6 to 6, y from -15 to 15. B's parabola touches the line at (0, -3) and curves away; D's line crosses at (0, -3) and fans away; C disappears into the original. Ace watches B and D peel away, crosses them out on his notepad, and circles C.
 - 3:20 Recap card: "Original on line 1. One choice per line. Keep the one that disappears." Ace gives one small nod (the only celebration). Then the practice prompt card.
 
 ## Desmos segment
@@ -111,7 +111,7 @@ B) x^2 - 4x + 16
 C) x^2 + 8x + 16
 D) x^2 + 16
 
-Answer: D) x^2 + 16. Graph y = (x + 4)^2 - 8x and each choice; only D lands on it. By hand: (x + 4)^2 = x^2 + 8x + 16, and x^2 + 8x + 16 - 8x = x^2 + 16. A) squares each term separately, (x + 4)^2 as x^2 + 16, then subtracts 8x. B) uses 4x as the middle term instead of 8x. C) is (x + 4)^2 without the -8x. All three agree with the original at x = 0 (16), so plugging in 0 alone can't decide.
+Answer: D) x^2 + 16. Graph y = (x + 4)^2 - 8x and each choice; only D lands on it. By hand: (x + 4)^2 = x^2 + 8x + 16, and x^2 + 8x + 16 - 8x = x^2 + 16. A) squares each term separately, (x + 4)^2 as x^2 + 16, then subtracts 8x. B) uses 4x as the middle term instead of 8x. C) is (x + 4)^2 without the -8x. All four choices agree with the original at x = 0 (each gives 16), so plugging in 0 alone can't decide.
 
 ## Accuracy checklist
 - [ ] Every number and answer checked by two independent solves
