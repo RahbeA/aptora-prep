@@ -85,6 +85,7 @@ PUBLIC_API = {
 # Plain Django views: DRF permissions don't apply, so each is public by design.
 PUBLIC_PLAIN = {
     "healthz", "api/status/", "actillion/f/<str:code>/", "actillion/f/<str:code>", "terms.html", "privacy.html",
+    r"^diagnostics/science/?$",  # redirect while ACT Science is coming soon
     r"^(?!api/|admin/|static/)(?!.*\.[a-zA-Z0-9]{1,8}/?$).*$",  # SPA pages (spa_page)
 }
 
@@ -318,3 +319,10 @@ class CacheSettingsTests(SimpleTestCase):
         self.assertEqual(cfg["OPTIONS"], {"MAX_ENTRIES": 200_000, "CULL_FREQUENCY": 10})
         self.assertIn("LocMemCache", _caches({}, debug=True)["default"]["BACKEND"])
         self.assertIn("DatabaseCache", _caches({"DJANGO_CACHE": "db"}, debug=True)["default"]["BACKEND"])
+
+
+class ScienceDiagnosticRedirectTests(TestCase):
+    def test_the_science_mini_diagnostic_redirects_to_the_list(self):
+        for url in ("/diagnostics/science", "/diagnostics/science/"):
+            r = self.client.get(url + "?utm_source=x")
+            self.assertEqual((r.status_code, r["Location"]), (302, "/diagnostics?utm_source=x"), url)

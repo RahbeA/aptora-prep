@@ -114,6 +114,14 @@ def load_drafts(root=DRAFTS_DIR, stats=None):
         ctx = Context(lambda s: s in own or Question.all_objects.filter(slug=s).exists(),
                       skill_exists=lambda k: k in slugs.values(), deck_exists=lambda d: d == _deck_slug(lesson))
         errs = validate_steps(steps, ctx)
+        live = Lesson.all_objects.filter(slug=lesson["slug"]).only("status", "console_edited").first()
+        if live is not None and live.status == Lesson.Status.PUBLISHED and not live.console_edited:
+            from learning.blocks import question_refs
+
+            # Same blocker as ops validate / unpublishable: a published lesson must never name an archived question.
+            errs += [f"question {s} is archived; this published lesson was left unchanged"
+                     for s in Question.all_objects.filter(slug__in=question_refs(steps), archived=True)
+                     .values_list("slug", flat=True)]
         if errs:
             problems[name] = errs
             continue

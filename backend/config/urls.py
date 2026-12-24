@@ -62,6 +62,8 @@ urlpatterns = [
     path("api/status/", status_view),
     # Old static legal pages moved into the app.
     path("terms.html", RedirectView.as_view(url="/terms", permanent=True)),
+    # ACT Science is "coming soon": its mini-diagnostic isn't offered (frontend/src/diagnostics/index.ts).
+    re_path(r"^diagnostics/science/?$", RedirectView.as_view(url="/diagnostics", permanent=False, query_string=True)),
     path("privacy.html", RedirectView.as_view(url="/privacy", permanent=True)),
     # Everything else, except API/admin/static and paths that look like files.
     re_path(r"^(?!api/|admin/|static/)(?!.*\.[a-zA-Z0-9]{1,8}/?$).*$", spa_page),
