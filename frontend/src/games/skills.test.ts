@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { GAME_DEFS } from "../content/games.ts";
 import { BOSS_UNIT_QUESTIONS } from "./bossBank.ts";
-import { bossPool, bossUnit, bossUnits, MIN_POOL } from "./bossUnits.ts";
+import { bossPool, bossUnit, bossUnits, MIN_POOL, tauntsFor } from "./bossUnits.ts";
 import { BOAT_QUESTIONS, BOSS_FINAL, BOSS_QUESTIONS, KART_QUESTIONS, KART_SHORTCUTS, TOWER_QUESTIONS } from "./content.ts";
 import { BEAT_ACE, GRAMMAR_RIGHT, GRAMMAR_WRONG, grammarPairs, SPRINT, TRAP_HUNT } from "./quick.ts";
 import { bankSkill, linearSkill, MAX_RESULTS, SKILL, SKILL_UNIT, SkillLog } from "./skills.ts";
@@ -127,6 +127,11 @@ test("every ACT and BOTH content unit has a Boss Level review with at least 8 di
     for (const q of all) assert.equal(SKILL_UNIT(q.skill!), unit, q.text);
     if (unit !== "BOTH-MATH-U01") assert.ok(b.end && !/minus/i.test(b.end.won + b.end.lost), `${unit} needs its own end lines`);
   }
+});
+
+test("only the linear equations fight taunts about minus signs", () => {
+  assert.match(tauntsFor().miss + tauntsFor("BOTH-MATH-U01").idle, /minus|sign/);
+  for (const unit of REVIEW_UNITS.filter((u) => u !== "BOTH-MATH-U01")) assert.doesNotMatch(Object.values(tauntsFor(unit)).join(" "), /minus|sign/i, unit);
 });
 
 test("Boss Level bank items are well formed", () => {

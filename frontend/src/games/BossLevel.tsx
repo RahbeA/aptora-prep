@@ -3,10 +3,12 @@ import { useRef, useState } from "react";
 import { Ace } from "../components/Ace";
 import { BOSS_FINAL, BOSS_QUESTIONS } from "./content";
 import { Answers, BIG, Header, ROOT, Tally, Tiles, useNarrow } from "./lib";
+import { tauntsFor } from "./bossUnits";
 import { Sprite, type BossPose } from "./sprites";
 import type { GameProps, Question } from "./types";
 
 export const TUNE = { hearts: 3, hits: 6 };
+
 
 /** No timer. Three hearts, six hits, and the last hit is one harder question. */
 /** With `unit`, it's a unit review: the questions come from that unit's skills (bossUnits.ts). */
@@ -24,6 +26,7 @@ export function BossLevel({ questions = BOSS_QUESTIONS, final = BOSS_FINAL, unit
   const done = picked !== null;
   const right = done && picked === q.answer;
   const quiet = last && !done;
+  const taunt = tauntsFor(unit);
   // Unit reviews for reading and English carry a sentence or a short excerpt, so long questions get a smaller heading.
 
   const pick = (i: number) => {
@@ -57,7 +60,7 @@ export function BossLevel({ questions = BOSS_QUESTIONS, final = BOSS_FINAL, unit
             <Sprite name="sign-snatcher" pose={pose} label="The Sign Snatcher, a purple block creature clutching minus signs" className={`shrink-0 ${phone ? "w-28" : "w-[260px]"}`} />
             <div className={`flex min-w-0 flex-col gap-2 ${phone ? "items-start" : "w-full items-center text-center"}`}>
               <span className={`font-display font-extrabold leading-tight ${phone ? "text-xl" : "text-[28px]"}`}>The Sign Snatcher</span>
-              <span className="text-sm text-violet-200">{last ? "“One sign left. You’ll never find it.”" : done && !right ? "“I’ll take that minus, thanks.”" : "“Every sign you drop is mine.”"}</span>
+              <span className="text-sm text-violet-200">{last ? taunt.last : done && !right ? taunt.miss : taunt.idle}</span>
               <div className="flex w-full max-w-[300px] flex-col gap-[5px]">
                 <div aria-hidden="true" className="flex gap-1">{Array.from({ length: TUNE.hits }, (_, i) => <span key={i} className={`h-3.5 flex-1 rounded ${i < hits ? "bg-streak" : "bg-white/20"}`} />)}</div>
                 <span className="text-sm font-bold">{hits === 1 ? "1 hit to go" : `${hits} hits to go`}</span>

@@ -57,9 +57,14 @@ const UNIT_END: Record<string, { won: string; lost: string }> = {
   },
 };
 const endFor = (title: string) => ({
-  won: `Every ${title.toLowerCase()} question landed.`,
+  won: `You cleared the ${title} review. Every hit landed.`,
   lost: `${title} is where the points went. Go back over the unit's lessons and come back.`,
 });
+/** The Sign Snatcher's lines. Minus-sign taunts fit the linear equations fight; other unit reviews get neutral ones. */
+const SIGN_TAUNTS = { last: "“One sign left. You’ll never find it.”", miss: "“I’ll take that minus, thanks.”", idle: "“Every sign you drop is mine.”" };
+const REVIEW_TAUNTS = { last: "“One question left. You’ll never get it.”", miss: "“I’ll take that point, thanks.”", idle: "“Every slip you make is mine.”" };
+export const tauntsFor = (unit?: string) => (!unit || unit === "BOTH-MATH-U01" ? SIGN_TAUNTS : REVIEW_TAUNTS);
+
 /** Fewer distinct questions than this and the six hits would mostly be repeats. */
 export const MIN_POOL = 6;
 

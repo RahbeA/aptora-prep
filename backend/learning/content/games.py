@@ -26,7 +26,7 @@ GAMES = [
      "sat-linear-equations", 2, "castle"),
     ("boat-race", "Boat Race", "Arcade", "Race Riley to the buoy. Right answers speed your boat up.",
      "sat-linear-equations", 1, "sailboat"),
-    ("boss-level", "Boss Level", "Arcade", "Three hearts, six hits. Beat the Sign Snatcher and take your minus signs back.",
+    ("boss-level", "Boss Level", "Arcade", "Three hearts, six hits. Beat the Sign Snatcher in a review of any unit.",
      "sat-linear-equations", 3, "swords"),
     ("speed-sprint", "Speed Sprint", "Quick", "Questions get harder every three you clear. See how far you get in 90 seconds.",
      "sat-linear-equations", 2, "zap"),
