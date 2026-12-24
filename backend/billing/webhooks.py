@@ -165,18 +165,21 @@ CLOSED_BODY = (
     "We'll refund what you paid for the current billing period to the same card; there's nothing you need to do.\n\n"
     "Questions? Reply to this email or use the Contact page.\n\nAptora"
 )
-def _tell_payer(user_id, subject=REFUND_SUBJECT, body=REFUND_BODY):
+
+
+def _tell_payer(user_id, subject=REFUND_SUBJECT, body=REFUND_BODY) -> bool:
     """Email the account holder that a subscription was canceled and a refund (made by hand) is coming. Sent
     after the event commits, so a retried event doesn't email twice. Never raises. Never emails an inactive
-    account (a closed under-13 account is never contacted again)."""
+    account (a closed under-13 account is never contacted again, a suspended one isn't either).
+    True if the email was queued."""
     from django.conf import settings
     from django.core.mail import send_mail
 
     if not user_id:
-        return
+        return False
     user = get_user_model().objects.filter(pk=user_id, is_active=True).first()
     if not user or not user.email:
-        return
+        return False
 
     def send():
         try:
@@ -185,6 +188,7 @@ def _tell_payer(user_id, subject=REFUND_SUBJECT, body=REFUND_BODY):
             log.warning("Duplicate-subscription email failed: %s", type(exc).__name__)
 
     transaction.on_commit(send)
+    return True
 
 
 def handle(event) -> str:
@@ -214,6 +218,8 @@ def handle(event) -> str:
 
 SELF_PAID_NOTICE = ("none: paid by the closed under-13 account itself. Refund it to the paying card in Stripe "
                     "without contacting the account.")
+PARENT_NOT_EMAILED_NOTICE = ("not emailed: the parent who paid is inactive (suspended or closed) or has no email. "
+                             "Refund the paying card in Stripe and tell them another way (the Stripe customer's email).")
 
 
 def closed_refund(student_id, payer_id, sub_id) -> dict:
@@ -222,8 +228,7 @@ def closed_refund(student_id, payer_id, sub_id) -> dict:
     address isn't contacted again, and ops refunds the paying card with no notice."""
     after = {"subscription": sub_id, "needs_refund": True}
     if payer_id and int(payer_id) != int(student_id):
-        _tell_payer(payer_id, ORPHAN_SUBJECT, CLOSED_BODY)
-        after["notice"] = "parent emailed"
+        after["notice"] = "parent emailed" if _tell_payer(payer_id, ORPHAN_SUBJECT, CLOSED_BODY) else PARENT_NOT_EMAILED_NOTICE
     else:
         after["notice"] = SELF_PAID_NOTICE
     return after
@@ -238,8 +243,8 @@ def refund_flagged(sub_id) -> bool:
 
 def _cancel_closed(row, sub_id, obj):
     """A closed (under-13) account is never charged: a payment that still went through (a Checkout finished just
-    before the closure) is canceled and flagged for a refund; a parent who paid is told (see closed_refund). Recorded as ended,
-    so whichever of the Checkout and subscription events comes second is ignored."""
+    before the closure) is canceled and flagged for a refund; a parent who paid is told (see closed_refund).
+    Recorded as ended, so whichever of the Checkout and subscription events comes second is ignored."""
     if EndedSubscription.objects.filter(stripe_subscription_id=sub_id).exists() or refund_flagged(sub_id):
         row.save()
         return "ignored"  # already canceled by the other event, or by the closure
@@ -253,8 +258,10 @@ def _cancel_closed(row, sub_id, obj):
 
 
 def _checkout(kind, obj):
-    _close_pay_session(kind, obj)
+    # The student's row first (_owner locks it, as pay.lock_student does), then the pay link: the order
+    # end_links and the pay Checkout use, so a link cancel and this webhook can't deadlock.
     row, why = _owner(obj)
+    _close_pay_session(kind, obj)
     sub_id = str(obj.get("subscription") or "")[:64]
     if row is None:
         if why == "orphan" and kind == "checkout.session.completed" and sub_id:
