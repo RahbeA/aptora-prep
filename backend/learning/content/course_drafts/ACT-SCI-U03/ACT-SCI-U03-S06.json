@@ -201,7 +201,7 @@
     {
       "kind": "check",
       "label": "Knowledge check",
-      "question": "act-sci-u03-s06-check-terms-match"
+      "question": "act-sci-u03-s06-check-ideas-match"
     },
     {
       "kind": "mastery",
@@ -345,38 +345,38 @@
       "skill_id": "ACT-SCI-U03-S06",
       "test_format": "ACT",
       "desmos_able": false,
-      "slug": "act-sci-u03-s06-check-terms-match",
+      "slug": "act-sci-u03-s06-check-ideas-match",
       "kind": "match",
       "difficulty": 2,
       "est_seconds": 45,
-      "prompt": "Match each statement to the engineering idea it describes.",
-      "explanation": "A limit the design must stay within is a constraint. What it should do as well as possible is the goal. A gain in one feature that costs another is a tradeoff.",
+      "prompt": "Match each statement about a lunch box test to the idea it shows.",
+      "explanation": "A limit every design must stay within is a constraint. A gain in one feature (colder food) that costs another (more mass) is a tradeoff. Changing only one feature between two designs makes a fair comparison. None of the statements is a hypothesis.",
       "data": {
         "left": [
-          "The design must cost less than $20.",
-          "The design should keep food as cold as possible.",
-          "Thicker walls insulate better but add mass."
+          "Each box may weigh no more than 600 g when empty.",
+          "Thicker foam kept food colder, but it made the box heavier.",
+          "Two test boxes have the same wall thickness and differ only in wall material."
         ],
         "right": [
+          "Fair comparison",
           "Constraint",
-          "Goal",
-          "Tradeoff",
-          "Control group"
+          "Hypothesis",
+          "Tradeoff"
         ]
       },
       "key": {
         "pairs": [
           [
             0,
-            0
-          ],
-          [
-            1,
             1
           ],
           [
+            1,
+            3
+          ],
+          [
             2,
-            2
+            0
           ]
         ]
       }

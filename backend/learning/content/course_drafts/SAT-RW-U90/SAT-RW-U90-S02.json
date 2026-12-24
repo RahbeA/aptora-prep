@@ -1,0 +1,435 @@
+{
+  "slug": "sat-rw-scoring-from-400-to-1600",
+  "title": "Scoring from 400 to 1600",
+  "minutes": 10,
+  "status": "draft",
+  "unit_id": "SAT-RW-U90",
+  "skill_ids": [
+    "SAT-RW-U90-S02"
+  ],
+  "behaviors": [
+    "blanks_left"
+  ],
+  "interactives": [
+    "new-score-calculator"
+  ],
+  "videos": [
+    "SAT-RW-U90-S02-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "A section score isn't a total.",
+      "body": [
+        "Students sometimes compare a section score with a total and think they're far behind. \"My friend got 1200 and I only got 650!\" compares numbers on two different scales.",
+        "Each **section score** runs from **200 to 800**. The **total score** runs from **400 to 1600**."
+      ],
+      "example": {
+        "lines": [
+          "Math 650: a section score, on the 200 to 800 scale",
+          "1200: a total score, on the 400 to 1600 scale",
+          "Compare section to section and total to total"
+        ]
+      },
+      "aside": "**Check the scale before you compare.**"
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Three numbers, two scales, steps of 10.",
+      "body": [
+        "You get a **Reading and Writing** section score and a **Math** section score, each from **200 to 800**.",
+        "You also get a **total score** from **400 to 1600**.",
+        "Every one of these is reported in **10-point intervals**, so every score ends in 0: 1340 is possible, 1345 isn't.",
+        "The 10-point steps describe the scale. They don't tell you how many points any one question is worth, so don't plan around \"each question is 10 points.\""
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Score",
+            "Range",
+            "Steps"
+          ],
+          "rows": [
+            [
+              "Reading and Writing section",
+              "200 to 800",
+              "10 points"
+            ],
+            [
+              "Math section",
+              "200 to 800",
+              "10 points"
+            ],
+            [
+              "Total",
+              "400 to 1600",
+              "10 points"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "SAT: Scoring from 400 to 1600",
+      "provider": "mux",
+      "video_id": "SAT-RW-U90-S02-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Two section scores, each from 200 to 800.",
+        "A total score from 400 to 1600.",
+        "Every score is reported in 10-point intervals, so it ends in 0.",
+        "Compare section scores with section scores, totals with totals."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Possible or not?",
+      "setup": {
+        "lines": [
+          "Which of these could appear on a real SAT score report?",
+          "Math section 655",
+          "Total 1450",
+          "Reading and Writing section 850"
+        ]
+      },
+      "steps": [
+        {
+          "t": "655 doesn't end in 0.",
+          "m": "Not a 10-point step: impossible"
+        },
+        {
+          "t": "1450 is on the 400 to 1600 scale and ends in 0.",
+          "m": "Possible"
+        },
+        {
+          "t": "850 is above the section maximum of 800.",
+          "m": "Impossible"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "How many different totals are there?",
+      "setup": {
+        "lines": [
+          "Count every total score the SAT scale allows."
+        ]
+      },
+      "steps": [
+        {
+          "t": "The total runs from 400 to 1600.",
+          "m": "1600 - 400 = 1,200 points wide"
+        },
+        {
+          "t": "It moves in steps of 10.",
+          "m": "1,200 / 10 = 120 steps"
+        },
+        {
+          "t": "Count both ends: 400 and 1600 are both scores.",
+          "m": "120 + 1 = 121 possible totals"
+        },
+        {
+          "t": "Same idea for a section score.",
+          "m": "(800 - 200) / 10 + 1 = 61 possible section scores"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s02-check-possible-total"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s02-check-scales"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s02-check-spot-count"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Scoring check",
+      "skills": [
+        "SAT-RW-U90-S02"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "SAT scores",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Section scores",
+              "d": "Reading and Writing and Math, each 200 to 800"
+            },
+            {
+              "t": "Total score",
+              "d": "400 to 1600"
+            },
+            {
+              "t": "Steps",
+              "d": "10-point intervals, so every score ends in 0",
+              "ex": "1340 yes, 1345 no"
+            },
+            {
+              "t": "Compare like with like",
+              "d": "section to section, total to total"
+            },
+            {
+              "t": "Counting scores",
+              "d": "(top - bottom) / 10 + 1",
+              "ex": "(1600 - 400) / 10 + 1 = 121 totals"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "SAT-RW-U90-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s02-check-possible-total",
+      "kind": "mcq",
+      "difficulty": 1,
+      "est_seconds": 30,
+      "prompt": "Which of these could be an SAT total score?",
+      "choices": [
+        "1605",
+        "1375",
+        "1290",
+        "380"
+      ],
+      "answer": 2,
+      "explanation": "A total score is from 400 to 1600, in 10-point intervals. Only 1290 is in range and ends in 0.",
+      "feedback": {
+        "0": "The total tops out at 1600, and 1605 doesn't end in 0.",
+        "1": "Scores move in 10-point intervals, so a total ends in 0.",
+        "3": "The lowest total is 400."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s02-check-scales",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 40,
+      "prompt": "Match each part of an SAT score to its scale.",
+      "data": {
+        "left": [
+          "Total score",
+          "One section score",
+          "Size of each step on the scale"
+        ],
+        "right": [
+          "200 to 800",
+          "10 points",
+          "400 to 1600",
+          "1 to 36",
+          "1 point"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "explanation": "The total is 400 to 1600. Each section score is 200 to 800. Both move in 10-point intervals. (1 to 36 is the ACT's scale.)"
+    },
+    {
+      "skill_id": "SAT-RW-U90-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s02-check-spot-count",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Find the step where this count goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "How many different SAT section scores are possible?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Step 1",
+            "m": "A section score runs from 200 to 800."
+          },
+          {
+            "t": "Step 2",
+            "m": "800 - 200 = 600 points wide."
+          },
+          {
+            "t": "Step 3",
+            "m": "600 / 10 = 60 steps."
+          },
+          {
+            "t": "Step 4",
+            "m": "So there are 60 possible section scores."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 3,
+        "fix": "count both ends: 60 + 1 = 61 possible scores",
+        "trap": "off_by_one"
+      },
+      "explanation": "60 steps of 10 connect 61 scores, because 200 and 800 both count. (800 - 200) / 10 + 1 = 61."
+    },
+    {
+      "skill_id": "SAT-RW-U90-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s02-mastery-impossible-section",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which of these section scores is impossible?",
+      "choices": [
+        "200",
+        "800",
+        "430",
+        "785"
+      ],
+      "answer": 3,
+      "explanation": "Section scores run from 200 to 800 in 10-point intervals. 785 doesn't end in 0.",
+      "feedback": {
+        "0": "200 is the lowest section score, so it's possible.",
+        "1": "800 is the highest section score, so it's possible.",
+        "2": "430 is in range and ends in 0, so it's possible."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s02-mastery-math-section",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "A score report shows a student's Math section score. Which number could it be?",
+      "choices": [
+        "520",
+        "1020",
+        "810",
+        "190"
+      ],
+      "answer": 0,
+      "explanation": "A Math section score is from 200 to 800 in 10-point intervals. Only 520 fits.",
+      "feedback": {
+        "1": "That's on the total scale. A section score stops at 800.",
+        "2": "A section score can't be above 800.",
+        "3": "A section score can't be below 200."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s02-mastery-count-range",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 50,
+      "prompt": "How many different section scores are there from 600 to 700, counting both 600 and 700?",
+      "spr_answers": [
+        "11"
+      ],
+      "explanation": "(700 - 600) / 10 = 10 steps, and counting both ends gives 10 + 1 = 11 scores: 600, 610, ..., 700."
+    },
+    {
+      "skill_id": "SAT-RW-U90-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s02-mastery-ten-points",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A friend says, \"Scores go up in 10s, so every question I get right adds exactly 10 points.\" What's the best reply?",
+      "choices": [
+        "Right, so 5 more correct answers means exactly 50 more points.",
+        "The 10-point steps describe the score scale. They don't tell you what one question is worth.",
+        "Wrong: each question adds exactly 1 point.",
+        "Wrong: only hard questions add points."
+      ],
+      "answer": 1,
+      "explanation": "Scores are reported in 10-point intervals. That's a fact about the scale, not a rule for how many points a question is worth.",
+      "feedback": {
+        "0": "The scale moves in 10-point intervals, but that doesn't say what any one question is worth.",
+        "2": "Nothing about the scale says a question is worth 1 point, either.",
+        "3": "Nothing in how the scores are reported says this."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S02",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s02-mastery-true-statement",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 45,
+      "prompt": "Which statement about SAT scores is true?",
+      "choices": [
+        "The highest possible section score is 800.",
+        "The lowest possible total is 0.",
+        "A total can end in 5.",
+        "Section scores and the total use the same scale."
+      ],
+      "answer": 0,
+      "explanation": "Each section score runs from 200 to 800, so 800 is the top. The total runs from 400 to 1600, in 10-point intervals.",
+      "feedback": {
+        "1": "The lowest total is 400.",
+        "2": "Scores move in 10-point intervals, so they end in 0.",
+        "3": "Sections run 200 to 800; the total runs 400 to 1600."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "SAT total score range",
+      "back": "400 to 1600"
+    },
+    {
+      "front": "SAT section score range",
+      "back": "200 to 800",
+      "example": "Reading and Writing, and Math"
+    },
+    {
+      "front": "How do SAT scores move?",
+      "back": "In 10-point intervals",
+      "example": "1340 is possible; 1345 isn't"
+    },
+    {
+      "front": "Does a 10-point step mean a question is worth 10 points?",
+      "back": "No. It describes the scale, not one question."
+    }
+  ]
+}

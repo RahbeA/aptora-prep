@@ -222,8 +222,9 @@ SELF_PAID_NOTICE = ("none: paid by the closed under-13 account itself. Refund it
                     "without contacting the account.")
 PARENT_NOT_EMAILED_NOTICE = ("not emailed: the payer's account is suspended or has no email. Refund the paying card in "
                              "Stripe and contact the payer outside the app (for example the Stripe customer's email).")
-CLOSED_PAYER_NOTICE = ("not emailed: the payer's account was closed because its owner is under 13. Refund the paying "
-                       "card in Stripe and don't contact them.")
+CLOSED_PAYER_NOTICE = ("not emailed: the payer's account was closed because its owner is under 13 (it may since have "
+                       "been deleted). Refund the paying card in Stripe and don't contact them, not even at the Stripe "
+                       "customer's email.")
 
 
 def payer_notice(payer_id, sent, emailed="payer emailed"):
@@ -252,8 +253,11 @@ def _orphan_canceled(obj, sub_id):
     """A payment for a student account that no longer exists: flagged for a refund, the paying parent told."""
     payer = _meta_id(obj, "payer_id")
     sent = _tell_payer(payer, ORPHAN_SUBJECT, ORPHAN_BODY)
-    _audit("billing.orphan_canceled", _user_id(obj), {"subscription": sub_id, "needs_refund": True,
-                                                      "notice": payer_notice(payer, sent)})
+    if not payer and closed_for_good(_user_id(obj)):
+        notice = CLOSED_PAYER_NOTICE  # no parent: the deleted student paid, and was closed for being under 13
+    else:
+        notice = payer_notice(payer, sent)
+    _audit("billing.orphan_canceled", _user_id(obj), {"subscription": sub_id, "needs_refund": True, "notice": notice})
 
 
 def _ended_after_closure(obj, user_id) -> bool:

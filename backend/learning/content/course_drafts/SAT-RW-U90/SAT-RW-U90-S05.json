@@ -1,0 +1,467 @@
+{
+  "slug": "sat-rw-pacing-per-module",
+  "title": "Pacing per module",
+  "minutes": 12,
+  "status": "draft",
+  "unit_id": "SAT-RW-U90",
+  "skill_ids": [
+    "SAT-RW-U90-S05"
+  ],
+  "behaviors": [
+    "pacing_too_slow",
+    "pacing_too_fast"
+  ],
+  "interactives": [
+    "new-pacing-drill"
+  ],
+  "videos": [
+    "SAT-RW-U90-S05-EXP-01"
+  ],
+  "steps": [
+    {
+      "kind": "idea",
+      "label": "Trap spotlight",
+      "title": "One pace for both sections doesn't work.",
+      "body": [
+        "A Math module gives you about 95 seconds a question. A Reading and Writing module gives you about 71. Use the Math pace in Reading and Writing and you run out of time.",
+        "Each section has its own pace. Learn both."
+      ],
+      "example": {
+        "lines": [
+          "Reading and Writing module at 95 seconds each: 32 minutes = 1,920 seconds",
+          "1,920 / 95 = about 20 questions reached",
+          "27 - 20 = 7 questions never reached"
+        ]
+      },
+      "aside": "**Each section has its own pace.**"
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Pace = module time / module questions.",
+      "body": [
+        "Each module is timed on its own. **Pace** is the average time per question: the module's time divided by its questions.",
+        "Bluebook's timer counts down, so set **checkpoints** as time left on the timer: a question number you should have reached by then.",
+        "Pace is an average, not a limit for every question. Quick questions bank time for slow ones. In Reading and Writing, questions that test similar skills are grouped together and arranged from easiest to hardest.",
+        "The alert at 5 minutes left is a checkpoint too: by then, plan to put an answer on every question you haven't reached."
+      ],
+      "example": {
+        "table": {
+          "headers": [
+            "Module",
+            "Time / questions",
+            "Pace",
+            "Checkpoints (timer shows)"
+          ],
+          "rows": [
+            [
+              "Reading and Writing",
+              "32 min / 27",
+              "about 71 seconds",
+              "question 9 at 21:20 left, 18 at 10:40 left"
+            ],
+            [
+              "Math",
+              "35 min / 22",
+              "about 95 seconds",
+              "question 11 at 17:30 left"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "SAT: Pacing per module",
+      "provider": "mux",
+      "video_id": "SAT-RW-U90-S05-EXP-01",
+      "minutes": 4,
+      "steps": [
+        "Pace is the module's time divided by its questions.",
+        "Reading and Writing: about 71 seconds. Math: about 95 seconds.",
+        "The timer counts down, so set checkpoints as time left.",
+        "Behind? Answer, flag and move. Ahead? Keep your pace."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Reading and Writing pace from scratch.",
+      "setup": {
+        "lines": [
+          "A Reading and Writing module: 27 questions in 32 minutes"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Turn minutes into seconds.",
+          "m": "32 x 60 = 1,920 seconds"
+        },
+        {
+          "t": "Divide by the questions.",
+          "m": "1,920 / 27 = about 71 seconds per question"
+        },
+        {
+          "t": "Make a checkpoint every 9 questions (a third of the module).",
+          "m": "1,920 / 3 = 640 seconds = 10:40"
+        },
+        {
+          "t": "Write it as time left on the timer.",
+          "m": "32:00 - 10:40 = 21:20 left at question 9"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Are you on pace in Math?",
+      "setup": {
+        "lines": [
+          "Math module. The timer shows 14:00 left, and you just finished question 12."
+        ]
+      },
+      "steps": [
+        {
+          "t": "Find the time used.",
+          "m": "35:00 - 14:00 = 21:00 = 1,260 seconds"
+        },
+        {
+          "t": "Find the pace.",
+          "m": "35 x 60 / 22 = 2,100 / 22, about 95 seconds"
+        },
+        {
+          "t": "On-pace question.",
+          "m": "1,260 / 95 = about 13"
+        },
+        {
+          "t": "Compare.",
+          "m": "13 - 12 = about 1 question behind"
+        },
+        {
+          "t": "Act on it.",
+          "m": "Pick a best answer on slow questions, flag them, and keep moving"
+        }
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s05-check-pace-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s05-check-rw-16"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s05-check-math-q11"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "sat-u90-s05-check-spot-rw"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Pacing check",
+      "skills": [
+        "SAT-RW-U90-S05"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "SAT pace",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Reading and Writing module",
+              "d": "27 questions in 32 minutes: about 71 seconds each",
+              "ex": "question 9 at 21:20 left, 18 at 10:40 left"
+            },
+            {
+              "t": "Math module",
+              "d": "22 questions in 35 minutes: about 95 seconds each",
+              "ex": "question 11 at 17:30 left"
+            },
+            {
+              "t": "Checkpoints",
+              "d": "the timer counts down, so use time left"
+            },
+            {
+              "t": "5-minute alert",
+              "d": "make sure every question will get an answer"
+            },
+            {
+              "t": "Behind",
+              "d": "answer, flag the slow ones, keep moving"
+            },
+            {
+              "t": "Ahead",
+              "d": "keep a steady pace; use spare time on marked questions"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "SAT-RW-U90-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s05-check-pace-match",
+      "kind": "match",
+      "difficulty": 1,
+      "est_seconds": 45,
+      "prompt": "Match each item to its number.",
+      "data": {
+        "left": [
+          "Reading and Writing pace",
+          "Math pace",
+          "Reading and Writing checkpoint for question 9"
+        ],
+        "right": [
+          "about 95 seconds per question",
+          "about 71 seconds per question",
+          "21:20 left on the timer",
+          "17:30 left on the timer",
+          "60 seconds per question"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "explanation": "Reading and Writing: 1,920 s / 27 = about 71 s. Math: 2,100 s / 22 = about 95 s. Question 9 is a third of 27, so on pace it takes a third of 32 minutes, 10:40, which leaves 32:00 - 10:40 = 21:20 on the timer."
+    },
+    {
+      "skill_id": "SAT-RW-U90-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s05-check-rw-16",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "You're 16 minutes into a Reading and Writing module. If you're exactly on pace, about how many questions have you finished?",
+      "choices": [
+        "About 10",
+        "16",
+        "About 20",
+        "About 13 or 14"
+      ],
+      "answer": 3,
+      "explanation": "16 minutes is half of 32, so on pace is half of 27 questions: 13.5, about 13 or 14.",
+      "feedback": {
+        "0": "That's slower than pace. 16 minutes is half the module, and half of 27 is 13.5.",
+        "1": "That's one question per minute. Reading and Writing gives you about 71 seconds each.",
+        "2": "That's ahead of pace. Half the time should cover about half the 27 questions."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s05-check-math-q11",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 45,
+      "prompt": "A Math module has 22 questions in 35 minutes. If you're exactly on pace, how many minutes into the module should you finish question 11? Enter a decimal or a fraction.",
+      "spr_answers": [
+        "17.5",
+        "35/2"
+      ],
+      "explanation": "Question 11 is half of 22, so it comes at half of 35 minutes: 17.5 minutes."
+    },
+    {
+      "skill_id": "SAT-RW-U90-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s05-check-spot-rw",
+      "kind": "spot_mistake",
+      "difficulty": 2,
+      "est_seconds": 50,
+      "prompt": "Find the step where this pacing check goes wrong.",
+      "data": {
+        "setup": {
+          "lines": [
+            "A Reading and Writing timer shows 16:00 left. You're on question 12. Are you on pace?"
+          ]
+        },
+        "steps": [
+          {
+            "t": "Step 1",
+            "m": "32 - 16 = 16 minutes used."
+          },
+          {
+            "t": "Step 2",
+            "m": "16 is half of 32, so on pace means half the questions."
+          },
+          {
+            "t": "Step 3",
+            "m": "Half of 27 is about 11, so on pace is question 11."
+          },
+          {
+            "t": "Step 4",
+            "m": "I'm on question 12, so I'm 1 ahead."
+          }
+        ]
+      },
+      "key": {
+        "wrong_step": 2,
+        "fix": "half of 27 is 13.5, so you're about 1 or 2 questions behind",
+        "trap": "arithmetic_error"
+      },
+      "explanation": "27 / 2 = 13.5, not 11. On question 12 at the halfway mark, the student is about 1 or 2 questions behind, not ahead."
+    },
+    {
+      "skill_id": "SAT-RW-U90-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s05-mastery-math-alert",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "In a Math module the 5-minute alert appears. If you've been exactly on pace, about how many questions have you finished?",
+      "choices": [
+        "About 15",
+        "About 19",
+        "22",
+        "About 17"
+      ],
+      "answer": 1,
+      "explanation": "30 of 35 minutes have passed. 30 / 35 x 22 = about 18.9, so about 19 questions.",
+      "feedback": {
+        "0": "Too few. 30 of 35 minutes are gone, so most of the 22 questions should be done.",
+        "2": "That's the whole module. 5 minutes are still left.",
+        "3": "Check the math: 30 / 35 x 22 is about 18.9."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s05-mastery-rw-10-40",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 45,
+      "prompt": "A Reading and Writing timer shows 10:40 left. If you're exactly on pace, which question have you just finished?",
+      "choices": [
+        "11",
+        "15",
+        "21",
+        "18"
+      ],
+      "answer": 3,
+      "explanation": "32:00 - 10:40 = 21:20 used, which is two thirds of 32 minutes. Two thirds of 27 = 18.",
+      "feedback": {
+        "0": "Too slow. 21:20 has passed, which is two thirds of the module.",
+        "1": "Too slow. Two thirds of the time covers two thirds of 27 questions.",
+        "2": "Too fast. Two thirds of 27 is 18."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s05-mastery-rw-behind",
+      "kind": "spr",
+      "difficulty": 4,
+      "est_seconds": 60,
+      "prompt": "In a Reading and Writing module, you finish question 9 when the timer shows 19:20 left. How many minutes behind pace are you? Enter a whole number.",
+      "spr_answers": [
+        "2"
+      ],
+      "explanation": "On pace, question 9 comes 10:40 in, which is 21:20 left. 21:20 - 19:20 = 2 minutes behind."
+    },
+    {
+      "skill_id": "SAT-RW-U90-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s05-mastery-ahead",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "You're 4 minutes ahead of pace halfway through a Math module. What's the best move?",
+      "choices": [
+        "Slow down until you're back on schedule.",
+        "Move on to module 2 now.",
+        "Keep your normal pace and use the spare time on marked questions at the end.",
+        "Speed up even more."
+      ],
+      "answer": 2,
+      "explanation": "Being ahead is good. Keep a steady pace so you reach every question, then use the spare time on marked questions before the timer hits zero.",
+      "feedback": {
+        "0": "Waiting wastes time you could use on hard questions later.",
+        "1": "You can't return to a module after you leave it, so you'd lose the spare time.",
+        "3": "Rushing invites careless mistakes. Being ahead means you can keep a steady pace."
+      }
+    },
+    {
+      "skill_id": "SAT-RW-U90-S05",
+      "test_format": "SAT",
+      "desmos_able": false,
+      "slug": "sat-u90-s05-mastery-alert-q21",
+      "kind": "mcq",
+      "difficulty": 4,
+      "est_seconds": 55,
+      "prompt": "The 5-minute alert appears in a Reading and Writing module, and you're starting question 21. What's the best plan?",
+      "choices": [
+        "Keep the same pace; you'll get through all 27.",
+        "Speed up, put an answer on every remaining question, and flag the slow ones.",
+        "Stop and recheck questions 1 to 20.",
+        "Leave the last questions blank and focus on accuracy."
+      ],
+      "answer": 1,
+      "explanation": "Questions 21 to 27 are 7 questions in 5 minutes: 300 / 7 is about 43 seconds each, far under the 71-second pace. Speed up, answer everything and flag the slow ones.",
+      "feedback": {
+        "0": "7 questions (21 to 27) in 300 seconds is about 43 seconds each, much faster than 71.",
+        "2": "That leaves 7 questions unanswered when the timer reaches zero.",
+        "3": "There's no guessing penalty. Every blank is a lost chance."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Reading and Writing pace",
+      "back": "About 71 seconds per question",
+      "example": "32 min x 60 / 27"
+    },
+    {
+      "front": "Math pace",
+      "back": "About 95 seconds per question",
+      "example": "35 min x 60 / 22"
+    },
+    {
+      "front": "Reading and Writing checkpoints",
+      "back": "Question 9 at 21:20 left, 18 at 10:40 left"
+    },
+    {
+      "front": "Math checkpoint",
+      "back": "Question 11 at 17:30 left"
+    },
+    {
+      "front": "What is a checkpoint?",
+      "back": "A question number you should reach by a set time"
+    }
+  ]
+}

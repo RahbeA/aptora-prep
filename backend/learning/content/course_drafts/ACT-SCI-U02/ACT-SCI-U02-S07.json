@@ -1,0 +1,601 @@
+{
+  "slug": "act-sci-precision-accuracy-and-measurement-error",
+  "title": "Precision, accuracy and measurement error",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U02",
+  "skill_ids": [
+    "ACT-SCI-U02-S07"
+  ],
+  "interactives": [
+    "new-experiment-designer"
+  ],
+  "videos": [
+    "ACT-SCI-U02-S07-EXP-01",
+    "ACT-SCI-U02-S07-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Readings that agree aren't always right.",
+      "code": "precision_accuracy_swap",
+      "body": "Precision is how close readings are to each other. Accuracy is how close they are to the true value. A scale can be very precise and still wrong.",
+      "wrong": [
+        {
+          "m": "True mass 50.0 g. Readings: 52.3, 52.4, 52.3 g"
+        },
+        {
+          "m": "So the scale is accurate",
+          "note": "they agree, but they're 2.3 g off"
+        }
+      ],
+      "right": [
+        {
+          "m": "Precise: the readings are close to each other"
+        },
+        {
+          "m": "Not accurate: all about 2.3 g too high"
+        }
+      ],
+      "bad": 1,
+      "fix": [
+        "Precision: compare the readings with each other",
+        "Accuracy: compare them with the true value",
+        "Check both separately"
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Two questions about any set of readings.",
+      "body": [
+        "**Precise?** Are the readings close to each other? **Accurate?** Are they close to the true value?",
+        "**Random error** scatters readings in both directions. More trials and averaging reduce it.",
+        "**Systematic error** shifts every reading the same way, like a scale that reads 2 g with nothing on it. Averaging won't fix it; correct it or recalibrate.",
+        "An instrument with finer marks can give more precise readings."
+      ],
+      "example": {
+        "lines": [
+          "49.9, 50.1, 50.0 (true 50.0): precise and accurate",
+          "52.3, 52.4, 52.3: precise, not accurate",
+          "47.0, 51.8, 53.1: not precise"
+        ]
+      }
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Precision, accuracy and measurement error",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S07-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Precise means readings agree with each other; accurate means they're close to the true value.",
+        "Random error scatters readings; repeat and average to reduce it.",
+        "Systematic error shifts every reading the same way; correct or recalibrate."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Precise or accurate?",
+      "setup": {
+        "table": {
+          "headers": [
+            "Student",
+            "Reading 1 (g)",
+            "Reading 2 (g)",
+            "Reading 3 (g)"
+          ],
+          "rows": [
+            [
+              "A",
+              "49.9",
+              "50.1",
+              "50.0"
+            ],
+            [
+              "B",
+              "52.3",
+              "52.4",
+              "52.3"
+            ],
+            [
+              "C",
+              "47.0",
+              "51.8",
+              "53.1"
+            ]
+          ],
+          "caption": "Table 1"
+        }
+      },
+      "steps": [
+        {
+          "t": "Question: the true mass is 50.0 g. Describe Student B's readings.",
+          "m": "Two questions"
+        },
+        {
+          "t": "Close to each other?",
+          "m": "52.3, 52.4, 52.3: yes, precise"
+        },
+        {
+          "t": "Close to 50.0 g?",
+          "m": "About 2.3 g too high: not accurate"
+        },
+        {
+          "t": "Answer.",
+          "m": "Precise but not accurate"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Correct a systematic error.",
+      "setup": {
+        "text": "A balance reads 2.0 g with nothing on it. A sample reads 37.5 g on the same balance."
+      },
+      "steps": [
+        {
+          "t": "Question: what is the sample's true mass?",
+          "m": "Every reading is 2.0 g too high"
+        },
+        {
+          "t": "This is a systematic error.",
+          "m": "The same shift every time"
+        },
+        {
+          "t": "Subtract the shift.",
+          "m": "37.5 - 2.0"
+        },
+        {
+          "t": "Answer.",
+          "m": "35.5 g"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Precision, accuracy and measurement error: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U02-S07-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "The empty balance reads 2.0 g, so every reading is 2.0 g too high.",
+        "That's a systematic error, the same shift every time.",
+        "Subtract it: 37.5 - 2.0 = 35.5 g."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s07-check-therm"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s07-check-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u02-s07-check-tare"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Precision and accuracy check",
+      "skills": [
+        "ACT-SCI-U02-S07"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Precision and accuracy",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Precise",
+              "d": "readings close to each other"
+            },
+            {
+              "t": "Accurate",
+              "d": "readings close to the true value"
+            },
+            {
+              "t": "Random error",
+              "d": "scatters readings; repeat and average"
+            },
+            {
+              "t": "Systematic error",
+              "d": "shifts every reading the same way; correct it",
+              "ex": "37.5 - 2.0 = 35.5 g"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s07-check-therm",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 35,
+      "prompt": "Which thermometer was precise but not accurate?",
+      "secondary_skill_ids": [],
+      "passage": "Three thermometers were each read three times in a water bath known to be at 100.0°C.",
+      "table": {
+        "headers": [
+          "Thermometer",
+          "Reading 1 (°C)",
+          "Reading 2 (°C)",
+          "Reading 3 (°C)"
+        ],
+        "rows": [
+          [
+            "P",
+            "99.8",
+            "100.1",
+            "100.0"
+          ],
+          [
+            "Q",
+            "97.2",
+            "97.1",
+            "97.2"
+          ],
+          [
+            "R",
+            "98.0",
+            "102.5",
+            "100.9"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Q read 97.2, 97.1, 97.2: very close to each other (precise) but about 2.8°C below 100.0°C (not accurate).",
+      "choices": [
+        "Thermometer P",
+        "Thermometer Q",
+        "Thermometer R",
+        "None of them"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "precision_accuracy_swap",
+        "2": "precision_accuracy_swap",
+        "3": "precision_accuracy_swap"
+      },
+      "feedback": {
+        "0": "P is both precise and accurate: its readings are close to each other and to 100.0°C.",
+        "2": "R's readings are spread from 98.0 to 102.5°C, so it isn't precise.",
+        "3": "Q fits: its readings agree but are about 2.8°C low."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s07-check-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Match each description to the term it describes.",
+      "secondary_skill_ids": [],
+      "explanation": "Close to the true value is accurate; close to each other is precise; the same shift is systematic error; scatter is random error.",
+      "data": {
+        "left": [
+          "Readings all close to the true value",
+          "Readings close to each other",
+          "Every reading too high by the same amount",
+          "Readings scattered in both directions"
+        ],
+        "right": [
+          "Systematic error",
+          "Precise",
+          "Random error",
+          "Accurate"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "trap": "precision_accuracy_swap"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s07-check-tare",
+      "kind": "spr",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "A balance reads 0.4 g with nothing on it. A sample reads 12.9 g on it. What is the sample's true mass, in g?",
+      "secondary_skill_ids": [],
+      "explanation": "Every reading is 0.4 g too high. 12.9 - 0.4 = 12.5 g.",
+      "spr_answers": [
+        "12.5"
+      ]
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s07-mastery-rod",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which group's measurements were the most precise but the least accurate?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Three groups of students each measured the same rod 4 times. The rod is known to be 20.0 cm long.",
+      "table": {
+        "headers": [
+          "Group",
+          "Trial 1 (cm)",
+          "Trial 2 (cm)",
+          "Trial 3 (cm)",
+          "Trial 4 (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "20.1",
+            "19.9",
+            "20.0",
+            "20.0"
+          ],
+          [
+            "2",
+            "21.5",
+            "21.4",
+            "21.6",
+            "21.5"
+          ],
+          [
+            "3",
+            "18.2",
+            "21.9",
+            "20.4",
+            "19.5"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Group 2 read 21.4 to 21.6 cm: very close together but about 1.5 cm above 20.0 cm.",
+      "choices": [
+        "Group 1",
+        "Group 3",
+        "Groups 1 and 3 equally",
+        "Group 2"
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "precision_accuracy_swap",
+        "1": "precision_accuracy_swap",
+        "2": "precision_accuracy_swap"
+      },
+      "feedback": {
+        "0": "Group 1 is both precise and accurate: all near 20.0 cm.",
+        "1": "Group 3's readings are spread from 18.2 to 21.9 cm, so they're the least precise.",
+        "2": "Group 1 is precise; Group 3 isn't."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s07-mastery-cause",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Group 2's results were most likely caused by:",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Three groups of students each measured the same rod 4 times. The rod is known to be 20.0 cm long.",
+      "table": {
+        "headers": [
+          "Group",
+          "Trial 1 (cm)",
+          "Trial 2 (cm)",
+          "Trial 3 (cm)",
+          "Trial 4 (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "20.1",
+            "19.9",
+            "20.0",
+            "20.0"
+          ],
+          [
+            "2",
+            "21.5",
+            "21.4",
+            "21.6",
+            "21.5"
+          ],
+          [
+            "3",
+            "18.2",
+            "21.9",
+            "20.4",
+            "19.5"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Every Group 2 reading is about 1.5 cm too high, the sign of a systematic error.",
+      "choices": [
+        "an error that shifted every reading by about the same amount",
+        "random errors that differed from trial to trial",
+        "taking too few trials",
+        "measuring to too many decimal places"
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "precision_accuracy_swap",
+        "2": "partial_data",
+        "3": "precision_accuracy_swap"
+      },
+      "feedback": {
+        "1": "Random errors would scatter the readings, but Group 2's readings agree closely.",
+        "2": "More trials would average the same shifted readings, still about 21.5 cm.",
+        "3": "Decimal places don't shift readings 1.5 cm."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s07-mastery-random",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Which change would most reduce the effect of random error on Group 3's result?",
+      "secondary_skill_ids": [],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.) Three groups of students each measured the same rod 4 times. The rod is known to be 20.0 cm long.",
+      "table": {
+        "headers": [
+          "Group",
+          "Trial 1 (cm)",
+          "Trial 2 (cm)",
+          "Trial 3 (cm)",
+          "Trial 4 (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "20.1",
+            "19.9",
+            "20.0",
+            "20.0"
+          ],
+          [
+            "2",
+            "21.5",
+            "21.4",
+            "21.6",
+            "21.5"
+          ],
+          [
+            "3",
+            "18.2",
+            "21.9",
+            "20.4",
+            "19.5"
+          ]
+        ],
+        "caption": "Table 1"
+      },
+      "explanation": "Random errors go both ways, so averaging more readings makes them cancel.",
+      "choices": [
+        "Recalibrate the ruler so every reading shifts by 1 cm",
+        "Report only the first reading",
+        "Take more measurements and average them",
+        "Round each reading to the nearest 10 cm"
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "precision_accuracy_swap",
+        "1": "partial_data",
+        "3": "precision_accuracy_swap"
+      },
+      "feedback": {
+        "0": "Shifting every reading fixes a systematic error, not scatter.",
+        "1": "One reading is more affected by chance, not less.",
+        "3": "Rounding that much throws away precision."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s07-mastery-marks",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Thermometer X is marked every 1°C. Thermometer Y is marked every 0.1°C. Which statement is best supported?",
+      "secondary_skill_ids": [],
+      "explanation": "Finer marks let Y be read to 0.1°C, so its readings can be more precise. Accuracy depends on whether it's calibrated.",
+      "choices": [
+        "X is more accurate because its marks are bigger.",
+        "Y can give more precise readings than X.",
+        "Y is always accurate.",
+        "X and Y give equally precise readings."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "precision_accuracy_swap",
+        "2": "precision_accuracy_swap",
+        "3": "precision_accuracy_swap"
+      },
+      "feedback": {
+        "0": "Bigger marks mean less precise readings, and mark size doesn't tell you accuracy.",
+        "2": "Fine marks don't prevent a systematic error; Y could still be off.",
+        "3": "Y can be read 10 times more finely."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U02-S07",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u02-s07-mastery-stopwatch",
+      "kind": "spr",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "A stopwatch started 0.3 s late in every trial, so every recorded time is 0.3 s too short. The recorded times were 4.1, 4.3 and 4.2 s. What is the corrected average time, in s?",
+      "secondary_skill_ids": [],
+      "explanation": "Average of the recorded times: (4.1 + 4.3 + 4.2) ÷ 3 = 4.2 s. Add the 0.3 s systematic error: 4.5 s.",
+      "spr_answers": [
+        "4.5"
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Precision",
+      "back": "How close repeated readings are to each other"
+    },
+    {
+      "front": "Accuracy",
+      "back": "How close readings are to the true value"
+    },
+    {
+      "front": "Fix for random error",
+      "back": "Take more readings and average them"
+    },
+    {
+      "front": "Fix for systematic error",
+      "back": "Correct by the known shift, or recalibrate",
+      "example": "Subtract a 2.0 g zero error"
+    }
+  ]
+}
