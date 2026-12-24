@@ -75,11 +75,11 @@ class LockContentionTests(TransactionTestCase):
         in_stop, webhook_sent = threading.Event(), threading.Event()
         real_stop = cancel._stop
 
-        def stop(user):
+        def stop(user, seen=None):
             in_stop.set()
             self.waited.append(webhook_sent.wait(5))
             time.sleep(0.7)  # the webhook is now waiting on the student's row lock
-            return real_stop(user)
+            return real_stop(user, seen)
 
         def closure():
             with mock.patch.object(cancel, "_stop", stop):
