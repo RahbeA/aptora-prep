@@ -17,7 +17,7 @@ const EXAMS: { value: ExamGoal; name: string; desc: string }[] = [
   { value: "unsure", name: "Not sure yet", desc: "You'll choose a diagnostic first. You can switch later." },
 ];
 const MINUTES = [[15, "Light"], [30, "Recommended"], [45, "Focused"], [60, "Intensive"]] as const;
-const DAYS = ["M", "T", "W", "T", "F", "S", "S"];
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 const ACE: Record<number, [AceMood, string, string]> = {
@@ -35,11 +35,12 @@ export default function Onboarding() {
 
 function OnboardingFlow() {
   const nav = useNavigate();
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const [data, setData] = useState<ProfileResponse | null>(null);
   const [loadError, setLoadError] = useState(false);
-  // ?step=N opens a specific step (e.g. "Change daily goal" links to step 3).
-  const [step, setStep] = useState(() => Math.min(STEPS, Math.max(1, Number(params.get("step")) || 1)));
+  // The step lives in the URL (?step=N), so reload and the browser's back button keep the student's place.
+  const step = Math.min(STEPS, Math.max(1, Math.floor(Number(params.get("step"))) || 1));
+  const setStep = (n: number) => setParams((q) => { const next = new URLSearchParams(q); next.set("step", String(n)); return next; });
   const [p, setP] = useState<StudyProfile | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -110,7 +111,7 @@ function OnboardingFlow() {
   async function next() {
     if (!(await save())) return;
     trackStep();
-    setStep((s) => s + 1);
+    setStep(step + 1);
     setTimeout(() => AceEngine.emit(step === 1 ? "hop" : "nod", { target: "onboard" }), 40);
   }
 
@@ -263,7 +264,7 @@ function OnboardingFlow() {
                 <div className="flex flex-col gap-[22px] rounded-2xl border border-line bg-white p-6">
                   <fieldset className="flex flex-col gap-2.5">
                     <legend className="mb-2.5 text-sm font-semibold">Which days can you study?</legend>
-                    <div className="grid grid-cols-7 gap-1.5">
+                    <div className="grid grid-cols-4 gap-1.5 min-[520px]:grid-cols-7">
                       {DAYS.map((d, i) => {
                         const on = p.study_days[i] === "1";
                         return (
@@ -273,7 +274,7 @@ function OnboardingFlow() {
                             aria-pressed={on}
                             aria-label={DAY_NAMES[i]}
                             onClick={() => update({ study_days: [...p.study_days].map((c, j) => (j === i ? (c === "1" ? "0" : "1") : c)).join("") })}
-                            className={`h-12 cursor-pointer rounded-xl border-[1.5px] font-bold transition ${on ? "border-blue-deep bg-blue-deep text-white" : "border-line bg-white text-slate"}`}
+                            className={`h-12 min-w-11 cursor-pointer rounded-xl border-[1.5px] text-[15px] font-bold transition ${on ? "border-blue-deep bg-blue-deep text-white" : "border-line bg-white text-slate"}`}
                           >
                             {d}
                           </button>
@@ -328,7 +329,7 @@ function OnboardingFlow() {
                 <div className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-6" data-testid="dx-intro">
                   <div className="flex flex-wrap gap-4">
                     {isAct
-                      ? [["Length", "About 30 min"], ["With Science", "36 min"], ["Score", "Estimate"]].map(([k, v]) => (
+                      ? [["Length", "About 30 min"], ["Questions", String(dx.questions)], ["Score", "Estimate"]].map(([k, v]) => (
                           <div key={k} className="flex-[1_1_140px] rounded-xl bg-slate-50 p-3.5">
                             <p className="text-xs text-slate">{k}</p>
                             <p className="mt-0.5 font-display text-[22px] font-extrabold">{v}</p>
@@ -345,7 +346,6 @@ function OnboardingFlow() {
                     {isAct ? (
                       <>
                         <li>This is a short diagnostic, not a full ACT. The score is an estimate, not an official score.</li>
-                        <li>Core sections take about 30 minutes. Science is optional and adds about 6 minutes; it is not part of the composite.</li>
                         <li>You can pause and come back. Your answers and remaining time are saved.</li>
                       </>
                     ) : (
@@ -364,7 +364,7 @@ function OnboardingFlow() {
 
               <div className="flex items-center gap-3">
                 {step > 1 && (
-                  <button type="button" onClick={() => setStep((s) => s - 1)} className="btn btn-secondary">Back</button>
+                  <button type="button" onClick={() => setStep(step - 1)} className="btn btn-secondary">Back</button>
                 )}
                 <span className="flex-1" />
                 {step === 4 ? (
@@ -372,7 +372,7 @@ function OnboardingFlow() {
                     <span className="text-sm text-slate">Choose SAT or ACT to continue.</span>
                   ) : (
                   <>
-                    <button type="button" onClick={() => finish(false)} disabled={busy} className="cursor-pointer px-4 font-semibold text-slate hover:text-navy" data-testid="skip-dx">Skip for now</button>
+                    <button type="button" onClick={() => finish(false)} disabled={busy} className="min-h-11 cursor-pointer px-4 font-semibold text-slate hover:text-navy" data-testid="skip-dx">Skip for now</button>
                     <button type="button" onClick={() => finish(true)} disabled={busy} aria-busy={busy} className="btn btn-primary min-h-[50px] px-[26px]" data-testid="start-dx">
                       {busy ? "Starting…" : "Start"}
                     </button>

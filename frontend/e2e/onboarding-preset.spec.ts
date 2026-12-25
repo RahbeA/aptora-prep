@@ -57,6 +57,14 @@ test("a Both student who sets up the SAT and then picks ACT first can finish", a
   await expect(page.getByText("1400", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByText("Step 3 of 4")).toBeVisible();
+  // The step is in the URL, so a reload stays on it and the browser's back button goes one step back.
+  await expect(page).toHaveURL(/step=3/);
+  await page.reload();
+  await expect(page.getByText("Step 3 of 4")).toBeVisible({ timeout: 60_000 });
+  await page.goBack();
+  await expect(page.getByText("Step 2 of 4")).toBeVisible();
+  await page.goForward();
+  await expect(page.getByText("Step 3 of 4")).toBeVisible();
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByTestId("choose-first")).toBeVisible();
 
@@ -71,6 +79,7 @@ test("a Both student who sets up the SAT and then picks ACT first can finish", a
   await expect(page.getByText("Step 3 of 4")).toBeVisible();
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByTestId("dx-intro")).toContainText("About 30 min");
+  await expect(page.getByTestId("dx-intro")).not.toContainText("Science"); // Science stays "coming soon" on step 1 only
   await page.getByTestId("skip-dx").click();
   await expect(page).toHaveURL(/\/app\/dashboard/, { timeout: 60_000 });
 
