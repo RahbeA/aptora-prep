@@ -324,8 +324,10 @@ def load_drafts(root=DRAFTS_DIR, stats=None):
                 stats["new_lessons"] += 1
                 obj.skills.set([skills[s] for s in ids])
             elif not obj.console_edited:
-                if obj.steps != steps:  # steps moved: students part-way through keep their place and their passes
-                    for p in LessonProgress.objects.filter(lesson=obj):
+                # Steps moved (not just reworded): students part-way through keep their place and their passes.
+                # The rows are locked so a save from a student mid-lesson can't write old indices back over them.
+                if _keys(obj.steps) != _keys(steps):
+                    for p in LessonProgress.objects.select_for_update().filter(lesson=obj):
                         p.step, p.passed_steps, p.watched = moved_progress(obj.steps, steps, p.step, p.passed_steps, p.watched)
                         p.save(update_fields=["step", "passed_steps", "watched"])
                 for k, v in values.items():

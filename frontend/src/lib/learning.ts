@@ -30,6 +30,7 @@ export type Summary = {
   onboarded: boolean;
   exam: ExamGoal;
   exam_label: string;
+  lead_exam?: "sat" | "act" | "";
   test_date: string | null;
   days_left: number | null;
   target_score: number | null;

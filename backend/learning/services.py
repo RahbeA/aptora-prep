@@ -347,6 +347,7 @@ def summary(user):
         "onboarded": profile.onboarded,
         "exam": profile.exam,
         "exam_label": exam_label(exam),
+        "lead_exam": profile.lead_exam,
         "test_date": test_date.isoformat() if test_date else None,
         "days_left": days_left,
         "target_score": profile.target_score,

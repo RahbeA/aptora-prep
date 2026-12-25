@@ -4,6 +4,9 @@
 const MARKER = /\{\{(\d+)(?:\|([^}]*))?\}\}/g;
 // A sentence ends at . ! or ? (plus closing quotes or brackets) followed by space and a capital, digit or opening quote.
 const SENTENCE_END = /[.!?]["”’)\]]*\s+(?=["“‘(\[]?[A-Z0-9])/g;
+// A period after one of these is not a sentence end: a title or common abbreviation ("by Dr. Lee", "the U.S. Army"),
+// or a single capital initial ("J. K. Lee"). "I" is left out, since "I." usually does end a sentence.
+const ABBREVIATION = /(?:^|[^A-Za-z.])(?:Dr|Mr|Mrs|Ms|St|vs|etc|e\.g|i\.e|U\.S|[A-HJ-Z])$/;
 
 /** True when any paragraph has a marker for question `num`. */
 export function hasMarker(paragraphs: string[], num: number) {
@@ -34,6 +37,7 @@ export function excerptFor(paragraphs: string[], num: number): string | null {
     // Sentence starts in the plain text, leaving out any that fall inside a marker.
     const starts = [0];
     for (const m of plain.matchAll(SENTENCE_END)) {
+      if (plain[m.index] === "." && ABBREVIATION.test(plain.slice(Math.max(0, m.index - 6), m.index))) continue;
       const b = m.index + m[0].length;
       if (!marks.some((k) => b > k.plain[0] && b < k.plain[1])) starts.push(b);
     }

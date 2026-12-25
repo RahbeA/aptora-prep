@@ -174,7 +174,7 @@ class PredictedPointsTests(TestCase):
         self.assertEqual(pick["skill"], PRE)
         own = predictor.gains(services.p_known_map(u))["skills"].get(PRE, 0.0)
         self.assertEqual(pick.get("points"), round(own, 1) if own >= 0.05 else None)  # its own points, not its dependent's
-        self.assertRegex(pick["reason"], r"could add (about \d+ points?|a little) to your predicted ACT score\.$")
+        self.assertRegex(pick["reason"], r"could add (about \d+ points?|about half a point|a little) to your predicted ACT score\.$")
         self.assertNotRegex(pick["reason"], r"\d\.\d")  # whole points only: no decimals in student copy
         self.assertTrue(all(one_sentence(p.reason) for p in picks))
 

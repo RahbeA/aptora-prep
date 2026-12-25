@@ -493,6 +493,36 @@ class PacingLoadTests(TestCase):
         self.assertEqual((done.step, done.passed_steps), (len(obj.steps), [2, 5, 7]))
         self.assertEqual({obj.steps[i]["kind"] for i in done.passed_steps}, {"check"})
 
+    def test_rewording_a_step_leaves_progress_alone_and_a_move_locks_the_rows(self):
+        from django.db import connection
+        from django.test.utils import CaptureQueriesContext
+
+        from learning.models import LessonProgress
+
+        data = self.draft()
+        load_drafts(self.root)
+        obj = Lesson.all_objects.get(slug=self.slug)
+        Lesson.all_objects.filter(pk=obj.pk).update(status="published")
+        # Indices no remap would produce (step 0 passed, resuming past unseen steps): a remap would change them.
+        p = LessonProgress.objects.create(user=make_user("odd@example.com"), lesson=obj, step=6, passed_steps=[0, 99], watched=[1])
+        data["steps"][1]["body"] = ["Short, reworded."]  # same steps in the same order, new words
+        (self.root / data["unit_id"] / f"{SKILL}.json").write_text(json.dumps(data), encoding="utf-8")
+        with CaptureQueriesContext(connection) as queries:
+            load_drafts(self.root)
+        obj.refresh_from_db()
+        self.assertIn(["Short, reworded."], [s.get("body") for s in obj.steps])
+        p.refresh_from_db()
+        self.assertEqual((p.step, p.passed_steps, p.watched), (6, [0, 99], [1]))
+        self.assertFalse([x for x in queries if "lessonprogress" in x["sql"].lower()])
+
+        Lesson.all_objects.filter(pk=obj.pk).update(steps=_steps_before_interleaving(data, obj))  # a real move
+        with CaptureQueriesContext(connection) as queries:
+            load_drafts(self.root)
+        reads = [x["sql"] for x in queries if "lessonprogress" in x["sql"].lower() and x["sql"].startswith("SELECT")]
+        self.assertTrue(reads and all("FOR UPDATE" in x for x in reads), reads)
+        p.refresh_from_db()
+        self.assertEqual(p.passed_steps, [0])  # remapped: 99 was never a step, so it is dropped
+
 
 def _steps_before_interleaving(data, obj):
     """The lesson's steps as the loader stored them before it spread the checks out: the draft's order, with the

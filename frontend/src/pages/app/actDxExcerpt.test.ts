@@ -35,3 +35,20 @@ test("every excerpt still holds its question's marker, even after an abbreviatio
   assert.ok(hasMarker(paras, 9));
   assert.ok(!hasMarker(paras, 4));
 });
+
+test("a title, abbreviation or initial does not end a sentence", () => {
+  const one = (text: string) => excerptFor([`Zero. One. ${text} Three. Four.`], 2);
+  for (const text of [
+    "A study by Dr. Lee {{2|show}} this.",
+    "Mr. Ito and Mrs. Ito met Ms. Park on St. Mark's Place, which {{2|were}} busy.",
+    "Oaks vs. Elms, pines, etc. Still, it {{2|matter}} less.",
+    "Some trees, e.g. Oaks and, i.e. Elms, {{2|grows}} slowly.",
+    "The U.S. Army and J. K. Lee {{2|agrees}} on it.",
+    "It weighs 3 lbs. more, which {{2|surprise}} people.",
+  ]) assert.equal(one(text), `One. ${text}`, text);
+});
+
+test("a real sentence end is still found after a short word, a number or the word I", () => {
+  assert.equal(excerptFor(["It was Mrs. Ito. She left at 3. Tom and I. Then it {{2|rain}}. Five."], 2), "Tom and I. Then it {{2|rain}}.");
+  assert.equal(excerptFor(["He is my dr. Really. We met in the US. Now it {{2|rain}}."], 2), "We met in the US. Now it {{2|rain}}.");
+});

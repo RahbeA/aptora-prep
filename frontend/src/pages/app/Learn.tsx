@@ -479,6 +479,10 @@ function UnitDetails() {
   if (notFound) return <NotFound />;
   if (error) return <ErrorState title="Couldn't load this unit" onRetry={reload} />;
   if (!u) return <Loading />;
+  // One objective per chapter, in chapter order; chapters without one are left out.
+  const objectives = u.objectives
+    .map((o, i) => ({ ...o, text: (o.text ?? "").trim(), key: u.chapters[i]?.slug ?? String(i) }))
+    .filter((o) => o.text);
   return (
     <div className="flex flex-col gap-[22px]">
       <Crumbs items={[
@@ -516,12 +520,14 @@ function UnitDetails() {
           )}
         </section>
         <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-3.5">
-          <div className="flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-[18px]">
-            <h3 className="text-base font-bold">Learning objectives</h3>
-            <ul className="flex flex-col gap-2 text-sm leading-[1.45]">
-              {u.objectives.map((o) => <li key={o.text} className="flex gap-2"><ObjectiveIcon level={o.level} />{o.text}</li>)}
-            </ul>
-          </div>
+          {objectives.length > 0 && (
+            <div className="flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-[18px]">
+              <h3 className="text-base font-bold">Learning objectives</h3>
+              <ul className="flex flex-col gap-2 text-sm leading-[1.45]">
+                {objectives.map((o) => <li key={o.key} className="flex gap-2"><ObjectiveIcon level={o.level} />{o.text}</li>)}
+              </ul>
+            </div>
+          )}
           <div className="flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-[18px]">
             <h3 className="text-base font-bold">Prerequisites</h3>
             {u.prerequisites.length ? (

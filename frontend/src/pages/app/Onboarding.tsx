@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { useLocation, useNavigate, useSearchParams } from "react-router";
 import { Ace, AceEngine, type AceMood } from "../../components/Ace";
 import { Guard } from "../../components/app/AppShell";
 import { CardSkeleton, ErrorState } from "../../components/ds/feedback";
@@ -40,7 +40,13 @@ function OnboardingFlow() {
   const [loadError, setLoadError] = useState(false);
   // The step lives in the URL (?step=N), so reload and the browser's back button keep the student's place.
   const step = Math.min(STEPS, Math.max(1, Math.floor(Number(params.get("step"))) || 1));
-  const setStep = (n: number) => setParams((q) => { const next = new URLSearchParams(q); next.set("step", String(n)); return next; });
+  const withStep = (n: number) => (q: URLSearchParams) => { const next = new URLSearchParams(q); next.set("step", String(n)); return next; };
+  // Each move forward notes the step it came from, so Back can tell whether the browser's previous entry is that step.
+  const setStep = (n: number) => setParams(withStep(n), { state: { fromStep: step } });
+  const cameFrom = (useLocation().state as { fromStep?: number } | null)?.fromStep;
+  /** The in-page Back: the same as the browser's back when the entry behind this one is the previous step (so the
+   *  history doesn't grow); otherwise the previous step takes this entry's place. */
+  const back = () => (cameFrom === step - 1 ? nav(-1) : setParams(withStep(step - 1), { replace: true }));
   const [p, setP] = useState<StudyProfile | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -364,7 +370,7 @@ function OnboardingFlow() {
 
               <div className="flex items-center gap-3">
                 {step > 1 && (
-                  <button type="button" onClick={() => setStep(step - 1)} className="btn btn-secondary">Back</button>
+                  <button type="button" onClick={back} className="btn btn-secondary" data-testid="onboarding-back">Back</button>
                 )}
                 <span className="flex-1" />
                 {step === 4 ? (
