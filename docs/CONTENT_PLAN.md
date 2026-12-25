@@ -268,6 +268,9 @@ The question shown at the end for the viewer to try, with its answer and explana
 ### Production rules every spec follows
 - Open directly on the question or hook. No title card.
 - Visual style IDs from the Aptora studio: `blueprint-lab` for math, `paper-studio` for English and Reading, `clean-white` for Science and strategy.
+- **Look (Rahbe, Dec 24, 2026):** every video is made in the one style in `content/videos/style-guide.md` (dark background, one accent colour per section). The `visual_style` value stays in each spec as a label and is still checked, but it no longer picks the look.
+- **Captions are optional:** never drawn into the picture. Each video ships with a caption file made from its narration script, and the student turns captions on or off in the player.
+- **Narration:** scripts follow `content/videos/narration-guide.md`.
 - Ace appears through the official rig only and stays nonverbal.
 - Playful, not childish. At most one celebration per video.
 - Every math and grammar fact must be correct.
