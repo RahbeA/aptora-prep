@@ -1,0 +1,496 @@
+{
+  "slug": "act-sci-earth-and-space-science",
+  "title": "Earth and space science",
+  "minutes": 15,
+  "status": "draft",
+  "unit_id": "ACT-SCI-U04",
+  "skill_ids": [
+    "ACT-SCI-U04-S09"
+  ],
+  "behaviors": [
+    "trap_prone"
+  ],
+  "interactives": [
+    "new-science-sprint"
+  ],
+  "videos": [
+    "ACT-SCI-U04-S09-EXP-01",
+    "ACT-SCI-U04-S09-WALK-01"
+  ],
+  "steps": [
+    {
+      "kind": "trap",
+      "label": "Trap spotlight",
+      "title": "Seasons aren't about distance from the Sun.",
+      "code": "science_misconception",
+      "body": "Earth's orbit is nearly a circle, and Earth is actually closest to the Sun in early January, during the Northern Hemisphere's winter. Seasons come from Earth's tilted axis: the hemisphere tilted toward the Sun gets more direct sunlight and longer days.",
+      "wrong": [
+        {
+          "m": "It's summer in the north"
+        },
+        {
+          "m": "because Earth is closer to the Sun then.",
+          "note": "then why is it winter in the south at the same time?"
+        }
+      ],
+      "bad": 1,
+      "right": [
+        {
+          "m": "The Northern Hemisphere is tilted toward the Sun."
+        },
+        {
+          "m": "More direct light and longer days make summer."
+        }
+      ],
+      "fix": [
+        "A tilt of about 23.5° causes the seasons",
+        "The two hemispheres have opposite seasons",
+        {
+          "t": "Distance",
+          "d": "changes only a little and isn't the cause"
+        }
+      ]
+    },
+    {
+      "kind": "idea",
+      "label": "The idea",
+      "title": "Rocks, plates, water, air and sky.",
+      "body": [
+        "A few Science questions expect basic science you already know, which the passage doesn't give. Here is the earth and space science to know.",
+        "**Rocks:** igneous rock forms when magma or lava cools. Sedimentary rock forms from layers of sediment pressed together, and it's where most fossils are found. Metamorphic rock forms when heat and pressure change existing rock.",
+        "**Reading layers:** in undisturbed layers, the lowest layers are the oldest (superposition). A fault or crack is younger than the layers it cuts through.",
+        "**Earth's layers:** crust, mantle, liquid outer core, solid inner core.",
+        "**Plate tectonics:** plates move apart at divergent boundaries (mid-ocean ridges), collide at convergent boundaries (mountains, deep trenches, volcanoes), and slide past each other at transform boundaries (frequent earthquakes). Earthquakes happen at all three kinds.",
+        "**Water cycle:** evaporation, condensation into clouds, precipitation, then runoff or soaking into the ground. Plants release water vapor by transpiration.",
+        "**Air:** air pressure drops as you go higher. **Weather** is the conditions over hours or days; **climate** is the average over many years. Greenhouse gases (carbon dioxide, methane, water vapor) trap heat near Earth's surface.",
+        "**Earth and Moon:** a day is one rotation (spin) of Earth; a year is one revolution (orbit) around the Sun. The Moon's phases come from how much of its sunlit half we can see from Earth, not from Earth's shadow. A lunar eclipse is Earth's shadow falling on the Moon.",
+        "**Seasons** come from Earth's tilt of about 23.5°, not its distance from the Sun."
+      ],
+      "aside": "**Lowest layer, oldest layer** (unless the layers were folded or flipped)."
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Earth and space science",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U04-S09-EXP-01",
+      "minutes": 5,
+      "steps": [
+        "Igneous from cooled magma, sedimentary from pressed sediment, metamorphic from heat and pressure.",
+        "Undisturbed layers: lowest is oldest; a fault is younger than what it cuts.",
+        "Plates: divergent spread apart, convergent collide, transform slide past.",
+        "Air pressure drops with height; weather is short term, climate is long term.",
+        "Seasons come from tilt; Moon phases come from how much of the sunlit half we see."
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "Which layer is oldest?",
+      "setup": {
+        "lines": [
+          "Rock layers from bottom to top: sandstone, shale, limestone. None are folded or overturned.",
+          "Which layer is oldest?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "Undisturbed layers: the lowest formed first.",
+          "m": "Sandstone is at the bottom"
+        },
+        {
+          "t": "Answer.",
+          "m": "Sandstone"
+        }
+      ]
+    },
+    {
+      "kind": "worked",
+      "label": "Worked example",
+      "title": "When did the fault form?",
+      "setup": {
+        "lines": [
+          "A fault cuts through layers A (bottom), B and C. Layer D lies on top and isn't broken.",
+          "Question: Did the fault form before or after layer D?"
+        ]
+      },
+      "steps": [
+        {
+          "t": "A fault is younger than the layers it cuts.",
+          "m": "It formed after A, B and C"
+        },
+        {
+          "t": "Layer D isn't broken.",
+          "m": "D was laid down after the fault"
+        },
+        {
+          "t": "Answer.",
+          "m": "After C, but before D"
+        }
+      ]
+    },
+    {
+      "kind": "video",
+      "label": "Video",
+      "title": "Earth and space science: worked problem 1",
+      "provider": "mux",
+      "video_id": "ACT-SCI-U04-S09-WALK-01",
+      "minutes": 3,
+      "steps": [
+        "Problem: a weather balloon records air pressure as it rises.",
+        "Outside knowledge: air pressure drops with height, because there's less air above pushing down.",
+        "So the readings should fall as the balloon climbs.",
+        "A reading that rises with height would point to an error."
+      ]
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s09-check-rocks-match"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s09-check-water-order"
+    },
+    {
+      "kind": "check",
+      "label": "Knowledge check",
+      "question": "act-sci-u04-s09-check-climate"
+    },
+    {
+      "kind": "mastery",
+      "label": "Mastery check",
+      "title": "Earth and space science check",
+      "skills": [
+        "ACT-SCI-U04-S09"
+      ],
+      "count": 5,
+      "pass_pct": 80
+    },
+    {
+      "kind": "cheatsheet",
+      "label": "Cheat sheet",
+      "title": "Earth and space science",
+      "sections": [
+        {
+          "items": [
+            {
+              "t": "Rocks",
+              "d": "igneous: cooled magma; sedimentary: pressed sediment, fossils; metamorphic: heat and pressure"
+            },
+            {
+              "t": "Layers",
+              "d": "lowest is oldest; a fault is younger than what it cuts"
+            },
+            {
+              "t": "Plates",
+              "d": "divergent apart, convergent collide, transform slide"
+            },
+            {
+              "t": "Air",
+              "d": "pressure drops with height; weather vs climate"
+            },
+            {
+              "t": "Day and year",
+              "d": "rotation vs revolution"
+            },
+            {
+              "t": "Moon and seasons",
+              "d": "phases: how much lit half we see; seasons: tilt",
+              "ex": "Summer north = winter south"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "skill_id": "ACT-SCI-U04-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s09-check-rocks-match",
+      "kind": "match",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Match each description to the type of rock.",
+      "explanation": "Cooled lava or magma makes igneous rock, pressed sediment makes sedimentary rock, and heat and pressure make metamorphic rock.",
+      "data": {
+        "left": [
+          "Forms when lava cools",
+          "Forms from pressed layers of sediment",
+          "Forms when heat and pressure change rock"
+        ],
+        "right": [
+          "Igneous",
+          "Sedimentary",
+          "Metamorphic",
+          "Mineral"
+        ]
+      },
+      "key": {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "trap": "term_mixup"
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s09-check-water-order",
+      "kind": "order",
+      "difficulty": 2,
+      "est_seconds": 40,
+      "prompt": "Put these steps of the water cycle in order, starting with water in the ocean.",
+      "explanation": "Evaporation, then condensation into clouds, then precipitation, then runoff back to the ocean.",
+      "data": {
+        "items": [
+          "Water vapor cools and condenses into clouds",
+          "Ocean water evaporates",
+          "Rain or snow falls",
+          "Water runs off into rivers that flow back to the ocean"
+        ]
+      },
+      "key": {
+        "order": [
+          1,
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s09-check-climate",
+      "kind": "mcq",
+      "difficulty": 2,
+      "est_seconds": 30,
+      "prompt": "Which statement describes climate rather than weather?",
+      "explanation": "Climate is the average over many years. A 30 year average is climate.",
+      "choices": [
+        "A thunderstorm is expected tomorrow afternoon.",
+        "It snowed 8 cm last night.",
+        "Winds today are gusting to 40 km/h.",
+        "The city's average July high over the past 30 years is 31°C."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "term_mixup",
+        "1": "term_mixup",
+        "2": "term_mixup"
+      },
+      "feedback": {
+        "0": "A forecast for tomorrow is weather.",
+        "1": "Last night's snow is weather.",
+        "2": "Today's wind is weather."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s09-mastery-phases",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Why does the Moon show phases?",
+      "explanation": "Half the Moon is always lit by the Sun. As the Moon orbits, we see more or less of that lit half.",
+      "choices": [
+        "Earth's shadow covers part of the Moon.",
+        "We see different amounts of the Moon's sunlit half as it orbits Earth.",
+        "The Moon makes its own light, which dims and brightens.",
+        "Clouds block part of the Moon."
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "science_misconception",
+        "2": "science_misconception",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "0": "Earth's shadow on the Moon is a lunar eclipse, which is rare.",
+        "2": "The Moon reflects sunlight; it doesn't make light.",
+        "3": "Phases happen on clear nights too."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s09-mastery-seasons",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "When it's summer in the Northern Hemisphere, in the Southern Hemisphere it is:",
+      "explanation": "When the north tilts toward the Sun, the south tilts away. Less direct sunlight and shorter days make it winter there.",
+      "choices": [
+        "summer, because all of Earth is closer to the Sun.",
+        "winter, because the Southern Hemisphere is farther from the Sun.",
+        "winter, because the Southern Hemisphere is tilted away from the Sun.",
+        "spring, because the Sun is directly over the equator."
+      ],
+      "answer": 2,
+      "trap_codes": {
+        "0": "science_misconception",
+        "1": "science_misconception",
+        "3": "term_mixup"
+      },
+      "feedback": {
+        "0": "The hemispheres have opposite seasons.",
+        "1": "Distance isn't the cause of the seasons.",
+        "3": "The Sun is over the equator at the equinoxes, in March and September."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s09-mastery-boundary",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 35,
+      "prompt": "Along a boundary, two ocean plates move apart and new crust forms. This is a:",
+      "explanation": "Plates moving apart is a divergent boundary, like a mid-ocean ridge, where new crust forms.",
+      "choices": [
+        "divergent boundary.",
+        "convergent boundary.",
+        "transform boundary.",
+        "subduction zone."
+      ],
+      "answer": 0,
+      "trap_codes": {
+        "1": "term_mixup",
+        "2": "term_mixup",
+        "3": "term_mixup"
+      },
+      "feedback": {
+        "1": "At convergent boundaries, plates collide.",
+        "2": "At transform boundaries, plates slide past each other.",
+        "3": "In a subduction zone, one plate sinks under another as they collide."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s09-mastery-pressure",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "Which air pressure at 4 km is most consistent with the data?",
+      "secondary_skill_ids": [
+        "ACT-SCI-U01-S04"
+      ],
+      "passage": "(This passage describes a made-up study written for practice. The people and results are invented.)\n\nA weather balloon recorded the air pressure at several heights above sea level.",
+      "table": {
+        "headers": [
+          "Height (km)",
+          "Air pressure (kPa)"
+        ],
+        "rows": [
+          [
+            "0",
+            "101"
+          ],
+          [
+            "2",
+            "80"
+          ],
+          [
+            "4",
+            "?"
+          ],
+          [
+            "6",
+            "47"
+          ]
+        ]
+      },
+      "explanation": "Pressure falls with height, so the 4 km value must be between 80 kPa (2 km) and 47 kPa (6 km). Only 62 kPa fits.",
+      "choices": [
+        "45 kPa",
+        "62 kPa",
+        "90 kPa",
+        "110 kPa"
+      ],
+      "answer": 1,
+      "trap_codes": {
+        "0": "interpolation_error",
+        "2": "interpolation_error",
+        "3": "science_misconception"
+      },
+      "feedback": {
+        "0": "That's below the 6 km value; the 4 km value should be between 80 and 47 kPa.",
+        "2": "That's above the 2 km value.",
+        "3": "Pressure drops with height, so it can't be higher than at sea level."
+      }
+    },
+    {
+      "skill_id": "ACT-SCI-U04-S09",
+      "test_format": "ACT",
+      "desmos_able": false,
+      "slug": "act-sci-u04-s09-mastery-fossils",
+      "kind": "mcq",
+      "difficulty": 3,
+      "est_seconds": 40,
+      "prompt": "In undisturbed rock layers, a trilobite fossil is in the 2nd layer from the bottom, and a fern fossil is in the 5th. Which statement is best supported?",
+      "explanation": "Lower layers are older, so the trilobite in layer 2 was buried before the fern in layer 5.",
+      "choices": [
+        "The fern was buried before the trilobite.",
+        "The two were buried at the same time.",
+        "These fossils must be in igneous rock.",
+        "The trilobite was buried before the fern."
+      ],
+      "answer": 3,
+      "trap_codes": {
+        "0": "opposite_effect",
+        "1": "science_misconception",
+        "2": "term_mixup"
+      },
+      "feedback": {
+        "0": "Higher layers are younger, so the fern was buried later.",
+        "1": "Different layers formed at different times.",
+        "2": "Fossils form mostly in sedimentary rock, not igneous rock."
+      }
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "What causes the seasons?",
+      "back": "Earth's tilt, not its distance from the Sun"
+    },
+    {
+      "front": "Undisturbed layers: which is oldest?",
+      "back": "The lowest"
+    },
+    {
+      "front": "Plates moving apart?",
+      "back": "A divergent boundary"
+    },
+    {
+      "front": "Why does the Moon have phases?",
+      "back": "We see different amounts of its sunlit half"
+    },
+    {
+      "front": "Climate vs weather?",
+      "back": "Climate is the long-term average"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+ "unit_id": "ACT-SCI-U03",
+ "skill_id": "ACT-SCI-U03-S06",
+ "lesson_slug": "act-sci-evaluating-engineering-solutions-with-evidence",
+ "questions": [
+  {
+   "slug": "act-sci-u03-s06-check-filter",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "K fails on flow and L fails on cost; of J and M, M removes more sediment (91%)."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "K fails flow, L fails cost; of J (88) and M (91), M removes more."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s06-check-design-order",
+   "key": {
+    "order": [
+     1,
+     2,
+     0,
+     3
+    ]
+   },
+   "solver_a": {
+    "answer": {
+     "order": [
+      1,
+      2,
+      0,
+      3
+     ]
+    },
+    "work": "List the constraints, eliminate designs that break them, pick the best on the goal, then verify with the data."
+   },
+   "solver_b": {
+    "answer": {
+     "order": [
+      1,
+      2,
+      0,
+      3
+     ]
+    },
+    "work": "List constraints, eliminate violators, pick best on goal, verify."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s06-check-ideas-match",
+   "key": {
+    "pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      0
+     ]
+    ]
+   },
+   "solver_a": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "work": "A 600 g weight limit on an empty box is a fixed requirement, so it is a Constraint. Thicker foam gave better cooling but more weight, so it is a Tradeoff. Two boxes that differ only in wall material means only one variable changes, so it is a Fair comparison. Hypothesis is the unused option."
+   },
+   "solver_b": {
+    "answer": {
+     "pairs": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "work": "The 600 g weight cap is a limit the design must meet, so it is a constraint. Thicker foam kept food colder but added weight, so gaining one thing cost another, which is a tradeoff. Two boxes that differ only in wall material, with thickness held the same, make a fair comparison. Hypothesis is the leftover."
+   },
+   "agree": true,
+   "notes": "Round 3: replaces check-terms-match (twin of U02-S08 check-match). Solved by two fresh blind solvers."
+  },
+  {
+   "slug": "act-sci-u03-s06-mastery-best-box",
+   "key": 1,
+   "solver_a": {
+    "answer": 1,
+    "work": "Box 3 is over the mass limit and Box 4 over the cost limit; among Boxes 1, 2 and 5, Box 2 is coldest at 10 C."
+   },
+   "solver_b": {
+    "answer": 1,
+    "work": "Box 3 too heavy, Box 4 too costly; of 1, 2, 5, Box 2 is coldest at 10C."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s06-mastery-thickness",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "For foam, 1, 2 and 3 cm gave 14, 10 and 7 C, so temperature only decreased."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "Foam 1,2,3 cm gave 14,10,7C: decreased only."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s06-mastery-tradeoff",
+   "key": 0,
+   "solver_a": {
+    "answer": 0,
+    "work": "Thicker foam was colder but heavier (350/450/620 g) and costlier ($6/8/9)."
+   },
+   "solver_b": {
+    "answer": 0,
+    "work": "Thicker foam was colder but heavier (350-620 g) and costlier ($6-9)."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s06-mastery-new-limit",
+   "key": 2,
+   "solver_a": {
+    "answer": 2,
+    "work": "With a $12 limit Box 4 qualifies (520 g, $11) and at 9 C beats Box 2's 10 C; Box 3 still fails on mass."
+   },
+   "solver_b": {
+    "answer": 2,
+    "work": "With $12, Box 4 (520 g, 9C) qualifies; Box 3 still fails mass."
+   },
+   "agree": true,
+   "notes": ""
+  },
+  {
+   "slug": "act-sci-u03-s06-mastery-cork",
+   "key": 3,
+   "solver_a": {
+    "answer": 3,
+    "work": "Box 4 and Box 2 both have 2 cm walls, so only the material differs."
+   },
+   "solver_b": {
+    "answer": 3,
+    "work": "Box 2 matches thickness, isolating material."
+   },
+   "agree": true,
+   "notes": ""
+  }
+ ]
+}

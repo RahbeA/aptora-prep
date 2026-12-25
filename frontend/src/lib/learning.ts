@@ -128,7 +128,7 @@ export type ActDxResultBody = {
   composite?: { estimate: number; range: [number, number] };
   sections?: Record<string, { questions: number; correct: number; estimate?: number; range?: [number, number]; band?: string }>;
   categories?: { section: string; category: string; label: string; status: string; questions: number; est_section_gain: number }[];
-  priorities?: { focus_first: { section: string; label: string; est_section_gain: number }[] };
+  priorities?: { focus_first: { section: string; category: string; label: string; est_section_gain: number }[] };
   traps?: { habits: { description: string; count: number }[] };
   pacing?: { summary?: string; modules?: { module: string; flags: string[] }[] };
 };
