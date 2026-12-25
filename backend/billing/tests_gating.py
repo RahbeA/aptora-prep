@@ -118,3 +118,41 @@ class NoGateWithALiveKeyNotYetAllowedTests(NoGateWhileBillingIsOffTests):
     """A live key without STRIPE_LIVE_OK=1 isn't usable (stripe_api.key_allowed), so billing is still off."""
 
     env = {"STRIPE_SECRET_KEY": "sk_live_placeholder", "STRIPE_WEBHOOK_SECRET": "whsec_gate", "STRIPE_LIVE_OK": ""}
+
+
+class SatFullTestGatingTests(TestCase):
+    """SAT full-length tests share the ACT's free test: full_tests_started counts every exam."""
+
+    @classmethod
+    def setUpTestData(cls):
+        load_content()
+        call_command("load_act_forms", form="A01", verbosity=0)
+        from learning.tests_sat_forms import load_s99
+
+        load_s99()
+
+    def setUp(self):
+        patcher = mock.patch.dict("os.environ", BILLING_ON)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.user = make_user("sat-gate@example.com")
+        StudyProfile.objects.get_or_create(user=self.user)
+        self.client.force_login(self.user)
+
+    def start(self, exam, form, section=None):
+        body = {"form": form, **({"section": section} if section else {})}
+        return self.client.post(f"/api/learning/{exam}-tests/start/", body, content_type="application/json")
+
+    def test_one_free_full_test_across_act_and_sat(self):
+        self.assertEqual(self.start("act", "A01").status_code, 201)
+        r = self.start("sat", "S99")
+        self.assertEqual((r.status_code, r.json()["code"]), (403, "pro_required"))
+        self.assertFalse(self.client.get("/api/learning/sat-tests/").json()["access"]["can_start_full"])
+        self.assertEqual(self.start("sat", "S99", "math").status_code, 201)  # section tests are never gated
+
+    def test_the_free_test_can_be_the_sat_and_pro_unlocks_the_rest(self):
+        self.assertEqual(self.start("sat", "S99").status_code, 201)
+        self.assertEqual(self.start("sat", "S99").status_code, 200)  # resuming the open one is always allowed
+        self.assertEqual(self.start("act", "A01").status_code, 403)
+        with mock.patch("billing.gating.has_pro", return_value=True):
+            self.assertEqual(self.start("act", "A01").status_code, 201)

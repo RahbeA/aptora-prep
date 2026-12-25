@@ -57,6 +57,9 @@ else
     optional load_course_drafts
     if has apply_skill_crosswalk; then optional apply_skill_crosswalk; fi
   fi
+  # 5. load_sat_forms after the course map, so each question links to its course-map skill. Draft forms load
+  #    but stay hidden from students.
+  optional load_sat_forms
 
   # Optional: create the admin user on first boot. Set DJANGO_SUPERUSER_USERNAME,
   # DJANGO_SUPERUSER_EMAIL and DJANGO_SUPERUSER_PASSWORD, deploy once, then remove
