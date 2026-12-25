@@ -134,6 +134,25 @@ class PlanView(APIView):
         return Response(plan.today(request.user))
 
 
+class DxPrioritiesView(APIView):
+    """GET: the student's own ACT-DX1 attempt's "Likely priorities", each with the pick that works on it
+    (links.py), so the results page links into the plan. 404 for another student's attempt."""
+
+    authentication_classes = [SessionAuthentication]
+    permission_classes = [IsAuthenticated, IsStudent]
+
+    def get(self, request, attempt_id):
+        from learning.models import Attempt
+
+        from . import links
+
+        attempt = Attempt.objects.filter(pk=attempt_id, user=request.user, kind=Attempt.Kind.DIAGNOSTIC, exam="act",
+                                         status=Attempt.Status.SUBMITTED).first()
+        if attempt is None:
+            return Response({"detail": "Not found."}, status=status.HTTP_404_NOT_FOUND)
+        return Response({"attempt": attempt.pk, "priorities": links.dx_priorities(request.user, attempt)})
+
+
 class ItemStatsView(APIView):
     """Ops console: GET the latest content-feedback report. ?flagged=1 keeps only flagged rows;
     ?download=items|lessons downloads it as CSV. Ops admins only (ops session)."""

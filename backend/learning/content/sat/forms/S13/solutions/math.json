@@ -779,14 +779,14 @@
       "key": 3,
       "solver_a": {
         "answer": 3,
-        "work": "The level fell 343.1 - 339.6 = 3.5 meters in 28 days, which is 4 weeks, so it fell 0.875 meter per week from a starting level of 343.1. Choice 0.125 is the rate per day, and 3.5 is the total drop, not the weekly rate."
+        "work": "The depth fell 343.1 − 339.6 = 3.5 cm over 28 days, which is 4 weeks, so the rate is 3.5/4 = 0.875 cm per week. At w = 0 the depth is 343.1, giving D(w) = 343.1 − 0.875w. Choice 0 uses the daily rate 0.125 with weeks, and choice 2 uses the total drop 3.5 as a weekly rate, which would give 329.1 at w = 4."
       },
       "solver_b": {
         "answer": 3,
-        "work": "The level fell 343.1 minus 339.6 = 3.5 meters in 28 days, which is 4 weeks, so the rate is 0.875 meter per week. Starting at 343.1 gives L(w) = 343.1 minus 0.875w. Choice 343.1 minus 3.5w uses the 4 week total as the weekly rate, and 0.125 is the daily rate."
+        "work": "28 days is 4 weeks, and the depth fell 343.1 minus 339.6, which is 3.5 cm, so the rate is 3.5/4 = 0.875 cm per week starting from 343.1. Check: D(4) = 343.1 minus 3.5 = 339.6, matching. Choice 2 uses 3.5 per week, giving 329.1 at w = 4, and choice 0 uses the per day rate, so both are wrong."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Rewritten on 2026-12-25 after the cross-form duplicate pass; both solves redone blind on the new item."
     },
     {
       "id": "S13-M2H-11",

@@ -5,12 +5,17 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router";
 import { Guard } from "../../components/app/AppShell";
 import { Dialog, ErrorState, OfflineBanner } from "../../components/ds/feedback";
+import { DesmosCalculator } from "../../components/learn/DesmosCalculator";
+import { ChoiceList, HighlightablePassage, useTestTools, type Range3 } from "../../components/learn/testTools";
+import { createTabOrder } from "../../components/learn/testTools.math.ts";
 import { ApiError } from "../../lib/api";
 import type { User } from "../../lib/auth";
 import { learning, loadSummary, type Runner } from "../../lib/learning";
 import { paths } from "../../routes";
 
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+/** "12 minutes", or "10 minutes 30 seconds" when time and a half leaves half a minute. */
+const duration = (s: number) => `${Math.floor(s / 60)} minutes${s % 60 ? ` ${s % 60} seconds` : ""}`;
 
 export default function Assessment() {
   return <Guard role="student" allowUnboarded>{(user) => <AssessmentLoader user={user} />}</Guard>;
@@ -51,6 +56,13 @@ function TestRunner({ runner, user, onNextModule }: { runner: Runner; user: User
   const [answers, setAnswers] = useState<Record<string, number | string>>(runner.answers);
   const [marked, setMarked] = useState<number[]>(runner.marked);
   const [timeLeft, setTimeLeft] = useState(runner.time_left);
+  // The clock counts down to a deadline rather than a second per tick, so a throttled tab can't drift. For an
+  // adaptive module the server owns the clock: each save answers with its time left, and the deadline follows it.
+  const deadline = useRef(Date.now() + runner.time_left * 1000);
+  const setServerTime = (left: number) => {
+    deadline.current = Date.now() + left * 1000;
+    setTimeLeft(left);
+  };
   const [showTime, setShowTimeState] = useState(() => localStorage.getItem(HIDE_TIMER_KEY) !== "1");
   const setShowTime = (on: boolean) => {
     setShowTimeState(on);
@@ -62,6 +74,21 @@ function TestRunner({ runner, user, onNextModule }: { runner: Runner; user: User
   const [busy, setBusy] = useState(false);
   const [saveError, setSaveError] = useState(false);
   const [timeUp, setTimeUp] = useState(false);
+  const [toolError, setToolError] = useState("");
+
+  // Eliminations and highlights (adaptive SAT only), kept on the server like the ACT runner's.
+  const sendTool = useCallback((u: Parameters<typeof learning.attemptTools>[1], signal: AbortSignal) => learning.attemptTools(runner.id, u, signal), [runner.id]);
+  const reloadTools = useCallback(() => learning.attempt(runner.id).then((r) => r.tools), [runner.id]);
+  const { tools, update: updateTool } = useTestTools(runner.tools, sendTool, setToolError, reloadTools);
+  // Math modules: each question keeps its own calculator graph, saved on the server (tab + counter order).
+  const graphs = useRef<Record<string, unknown>>({ ...(runner.graphs ?? {}) });
+  const [graphOrder] = useState(createTabOrder);
+  const onGraph = useCallback((tag: string, graph: unknown) => {
+    const qid = Number(tag);
+    if (!qid || !qs.some((x) => x.id === qid)) return;
+    graphs.current[tag] = graph;
+    return learning.attemptGraph(runner.id, qid, graph, { tab: graphOrder.tab, seq: graphOrder.next() });
+  }, [runner.id, qs, graphOrder]);
   const navRef = useRef<HTMLDivElement>(null);
   const navToggleRef = useRef<HTMLButtonElement>(null);
   const choiceRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -75,12 +102,18 @@ function TestRunner({ runner, user, onNextModule }: { runner: Runner; user: User
     const elapsed = Math.round((now - live.current.lastSave) / 1000);
     live.current.lastSave = now;
     try {
-      await learning.save(runner.id, { answers: live.current.answers, marked: live.current.marked, current: live.current.i, time_left: live.current.timeLeft, elapsed });
+      // An adaptive module's clock is the server's, so it isn't sent.
+      const res = await learning.save(runner.id, { answers: live.current.answers, marked: live.current.marked, current: live.current.i,
+        ...(mod ? {} : { time_left: live.current.timeLeft }), elapsed });
+      if (mod && typeof res.time_left === "number") setServerTime(res.time_left);
       setSaveError(false);
-    } catch {
-      setSaveError(true);
+    } catch (e) {
+      // 409: the module's time ran out on the server (it was submitted with the saved answers), or the sitting
+      // is already graded. Reloading shows the next module's intro or the results.
+      if (mod && e instanceof ApiError && e.status === 409) onNextModule();
+      else setSaveError(true);
     }
-  }, [runner.id]);
+  }, [runner.id, mod, onNextModule]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Autosave shortly after any change, plus a heartbeat every 30s (also records study time).
   useEffect(() => {
@@ -89,11 +122,12 @@ function TestRunner({ runner, user, onNextModule }: { runner: Runner; user: User
     return () => clearTimeout(t);
   }, [answers, marked, i, view, save]);
   useEffect(() => {
+    if (view === "done" || view === "intro") return;
     const t = setInterval(save, 30_000);
     const onHide = () => document.visibilityState === "hidden" && save();
     document.addEventListener("visibilitychange", onHide);
     return () => { clearInterval(t); document.removeEventListener("visibilitychange", onHide); };
-  }, [save]);
+  }, [save, view]);
 
   const submit = useCallback(async () => {
     setBusy(true);
@@ -115,19 +149,25 @@ function TestRunner({ runner, user, onNextModule }: { runner: Runner; user: User
   }, [runner.id, save, onNextModule]);
 
   const start = async () => {
+    setServerTime(runner.time_left);
     setView("q");
     try {
-      await learning.save(runner.id, { begin: true });
+      const res = await learning.save(runner.id, { begin: true });
+      if (typeof res.time_left === "number") setServerTime(res.time_left);
     } catch {
       setSaveError(true);
     }
   };
 
-  // Clock. At zero the test (or the open module) submits itself.
+  // Clock. At zero the test (or the open module) submits itself. The server also submits an adaptive module
+  // on its own once the time (plus a short grace) is up, the next time the sitting is opened or saved.
   useEffect(() => {
     if (view === "done" || view === "intro") return;
-    const t = setInterval(() => setTimeLeft((s) => Math.max(0, s - 1)), 1000);
-    return () => clearInterval(t);
+    const tick = () => setTimeLeft(Math.max(0, Math.ceil((deadline.current - Date.now()) / 1000)));
+    tick();
+    const t = setInterval(tick, 250);
+    document.addEventListener("visibilitychange", tick);
+    return () => { clearInterval(t); document.removeEventListener("visibilitychange", tick); };
   }, [view]);
   useEffect(() => {
     if (timeLeft === 0 && view !== "done" && !timeUp) {
@@ -143,6 +183,7 @@ function TestRunner({ runner, user, onNextModule }: { runner: Runner; user: User
   }, []);
 
   const q = qs[i];
+  const eliminated = tools.eliminated[String(q.id)] || [];
   const answered = qs.filter((x) => answers[x.id] !== undefined).length;
   const isMarked = marked.includes(q.id);
   const typeAnswer = (text: string) =>
@@ -184,6 +225,7 @@ function TestRunner({ runner, user, onNextModule }: { runner: Runner; user: User
       if (e.metaKey || e.ctrlKey || e.altKey || confirm) return;
       const k = "abcd".indexOf(e.key.toLowerCase());
       if (k >= 0 && k < q.choices.length) {
+        if (mod && eliminated.includes(k)) updateTool({ tool: "eliminated", question: q.id, choices: eliminated.filter((x) => x !== k) });
         pick(k);
         // Keep keyboard focus on the choice that was just picked, so focus and selection never split.
         if (focusedChoice() >= 0) choiceRefs.current[k]?.focus();
@@ -268,6 +310,7 @@ function TestRunner({ runner, user, onNextModule }: { runner: Runner; user: User
   );
 
   const hasPassage = !!(q.passage || q.table);
+  const started = view !== "intro" && view !== "done";
   const where = mod ? mod.title : view === "review" ? "Review" : view === "break" ? "Break" : q.section;
 
   return (
@@ -281,6 +324,10 @@ function TestRunner({ runner, user, onNextModule }: { runner: Runner; user: User
           {view !== "done" && <span className="text-xs text-slate">{saveError ? <span className="text-red-600">Not saved. Retrying…</span> : "Answers save automatically"}</span>}
         </div>
         {view !== "done" && (<>
+        {/* A calculator is allowed on Math and never on Reading and Writing. Without a key it hides itself. */}
+        {mod?.calculator && started && (
+          <DesmosCalculator storageKey={`aptora:desmos:sat-dx:${runner.id}`} tag={String(q.id)} graph={graphs.current[String(q.id)]} onGraph={onGraph} />
+        )}
         <div className={`flex flex-col items-center ${view === "intro" ? "invisible" : ""}`}>
           <span
             role="timer"
@@ -299,12 +346,18 @@ function TestRunner({ runner, user, onNextModule }: { runner: Runner; user: User
         </>)}
       </header>
       <OfflineBanner />
+      {toolError && <p className="bg-amber-50 px-5 py-2 text-sm text-amber-800" role="status">{toolError}</p>}
 
       {view === "q" && (
         <main id="main" className="flex flex-1 flex-wrap">
           {hasPassage && (
             <section aria-label="Passage" className="min-w-0 flex-[1_1_420px] border-line px-[clamp(20px,4vw,56px)] py-8 md:border-r">
-              {q.passage && <Prose text={q.passage} className="max-w-[560px] font-passage text-lg leading-[1.85] text-slate-800" />}
+              {q.passage && mod && q.passage_ref ? (
+                <HighlightablePassage passageRef={q.passage_ref} ranges={tools.highlights[q.passage_ref] || []}
+                  onChange={(ranges: Range3[]) => updateTool({ tool: "highlights", passage: q.passage_ref!, ranges })}>
+                  <Prose text={q.passage} paras className="max-w-[560px] font-passage text-lg leading-[1.85] text-slate-800" />
+                </HighlightablePassage>
+              ) : q.passage && <Prose text={q.passage} className="max-w-[560px] font-passage text-lg leading-[1.85] text-slate-800" />}
               {q.table && <DataTable table={q.table} caption={q.table.caption} />}
             </section>
           )}
@@ -345,7 +398,19 @@ function TestRunner({ runner, user, onNextModule }: { runner: Runner; user: User
                   </p>
                 </div>
               )}
-              {!q.spr && <div role="radiogroup" aria-labelledby={`prompt-${q.id}`} onKeyDown={onChoiceKey} className="flex flex-col gap-2.5">
+              {!q.spr && mod && (
+                <ChoiceList qid={q.id} letters={["A", "B", "C", "D"]} choices={q.choices} render={(t) => t}
+                  choice={typeof answers[q.id] === "number" ? (answers[q.id] as number) : null}
+                  eliminated={eliminated}
+                  onChoose={(k) => setAnswers((a) => {
+                    const next = { ...a };
+                    if (k === null) delete next[q.id];
+                    else next[q.id] = k;
+                    return next;
+                  })}
+                  onEliminate={(choices) => updateTool({ tool: "eliminated", question: q.id, choices })} />
+              )}
+              {!q.spr && !mod && <div role="radiogroup" aria-labelledby={`prompt-${q.id}`} onKeyDown={onChoiceKey} className="flex flex-col gap-2.5">
                 {q.choices.map((t, k) => {
                   const on = answers[q.id] === k;
                   return (
@@ -377,7 +442,8 @@ function TestRunner({ runner, user, onNextModule }: { runner: Runner; user: User
           <div className="flex max-w-[560px] flex-col items-center gap-4 text-center" data-testid="module-intro">
             <span className="text-xs font-bold tracking-[0.06em] text-slate">MODULE {mod.index} OF {mod.of}</span>
             <h2 className="text-[30px] font-extrabold">{mod.title}</h2>
-            <p className="font-semibold text-navy">{n} questions · {mod.time_minutes} minutes</p>
+            <p className="font-semibold text-navy" data-testid="module-time">{n} questions · {duration(mod.time_seconds ?? mod.time_minutes * 60)}</p>
+            {mod.extended_time && <p className="text-sm text-slate-600">Includes your extended time setting (time and a half).</p>}
             {mod.directions && <p className="leading-relaxed text-slate-600">{mod.directions}</p>}
             {mod.index > 1 && (
               <p className="text-sm leading-relaxed text-slate-600">Your earlier modules are locked in. The clock for this module starts when you press Start.</p>
@@ -503,7 +569,11 @@ function TestRunner({ runner, user, onNextModule }: { runner: Runner; user: User
         }
       >
         {confirm === "exit"
-          ? "Your answers and remaining time are saved. The timer pauses until you come back."
+          ? mod
+            ? view === "intro"
+              ? "Your answers are saved. This module's clock starts when you press Start."
+              : "Your answers are saved. This module's clock keeps running while you're away. If time runs out, the module is submitted with your saved answers."
+            : "Your answers and remaining time are saved. The timer pauses until you come back."
           : (
             <>
               <p>

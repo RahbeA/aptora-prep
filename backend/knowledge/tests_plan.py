@@ -48,18 +48,34 @@ def practice_questions(code, n=12):
     return legacy
 
 
+def flag_off():
+    FeatureFlag.objects.update_or_create(key=plan.FLAG, defaults={"enabled": False})
+
+
 class FlagTests(TestCase):
-    def test_off_by_default_and_by_rollout(self):
+    def test_on_by_default_off_by_ops_row_or_rollout(self):
         u = student(daily=20)
+        self.assertFalse(FeatureFlag.objects.filter(key=plan.FLAG).exists())  # no row, no data migration
+        self.assertTrue(plan.today(u)["enabled"])
+        flag_off()
         self.assertEqual(plan.today(u), {"enabled": False, "items": []})
         flag_on(rollout=0)
         self.assertFalse(plan.today(u)["enabled"])
         flag_on(rollout=100)
         self.assertTrue(plan.today(u)["enabled"])
 
+    def test_the_setting_overrides_the_code_default(self):
+        u = student(daily=20)
+        with self.settings(KNOWLEDGE_FLAG_DEFAULTS={plan.FLAG: False}):
+            self.assertFalse(plan.today(u)["enabled"])
+        from .flags import is_on
+
+        self.assertFalse(is_on("some-other-flag", u))  # flags without a default stay off
+
     def test_api(self):
         u = student(daily=20)
         self.client.force_login(u)
+        flag_off()
         self.assertEqual(self.client.get("/api/knowledge/plan/").json(), {"enabled": False, "items": []})
         flag_on()
         res = self.client.get("/api/knowledge/plan/")

@@ -1,8 +1,9 @@
 """Server-side Pro gating rules (B1). Every check goes through accounts.entitlements.has_pro, so Founding 100
 and paid subscriptions unlock the same things.
 
-Wired in: full-length ACT practice tests (learning/act_runner.start). Free: one full-length sitting, which can
-be resumed any time (abandoning it doesn't give a second one). Pro: every full-length test.
+Wired in: full-length ACT and SAT practice tests (learning/act_runner.start, learning/sat_runner.start). Free: one
+full-length sitting in all, ACT or SAT (full_tests_started counts every exam), which can be resumed any time
+(abandoning it doesn't give a second one). Pro: every full-length test. Section tests are never gated.
 While billing is unavailable (no Stripe keys, so Pro can't be bought: stripe_api.configured(), the same check
 the Subscription card uses) nothing is gated: a limit nobody can pay to lift would just lock students out.
 Not wired in yet: course units. The course map marks no unit as Pro (its "locked" means prerequisites not met,

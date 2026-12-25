@@ -313,14 +313,14 @@
       "key": 1,
       "solver_a": {
         "answer": 1,
-        "work": "Roots r and 3r have sum 4r = 12/3 = 4, so r = 1 and the roots are 1 and 3. Product 3 = c/3 gives c = 9. Choice A is the product of the roots, not c."
+        "work": "The solutions sum to 12/3 = 4 and differ by 2, so they are 3 and 1. Their product is c/3 = 3, so c = 9. Check: 3x² − 12x + 9 = 3(x − 1)(x − 3). Choice 2 (c = 12) gives x² − 4x + 4 = 0, a single repeated root, not two solutions differing by 2."
       },
       "solver_b": {
         "answer": 1,
-        "work": "Roots r,3r sum to 4 so 1 and 3; c/3=3, c=9."
+        "work": "Dividing by 3 gives x^2 minus 4x plus c/3 = 0, so the roots sum to 4; with a difference of 2 they are 3 and 1, so c/3 = 3 and c = 9. Check: 3x^2 minus 12x plus 9 = 3(x minus 1)(x minus 3), roots 1 and 3, differing by 2. Choice 0 (c = 3) gives roots 2 plus or minus sqrt(3), which differ by about 3.46, so it fails."
       },
       "agree": true,
-      "notes": ""
+      "notes": "Rewritten on 2026-12-25 after the cross-form duplicate pass; both solves redone blind on the new item."
     },
     {
       "id": "S04-M2E-01",

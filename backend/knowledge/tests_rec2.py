@@ -162,7 +162,7 @@ class LadderTests(TestCase):
     def test_mastered_skills_are_not_candidates(self):
         know(self.u)
         map_lesson(DEP)
-        self.assertIsNone(recommender.next_up(self.u)["pick"])
+        self.assertTrue(recommender.next_up(self.u)["pick"].get("fallback"))  # nothing real: the fallback pick
 
 
 class RankingTests(TestCase):

@@ -119,6 +119,30 @@ def number(text):
         return None
 
 
+# Bluebook's answer box (content/videos/facts.md): 5 characters for a positive answer, 6 for a negative one.
+SPR_BOX_POSITIVE, SPR_BOX_NEGATIVE = 5, 6
+
+
+def box_decimals(value):
+    """The entries Bluebook accepts for an exact value whose decimal doesn't fit the box: the value truncated or
+    rounded at the last digit that fits, with or without a leading 0 (2/3: .6666, .6667, 0.666, 0.667; -2/3:
+    -.6666, -.6667, -0.666, -0.667). Empty when the exact decimal fits. Same rule as sat/forms/validate_forms.py."""
+    neg, a = value < 0, abs(value)
+    width = SPR_BOX_NEGATIVE - 1 if neg else SPR_BOX_POSITIVE  # characters left for digits and the point
+    whole = math.floor(a)
+    out = set()
+    for lead in (("", "0") if whole == 0 else (str(whole),)):
+        places = width - len(lead) - 1
+        if places < 1:
+            continue
+        for n in {math.floor(a * 10**places), math.floor(a * 10**places + Fraction(1, 2))}:
+            w, f = divmod(n, 10**places)
+            if Fraction(n, 10**places) == a or (str(w) if w else lead) != lead:
+                continue  # exact (so not cut short), or rounding carried into the whole number
+            out.add(f"{'-' if neg else ''}{lead}.{str(f).rjust(places, '0')}")
+    return out
+
+
 def _fmt(x):
     return str(int(x)) if float(x).is_integer() else f"{x:g}"
 
@@ -198,10 +222,13 @@ class Spr(Grader):
         if not isinstance(text, str) or not text.strip():
             return False
         given = number(text)
+        typed = text.strip().replace("\u2212", "-").replace(" ", "")
         for ok in q.spr_answers or []:
-            want = number(ok)
+            want = number(str(ok))
             if given is not None and want is not None and given == want:
                 return True
+            if want is not None and typed in box_decimals(want):
+                return True  # a long decimal cut short to fill the box, as Bluebook allows
             if text.strip().lower() == str(ok).strip().lower():
                 return True
         return False
