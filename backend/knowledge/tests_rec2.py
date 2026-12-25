@@ -181,7 +181,7 @@ class RankingTests(TestCase):
         self.assertGreater(pick.extra["own_points"], 0)
         self.assertAlmostEqual(pick.value, pick.extra["own_points"] * (1 - 0.3))
         self.assertAlmostEqual(pick.points, pick.extra["own_points"])
-        self.assertRegex(pick.reason, r"could add (about \d+ points?|a little) to your predicted ACT score")
+        self.assertRegex(pick.reason, r"could add (about \d+ points?|about half a point|a little) to your predicted ACT score")
 
     def test_without_a_predictor_value_is_weakness(self):
         u = student(exam="sat", email="sat@example.com")
